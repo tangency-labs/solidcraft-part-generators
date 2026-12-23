@@ -33,9 +33,9 @@ id = 3
 item = "Two set screw locations per casing, 90 degrees apart: one up and one toward the viewer of the side view"
 value = "90"
 source = ["S1"]
-source_text = "drawing"
+source_text = "drawn on the center lines, without a number"
 page = "1120 end view and side view"
-status = "labelled"
+status = "approximate"
 note = "data/drawing.csv"
 
 [[dimension]]
@@ -46,7 +46,7 @@ source = ["S1"]
 source_text = "printed note"
 page = "1120 beside the drawing"
 status = "published"
-note = "data/drawing.csv. Read per casing: a casing whose own bore is 4 mm or less has one."
+note = "data/drawing.csv. Read per casing: a casing whose own bore is 4 mm or less has one, also in a mixed pair such as 3 and 8, where the sentence's 'd1 and d2' could be read as both. The hole is as wide as the M3 screw, so the limit belongs to each casing's own bore. Which of the two locations stays is not said."
 
 [[dimension]]
 id = 5
@@ -66,7 +66,7 @@ source = ["S1"]
 source_text = "measured on the vector drawing"
 page = "1120 sleeve end view"
 status = "approximate"
-note = "data/scaled.csv and data/drawing.csv. Appearance; the casing pockets take the same outline."
+note = "data/scaled.csv and data/drawing.csv. Appearance, not a size: never checked; the casing pockets take the same outline."
 
 [[dimension]]
 id = 7

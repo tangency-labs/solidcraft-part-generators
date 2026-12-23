@@ -221,11 +221,35 @@ class Recipe(unittest.TestCase):
         self.assertEqual(suppressed(parameters('CPF16-LDC4.1-5')), set())
         two = built('CPF16-5-8')
         rows = checker.evaluate(GEN.parse('CPF16-3-4'), *two)
-        self.assertIn('Casing1: no set screw hole toward -Y, toward the viewer', [r[1] for r in rows.rows if r[0] is False])
+        self.assertIn('Casing1: one M3 set screw hole at F, up or toward the viewer', [r[1] for r in rows.rows if r[0] is False])
+
+    def test_which_screw_of_a_small_bore_stays_is_not_checked(self):
+        def turn(measurement, faces):                       # keep the hole toward the viewer instead of the upper one
+            for face in faces['Casing1']:
+                cylinder = face.get('cylinder')
+                if cylinder and cylinder['axis'][2] == 1:
+                    cylinder['axis'], face['centroid'] = [0, 1, 0], [face['centroid'][0], -face['centroid'][2], 0]
+        self.assertEqual(failed('CPF16-3-8', turn), [])
+
+    def test_the_step_of_the_d32_sleeve_is_not_checked(self):
+        for name, value_ in (('hs', 5.0), ('root', 18.0)):
+            part = GEN.parse('CPF32-8-12')
+            setattr(part, name, value_)
+            self.assertEqual(failed('CPF32-8-12', part=part), [], name)
+
+        def turned(measurement, faces):                     # the sleeve the other way round
+            for face in faces['Sleeve']:
+                if face.get('cylinder'):
+                    face['centroid'][0] = 48 - face['centroid'][0]
+        self.assertEqual(failed('CPF32-8-12', turned), [])
+        for name in ('Hs', 'Hl'):
+            part = GEN.parse('CPF32-8-12')
+            setattr(part, name, 13.0)
+            self.assertNotEqual(failed('CPF32-8-12', part=part), [], name)
 
     def test_swapped_letters_fail(self):
         part = GEN.parse('CPF32-8-12')
-        for a, b in (('d1', 'd2'), ('B', 'l'), ('l', 'F'), ('C', 'K'), ('Hs', 'Hl')):
+        for a, b in (('d1', 'd2'), ('B', 'l'), ('l', 'F'), ('C', 'K')):
             wrong = GEN.parse('CPF32-8-12')
             setattr(wrong, a, getattr(part, b))
             setattr(wrong, b, getattr(part, a))

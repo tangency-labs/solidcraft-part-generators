@@ -24,9 +24,10 @@ not listed (with the printed list and, inside the range, the `LDC` or `RDC` spel
 Three bodies along the X axis: the d1 casing from x = 0, the d2 casing ending at x = L, and the sleeve. +Z is up and -Y is toward the
 viewer of the catalog's side view.
 
-- **Printed and checked:** L, the casing length B and the gap t between the casings, the outer diameter D, the bores d1 and d2 and their
+- **Printed and checked** (the D 32 sleeve bores by size, not by end or length): L, the casing length B and the gap t between the casings, the outer diameter D, the bores d1 and d2 and their
   length l, the set screw holes M at F from each outer end, the sleeve length C, its diameter K over the teeth and its bore H.
-- **Set screws:** one up and one toward the viewer in each casing, 90 degrees apart. A casing with a bore of 4 mm or less has the upper one only.
+- **Set screws:** one up and one toward the viewer in each casing, 90 degrees apart. A casing with a bore of 4 mm or less has one location only (the upper one is chosen).
+  The page says "when d1 and d2 are 4 mm or less"; for a mixed pair this is read per casing.
 - **Approximate:** the eight sleeve teeth and the matching casing pockets, and, on D 32, where the bore changes from 14 to 12 (10.1 mm from
   the d1 end, scaled from the drawing). The page does not say which way round the sleeve sits.
 - **Left out:** edge chamfers, thread helix and pitch, the screws themselves.

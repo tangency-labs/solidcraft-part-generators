@@ -20,13 +20,13 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Couplings, Sleeved Set Screw | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1120.pdf | 1120 (left page of the PDF); 1121, the right page, is the CPJLW coupling, which is not modeled. No later edition of this file (_001, _002) is published |
 
-7 cited rows (2 approximate, 2 labelled, 3 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+7 cited rows (3 approximate, 1 labelled, 3 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
 | 1 | Sizes by D: listed bores d1 and d2 (d1 at most d2), L, B, l, t, F, sleeve C, K and H, set screw M |  | S1 | 1120 size table | published |
 | 2 | L is the whole coupling, B each casing, t the gap between them; l runs from an outer end face to the floor of the sleeve pocket (the end of the shaft bore); F from the outer end face to the set screw axis |  | S1 | 1120 CPF side view | labelled |
-| 3 | Two set screw locations per casing, 90 degrees apart: one up and one toward the viewer of the side view | 90 | S1 | 1120 end view and side view | labelled |
+| 3 | Two set screw locations per casing, 90 degrees apart: one up and one toward the viewer of the side view | 90 | S1 | 1120 end view and side view | approximate |
 | 4 | Only one set screw location when d1 and d2 are 4 mm or less | 4 | S1 | 1120 beside the drawing | published |
 | 5 | LDC and RDC: bores in 0.1 mm steps, range by D |  | S1 | 1120 Part Number Alterations | published |
 | 6 | Sleeve: eight teeth, diameter between them 0.75 of K, rounded down to 0.1 mm |  | S1 | 1120 sleeve end view | approximate |
@@ -40,7 +40,7 @@ Data tables (every row cites a source id and page):
 - `data/scaled.csv`: 4 rows
 - `data/sizes.csv`: 4 rows
 
-Sources hash: `sha256:05266032e188778792765fc6e206e54a8e7f56a406dd38b33aea79c691a4605a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +59,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The sleeve teeth are appearance, approximate: eight straight-sided teeth, their number and depth taken from the drawing. The pockets of the casings take the same outline with no clearance.
 - D 32: the sleeve bore is printed as 12/14 and the length of neither is printed. The step is scaled from the drawing (approximate), with the larger bore at the d1 end as the sleeve view draws it; the page does not say which way round the sleeve sits, and it can be turned.
 - Set screw holes are plain cylinders at the thread size M: no helix or pitch, and the screws are not drawn.
-- A casing with a bore of 4 mm or less has one set screw location (the page's note, read per casing); which of the two is kept (the upper one) is chosen.
+- A casing with a bore of 4 mm or less has one set screw location. The page says so for 'd1 and d2'; for a mixed pair such as 3 and 8 it is read per casing. Which of the two is kept (the upper one) is chosen.
 - Which way the set screws point follows the drawing; the two casings are turned alike, which the flexible sleeve does not require.
 - F is dimensioned on the d1 casing; the d2 casing takes the same value from its own outer end.
 - Edge chamfers are drawn without a size and are left out.
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cpf.set-screw-coupling",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:05266032e188778792765fc6e206e54a8e7f56a406dd38b33aea79c691a4605a"
+  "sources_hash": "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
 }
 ```
 

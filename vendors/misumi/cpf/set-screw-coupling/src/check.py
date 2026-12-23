@@ -1,9 +1,10 @@
 """Spec check of an inserted sleeved set screw coupling against MISUMI 2019 US p.1120, read from data/ (never the design's tables).
 
 The shaft axis is X: x = 0 is the outer end of the d1 casing (Casing1), x = L the outer end of the d2 casing (Casing2). Seen as the side
-view draws them, +Z is up and -Y is toward the viewer: each casing has a set screw up (+Z) and one toward the viewer (-Y), the second only
-when its bore is over 4 mm. The larger sleeve bore of D 32 is at the d1 end, as the sleeve view draws it. Sides are measured with signs,
-so a mirrored or turned part fails.
+view draws them, +Z is up and -Y is toward the viewer: each casing has a set screw up (+Z) and one toward the viewer (-Y). A casing with a
+bore of 4 mm or less has one of the two; the page does not say which. Sides are measured with signs, so a mirrored or turned casing fails.
+
+Not checked, because p.1120 does not give them: the tooth outline, where the bore of the D 32 sleeve changes and which end has the 14.
 """
 import math
 
@@ -37,7 +38,6 @@ def evaluate(part, measurement, faces):
     """faces: {body: model.faces of it}."""
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
-    approx = "scaled from the drawing, approximate"
     found = {b.get("name"): b for b in measurement.get("bodies", [])}
     rows.eq("closed bodies", ", ".join(BODIES), ", ".join(sorted(str(n) for n, b in found.items() if b.get("closed"))), src)
 
@@ -69,13 +69,16 @@ def evaluate(part, measurement, faces):
                   f"diameter {d:g}, middle at x = {outer + into * part.l / 2:g}; measured {about}")
         rows.true(f"{name}: l to the sleeve pocket floor", any(near(x, floor) for x in stations(casing)), src, f"a face at x = {floor:g}")
         at = outer + into * part.F
-        for axis, sense, label, wanted in ((2, 1, "+Z, up", True), (1, -1, "-Y, toward the viewer", count == 2),
-                                           (2, -1, "-Z", False), (1, 1, "+Y", False)):
-            holes = [c for v, o, c in cylinders(casing, axis) if near(v, part.thread) and near(o[0], at) and c and sense * c[axis] > 0]
-            if wanted:
-                rows.true(f"{name}: {part.M} set screw hole at F, toward {label}", bool(holes), src, "a plain cylinder at the thread size M")
-            else:
-                rows.true(f"{name}: no set screw hole toward {label}", not holes, src)
+        holes = {label: any(near(v, part.thread) and near(o[0], at) and c and sense * c[axis] > 0 for v, o, c in cylinders(casing, axis))
+                 for axis, sense, label in ((2, 1, "+Z, up"), (1, -1, "-Y, toward the viewer"), (2, -1, "-Z"), (1, 1, "+Y"))}
+        drawn = ("+Z, up", "-Y, toward the viewer")
+        if count == 2:
+            for label in drawn:
+                rows.true(f"{name}: {part.M} set screw hole at F, toward {label}", holes[label], src, "a plain cylinder at the thread size M")
+        else:
+            rows.eq(f"{name}: one {part.M} set screw hole at F, up or toward the viewer", 1, sum(holes[label] for label in drawn), src)
+        for label in ("-Z", "+Y"):
+            rows.true(f"{name}: no set screw hole toward {label}", not holes[label], src)
         others = [o[0] for axis in (1, 2) for v, o, c in cylinders(casing, axis) if not near(o[0], at)]
         rows.true(f"{name}: no other radial hole", not others, src, f"at x = {others}")
 
@@ -88,12 +91,13 @@ def evaluate(part, measurement, faces):
     if part.Hs == part.Hl:
         rows.true("sleeve: H bore", bool(about) and all(near(v, part.Hs) for v, x in about), src, f"diameter {part.Hs:g}: {about}")
     else:
-        step = part.l + part.hs
-        for label, size, a, b in (("d1", part.Hl, part.l, step), ("d2", part.Hs, step, part.l + part.C)):
-            rows.true(f"sleeve: H bore {size:g} at the {label} end", any(near(v, size) and near(x, (a + b) / 2, .05) for v, x in about),
-                      src, f"middle at x = {(a + b) / 2:g}; measured {about}")
-        rows.true("sleeve: step between the two H bores", any(near(x, step) for x in stations(sleeve)), src, f"at x = {step:g}; {approx}")
-    rows.rows.append((GAP, "tooth outline, thread helix and pitch, edge chamfers", "not printed", "-", "", src, "appearance; never checked"))
+        for size in (part.Hs, part.Hl):
+            rows.true(f"sleeve: H bore {size:g}", any(near(v, size) for v, x in about), src, f"measured {about}")
+        rows.true("sleeve: no bore other than the two H", all(near(v, part.Hs) or near(v, part.Hl) for v, x in about), src)
+        rows.rows.append((GAP, "sleeve: where the H bore changes, and which end has the larger", "not printed", "-", "", src,
+                          "appearance, approximate; never checked"))
+    for name in ("tooth outline and depth", "thread helix and pitch, edge chamfers"):
+        rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
 
 
