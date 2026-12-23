@@ -1,0 +1,41 @@
+id = "misumi.bgr.bearing-housing"
+name = "MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR, SBGRR), square (BGSR, BASR, SBGSR), compact (BGCR, BACR, SBGCR)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BGRR6000ZZ"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing with housing", "Bearing housing", "Flanged bearing housing with pilot", "BGRRB", "BGRR", "BARR", "SBARR", "SBGRR", "BGSRB", "BGSR", "BASR", "SBASR", "SBGSR", "BGCRB", "BGCR", "BACR", "SBACR", "SBGCR"]
+keywords = ["bearing with housing", "bearing holder", "housed bearing", "retained bearing", "flange bearing housing", "pilot", "spigot"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "retained"
+generator  = "retained"
+pattern    = '^(?P<type>BGRRB|SBARR|SBGRR|BGSRB|SBASR|SBGSR|BGCRB|SBACR|SBGCR|BGRR|BARR|BGSR|BASR|BGCR|BACR)(?P<rest>\d{3,4}(?:ZZ|VV|DD)(?:-NA)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["BGRR6000ZZ", "BGCR6903DD", "SBASR606VV-NA"]
+negative_examples = ["BGRR6000", "BGRE6000ZZ", "BGRR6000ZZ-KC"]
+
+[inputs]
+part_type = { choices = ["BGRRB", "BGRR", "BARR", "SBARR", "SBGRR", "BGSRB", "BGSR", "BASR", "SBASR", "SBGSR", "BGCRB", "BGCR", "BACR", "SBACR", "SBGCR"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bearing is a plain ring body of its printed d, D and B (appearance, approximate): no balls, cage, shields, seals or edge radii. The seals ZZ, VV and DD have the same shape and differ in the part properties only.",
+  "Retaining ring: its width, how far it stands inside and outside the D bore, and the groove width and diameter are scaled from the one section drawing on p.966 (rounded down to 0.1 mm), not printed, and never checked. The groove starts at the printed l1 + B from the end of the pilot, and that is checked; the +0.1/0 of B is not modeled.",
+  "The retaining ring opening (drawn at +Z as a straight slot) is appearance, approximate: no view shows it.",
+  "The page prints R0.3 or less at the foot of the pilot; the corner is left sharp.",
+  "With the alteration NA the bearing and the retaining ring lie beside the housing on the shaft axis; where they lie is (appearance, approximate).",
+  "Printed tolerances (D H7, D1 g7, B +0.1/0, coaxiality, perpendicularity), surface roughness, material, surface treatment and the bearing accuracy class are not modeled: the part has the nominal sizes.",
+  "The threads are cosmetic thread features on bores of the printed tap drill d2; no helix is cut. The diameter d2 of the hole under each thread is never checked.",
+  "Left out: the seals VV and DD for the bearings 6010 and 6210. The size table on p.967 prints ZZ only for them while the Available Types table lists ZZ, VV and DD together."
+]

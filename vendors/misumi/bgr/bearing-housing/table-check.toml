@@ -1,0 +1,107 @@
+# The size table of the spread: p.966 (left page, 623 to 6202) and p.967 (right page, 6903 to 6210).
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 966
+row_page = 966
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{3,4}'
+key_header = "Bearing No."
+region = [40, 55, 560, 385]
+header_y = [364, 377]
+body_y = [55, 358]
+key_x = [95, 135]
+shared_distance = 165
+merged_columns = ["d", "D", "D_upper", "H", "W", "S", "l1", "dh", "D1", "D1_limits", "PCD", "K", "A", "F", "d1", "H1"]
+anchors = ["Type", "Seal", "M (Coarse)"]
+[table.columns]
+"key" = "Bearing No."
+"d" = "d"
+"D" = "DH"
+"D_upper" = "DT"
+"B" = "B"
+"H" = "H"
+"W" = "W"
+"T" = "T"
+"T1" = "T1"
+"S" = "S"
+"l1" = "l1"
+"dh" = "dh"
+"D1" = "D1"
+"D1_limits" = "D1T"
+"PCD" = "P.C.D."
+"K" = "K"
+"A" = "A"
+"F" = "F"
+"d1" = "d1"
+"H1" = "H1"
+[table.header_x]
+"D1_limits" = [373, 380]
+"D" = [192, 196]
+"D_upper" = [213, 219]
+"T1" = [297, 302]
+"l1" = [322, 326]
+[table.rules.D_upper]
+multiline = true
+literal_suffix = " 0"
+[table.rules.D1_limits]
+multiline = true
+[table.rules.K]
+empty_dash = "Š"
+[table.rules.F]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 967
+row_page = 967
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{3,4}'
+key_header = "Bearing No."
+region = [605, 480, 1110, 685]
+header_y = [668, 682]
+body_y = [482, 664]
+key_x = [665, 695]
+shared_distance = 165
+merged_columns = ["d", "D", "D_upper", "H", "W", "S", "l1", "dh", "D1", "D1_limits", "PCD", "K", "A", "F", "d1", "H1"]
+anchors = ["Type", "Seal", "M (Coarse)"]
+[table.columns]
+"key" = "Bearing No."
+"d" = "d"
+"D" = "DH"
+"D_upper" = "DT"
+"B" = "B"
+"H" = "H"
+"W" = "W"
+"T" = "T"
+"T1" = "T1"
+"S" = "S"
+"l1" = "l1"
+"dh" = "dh"
+"D1" = "D1"
+"D1_limits" = "D1T"
+"PCD" = "P.C.D."
+"K" = "K"
+"A" = "A"
+"F" = "F"
+"d1" = "d1"
+"H1" = "H1"
+[table.header_x]
+"D1_limits" = [938, 944]
+"D" = [757, 762]
+"D_upper" = [778, 786]
+"T1" = [861, 866]
+"l1" = [888, 891]
+[table.rules.D_upper]
+multiline = true
+literal_suffix = " 0"
+[table.rules.D1_limits]
+multiline = true
+[table.rules.K]
+empty_dash = "Š"
+[table.rules.F]
+empty_dash = "Š"

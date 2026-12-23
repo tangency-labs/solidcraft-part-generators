@@ -1,0 +1,15 @@
+key,axis,value,note,source,page,status
+pt_l1,x,2.81,"section: pilot end face to the bearing, the line l1",S1,966,measured
+pt_B,x,9.85,section: the line B,S1,966,measured
+pt_S,x,2.81,section: the line S,S1,966,measured
+pt_T1,x,14.07,section: the line T1,S1,966,measured
+pt_T,x,16.88,section: the line T,S1,966,measured
+pt_H,y,64.72,section: the line H,S1,966,measured
+pt_D1,y,39.39,section: the line D1,S1,966,measured
+pt_dh,y,28.14,section: the line dh,S1,966,measured
+pt_D,y,32.36,section: the line D H7,S1,966,measured
+pt_d,y,12.66,section: the line d,S1,966,measured
+pt_d2,y,5.67,section: the line d2,S1,966,measured
+pt_ring_t,x,2.11,"section: width of the retaining ring, no dimension line",S1,966,measured
+pt_ring_g,y,1.4,"section: retaining ring outside the D bore on one side, no dimension line",S1,966,measured
+pt_ring_i,y,1.4,"section: retaining ring inside the D bore on one side, no dimension line",S1,966,measured

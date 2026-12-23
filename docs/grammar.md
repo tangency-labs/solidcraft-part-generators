@@ -182,3 +182,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.bgr.bearing-housing
+
+`{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with
+pilot, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BGRR, BGSR, BGCR, each with B or nothing; BARR, BASR, BACR, each also with a leading S; SBGRR, SBGSR, SBGCR | p.966 type table |
+| bearing | 623 to 6210, the printed list (square: not 6010 and 6210; BA types: up to 6204; S types: 606 to 6204) | pp.966-967 tables |
+| seal | ZZ, VV or DD; VV not for 623, 624, 605, 606; ZZ only for 6010 and 6210 | pp.966-967 |
+| alteration | none or NA (bearing and retaining ring not assembled) | p.967 Alterations |
+
+Refused: any other bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the types that
+are offered), a code without its seal, VV or DD where not offered, and any other alteration.
