@@ -1,0 +1,17 @@
+CBSS2-3	CBSS2-3: 3 mm is not a listed length (2019 US catalog p.2394); listed: 4, 5, 6, 8, 10, 12
+CBSA2.5-4	CBSA2.5-4: 4 mm is not a listed length (2019 US catalog p.2394); listed: 5, 6, 8, 10, 12
+CBSM2-6	CBSM2: not offered; CBSM is listed in M3, M4, M5, M6, M8 (2019 US catalog p.2394)
+CBSR10-10	CBSR10: not offered; CBSR is listed in M3, M4, M5, M6, M8 (2019 US catalog p.2394)
+CBSTS2.5-12	CBSTS2.5-12: 12 mm is not a listed length (2019 US catalog p.2394); listed: 3, 4, 5, 6, 8, 10
+CBSA4-14	CBSA4-14: 14 mm is not a listed length (2019 US catalog p.2394); listed: 5, 6, 8, 10, 12, 16
+CBSS6-30	CBSS6-30: 30 mm is not a listed length (2019 US catalog p.2394); listed: 8, 10, 12, 16, 20, 25
+CBSS2.6-6	CBSS2.6: not offered; CBSS is listed in M2, M2.5, M3, M4, M5, M6, M8, M10 (2019 US catalog p.2394); did you mean CBSS2.5-6?
+CBSSE2.5-6	CBSSE2.5: not offered; CBSSE is listed in M2, M2.6, M3, M4, M5 (2019 US catalog p.2395); did you mean CBSSE2.6-6?
+CBSTSR2.6-6	CBSTSR2.6: not offered; CBSTSR is listed in M2, M2.5, M3, M4, M5, M6 (2019 US catalog p.2395); did you mean CBSTSR2.5-6?
+CBSSE6-8	CBSSE6: not offered; CBSSE is listed in M2, M2.6, M3, M4, M5 (2019 US catalog p.2395)
+CBSKE2-8	CBSKE2-8: 8 mm is not a listed length (2019 US catalog p.2395); listed: 3, 4, 5, 6
+CBSSE3-16	CBSSE3-16: 16 mm is not a listed length (2019 US catalog p.2395); listed: 4, 5, 6, 8, 10, 12
+CBSTSE4-4	CBSTSE4-4: 4 mm is not a listed length (2019 US catalog p.2395); listed: 5, 6, 8, 10, 12, 16, 20, 25
+CBSTNR2.5-12	CBSTNR2.5-12: 12 mm is not a listed length (2019 US catalog p.2395); listed: 3, 4, 5, 6, 8, 10
+CBSA612	CBSA612: did you mean CBSA6-12?
+CBSTBR325	`CBSTBR325` is not a MISUMI CBSS, CBSM, CBSA, CBSR and CBSTS extra low head screws ordering code

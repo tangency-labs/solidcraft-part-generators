@@ -1,0 +1,22 @@
+== CBSS2-4
+PASS      one closed screw body                                 spec         1  got          1           [S1 2019 US p.2394]
+PASS      A head diameter (Y)                                   spec         4  got     4.0000  +-0.005  [S1 2019 US p.2394]
+PASS      A head diameter (Z)                                   spec         4  got     4.0000  +-0.005  [S1 2019 US p.2394]
+PASS      head height, top face to underside                    spec       1.1  got     1.1000  +-0.005  [S1 2019 US p.2394] the head is toward -X
+PASS      L underside to tip                                    spec         4  got     4.0000  +-0.005  [S1 2019 US p.2394] the thread is toward +X
+PASS      M thread size (plain cylinder at the major diameter)  spec         2  got     2.0000  +-0.005  [S1 2019 US p.2394]
+PASS      the thread cylinder ends at the tip                   spec       yes  got        yes           [S1 2019 US p.2394]
+PASS      r underside fillet, along the shank                   spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.2394] built at the printed minimum
+PASS      r underside fillet, on the seat                       spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.2394] built at the printed minimum
+PASS      socket opens at the head top face and has a floor     spec       yes  got        yes           [S1 2019 US p.2394] the socket is in the head, not at the tip
+PASS      t socket depth                                        spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.2394] built at the printed maximum
+PASS      hex socket flats                                      spec         6  got          6           [S1 2019 US p.2394]
+PASS      B across flats 0                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+PASS      B across flats 1                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+PASS      B across flats 2                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+PASS      B across flats 3                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+PASS      B across flats 4                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+PASS      B across flats 5                                      spec       1.3  got     1.3000  +-0.005  [S1 2019 US p.2394]
+GAP       (e) thread run-out                                    spec printed maximum  got          -           [S1 2019 US p.2394] not modeled; never checked
+GAP       thread helix and tip chamfer                          spec not sized  got          -           [S1 2019 US p.2394] not modeled; never checked
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

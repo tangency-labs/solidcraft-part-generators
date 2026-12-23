@@ -1,0 +1,41 @@
+== SHMTS10-20
+PASS      closed bodies                                                       spec Shaft support  got Shaft support           [S1 2019 US p.310]
+PASS      Shaft support: T back face at x = 0                                 spec         0  got    -0.0000  +-0.005  [S1 2019 US p.310]
+PASS      Shaft support: T front face                                         spec        12  got    12.0000  +-0.005  [S1 2019 US p.310]
+PASS      Shaft support: L left side face                                     spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.310]
+PASS      Shaft support: L right side face                                    spec        16  got    16.0000  +-0.005  [S1 2019 US p.310]
+PASS      Shaft support: volume                                               spec      9271  got  9270.6576  +-0.0927066 [S1 2019 US p.310] derived from the printed letters: no other material or cut
+PASS      mounting face A at z = 0                                            spec         0  got    -0.0000  +-0.005  [S1 2019 US p.310]
+PASS      H1 datum A to the top face                                          spec        30  got    30.0000  +-0.005  [S1 2019 US p.310] H + 10
+PASS      D shaft bore                                                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.310]
+PASS      H datum A to the bore axis                                          spec        20  got    20.0000  +-0.005  [S1 2019 US p.310]
+PASS      bore axis on the middle of L                                        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: T / 2                                           spec         6  got     6.0000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: L1 / 2 from the bore axis                       spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: d                                               spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: d1 counterbore                                  spec         8  got     8.0000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: l counterbore depth from the top face           spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.310]
+PASS      left mounting hole: counterbore floor area                          spec     34.36  got    34.3612  +-0.02   [S1 2019 US p.310] derived from d and d1
+PASS      right mounting hole: T / 2                                          spec         6  got     6.0000  +-0.005  [S1 2019 US p.310]
+PASS      right mounting hole: L1 / 2 from the bore axis                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.310]
+PASS      right mounting hole: d                                              spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.310]
+PASS      right mounting hole: d1 counterbore                                 spec         8  got     8.0000  +-0.005  [S1 2019 US p.310]
+PASS      right mounting hole: l counterbore depth from the top face          spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.310]
+PASS      right mounting hole: counterbore floor area                         spec     34.36  got    34.3612  +-0.02   [S1 2019 US p.310] derived from d and d1
+PASS      mounting face area                                                  spec     352.2  got   352.1914  +-0.02   [S1 2019 US p.310] derived from T, L, d and Q
+PASS      top face area                                                       spec     274.9  got   274.9160  +-0.02   [S1 2019 US p.310] derived from T, L, d1 and M
+PASS      set screw: threaded bore on the middle of L, T / 2, smaller than M  spec       yes  got        yes           [S1 2019 US p.310]
+GAP       set screw: bore under the thread (tap drill)                        spec       3.3  got        3.3           [S2 2019 US p.2409] DECLARED GAP: M less the coarse pitch; the page prints no tap drill; never checked
+PASS      set screw: M                                                        spec        M4  got         M4           [S1 2019 US p.310]
+PASS      set screw: thread starts at the top face                            spec        30  got    30.0000  +-0.01   [S1 2019 US p.310]
+PASS      set screw: thread runs down into the shaft bore                     spec       yes  got        yes           [S1 2019 US p.310]
+PASS      threads in all                                                      spec         1  got          1           [S1 2019 US p.310]
+GAP       D tolerance                                                         spec        H7  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       H tolerance                                                         spec +-0.02 mm  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       bore parallel to A                                                  spec   0.02 mm  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       face perpendicular to A                                             spec 0.05/100 mm  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface roughness                                                   spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       material                                                            spec 304 stainless steel  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface treatment                                                   spec none printed  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       accessories                                                         spec 1 hex socket set screw (stainless steel)  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
+30/30 passed, 9 declared gaps (GAP rows: shown, not counted)
