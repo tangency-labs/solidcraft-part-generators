@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "f5cd1028583652ec1d838ace11f613a0a4a5c64a"
+sources_hash = "sha256:43851910b2cf19ae17fe0403b7637953482cba8e5ba186566a63d05dceaca59f"
+method = "Rendered the pinned spread 2019_US_3140.pdf (pages 3140 and 3141, sha256 matches), read the four dimension tables and every drawing before opening the generator's data, then compared data/plate.csv, data/screw.csv, data/types.csv, data/wheels.csv and the side of each one-sided feature with the page, and measured the drawn lengths from the vector paths. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.3140: every cell of the CKZJ, CKZK and CGZJ rows including the dashes and the D80 and D100 footnote. On the plan views A and F run along the trail, C and G along the axle. On CKZJ the F (G) extension lines miss the drawn hole centers, but the drawn centers are spaced 80 by 60 as printed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.3141 upper table: all twelve rows, merged cells followed to their rows."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Wheel trails toward -X in every side view. The screw-in views are third angle: the CSTUNS brake lever is right of the front view and below in the view from above, so on -Y."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Materials, bearings, wheel materials and colors read from the tables beside the drawings."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "The page draws one figure per type with letters only, so one thread length per type: the smallest scaling over every size's printed H, l and t (CSTUN 25.0, CSTUNS 24.9). Per-size values had no drawing to come from. The check no longer compares it."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.3141 lower table has no b or t column although both drawings dimension them; leaving CLTUN and CLTUNS out takes no length from another feature."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "Added in this reading: the appearance lengths were factors of other printed dimensions; they are now measured on each figure and scaled at its smallest printed scale. The wheel edge is the drawn corner, or the smallest chamfer the printed r forces."

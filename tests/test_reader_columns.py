@@ -14,10 +14,14 @@ GUARDED = {("sections", "wrench_h"): ("wrench_modelled", "1"), ("sections", "wre
 OPTIONAL = {"void_r", "max_len_carbon", "below"}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
+# readers that call parse_float only on the code's own text and have no cell() helper: excused while they turn no table cell into a number
+CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/",)
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
-       re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)')]
+       re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)'),
+       # tenths(table, row, column) is tnum in tenths of a millimeter (the stepped and grinding spacers).
+       re.compile(r'(?<![\w.])tenths\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)')]
 
 def reader_cells(src):
     return {m.groups() for p in PAT for m in p.finditer(src)}
@@ -27,6 +31,15 @@ def table_numbers(src):
     named = set(re.findall(r"\blet (\w+) = [^;]*\b(?:table|cell)\(", src))
     args = re.findall(r"parse_float\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", src) + re.findall(r"([\w.\[\]]+(?:\([^()]*\))?)\.to_float\(\)", src)
     return any(re.search(r"\b(?:table|cell)\(", a) or set(re.findall(r"(?<![\w.\"])\w+", a)) & named for a in args)
+
+def needs_messages(path, src):
+    """Whether a reader must name a missing cell. table_numbers cannot follow a cell through a helper or a map (the lead screws compute with
+    cell() values), so any number conversion asks for the messages unless the reader is listed as CODE_TEXT_ONLY."""
+    if reader_cells(src) or table_numbers(src):
+        return True
+    if any(p in path.replace(os.sep, "/") for p in CODE_TEXT_ONLY):
+        return False
+    return "to_float" in src or "parse_float" in src
 
 def rows(path):
     with open(path, newline="") as f:
@@ -42,6 +55,15 @@ class ReaderColumns(unittest.TestCase):
     def test_the_finder_sees_the_known_cells(self):
         src = 'let a = tnum("sections", prof, "wrench_h"); let b = num(table("sections", prof, "tap_depth"));'
         self.assertEqual(reader_cells(src), {("sections", "wrench_h"), ("sections", "tap_depth")})
+
+    def test_a_cell_computed_with_out_of_sight_still_asks_for_the_messages(self):
+        path = "vendors/misumi/mts/lead-screw/parametric/lead-screw/generator.rhai"
+        with open(os.path.join(ROOT, path)) as f:
+            src = f.read().replace("a table value the reader needs is missing", "")
+        self.assertTrue(needs_messages(path, src))
+        hdh = "vendors/misumi/hdh/bearing-unit/parametric/pilot/generator.rhai"
+        self.assertFalse(needs_messages(hdh, "let size = parse_float(d);"))
+        self.assertTrue(needs_messages(hdh, 'let e = parse_float(table("types", typ, "e"));'))
 
     def test_every_number_the_reader_reads_exists_in_every_row(self):
         n = 0
@@ -100,7 +122,7 @@ class ReaderColumns(unittest.TestCase):
         for rhai in glob.glob(os.path.join(ROOT, "vendors", "**", "parametric", "*", "generator.rhai"), recursive=True):
             with open(rhai) as f:
                 s = f.read()
-            if not reader_cells(s) and "to_float" not in s and "parse_float" not in s:
+            if not needs_messages(rhai, s):
                 continue                          # lookup-only reader: it reads no number, so it has no number to miss
             self.assertIn("a table value the reader needs is missing", s)
             self.assertIn("has no value", s)

@@ -1,0 +1,198 @@
+format = "solidcraft-generator/2"
+id = "internal-ring"
+name = "MISUMI RTWN and RTWS internal retaining rings"
+license = "CC0-1.0"
+model = "internal-ring.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RTWN", "RTWS"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."11"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."14"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."21"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."26"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."28"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."37"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."42"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."45"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."47"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."52"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."55"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."62"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."68"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."72"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."80"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"

@@ -1,0 +1,71 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "cf4b00b5e025155b33ae989b01df1499fa2481a65b08c141961a7561604fb6aa"
+catalogue = "MISUMI FA catalog 2019 US: Round Magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2474.pdf"
+pages = "2474 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "D and L of the nickel plated types and the sizes each type is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2474 round magnet tables, D 1 to 20"
+status = "published"
+note = "data/sizes.csv. The attraction force cells are kept to show what is offered: a dash is not offered. HXNN4-1 and HXNN5-1 print a force but a dash for the flux density; they are offered."
+
+[[dimension]]
+id = 2
+item = "D and L of HXNJ (one L for each D) and of RHXN"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2474 HXNJ and RHXN tables"
+status = "published"
+note = "data/epoxy.csv, data/diametral.csv."
+
+[[dimension]]
+id = 3
+item = "Tolerances: D 0/-0.2; L 0/-0.1 (nickel plated), +/-0.1 (HXNJ), 0/-0.2 (RHXN)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2474 three drawings"
+status = "labelled"
+note = "data/types.csv."
+
+[[dimension]]
+id = 4
+item = "Materials, surface treatments, heat resistant temperatures, magnetization direction and N pole color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2474 type tables, drawings and notes"
+status = "published"
+note = "data/types.csv. Stated in the part properties; none is geometry."
+
+[[dimension]]
+id = 5
+item = "Part number form <type><D>-<L>; HXNJ is ordered as HXNJ<D>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2474 Part Number Example boxes (HXNN3-3, HXN8-5, HXNJ3, RHXN5-10)"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 6
+item = "Plain cylinder: D is the diameter, L runs from end face to end face; the edges are drawn sharp"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2474 side and end views"
+status = "labelled"
+note = ""

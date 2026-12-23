@@ -1,0 +1,289 @@
+# p.3181, the right page of the PDF. The key of a row is its B cell, the only one printed once in every row.
+[[table]]
+csv = "data/squared.csv"
+source = "S1"
+page = 3181
+pdf_page = 1
+key_template = "{B}"
+row_pattern = '\d{2}'
+key_header = "B"
+region = [612, 525, 1120, 592]
+header_y = [571, 580]
+body_y = [527, 565]
+key_x = [960, 985]
+body_x = [735, 1120]        # right of the two M columns, whose dashes would read as l
+shared_distance = 200
+merged_columns = ["E", "r"]
+[table.columns]
+"l" = "˜"
+"d" = "d"
+"E" = "E"
+"F" = "F"
+"H" = "H"
+"SR" = "SR"
+"J" = "J"
+"K" = "K"
+"r" = "r"
+"B" = "B"
+"e" = "(e)"
+"T" = "T"
+"load_kn" = "(kN)"
+"mass_g" = "(g)"
+
+[[table]]
+csv = "data/hex.csv"
+source = "S1"
+page = 3181
+pdf_page = 1
+key_template = "{B}"
+row_pattern = '\d{2}'
+key_header = "B"
+region = [612, 312, 1120, 362]
+header_y = [343, 353]
+body_y = [313, 341]
+key_x = [780, 805]
+shared_distance = 200
+[table.columns]
+"A" = "A"
+"B" = "B"
+"d" = "d"
+"SR" = "SR"
+"e" = "(e)"
+"T" = "T"
+"load_kn" = "(kN)"
+"mass_g" = "(g)"
+
+[[table]]
+csv = "data/flanged.csv"
+source = "S1"
+page = 3181
+pdf_page = 1
+key_template = "{B}"
+row_pattern = '\d{2}'
+key_header = "B"
+region = [612, 80, 1120, 141]
+header_y = [119, 130]
+body_y = [83, 115]
+key_x = [952, 975]
+shared_distance = 200
+[table.columns]
+"L1" = "L1"
+"d" = "d"
+"E" = "E"
+"e" = "(e)"
+"SR" = "SR"
+"r" = "r"
+"B" = "B"
+"T" = "T"
+"load_kn" = "(kN)"
+"mass_g" = "(g)"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = 'drawing labels, scaled values and appearance, not table cells'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "key"
+reason = 'the row name, the thread size'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "M"
+reason = 'printed as one cell with the pitch ("12 x1.75"), split over two runs; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "pitch"
+reason = 'printed as one cell with M; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "key"
+reason = 'the row name, the thread size'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "M"
+reason = 'printed as one cell with the pitch ("12 x1.75"), split over two runs; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "pitch"
+reason = 'printed as one cell with M; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "L"
+reason = 'printed in the L table below, not in the size table; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/hex.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "key"
+reason = 'selectable lengths, read by position on the page; pinned value by value in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "lengths"
+reason = 'selectable lengths, read by position on the page; pinned value by value in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "source"
+reason = 'selectable lengths, read by position on the page; pinned value by value in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "page"
+reason = 'selectable lengths, read by position on the page; pinned value by value in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "status"
+reason = 'selectable lengths, read by position on the page; pinned value by value in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "key"
+reason = 'the row name, the thread size'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "M"
+reason = 'printed as one cell with the pitch ("12 x1.75"), split over two runs; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "pitch"
+reason = 'printed as one cell with M; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "L"
+reason = 'printed in the L table below, not in the size table; pinned in tests/test_misumi_fjkb.py'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/squared.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "selectable"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sibling"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = 'type names, materials and finishes from the tables beside the drawings, not a size table'

@@ -1,0 +1,16 @@
+# A configuration row is one printed D range; its d_min and d_max say which.
+[[rows]]
+designs = ["stepped-spacer"]
+data = "stepped.csv"
+codes = ["DCLS-D{d_min}-V10-H{h_min}-T10-L20"]
+[rows.values]
+d_min = "d_min"
+d_max = "d_max"
+
+[[rows]]
+designs = ["grinding-spacer"]
+data = "grinding.csv"
+codes = ["DWSSB-D{d_min}-V2-L10"]
+[rows.values]
+d_min = "d_min"
+d_max = "d_max"

@@ -1,0 +1,32 @@
+format = "solidcraft-generator/2"
+id = "hex-bolt"
+name = "MISUMI FJKC leveling bolts, hexagon end"
+license = "CC0-1.0"
+model = "hex-bolt.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FJKC", "FJKCF", "FJKCS"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.3181"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic; the loose nut's place is not dimensioned"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.3181"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic; the loose nut's place is not dimensioned"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.3181"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic; the loose nut's place is not dimensioned"

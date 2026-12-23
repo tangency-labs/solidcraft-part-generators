@@ -1,0 +1,57 @@
+# C and G are dashes on the page where the plate and the holes are square; E is a dash for the fixed CKZK.
+[[rows]]
+designs = ["plate-caster"]
+data = "plate.csv"
+key = "{key}"
+[rows.values]
+wheel_d = 'D'
+wheel_b = 'B'
+height = 'H'
+plate_a = 'A'
+plate_c = "C if C != '' else A"
+pitch_f = 'F'
+pitch_g = "G if G != '' else F"
+hole_d = 'd'
+plate_t = 't'
+offset_e = "E if E != '' else 0"
+[rows.unchecked]
+race_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+race_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+crown_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+wall = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+gap = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lug = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+axle_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+edge = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+
+[[rows]]
+designs = ["screw-caster"]
+data = "screw.csv"
+key = "{key}"
+[rows.values]
+wheel_d = 'D'
+wheel_b = 'B'
+height = 'H'
+offset_e = 'E'
+stud_m = 'M'
+stud_l = 'l'
+nut_b = 'b'
+nut_t = 't'
+[rows.unchecked]
+race_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+race_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+crown_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+wall = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+gap = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lug = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+axle_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+edge = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_x = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_t = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+pedal_y = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+pedal_x = "appearance: not printed, scaled from the drawing (data/drawing.csv)"

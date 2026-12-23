@@ -1,0 +1,83 @@
+# Ring and pin recipe rows against data/*.csv.
+[[rows]]
+designs = ["internal-ring"]
+data = "rings.csv"
+codes = ["RTWN{key}"]
+[rows.values]
+d3 = "d3"
+t = "t"
+b = "b"
+a = "a"
+d0 = "d0"
+[rows.unchecked]
+gap = "scaled from the drawing (data/scaled.csv), pinned in tests/test_misumi_rtwn.py"
+
+[[rows]]
+designs = ["cotter-pin"]
+data = "cotter.csv"
+codes = ["NPN{key}-{L_list*}"]
+[rows.values]
+wire_d = "d"
+a = "a"
+b = "b"
+c = "c"
+
+[[rows]]
+designs = ["hair-pin-rn"]
+data = "rnpn.csv"
+codes = ["RNPN{key}"]
+[rows.values]
+wire_d = "d"
+[rows.unchecked]
+xend = "a wire path point worked out from several data cells; the built part is checked against data/"
+yl = "a wire path point worked out from several data cells; the built part is checked against data/"
+cbx = "a wire path point worked out from several data cells; the built part is checked against data/"
+cby = "a wire path point worked out from several data cells; the built part is checked against data/"
+c1x = "a wire path point worked out from several data cells; the built part is checked against data/"
+c1y = "a wire path point worked out from several data cells; the built part is checked against data/"
+c2x = "a wire path point worked out from several data cells; the built part is checked against data/"
+c2y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t1x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t1y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t2x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t2y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t3x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t3y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t4x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t4y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t5x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t5y = "a wire path point worked out from several data cells; the built part is checked against data/"
+ttx = "a wire path point worked out from several data cells; the built part is checked against data/"
+tty = "a wire path point worked out from several data cells; the built part is checked against data/"
+
+[[rows]]
+designs = ["hair-pin-jn"]
+data = "jn.csv"
+codes = ["JNPN{key}"]
+[rows.values]
+wire_d = "d"
+[rows.unchecked]
+xend = "a wire path point worked out from several data cells; the built part is checked against data/"
+yl = "a wire path point worked out from several data cells; the built part is checked against data/"
+cbx = "a wire path point worked out from several data cells; the built part is checked against data/"
+cby = "a wire path point worked out from several data cells; the built part is checked against data/"
+c1x = "a wire path point worked out from several data cells; the built part is checked against data/"
+c1y = "a wire path point worked out from several data cells; the built part is checked against data/"
+c2x = "a wire path point worked out from several data cells; the built part is checked against data/"
+c2y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t1x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t1y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t2x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t2y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t3x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t3y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t4x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t4y = "a wire path point worked out from several data cells; the built part is checked against data/"
+t5x = "a wire path point worked out from several data cells; the built part is checked against data/"
+t5y = "a wire path point worked out from several data cells; the built part is checked against data/"
+ttx = "a wire path point worked out from several data cells; the built part is checked against data/"
+tty = "a wire path point worked out from several data cells; the built part is checked against data/"
+jx = "a wire path point worked out from several data cells; the built part is checked against data/"
+jy = "a wire path point worked out from several data cells; the built part is checked against data/"
+tjx = "a wire path point worked out from several data cells; the built part is checked against data/"
+tjy = "a wire path point worked out from several data cells; the built part is checked against data/"

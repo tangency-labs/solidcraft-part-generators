@@ -1,0 +1,12 @@
+key,type,code,D,B,H,A,C,F,G,d,t,E,r,load,wheels,n_color,wheel_bearing,source,page,status
+CKZJ50,CKZJ,50,50,38,79,84,,64,,8.5,3.2,12,47,4000,H|P|N|D,blue,double ball bearing,S1,3140,published
+CKZJ65,CKZJ,65,65,48,97,100,,78,,10.5,4.5,14,54,5000,H|P|N|D,blue,needle bearing,S1,3140,published
+CKZJ75,CKZJ,75,75,48,107,100,,78,,10.5,4.5,14,54,6000,H|P|N|D,blue,needle bearing,S1,3140,published
+CKZJ80,CKZJ,80,80,48,120,100,85,80,60,9,4.5,20,63,8000,N,black,needle bearing,S1,3140,published
+CKZJ100,CKZJ,100,100,48,140,150,110,121,59,13,4.5,20,72,9000,N,black,needle bearing,S1,3140,published
+CKZK50,CKZK,50,50,38,79,85,90,64,,8.5,3.2,,,4000,H|P|N|D,blue,double ball bearing,S1,3140,published
+CKZK65,CKZK,65,65,48,97,100,108,78,,10.5,3.2,,,5000,H|P|N|D,blue,needle bearing,S1,3140,published
+CKZK75,CKZK,75,75,48,107,100,108,78,,10.5,3.2,,,6000,H|P|N|D,blue,needle bearing,S1,3140,published
+CGZJ50,CGZJ,50,50,38,79,84,84,64,64,8.5,2,14,43,3000,P|N|D,blue,wheel bearing incorporated,S1,3140,published
+CGZJ65,CGZJ,65,65,48,89,100,100,78,78,10.5,2,16,54,4000,P|N|D,blue,wheel bearing incorporated,S1,3140,published
+CGZJ75,CGZJ,75,75,48,99,100,100,78,78,10.5,2,16,58,5000,P|N|D,blue,wheel bearing incorporated,S1,3140,published

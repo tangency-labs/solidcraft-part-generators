@@ -1,0 +1,110 @@
+"""MISUMI angular contact bearings with housings (ABGCB, ABGC): ordering-code parser and catalog dimensions.
+
+Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.1014 and p.1015 "Angular Contact
+Bearings with Housings, Back-to-Back Combination + Deep Groove Ball Bearing".
+Code: <type><bearing No.>-<cover>-<L>, as the page's example ABGC 7005 - R - 100. Public catalog pages only; no MISUMI CAD.
+"""
+from __future__ import annotations
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from runtime import hyphen
+from runtime.table import read_csv, num
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+NAME = "MISUMI ABGCB and ABGC angular contact bearings with housings"
+
+
+def _load(name):
+    return {r["key"]: {k: num(v) for k, v in r.items()} for r in read_csv(DATA / name)}
+
+
+TYPES = _load("types.csv")
+SIZES = {str(k): v for k, v in _load("sizes.csv").items()}
+COVERS = {str(k): v for k, v in _load("covers.csv").items()}
+INNER = {str(k): v for k, v in _load("inner.csv").items()}
+SCALED = {str(k): v for k, v in _load("scaled.csv").items()}
+DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
+SELECTIONS = {"N": "standard cover", "S": "oil seal cover", "R": "O-ring cover"}
+
+TYPE = re.compile(r"^(ABGCB|ABGC)(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)
+REST = re.compile(r"^([0-9]{4})-([A-Z]{1,4})-([1-9][0-9]{0,3})$")
+
+
+class NotPrinted(ValueError):
+    """The code is not written as the catalog prints it; one more hyphen may make it a real code."""
+
+
+@dataclass
+class Housing:
+    code: str
+    part_type: str
+    number: str
+    cover: str
+    length: int
+    angular_collar: bool   # False where the R cover bore does not pass the collar
+    size: dict
+    covers: dict
+    inner: dict
+    scaled: dict
+    material: str
+    surface: str
+    screws: str
+    page: str = "1014"
+    source: str = "S1"
+
+
+def collar_fits(number, cover):
+    """Whether the collar of the angular end is fitted. The R cover bore Rb of 7006 to 7009 is smaller than the collar: there the shaft
+    passes through the cover and seats on the inner ring, as the page's application example draws it."""
+    return not (cover == "R" and COVERS[number]["Rb"] < INNER[number]["collar_od"])
+
+
+def problem(typ, number, cover, length):
+    """Why the catalog does not offer the code, or "" when it does. generator.rhai gives the same words."""
+    name = f"{typ}{number}-{cover}-{length}"
+    page = "(2019 US catalog p.1014)"
+    if number not in SIZES:
+        return f"{name}: bearing No. {number} is not listed {page}; listed: {', '.join(SIZES)}"
+    if cover not in SELECTIONS:
+        return f"{name}: cover selection {cover} is not printed {page}; printed: N, S, R"
+    short, long = SIZES[number]["L_short"], SIZES[number]["L_long"]
+    near = short if 2 * length <= short + long else long
+    if length not in (short, long):
+        return (f"{name}: L {length} mm is not offered for No. {number} {page}; offered: {short} or {long}; "
+                f"did you mean {typ}{number}-{cover}-{near}?")
+    return ""
+
+
+def parse(code: str, **opts) -> Housing:
+    if opts:
+        raise ValueError("MISUMI angular contact bearings with housings have no order options")
+    text = code.strip()
+    if not (m := TYPE.match(text)):
+        raise NotPrinted(f"`{text.upper()}` is not a {NAME} ordering code")
+    typ, rest = m[1].upper(), m[2].upper()
+
+    def read_code(whole):
+        parts = REST.match(whole[len(typ):]) if whole.startswith(typ) else None
+        if not parts:
+            raise NotPrinted(f"`{whole}` is not a {NAME} ordering code")
+        number, cover, length = parts.groups()
+        return _housing(typ, number, cover, int(length))
+
+    return hyphen.parse(typ + rest, read_code, NotPrinted)
+
+
+def _housing(typ, number, cover, length):
+    if message := problem(typ, number, cover, length):
+        raise ValueError(message)
+    kind, size, scaled = TYPES[typ], SIZES[number], SCALED[number]
+    return Housing(code=f"{typ}{number}-{cover}-{length}", part_type=typ, number=number, cover=cover, length=length,
+                   angular_collar=collar_fits(number, cover), size=size, covers=COVERS[number], inner=INNER[number], scaled=scaled, material=kind["material"],
+                   surface=kind["surface"], screws=kind["screws"])
+
+
+if __name__ == "__main__":
+    import sys
+    for c in sys.argv[1:] or ["ABGC7005-R-100"]:
+        print(parse(c))

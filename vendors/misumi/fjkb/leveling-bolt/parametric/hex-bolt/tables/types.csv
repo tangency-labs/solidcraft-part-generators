@@ -1,0 +1,4 @@
+key,selectable,sibling,fixed_type,sizes,material,hardness,surface
+FJKC,no,FJKCF,,12|16|20,1045 carbon steel or equivalent,,trivalent chromate
+FJKCF,yes,,FJKC,12|16|20,1045 carbon steel or equivalent,,trivalent chromate
+FJKCS,no,,,12|16|20,304 stainless steel,,

@@ -384,6 +384,22 @@ with CV/WCV, VKC with WVE, DKC with HKC, and two shape alterations (not modeled)
 Refused: any other L (with the printed list), and UWASNSS or UWANGS, which the page prints as UWANSS and UWANSG (named in the refusal).
 UPFN, HHDS and TSPF on the same pages are not offered. USASTSS, which the page prints as USASTS, is refused by name.
 
+## misumi.dclb.stepped-spacer
+
+`{type}-D{D}-V{V}-H{H}-T{T}-L{L}` (DCLB, DCLM, DCLS, MCLB, MCLM, MCLS) and `{type}-D{D}-V{V}-L{L}` (DWSSB, DWSSM, DWSSS,
+DWSSKB, DWSSKM), for example `DCLS-D25.5-V12.5-H33.5-T10.7-L40.2` or `DWSSS-D35.5-V12.5-L58.4`. Source: MISUMI FA catalog 2019 US,
+pp.2322 and 2323.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 0.5 mm steps: 5 to 50 (stepped), 4 to 50 (grinding), DWSSKB and DWSSKM to 30 | tables |
+| V | stepped: 0.5 mm steps inside the range of the D row and at most D - 2, 4 or 6; grinding: 0, 2, 2.6, or 0.5 mm steps from 3 | tables |
+| H | 0.5 mm steps inside the range of the D row and from D + 2 to D + 6 or D + 10 | p.2323 |
+| T | 1 to 20 in 0.1 mm steps | p.2323 |
+| L | 0.1 mm steps: 1 to 50 (stepped), 1 to 50 or 100 (grinding), DWSSS from 2 | tables |
+
+Refused besides: stepped L + T over V x 8; grinding L over V x 8 (not applied to V 0) and D - V under the printed value for L.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
@@ -770,3 +786,16 @@ the code without it.
 | L | whole mm, 30 to 200 | p.1530 Part Number table |
 
 Refused: any D, Y, F or L the page does not print (the refusal names the printed list or range), and the idler set THBS of p.1531 (not modeled).
+
+## misumi.ckz.caster
+
+`{type}{D}-{wheel}`, for example `CKZJ65-P` or `CSTUN75B-R`. Source: MISUMI FA catalog 2019 US, pp.3140 and 3141.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CKZJ (swivel), CKZK (fixed), CGZJ (low profile swivel), CSTUN (screw-in), CSTUNS (screw-in with brake) | pp.3140, 3141 |
+| D | CKZJ: 50, 65, 75, 80, 100; CKZK and CGZJ: 50, 65, 75; screw-in types: 50A, 50B, 65A, 65B, 75A, 75B (A is M12, B is M16) | size tables |
+| wheel | CKZJ and CKZK: H, P, N, D (CKZJ80 and CKZJ100: N only); CGZJ: P, N, D; screw-in types: R | size tables and the footnote on p.3140 |
+
+Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
+no b or t).

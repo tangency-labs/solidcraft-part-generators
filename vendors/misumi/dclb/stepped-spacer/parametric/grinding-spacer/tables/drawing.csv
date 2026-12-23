@@ -1,0 +1,15 @@
+key,value
+grind_V_upper,0.3
+grind_V_lower,0.1
+grind_D_upper,0
+grind_D_lower,-0.2
+step_H_upper,0
+step_H_lower,-0.2
+step_T_tol,0.05
+relief_upper,0.5
+relief_lower,0.1
+relief_land,2
+relief_v_min,8
+relief_ratio,4
+length_ratio,8
+stainless_l_min,2

@@ -1,0 +1,50 @@
+id = "misumi.ckz.caster"
+name = "MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CKZJ65-P"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Caster", "Swivel caster", "Fixed caster", "CKZJ", "CKZK", "CGZJ", "CSTUN", "CSTUNS"]
+keywords = ["caster", "castor", "swivel caster", "fixed caster", "wheel", "heavy load caster", "low profile caster", "screw-in caster", "brake caster"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "plate-caster"
+generator  = "plate-caster"
+pattern    = '^(?P<type>CKZJ|CKZK|CGZJ)(?P<d>50|65|75|80|100)-(?P<wheel>[HPND])$'
+flags      = "i"
+confidence = "exact"
+params     = { caster_type = "{type}", d_code = "{d}", wheel = "{wheel}" }
+examples          = ["CKZJ65-P", "CKZK50-H", "CGZJ75-N"]
+negative_examples = ["CKZJ65", "CKZJ65-R", "CLTUN65A-R"]
+
+[[declares.matches]]
+id         = "screw-caster"
+generator  = "screw-caster"
+pattern    = '^(?P<type>CSTUNS?)(?P<d>(?:50|65|75)[AB])-(?P<wheel>R)$'
+flags      = "i"
+confidence = "exact"
+params     = { caster_type = "{type}", d_code = "{d}", wheel = "{wheel}" }
+examples          = ["CSTUN75B-R", "CSTUNS50A-R"]
+negative_examples = ["CSTUN50-R", "CSTUN75B", "CLTUN40-R"]
+
+[inputs]
+caster_type = { choices = ["CKZJ", "CKZK", "CGZJ", "CSTUN", "CSTUNS"] }
+wheel = { choices = ["H", "P", "N", "D", "R"] }
+
+[guarantee]
+not_guaranteed = [
+  "The outline of the mounting plate (drawn as a plain A x C rectangle; the corner radius and the notched outline of the fixed CKZK plate are not dimensioned), the fork (its width, wall, shape and the gap to the wheel), the swivel race, the axle, its heads and nuts are appearance, approximate.",
+  "Every unprinted length is appearance, approximate, scaled from the figure of its type at the smallest scale of its printed lengths and rounded down to 0.1 mm. The wheel edges are chamfered by the drawn corner radius, or by more where the wheel needs it to stay inside the printed swivel radius (CKZJ75, CKZJ80, CKZJ100, CSTUN50, CSTUN75); the tread profile, hub, bearings and seals are not modeled.",
+  "The CSTUNS brake lever is appearance, approximate: the page shows it and its side but no size; its position (released or locked) is not stated. The CKZ and CGZJ tabs on the fork are not modeled.",
+  "The thread length on the CSTUN and CSTUNS stud is not printed: it is scaled from each type's own side view (the drawn length against every printed vertical length of every size, the smallest, rounded down to 0.1 mm: one length for CSTUN, 25 mm, and one for CSTUNS, 24.9 mm). The chamfer at the stud tip and the short neck at the hexagon are left out.",
+  "The swivel radius r, the allowable load, materials, surface treatment and wheel color are stated as text and are never checked. The mass is left out.",
+  "CLTUN and CLTUNS (2019 US catalog p.3141) are refused as not modeled: their drawings dimension b and t, but the table gives neither."
+]
