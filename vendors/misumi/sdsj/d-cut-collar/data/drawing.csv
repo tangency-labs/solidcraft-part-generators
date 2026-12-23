@@ -1,7 +1,7 @@
 key,value,meaning,source,page,status
 bore_lower,0.01,lower deviation of the bore D,S1,360,labelled
 bore_upper,0.05,upper deviation of the bore D,S1,360,labelled
-chamfer,0.5,C of D 10 to 25; all edges of both faces,S1,360,labelled
+chamfer,0.5,"C of D 10 to 25; the outside circle and the bore of both faces",S1,360,labelled
 chamfer_large,1,C of D 30,S1,360,labelled
 chamfer_large_from,30,the D from which chamfer_large applies,S1,360,labelled
 width_tolerance,0.1,B +-0.1,S1,360,labelled

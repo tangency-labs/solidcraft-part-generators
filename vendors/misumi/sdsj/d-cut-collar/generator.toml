@@ -44,6 +44,7 @@ not_guaranteed = [
   "Z, the blind end of the relief of the slit types, is printed as a range for D 10 (8 to 10) and D 12 (9 to 10); the lower bound is drawn.",
   "Appearance, approximate: the threads M and M1 are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2), which is not printed. M1 is threaded to the printed h; below it the tap drill runs on into the bore, as the view draws it (at D 10 it also opens the side of the bore).",
   "The screw head seat of the split types is open to the outside with straight walls 2R apart, as the split view draws it; the slit types have a round seat of radius R.",
+  "The C chamfers are cut on the outside circle and the bore of both faces. The straight edges of the flat are drawn sharp: the front view draws no chamfer line there, although the side view cuts its top corners.",
   "The clamp screws listed as accessories are not modeled. The halves of a split collar are two bodies.",
   "Surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check.",
 ]
