@@ -251,6 +251,19 @@ clamping screw nuts of the page (BNB types, not modeled).
 Refused: dr 35, 40 and 50 of LHBBWF, SLHBBW and SLHBBWF (p.375 lists their bushings only up to dr 30), dr 5 (printed without a thread depth), any dr the page does not print for the type (the refusal names the printed list), and the
 clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes are written without leading zeros.
 
+## misumi.brw.support-unit
+
+`{type}{No.}[-SET]`, for example `C-BRW10`, `C-BRW10-SET`, `C-BUR15` or `BURM25`. Source: MISUMI FA catalog 2019 US, p.802 and pp.808-809.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | C-BRW (fixed side), C-BUR (support side), BUR, BURM, BURR (support side), BTR, BTRM (support side with a retaining ring inside) | pp.808-809, p.802 |
+| No. | C-BRW: 6, 8S, 8, 10S, 10, 12; C-BUR: 6, 10, 12, 15, 20; BUR, BURM, BURR: 6, 10, 12, 15, 20, 25; BTR, BTRM: 6, 10, 12, 15, 20 | size tables |
+| -SET | C-BRW only: the fixed unit and the support unit of the SET table | p.809 |
+
+Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15S, 15 and 20 (the printed pilot D is wider than the
+flange or differs from the other tables of the same flange) and -SET on a support-side type.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

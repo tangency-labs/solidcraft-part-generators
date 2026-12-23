@@ -1,0 +1,82 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "c477218044ea27ee89284e90dbe4058caf062861"
+sources_hash = "sha256:505f11c7f31f499e83faebd6c44865f6dd488eb80d8b18123be8e03a4eeb3579"
+method = "Read the public 2019 US PDFs of pp.800, 802 and 808-809 (sha256 as sources.toml) before the writer's notes: tables and drawings rendered, figure lines of p.802 read from the page vectors; every data row compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All nine C-BRW rows and merged cells; F+H=L and T1+E=L+L1 in each."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All five C-BUR rows with their merged cells."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All six rows; BTR and BTRM unavailable in size 25."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Pilot at the screw side, counterbores in the far face. Every made size has its pilot narrower than B; 15S and 15 print D 57 on B 52."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Extension lines as stated."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = ""
+
+[[row]]
+id = 7
+verdict = "agree"
+note = ""
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Pilot left, flange right, counterbore opening at x = L."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Same as p.809."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "All nine SET pairs."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = ""
+
+[[row]]
+id = 12
+verdict = "agree"
+note = ""
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "The ring view is mirrored: its counterbored face is on the left, and C runs from that face to the far wall."
+
+[[row]]
+id = 14
+verdict = "corrected"
+note = "Half of C was a size made from another feature. Now the drawn groove (3.062 wide, 3.083 pt deep) at the smallest scale of the printed lengths of the drawing, rounded down; width 1.3 to 2.1 mm, depth 0.9 to 2.9 mm."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "BRW20 (p.800) and C-BUR20 print D 57, C-BRW20 prints 50."
