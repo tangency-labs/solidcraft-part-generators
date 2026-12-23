@@ -89,6 +89,12 @@ class Scaled(unittest.TestCase):
             self.assertEqual(cat.APPEARANCE[key], want, key)
         self.assertEqual(set(cat.APPEARANCE) - set(SCALED), {'bore_m5', 'bore_m6'})
 
+    def test_recipes_carry_the_table_values(self):
+        for design, steps in STEPS.items():
+            for c in steps:
+                if c['command'] == 'parameters.add' and c['params']['name'] in cat.APPEARANCE:
+                    self.assertEqual(float(c['params']['expression']), cat.APPEARANCE[c['params']['name']], (design, c['params']['name']))
+
     def test_no_neck_borrows_the_stud_size(self):
         for design in ('hfgss-b', 'frgss-b'):
             necks = [c['params']['diameter'] for c in STEPS[design] if c['params'].get('name', '').endswith('Neck')]
@@ -127,6 +133,24 @@ class Geometry(unittest.TestCase):
     def test_every_code_builds_and_passes(self):
         for code in codes():
             self.assertEqual(failures(python(code)[0], built(code)), [], code)
+
+    def test_unprinted_sizes_are_listed_and_never_compared(self):
+        for code in codes():
+            part = python(code)[0]
+            measurement, faces = copy.deepcopy(built(code))
+            free = checker.expected(part)[3]
+            printed = checker.expected(part)[0]
+            for body, listed in free.items():
+                for face in faces[body]:
+                    if 'cylinder' not in face:
+                        continue
+                    round_face = checker._cylinder(face['cylinder'])
+                    on_axis = any(round_face[:2] == (axis, point) for _, axis, point in listed)
+                    if on_axis and not any(checker._matches(round_face, w) for w in printed[body].values()):
+                        face['cylinder']['radius'] *= 1.1
+            rows = checker.evaluate(part, measurement, faces).rows
+            self.assertEqual([r[1] for r in rows if r[0] is False], [], code)
+            self.assertTrue([r for r in rows if r[0] == 'GAP'], code)
 
     def test_mirror_images_fail(self):
         for code, axes in (('HFGSS-A-60-N100', (0,)), ('HFGSS-B-60-N100', (0, 2)), ('HFGSS-C-60-N100', (0,)), ('HFBRA', (0,)),
