@@ -11,10 +11,11 @@ p.2820 and p.2821. Every data row in `data/` cites it. Not made, endorsed or che
 | `HBLDSWT8-45` | 90 x 39 x 9, closed triangle | 2 counterbored keyholes in each leg | SET, SST, SEU, SSU, SEP, SSP, SEC |
 | `HBLTS845-6L`, `HBLTS845-6R` | 51 x 35 x 9 | 1 of dia 6.6 in each leg | none |
 | `NBLTD8-45` | 51 x 75 x 9 | 2 of dia 9 in each leg, side by side | SET, SST, SEU, SSU, SEP, SSP, SEC |
+| `HBLTD8-45` | 51 x 75 x 9 | as `NBLTD8-45` (one drawing), anodized all over | C, SET, SST, SEU, SSU, SEP, SSP, SEC |
 | `HBLUD8-45` | 80 x 75 x 14 | 2 of dia 9 in each leg, side by side | C, SET, SST, SEU, SSU, SEP, SSP, SEC |
 
 One alteration per code, for example `HBLUD8-45-C`. A code that lacks a hyphen or the `-45` is refused with the code it stands for;
-`HBLTS845` alone is refused with both hands. `HBLTD8-45`, `HBLTDW8-45` and `HBLUDW8-45`, on the same spread, are not made.
+`HBLTS845` alone is refused with both hands. `HBLTDW8-45` and `HBLUDW8-45`, on the same spread, are not made.
 
 ## Left and right
 

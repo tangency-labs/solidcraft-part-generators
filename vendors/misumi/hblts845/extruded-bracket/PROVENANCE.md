@@ -30,7 +30,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | HBLTSW8 legs, width, thickness, hole chain and boss hole | 85, 30, 9, dia 9, dia 4.2 | S1 | 2820 Thick Brackets isometric | labelled |
 | 2 | HBLDSWT8-45 legs, width, thickness, hole positions, seat, tabs and rounds | 90, 39, 9, 22.5, 45, 5, 10, 2, 5.5, 7.5, R1, R6 | S1 | 2820 Triangle Brackets section, front view and isometric | labelled |
 | 3 | HBLTS845-6L and -6R legs, width, thickness, holes and boss hole | 51, 35, 9, 41, 17.5, 10, 12, dia 6.6, dia 4.2 | S1 | 2820 Assembly Brackets, one isometric per hand | labelled |
-| 4 | NBLTD8-45 and HBLUD8-45 legs, width, thickness, holes and boss hole | 51/80, 75, 9/14, 41/70, 15-45-15, 12, dia 9, dia 4.2 | S1 | 2821 isometrics | labelled |
+| 4 | NBLTD8-45, HBLTD8-45 (one drawing for both) and HBLUD8-45 legs, width, thickness, holes and boss hole | 51/80, 75, 9/14, 41/70, 15-45-15, 12, dia 9, dia 4.2 | S1 | 2821 isometrics | labelled |
 | 5 | Mass, applicable screws and nuts, allowable load, material, surface treatment |  | S1 | 2820 and 2821 tables | published |
 | 6 | Alteration codes and the brackets they apply to | C, SET, SST, SEU, SSU, SEP, SSP, SEC | S1 | 2820 alteration line (HBLDSWT8) and 2821 alteration tables | published |
 | 7 | Unprinted boss diameter, cavity walls, diagonal web, HBLUD8-45 slots and rib |  | S1 | 2820 and 2821 isometrics | measured |
@@ -39,14 +39,14 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 Data tables (every row cites a source id and page):
 
 - `data/alterations.csv`: 8 rows
-- `data/flange.csv`: 5 rows
-- `data/near.csv`: 5 rows
-- `data/not_made.csv`: 3 rows
+- `data/flange.csv`: 6 rows
+- `data/near.csv`: 6 rows
+- `data/not_made.csv`: 2 rows
 - `data/refused.csv`: 1 rows
 - `data/triangle.csv`: 1 rows
-- `data/types.csv`: 6 rows
+- `data/types.csv`: 7 rows
 
-Sources hash: `sha256:8ad9790db1d8333bae6e09bde0209c87f634626e17543c49bda55d8c48344c49` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,9 +62,10 @@ Sources hash: `sha256:8ad9790db1d8333bae6e09bde0209c87f634626e17543c49bda55d8c48
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Screw boss outside diameter, cavity walls and the diagonal web of HBLTSW8, HBLTS845, NBLTD8-45 and HBLUD8-45 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).
+- Screw boss outside diameter, cavity walls and the diagonal web of HBLTSW8, HBLTS845, NBLTD8-45, HBLTD8-45 and HBLUD8-45 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).
 - The two slots and middle rib in the diagonal of HBLUD8-45 are not dimensioned: scaled from the figure (appearance, approximate).
 - HBLDSWT8-45: the diagonal wall, screw hole, counterbore and keyhole diameters and the keyhole offset are not printed: scaled from the section and front views (appearance, approximate).
+- On those brackets the leg thickness is printed once, at the foot; the upright is drawn with the same thickness.
 - Small rounds that the figure shows without a printed radius are left sharp. The cast or extruded cross section inside the width is not confirmed by a second view.
 - The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.
 - Mass is a declared gap, material and surface treatment are stated as printed and never checked.
@@ -76,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblts845.extruded-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8ad9790db1d8333bae6e09bde0209c87f634626e17543c49bda55d8c48344c49"
+  "sources_hash": "sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51"
 }
 ```
 

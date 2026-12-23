@@ -699,6 +699,34 @@
   {
    "command": "config.row",
    "params": {
+    "name": "HBLTD8-45",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "75",
+     "param:hole_d": "9",
+     "param:foot_x1": "-22.5",
+     "param:foot_x2": "22.5",
+     "param:up_x1": "-22.5",
+     "param:up_x2": "22.5",
+     "param:at_1": "41",
+     "param:at_2": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "8.6",
+     "param:cav_off": "4.9",
+     "param:cav_k": "34.9",
+     "param:web_k": "39.8",
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false,
+     "suppress:SlotUpright": true,
+     "suppress:SlotFoot": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
     "name": "HBLUD8-45",
     "values": {
      "param:leg": "80",

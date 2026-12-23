@@ -1,5 +1,5 @@
 id = "misumi.hblts845.extruded-bracket"
-name = "MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLUD8-45)"
+name = "MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -11,19 +11,19 @@ check  = "check:check"
 shots  = "shots"
 
 [declares]
-labels   = ["Extruded bracket", "HBLTSW8", "HBLDSWT8-45", "HBLTS845", "NBLTD8-45", "HBLUD8-45"]
+labels   = ["Extruded bracket", "HBLTSW8", "HBLDSWT8-45", "HBLTS845", "NBLTD8-45", "HBLTD8-45", "HBLUD8-45"]
 keywords = ["bracket", "aluminum frame", "extrusion bracket", "slot 10", "45 series"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
 id         = "flange-bracket"
 generator  = "flange-bracket"
-pattern    = '^(?:HBLTSW8|HBLTS845-6[LR]|NBLTD8-45(?:-(?:SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLUD8-45(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?)$'
+pattern    = '^(?:HBLTSW8|HBLTS845-6[LR]|NBLTD8-45(?:-(?:SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLTD8-45(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLUD8-45(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?)$'
 flags      = "i"
 confidence = "exact"
 params     = {}
 examples          = ["HBLTSW8", "HBLTS845-6L", "NBLTD8-45-SET", "HBLUD8-45-C"]
-negative_examples = ["HBLTS845", "HBLTD8-45", "NBLTD8"]
+negative_examples = ["HBLTS845", "HBLTDW8-45", "NBLTD8"]
 
 [[declares.matches]]
 id         = "triangle-bracket"
@@ -36,13 +36,14 @@ examples          = ["HBLDSWT8-45", "HBLDSWT8-45-SEC"]
 negative_examples = ["HBLDSWT8", "HBLDSWT8-45-C"]
 
 [inputs]
-type = { choices = ["HBLTSW8", "HBLDSWT8-45", "HBLTS845-6L", "HBLTS845-6R", "NBLTD8-45", "HBLUD8-45"] }
+type = { choices = ["HBLTSW8", "HBLDSWT8-45", "HBLTS845-6L", "HBLTS845-6R", "NBLTD8-45", "HBLTD8-45", "HBLUD8-45"] }
 
 [guarantee]
 not_guaranteed = [
-  "Screw boss outside diameter, cavity walls and the diagonal web of HBLTSW8, HBLTS845, NBLTD8-45 and HBLUD8-45 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).",
+  "Screw boss outside diameter, cavity walls and the diagonal web of HBLTSW8, HBLTS845, NBLTD8-45, HBLTD8-45 and HBLUD8-45 are not printed: scaled from the isometric figure with the largest scale among its printed lengths, rounded down (appearance, approximate).",
   "The two slots and middle rib in the diagonal of HBLUD8-45 are not dimensioned: scaled from the figure (appearance, approximate).",
   "HBLDSWT8-45: the diagonal wall, screw hole, counterbore and keyhole diameters and the keyhole offset are not printed: scaled from the section and front views (appearance, approximate).",
+  "On those brackets the leg thickness is printed once, at the foot; the upright is drawn with the same thickness.",
   "Small rounds that the figure shows without a printed radius are left sharp. The cast or extruded cross section inside the width is not confirmed by a second view.",
   "The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.",
   "Mass is a declared gap, material and surface treatment are stated as printed and never checked."

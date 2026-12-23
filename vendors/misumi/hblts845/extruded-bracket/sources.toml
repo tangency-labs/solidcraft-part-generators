@@ -40,7 +40,7 @@ note = "The upright hole is 10 from one side face: toward +X (x = +7.5) in 6L, t
 
 [[dimension]]
 id = 4
-item = "NBLTD8-45 and HBLUD8-45 legs, width, thickness, holes and boss hole"
+item = "NBLTD8-45, HBLTD8-45 (one drawing for both) and HBLUD8-45 legs, width, thickness, holes and boss hole"
 value = "51/80, 75, 9/14, 41/70, 15-45-15, 12, dia 9, dia 4.2"
 source = ["S1"]
 source_text = "drawing label"

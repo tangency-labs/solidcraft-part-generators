@@ -1,7 +1,7 @@
 """MISUMI extruded brackets for HFS8-45 extrusions: ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.2820 and p.2821 "Extruded
-Brackets". Made: HBLTSW8, HBLDSWT8-45, HBLTS845-6L, HBLTS845-6R, NBLTD8-45 and HBLUD8-45. Public catalog pages only; no MISUMI CAD.
+Brackets". Made: HBLTSW8, HBLDSWT8-45, HBLTS845-6L, HBLTS845-6R, NBLTD8-45, HBLTD8-45 and HBLUD8-45. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
 from dataclasses import dataclass

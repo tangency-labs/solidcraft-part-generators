@@ -14,7 +14,7 @@ from tests import rhai_reader
 GEN = next(g for g in registry.generators() if g.id == 'misumi.hblts845.extruded-bracket')
 cat, checker = GEN.module('catalogue'), GEN.module('check')
 READERS = rhai_reader.readers(GEN.dir)
-MADE = ['HBLTSW8', 'HBLDSWT8-45', 'HBLTS845-6L', 'HBLTS845-6R', 'NBLTD8-45', 'HBLUD8-45']
+MADE = ['HBLTSW8', 'HBLDSWT8-45', 'HBLTS845-6L', 'HBLTS845-6R', 'NBLTD8-45', 'HBLTD8-45', 'HBLUD8-45']
 
 
 def built(code):
@@ -122,7 +122,8 @@ class Printed(unittest.TestCase):
     def test_outlines_and_holes_as_printed(self):
         """2019 US p.2820 and p.2821: leg, thickness, width, hole, distance from the corner."""
         for code, want in {'HBLTSW8': (85, 9, 30, 9, 45), 'HBLTS845-6L': (51, 9, 35, 6.6, 41), 'HBLTS845-6R': (51, 9, 35, 6.6, 41),
-                           'NBLTD8-45': (51, 9, 75, 9, 41), 'HBLUD8-45': (80, 14, 75, 9, 70)}.items():
+                           'NBLTD8-45': (51, 9, 75, 9, 41), 'HBLTD8-45': (51, 9, 75, 9, 41),
+                           'HBLUD8-45': (80, 14, 75, 9, 70)}.items():
             row = cat.FLANGE[code]
             self.assertEqual(tuple(row[k] for k in ('leg', 'leg_t', 'width', 'hole_d', 'at_1')), want, code)
             self.assertEqual((row['boss_at'], row['core_d']), (12, 4.2), code)
@@ -137,7 +138,8 @@ class Printed(unittest.TestCase):
             'HBLTSW8': (113, 'CBM8-20', 4, 'HNTT8-8', 3087), 'HBLDSWT8-45': (235, 'CBM8-15', 4, 'HNTT8-8', 3087),
             'HBLTS845-6L': (78, 'CBM8-20 and CBM8-15', 1, 'HNTT8-6 and HNTT6-6', ''),
             'HBLTS845-6R': (78, 'CBM8-20 and CBM8-15', 1, 'HNTT8-6 and HNTT6-6', ''),
-            'NBLTD8-45': (163, 'CBM8-20', 4, 'HNTT8-8', 2940), 'HBLUD8-45': (387, 'CBM8-25', 4, 'HNTT8-8', 3920)})
+            'NBLTD8-45': (163, 'CBM8-20', 4, 'HNTT8-8', 2940), 'HBLTD8-45': (163, 'CBM8-20', 4, 'HNTT8-8', 2940),
+            'HBLUD8-45': (387, 'CBM8-25', 4, 'HNTT8-8', 3920)})
 
     def test_hands(self):
         """10 mm from the +X face for 6L, from the -X face for 6R; the foot hole stays in the middle."""
@@ -192,7 +194,7 @@ class Check(unittest.TestCase):
         self.assertIn('upright back, -Y', names)
 
     def test_symmetric_brackets_are_their_own_mirror(self):
-        for code in ('NBLTD8-45', 'HBLUD8-45', 'HBLDSWT8-45', 'HBLTSW8'):
+        for code in ('NBLTD8-45', 'HBLTD8-45', 'HBLUD8-45', 'HBLDSWT8-45', 'HBLTSW8'):
             self.assertEqual(failed(code, mirror_x), [], code)
             self.assertEqual(failed(code, swap_y_z), [], code)
 
@@ -212,7 +214,8 @@ class Codes(unittest.TestCase):
         'NBLTD8-45-C': 'C is not one printed alteration code of NBLTD8-45',
         'NBLTD8-45-SET-C': 'SET-C is not one printed alteration code',
         'HBLTSW8-SET': 'no alteration is printed for HBLTSW8',
-        'HBLTD8-45': 'does not make it',
+        'HBLTD8': 'HBLTD8: did you mean HBLTD8-45?',
+        'HBLTD845-C': 'is not an ordering code' if False else 'HBLTD845-C: did you mean HBLTD8-45-C?',
         'HBLTDW8-45-C': 'does not make it',
         'HBLUDW8-45': 'does not make it',
         'HBLTSW8X': 'is not an ordering code',

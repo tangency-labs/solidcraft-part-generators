@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.hblts845.extruded-bracket
+
+`{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLTSW8, HBLDSWT8-45, HBLTS845-6L, HBLTS845-6R, NBLTD8-45, HBLTD8-45, HBLUD8-45 | pp.2820 and 2821 part tables |
+| alteration | one of SET, SST, SEU, SSU, SEP, SSP, SEC on HBLDSWT8-45, NBLTD8-45, HBLTD8-45 and HBLUD8-45; C on HBLTD8-45 and HBLUD8-45 | pp.2820 and 2821 alteration tables |
+
+Refused: a code without its hand or without `-45` (the refusal gives the code meant), HBLDSWT8-45-C, any other alteration, and
+HBLTDW8-45 and HBLUDW8-45, which this generator does not make.

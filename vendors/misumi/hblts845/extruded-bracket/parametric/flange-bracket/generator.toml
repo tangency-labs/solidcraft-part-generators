@@ -39,6 +39,12 @@ page = "2019 US p.2821"
 status = "needs_review"
 note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
 
+[rows."HBLTD8-45"]
+source = "S1"
+page = "2019 US p.2821"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
 [rows."HBLUD8-45"]
 source = "S1"
 page = "2019 US p.2821"
