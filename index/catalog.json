@@ -1669,6 +1669,187 @@
    "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
   },
   {
+   "id": "misumi.bgc.bearing-housing",
+   "name": "MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Thrust bearing with housing",
+    "Bearing housing",
+    "BGCSB",
+    "BGCS",
+    "SBGCS",
+    "BGCTB",
+    "BGCT",
+    "BGREB",
+    "BGRE",
+    "SBGRE",
+    "BGSEB",
+    "BGSE",
+    "SBGSE",
+    "BGCEB",
+    "BGCE",
+    "SBGCE"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "housed bearing",
+    "thrust bearing",
+    "double bearing",
+    "retained bearing",
+    "flange bearing housing"
+   ],
+   "prefixes": [
+    "BGREB",
+    "BGRE",
+    "SBGRE",
+    "BGSEB",
+    "BGSE",
+    "SBGSE",
+    "BGCEB",
+    "BGCE",
+    "SBGCE",
+    "BGCSB",
+    "BGCS",
+    "SBGCS",
+    "BGCTB",
+    "BGCT"
+   ],
+   "valid_codes": 73,
+   "matches": [
+    {
+     "id": "thrust",
+     "generator": "thrust",
+     "pattern": "^(?P<type>SBGCS|BGCSB|BGCS|BGCTB|BGCT)(?P<d>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{d}"
+     },
+     "examples": [
+      "BGCSB20",
+      "BGCT7",
+      "SBGCS14"
+     ],
+     "negative_examples": [
+      "BGCSB",
+      "BGRE6000ZZ",
+      "BGCSB20-NA"
+     ]
+    },
+    {
+     "id": "short-double",
+     "generator": "short-double",
+     "pattern": "^(?P<type>(?:S?BG[RSC]E)|BG[RSC]EB)(?P<rest>\\d{3,4}(?:ZZ|VV|DD)(?:-NA)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "BGRE6000VV",
+      "BGSEB606ZZ",
+      "SBGCE6004DD-NA"
+     ],
+     "negative_examples": [
+      "BGRE6000",
+      "BGCSB20",
+      "BGRE6000VV-KC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgc/bearing-housing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:0acff055da0b30ca862ec076b257143140835eca0f7cdce07f091fa3b214e6b0"
+  },
+  {
+   "id": "misumi.bgr.bearing-housing",
+   "name": "MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR, SBGRR), square (BGSR, BASR, SBGSR), compact (BGCR, BACR, SBGCR)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Bearing housing",
+    "Flanged bearing housing with pilot",
+    "BGRRB",
+    "BGRR",
+    "BARR",
+    "SBARR",
+    "SBGRR",
+    "BGSRB",
+    "BGSR",
+    "BASR",
+    "SBASR",
+    "SBGSR",
+    "BGCRB",
+    "BGCR",
+    "BACR",
+    "SBACR",
+    "SBGCR"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "housed bearing",
+    "retained bearing",
+    "flange bearing housing",
+    "pilot",
+    "spigot"
+   ],
+   "prefixes": [
+    "BGRRB",
+    "BGRR",
+    "BARR",
+    "SBARR",
+    "SBGRR",
+    "BGSRB",
+    "BGSR",
+    "BASR",
+    "SBASR",
+    "SBGSR",
+    "BGCRB",
+    "BGCR",
+    "BACR",
+    "SBACR",
+    "SBGCR"
+   ],
+   "valid_codes": 62,
+   "matches": [
+    {
+     "id": "retained",
+     "generator": "retained",
+     "pattern": "^(?P<type>BGRRB|SBARR|SBGRR|BGSRB|SBASR|SBGSR|BGCRB|SBACR|SBGCR|BGRR|BARR|BGSR|BASR|BGCR|BACR)(?P<rest>\\d{3,4}(?:ZZ|VV|DD)(?:-NA)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "BGRR6000ZZ",
+      "BGCR6903DD",
+      "SBASR606VV-NA"
+     ],
+     "negative_examples": [
+      "BGRR6000",
+      "BGRE6000ZZ",
+      "BGRR6000ZZ-KC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgr/bearing-housing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:57ac78ba85032904c2b72fc935590d9f9903b6061ff2f81304e6f4da79da3179"
+  },
+  {
    "id": "misumi.bjs.motor-joint",
    "name": "MISUMI motor joint units for AC servo motors (BJS, BJSM)",
    "version": "0.1.0",
@@ -2366,6 +2547,125 @@
    "sources_hash": "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
   },
   {
+   "id": "misumi.cbss.low-head-screw",
+   "name": "MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Low head cap screw",
+    "Ultra low head screw",
+    "CBSS",
+    "CBSM",
+    "CBSA",
+    "CBSR",
+    "CBSTS",
+    "CBSSE",
+    "CBSKE",
+    "CBSTSE",
+    "CBSTSR",
+    "CBSTNR",
+    "CBSTBR"
+   ],
+   "keywords": [
+    "cap screw",
+    "low head",
+    "extra low head",
+    "ultra low head",
+    "thin head",
+    "hex socket",
+    "hexalobular",
+    "SHCS",
+    "M3"
+   ],
+   "prefixes": [
+    "CBSS",
+    "CBSM",
+    "CBSA",
+    "CBSR",
+    "CBSTS",
+    "CBSTSR",
+    "CBSTNR",
+    "CBSTBR",
+    "CBSSE",
+    "CBSKE",
+    "CBSTSE"
+   ],
+   "valid_codes": 71,
+   "matches": [
+    {
+     "id": "extra-low-screw",
+     "generator": "extra-low-screw",
+     "pattern": "^(?P<type>CBSS|CBSM|CBSA|CBSR|CBSTS)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSA6-12",
+      "CBSS2.5-8",
+      "CBSTS10-10"
+     ],
+     "negative_examples": [
+      "CBSA6",
+      "CBSSE2-3",
+      "CBSTSR3-8"
+     ]
+    },
+    {
+     "id": "ultra-low-hex-screw",
+     "generator": "ultra-low-hex-screw",
+     "pattern": "^(?P<type>CBSTSR|CBSTNR|CBSTBR)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSTSR3-8",
+      "CBSTNR2.5-6",
+      "CBSTBR6-25"
+     ],
+     "negative_examples": [
+      "CBSTSR3",
+      "CBSTS3-8",
+      "CBSTSE3-8"
+     ]
+    },
+    {
+     "id": "ultra-low-lobe-screw",
+     "generator": "ultra-low-lobe-screw",
+     "pattern": "^(?P<type>CBSSE|CBSKE|CBSTSE)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSKE5-16",
+      "CBSSE2.6-3",
+      "CBSTSE6-40"
+     ],
+     "negative_examples": [
+      "CBSKE5",
+      "CBSS5-16",
+      "CBSTS5-16"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cbss/low-head-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:e2de56cef4534bb7d17943803d7f4907841c85b8c7578428b4829685f3fb5cfe"
+  },
+  {
    "id": "misumi.cfu.cam-follower",
    "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
    "version": "0.1.0",
@@ -2812,6 +3112,82 @@
    "path": "vendors/misumi/cpf/set-screw-coupling",
    "level": "Reviewed",
    "sources_hash": "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
+  },
+  {
+   "id": "misumi.cpr.rigid-coupling",
+   "name": "MISUMI rigid couplings, set screw and clamping (CPR, CPRS, CPRC, CPRSC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft coupling",
+    "Rigid coupling",
+    "Clamping coupling",
+    "Set screw coupling",
+    "CPR"
+   ],
+   "keywords": [
+    "coupling",
+    "shaft coupling",
+    "rigid coupling",
+    "clamp coupling",
+    "set screw coupling"
+   ],
+   "prefixes": [
+    "CPR",
+    "CPRS",
+    "CPRC",
+    "CPRSC"
+   ],
+   "valid_codes": 29,
+   "matches": [
+    {
+     "id": "rigid-set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>CPRS?)(?P<rest>\\d{2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "CPR16-3-4",
+      "CPR40-18-20",
+      "CPRS25-10-12"
+     ],
+     "negative_examples": [
+      "CPR16",
+      "CPR16-3",
+      "CPRC25-8-10"
+     ]
+    },
+    {
+     "id": "rigid-clamp",
+     "generator": "clamp",
+     "pattern": "^(?P<type>CPRS?C)(?P<rest>\\d{2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "CPRC25-8-10",
+      "CPRC50-20-24",
+      "CPRSC32-12-14"
+     ],
+     "negative_examples": [
+      "CPRC25",
+      "CPRC25-8",
+      "CPR25-8-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cpr/rigid-coupling",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
   },
   {
    "id": "misumi.dclb.stepped-spacer",
@@ -7620,6 +7996,74 @@
    "sources_hash": "sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f38be43d"
   },
   {
+   "id": "misumi.sccn.set-screw-collar",
+   "name": "MISUMI set screw shaft collars (standard, wide and compact)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft collar",
+    "Set screw collar",
+    "Set collar",
+    "SCCN",
+    "SCC",
+    "SCCJ",
+    "SCCA"
+   ],
+   "keywords": [
+    "shaft collar",
+    "set screw collar",
+    "set collar",
+    "stopper",
+    "compact collar",
+    "wide collar"
+   ],
+   "prefixes": [
+    "SCCN",
+    "PSCCN",
+    "SSCCN",
+    "SCCA",
+    "SCCAW",
+    "SCCAB",
+    "SCC",
+    "PSCC",
+    "SSCC",
+    "SCCJ",
+    "PSCCJ",
+    "SSCCJ"
+   ],
+   "valid_codes": 99,
+   "matches": [
+    {
+     "id": "set-screw-collar",
+     "generator": "set-screw-collar",
+     "pattern": "^(?P<type>(?:PS|SS|S)CC(?:N|J)?|SCCA[WB]?)(?P<size>\\d{1,2})-(?P<width>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "width_code": "{width}"
+     },
+     "examples": [
+      "SCCN12-10",
+      "SSCC8-8",
+      "SCCAB20-10",
+      "PSCCJ25-10"
+     ],
+     "negative_examples": [
+      "SCCN12",
+      "PSCS10-10",
+      "SDSJ16-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sccn/set-screw-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:074a0acf9ee64093d841e6c71054321819c5f5172ce7314a3b81e9b526430937"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI US slit, split counterbored and through-hole shaft collars",
    "version": "0.2.1",
@@ -8618,6 +9062,124 @@
    "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
+   "id": "misumi.shmtb.compact-shaft-support",
+   "name": "MISUMI compact shaft supports (SHMT, SHMW, SHMP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "Compact shaft support",
+    "Set screw shaft support",
+    "Side slit shaft support",
+    "Split shaft support",
+    "SHMTB",
+    "SHMWB",
+    "SHMPB"
+   ],
+   "keywords": [
+    "shaft support",
+    "shaft holder",
+    "compact",
+    "set screw",
+    "side slit",
+    "split",
+    "dowel hole",
+    "linear shaft",
+    "SHM"
+   ],
+   "prefixes": [
+    "SHMTB",
+    "SHMTBN",
+    "SHMTM",
+    "SHMTMN",
+    "SHMTS",
+    "SHMTSN",
+    "SHMWB",
+    "SHMWM",
+    "SHMWS",
+    "SHMPB",
+    "SHMPBK",
+    "SHMPBN",
+    "SHMPM",
+    "SHMPMK",
+    "SHMPMN",
+    "SHMPS",
+    "SHMPSK",
+    "SHMPSN"
+   ],
+   "valid_codes": 68,
+   "matches": [
+    {
+     "id": "set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>SHMT[BMS]N?)(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMTB10-10",
+      "SHMTSN40-35",
+      "SHMTM6-5"
+     ],
+     "negative_examples": [
+      "SHMTB10",
+      "SHTB10-10",
+      "SHMTBK10-10"
+     ]
+    },
+    {
+     "id": "side-slit",
+     "generator": "side-slit",
+     "pattern": "^(?P<type>SHMW[BMS])(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMWB6-5",
+      "SHMWS40-35"
+     ],
+     "negative_examples": [
+      "SHMWB6",
+      "SHWTB8-10"
+     ]
+    },
+    {
+     "id": "split",
+     "generator": "split",
+     "pattern": "^(?P<type>SHMP[BMS][KN]?)(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMPB8-10",
+      "SHMPSN40-30",
+      "SHMPBK8-15"
+     ],
+     "negative_examples": [
+      "SHMPB8",
+      "SHPTB8-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shmtb/compact-shaft-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:bf257af6e2ee4fbbd9a0d9da27f63d038ab25bf3e136d7d2edd36e23170023ba"
+  },
+  {
    "id": "misumi.shsp.bottom-mount-support",
    "name": "MISUMI bottom mount shaft supports: split (SHSP) and side slit (SHSW)",
    "version": "0.1.0",
@@ -8733,6 +9295,75 @@
    "path": "vendors/misumi/shsp/bottom-mount-support",
    "level": "Reviewed",
    "sources_hash": "sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202"
+  },
+  {
+   "id": "misumi.shtb.set-screw-support",
+   "name": "MISUMI T-shaped shaft supports with set screw (SHTB)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "T-shaped shaft support",
+    "Set screw shaft support",
+    "SHTB",
+    "SHTBN"
+   ],
+   "keywords": [
+    "shaft support",
+    "shaft holder",
+    "T-shaped",
+    "set screw",
+    "linear shaft",
+    "dowel hole",
+    "SHT"
+   ],
+   "prefixes": [
+    "SHTB",
+    "SHTBH",
+    "SHTBK",
+    "SHTBN",
+    "SHTM",
+    "SHTMH",
+    "SHTMK",
+    "SHTMN",
+    "SHTS",
+    "SHTSH",
+    "SHTSK",
+    "SHTSN",
+    "SHTA",
+    "SHTAH"
+   ],
+   "valid_codes": 49,
+   "matches": [
+    {
+     "id": "set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>SHT(?:[BMS][KN]?|[BMSA]H?))(?P<d>\\d{1,2})-(?P<height>\\d{2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHTB8-25",
+      "SHTMH15-25.6",
+      "SHTBN35-50",
+      "SHTSK20-30"
+     ],
+     "negative_examples": [
+      "SHTB8",
+      "SHSTB8-25",
+      "SHTBT10-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shtb/set-screw-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f8527a22c91282fccb366b099ab04e07d04124bc3c04a1202ac01df13d14d6b2"
   },
   {
    "id": "misumi.sntrc.nut",
