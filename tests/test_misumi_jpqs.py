@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import recipe_static, registry
+from runtime import model, recipe_static, registry
 from tests import rhai_reader
 
 ID = 'misumi.jpqs.locating-pin'
@@ -370,6 +370,25 @@ class Codes(unittest.TestCase):
     def test_no_code_of_another_generator(self):
         for code in ('JPQSTA6-4.00', 'CFPQSTD20T-P13.00-L18-B5'):
             self.assertEqual(registry.find(code).id, ID)
+
+class Spelling(unittest.TestCase):
+    def test_the_check_reaches_the_body_under_another_spelling_of_the_code(self):
+        # the inserted body keeps the recipe's name; the check once asked for one named after the canonical code
+        asked, real = [], checker.run_measure
+
+        def measure(sc_path, commands, out, name):
+            asked.extend(c['params']['body'] for c in commands if 'body' in c['params'])
+            raise SystemExit('stop before measuring')
+
+        checker.run_measure = measure
+        try:
+            for code in ('FPQSTA6-4.00-10-B5.5-RC', 'FPQSTA6-P4.00-L10-B5.5-RC'):
+                with self.assertRaises(SystemExit):
+                    model.spec_check(GEN, GEN.parse(code), Path('x.sc'), Path('.'), 'Pin', code)
+        finally:
+            checker.run_measure = real
+        self.assertEqual(asked, ['Pin'] * 2)
+        self.assertEqual(GEN.parse('FPQSTA6-4.00-10-B5.5-RC').code, 'FPQSTA6-P4.00-L10-B5.5-RC')
 
 
 class Package(unittest.TestCase):
