@@ -1,7 +1,7 @@
 """Independent catalog checks; unresolved requirements remain explicit GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
-from .catalogue import DATA, END_CAP, RAIL_KG_M_BOTTOM, UNDERSIDE, block_gap, cap_dims
+from .catalogue import CENTER_DEPTH, DATA, END_CAP, RAIL_KG_M_BOTTOM, UNDERSIDE, block_gap, cap_dims
 import math
 
 
@@ -53,6 +53,38 @@ def base_thread_depth(edges, cylinder, base):
         return [point[0], point[1], -point[2]] if isinstance(point, (list, tuple)) and len(point) == 3 else point
     turned = [{k: flipped(edge.get(k)) for k in ('start', 'mid', 'end')} for edge in edges]
     return rim_depth(turned, dict(cylinder, origin=flipped(cylinder['origin'])), -base)
+
+
+def rim_levels(edges, cylinder, top):
+    """Depths below top of the circles around this cylinder's axis with its radius, shallowest first."""
+    x, y, _ = cylinder['origin']
+    levels = set()
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
+            continue
+        if all(abs(math.dist(p[:2], (x, y))-cylinder['radius']) < 1e-4 for p in points):
+            levels.add(round(top-max(p[2] for p in points), 4))
+    return sorted(levels)
+
+
+def center_bore_rows(rows, part, body, box, faces, edges, stations, source):
+    """The wider bore of RGW under each center thread: its diameter, where it starts and where it ends."""
+    ratio, spread = UNDERSIDE['pocket_width_per_thread']
+    thread = float(part.block['M'][1:])
+    note = 'Measured from the drawing; not a printed dimension.'
+    vertical = [h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999]
+    for j, station in enumerate(stations):
+        found = [h for h in vertical if math.dist(h['origin'][:2], station) < .005 and h['radius'] > thread/2+.005]
+        bore = found[0] if len(found) == 1 else None
+        levels = rim_levels(edges, bore, box['max'][2]) if bore and box else []
+        name = f'{body} center bore {j+1}'
+        rows.num(name+' wider diameter', ratio*thread, bore and 2*bore['radius'], spread*thread, 'S17 p.168 front view', note)
+        rows.num(name+' wider bore starts at the thread end', CENTER_DEPTH[part.size],
+                 levels[0] if levels else None, .005, 'S17 p.168 front view', note)
+        rows.num(name+' wider bore ends in the rail channel', part.block['H']-part.rail['HR']-.3,
+                 levels[-1] if len(levels) > 1 else None, .005,
+                 'S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed')
 
 
 def end_cap_rows(rows, part, bodies):
@@ -506,9 +538,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             citation = block_source+('; l (nominal bore depth)' if part.series == 'RGH'
                                      else '; T1 (nominal bore depth)')
             if part.series == 'RGW' and j >= 4:
-                rows.num(f'{name} hole {j+1} opens into the rail channel',
-                         b['H']-part.rail['HR']-.3, actual, .005,
-                         'S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth',
+                rows.num(f'{name} hole {j+1} center thread depth, not printed, scaled', CENTER_DEPTH[part.size], actual, .005,
+                         'S17 p.168 front view (data/center-holes.csv)',
                          'Missing matched bore rims or cylinder.' if actual is None else '')
             else:
                 # RGH: blind bore of depth l. RGW: the bore ends at the roof
@@ -516,10 +547,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 rows.num(label, b['M_depth'], actual, .005, citation,
                          'Missing matched bore rims or cylinder.' if actual is None else '')
         if part.series == 'RGW':
-            omission(name+' center hole thread depth', 0, name,
-                     'S17 p.168 end view', 'The catalog prints no center hole thread depth.')
-            omission(name+' center hole wider lower bore', 0, name,
-                     'S17 p.168 end view', 'Wider lower bore diameter is not printed; omitted.')
+            center_bore_rows(rows, part, name, box, faces.get(name, []), (edges or {}).get(name, []), expected[4:], source)
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None

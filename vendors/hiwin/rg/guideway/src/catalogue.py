@@ -42,6 +42,8 @@ def _cls(r, k):
 
 _RGH = {_r["size"]: _r for _r in read_csv(DATA / "rgh.csv")}
 _RGW = {_r["size"]: _r for _r in read_csv(DATA / "rgw.csv")}
+# Center-row thread of an RGW block: not printed; p.168 front view, scaled (data/center-holes.csv).
+CENTER_DEPTH = {r["size"]: num(r["center_depth"]) for r in read_csv(DATA/"center-holes.csv")}
 RAILS = {}
 for _r in read_csv(DATA / "rails.csv"):
     RAILS[_r["size"]] = dict(WR=num(_r["WR"]), HR=num(_r["HR"]), D=num(_r["D"]), h=num(_r["h"]), d=num(_r["d"]), P=num(_r["P"]),

@@ -3,6 +3,7 @@ import importlib.util
 import pathlib
 import sys
 import unittest
+import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT/'vendors/hiwin/rg/guideway'
@@ -1208,10 +1209,13 @@ class RGMountingTopology(unittest.TestCase):
                     f = lambda key: float(values['param:'+key])
                     is_flange = 'RGW' in str(command['params'])
                     if is_flange:
-                        self.assertAlmostEqual(f('center_depth'), f('block_height')-f('rail_height'))
+                        self.assertLess(f('center_depth'), f('block_height')-f('rail_height')-.3)
+                        self.assertLess(f('center_depth'), f('thread_depth'))
+                        self.assertAlmostEqual(f('center_roof'), f('block_height')-f('center_depth'))
                         self.assertGreater(f('hole_b')/2-f('thread_d')/2, f('rail_width')/2)
                     else:
                         self.assertEqual(f('center_depth'), f('thread_depth'))
+                        self.assertLess(f('center_roof'), f('block_bottom'))
                         self.assertGreater(f('block_height')-f('center_depth'), f('rail_height'))
                     self.assertGreater(f('block_height')-f('thread_depth'), f('block_bottom'))
             channels = [c['params'] for c in commands if c['command']=='solid.box'
@@ -1225,16 +1229,39 @@ class RGMountingTopology(unittest.TestCase):
             for hole in holes:
                 self.assertEqual(hole['depth'], 'center_depth' if hole['sketch'].endswith('Center') else 'thread_depth+3*flange_in')
 
-    def test_center_breakthrough_requires_measured_rims(self):
+    def test_center_thread_depth_is_the_scaled_one_not_the_channel_depth(self):
         RGIndependentRows.setUpClass()
+        want = dict(zip(('15', '20', '25', '30', '35', '45', '55', '65'), (2.3, 1.9, 2.7, 3.3, 5.8, 6.4, 7.7, 6.9)))
         for size in rg.SIZES:
             part = rg.parse(f'RGW{size}CC')
-            depth = part.block['H']-part.rail['HR']-.3
-            for actual, passes in ((depth, True), (depth-1, False), (None, False)):
+            through = part.block['H']-part.rail['HR']-.3
+            self.assertEqual(rg.CENTER_DEPTH[size], want[size])
+            for actual, passes in ((want[size], True), (through, False), (part.block['M_depth'], False), (None, False)):
                 rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {},
                     mounting_depths=[part.block['M_depth']]*4+[actual]*2).rows
-                opened = [r for r in rows if 'opens into the rail channel' in r[1]]
-                self.assertEqual([r[0] for r in opened], [passes]*2)
+                got = [r[0] for r in rows if 'center thread depth' in r[1]]
+                self.assertEqual(got, [passes]*2, (size, actual))
+
+    def test_the_wider_center_bore_is_required(self):
+        RGIndependentRows.setUpClass()
+        check = RGIndependentRows.check
+        part = rg.parse('RGW35CC')
+        top, end = 48, 48-30.2-.3
+        station = (part.block['C1']/2, 0)
+
+        def rows(radius=7, start=5.8, stop=end):
+            face = dict(surface_type='cylinder', origin=[*station, 0], axis=[0, 0, 1], radius=radius, internal=True)
+            edges = [dict(start=[station[0]+radius, 0, top-z], mid=[station[0]-radius, 0, top-z],
+                          end=[station[0]+radius, 0, top-z]) for z in (start, stop)]
+            out = check.Rows()
+            check.center_bore_rows(out, part, 'Block 1', dict(max=[0, 0, top]), [face], edges, [station], 'S17')
+            return [r[0] for r in out.rows]
+
+        with unittest.mock.patch.object(check, 'hole_cylinders', lambda faces: faces):
+            self.assertEqual(rows(), [True]*3)
+            self.assertEqual(rows(radius=5), [False]*3)
+            self.assertEqual(rows(start=12)[1], False)
+            self.assertEqual(rows(stop=12)[2], False)
 
 
 class RGReviewCitations(unittest.TestCase):

@@ -555,7 +555,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -661,7 +661,7 @@
    ],
    "path": "vendors/hiwin/rg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:6595968f617e6c33d59f62c15c0d76961dbd84f1724573a88791265664b33760"
+   "sources_hash": "sha256:8055de943d6a2396fb38cfc14b15b34fb27e8775ca986b94ed2666ff000b3577"
   },
   {
    "id": "hiwin.we.guideway",

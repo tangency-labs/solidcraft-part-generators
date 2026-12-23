@@ -195,7 +195,7 @@ fn resolve(fields) {
  let key = code.sub_string(2,5);
  if dust != "NONE" { key += "+" + dust; }
  let values = #{};
- for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof","cap_width","cap_top"] {
+ for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","center_depth","center_roof","aux_k1","aux_k2","aux_g","aux_h2","aux_h3","side_t","flange_in","underside_pad","pocket_d","pocket_roof","cap_width","cap_top"] {
  let value = table("dimensions",key,name);
  let value_type = type_of(value);
  let rejected = value_type == "()";
@@ -243,13 +243,6 @@ fn resolve(fields) {
  let cell = table("rails", size, "hT");
  rail_values["rail_tap_depth"] = cell.to_string();
  for name in rail_values.keys() { values[name] = rail_values[name]; }
- values["center_depth"] = values["thread_depth"];
- if kind == "W" {
- let height = tnum("dimensions",key,"block_height");
- let rail_height = tnum("rails",size,"HR");
- let center_depth = height-rail_height;
- values["center_depth"] = center_depth.to_string();
- }
  if assembly {
  let too_many = count > 4;
  require_modeled(!too_many, count.to_string() + " blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)");

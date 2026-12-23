@@ -53,6 +53,7 @@ pocket_roof = 'H1 - 1'
 rail_width = 'rail.WR'
 rail_height = 'rail.HR'
 center_depth = 'l'
+center_roof = 'H1 - 1'
 [rows.unchecked]
 "rail_*" = "a block alone: the row draws no rail"
 
@@ -113,6 +114,7 @@ pocket_roof = 'H1 - 1'
 rail_width = 'rail.WR'
 rail_height = 'rail.HR'
 center_depth = 'l'
+center_roof = 'H1 - 1'
 rail_d = 'rail.d'
 rail_cb = 'rail.D'
 rail_cb_depth = 'rail.h'
@@ -135,6 +137,10 @@ codes = ['{row}']
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{num}{klass}'
+[rows.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{num}'
 [rows.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -176,7 +182,8 @@ underside_pad = '0'
 pocket_roof = 'H - T1'
 rail_width = 'rail.WR'
 rail_height = 'rail.HR'
-center_depth = 'H - rail.HR'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 [rows.unchecked]
 "rail_*" = "a block alone: the row draws no rail"
 
@@ -191,6 +198,10 @@ codes = ['{row}']
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{num}{klass}'
+[rows.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{num}'
 [rows.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -236,7 +247,8 @@ underside_pad = '0'
 pocket_roof = 'H - T1'
 rail_width = 'rail.WR'
 rail_height = 'rail.HR'
-center_depth = 'H - rail.HR'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 rail_d = 'rail.d'
 rail_cb = 'rail.D'
 rail_cb_depth = 'rail.h'
@@ -322,6 +334,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -370,6 +384,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -418,6 +434,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -466,6 +484,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -514,6 +534,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -562,6 +584,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -610,6 +634,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -658,6 +684,8 @@ thread_depth = 'l'
 flange_in = '0'
 underside_pad = '1'
 pocket_roof = 'H1 - 1'
+center_depth = 'l'
+center_roof = 'H1 - 1'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -670,6 +698,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -706,6 +738,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -718,6 +752,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -754,6 +792,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -766,6 +806,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -802,6 +846,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -814,6 +860,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}C'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -850,6 +900,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -862,6 +914,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -898,6 +954,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -910,6 +968,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -946,6 +1008,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -958,6 +1022,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -994,6 +1062,8 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
 
 [[tables]]
 designs = ["rg-block-1", "rg-rail-0", "rg-set-1", "rg-set-2", "rg-set-3", "rg-set-4"]
@@ -1006,6 +1076,10 @@ find = '{item(replace(replace(key, "H", "C"), "W", "C"), 1, "C")}'
 data = 'supplement.csv'
 key = '{series}{size}{load}'
 find = 'RGW{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}H'
+[tables.join.center]
+data = 'center-holes.csv'
+key = '{size}'
+find = '{item(replace(replace(own.key, "H", "C"), "W", "C"), 1, "C")}'
 [tables.join.ends]
 data = 'dust.csv'
 key = '{size_load}'
@@ -1042,3 +1116,5 @@ thread_depth = 'T1'
 flange_in = 'W*cell("underside.csv", "value", "name", "slope_run_per_width")'
 underside_pad = '0'
 pocket_roof = 'H - T1'
+center_depth = 'center.center_depth'
+center_roof = 'H - center.center_depth'
