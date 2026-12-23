@@ -35,3 +35,10 @@ note = "34.7 pt over D 53.49 pt is the smallest radial scale."
 id = 6
 verdict = "corrected"
 note = "The depth runs along the axis, so only L, B1, B and l are compared: 2.4, 2.9, 3.6, 4, 4 mm. Comparing D gave two depths for one d 10 stud."
+
+[[holes]]
+codes = '.*'
+holes = 2
+source = "S1"
+page = "1070"
+note = "stud grease passage from the head face plus its radial outlet under the needles; head greasing only, so no thread-end port or shank cross hole; roller and side plate bores are filled; nut not counted"

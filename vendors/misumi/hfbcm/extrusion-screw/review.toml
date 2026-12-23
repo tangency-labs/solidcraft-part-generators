@@ -40,3 +40,10 @@ note = "As printed: HFBMB4-10 has no pack, SHFBS12-20 is not in the pack table, 
 id = 7
 verdict = "agree"
 note = "The page draws these features and gives no size; marked appearance and not checked against a printed value."
+
+[[holes]]
+codes = '.*'
+holes = 0
+source = "S1"
+page = "2860-2861"
+note = "solid screws; only hex sockets or cross recesses, which are not holes"

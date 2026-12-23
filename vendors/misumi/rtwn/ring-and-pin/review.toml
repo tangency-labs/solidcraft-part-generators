@@ -50,3 +50,24 @@ note = "Ring opening, RNPN loop and valley gap and JNPN loop center height agree
 id = 9
 verdict = "agree"
 note = "Ear outline, band taper, bend radii, end forms and the cotter eye wall and neck have no printed dimension and are marked approximate."
+
+[[holes]]
+codes = 'RTW[NS]\d+'
+holes = 2
+source = "S1"
+page = "2460"
+note = "internal retaining ring: the two lug holes; the open middle is not a hole"
+
+[[holes]]
+codes = '(RNPN|JNPN|JNSPN)\d+'
+holes = 0
+source = "S1"
+page = "2460"
+note = "hair pin bent from wire"
+
+[[holes]]
+codes = '(NPN|NSPN)[\d.]+-\d+'
+holes = 0
+source = "S1"
+page = "2460"
+note = "cotter pin: the eye loop of the bent wire is not a hole"

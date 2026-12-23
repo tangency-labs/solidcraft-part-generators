@@ -55,3 +55,17 @@ note = "p.1063, Part Number Example: BNR12 and BNSC12, type followed by M."
 id = 10
 verdict = "agree"
 note = "A modeling choice, not a printed value. M3 set screw in an M3 nut is printed (one m cell covers M3 to M8), so in BNG3 and BNR3 a hole as wide as the bore follows from drawing both threads at the major diameter. It leaves 1 mm of wall on each side along the axis and the bore whole at both ends. The flat start at 0.3 mm leaves two strips 0.030 mm wide, about 0.002 mm3 together: appearance only, no screw seat or mating face moves."
+
+[[holes]]
+codes = 'BN[GR][CS]?\d+'
+holes = 2
+source = "S1"
+page = "1063"
+note = "square nut: the threaded bore and one tapped set screw hole; the set screw and set piece are not counted"
+
+[[holes]]
+codes = 'BN(CMS?|SC[CS]?)\d+'
+holes = 3
+source = "S1"
+page = "1063"
+note = "hexagon set screw nut: the threaded bore and two tapped set screw holes"

@@ -57,3 +57,38 @@ verdict = "agree"
 note = "Appearance only; not compared with a printed value."
 
 # Refusals, read on the page: 200F and 300F print no distance across the carrier for their round holes; 14F No. 1 prints no F. Rightly refused.
+
+[[holes]]
+codes = 'SE14F-3-048-8|SE14F-2-028-8|SZ14F-2-100-6|SE14F-3-028-8|SZ14F-3-100-7|SE14F-4-028-8|SZ14F-4-100-8|SE14F-2-028-1|SE14F-2-038-1|SE14F-2-048-1|SE14F-2-075-1|SE14F-2-100-1|SZ14F-4-100-33'
+holes = 0
+source = "S1"
+page = "740"
+note = "the end flange mounting openings are elongated, so slots; pivot sockets not counted"
+
+[[holes]]
+codes = 'SE045F-16-018-12|SZ045F-16-038-6|SE045F-16-018-1|SE045F-16-028-1|SE045F-16-038-1|SE045F-16-038-31'
+holes = 4
+source = "S1"
+page = "740"
+note = "two through holes in each of the two end flanges; link and end pivot sockets not counted"
+
+[[holes]]
+codes = 'SE08F-16-028-8|SZ08F-16-048-7|SE08F-20-028-8|SZ08F-20-048-8|SE08F-16-028-1|SE08F-16-038-1|SE08F-16-048-1'
+holes = 4
+source = "S1"
+page = "740"
+note = "two countersunk center holes in each of the two end flanges; pivot sockets not counted"
+
+[[holes]]
+codes = 'SE08F-30-028-8|SZ08F-30-048-6|SE08F-40-028-8|SZ08F-40-048-7|SE08F-50-028-8|SZ08F-50-048-8|SE08F-50-048-40'
+holes = 8
+source = "S1"
+page = "740"
+note = "four countersunk holes in each of the two end flanges; pivot sockets not counted"
+
+[[holes]]
+codes = 'SE16F-2-060-8|SZ16F-2-100-6|SE16F-3-060-8|SZ16F-3-100-7|SE16F-4-060-8|SZ16F-4-100-8|SE16F-2-060-1|SE16F-2-075-1|SE16F-2-100-1|SE16F-4-100-33'
+holes = 4
+source = "S1"
+page = "740"
+note = "two countersunk holes in each of the two end flanges; pivot sockets not counted"

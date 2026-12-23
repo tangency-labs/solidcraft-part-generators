@@ -55,3 +55,24 @@ note = "pp.2480-2481: B ends at the front face for HXF, HXU, HX, HXD, HXK and HX
 id = 10
 verdict = "corrected"
 note = "No drill size is printed. The checker had it inside the holder's face areas, circle edges and volume; it now reads the hole off the part, holds it only under the thread size, and reports it as never checked."
+
+[[holes]]
+codes = '(HXF|HXU(M|S|MN|SN|MNH)?|HX(M|MN|SNS|MNH)?)\d+|HXMN-S\d+'
+holes = 1
+source = "S1"
+page = "2480"
+note = "one tapped hole in the back of the holder; the magnet and brass ring fill the front pocket"
+
+[[holes]]
+codes = 'HX[KE]\d+'
+holes = 1
+source = "S1"
+page = "2481"
+note = "one tapped hole in the back of the holder (off center on the eccentric type); the front pocket is filled"
+
+[[holes]]
+codes = 'HX(D|GS?)\d+'
+holes = 0
+source = "S1"
+page = "2481"
+note = "no tapped hole: the pocket is filled by the magnet, and the small point in the thin type's floor is only a drill dimple"

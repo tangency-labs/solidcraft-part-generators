@@ -45,3 +45,17 @@ note = "agree: C0.5, relief 1.0 and P-0.2, (60) as printed though drawn about 38
 id = 8
 verdict = "agree"
 note = "not printed; usual coarse tap drills, declared as appearance"
+
+[[holes]]
+codes = '.*-LAC'
+holes = 3
+source = "S1"
+page = "1580-1581"
+note = "tapped hole in the shank end, small centering hole at the head tip, and the wrench cross hole through the head"
+
+[[holes]]
+codes = '(?!.*-LAC$).*'
+holes = 2
+source = "S1"
+page = "1580-1581"
+note = "tapped hole in the shank end and the small centering hole drawn at the head tip"

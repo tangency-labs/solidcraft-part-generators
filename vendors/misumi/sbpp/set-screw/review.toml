@@ -45,3 +45,10 @@ note = "Depth agrees. Figure lengths read again on the page image: full socket 8
 id = 8
 verdict = "agree"
 note = "0.05 mm lies inside the printed C<0.1; marked approximate."
+
+[[holes]]
+codes = '.*'
+holes = 0
+source = "S1"
+page = "2410"
+note = "hex socket only; the soft tip pad fills its pocket, and the crush pads are solid"

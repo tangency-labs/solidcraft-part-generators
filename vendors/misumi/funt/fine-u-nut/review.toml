@@ -50,3 +50,10 @@ note = "The clamp outline is drawn level with the D1 corners, without a size; ma
 id = 9
 verdict = "agree"
 note = "No size is printed. In all 36 codes the ring lies between h and H, inside the clamp and no smaller than M, so it stays inside the printed envelope. The part text and the not-guaranteed list name it friction ring (appearance, approximate)."
+
+[[holes]]
+codes = 'FUNT[CS]?\d+'
+holes = 2
+source = "S1"
+page = "1061"
+note = "the threaded bore of the nut body and the bore of the separate friction ring held in the clamp; the side notches are slots"

@@ -35,3 +35,10 @@ note = "A plain strip of length, H and width; appearance beyond those three."
 id = 6
 verdict = "corrected"
 note = "487MXL: MXL belt numbers are teeth (note on p.1434), 487 x 2.032 = 989.584, printed 989.56. 240H: H belt numbers are lengths in tenths of an inch, 240 = 609.6 mm = 48 x 12.7, printed 609.50. Both are offered at teeth x pitch, with the printed length named."
+
+[[holes]]
+codes = 'T[BU]N.*'
+holes = 0
+source = "S1"
+page = "1434-1435"
+note = "endless toothed belt, no holes"
