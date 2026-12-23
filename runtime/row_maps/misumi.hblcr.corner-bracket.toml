@@ -5,4 +5,4 @@ same = true
 [rows.values]
 access_d = "access_hole_d"
 screw_d = "screw_hole_d"
-pocket_depth = 'cell("appearance.csv", "value", "name", "access_pocket_depth")'
+wall = 'cell("scaled.csv", "value", "name", "wall")'
