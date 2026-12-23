@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "bssc-ball-screw"
+name = "MISUMI BSSC and BSSCK compact-nut ball screws"
+license = "CC0-1.0"
+model = "bssc-ball-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BSSCK", "BSSC"] }
+joined = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # <No.>-<L>, and -F-P on BSSCK: read, and refused with the reason, by the code reader
+pattern = '{part_type}{joined}'
+
+[rows."0802"]
+source = "S1"
+page = "2019 US p.770"
+status = "needs_review"
+note = "Printed ends, nut and collar of shaft 8 lead 2; the oil inlet's place on the flange is scaled"
+
+[rows."1004"]
+source = "S1"
+page = "2019 US p.770"
+status = "needs_review"
+note = "Printed ends, nut and collar of shaft 10 lead 4; the oil inlet's place on the flange is scaled"

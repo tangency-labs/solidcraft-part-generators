@@ -1,0 +1,119 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e818a2dc95cc90ed31ffb8375ebd0e941d1c6cb027f8e101eb7449681f3e6ac3"
+catalogue = "MISUMI FA catalog 2019 US: Rolled Ball Screws Compact Nut (Shaft Dia. 8, Lead 2; Shaft Dia. 10, Lead 4)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0770.pdf"
+pages = "770 (left page of the PDF) and 771 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Shaft outer diameter, lead, L range in 1 mm steps; ball diameter, ball center diameter, root diameter and circuits"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "770 size table; the availability table of 771 agrees with the L ranges"
+status = "published"
+note = "data/sizes.csv. The root diameters (7) and (8.4) are reference values in parentheses; they are stated on the part and not drawn."
+
+[[dimension]]
+id = 2
+item = "F and P: fixed 7.5 and 4.5 (BSSC0802), 10 and 6 (BSSC1004); F 8 to 13 with P 4 or 4.5 (BSSCK0802); F at most 3 x P"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "770 size table and the note below it"
+status = "published"
+note = "data/ends.csv and data/rules.csv. With P 4 the note ends F at 12 mm."
+
+[[dimension]]
+id = 3
+item = "BSSCK1004: F printed as 150 to 600 mm, against F at most 3 x P = 18 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "770 size table, row BSSCK 10 04, and the note below the table"
+status = "published"
+note = "Both values are kept in data/ends.csv as printed and every BSSCK1004 code is refused. The F cell repeats the L range of the same row; no other table of the spread gives the F range."
+
+[[dimension]]
+id = 4
+item = "Y, the nut motion range: L-46, L-(38.5+F), L-54 and L-(44+F)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "770 size table, column Y"
+status = "published"
+note = "data/ends.csv, y_less, without F. It agrees with the chain of lengths in the drawings: 9 + 7 + 22.5 and 9 + 8 + 27."
+
+[[dimension]]
+id = 5
+item = "Machined ends: which end has which step, lengths, diameters, ring groove, chamfers and fine threads"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "770 side views of BSSC(K)0802 and BSSC(K)1004; support side and fixed side are named on 771 (RLC)"
+status = "labelled"
+note = "data/screw.csv. Left end, support side: 9 mm journal with the ring groove, whose far wall is 6.8 mm from the shoulder. Right end, fixed side: collar, bearing seat, fine thread, P. The shoulder chamfer C0.2 or C0.5 is printed for the left shoulder only."
+
+[[dimension]]
+id = 6
+item = "Nut: lengths, diameters, flats, hole circle, holes 30 degrees from the oil inlet's axis, counterbores of 1004, oil inlet thread and depth"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "770 side views and Arrow View X-X"
+status = "labelled"
+note = "data/nut.csv. The flange is on the fixed side of the barrel; the counterbores are in its fixed side face; the oil inlet enters the round edge at the top."
+
+[[dimension]]
+id = 7
+item = "Included collar: length, bore and outer diameter, and its place at the fixed side shoulder"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "770 figures of the Included Collar; the dashed collar in the side views"
+status = "labelled"
+note = "data/collar.csv"
+
+[[dimension]]
+id = 8
+item = "Printed limits of the fit sizes"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "770 drawings"
+status = "labelled"
+note = "data/limits.csv. Stated by the check, not modeled."
+
+[[dimension]]
+id = 9
+item = "Place of the oil inlet along the flange, from the barrel side: 3 mm (0802) and 5.5 mm (1004)"
+value = ""
+source = ["S1"]
+source_text = "measured from the vector drawing"
+page = "770 side views, center line of the oil inlet"
+status = "measured"
+note = "data/scaled.csv. Every printed length of the nut in this direction (6, 16.5, 22.5 and 11, 20, 31) gives the same scale to 0.01 percent. Read to 0.01 mm the results are 3.00 and 5.50 mm; the lengths of the screw are not used: the same view draws them at scales that disagree with each other (F 7.5 larger than the nut, 9 and 22.5 smaller). The place is the middle of the flange. Measured from the drawing; not a printed dimension."
+
+[[dimension]]
+id = 10
+item = "Tap drills of the oil inlet, 2.5 and 3.3 mm"
+value = ""
+source = ["S1"]
+source_text = "derived from the printed thread"
+page = "770, M3x0.5 and M4x0.7"
+status = "approximate"
+note = "data/threads.csv. Thread diameter less pitch. The depth below the thread is not printed and not drawn."
+
+[[dimension]]
+id = 11
+item = "Part number form and alterations"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "771 Part Number Example and Part Number Alterations"
+status = "published"
+note = "data/alterations.csv. The examples of the page name BSSZK1004 and BSSR1004, types that stand in no table of the spread; the types used here are those of the tables of 770."

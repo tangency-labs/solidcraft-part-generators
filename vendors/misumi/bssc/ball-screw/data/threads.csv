@@ -1,0 +1,5 @@
+key,designation,drill,meaning,source,page,status
+M3x0.5,M3,2.5,oil inlet of 0802; the drill is the thread diameter less the printed pitch,S1,770,derived
+M4x0.7,M4,3.3,oil inlet of 1004; the drill is the thread diameter less the printed pitch,S1,770,derived
+M6x0.75,M6x0.75,,fine thread of 0802,S1,770,labelled
+M8x1.0,M8x1,,fine thread of 1004,S1,770,labelled

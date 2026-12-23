@@ -1,0 +1,59 @@
+# Both sizes at the ends of L and between; every F with every P that BSSCK0802 offers.
+BSSC0802-100
+BSSC0802-101
+BSSC0802-200
+BSSC0802-277
+BSSC0802-400
+BSSC1004-150
+BSSC1004-151
+BSSC1004-200
+BSSC1004-333
+BSSC1004-600
+BSSCK0802-100-F8-P4
+BSSCK0802-137-F9-P4
+BSSCK0802-200-F10-P4
+BSSCK0802-251-F11-P4
+BSSCK0802-400-F12-P4
+BSSCK0802-100-F8-P4.5
+BSSCK0802-137-F9-P4.5
+BSSCK0802-200-F10-P4.5
+BSSCK0802-251-F11-P4.5
+BSSCK0802-400-F12-P4.5
+BSSCK0802-100-F13-P4.5
+BSSCK0802-400-F8-P4
+# Refused, with the reason both readers give.
+!BSSC0802-99  # BSSC0802-99: L 99 mm is outside 100 to 400 mm (2019 US catalog p.770)
+!BSSC0802-401  # BSSC0802-401: L 401 mm is outside 100 to 400 mm (2019 US catalog p.770)
+!BSSC1004-149  # BSSC1004-149: L 149 mm is outside 150 to 600 mm (2019 US catalog p.770)
+!BSSC1004-601  # BSSC1004-601: L 601 mm is outside 150 to 600 mm (2019 US catalog p.770)
+!BSSC1004-200.5  # BSSC1004-200.5: L 200.5 is not a whole number of millimeters (2019 US catalog p.770)
+!BSSC1204-200  # BSSC1204-200: No. 1204 is not offered (2019 US catalog p.770); offered: 0802, 1004
+!BSSC802-200  # BSSC802-200: No. 802 is not offered (2019 US catalog p.770); offered: 0802, 1004; with four digits it is BSSC0802-200
+!BSSC1002-200  # BSSC1002-200: No. 1002 is not offered (2019 US catalog p.770); offered: 0802, 1004
+!BSSCK1004-200-F15-P6  # BSSCK1004-200-F15-P6: for BSSCK1004 the page prints F 150 to 600 mm and also F at most 3 x P, 18 mm, so no F meets both (2019 US catalog p.770); BSSC1004-200 has F 10 and P 6
+!BSSCK1004-200-F150-P5  # BSSCK1004-200-F150-P5: for BSSCK1004 the page prints F 150 to 600 mm and also F at most 3 x P, 18 mm, so no F meets both (2019 US catalog p.770); BSSC1004-200 has F 10 and P 6
+!BSSCK0802-200-F7-P4  # BSSCK0802-200-F7-P4: F 7 mm is outside 8 to 12 mm for P 4 (2019 US catalog p.770)
+!BSSCK0802-200-F13-P4  # BSSCK0802-200-F13-P4: F 13 mm is outside 8 to 12 mm for P 4 (2019 US catalog p.770)
+!BSSCK0802-200-F14-P4.5  # BSSCK0802-200-F14-P4.5: F 14 mm is outside 8 to 13 mm for P 4.5 (2019 US catalog p.770)
+!BSSCK0802-200-F7.5-P4.5  # BSSCK0802-200-F7.5-P4.5: F 7.5 is not a whole number of millimeters (2019 US catalog p.770); BSSC0802-200 has F 7.5 and P 4.5
+!BSSCK0802-200-F10-P5  # BSSCK0802-200-F10-P5: P 5 mm is not offered for BSSCK0802 (2019 US catalog p.770); offered: 4, 4.5
+!BSSCK0802-200-P4-F10  # BSSCK0802-200-P4-F10: BSSCK is written BSSCK<No.>-<L>-F<F>-P<P>, such as BSSCK0802-200-F10-P4.5 (2019 US catalog p.771)
+!BSSC0802-200-F10-P4.5  # BSSC0802-200-F10-P4.5: F and P are fixed for BSSC (2019 US catalog p.770); BSSC0802-200 has F 7.5 and P 4.5; with this F and P: BSSCK0802-200-F10-P4.5
+!BSSC1004-200-F15-P6  # BSSC1004-200-F15-P6: F and P are fixed for BSSC (2019 US catalog p.770); BSSC1004-200 has F 10 and P 6
+!BSSC1004200  # BSSC1004200: did you mean BSSC1004-200?
+!BSSCK0802-200-F10P4.5  # BSSCK0802-200-F10P4.5: did you mean BSSCK0802-200-F10-P4.5?
+!BSSC1004  # BSSC1004: BSSC is written BSSC<No.>-<L>, such as BSSC1004-200 (2019 US catalog p.771)
+!BSSCK0802-200  # BSSCK0802-200: BSSCK is written BSSCK<No.>-<L>-F<F>-P<P>, such as BSSCK0802-200-F10-P4.5 (2019 US catalog p.771)
+!BSSC1004-200-NC  # BSSC1004-200-NC: alteration NC, no machining on the support side end, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-RLC  # BSSC1004-200-RLC: alteration RLC, ball nut orientation reversed, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-RNC  # BSSC1004-200-RNC: alteration RNC, no retaining ring groove, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-FC20  # BSSC1004-200-FC20: alteration FC, support side end length, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-SZC  # BSSC1004-200-SZC: alteration SZC, wrench flats, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-KC5  # BSSC1004-200-KC5: alteration KC, keyway, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-KLC-K5-S2  # BSSC1004-200-KLC-K5-S2: alteration KLC, keyway at a given place, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC0802-270-SC5  # BSSC0802-270-SC5: alteration SC, flat, is printed (2019 US catalog p.771) but not modeled; without it: BSSC0802-270
+!BSSCK0802-200-F10-P4-SWC7  # BSSCK0802-200-F10-P4-SWC7: alteration SWC, two flats at 90 degrees, is printed (2019 US catalog p.771) but not modeled; without it: BSSCK0802-200-F10-P4
+!BSSC1004-200-SGC7  # BSSC1004-200-SGC7: alteration SGC, two flats at 120 degrees, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-TAS  # BSSC1004-200-TAS: alteration TAS, temporary shaft for the nut, is printed (2019 US catalog p.771) but not modeled; without it: BSSC1004-200
+!BSSC1004-200-LKC  # BSSC1004-200-LKC: BSSC is written BSSC<No.>-<L>, such as BSSC1004-200 (2019 US catalog p.771)
+!BSSC-F10  # `BSSCF10` is not a MISUMI BSSC and BSSCK compact-nut ball screws ordering code
