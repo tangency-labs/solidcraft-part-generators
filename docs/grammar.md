@@ -388,3 +388,15 @@ and 823.
 
 Refused: other Q values, `MTWZ-LP8` and `MTWZ-LP10` (the printed large plate does not fit them), `-SET` on MTUZ (the set is ordered from
 the fixed side), and a code with a missing or extra hyphen (the refusal names the right code).
+
+## misumi.msv.dowel-pin
+
+`{type}{D}-{L}`, for example `MSV2-6` or `MSTM8-30`. Source: MISUMI FA catalog 2019 US, pp.2450 and 2451.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MSV, MSVC (solid); MSTP, MSTPC, MSTPCS (tapped, rounded end); MST, MSTM, MSTMS (tapped, chamfered); THS, THSS (hollow); MTT (taper) | drawings and type tables |
+| D | the sizes printed for the type, from 1 to 20 | size tables |
+| L | a length printed in the row of the type and D, from 5 to 80 | size tables |
+
+Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
