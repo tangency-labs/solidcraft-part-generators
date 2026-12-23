@@ -1,0 +1,96 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d077a6102bfee9feba8dadf557e00b486ceb49af554eac5a9912a8f381010da0"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (T-Shaped, Precision Casting)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0304.pdf"
+pages = "304 (left page of the PDF: standard, side slit and wide slit types) and 305 (right page: split and wide split types)"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Set screw type, 9 sizes: D, H, L, H1, T, L1, d, L2, A, S, B1, B2, B3, M, mass"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "304 upper table and drawing"
+status = "labelled"
+note = "data/set-sizes.csv; merged cells read on the rendered page. No. is D then H. A is from the left end of the flange to the bore axis."
+
+[[dimension]]
+id = 2
+item = "Wide slit type, D 10 to 30: H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2, l, weight"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "304 lower table and drawing"
+status = "labelled"
+note = "data/wide-slit-sizes.csv. E runs from the bore axis to the one screw, on the right of the front view. T1 is along the shaft."
+
+[[dimension]]
+id = 3
+item = "Wide split type, D 10 to 30: H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2, l, mass"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "305 lower table and drawing"
+status = "labelled"
+note = "data/wide-split-sizes.csv. E runs between the two screws; C is the gap between the two blocks, centered on the bore axis."
+
+[[dimension]]
+id = 4
+item = "R1 and C1"
+value = "1 mm"
+source = ["S1"]
+source_text = "drawing labels"
+page = "304 and 305 drawings"
+status = "labelled"
+note = "2-R1 on the top corners of the upright in the front view and in the side view; R1 (2-R1 in the wide views) where the side view shows the top corners of the flange; 2-C1 on the bore."
+
+[[dimension]]
+id = 5
+item = "Thread depth and tap drill depth of the clamp screws of the wide types"
+value = "data/scaled-depths.csv"
+source = ["S1"]
+source_text = "drawing, vector strokes"
+page = "304 and 305 wide drawings"
+status = "approximate"
+note = "Not printed. On the vectors of the wide views the thread runs 12.03 pt and the drill 14.85 pt below the lower face of the slit or gap. Printed heights of the same view: H1 37.6 pt, H 22.56, S 7.52, C 1.5, l 6.76. The largest points per mm of these gives the smallest depth; rounded down to 0.1 mm."
+
+[[dimension]]
+id = 6
+item = "Types, materials, surface treatments, accessories and bore tolerance"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "304 and 305 type tables"
+status = "published"
+note = "data/types.csv; it also names the types that are not made, with the reason."
+
+[[dimension]]
+id = 7
+item = "Part number form <type><No.> and <type><D>"
+value = ""
+source = ["S1"]
+source_text = "printed examples"
+page = "304 and 305 Part Number Example"
+status = "published"
+note = "SHTBT3030, SHTCTN20, SHTDMN25"
+
+[[dimension]]
+id = 8
+item = "Coarse pitch of M4, M6 and M8, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"

@@ -1,0 +1,63 @@
+id = "misumi.shtbt.shaft-support"
+name = "MISUMI T-shaped cast shaft supports: set screw (SHTB), wide with side slit (SHTCN) and wide split (SHTDN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHTCTN20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "T-shaped shaft support", "Cast shaft support", "Set screw shaft support", "Slit shaft support", "Split shaft support"]
+keywords = ["shaft support", "shaft holder", "T-shaped", "SK", "precision casting", "linear shaft", "shaft clamp", "SHTB", "SHTCN", "SHTDN"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw"
+generator  = "shtbt-set-screw"
+pattern    = '^(?P<type>SHTB[TMSA])(?P<rest>\d{3,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SHTBT3030", "SHTBA815"]
+negative_examples = ["SHTBT", "SHTCT815", "SHTBTN20"]
+
+[[declares.matches]]
+id         = "wide-slit"
+generator  = "shtbt-wide-slit"
+pattern    = '^(?P<type>SHTC[TM])(?P<rest>N\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SHTCTN20", "SHTCMN10"]
+negative_examples = ["SHTCS2025", "SHTCSN20", "SHTDTN20"]
+
+[[declares.matches]]
+id         = "wide-split"
+generator  = "shtbt-wide-split"
+pattern    = '^(?P<type>SHTD[TM])(?P<rest>N\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SHTDMN25", "SHTDTN12"]
+negative_examples = ["SHTDT1320", "SHTDSN25", "SHTCTN20"]
+
+[inputs]
+part_type = { choices = ["SHTBT", "SHTBM", "SHTBS", "SHTBA", "SHTCT", "SHTCM", "SHTDT", "SHTDM"] }
+rest = { choices = ["815", "1020", "1220", "1320", "1625", "2025", "2030", "2530", "3030", "N10", "N12", "N16", "N20", "N25", "N30"] }
+
+[guarantee]
+not_guaranteed = [
+  "The cast lettering (B1, B2, B3 on the set screw type) and the cast draft are not modeled: the page does not say how the lettering is formed or how deep it is, and prints no draft.",
+  "The thread depth of the clamp screws of the wide types is not printed. It is scaled from the drawing against every printed height of the same view, the smallest result, rounded down to 0.1 mm: 9.6 (D 10 to 16), 12.7 (D 20, 25) and 15.9 mm (D 30). The tap drill below it is scaled the same way (11.8, 15.7, 19.7 mm) and ends flat.",
+  "Threads are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints no pitch and no drill.",
+  "The page says the pilot hole of the tapped holes of the wide split type may be through; it is modeled blind, to the scaled depth.",
+  "R1 is modeled on the top edges of the upright and on the top edges of the flange beside it, C1 at both ends of the bore. Other edges are sharp, also the corner between upright and flange, which one front view draws rounded without a number.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7 (wide slit: may become H8) or +0.1/0 (split), H +-0.02, A +-0.05.",
+  "The set screw and the clamp screws that come with the part are not modeled. The slit and the gap are drawn open at the printed width C.",
+  "Material, surface treatment, surface roughness and mass are stated as printed or left out and never checked.",
+  "The narrow side slit (SHTC) and split (SHTD) types of the same pages are not made: the page prints no clearance hole and no counterbore for their screws."
+]

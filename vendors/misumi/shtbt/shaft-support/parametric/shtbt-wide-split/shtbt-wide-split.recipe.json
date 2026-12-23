@@ -1,0 +1,1774 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "SHTDTN",
+    "unit": "text"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "30",
+    "unit": "text"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_d",
+    "expression": "30.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axis_h",
+    "expression": "30.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_l",
+    "expression": "110.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_h",
+    "expression": "53.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "depth_t",
+    "expression": "40.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t1",
+    "expression": "20.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch_l",
+    "expression": "90.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "6.6",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tower_l",
+    "expression": "70.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_s",
+    "expression": "10.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_e",
+    "expression": "48.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit_c",
+    "expression": "3.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cbore_d",
+    "expression": "14.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clearance_d",
+    "expression": "9.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cbore_l",
+    "expression": "9.0",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "T-shaped shaft support, wide split"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "base_l",
+    "width": "depth_t",
+    "height": "foot_s",
+    "corner": [
+     "-base_l/2",
+     "-depth_t/2",
+     0
+    ],
+    "operation": "new",
+    "name": "Flange",
+    "body_name": "Lower block"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "tower_l",
+    "width": "depth_t",
+    "height": "axis_h-slit_c/2",
+    "corner": [
+     "-tower_l/2",
+     "-depth_t/2",
+     0
+    ],
+    "operation": "join",
+    "name": "LowerTower",
+    "targets": [
+     "Lower block"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "tower_l",
+    "width": "depth_t",
+    "height": "top_h-axis_h-slit_c/2",
+    "corner": [
+     "-tower_l/2",
+     "-depth_t/2",
+     "axis_h+slit_c/2"
+    ],
+    "operation": "new",
+    "name": "UpperBlock",
+    "body_name": "Upper block"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "shaft_d",
+    "height": "depth_t+2",
+    "base": [
+     0,
+     "-depth_t/2-1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ShaftBoreLower"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "ChamferFrontLower",
+    "diameter": "shaft_d+2.2",
+    "top_diameter": "shaft_d",
+    "height": 1.1,
+    "base": [
+     0,
+     "-depth_t/2-0.1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "ChamferBackLower",
+    "diameter": "shaft_d",
+    "top_diameter": "shaft_d+2.2",
+    "height": 1.1,
+    "base": [
+     0,
+     "depth_t/2-1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "shaft_d",
+    "height": "depth_t+2",
+    "base": [
+     0,
+     "-depth_t/2-1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "ShaftBoreUpper"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "ChamferFrontUpper",
+    "diameter": "shaft_d+2.2",
+    "top_diameter": "shaft_d",
+    "height": 1.1,
+    "base": [
+     0,
+     "-depth_t/2-0.1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "name": "ChamferBackUpper",
+    "diameter": "shaft_d",
+    "top_diameter": "shaft_d+2.2",
+    "height": 1.1,
+    "base": [
+     0,
+     "depth_t/2-1",
+     "axis_h"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      "-depth_t/2-1",
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      -1
+     ]
+    },
+    "name": "FrontRoundLeftProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-tower_l/2+1",
+     "0-(top_h)"
+    ],
+    "through": [
+     "-tower_l/2+1-0.70710678",
+     "0-(top_h-1)-0.70710678"
+    ],
+    "end": [
+     "-tower_l/2",
+     "0-(top_h-1)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "-tower_l/2-0.1",
+      "0-(top_h-1)"
+     ],
+     [
+      "-tower_l/2-0.1",
+      "0-(top_h+0.1)"
+     ],
+     [
+      "-tower_l/2+1",
+      "0-(top_h+0.1)"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "depth_t+2",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "FrontRoundLeft"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      "-depth_t/2-1",
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      -1
+     ]
+    },
+    "name": "FrontRoundRightProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "tower_l/2-1",
+     "0-(top_h)"
+    ],
+    "through": [
+     "tower_l/2-1+0.70710678",
+     "0-(top_h-1)-0.70710678"
+    ],
+    "end": [
+     "tower_l/2",
+     "0-(top_h-1)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "tower_l/2+0.1",
+      "0-(top_h-1)"
+     ],
+     [
+      "tower_l/2+0.1",
+      "0-(top_h+0.1)"
+     ],
+     [
+      "tower_l/2-1",
+      "0-(top_h+0.1)"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "depth_t+2",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "FrontRoundRight"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "-tower_l/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "SideRoundBackProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "depth_t/2-1",
+     "top_h"
+    ],
+    "through": [
+     "depth_t/2-1+0.70710678",
+     "top_h-1+0.70710678"
+    ],
+    "end": [
+     "depth_t/2",
+     "top_h-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "depth_t/2+0.1",
+      "top_h-1"
+     ],
+     [
+      "depth_t/2+0.1",
+      "top_h+0.1"
+     ],
+     [
+      "depth_t/2-1",
+      "top_h+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "tower_l+2",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "SideRoundBack"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "-tower_l/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "SideRoundFrontProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-depth_t/2+1",
+     "top_h"
+    ],
+    "through": [
+     "-depth_t/2+1-0.70710678",
+     "top_h-1+0.70710678"
+    ],
+    "end": [
+     "-depth_t/2",
+     "top_h-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "-depth_t/2-0.1",
+      "top_h-1"
+     ],
+     [
+      "-depth_t/2-0.1",
+      "top_h+0.1"
+     ],
+     [
+      "-depth_t/2+1",
+      "top_h+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "tower_l+2",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "SideRoundFront"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "tower_l/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "FlangeRoundRightBackProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "depth_t/2-1",
+     "foot_s"
+    ],
+    "through": [
+     "depth_t/2-1+0.70710678",
+     "foot_s-1+0.70710678"
+    ],
+    "end": [
+     "depth_t/2",
+     "foot_s-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "depth_t/2+0.1",
+      "foot_s-1"
+     ],
+     [
+      "depth_t/2+0.1",
+      "foot_s+0.1"
+     ],
+     [
+      "depth_t/2-1",
+      "foot_s+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "(base_l-tower_l)/2+1",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "FlangeRoundRightBack"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "tower_l/2",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "FlangeRoundRightFrontProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-depth_t/2+1",
+     "foot_s"
+    ],
+    "through": [
+     "-depth_t/2+1-0.70710678",
+     "foot_s-1+0.70710678"
+    ],
+    "end": [
+     "-depth_t/2",
+     "foot_s-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "-depth_t/2-0.1",
+      "foot_s-1"
+     ],
+     [
+      "-depth_t/2-0.1",
+      "foot_s+0.1"
+     ],
+     [
+      "-depth_t/2+1",
+      "foot_s+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "(base_l-tower_l)/2+1",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "FlangeRoundRightFront"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "-base_l/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "FlangeRoundLeftBackProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "depth_t/2-1",
+     "foot_s"
+    ],
+    "through": [
+     "depth_t/2-1+0.70710678",
+     "foot_s-1+0.70710678"
+    ],
+    "end": [
+     "depth_t/2",
+     "foot_s-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "depth_t/2+0.1",
+      "foot_s-1"
+     ],
+     [
+      "depth_t/2+0.1",
+      "foot_s+0.1"
+     ],
+     [
+      "depth_t/2-1",
+      "foot_s+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "(base_l-tower_l)/2+1",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "FlangeRoundLeftBack"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "-base_l/2-1",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "FlangeRoundLeftFrontProfile"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-depth_t/2+1",
+     "foot_s"
+    ],
+    "through": [
+     "-depth_t/2+1-0.70710678",
+     "foot_s-1+0.70710678"
+    ],
+    "end": [
+     "-depth_t/2",
+     "foot_s-1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "-depth_t/2-0.1",
+      "foot_s-1"
+     ],
+     [
+      "-depth_t/2-0.1",
+      "foot_s+0.1"
+     ],
+     [
+      "-depth_t/2+1",
+      "foot_s+0.1"
+     ],
+     "a1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "(base_l-tower_l)/2+1",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "FlangeRoundLeftFront"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "clearance_d",
+    "height": "top_h-axis_h+1",
+    "base": [
+     "-screw_e/2",
+     0,
+     "axis_h"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "ScrewClearanceLeft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cbore_d",
+    "height": "cbore_l+1",
+    "base": [
+     "-screw_e/2",
+     0,
+     "top_h-cbore_l"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "ScrewCounterboreLeft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "clearance_d",
+    "height": "top_h-axis_h+1",
+    "base": [
+     "screw_e/2",
+     0,
+     "axis_h"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "ScrewClearanceRight"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cbore_d",
+    "height": "cbore_l+1",
+    "base": [
+     "screw_e/2",
+     0,
+     "top_h-cbore_l"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Upper block"
+    ],
+    "name": "ScrewCounterboreRight"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": "slit_c/2+11.8",
+    "base": [
+     "-screw_e/2",
+     0,
+     "axis_h-slit_c/2-11.8"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreLeftG6"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       -21.5,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M6",
+    "name": "ScrewThreadLeftG6",
+    "extent": "length",
+    "length": 9.6,
+    "from": [
+     -21.5,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": "slit_c/2+11.8",
+    "base": [
+     "screw_e/2",
+     0,
+     "axis_h-slit_c/2-11.8"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreRightG6"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       26.5,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M6",
+    "name": "ScrewThreadRightG6",
+    "extent": "length",
+    "length": 9.6,
+    "from": [
+     26.5,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadRightG6",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreRightG6",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadLeftG6",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreLeftG6",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.8,
+    "height": "slit_c/2+15.7",
+    "base": [
+     "-screw_e/2",
+     0,
+     "axis_h-slit_c/2-15.7"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreLeftG8S"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       -20.6,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M8",
+    "name": "ScrewThreadLeftG8S",
+    "extent": "length",
+    "length": 12.7,
+    "from": [
+     -20.6,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.8,
+    "height": "slit_c/2+15.7",
+    "base": [
+     "screw_e/2",
+     0,
+     "axis_h-slit_c/2-15.7"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreRightG8S"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       27.4,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M8",
+    "name": "ScrewThreadRightG8S",
+    "extent": "length",
+    "length": 12.7,
+    "from": [
+     27.4,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadRightG8S",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreRightG8S",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadLeftG8S",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreLeftG8S",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.8,
+    "height": "slit_c/2+19.7",
+    "base": [
+     "-screw_e/2",
+     0,
+     "axis_h-slit_c/2-19.7"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreLeftG8L"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       -20.6,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M8",
+    "name": "ScrewThreadLeftG8L",
+    "extent": "length",
+    "length": 15.9,
+    "from": [
+     -20.6,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6.8,
+    "height": "slit_c/2+19.7",
+    "base": [
+     "screw_e/2",
+     0,
+     "axis_h-slit_c/2-19.7"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "ScrewBoreRightG8L"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "faces": [
+     {
+      "body": "Lower block",
+      "point": [
+       27.4,
+       0,
+       28.0
+      ]
+     }
+    ],
+    "single_face_selection": true,
+    "designation": "M8",
+    "name": "ScrewThreadRightG8L",
+    "extent": "length",
+    "length": 15.9,
+    "from": [
+     27.4,
+     0,
+     1000.0
+    ]
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadRightG8L",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreRightG8L",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewThreadLeftG8L",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "ScrewBoreLeftG8L",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "-pitch_l/2",
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleMidLeft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "pitch_l/2",
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleMidRight"
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleMidRight",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleMidLeft",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "-pitch_l/2",
+     "-base_t1/2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleFrontLeft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "pitch_l/2",
+     "-base_t1/2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleFrontRight"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "-pitch_l/2",
+     "base_t1/2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleBackLeft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "foot_s+2",
+    "base": [
+     "pitch_l/2",
+     "base_t1/2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Lower block"
+    ],
+    "name": "BaseHoleBackRight"
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleBackRight",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleBackLeft",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleFrontRight",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "BaseHoleFrontLeft",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "shaft_d",
+     "axis_h",
+     "base_l",
+     "top_h",
+     "depth_t",
+     "base_t1",
+     "pitch_l",
+     "hole_d",
+     "tower_l",
+     "foot_s",
+     "screw_e",
+     "slit_c",
+     "cbore_d",
+     "clearance_d",
+     "cbore_l"
+    ],
+    "features": [
+     "ScrewBoreLeftG6",
+     "ScrewThreadLeftG6",
+     "ScrewBoreRightG6",
+     "ScrewThreadRightG6",
+     "ScrewBoreLeftG8S",
+     "ScrewThreadLeftG8S",
+     "ScrewBoreRightG8S",
+     "ScrewThreadRightG8S",
+     "ScrewBoreLeftG8L",
+     "ScrewThreadLeftG8L",
+     "ScrewBoreRightG8L",
+     "ScrewThreadRightG8L",
+     "BaseHoleMidLeft",
+     "BaseHoleMidRight",
+     "BaseHoleFrontLeft",
+     "BaseHoleFrontRight",
+     "BaseHoleBackLeft",
+     "BaseHoleBackRight"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "10",
+    "values": {
+     "param:shaft_d": "10",
+     "param:axis_h": "20",
+     "param:base_l": "62",
+     "param:top_h": "30",
+     "param:depth_t": "20",
+     "param:base_t1": "20",
+     "param:pitch_l": "50",
+     "param:hole_d": "6.6",
+     "param:tower_l": "38",
+     "param:foot_s": "6",
+     "param:screw_e": "24",
+     "param:slit_c": "2",
+     "param:cbore_d": "11",
+     "param:clearance_d": "6.6",
+     "param:cbore_l": "6.5",
+     "suppress:ScrewBoreLeftG6": false,
+     "suppress:ScrewThreadLeftG6": false,
+     "suppress:ScrewBoreRightG6": false,
+     "suppress:ScrewThreadRightG6": false,
+     "suppress:ScrewBoreLeftG8S": true,
+     "suppress:ScrewThreadLeftG8S": true,
+     "suppress:ScrewBoreRightG8S": true,
+     "suppress:ScrewThreadRightG8S": true,
+     "suppress:ScrewBoreLeftG8L": true,
+     "suppress:ScrewThreadLeftG8L": true,
+     "suppress:ScrewBoreRightG8L": true,
+     "suppress:ScrewThreadRightG8L": true,
+     "suppress:BaseHoleMidLeft": false,
+     "suppress:BaseHoleMidRight": false,
+     "suppress:BaseHoleFrontLeft": true,
+     "suppress:BaseHoleFrontRight": true,
+     "suppress:BaseHoleBackLeft": true,
+     "suppress:BaseHoleBackRight": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "12",
+    "values": {
+     "param:shaft_d": "12",
+     "param:axis_h": "20",
+     "param:base_l": "62",
+     "param:top_h": "30",
+     "param:depth_t": "20",
+     "param:base_t1": "20",
+     "param:pitch_l": "50",
+     "param:hole_d": "6.6",
+     "param:tower_l": "38",
+     "param:foot_s": "6",
+     "param:screw_e": "24",
+     "param:slit_c": "2",
+     "param:cbore_d": "11",
+     "param:clearance_d": "6.6",
+     "param:cbore_l": "6.5",
+     "suppress:ScrewBoreLeftG6": false,
+     "suppress:ScrewThreadLeftG6": false,
+     "suppress:ScrewBoreRightG6": false,
+     "suppress:ScrewThreadRightG6": false,
+     "suppress:ScrewBoreLeftG8S": true,
+     "suppress:ScrewThreadLeftG8S": true,
+     "suppress:ScrewBoreRightG8S": true,
+     "suppress:ScrewThreadRightG8S": true,
+     "suppress:ScrewBoreLeftG8L": true,
+     "suppress:ScrewThreadLeftG8L": true,
+     "suppress:ScrewBoreRightG8L": true,
+     "suppress:ScrewThreadRightG8L": true,
+     "suppress:BaseHoleMidLeft": false,
+     "suppress:BaseHoleMidRight": false,
+     "suppress:BaseHoleFrontLeft": true,
+     "suppress:BaseHoleFrontRight": true,
+     "suppress:BaseHoleBackLeft": true,
+     "suppress:BaseHoleBackRight": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "16",
+    "values": {
+     "param:shaft_d": "16",
+     "param:axis_h": "25",
+     "param:base_l": "62",
+     "param:top_h": "38",
+     "param:depth_t": "25",
+     "param:base_t1": "20",
+     "param:pitch_l": "50",
+     "param:hole_d": "6.6",
+     "param:tower_l": "38",
+     "param:foot_s": "6",
+     "param:screw_e": "25",
+     "param:slit_c": "2",
+     "param:cbore_d": "11",
+     "param:clearance_d": "6.6",
+     "param:cbore_l": "6.5",
+     "suppress:ScrewBoreLeftG6": false,
+     "suppress:ScrewThreadLeftG6": false,
+     "suppress:ScrewBoreRightG6": false,
+     "suppress:ScrewThreadRightG6": false,
+     "suppress:ScrewBoreLeftG8S": true,
+     "suppress:ScrewThreadLeftG8S": true,
+     "suppress:ScrewBoreRightG8S": true,
+     "suppress:ScrewThreadRightG8S": true,
+     "suppress:ScrewBoreLeftG8L": true,
+     "suppress:ScrewThreadLeftG8L": true,
+     "suppress:ScrewBoreRightG8L": true,
+     "suppress:ScrewThreadRightG8L": true,
+     "suppress:BaseHoleMidLeft": false,
+     "suppress:BaseHoleMidRight": false,
+     "suppress:BaseHoleFrontLeft": true,
+     "suppress:BaseHoleFrontRight": true,
+     "suppress:BaseHoleBackLeft": true,
+     "suppress:BaseHoleBackRight": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "20",
+    "values": {
+     "param:shaft_d": "20",
+     "param:axis_h": "30",
+     "param:base_l": "85",
+     "param:top_h": "48",
+     "param:depth_t": "30",
+     "param:base_t1": "15",
+     "param:pitch_l": "70",
+     "param:hole_d": "6.6",
+     "param:tower_l": "58",
+     "param:foot_s": "8",
+     "param:screw_e": "41",
+     "param:slit_c": "2",
+     "param:cbore_d": "14",
+     "param:clearance_d": "9",
+     "param:cbore_l": "9",
+     "suppress:ScrewBoreLeftG6": true,
+     "suppress:ScrewThreadLeftG6": true,
+     "suppress:ScrewBoreRightG6": true,
+     "suppress:ScrewThreadRightG6": true,
+     "suppress:ScrewBoreLeftG8S": false,
+     "suppress:ScrewThreadLeftG8S": false,
+     "suppress:ScrewBoreRightG8S": false,
+     "suppress:ScrewThreadRightG8S": false,
+     "suppress:ScrewBoreLeftG8L": true,
+     "suppress:ScrewThreadLeftG8L": true,
+     "suppress:ScrewBoreRightG8L": true,
+     "suppress:ScrewThreadRightG8L": true,
+     "suppress:BaseHoleMidLeft": true,
+     "suppress:BaseHoleMidRight": true,
+     "suppress:BaseHoleFrontLeft": false,
+     "suppress:BaseHoleFrontRight": false,
+     "suppress:BaseHoleBackLeft": false,
+     "suppress:BaseHoleBackRight": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "25",
+    "values": {
+     "param:shaft_d": "25",
+     "param:axis_h": "30",
+     "param:base_l": "85",
+     "param:top_h": "48",
+     "param:depth_t": "30",
+     "param:base_t1": "15",
+     "param:pitch_l": "70",
+     "param:hole_d": "6.6",
+     "param:tower_l": "58",
+     "param:foot_s": "8",
+     "param:screw_e": "41",
+     "param:slit_c": "2",
+     "param:cbore_d": "14",
+     "param:clearance_d": "9",
+     "param:cbore_l": "9",
+     "suppress:ScrewBoreLeftG6": true,
+     "suppress:ScrewThreadLeftG6": true,
+     "suppress:ScrewBoreRightG6": true,
+     "suppress:ScrewThreadRightG6": true,
+     "suppress:ScrewBoreLeftG8S": false,
+     "suppress:ScrewThreadLeftG8S": false,
+     "suppress:ScrewBoreRightG8S": false,
+     "suppress:ScrewThreadRightG8S": false,
+     "suppress:ScrewBoreLeftG8L": true,
+     "suppress:ScrewThreadLeftG8L": true,
+     "suppress:ScrewBoreRightG8L": true,
+     "suppress:ScrewThreadRightG8L": true,
+     "suppress:BaseHoleMidLeft": true,
+     "suppress:BaseHoleMidRight": true,
+     "suppress:BaseHoleFrontLeft": false,
+     "suppress:BaseHoleFrontRight": false,
+     "suppress:BaseHoleBackLeft": false,
+     "suppress:BaseHoleBackRight": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "30",
+    "values": {
+     "param:shaft_d": "30",
+     "param:axis_h": "30",
+     "param:base_l": "110",
+     "param:top_h": "53",
+     "param:depth_t": "40",
+     "param:base_t1": "20",
+     "param:pitch_l": "90",
+     "param:hole_d": "6.6",
+     "param:tower_l": "70",
+     "param:foot_s": "10",
+     "param:screw_e": "48",
+     "param:slit_c": "3",
+     "param:cbore_d": "14",
+     "param:clearance_d": "9",
+     "param:cbore_l": "9",
+     "suppress:ScrewBoreLeftG6": true,
+     "suppress:ScrewThreadLeftG6": true,
+     "suppress:ScrewBoreRightG6": true,
+     "suppress:ScrewThreadRightG6": true,
+     "suppress:ScrewBoreLeftG8S": true,
+     "suppress:ScrewThreadLeftG8S": true,
+     "suppress:ScrewBoreRightG8S": true,
+     "suppress:ScrewThreadRightG8S": true,
+     "suppress:ScrewBoreLeftG8L": false,
+     "suppress:ScrewThreadLeftG8L": false,
+     "suppress:ScrewBoreRightG8L": false,
+     "suppress:ScrewThreadRightG8L": false,
+     "suppress:BaseHoleMidLeft": true,
+     "suppress:BaseHoleMidRight": true,
+     "suppress:BaseHoleFrontLeft": false,
+     "suppress:BaseHoleFrontRight": false,
+     "suppress:BaseHoleBackLeft": false,
+     "suppress:BaseHoleBackRight": false
+    }
+   }
+  },
+  {
+   "command": "config.activate",
+   "params": {
+    "row": "30"
+   }
+  }
+ ]
+}

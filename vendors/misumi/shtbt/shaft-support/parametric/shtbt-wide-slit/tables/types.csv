@@ -1,0 +1,9 @@
+key,made,material,surface,accessories,fit,reason,nearest,page
+SHTCTN,yes,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,"H7, may become H8 depending on the machining condition",,,304
+SHTCMN,yes,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),"H7, may become H8 depending on the machining condition",,,304
+SHTCT,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,304
+SHTCM,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,304
+SHTCS,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,304
+SHTCA,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,304
+SHTCSN,no,,,,,the wide slit type is not printed in stainless steel,SHTCTN or SHTCMN,304
+SHTCAN,no,,,,,the wide slit type is not printed in aluminum,SHTCTN or SHTCMN,304
