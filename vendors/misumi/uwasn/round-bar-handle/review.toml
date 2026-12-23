@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "143ba24cbaa98f00c491245a9845655dc7653688"
+sources_hash = "sha256:ecdac120c0f1cba57198ccdf0b92c153ebb48cb9cdbeada078e56c8e57130f12"
+method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "UGFN L 40/53/70 with L1 = L + 10"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "L, L1, L2 of six sizes; L is the tab hole pitch, L2 is over the legs"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "L, P, L1 of eight sizes; P = L + 24, L1 = L + 38"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "types, materials, finishes and the pedestal accessories"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "bar 10, height 32, clearance 22, M4 depth 10 from the leg end"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "bar 10, 37 from tab top to grip underside, tab 4 x 17, hole 5.5, 10 to the end"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "37 above the pedestal, pedestal 16 x 28 x 5, 12 to the mounting hole, M5 depth 13 from the leg end, countersink top at the mounting hole and underside at the screw"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "drawn radii 14.03, 9.25 and 10.43 pt measured from the page paths; smallest printed scale of each figure, rounded down"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "appearance: about 3.25 pt at the top view's smallest scale"
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "not printed; appearance"
