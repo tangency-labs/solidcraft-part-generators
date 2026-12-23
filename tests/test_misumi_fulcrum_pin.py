@@ -239,5 +239,25 @@ class Recipes(unittest.TestCase):
             self.assertEqual(picked, 5 if 'slot' in path.name else 6, path.name)     # M3 to M8, and M10 at D15
 
 
+class ThreadSteps(unittest.TestCase):
+    def test_each_thread_is_added_at_its_own_size_row(self):
+        """With m_d alone set, the M6 end was as thick as the default 6 mm shoulder: one face, and SolidCraft 0.57 threaded the shoulder."""
+        for path in sorted(GEN.dir.glob('parametric/*/*.recipe.json')):
+            now, rows, threads = {}, [], []
+            for step in json.loads(path.read_text())['commands']:
+                name, values = step['command'], step['params']
+                if name in ('parameters.add', 'parameters.change'):
+                    now[values['name']] = values['expression']
+                elif name == 'config.row':
+                    rows.append({k.removeprefix('param:'): v for k, v in values['values'].items()})
+                elif name == 'solid.thread':
+                    threads.append((values['name'], dict(now)))
+            self.assertTrue(threads)
+            for thread, at in threads:
+                with self.subTest(design=path.parent.name, thread=thread):
+                    self.assertLess(float(at['m_d']), float(at['shaft_d']))
+                    self.assertTrue(any(all(at[k] == v for k, v in row.items() if k != 'thread_sel') for row in rows if row['thread_sel'] == at['m_d']))
+
+
 if __name__ == '__main__':
     unittest.main()
