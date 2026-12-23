@@ -54,6 +54,11 @@ fn not_step(name, d, page) {
     let text = name + ": D " + shown(d) + " mm is not a 0.5 mm step; the nearest are ";
     text + shown(down) + " and " + shown(down + 5) + " " + page
 }
+fn bad_number(name, letter, written, page) {
+    let text = name + ": " + letter;
+    text += " " + written;
+    text + " is not a number in 0.1 mm steps, such as 12 or 12.5 " + page
+}
 // Why the catalog does not offer the code, or "" when it does. The checker gives the same words (src/catalogue.py).
 fn problem(typ, texts) {
     let page = "(2019 US catalog p." + table("types", typ, "page").to_string() + ")";
@@ -64,8 +69,9 @@ fn problem(typ, texts) {
     for i in 0..letters.len() {
         let value = read_number(texts[i]);
         if value < 0 {
-            let text = name + ": " + letters[i] + " " + texts[i];
-            return text + " is not a number in 0.1 mm steps, such as 12 or 12.5 " + page;
+            let letter = letters[i];
+            let written = texts[i];
+            return bad_number(name, letter, written, page);
         }
         values.push(value);
     }

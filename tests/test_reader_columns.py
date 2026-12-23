@@ -17,7 +17,9 @@ NUT_COLUMNS = {"L_min", "L_max", "H"}
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
-       re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)')]
+       re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)'),
+       # tenths(table, row, column) is tnum in tenths of a millimeter (the stepped and grinding spacers).
+       re.compile(r'(?<![\w.])tenths\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)')]
 
 def reader_cells(src):
     return {m.groups() for p in PAT for m in p.finditer(src)}
