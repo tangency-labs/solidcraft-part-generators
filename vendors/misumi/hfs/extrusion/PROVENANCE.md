@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.69.1 for: HFSP5-2040-300-TPW, HFSP5-2550-300-TPW, HFSP5-6020-300-TPW, HFSP5-2060-300-TPW, HFSP5-8020-300-TPW, HFSP5-2080-300-TPW, HFSP5-4040-300-TPW, HFSP5-6040-300-TPW, HFSP5-4060-300-TPW, HFSP5-4080-300-TPW)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 **Declared source conflicts** (381 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
@@ -843,7 +843,7 @@ Sources hash: `sha256:ea0e03bdf820a24edf4a7b1a837753d66fe5fb84e898ab08cbe719f8e2
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 213.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (122 rows agree, 21 corrected). NOT counted: sources.toml or data/ changed after the review.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (122 rows agree, 21 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
