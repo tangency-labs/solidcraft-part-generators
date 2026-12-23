@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 3 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:3df8b9f761a1af0a3885c398cf2cce016f2f6e752fe729cb360196444f03dda0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a8b11b72a6ef318f01b113cc9a3eeb22ad3cb4e706603602bee93791bc378120` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -55,7 +55,7 @@ Sources hash: `sha256:3df8b9f761a1af0a3885c398cf2cce016f2f6e752fe729cb360196444f
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -76,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.geahb.spur-gear",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3df8b9f761a1af0a3885c398cf2cce016f2f6e752fe729cb360196444f03dda0"
+  "sources_hash": "sha256:a8b11b72a6ef318f01b113cc9a3eeb22ad3cb4e706603602bee93791bc378120"
 }
 ```
 

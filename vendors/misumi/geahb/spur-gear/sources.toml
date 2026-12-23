@@ -53,7 +53,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1481 Available Types; 1480 footnote"
 status = "published"
-note = "data/sizes.csv listed, stainless. 17 counts of the p.1480 table have no row on p.1481 and are refused."
+note = "data/sizes.csv listed, stainless. 17 counts of the p.1480 table have no row on p.1481 and are refused (the European catalog p.1505 table does not list them either)."
 
 [[dimension]]
 id = 4
@@ -73,7 +73,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1480 shape list, bore specification box, table and note"
 status = "published"
-note = "data/shapes.csv. The box prints Keyway + Tap (Shape B) and the list beside the table Shape B / Shape K: keyway bores in shape K are not offered."
+note = "data/shapes.csv. The box prints Keyway + Tap (Shape B) and the list beside the table Shape B / Shape K: keyway bores in shape K are not offered. The MISUMI European catalog p.1505 (in the K1 file) prints Shape B, Shape K in both places; it is not used while the US page disagrees with itself."
 
 [[dimension]]
 id = 6

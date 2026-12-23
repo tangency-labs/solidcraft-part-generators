@@ -25,6 +25,6 @@ Not modeled: chamfers, root fillet, undercut, backlash and the run-out of the te
 ## Refused
 
 17 tooth counts that the p.1480 table lists and Available Types on p.1481 does not (33, 39, 49, 51, 57, 63, 69, 76, 77, 78, 81, 88, 91,
-92, 96, 98, 99); keyway bores in shape K (the page disagrees with itself); bore 9N (no keyway size printed); any other face width.
+92, 96, 98, 99); keyway bores in shape K (p.1480 disagrees with itself; the European catalog p.1505 prints shapes B and K); bore 9N (no keyway size printed); any other face width.
 
 The keyway table comes from the MISUMI European catalog, because the US keyway page (P.1469) is not served.
