@@ -1,0 +1,2130 @@
+# Printed cells of p.1505 (standard lengths, in 2019_US_1504.pdf) and p.1506 (configurable lengths).
+# Not mapped, read from the rendered pages instead: L of RGEAB0.5, RGEAS0.8 to 1.5 and RGEAM0.5 and 1.0-300, d1 of RGEAS1.5 and 2.0
+# and d2 of RGEA3.0 (the text layer holds those cells in pieces at one origin), L of RGEA and RGEAR 1.5-300 and 2.5-100 (drawing
+# labels are reported on the same lines), the availability dots (column holes), the module labels of merged cells,
+# the stainless hole pitch B (one cell over eight rows, checked on module 2.0 only), sections of the p.1505 table (the same
+# W, H, h and P are checked on p.1506), types, end-tap sizes, drawing limits and the derived tap drills.
+
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 410, 990, 458]
+header_y = [440, 458]
+body_y = [410, 432]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEA"], module = ["1.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."300"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 410, 990, 458]
+header_y = [440, 458]
+body_y = [410, 432]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEA"], module = ["1.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+parenthetical_maximum = true
+[table.rules.L.by_key."300"]
+parenthetical_maximum = true
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 410, 990, 458]
+header_y = [440, 458]
+body_y = [410, 432]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["1.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 410, 990, 458]
+header_y = [440, 458]
+body_y = [410, 432]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAR"], module = ["1.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+literal_prefix = "30 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."300"]
+literal_prefix = "95 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 410, 990, 458]
+header_y = [440, 458]
+body_y = [410, 432]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEAR"], module = ["1.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+literal_prefix = "98.43 ("
+literal_suffix = ")"
+[table.rules.L.by_key."300"]
+literal_prefix = "298.45 ("
+literal_suffix = ")"
+[table.rules.L.by_key."500"]
+literal_prefix = "499.51("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 389, 990, 458]
+header_y = [440, 458]
+body_y = [389, 411]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEA"], module = ["1.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."300"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|500'
+key_header = "Nominal"
+region = [660, 389, 990, 458]
+header_y = [440, 458]
+body_y = [389, 411]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEA"], module = ["1.5"], nominal = ["100", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+parenthetical_maximum = true
+[table.rules.L.by_key."300"]
+parenthetical_maximum = true
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 389, 990, 458]
+header_y = [440, 458]
+body_y = [389, 411]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["1.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 389, 990, 458]
+header_y = [440, 458]
+body_y = [389, 411]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAR"], module = ["1.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+literal_prefix = "21 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."300"]
+literal_prefix = "63 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."500"]
+literal_prefix = "106 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|500'
+key_header = "Nominal"
+region = [660, 389, 990, 458]
+header_y = [440, 458]
+body_y = [389, 411]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEAR"], module = ["1.5"], nominal = ["100", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+literal_prefix = "97.64 ("
+literal_suffix = ")"
+[table.rules.L.by_key."300"]
+literal_prefix = "296.88 ("
+literal_suffix = ")"
+[table.rules.L.by_key."500"]
+literal_prefix = "499.51 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 367, 990, 458]
+header_y = [440, 458]
+body_y = [367, 389]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEA"], module = ["2.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."300"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 367, 990, 458]
+header_y = [440, 458]
+body_y = [367, 389]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEA"], module = ["2.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+parenthetical_maximum = true
+[table.rules.L.by_key."300"]
+parenthetical_maximum = true
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 367, 990, 458]
+header_y = [440, 458]
+body_y = [367, 389]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["2.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 367, 990, 458]
+header_y = [440, 458]
+body_y = [367, 389]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAR"], module = ["2.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+literal_prefix = "15 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."300"]
+literal_prefix = "47 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 367, 990, 458]
+header_y = [440, 458]
+body_y = [367, 389]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEAR"], module = ["2.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+literal_prefix = "96.85 ("
+literal_suffix = ")"
+[table.rules.L.by_key."300"]
+literal_prefix = "296.85 ("
+literal_suffix = ")"
+[table.rules.L.by_key."500"]
+literal_prefix = "496.37 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 346, 990, 458]
+header_y = [440, 458]
+body_y = [346, 368]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEA"], module = ["2.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."300"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 346, 990, 458]
+header_y = [440, 458]
+body_y = [346, 368]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEA"], module = ["2.5"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+parenthetical_maximum = true
+[table.rules.L.by_key."300"]
+parenthetical_maximum = true
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 346, 990, 458]
+header_y = [440, 458]
+body_y = [346, 368]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["2.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 346, 990, 458]
+header_y = [440, 458]
+body_y = [346, 368]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAR"], module = ["2.5"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+literal_prefix = "12 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."300"]
+literal_prefix = "38 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."500"]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 346, 990, 458]
+header_y = [440, 458]
+body_y = [346, 368]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEAR"], module = ["2.5"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+literal_prefix = "96 ("
+literal_suffix = ")"
+[table.rules.L.by_key."300"]
+literal_prefix = "296 ("
+literal_suffix = ")"
+[table.rules.L.by_key."500"]
+literal_prefix = "494.8 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEA"], module = ["3.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."300"]
+parenthetical_maximum = true
+[table.rules.teeth.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEA"], module = ["3.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+parenthetical_maximum = true
+[table.rules.L.by_key."300"]
+parenthetical_maximum = true
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["3.0"], nominal = ["100"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEA"], module = ["3.0"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "d2"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAR"], module = ["3.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.teeth.by_key."100"]
+literal_prefix = "10 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."300"]
+literal_prefix = "31 ("
+literal_suffix = ")"
+[table.rules.teeth.by_key."500"]
+literal_prefix = "53 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '100|300|500'
+key_header = "Nominal"
+region = [660, 325, 990, 458]
+header_y = [440, 458]
+body_y = [325, 347]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [770, 780]
+row_filter = {type = ["RGEAR"], module = ["3.0"], nominal = ["100", "300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."100"]
+literal_prefix = "95.29 ("
+literal_suffix = ")"
+[table.rules.L.by_key."300"]
+literal_prefix = "295.29 ("
+literal_suffix = ")"
+[table.rules.L.by_key."500"]
+literal_prefix = "499.51 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 315, 990, 458]
+header_y = [440, 458]
+body_y = [315, 321]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAB"], module = ["0.5"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 304, 990, 458]
+header_y = [440, 458]
+body_y = [304, 310]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAB"], module = ["0.8"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 304, 990, 458]
+header_y = [440, 458]
+body_y = [304, 310]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAB"], module = ["0.8"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 296, 990, 458]
+header_y = [440, 458]
+body_y = [296, 302]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["0.5"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 296, 990, 458]
+header_y = [440, 458]
+body_y = [296, 302]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAS"], module = ["0.5"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 289, 990, 458]
+header_y = [440, 458]
+body_y = [289, 295]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["0.8"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 275, 990, 458]
+header_y = [440, 458]
+body_y = [275, 287]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["1.0"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 275, 990, 458]
+header_y = [440, 458]
+body_y = [275, 287]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAS"], module = ["1.0"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 261, 990, 458]
+header_y = [440, 458]
+body_y = [261, 273]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["1.5"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 261, 990, 458]
+header_y = [440, 458]
+body_y = [261, 273]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAS"], module = ["1.5"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1"]
+[table.columns]
+M = "M"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 247, 990, 458]
+header_y = [440, 458]
+body_y = [247, 259]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["2.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 247, 990, 458]
+header_y = [440, 458]
+body_y = [247, 259]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAS"], module = ["2.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 247, 990, 458]
+header_y = [440, 458]
+body_y = [247, 259]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAS"], module = ["2.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "d1"]
+[table.columns]
+B = "B"
+M = "M"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 232, 990, 458]
+header_y = [440, 458]
+body_y = [232, 244]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["2.5"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 232, 990, 458]
+header_y = [440, 458]
+body_y = [232, 244]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAS"], module = ["2.5"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 232, 990, 458]
+header_y = [440, 458]
+body_y = [232, 244]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAS"], module = ["2.5"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 218, 990, 458]
+header_y = [440, 458]
+body_y = [218, 230]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAS"], module = ["3.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 218, 990, 458]
+header_y = [440, 458]
+body_y = [218, 230]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAS"], module = ["3.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500|1000'
+key_header = "Nominal"
+region = [660, 218, 990, 458]
+header_y = [440, 458]
+body_y = [218, 230]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAS"], module = ["3.0"], nominal = ["500", "1000"]}
+anchors = ["P", "W", "H", "h", "B"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 186, 990, 458]
+header_y = [440, 458]
+body_y = [186, 198]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAM"], module = ["1.0"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 186, 990, 458]
+header_y = [440, 458]
+body_y = [186, 198]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAM"], module = ["1.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+parenthetical_maximum = true
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300|500'
+key_header = "Nominal"
+region = [660, 186, 990, 458]
+header_y = [440, 458]
+body_y = [186, 198]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [870, 990]
+row_filter = {type = ["RGEAM"], module = ["1.0"], nominal = ["300", "500"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+B = "B"
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+K = "K"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 210, 990, 458]
+header_y = [440, 458]
+body_y = [210, 216]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAM"], module = ["0.5"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 202, 990, 458]
+header_y = [440, 458]
+body_y = [202, 208]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAM"], module = ["0.8"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '300'
+key_header = "Nominal"
+region = [660, 202, 990, 458]
+header_y = [440, 458]
+body_y = [202, 208]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAM"], module = ["0.8"], nominal = ["300"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 185, 990, 458]
+header_y = [440, 458]
+body_y = [185, 191]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAMR"], module = ["1.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 185, 990, 458]
+header_y = [440, 458]
+body_y = [185, 191]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAMR"], module = ["1.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+literal_prefix = "499.51 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 176, 990, 458]
+header_y = [440, 458]
+body_y = [176, 182]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAMR"], module = ["1.5"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 176, 990, 458]
+header_y = [440, 458]
+body_y = [176, 182]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAMR"], module = ["1.5"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+literal_prefix = "("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 168, 990, 458]
+header_y = [440, 458]
+body_y = [168, 174]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAMR"], module = ["2.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 168, 990, 458]
+header_y = [440, 458]
+body_y = [168, 174]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAMR"], module = ["2.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+literal_prefix = "("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 159, 990, 458]
+header_y = [440, 458]
+body_y = [159, 165]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAMR"], module = ["2.5"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 159, 990, 458]
+header_y = [440, 458]
+body_y = [159, 165]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAMR"], module = ["2.5"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+literal_prefix = "("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 151, 990, 458]
+header_y = [440, 458]
+body_y = [151, 157]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [740, 762]
+row_filter = {type = ["RGEAMR"], module = ["3.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+teeth = "Teeth"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1504"
+page = 1505
+pdf_page = 1
+key_template = "{nominal}"
+row_pattern = '500'
+key_header = "Nominal"
+region = [660, 151, 990, 458]
+header_y = [440, 458]
+body_y = [151, 157]
+key_x = [668, 680]
+shared_distance = 12
+body_x = [775, 785]
+row_filter = {type = ["RGEAMR"], module = ["3.0"], nominal = ["500"]}
+anchors = ["P", "W", "H", "h", "B", "d1", "d2", "M"]
+[table.columns]
+L = "L"
+[table.header_bands]
+"B" = [455.5, 456.5]
+"M" = [452.5, 453.5]
+[table.rules.L.by_key."500"]
+literal_prefix = "("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/sections.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+row_page = 1505
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 362, 545, 412]
+header_y = [398, 412]
+body_y = [362, 397]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {key = ["1.0-10x12", "1.5-15x20", "2.0-20x25", "2.5-25x30", "3.0-30x35"]}
+anchors = ["d1", "d2", "M", "L", "Hole Position ABC"]
+[table.columns]
+P = "P"
+W = "W"
+H = "H"
+h = "h"
+
+[[table]]
+csv = "data/sections.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+row_page = 1505
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 334, 545, 412]
+header_y = [398, 412]
+body_y = [334, 346]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {key = ["0.5-3x9", "0.8-4x10"]}
+anchors = ["d1", "d2", "M", "L", "Hole Position ABC"]
+[table.columns]
+P = "P"
+W = "W"
+H = "H"
+h = "h"
+
+[[table]]
+csv = "data/sections.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+row_page = 1505
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 292, 545, 412]
+header_y = [398, 412]
+body_y = [292, 332]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {key = ["1.0-10x10", "1.5-15x15", "2.0-20x20", "2.5-25x25", "3.0-30x30"]}
+anchors = ["d1", "d2", "M", "L", "Hole Position ABC"]
+[table.columns]
+P = "P"
+W = "W"
+H = "H"
+h = "h"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 362, 545, 412]
+header_y = [398, 412]
+body_y = [362, 397]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {type = ["RGEAL"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 301, 545, 412]
+header_y = [398, 412]
+body_y = [301, 325]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {type = ["RGEASL"], module = ["1.5", "2.0", "2.5"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 292, 545, 412]
+header_y = [398, 412]
+body_y = [292, 299]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {type = ["RGEASL"], module = ["3.0"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 326, 545, 412]
+header_y = [398, 412]
+body_y = [326, 332]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {type = ["RGEASL"], module = ["1.0"]}
+anchors = ["P", "W", "H", "h", "d1", "d2"]
+[table.columns]
+M = "M"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 270, 545, 412]
+header_y = [398, 412]
+body_y = [270, 276]
+key_x = [110, 130]
+shared_distance = 12
+row_filter = {type = ["RGEAML"], module = ["1.0"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 362, 545, 412]
+header_y = [398, 412]
+body_y = [362, 397]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAL"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 362, 545, 412]
+header_y = [398, 412]
+body_y = [362, 397]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAL"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 347, 545, 412]
+header_y = [398, 412]
+body_y = [347, 360]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEABL"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 347, 545, 412]
+header_y = [398, 412]
+body_y = [347, 360]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEABL"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 334, 545, 412]
+header_y = [398, 412]
+body_y = [334, 346]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEASL"], module = ["0.5", "0.8"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 334, 545, 412]
+header_y = [398, 412]
+body_y = [334, 346]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEASL"], module = ["0.5", "0.8"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 292, 545, 412]
+header_y = [398, 412]
+body_y = [292, 332]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEASL"], module = ["1.0", "1.5", "2.0", "2.5", "3.0"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 292, 545, 412]
+header_y = [398, 412]
+body_y = [292, 332]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEASL"], module = ["1.0", "1.5", "2.0", "2.5", "3.0"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 278, 545, 412]
+header_y = [398, 412]
+body_y = [278, 290]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAML"], module = ["0.5", "0.8"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 278, 545, 412]
+header_y = [398, 412]
+body_y = [278, 290]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAML"], module = ["0.5", "0.8"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 270, 545, 412]
+header_y = [398, 412]
+body_y = [270, 276]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAML"], module = ["1.0"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_min = "L"
+[table.rules.l_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [100, 270, 545, 412]
+header_y = [398, 412]
+body_y = [270, 276]
+key_x = [110, 130]
+shared_distance = 45
+row_filter = {type = ["RGEAML"], module = ["1.0"]}
+anchors = ["Hole Position ABC", "P"]
+[table.columns]
+l_max = "L"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 204, 545, 255]
+header_y = [240, 255]
+body_y = [204, 238]
+key_x = [90, 105]
+shared_distance = 12
+row_filter = {type = ["LRGEA"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 174, 545, 255]
+header_y = [240, 255]
+body_y = [174, 202]
+key_x = [90, 105]
+shared_distance = 12
+row_filter = {type = ["LRGEAS"]}
+anchors = ["P", "W", "H", "h"]
+[table.columns]
+M = "M"
+d1 = "d1"
+d2 = "d2"
+Z1 = "Z1"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 231, 545, 255]
+header_y = [240, 255]
+body_y = [231, 238]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEA"], module = ["1.0"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_min = "K"
+[table.rules.k_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 231, 545, 255]
+header_y = [240, 255]
+body_y = [231, 238]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEA"], module = ["1.0"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_max = "K"
+[table.rules.k_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 204, 545, 255]
+header_y = [240, 255]
+body_y = [204, 230]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEA"], module = ["1.5", "2.0", "2.5", "3.0"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_min = "K"
+[table.rules.k_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 204, 545, 255]
+header_y = [240, 255]
+body_y = [204, 230]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEA"], module = ["1.5", "2.0", "2.5", "3.0"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_max = "K"
+[table.rules.k_max]
+range_part = "max"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 174, 545, 255]
+header_y = [240, 255]
+body_y = [174, 202]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEAS"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_min = "K"
+[table.rules.k_min]
+range_part = "min"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1506"
+page = 1506
+pdf_page = 1
+key_template = "{module}"
+row_pattern = '0\.5|0\.8|1\.0|1\.5|2\.0|2\.5|3\.0'
+key_header = "Module"
+region = [85, 174, 545, 255]
+header_y = [240, 255]
+body_y = [174, 202]
+key_x = [90, 105]
+shared_distance = 45
+row_filter = {type = ["LRGEAS"]}
+anchors = ["L", "B (Hole Pitch)"]
+[table.columns]
+k_max = "K"
+[table.rules.k_max]
+range_part = "max"

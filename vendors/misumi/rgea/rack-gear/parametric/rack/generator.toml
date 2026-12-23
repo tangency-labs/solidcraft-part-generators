@@ -1,0 +1,12 @@
+format = "solidcraft-generator/2"
+id = "rack"
+name = "MISUMI rack gears"
+license = "CC0-1.0"
+model = "rack.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RGEA", "RGEAR", "RGEAS", "RGEAB", "RGEAM", "RGEAMR", "RGEAL", "RGEABL", "RGEASL", "RGEAML", "LRGEA", "LRGEAS"] }
+tail = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{tail}'

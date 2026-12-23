@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "9e9f843c8ba660003aad27b890baba8960a45c8b"
+sources_hash = "sha256:11aaedf4f0d5b3f656b3b019a0ec51e38dbcd03f12c31e823d611585944794dd"
+method = "Rendered pages 1505, 1506 and 2409 (pinned sha256 matches) and enlarged the drawings. Read letters, faces, tables, marks and footnotes from the images before opening data/, readers, recipe or checker; then compared data/ with that reading and the text layer (table-check.toml), and followed the values through both readers and the recipe to the checker in tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "p.1505: every row of the table (teeth, L and the economy values in parentheses, P, W, H, h, B, M, d1, d2, Z1, K, the dots) agrees. The page was cited as 1504; the file holds pages 1504 and 1505 and the racks are on 1505. RGEA 2.5 and 3.0 print M5, unlike RGEAS and RGEAL: kept as printed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1506: both tables agree, cell by cell; RGEASL1.0 offers N, HT and ST only and prints no d1, d2, Z1. The number-of-holes table ends at L 980, the heading says 980 or 1980 and the example uses 1800: lengths above 980 stay left out and the refusal now says why."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.1505, 1506: P/2 from the end face to the first crest center, at both ends on p.1505 and at the left end on p.1506; H to the tips, h to the pitch line, H - h = module. Where L is no whole number of pitches the page does not say which end differs; keeping P/2 at x = 0 is a choice, stated in the README."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "pp.1505, 1506: counterbore and side holes on the face of the front view at h/2, bottom holes from below, M x 1.5, F, A, B, C and their limits agree. Corrected: hole machinings with more than three holes are plain tap drill holes; the RGEAS1.0-Z root no longer just touches the counterbore; the refusal of holes that open an end face or meet says it is our own limit."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "pp.1505, 1506: MC and WMC sizes by module, M x 2 at h/2, no M4 at module 1.0 in stainless steel, A, F and L-A-B-C at least 30 (p.1506). The boxes name no types, so the economy types keep them. p.1505 prints no 30 mm limit; no standard rack comes near it."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.1505, 1506: pressure angle 20 degrees and the module in the headings; straight flanks, tooth thickness half the pitch on the pitch line. The accuracy class (JIS B 1702) is not modeled."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2409: coarse pitches 0.5, 0.7, 0.8, 1.0, 1.25 and 1.5 for M3 to M10; tap drill = nominal less pitch, rounded to 0.1."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "No depth is printed and the drawings are schematic. 1.25 x module is accepted because the pages print 20 degrees and the module; it is now labeled a standard tooth form, not printed, and not tied to the spur gears."

@@ -180,3 +180,18 @@ Refused as not modeled: the precision types (`V` prefix), every other alteration
 
 Refused: any D or H the page does not print (the refusal names the list, and the HC code when the height lies inside the range), HC with a wide
 type, H and HC together, and wide types the page does not print (SHSBN, SHSAN, SHSBAN, SHSBKN).
+
+## misumi.rgea.rack-gear
+
+`{type}{module}-{nominal}-{holes}[-{alteration}]` (p.1504), `{type}{module}{holes}-{L}[-A{a}[-B{b}[-C{c}]]][-{alteration}]` (RGEAL types,
+p.1506) or `{type}{module}{holes}-{L}[-K{k}-B{b}][-{alteration}]` (LRGEA types, p.1506), for example `RGEA1.0-500-A`,
+`RGEAL2.0Z-300-A50-B100-C100-MC4` or `LRGEA2.0ST-900-K5-B200`. Source: MISUMI FA catalog 2019 US, pp.1504 and 1506.
+
+| Field | Values | Page |
+| --- | --- | --- |
+| type | RGEA, RGEAR (economy), RGEAS, RGEAB, RGEAM, RGEAMR (economy); RGEAL, RGEABL, RGEASL, RGEAML; LRGEA, LRGEAS | tables |
+| module | 0.5, 0.8, 1.0, 1.5, 2.0, 2.5, 3.0, as each type offers | tables |
+| nominal | 100, 300, 500 or 1000, as printed per type and module | p.1504 |
+| holes | N, A, ST, Z (p.1504); N, HT, ST, Z (p.1506) | Available Types and tables |
+| L, A, B, C, K | whole mm; L 20 to 480 (280 for module 0.5 and 0.8 without holes) or 500 to 980; A, B, C 5 to 475; K 2 to 6 or 12; B 50 to 500 | p.1506 |
+| alteration | MC or WMC with M 3, 4 (module 1.0) or 4, 5, 6 (1.5 to 3.0) | alterations |
