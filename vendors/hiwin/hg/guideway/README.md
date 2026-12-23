@@ -1,21 +1,25 @@
 # HIWIN HG guideway
 
 Coverage: HGR top- and bottom-mounted rails, HGH and HGL square blocks, HGW
-flange blocks and single-rail assemblies. Version 0.1.2.
+flange blocks and single-rail assemblies. Version 0.2.0.
 
 Source: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-1,
 printed pp.22-43. Model-number rules are on pp.22-23, rail-length rules on p.37,
 HGH dimensions on p.38, HGL dimensions on p.39, HGW dimensions on pp.40-42 and bottom-mounted rails on p.43.
 Every retained table row cites S7. The checker reads data independently of the recipe.
 
-Modeled from the printed columns: T (the recessed side face starts this far
-below the top), T1 (flange thickness, HGW), T2 (boss thickness at the mounting
+Modeled from the printed columns: T (the recessed left side face, seen from the
+grease nipple end, starts this far below the top; the right face is not stepped), T1 (flange thickness, HGW), T2 (boss thickness at the mounting
 holes, HGW B and C), the thread depth l (HGH, HGL) and the mounting pattern.
 A-type flange holes run through T1; B and C holes run through T2.
 
 Appearance, approximate (measured on the size 25 views, which are drawn to
 scale, and scaled for other sizes): the depth of the side step, the body width
 below the flange, the end-cap width and the screw clearance under each hole.
+
+Limits (end views, size 25): the side step leaves the face on a 45-degree slope, 0.3 mm on `HGH` and `HGL` (pp.38-39) and 0.7 mm
+on `HGW` (pp.40-42), where the model has a square step; the shallow recesses in the top face have 45-degree walls 0.5 mm deep
+(pp.38-42), which the model does not slope.
 
 Not modeled: block ball raceways, block chamfers, the sloped flange underside, seals,
 screws, detailed end caps, accuracy and preload effects and special options. End
@@ -27,11 +31,20 @@ a GAP because balls, seals, end caps and block raceways are omitted. Overlays ar
 diagnostic: rail end face (p.43) and the block front view of each family and
 mounting type (pp.38-42), each with its scale ratio and half-stroke uncertainty.
 
-The independent checker measures T and T1 from the side edges, T1 or T2 from
+The independent checker measures T and T1 from the side edges, left and right as
+seen from the nipple end (a step on the right fails); it takes T1 or T2 from
 the hole boundaries, K1 and K2 on separate top and side ports, G as the fitting
 projection, and H2/H3 from the top to the fitting and side-port axes. Port
 diameters and depths and fitting shape are appearance, approximate. Checks cover the retained catalog tables and static recipe contracts. Geometry
 validation runs in CI; no full drawing compliance is claimed.
+
+## Shape revisions
+
+A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the
+newest shape (`docs/designs.md`, "Shape revisions"). `hg-guideway`:
+
+- 1: as first released; the blocks step in below T on both sides.
+- 2 (0.2.0): the blocks step in on the left side only, seen from the grease nipple end, as pp.38-42 draw them.
 
 No public proof or preview is claimed. Mass and omitted geometry remain declared gaps.
 Not made, endorsed or checked by HIWIN.

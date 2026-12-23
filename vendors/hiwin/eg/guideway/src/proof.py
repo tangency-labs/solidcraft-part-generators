@@ -108,6 +108,9 @@ def outline(code, pdf, spec):
     # SVG raster coordinates point down; vector coordinates point up.
     result['raster_transform'] = [scale_x, 0, 0, scale_y,
                                   ox*(1-scale_x), oy*(scale_y-1)]
+    # The block views look from the grease nipple end (-X), a section on an X plane from +X.
+    if parse(code).kind == 'block':
+        result = dr.mirrored(result)
     result['clip_mm'] = [point(q) for q in result['clip_mm']]
     return result
 
