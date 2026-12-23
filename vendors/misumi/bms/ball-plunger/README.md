@@ -30,8 +30,8 @@ The body and the ball are separate bodies, and so are both nuts of the load adju
 - **Printed and checked:** the thread M with its designation, the ball d, S, L, the hex socket B and l, the h hole of the roller types, the slot
   width a, and for the load adjustable types the inner thread M2 and its depth l, the nuts and their hexagons, and C.
 - **Scaled from the drawing, not checked:** the slot depth of the plastic resin types and the length of the h hole.
-- **Not drawn, no size printed:** spring, spacer, sub balls, the bore for ball and spring, end chamfers, the cone below the hex socket, and
-  the screwdriver slits of `BPCF` and `NPCF`.
+- **Not drawn, no size printed:** spring, spacer, sub balls and the cup that holds them (with the small
+  hole in its floor), the bore for ball and spring, end chamfers, the cone below the hex socket, and the screwdriver slits of `BPCF` and `NPCF`.
 - **Stated on the part, not checked:** load, material, ball material, spring material, surface treatment.
 
 The nuts of `BPCF` and `NPCF` are drawn at C, the position at shipping. The ball is drawn at the minimum load.

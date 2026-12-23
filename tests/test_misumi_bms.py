@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 import re
 import sys
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -329,6 +330,13 @@ class Geometry(unittest.TestCase):
             shape = built(code)
             rows = checker.evaluate(GEN.parse(code), {'bodies': list(shape.box.values())}, shape.faces, shape.edges, shape.threads).rows
             self.assertLessEqual(names, {r[1] for r in rows if r[0] == 'GAP'}, code)
+
+    def test_every_drawn_part_left_out_is_named(self):
+        # The roller figure draws a cup around the sub balls, with a small hole through its floor; the adjustable slits are on the
+        # tip by the page's note.
+        text = ' '.join(tomllib.loads((GEN.dir / 'generator.toml').read_text())['guarantee']['not_guaranteed'])
+        self.assertIn('cup that holds the sub balls', text)
+        self.assertIn('note puts them on the tip', text)
 
 
 class Recipes(unittest.TestCase):

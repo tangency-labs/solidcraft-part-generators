@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -62,18 +62,18 @@ Sources hash: `sha256:9e7f1591badd1bbcbf6f6f12f35d5ca26ef4b2acfc6ae2f9bc7c99df38
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 31.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (12 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The spring, the spacer, the sub balls of the roller types and the bore that holds ball and spring have no printed size and are not drawn: the body is solid with a seat the size of the ball. The crimped mouth is not drawn; the ball stands S out of a flat end face.
+- The spring, the spacer, the sub balls of the roller types, the cup that holds the sub balls (drawn with a small hole through its floor) and the bore that holds ball and spring have no printed size and are not drawn: the body is solid with a seat the size of the ball. The crimped mouth is not drawn; the ball stands S out of a flat end face.
 - The end chamfers of the body and the cone or dome below the hex socket are drawn on the page without a size and are left out.
 - BPRM and BPRJ: the length of the h hole between socket and spring space (0.5 to 1.8 mm) is not printed. It is scaled from the drawing against S, L and l, the smallest result rounded down to 0.1 mm (appearance, approximate); it ends in the solid body.
 - BSMN, BSZN, BNMN, BNZN: the slot depth (0.2 mm for M6, 0.3 mm for M8 and M10) is not printed. It is scaled from the drawing against S and L, the smallest result rounded down to 0.1 mm (appearance, approximate); a real slot may be deeper.
-- BPCF and NPCF: the screwdriver slits are not drawn. The page prints no width or depth, its end view shows them on the nut side and its photo on the ball side.
+- BPCF and NPCF: the screwdriver slits are not drawn. The page prints no width or depth, its note puts them on the tip and its photo shows them on the ball side, while its end view draws them over the nuts.
 - BPCF and NPCF: the nuts sit at the printed C, the position at shipping, printed with a tolerance of +1/0 mm; the user moves them. The bore ends at the end of the M2 thread. The drill of that thread and the outside of the nuts are M2 less the pitch, not printed (appearance, approximate).
 - BMS, BSM, BSZF, BSX, NBSS, NBSM, NBSZ and NBSX from M5: a note on the page implies a screwdriver groove on the body tip; no drawing or size is given, so it is not drawn.
 - L is drawn at its nominal value, the upper end of the printed 0/-0.5 mm (no tolerance is printed for BPRM, BPRJ and BPK). The ball is drawn at the minimum load, S out.
