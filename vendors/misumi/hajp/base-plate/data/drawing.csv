@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+cb_hole,9,through hole under the counterbores of HAJPC and HAJPCS 6060,S1,2921,labelled
+cb_d,14,counterbore diameter of HAJPC and HAJPCS 6060,S1,2921,labelled
+cb_depth,4,counterbore depth of HAJPC and HAJPCS 6060,S1,2921,labelled
+cb_edge,42,"counterbored holes of HAJPC and HAJPCS 6060: one from the right edge, one from the top edge",S1,2921,labelled
+center_M,12,thread at the center of HAJPD and HAJPDS,S1,2921,labelled
