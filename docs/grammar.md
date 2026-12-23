@@ -264,6 +264,18 @@ clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes a
 Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15S, 15 and 20 (the printed pilot D is wider than the
 flange or differs from the other tables of the same flange) and -SET on a support-side type.
 
+## misumi.cfu.cam-follower
+
+`{type}{d}-{D}`, for example `CFUR10-22`. Source: MISUMI FA catalog 2019 US, pp.1070 and 1071.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | crowned outer ring: CFUR, CFURS, CFURC (with seal), CFU, CFUS (without); flat: CFFR, CFFRS, CFFRC (with seal), CFR, CFRS (without) | p.1070 type tables |
+| d-D | 5-13, 6-16, 8-19, 10-22, 10-26 | p.1070 size tables |
+
+Refused: any other d or D (with the printed list), CFUC and CFRC (the low dust form is printed with a seal only), and d 12 and above,
+which p.1071 changed to new part types (named in the refusal, not modeled).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

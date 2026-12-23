@@ -1,0 +1,50 @@
+id = "misumi.cfu.cam-follower"
+name = "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CFUR10-22"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cam follower", "Track roller", "Stud type track roller", "CFUR", "CFFR"]
+keywords = ["cam follower", "track roller", "stud roller", "needle roller", "bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "crowned-cam-follower"
+generator  = "crowned-cam-follower"
+pattern    = '^(?P<type>CFUR[SC]?|CFUS?)(?P<d>\d{1,2})-(?P<outer>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", outer_code = "{outer}" }
+examples          = ["CFUR10-22", "CFUS5-13"]
+negative_examples = ["CFUR10", "CFUH12-30", "CFFR10-22"]
+
+[[declares.matches]]
+id         = "flat-cam-follower"
+generator  = "flat-cam-follower"
+pattern    = '^(?P<type>CFFR[SC]?|CFRS?)(?P<d>\d{1,2})-(?P<outer>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", outer_code = "{outer}" }
+examples          = ["CFFRC10-26", "CFR6-16"]
+negative_examples = ["CFFR10", "CFFH12-30", "CFUR10-22"]
+
+[inputs]
+part_type = { choices = ["CFUR", "CFURS", "CFURC", "CFU", "CFUS", "CFFR", "CFFRS", "CFFRC", "CFR", "CFRS"] }
+
+[guarantee]
+not_guaranteed = [
+  "The follower is one solid. The needle rollers, the outer ring bore, the gap between the ring and the side plates, the seals and the fit that lets the ring turn are not modeled.",
+  "The side plate diameter is scaled from the drawing (appearance, approximate): the page prints none. Do not use it for a seating face; the page prints f (Min.) for that.",
+  "The grease hole depth is scaled from the drawing against printed dimensions (appearance, approximate), drawn with a flat bottom; the drill point and the passages behind it are not modeled.",
+  "The chamfers on the side plates and on the thread end, the reliefs on the stud and the screwdriver slot that the photo shows on the head are not modeled: the page prints no size.",
+  "Diameters and widths are drawn at their nominal values; d h7, D, and B are one-sided limits in the data and are not applied to the shape.",
+  "The hex nut that is supplied, material, seal, load ratings, speed and mass are not checked. The catalog's installation figure dimension f (Min.) belongs to the mounting part.",
+  "Cam followers d 12 and above (new part types) and the d 3 and 4 sizes of the load table are not offered by this generator."
+]
