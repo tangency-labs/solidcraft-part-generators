@@ -89,7 +89,7 @@ source = ["S1"]
 source_text = "scaled from the drawing"
 page = "1110 and 1111 drawings"
 status = "derived"
-note = "data/scaled.csv. Not printed. The drawn size is scaled against every printed length of the same figure in that direction, the smallest result rounded down to 0.1 mm; the tongue width of MFJ and MFJC is held to the printed spacer slot W. Appearance, approximate."
+note = "data/scaled.csv. Not printed. The drawn size is scaled against every printed length of the same figure in that direction, the smallest result rounded down to 0.1 mm; the tongue width of MFJ and MFJC is held to the printed spacer slot W. For the MFJCGWK ring groove the depth is what is scaled this way (the diameter left is D less twice the depth). The groove is read as a full ring from the side view; the end views draw no circle for it. Appearance, approximate."
 
 [[dimension]]
 id = 9

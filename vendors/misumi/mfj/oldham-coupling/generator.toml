@@ -66,9 +66,9 @@ not_guaranteed = [
   "MFJ, MFJC and their keyed types: the spacer is the printed MFJS spacer; its position is assumed: L less two l less T leaves 2 mm, taken as 1 mm on each side. The page draws the hubs touching the spacer and prints no clearance.",
   "Threads are plain cylinders at the thread size M: no helix or pitch, and the screws are not drawn.",
   "Clamping types: slit width, screw clearance bore, head bore and head seat are not printed; they are scaled from the drawing (approximate).",
-  "MFJCGWK: the ring groove (place, width and the diameter left) and the round hole at the end of each slit are not printed; they are scaled from the drawing (approximate).",
+  "MFJCGWK: the ring groove (place, width and the diameter left) and the round hole at the end of each slit are not printed; they are scaled from the drawing (approximate). The groove is taken to run all the way round, as the side view suggests; the end views do not show it.",
   "Which way the tongues, keyways, set screws, slits and screw heads point follows the drawings. The only angle the catalog prints for it is the 45 degrees of the MFJCGWK keyway.",
-  "LK and RK: the alteration figure shows one end only, so each keyway is clocked as on the keyed type of the same hub; a 45 degree note on the MFJ figure is not understood and nothing is turned by it.",
+  "LK and RK: the alteration figure shows one end only, so each keyway is clocked as on the keyed type of the same hub; a 45 degree note on the MFJ figure points at the set screw hole over the keyway, gives no angle between two drawn things, and nothing is turned by it.",
   "Hub end chamfers are drawn without a size and are left out. The MFJS spacer on its own is not modeled.",
   "Tolerances (H8 bores, keyway limits), torque, mass, misalignment and speed values are not geometry and are never checked."
 ]

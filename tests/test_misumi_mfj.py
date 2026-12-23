@@ -229,11 +229,16 @@ class Printed(unittest.TestCase):
         """MFJCGWK: its own drawing (cg the side view, cgend the d1 end view)."""
         D, d3, L, l, F, A = (float(row[c]) for c in ('D', 'd3', 'L', 'l', 'F', 'A'))
         across, along = {'D': D, 'd3': d3}, {'L': L, 'l': l, 'F': F}
-        for name, printed in (('tongue_w', across), ('slit_w', across), ('groove_d', across), ('tongue_l', along),
+        for name, printed in (('tongue_w', across), ('slit_w', across), ('tongue_l', along),
                               ('relief_x', along), ('groove_x', along), ('groove_w', along), ('relief_d', {**across, **along})):
             self.assertEqual(float(have[name]), scaled('cg', name, printed), f'{key} {name}')
         for name in ('clear_d', 'cbore_d', 'cbore_seat'):
             self.assertEqual(float(have[name]), scaled('cgend', name, {'D': D, 'A': A}), f'{key} {name}')
+        # The ring groove is a cut: its depth is what is scaled smallest, so the diameter left is D less twice that.
+        figure = {r['key']: float(r['points']) for r in cat.read_csv(cat.DATA / 'figure.csv')}
+        deep = (figure['cg_D'] - figure['cg_groove_d']) / 2
+        depth = math.floor(min(deep * D / figure['cg_D'], deep * d3 / figure['cg_d3']) * 10 + 1e-9) / 10
+        self.assertEqual(float(have['groove_d']), round(D - 2 * depth, 1), f'{key} groove_d')
 
 
 class Codes(unittest.TestCase):

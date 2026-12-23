@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/spacers.csv`: 3 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:0228507e3aeea17e9aaacf4423ce830d53ae7276fdcb1f253ed83777727aecf1` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -72,9 +72,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - MFJ, MFJC and their keyed types: the spacer is the printed MFJS spacer; its position is assumed: L less two l less T leaves 2 mm, taken as 1 mm on each side. The page draws the hubs touching the spacer and prints no clearance.
 - Threads are plain cylinders at the thread size M: no helix or pitch, and the screws are not drawn.
 - Clamping types: slit width, screw clearance bore, head bore and head seat are not printed; they are scaled from the drawing (approximate).
-- MFJCGWK: the ring groove (place, width and the diameter left) and the round hole at the end of each slit are not printed; they are scaled from the drawing (approximate).
+- MFJCGWK: the ring groove (place, width and the diameter left) and the round hole at the end of each slit are not printed; they are scaled from the drawing (approximate). The groove is taken to run all the way round, as the side view suggests; the end views do not show it.
 - Which way the tongues, keyways, set screws, slits and screw heads point follows the drawings. The only angle the catalog prints for it is the 45 degrees of the MFJCGWK keyway.
-- LK and RK: the alteration figure shows one end only, so each keyway is clocked as on the keyed type of the same hub; a 45 degree note on the MFJ figure is not understood and nothing is turned by it.
+- LK and RK: the alteration figure shows one end only, so each keyway is clocked as on the keyed type of the same hub; a 45 degree note on the MFJ figure points at the set screw hole over the keyway, gives no angle between two drawn things, and nothing is turned by it.
 - Hub end chamfers are drawn without a size and are left out. The MFJS spacer on its own is not modeled.
 - Tolerances (H8 bores, keyway limits), torque, mass, misalignment and speed values are not geometry and are never checked.
 
@@ -85,7 +85,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mfj.oldham-coupling",
   "version": "0.2.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0228507e3aeea17e9aaacf4423ce830d53ae7276fdcb1f253ed83777727aecf1"
+  "sources_hash": "sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012"
 }
 ```
 

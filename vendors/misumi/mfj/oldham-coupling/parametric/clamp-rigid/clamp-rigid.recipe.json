@@ -301,7 +301,7 @@
    "command": "parameters.add",
    "params": {
     "name": "groove_d",
-    "expression": "34.2",
+    "expression": "35",
     "unit": "mm",
     "comment": "Diameter left in the ring groove, scaled from the drawing"
    }
@@ -1081,7 +1081,7 @@
      "param:relief_x": "12.8",
      "param:groove_x": "12.1",
      "param:groove_w": "1.4",
-     "param:groove_d": "34.2"
+     "param:groove_d": "35"
     }
    }
   },
@@ -1112,7 +1112,7 @@
      "param:relief_x": "15",
      "param:groove_x": "14.2",
      "param:groove_w": "1.7",
-     "param:groove_d": "42.5"
+     "param:groove_d": "42.6"
     }
    }
   }
