@@ -34,11 +34,14 @@ def build(steps, configuration, extra):
         if off.get(p['name']):
             continue
         if kind == 'solid.thread':
-            x, y, z = (number(v, values) for v in p['faces'][0]['point'])
+            # SolidCraft takes numbers for the picking point: it lies on the hole as the recipe's defaults make it, when the feature is made.
+            x, y, z = p['faces'][0]['point']
             hx, direction, radius, reach = holes[-1] if p['name'].startswith('Thread2') else holes[0]
+            made = {c['params']['name']: c['params']['expression'] for c in steps if c['command'] == 'parameters.add'}
             along = y * direction[1] + z * direction[2]
-            across = math.dist((x, y, z), (hx, along * direction[1], along * direction[2]))
-            assert math.isclose(across, radius, abs_tol=1e-6) and values['bore'] / 2 < along < reach, 'the thread point is not on its hole'
+            across = math.dist((x, y, z), (float(made['screw_x']), along * direction[1], along * direction[2]))
+            assert math.isclose(across, radius, abs_tol=1e-6), 'the thread point is not on its hole'
+            assert float(made['bore']) / 2 < along < float(made['screw_reach']), 'the thread point is beyond its hole'
             assert math.isclose(number(p['length'], values), reach - values['bore'] / 2)
             continue
         assert kind == 'solid.cylinder', kind

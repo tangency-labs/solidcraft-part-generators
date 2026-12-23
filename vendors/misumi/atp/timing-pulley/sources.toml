@@ -6,7 +6,7 @@ clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text an
 
 [[source]]
 id = "S1"
-sha256 = "ec1b9e9346e40d53acac022be1d7f3b2917466260132fc5e62c5d5658d21ca44"
+sha256 = "4941fbbf87d00e2393d078672f2ea22ab83ddc7279cc3c54293c505e007f2f80"
 catalogue = "MISUMI FA catalog 2019 US: Timing Pulleys, H Type"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1360.pdf"
 pages = "1360 and 1361 (one spread)"

@@ -36,6 +36,6 @@ not_guaranteed = [
   "The teeth are not drawn: the tooth zone is a plain cylinder at the printed O.D. (appearance, approximate). The tooth groove profile and the 12.7 mm pitch are not modeled; the pitch diameter P.D. is in the part description.",
   "The flanges are straight discs of the printed diameter F and thickness (1.6 mm, 2.0 mm for 38 to 50 teeth) whose inner faces stand 2.5 mm inside the overall width W. The slant and edge rounds of the flange rim are not modeled, and the shoulder of diameter E runs out to W (appearance, approximate).",
   "Tapped holes are drawn with the usual tap drill, which the page does not print. The page draws them 120 degrees apart (around 120 degrees on the A shape); which way round they sit is our choice.",
-  "Not offered: the keyed bores N, NU and C (their keyway dimensions are on p.1338, not on this page), the H300 width, the D shape at 50 teeth, tapped bores without a printed thread size (above 65 mm, and PUF) and every alteration.",
+  "Not offered: the keyed bores N, NU and C (their keyway dimensions are on p.1338, not on this page), the H300 width, the D shape at 50 teeth, the tapped inch bore PU (the tapped hole table is headed P / N / C) and tapped bores above 65 mm (no thread size is printed) and every alteration.",
   "Mass, material and surface treatment are stated in the part properties and are not modeled; set screws are not included."
 ]

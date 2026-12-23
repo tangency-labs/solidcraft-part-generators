@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 7 rows
 - `data/widths.csv`: 4 rows
 
-Sources hash: `sha256:f291170d8870810a93b411ff66f5cca59742d3a27c9a01c20c6f95c1db6b4b6d` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:25a1868d59d881f4434ae332f6ceaddd1e42d6b6c97f09c42cff0ed960eef572` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -64,7 +64,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The teeth are not drawn: the tooth zone is a plain cylinder at the printed O.D. (appearance, approximate). The tooth groove profile and the 12.7 mm pitch are not modeled; the pitch diameter P.D. is in the part description.
 - The flanges are straight discs of the printed diameter F and thickness (1.6 mm, 2.0 mm for 38 to 50 teeth) whose inner faces stand 2.5 mm inside the overall width W. The slant and edge rounds of the flange rim are not modeled, and the shoulder of diameter E runs out to W (appearance, approximate).
 - Tapped holes are drawn with the usual tap drill, which the page does not print. The page draws them 120 degrees apart (around 120 degrees on the A shape); which way round they sit is our choice.
-- Not offered: the keyed bores N, NU and C (their keyway dimensions are on p.1338, not on this page), the H300 width, the D shape at 50 teeth, tapped bores without a printed thread size (above 65 mm, and PUF) and every alteration.
+- Not offered: the keyed bores N, NU and C (their keyway dimensions are on p.1338, not on this page), the H300 width, the D shape at 50 teeth, the tapped inch bore PU (the tapped hole table is headed P / N / C) and tapped bores above 65 mm (no thread size is printed) and every alteration.
 - Mass, material and surface treatment are stated in the part properties and are not modeled; set screws are not included.
 
 ## Stamp stored on a placed part
@@ -74,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.atp.timing-pulley",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f291170d8870810a93b411ff66f5cca59742d3a27c9a01c20c6f95c1db6b4b6d"
+  "sources_hash": "sha256:25a1868d59d881f4434ae332f6ceaddd1e42d6b6c97f09c42cff0ed960eef572"
 }
 ```
 

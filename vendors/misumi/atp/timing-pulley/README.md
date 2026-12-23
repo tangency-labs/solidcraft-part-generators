@@ -17,13 +17,14 @@ source in `sources.toml`. No MISUMI CAD or images are included.
 | Bore | Meaning | Shapes |
 | --- | --- | --- |
 | `H<d>`, `HU<letter>` | round hole, millimeters or inch letter | A B D |
-| `P<d>`, `PU<letter>` | round hole with two tapped holes 120 degrees apart | A B D |
+| `P<d>` | round hole with two tapped holes 120 degrees apart | A B D |
 | `V<d>-Z<Z>-J<J>` | step of diameter Z, depth J, on the near end (opposite the hub) | A B |
 | `F<d>-Z<Z>-J<J>` | the same step on the hub end | B |
 | `Y<d>-Q<Q>-R<R>-S<S>-T<T>` | a step on each end: Q by S near, R by T far | A |
 | `WB<d>-Q<Q>-R<R>-S<S>-T<T>` | two steps from the near end: Q to depth S, then R for T more | A |
 
-The bore ranges are the page's, by teeth and shape.
+The bore ranges are the page's, by teeth and shape. Z - d is at least 2 on `V` (printed); on `F` the page prints no such limit and Z only has to be larger than d.
+The page prints no ordering example for `WB`; its form follows the column order of the part number header, as the `Y` example does.
 
 ## What is modeled
 
@@ -39,7 +40,8 @@ to W, and the tap drill of the tapped holes.
 - The keyed bores `N`, `NU` and `C`: their keyway dimensions are on p.1338, not on this page.
 - `H300`: printed in the dimension table but not in the part number table.
 - The D shape at 50 teeth: the table prints E (175) under 50 teeth, the note gives the parenthesized values to 38-48 teeth.
-- `PUF` (12.7 mm) and tapped bores above 65 mm: the tapped hole table prints no size.
+- The tapped inch bore `PU`: the tapped hole table is headed P / N / C and prints no thread size for an inch bore.
+- Tapped bores above 65 mm: the table prints no size.
 - Every alteration, and the set screws themselves.
 
 Not made, endorsed or checked by MISUMI.

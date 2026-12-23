@@ -27,7 +27,7 @@ fn letter_at(letter) {                  // position of an inch bore letter, -1 w
     }
     -1
 }
-fn inch_spec(spec) { spec == "HU" || spec == "PU" }
+fn inch_spec(spec) { spec == "HU" }
 fn shown(value) {                       // as the checker prints a number
     let text = value.to_string();
     if text.ends_with(".0") { return text.sub_string(0, text.len() - 2); }
@@ -86,7 +86,10 @@ fn check_spec(name, spec, shape) {
     if spec == "N" || spec == "NU" || spec == "C" {
         no(name + ": the keyed bore " + spec + " is not modeled: its keyway dimensions are on p.1338, not on p.1360");
     }
-    if spec == "" { bad(name + ": unknown shaft bore specification (" + page() + "); offered here: H, HU, P, PU, V, F, Y, WB"); }
+    if spec == "PU" {
+        no(name + ": the tapped inch bore PU is not modeled: the tapped hole table on p.1360 is headed P / N / C and prints no thread size for an inch bore");
+    }
+    if spec == "" { bad(name + ": unknown shaft bore specification (" + page() + "); offered here: H, HU, P, V, F, Y, WB"); }
     if spec == "V" && shape == "D" { bad(name + ": the V bore is not available for the D shape (" + page() + ")"); }
     if spec == "F" && shape != "B" { bad(name + ": the F bore is for the B shape only (" + page() + ")"); }
     if (spec == "Y" || spec == "WB") && shape != "A" { bad(name + ": the " + spec + " bore is for the A shape only (" + page() + ")"); }
@@ -96,7 +99,6 @@ fn form(spec) {
     if spec == "H" { return "H<d>"; }
     if spec == "HU" { return "HU<letter>"; }
     if spec == "P" { return "P<d>"; }
-    if spec == "PU" { return "PU<letter>"; }
     if spec == "V" || spec == "F" { return spec + "<d>-Z<Z>-J<J>"; }
     spec + "<d>-Q<Q>-R<R>-S<S>-T<T>"
 }
@@ -148,8 +150,7 @@ fn column(spec, side) {
 }
 fn near_bore(spec, value, low, high, head) {
     if inch_spec(spec) {
-        let first = if spec == "PU" && low == "F" { "G" } else { low };
-        let pick = if letter_at(value) < letter_at(first) { first } else { high };
+        let pick = if letter_at(value) < letter_at(low) { low } else { high };
         return "; did you mean " + head + spec + pick + "?";
     }
     if spec != "H" && spec != "P" { return ""; }
@@ -181,16 +182,16 @@ fn thread_row(bore) {                   // the thread size key, "" where the tab
     }
     ""
 }
-fn check_thread(name, head, spec, bore) {
+fn check_thread(name, head, bore) {
     if thread_row(bore) == "" {
-        let near = if spec == "P" { "P65" } else { "PUG" };
+        let near = "P65";
         let text = name + ": no tapped hole size is printed for a " + shown(bore) + " mm bore ";
         text += "(the table gives 12, 13-17, 18-30, 31-46 and 47-65, p.1360); did you mean " + head + near + "?";
         bad(text);
     }
 }
 
-fn check_stepped(name, teeth, shape, bore, found, w, overall) {
+fn check_stepped(name, teeth, spec, shape, bore, found, w, overall) {
     let side = if shape == "A" { "a" } else { "b" };
     let ends = table("teeth", "T" + teeth, "v_z_" + side).to_string().split(":");
     let z = found["Z"];
@@ -198,7 +199,10 @@ fn check_stepped(name, teeth, shape, bore, found, w, overall) {
     if z < ends[0].parse_float() || z > ends[1].parse_float() {
         bad(name + ": Z" + shown(z) + " is outside " + ends[0] + " to " + ends[1] + " for " + teeth + " teeth, " + shape + " shape (" + page() + ")");
     }
-    if z - bore < 2.0 { bad(name + ": Z - d must be at least 2 (" + page() + ")"); }
+    if spec == "F" && z <= bore {
+        bad(name + ": Z" + shown(z) + " is not larger than d" + shown(bore) + ", so there is no step (" + page() + ")");
+    }
+    if spec == "V" && z - bore < 2.0 { bad(name + ": Z - d must be at least 2 (" + page() + ")"); }
     let limit = if shape == "A" { w - 3.0 } else { overall - 3.0 };
     if j < 3.0 || j > limit {
         let letter = if shape == "A" { "W" } else { "L" };
@@ -287,8 +291,8 @@ fn resolve(fields) {
     let w = table("widths", width, "part_w").to_float();
     let overall = w;
     if shape != "A" { overall = hub_length(width, count).to_float(); }
-    if spec == "P" || spec == "PU" { check_thread(name, head, spec, bore); }
-    if spec == "V" || spec == "F" { check_stepped(name, teeth, shape, bore, found, w, overall); }
+    if spec == "P" { check_thread(name, head, bore); }
+    if spec == "V" || spec == "F" { check_stepped(name, teeth, spec, shape, bore, found, w, overall); }
     if spec == "Y" || spec == "WB" { check_both(name, teeth, spec, bore, found, w); }
     let p = screws(steps(spec, found), spec, shape, bore, table("teeth", "T" + teeth, "od").to_float(), table("teeth", "T" + teeth, "hub_d").to_float(), w, overall);
     p.bore = bore;

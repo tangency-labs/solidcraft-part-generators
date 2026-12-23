@@ -59,7 +59,7 @@ def sweep():
                 if width != 'H150':
                     continue
                 side = 'a' if shape == 'A' else 'b'
-                for spec, column in (('H', 'h_'), ('P', 'p_'), ('HU', 'hu_'), ('PU', 'pu_')):
+                for spec, column in (('H', 'h_'), ('P', 'p_'), ('HU', 'hu_'), ('PU', 'hu_')):
                     if not row[column + side]:
                         continue
                     for end in row[column + side].split(':'):
@@ -138,8 +138,10 @@ class Readers(unittest.TestCase):
                 ('ATP18H150-B-Y20-Q30-R30-S5-T5', 'A shape only'),
                 ('ATP18H150-A-H57', 'did you mean ATP18H150-A-H56?'),
                 ('ATP18H150-B-H11', 'did you mean ATP18H150-B-H12?'),
-                ('ATP18H150-A-PUE', 'did you mean ATP18H150-A-PUG?'),
-                ('ATP18H150-A-PUF', 'no tapped hole size is printed'),
+                ('ATP18H150-A-PUE', 'headed P / N / C'),
+                ('ATP18H150-A-PUG', 'headed P / N / C'),
+                ('ATP18H150-A-HUE', 'did you mean ATP18H150-A-HUF?'),
+                ('ATP18H150-B-F20-Z20-J10', 'no step'),
                 ('ATP30H150-A-P66', 'did you mean ATP30H150-A-P65?'),
                 ('ATP30H150-A-P71', 'did you mean ATP30H150-A-P65?'),
                 ('ATP18H150-A-V20-Z21-J10', 'Z - d must be at least 2'),
@@ -172,7 +174,7 @@ class Geometry(unittest.TestCase):
 
     def test_tapped_holes_by_bore(self):
         for code, thread in (('ATP18H150-A-P12', 'M4'), ('ATP18H150-A-P13', 'M5'), ('ATP18H150-A-P18', 'M6'), ('ATP18H150-B-P31', 'M8'),
-                             ('ATP30H150-A-P47', 'M10'), ('ATP40H150-D-PUR', 'M10')):
+                             ('ATP30H150-A-P47', 'M10'), ('ATP40H150-D-P50', 'M10')):
             part = python(code)[0]
             self.assertEqual(part.thread, thread + ' (Coarse)', code)
             reply = solidcraft(code)[0]
@@ -208,6 +210,21 @@ class Recipe(unittest.TestCase):
     def test_static_checks(self):
         self.assertEqual(recipe_units.check(STEPS)[0], [])
         self.assertLessEqual(sum(c['command'] == 'parameters.add' for c in STEPS), 64)
+
+    def test_a_step_of_one_millimeter_is_refused_on_v_only(self):
+        """p.1360 prints Z - d >= 2 for V; F has no such line."""
+        self.assertIn('Z - d must be at least 2', python('ATP18H150-B-V20-Z21-J10')[1])
+        self.assertIsNone(solidcraft('ATP18H150-B-F20-Z21-J10')[1])
+        part, message = python('ATP18H150-B-F20-Z21-J10')
+        self.assertIsNone(message)
+        self.assertEqual(failures(part, *built(part.code)), [])
+
+    def test_thread_faces_and_starts_are_numbers(self):
+        """SolidCraft reads them as numbers; only the thread length may be an expression."""
+        for c in STEPS:
+            if c['command'] == 'solid.thread':
+                for point in [f['point'] for f in c['params']['faces']] + [c['params']['from']]:
+                    self.assertTrue(all(isinstance(v, (int, float)) for v in point), c['params']['name'])
 
     def test_one_tapped_size_at_a_time(self):
         reply = solidcraft('ATP18H150-B-P20')[0]
