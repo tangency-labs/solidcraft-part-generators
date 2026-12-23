@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "a5e27d834b353f7af66a61b6cc3684b8ca6db01f"
+sources_hash = "sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4"
+method = "Read the public 2019 US PDF of pp.1070-1071 (sha256 as sources.toml) before the writer's notes: tables and the four section drawings rendered, figure lines read from the page vectors; every data row compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All five sizes with their merged cells. The thread is l long from the stud end; the grease hole is on the head only, as the note says (the d1 hole drawn at the thread end belongs to no size listed)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = ""
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The crowned figures and table are R250 at d 5 and R500 above; the flat ones have no crown."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Types as the tables. The seal marks of the two flat figures look swapped (black seals under No Seal); seals are not modeled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "34.7 pt over D 53.49 pt is the smallest radial scale."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "The depth runs along the axis, so only L, B1, B and l are compared: 2.4, 2.9, 3.6, 4, 4 mm. Comparing D gave two depths for one d 10 stud."

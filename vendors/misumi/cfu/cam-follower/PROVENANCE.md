@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -32,7 +32,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Crown radius R250 (d 5) and R500 (d 6 to 10) |  | S1 | 1070 crown drawings | published |
 | 4 | Types, materials, nut material, seal, and the new part types that replaced d 12 and above |  | S1 | 1070 type tables; 1071 Part Number Substitution Table | published |
 | 5 | Side plate diameter, scaled: drawn plate height over drawn D, times the printed D, rounded down to 0.1 mm |  | S1 | 1070 section drawings (one schematic for all sizes) | derived |
-| 6 | Grease hole depth, scaled: drawn depth 7.46 pt against every printed dimension of the same figure, smallest result per size, rounded down to 0.1 mm |  | S1 | 1070 crown drawing, no seal (flat drawing gives the same depth) | derived |
+| 6 | Grease hole depth, scaled: drawn depth 7.46 pt against every printed length of the same figure along the axis (L, B1, B, l), smallest result per size, rounded down to 0.1 mm |  | S1 | 1070 crown drawing, no seal (flat drawing gives the same depth) | derived |
 
 Data tables (every row cites a source id and page):
 
@@ -41,7 +41,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 5 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:85896f3db8450ccfb0405b9d6b6dbc4fda187b6e416a2480b2d18823b07e2f19` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -50,7 +50,7 @@ Sources hash: `sha256:85896f3db8450ccfb0405b9d6b6dbc4fda187b6e416a2480b2d18823b0
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (5 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cfu.cam-follower",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:85896f3db8450ccfb0405b9d6b6dbc4fda187b6e416a2480b2d18823b07e2f19"
+  "sources_hash": "sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4"
 }
 ```
 
