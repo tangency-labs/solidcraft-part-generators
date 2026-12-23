@@ -49,6 +49,26 @@ def diameter_at(faces, axis, at):
     return 2 * found[0] if len(found) == 1 else None
 
 
+def line_radius(faces, axis, at, but=None):
+    """The radius of the one cylinder on this line other than `but` (the printed clearance radius), or None: the tap drill,
+    whose diameter the page does not print, is taken from the model and never compared with a value."""
+    u, v = [i for i in range(3) if i != axis]
+    found = sorted({round(c["radius"], 4) for c in hole_cylinders(faces) if abs(c["axis"][axis]) > .999999
+                    and near(c["origin"][u], at[0]) and near(c["origin"][v], at[1]) and not near(c["radius"], but)})
+    return found[0] if len(found) == 1 else None
+
+
+def drills(part, faces):
+    """The measured tap drill radii (M, M1) of the model, for the volume; the assumed ISO ones where none is found."""
+    if part.family == "t":
+        first = line_radius(faces.get("Back", []), 2, (part.f, part.s2 / 2))
+        return (first or _tap(part.thread) / 2,) * 2
+    main = faces.get("Body", [])
+    first = line_radius(main, 0, (part.s / 2, 0))
+    second = line_radius(main, 2, (part.f + part.h, part.s1 / 2), part.hole1 / 2)
+    return first or _tap(part.thread) / 2, second or _tap(part.thread1) / 2
+
+
 def strip(radius, half):
     """The area of a circle of this radius within |x| < half."""
     return 2 * (half * math.sqrt(radius**2 - half**2) + radius**2 * math.asin(half / radius))
@@ -64,25 +84,26 @@ def to_bore(radius, face, bore, steps=400):
     return total * math.pi / steps
 
 
-def volumes(part):
-    """The nominal volume of each body in mm3."""
-    return _t_volumes(part) if part.family == "t" else _perpendicular_volumes(part)
+def volumes(part, taps=None):
+    """The nominal volume of each body in mm3; `taps` are the tap drill radii (M, M1) of the model."""
+    taps = taps or (_tap(part.thread) / 2, _tap(part.thread1 or part.thread) / 2)
+    return _t_volumes(part, taps) if part.family == "t" else _perpendicular_volumes(part, taps)
 
 
-def _perpendicular_volumes(part):
+def _perpendicular_volumes(part, taps):
     half, r, r2 = part.gap / 2, part.d / 2, part.d2 / 2
     disc = lambda radius: math.pi * radius**2
     end = (disc(r) - strip(r, half)) / 2 * part.c
     cap = (part.e - half) * part.b * part.c - end - 2 * disc(part.hole / 2) * (part.e - half)
     slit = (part.gap * (part.a - part.e - part.f) - strip(r2, half) / 2) * part.b
-    tap, tap1 = _tap(part.thread) / 2, _tap(part.thread1) / 2
+    tap, tap1 = taps
     main = (part.a - part.e - half) * part.b * part.c - end - disc(r2) * part.b - slit
     main -= 2 * to_bore(tap, part.f - half, r2)
     main -= 2 * (disc(part.hole1 / 2) + disc(tap1)) * (part.c / 2 - half)
     return {"Cap": cap, "Body": main}
 
 
-def _t_volumes(part):
+def _t_volumes(part, taps):
     half, r = part.gap / 2, part.d / 2
     disc = lambda radius: math.pi * radius**2
     cross = (disc(r) - strip(r, half)) * part.b
@@ -90,7 +111,7 @@ def _t_volumes(part):
     both = 4 * ((r**3 - r**3 / 3) - (r**2 * half - half**3 / 3))       # where the two bores overlap, |z| > half
     screws = 6 if part.s3 else 4
     one = part.a * part.b * part.t - (cross + end - both) / 2
-    return {"Front": one - screws * disc(part.hole / 2) * part.t, "Back": one - screws * disc(_tap(part.thread) / 2) * part.t}
+    return {"Front": one - screws * disc(part.hole / 2) * part.t, "Back": one - screws * disc(taps[0]) * part.t}
 
 
 def _tap(thread):
@@ -118,10 +139,11 @@ def evaluate(part, measurement, faces, edges, threads):
     rows.eq("closed bodies", ", ".join(sorted(names)), ", ".join(sorted(str(n) for n, b in bodies.items() if b.get("closed"))), src)
     box = lambda name, end, axis: (bodies.get(name, {}).get("bbox") or {}).get(end, [None] * 3)[axis]
     (_t if part.family == "t" else _perpendicular)(rows, part, box, faces, edges, threads, src)
-    for name, want in volumes(part).items():
+    for name, want in volumes(part, drills(part, faces)).items():
         rows.num(f"{name} volume of the nominal shape", want, bodies.get(name, {}).get("volume_mm3"), want * 2e-4, src,
                  "derived from the values above; mm3")
-    for name, spec, why in (("thread helix", part.thread, "cosmetic thread on a tap drill the page does not print"),
+    for name, spec, why in (("tap drill diameter", "not printed", "appearance, approximate; taken from the model"),
+                            ("thread helix", part.thread, "cosmetic thread on a tap drill the page does not print"),
                             ("included screws", part.screws, "not modeled")):
         rows.rows.append((GAP, name, spec, "-", "", src, why + "; never checked"))
     return rows
@@ -163,8 +185,10 @@ def _perpendicular(rows, part, box, faces, edges, threads, src):
         at = (sign * part.s / 2, 0)
         name = f"clamp screw, {side}"
         rows.eq(f"{name}: S place, d through the cap", [-part.e, -half], circles(cap_edges, 0, at, part.hole / 2), src)
-        rows.eq(f"{name}: tap drill from the slit face", [half], circles(body_edges, 0, at, _tap(part.thread) / 2), src)
-        rows.eq(f"{name}: tap drill reaches the second bore", 1, len(along(main, 0, at, _tap(part.thread) / 2)), src)
+        tap = line_radius(main, 0, at)
+        rows.true(f"{name}: a hole narrower than {part.thread} in the body", tap and tap < float(part.thread[1:]) / 2, src)
+        rows.eq(f"{name}: tap drill from the slit face", [half], circles(body_edges, 0, at, tap), src)
+        rows.eq(f"{name}: tap drill reaches the second bore", 1, len(along(main, 0, at, tap)), src)
         thread_rows(rows, threads, f"{name} (M, Mx2 deep)", part.thread, 0, at, half, half + 2 * float(part.thread[1:]), src)
 
         at = (part.f + part.h, sign * part.s1 / 2)
@@ -172,7 +196,9 @@ def _perpendicular(rows, part, box, faces, edges, threads, src):
         letter = "H" if part.family == "equal" else "K"
         rows.eq(f"{name}: {letter} and S1 place, d1 in the front half", [half, part.c / 2],
                 circles(body_edges, 2, at, part.hole1 / 2), src)
-        rows.eq(f"{name}: tap drill in the back half", [-part.c / 2, -half], circles(body_edges, 2, at, _tap(part.thread1) / 2), src)
+        tap = line_radius(main, 2, at, part.hole1 / 2)
+        rows.true(f"{name}: a hole narrower than {part.thread1} in the back half", tap and tap < float(part.thread1[1:]) / 2, src)
+        rows.eq(f"{name}: tap drill in the back half", [-part.c / 2, -half], circles(body_edges, 2, at, tap), src)
         thread_rows(rows, threads, f"{name} (M1, back half)", part.thread1, 2, at, -part.c / 2, -half, src)
     rows.eq("threads in the part", 4, len(threads), src)
 
@@ -189,7 +215,9 @@ def _t(rows, part, box, faces, edges, threads, src):
         rows.num(f"{name}: D bore along B", part.d, diameter_at(faces.get(name, []), 1, (0, 0)), TOL, src)
         rows.num(f"{name}: D bore along A, on the right", part.d, diameter_at(faces.get(name, []), 0, (0, 0)), TOL, src)
     rows.num("C overall thickness", part.c, _diff(box("Front", "max", 2), box("Back", "min", 2)), TOL, src)
-    rows.num("K right face to the side of the through bore", part.k, _diff(box("Back", "max", 0), part.d / 2), TOL, src)
+    through = [c for c in hole_cylinders(faces.get("Back", [])) if abs(c["axis"][1]) > .999999 and near(c["origin"][2], 0)]
+    side = through[0]["origin"][0] + through[0]["radius"] if len(through) == 1 else None
+    rows.num("K right face to the side of the through bore", part.k, _diff(box("Back", "max", 0), side), TOL, src)
 
     stations = [(-part.h, part.s1, "H pair (S1)"), (part.f, part.s2, "F pair (S2)")]
     if part.s3:
@@ -199,13 +227,15 @@ def _t(rows, part, box, faces, edges, threads, src):
             at = (x, sign * pitch / 2)
             name = f"{label}, {side}"
             rows.eq(f"{name}: N through the front half", [half, half + part.t], circles(edges.get("Front", []), 2, at, part.hole / 2), src)
-            rows.eq(f"{name}: tap drill through the back half", [-half - part.t, -half],
-                    circles(edges.get("Back", []), 2, at, _tap(part.thread) / 2), src)
+            tap = line_radius(faces.get("Back", []), 2, at)
+            rows.true(f"{name}: a hole narrower than {part.thread} in the back half", tap and tap < float(part.thread[1:]) / 2, src)
+            rows.eq(f"{name}: tap drill through the back half", [-half - part.t, -half], circles(edges.get("Back", []), 2, at, tap), src)
             thread_rows(rows, threads, name, part.thread, 2, at, -half - part.t, -half, src)
     count = 2 * len(stations)
     rows.eq("threads in the part", count, len(threads), src)
-    for name, radius in (("Front", part.hole / 2), ("Back", _tap(part.thread) / 2)):
-        found = [c for c in hole_cylinders(faces.get(name, [])) if abs(c["axis"][2]) > .999999 and near(c["radius"], radius)]
+    for name, radius in (("Front", part.hole / 2), ("Back", None)):
+        found = [c for c in hole_cylinders(faces.get(name, [])) if abs(c["axis"][2]) > .999999
+                 and (radius is None or near(c["radius"], radius))]
         rows.eq(f"{name}: number of screw holes", count, len(found), src)
 
 

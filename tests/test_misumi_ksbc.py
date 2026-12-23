@@ -97,7 +97,7 @@ def built(code):
                 key = p['name'] if len(p['targets']) == 1 else f"{p['name']}@{body}"
                 shape['holes'][key] = [body, axis, center, at(p['diameter']) / 2, base[axis], base[axis] + at(p['height'])]
         elif name == 'solid.thread':
-            shape['threads'][p['name']] = [p['designation'], p.get('length')]
+            shape['threads'][p['name']] = [p['designation'], at(p['length']) if 'length' in p else None]
     return shape
 
 
@@ -124,9 +124,9 @@ def circle(axis, center, radius, station):
     return {'start': point(0), 'mid': point(2), 'end': point(4)}
 
 
-def measured(part, shape):
+def measured(part, shape, taps=None):
     bodies, faces, edges = [], {b: [] for b in shape['boxes']}, {b: [] for b in shape['boxes']}
-    volume = checker.volumes(part)
+    volume = checker.volumes(part, taps)
     for name, (low, high) in shape['boxes'].items():
         bodies.append({'name': name, 'closed': True, 'volume_mm3': volume[name], 'bbox': {'min': list(low), 'max': list(high)}})
     for key, hole in shape['holes'].items():
@@ -408,6 +408,52 @@ class Recipe(unittest.TestCase):
         for code in ('KSBC20', 'KSLC20', 'KLTTS20'):
             for axis in (0, 2):
                 self.assertTrue(failed(code, after=mirrored(axis)), f'{code} mirrored in axis {axis}')
+
+    def test_the_tap_drill_diameter_is_never_checked(self):
+        # The page prints no tap drill: a model drilled otherwise still passes, and the report says it is not checked.
+        for code in ('KSBC20', 'KSLC10', 'KLTTS20'):
+            part, shape = GEN.parse(code), built(code)
+            taps = []
+            for key, hole in shape['holes'].items():
+                if 'Drill' in key:
+                    hole[3] -= .05
+            for name in ('ClampDrill', 'SlitDrill') if part.family != 't' else ('DrillS1', 'DrillS1'):
+                taps.append(next(h[3] for k, h in shape['holes'].items() if k.startswith(name)))
+            rows = checker.evaluate(part, *measured(part, shape, tuple(taps))).rows
+            self.assertEqual({r[1] for r in rows if not r[0]}, set(), code)
+            self.assertIn('tap drill diameter', [r[1] for r in rows], code)
+
+    def test_k_is_measured_from_the_through_bore(self):
+        def move(measurement, faces, edges, threads):
+            for face in faces['Back']:
+                if 'cylinder' in face and face['cylinder']['axis'][1] == 1:
+                    face['cylinder']['origin'][0] += 1
+        self.assertIn('K right face to the side of the through bore', failed('KLTTS20', after=move))
+
+    def test_swapped_bores_fail(self):
+        for code in ('KSLC10', 'KSLC35'):
+            def swap(shape):
+                holes = shape['holes']
+                first = [k for k in holes if k.startswith('Bore')]
+                second = next(k for k in holes if k.startswith('SecondBore'))
+                d, d1 = holes[first[0]][3], holes[second][3]
+                for key in first:
+                    holes[key][3] = d1
+                holes[second][3] = d
+            wrong = failed(code, swap)
+            self.assertIn('D1 second bore', wrong)
+            self.assertIn('Body: D bore along C', wrong)
+
+    def test_a_thread_beside_a_clearance_hole_has_a_length(self):
+        for design, recipe in RECIPES.items():
+            for c in recipe:
+                if c['command'] == 'solid.thread':
+                    self.assertEqual(c['params']['extent'], 'length', c['params']['name'])
+
+    def test_design_ids_are_the_family_s_own(self):
+        for design in DESIGNS:
+            text = (GEN.dir / 'parametric' / design / 'generator.toml').read_text()
+            self.assertIn(f'id = "ksbc-{design}"', text)
 
     def test_a_missing_thread_or_body_fails(self):
         self.assertIn('threads in the part', failed('KSBC15', after=lambda m, f, e, t: t.pop()))

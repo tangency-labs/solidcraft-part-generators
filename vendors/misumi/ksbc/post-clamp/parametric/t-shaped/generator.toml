@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "t-shaped"
+id = "ksbc-t-shaped"
 name = "MISUMI T-shaped perpendicular post clamps"
 license = "CC0-1.0"
 model = "t-shaped.sc"

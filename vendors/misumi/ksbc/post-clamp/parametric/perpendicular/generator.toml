@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "perpendicular"
+id = "ksbc-perpendicular"
 name = "MISUMI perpendicular post clamps"
 license = "CC0-1.0"
 model = "perpendicular.sc"
