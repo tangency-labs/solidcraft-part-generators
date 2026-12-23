@@ -1,0 +1,54 @@
+format = "solidcraft-generator/2"
+id = "cpj-jaw-coupling"
+name = "MISUMI jaw couplings, set screw (CPJ, CPJK)"
+license = "CC0-1.0"
+model = "cpj-jaw-coupling.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CPJK", "CPJ"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."CPJ14"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 14 for CPJ"
+
+[rows."CPJ14x2"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 14 for CPJ, two set screws"
+
+[rows."CPJ20"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 20 for CPJ"
+
+[rows."CPJ30"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 30 for CPJ"
+
+[rows."CPJ40"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 40 for CPJ"
+
+[rows."CPJK30"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 30 for CPJK"
+
+[rows."CPJK40"]
+source = "S1"
+page = "2019 US p.1116"
+status = "needs_review"
+note = "Printed row D 40 for CPJK"
