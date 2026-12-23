@@ -264,3 +264,42 @@ PACK-SHNTP8-8
 !PACK-HNTP5  # not sold on MISUMI US (2019 US catalog)
 !HNTP66  # HNTP66: did you mean HNTP6-6?
 !PACKHNTP6-6  # PACKHNTP6-6: did you mean PACK-HNTP6-6?
+
+# Leaf spring, short and lock nuts of the 6 series: 2019 US p.2760-2761
+HNTAP6-3
+HNTAP6-4
+HNTAP6-5
+HNTAP6-6
+SHNTAP6-3
+SHNTAP6-4
+SHNTAP6-5
+SHNTAP6-6
+HNTAJ6-3
+HNTAJ6-4
+HNTAJ6-5
+HNTAJ6-6
+PACK-HNTAJ6-3
+PACK-HNTAJ6-4
+PACK-HNTAJ6-5
+PACK-HNTAJ6-6
+HNTR6-3
+HNTR6-4
+HNTR6-5
+HNTR6-6
+HNTRSN6-3
+HNTRSN6-4
+HNTRSN6-5
+HNTRSN6-6
+HNTRZ6-6
+HNTRP6-6
+!HNTAP6  # not sold on MISUMI US (2019 US catalog)
+!HNTR6  # not sold on MISUMI US (2019 US catalog)
+!HNTAP6-8  # not sold on MISUMI US (2019 US catalog)
+!SHNTAP6-2  # not sold on MISUMI US (2019 US catalog)
+!HNTAJ6-8  # not sold on MISUMI US (2019 US catalog)
+!HNTRZ6-5  # not sold on MISUMI US (2019 US catalog)
+!HNTRP6-5  # not sold on MISUMI US (2019 US catalog)
+!HNTR6-8  # not sold on MISUMI US (2019 US catalog)
+!HNTAP66  # HNTAP66: did you mean HNTAP6-6?
+!HNTR64  # HNTR64: did you mean HNTR6-4?
+!PACKHNTAJ6-6  # PACKHNTAJ6-6: did you mean PACK-HNTAJ6-6?

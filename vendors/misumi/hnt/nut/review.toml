@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "dad6d619457f563f00122e095fa63481e21c1e76"
-sources_hash = "sha256:67a5ac739d90fcfe728c28ad21ab4f0242c2a21ffdf0337f3bef71eb9cfa341a"
-method = "Two reads. First read, all rows: the six 2019 US pages were opened (hashes match sources.toml) and every printed size, thread, material, finish, package quantity and L1 cell was compared with the page image; measured values were re-read from the vector outlines. The spring nut values had no dimension rows; rows 105 to 121 were added in that read. Second read, by a reviewer who did not make the correction of 0.6.0: row 69, the only one changed since 0.5.2, measured on p.2757 before the data value was opened (the commit message, which names it, had been read). The other rows and data cells are byte-identical to 0.5.2, keep the verdict of the first read and were not read again. Not done: no part was built and no STEP file was measured. Third read, 0.6.2, by a reader who did not make the change: both files of pp.2756-2757 and pp.2796-2797 opened and their text compared word for word (only Polyamide to Polypropylene, the integrated stopper of HNTE6/8 and SHNTE6/8; HNST6/8 stays polyamide); the four stopper_material cells, the four cited files and their hashes, and the source and page of the hnta-nut, hntu-nut and shntu8-nut design rows checked, with pp.2758-2759 and 2798-2799 opened. The sources.toml rows 1 to 121 cite unchanged values and keep their verdicts. Rows 122 to 148 (post-assembly spring nuts, 0.7.0), by a reviewer who did not write them: pp.2716, 2720 (the _001 file), 2760 and 2800 were rendered and read before the generator was opened, then every size, thread, material, pack quantity and L1 cell was compared and the flank values re-measured from the vector outlines. No dimension value changed; the p.2720 address and the checker were corrected. Rows 1 to 121 are unchanged and were not read again. No part was built."
+commit = "374e863aef6f26f128aa015f2b768c4fb9795932"
+sources_hash = "sha256:6760a53c701d38e96e684aa2d1ed2671c208e5e3a1f6ddff6e0b20191a91aadd"
+method = "Two reads. First read, all rows: the six 2019 US pages were opened (hashes match sources.toml) and every printed size, thread, material, finish, package quantity and L1 cell was compared with the page image; measured values were re-read from the vector outlines. The spring nut values had no dimension rows; rows 105 to 121 were added in that read. Second read, by a reviewer who did not make the correction of 0.6.0: row 69, the only one changed since 0.5.2, measured on p.2757 before the data value was opened (the commit message, which names it, had been read). The other rows and data cells are byte-identical to 0.5.2, keep the verdict of the first read and were not read again. Not done: no part was built and no STEP file was measured. Third read, 0.6.2, by a reader who did not make the change: both files of pp.2756-2757 and pp.2796-2797 opened and their text compared word for word (only Polyamide to Polypropylene, the integrated stopper of HNTE6/8 and SHNTE6/8; HNST6/8 stays polyamide); the four stopper_material cells, the four cited files and their hashes, and the source and page of the hnta-nut, hntu-nut and shntu8-nut design rows checked, with pp.2758-2759 and 2798-2799 opened. The sources.toml rows 1 to 121 cite unchanged values and keep their verdicts. Rows 122 to 148 (post-assembly spring nuts, 0.7.0), by a reviewer who did not write them: pp.2716, 2720 (the _001 file), 2760 and 2800 were rendered and read before the generator was opened, then every size, thread, material, pack quantity and L1 cell was compared and the flank values re-measured from the vector outlines. No dimension value changed; the p.2720 address and the checker were corrected. Rows 1 to 121 are unchanged and were not read again. No part was built. Rows 149 to 182 (leaf spring, short and lock nuts, 0.8.0), by a reviewer who did not write them: the pp.2760-2761 spread was rendered and read before the data was opened, every letter, thread, material, pack quantity and length compared and the flank values re-measured from the vector outlines. 7 rows agree; 27 are corrected in the page cited only (p.2761, the right-hand page), no value changed. Rows 1 to 148 were not read again. No part was built."
 
 [[row]]
 id = 1
@@ -745,3 +745,173 @@ note = "p.2800: not printed; re-measured from the vector outline (half the flat 
 id = 148
 verdict = "agree"
 note = "p.2800: not printed; re-measured from the vector outline (tip face to the widest point of the flank): 4.631 mm against T (4.669 against E), rounded down to 4.6. The checker does not count it."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "p.2760: the printed 17 ends on the two ends of the nut in the front view."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "p.2760: the printed 11.5 ends on the two long outer edges in the front view."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "p.2760: the printed 6.3 runs from the tip face to the neck face in the side view."
+
+[[row]]
+id = 152
+verdict = "agree"
+note = "p.2760: the printed 7.8 ends on the two neck sides in the side view."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "p.2760: the printed 5.5 runs from the tip face to the shoulder faces in the side view."
+
+[[row]]
+id = 154
+verdict = "corrected"
+note = "p.2761: the printed 10 ends on the two ends of the nut in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 155
+verdict = "corrected"
+note = "p.2761: the printed 11.5 ends on the two long outer edges in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 156
+verdict = "corrected"
+note = "p.2761: the printed 6.3 runs from the tip face to the neck face in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 157
+verdict = "corrected"
+note = "p.2761: the printed 7.8 ends on the two neck sides in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 158
+verdict = "corrected"
+note = "p.2761: the printed 5.5 runs from the tip face to the shoulder faces in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 159
+verdict = "corrected"
+note = "p.2761: the printed 17 ends on the two ends of the nut in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 160
+verdict = "corrected"
+note = "p.2761: the printed 11.5 ends on the two long outer edges in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 161
+verdict = "corrected"
+note = "p.2761: the printed 6.3 runs from the tip face to the neck face in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 162
+verdict = "corrected"
+note = "p.2761: the printed 7.8 ends on the two neck sides in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 163
+verdict = "corrected"
+note = "p.2761: the printed 5.5 runs from the tip face to the shoulder faces in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 164
+verdict = "corrected"
+note = "p.2761: the printed 17 ends on the two ends of the nut in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 165
+verdict = "corrected"
+note = "p.2761: the printed 11.5 ends on the two long outer edges in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 166
+verdict = "corrected"
+note = "p.2761: the printed 6.3 runs from the tip face to the neck face in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 167
+verdict = "corrected"
+note = "p.2761: the printed 7.8 ends on the two neck sides in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 168
+verdict = "corrected"
+note = "p.2761: the printed 5.5 runs from the tip face to the shoulder faces in the side view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 169
+verdict = "corrected"
+note = "p.2761: the printed 6.5 runs from the thread axis to the end away from the set screw hole. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 170
+verdict = "corrected"
+note = "p.2761: the printed 3.5 runs from the set screw axis to the near end, the left one seen from the neck face, which the recipe puts at X = 0. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 171
+verdict = "corrected"
+note = "p.2761: the printed M4 is the M4 leader on the smaller hole in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 172
+verdict = "corrected"
+note = "p.2761: the printed 6.5 runs from the thread axis to the end away from the set screw hole. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 173
+verdict = "corrected"
+note = "p.2761: the printed 3.5 runs from the set screw axis to the near end, the left one seen from the neck face, which the recipe puts at X = 0. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 174
+verdict = "corrected"
+note = "p.2761: the printed M4 is the M4 leader on the smaller hole in the front view. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "p.2760: not printed; re-measured from the vector outline (half the flat tip face, sharp corner): 3.6. 3.64 mm, rounded down. The checker does not count it."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "p.2760: not printed; re-measured from the vector outline (tip face to the widest point, sharp corner): 3.9. 3.98 mm, rounded down. The checker does not count it."
+
+[[row]]
+id = 177
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (half the flat tip face, sharp corner): 3.1. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 178
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (tip face to the widest point, sharp corner): 4.4. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 179
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (half the flat tip face, sharp corner): 3.5. 3.57 mm, rounded down. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 180
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (tip face to the widest point, sharp corner): 3.8. The view is not to scale along the thread: 3.87 mm against 6.3, 4.89 against 5.5; the smaller, rounded down. The across scale (3.18) belongs to the other direction and is not used. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 181
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (half the flat tip face, sharp corner): 3.6. 3.64 mm, rounded down. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."
+
+[[row]]
+id = 182
+verdict = "corrected"
+note = "p.2761: not printed; re-measured from the vector outline (tip face to the widest point, sharp corner): 3.9. 3.98 mm, rounded down. The checker does not count it. Value agrees; the page citation was 2760 (the left page of the spread) and is now 2761."

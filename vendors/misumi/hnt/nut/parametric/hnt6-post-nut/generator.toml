@@ -1,0 +1,31 @@
+format = "solidcraft-generator/2"
+id = "hnt6-post-nut"
+name = "MISUMI post-assembly leaf spring and short nuts"
+license = "CC0-1.0"
+model = "hnt6-post-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTAP6", "SHNTAP6", "HNTAJ6", "PACK-HNTAJ6"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+tail = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[\-{m}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[[template]]
+pattern = '{bulk: PACKHNTAJ6}\-{m}'
+
+[rows."tap"]
+source = "S10"
+page = "2019 US p.2760"
+status = "needs_review"
+note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"
+
+[rows."aj"]
+source = "S10"
+page = "2019 US p.2761"
+status = "needs_review"
+note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"
