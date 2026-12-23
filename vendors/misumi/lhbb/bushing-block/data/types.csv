@@ -1,0 +1,7 @@
+key,style,bushing,holes,temperature,material,surface,source,page,status
+LHBBW,double,LMU,4,-20 to 80,aluminum alloy,clear anodize,S1,400,published
+LHBBWF,double,LMUF,4,-20 to 110,aluminum alloy,clear anodize,S1,400,published
+SLHBBW,double,SLMU,4,-20 to 80,aluminum alloy,clear anodize,S1,400,published
+SLHBBWF,double,SLMUS,4,-20 to 110,aluminum alloy,clear anodize,S1,400,published
+LHBBS,medium,LMU,4,-20 to 80,aluminum alloy,clear anodize,S1,400,published
+LHBBL,long,LMU,6,-20 to 80,aluminum alloy,clear anodize,S1,400,published

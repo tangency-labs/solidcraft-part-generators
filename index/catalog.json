@@ -2636,7 +2636,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2663,13 +2663,9 @@
     "LHBBC",
     "LHBBD",
     "LHBBF",
-    "LHBBL",
     "LHBBLN",
     "LHBBN",
-    "LHBBS",
-    "LHBBW",
     "LHBBWC",
-    "LHBBWF",
     "LHBBWN",
     "LHBLC",
     "LHBLWC",
@@ -2722,6 +2718,10 @@
     "LHICW",
     "LHICWF",
     "LHICWM",
+    "LHICWMF",
+    "LHIFC",
+    "LHIFCF",
+    "LHIFCM",
     "LMU",
     "LMUW",
     "E",
@@ -2815,7 +2815,7 @@
    ],
    "path": "vendors/misumi/lb/linear-bushing",
    "level": "Reviewed",
-   "sources_hash": "sha256:692d846348a7da58f298dae80d0dae54c5ff153a81f374038acb57adda0c8e2c"
+   "sources_hash": "sha256:5437b5dc50b4d19a9227048619470be1d30fb9bc3375b292a1b08ebbfc97d097"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",
@@ -2931,6 +2931,92 @@
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Reviewed",
    "sources_hash": "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
+  },
+  {
+   "id": "misumi.lhbb.bushing-block",
+   "name": "MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing block",
+    "Pillow block",
+    "Linear bearing block",
+    "LHBBW",
+    "LHBBS",
+    "LHBBL"
+   ],
+   "keywords": [
+    "linear bushing",
+    "linear bearing",
+    "pillow block",
+    "bushing block",
+    "wide block",
+    "double bushing",
+    "long block",
+    "LMU",
+    "rod carriage"
+   ],
+   "prefixes": [
+    "LHSSC",
+    "LHSLC",
+    "LHSSWC",
+    "LHSLWC",
+    "LHBBW",
+    "LHBBWF",
+    "SLHBBW",
+    "SLHBBWF",
+    "LHBBS",
+    "LHBBL"
+   ],
+   "valid_codes": 53,
+   "matches": [
+    {
+     "id": "bushing-block",
+     "generator": "bushing-block",
+     "pattern": "^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "LHBBW12",
+      "SLHBBWF20",
+      "LHBBL16"
+     ],
+     "negative_examples": [
+      "LHBBW",
+      "LHBB12",
+      "LHSSC16"
+     ]
+    },
+    {
+     "id": "bushing-block-greased",
+     "generator": "bushing-block",
+     "pattern": "^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\\d{1,2})(?P<grease>[LGH])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "grease": "{grease}"
+     },
+     "examples": [
+      "LHBBW12L",
+      "LHBBL20H"
+     ],
+     "negative_examples": [
+      "LHBBW12X",
+      "LHBBW12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lhbb/bushing-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
   },
   {
    "id": "misumi.lmu.linear-bushing",
