@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/square_types.csv`: 10 rows
 - `data/threads.csv`: 2 rows
 
-Sources hash: `sha256:f7fc62bb2e318d1b2eed12c1982bc37a8658bfacd8fc5cecab949e1273e7db8a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6236b867aca229491573f2567be72d0bb222e8e929c83a76cc97461f6806e230` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:f7fc62bb2e318d1b2eed12c1982bc37a8658bfacd8fc5cecab949e1273
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 22.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -70,14 +70,14 @@ Sources hash: `sha256:f7fc62bb2e318d1b2eed12c1982bc37a8658bfacd8fc5cecab949e1273
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Anti-rotation clamps: the depth of the d1 bore, the length of the brass clamp piece, and the diameter and height of the neck under the knurled head are not printed. They are scaled from the front view of p.2270: against every printed length in the same direction, the smallest result, rounded down to 0.1 mm.
-- The clamp piece is drawn in contact with the flat of the post and flush with the bottom of the block; its real place depends on how far the screw is turned. The part of it below the post is a plain cylinder with a seat for the post.
+- The clamp piece is drawn as wide as its bore d1 (its own diameter is not printed), in contact with the flat of the post and flush with the bottom of the block; its real place depends on how far the screw is turned. The part of it below the post is a plain cylinder with a seat for the post.
 - The knurled screw is its printed envelope (D2, H) with a plain neck: the knurl, the step on top of the head, the screw inside the block, its hole through the top of the block and its thread in the clamp piece have no printed size and are not modeled.
 - In a set, the clamp is drawn halfway up the post; the page prints no place, and the real clamp slides.
 - Square-bore clamps: the slit at the second bore is marked W but has no number. It is scaled from the lower view of p.2271 (there as wide as the printed 2 mm slit), the smallest result over B, C, S and the 2 mm slit, rounded down to 0.1 mm: 1.1, 1.1, 1.5, 2 and 2 mm for D 10 to 25.
 - The printed D8 limits of the square bore (+0.050 to +0.077, +0.065 to +0.098) leave out the nominal value, so D is drawn at the middle of the limits. The page prints them as the state before slitting.
-- Threads are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409). The tapped holes of the anti-rotation clamps end flat at the printed thread depth M x 2; the drawn drill run-out behind it has no number and is not modeled.
+- Threads are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409). No depth is printed for the tap drill: the tapped holes of the anti-rotation clamps end flat at the printed thread depth M x 2; the drawn drill run-out behind it has no number and is not modeled.
 - The loose hex socket head cap screws of the square-bore clamps are not modeled. Edge breaks are not printed: every edge is sharp.
-- The page prints B 22 for D 15 and B 25 for D 15 in 304 stainless steel, naming KBYS only; the set KBYSS15 holds the same clamp and gets B 25 as well.
+- The page prints B 22 for D 15 and B 25 for D 15 in 304 stainless steel, naming KBYS, the clamp of the set KBYSS: KBYSS15 holds that clamp and has B 25 as well.
 - Other tolerances (D H7 and g6, D1 0/-0.1, d1 and F +0.1/0, F +-0.2), squareness, surface roughness, retaining force, material and surface treatment are not geometry: nominal sizes are drawn, materials are stated and never checked.
 
 ## Stamp stored on a placed part
@@ -87,7 +87,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.kbyk.post-clamp",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f7fc62bb2e318d1b2eed12c1982bc37a8658bfacd8fc5cecab949e1273e7db8a"
+  "sources_hash": "sha256:6236b867aca229491573f2567be72d0bb222e8e929c83a76cc97461f6806e230"
 }
 ```
 
