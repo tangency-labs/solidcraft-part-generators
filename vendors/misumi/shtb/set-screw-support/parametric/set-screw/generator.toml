@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "set-screw"
+id = "shtb-set-screw"
 name = "MISUMI T-shaped shaft support with set screw"
 license = "CC0-1.0"
 model = "set-screw.sc"
