@@ -278,7 +278,10 @@ class Shape(unittest.TestCase):
                     self.assertEqual(r * 2, PILOT[int(p['designation'][1:])])
                     self.assertAlmostEqual(math.hypot(x - at(bore['base'][0]), y - at(bore['base'][1])), r)
                     self.assertTrue(values['height'] + values['shaft_d'] / 2 < z < values['height'] + values['top_h'])
-                    self.assertEqual(p['extent'], 'full')
+                    # Only down to the shaft bore: from D 18 up the dowel hole below has the same axis and diameter, and SolidCraft
+                    # before 0.70 ran a thread over the full wall on into it.
+                    self.assertEqual(p['extent'], 'length')
+                    self.assertAlmostEqual(at(p['length']), values['top_h'] - values['shaft_d'] / 2)
                     self.assertGreater(p['from'][2], 80 + 38)
 
     def test_every_sample_code_passes_its_check(self):
