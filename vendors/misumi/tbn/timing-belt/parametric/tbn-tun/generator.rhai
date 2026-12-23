@@ -1,4 +1,14 @@
 // MISUMI TBN and TUN endless timing belts, 2019 US catalog pp.1434-1435: offered where the page prints a dot.
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
@@ -148,7 +158,7 @@ fn resolve(fields) {
         desc += " Note: " + table("taken", belt, "note").to_string() + ".";
     }
     let params = #{ maker: maker, belt: belt, width: width, belt_len: parse_float(length.to_string()),
-        belt_h: parse_float(table("types", kind, "H").to_string()) };
+        belt_h: parse_float(cell("types", kind, "H")) };
     let props = #{ part_number: number, material: material, description: desc };
     #{ configuration: "W" + width, parameters: params, properties: props }
 }
