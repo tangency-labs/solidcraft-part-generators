@@ -201,12 +201,12 @@ class Readers(unittest.TestCase):
             self.assertEqual(solidcraft(code), (None, message), code)
 
     def test_codes_txt(self):
-        lines = (GEN.dir / 'codes.txt').read_text().split()
-        for code in lines:
-            number, _ = python(code.lstrip('!'))
-            self.assertEqual(number is None, code.startswith('!'), code)
-            self.assertEqual(solidcraft(code.lstrip('!'))[0], number, code)
-        self.assertEqual(sum(not c.startswith('!') for c in lines), 84)
+        lines = GEN.codes()
+        for line in lines:
+            number, _ = python(line.code)
+            self.assertEqual(number is not None, line.valid, line.code)
+            self.assertEqual(solidcraft(line.code)[0], number, line.code)
+        self.assertEqual(sum(line.valid for line in lines), 84)
 
 
 class Recipes(unittest.TestCase):
