@@ -1,0 +1,244 @@
+# data/*.csv against the text of the spread (pp.2260-2261, one PDF page). Columns are located by the position of their header text.
+
+[[table]]
+csv = "data/perpendicular.csv"
+source = "S1"
+page = 2260
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "Type"
+anchors = ["D"]
+region = [40, 240, 540, 372]
+header_y = [359, 369]
+body_y = [240, 351]
+key_x = [95, 106]
+shared_distance = 200
+merged_columns = ["B", "C", "C1", "E", "G1", "K", "d", "M", "d1", "M1"]
+[table.header_x]
+A = [139, 140.5]
+A1 = [156.5, 158]
+B = [176, 178]
+C = [195, 196.5]
+C1 = [213, 214.5]
+E = [270, 271.5]
+F = [289, 290.5]
+F1 = [307, 308.5]
+G = [326, 327.5]
+G1 = [344, 345.5]
+H = [363.5, 365]
+K = [382, 383.5]
+S = [401, 402.5]
+d = [419.5, 421]
+M = [442, 444]
+S1 = [469, 470.5]
+d1 = [495, 496.5]
+M1 = [522, 523.5]
+[table.columns]
+A = "A"
+A1 = "A1"
+B = "B"
+C = "C"
+C1 = "C1"
+E = "E"
+F = "F"
+F1 = "F1"
+G = "G"
+G1 = "G1"
+H = "H"
+K = "K"
+S = "S"
+d = "d"
+M = "M"
+S1 = "S1"
+d1 = "d1"
+M1 = "M1"
+[table.rules]
+A1 = { empty_dash = "Š" }
+C1 = { empty_dash = "Š" }
+F1 = { empty_dash = "Š" }
+G1 = { empty_dash = "Š" }
+K = { empty_dash = "Š" }
+
+[[table]]     # D1 by itself: its column also holds the tolerance lines, so the region stops before them
+csv = "data/perpendicular.csv"
+source = "S1"
+page = 2260
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "Type"
+region = [40, 240, 243, 372]
+header_y = [359, 369]
+body_y = [240, 351]
+key_x = [95, 106]
+shared_distance = 200
+merged_columns = ["D1", "C", "C1", "B"]
+[table.header_x]
+A = [139, 140.5]
+A1 = [156.5, 158]
+B = [176, 178]
+C = [195, 196.5]
+C1 = [213, 214.5]
+D1 = [239, 240.5]
+[table.columns]
+D1 = "D1"
+C1 = "C1"
+C = "C"
+B = "B"
+A = "A"
+A1 = "A1"
+[table.rules]
+D1 = { empty_dash = "Š" }
+C1 = { empty_dash = "Š" }
+A1 = { empty_dash = "Š" }
+
+[[table]]
+csv = "data/t-shaped.csv"
+source = "S1"
+page = 2261
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "Type"
+anchors = ["D"]
+region = [600, 355, 1110, 445]
+header_y = [428, 441]
+body_y = [355, 426]
+key_x = [684, 698]
+shared_distance = 200
+merged_columns = ["B", "G", "M", "N", "S3", "W"]
+[table.header_x]
+A = [713.5, 715.5]
+B = [740.3, 742.3]
+C = [767.2, 769.2]
+E = [794.2, 796.2]
+F = [821.1, 823.1]
+G = [847.6, 849.6]
+H = [874.5, 876.5]
+K = [901.3, 903.3]
+M = [927.6, 929.6]
+N = [954.9, 956.9]
+S1 = [981, 983]
+S2 = [1007.9, 1009.9]
+S3 = [1034.7, 1036.7]
+T = [1062.5, 1064.5]
+W = [1088.5, 1090.5]
+[table.columns]
+A = "A"
+B = "B"
+C = "C"
+E = "E"
+F = "F"
+G = "G"
+H = "H"
+K = "K"
+M = "M"
+N = "N"
+S1 = "S1"
+S2 = "S2"
+S3 = "S3"
+T = "T"
+W = "W"
+[table.rules]
+S3 = { empty_dash = "Š" }
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "screws"
+reason = "the Included Screws table beside the size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/perpendicular.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "screw_length"
+reason = "the Included Screws table of p.2261, CB and SCB columns; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "screw_count"
+reason = "the Included Screws table of p.2261; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/t-shaped.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screws"
+reason = "the type tables and notes above and below the drawings, not a size table; pinned in tests/test_misumi_ksbc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
