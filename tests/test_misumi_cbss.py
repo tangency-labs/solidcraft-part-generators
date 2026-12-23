@@ -150,6 +150,20 @@ class Shape(unittest.TestCase):
         for code, depth in (('CBSA6-12', 4.0), ('CBSA2-4', 1.2), ('CBSTSR4-10', 2.5), ('CBSKE4-10', .9), ('CBSTSE6-40', 1.2)):
             self.assertEqual(built(code)[1]['depth'], depth, code)
 
+    def test_a_socket_without_a_floor_fails(self):
+        level = 0
+        for line in GEN.codes():
+            if not line.valid:
+                continue
+            part, shape = built(line.code)
+            measurement, faces, edges = measured(shape)
+            floor = shape['head'][1][0] + shape['depth']
+            level += abs(floor) < 1e-6
+            faces.remove({'plane_normal': [1, 0, 0], 'centroid': [floor, 0, 0]})
+            bad = {r[1] for r in checker.evaluate(part, measurement, faces, edges).rows if r[0] is False}
+            self.assertIn('socket opens at the head top face and has a floor', bad, line.code)
+        self.assertGreater(level, 0, 'no sample has its socket floor in the plane of the seat')
+
     def test_a_mirrored_screw_fails(self):
         for code in ('CBSA6-12', 'CBSTSR3-8', 'CBSKE5-16'):
             bad = failures(*built(code), mirror=True)

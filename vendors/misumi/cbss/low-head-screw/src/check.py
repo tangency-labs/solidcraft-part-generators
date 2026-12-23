@@ -58,8 +58,11 @@ def evaluate(part, measurement, faces, edges):
     walls = [f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) < .01]
     depth = _one(2 * (f["centroid"][0] + part.head_h) for f in walls)
     flat_x = [f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999]
+    # A socket as deep as the head ends in the plane of the seat: then that plane needs two faces, the seat and the floor.
+    floor_x = None if depth is None else depth - part.head_h
     rows.true("socket opens at the head top face and has a floor",
-              depth is not None and any(abs(x - (depth - part.head_h)) <= TOL for x in flat_x), src, "the socket is in the head, not at the tip")
+              floor_x is not None and sum(abs(x - floor_x) <= TOL for x in flat_x) >= (2 if abs(floor_x) <= TOL else 1), src,
+              "the socket is in the head, not at the tip")
     rows.num("t socket depth", part.depth, depth, TOL, src, f"built at the printed {part.depth_limit}")
     if not lobe:
         rows.eq("hex socket flats", 6, len(walls), src)
