@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "hair-pin-jn"
+name = "MISUMI JNPN and JNSPN hair pins"
+license = "CC0-1.0"
+model = "hair-pin-jn.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JNPN", "JNSPN"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"

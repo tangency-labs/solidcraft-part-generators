@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "hair-pin-rn"
+name = "MISUMI RNPN hair pins"
+license = "CC0-1.0"
+model = "hair-pin-rn.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RNPN"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2460"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
