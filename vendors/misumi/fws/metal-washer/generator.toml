@@ -18,11 +18,11 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "metal-washer"
 generator  = "metal-washer"
-pattern    = '^(?P<type>FWSSAB|FWSSSR|FWASSR|FWSSC|FWSSB|FWSSM|FWSSR|FWSSA|FWSBB|FWSSS|FWSUS|FWASC|FWASB|FWASM|FWASR|FWSAA|FWASA|FWASS|FWASU|FWSA|FWAS|FWS)-D(?P<d>[0-9.]+)-V(?P<v>[0-9.]+)-T(?P<t>[0-9.]+)$'
+pattern    = '^(?P<type>FWSSAB|FWSSSR|FWASSR|FWSSC|FWSSB|FWSSM|FWSSR|FWSSA|FWSBB|FWSSS|FWSUS|FWASC|FWASB|FWASM|FWASR|FWSAA|FWASA|FWASS|FWASU|FWSA|FWAS|FWS)-D(?P<d>[0-9.]+)-V(?P<v>[0-9.]+)-T(?P<t>[0-9.]+)(?:-(?P<alt>[A-Z][A-Z0-9.]{0,9}))?(?:-(?P<alt2>[A-Z][A-Z0-9.]{0,9}))?$'
 flags      = "i"
 confidence = "exact"
-params     = { part_type = "{type}", d_code = "{d}", v_code = "{v}", t_code = "{t}" }
-examples          = ["FWSSC-D71-V50.0-T10.0", "FWASB-D15.5-V5.5-T2.6"]
+params     = { part_type = "{type}", d_code = "{d}", v_code = "{v}", t_code = "{t}", alt = "{alt}", alt2 = "{alt2}" }
+examples          = ["FWSSC-D71-V50.0-T10.0", "FWASB-D15.5-V5.5-T2.6", "FWS-D30-V10-T5-SC9-VKC"]
 negative_examples = ["FWS-D10-V5", "LBNR10"]
 
 [inputs]
