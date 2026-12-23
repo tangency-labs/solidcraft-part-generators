@@ -1,0 +1,117 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0270d15ef1c62cadeb82981482862de98b84ed136840583fcf39fc163fa6588b"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (Bottom Mount Type)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0320.pdf"
+pages = "320 (left page of the PDF: split, standard and wide type) and 321 (right page: side slit type); no later edition of this file (_001, _002, _003) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Standard split type, D 8 to 40: listed H, L, H1 as H + a number, T, L1, d, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "320 upper table and drawing"
+status = "labelled"
+note = "data/standard-sizes.csv; merged cells read by the painted cell lines. H and H1 start at the mounting face A; H ends at the bore axis, which is the middle of the gap C."
+
+[[dimension]]
+id = 2
+item = "Wide split type, D 10 to 40: listed H, L, H1 as H + a number, T, T1, L1, d, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "320 lower table and drawing"
+status = "labelled"
+note = "data/wide-sizes.csv. T1 is the distance of the base threads along the shaft, L1 their distance across it and that of the clamp screws."
+
+[[dimension]]
+id = 3
+item = "Side slit type, D 8 to 40: listed H, L, H1 as H + a number, T, L1, E, d, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "321 table and drawing"
+status = "labelled"
+note = "data/side-sizes.csv. L1 runs between the two base threads, E from the bore axis to the one clamp screw. The slit is open to the right in the printed front view."
+
+[[dimension]]
+id = 4
+item = "T of the aluminum types, printed in parentheses: 15 for D 18 to 25, 20 for D 30 to 40"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "320 and 321, note below the tables"
+status = "published"
+note = "data/standard-sizes.csv and side-sizes.csv T_aluminum; for D 8 to 16 one value, 12, is printed for all materials."
+
+[[dimension]]
+id = 5
+item = "Clamp screw thread M and its depth: M4 depth 8, M6 depth 12, M8 depth 16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "320 and 321 tables, Tightening Screw M"
+status = "published"
+note = "M and M_depth. The thread opens at the gap, on the axis of the clearance hole d."
+
+[[dimension]]
+id = 6
+item = "Base thread M1 and its depth M1 x 1.5, open at the mounting face; two, or four in the wide type"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "320 and 321 drawings and tables"
+status = "labelled"
+note = "M1; data/drawing.csv base_depth_factor. M1 is written 4, 6, 8 or M4, M6 in the tables."
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "320 and 321 type tables"
+status = "published"
+note = "data/types.csv. data/not-printed-types.csv names the types that are not in these tables and are refused with the nearest one."
+
+[[dimension]]
+id = 8
+item = "Part number form <type><D>-<H> and the alteration <type><D>-HC<height>: 0.1 mm steps, more than the lowest and less than the highest H; not for the wide type"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "320 and 321 Part Number Example and Part Number Alterations"
+status = "published"
+note = "data/types.csv hc"
+
+[[dimension]]
+id = 9
+item = "Coarse pitch of M4, M6 and M8, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"
+
+[[dimension]]
+id = 10
+item = "Floor of the threaded bores, flat at the printed thread depth"
+value = ""
+source = ["S1"]
+source_text = "a simplification"
+page = "320 and 321 drawings"
+status = "approximate"
+note = "The drill hole below the thread is drawn and has no printed depth. Its drawn depth, scaled by the heights printed for the figure, comes out less than the printed thread depth for most sizes, so no depth is taken from the drawing."
+
