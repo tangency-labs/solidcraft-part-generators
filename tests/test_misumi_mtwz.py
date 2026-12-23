@@ -209,6 +209,15 @@ class Shapes(unittest.TestCase):
                     finally:
                         table[model.part.q] = row
 
+    def test_the_relief_arc_leaves_the_printed_web_to_the_bore(self):
+        """p.822: X (S), 5 (CP) and 8 (LP) run from the shaft bore E to the arc, not from the side face."""
+        for code, web, radius, bore in (('MTWZ-S8', 4.5, 10, 6), ('MTWZ-S15', 5.5, 10, 12), ('MTWZ-CP10', 5, 10, 8),
+                                        ('MTWZ-LP15', 8, 15, 12)):
+            with self.subTest(code=code):
+                arc = [c for c in Model(code).cuts if c[0] == 'Stop plate' and c[2] == 0 and c[3][1] > 0 and c[1] == radius]
+                self.assertEqual(len(arc), 1)
+                self.assertAlmostEqual(arc[0][3][1] - radius - bore/2, web)
+
     def test_a_wrong_table_value_fails(self):
         for code, table, key in (('MTWZ8', CAT.UNITS, 'H'), ('MTWZ12', CAT.UNITS, 'l1'), ('MTWZ-CP10', CAT.ACCESSORY, 'collar_od'),
                                  ('MTUZ15', CAT.SUPPORT, 'N'), ('MTWZ-S12', CAT.UNITS, 'R')):

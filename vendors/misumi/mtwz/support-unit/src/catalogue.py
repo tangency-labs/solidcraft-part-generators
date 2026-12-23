@@ -86,7 +86,7 @@ def layout(part):
     u, s, a = UNITS[q], SUPPORT[q], ACCESSORY[q]
     plate = PLATES[part.variant if part.variant != 'N' else 'S']
     top = num(u, plate['top_from']) if plate['top_from'] else num(plate, 'bottom') + num(plate, 'height')
-    x = float(plate['notch_x'] or u['X'])
+    gap = float(plate['notch_gap'] or u['X'])   # printed from the shaft bore E to the arc
     up = float(plate['clamp_up'] or u['G'])
     values = dict(
         shaft_q=float(q), base_w=num(u, 'A'), top_z=num(u, 'B'), boss_w=num(u, 'C'), hole_f=num(u, 'F'), axis_h=num(u, 'h'),
@@ -94,7 +94,7 @@ def layout(part):
         shaft_l1=num(u, 'l1'), tap_z=num(u, 'h') - num(u, 'H'), col_od=num(a, 'collar_od'), col_t=num(a, 'collar_t'),
         nut_od=num(a, 'spanner'), far_d=round(APPROX['far_bore_ratio']*num(s, 'V'), 1),
         plate_r=num(u, 'R'), plate_w=num(plate, 'width'), plate_top=top, shaft_e=num(u, 'E'), recess_d=num(a, 'spanner') + APPROX['recess_add'],
-        clamp_z=num(u, 'h') + up, notch_r=num(plate, 'notch_r'), notch_y=num(plate, 'width')/2 + num(plate, 'notch_r') - x,
+        clamp_z=num(u, 'h') + up, notch_r=num(plate, 'notch_r'), notch_y=num(u, 'E')/2 + gap + num(plate, 'notch_r'),
         pin_z=num(u, 'h') + (num(plate, 'pin_up') or 22), sup_t=num(s, 'T'), sup_n=num(s, 'N'))
     return values
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 **Needs SolidCraft 0.57.0 or newer.** Older releases refuse these designs and name the version they need.
 
@@ -64,8 +64,8 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 34 | nut and collar collar_od | Q8 = 11.5; Q10 = 14; Q12 = 15; Q15 = 20 | S1 | 822 accessory table | published |
 | 35 | nut and collar collar_t | Q8 = 3; Q10 = 3; Q12 = 3; Q15 = 3 | S1 | 822 accessory table | published |
 | 36 | stop plate S | width = 33; bottom = 1; top_from = B; notch_r = 10; pin_up = 0; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2 | S1 | 822 stop plate only views and assembled views | labelled |
-| 37 | stop plate CP | width = 33; bottom = 1; top_from = T; notch_r = 10; notch_x = 5; clamp_up = 15; pin_up = 22; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2 | S1 | 822 stop plate only views and assembled views | labelled |
-| 38 | stop plate LP | width = 52; bottom = 1; height = 87.5; notch_r = 15; notch_x = 8; clamp_up = 23; pin_up = 30; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2 | S1 | 822 stop plate only views and assembled views | labelled |
+| 37 | stop plate CP | width = 33; bottom = 1; top_from = T; notch_r = 10; notch_gap = 5; clamp_up = 15; pin_up = 22; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2 | S1 | 822 stop plate only views and assembled views | labelled |
+| 38 | stop plate LP | width = 52; bottom = 1; height = 87.5; notch_r = 15; notch_gap = 8; clamp_up = 23; pin_up = 30; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2 | S1 | 822 stop plate only views and assembled views | labelled |
 | 39 | M6 screw holes of the fixed unit: spacing 20, depth 12 | 20; 12 | S1 | 822 main body drawing label 2-M6 Depth 12.0 | labelled |
 | 40 | M6 tap drill | 5 | S1 | 822 | approximate |
 | 41 | approximate far_bore_ratio | 0.76 | S1 | 822 drawings | measured |
@@ -84,7 +84,7 @@ Data tables (every row cites a source id and page):
 - `data/support.csv`: 4 rows
 - `data/units.csv`: 4 rows
 
-Sources hash: `sha256:f0532e61aa172b1b6c6a48cf83082ab502e6545ff8a47614dbcddaadf743b241` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6b61c8582682e5ec36de3b7226ef75b3c3623db2dd90ecebd3622c02024ef6ac` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -93,7 +93,7 @@ Sources hash: `sha256:f0532e61aa172b1b6c6a48cf83082ab502e6545ff8a47614dbcddaadf7
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (44 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -116,7 +116,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mtwz.support-unit",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f0532e61aa172b1b6c6a48cf83082ab502e6545ff8a47614dbcddaadf743b241"
+  "sources_hash": "sha256:6b61c8582682e5ec36de3b7226ef75b3c3623db2dd90ecebd3622c02024ef6ac"
 }
 ```
 

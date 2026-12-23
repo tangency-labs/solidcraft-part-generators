@@ -131,7 +131,7 @@ fn plate_values(values, q, variant) {
     values = put(values, "plate_w", width);
     values = put(values, "plate_top", plate_top(q, key));
     values = put(values, "notch_r", radius);
-    values = put(values, "notch_y", width / 2.0 + radius - or_column(key, "notch_x", q, "X"));
+    values = put(values, "notch_y", unit(q, "E") / 2.0 + or_column(key, "notch_gap", q, "X") + radius);
     values = put(values, "clamp_z", unit(q, "h") + or_column(key, "clamp_up", q, "G"));
     values = put(values, "pin_z", unit(q, "h") + pin);
     values

@@ -63,6 +63,7 @@ value = "Q8 = 35; Q10 = 34; Q12 = 39; Q15 = 39"
 source = ["S1"]
 page = "822 size table"
 status = "published"
+note = "Q8 prints J = 35 above h = 30 here and on p.823, while the drawing shows the shoulder just below the shaft; the printed 35 is modeled"
 
 [[dimension]]
 id = 8
@@ -295,25 +296,25 @@ value = "width = 33; bottom = 1; top_from = B; notch_r = 10; pin_up = 0; hole_d 
 source = ["S1"]
 page = "822 stop plate only views and assembled views"
 status = "labelled"
-note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+note = "notch_gap (printed 5 on CP, 8 on LP, X on S) runs from the surface of the shaft bore E to the nearest point of the relief arc, not from the side face; an empty notch_gap or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
 
 [[dimension]]
 id = 37
 item = "stop plate CP"
-value = "width = 33; bottom = 1; top_from = T; notch_r = 10; notch_x = 5; clamp_up = 15; pin_up = 22; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
+value = "width = 33; bottom = 1; top_from = T; notch_r = 10; notch_gap = 5; clamp_up = 15; pin_up = 22; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
 source = ["S1"]
 page = "822 stop plate only views and assembled views"
 status = "labelled"
-note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+note = "notch_gap (printed 5 on CP, 8 on LP, X on S) runs from the surface of the shaft bore E to the nearest point of the relief arc, not from the side face; an empty notch_gap or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
 
 [[dimension]]
 id = 38
 item = "stop plate LP"
-value = "width = 52; bottom = 1; height = 87.5; notch_r = 15; notch_x = 8; clamp_up = 23; pin_up = 30; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
+value = "width = 52; bottom = 1; height = 87.5; notch_r = 15; notch_gap = 8; clamp_up = 23; pin_up = 30; hole_d = 6.5; cbore_d = 10.5; cbore_depth = 6.5; screw_pitch = 20; screw_up = 9; slot_w = 2"
 source = ["S1"]
 page = "822 stop plate only views and assembled views"
 status = "labelled"
-note = "an empty notch_x or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
+note = "notch_gap (printed 5 on CP, 8 on LP, X on S) runs from the surface of the shaft bore E to the nearest point of the relief arc, not from the side face; an empty notch_gap or clamp_up is X or G of the size table; top_from names the size table letter; pin_up 0 means no pin hole"
 
 [[dimension]]
 id = 39

@@ -182,10 +182,10 @@ def plate_rows(rows, part, boxes, faces):
     rows.eq('clamp screw tapped on the right (+Y)', 1, int(any(m[1] > 0 for o, m in tapped) and not any(m[1] < 0 for o, m in tapped)), source)
     rows.eq('clamp screw clearance on the left (-Y)', 1, int(any(m[1] < 0 for o, m in clear) and not any(m[1] > 0 for o, m in clear)), drawn)
     rows.num('clamp screw above the shaft axis', up, worst([o[2] - h for o, m in tapped + clear], up), TOL, source)
-    radius, depth = num(plate, 'notch_r'), float(plate['notch_x'] or unit['X'])
+    radius, gap = num(plate, 'notch_r'), float(plate['notch_gap'] or unit['X'])
     arcs = [o for o in bores(pf, 0, radius, ((2, h),)) if abs(o[1]) > TOL]      # the nut recess is on the axis
     rows.eq('relief arc on the right (+Y) side face', 1, len([o for o in arcs if o[1] > 0]), source)
-    rows.num('relief arc depth from the side face', depth, worst([width/2 - (o[1] - radius) for o in arcs], depth), TOL, source)
+    rows.num('web between the bore E and the relief arc', gap, worst([o[1] - radius - num(unit, 'E')/2 for o in arcs], gap), TOL, source)
     if part.variant in ('CP', 'LP'):
         pins = [o for o in bores(pf, 0, APPROX['pin_d']/2, ((1, 0),)) if o[2] > h + TOL]    # Q8's shaft bore has the same diameter
         rows.num('indicator pin hole above the shaft axis', num(plate, 'pin_up'),
