@@ -89,4 +89,4 @@ source = ["S1"]
 source_text = "scaled from the drawing"
 page = "1696 and 1697, the side views"
 status = "derived"
-note = "data/chamfers.csv: drawn chamfer leg times the smallest of printed over drawn length of H, (l) and the socket depth of the same figure, rounded down to 0.1 mm."
+note = "data/chamfers.csv (stopper bolt tip ends have both legs, their face is drawn steeper than 45 degrees): drawn chamfer leg times the smallest of printed over drawn length of H, (l) and the socket depth of the same figure, rounded down to 0.1 mm."

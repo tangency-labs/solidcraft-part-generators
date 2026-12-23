@@ -154,19 +154,21 @@ def head_rows(rows, part, total, body, faces, edges, src):
     return head_h
 
 
-def tip_chamfer_rows(rows, part, total, faces, edges, leg, printed, src):
+def tip_chamfer_rows(rows, part, total, faces, edges, leg, radial_leg, src):
     """The chamfer at the tip end of a full shank. -> the station where it starts."""
     shank = part.size / 2
     circles = rings(edges)
     start = max((x for radius, x in circles if abs(radius - shank) < 1e-4), default=None)
     end = one([radius for radius, x in circles if abs(x - total) < 1e-4 and radius < shank - 1e-4]) if total else None
     axial, radial = diff(total, start), None if end is None else shank - end
-    rows.gap("tip chamfer leg", leg, axial, src, "no size is printed; scaled from the drawing")
+    rows.gap("tip chamfer leg along the axis", leg, axial, src, "no size is printed; scaled from the drawing")
+    if radial_leg is not None:
+        rows.gap("tip chamfer leg across the axis", radial_leg, radial, src, "no size is printed; scaled from the drawing")
     angle = math.degrees(math.atan2(radial, axial)) if radial is not None and axial is not None else None
-    if printed:
+    if radial_leg is None:                  # the round head: 45 degrees is printed
         rows.num("45 degree chamfer on the tip end only", 45, angle, .01, src)
     else:
-        rows.true("chamfer on the tip end only", angle is not None and 1 < angle < 89, src, "45 degrees is chosen, no angle is printed")
+        rows.true("chamfer on the tip end only", angle is not None and 1 < angle < 89, src, "drawn, no angle printed")
     return start
 
 
@@ -182,7 +184,8 @@ def bolt_rows(rows, part, total, body, faces, edges, threads, src):
     head_h = head_rows(rows, part, total, body, faces, edges, src)
     column = "round_head" if part.design == "strcb-round-head" else "stopper"
     column += "_socket" if part.socket else ""
-    end = tip_chamfer_rows(rows, part, total, faces, edges, CHAMFERS[part.size][column], part.design == "strcb-round-head", src)
+    end = tip_chamfer_rows(rows, part, total, faces, edges, CHAMFERS[part.size][column],
+                           None if part.design == "strcb-round-head" else CHAMFERS[part.size][column + "_radial"], src)
     start = thread_rows(rows, part, threads, True, end, src)
     neck_row(rows, part, start, head_h, src)
     if part.socket:

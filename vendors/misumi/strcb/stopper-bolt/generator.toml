@@ -63,7 +63,7 @@ length_code = { choices = ["10", "15", "20", "25", "30", "35", "40", "45", "50",
 [guarantee]
 not_guaranteed = [
   "The thread is cosmetic on a plain cylinder at the major diameter M: no helix and no thread run-out, which is not printed.",
-  "Chamfers without a printed size are scaled from the drawing at the smallest scale of the printed lengths of the figure, rounded down to 0.1 mm, and are never dimension-checked: the tip end chamfer of the stopper bolts and of the round head locating bolts, and the socket end chamfer of the stopper screws. The stopper bolt and stopper screw chamfers are drawn without an angle and are built at 45 degrees; the drawing of the stopper bolts shows a steeper face.",
+  "Chamfers without a printed size are scaled from the drawing at the smallest scale of the printed lengths of the figure, rounded down to 0.1 mm, and are never dimension-checked: the tip end chamfer of the stopper bolts and of the round head locating bolts, and the socket end chamfer of the stopper screws. No angle is printed for them: the tip end chamfer of the stopper bolts takes both legs from the drawing, which shows a face steeper than 45 degrees; the others are built at 45 degrees, as drawn.",
   "The cone under each hexagon socket and the turn of the socket and of the head hexagon about the axis are not dimensioned: the sockets are flat bottomed at the printed depth.",
   "The head hexagon is built from the printed B; the printed (C) is a rounded reference and is not checked.",
   "The nut of a locating bolt has a plain bore at M (no internal thread) and its place on the bolt is appearance, approximate. Its (30 degree) chamfer is on the face away from the head, starting at diameter B, as drawn.",

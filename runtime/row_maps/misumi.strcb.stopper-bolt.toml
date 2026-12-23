@@ -18,6 +18,7 @@ hex_b = 'B'
 round_r = 'r'
 neck_l = 'l'
 tip_c = 'ch.stopper'
+tip_r = 'ch.stopper_radial'
 [rows.unchecked]
 sock_b = "the socket is suppressed in a plain type"
 sock_l = "the socket is suppressed in a plain type"
@@ -68,6 +69,7 @@ hex_b = 'B'
 round_r = 'r'
 neck_l = 'l'
 tip_c = 'ch.stopper_socket'
+tip_r = 'ch.stopper_socket_radial'
 sock_b = 'B1'
 sock_l = 'l1'
 
@@ -138,6 +140,7 @@ hex_b = 'B'
 round_r = 'r'
 neck_l = 'l'
 tip_c = 'ch.stopper'
+tip_r = 'ch.stopper_radial'
 [rows.unchecked]
 sock_b = "the socket is suppressed in a plain type"
 sock_l = "the socket is suppressed in a plain type"
@@ -188,6 +191,7 @@ hex_b = 'B'
 round_r = 'r'
 neck_l = 'l'
 tip_c = 'ch.stopper_socket'
+tip_r = 'ch.stopper_socket_radial'
 sock_b = 'B1'
 sock_l = 'l1'
 

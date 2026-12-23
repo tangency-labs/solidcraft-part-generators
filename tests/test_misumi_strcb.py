@@ -250,12 +250,16 @@ class Printed(unittest.TestCase):
             if m in cat.STOPPER:
                 s = cat.STOPPER[m]
                 self.assertEqual(row['stopper'], down(3.1 * min(s['H'] / 22.2, s['l'] / 11.1)), m)
+                # the face is drawn steeper than 45 degrees: the leg across the axis is its own drawn length
+                self.assertEqual(row['stopper_radial'], down(4.4 * min(s['H'] / 22.2, s['l'] / 11.1)), m)
             if m in cat.ROUND_HEAD:
                 h = cat.ROUND_HEAD[m]
                 self.assertEqual(row['round_head'], down(3.3 * min(h['H'] / 19.3, h['l1'] / 8.35)), m)
             if row['stopper_socket'] is not None:
                 s = cat.STOPPER[m]
-                self.assertEqual(row['stopper_socket'], down(3.0 * min(s['H'] / 22.2, s['l'] / 11.1, s['l1'] / 12.5)), m)
+                self.assertEqual(row['stopper_socket'], down(3.1 * min(s['H'] / 22.2, s['l'] / 11.1, s['l1'] / 12.5)), m)
+                self.assertEqual(row['stopper_socket_radial'],
+                                 down(4.4 * min(s['H'] / 22.2, s['l'] / 11.1, s['l1'] / 12.5)), m)
             if row['round_head_socket'] is not None:
                 h = cat.ROUND_HEAD[m]
                 self.assertEqual(row['round_head_socket'], down(1.7 * min(h['H'] / 15.9, h['l1'] / 10, h['l2'] / 10.6)), m)
@@ -301,6 +305,18 @@ class Check(unittest.TestCase):
                 self.assertEqual([r[1:4] for r in found if r[0] is False], [])
                 self.assertGreater(sum(1 for r in found if r[0] is True), 8)
                 self.assertTrue(any(r[0] == GAP for r in found))
+
+    def test_the_stopper_tip_is_drawn_with_both_legs(self):
+        for code, legs in (('STRB12-35', (1.1, 1.5)), ('STRCC12-35', (1.1, 1.5)), ('STRB3-10', (0.2, 0.3))):
+            with self.subTest(code=code):
+                shape = Shape(code)
+                _, vertices = shape.profile()
+                total = max(x for x, _ in vertices)
+                half = shape.values['thread_d'] / 2
+                start = max(x for x, r in vertices if abs(r - half) < 1e-9)
+                end = max(r for x, r in vertices if abs(x - total) < 1e-9)
+                self.assertAlmostEqual(total - start, legs[0])
+                self.assertAlmostEqual(half - end, legs[1])
 
     def test_the_mirror_image_fails(self):
         for code in ('STRB6-30', 'STRCC8-40', 'STSCC10-60', 'STCB6-20', 'STBC8-30', 'STBA10-50'):
