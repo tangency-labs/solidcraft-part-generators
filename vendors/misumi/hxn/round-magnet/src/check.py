@@ -38,7 +38,7 @@ def evaluate(part, measurement, faces):
     ends = sorted(round(f["centroid"][2], 3) + 0.0 for f in faces if f.get("plane_normal") and f.get("centroid")
                   and abs(f["plane_normal"][2]) > .999999)
     rows.eq("two flat end faces at z = 0 and z = L", [0.0, round(part.L, 3)], ends, src)
-    volume = body.get("volume")
+    volume = body.get("volume_mm3")
     rows.num("volume of the plain cylinder", pi * part.D ** 2 / 4 * part.L, volume, .01 + .001 * part.D * part.L, src)
     for name, why in (("magnetization direction and pole marking", "not modeled; never checked"),
                       ("edge chamfer or plating radius", "appearance, approximate; never checked"),

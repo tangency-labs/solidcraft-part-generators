@@ -57,7 +57,7 @@ def built(code):
 
 def measured(D, L, z0=0.0):
     """inspect.measure and model.faces of a plain cylinder along Z."""
-    body = {'closed': True, 'volume': pi * D * D / 4 * L,
+    body = {'closed': True, 'volume_mm3': pi * D * D / 4 * L,
             'bbox': {'min': [-D / 2, -D / 2, z0], 'max': [D / 2, D / 2, z0 + L]}}
     faces = [{'cylinder': {'radius': D / 2, 'origin': [0, 0, z0], 'axis': [0, 0, 1]}}]
     faces += [{'plane_normal': [0, 0, sign], 'centroid': [0, 0, z]} for sign, z in ((-1, z0), (1, z0 + L))]
