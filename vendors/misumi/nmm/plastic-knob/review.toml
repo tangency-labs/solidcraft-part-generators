@@ -1,0 +1,72 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "3703275d3d04caa704a7d1a9b29d7e9e148d1e63"
+sources_hash = "sha256:63730b49c9a1bca82df71ac544dffafc9e6d7bdce8f5140e3cc3d40f17b5e33f"
+method = "Independent AI reading of 2019 US pp.3220-3221, written down before opening the entry; recipe rows compared with the tables"
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "all four rows agree"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "lengths and mass agree"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "17, 5, 10, 18, 7 agree"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "all five rows agree; hub drawn on the same circle as the boss"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "all four rows agree; lobe up, D circumscribed"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "all five rows and both colors agree"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "all four rows and lengths agree"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "all four rows agree"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "all five rows agree; D1 across the notch bottoms"
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "6.6, 6.6, 7.8, 8.7 reproduced from the vectors, each from its own row's H1 and Lf"
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "types, materials, treatments, colors and RoHS agree"
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "not printed; ISO coarse"
+
+[[row]]
+id = 13
+verdict = "corrected"
+note = "butterfly outline replaced: a plate from the printed sizes and one notch scaled 1.8, not a traced profile"

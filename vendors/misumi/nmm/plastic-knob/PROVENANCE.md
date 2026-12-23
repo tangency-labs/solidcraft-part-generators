@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -43,7 +43,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 Data tables (every row cites a source id and page):
 
-- `data/appearance.csv`: 12 rows
+- `data/appearance.csv`: 13 rows
 - `data/butterfly.csv`: 3 rows
 - `data/butterfly_drawing.csv`: 5 rows
 - `data/cross.csv`: 4 rows
@@ -57,7 +57,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 16 rows
 - `data/wing.csv`: 5 rows
 
-Sources hash: `sha256:43809e021f0e71acf7f982541b75c269a70e685225b07944be4d0136dfdc535a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:63730b49c9a1bca82df71ac544dffafc9e6d7bdce8f5140e3cc3d40f17b5e33f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -66,14 +66,14 @@ Sources hash: `sha256:43809e021f0e71acf7f982541b75c269a70e685225b07944be4d0136df
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (12 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The outline of every head is appearance, approximate: the curve of the face, rim and neck of the mushroom knobs, the profile of the butterfly knob (only its 18 mm span, 7 mm thickness and 17 mm length are printed), the diameter of the wing knob's hub (drawn equal to d), and the lobe notches. Only D, and D1 of the six-lobed knobs, say how far the lobes reach.
+- The outline of every head is appearance, approximate: the curve of the face, rim and neck of the mushroom knobs, the butterfly knob (drawn as a flat plate from the printed 18 span, 7 thickness, 17 and 5, with one V notch 1.8 deep scaled from the drawing at the front; its rounded ears, curved back and elliptical section are not drawn), the diameter of the wing knob's hub (drawn equal to d), and the lobe notches. Only D, and D1 of the six-lobed knobs, say how far the lobes reach.
 - The faces of the lobed, star and cross heads are drawn flat at the printed height; their slight dome, the raised cap of the wing knob, the recess rings on the face of the five and six lobed knobs, edge rounding, stud end chamfers and the drill point of the tapped holes are not modeled.
 - The boss length of the tapped five-lobed knobs NPEF is not printed (S is printed for NPEM only). It is scaled from the Tapped figure against H1 and Lf, the smaller result rounded down to 0.1 mm: 6.6 mm (M5, M6), 7.8 mm (M8), 8.7 mm (M10).
 - Threads are cosmetic, coarse pitch. A stud is drawn at the nominal diameter M and threaded over its whole length; a tapped hole is drawn at the tap drill size (M less the pitch) with a flat bottom at Lf, threaded over its whole depth. The brass, gunmetal or steel insert is one body with the knob.
@@ -86,7 +86,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.nmm.plastic-knob",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:43809e021f0e71acf7f982541b75c269a70e685225b07944be4d0136dfdc535a"
+  "sources_hash": "sha256:63730b49c9a1bca82df71ac544dffafc9e6d7bdce8f5140e3cc3d40f17b5e33f"
 }
 ```
 
