@@ -55,3 +55,52 @@ note = "M6 x 1.0, M8 x 1.25, M12 x 1.75"
 id = 10
 verdict = "agree"
 note = "M16 x 2, M20 x 2.5"
+
+[[holes]]
+codes = 'HAJP(SS)?[568]'
+holes = 6
+source = "S1"
+page = "2921"
+note = "five plain holes and the M1 tap"
+
+[[holes]]
+codes = 'HAJPCS?([56]|2525)'
+holes = 7
+source = "S1"
+page = "2921"
+note = "five plain holes and two M1 taps"
+
+[[holes]]
+codes = 'HAJPCS?8'
+holes = 10
+source = "S1"
+page = "2921"
+note = "four d holes, the 14 through hole, the M1 tap and four M2 taps"
+
+[[holes]]
+codes = 'HAJPCS?(54040|5050)'
+holes = 13
+source = "S1"
+page = "2921"
+note = "eight D holes, the M1 tap and four M2 taps"
+
+[[holes]]
+codes = 'HAJPCS?6060'
+holes = 15
+source = "S1"
+page = "2921"
+note = "eight D holes, two counterbored holes, the M1 tap and four M2 taps"
+
+[[holes]]
+codes = 'HAJPCS?(8080|9090)'
+holes = 15
+source = "S1"
+page = "2921"
+note = "ten D holes, the M1 tap and four M2 taps"
+
+[[holes]]
+codes = 'HAJPDS?[568]'
+holes = 9
+source = "S1"
+page = "2921"
+note = "four d holes, four M1 taps and the M12 tap"

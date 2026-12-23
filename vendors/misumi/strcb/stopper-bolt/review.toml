@@ -45,3 +45,10 @@ note = "Types, sizes, materials, surfaces and nuts match; the STBC nut footnote 
 id = 8
 verdict = "corrected"
 note = "The stopper bolt tip face is drawn steeper than 45 degrees: both legs are now scaled. The hex socket M12 axial leg is 1.1, not 1.0."
+
+[[holes]]
+codes = '(STR|SSTR|STS|SSTS|STB|SSTB|STC|SSTC)[A-Z]*\d+-(LC)?\d+'
+holes = 0
+source = "S1"
+page = "1696-1697"
+note = "solid bolt or screw; hex sockets are not holes and the loose nut is an accessory"

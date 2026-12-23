@@ -50,3 +50,66 @@ note = "The outer and inner arcs of the three side views were read again from th
 id = 9
 verdict = "agree"
 note = "HPTSD5: no number for the pitch across the plate. HPTLN5: no number for the third hole, which is not drawn where the upright's is. HPTUL5 and HPTWUL5: no end widths; the flange height 8 stands beside HPTWUL5 only. SHPTLD5, SHPTTD5 and SHPTGS5 appear in no material table, drawing title, size table or set list. 19 offered and 8 refused are the 27 part numbers of the three pages."
+
+[[holes]]
+codes = 'S?HPTSS5(-SET)?'
+holes = 2
+source = "S1"
+page = "2706"
+note = "two round holes in the flat strip"
+
+[[holes]]
+codes = 'S?HPT(SSL|LS|CUL)5(-SET)?'
+holes = 4
+source = "S1"
+page = "2706"
+note = "four round holes (CUL is printed on 2707)"
+
+[[holes]]
+codes = 'HPTLD5(-SET)?'
+holes = 8
+source = "S1"
+page = "2706"
+note = "eight round holes in the L plate"
+
+[[holes]]
+codes = 'S?HPTTS5(-SET)?'
+holes = 4
+source = "S2"
+page = "2708"
+note = "four round holes in the T plate"
+
+[[holes]]
+codes = 'HPTTD5(-SET)?'
+holes = 8
+source = "S2"
+page = "2708"
+note = "eight round holes in the T plate"
+
+[[holes]]
+codes = 'S?HPTBS5(-SET)?'
+holes = 1
+source = "S2"
+page = "2708"
+note = "one round hole in one leg; the other leg has an elongated hole, which is a slot"
+
+[[holes]]
+codes = 'S?HPTBD5(-SET)?'
+holes = 2
+source = "S2"
+page = "2708"
+note = "two round holes in one leg; the two elongated holes in the other leg are slots"
+
+[[holes]]
+codes = 'S?HPTBDW5(-SET)?'
+holes = 0
+source = "S2"
+page = "2708"
+note = "all eight openings in both legs are elongated, so they are slots"
+
+[[holes]]
+codes = 'HPTGS5(-SET)?'
+holes = 4
+source = "S2"
+page = "2708"
+note = "two round holes in each end tab of the diagonal brace"

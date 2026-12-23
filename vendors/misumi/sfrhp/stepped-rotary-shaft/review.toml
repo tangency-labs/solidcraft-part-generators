@@ -85,3 +85,10 @@ note = "All 19 printed alteration codes are listed. Keyway and ring groove sizes
 id = 16
 verdict = "agree"
 note = "0.2 mm is inside the printed 0.2 or less; marked as a choice."
+
+[[holes]]
+codes = '(N|P|S)?(SFR|HFR)[A-Z]*\d+-.*'
+holes = 0
+source = "S1"
+page = "870-871"
+note = "solid stepped shaft; flats, keyways and grooves are not holes"

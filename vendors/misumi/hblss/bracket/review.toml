@@ -40,3 +40,66 @@ note = "Masses, loads, screws, quantities, materials, finishes and alteration do
 id = 7
 verdict = "agree"
 note = "Each scaled size is named as not guaranteed and is a gap row. HBLSP5 stays refused: the depth of its tabs is printed, their width and place are not."
+
+[[holes]]
+codes = 'HBLSSB?5(-SET|-SST|-SEU)?'
+holes = 2
+source = "S1"
+page = "2700"
+note = "one round hole in each leg"
+
+[[holes]]
+codes = 'HBLSDB?5(-SSU|-SEP)?'
+holes = 4
+source = "S1"
+page = "2700"
+note = "two round holes in each leg"
+
+[[holes]]
+codes = 'HBLST5(-SSP)?'
+holes = 6
+source = "S1"
+page = "2700"
+note = "three round holes in each leg"
+
+[[holes]]
+codes = 'HBLST5-P'
+holes = 4
+source = "S1"
+page = "2700"
+note = "alteration P drawing shows four holes, two in each leg"
+
+[[holes]]
+codes = 'HBLBL5(-SET)?'
+holes = 2
+source = "S1"
+page = "2701"
+note = "two crossing counterbored screw bores; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HFBL5-(2020|4020)-\d+(-(SET|SSP|SEU))?'
+holes = 2
+source = "S1"
+page = "2701"
+note = "one counterbored screw hole at each 45 degree end"
+
+[[holes]]
+codes = 'HFBL5-2040-\d+(-SSP)?'
+holes = 4
+source = "S1"
+page = "2701"
+note = "two counterbored screw holes side by side at each 45 degree end"
+
+[[holes]]
+codes = 'HBLPL5-4040'
+holes = 8
+source = "S1"
+page = "2701"
+note = "eight counterbored screw holes, four from each face"
+
+[[holes]]
+codes = 'HBLPL5-4040-DC\d+'
+holes = 9
+source = "S1"
+page = "2701"
+note = "eight counterbored screw holes plus the added DC through hole"

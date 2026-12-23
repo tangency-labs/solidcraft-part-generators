@@ -45,3 +45,10 @@ note = "The page prints no size. The vectors give an opening of 59.97 pt against
 id = 8
 verdict = "corrected"
 note = "The tighter shoulders are in both section drawings, not only in shape B; the wording now says so. One arc R is the only radius printed."
+
+[[holes]]
+codes = '(UMBBR|UMBWR|UMSBR|UMSWR|SUMBBR)\d+-\d+'
+holes = 2
+source = "S1"
+page = "1170"
+note = "bore of the molded tire that seats the bearing and the bore of the bearing inner ring"

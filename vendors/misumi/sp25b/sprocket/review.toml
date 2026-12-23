@@ -65,3 +65,17 @@ note = "Not printed. Now the usual tap drill as in other released families; 4.8 
 id = 12
 verdict = "agree"
 note = "No tooth profile is printed. Roller seat on Dp and 30 degree flanks are named as chosen and never checked."
+
+[[holes]]
+codes = '(B|S)?SP(25|35)B\d+-S-\d+'
+holes = 1
+source = "S1"
+page = "1512-1513"
+note = "pilot bore only"
+
+[[holes]]
+codes = '(B|S)?SP(25|35)B\d+-N-\d+K?'
+holes = 3
+source = "S1"
+page = "1512-1513"
+note = "keyed shaft bore and two tapped set screw holes in the hub; keyway not counted"

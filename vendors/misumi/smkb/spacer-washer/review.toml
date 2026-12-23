@@ -35,3 +35,52 @@ note = "2320: ranges, five shape limits, HH (shape A, KWSB and KWSC). A has no X
 id = 6
 verdict = "agree"
 note = "types, materials, finishes and part number forms; the alteration example writes shape A without X"
+
+[[holes]]
+codes = '(SMKB|TASC)[\d.]+-.*'
+holes = 1
+source = "S1"
+page = "2321"
+note = "the one through bore"
+
+[[holes]]
+codes = '(SGP|STPG)[A-Z]*\d+A-.*'
+holes = 1
+source = "S1"
+page = "2321"
+note = "the one through bore of the tube"
+
+[[holes]]
+codes = 'WL(M|S|HM|HS)\d+'
+holes = 0
+source = "S1"
+page = "2320"
+note = "the only opening is an elongated slot"
+
+[[holes]]
+codes = 'KWS[CBMS]-A-.*'
+holes = 0
+source = "S1"
+page = "2320"
+note = "open U slot only"
+
+[[holes]]
+codes = 'KWS[CBMS]-[BC]-.*'
+holes = 1
+source = "S1"
+page = "2320"
+note = "one through hole"
+
+[[holes]]
+codes = 'KWS[CBMS]-D-.*'
+holes = 2
+source = "S1"
+page = "2320"
+note = "two through holes"
+
+[[holes]]
+codes = 'KWS[CBMS]-E-.*'
+holes = 1
+source = "S1"
+page = "2320"
+note = "one off-center through hole"

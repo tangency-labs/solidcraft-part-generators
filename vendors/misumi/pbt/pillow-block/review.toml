@@ -60,3 +60,52 @@ note = "appearance; the rule is held by a test, never checked against the page"
 id = 11
 verdict = "agree"
 note = "Part Number Examples; no alteration printed"
+
+[[holes]]
+codes = 'PBT\d+'
+holes = 6
+source = "S1"
+page = "1050"
+note = "housing bearing seat and two base holes, plus the bearing insert: shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'PBR(S|SX)?\d+'
+holes = 7
+source = "S1"
+page = "1050"
+note = "housing bearing seat and two base holes, plus insert bore and eccentric ring bore, ring set screw hole and ring through hole"
+
+[[holes]]
+codes = 'HBT\d+'
+holes = 6
+source = "S1"
+page = "1050"
+note = "diamond flange: bearing seat and two flange holes, plus insert shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'HBR(S|SX)?\d+'
+holes = 7
+source = "S1"
+page = "1050"
+note = "diamond flange: bearing seat and two flange holes, plus insert bore and eccentric ring bore, set screw hole and through hole"
+
+[[holes]]
+codes = 'PDR\d+'
+holes = 5
+source = "S1"
+page = "1051"
+note = "bearing seat, grease fitting hole, insert shaft bore and two set screw holes; the two base holes are slots"
+
+[[holes]]
+codes = 'PDRCP\d+'
+holes = 4
+source = "S1"
+page = "1051"
+note = "bearing seat, insert shaft bore and two set screw holes; base holes are slots and no grease fitting is drawn"
+
+[[holes]]
+codes = 'PDB\d+'
+holes = 7
+source = "S1"
+page = "1051"
+note = "bearing seat, two tapped holes in the bottom, grease fitting hole, insert shaft bore and two set screw holes"

@@ -55,3 +55,24 @@ note = "Status checked: proportions, appearance only."
 id = 10
 verdict = "agree"
 note = "Isometric views only: the bent sheet's form and the places of slot and anchor hole across the width cannot be read."
+
+[[holes]]
+codes = 'HNFJ[NR]\d+-\d+-\d+'
+holes = 0
+source = "S1"
+page = "2930"
+note = "pad, stud and nuts as one mount; no open hole (the ball socket and nut bores are filled by the stud)"
+
+[[holes]]
+codes = 'SQCM[68]'
+holes = 3
+source = "S1"
+page = "2930"
+note = "two screw holes in the plate upright and the M8 hole in its foot that takes the caster stud"
+
+[[holes]]
+codes = 'HFDANK[68](-SET|-SST)?'
+holes = 2
+source = "S1"
+page = "2931"
+note = "the 14 through hole in the foot and the small through hole at the top; the long opening is a slot"

@@ -40,3 +40,45 @@ note = "Outside and inside arcs of the HPTBS8 side view are about the stated PDF
 id = 7
 verdict = "agree"
 note = "The eight listed part numbers are offered, each with -SET; the refused forms are not on the page."
+
+[[holes]]
+codes = 'S?HPTTS8(-SET)?'
+holes = 4
+source = "S1"
+page = "2830"
+note = "four round holes in the T plate"
+
+[[holes]]
+codes = 'HPTTD8-45(-SET)?'
+holes = 8
+source = "S1"
+page = "2830"
+note = "eight round holes in the T plate"
+
+[[holes]]
+codes = 'HPTPS8(-SET)?'
+holes = 6
+source = "S1"
+page = "2830"
+note = "six round holes in the cross plate"
+
+[[holes]]
+codes = 'S?HPTBS8(-SET)?'
+holes = 1
+source = "S1"
+page = "2830"
+note = "one round hole in one leg; the elongated hole in the other leg is a slot"
+
+[[holes]]
+codes = 'SHPTBD8-45(-SET)?'
+holes = 2
+source = "S1"
+page = "2830"
+note = "two round holes in one leg; the two elongated holes in the other leg are slots"
+
+[[holes]]
+codes = 'HPTGS8(-SET)?'
+holes = 4
+source = "S1"
+page = "2830"
+note = "two round holes in each end tab of the diagonal brace"

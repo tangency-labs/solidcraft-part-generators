@@ -60,3 +60,31 @@ note = "Nut lower width 9.66 pt at 1.666 pt per mm, 5.79, and chamfer 1.66 pt, 0
 id = 11
 verdict = "agree"
 note = "Neither the tap drill nor the places of the loose nuts is printed; appearance, never checked."
+
+[[holes]]
+codes = 'S?HBLBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "one M4 tap in each leg"
+
+[[holes]]
+codes = 'S?HBLBSL5'
+holes = 4
+source = "S1"
+page = "2704"
+note = "two M4 taps in each leg"
+
+[[holes]]
+codes = 'HBLPBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "one M4 tap in each leg of the sheet bracket"
+
+[[holes]]
+codes = 'HABLBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "the angle body has none; each of the two included insertion nuts, part of the unit, has one M4 tap"

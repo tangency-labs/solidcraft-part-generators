@@ -45,3 +45,10 @@ note = "The five drawings: D +0.2/0, d -0.1/-0.2, T +0.2/+0.1; C1 at the thread 
 id = 8
 verdict = "corrected"
 note = "The diameter had been scaled from the drawing. Both knob figures draw the shoulder with the same lines as the collar (same y on the vector paths), so the printed D of the size is used. Still not a printed dimension and never checked."
+
+[[holes]]
+codes = '(AJST|AJKTN)[A-Z]*\d+-\d+'
+holes = 0
+source = "S1"
+page = "1710-1711"
+note = "solid bolt; hex sockets are not holes"
