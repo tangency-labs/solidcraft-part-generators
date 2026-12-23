@@ -175,6 +175,25 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and D 37, whose printed d 34 and Dh 32 contradict each other (not modeled).
 
+## misumi.azf.counterbored-bumper
+
+`{type}-D{D}-V{V}-H{H}-G{G}-L{L}[-{color}]`, for example `AZFS-D22-V5-H10-G10-L38-N`, and `{type}{No.}` for a collar, for example `AZC4A`. Source: MISUMI
+FA catalog 2019 US, pp.2580 and 2581.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type (bumper) | AZFS, AZFH, AZFM, AZFL, AZFY, AZFHE, AZFME, AZFLE, AZFAN, AZAH, AZAM | p.2580 |
+| type (bumper) | ZVULFH, ZVULFM (D up to 80, L up to 50 mm), AZEFH, AZEFM, AZFHH | p.2581 |
+| D | whole mm: 8 to 80, and 85, 90, 95, 100 | pp.2580, 2581 size tables |
+| V, L | whole mm inside the range printed for D: V from 2 or 5 to 10, 16, 25, 30 or 70; L from 6, 10 or 25 to 80, 150 or 200 | pp.2580, 2581 size tables |
+| H | whole mm from 3 (D up to 30) or 5, less than L; at most 50 with V 2. The material under the counterbore, not its depth | pp.2580, 2581 |
+| G | whole mm, 3 to 90, wider than V; at most D - 4 when L - H is 30 or less, else at most D - 6 | pp.2580, 2581 |
+| color | N or B, required for AZFS, AZFH, AZFM, AZFL, AZFY, AZAH and AZAM; no other type takes one | p.2580 |
+| type and No. (collar) | AZC, AZM, AZS with 3, 4, 4A, 5, 6, 8, 8A; AZC10 | p.2580 |
+
+Refused: any size outside these ranges (the refusal names the printed range), a missing or an unneeded color letter (the refusal names the right code), AZM10
+and AZS10.
+
 ## misumi.clbu.bearing-spacer
 
 `{type}{d}-{D}-{L}[-{alteration}]`, for example `CLBU10-17-33.5` or `CLBU10-17-26.3-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.

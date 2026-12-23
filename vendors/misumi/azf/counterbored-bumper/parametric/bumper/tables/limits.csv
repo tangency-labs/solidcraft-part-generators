@@ -1,0 +1,8 @@
+key,value
+g_min,3
+g_max,90
+shallow_max,30
+wall_shallow,4
+wall_deep,6
+narrow_v,2
+narrow_h_max,50

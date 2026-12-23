@@ -100,6 +100,9 @@ class Grammar(unittest.TestCase):
                 ('misumi.hfbcm.extrusion-screw', 'HCBM512-SET1', 'HCBM5-12-SET1'),
                 ('misumi.hfbcm.extrusion-screw', 'HBCBM620', 'HBCBM6-20'),
                 ('misumi.hfbcm.extrusion-screw', 'HFBCM4-10SET1', 'HFBCM4-10-SET1'),
+
+                ('misumi.azf.counterbored-bumper', 'AZFSD22-V5-H10-G10-L38-N', 'AZFS-D22-V5-H10-G10-L38-N'),
+                ('misumi.azf.counterbored-bumper', 'AZFS-D22-V5-H10-G10-L38N', 'AZFS-D22-V5-H10-G10-L38-N'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),
