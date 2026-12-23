@@ -1,0 +1,29 @@
+# One row per printed D, Ds and shoulder form: S takes B, L takes B1.
+[[rows]]
+designs = ["bearing-collar"]
+match = "(?P<d>\\d+)-(?P<s>\\d+)S"
+data = "sizes.csv"
+key = "{D}-{Ds}"
+find = "{d}-{s}"
+[rows.values]
+outer_d = "D1"
+shoulder_d = "Ds"
+body_w = "b"
+full_w = "B"
+[rows.unchecked]
+bore_d = "D plus the middle of the printed limits, data/drawing.csv; pinned in tests/test_misumi_scsbr.py"
+edge_c = "the drawing note C0.5 (D3-25) and C1 (D30-40), data/drawing.csv; pinned in the tests"
+[[rows]]
+designs = ["bearing-collar"]
+match = "(?P<d>\\d+)-(?P<s>\\d+)L"
+data = "sizes.csv"
+key = "{D}-{Ds}"
+find = "{d}-{s}"
+[rows.values]
+outer_d = "D1"
+shoulder_d = "Ds"
+body_w = "b"
+full_w = "B1"
+[rows.unchecked]
+bore_d = "D plus the middle of the printed limits, data/drawing.csv; pinned in tests/test_misumi_scsbr.py"
+edge_c = "the drawing note C0.5 (D3-25) and C1 (D30-40), data/drawing.csv; pinned in the tests"

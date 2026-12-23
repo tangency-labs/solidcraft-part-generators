@@ -1,0 +1,235 @@
+# The size table of p.344. Its column titles are not text, so each column is named by its band of x and one cell of the body; merged cells
+# are bounded by the painted lines. The rows are keyed by the bearing names, which are unique. The dots are glyphs the data writes as yes
+# and no; they are compared in tests/test_misumi_scsbr.py with the page typed out.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 344
+pdf_page = 1
+key_template = "{bearings}"
+row_pattern = '[0-9].*ZZ.*'
+key_header = "@bearings"
+key_x = [215, 230]
+header_y = [389, 425]
+body_y = [20, 430]
+region = [70, 20, 335, 430]
+shared_distance = 200
+merged_columns = ["D", "B", "B1", "D1", "set_screw", "b"]
+[table.header_bands]
+"@bearings" = [423.9, 424.5]
+"@D" = [418.7, 419.3]
+"@Ds" = [423.4, 424.0]
+"@B" = [391.1, 391.7]
+"@B1" = [391.1, 391.7]
+"@D1" = [419.2, 419.8]
+"@set_screw" = [409.8, 410.4]
+"@b" = [391.1, 391.7]
+[table.header_x]
+bearings = [215, 230]
+D = [75, 90]
+Ds = [92, 112]
+B = [112, 130]
+B1 = [135, 150]
+D1 = [155, 170]
+set_screw = [172, 195]
+b = [200, 215]
+[table.columns]
+D = "D"
+Ds = "Ds"
+B = "B"
+B1 = "B1"
+D1 = "D1"
+set_screw = "set_screw"
+b = "b"
+[table.value_templates]
+D = "{printed_D}"
+Ds = "{printed_Ds}"
+set_screw = "{M}x{L}"
+[table.rules.B]
+empty_dash = "Š"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from D and Ds"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the printed_D cell without its brackets"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "Ds"
+reason = "the printed_Ds cell without its star"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "star"
+reason = "the star of the printed_Ds cell"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "M"
+reason = "part of the set screw cell, compared through set_screw"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L"
+reason = "part of the set screw cell"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "bearings"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SCSBR"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SCSBS"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "PSCSBR"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "PSCSBS"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SSCSBR"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SSCSBS"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SCSRAW"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "SCSSAW"
+reason = "a dot glyph; the page is typed out in tests/test_misumi_scsbr.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shoulder"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thread_lock"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the type table beside the drawing, pinned in the tests"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "drawing labels and notes"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "not printed"

@@ -582,6 +582,20 @@ the fixed side), and a code with a missing or extra hyphen (the refusal names th
 
 Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
 
+## misumi.scsbr.bearing-fixing-collar
+
+`{type}{D}-{Ds}`, with `-YC` for thread locking set screws, for example `SCSBS12-18` or `SCSBS20-23-YC`. Source: MISUMI FA catalog 2019 US,
+p.344.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SCSBR, PSCSBR, SSCSBR, SCSRAW (short shoulder); SCSBS, PSCSBS, SSCSBS, SCSSAW (long) | type table |
+| D, Ds | a pair with a dot in the type's column, D 3 to 40 | size table |
+| YC | optional; not for SCSRAW or SCSSAW | alterations |
+
+Refused: any other D or Ds, a dash in the size table (short types at D 17, 35 and 40; aluminum types at a Ds marked `*`; a few others),
+and `-YC` on an aluminum type, each with the codes offered instead. A code without Ds or without a hyphen is answered with the real code.
+
 ## misumi.sdsj.d-cut-collar
 
 `{type}{D}-{B}`, for example `SDSJ16-8` or `SSCDNJ30-12`. Source: MISUMI FA catalog 2019 US, p.360.
