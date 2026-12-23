@@ -52,9 +52,6 @@ fn problem(typ, number, cover, length) {
     let value = parse_float(length);
     let near = long;
     if 2.0 * value <= short + long { near = short; }
-    if cover == "R" && tnum("sizes", number, "Rb") < tnum("sizes", number, "collar_od") {
-        return clash(typ, number, name, near);
-    }
     if value != short && value != long {
         let text = name + ": L " + length + " mm is not offered for No. ";
         text += number + " " + page;
@@ -63,15 +60,6 @@ fn problem(typ, number, cover, length) {
         return text + "-" + cover + "-" + whole(near) + "?";
     }
     ""
-}
-fn clash(typ, number, name, near) {
-    let text = name + ": not made, two sizes on p.1015 cannot both hold: the R cover bore Rb ";
-    text += whole(tnum("sizes", number, "Rb"));
-    text += " mm is smaller than the collar outer diameter ";
-    text += whole(tnum("sizes", number, "collar_od"));
-    text += " mm that passes through it (2019 US catalog p.1015); covers N and S are offered, such as ";
-    text += typ + number;
-    text + "-N-" + whole(near)
 }
 fn is_code(typ, rest) {                 // rest: <No>-<cover>-<L>, exactly as printed
     let parts = rest.split("-");
@@ -108,8 +96,7 @@ fn describe(number, part, cover, length) {
     let text = "MISUMI " + number + " angular contact bearings with housing, back-to-back pair and deep groove bearing, ";
     text += selection(cover) + " on the angular end, L " + length + " mm, 2019 US catalog p.1014-1015.";
     text += " Bearings are plain rings; cover screws, oil seal and O-ring are not modeled.";
-    text += " The cover screw holes are plain holes at the thread's nominal size, their depth scaled from the drawing, not printed";
-    text += " (shallower than the supplied screws reach).";
+    text += " The blind screw holes for the covers in the two housing faces are not modeled: their depth is not printed.";
     if cover == "S" { text += " The depth of the recess in the cover's inner face is scaled from the drawing."; }
     if cover == "R" { text += " The place of the O-ring groove along the axis is scaled from the drawing."; }
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
@@ -131,17 +118,17 @@ fn resolve(fields) {
 }
 fn build(typ, number, cover, length) {
     let value = parse_float(length);
-    let column = "tap_long";
-    if value == tnum("sizes", number, "L_short") { column = "tap_short"; }
-    let depth = tnum("sizes", number, column);
+    let collar = 1;
+    if cover == "R" && tnum("sizes", number, "Rb") < tnum("sizes", number, "collar_od") { collar = 0; }
     let flags = [0, 0, 0];
     if cover == "N" { flags[0] = 1; }
     if cover == "S" { flags[1] = 1; }
     if cover == "R" { flags[2] = 1; }
     let code = typ + number + "-" + cover + "-" + length;
-    let params = #{ part_type: typ, bearing_no: number, cover: cover, length: value, tap_depth: depth, cover_n: flags[0], cover_s: flags[1], cover_r: flags[2] };
+    let params = #{ part_type: typ, bearing_no: number, cover: cover, length: value, angular_collar: collar, cover_n: flags[0], cover_s: flags[1], cover_r: flags[2] };
     let kind = table("types", typ);
     let desc = describe(code, typ, cover, length);
+    if collar == 0 { desc += " No collar at the angular end: it does not pass the O-ring cover's bore."; }
     let props = #{ part_number: code, material: kind.material, surface: kind.surface, screws: kind.screws, description: desc };
     #{ configuration: "N" + number, parameters: params, properties: props }
 }

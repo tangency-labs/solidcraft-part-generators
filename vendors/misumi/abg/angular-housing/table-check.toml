@@ -204,11 +204,6 @@ reason = "screw size text"
 
 [[unchecked]]
 csv = "data/covers.csv"
-column = "screw_d"
-reason = "the diameter in the screw size text"
-
-[[unchecked]]
-csv = "data/covers.csv"
 column = "source"
 reason = "citation"
 
@@ -345,16 +340,6 @@ reason = "citation"
 [[unchecked]]
 csv = "data/scaled.csv"
 column = "key"
-reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
-
-[[unchecked]]
-csv = "data/scaled.csv"
-column = "tap_short"
-reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
-
-[[unchecked]]
-csv = "data/scaled.csv"
-column = "tap_long"
 reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
 
 [[unchecked]]

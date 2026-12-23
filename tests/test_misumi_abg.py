@@ -164,8 +164,15 @@ class Printed(unittest.TestCase):
                 self.assertEqual((c['d5'], c['S2']), (i['collar_od'] + 1, i['collar_od'] + 2))
                 self.assertEqual(c['seal'][1:3], f"{i['collar_od']}")
 
-    def test_only_7006_to_7009_have_an_o_ring_bore_under_the_collar(self):
-        self.assertEqual({n for n in NUMBERS if cat.clash(n)}, {'7006', '7007', '7008', '7009'})
+    def test_only_7006_to_7009_lack_the_angular_collar_with_the_o_ring_cover(self):
+        without = {(n, c) for n in NUMBERS for c in 'NSR' if not cat.collar_fits(n, c)}
+        self.assertEqual(without, {(n, 'R') for n in ('7006', '7007', '7008', '7009')})
+        for code in (c.code for c in GEN.codes() if c.valid):
+            part = GEN.parse(code)
+            if part.cover == 'R' and part.angular_collar:
+                self.assertLessEqual(part.inner['collar_od'], part.covers['Rb'], code)
+            self.assertEqual('Angular collar' in build(code), part.angular_collar, code)
+            self.assertEqual(READER.parse(code)[0]['parameters']['angular_collar'], int(part.angular_collar), code)
 
     def test_the_scaled_values_follow_the_figures(self):
         with (GEN.dir / 'data/figures.csv').open() as f:
@@ -180,29 +187,22 @@ class Printed(unittest.TestCase):
             return math.floor(wanted * min(printed[k] / points[k] for k in points) * 10 + 1e-6) / 10
 
         for n in NUMBERS:
-            s, c = cat.SIZES[n], cat.COVERS[n]
-            for key, L in (('tap_short', s['L_short']), ('tap_long', s['L_long'])):
-                lengths = dict(T1=c['T1'], T2=c['T2'], one=1, B=s['B'], l=L - cat.INNER[n]['spacer_less'], b1=s['b1'], b2=s['b2'], L=L,
-                               T=s['T'], E=s['E'])
-                lengths['2B'] = 2 * s['B']
-                self.assertEqual(cat.SCALED[n][key], scaled('tap', lengths), (n, key))
+            c = cat.COVERS[n]
             self.assertEqual(cat.SCALED[n]['r_wall'], scaled('r_wall', dict(T1=c['T1'], T2=c['T2'], t2=c['t2'], Rt=c['Rt'], one=1)), n)
             self.assertEqual(cat.SCALED[n]['s_recess'], scaled('s_recess', dict(T1=c['T1'], T2=c['T2'], t2=c['t2'], St=c['St'])), n)
-            # never deeper than the supplied screw reaches
-            self.assertLess(cat.SCALED[n]['tap_long'], float(c['screw'].split('-')[1]) - (c['T1'] - c['t2']), n)
 
 
 class Check(unittest.TestCase):
     def test_every_code_passes_its_check(self):
         codes = [c.code for c in GEN.codes() if c.valid]
-        self.assertEqual(len(codes), 92)
+        self.assertEqual(len(codes), 108)
         for code in codes:
             with self.subTest(code=code):
                 self.assertEqual(failures(code), [])
 
     def test_codes_txt_holds_every_offered_code(self):
         offered = {f'{t}{n}-{c}-{int(L)}' for t in ('ABGC', 'ABGCB') for n in NUMBERS for c in 'NSR'
-                   for L in (cat.SIZES[n]['L_short'], cat.SIZES[n]['L_long']) if not (c == 'R' and cat.clash(n))}
+                   for L in (cat.SIZES[n]['L_short'], cat.SIZES[n]['L_long'])}
         self.assertEqual({c.code for c in GEN.codes() if c.valid}, offered)
 
     def test_the_mirror_image_fails(self):
@@ -225,12 +225,27 @@ class Check(unittest.TestCase):
                 self.assertTrue(failures(code, build(code, **{a: now[b], b: now[a]})))
 
     def test_one_sided_features_on_the_wrong_side_fail(self):
-        """The counterbore on the inner face of the flange, and the other length's screw hole depth."""
+        """The counterbore on the inner face of the flange."""
         code = 'ABGC7005-N-100'
         model, L, T = build(code), 100, 15
         model['Housing'] = [(2 * L - T - x, r, y, z) if y and z else (x, r, y, z) for x, r, y, z in model['Housing']]
         self.assertIn('Housing: d1 counterbore mouth at x = L, at 45 degrees (+Y +Z) (x 100, diameter 14)', failures(code, model))
-        self.assertTrue(failures('ABGC7002-N-75', build('ABGC7002-N-75', tap_depth=1.9)))
+
+    def test_the_unprinted_positions_are_not_checked(self):
+        for code, name, value in (('ABGC7006-S-120', 's_recess', 1.5), ('ABGC7005-R-100', 'r_wall', 2.5)):
+            self.assertEqual(failures(code, build(code, **{name: value})), [], code)
+            rows = checker.evaluate(GEN.parse(code), {'bodies': [{'closed': True}] * 9}, edges(build(code))).rows
+            self.assertEqual(len([r for r in rows if r[0] is checker.GAP]), 2, code)
+
+    def test_a_screw_hole_in_the_housing_fails(self):
+        model = build('ABGC7005-N-100')
+        model['Housing'] += [(0, 2.0, 26.5, 0.0), (4, 2.0, 26.5, 0.0)]
+        self.assertTrue(failures('ABGC7005-N-100', model))
+
+    def test_a_collar_where_none_fits_fails(self):
+        model = build('ABGC7006-R-120')
+        model['Angular collar'] = build('ABGC7006-N-120')['Angular collar']
+        self.assertTrue(failures('ABGC7006-R-120', model))
 
     def test_the_wrong_cover_fails(self):
         self.assertTrue(failures('ABGC7005-N-100', build('ABGC7005-S-100')))
@@ -251,9 +266,6 @@ class Codes(unittest.TestCase):
             self.assertEqual(self.same(code), ('ABGC7005-R-100', None))
 
     def test_refusals_state_their_reason(self):
-        self.refused('ABGC7006-R-120', 'ABGC7006-R-120: not made, two sizes on p.1015 cannot both hold: the R cover bore Rb 35 mm is '
-                     'smaller than the collar outer diameter 40 mm that passes through it (2019 US catalog p.1015); covers N and S are '
-                     'offered, such as ABGC7006-N-120')
         self.refused('ABGC7005-N-120', 'ABGC7005-N-120: L 120 mm is not offered for No. 7005 (2019 US catalog p.1014); offered: 100 or '
                      '125; did you mean ABGC7005-N-125?')
         self.refused('ABGC7005R-100', 'ABGC7005R-100: did you mean ABGC7005-R-100?')

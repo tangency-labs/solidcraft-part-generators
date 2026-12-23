@@ -43,7 +43,7 @@ class Housing:
     number: str
     cover: str
     length: int
-    tap_depth: float       # scaled from the drawing, not printed
+    angular_collar: bool   # False where the R cover bore does not pass the collar
     size: dict
     covers: dict
     inner: dict
@@ -55,10 +55,10 @@ class Housing:
     source: str = "S1"
 
 
-def clash(number):
-    """The R cover's bore and the collar that passes through it, when the two printed tables cannot both hold."""
-    rb, od = COVERS[number]["Rb"], INNER[number]["collar_od"]
-    return (rb, od) if rb < od else None
+def collar_fits(number, cover):
+    """Whether the collar of the angular end is fitted. The R cover bore Rb of 7006 to 7009 is smaller than the collar: there the shaft
+    passes through the cover and seats on the inner ring, as the page's application example draws it."""
+    return not (cover == "R" and COVERS[number]["Rb"] < INNER[number]["collar_od"])
 
 
 def problem(typ, number, cover, length):
@@ -71,10 +71,6 @@ def problem(typ, number, cover, length):
         return f"{name}: cover selection {cover} is not printed {page}; printed: N, S, R"
     short, long = SIZES[number]["L_short"], SIZES[number]["L_long"]
     near = short if 2 * length <= short + long else long
-    if cover == "R" and (pair := clash(number)):
-        return (f"{name}: not made, two sizes on p.1015 cannot both hold: the R cover bore Rb {pair[0]} mm is smaller than the "
-                f"collar outer diameter {pair[1]} mm that passes through it (2019 US catalog p.1015); "
-                f"covers N and S are offered, such as {typ}{number}-N-{near}")
     if length not in (short, long):
         return (f"{name}: L {length} mm is not offered for No. {number} {page}; offered: {short} or {long}; "
                 f"did you mean {typ}{number}-{cover}-{near}?")
@@ -103,9 +99,8 @@ def _housing(typ, number, cover, length):
     if message := problem(typ, number, cover, length):
         raise ValueError(message)
     kind, size, scaled = TYPES[typ], SIZES[number], SCALED[number]
-    depth = scaled["tap_short" if length == size["L_short"] else "tap_long"]
-    return Housing(code=f"{typ}{number}-{cover}-{length}", part_type=typ, number=number, cover=cover, length=length, tap_depth=depth,
-                   size=size, covers=COVERS[number], inner=INNER[number], scaled=scaled, material=kind["material"],
+    return Housing(code=f"{typ}{number}-{cover}-{length}", part_type=typ, number=number, cover=cover, length=length,
+                   angular_collar=collar_fits(number, cover), size=size, covers=COVERS[number], inner=INNER[number], scaled=scaled, material=kind["material"],
                    surface=kind["surface"], screws=kind["screws"])
 
 

@@ -30,19 +30,19 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Inner ring collar and inner ring spacer: outer diameter, inner diameter, thickness; spacer thickness L-38 to L-64 |  | S1 | 1015 collar and inner ring spacer tables | labelled |
 | 4 | 1 mm clearance on each side of the deep groove bearing; N cover: 3 mm; R cover: recess 1 mm, C0.5 |  | S1 | 1014 section and cover views | labelled |
 | 5 | Types ABGCB and ABGC: material, surface treatment and screw material |  | S1 | 1014 type table | labelled |
-| 6 | Depth of the cover screw holes, depth of the S cover recess, outer wall beside the R cover groove |  | S1 | 1014 section and cover views | derived |
+| 6 | Depth of the S cover recess, outer wall beside the R cover groove |  | S1 | 1014 section and cover views | derived |
 
 Data tables (every row cites a source id and page):
 
 - `data/covers.csv`: 9 rows
 - `data/drawing.csv`: 4 rows
-- `data/figures.csv`: 23 rows
+- `data/figures.csv`: 11 rows
 - `data/inner.csv`: 9 rows
 - `data/scaled.csv`: 9 rows
 - `data/sizes.csv`: 9 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:2adeecd0b14162ee75bd29a743d5ac931932a5c767bd9a7eb09a6f14c808266f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9bdefa14f73911cc986dfd8adf3fdc212c72f0688217f4d3ba0257a8bc31ee9f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -57,12 +57,12 @@ Sources hash: `sha256:2adeecd0b14162ee75bd29a743d5ac931932a5c767bd9a7eb09a6f14c8
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Each bearing is one plain ring with the d, D H7 and B of the table (appearance, approximate): balls, cage, shields, contact angle and edge radii are not modeled. The two angular contact bearings are two such rings side by side.
-- The depth of the cover screw holes in both housing faces is scaled from the section drawing, not printed: the smallest scale of all printed axial lengths of that figure, 1.9 to 4.4 mm. The supplied screws reach 5.1 to 10.1 mm into the housing, so a real housing is tapped deeper than the model. The holes are plain holes at the nominal thread size with a flat end, without a helix or a drill point.
+- The blind screw holes for the cover screws in the two housing faces are not modeled: their depth is not printed, and the section drawing is not to scale there. The covers have their own counterbored through holes.
 - The depth of the shallow dh recess in the inner face of the S cover is scaled from the drawing (0.7 to 1.3 mm), not printed.
 - The place of the O-ring groove along the axis of the R cover is scaled from the drawing (the wall beside it at the outer face, 1.3 to 1.9 mm), not printed. The groove diameter Ra, width Rt and corner radius r are printed.
 - The cover screws, the oil seal and the O-ring are delivered with the part and are not modeled. The R0.3 or less at the root of the cover spigot and the small undimensioned edge chamfers of the drawings are drawn sharp.
 - Printed tolerances (D H7, D1 g6, Rb +0.2/+0.15), the effective length E of D1 g6, perpendicularity, concentricity and the bearing accuracy classes are not modeled: the part has the nominal sizes.
-- The R cover is refused for the bearing numbers 7006 to 7009: page 1015 prints a cover bore Rb smaller than the collar that passes through it.
+- The page prints no quantity of inner ring collars. Two are modeled, as the section draws them; with the R cover of 7006 to 7009 the angular end collar (outer diameter 40 to 55) does not pass the printed cover bore (35 to 50) and is left out, so the shaft seats on the inner ring as the application example draws it.
 - Material and surface treatment are stated in the part properties as printed and are not modeled.
 
 ## Stamp stored on a placed part
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.abg.angular-housing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2adeecd0b14162ee75bd29a743d5ac931932a5c767bd9a7eb09a6f14c808266f"
+  "sources_hash": "sha256:9bdefa14f73911cc986dfd8adf3fdc212c72f0688217f4d3ba0257a8bc31ee9f"
 }
 ```
 

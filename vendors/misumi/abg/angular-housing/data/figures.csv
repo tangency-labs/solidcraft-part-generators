@@ -1,16 +1,4 @@
 key,feature,points,source,page,status
-tap-wanted,tap,4.225,S1,1014,derived
-tap-T1,tap,6.57,S1,1014,derived
-tap-T2,tap,8.449,S1,1014,derived
-tap-one,tap,0.94,S1,1014,derived
-tap-B,tap,11.265,S1,1014,derived
-tap-2B,tap,22.531,S1,1014,derived
-tap-l,tap,48.82,S1,1014,derived
-tap-b1,tap,15.02,S1,1014,derived
-tap-b2,tap,24.41,S1,1014,derived
-tap-L,tap,93.88,S1,1014,derived
-tap-T,tap,14.09,S1,1014,derived
-tap-E,tap,23.46,S1,1014,derived
 r_wall-wanted,r_wall,2.369,S1,1014,derived
 r_wall-T1,r_wall,8.3,S1,1014,derived
 r_wall-T2,r_wall,10.67,S1,1014,derived

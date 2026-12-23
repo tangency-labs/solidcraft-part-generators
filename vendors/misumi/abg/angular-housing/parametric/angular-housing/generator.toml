@@ -21,52 +21,52 @@ pattern = '{part_type}{joined}'
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7003"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7004"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7005"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7006"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7007"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7008"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7009"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
 
 [rows."N7010"]
 source = "S1"
 page = "2019 US p.1014-1015"
 status = "needs_review"
-note = "Printed housing, cover, collar and spacer sizes; the screw hole depth, the S recess depth and the R groove position are scaled from the drawing"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"

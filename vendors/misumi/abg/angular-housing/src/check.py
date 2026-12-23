@@ -5,10 +5,13 @@ The shaft axis lies along X: x = 0 is the housing face at the deep groove end, x
 feature of this part is bounded by circles across that axis, so each body is checked as the set of those circles: the station x, the radius
 and the center of each, named after the printed letter it shows. A missing circle and a circle that should not be there both fail, so a
 swapped letter, a feature on the wrong side and the mirror image fail.
+
+Two positions along the axis are not printed and not checked: the floor of the S cover's inner recess and the place of the R cover's
+groove. Their circles are read from the model and only their printed diameters and the groove width Rt are compared.
 """
 import math
 
-from runtime.check import Rows, run_measure
+from runtime.check import GAP, Rows, run_measure
 
 TOL = 1e-3
 S45 = math.sqrt(0.5)
@@ -16,7 +19,7 @@ S45 = math.sqrt(0.5)
 
 def body_names(part):
     return ["Housing", "Standard cover", f"{part.cover} cover", "Deep groove bearing", "Angular bearing 1", "Angular bearing 2",
-            "Spacer", "Deep groove collar", "Angular collar"]
+            "Spacer", "Deep groove collar"] + (["Angular collar"] if part.angular_collar else [])
 
 
 def stations(part):
@@ -28,8 +31,26 @@ def stations(part):
     return spigot, deep, angular
 
 
-def expected(part):
-    """body name -> [(label, x, radius, center y, center z)]."""
+def unprinted(part, found):
+    """(depth of the S cover's inner recess, wall beside the R cover's groove at the outer face) as the model has them, or None."""
+    c, L = part.covers, part.length
+    tip = L - c["T2"]
+
+    def at(diameter):
+        return [x for x, radius, y, z in found if abs(2 * radius - diameter) < TOL and abs(y) < TOL and abs(z) < TOL]
+
+    if part.cover == "S":
+        floors = [x for x in at(c["S2"]) if tip < x < L - c["St"] - TOL]
+        return (floors[0] - tip if len(floors) == 1 else None), None
+    if part.cover == "R":
+        walls = [x for x in at(c["Ra"] - 2 * c["r"]) if tip + 1 < x < L]
+        wall = L - max(walls) if walls else None
+        return None, wall if wall is not None and tip + 1 < L - wall - c["Rt"] else None
+    return None, None
+
+
+def expected(part, recess=None, wall=None):
+    """body name -> [(label, x, radius, center y, center z)]. `recess` and `wall` are the two unprinted positions (unprinted())."""
     s, c, inner, L, cover = part.size, part.covers, part.inner, part.length, part.cover
     spigot, deep, angular = stations(part)
     out = {name: [] for name in body_names(part)}
@@ -38,11 +59,11 @@ def expected(part):
         out[body].append((label, x, diameter / 2, y, z))
 
     T, T1, b1, b2, B = s["T"], c["T1"], s["b1"], s["b2"], s["B"]
-    recess = L - T1
+    floor = L - T1
     for label, x, dia in (("D H7 seat mouth, deep groove end", 0, s["D"]), ("D1 at the deep groove face", 0, s["D1"]),
                           ("L - T: D1 ends at the flange", L - T, s["D1"]), ("L - T: H starts, flange inner face", L - T, s["H"]),
                           ("H at the flange face x = L", L, s["H"]), ("D2 recess mouth at x = L", L, s["D2"]),
-                          ("T1: D2 recess bottom", recess, s["D2"]), ("D H7 seat mouth at the recess bottom", recess, s["D"]),
+                          ("T1: D2 recess bottom", floor, s["D2"]), ("D H7 seat mouth at the recess bottom", floor, s["D"]),
                           ("b2: angular seat shoulder, D", angular, s["D"]), ("b2: angular seat shoulder, dh", angular, s["dh"]),
                           ("b1: deep groove shoulder, dh", b1, s["dh"]), ("b1: deep groove shoulder, D", b1, s["D"])):
         ring("Housing", label, x, dia)
@@ -56,15 +77,10 @@ def expected(part):
         ring("Housing", f"d1 counterbore mouth at x = L, {where}", L, s["d1"], y, z)
 
     r = c["PCD"] / 2
-    screw = c["screw_d"]
     start, end = "Standard cover", f"{cover} cover"
     for y, z, side in ((r, 0, "+Y"), (0, r, "+Z"), (-r, 0, "-Y"), (0, -r, "-Z")):
-        ring("Housing", f"screw hole mouth, deep groove face, {side}", 0, screw, y, z)
-        ring("Housing", f"screw hole end (scaled), deep groove face, {side}", part.tap_depth, screw, y, z)
-        ring("Housing", f"screw hole end (scaled), angular end, {side}", recess - part.tap_depth, screw, y, z)
-        ring("Housing", f"screw hole mouth, recess bottom, {side}", recess, screw, y, z)
         for body, outer, under, inner_face, name in ((start, -T1, -T1 + c["t2"], 0, "standard cover"),
-                                                     (end, L, L - c["t2"], recess, "selected cover")):
+                                                     (end, L, L - c["t2"], floor, "selected cover")):
             ring(body, f"d3 mouth on the outer face, {name}, {side}", outer, c["d3"], y, z)
             ring(body, f"d3 floor, t2, {name}, {side}", under, c["d3"], y, z)
             ring(body, f"d4 at the counterbore floor, {name}, {side}", under, c["d4"], y, z)
@@ -76,11 +92,12 @@ def expected(part):
         ring(start, label, x, dia)
 
     tip = L - c["T2"]
-    for label, x, dia in (("D2 at the outer face x = L", L, c["D2"]), ("T1: D2 inner flange face", recess, c["D2"]),
-                          ("D spigot root", recess, c["D"])):
+    for label, x, dia in (("D2 at the outer face x = L", L, c["D2"]), ("T1: D2 inner flange face", floor, c["D2"]),
+                          ("D spigot root", floor, c["D"])):
         ring(end, label, x, dia)
     if cover == "R":
-        C, r_, w, Rt = 0.5, c["r"], part.scaled["r_wall"], c["Rt"]
+        C, r_, Rt = 0.5, c["r"], c["Rt"]
+        w = math.nan if wall is None else wall          # not printed: where the model has it
         near, far = L - w, L - w - Rt                    # groove walls: the one by the outer face, then Rt further in
         rows = [("C0.5 on the spigot tip, tip face", tip, c["D"] - 2 * C), ("C0.5 on the spigot tip, D", tip + C, c["D"]),
                 ("dh recess mouth", tip, c["dh"]), ("dh recess bottom, 1", tip + 1, c["dh"]), ("Rb at the recess bottom", tip + 1, c["Rb"]),
@@ -96,8 +113,9 @@ def expected(part):
             rows += [("spigot tip, dh", tip, c["dh"]), ("3: dh bore floor", L - 3, c["dh"]), ("3: d5 at the dh floor", L - 3, c["d5"]),
                      ("d5 on the outer face", L, c["d5"])]
         else:
-            e = part.scaled["s_recess"]
-            rows += [("dh recess mouth", tip, c["dh"]), ("dh recess bottom (scaled)", tip + e, c["dh"]), ("S2 at the recess bottom", tip + e, c["S2"]),
+            e = math.nan if recess is None else recess   # not printed: where the model has it
+            rows += [("dh recess mouth", tip, c["dh"]), ("dh recess bottom (position not checked)", tip + e, c["dh"]),
+                     ("S2 at the recess bottom", tip + e, c["S2"]),
                      ("St: S2 at the seal seat", L - c["St"], c["S2"]), ("St: S1 at the seal seat", L - c["St"], c["S1"]),
                      ("S1 on the outer face", L, c["S1"])]
     for label, x, dia in rows:
@@ -114,7 +132,8 @@ def expected(part):
     spacer = L - inner["spacer_less"]
     tube("Spacer", deep + B, spacer, inner["spacer_od"], inner["spacer_id"], "spacer, L less the printed amount")
     tube("Deep groove collar", deep - inner["collar_t"], inner["collar_t"], inner["collar_od"], inner["collar_id"], "collar")
-    tube("Angular collar", angular + 2 * B, inner["collar_t"], inner["collar_od"], inner["collar_id"], "collar")
+    if part.angular_collar:
+        tube("Angular collar", angular + 2 * B, inner["collar_t"], inner["collar_od"], inner["collar_id"], "collar")
     return out
 
 
@@ -152,7 +171,8 @@ def evaluate(part, measurement, edges):
     src = f"{part.source} 2019 US p.1014-1015"
     bodies = measurement.get("bodies", [])
     rows.eq("closed bodies", len(body_names(part)), sum(1 for b in bodies if b.get("closed")), src)
-    for body, wanted in expected(part).items():
+    end = f"{part.cover} cover"
+    for body, wanted in expected(part, *unprinted(part, circles(edges.get(end, [])))).items():
         left = circles(edges.get(body, []))
         for label, x, radius, y, z in wanted:
             hit = next((c for c in left if max(abs(p - q) for p, q in zip(c, (x, radius, y, z))) < TOL), None)
@@ -161,6 +181,10 @@ def evaluate(part, measurement, edges):
             rows.true(f"{body}: {label} (x {x:.4g}, diameter {2 * radius:.4g})", hit is not None, src)
         extra = "; ".join(f"x {c[0]:.4g} diameter {2 * c[1]:.4g} at {c[2]:.3g}, {c[3]:.3g}" for c in left[:4])
         rows.true(f"{body}: no other circle", not left, src, extra)
+    gaps = {"S": "S cover: depth of the recess in the inner face", "R": "R cover: place of the O-ring groove along the axis"}
+    for name in [gaps[part.cover]] if part.cover in gaps else []:
+        rows.rows.append((GAP, name, "not printed", "-", "", src, "scaled from the drawing, approximate; never checked"))
+    rows.rows.append((GAP, "cover screw holes in the housing faces", "not printed", "-", "", src, "depth not printed; not modeled"))
     return rows
 
 

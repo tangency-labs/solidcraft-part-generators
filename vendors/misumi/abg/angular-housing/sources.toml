@@ -36,7 +36,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1015 collar and inner ring spacer tables"
 status = "labelled"
-note = "data/inner.csv. The section on p.1014 draws a collar at both ends, one outside each end bearing. The spacer length equals L - b2 - T1 - B - (T2 - T1) - 1 in every row."
+note = "data/inner.csv. The page prints no quantity. The section on p.1014 draws a collar at both ends, one outside each end bearing; the application example on p.1015, with the O-ring cover, draws one at the deep groove end only and a shaft that passes through the cover. The angular end collar is left out where it does not pass the R cover bore (7006 to 7009). The thickness is T2 + 0.5 except 7007 (10.5 printed, T2 11), modeled as printed. The spacer length equals L - b2 - T1 - B - (T2 - T1) - 1 in every row."
 
 [[dimension]]
 id = 4
@@ -60,10 +60,10 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 6
-item = "Depth of the cover screw holes, depth of the S cover recess, outer wall beside the R cover groove"
+item = "Depth of the S cover recess, outer wall beside the R cover groove"
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing; not printed"
 page = "1014 section and cover views"
 status = "derived"
-note = "data/scaled.csv, from the vector line positions in data/figures.csv (PDF points). For each figure every printed axial length of the size gives a scale (mm per point); the smallest is used and the result is rounded down to 0.1 mm. The screw hole depth ends where the drawn full thread ends."
+note = "data/scaled.csv, from the vector line positions in data/figures.csv (PDF points). For each figure every printed axial length of the size gives a scale (mm per point); the smallest is used and the result is rounded down to 0.1 mm. The blind screw holes of the housing faces are not modeled: their depth is not printed, and the same scaling of the section gives 1.9 to 4.4 mm, less than the supplied screws reach (5.1 to 10.1 mm), so the drawing does not carry it."
