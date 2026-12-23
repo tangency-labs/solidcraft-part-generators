@@ -373,3 +373,18 @@ Refused: an unlisted No. (with the near listed one where there is one, such as `
 | Y, F | 1 mm steps within the range of the row, and Y + F at least the Table 1 value of the tapped hole | pp.930-931 |
 | size | the sizes of the row; 15 and 25 are fine thread only (MSC); no fine thread 16 or 24 | pp.930-931 |
 | options | YKC, WSC (not hex), APC, each once | p.931 |
+
+## misumi.mtwz.support-unit
+
+`MTWZ[-{plate}]{Q}[-SET]` or `MTUZ{Q}`, for example `MTWZ15`, `MTWZ-CP15-SET` or `MTUZ10`. Source: MISUMI FA catalog 2019 US, pp.822
+and 823.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTWZ (fixed side unit with collar and bearing nut), MTUZ (support side unit) | pp.822, 823 |
+| plate | none, S (stop plate), CP (with a compact indicator mount), LP (with a large indicator mount, Q 12 and 15) | pp.822, 823 |
+| Q | 8, 10, 12, 15 | size tables |
+| SET | on MTWZ: with the support side unit | p.823 |
+
+Refused: other Q values, `MTWZ-LP8` and `MTWZ-LP10` (the printed large plate does not fit them), `-SET` on MTUZ (the set is ordered from
+the fixed side), and a code with a missing or extra hyphen (the refusal names the right code).

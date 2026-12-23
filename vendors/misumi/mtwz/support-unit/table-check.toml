@@ -1,0 +1,82 @@
+# Positioned text bands use PDF page coordinates (points): the fixed side size table on p.822 and the support side table on p.823.
+# The (l) and l1 headers are drawn with a symbol glyph, so their columns are found by position. d, l, X and T are merged cells.
+
+[[table]]
+csv = "data/units.csv"
+source = "S1"
+page = 822
+pdf_page = 1
+key_template = "{Q}"
+row_pattern = '8|10|12|15'
+key_header = "Q"
+region = [40, 66, 505, 120]
+header_y = [108, 116]
+body_y = [68, 105]
+merged_columns = ["T", "l", "X", "d"]
+shared_distance = 30
+anchors = ["Type", "Bearing Nut", "Clamp Lever"]
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"F" = "F"
+"h" = "h"
+"J" = "J"
+"H" = "H"
+"G" = "G"
+"T" = "T"
+"L" = "L"
+"R" = "R"
+"l" = "("
+"X" = "X"
+"d" = "d"
+"E" = "E"
+"l1" = "1"
+"bearing" = "Bearing Type"
+
+[[table]]
+csv = "data/support.csv"
+source = "S1"
+page = 823
+pdf_page = 1
+key_template = "{Q}"
+row_pattern = '8|10|12|15'
+key_header = "R"
+region = [620, 494, 1070, 548]
+header_y = [530, 540]
+body_y = [496, 528]
+merged_columns = ["T"]
+shared_distance = 30
+anchors = ["Type", "Ring for Bore"]
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"F" = "F"
+"h" = "h"
+"J" = "J"
+"V" = "V"
+"T" = "T"
+"d" = "d"
+"U" = "U"
+"N" = "N"
+"bearing" = "Bearing Type"
+
+[[table]]
+csv = "data/accessory.csv"
+source = "S1"
+page = 822
+pdf_page = 1
+key_template = "{Q}"
+row_pattern = '8|10|12|15'
+key_header = "Q"
+region = [92, 136, 290, 190]
+header_y = [172, 188]
+body_y = [138, 172]
+shared_distance = 30
+anchors = ["Model", "M Details"]
+[table.columns]
+"spanner" = "Adjustable Spanner Size"
+"collar_id" = "ID"
+"collar_od" = "OD"
+"collar_t" = "Thickness"
