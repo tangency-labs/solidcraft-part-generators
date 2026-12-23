@@ -1,0 +1,59 @@
+== LHSK10G
+PASS      one closed body                                                                     spec         1  got          1           [S1 p.380]
+PASS      free end face of the flange at x                                                    spec         0  got     0.0000  +-0.005  [S1 p.380]
+PASS      L length                                                                            spec        29  got    29.0000  +-0.005  [S1 p.380]
+PASS      W over Y                                                                            spec        27  got    27.0000  +-0.005  [S1 p.380]
+PASS      W over Y, centered                                                                  spec         0  got    -0.0000  +-0.005  [S1 p.380]
+PASS      W over Z                                                                            spec        27  got    27.0000  +-0.005  [S1 p.380]
+PASS      W over Z, centered                                                                  spec         0  got    -0.0000  +-0.005  [S1 p.380]
+PASS      coaxial cylinders (bore, sleeve, flange rim)                                        spec         3  got          3           [S1 p.380]
+PASS      dr bore                                                                             spec        10  got    10.0000  +-0.005  [S1 p.380]
+PASS      D outside                                                                           spec        17  got    17.0000  +-0.005  [S1 p.380]
+PASS      H flange diameter                                                                   spec        35  got    35.0000  +-0.005  [S1 p.380]
+PASS      mounting holes                                                                      spec         4  got          4           [S1 p.380]
+PASS      T flange thickness                                                                  spec         6  got     6.0000  +-0.005  [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: hole and counterbore walls                         spec         2  got          2           [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: d                                                  spec       4.5  got     4.5000  +-0.005  [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: d1                                                 spec       7.5  got     7.5000  +-0.005  [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: t                                                  spec       4.1  got     4.1000  +-0.005  [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: counterbore opens to the free end face             spec       yes  got        yes           [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: d runs from the counterbore to the other face      spec       yes  got        yes           [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: the rounded end of the recess is on the bore side  spec       yes  got        yes           [S1 p.380]
+PASS      hole 1 at y +9.54594 z +9.54594: straight side 1 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 1 at y +9.54594 z +9.54594: straight side 2 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 2 at y +9.54594 z -9.54594: hole and counterbore walls                         spec         2  got          2           [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: d                                                  spec       4.5  got     4.5000  +-0.005  [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: d1                                                 spec       7.5  got     7.5000  +-0.005  [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: t                                                  spec       4.1  got     4.1000  +-0.005  [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: counterbore opens to the free end face             spec       yes  got        yes           [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: d runs from the counterbore to the other face      spec       yes  got        yes           [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: the rounded end of the recess is on the bore side  spec       yes  got        yes           [S1 p.380]
+PASS      hole 2 at y +9.54594 z -9.54594: straight side 1 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 2 at y +9.54594 z -9.54594: straight side 2 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 3 at y -9.54594 z -9.54594: hole and counterbore walls                         spec         2  got          2           [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: d                                                  spec       4.5  got     4.5000  +-0.005  [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: d1                                                 spec       7.5  got     7.5000  +-0.005  [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: t                                                  spec       4.1  got     4.1000  +-0.005  [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: counterbore opens to the free end face             spec       yes  got        yes           [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: d runs from the counterbore to the other face      spec       yes  got        yes           [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: the rounded end of the recess is on the bore side  spec       yes  got        yes           [S1 p.380]
+PASS      hole 3 at y -9.54594 z -9.54594: straight side 1 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 3 at y -9.54594 z -9.54594: straight side 2 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 4 at y -9.54594 z +9.54594: hole and counterbore walls                         spec         2  got          2           [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: d                                                  spec       4.5  got     4.5000  +-0.005  [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: d1                                                 spec       7.5  got     7.5000  +-0.005  [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: t                                                  spec       4.1  got     4.1000  +-0.005  [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: counterbore opens to the free end face             spec       yes  got        yes           [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: d runs from the counterbore to the other face      spec       yes  got        yes           [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: the rounded end of the recess is on the bore side  spec       yes  got        yes           [S1 p.380]
+PASS      hole 4 at y -9.54594 z +9.54594: straight side 1 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+PASS      hole 4 at y -9.54594 z +9.54594: straight side 2 of the recess                      spec       yes  got        yes           [S1 p.380] on the chord through the hole center
+GAP       eccentricity_max                                                                    spec     0.012  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       ball_rows                                                                           spec         6  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       perpendicularity_max                                                                spec     0.012  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       dynamic_n                                                                           spec       368  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       static_n                                                                            spec       433  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       square_mass_g                                                                       spec        41  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       material                                                                            spec 52100 Bearing Steel Equivalent  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+GAP       surface                                                                             spec      None  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
+49/49 passed, 8 declared gaps (GAP rows: shown, not counted)

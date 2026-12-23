@@ -1,0 +1,18 @@
+== HFCR5-2020-B
+PASS      one closed cap body                            spec         1  got          1           [S1 2019 US p.2721]
+PASS      outer face at z = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      plate thickness                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.2721] outer face to the face the pins stand on
+PASS      lower side at -0 from the origin               spec        -0  got    -0.0000  +-0.005  [S1 2019 US p.2721]
+PASS      right side at 10 from the origin               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+PASS      upper side at 20 from the origin               spec        20  got    20.0000  +-0.005  [S1 2019 US p.2721]
+PASS      left side at 10 from the origin                spec        10  got    10.0000  +-0.005  [S1 2019 US p.2721]
+PASS      side faces that are not a side of the outline  spec         0  got          0           [S1 2019 US p.2721]
+PASS      corner rounds                                  spec         4  got          4           [S1 2019 US p.2721]
+PASS      R1 lower left corner                           spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 lower right corner                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R1 top right corner                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.2721]
+PASS      R15 top left corner                            spec        15  got    15.0000  +-0.005  [S1 2019 US p.2721]
+PASS      press-in pins 7 above the plate                spec         3  got          3           [S1 2019 US p.2721]
+GAP       press-in pin shape, diameter and place         spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
+GAP       fit on HFSR5-2020, polyamide, color Black      spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

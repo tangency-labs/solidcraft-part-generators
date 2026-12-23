@@ -1,0 +1,16 @@
+== HNTPV8-8
+PASS      one closed nut                                                          spec         1  got          1           [S12 2019 US p.2720]
+PASS      length                                                                  spec        20  got    20.0000  +-0.005  [S12 2019 US p.2720]
+PASS      width                                                                   spec      14.5  got    14.5000  +-0.005  [S12 2019 US p.2720]
+PASS      thickness                                                               spec         7  got     7.0000  +-0.005  [S12 2019 US p.2720]
+PASS      neck A across the neck sides                                            spec       9.8  got     9.8000  +-0.005  [S12 2019 US p.2720]
+PASS      shoulder E from the tip face to the shoulder                            spec       6.3  got     6.3000  +-0.005  [S12 2019 US p.2720]
+PASS      nominal thread hole M8                                                  spec         8  got     8.0000  +-0.005  [S12 2019 US p.2720]
+PASS      L1 from the X = 0 end to the thread axis                                spec         8  got     8.0000  +-0.005  [S12 2019 US p.2720]
+PASS      thread axis to the far end (L - L1)                                     spec        12  got    12.0000  +-0.005  [S12 2019 US p.2720]
+PASS      thread axis on the nut center plane (Y)                                 spec         0  got     0.0000  +-0.005  [S12 2019 US p.2720; centered in drawing]
+PASS      tip face at Z = 0 looks away from the neck                              spec      True  got       True           [S12 2019 US p.2720]
+PASS      neck face at Z = T looks toward +Z                                      spec      True  got       True           [S12 2019 US p.2720]
+PASS      shoulder faces at Z = E look toward the neck, one each side             spec         2  got          2           [S12 2019 US p.2720]
+GAP       side outline, never checked (volume shown, not an outline measurement)  spec         0  got  1340.9416           [S12 2019 US p.2720] DECLARED GAP: The tip face width and the flank height are scaled from the drawing: never checked. Small drawn detents, ball, spring and their recess are not modeled. No drawing-match claim.
+13/13 passed, 1 declared gap (GAP rows: shown, not counted)
