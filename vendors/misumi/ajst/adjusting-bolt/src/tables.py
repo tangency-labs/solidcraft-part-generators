@@ -6,7 +6,7 @@ NOTES = {
                      "values. The thread is cosmetic. The chamfer of the hexagon, the thread run-out and the cone below a hex socket have "
                      "no printed size and are left out.",
     "ajst-knob": "The neck diameter d and the neck length T are drawn at the middle of their printed limits, D and L at their nominal "
-                 "values. The diameter of the shoulder between the neck and the knob is scaled from the drawing; not a printed dimension. "
+                 "values. The shoulder between the neck and the knob has no printed diameter; it is drawn as wide as the collar, as the figure shows it. "
                  "The thread is cosmetic. The knurl, the thread run-out and the cone below a hex socket have no printed size and are left out.",
 }
 TYPE_COLUMNS = ["key", "family", "head", "thread", "material", "surface", "page"]

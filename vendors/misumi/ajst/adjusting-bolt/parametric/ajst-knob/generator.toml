@@ -20,112 +20,112 @@ pattern = '{part_type}{joined}'
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-4"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-5"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-6"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-8"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-10"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-12"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-16"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-4-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-5-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-6-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-8-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-10-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJKTN-12-fine"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJSTK-3"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJSTK-4"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJSTK-5"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJSTK-6"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"
 
 [rows."AJSTK-8"]
 source = "S1"
 page = "2019 US p.1711"
 status = "needs_review"
-note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the diameter of the shoulder is scaled from the drawing"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal; the shoulder has no printed diameter and is drawn as wide as the collar D"

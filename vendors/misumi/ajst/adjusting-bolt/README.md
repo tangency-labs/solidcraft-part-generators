@@ -29,8 +29,8 @@ The bolt lies along the X axis. The face of the collar that L starts from is at 
 - **Printed and checked:** M, L, the collar D and B, the neck d and T, the hexagon E and C, the hex socket E1 or E2 and its depth, the knob F and A,
   the shoulder of 1 mm (AJKTN) or 5 mm (AJSTK) in front of the knob, and C1 on the tip and on the outer rim of the knob.
 - **Drawn at the middle of the limits:** d - 0.15 and T + 0.15 mm, because the printed limits leave out the nominal values. D is nominal.
-- **Scaled from the drawing; not a printed dimension:** the diameter of the shoulder in front of the knob (`data/shoulder.csv`, from
-  the drawn diameters in `data/figure.csv`).
+- **Read from the drawing; not a printed dimension:** the diameter of the shoulder in front of the knob. Both figures draw it with the same
+  lines as the collar, so it is the collar diameter D. Never checked.
 - **Thread:** cosmetic, from the collar to the chamfer of the tip. The run-out drawn before the collar has no size and is not modeled.
 - **Left out, no printed size:** the chamfer of the hexagon toward the neck, the cone below the hex socket, and the knurl. The AJSTK table
   prints no pitch, only a coarse thread.

@@ -43,7 +43,7 @@ length = { min = 10, max = 150 }
 [guarantee]
 not_guaranteed = [
   "The printed limits of the neck diameter (d -0.1 to -0.2) and of the neck length (T +0.1 to +0.2) leave out the nominal value, so both are drawn at the middle of their limits: d - 0.15 and T + 0.15 mm. The collar diameter D (0 to +0.2) and L are drawn at their nominal values. A real part may lie anywhere inside the limits.",
-  "AJKTN and AJSTK types: the page prints no diameter for the shoulder between the neck and the knob. It is scaled from the drawing against the printed M, D, d and F, the smallest result, rounded down to 0.1 mm, and never checked. The drawing shows it as wide as the collar. On AJSTK8 the result from F (6.6 mm) would be narrower than the neck, where the shoulder has to stop the block, so the smallest of the others is used.",
+  "AJKTN and AJSTK types: the page prints no diameter for the shoulder between the neck and the knob. Both figures draw it with the same lines as the collar, so it is drawn at the collar diameter D of the size; this is read from the drawing, not a printed dimension, and never checked.",
   "The thread is cosmetic on a cylinder at the printed M and runs from the collar to the C1 chamfer of the tip. The drawing shows a run-out before the collar without a size; it is not modeled, so the usable thread of a real part is shorter than L.",
   "AJSTK, AJSTKM and AJSTKS: the page prints coarse thread and no pitch. The thread is named M3 to M8 without a pitch.",
   "Left out because the page prints no size: the chamfer of the hexagon head on its side toward the neck, the cone below the hex socket of AJSTR and AJKTN types, and the crisscross knurl of the knobs, which is drawn as a smooth cylinder at F.",

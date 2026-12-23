@@ -80,10 +80,10 @@ note = "data/drawing.csv; the nominal d and T lie outside their limits, so the m
 
 [[dimension]]
 id = 8
-item = "Diameter of the shoulder between the neck and the knob, by size (AJKTN 3.9 to 18.2 mm, AJSTK 3.9 to 10.8 mm)"
+item = "Diameter of the shoulder between the neck and the knob of AJKTN and AJSTK: the collar diameter D of the size"
 value = ""
 source = ["S1"]
-source_text = "scaled from the drawing"
+source_text = "drawn flush with the collar"
 page = "1711 middle and lower drawing"
-status = "derived"
-note = "Measured from the drawing; not a printed dimension. data/figure.csv holds the drawn diameters in points, data/shoulder.csv the result: the smallest of the printed M, D, d and F, each times its drawn ratio to the shoulder, rounded down to 0.1 mm. A result that is not wider than the neck is left out, because T ends at the shoulder: this is AJSTK8 against F. Never checked."
+status = "measured"
+note = "Not a printed dimension. On the vector paths of the PDF the shoulder rectangle and the collar rectangle have the same top and bottom: y 423.700 to 440.568 pt in the AJKTN figure, 181.192 to 196.186 pt in the AJSTK figure. So the printed D of the size is used (data/ajktn.csv, data/ajstk.csv). Never checked."

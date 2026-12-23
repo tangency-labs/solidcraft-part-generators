@@ -23,7 +23,6 @@ def _load(name):
 TYPES = _load("types.csv")
 SIZES = {family: _load(family.lower() + ".csv") for family in DESIGNS}
 DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
-SHOULDER = {k: r["shoulder_d"] for k, r in _load("shoulder.csv").items()}
 
 # SolidCraft takes one separator between the type and M, and ignores case; the hyphen before L is part of the code.
 TYPE = re.compile(rf"^({'|'.join(sorted(TYPES, key=len, reverse=True))})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)
@@ -51,7 +50,7 @@ class Bolt:
     D_limits: tuple = ()
     T_limits: tuple = ()
     shoulder_l: int = 0            # printed 1 or 5; 0 with a hexagon head
-    shoulder_d: float = 0          # scaled from the drawing
+    shoulder_d: float = 0          # the collar D: not printed for the shoulder, drawn with the collar's own lines
     material: str = ""
     surface: str = ""
     page: str = ""
@@ -140,7 +139,7 @@ def _bolt(typ, m, length):
         return tuple(round(row[letter] + DRAWING[f"{letter}_{end}"], 6) for end in ("lower", "upper"))
     return Bolt(code=f"{typ}{m}-{length}", part_type=typ, family=family, design=DESIGNS[family], m=row["key"], length=int(length),
                 fine=kind["thread"] == "fine", pitch=_pitch(row.get(kind["thread"])), row=row, d_limits=limits("d"), D_limits=limits("D"),
-                T_limits=limits("T"), shoulder_l=DRAWING.get(f"shoulder_{family}", 0), shoulder_d=SHOULDER.get(f"{family}-{m}", 0),
+                T_limits=limits("T"), shoulder_l=DRAWING.get(f"shoulder_{family}", 0), shoulder_d=row["D"] if f"shoulder_{family}" in DRAWING else 0,
                 material=kind["material"], surface=kind["surface"], page=str(kind["page"]), source=row["source"])
 
 

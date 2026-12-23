@@ -3,7 +3,7 @@
 The bolt lies along X: the collar face that L starts from at x = 0, the thread toward +X with its tip at x = L, the neck and the head
 toward -X ("head end" is the outer end face of the head). Every length is taken between the flat faces square to the axis, in their order
 from the head end to the tip and with the side each one faces; every diameter from the circles on those faces. So a mirrored bolt, or one
-with two letters swapped, fails. Values that are scaled or have no printed size are GAP rows, never passes.
+with two letters swapped, fails. Values that are read from the drawing or have no printed size are GAP rows, never passes.
 """
 import math
 
@@ -186,7 +186,7 @@ def evaluate(part, measurement, faces, edges, threads):
         exact(rows, f"{part.shoulder_l} shoulder between the neck and the knob", part.shoulder_l, between(at, "head inner face", "shoulder face"), src)
         exact(rows, "F knob diameter", r["F"], twice(knob_r), src, "a smooth cylinder; no chamfer on its inner rim")
         chamfer_rows(rows, "C1 knob chamfer at the head end", tip_chamfer(), at.get("head end"), 1, knob_r, circles, src)
-        rows.gap("shoulder diameter", part.shoulder_d, twice(shoulder), src, "scaled from the drawing, never checked")
+        rows.gap("shoulder diameter", part.shoulder_d, twice(shoulder), src, "not printed; drawn as wide as the collar D, never checked")
         rows.true("the shoulder is one cylinder, wider than the neck", shoulder and neck_far and shoulder_back
                   and abs(shoulder - shoulder_back) < 1e-4 and shoulder > neck_far, src, "T ends at it")
         rows.eq("no flats on the outside", 0, len(outer), src)

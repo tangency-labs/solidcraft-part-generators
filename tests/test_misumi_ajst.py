@@ -198,19 +198,21 @@ class Printed(unittest.TestCase):
         self.assertEqual(cat.DRAWING, {'chamfer': 1, 'D_upper': .2, 'D_lower': 0, 'd_upper': -.1, 'd_lower': -.2, 'T_upper': .2, 'T_lower': .1,
                                        'shoulder_AJKTN': 1, 'shoulder_AJSTK': 5})
 
-    def test_the_shoulder_is_the_smallest_scaled_result_wider_than_the_neck(self):
-        with (GEN.dir / 'data/figure.csv').open(newline='') as f:
-            figure = {r['key']: {k: float(r[k]) for k in ('shoulder', 'M', 'D', 'd', 'F')} for r in csv.DictReader(f)}
-        left_out = set()
-        for key, got in cat.SHOULDER.items():
-            family, m = key.split('-')
-            row, drawn = cat.SIZES[family][m], figure[family]
-            scaled = {k: row['key' if k == 'M' else k] * drawn['shoulder'] / drawn[k] for k in ('M', 'D', 'd', 'F')}
-            left_out |= {(key, k) for k, v in scaled.items() if v <= row['d']}
-            self.assertEqual(got, math.floor(10 * min(v for v in scaled.values() if v > row['d']) + 1e-9) / 10, key)
-            self.assertLess(got, row['F'], key)
-        self.assertEqual(left_out, {('AJSTK-8', 'F')})
-        self.assertEqual(set(cat.SHOULDER), {f'{f}-{m}' for f in ('AJKTN', 'AJSTK') for m in PRINTED[f][0]})
+    def test_the_shoulder_is_drawn_at_the_collar_diameter(self):
+        """AJKTN and AJSTK print no shoulder diameter. Both figures draw it with the collar's own lines (the same y on the vector
+        paths of p.1711), so every knob size takes its printed D, in the recipe and in the checker's gap row."""
+        for typ in ('AJKTN', 'AJSTK'):
+            for m, cells in PRINTED[typ][0].items():
+                code = f'{typ}{m}-{cells[0]}'
+                design, v, _ = values(code)
+                profile, _ = sketch(design, 'BoltProfile', v)
+                at = -(v['collar_l'] + v['neck_l'])
+                diameter = cat.SIZES[typ][str(m)]['D']
+                self.assertEqual(2 * max(r for x, r in profile if abs(x - at) < 1e-9), diameter, code)
+                gap = next(r for r in rows_of(code) if r[1] == 'shoulder diameter')
+                self.assertEqual((gap[0], float(gap[2])), ('GAP', diameter), code)
+        for name in ('figure.csv', 'shoulder.csv'):
+            self.assertFalse((GEN.dir / 'data' / name).exists(), name)
 
     def test_the_number_of_codes_the_readme_states(self):
         total = sum((cat.SIZES[k['family']][m]['l_max'] - cat.SIZES[k['family']][m]['l_min']) // 5 + 1
@@ -265,7 +267,7 @@ class Shape(unittest.TestCase):
         for code in ('AJST8-25', 'AJSTCF4-20', 'AJSTR4-20', 'AJKTNMF10-80', 'AJSTK4-25'):
             _, v, socket = values(code)
             for name, value in v.items():
-                if isinstance(value, str) or name == 'shoulder_d' or name.startswith('socket_') and not socket:
+                if isinstance(value, str) or name.startswith('socket_') and not socket:
                     continue
                 for by in (.12, -.12):                    # more than half of the printed 0.1 mm limits, on a diameter or a length
                     with self.subTest(code=code, parameter=name, by=by):
