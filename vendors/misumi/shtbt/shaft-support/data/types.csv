@@ -1,0 +1,25 @@
+key,design,made,material,surface,accessories,fit,reason,nearest,source,page,status
+SHTBT,shtbt-set-screw,yes,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,H7,,,S1,304,published
+SHTBTN,shtbt-set-screw,no,,,,,the set screw type has no wide version,,S1,304,published
+SHTBM,shtbt-set-screw,yes,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),H7,,,S1,304,published
+SHTBMN,shtbt-set-screw,no,,,,,the set screw type has no wide version,,S1,304,published
+SHTBS,shtbt-set-screw,yes,304 stainless steel or equivalent,none printed,1 hex socket set screw (stainless steel),H7,,,S1,304,published
+SHTBSN,shtbt-set-screw,no,,,,,the set screw type has no wide version,,S1,304,published
+SHTBA,shtbt-set-screw,yes,aluminum casting alloy 514.0,clear anodize,1 hex socket set screw (stainless steel),H7,,,S1,304,published
+SHTBAN,shtbt-set-screw,no,,,,,the set screw type has no wide version,,S1,304,published
+SHTCTN,shtbt-wide-slit,yes,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,"H7, may become H8 depending on the machining condition",,,S1,304,published
+SHTCMN,shtbt-wide-slit,yes,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),"H7, may become H8 depending on the machining condition",,,S1,304,published
+SHTCT,shtbt-wide-slit,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,S1,304,published
+SHTCM,shtbt-wide-slit,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,S1,304,published
+SHTCS,shtbt-wide-slit,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,S1,304,published
+SHTCA,shtbt-wide-slit,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made",,S1,304,published
+SHTCSN,shtbt-wide-slit,no,,,,,the wide slit type is not printed in stainless steel,SHTCTN or SHTCMN,S1,304,published
+SHTCAN,shtbt-wide-slit,no,,,,,the wide slit type is not printed in aluminum,SHTCTN or SHTCMN,S1,304,published
+SHTDTN,shtbt-wide-split,yes,1045 carbon steel or equivalent,black oxide,2 hex socket head cap screws,+0.1/0,,,S1,305,published
+SHTDMN,shtbt-wide-split,yes,1045 carbon steel or equivalent,electroless nickel plating,2 hex socket head cap screws (stainless steel),+0.1/0,,,S1,305,published
+SHTDT,shtbt-wide-split,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,S1,305,published
+SHTDM,shtbt-wide-split,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,S1,305,published
+SHTDA,shtbt-wide-split,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,S1,305,published
+SHTDS,shtbt-wide-split,no,,,,,the split type is not printed in stainless steel,,S1,305,published
+SHTDSN,shtbt-wide-split,no,,,,,the wide split type is not printed in stainless steel,SHTDTN or SHTDMN,S1,305,published
+SHTDAN,shtbt-wide-split,no,,,,,the wide split type is not printed in aluminum,SHTDTN or SHTDMN,S1,305,published

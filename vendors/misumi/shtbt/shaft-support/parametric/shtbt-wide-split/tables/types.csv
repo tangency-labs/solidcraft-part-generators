@@ -1,0 +1,9 @@
+key,made,material,surface,accessories,fit,reason,nearest,page
+SHTDTN,yes,1045 carbon steel or equivalent,black oxide,2 hex socket head cap screws,+0.1/0,,,305
+SHTDMN,yes,1045 carbon steel or equivalent,electroless nickel plating,2 hex socket head cap screws (stainless steel),+0.1/0,,,305
+SHTDT,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,305
+SHTDM,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,305
+SHTDA,no,,,,,"the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made",,305
+SHTDS,no,,,,,the split type is not printed in stainless steel,,305
+SHTDSN,no,,,,,the wide split type is not printed in stainless steel,SHTDTN or SHTDMN,305
+SHTDAN,no,,,,,the wide split type is not printed in aluminum,SHTDTN or SHTDMN,305

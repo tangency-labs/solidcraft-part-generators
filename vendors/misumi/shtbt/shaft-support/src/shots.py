@@ -1,0 +1,9 @@
+"""Camera views: from the front (-Y), so that the bore, the slit or gap and the screw holes are seen; and the front view of the page."""
+
+
+def views(part):
+    top = part.spec["H1"]
+    target = [0, 0, top / 2]
+    reach = 3 * max(top, part.spec["L"])
+    return [("", {"target": target, "yaw": -2.1, "pitch": .4, "distance": reach}),
+            ("front", {"target": target, "yaw": -1.5708, "pitch": 0, "distance": reach})]

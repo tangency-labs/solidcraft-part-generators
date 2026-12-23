@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "shtbt-wide-split"
+name = "MISUMI T-shaped cast shaft support, wide split type"
+license = "CC0-1.0"
+model = "shtbt-wide-split.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHTDT", "SHTDM", "SHTDS", "SHTDA"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.305"
+status = "needs_review"
+note = "Printed H, L, H1, T, T1, L1, d, L2, S, E, C, M, d1, d2 and l; the thread depth is scaled"
