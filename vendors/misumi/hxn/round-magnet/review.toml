@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "7d939b9ec1f336d70f8e8632abd3bdf12499e36c"
+sources_hash = "sha256:59ba835f2655393793c8c625f175c964fc1c4091f65190a63215ca852b78f9f7"
+method = "Rendered p.2474 (cited PDF, pinned sha256 matches; no 2018 or 2020-2026 file on the server) and enlarged the drawings, tables and notes. Wrote down every D and L row with its forces, flux densities and dashes, the examples, tolerances, directions, colors and notes before opening the generator. Then by script: 191 force cells of data/ against that reading, the 228 offered codes against it with every other D-L from 1 to 30 refused, the limits, heat temperature, color and direction of every code, and the recipe rows and reader tables. The wide HXNN cells and RHXN diameters that table-check does not compare are among them. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "58 rows of D and L, 43 for HXMS: every dash followed through the merged cells. HXNN4-1 and HXNN5-1 print a force and a dash for flux density only; the size is listed, so it is offered."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "HXNJ: D 3, 4, 5, 6, 8, 10 with L 5, 5, 6, 6, 8, 10. RHXN: D 5 with L 5, 10, 15 and D 10 with L 15, 20."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D 0/-0.2 on all three drawings. L 0/-0.1 (nickel plated axial types), +/-0.1 (HXNJ), 0/-0.2 (RHXN). The nominal is drawn and checked against the printed limits."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Materials, coatings, 60/80/150/200 C (HXNJ and RHXN 80), Y-direction (along the axis) and X-direction for RHXN (across the diameter), N pole green, red, black, blue, white (HXNJ), red (RHXN). The model marks no pole and says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Examples HXNN3-3 and HXN8-5; HXNJ3 with nothing under L, and RHXN5-10."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "The shape is as drawn: D in the end view, L between the end faces. The page sizes no chamfer and the manifest lists the sharp edges as appearance, but the checker counted the edge circles as verified; they are now a row that is never checked."
