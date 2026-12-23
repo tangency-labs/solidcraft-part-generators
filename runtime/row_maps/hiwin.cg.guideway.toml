@@ -1,0 +1,178 @@
+# Row names: H square block, A or C flange block (4 or 6 holes), number of blocks, SS or DD seals. The rows hold the values of size 15
+# (printed pp.141, 145-148); the code reader sends them again for the ordered size.
+
+[[rows]]
+designs = ["cg-block"]
+match = 'H(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGH15CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+tap_depth = 'tap_depth'
+
+[[rows]]
+designs = ["cg-block"]
+match = 'A(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGW15CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+flange_t = 'T1'
+
+[[rows]]
+designs = ["cg-block"]
+match = 'C(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGW15CC'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+flange_t = 'T1'
+pitch_mid = 'C1'
+
+[[rows]]
+designs = ["cg-set"]
+match = 'H\d(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGH15CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+tap_depth = 'tap_depth'
+
+[[rows]]
+designs = ["cg-set"]
+match = 'A\d(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGW15CA'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+flange_t = 'T1'
+
+[[rows]]
+designs = ["cg-set"]
+match = 'C\d(?P<cover>SS|DD)'
+data = "blocks.csv"
+key = '{model}'
+find = 'CGW15CC'
+[rows.join.length]
+data = 'lengths.csv'
+key = '{model}'
+find = 'CG15C'
+[rows.values]
+blk_w = 'W'
+blk_top = 'H'
+blk_bot = 'H1'
+body_len = 'L1'
+side_t = 'T'
+tap_dia = 'nominal_M'
+pitch_b = 'B'
+pitch_c = 'C'
+port_c = 'K1'
+port_l = 'K2'
+port_h = 'H3'
+nip_len = 'G'
+nip_h = 'H2'
+ss_len = 'length.L'
+blk_len = 'length.L if cover == "SS" else length.L_DD'
+flange_t = 'T1'
+pitch_mid = 'C1'
+
+[[rows]]
+designs = ["cg-rail"]
+[rows.unchecked]
+"rail_t" = "which rail body is kept; the code reader sends it and a rule drives the features"
+"cs" = "whether the cover strip is kept; the code reader sends it"

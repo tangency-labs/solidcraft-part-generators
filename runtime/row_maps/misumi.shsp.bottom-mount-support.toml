@@ -1,0 +1,56 @@
+# Row names are the printed D. `suppress:` cells switch the bores and threads of M and M1; tests/test_misumi_shsp.py compares them with M and M1.
+[[rows]]
+designs = ["split-standard"]
+data = "standard-sizes.csv"
+key = "{D}"
+codes = ["SHSPB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+clearance_d = "d"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+base_depth = "1.5 * M1"
+
+[[rows]]
+designs = ["split-wide"]
+data = "wide-sizes.csv"
+key = "{D}"
+codes = ["SHSPBN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+base_pitch_x = "T1"
+clearance_d = "d"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+base_depth = "1.5 * M1"
+
+[[rows]]
+designs = ["side-slit"]
+data = "side-sizes.csv"
+key = "{D}"
+codes = ["SHSWB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+base_pitch = "L1"
+screw_e = "E"
+clearance_d = "d"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+base_depth = "1.5 * M1"

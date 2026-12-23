@@ -1,0 +1,4 @@
+key,S,P1,P2,J,load_kg,load_n,torque_nm,mass,source,page,status
+6,32,16,16,13.5,10,98,0-4.9,54,S1,3261,published
+8-6,37,16,21,13.5,10,98,0-4.9,54,S1,3261,published
+8,42,21,21,8.5,10,98,0-4.9,54,S1,3261,published

@@ -1,0 +1,142 @@
+# Printed cells come from the size tables and drawing labels, drawn_* values from readings.csv (src/catalogue.py scales them to the size).
+
+[[rows]]
+designs = ["offset-hinge"]
+data = "python:catalogue.OFFSET_A"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+leaf_t = "t"
+axis_h = "E / 2"
+hole_x = "W1 / 2"
+hole_d = "N"
+left_low = "P3"
+left_pitch = "P2"
+right_low = "L3"
+right_pitch = "L2"
+pin_d = "drawn_pin_d"
+clearance = "drawn_clearance"
+
+[[rows]]
+designs = ["long-offset-hinge"]
+data = "python:catalogue.OFFSET_B"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+leaf_t = "t"
+axis_h = "E / 2"
+hole_x = "W1 / 2"
+hole_d = "N"
+left_low = "P3"
+left_pitch = "P2"
+right_low = "L3"
+right_pitch = "L2"
+pin_d = "drawn_pin_d"
+clearance = "drawn_clearance"
+corner_r = "drawn_corner_r"
+
+[[rows]]
+designs = ["stepped-hinge"]
+data = "python:catalogue.STEPPED"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+edge_to_hole = "J"
+hole_span = "S"
+hole_low = "K"
+hole_pitch = "P"
+hole_d = "N"
+leaf_t = "2"
+pin_d = "4"
+axis_h = "9"
+drop = "5"
+knuckle_l = "drawn_end"
+
+[[rows]]
+designs = ["double-stepped-hinge"]
+data = "python:catalogue.DOUBLE"
+key = "{key}"
+[rows.values]
+overall_w = "40"
+leaf_l = "60"
+leaf_t = "1.5"
+pin_d = "4.5"
+knuckle_r = "8 / 2"
+hole_x = "24 / 2"
+hole_pitch = "22"
+hole_d = "4.3"
+left_drop = "T"
+axis_h = "T1"
+knuckle_l = "drawn_end"
+corner_r = "drawn_corner_r"
+
+[[rows]]
+designs = ["spring-hinge"]
+data = "python:catalogue.SPRING"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+leaf_t = "t"
+axis_h = "C1 / 2"
+pin_d = "C"
+end_l = "drawn_end"
+inner_l = "drawn_inner"
+hole_x = "W1 / 2"
+hole_pitch = "L1"
+hole_d = "3.2"
+
+[[rows]]
+designs = ["small-spring-hinge"]
+data = "python:catalogue.SMALL_SPRING"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+leaf_t = "t"
+axis_h = "C1 / 2"
+pin_d = "C"
+end_l = "drawn_end"
+inner_l = "drawn_inner"
+
+[[rows]]
+designs = ["torque-hinge"]
+data = "python:catalogue.TORQUE"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+leaf_t = "T"
+axis_h = "E"
+barrel_d = "R"
+barrel_l = "drawn_barrel"
+web_x = "drawn_web"
+edge_to_hole = "J"
+hole_span = "S"
+hole_pitch = "P"
+hole_low = "7"
+hole_d = "4.3"
+corner_r = "3"
+
+[[rows]]
+designs = ["adjustable-torque-hinge"]
+data = "python:catalogue.ADJUSTABLE"
+key = "{key}"
+[rows.values]
+overall_w = "59"
+leaf_l = "60"
+leaf_t = "3.5"
+cb_floor = "2"
+housing = "18"
+axis_h = "18.5 - 18 / 2"
+left_x = "P1"
+right_x = "P2"
+hole_low = "10"
+hole_pitch = "40"
+hole_d = "6.5"
+cb_d = "11"
+end_l = "drawn_end"
+gap_l = "drawn_gap"

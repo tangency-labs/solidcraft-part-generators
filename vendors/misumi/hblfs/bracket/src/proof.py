@@ -1,6 +1,5 @@
 """US vector view locations and independent built-casting proof rows."""
 from .bracket import catalogue, DATA, read
-from .check import DENSITY
 
 DRAWINGS = {
     '6': {'url': 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_2734.pdf',
@@ -33,12 +32,7 @@ def dimensions(code, props, drw):
 
 
 def independent(code, props, build):
-    part = catalogue(code)
-    volume = build['measure']['bodies'][0]['volume_mm3']
-    mass = float(part.spec['mass_g'])
-    return [dict(item='Mass, g', published=mass, ours=volume*DENSITY/1000,
-                 tol_pct=(.5+.03*mass)/mass*100, gap='The modeled casting omits the unmodeled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.',
-                 how='SolidCraft casting volume x JIS H 5302 ADC12 reference 2.70 g/cm3; rounding 0.5 g plus casting variation 3%. No density fitting.')]
+    return []          # the page prints a mass, but no vendor page gives a density to compare it with
 
 
 def notes(code, props, drw):
@@ -46,7 +40,7 @@ def notes(code, props, drw):
     casting = next(r for r in read(DATA/'casting.csv') if r['key'] == part.size)
     return [f'Drawn-only ribs, tabs and curved boundary. Side scales {casting["scale_x"]} and {casting["scale_y"]} pt/mm; half-stroke uncertainty {casting["uncertainty"]} mm. No back-solving. Rib {casting["rib"]} mm, measured from the isometric view, uncertainty {casting["rib_uncertainty"]} mm; the side view cannot show it.',
             'Optional M5 cover taps at 12 from heel are not modeled: depth and pitch are not printed. Set accessories are metadata.',
-            'Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness.']
+            'Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). The printed mass is not compared: no vendor page gives a density for it. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness.']
 
 
 def outline(code, pdf, spec):

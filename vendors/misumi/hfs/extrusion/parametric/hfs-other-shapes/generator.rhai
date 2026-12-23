@@ -157,9 +157,21 @@ fn parse_alts(alts, length, fixed, wrench_ok, ctx, code) {     // -> #{tap_l, ta
     }
     r
 }
+// p.760 dashes vertical and crisscross cells; HFSB8-80160 keeps the right-hand crisscross
+fn wrench_dash_p760(a, part) {
+    if ch(a, 2) == "H" { return false; }
+    if part in ["HFS6-50100", "EFS6-30300", "HFS8-80160"] { return true; }
+    if part != "HFSB8-80160" { return false; }
+    if ch(a, 2) != "P" { return true; }
+    ch(a, 0) != "R"
+}
 fn wrench_refused(a, typ, size) {
-    if typ in ["HFS30A5", "HFS45A5", "HFS60A5"] || (typ == "HFSR5" && size == "2020") {     // the p.759 table prints a dash in every column of these
+    if typ in ["HFS30A5", "HFS45A5", "HFS60A5", "HFSR5"] {     // the p.759 table prints a dash in every column of these
         refuse("invalid", `${a}: wrench access holes are not offered on the ${typ}-${size} (S3 p.759)`);
+    }
+    let part = `${typ}-${size}`;
+    if wrench_dash_p760(a, part) {
+        refuse("invalid", `${a}: wrench access holes are not offered on the ${part} (S3 p.760)`);
     }
     refuse("not_modelled", `${a}: wrench access holes: valid, but not modeled yet on the ${size} profile (S3 p.759)`);
 }

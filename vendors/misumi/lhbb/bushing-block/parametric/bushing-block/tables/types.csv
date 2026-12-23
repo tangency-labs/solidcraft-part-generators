@@ -1,0 +1,7 @@
+key,style,bushing,holes,temperature,material,surface
+LHBBW,double,LMU,4,-20 to 80,aluminum alloy,clear anodize
+LHBBWF,double,LMUF,4,-20 to 110,aluminum alloy,clear anodize
+SLHBBW,double,SLMU,4,-20 to 80,aluminum alloy,clear anodize
+SLHBBWF,double,SLMUS,4,-20 to 110,aluminum alloy,clear anodize
+LHBBS,medium,LMU,4,-20 to 80,aluminum alloy,clear anodize
+LHBBL,long,LMU,6,-20 to 80,aluminum alloy,clear anodize

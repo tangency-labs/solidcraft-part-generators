@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "123e4773cc72c2e230cc820621d3b4a4e6913c3c27fb25bfb63ce97e8439dae7"
+catalogue = "MISUMI FA catalog 2019 US: Bearing Spacers, Bearing Inner / Outer Rings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1064.pdf"
+pages = "1064 (left page of the PDF) and 1065 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "D, L range, d, Dh and applicable bearings of the 34 printed outer ring rows, D 6 to 70 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1065 table (D, L 0.1 mm Increment, d, Dh, Applicable Bearing)"
+status = "published"
+note = "data/sizes.csv; the L cells are merged over several rows. The letter A belongs to the ordering code and tells two rows with the same D apart (19 and 19A are both D 19 mm, with d 14 and 16). In every row but D 37, Dh is d + 1, two C0.5 chamfers."
+
+[[dimension]]
+id = 2
+item = "Row D 37: d 34 with Dh 32"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1065 table, D 37 (6904ZZ)"
+status = "published"
+note = "data/refused.csv: Dh is the wide end of the bore chamfer on the drawing, so it cannot be smaller than d. Neither number is chosen; the size is refused. Row 37A prints d 34 with Dh 35."
+
+[[dimension]]
+id = 3
+item = "Tolerances: d +0.3/+0.1, D -0.1/-0.2, L 0/-0.1 (CLBS types) or +0.1/0 (CLBT types)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1064 outer ring drawings, Negative Tolerance and Positive Tolerance"
+status = "labelled"
+note = "data/drawing.csv and data/types.csv; the nominal d and D lie outside these limits, so the middle of the limits is drawn. The lower limit of D is -0.2 here and -0.3 for the inner ring spacers."
+
+[[dimension]]
+id = 4
+item = "Chamfer C0.5 on the bore edge at both ends; the outer edges are drawn sharp"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1064 outer ring drawings"
+status = "labelled"
+note = "data/drawing.csv; the leader points at the left end, the right end is drawn with the same chamfer."
+
+[[dimension]]
+id = 5
+item = "Availability by material and length: L1.0-25.0, 25.1-50.0 and 50.1-100.0"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1065 table, Compliance with Standard"
+status = "published"
+note = "data/sizes.csv: yes is a dot, no a dash, blank an empty cell. The two empty cells (stainless steel, D 42A, L above 25 mm) are refused, because the page does not say that the part is offered."
+
+[[dimension]]
+id = 6
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1064 table above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Part number form <type><D>-<L>, and the alterations LKC (L 0/-0.02, negative tolerance types) and UKC (L +0.02/0, positive tolerance types)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1065 Part Number Example and Part Number Alterations"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 8
+item = "Chamfer drawn for L less than 3 mm: 0.2 mm, the largest value the note allows"
+value = "0.2"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "1064 note below the drawings"
+status = "approximate"
+note = "The note stands between the inner and the outer ring drawings and names neither; both tables start at L 1.0 mm, so it is read as valid for both. The check accepts any chamfer above 0 and up to 0.2 mm."

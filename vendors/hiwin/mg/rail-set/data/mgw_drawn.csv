@@ -1,0 +1,6 @@
+size,cap_side,cap_top,cap_bottom,groove_r,groove_depth,groove_z,nipple_d,source,page,status
+2,0.05,0.1,0.05,,,,,S4,p.89 MGW2 end view,measured
+3,0.05,0.1,0.05,,,,,S4,p.89 MGW3 end view,measured
+9,0.25,0.3,0.1,0.4,0.2,5.2,,S4,"p.89 MGW7, MGW9, MGW12 end view (drawn to the MGW9C dimensions)",measured
+14,0.5,0.5,0,,,,4,S4,p.89 MGW14 end view,measured
+15,0.5,0.5,0.1,0.4,0.2,11.7,4,S4,p.89 MGW15 end view,measured

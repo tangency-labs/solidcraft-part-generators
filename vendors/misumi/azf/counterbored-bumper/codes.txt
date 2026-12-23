@@ -1,0 +1,132 @@
+# The catalog's own part number examples (2019 US pp.2580-2581).
+AZFS-D22-V5-H10-G10-L38-N
+ZVULFH-D22-V5-H10-G10-L38
+AZC4A
+# Every D range: its smallest part, its widest hole, the thickest and the thinnest wall, its longest part. The types and colors in turn.
+AZFS-D8-V2-H3-G3-L6-N
+AZFH-D15-V10-H5-G11-L6-B
+AZFM-D11-V2-H49-G5-L80-N
+AZFL-D11-V2-H50-G7-L80-B
+AZFY-D15-V3-H79-G4-L80-N
+AZFHE-D10-V3-H4-G4-L80
+AZFME-D16-V2-H3-G3-L6
+AZFLE-D30-V16-H5-G26-L6
+AZFAN-D23-V2-H49-G17-L80
+AZAH-D23-V2-H50-G19-L80-B
+AZAM-D30-V3-H79-G4-L80-N
+AZEFH-D16-V3-H4-G10-L80
+AZEFM-D31-V5-H5-G6-L10
+AZFHH-D45-V25-H9-G41-L10
+AZFS-D38-V5-H119-G32-L150-N
+AZFH-D38-V5-H120-G34-L150-B
+AZFM-D45-V6-H149-G7-L150-N
+AZFL-D31-V6-H6-G25-L150-B
+AZFY-D46-V5-H5-G6-L25-N
+AZFHE-D60-V30-H24-G56-L25
+AZFME-D53-V5-H119-G47-L150
+AZFLE-D53-V5-H120-G49-L150
+AZFAN-D60-V6-H149-G7-L150
+AZAH-D46-V6-H6-G40-L150-B
+AZAM-D61-V5-H5-G6-L25-N
+AZEFH-D80-V70-H24-G76-L25
+AZEFM-D70-V5-H169-G64-L200
+AZFHH-D70-V5-H170-G66-L200
+AZFS-D80-V6-H199-G7-L200-N
+AZFH-D61-V6-H6-G55-L200-B
+AZFM-D85-V5-H5-G6-L25-N
+AZFL-D100-V70-H24-G90-L25-B
+AZFY-D90-V5-H169-G84-L200-N
+AZFHE-D90-V5-H170-G86-L200
+AZFME-D100-V6-H199-G7-L200
+AZFLE-D85-V6-H6-G79-L200
+# Every type at a size of its own, in both colors where the color is selectable.
+AZFS-D24-V5-H8-G14-L40-N
+AZFS-D24-V5-H8-G14-L40-B
+AZFH-D25-V6-H9-G15-L41-N
+AZFH-D25-V6-H9-G15-L41-B
+AZFM-D26-V7-H10-G16-L42-N
+AZFM-D26-V7-H10-G16-L42-B
+AZFL-D27-V8-H11-G17-L43-N
+AZFL-D27-V8-H11-G17-L43-B
+AZFY-D28-V9-H12-G14-L44-N
+AZFY-D28-V9-H12-G14-L44-B
+AZFHE-D29-V5-H13-G15-L45
+AZFME-D30-V6-H14-G16-L46
+AZFLE-D31-V7-H15-G17-L47
+AZFAN-D32-V8-H16-G14-L48
+AZAH-D33-V9-H17-G15-L40-N
+AZAH-D33-V9-H17-G15-L40-B
+AZAM-D34-V5-H18-G16-L41-N
+AZAM-D34-V5-H18-G16-L41-B
+ZVULFH-D35-V6-H19-G17-L42
+ZVULFM-D36-V7-H20-G14-L43
+AZEFH-D37-V8-H21-G15-L44
+AZEFM-D38-V9-H22-G16-L45
+AZFHH-D39-V5-H23-G17-L46
+# H on both sides of the middle, the change of the wall at L - H 30 and 31 mm, H at its limit for V 2, and the last Vulkollan size.
+AZFM-D40-V10-H15-G22-L60-N
+AZFM-D40-V10-H45-G22-L60-N
+AZFH-D30-V6-H10-G26-L40-B
+AZFH-D30-V6-H9-G24-L40-B
+AZFL-D16-V2-H50-G10-L80-N
+AZFL-D16-V3-H51-G10-L80-N
+ZVULFM-D80-V70-H20-G76-L50
+AZAM-D100-V70-H100-G90-L130-B
+# Every collar.
+AZC3
+AZC4
+AZC5
+AZC6
+AZC8
+AZC8A
+AZC10
+AZM3
+AZM4
+AZM4A
+AZM5
+AZM6
+AZM8
+AZM8A
+AZS3
+AZS4
+AZS4A
+AZS5
+AZS6
+AZS8
+AZS8A
+# Refused, with the reason both readers give.
+!AZFS-D81-V5-H10-G10-L38-N  # AZFS-D81-V5-H10-G10-L38-N: D 81 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+!AZFS-D87-V5-H10-G10-L38-N  # AZFS-D87-V5-H10-G10-L38-N: D 87 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+!AZFS-D7-V2-H3-G3-L10-N  # AZFS-D7-V2-H3-G3-L10-N: D 7 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+!AZFS-D22.5-V5-H10-G10-L38-N  # AZFS-D22.5-V5-H10-G10-L38-N: D 22.5 is not a whole number of millimeters (2019 US catalog p.2580)
+!AZFS-D22-V17-H10-G18-L38-N  # AZFS-D22-V17-H10-G18-L38-N: V 17 mm is outside the printed range 2 to 16 mm for D 16 to 30 mm (2019 US catalog p.2580)
+!AZFS-D31-V4-H10-G10-L38-N  # AZFS-D31-V4-H10-G10-L38-N: V 4 mm is outside the printed range 5 to 25 mm for D 31 to 45 mm (2019 US catalog p.2580)
+!AZFS-D22-V5-H10-G10-L81-N  # AZFS-D22-V5-H10-G10-L81-N: L 81 mm is outside the printed range 6 to 80 mm for D 16 to 30 mm (2019 US catalog p.2580)
+!AZFS-D46-V5-H10-G10-L24-N  # AZFS-D46-V5-H10-G10-L24-N: L 24 mm is outside the printed range 25 to 150 mm for D 46 to 60 mm (2019 US catalog p.2580)
+!AZFS-D22-V5-H2-G10-L38-N  # AZFS-D22-V5-H2-G10-L38-N: H 2 mm must be at least 3 mm for D 16 to 30 mm and less than L 38 mm (2019 US catalog p.2580)
+!AZFS-D31-V5-H4-G10-L38-N  # AZFS-D31-V5-H4-G10-L38-N: H 4 mm must be at least 5 mm for D 31 to 45 mm and less than L 38 mm (2019 US catalog p.2580)
+!AZFS-D22-V5-H38-G10-L38-N  # AZFS-D22-V5-H38-G10-L38-N: H 38 mm must be at least 3 mm for D 16 to 30 mm and less than L 38 mm (2019 US catalog p.2580)
+!AZFS-D22-V2-H51-G10-L60-N  # AZFS-D22-V2-H51-G10-L60-N: H 51 mm is not offered with V 2 mm, only up to 50 mm (2019 US catalog p.2580)
+!AZFS-D22-V2-H10-G2-L38-N  # AZFS-D22-V2-H10-G2-L38-N: G 2 mm is outside the printed range 3 to 90 mm (2019 US catalog p.2580)
+!AZFS-D22-V5-H10-G19-L38-N  # AZFS-D22-V5-H10-G19-L38-N: G 19 mm is too wide for D 22 mm: at most 18 mm when the counterbore depth L - H is 30 mm or less (2019 US catalog p.2580)
+!AZFS-D22-V5-H7-G17-L38-N  # AZFS-D22-V5-H7-G17-L38-N: G 17 mm is too wide for D 22 mm: at most 16 mm when the counterbore depth L - H is more than 30 mm (2019 US catalog p.2580)
+!AZFS-D100-V5-H100-G91-L120-N  # AZFS-D100-V5-H100-G91-L120-N: G 91 mm is outside the printed range 3 to 90 mm (2019 US catalog p.2580)
+!AZFS-D22-V10-H10-G5-L38-N  # AZFS-D22-V10-H10-G5-L38-N: G 5 mm is not wider than V 10 mm; the counterbore G is drawn wider than the hole V (2019 US catalog p.2580)
+!AZFS-D22-V5-H10-G5-L38-N  # AZFS-D22-V5-H10-G5-L38-N: G 5 mm is not wider than V 5 mm; the counterbore G is drawn wider than the hole V (2019 US catalog p.2580)
+!AZFS-D22-V5-H10-G10-L38  # AZFS-D22-V5-H10-G10-L38: the color is missing; the codes are AZFS-D22-V5-H10-G10-L38-N (natural color) and AZFS-D22-V5-H10-G10-L38-B (black) (2019 US catalog p.2580)
+!AZFS-D22-V5-H10-G10-L38-X  # AZFS-D22-V5-H10-G10-L38-X: color X is not printed; the codes are AZFS-D22-V5-H10-G10-L38-N (natural color) and AZFS-D22-V5-H10-G10-L38-B (black) (2019 US catalog p.2580)
+!AZFHE-D22-V5-H10-G10-L38-N  # AZFHE-D22-V5-H10-G10-L38-N: the color of AZFHE is not selectable (gray); the code is AZFHE-D22-V5-H10-G10-L38 (2019 US catalog p.2580)
+!AZFAN-D22-V5-H10-G10-L38-B  # AZFAN-D22-V5-H10-G10-L38-B: the color of AZFAN is not selectable (gray); the code is AZFAN-D22-V5-H10-G10-L38 (2019 US catalog p.2580)
+!ZVULFH-D22-V5-H10-G10-L38-N  # ZVULFH-D22-V5-H10-G10-L38-N: the color of ZVULFH is not selectable (beige); the code is ZVULFH-D22-V5-H10-G10-L38 (2019 US catalog p.2581)
+!ZVULFH-D85-V5-H10-G10-L38  # ZVULFH-D85-V5-H10-G10-L38: D 85 mm is not offered in super abrasion resistant Vulkollan, only up to 80 mm (2019 US catalog p.2581)
+!ZVULFM-D22-V5-H30-G10-L51  # ZVULFM-D22-V5-H30-G10-L51: L 51 mm is not offered in super abrasion resistant Vulkollan, only up to 50 mm (2019 US catalog p.2581)
+!AZFSD22-V5-H10-G10-L38-N  # AZFSD22-V5-H10-G10-L38-N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+!AZFS-D22V5-H10-G10-L38-N  # AZFS-D22V5-H10-G10-L38-N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+!AZFS-D22-V5-H10-G10-L38N  # AZFS-D22-V5-H10-G10-L38N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+!AZFS-D22-V5-H10-G10  # `AZFS-D22-V5-H10-G10` is not a MISUMI counterbored urethane bumpers ordering code
+!AZFS-22-5-10-10-38-N  # `AZFS-22-5-10-10-38-N` is not a MISUMI counterbored urethane bumpers ordering code
+!AZFS-D22-G10-V5-H10-L38-N  # `AZFS-D22-G10-V5-H10-L38-N` is not a MISUMI counterbored urethane bumpers ordering code
+!AZC7  # AZC7: No. 7 is not listed (2019 US catalog p.2580); listed: 3, 4, 4A, 5, 6, 8, 8A, 10
+!AZM10  # AZM10: No. 10 is for AZC only (2019 US catalog p.2580); the code is AZC10
+!AZS10  # AZS10: No. 10 is for AZC only (2019 US catalog p.2580); the code is AZC10
+!AZC4B  # AZC4B: No. 4B is not listed (2019 US catalog p.2580); listed: 3, 4, 4A, 5, 6, 8, 8A, 10

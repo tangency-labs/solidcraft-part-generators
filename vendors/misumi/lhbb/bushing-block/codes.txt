@@ -1,0 +1,72 @@
+# MISUMI wide linear bushing blocks, 2019 US p.400: every offered type and dr, the grease letters, and what is refused.
+LHBBW6
+LHBBW8
+LHBBW10
+LHBBW12
+LHBBW13
+LHBBW16
+LHBBW20
+LHBBW25
+LHBBW30
+LHBBW35
+LHBBW40
+LHBBW50
+LHBBWF6
+LHBBWF8
+LHBBWF10
+LHBBWF12
+LHBBWF13
+LHBBWF16
+LHBBWF20
+LHBBWF25
+LHBBWF30
+SLHBBW6
+SLHBBW8
+SLHBBW10
+SLHBBW12
+SLHBBW13
+SLHBBW16
+SLHBBW20
+SLHBBW25
+SLHBBW30
+SLHBBWF6
+SLHBBWF8
+SLHBBWF10
+SLHBBWF12
+SLHBBWF13
+SLHBBWF16
+SLHBBWF20
+SLHBBWF25
+SLHBBWF30
+LHBBS16
+LHBBS20
+LHBBS25
+LHBBS30
+LHBBL10
+LHBBL12
+LHBBL13
+LHBBL16
+LHBBL20
+LHBBL25
+LHBBL30
+LHBBW12L
+LHBBW16G
+LHBBL20H
+!LHBBW5  # LHBBW5: dr 5 is not modeled, the page prints no thread depth for it (2019 US catalog p.400)
+!LHBBW14  # LHBBW14: dr 14 is not listed (2019 US catalog p.400); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+!LHBBS12  # LHBBS12: dr 12 is not offered as LHBBS (2019 US catalog p.400); listed: 16, 20, 25, 30
+!LHBBL8  # LHBBL8: dr 8 is not offered as LHBBL (2019 US catalog p.400); listed: 10, 12, 13, 16, 20, 25, 30
+!LHBBW012  # LHBBW012: did you mean LHBBW12?
+!LHBBW12X  # `LHBBW12X` is not a MISUMI wide linear bushing blocks ordering code
+!LHSSC16  # LHSSC16: the clamp-lever blocks are not modeled, the page prints no size for their shaft clamp collar (2019 US catalog p.401)
+!LHSLWC30  # LHSLWC30: the clamp-lever blocks are not modeled, the page prints no size for their shaft clamp collar (2019 US catalog p.401)
+!LHBBL-M16  # LHBBLM16: did you mean LHBBL16?
+!LHBBWF35  # LHBBWF35: dr 35 is not offered as LHBBWF, p.375 lists no LMUF bushing above dr 30 (2019 US catalog p.375); LHBBW35 is offered
+!LHBBWF40  # LHBBWF40: dr 40 is not offered as LHBBWF, p.375 lists no LMUF bushing above dr 30 (2019 US catalog p.375); LHBBW40 is offered
+!LHBBWF50  # LHBBWF50: dr 50 is not offered as LHBBWF, p.375 lists no LMUF bushing above dr 30 (2019 US catalog p.375); LHBBW50 is offered
+!SLHBBW35  # SLHBBW35: dr 35 is not offered as SLHBBW, p.375 lists no SLMU bushing above dr 30 (2019 US catalog p.375); LHBBW35 is offered
+!SLHBBW40  # SLHBBW40: dr 40 is not offered as SLHBBW, p.375 lists no SLMU bushing above dr 30 (2019 US catalog p.375); LHBBW40 is offered
+!SLHBBW50  # SLHBBW50: dr 50 is not offered as SLHBBW, p.375 lists no SLMU bushing above dr 30 (2019 US catalog p.375); LHBBW50 is offered
+!SLHBBWF35  # SLHBBWF35: dr 35 is not offered as SLHBBWF, p.375 lists no SLMUS bushing above dr 30 (2019 US catalog p.375); LHBBW35 is offered
+!SLHBBWF40  # SLHBBWF40: dr 40 is not offered as SLHBBWF, p.375 lists no SLMUS bushing above dr 30 (2019 US catalog p.375); LHBBW40 is offered
+!SLHBBWF50  # SLHBBWF50: dr 50 is not offered as SLHBBWF, p.375 lists no SLMUS bushing above dr 30 (2019 US catalog p.375); LHBBW50 is offered

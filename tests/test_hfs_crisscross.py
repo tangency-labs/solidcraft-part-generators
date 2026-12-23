@@ -19,7 +19,9 @@ def rows(part, holes):
     width, height = part.spec.extent
     area = hfs.pr.expected_area(part.spec)
     polar = sum(hfs.pr.expected_moments(part.spec))
-    faces = [dict(cylinder=dict(radius=part.wrench_d / 2, axis=a, origin=[x, 0, 0])) for x, a in holes]
+    # each drilled hole leaves wall faces in both slot lips
+    faces = [dict(cylinder=dict(radius=part.wrench_d / 2, axis=a, origin=[x, 0, 0]), centroid=[x, side * 9 * a[1], side * 9 * a[2]])
+             for x, a in holes for side in (-1, 1)]
 
     def measure(_sc, commands, _out, _slug):
         return [
@@ -78,7 +80,8 @@ class Crisscross(unittest.TestCase):
     def test_h_and_v_codes_keep_their_row_names(self):
         part = ext.parse('HFS5-2020-100-LCH')
         got = wrench_rows(rows(part, [(10.0, H)]))
-        self.assertEqual(sorted(got), ['wrench L: diameter', 'wrench L: hole 1 position', 'wrench L: hole count'])
+        self.assertEqual(sorted(got), ['wrench L: diameter', 'wrench L: distance off the center line', 'wrench L: hole 1 position', 'wrench L: hole count',
+                                        'wrench L: holes through both walls'])
         self.assertTrue(all(v[0] for v in got.values()))
 
 

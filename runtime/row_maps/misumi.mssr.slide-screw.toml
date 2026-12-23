@@ -1,0 +1,44 @@
+# MSSRA, MSSRW, MSSR and MSSRN: one recipe row per screw diameter D. MSSRH: one row per bracket No.; the tap drills follow M and M1.
+[[rows]]
+designs = ["one-end-stepped", "both-ends-stepped", "straight", "nut"]
+data = "nut.csv"
+key = "{key}"
+[rows.values]
+d = 'key'
+d1 = 'D1'
+nut_h = 'H'
+nut_a = 'A'
+nut_t = 'T'
+nut_b = 'B'
+pcd = 'P'
+hole_d = 'hole'
+
+[[rows]]
+designs = ["nut-bracket"]
+data = "bracket.csv"
+key = "{key}"
+[rows.join.axis]
+data = "axis.csv"
+key = "{key}"
+[rows.join.m]
+data = "threads.csv"
+key = "{key}"
+find = "{M}"
+[rows.join.m1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.values]
+d = 'D'
+block_t = 'T'
+block_b = 'B'
+length = 'L'
+top_l1 = 'L1'
+top_w = 'W'
+recess_w1 = 'W1'
+axis_z = 'axis.axis'
+pcd = 'PCD'
+m_depth = 'M_depth'
+m1_depth = 'M1_depth'
+m_pilot = 'm.pilot'
+m1_pilot = 'm1.pilot'

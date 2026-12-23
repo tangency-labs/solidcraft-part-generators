@@ -1,0 +1,3 @@
+key,tolerance_side,l_upper,l_lower,source,page,status
+LKC,negative,0,-0.02,S1,1065,published
+UKC,positive,0.02,0,S1,1065,published

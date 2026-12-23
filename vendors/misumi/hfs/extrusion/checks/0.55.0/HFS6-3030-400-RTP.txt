@@ -32,6 +32,9 @@ PASS      lip-tip and other rounds R0.3 (count; 8 are the slots' lip tips)      
 PASS      rounds R2 of the outline and cavities (count, as built)                                                spec       >=4  got          4           [S34 p.571 drawing] measured from the drawing; the printed count is the row above
 PASS      tapped bore (0, 0): diameter of the M8 thread's hole = printed pilot bore                              spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tap R: M8 threads present                                                                              spec         1  got          1           [S2 p.757] 1 tapped hole(s) per end
+PASS      tap R: M8 on the bore at (0, 0)                                                                        spec         1  got          1           [S2 p.757]
 PASS      tap R: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      threads: none besides the requested end taps                                                           spec         1  got          1           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS6-3030-400-RTP  got HFS6-3030-400-RTP           [-]
-34/34 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+37/37 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

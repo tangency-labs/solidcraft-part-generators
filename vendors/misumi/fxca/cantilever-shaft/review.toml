@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "f2d28006365040013c165d16c40db79882838b30"
+sources_hash = "sha256:6d54bd9d98598c4548b13062b8b3d49b2d25694220953e390499ca5e925f03d7"
+method = "Read pp.920 and 921 (cited PDF, pinned sha256 matches; _001 to _003 answer 404) as enlarged images, painted cell lines and vector coordinates, and wrote down the values and features before opening data, recipe, reader or checker. Then compared 1414 cells of the three size tables with that transcription by script. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 26 rows agree, merged cells assigned by their painted lines; n is 5 from No. 20, m is 1.15 up to No. 17 and 1.35 from No. 18."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "All printed values of the 26 rows agree, n 4 for No. 20 and 20A, W = V in No. 3 to 10, 3A to 8A, 20 and 20A. data/stepped.csv also carried an N range, which the stepped table does not print: removed."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "20 rows agree but for one value: the tolerance cell of d puts No. 18 with 0/-0.21 on p.921 (0/-0.11 on p.920). data/hex.csv corrected. No geometry change: the nominal d is drawn."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Materials and finishes as in the three type tables; HFXCA from D 6, fixed thread only; (No. 3-15 only) stands under PLXNCA, and the part number example LXNCA20 confirms it is not meant for LXNCA."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Vector extension lines: F ends and n starts at the collar-side wall of the groove, m runs from that wall to the far wall, n ends at the end face. G from the thread end to the collar face; thread M x 1.5 or N from the end face."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Flats over Y, or 15 from the thread-side face when Y is 17 or more; stepped: H collar 5 long from the thread-side face, flats into V only when W is less than V. WSC four flats, round and stepped only. Hex: corners top and bottom in the end view, one face toward the viewer of the side view, as the flats of the round collar."

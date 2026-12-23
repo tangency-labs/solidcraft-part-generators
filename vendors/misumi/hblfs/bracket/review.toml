@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "f0d87a0c22130e9d70e65aac1c5a50377b705b1b"
-sources_hash = "sha256:646f17f0aa16789bac1e9ff171afe83c33d58972ffaa0acefe747393e9e23b16"
-method = "Two readings on the same day. The first rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match), read every cell of data/ against the images and measured the drawn-only values from the vector paths; it found the HBLFS8 rib too thick, which was then corrected. This second reading, by a reviewer who did not make that correction, measured the HBLFS8 rib on p.2777 from the vector strokes with an own script, and read the corrected page citation of data/compatibility.csv on p.2859. All other rows and tables are unchanged since the first reading, checked by script, except that the unused HBLFS6 row 25 and its cell were removed; they keep its verdicts. No geometry was built. JIS H 5302 was not available."
+commit = "204e73926456d6efba6b660c8488e1b683adda0a"
+sources_hash = "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
+method = "Two readings on the same day. The first rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match), read every cell of data/ against the images and measured the drawn-only values from the vector paths; it found the HBLFS8 rib too thick, which was then corrected. This second reading, by a reviewer who did not make that correction, measured the HBLFS8 rib on p.2777 from the vector strokes with an own script, and read the corrected page citation of data/compatibility.csv on p.2859. All other rows and tables are unchanged since the first reading, checked by script, except that the unused HBLFS6 row 25 and its cell were removed; they keep its verdicts. No geometry was built. JIS H 5302 was not available. Later, by another reader: the differences to the reviewed commit were read (dimension 20, a reference density that no catalog page prints, its source S6 and data/materials.csv removed; notes reworded). No value or citation of another row changed; no page was read again."
 
 [[row]]
 id = 1
@@ -100,11 +100,6 @@ note = "p.2777 side and isometric views and table: allowable load 2058 N, one me
 id = 19
 verdict = "agree"
 note = "M5 (when specifying alteration C) at 12 from the heel on pp.2735 and 2777; M5 on Both Sides in the C rows of pp.2736 and 2778. No depth or pitch is printed. The set tables, quantities and dots on those pages match data/accessories.csv. The captured-washer screws in data/compatibility.csv match the list on p.2859; the citation said p.2858 and is corrected."
-
-[[row]]
-id = 20
-verdict = "unreadable"
-note = "The cited address is the front page of the standards body, not a page that prints the value, and it did not load in either reading (HTTP 502). No local copy of JIS H 5302 was available, so 2.70 g/cm3 could not be read. The row needs a citation that prints the value."
 
 [[row]]
 id = 21

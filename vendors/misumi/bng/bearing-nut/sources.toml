@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "87957babe0f2175c858a87c56fd201a26ce973ac813bcf37ff56fc9a1b311828"
+catalogue = "MISUMI FA catalog 2019 US: Bearing Lock Nuts, Square / Hexagon"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1062.pdf"
+pages = "1063 (right page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Square nut: D, d, F, B, C, S and set-screw thread m of the 17 sizes M3 to M50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1063 square table"
+status = "published"
+note = "data/square.csv; merged cells are read by the painted cell lines. D rounds the corners, C runs from the set-screw axis to the collar end face, S is the collar height."
+
+[[dimension]]
+id = 2
+item = "Hexagon nut, Set Screw columns: D, C, (e), F, B, b and set-screw thread M1 of the 11 sizes M5 to M30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1063 hexagon table"
+status = "published"
+note = "data/hexagon.csv. The drawing letters the collar d 0/-0.2; its values are in the table column D, because the column d belongs to the Screw Type. (e) is a reference dimension and agrees with F / cos 30 to its last printed digit in every row."
+
+[[dimension]]
+id = 3
+item = "Thread and pitch of every size, coarse and fine; a dash means that the size has no such thread"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1063 M x Pitch columns of both tables"
+status = "published"
+note = "data/square.csv and data/hexagon.csv, columns coarse and fine; an empty cell is a printed dash. For the square nuts this is the only availability mark."
+
+[[dimension]]
+id = 4
+item = "Availability of BNCM, BNCMS, BNSC, BNSCC and BNSCS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1063 hexagon table, Available Types"
+status = "published"
+note = "data/hexagon.csv: yes is a dot, no a dash. M5 has a fine thread and a dash under BNSCC."
+
+[[dimension]]
+id = 5
+item = "Collar diameter of the hexagon nut: d 0/-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1063 hexagon drawing, Set Screw"
+status = "labelled"
+note = "data/drawing.csv; drawn at the nominal value, checked against the limits. No tolerance is printed for the square nut."
+
+[[dimension]]
+id = 6
+item = "Set-screw axis of the hexagon nut at b/2 from the plain back face; two holes, each through a flat"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1063 hexagon drawing, b/2 and 2-M1"
+status = "labelled"
+note = "computed from b in data/hexagon.csv"
+
+[[dimension]]
+id = 7
+item = "Angle between the two set-screw holes of the hexagon nut"
+value = "120"
+source = ["S1"]
+source_text = "drawing, one hole at the top flat and one at the lower right flat"
+page = "1063 hexagon drawing, front view"
+status = "measured"
+note = "measured from the drawing; not a printed dimension. The second axis is drawn 29.9 degrees below the horizontal, square to its flat."
+
+[[dimension]]
+id = 8
+item = "Types, materials, hardness, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1063 tables above the drawings"
+status = "published"
+note = "data/types.csv and data/not_modeled.csv"
+
+[[dimension]]
+id = 9
+item = "Part number form <type><M>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "1063 Part Number Example"
+status = "published"
+note = "BNR12"
+
+[[dimension]]
+id = 10
+item = "Start of a set-screw hole, 0.1 x M from the nut axis"
+value = "0.1"
+source = ["S1"]
+source_text = "a modeling choice"
+page = "1063 drawings show the hole open into the main thread"
+status = "approximate"
+note = "The start lies inside the bore, so nothing of it is left, except for M3, where the hole is as wide as the bore: two slivers at most 0.03 mm thick stay beside the opening. Starting on the axis would make the two equal cylinders touch in a point."

@@ -1,0 +1,5 @@
+key,material,surface,hardness,note,page
+SNTRC,304 stainless steel,-,-,strength class 5T equivalent,2430
+SNTRCS,304 stainless steel,-,-,thin; strength class 4T equivalent,2430
+PACK-SNTRC,304 stainless steel,-,-,pack of 10; strength class 5T equivalent,2430
+PACK-SNTRCS,304 stainless steel,-,-,pack of 10; thin; strength class 4T equivalent,2430

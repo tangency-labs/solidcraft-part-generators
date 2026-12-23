@@ -1,0 +1,434 @@
+# The printed numbers of every configuration row against p.1096 (data/wt.csv, data/ds.csv). Thread size and screw places sit in the
+# features themselves; tests/test_misumi_cpdw.py checks them size by size.
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDW(?P<no>19)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDW{key}-4-8"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_w'
+l = 'l'
+l1 = 'l'
+off = 'G'
+db = 'd3'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDW(?P<no>25)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDW{key}-6-12"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_w'
+l = 'l'
+l1 = 'l'
+off = 'G'
+db = 'd3'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDW(?P<no>32)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDW{key}-8-15"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_w'
+l = 'l'
+l1 = 'l'
+off = 'G'
+db = 'd3'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDW(?P<no>40)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDW{key}-8-20"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_w'
+l = 'l'
+l1 = 'l'
+off = 'G'
+db = 'd3'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDW(?P<no>50)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDW{key}-14-25"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_w'
+l = 'l'
+l1 = 'l'
+off = 'G'
+db = 'd3'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDT(?P<no>19)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDT{key}-4-8"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_t'
+l = 'l'
+l1 = 'l'
+off = 'G'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDT(?P<no>25)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDT{key}-6-12"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_t'
+l = 'l'
+l1 = 'l'
+off = 'G'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDT(?P<no>32)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDT{key}-8-15"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_t'
+l = 'l'
+l1 = 'l'
+off = 'G'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDT(?P<no>40)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDT{key}-8-20"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_t'
+l = 'l'
+l1 = 'l'
+off = 'G'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDT(?P<no>50)'
+data = "wt.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDT{key}-14-25"]
+[rows.values]
+D = 'key'
+D1 = 'key'
+F = 'F'
+L = 'L_t'
+l = 'l'
+l1 = 'l'
+off = 'G'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDD(?P<no>32)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDD{key}-6-10"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_d'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDD(?P<no>40)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDD{key}-8-14"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_d'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDD(?P<no>50)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDD{key}-12-20"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_d'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDD(?P<no>63)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDD{key}-15-25"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_d'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDS(?P<no>32)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDS{key}-6-10"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_s'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDS(?P<no>40)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDS{key}-8-14"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_s'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDS(?P<no>50)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDS{key}-12-20"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_s'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"
+
+[[rows]]
+designs = ["disc-coupling"]
+match = 'CPDS(?P<no>63)'
+data = "ds.csv"
+key = "{key}"
+find = "{no}"
+codes = ["CPDS{key}-15-25"]
+[rows.values]
+D = 'key'
+D1 = 'D1'
+F = 'F'
+L = 'L_s'
+l = 'l'
+l1 = 'l1'
+off = 'A'
+[rows.unchecked]
+s = "appearance: slit depth"
+w = "appearance: slit width"
+head = "appearance: screw head bore"
+clear = "appearance: screw clearance hole"
+hz = "appearance: screw head seat"
+th = "appearance: disc pack thickness"
+db = "appearance: disc bore; the page prints no d3 for this type"

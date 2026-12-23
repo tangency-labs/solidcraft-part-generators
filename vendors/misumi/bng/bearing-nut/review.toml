@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "ad3db9875637e851591aef8885d4d8f13a160bfa"
+sources_hash = "sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1c28ced"
+method = "Read p.1063 first and wrote down the feature of every letter, the side of every one-sided feature and all table values before opening the recipes, readers or checker. Then compared by script: data/ with that transcription and with the PDF text, the recipe rows with data/, and the 55 availability marks with the PDF. Followed the letters through both recipes to the faces. Swapped every pair of recipe values and moved the collar and the set-screw holes to the other side on calculated faces: every swap that changes the part breaks a check or cannot be built. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1063, square table and drawing: all 17 rows agree with a separate transcription and with the PDF text. M12 reads D 22, d 17, F 19, B 8, C 5, S 1, m M4. B: plain face to collar end face. C: set-screw axis to the collar end face, not to the shoulder. S: shoulder to collar end face. D: over the rounded corners. F: flat to opposite flat. d: collar. m: one hole through a rounded corner into the bore."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1063, hexagon table and Set Screw drawing: all 11 rows agree with a separate transcription and with the PDF text. M12 reads D 17, C 0.2, (e) 27.7, F 24, B 10, b 6, M1 M4. B: plain face to collar end face. b: plain face to shoulder. C: outer edge of the collar end. The drawn collar letter d takes its value from column D; column d stands under Screw Type."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1063, both M x Pitch columns: every thread, pitch and dash agrees, including the one coarse dash merged over M35, M40 and M50."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1063, Available Types: the 55 dots and dashes of the five types were read by position from the PDF and agree. M5 has a dash under BNSCC; M15 and M25 have none of the coarse types, M16 and M24 none of the fine ones."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1063, hexagon Set Screw drawing: d with the limits 0 and -0.2 on the collar. The square drawing prints no limits."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1063, hexagon Set Screw drawing: b/2 runs from the set-screw axis to the plain face, the end without the collar. 2-M1 is two holes, each square to a flat and drawn into the bore; no depth is printed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1063, hexagon front view, seen from the plain face (the collar is dashed): one hole at the top flat, one at the lower right flat. The hole lines are drawn at 30.0 degrees to the horizontal, so the holes are 120 degrees apart. Not a printed dimension."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.1063, type tables: material, hardness, surface treatment and set screw of the 11 types agree, as do the names of the five clamping screw types that are not modeled."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.1063, Part Number Example: BNR12 and BNSC12, type followed by M."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "A modeling choice, not a printed value. M3 set screw in an M3 nut is printed (one m cell covers M3 to M8), so in BNG3 and BNR3 a hole as wide as the bore follows from drawing both threads at the major diameter. It leaves 1 mm of wall on each side along the axis and the bore whole at both ends. The flat start at 0.3 mm leaves two strips 0.030 mm wide, about 0.002 mm3 together: appearance only, no screw seat or mating face moves."

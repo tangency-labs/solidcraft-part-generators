@@ -1,0 +1,11 @@
+MTWZ9	p.822: Q of MTWZ is 8, 10, 12 or 15
+MTWZ-S20	p.822: Q of MTWZ is 8, 10, 12 or 15
+MTWZ-LP8	pp.822-823: the LP plate is printed with its screws 30 below the shaft, which only Q 12 and 15 have, and no large indicator is listed for Q 8. The compact indicator mount is MTWZ-CP8
+MTWZ-LP10-SET	pp.822-823: the LP plate is printed with its screws 30 below the shaft, which only Q 12 and 15 have, and no large indicator is listed for Q 10. The compact indicator mount is MTWZ-CP10-SET
+MTUZ9	p.823: R of MTUZ is 8, 10, 12 or 15
+MTUZ10-SET	p.822: the set with the support side unit is ordered from the fixed side. Write MTWZ10-SET
+MTWZS10	MTWZS10: did you mean MTWZ-S10?
+MTWZ-S-10	MTWZ-S-10: did you mean MTWZ-S10?
+MTWZCP12SET	MTWZCP12SET: did you mean MTWZ-CP12-SET?
+MTWZ15SET	MTWZ15SET: did you mean MTWZ15-SET?
+MTWZ-X10	pp.822-823: a code is MTWZ, MTWZ-S, MTWZ-CP or MTWZ-LP then Q (8, 10, 12 or 15), with -SET for the support side unit too; or MTUZ then R (8, 10, 12 or 15)

@@ -31,3 +31,38 @@ MGN15C1R200Z0C
 !MGN9C1R195ZFH  # p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only
 !MGN12H2R300ZFPM  # p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only
 !MGN12H2R300Z0CV  # p.78 multiple rails not modeled
+
+# MGW, p.89 table 2-4-19 (2): every printed block once.
+MGW2C1R100Z0CM
+MGW3C1R100Z0CM
+MGW3H2R100Z0CM
+MGW7C1R110Z0C
+MGW7H1R110Z0C
+MGW9C1R170ZFC
+MGW9H1R140Z0C
+MGW12C1R190Z0C
+MGW12H2R310Z0C
+MGW12H2R310Z0C caps
+MGW14C1R150Z0C
+MGW14H1R150Z1P caps
+MGW15C2R270Z0C
+MGW15C2R270Z0C caps
+MGW15H1R230Z1HM
+MGW7C1R40Z0C  # one mounting hole
+!MGW5C1R110Z0CM  # p.89 table 2-4-19 (2) has no dimensions for MGW5
+!MGW2H1R100Z0CM  # p.89 lists MGW2C only; order MGW2C1R100Z0CM
+!MGW3C1R100Z1CM  # p.78 note 7: no Z1 for MGW3; order MGW3C1R100Z0CM
+!MGW3C1R100Z0C  # p.85 note 6: stainless steel only; order MGW3C1R100Z0CM
+!MGW14C1R150Z0CM  # p.85 note 5: carbon steel only; order MGW14C1R150Z0C
+!MGW7C1R800Z0CM  # p.85 note 8: 600 mm in stainless steel; order MGW7C1R600Z0CM
+!MGW14C1R1810Z0C  # p.85 table 2-4-15: 1800 mm; order MGW14C1R1800Z0C
+!MGW7C1R39Z0C  # p.79 table 2-4-1: the shortest MGW rail is 40 mm; order MGW7C1R40Z0C
+!MGW9C1R170ZFH  # p.81 table 2-4-6: ZF with accuracy C only; order MGW9C1R170Z0H
+!MGW12H4R110Z0C  # blocks do not fit on rail; order MGW12H4R272Z0C
+!MGW12H5R510Z0C  # one to four blocks; order MGW12H4R510Z0C
+!MGW12HE2R310Z0C  # p.78 special block; order MGW12H2R310Z0C
+!MGW12H2R310EZ0C  # p.78 special rail; order MGW12H2R310Z0C
+!MGW12H2R310Z0CII  # p.78 note 1: a single rail has no symbol; order MGW12H2R310Z0C
+!MGW12H2R310Z0C+EL  # p.78 accessories not modeled; order MGW12H2R310Z0C
+!MGW12H2R310Z2  # p.78 model-number grammar: unsupported suffix
+!MGW9C1R170Z0C caps  # p.82 table 2-4-9 lists bolt caps for MGW12, MGW14 and MGW15 only

@@ -1,0 +1,18 @@
+key,coarse,fine,screw
+3,M3 x 0.5,M3 x 0.35,M3
+4,M4 x 0.7,M4 x 0.5,M3
+5,M5 x 0.8,M5 x 0.5,M3
+6,M6 x 1.0,M6 x 0.75,M3
+8,M8 x 1.25,M8 x 1.0,M3
+10,M10 x 1.5,M10 x 1.0,M4
+12,M12 x 1.75,M12 x 1.0,M4
+15,none,M15 x 1.0,M4
+16,M16 x 2.0,none,M4
+17,none,M17 x 1.0,M4
+20,M20 x 2.5,M20 x 1.0,M4
+24,M24 x 3.0,none,M5
+25,none,M25 x 1.5,M5
+30,M30 x 3.5,M30 x 1.5,M6
+35,none,M35 x 1.5,M6
+40,none,M40 x 1.5,M6
+50,none,M50 x 1.5,M6

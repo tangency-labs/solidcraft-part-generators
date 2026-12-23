@@ -1,0 +1,10 @@
+key,min,max,source,page,status
+W19,4,8,S1,1096,published
+W25,6,12,S1,1096,published
+W32,8,15,S1,1096,published
+W40,8,20,S1,1096,published
+W50,14,25,S1,1096,published
+S32,6,10,S1,1096,published
+S40,8,14,S1,1096,published
+S50,12,20,S1,1096,published
+S63,15,25,S1,1096,published

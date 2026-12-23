@@ -28,6 +28,46 @@ def facing(sp, off):
     assert -off in sp.slots["B"], f"no bottom slot faces the top slot at {off}"
     return -off
 
+def on_shaft(thread):
+    """The thread with start and end as X positions on the extrusion, from its left end, whichever way its axis points.
+
+    SolidCraft counts both along the thread's axis from its axis point, so a tap in the wrong end can carry the numbers of a right one."""
+    axis, at = thread.get("axis"), thread.get("axis_point")
+    if axis is None or at is None:
+        return thread
+    start, end = sorted(at[0] + axis[0] * thread[key] for key in ("start", "end"))
+    return dict(thread, start=start, end=end)
+
+
+def side_hole_rows(R, e, faces):
+    """What the wrench rows do not look at: a hole nobody asked for, one off the section's center line, and one drilled through one wall only."""
+    sp = e.spec
+    holes = [f for f in faces if f.get("cylinder") and abs(abs(f["cylinder"]["axis"][0]) - 1) > 1e-6]
+    asked = []                                                 # (drill direction as an index into x, y, z; position along x)
+    for side in e.wrench:
+        orient = e.wrench[side]["orient"]
+        for name, k in (("H", 1), ("V", 2)):
+            if orient not in (name, "P"):
+                continue
+            xs = ext.wrench_positions(e, side)
+            asked += [(k, x) for x in xs]
+            label = f"wrench {side}" if orient != "P" else f"wrench {side} {'horizontal' if name == 'H' else 'vertical'}"
+            mine = [f for f in holes if abs(abs(f["cylinder"]["axis"][k]) - 1) < 1e-6
+                    and (f["cylinder"]["origin"][0] < e.length / 2 if side == "L" else f["cylinder"]["origin"][0] > e.length / 2)]
+            off = [abs(f["cylinder"]["origin"][3 - k]) for f in mine]
+            R.num(f"{label}: distance off the center line", 0, max(off) if off else None, 0.005, "S3 p.759 drawings")
+            # the slot lips are the only walls beyond the slot floor, so a hole through both sides has wall faces out there on both
+            floor = sp.extent[k - 1] / 2 - sp.slot.depth
+            through = 0
+            for x in xs:
+                at = [f["centroid"][k] for f in mine if abs(f["cylinder"]["origin"][0] - x) < 0.005 and f.get("centroid")]
+                through += bool(at) and min(at) < -floor and max(at) > floor
+            R.eq(f"{label}: holes through both walls", len(xs), through, "S3 p.759 drawings")
+    extra = {(tuple(round(abs(v), 3) for v in f["cylinder"]["axis"]), round(f["cylinder"]["origin"][0], 3)) for f in holes
+             if not any(abs(abs(f["cylinder"]["axis"][k]) - 1) < 1e-6 and abs(f["cylinder"]["origin"][0] - x) < 0.005 for k, x in asked)}
+    R.eq("side holes: none besides the requested wrench holes", 0, len(extra), "S3 p.759")
+
+
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
 
@@ -157,7 +197,8 @@ def probes(e, x):
         out.append(("leg (outer face to central cavity wall)", sp.w / 2 - v.hw - m0, less_milled(f"{src} '2'", m0), _dist(B, _w(x, (-sp.w / 2 + m0, cy)), _w(x, (-v.hw, cy)))))
     out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}" if not sp.void_hw_printed else f"{src} '2' (outer face to wall)",
                 _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
-    out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore center less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
+    out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} '12'" if sp.void_hw_printed else f"{src} drawing, {tag}; roof = bore center less half the core",
+                _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
     out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
     return out
 
@@ -278,23 +319,152 @@ def side_groove_rows(R, sp, faces, fc, n, t, gsrc):
             R.num(f"slot-floor side groove, {name}: included angle (degrees)", s.side_angle, 180.0 - math.degrees(math.acos(min(1.0, a1 * a2 + b1 * b2))), 0.05, f"{gsrc} '{s.side_angle:g} deg'")
             R.num(f"slot-floor side groove, {name}: depth", s.side_d, -(a1 * d2 - a2 * d1) / det, 0.005, f"{gsrc} drawing", "measured from the drawing, not printed")
 
-# printed walls inside a section, measured between two parallel planar faces of the part: (what, normal axis 0 = across, 1 = up, the two planes'
-# places on that axis, a place on the other axis beside both faces, the printed distance, source)
+# ---- printed walls, chambers, cores and webs inside a section ---------------------------------------------------------------------
+# Each is (what, a, b, printed, source): a and b are about where the two arrows of the printed dimension end, (across, up) from the section's
+# center. They only pick the two faces, which are parallel planes square to a-b; the distance is measured between the faces of the part.
+R2_ = math.sqrt(0.5)
+
+def _chain(axis, start, numbers, at, src, names=("core", "chamber")):
+    """A printed dimension chain along an axis (0 = across, 1 = up) from `start`: cores and chambers in turn, `at` the place beside it on the other axis."""
+    out = []; p = lambda v: (v, at) if axis == 0 else (at, v)
+    for k, v in enumerate(numbers):
+        out.append((f"{names[k % len(names)]} {'across' if axis == 0 else 'up'}, {start:g} to {start + v:g}", p(start), p(start + v), v, f"{src} '{v:g}'"))
+        start += v
+    return out
+
+def _arm(x, y, half, floor, printed, src):
+    """The arm between the two slots that meet at a corner, square to their 45 degree flanks. (x, y): the bore they face, `half` its distance to their
+    floors, `floor` the half width of a floor."""
+    sx, sy = math.copysign(1, x), math.copysign(1, y)
+    a = (x + sx * (floor + 1.6), y + sy * (half + 1.6))                       # on the flank of the slot in the top or bottom face
+    return ("arm between the two slots of a corner (flank to flank)", a, (a[0] + sx * printed * R2_, a[1] - sy * printed * R2_), printed, src)
+
+def _web6(x, y, up, src):
+    """The web 2 of the 6 series between a slot in the right outer face (at x, centered at y) and the chamber above it (up = 1) or below it (-1), square to
+    the slot's flank."""
+    a = (x - 7.2, y + up * 6.4)
+    return ("web between a slot flank and the chamber flank", a, (a[0] - 2.0 * R2_, a[1] + up * 2.0 * R2_), 2.0, src)
+
+def _hollow(where, x, y, src):
+    """The square hollow in the outer corner (x, y) of an 8 series section: 6 x 6, 2 inside both outer faces."""
+    sx, sy = math.copysign(1, x), math.copysign(1, y); u, v = x - 5 * sx, y - 5 * sy
+    return [(f"{where} corner hollow: skin beside it", (x, v), (x - 2 * sx, v), 2.0, f"{src} '2'"),
+            (f"{where} corner hollow: width", (x - 2 * sx, v), (x - 8 * sx, v), 6.0, f"{src} '6'"),
+            (f"{where} corner hollow: skin {'over' if sy > 0 else 'under'} it", (u, y), (u, y - 2 * sy), 2.0, f"{src} '2'"),
+            (f"{where} corner hollow: height", (u, y - 2 * sy), (u, y - 8 * sy), 6.0, f"{src} '6'")]
+
+_WEB6 = "S36 p.576 and p.577 '2' (printed on the 3090 and 6090; the series web here)"
 PRINTED_WALLS = {
-    "60120": [("boss thickness, right", 1, (12.0, 18.0), 15.0, 6.0, "S41 p.2729 '6'"), ("boss thickness, left", 1, (12.0, 18.0), -15.0, 6.0, "S41 p.2729 '6'")],
-    "50100": [("central chamber, wall to wall", 1, (-9.0, 9.0), 10.6, 18.0, "S42 p.2731 '18'")],
-    "606030": [("wall at the end of the lower arm", 1, (-30.0, -28.0), 0.0, 2.0, "S42 p.2730 '2'"), ("wall at the end of the right arm", 0, (28.0, 30.0), 0.0, 2.0, "S42 p.2730 '2'")],
-    "E30300": [("chamber wall to outer face", 0, (12.4, 15.0), 120.0, 2.6, "S41 p.2728 '2.6'"), ("chamber height", 1, (111.0, 129.0), 3.0, 18.0, "S41 p.2728 '18'")]}
+    # 5 series
+    "4040": _chain(0, -14.0, (8.0, 12.0, 8.0), 10.0, "S1 p.530") + _chain(1, -14.0, (8.0, 12.0, 8.0), 10.0, "S1 p.530") + [_arm(-10.0, 10.0, 4.0, 2.94, 1.5, "S1 p.530 '1.5'")],
+    "2060": _chain(1, -24.0, (8.0, 12.0) * 2 + (8.0,), 1.7, "S31 p.2688") + [_arm(0.1, -20.0, 4.0, 2.94, 1.5, "S31 p.2688 '1.5'")],
+    "2080": _chain(1, -34.0, (8.0, 12.0) * 3 + (8.0,), 1.7, "S31 p.2688") + [_arm(0.1, -30.0, 4.0, 2.94, 1.5, "S31 p.2688 '1.5'")],
+    "4060": [("core up, 16 to 24", (10.0, 16.0), (10.0, 24.0), 8.0, "S31 p.2688 '8'")],
+    "30A20": [("left wall", (-10.0, -2.0), (-8.0, -2.0), 2.0, "S33 p.2689 '2'")],
+    "404020": [("wall under the bottom channel", (0.0, -20.0), (0.0, -18.0), 2.0, "S33 p.2689 '2'"),
+               ("wall beside the left channel", (-20.0, 0.0), (-18.0, 0.0), 2.0, "S33 p.2689 '2' (printed at the bottom, drawn the same here)"),
+               ("core up, 6 to 14", (-10.0, 6.0), (-10.0, 14.0), 8.0, "S33 p.2689 '8'")],
+    "R404020": [("core up, -14 to -6", (10.0, -14.0), (10.0, -6.0), 8.0, "S33 p.2689 '8'"),
+                ("core up, 6 to 14", (-10.0, 6.0), (-10.0, 14.0), 8.0, "S33 p.2689 '8' (printed on the lower block, drawn the same here)")],
+    # 6 series
+    "3060": [("core across, -6 to 6", (-6.0, 15.0), (6.0, 15.0), 12.0, "S36 p.573 '12'"), ("chamber wall to outer face", (13.0, 0.0), (15.0, 0.0), 2.0, "S36 p.573 '2'"),
+             _web6(15.0, -15.0, 1, _WEB6)],
+    "3090": _chain(1, -36.0, (12.0, 18.0) * 2 + (12.0,), 2.5, "S41 p.2728")
+            + [("core across, -6 to 6", (-6.0, 30.0), (6.0, 30.0), 12.0, "S41 p.2728 '12'"), ("chamber wall to outer face", (12.0, 15.0), (15.0, 15.0), 3.0, "S41 p.2728 '3'"),
+               _arm(0.1, 30.0, 6.0, 4.587, 2.0, "S41 p.2728 '2'"), _web6(15.0, 0.0, 1, "S41 p.2728 '2'")],
+    "30120": _chain(1, -51.0, (12.0, 18.0) * 3 + (12.0,), 2.5, "S41 p.2728")
+             + [("core across, -6 to 6", (-6.0, 45.0), (6.0, 45.0), 12.0, "S41 p.2728 '12'"), ("chamber wall to outer face", (12.0, 0.0), (15.0, 0.0), 3.0, "S41 p.2728 '3'"),
+                _web6(15.0, -15.0, 1, _WEB6)],
+    "6060": [("chamber roof to top face", (0.0, 27.0), (0.0, 30.0), 3.0, "S36 p.575 '3'"), _web6(30.0, -15.0, 1, _WEB6)],
+    "6090": [("chamber wall to outer face", (27.0, 15.0), (30.0, 15.0), 3.0, "S41 p.2729 '3'"), ("wall behind the middle slot", (19.0, 0.0), (21.0, 0.0), 2.0, "S41 p.2729 '2'"),
+             _web6(30.0, 0.0, -1, "S41 p.2729 '2'")],
+    "60120": [(f"boss thickness, {side}{where}", (x, y - 3.0), (x, y + 3.0), 6.0, "S41 p.2729 '6'") for where, y in (("", 15.0), (", lower web", -15.0)) for side, x in (("right", 15.0), ("left", -15.0))]
+             + [("core across, 9 to 21", (9.0, 45.0), (21.0, 45.0), 12.0, "S41 p.2729 '12'"), ("core up, 39 to 51", (15.0, 39.0), (15.0, 51.0), 12.0, "S41 p.2729 '12'"),
+                _web6(30.0, 15.0, 1, _WEB6)],
+    "5050": [_web6(25.0, -10.0, 1, _WEB6)],
+    "50100": [("central chamber, wall to wall", (10.6, -9.0), (10.6, 9.0), 18.0, "S42 p.2731 '18'"), ("central chamber, wall to wall on the left", (-10.6, -9.0), (-10.6, 9.0), 18.0, "S42 p.2731 '18'"),
+              ("central chamber, narrow middle", (1.0, -7.0), (1.0, 7.0), 14.0, "S36 p.579 '14'"), ("central chamber to the right outer face", (20.0, 1.0), (25.0, 1.0), 5.0, "S36 p.579 '5'"),
+              ("central chamber to the left outer face", (-20.0, 1.0), (-25.0, 1.0), 5.0, "S36 p.579 '5' (printed on the right, drawn the same here)"),
+              _web6(25.0, 15.0, 1, _WEB6)],
+    "100100": [("chamber floor to the bottom face", (0.0, -50.0), (0.0, -45.0), 5.0, "S36 p.579 '5'"),
+               ("chamber roof to the top face", (0.0, 45.0), (0.0, 50.0), 5.0, "S36 p.579 '5' (printed at the bottom, drawn the same here)"), _web6(50.0, -15.0, 1, _WEB6)],
+    "606030": [("wall at the end of the lower arm", (0.0, -30.0), (0.0, -28.0), 2.0, "S42 p.2730 '2'"),
+               ("wall at the end of the right arm", (28.0, 0.0), (30.0, 0.0), 2.0, "S42 p.2730 '2' (printed at the bottom, drawn the same here)"),
+               ("core across, -21 to -9", (-21.0, -15.0), (-9.0, -15.0), 12.0, "S42 p.2730 '12'"), ("core up, 9 to 21", (15.0, 9.0), (15.0, 21.0), 12.0, "S42 p.2730 '12'"),
+               ("web between a slot flank and the chamber flank", (7.2, 8.6), (7.2 + 2.0 * R2_, 8.6 - 2.0 * R2_), 2.0, _WEB6)],      # the slot in the inner face at x = 0
+    "E30300": _chain(1, -141.0, (12.0, 18.0) * 9 + (12.0,), 3.0, "S41 p.2728")
+              + [("chamber wall to outer face", (12.4, 120.0), (15.0, 120.0), 2.6, "S41 p.2728 '2.6'"), ("core across, -6 to 6", (-6.0, 135.0), (6.0, 135.0), 12.0, "S41 p.2728 '12'"),
+                 _arm(0.1, 135.0, 6.0, 4.587, 2.0, "S41 p.2728 '2'")],
+    # 8 series
+    "84040": _hollow("upper right", 20.0, 20.0, "S37 p.631"),
+    "84080": _hollow("upper left", -20.0, 40.0, "S37 p.633") + [("chamber wall to outer face", (17.0, 0.0), (20.0, 0.0), 3.0, "S37 p.633 '3'")],
+    "88080": _hollow("upper left", -40.0, 40.0, "S37 p.635") + [("chamber roof to top face", (0.0, 37.5), (0.0, 40.0), 2.5, "S37 p.635 '2.5'")],
+    "840160": _hollow("upper right", 20.0, 80.0, "S37 p.636") + _chain(1, -67.5, (15.0, 25.0) * 3 + (15.0,), 3.0, "S37 p.636")
+              + [("chamber wall to outer face", (17.0, 0.0), (20.0, 0.0), 3.0, "S37 p.636 '3'")],
+    "880160": _hollow("upper right", 40.0, 80.0, "S37 p.631 to p.636") + [("end chamber wall to outer face", (-40.0, -40.0), (-35.0, -40.0), 5.0, "S37 p.636 '5'")],
+    "8808040": _hollow("lower right", 40.0, -40.0, "S37 p.637") + _hollow("lower left", -40.0, -40.0, "S37 p.637")
+               + [("chamber wall to outer face", (37.5, 0.0), (40.0, 0.0), 2.5, "S37 p.637 '2.5'"),
+                  ("core across, 12.5 to 27.5", (12.5, -20.0), (27.5, -20.0), 15.0, "S37 p.637 '15'"), ("core up, -27.5 to -12.5", (20.0, -27.5), (20.0, -12.5), 15.0, "S37 p.637 '15'")]}
+# the one printed wall between two arcs: (what, outer radius, inner radius, their common center, printed, source)
+PRINTED_ARC_WALLS = {"R2020": ("arc wall", 15.0, 14.0, (5.0, -5.0), 1.0, "S33 p.2689 '1'")}
 BOSS_60120 = 10.0       # S41 p.2729: the boss of the 60120, from the inner side wall to where the web between the bosses begins
 
-def wall_rows(R, sp, faces):
-    for what, ax, (p1, p2), at, printed, src in PRINTED_WALLS.get(sp.skey if not sp.key.startswith("E") else sp.key, []):
-        def plane(want):
-            c = [f["centroid"][1 + ax] for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1 + ax]) - 1) < 1e-6
-                 and abs(f["centroid"][2 - ax] - at) < 3.0 and abs(f["centroid"][1 + ax] - want) < 0.7]
-            return min(c, key=lambda x: abs(x - want)) if c else None
-        a, b = plane(p1), plane(p2)
-        R.num(what, printed, None if a is None or b is None else abs(b - a), 0.005, src)
+def web_faces_60120(sp):
+    """Where the four flat faces of the 60120's two webs lie (up, at the center line), to pick them; the web's thickness is drawn, not printed."""
+    return sorted(a[1] for lp in pr.free_of(sp).loops.values() for kind, a, b, *_ in lp
+                  if kind == "L" and abs(a[1] - b[1]) < 1e-9 and abs(a[0] + b[0]) < 1e-6 and abs(a[1]) < 20.0)
+
+# The shape revision (docs/designs.md) the code reader passes for new input. A part saved without the parameter is revision 1 and keeps the released walls:
+# those that were not the printed value, as they were released (README "Shape revisions").
+SHAPE_REVISION = 2
+RELEASED_WALLS = {**{("60120", what): 5.875 for what, *_ in PRINTED_WALLS["60120"] if what.startswith("boss")},
+                  **{("50100", what): 17.92 for what, *_ in PRINTED_WALLS["50100"] if "wall to wall" in what},
+                  **{("606030", what): 2.157 for what, *_ in PRINTED_WALLS["606030"] if what.startswith("wall at the end")}}
+
+def _plane(faces, p, n):
+    """Where the planar face at the point p with the normal +-n lies along n; None when no face is there. A face can come in pieces (a slot floor on both
+    sides of its groove): the piece farthest from its place counts, so one moved piece cannot hide behind the others. A cylinder is never a wall, though
+    model.faces can report a normal for it (the pocket arc in each EFS6 chamber wall)."""
+    want = p[0] * n[0] + p[1] * n[1]; beside = p[1] * n[0] - p[0] * n[1]
+    at = [f["centroid"][1] * n[0] + f["centroid"][2] * n[1] for f in faces if f.get("plane_normal") and not f.get("cylinder")
+          and abs(abs(f["plane_normal"][1] * n[0] + f["plane_normal"][2] * n[1]) - 1) < 1e-6
+          and abs(f["centroid"][2] * n[0] - f["centroid"][1] * n[1] - beside) < 4.5]
+    at = [v for v in at if abs(v - want) < 0.7]
+    return max(at, key=lambda v: abs(v - want)) if at else None
+
+def boss_rows(R, sp, faces, areas, length):
+    """The printed length of the 60120's bosses, each from the inner side wall to where the flat web begins. `areas`: the measured areas of the four web
+    faces, in the order of web_faces_60120; with the face's center they give both ends of the flat web."""
+    for z, area in zip(web_faces_60120(sp), areas):
+        mid = [f["centroid"][1] for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][2]) - 1) < 1e-6
+               and abs(f["centroid"][2] - z) < 0.3 and abs(f["centroid"][1]) < 4.5]
+        for side, sx in (("right", 1.0), ("left", -1.0)):
+            wall = _plane(faces, (19.0 * sx, z), (1.0, 0.0))
+            got = None if wall is None or len(mid) != 1 else abs(wall) - sx * mid[0] - area / length / 2
+            R.num(f"boss length from the inner side wall, {side}, web face at {z:g}", BOSS_60120, got, 0.005, "S41 p.2729 '10'")
+
+def wall_rows(R, sp, faces, revision=SHAPE_REVISION):
+    """The printed walls of a section (PRINTED_WALLS). `revision` is the shape_revision the part was built with: 1 for a saved part without the parameter."""
+    for what, a, b, printed, src in PRINTED_WALLS.get(sp.skey, []):
+        d = math.dist(a, b); n = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+        ends = []; cut = 0.0
+        for p, out in ((a, (-n[0], -n[1])), (b, n)):                          # an end on a milled outer face (HFSP5) lies `mill` further in
+            reach = p[0] * out[0] + p[1] * out[1]
+            m = mill_in(sp, out) if abs(reach - (sp.w if abs(n[0]) > 0.5 else sp.h) / 2) < 0.01 else 0.0
+            ends.append((p[0] - m * out[0], p[1] - m * out[1])); cut += m
+        want, note = printed - cut, ""
+        if revision < 2 and (sp.skey, what) in RELEASED_WALLS:
+            want = RELEASED_WALLS[(sp.skey, what)]; note = f"shape revision {revision}: the wall as released; the catalog prints {printed:g}"
+        lo, hi = (_plane(faces, p, n) for p in ends)
+        R.num(what, want, None if lo is None or hi is None else abs(hi - lo), 0.005, less_milled(src, cut), note)
+    if sp.skey in PRINTED_ARC_WALLS:
+        what, ro, ri, c, printed, src = PRINTED_ARC_WALLS[sp.skey]
+        def arc(r):
+            near = [(abs(f["cylinder"]["radius"] - r), f["cylinder"]["radius"], f["cylinder"]["origin"][1:3]) for f in faces if f.get("cylinder")
+                    and abs(f["cylinder"]["radius"] - r) < 0.45 and math.dist(f["cylinder"]["origin"][1:3], c) < 0.5]
+            return min(near)[1:] if near else None
+        o, k = arc(ro), arc(ri)
+        R.num(what, printed, None if o is None or k is None else o[0] - k[0] - math.dist(o[1], k[1]), 0.005, src, "the thinnest place between the two arcs")
 
 def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
@@ -312,11 +482,11 @@ def check(e, sc, out):
             {"command": "component.metadata", "params": {"component": B}},
             {"command": "document.metadata", "params": {}}] + [c for *_, c in pb] + [
             {"command": "component.properties", "params": {"component": B}}] + (
-            [{"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": [x, 0.0, -16.0]}]}}] if sp.key == "60120" else [])
+            [{"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": [x, 0.0, z]}]}} for z in web_faces_60120(sp)] if sp.key == "60120" else [])
     r = run_measure(sc, cmds, out, slug(e.code))
     m = r[0]
     faces = r[1]["faces"] if isinstance(r[1], dict) else r[1][0]["faces"]
-    th = r[2]["threads"]
+    th = [on_shaft(t) for t in r[2]["threads"]]
     endface = r[3]["items"][0]["area_mm2"]
     cm, dm = r[4], r[5]
     R = Rows()
@@ -338,15 +508,15 @@ def check(e, sc, out):
     # slot depth: the planar floor face of the first top slot against the outer face (from model.faces)
     if sp.free:
         free_slot_rows(R, sp, faces)
-        wall_rows(R, sp, faces)
-        if sp.key == "60120":       # the flat web between two bosses is what they leave of the 38 between the inner side walls
-            R.num("boss length from the inner side wall", BOSS_60120, (38.0 - r[7 + len(pb)]["items"][0]["area_mm2"] / L) / 2, 0.005, "S41 p.2729 '10'")
+        if sp.key == "60120":
+            boss_rows(R, sp, faces, [q["items"][0]["area_mm2"] for q in r[7 + len(pb):]], L)
     else:
         fp = pr.slot_point(sp, "T", sp.slots["T"][0], 0.0, s.depth)
         for side in pr.SIDES:
             for k, off in enumerate(sorted(sp.slots.get(side, []))):
                 R.num("slot depth (outer face to floor)" if (side, k) == ("T", 0) else f"slot depth, {side} slot {k + 1} (outer face to floor)", s.depth,
                       _slot_depth(sp, side, off, faces), 0.005, f"{src} depth '{s.depth:g}'")
+    wall_rows(R, sp, faces)
     if s.groove_d and not sp.free:
         # centre V-groove of the top slot's floor: two flank planes (a wrench hole may cut each into pieces). Any piece's centroid
         # lies on its plane, so the planes are known exactly; their intersection is the groove bottom, their crossings of the floor
@@ -489,12 +659,17 @@ def check(e, sc, out):
         arcs = [pr.tap_arcs(sp, b) for b in tapped]                  # the lobed bore is four arcs between its lobes or notches, one thread feature on each
         R.eq(f"tap {side}: {thread} threads present", sum(arcs), len(sel), "S2 p.757",
              f"{len(tapped)} tapped hole(s) per end" + (f", {max(arcs)} thread features on the arcs of each bore" if max(arcs) > 1 else ""))
+        for (bx, by, _), n in zip(tapped, arcs):
+            here = [t for t in sel if t.get("axis_point") is not None and math.dist(t["axis_point"][1:3], (bx, by)) < 0.01]
+            R.eq(f"tap {side}: {thread} on the bore at ({bx:g}, {by:g})", n, len(here), "S2 p.757")
         if sel:
             lens = [t["end"] - t["start"] for t in sel]
             if side in e.wrench:
                 R.true(f"tap {side}: depth <= {depth:g} (wrench hole interrupts)", max(lens) <= depth + 0.01, "S2 p.757", f"{max(lens):.2f}")
             else:
                 R.num(f"tap {side}: depth", depth, max(lens), 0.01, f"S2 p.757 '{thread} Depth {depth:g}'")
+    R.eq("threads: none besides the requested end taps", len(e.end_tap) * sum(pr.tap_arcs(sp, b) for b in tapped), len(th), "S2 p.757")
+    side_hole_rows(R, e, faces)
     for side in e.wrench:
         xs = ext.wrench_positions(e, side)
         d = e.wrench_d

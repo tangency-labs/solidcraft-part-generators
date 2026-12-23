@@ -160,18 +160,12 @@ class HBLFS(unittest.TestCase):
     def test_missing_measurements_cannot_pass(self):
         rows = c.evaluate(b.catalogue("HBLFS6"), {}, [], [None, None]).rows
         self.assertTrue(any(not r[0] for r in rows))
-        self.assertTrue(all(not r[0] for r in rows if "mass" in r[1] or "hole" in r[1]))
+        self.assertTrue(all(not r[0] for r in rows if "hole" in r[1]))
 
-    def test_density_and_rounding_are_independent_of_volume(self):
-        self.assertEqual(c.DENSITY, 2.70)
-        part = b.catalogue("HBLFS6")
-        def mass_row(volume):
-            measurement = {"bodies": [{"closed": True, "bbox": {
-                "min": [0, -28, -.7], "max": [20, .7, 28]}, "volume_mm3": volume}]}
-            return next(r for r in c.evaluate(part, measurement, [], [4.5, 4.5]).rows if "mass at" in r[1])
-        self.assertEqual(mass_row(13 / 2.70 * 1000)[0], "GAP")
-        self.assertEqual(mass_row(7000)[0], "GAP")
-        self.assertIn("expected heavier", mass_row(7000)[6])
+    def test_printed_mass_is_not_compared_without_a_vendor_density(self):
+        self.assertFalse((b.DATA / "materials.csv").exists())
+        rows = c.evaluate(b.catalogue("HBLFS6"), {}, [], [4.5, 4.5]).rows
+        self.assertFalse(any("mass" in r[1] for r in rows))
 
     def test_all_us_variants_insert_through_catalogue_reader(self):
         # Mirror resolve() using the design tables; CI runs the actual Rhai reader.

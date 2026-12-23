@@ -1,0 +1,328 @@
+# The collar table on the left page (p.2580). H, T, L and the paired d, D and h cells are merged over several rows, read by the painted lines.
+
+[[table]]
+csv = "data/collars.csv"
+source = "S1"
+page = 2580
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}A?'
+key_header = "No."
+region = [384, 90, 542, 181]
+header_y = [160, 180]
+body_y = [94, 163]
+key_x = [408, 426]
+shared_distance = 200
+merged_columns = ["d", "D", "H", "T", "L", "h"]
+[table.columns]
+"d" = "d"
+"D" = "D"
+"H" = "H"
+"T" = "T"
+"L" = "L"
+"h" = "h"
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "key"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "d_min"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "d_max"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "d_step"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "v_min"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "v_max"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "h_min"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "l_min"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "l_max"
+reason = 'ranges printed over several bracket rows of the L column, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/bands.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "key"
+reason = 'printed as drawing labels, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "upper"
+reason = 'printed as drawing labels, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "lower"
+reason = 'printed as drawing labels, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_tolerances.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "key"
+reason = 'printed in the type table above the collar drawing, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "material"
+reason = 'printed in the type table above the collar drawing, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "surface"
+reason = 'printed in the type table above the collar drawing, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collar_types.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collars.csv"
+column = "key"
+reason = 'the row key of this comparison: a wrong value is reported as a missing row'
+
+[[unchecked]]
+csv = "data/collars.csv"
+column = "types"
+reason = 'the note "No.10 is for AZC only" below the table, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/collars.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collars.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/collars.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "key"
+reason = 'two color letters, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "name"
+reason = 'two color letters, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "key"
+reason = 'printed as notes and small figures, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "value"
+reason = 'printed as notes and small figures, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "meaning"
+reason = 'printed as notes and small figures, not table cells; pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "key"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "grade"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "letter"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "from"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "to"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "upper"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "lower"
+reason = 'printed in small tables with open-ended ranges and as drawing labels, pinned in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/tolerances.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "grade"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "color"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "color_field"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "d_max"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_max"
+reason = 'printed in the type tables beside the drawings, pinned cell by cell in tests/test_misumi_azf.py'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = 'citation metadata, not a printed dimension'
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = 'citation metadata, not a printed dimension'

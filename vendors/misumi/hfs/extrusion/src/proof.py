@@ -792,11 +792,16 @@ def free_notes(code, props, drw):
         n.append(f"Slot-floor center groove: {groove_src(sp.key)[1] or 'the page'} prints its depth ({s.groove_d:g}) and its angle ({sp.groove_angle:g} degrees included) on the Slot Bottom Details, so the width at the floor "
                  f"({s.groove_w:.4f}) is derived. {_groove_drawn(sp)[0].upper()}{_groove_drawn(sp)[1:]}: the printed values are used (sources.toml row {GROOVE_ROW[sp.key]})."
                  + (f" The EFS form has one more groove either side, centered {s.side_at:g} from the center line at {s.side_angle:g} degrees (printed); their depth {s.side_d:g} and the flat between the grooves are read from that detail." if s.side_d else ""))
-    if sp.series == 6:
-        n.append("Wrench access holes (S3 p.759 lists the 6 series with a hole diameter of 5 or 8) are valid alterations; the generator refuses them as not modeled here, so nothing checks a hole. "
+    if sp.key == "R404020":
+        n.append("Wrench access holes are not offered on this profile (S3 p.759 prints a dash), so none is modeled. "
+                 f"End tapping is M5 depth 15 on the ringed bore(s), from the 2014 table (S2); the 2019 alteration pages (P.2862) are not available to confirm it.")
+    elif sp.series == 6:
+        n.append("Wrench access holes (S3 p.759 lists the 6 series with a hole diameter of 5 or 8) are valid alterations; the generator refuses them as not modeled here, so nothing checks a hole"
+                 + (" (the V and P codes of this size carry a dash on p.2-760 and are refused as not offered)" if sp.key in ("50100", "E30300") else "") + ". "
                  f"End tapping is {sp.tap[0]} depth {sp.tap[1]:g} on the {len(sp.tapped)} O6.8 bore(s) only, from the 2014 table (S2 p.757)" + ("; the four corner holes are not tapped" if any(b[2] < 5 for b in sp.bores) else "") + " (sources.toml rows 7006, 7015).")
     else:
-        n.append("Wrench access holes (S3 p.759) are valid alterations on the 5 series; the generator refuses them as not modeled here, so nothing checks a hole."
+        n.append(f"Wrench access holes (S3 p.759) are valid alterations on the {sp.series} series; the generator refuses them as not modeled here, so nothing checks a hole."
+                 + (" The V and P codes of this size carry a dash on p.2-760 and are refused as not offered." if sp.key == "880160" else "")
                  + (" End tapping is M4 depth 12 on the ringed O3.3 bore, from the 2014 table (S2 p.757)." if sp.key == "R2020" else
                     " End tapping is M5 depth 15 on the ringed bore(s), from the 2014 table (S2); the 2019 alteration pages (P.2862) are not available to confirm it."))
     n.append("The catalog prints no section modulus: the Z values above have nothing to be checked against.")

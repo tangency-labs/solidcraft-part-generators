@@ -1,0 +1,48 @@
+== HFSP5-2550-300-TPW
+PASS      one closed body                                                                                        spec         1  got          1           [S35 p.2690]
+PASS      overall T (across the milled faces)                                                                    spec      49.2  got    49.2000  +-0.005  [S35 p.2690 'T 49.2'] the model's Z-normal faces; the page prints T +-0.05
+PASS      overall A (the other way)                                                                              spec        25  got    25.0000  +-0.005  [S35 p.2690 'A 25']
+PASS      overall width (Y)                                                                                      spec        25  got    25.0000  +-0.005  [S35 p.2690 '25']
+PASS      overall height (Z)                                                                                     spec      49.2  got    49.2000  +-0.005  [S35 p.2690 '49.2']
+PASS      length (X)                                                                                             spec       300  got   300.0000  +-0.005  [S35 p.2690 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                       spec         6  got     6.0000  +-0.005  [S35 p.2690 '6']
+PASS      slot cavity width                                                                                      spec        12  got    12.0000  +-0.005  [S35 p.2690 '12']
+PASS      lip thickness                                                                                          spec       1.6  got     1.6000  +-0.005  [S35 p.2690 '2' less the milled 0.4]
+PASS      distance between opposite slot floors (T to B)                                                         spec        38  got    38.0000  +-0.005  [S35 p.2690 derived: height less two slot depths]
+PASS      core (slot floor to central cavity)                                                                    spec        13  got    13.0000  +-0.005  [S35 p.2690 core '13']
+PASS      central cavity width (wall to wall)                                                                    spec     22.56  got    22.5620  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed]
+PASS      central cavity height (roof to floor)                                                                  spec        12  got    12.0000  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed; roof = bore center less half the core]
+PASS      central cavity wall length (shoulder to shoulder)                                                      spec      10.4  got    10.4000  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed]
+PASS      slot depth, R slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, R slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth (outer face to floor)                                                                       spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, L slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, L slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, B slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot-floor center groove: two flank planes in the top slot                                             spec         2  got          2           [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                                                          spec     488.6  got   488.5777  +-0.488578 [S35 p.2690 drawing] area from the dimensions
+PASS      catalog data consistency: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 339 values, each defined once and read by every profile that has it
+PASS      bore O6.8 at (0, 12.5)                                                                                 spec       yes  got        yes           [S35 p.2690]
+PASS      bore O6.8 at (0, -12.5)                                                                                spec       yes  got        yes           [S35 p.2690]
+PASS      bores O6.8 (count)                                                                                     spec         2  got          2           [S35 p.2690]
+PASS      outer corners R1 (count, with the cavity rounds of the same radius)                                    spec       >=8  got          8           [S35 p.2690] '4-R1'
+PASS      lip-tip rounds R0.3 (count)                                                                            spec       >=8  got          8           [S35 p.2690 drawing] measured
+PASS      cavity rounds R0.5 (count)                                                                             spec       >=8  got          8           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.3 (count)                                                                             spec       >=8  got          8           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.5 (count)                                                                             spec       >=4  got          4           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      tapped bore (0, 12.5): diameter of the M8 thread's hole = printed pilot bore                           spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tapped bore (0, -12.5): diameter of the M8 thread's hole = printed pilot bore                          spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tap L: M8 threads present                                                                              spec         8  got          8           [S2 p.757] 2 tapped hole(s) per end, 4 thread features on the arcs of each bore
+PASS      tap L: M8 on the bore at (0, 12.5)                                                                     spec         4  got          4           [S2 p.757]
+PASS      tap L: M8 on the bore at (0, -12.5)                                                                    spec         4  got          4           [S2 p.757]
+PASS      tap L: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      tap R: M8 threads present                                                                              spec         8  got          8           [S2 p.757] 2 tapped hole(s) per end, 4 thread features on the arcs of each bore
+PASS      tap R: M8 on the bore at (0, 12.5)                                                                     spec         4  got          4           [S2 p.757]
+PASS      tap R: M8 on the bore at (0, -12.5)                                                                    spec         4  got          4           [S2 p.757]
+PASS      tap R: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      threads: none besides the requested end taps                                                           spec        16  got         16           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
+PASS      part number metadata                                                                                   spec HFSP5-2550-300-TPW  got HFSP5-2550-300-TPW           [-]
+46/46 passed

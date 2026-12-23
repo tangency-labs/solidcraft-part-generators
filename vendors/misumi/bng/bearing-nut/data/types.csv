@@ -1,0 +1,12 @@
+key,form,thread,pair,material,hardness,surface,set_screw,source,page,status
+BNG,square,coarse,BNR,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNGC,square,coarse,BNRC,"1045 carbon steel or equivalent, thermal refined",22-28 HRC,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNGS,square,coarse,BNRS,304 stainless steel,none printed,none printed,304 stainless steel,S1,1063,published
+BNR,square,fine,BNG,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNRC,square,fine,BNGC,"1045 carbon steel or equivalent, thermal refined",22-28 HRC,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNRS,square,fine,BNGS,304 stainless steel,none printed,none printed,304 stainless steel,S1,1063,published
+BNCM,hexagon,coarse,BNSC,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNCMS,hexagon,coarse,BNSCS,303 stainless steel,none printed,none printed,304 stainless steel,S1,1063,published
+BNSC,hexagon,fine,BNCM,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNSCC,hexagon,fine,none,"1045 carbon steel or equivalent, thermal refined",20-24 HRC,black oxide,4137 alloy steel or equivalent,S1,1063,published
+BNSCS,hexagon,fine,BNCMS,303 stainless steel,none printed,none printed,304 stainless steel,S1,1063,published

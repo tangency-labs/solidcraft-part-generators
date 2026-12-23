@@ -1,0 +1,501 @@
+format = "solidcraft-generator/2"
+id = "smooth-idler"
+name = "MISUMI AFBD and AFDF smooth idlers with bearings"
+license = "CC0-1.0"
+model = "smooth-idler.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AFBD", "BFBD", "MFBD", "SFBD", "AFDF", "BFDF", "MFDF", "SFDF"] }
+width_code = { type = "text", min = 1, max = 5, escape = "[0-9.]" }
+nominal = { type = "text", min = 1, max = 4, escape = "[0-9A-Za-z]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+other_type = { type = "choice", values = ["TPBSN", "TPCFN"] }
+
+[[template]]
+pattern = '{part_type}{width_code}\-{nominal}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing
+pattern = '{part_type}{joined}'
+
+[[template]]    # resin idlers: refused as not modeled
+pattern = '{other_type}{joined}'
+
+[rows."9-20"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."9-20-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."9-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."9-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."10-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."10-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11.5-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11.5-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."14-30"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."14-30-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."15-30"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."15-30-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."16-40"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."16-40-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."19-30"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."19-30-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."19-35"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."19-35-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."19-45"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."19-45-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."22-35"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."22-35-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."22-45"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."22-45-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."26-40"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."26-40-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."26-45"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."26-45-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."26-50"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, S, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."26-50-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, S, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."9-15"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."9-15-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."9-20W"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."9-20W-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11-15"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11-15-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11-20"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11-20-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11.5-15"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11.5-15-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."11.5-20"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."11.5-20-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."15-20"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."15-20-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."15-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."15-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."19-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."19-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."19-30W"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."19-30W-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."22-25"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1028; the opening beside the bearing is appearance"
+
+[rows."22-25-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1028; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."22-35W"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."22-35W-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."26-40W"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."26-40W-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."26-45W"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."26-45W-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."27-60"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."27-60-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."32-45"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."32-45-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."32-65"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."32-65-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."37-55"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."37-55-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."37-65"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."37-65-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."45-70"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."45-70-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."49-60"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."49-60-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."49-70"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."49-70-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."58-60"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."58-60-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"
+
+[rows."59-70"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, d and B; the bearing outer diameter from p.1025; the opening beside the bearing is appearance"
+
+[rows."59-70-F"]
+source = "S1"
+page = "2019 US p.1428"
+status = "needs_review"
+note = "Printed W, D, F, A, d and B; the bearing outer diameter from p.1025; flange thickness, lean and seat and the opening beside the bearing are appearance"

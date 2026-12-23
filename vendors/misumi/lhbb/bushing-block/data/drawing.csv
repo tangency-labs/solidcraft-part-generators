@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+boss_width_ratio,0.54,"width of the lower boss at its root (H1 below the top face) as a part of W; measured from the drawing, not a printed dimension",S1,400,approximate
+fitting_d,6,"diameter of the grease fitting, drawn as a plain cylinder at the nominal size of its thread M6",S1,400,approximate

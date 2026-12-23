@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "750636b3302738cae4e65a5f6771a98a5e73467a486a7556b555e71019baf676"
+catalogue = "MISUMI FA catalog 2019 US: Nuts for Lead Screws"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0836.pdf"
+pages = "836 (left half of the PDF) and 837 (right half); no later edition of this file (_001 to _003) is published"
+
+[[dimension]]
+id = 1
+item = "P, D, L1, D1, T, P.C.D., K and mass of MTSPFR, MTSPFL and MTSPNR, d 10 to 32"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "836 table, Compact Flanged / Round Flanged"
+status = "published"
+note = "data/compact.csv. The sizes marked * (10 and 12) are MTSPFR only."
+
+[[dimension]]
+id = 2
+item = "P, D, L1, D1, T, P.C.D., K and mass of MTSQR, d 14 to 32"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "836 table, MTSER / MTSQR"
+status = "published"
+note = "data/slotted.csv. K of the MTSQR column is the slot width."
+
+[[dimension]]
+id = 3
+item = "P, D, L1, D1, T, P.C.D., K and mass of MTRFR (d 10 to 32) and MTXFR (d 16 and 20)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "837 table, Flanged / Fine Pitch"
+status = "published"
+note = "data/flanged.csv and data/fine.csv."
+
+[[dimension]]
+id = 4
+item = "C0.5 on both rims of the flange and on the rim of the boss end, R0.4 between boss and flange"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "836 and 837 side views"
+status = "labelled"
+note = "data/drawing.csv. No chamfer is drawn on the threaded hole."
+
+[[dimension]]
+id = 5
+item = "MTSPF, MTRF and MTXF: four holes at 0, 90, 180 and 270 degrees; MTSPN: two holes, in line with neither flat"
+value = "4"
+source = ["S1"]
+source_text = "drawing"
+page = "836 and 837 front views"
+status = "labelled"
+note = "The two-hole flange has its flats left and right and its holes top and bottom."
+
+[[dimension]]
+id = 6
+item = "MTSPN: width across the two flats equals D"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "836 front view, 2-Hole"
+status = "labelled"
+note = "D is drawn across the flats of the compact front view."
+
+[[dimension]]
+id = 7
+item = "MTSQR: three slots centered at 90 (top), 210 and 330 degrees, end centers 35 degrees each side"
+value = "35"
+source = ["S1"]
+source_text = "drawing labels 3-120 and 3-70 degrees"
+page = "836 front view, MTSQR"
+status = "labelled"
+note = "data/drawing.csv. 3-70 degrees lies between the radial lines through the two end centers of a slot."
+
+[[dimension]]
+id = 8
+item = "Threaded hole, drawn as a plain bore at d minus the pitch"
+value = ""
+source = ["S1"]
+source_text = "drawing, not labeled"
+page = "836 front views"
+status = "approximate"
+note = "Appearance only: the solid circle of the front view measures the minor diameter of the drawn size. Never checked."

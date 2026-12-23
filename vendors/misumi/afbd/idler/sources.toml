@@ -1,0 +1,123 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. The drawing-only sizes were measured from the vector outline of the page at the scale its printed dimensions give."
+
+[[source]]
+id = "S1"
+sha256 = "e4e2372b3965b1093bfa3999e7dc79942bf7996dbdb4167071554bc2aeba62d7"
+catalogue = "MISUMI FA catalog 2019 US: Idlers, Backside Tension Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1428.pdf"
+pages = "1428 (left page of the PDF); 1429 (right page) is the resin idlers and idler shafts; no later edition of this file (_001, _002, _003) is published"
+
+[[source]]
+id = "S2"
+sha256 = "dfdfbc20070951312646505e617c75c36dd05a7ed28e0150e85a095079d48549"
+catalogue = "MISUMI FA catalog 2019 US: Deep Groove Ball Bearings, Small, Double Shielded"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1028.pdf"
+pages = "1028 (left page of the PDF)"
+
+[[source]]
+id = "S3"
+sha256 = "fdd4d3d5f303871a5404f526bfbd5b895f422290705dead708d520330cf59faf"
+catalogue = "MISUMI FA catalog 2019 US: Deep Groove Ball Bearings, Double Shielded"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1024.pdf"
+pages = "1025 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Center bearing: W, D, F, A, S, bearing number, d, B, retaining ring and applicable belt width of the 16 sizes 9-20 to 26-50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1428 table Center Bearing"
+status = "published"
+note = "data/sizes.csv, table = center. Merged cells are read by the painted cell lines. W = B + 2 S holds in every row."
+
+[[dimension]]
+id = 2
+item = "Bearing on both sides: W, Nominal, D, F, A, bearing number, d, B and applicable belt width of the 24 sizes 9-15 to 59-70"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1428 table Both Sides Bearing"
+status = "published"
+note = "data/sizes.csv, table = both. The W after the number (20W, 30W, 35W, 40W, 45W) is printed where the same W and D also exist with a center bearing."
+
+[[dimension]]
+id = 3
+item = "Which type is offered in which center bearing size: AFBD and AFDF in all 16, the B, M and S types in 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50; a bearing on both sides in AFBD and AFDF only"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1428 table Center Bearing, Compliance with Standard; type column of table Both Sides Bearing"
+status = "published"
+note = "data/sizes.csv steel (the dots of the BFBD, MFBD, SFBD, BFDF, MFDF and SFDF columns are the same in every row). The first flanged column is headed AFBD; it is read as AFDF."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments and retaining ring series (RTWN for BFBD and BFDF, RTWS for the others)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1428 table above the drawings; Retaining Ring columns of table Center Bearing"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Part number form <type><W>-<D> (center bearing, AFBD9-20) and <type><W>-<Nominal> (both sides, AFBD11-15)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1428 Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."
+
+[[dimension]]
+id = 6
+item = "Which feature each letter ends at: D belt surface, F flange rim, A flange to flange at the belt surface, W end faces of the roller, S end face to bearing, B bearing width, d bearing bore; bearing in the middle of W; shoulder on the left, retaining ring on the right"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1428 the four drawings Center Bearing and Both Sides Bearing"
+status = "labelled"
+note = "The left end face of the drawing is x = 0 in the model."
+
+[[dimension]]
+id = 7
+item = "Outer diameter of the small bearings: 675 8, 695 13, 676 10, 686 13, 696 15, 688 16, 698 19, 628 24; dh max. 7.4, 11.4, 9.3, 11.8, 13.4, 14.4, 17, 22"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1028 first table (D, dh max.)"
+status = "published"
+note = "data/bearings.csv. The idler page names the bearing and prints its d and B, which agree with this table; it does not print the outer diameter. The stainless bearings of the S types have the same D on p.1029."
+
+[[dimension]]
+id = 8
+item = "Outer diameter of the bearings 6000 26, 6200 30, 6201 32, 6202 35; dh max. 24, 26, 28, 31"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "1025 table (D, dh max.)"
+status = "published"
+note = "data/bearings.csv. This page lists the C3 clearance version of the double shielded bearing; clearance does not change the outer dimensions, and p.1024 prints the same D for the single shielded one and p.1027 for the stainless one."
+
+[[dimension]]
+id = 9
+item = "Flanges: thickness 1.0 mm, rim 0.3 mm inside the end face, shoulder below the flange 2.5 mm under the belt surface"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "1428 drawing Center Bearing, Flanged"
+status = "approximate"
+note = "data/appearance.csv. That drawing has the proportions of AFDF16-40 (W 16, D 40, F 48, A 11, S 4, d 10, B 8) at 0.591 mm per point; measured 1.00, 0.29 and 2.50 mm. Used for every size, so appearance only."
+
+[[dimension]]
+id = 10
+item = "Opening beside the bearing, drawn at the bearing's dh max."
+value = ""
+source = ["S2", "S3"]
+source_text = "a choice; the idler page prints no size"
+page = "1028 and 1025, dh max."
+status = "approximate"
+note = "Measured 23.2 mm on the drawing of AFDF16-40 and 24.8 mm on that of AFDF26-40W; dh max. of the 6000 bearing is 24 mm."

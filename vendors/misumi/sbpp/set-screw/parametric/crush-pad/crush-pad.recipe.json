@@ -1,0 +1,242 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "SEPN",
+    "unit": "text",
+    "comment": "Ordering type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "3",
+    "unit": "text",
+    "comment": "Applicable thread size M as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_d",
+    "expression": "2.2",
+    "unit": "mm",
+    "comment": "Pad diameter d"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_t",
+    "expression": "2",
+    "unit": "mm",
+    "comment": "Pad thickness t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chamfer",
+    "expression": "0.2",
+    "unit": "mm",
+    "comment": "Chamfer C on both edges; 0.05 for SEPNS (printed C<0.1)"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Crush pad"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "pad_d/2-chamfer"
+     ],
+     [
+      "chamfer",
+      "pad_d/2"
+     ],
+     [
+      "pad_t-chamfer",
+      "pad_d/2"
+     ],
+     [
+      "pad_t",
+      "pad_d/2-chamfer"
+     ],
+     [
+      "pad_t",
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Profile",
+    "axis": "X",
+    "angle": "360 deg",
+    "name": "Revolve",
+    "body_name": "Crush pad"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "part_type",
+     "size_code",
+     "pad_d",
+     "pad_t",
+     "chamfer"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN3",
+    "values": {
+     "param:pad_d": "2.2",
+     "param:pad_t": "2",
+     "param:chamfer": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN4",
+    "values": {
+     "param:pad_d": "3",
+     "param:pad_t": "2.5",
+     "param:chamfer": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN5",
+    "values": {
+     "param:pad_d": "3.9",
+     "param:pad_t": "3",
+     "param:chamfer": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN6",
+    "values": {
+     "param:pad_d": "4.7",
+     "param:pad_t": "3.5",
+     "param:chamfer": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN8",
+    "values": {
+     "param:pad_d": "6.4",
+     "param:pad_t": "4.5",
+     "param:chamfer": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN10",
+    "values": {
+     "param:pad_d": "8.2",
+     "param:pad_t": "5.5",
+     "param:chamfer": "0.3"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPN12",
+    "values": {
+     "param:pad_d": "9.9",
+     "param:pad_t": "6.5",
+     "param:chamfer": "0.3"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPNS3",
+    "values": {
+     "param:pad_d": "2.2",
+     "param:pad_t": "0.5",
+     "param:chamfer": "0.05"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPNS4",
+    "values": {
+     "param:pad_d": "3",
+     "param:pad_t": "0.5",
+     "param:chamfer": "0.05"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPNS5",
+    "values": {
+     "param:pad_d": "3.9",
+     "param:pad_t": "1",
+     "param:chamfer": "0.05"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "SEPNS6",
+    "values": {
+     "param:pad_d": "4.7",
+     "param:pad_t": "1",
+     "param:chamfer": "0.05"
+    }
+   }
+  }
+ ]
+}

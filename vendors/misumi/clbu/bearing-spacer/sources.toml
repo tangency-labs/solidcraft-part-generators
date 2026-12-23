@@ -56,7 +56,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1064 table above the drawings"
 status = "published"
-note = "data/types.csv, data/not_modeled.csv"
+note = "data/types.csv"
 
 [[dimension]]
 id = 6

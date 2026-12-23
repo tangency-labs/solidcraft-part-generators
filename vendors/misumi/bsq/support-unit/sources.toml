@@ -1,0 +1,129 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "56b04560027e34f7d05137264793ae59896c025cd57dc6c7fc069bb11c920c67"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Square, Fixed Side)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0796.pdf"
+pages = "796-797 (one PDF page)"
+
+[[dimension]]
+id = 1
+item = "Sizes by type and No.: every letter of the five tables"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "796-797 size tables"
+status = "published"
+note = "data/bsq.csv, bsv.csv, bsa.csv, bswg.csv, bswd.csv; merged cells read by their painted lines. A dash is an empty cell. h of No.15 and 20 is printed as *30; the page shows no footnote that explains the mark."
+
+[[dimension]]
+id = 2
+item = "BSQ: L is the housing, L2 runs from the screw-side face to the bearing face, L1 from the bearing face to the nut end"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "796 BSQ side section"
+status = "labelled"
+note = "The letters differ from the other four series."
+
+[[dimension]]
+id = 3
+item = "BSV, BSA, BSWG, BSWD: L is the housing, L1 the cover beyond it, L3 from the screw-side face to the bearing face, L2 from the bearing face to the nut end"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "796-797 side sections"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 4
+item = "h runs from the mounting face (bottom, finish 1.6) to the bore axis, H to the top, H1 to the top of the full-width part; the axis is at B/2"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "796-797 front views"
+status = "labelled"
+note = "BSQ prints the axis as A/2 ±0.02; no table lists an A, and the drawing shows it from the side face to the axis, which is B/2."
+
+[[dimension]]
+id = 5
+item = "BSQ: four tapped holes M2 x ell in the mounting face, P across and C along"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "796 BSQ front and top views"
+status = "labelled"
+note = "The rows are drawn centered on L; no dimension says so."
+
+[[dimension]]
+id = 6
+item = "BSV, BSWG, BSWD: through holes d1 counterbored d2 x ell from the top of the full-width part, P across, at L/2; BSA: four holes d1 through, P across and C along, no counterbore"
+value = ""
+source = ["S1"]
+source_text = "drawing label and L/2 dimensions"
+page = "796-797 front, side and top views"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 7
+item = "No.20 and No.25 of BSWG and BSWD have four holes in rows 22 (10-22-10 of 42) and 30 (9-30-9 of 48); No.25 is not counterbored"
+value = ""
+source = ["S1"]
+source_text = "drawing and note"
+page = "797 d=20 and d=25 views"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "BSWG dowel holes in the mounting face, Y apart: one round, diameter 6.0 +0.015/0, one slot 6 +0.015/0 by 7, both 6.0 deep"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "797 Arrow View a"
+status = "published"
+note = "data/drawing.csv. The view from below shows the slot on the left with the nut side up: seen from the nut end the round hole is on the right."
+
+[[dimension]]
+id = 9
+item = "BSWD urethane damper on the screw-side face: a wide, b high, its top c below the bore axis, relieved by radius r about the axis, t thick"
+value = ""
+source = ["S1"]
+source_text = "drawing label and table"
+page = "797 damper views"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 10
+item = "T is the width across the flats of the clamping nut; M its fine thread; the oil seal value is the shaft diameter at the screw-side seal"
+value = ""
+source = ["S1"]
+source_text = "drawing and table"
+page = "796-797"
+status = "labelled"
+note = "No. 6 of BSV has no seal."
+
+[[dimension]]
+id = 11
+item = "Screw heads of BSA stand 2 mm out of the cover"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "796 BSA note"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 12
+item = "Types, material and surface treatment; part number is the type and the No."
+value = ""
+source = ["S1"]
+source_text = "printed table and part number example"
+page = "796-797"
+status = "published"
+note = "data/types.csv"

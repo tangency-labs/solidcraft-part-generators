@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
-sources_hash = "sha256:52918e15896fa55588439abb0cc183b03d5d981a8fa2569558bc2f37b1337a18"
-method = "Rendered printed pp.76, 78, 82, 85 and 88 of the pinned PDF and read every cited cell on the page images. Typed the MGN7 to MGN15 block and rail cells of p.88 and the p.85 rows from the images into a separate list and compared it by script with blocks.csv and rails.csv; read caps.csv against p.82 by eye. Judged from the drawings which feature each letter ends at. Measured the p.88 end views (MGN7/9/12 view at size 9, and MGN15) and the MGN15 nipple on the drawing. MGN7 and MGN12 have no end view to their own scale, so their profile rests on the printed cells. No model was built in this review."
+commit = "df9a4107733c92817603832763cb575887ab714d"
+sources_hash = "sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce9aa0d0"
+method = "Rendered printed pp.76, 78, 82, 85 and 88 of the pinned PDF and read every cited cell on the page images. Typed the MGN7 to MGN15 block and rail cells of p.88 and the p.85 rows from the images into a separate list and compared it by script with blocks.csv and rails.csv; read caps.csv against p.82 by eye. Judged from the drawings which feature each letter ends at. Measured the p.88 end views (MGN7/9/12 view at size 9, and MGN15) and the MGN15 nipple on the drawing. MGN7 and MGN12 have no end view to their own scale, so their profile rests on the printed cells. No model was built in this review. MGW (0.2.0), second AI reader: rendered pp.78, 79, 81, 82, 85 and 89, read every MGW cell and compared it with data/mgw_*.csv and the recipe rows; looked at the end view of every drawn size enlarged and measured the p.89 and p.88 outlines from their vector paths."
 
 [[row]]
 id = 31
@@ -70,3 +70,53 @@ note = "p.88 table (1) prints L Max and L, note 3 names the screws and seal lips
 id = 46
 verdict = "corrected"
 note = "p.88 MGN15 side view, remeasured on the vector drawing: 9.545 pt across the nipple body. The old 4.17 mm used 2.2875 pt/mm, taken from the lower top of the end cap instead of the block top, and 2.270 pt/mm from the chamfered top edge instead of L1. Block top to block underside is 28.34 pt = 12 mm, 2.361 pt/mm, which gives 4.04 mm; the end view gives 4.0 mm across flats. Changed to 4.04. The model still draws 4.17 mm; appearance only, never checked."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "p.89: all 13 block rows agree cell by cell (H to G, M x l, H2, Gn); N equals (W - WR)/2 and 2*B1 + B equals W on every row."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "p.89: all seven rail rows agree; D is the counterbore and h its depth; WB is printed for MGW15 only."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "p.85 Table 2-4-15 and notes 5, 6, 8 agree; only 350(14) and 500(19) of MGWR9 contradict Eq. 2.4."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "pp.78, 79, 81: Z1 not for MG2 and MG3, ZF with accuracy C only, shortest MGW rail 40 mm."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "p.82 Table 2-4-9: MGW12, MGW14, MGW15, M4, diameter 8.15, thickness 2.2."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "p.89: block and rail masses agree."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "Vector paths: groove on the left of the front (nipple end) view at MGW9 and MGW15, mouth 0.69, depth 0.20, center 5.2 and 11.7 above the rail base; MGW14 draws a step and no groove."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "Vector paths: cap outline 0.05/0.1/0.05 (MGW2, MGW3), 0.25/0.3/0.1 (MGW9), 0.5/0.5/0 (MGW14), 0.5/0.5/0.1 (MGW15)."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "MGW14 and MGW15 hexagons are 3.98 and 4.05 mm across flats; on MGW15 the hexagon is turned, so its width across is 4.5."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "p.88 vector paths: left wall only, depth 0.497 pt and height 1.603 pt on the shared view, 0.483 by 1.83 pt on MGN15."

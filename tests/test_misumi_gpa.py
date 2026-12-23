@@ -277,5 +277,12 @@ class Reader(unittest.TestCase):
             self.assertIn(code, lines)
 
 
+class Citations(unittest.TestCase):
+    def test_idler_tables_are_cited_to_the_page_that_prints_them(self):
+        # 2019_US_1424.pdf holds pp.1424-1425; the 2GT idler tables are on the right page, p.1425.
+        readme = (Path(__file__).resolve().parents[1] / "vendors/misumi/gpa/timing-pulley/README.md").read_text()
+        self.assertIn("flanged idlers with teeth (p.1425) prints", readme)
+
+
 if __name__ == '__main__':
     unittest.main()

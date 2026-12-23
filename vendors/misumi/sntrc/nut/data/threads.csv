@@ -1,0 +1,15 @@
+key,tag,major,pitch,tap,source,page,status
+M3,M3,3,0.5,2.5,S1,2431,derived
+M4,M4,4,0.7,3.3,S1,2430,derived
+M5,M5,5,0.8,4.2,S1,2430,derived
+M6,M6,6,1,5.0,S1,2430,derived
+M8,M8,8,1.25,6.8,S1,2430,derived
+M10,M10,10,1.5,8.5,S1,2430,derived
+M10x1,M10F,10,1,9.0,S1,2431,derived
+M12,M12,12,1.75,10.2,S1,2430,derived
+M12x1,M12F,12,1,11.0,S1,2431,derived
+M16,M16,16,2,14.0,S1,2431,derived
+M16x1.5,M16F,16,1.5,14.5,S1,2431,derived
+M20,M20,20,2.5,17.5,S1,2431,derived
+M24,M24,24,3,21.0,S1,2431,derived
+M30,M30,30,3.5,26.5,S1,2431,derived

@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "87d8f5803389673cceef4c9b1915e8a4242d8ac9"
+sources_hash = "sha256:6ec2b4d10734b36970821bf7f16eaa936e087575cdd1ff0d247c53e61c72d933"
+method = "p.1096 (edition _001) rendered and read before the data, recipe or notes of the writer were opened; tables also compared by script with the text layer. Screw sides checked on the side and end views. Reader, checker and tests read and run. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1096 both size tables: 135 cells (every bore of every size and every dimension column) compared by script with the text layer, 0 differences; also read on the rendered page."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "CPDW and CPDT views: F from the outer face to the screw axis, G each side of the axis, l the hub, d3 the spacer bore."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "CPDD and CPDS views: l to the flange, l1 to its inner face, D1 neck, D flange, A from the axis to the screw."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "CPDS only: the right hub screw was modeled on the far side with its head at the bottom. The side view shows it from the viewer side, head top; the end view agrees. Moved. CPDW, CPDT and CPDD agree. On CPDD and CPDS the head side of the left hub is drawn without a hex and follows from the right one."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Both range tables and the 0.1 mm step."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The page prints M only; ISO coarse pitch and nominal less pitch, marked approximate."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "None of these is printed or dimensioned on the page."

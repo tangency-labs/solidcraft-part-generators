@@ -1,0 +1,9 @@
+[[rows]]
+designs = ["round-magnet", "square-magnet"]
+data = "sizes.csv"
+key = "{A}-{T}"
+[rows.values]
+side = "A"
+thick = "T"
+d1 = "d1"
+d2 = "d2"

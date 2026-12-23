@@ -1,0 +1,155 @@
+format = "solidcraft-generator/2"
+id = "tapped-pin"
+name = "MISUMI MST, MSTM and MSTMS dowel pins, one end tapped, both ends chamfered"
+license = "CC0-1.0"
+model = "tapped-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MST", "MSTM", "MSTMS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."MST5"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST6"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST6-L10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST12"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST13"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST16"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MST20"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM5"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM6"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM6-L10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM12"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM13"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM16"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTM20"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTMS5"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTMS6"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTMS6-L10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTMS8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MSTMS10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"

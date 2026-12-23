@@ -1,0 +1,7 @@
+key,modeled,meaning
+MC,yes,rail mounting holes tapped instead of counterbored
+RLC,yes,right rail end cut
+LLC,yes,left rail end cut
+B3,yes,3 blocks: 2 blocks added to a 1-block type
+B4,yes,4 blocks: 3 blocks added to a 1-block type
+WC,no,"2 rails matched in height, ordered in quantities of 2"

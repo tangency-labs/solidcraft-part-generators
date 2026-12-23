@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f67e30828d22d5f68663f5dce2a6fd5b13f7100c43da8e95e3be0ac7bff2f4c4"
+catalogue = "MISUMI FA catalog 2019 US: Circular Posts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2220_002.pdf"
+pages = "2220 (left page of the PDF) and 2221 (right page); edition _002 (_003 and _004 are not served)"
+
+[[dimension]]
+id = 1
+item = "L, F, G and SC ranges, L step, M and N lists, W, l1 and A of every D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2220 and 2221 tables; l1 is a merged cell"
+status = "published"
+note = "data/sizes.csv (p.2220, one end tapped and both ends threaded) and data/psizes.csv (p.2221, both thread lengths configurable)."
+
+[[dimension]]
+id = 2
+item = "R0.5 at the root of the M stud, N x 2 tapped depth, N x 1.5 stud length, the rules SC <= L - l1, L >= N x 3 + 2 and W - N >= 2"
+value = ""
+source = ["S1"]
+source_text = "drawing label and notes"
+page = "2220 drawings and table notes"
+status = "labelled"
+note = "data/drawing.csv; the two code readers apply the rules."
+
+[[dimension]]
+id = 3
+item = "Coarse pitch and tap drill"
+value = ""
+source = ["S1"]
+source_text = "not printed; ISO coarse"
+page = "2220 one-end-tapped side views"
+status = "approximate"
+note = "data/tap.csv. The bore is exactly as deep as the printed N x 2 thread, with a flat end; the drill beyond it has no printed size and is left out."

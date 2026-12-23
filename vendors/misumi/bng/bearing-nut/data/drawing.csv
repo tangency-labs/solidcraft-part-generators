@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+d_upper,0,upper deviation of the collar diameter of the hexagon nut,S1,1063,labelled
+d_lower,-0.2,lower deviation of the collar diameter of the hexagon nut,S1,1063,labelled
+hole_angle,120,degrees between the two set-screw holes of the hexagon nut,S1,1063,measured
+hole_start_ratio,0.1,start of a set-screw hole from the axis as a fraction of M,S1,1063,approximate

@@ -20,6 +20,9 @@ PASS      slot depth, slot 8 (outer face to floor)                              
 PASS      slot-floor center groove: two flank planes in the first slot                                           spec         2  got          2           [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      wall under the bottom channel                                                                          spec       1.6  got     1.6000  +-0.005  [S33 p.2689 '2' less the milled 0.4]
+PASS      wall beside the left channel                                                                           spec         2  got     2.0000  +-0.005  [S33 p.2689 '2' (printed at the bottom, drawn the same here)]
+PASS      core up, 6 to 14                                                                                       spec         8  got     8.0000  +-0.005  [S33 p.2689 '8']
 PASS      cross-section area vs drawing                                                                          spec       418  got   417.9583  +-0.417958 [S35 p.2690 drawing] area from the dimensions
 PASS      catalog data consistency: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 339 values, each defined once and read by every profile that has it
 PASS      bore O4.2 at (-10, 10)                                                                                 spec       yes  got        yes           [S35 p.2690]
@@ -32,6 +35,10 @@ PASS      arcs R2 of the outline and cavities (count)                           
 PASS      tapped bore (-10, 10): diameter of the M5 thread's hole = printed pilot bore                           spec       4.2  got     4.2000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tapped bore (10, -10): diameter of the M5 thread's hole = printed pilot bore                           spec       4.2  got     4.2000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tap R: M5 threads present                                                                              spec         2  got          2           [S2 p.757] 2 tapped hole(s) per end
+PASS      tap R: M5 on the bore at (-10, 10)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap R: M5 on the bore at (10, -10)                                                                     spec         1  got          1           [S2 p.757]
 PASS      tap R: depth                                                                                           spec        15  got    15.0000  +-0.01   [S2 p.757 'M5 Depth 15']
+PASS      threads: none besides the requested end taps                                                           spec         2  got          2           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSP5-404020-497.5-RTP  got HFSP5-404020-497.5-RTP           [-]
-35/35 passed
+42/42 passed

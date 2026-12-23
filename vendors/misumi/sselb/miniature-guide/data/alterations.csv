@@ -1,0 +1,7 @@
+key,modeled,meaning,source,page,status
+MC,yes,rail mounting holes tapped instead of counterbored,S1,621,published
+RLC,yes,right rail end cut,S1,621,published
+LLC,yes,left rail end cut,S1,621,published
+B3,yes,3 blocks: 2 blocks added to a 1-block type,S1,621,published
+B4,yes,4 blocks: 3 blocks added to a 1-block type,S1,621,published
+WC,no,"2 rails matched in height, ordered in quantities of 2",S1,621,published

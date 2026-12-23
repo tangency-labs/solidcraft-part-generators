@@ -120,7 +120,16 @@ HELI_TAP = {"LHP", "RHP", "HPW"}
 NOT_MODELLED_ALT = {"SC": "High Precision Cut (tolerance L+-0.2 for L<=1500): recorded, no geometry",
                     "CW": "End face C chamfer (thread chamfer C0.2-0.3): not modeled"}
 WRENCH = re.compile(r"^([LR])([CWE])([HVP])$")
-NO_WRENCH = {"30A20", "45A20", "60A20", "R2020"}      # the p.759 table prints a dash in every column of these
+NO_WRENCH = {"30A20", "45A20", "60A20", "R2020", "R404020"}      # the p.759 table prints a dash in every column of these
+
+def no_wrench_page(typ: str, prof: str, token: str, side: str, orient: str) -> str | None:
+    """The page whose availability table prints a dash for this wrench code, or None. p.760 dashes single vertical and crisscross cells of three
+    sizes; the black HFSB8-80160 row leaves the right-hand crisscross cells open."""
+    if prof in NO_WRENCH:
+        return "p.759"
+    dashed = orient != "H" and (f"{typ}-{token}" in ("HFS6-50100", "EFS6-30300", "HFS8-80160")
+                                or f"{typ}-{token}" == "HFSB8-80160" and not (orient == "P" and side == "R"))
+    return "p.760" if dashed else None
 CUT_45 = re.compile(r"^[LR][ABCD]T45$")          # LAT45 to RDT45, S2 p.757
 WRENCH_ROWS = {"C": 1, "W": 2, "E": 3}
 XDIA = re.compile(r"^X([58])$")                # wrench hole diameter option, 6 series only (S3 p.759 footnote)
@@ -277,8 +286,9 @@ def read_code(code: str) -> Extrusion:
         elif a in HELI_TAP:
             raise NotModelled(f"{a}: heli-coil end tapping: parsed, not modeled")
         elif WRENCH.match(a):
-            if prof in NO_WRENCH:
-                raise CodeError(f"{a}: wrench access holes are not offered on the {typ}-{token} (S3 p.759)")
+            page = no_wrench_page(typ, prof, token, a[0], a[2])
+            if page:
+                raise CodeError(f"{a}: wrench access holes are not offered on the {typ}-{token} (S3 {page})")
             if not sp.wrench_modelled:
                 raise NotModelled(f"{a}: wrench access holes: valid, but not modeled yet on the {token} profile (S3 p.759)")
             side, rows, orient = WRENCH.match(a).groups()

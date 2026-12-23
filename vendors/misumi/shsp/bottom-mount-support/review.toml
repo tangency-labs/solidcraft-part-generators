@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b393cbc9ae478abe207a3030d797ab09cad97b4f"
+sources_hash = "sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202"
+method = "pp.320 and 321 rendered and read before the data, recipes or notes of the writer were opened: letters, datums and sides first, then every table cell compared with data/*.csv by eye. Threads and bores compared with the vectors of the drawings. Reader, checker and tests read and run. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.320 upper table read from the rendered page with its painted cell lines: all 12 D rows agree with data/standard-sizes.csv (H1 = H+10 for D 8 to 13, +12 for 15 and 16, +17 for 18 and 20, +20 for 25, +30 for 30 to 40)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.320 lower table: all 9 D rows agree, including the merged cells of M, M1, d, d1, l, C. T1 is along the shaft, L1 across it."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.321 table and drawing: all 12 D rows agree; the slit and the one clamp screw are on the right of the printed front view, E from the bore axis."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Printed in parentheses under 16 (15) and 22 (20), with the note naming the aluminum types."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The drawings show M opening at the gap or slit and running down; depths 8, 12, 16 as printed (M6 Depth 12 and M8 Depth 16 in the wide table)."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "M1x1.5 is dimensioned from datum A up; 2-M1, and 4-M1 on the wide drawing."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The three type tables: materials, surfaces and accessories agree (B, K and BN screws are not marked stainless)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Part Number Example and Alterations boxes: HC in 0.1 mm, H min < HC < H max, not for the wide type."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Coarse pitches 0.7, 1.0, 1.25 and the drill sizes 3.3, 5, 6.8; p.2409 itself was not re-read, the values are the ISO coarse series."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "The writer ended each bore flat at the thread depth, so the thread was as long as its bore. The drill below the thread is drawn: 0.25 of the thread depth past M and 0.15 of it past M1 on the vectors. The smaller, 0.2 x M, is now modeled and marked approximate. This value was chosen by the reviewer and has no second reading."

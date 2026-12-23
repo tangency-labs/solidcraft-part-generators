@@ -1,0 +1,18 @@
+== RBNT8
+PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2431]
+PASS      box X from                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box X to                           spec        16  got    16.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y from                         spec        -7  got    -7.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y to                           spec         7  got     7.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z from                         spec        -7  got    -7.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z to                           spec         7  got     7.0000  +-0.002  [S1 2019 US p.2431]
+PASS      end face at x = L (chamfer C)      spec     132.7  got   132.7323  +-0.01   [S1 2019 US p.2431]
+PASS      end face at x = 0, less the slot   spec     113.3  got   113.2756  +-0.01   [S1 2019 US p.2431]
+PASS      W deep: the slot's floor at x = W  spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the lower slot wall        spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the upper slot wall        spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      bore under the thread (tap drill)  spec       6.8  got     6.8000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
+PASS      one M8 cross thread                spec         1  got          1           [S1 2019 US p.2431]
+PASS      cross hole at mid L                spec         8  got     8.0000  +-0.002  [S1 2019 US p.2431] drawn at the middle; no printed dimension
+PASS      cross hole on the axis             spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+16/16 passed

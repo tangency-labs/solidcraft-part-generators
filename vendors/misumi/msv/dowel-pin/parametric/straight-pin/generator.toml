@@ -1,0 +1,113 @@
+format = "solidcraft-generator/2"
+id = "straight-pin"
+name = "MISUMI MSV and MSVC straight dowel pins"
+license = "CC0-1.0"
+model = "straight-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MSV", "MSVC"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."MSV2"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV3"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV4"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV5"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV6"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV8"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSV10"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC1"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC1.5"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC2"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC3"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC4"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC5"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC6"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC8"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"
+
+[rows."MSVC10"]
+source = "S1"
+page = "2019 US p.2450"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths"

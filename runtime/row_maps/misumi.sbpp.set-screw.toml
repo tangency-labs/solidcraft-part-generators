@@ -1,0 +1,51 @@
+[[rows]]
+designs = ["set-screw"]
+data = "set.csv"
+key = "{key}"
+[rows.values]
+thread_d = 'M'
+tip_d = 'd'
+tip_s = 'S'
+socket_af = 'B'
+socket_depth = 'C'
+
+[[rows]]
+designs = ["cap-set-screw"]
+data = "cap.csv"
+key = "{key}"
+[rows.join.depth]
+data = "depth.csv"
+key = "{key}"
+[rows.values]
+head_d = 'A'
+head_h = 'E'
+thread_d = 'M'
+tip_d = 'd'
+tip_s = 'S'
+socket_af = 'B'
+socket_depth = 'depth.socket_depth'
+
+[[rows]]
+designs = ["crush-pad"]
+match = 'SEPN\d+'
+data = "pads.csv"
+key = "{key}"
+[rows.values]
+pad_d = 'd'
+pad_t = 't'
+chamfer = 'C'
+
+# SEPNS prints C<0.1: the drawn 0.05 of data/drawing.csv.
+[[rows]]
+designs = ["crush-pad"]
+match = 'SEPNS\d+'
+data = "pads.csv"
+key = "{key}"
+[rows.join.drawn]
+data = "drawing.csv"
+key = "pad_chamfer_thin"
+find = "pad_chamfer_thin"
+[rows.values]
+pad_d = 'd'
+pad_t = 't'
+chamfer = 'drawn.value'

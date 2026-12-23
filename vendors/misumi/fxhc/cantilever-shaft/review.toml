@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "AI reading lane (not the writer)"
+author = "AI writer lane"
+date = "2026-12-22"
+commit = "27fd213d"
+sources_hash = "sha256:7409ae455612ccb89ffdd951df1af5162931f45f9e4a416884d5c9405c2a22ef"
+method = "Every dimension row compared with the rendered 2019 US pp.930-931; the drawn hole of the APC figure measured from the page vectors; every code of codes.txt read by both code readers."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "D, its g6 limits, MA selection, M, H, W, the offered types and the Y and F ranges compared cell by cell for all 21 numbers."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D, MA, M, V, H, W, offered types and the Y and F ranges compared cell by cell for all 21 numbers."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D, MA, M, B, (C) and the ranges compared for all 16 numbers."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Matches the three type tables; the SLXHC surface cell is blank."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Extension lines of Y, F and MA x 1.5 end where the note says, in all three drawings and the D = MA figures."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "M x 1.5 is dimensioned from the mount face in all three main drawings."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "All eight values agree on p.930 and p.931."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Coarse and fine undercut rows and pitches agree."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "The wrench flat figures give 15 from the mount face at 17 or more; the footnote gives the reach to V."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Pilot 5, C0.5 and diameter D (table D = APCg6) agree. The depth start is not dimensioned: in the vectors the hole runs 8.49 pt from the pilot face in the APC figure and 8.50 pt from the mount face in the YKC figure (stepped: 6.36 and 6.37 pt), so the drawing moves the same M x 1.5 hole to the pilot face. It is also the shallower of the two readings."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Marked approximate; the page prints no tap drill."

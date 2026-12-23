@@ -1,0 +1,435 @@
+# The five size tables of pp.796-797 (one PDF page). Merged cells are read by their painted lines.
+
+[[table]]
+csv = "data/bsq.csv"
+source = "S1"
+page = 796
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10S|10|12|15|8)'
+key_header = "No."
+region = [80, 484, 535, 540]
+header_y = [523, 529]
+body_y = [486, 520]
+key_x = [86, 100]
+shared_distance = 200
+body_x = [108, 516]
+merged_columns = ["d", "L", "L1", "L2", "B", "H", "h", "P", "M2", "ell", "C", "M", "T", "seal"]
+[table.header_x]
+d = [112, 121]
+L = [141, 150]
+L1 = [168, 178]
+L2 = [199, 207]
+B = [227, 238]
+H = [255, 265]
+h = [284, 295]
+P = [312, 323]
+M2 = [341, 349]
+ell = [370, 378]
+C = [398, 408]
+M = [418, 432]
+T = [455, 466]
+seal = [478, 486]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+B = "B"
+H = "H"
+h = "h"
+P = "P"
+M2 = "M2"
+ell = "ell"
+C = "C"
+M = "M"
+T = "T"
+seal = "seal"
+
+[[table]]
+csv = "data/bsv.csv"
+source = "S1"
+page = 796
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10S|8S|10|12|15|20|6)'
+key_header = "No."
+region = [80, 277, 535, 345]
+header_y = [326, 331]
+body_y = [277, 322]
+key_x = [86, 100]
+shared_distance = 200
+body_x = [109, 518]
+merged_columns = ["d", "L", "L1", "L2", "L3", "B", "H", "h", "P", "d1", "d2", "ell", "M", "T", "seal"]
+[table.header_x]
+d = [113, 121]
+L = [140, 150]
+L1 = [168, 175]
+L2 = [193, 205]
+L3 = [222, 230]
+B = [250, 260]
+H = [277, 287]
+h = [304, 315]
+P = [332, 343]
+d1 = [359, 368]
+d2 = [386, 395]
+ell = [414, 423]
+M = [436, 446]
+T = [465, 476]
+seal = [480, 488]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+B = "B"
+H = "H"
+h = "h"
+P = "P"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+M = "M"
+T = "T"
+seal = "seal"
+
+[[table]]
+csv = "data/bsa.csv"
+source = "S1"
+page = 796
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10S|10|12|15)'
+key_header = "No."
+region = [80, 74, 535, 130]
+header_y = [113, 118]
+body_y = [76, 108]
+key_x = [84, 100]
+shared_distance = 200
+body_x = [106, 520]
+merged_columns = ["d", "L", "L1", "L2", "L3", "B", "H", "h", "B1", "H1", "P", "C", "d1", "M", "T", "seal"]
+[table.header_x]
+d = [110, 120]
+L = [136, 146]
+L1 = [162, 170]
+L2 = [184, 194]
+L3 = [212, 220]
+B = [236, 246]
+H = [261, 271]
+h = [285, 295]
+B1 = [310, 321]
+H1 = [335, 345]
+P = [360, 370]
+C = [385, 395]
+d1 = [409, 418]
+M = [430, 442]
+T = [463, 474]
+seal = [482, 490]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+B = "B"
+H = "H"
+h = "h"
+B1 = "B1"
+H1 = "H1"
+P = "P"
+C = "C"
+d1 = "d1"
+M = "M"
+T = "T"
+seal = "seal"
+
+[[table]]
+csv = "data/bswg.csv"
+source = "S1"
+page = 797
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1022|1223|1526|10S|8S|10|12|20|25|8)'
+key_header = "No."
+region = [640, 397, 1100, 495]
+header_y = [481, 484]
+body_y = [397, 472]
+key_x = [650, 668]
+shared_distance = 200
+body_x = [677, 1110]
+merged_columns = ["d", "L", "L1", "L2", "L3", "B", "H", "h", "B1", "H1", "P", "Y", "d1", "d2", "ell", "M", "T", "seal"]
+[table.header_x]
+d = [681, 690]
+L = [703, 712]
+L1 = [724, 733]
+L2 = [745, 754]
+L3 = [768, 777]
+B = [789, 798]
+H = [811, 820]
+h = [831, 842]
+B1 = [854, 863]
+H1 = [875, 884]
+P = [897, 906]
+Y = [919, 928]
+d1 = [939, 950]
+d2 = [962, 972]
+ell = [983, 993]
+M = [1003, 1018]
+T = [1047, 1057]
+seal = [1072, 1080]
+[table.row_filter]
+key = ["8S", "8", "1022", "10S", "10", "1223", "12", "1526", "20", "25"]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+B = "B"
+H = "H"
+h = "h"
+B1 = "B1"
+H1 = "H1"
+P = "P"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+M = "M"
+T = "T"
+seal = "seal"
+
+# h of No.15 and 20 is printed as *30.
+[table.rules.h.by_key]
+"20" = { strip_prefix = ["*"] }
+[[table]]
+csv = "data/bswd.csv"
+source = "S1"
+page = 797
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1022|1223|1526|1528|10S|10|12|15|20|25)'
+key_header = "No."
+region = [640, 44, 1105, 145]
+header_y = [126, 133]
+body_y = [44, 124]
+key_x = [648, 668]
+shared_distance = 200
+body_x = [669, 1128]
+merged_columns = ["d", "L", "L1", "L2", "L3", "B", "H", "h", "B1", "H1", "P", "d1", "d2", "ell", "M", "seal", "a", "b", "c", "r", "t"]
+[table.header_x]
+d = [673, 682]
+L = [689, 697]
+L1 = [706, 713]
+L2 = [722, 730]
+L3 = [739, 747]
+B = [756, 764]
+H = [773, 781]
+h = [790, 798]
+B1 = [806, 815]
+H1 = [823, 832]
+P = [840, 848]
+d1 = [856, 866]
+d2 = [873, 882]
+ell = [890, 899]
+M = [910, 920]
+seal = [938, 946]
+a = [1004, 1012]
+b = [1025, 1033]
+c = [1047, 1055]
+r = [1066, 1076]
+t = [1089, 1098]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+B = "B"
+H = "H"
+h = "h"
+B1 = "B1"
+H1 = "H1"
+P = "P"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+M = "M"
+seal = "seal"
+a = "a"
+b = "b"
+c = "c"
+r = "r"
+t = "t"
+# h of No.15 and 20 is printed as *30.
+[table.rules.h.by_key]
+"15" = { strip_prefix = ["*"] }
+"20" = { strip_prefix = ["*"] }
+
+[[unchecked]]
+csv = "data/bsq.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/bsq.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsq.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsq.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsv.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/bsv.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsv.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsv.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsa.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/bsa.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsa.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bsa.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswg.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/bswg.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswg.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswg.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswd.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/bswd.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswd.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bswd.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "series"
+reason = "typed from the type tables; pinned in tests/test_misumi_bsq.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "typed from the type tables; pinned in tests/test_misumi_bsq.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "typed from the type tables; pinned in tests/test_misumi_bsq.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "values printed in the drawings and notes, outside the tables; pinned in tests/test_misumi_bsq.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "values printed in the drawings and notes, outside the tables; pinned in tests/test_misumi_bsq.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+# The rows No.15 and 1528 of data/bswg.csv are outside the table above; they are pinned in tests/test_misumi_bsq.py.

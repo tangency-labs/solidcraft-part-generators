@@ -1,0 +1,76 @@
+# MISUMI support units, square, fixed side, 2019 US pp.796-797: every offered code, and what is refused.
+BSQ8
+BSQ10S
+BSQ10
+BSQ12
+BSQ15
+BSQM8
+BSQM10S
+BSQM10
+BSQM12
+BSQM15
+BSV6
+BSV8S
+BSV10S
+BSV10
+BSV12
+BSV15
+BSV20
+BSVM6
+BSVM8S
+BSVM10S
+BSVM10
+BSVM12
+BSVM15
+BSVM20
+BSA10S
+BSA10
+BSA12
+BSA15
+BSAM10S
+BSAM10
+BSAM12
+BSAM15
+BSWG8S
+BSWG8
+BSWG1022
+BSWG10S
+BSWG10
+BSWG1223
+BSWG12
+BSWG1526
+BSWG1528
+BSWG15
+BSWG20
+BSWG25
+BSWGN8S
+BSWGN8
+BSWGN1022
+BSWGN10S
+BSWGN10
+BSWGN1223
+BSWGN12
+BSWGN1526
+BSWGN1528
+BSWGN15
+BSWGN20
+BSWGN25
+BSWD1022
+BSWD10S
+BSWD10
+BSWD1223
+BSWD12
+BSWD1526
+BSWD1528
+BSWD15
+BSWD20
+BSWD25
+!BSV8  # BSV8: did you mean BSV8S?
+!BSQ8S  # BSQ8S: did you mean BSQ8?
+!BSQ08  # BSQ08: did you mean BSQ8?
+!BSA8  # BSA8: No. 8 is not listed for BSA; listed: 10S, 10, 12, 15 (2019 US catalog p.796)
+!BSWD8  # BSWD8: No. 8 is not listed for BSWD; listed: 1022, 10S, 10, 1223, 12, 1526, 1528, 15, 20, 25 (2019 US catalog p.797)
+!BSWD10X  # `BSWD10X` is not a MISUMI square support units, fixed side, ordering code
+!BSQ20  # BSQ20: No. 20 is not listed for BSQ; listed: 8, 10S, 10, 12, 15 (2019 US catalog p.796)
+!BSWG30  # BSWG30: No. 30 is not listed for BSWG; listed: 8S, 8, 1022, 10S, 10, 1223, 12, 1526, 1528, 15, 20, 25 (2019 US catalog p.797)
+!BSVM10R  # `BSVM10R` is not a MISUMI square support units, fixed side, ordering code

@@ -1793,7 +1793,7 @@ value = "16.50"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "K1 locates the top port from the mounting row; earlier HIWIN editions print 21.5."
+note = "K1 locates the top port from the outer mounting-hole row."
 
 [[dimension]]
 id = 196

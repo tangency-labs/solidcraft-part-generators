@@ -11,6 +11,7 @@ PASS      slot depth, slot 2 (outer face to floor)                              
 PASS      slot-floor center groove: two flank planes in the first slot                                           spec         2  got          2           [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S33 p.2689 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      left wall                                                                                              spec         2  got     2.0000  +-0.005  [S33 p.2689 '2']
 PASS      cross-section area vs drawing                                                                          spec     227.5  got   227.5031  +-0.227503 [S33 p.2689 drawing] area from the dimensions
 PASS      cross-section area vs published 228                                                                    spec       228  got   227.5031  +-0.684  [S33 p.2689] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
 PASS      mass per meter vs published 0.61 kg/m (consistency)                                                    spec      0.61  got     0.6120  +-0.005  [S33 p.2689] area x 2.69 g/cm3 for A6N01SS-T5, back-solved from this material's printed mass and printed area (60A20, 45A20, 30A20, R404020: 2.685 to 2.693; the midpoint rounded to the fewest decimals that keep it inside the range); left out: 404020, R2020 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
@@ -25,5 +26,7 @@ PASS      lip-tip and other rounds R0.3 (count; 4 are the slots' lip tips)      
 PASS      rounds R1 of the outline and cavities (count, as built)                                                spec       >=9  got          9           [S33 p.2689 drawing] measured from the drawing; the printed count is the row above
 PASS      arcs R3.98 of the outline and cavities (count)                                                         spec       >=1  got          1           [S33 p.2689 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      volume = area x L                                                                                      spec   9.1e+05  got 910012.2663  +-8      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec KHFS30A5-20-4000  got KHFS30A5-20-4000           [-]
-27/27 passed
+30/30 passed

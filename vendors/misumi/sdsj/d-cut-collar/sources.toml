@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "80cb426d80f04376284d975c67f11243ffac551214220b5005643fc96bec26e3"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Collars, D Cut Compact, Slit and Split Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0360.pdf"
+pages = "360 (left page of the PDF); no later edition of this file (_001 to _004) is published"
+
+[[dimension]]
+id = 1
+item = "B, D1, M, d, R, H, M1, P, h, W, X, Y and Z of D 10, 12, 15, 16, 20, 25 and 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "360 size table; many cells are merged"
+status = "published"
+note = "data/sizes.csv; merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Bore limits +0.01 to +0.05, C0.5 and C1, tolerances of B, D1 and H"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "360 drawings and notes"
+status = "labelled"
+note = "data/drawing.csv."
+
+[[dimension]]
+id = 3
+item = "Tap drill diameter M3 2.5, M4 3.3, M5 4.2"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "360 M and M1 columns"
+status = "approximate"
+note = "data/tap.csv; appearance, approximate."

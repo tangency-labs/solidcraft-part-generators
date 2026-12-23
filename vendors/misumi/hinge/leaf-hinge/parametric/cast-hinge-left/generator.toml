@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "cast-hinge-left"
+name = "MISUMI HHPNLK and HHPNDLK detachable hinges, left-hand"
+license = "CC0-1.0"
+model = "cast-hinge-left.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HHPNLK", "HHPNLK-B", "HHPNLK-S", "HHPNDLK"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5-25"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J, S, D, d, h and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J, S, D, d, h and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J, S, D, d, h and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."8-45"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J, S, D, d, h and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."6-5"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J1, F1, D, d, h, J2, F2 and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."8-5"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J1, F1, D, d, h, J2, F2 and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."845-5"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J1, F1, D, d, h, J2, F2 and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."8-6"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J1, F1, D, d, h, J2, F2 and the drawing labels; knuckle length, gaps and corner radii read from the drawing"
+
+[rows."845-6"]
+source = "S1"
+page = "2019 US p.2941"
+status = "needs_review"
+note = "Printed W, J1, F1, D, d, h, J2, F2 and the drawing labels; knuckle length, gaps and corner radii read from the drawing"

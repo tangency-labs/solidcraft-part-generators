@@ -1,0 +1,1008 @@
+format = "solidcraft-generator/2"
+id = "tapped-post"
+name = "MISUMI circular posts, one end threaded and one end tapped (NETH and its forms)"
+license = "CC0-1.0"
+model = "tapped-post.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NETH", "NETHS", "ETKH", "ETKHS", "PETH", "PETHS", "SETH", "SETHS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."M2.6-N2.6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M2.6-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N2.6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N2.6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N3"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N4"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N5"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N6"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N8"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N10"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N12"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N16"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N20"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N24"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M2.6-N2.6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M2.6-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N2.6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M3-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N2.6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M4-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M5-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M6-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N3-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M8-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N4-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M10-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M12-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M16-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M20-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N5-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N6-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N8-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N10-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N12-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N16-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N20-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"
+
+[rows."M24-N24-SC"]
+source = "S1"
+page = "2019 US p.2220"
+status = "needs_review"
+note = "Printed M and N of the thread lists; which features are on"

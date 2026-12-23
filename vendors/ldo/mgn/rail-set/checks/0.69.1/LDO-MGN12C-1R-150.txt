@@ -22,6 +22,8 @@ PASS      rail d P 1                             spec        25  got    25.0000 
 PASS      rail d P 2                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail d P 3                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail d P 4                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
+PASS      rail d E start (appearance E rule)     spec      12.5  got    12.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
+PASS      rail d E end (appearance E rule)       spec      12.5  got    12.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail D transverse center 0             spec         0  got     0.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail D transverse center 1             spec         0  got     0.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail D transverse center 2             spec         0  got     0.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
@@ -34,6 +36,8 @@ PASS      rail D P 1                             spec        25  got    25.0000 
 PASS      rail D P 2                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail D P 3                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail D P 4                             spec        25  got    25.0000  +-0.005  [S2 LDO-MGN12H/C rev. A]
+PASS      rail D E start (appearance E rule)     spec      12.5  got    12.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
+PASS      rail D E end (appearance E rule)       spec      12.5  got    12.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail counterbore floor count           spec         6  got          6           [S2 LDO-MGN12H/C rev. A]
 PASS      rail h 0                               spec       4.5  got     4.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      rail h 1                               spec       4.5  got     4.5000  +-0.005  [S2 LDO-MGN12H/C rev. A]
@@ -75,4 +79,4 @@ PASS      Block 1 lubrication axis count         spec         2  got          2 
 PASS      Block 1 L                              spec      34.7  got    34.7000  +-0.005  [S2 LDO-MGN12H/C rev. A]
 PASS      Block 1 seal lip start join            spec         0  got     0.0000  +-0.005  [S2 LDO-MGN12H/C rev. A; lip adjoining the end region]
 PASS      Block 1 seal lip end join              spec         0  got    -0.0000  +-0.005  [S2 LDO-MGN12H/C rev. A; lip adjoining the end region]
-76/76 passed
+80/80 passed
