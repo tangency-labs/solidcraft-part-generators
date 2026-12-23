@@ -3,6 +3,8 @@ QWW17CC,cap_width,49.4,0.1,S130,130,measured
 QWW21CC,cap_width,53.4,0.1,S129,129,derived
 QWW27CC,cap_width,61.4,0.1,S129,129,derived
 QWW35CC,cap_width,99.4,0.1,S130,130,measured
+QWW21CC,center_thread,4.5,0.1,S130,130,derived
+QWW27CC,center_thread,5.7,0.1,S130,130,derived
 QWW35CC,center_thread,8,0.1,S130,130,measured
 QWW35CC,center_pocket_d,11,0.1,S130,130,measured
 QWW35CC,center_pocket_end,12,0.1,S130,130,measured

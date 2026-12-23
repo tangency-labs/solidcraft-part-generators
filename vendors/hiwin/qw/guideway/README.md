@@ -54,16 +54,16 @@ A part saved in a design keeps the shape it was inserted with, also after a link
   nipple end, and the right wall is flush.
 
 One correction is not tied to a revision. The center-row holes of QWW35CC had a thread 14 mm deep; since 0.2.0 it is 8 mm deep with a wider
-pocket below. A block saved earlier gets this when its link is updated, because a screw chosen for the deeper hole bottoms out before it
-clamps. Check the length of the screws you chose for these holes.
+pocket below. Those of QWW21CC and QWW27CC were 8 and 10 mm deep; since 0.2.3 they are 4.5 and 5.7 mm. A block saved earlier gets this
+when its link is updated, because a screw chosen for the deeper hole bottoms out before it clamps. Check the length of the screws you chose for these holes.
 
 ## Declared gaps
 
 - T is the top-to-side-step distance of the left wall, seen from the grease nipple end; the right wall has no step. T1 is top
   to flange underside. Neither is a blind hole depth.
 - Outer flange holes pass through to T1; middle holes are blind. The table prints no flange hole depth. The middle holes of QWW35CC are
-  measured from the drawing. Those of QWW21CC and QWW27CC are modeled as deep as the outer holes and may be too deep: check the screw length
-  on the real block.
+  measured from the drawing. Those of QWW21CC (4.5 mm) and QWW27CC (5.7 mm) are scaled from that drawing of size 35, the smallest result
+  over its printed heights; they may differ from the real block, so check there.
 - Square plain drill extension is approximate (6, 8, 9, and 12 mm total depth for sizes 17, 21, 27, and 35), separate from T and above the rail channel. Setback widths follow the drawing section coordinates, remain positive, and are not dimension-checked.
   Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.
