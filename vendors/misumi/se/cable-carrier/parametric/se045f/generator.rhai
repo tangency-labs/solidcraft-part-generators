@@ -1,5 +1,15 @@
 // MISUMI cable carriers with slit, SE045F and SZ045F, 2019 US catalog pp.740-741.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {
@@ -66,7 +76,7 @@ fn links_reading(text, typ, radius, links, page) {
         let message = text + ": the number of links is written without a leading zero";
         return bad(message + page);
     }
-    let most = table("radii", radius, "links_max").to_string();
+    let most = cell("radii", radius, "links_max");
     if !outside(links, most) { return (); }
     let message = text + ": " + typ + " with bending radius " + radius;
     message += " takes 1 to " + most + " links";
@@ -107,8 +117,8 @@ fn listed(codes) {
 }
 fn slit_height(no, slit) {            // the bottom of the wall that carries the slit
     if slit != "inner" { return "0"; }
-    let high = parse_float(table("sizes", no, "B").to_string());
-    let inner = parse_float(table("sizes", no, "A").to_string());
+    let high = parse_float(cell("sizes", no, "B"));
+    let inner = parse_float(cell("sizes", no, "A"));
     let middle = (high + inner) / 2.0;
     middle.to_string()
 }
@@ -124,7 +134,7 @@ fn resolve(fields) {
     let no = parts[1];
     let radius = parts[2];
     let links = parts[3];
-    let slit = table("types", typ, "slit").to_string();
+    let slit = cell("types", typ, "slit");
     let slit_z = slit_height(no, slit);
     let desc = "MISUMI " + text + " cable carrier with slit, 2019 US catalog pp.740-741, ";
     desc += links + " links, bending radius " + radius;
