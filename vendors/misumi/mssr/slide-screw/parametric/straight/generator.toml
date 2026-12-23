@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "straight"
+name = "MISUMI MSSR straight slide screw with resin nut"
+license = "CC0-1.0"
+model = "straight.sc"
+
+[parameters]
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = 'MSSR{size_code}[\-{rest}]'
+
+[rows."4"]
+source = "S850"
+page = "2019 US p.851"
+status = "needs_review"
+note = "Printed nut dimensions for screw diameter D"
+
+[rows."6"]
+source = "S850"
+page = "2019 US p.851"
+status = "needs_review"
+note = "Printed nut dimensions for screw diameter D"
+
+[rows."8"]
+source = "S850"
+page = "2019 US p.851"
+status = "needs_review"
+note = "Printed nut dimensions for screw diameter D"
+
+[rows."10"]
+source = "S850"
+page = "2019 US p.851"
+status = "needs_review"
+note = "Printed nut dimensions for screw diameter D"
+
+[rows."12"]
+source = "S850"
+page = "2019 US p.851"
+status = "needs_review"
+note = "Printed nut dimensions for screw diameter D"

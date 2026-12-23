@@ -1,0 +1,107 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S850"
+sha256 = "6fbe76f5af9967dc2a7c3dc4c9de5e8686af2111a1de2276b6190516ae0a2684"
+catalogue = "MISUMI FA catalog 2019 US: Miniature Slide Screws"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0850.pdf"
+pages = "850 (left page of the PDF) and 851 (right page); no later edition of this file (_001, _002, _003) is published"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Screw diameter D, lead, L range, F and S range, V and Q, starts per size"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "850 table, and the same L ranges and starts on 851"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Resin nut D1, H, A, T, B, P and d per screw diameter"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "850 and 851 tables (they agree)"
+status = "published"
+note = "data/nut.csv"
+
+[[dimension]]
+id = 3
+item = "Sides: the flange at the +X end of the nut; S and Q on that side, F and V on the other; the nut holes 30 degrees from the H direction"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "850 and 851 drawings"
+status = "labelled"
+note = "The checker names the sides from this list, not from the recipe."
+
+[[dimension]]
+id = 4
+item = "R0.3 at the journal roots and R0.2 between nut body and flange"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "850 and 851 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Footnote: when V and Q = 4 (leads 12 and 24), S will be less than 3 x Q"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "850 note below the table"
+status = "published"
+note = "Read as F or S at most 11 mm with V or Q 4; 12 and above is refused, not guessed."
+
+[[dimension]]
+id = 6
+item = "Bracket MSSRH D, T, B, L, L1, W, W1, M, depth, M1, depth, P.C.D."
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "851 table"
+status = "published"
+note = "data/bracket.csv"
+
+[[dimension]]
+id = 7
+item = "Bracket bore limits D +0.2 to +0.5 and the recess 0.5 deep; M holes 30 degrees from the width direction"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "851 drawing"
+status = "labelled"
+note = "data/drawing.csv; the bore is drawn at the middle of its limits."
+
+[[dimension]]
+id = 8
+item = "Bracket bore axis height: scaled from the front view (T and 0.5 are its printed heights), the smallest, rounded down to 0.1 mm"
+value = ""
+source = ["S850"]
+source_text = "printed table or drawing"
+page = "851 front view"
+status = "derived"
+note = "data/axis.csv; not a printed dimension."
+
+[[dimension]]
+id = 9
+item = "Tap drills of M3, M4 and M5: nominal less coarse pitch"
+value = ""
+source = ["S2409"]
+source_text = "printed table or drawing"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv"
+
