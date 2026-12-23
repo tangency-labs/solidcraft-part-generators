@@ -1,9 +1,10 @@
-# Row names: the type and the number of teeth, as in the ordering code. SP35B9 has no row: its Dp contradicts BSP35B9 and it is refused.
+# Row names: the type and the number of teeth, as in the ordering code. SP35B9 takes Dp from data/conflicts.csv: its own cell is a misprint.
 
 [[rows]]
 designs = ["sp25b-sprocket"]
 data = "sizes.csv"
 key = '{key}'
+match = '(?!SP35B9$).*'
 [rows.join.kind]
 data = 'types.csv'
 key = '{key}'
@@ -15,6 +16,35 @@ find = '{kind.series}'
 [rows.values]
 teeth = 'teeth'
 ref_d = 'Dp'
+tip_d = 'Do'
+tooth_w = 'chain.tooth_w'
+roller_d = 'chain.roller_d'
+hub_d = 'H'
+groove_on = '0 if GD == "" else 1'
+groove_d = 'H if GD == "" else GD'
+total_l = 'L'
+tap_off = 'l'
+
+[[rows]]
+designs = ["sp25b-sprocket"]
+data = "sizes.csv"
+key = '{key}'
+match = 'SP35B9'
+[rows.join.misprint]
+data = 'conflicts.csv'
+key = '{key}'
+find = '{row}'
+[rows.join.kind]
+data = 'types.csv'
+key = '{key}'
+find = '{type}'
+[rows.join.chain]
+data = 'series.csv'
+key = '{key}'
+find = '{kind.series}'
+[rows.values]
+teeth = 'teeth'
+ref_d = 'misprint.other'
 tip_d = 'Do'
 tooth_w = 'chain.tooth_w'
 roller_d = 'chain.roller_d'
