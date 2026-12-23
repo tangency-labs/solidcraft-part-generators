@@ -160,7 +160,7 @@ source = ["S2"]
 source_text = "scaled from the drawing"
 page = "802 Retaining Ring section"
 status = "approximate"
-note = "Not printed. Both are drawn as half of C; rounded down to 0.1 mm per size."
+note = "data/groove.csv, approximate. Not printed. Drawn 3.062 pt wide and 3.083 pt deep; each is scaled per size by the smallest ratio of a printed length of the drawing in that direction (width: C, F, H, L, ell; depth: d, V, D, P.C.D., A, d1, d2) to its drawn length, rounded down to 0.1 mm."
 
 [[dimension]]
 id = 15

@@ -168,7 +168,9 @@ class Printed(unittest.TestCase):
 
     def test_the_inside_ring_of_p802(self):
         self.assertEqual([row['C'] for row in cat.TABLES['bur'].values()], ['3', '3', '3', '4', '4.5', '4.5'])
-        self.assertEqual([GEN.parse('BTR' + n).support.groove for n in cat.TABLES['btr']], [1.5, 1.5, 1.5, 2.0, 2.2])
+        # Scaled from the drawing (width, depth), not from C alone.
+        units = [GEN.parse('BTR' + n).support for n in cat.TABLES['btr']]
+        self.assertEqual([(u.groove_width, u.groove_depth) for u in units], [(1.3, .9), (1.4, 1.2), (1.4, 1.5), (1.9, 2.0), (2.1, 2.9)])
 
     def test_the_sets_of_p809(self):
         self.assertEqual(cat.SETS, {'6': '6', '8S': '6', '8': '6', '10S': '10', '10': '10', '12': '12', '15': '15', '15S': '15', '20': '20'})
@@ -212,7 +214,7 @@ class Shape(unittest.TestCase):
     def test_btr20_followed_by_hand(self):
         _, solids, _ = built('BTR20')
         groove = solids['SupportRingGroove']
-        self.assertEqual((groove['base'][0], groove['height'], round(groove['radius'], 3)), (15.5, 2.2, 25.7))
+        self.assertEqual((groove['base'][0], groove['height'], round(groove['radius'], 3)), (15.5, 2.1, 26.4))
         self.assertEqual(solids['SupportBearing']['base'][0] + solids['SupportBearing']['height'], 15.5)
         self.assertNotIn('SupportRingGroove', built('BUR20')[1])
 
@@ -224,11 +226,15 @@ class Shape(unittest.TestCase):
         def gone(numbers, solids, threads):
             del solids['SupportRingGroove']
         self.assertIn('C, face at L to the deeper wall of the ring groove', failed('BTRM15', gone))
+
+        def half_c(numbers, solids, threads):
+            solids['SupportRingGroove']['radius'] = numbers['V'] / 2 + 1.5         # the old guess, half of C
+        self.assertIn('ring groove in the V bore, width and depth', ' '.join(failed('BTR6', half_c)))
         for code in ('BTR6', 'BTR20'):
             part = GEN.parse(code).support
             n = built(code)[0]
-            self.assertLess(part.V + 2 * part.groove, part.D, code)
-            self.assertLess(part.V / 2 + part.groove, n['sPCD'] / 2 - n['sd2'] / 2, code)
+            self.assertLess(part.V + 2 * part.groove_depth, part.D, code)
+            self.assertLess(part.V / 2 + part.groove_depth, n['sPCD'] / 2 - n['sd2'] / 2, code)
             self.assertGreaterEqual(n['sbx'], 0, code)
 
     def test_walls_stay_around_the_holes_and_parts_stay_apart(self):

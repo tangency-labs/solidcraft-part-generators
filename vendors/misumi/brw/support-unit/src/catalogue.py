@@ -10,8 +10,9 @@ of the four through holes d1 are in the far face, at x = L. The flange is a squa
 its diagonals on the circle P.C.D. Fixed side: T1 runs from x = 0 to the bearing face, E from the bearing face to the end of the nut, L1
 from x = L to the end of the nut; T is the width across the flats of the nut and M its fine thread; the oil seal value is the shaft
 diameter of the seal at x = 0. Support side: V is the bore that holds the bearing, d the bearing bore; on BTR and BTRM, C runs from the face at x = L to the deeper wall
-of the groove of the inside retaining ring. The page prints no groove width or depth: both are scaled from the drawing against its C
-(half of it, rounded down to 0.1 mm).
+of the groove of the inside retaining ring. The page prints no groove width or depth: each is the drawn size (data/groove.csv) scaled by
+the smallest ratio of a printed length of the same drawing in that direction (width: C, F, H, L, ell; depth: d, V, D, P.C.D., A, d1, d2)
+to its drawn length, rounded down to 0.1 mm.
 """
 from __future__ import annotations
 import re
@@ -38,6 +39,7 @@ def _load(name):
 
 TYPES = _load("types.csv")
 TABLES = {s: _load(f"{s}.csv") for s in ("brw", "cbur", "bur")}
+GROOVE = _load("groove.csv")
 SETS = {k: r["support"] for k, r in _load("sets.csv").items()}
 TABLES["btr"] = {k: r for k, r in TABLES["bur"].items() if k != "25"}     # p.802: no size 25 with the inside ring
 
@@ -93,11 +95,8 @@ class Support:
     bearing: str
     ring: str
     C: float = 0.0               # BTR, BTRM: face at L to the deeper wall of the ring groove
-
-    @property
-    def groove(self):
-        """Width and depth of the inside ring's groove, scaled; 0 without one."""
-        return int(self.C * 5 + 1e-9) / 10
+    groove_width: float = 0.0    # scaled from the drawing, not printed
+    groove_depth: float = 0.0
 
 
 @dataclass
@@ -114,7 +113,7 @@ class Unit:
 
 
 def _row(cls, row, **text):
-    values = {k: float(row[k]) for k in cls.__dataclass_fields__ if k not in ("no", "C") and k not in text}
+    values = {k: float(row[k]) for k in cls.__dataclass_fields__ if k not in ("no", "C", "groove_width", "groove_depth") and k not in text}
     return cls(no=row["key"], **values, **text)
 
 
@@ -126,7 +125,9 @@ def fixed_row(no):
 def support_row(series, no):
     row = TABLES[series][no]
     unit = _row(Support, row, bearing=row["bearing"], ring=row["ring"])
-    unit.C = float(row["C"]) if series == "btr" else 0.0
+    if series == "btr":
+        unit.C = float(row["C"])
+        unit.groove_width, unit.groove_depth = float(GROOVE[no]["width"]), float(GROOVE[no]["depth"])
     return unit
 
 

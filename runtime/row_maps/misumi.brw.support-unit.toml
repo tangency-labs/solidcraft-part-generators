@@ -48,6 +48,7 @@ off = "a placeholder: no active feature of these rows reads it"
 sbx = "a placeholder: no active feature of these rows reads it"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -96,6 +97,7 @@ off = "a placeholder: no active feature of these rows reads it"
 sbx = "a placeholder: no active feature of these rows reads it"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -148,6 +150,7 @@ sbw = "appearance: support bearing width"
 sbx = "appearance: support bearing place"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -200,6 +203,7 @@ sbw = "appearance: support bearing width"
 sbx = "appearance: support bearing place"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -252,6 +256,7 @@ sbw = "appearance: support bearing width"
 sbx = "appearance: support bearing place"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -300,6 +305,7 @@ sbw = "appearance: support bearing width"
 sbx = "appearance: support bearing place"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -348,6 +354,7 @@ sbw = "appearance: support bearing width"
 sbx = "appearance: support bearing place"
 C = "a placeholder: no active feature of these rows reads it"
 gw = "a placeholder: no active feature of these rows reads it"
+gd = "a placeholder: no active feature of these rows reads it"
 
 [[rows]]
 designs = ["support-unit"]
@@ -356,6 +363,10 @@ data = "bur.csv"
 key = "{key}"
 find = "{no}"
 codes = ["BTR{key}"]
+[rows.join.groove]
+data = "groove.csv"
+key = "{key}"
+find = "{no}"
 [rows.values]
 sd = 'd'
 sL = 'L'
@@ -370,7 +381,8 @@ sd2 = 'd2'
 sell = 'ell'
 off = '0'
 C = 'C'
-gw = 'floor(C*5)/10'
+gw = 'groove.width'
+gd = 'groove.depth'
 [rows.unchecked]
 part_type = "the type as typed; the reader test checks it"
 size_no = "the No. as typed; the reader test checks it"
