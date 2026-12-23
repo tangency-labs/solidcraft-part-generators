@@ -1,10 +1,10 @@
 key,form,material,surface,source,page,status
-RGEA,std,1045 carbon steel or equivalent,black oxide,S1504,1504,published
-RGEAR,economy,1045 carbon steel or equivalent,black oxide,S1504,1504,published
-RGEAB,std,free-cutting brass bar,none printed,S1504,1504,published
-RGEAS,std,304 stainless steel,none printed,S1504,1504,published
-RGEAM,std,MC nylon,none printed,S1504,1504,published
-RGEAMR,economy,MC nylon,none printed,S1504,1504,published
+RGEA,std,1045 carbon steel or equivalent,black oxide,S1504,1505,published
+RGEAR,economy,1045 carbon steel or equivalent,black oxide,S1504,1505,published
+RGEAB,std,free-cutting brass bar,none printed,S1504,1505,published
+RGEAS,std,304 stainless steel,none printed,S1504,1505,published
+RGEAM,std,MC nylon,none printed,S1504,1505,published
+RGEAMR,economy,MC nylon,none printed,S1504,1505,published
 RGEAL,position,1045 carbon steel or equivalent,black oxide,S1506,1506,published
 RGEABL,position,free-cutting brass,none printed,S1506,1506,published
 RGEASL,position,304 stainless steel,none printed,S1506,1506,published

@@ -1,5 +1,5 @@
 # Every row of data/standard.csv and data/configurable.csv builds at least once; the hole machinings and alterations rotate.
-# RGEAS1.0-300-Z: the counterbore touches the modeled root line (both unprinted tooth depth and printed d2 meet there).
+# RGEAS1.0-300-Z: the counterbore would touch the root line, so the root is drawn 0.01 mm higher (1.24 x module).
 RGEA1.0-100-N
 RGEAR1.0-100-N
 RGEA1.0-300-ST

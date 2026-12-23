@@ -1,4 +1,4 @@
-"""Spec check of an inserted rack against MISUMI 2019 US p.1504 and p.1506, read from data/ on its own (never the design's tables).
+"""Spec check of an inserted rack against MISUMI 2019 US p.1505 and p.1506, read from data/ on its own (never the design's tables).
 
 The sides are named from the page, not from the recipe. The rack lies along X from the datum end x = 0 (the machined end, on the
 left of the front view) to x = L. The teeth point to +Z from the flat bottom z = 0. The front view shows the face y = 0: the side
@@ -7,9 +7,11 @@ holes and counterbores start there. Holes are measured by their signed distance 
 import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
+from .catalogue import THREADS
 
 TOL = 1e-5
 DEPTH_TOL = 0.01
+MOST_THREADED = 3          # more holes than this are plain tap drill holes, the thread named in the description
 
 
 def _points(edge):
@@ -79,7 +81,7 @@ def _teeth(rows, part, edges, src):
         offsets.append(abs((x - gap) * math.copysign(1, slope) - pitch / 4))
     rows.num("flanks cross the pitch line h a quarter pitch from each gap center", 0, max(offsets, default=None), 1e-4, src)
     rows.rows.append((GAP, "tooth depth below the pitch line and root shape", "not printed", "-", "", src,
-                      "drawn at 1.25 x module, approximate; never checked"))
+                      "standard tooth form (1.25 x module), not printed; never checked"))
 
 
 def _placed(threads):
@@ -98,9 +100,10 @@ def _placed(threads):
 def _wanted_threads(part):
     """(name, axis index, printed coordinates {other index: value}, low end, high end, M) of every tapped hole the code orders."""
     out = []
-    if part.holes in ("A", "HT"):
+    threaded = len(part.positions) <= MOST_THREADED
+    if threaded and part.holes in ("A", "HT"):
         out += [(f"bottom hole {n}", 2, {0: x}, 0.0, 1.5 * part.thread, part.thread) for n, x in enumerate(part.positions, 1)]
-    if part.holes == "ST":
+    if threaded and part.holes == "ST":
         out += [(f"side hole {n}", 1, {0: x, 2: part.pitch_height / 2}, 0.0, 1.5 * part.thread, part.thread)
                 for n, x in enumerate(part.positions, 1)]
     if part.alteration:
@@ -126,7 +129,7 @@ def _threads(rows, part, threads, src):
         rows.true(f"{name}: position and depth M x {2 if axis == 0 else 1.5}", match is not None, src,
                   ", ".join(f"{'xyz'[k]} = {v:g}" for k, v in printed.items()) + f", {'xyz'[axis]} {low:g} to {high:g}")
         rows.eq(f"{name}: thread", f"M{m}", match[4] if match else None, src)
-    if wanted:
+    if wanted or part.positions and part.holes in ("A", "HT", "ST"):
         rows.rows.append((GAP, "tap drills, and the position of bottom and end holes across the width", "not printed", "-", "", src,
                           "appearance; never checked"))
 
@@ -141,6 +144,26 @@ def _rings(edges, axis_point, radius):
                 and max(p[1] for p in ps) - min(p[1] for p in ps) < TOL:
             out.add(round(ps[0][1], 4))
     return sorted(out)
+
+
+def _plain(rows, part, edges, src):
+    """Four or more tapped holes: no thread features, so each hole's mouth and end are measured on its tap drill."""
+    if len(part.positions) <= MOST_THREADED or part.holes not in ("A", "HT", "ST"):
+        return
+    radius = float(THREADS[f"M{part.thread}"]["tap_drill"]) / 2
+    side = part.holes == "ST"
+    for n, x in enumerate(part.positions, 1):
+        found = _rings(edges, (x, part.pitch_height / 2), radius) if side else _floor_rings(edges, (x, part.width / 2), radius)
+        rows.eq(f"{'side' if side else 'bottom'} hole {n}: position and depth M x 1.5 (plain hole)",
+                [0.0, round(1.5 * part.thread, 4)], found, src, f"x = {x:g}")
+    rows.rows.append((GAP, f"thread M{part.thread} of the {len(part.positions)} mounting holes", f"M{part.thread}", "-", "", src,
+                      "named in the description; no thread feature"))
+
+
+def _floor_rings(edges, axis_point, radius):
+    """The z stations of the circular edges of this radius around the line along Z through (x, y)."""
+    flipped = [{k: [p[0], p[2], p[1]] for k, p in zip(("start", "mid", "end"), ps)} for ps in map(_points, edges) if ps]
+    return _rings(flipped, axis_point, radius)
 
 
 def _bores(rows, part, faces, src):
@@ -175,6 +198,7 @@ def evaluate(part, measurement, faces, edges, threads=()):
         rows.num(name, spec, hi[i] - lo[i] if lo and hi else None, TOL, src)
     _teeth(rows, part, edges, src)
     _threads(rows, part, threads, src)
+    _plain(rows, part, edges, src)
     _bores(rows, part, faces, src)
     _counterbores(rows, part, edges, src)
     return rows

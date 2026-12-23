@@ -9,7 +9,7 @@ id = "S1504"
 sha256 = "3e022f3951e4419b28b8188c882436692af97c65ca3df38d1d27a81725b6b63d"
 catalogue = "MISUMI FA catalog 2019 US: Rack Gears (L Dimension Standard), pressure angle 20 degrees"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1504.pdf"
-pages = "1504 (the file holds pages 1504 and 1505; the rack gears are on the right-hand page)"
+pages = "1505 (the file holds pages 1504 and 1505; the rack gears are on the right-hand page, printed 1505)"
 
 [[source]]
 id = "S1506"
@@ -31,7 +31,7 @@ item = "Standard racks: module, nominal, effective teeth, L, P, W, H, h, hole pi
 value = ""
 source = ["S1504"]
 source_text = "printed table"
-page = "1504 table and Available Types"
+page = "1505 table and Available Types"
 status = "published"
 note = "data/standard.csv, data/sections.csv. The merged cells and the dots were read from the rendered page."
 
@@ -51,7 +51,7 @@ item = "Drawing: datum end at P/2 before the first crest; both ends on the stand
 value = ""
 source = ["S1504", "S1506"]
 source_text = "drawing label"
-page = "1504 Both Ends Machined Type drawings and Enlarged View of End Face; 1506 the same"
+page = "1505 Both Ends Machined Type drawings and Enlarged View of End Face; 1506 the same"
 status = "labelled"
 note = "The printed L of RGEA and RGEAR at nominal 100, and of modules 2.0 to 3.0 at nominal 300, is not a whole number of pitches. L is kept as printed, the datum end as drawn, and the far end follows."
 
@@ -61,7 +61,7 @@ item = "Holes: side holes and counterbores from the front face at h/2, bottom ho
 value = ""
 source = ["S1504", "S1506"]
 source_text = "drawing label"
-page = "1504 and 1506 hole drawings and notes"
+page = "1505 and 1506 hole drawings and notes"
 status = "labelled"
 note = "data/drawing.csv"
 
@@ -71,7 +71,7 @@ item = "End taps MC and WMC: M by module, depth M x 2 at height h/2, their A, F 
 value = ""
 source = ["S1504", "S1506"]
 source_text = "printed table"
-page = "1505 (same file as 1504) and 1506 Part Number Alterations"
+page = "1505 and 1506 Part Number Alterations"
 status = "published"
 note = "data/alterations.csv, data/drawing.csv. The side of the single end tap is the datum end, as drawn. Its position across the width is not printed; drawn at the middle."
 
@@ -81,7 +81,7 @@ item = "Tooth flanks: straight, 20 degrees, tooth thickness half the pitch on th
 value = ""
 source = ["S1504"]
 source_text = "derivation"
-page = "1504 pressure angle and module"
+page = "1505 pressure angle and module"
 status = "derived"
 note = "Basic rack of the printed module and pressure angle, without backlash."
 
@@ -103,4 +103,4 @@ source = []
 source_text = "drawing"
 page = "not printed as a dimension"
 status = "approximate"
-note = "The full-depth tooth, chosen so the rack runs with a gear whose tip reaches one module below the pitch line. The page's drawings are schematic. Never checked."
+note = "Standard tooth form, not printed: full depth, 1.25 x module, for the printed 20 degrees and module. The page's drawings are schematic. Drawn at 1.24 x module for RGEAS1.0-Z so the counterbore does not touch the root. Never checked."

@@ -1,7 +1,7 @@
-"""MISUMI rack gears (RGEA family of 2019 US p.1504, configurable RGEAL and LRGEA of p.1506): ordering-code parser and catalog values.
+"""MISUMI rack gears (RGEA family of 2019 US p.1505, configurable RGEAL and LRGEA of p.1506): ordering-code parser and catalog values.
 
 Every number is in data/*.csv with its source (sources.toml). Codes:
-  p.1504  <type><module>-<nominal>-<N|A|ST|Z>[-MC<M>|-WMC<M>]
+  p.1505  <type><module>-<nominal>-<N|A|ST|Z>[-MC<M>|-WMC<M>]
   p.1506  <type><module><N|HT|ST|Z>-<L>[-A<a>[-B<b>[-C<c>]]][-MC<M>|-WMC<M>]     (RGEAL, RGEABL, RGEASL, RGEAML)
           <type><module><N|HT|ST|Z>-<L>[-K<k>-B<b>][-MC<M>|-WMC<M>]              (LRGEA, LRGEAS)
 """
@@ -156,7 +156,9 @@ def _configurable(name, typ, form, module, tail, fields, page):
     length = _number(fields[1])
     low, high = int(row["l_min"]), int(row["l_max"])
     if not low <= length <= high:
-        raise ValueError(f"{name}: L {length} mm is outside the printed range {low} to {high} mm {page}")
+        more = "; the drawing heading says 980 or 1980 and the example uses 1800, so longer racks are left out" \
+            if form == "count" and length > high else ""
+        raise ValueError(f"{name}: L {length} mm is outside the printed range {low} to {high} mm{more} {page}")
     rest = fields[2:]
     if tail == "N":
         if rest:
@@ -224,7 +226,7 @@ def _altered(name, rack, module, page):
         elif rack.positions[0] < clear:
             raise ValueError(f"{name}: with {rack.alteration} the page requires F of at least {clear} mm {page}")
     if rack.alteration == "WMC" and rack.length < 2 * DRAWING["end_factor"] * rack.end_thread + 1:
-        raise ValueError(f"{name}: the two end taps would meet; that part is not modeled {page}")
+        raise ValueError(f"{name}: the two end taps would meet; our own limit, not the catalog's: that part is not modeled {page}")
 
 
 def _fits(name, rack, page):
@@ -235,7 +237,7 @@ def _fits(name, rack, page):
     edges = [rack.positions[0], rack.length - rack.positions[-1]]
     steps = [b - a for a, b in zip(rack.positions, rack.positions[1:])]
     if min(edges) < radius + 0.1 or steps and min(steps) < 2 * radius + 0.1:
-        raise ValueError(f"{name}: a hole would break out of an end face or into the next hole; that part is not modeled {page}")
+        raise ValueError(f"{name}: a hole would open an end face or run into the next hole; our own limit, not the catalog's: that part is not modeled {page}")
 
 
 if __name__ == "__main__":

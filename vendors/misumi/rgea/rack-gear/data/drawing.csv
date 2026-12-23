@@ -1,7 +1,7 @@
 key,value,meaning,source,page,status
-pressure_angle,20,"pressure angle, degrees",S1504,1504,published
-tap_factor,1.5,side and bottom tapped hole depth over M,S1504,1504,labelled
-end_factor,2,end tapped hole depth over M,S1504,1504,labelled
+pressure_angle,20,"pressure angle, degrees",S1504,1505,published
+tap_factor,1.5,side and bottom tapped hole depth over M,S1504,1505,labelled
+end_factor,2,end tapped hole depth over M,S1504,1505,labelled
 pos_min,5,"smallest hole position A, B, C",S1506,1506,published
 pos_max,475,"largest hole position A, B, C",S1506,1506,published
 pos_margin,5,A+B+C is at most L less this,S1506,1506,published
@@ -9,4 +9,4 @@ end_clear,30,"smallest A, F and L-A-B-C next to an end tap",S1506,1506,published
 f_min,15,smallest F of the number of holes type,S1506,1506,published
 b_min,50,smallest hole pitch B,S1506,1506,published
 b_max,500,largest hole pitch B,S1506,1506,published
-dedendum,1.25,tooth depth below the pitch line over the module; not printed for the rack,S1504,1504,approximate
+dedendum,1.25,tooth depth below the pitch line over the module; not printed for the rack,S1504,1505,approximate

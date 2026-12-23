@@ -18,7 +18,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S1504 | MISUMI FA catalog 2019 US: Rack Gears (L Dimension Standard), pressure angle 20 degrees | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1504.pdf | 1504 (the file holds pages 1504 and 1505; the rack gears are on the right-hand page) |
+| S1504 | MISUMI FA catalog 2019 US: Rack Gears (L Dimension Standard), pressure angle 20 degrees | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1504.pdf | 1505 (the file holds pages 1504 and 1505; the rack gears are on the right-hand page, printed 1505) |
 | S1506 | MISUMI FA catalog 2019 US: Rack Gears (L Dimension Configurable / One End Machined) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1506_001.pdf | 1506 |
 | S2409 | MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12 | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf | 2409 |
 
@@ -26,12 +26,12 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
-| 1 | Standard racks: module, nominal, effective teeth, L, P, W, H, h, hole pitch B, M, d1, d2, Z1, number of holes K and the hole machinings offered; economy values in parentheses |  | S1504 | 1504 table and Available Types | published |
+| 1 | Standard racks: module, nominal, effective teeth, L, P, W, H, h, hole pitch B, M, d1, d2, Z1, number of holes K and the hole machinings offered; economy values in parentheses |  | S1504 | 1505 table and Available Types | published |
 | 2 | Configurable racks: types, modules, L ranges, P, W, H, h, d1, d2, Z1, M, hole machinings and K ranges |  | S1506 | 1506 Hole Position Configurable and Number of Holes Configurable tables | published |
-| 3 | Drawing: datum end at P/2 before the first crest; both ends on the standard racks, one end on the configurable ones. h is the height of the pitch line and H of the tips, from the bottom |  | S1504;S1506 | 1504 Both Ends Machined Type drawings and Enlarged View of End Face; 1506 the same | labelled |
-| 4 | Holes: side holes and counterbores from the front face at h/2, bottom holes from below, M depth M x 1.5; F = (L - B x (K - 1)) / 2; positions A, B, C from the machined end, limits A+B+C at most L-5 and F at least 15 |  | S1504;S1506 | 1504 and 1506 hole drawings and notes | labelled |
-| 5 | End taps MC and WMC: M by module, depth M x 2 at height h/2, their A, F and L-A-B-C limits, and no M4 in stainless steel at module 1.0 |  | S1504;S1506 | 1505 (same file as 1504) and 1506 Part Number Alterations | published |
-| 6 | Tooth flanks: straight, 20 degrees, tooth thickness half the pitch on the pitch line |  | S1504 | 1504 pressure angle and module | derived |
+| 3 | Drawing: datum end at P/2 before the first crest; both ends on the standard racks, one end on the configurable ones. h is the height of the pitch line and H of the tips, from the bottom |  | S1504;S1506 | 1505 Both Ends Machined Type drawings and Enlarged View of End Face; 1506 the same | labelled |
+| 4 | Holes: side holes and counterbores from the front face at h/2, bottom holes from below, M depth M x 1.5; F = (L - B x (K - 1)) / 2; positions A, B, C from the machined end, limits A+B+C at most L-5 and F at least 15 |  | S1504;S1506 | 1505 and 1506 hole drawings and notes | labelled |
+| 5 | End taps MC and WMC: M by module, depth M x 2 at height h/2, their A, F and L-A-B-C limits, and no M4 in stainless steel at module 1.0 |  | S1504;S1506 | 1505 and 1506 Part Number Alterations | published |
+| 6 | Tooth flanks: straight, 20 degrees, tooth thickness half the pitch on the pitch line |  | S1504 | 1505 pressure angle and module | derived |
 | 7 | Coarse pitch and tap drill of M3 to M10 |  | S2409 | 2409 M x P (Coarse) table | derived |
 | 8 | Tooth depth 1.25 x module below the pitch line, sharp root | 1.25 |  | not printed as a dimension | approximate |
 
@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 6 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:5a193c01e97a70ddf5de9a818bef319644126e79f9bb4dd403c5c1354d3082ea` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:11aaedf4f0d5b3f656b3b019a0ec51e38dbcd03f12c31e823d611585944794dd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,13 +61,15 @@ Sources hash: `sha256:5a193c01e97a70ddf5de9a818bef319644126e79f9bb4dd403c5c1354d
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The tooth depth below the pitch line is not printed: it is drawn at 1.25 x module (the full-depth tooth of the matching spur gears), with a sharp root, and is never checked.
+- The tooth depth below the pitch line is not printed: it is drawn as the standard tooth form (not printed): full depth, 1.25 x module below the pitch line for the printed 20 degrees and module, with a sharp root, and is never checked. For the 6.5 counterbore of RGEAS1.0-300-Z and -500-Z it is drawn at 1.24 x module, so that 0.01 mm of material stays between counterbore and root.
 - Where the printed L of RGEA and RGEAR is not a whole number of pitches (nominal 100 in every module and nominal 300 in modules 2.0 to 3.0), the datum end is cut at P/2 as drawn and L is as printed, so the far end does not end at P/2 and the printed number of effective teeth is not checked.
 - The economy types RGEAR and RGEAMR have no printed tooth position along the length; the teeth start as on the machined types.
 - The configurable types have one machined end, at x = 0; where the teeth stand at the other end is not printed.
 - The position of the end taps (MC, WMC) across the width is not printed; they are drawn at the middle.
-- Accumulated pitch error, P tolerance, material and surface treatment are not geometry and are never checked. Tap drills are derived from the coarse pitch and never checked.
-- Hole positions that would break out of an end face or into the next hole, and number-of-holes lengths above 980 mm, are refused.
+- Accumulated pitch error, P tolerance, accuracy class, material and surface treatment are not geometry and are never checked; the page says MC nylon dimensions may change with the operating environment. Tap drills are derived from the coarse pitch and never checked.
+- Hole machinings with more than three holes (the number-of-holes types, and six holes on the 1000 mm RGEAS) show plain tap drill holes: the thread is named in the description and there is no thread feature.
+- Our own limit, not the catalog's: hole positions that would open an end face or run into the next hole, and two end taps that would meet, are refused.
+- Number-of-holes lengths above 980 mm are refused: the table ends at 980, while the drawing heading says 980 or 1980 and the example uses 1800.
 
 ## Stamp stored on a placed part
 
@@ -76,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.rgea.rack-gear",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5a193c01e97a70ddf5de9a818bef319644126e79f9bb4dd403c5c1354d3082ea"
+  "sources_hash": "sha256:11aaedf4f0d5b3f656b3b019a0ec51e38dbcd03f12c31e823d611585944794dd"
 }
 ```
 

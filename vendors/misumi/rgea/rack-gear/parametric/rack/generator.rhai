@@ -1,4 +1,4 @@
-// MISUMI rack gears: 2019 US catalog p.1504 (standard lengths) and p.1506 (configurable). The checker gives the same words (src/catalogue.py).
+// MISUMI rack gears: 2019 US catalog p.1505 (standard lengths) and p.1506 (configurable). The checker gives the same words (src/catalogue.py).
 fn num(value) {
     if value == () { refuse("invalid", "a table value the reader needs is missing: the cell has no value"); }
     if type_of(value) == "string" { return parse_float(value); }
@@ -176,7 +176,11 @@ fn configurable(name, typ, form, modcode, tail, fields, page) {
     if length < low || length > high {
         let text = "L " + length.to_string() + " mm is outside the printed range ";
         text += low.to_string() + " to " + high.to_string();
-        say(name, text + " mm", page);
+        text += " mm";
+        if form == "count" && length > high {
+            text = text + "; the drawing heading says 980 or 1980 and the example uses 1800, so longer racks are left out";
+        }
+        say(name, text, page);
     }
     let rest = [];
     for i in 2..fields.len() { rest.push(fields[i]); }
@@ -234,7 +238,7 @@ fn check_altered(name, typ, form, modcode, spec, alt, end_m, page) {
     let factor = num(table("drawing", "end_factor", "value"));
     let needed = 2.0 * factor * end_m.to_float() + 1.0;
     if alt == "WMC" && spec.length < needed {
-        say(name, "the two end taps would meet; that part is not modeled", page);
+        say(name, "the two end taps would meet; our own limit, not the catalog's: that part is not modeled", page);
     }
 }
 fn check_fits(name, spec, size, page) {
@@ -247,7 +251,7 @@ fn check_fits(name, spec, size, page) {
     for i in 1..positions.len() {
         if positions[i] - positions[i - 1] < 2.0 * radius + 0.1 { bad = true; }
     }
-    if bad { say(name, "a hole would break out of an end face or into the next hole; that part is not modeled", page); }
+    if bad { say(name, "a hole would open an end face or run into the next hole; our own limit, not the catalog's: that part is not modeled", page); }
 }
 fn mounting(spec, size, form) {             // the parameters of the mounting holes
     let holes = spec.holes;
@@ -267,31 +271,31 @@ fn mounting(spec, size, form) {             // the parameters of the mounting ho
     } else if count > 1 {
         repeat = count;
     }
+    if count > 2 { third = positions[2] - positions[0]; }
+    let p = #{ x1: x1, rep_s: step, third_s: third, rep_n: repeat };
     let bottom = count > 0 && (holes == "A" || holes == "HT");
     let side = count > 0 && holes == "ST";
     let bored = count > 0 && holes == "Z";
-    let p = #{ x1: x1, rep_s: step, third_s: third, rep_n: repeat };
-    let flags = #{ bot_on: 0, bot_rep: 0, bot_third: 0, bot_m: 0, bot_rm: 0, bot_tm: 0, side_on: 0, side_rep: 0, side_third: 0, side_m: 0, side_rm: 0, side_tm: 0, cb_on: 0, cb_rep: 0, cb_third: 0 };
+    let flags = #{ bot_h1: 0, bot_h2: 0, bot_h3: 0, bot_many: 0, bot_m1: 0, bot_m2: 0, bot_m3: 0,
+                   side_h1: 0, side_h2: 0, side_h3: 0, side_many: 0, side_m1: 0, side_m2: 0, side_m3: 0,
+                   cb_on: 0, cb_rep: 0, cb_third: 0 };
     for key in flags.keys() { p[key] = flags[key]; }
-    let more = 0;
-    if count > 1 { more = 1; }
-    let last = 0;
-    if has_third { last = 1; }
     let kind = "";
     if bottom { kind = "bot"; }
     if side { kind = "side"; }
-    if kind != "" {
-        p[kind + "_on"] = 1;
-        p[kind + "_rep"] = more;
-        p[kind + "_third"] = last;
-        p[kind + "_m"] = size;
-        p[kind + "_rm"] = more * size;
-        p[kind + "_tm"] = last * size;
+    if kind != "" && count <= 3 {
+        for n in 1..count + 1 {
+            p[kind + "_h" + n.to_string()] = 1;
+            p[kind + "_m" + n.to_string()] = size;
+        }
+    } else if kind != "" {
+        p[kind + "_h1"] = 1;
+        p[kind + "_many"] = 1;
     }
     if bored {
         p.cb_on = 1;
-        p.cb_rep = more;
-        p.cb_third = last;
+        if count > 1 { p.cb_rep = 1; }
+        if has_third { p.cb_third = 1; }
     }
     p
 }
@@ -375,10 +379,21 @@ fn build(typ, name, form, modcode, spec, size, alt, end_m, page) {
         params.end_m = end_m;
         if alt == "WMC" { params.far_m = end_m; }
     }
+    params.ded = 1.25;
+    let pitch_line = num(table("sections", section, "h"));
+    if spec.holes == "Z" && pitch_line / 2.0 + params.cb_d2 / 2.0 > pitch_line - 1.25 * mod_value - 0.005 {
+        params.ded = 1.24;                  // 0.01 mm x module of material between the counterbore and the root
+    }
     let material = table("types", typ, "material");
     let desc = "MISUMI " + name + " rack gear, module " + modcode;
     desc += ", 20 deg pressure angle, 2019 US catalog p." + page;
-    desc += ". The tooth depth below the pitch line (1.25 x module) is not printed and is approximate.";
+    desc += ". Tooth depth below the pitch line is not printed: standard tooth form (";
+    desc += params.ded.to_string() + " x module).";
+    let holes = spec.positions.len();
+    if holes > 3 && spec.holes != "Z" {
+        desc += " The " + holes.to_string() + " tapped holes M" + size.to_string();
+        desc += " are drawn as plain tap drill holes, without thread features.";
+    }
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let props = #{ part_number: name, material: material, surface: table("types", typ, "surface"), description: desc };
     #{ configuration: section, parameters: params, properties: props }

@@ -16,7 +16,7 @@ cat, checker = GEN.module('catalogue'), GEN.module('check')
 READER = rhai_reader.readers(GEN.dir)['rack']
 RECIPE = json.loads((PKG / 'rack.recipe.json').read_text())['commands']
 
-# 2019 US p.1504, typed from the page: module -> nominal: (teeth, L, economy teeth, economy L)
+# 2019 US p.1505, typed from the page: module -> nominal: (teeth, L, economy teeth, economy L)
 STEEL = {'1.0': {100: (30, 98.43, 29, 98), 300: (95, 298.45, 94, 303), 500: (159, 499.51, 159, 505)},
          '1.5': {100: (21, 97.64, 20, 101), 300: (63, 296.88, 62, 303), 500: (106, 499.51, 105, 505)},
          '2.0': {100: (15, 96.85, 14, 98), 300: (47, 296.85, 46, 303), 500: (79, 496.37, 79, 505)},
@@ -112,16 +112,29 @@ def built(code):
                 faces.append({'cylinder': {'radius': radius, 'origin': [x + dx, 0, z], 'axis': [0, 1, 0]}})
                 for y in (y0, y1):
                     edges.append({'start': [x + dx + radius, y, z], 'mid': [x + dx - radius, y, z], 'end': [x + dx, y, z + radius]})
-        if c['command'] == 'solid.cylinder' and name.endswith('Drill'):
+        if c['command'] == 'solid.cylinder' and 'Drill' in name:
             base = [at(v) for v in p['base']]
             axis = [1 if a == p['axis'] else 0 for a in 'XYZ']
             for dx in shifts(name):
-                faces.append({'cylinder': {'radius': at(p['diameter']) / 2, 'origin': [base[0] + dx, base[1], base[2]], 'axis': axis}})
+                radius = at(p['diameter']) / 2
+                faces.append({'cylinder': {'radius': radius, 'origin': [base[0] + dx, base[1], base[2]], 'axis': axis}})
+                if axis[0]:
+                    continue
+                for station in (0.0, at(p['height']) - 1):     # the mouth and the end of the drill
+                    center = [base[0] + dx, base[1], base[2]]
+                    center[axis.index(1)] = station
+                    side = 2 if axis[1] else 1
+                    other = [center[0], center[1], center[2]]
+                    other[side] += radius
+                    edges.append({'start': [center[0] + radius, center[1], center[2]],
+                                  'mid': [center[0] - radius, center[1], center[2]], 'end': other})
         if c['command'] == 'solid.thread':
             for prefix, drill, axis in (('BotTap', 'BotDrill', 2), ('SideTap', 'SideDrill', 1), ('LeftTap', 'LeftDrill', 0),
                                         ('RightTap', 'RightDrill', 0)):
                 if not name.startswith(prefix):
                     continue
+                if prefix in ('BotTap', 'SideTap'):
+                    drill += name[len(prefix)]                  # one drill and one thread per hole
                 assert drill not in off, (name, 'thread without its hole')
                 base = [at(v) for v in features[drill]['params']['base']]
                 depth = at(p['length'])
@@ -158,12 +171,29 @@ class Printed(unittest.TestCase):
         for table in (cat.STANDARD, cat.CONFIGURABLE):
             for key, row in table.items():
                 section = cat.SECTIONS[row['section']]
-                root = float(section['h']) - 1.25 * float(section['module'])
                 if 'Z' in row['holes']:
-                    self.assertLessEqual(float(section['h']) / 2 + float(row['d2']) / 2, root, key)
                     self.assertLess(float(row['Z1']), float(section['W']), key)
                 if 'ST' in row['holes']:
                     self.assertLess(1.5 * int(row['M'][1:]), float(section['W']), key)
+
+    def test_a_counterbore_never_just_touches_the_root(self):
+        codes = [f"{r['type']}{r['module']}-{r['nominal']}-Z" for r in cat.STANDARD.values() if 'Z' in r['holes']]
+        codes += [f"{r['type']}{r['module']}Z-{r['l_max']}{'-K2-B200' if r['type'].startswith('LRGEA') else '-A30'}"
+                  for r in cat.CONFIGURABLE.values() if 'Z' in r['holes']]
+        lowered = set()
+        for code in codes:
+            values = values_of(code)[0]
+            wall = values['root_z'] - values['pitch_h'] / 2 - values['cb_d2'] / 2
+            self.assertGreater(wall, 0.009, code)
+            if values['ded'] != 1.25:
+                lowered.add(code)
+        self.assertEqual(lowered, {'RGEAS1.0-300-Z', 'RGEAS1.0-500-Z'})
+        self.assertEqual(values_of('RGEAS1.0-300-ST')[0]['ded'], 1.25)
+
+    def test_the_standard_lengths_cite_page_1505(self):
+        for table, page in ((cat.STANDARD, '1505'), (cat.CONFIGURABLE, '1506')):
+            self.assertEqual({r['page'] for r in table.values()}, {page})
+        self.assertEqual({r['page'] for r in cat.TYPES.values()}, {'1505', '1506'})
 
 
 class Readers(unittest.TestCase):
@@ -197,7 +227,8 @@ class Readers(unittest.TestCase):
                      'RGEAL2.0Z-300-A50-B100-C100-MC4'):
             self.agree(code)
         # p.1506 prints this example at 1800 mm, but its table ends at 980 mm
-        self.agree('LRGEA2.0ST-1800-K8-B200', 'outside the printed range 500 to 980 mm')
+        for text in ('outside the printed range 500 to 980 mm', 'the drawing heading says 980 or 1980'):
+            self.agree('LRGEA2.0ST-1800-K8-B200', text)
 
     def test_refusals(self):
         for code, message in (
@@ -223,7 +254,8 @@ class Readers(unittest.TestCase):
                 ('RGEAL2.0HT-300-A50-C50', 'write the hole positions'),
                 ('RGEAL2.0HT-480-A4', 'range 5 to 475'),
                 ('RGEAL2.0HT-300-A100-B100-C96', 'at most L less 5 mm'),
-                ('RGEAL3.0Z-100-A5', 'break out of an end face'),
+                ('RGEAL3.0Z-100-A5', "open an end face or run into the next hole; our own limit, not the catalog's"),
+                ('RGEAL3.0N-20-WMC6', "our own limit, not the catalog's"),
                 ('RGEAL3.0Z-300-A50-B10', 'into the next hole'),
                 ('LRGEA1.0ST-600-K7-B50', 'range 2 to 6'),
                 ('LRGEA2.0ST-600-K2-B49', 'range 50 to 500'),
@@ -245,6 +277,22 @@ class Readers(unittest.TestCase):
                      'LRGEA2.0HT-600-K3-B270-MC4', 'LRGEA2.0ST-600-K12-B50', 'RGEAL1.0N-20'):
             self.agree(code)
 
+    def test_one_thread_per_hole_up_to_three_and_plain_holes_beyond(self):
+        for code, holes, threads in (('RGEA1.0-500-A', 3, 3), ('RGEAL2.0ST-300-A50-B100-C90', 3, 3),
+                                     ('RGEA1.0-300-ST', 2, 2), ('RGEAS3.0-1000-A', 6, 0), ('LRGEA3.0HT-980-K12-B80', 12, 0)):
+            model = built(code)
+            self.assertEqual(len(GEN.parse(code).positions), holes, code)
+            self.assertEqual(len(model[3]), threads, code)
+            self.assertEqual(sum(1 for f in model[1] if f['cylinder']['axis'][0] == 0), holes, code)
+            text = READER.parse(code)[0]['properties']['description']
+            self.assertEqual('without thread features' in text, holes > 3, code)
+
+    def test_no_thread_feature_is_patterned(self):
+        threads = {c['params']['name'] for c in RECIPE if c['command'] == 'solid.thread'}
+        for c in RECIPE:
+            if c['command'] == 'solid.pattern.rectangular':
+                self.assertFalse(threads & set(c['params']['features']), c['params']['name'])
+
     def test_reader_budgets(self):
         source = (PKG / 'generator.rhai').read_text()
         self.assertEqual(rhai_static.check(source), [])
@@ -255,7 +303,8 @@ class Model(unittest.TestCase):
              'RGEAS1.0-300-ST', 'RGEAR2.5-300-N', 'RGEAMR3.0-500-N', 'RGEAB0.5-300-N', 'RGEAM1.0-500-A',
              'RGEAL2.0Z-300-A50-B100-C100-MC4', 'RGEAL2.5HT-300-A50-B100-C100', 'RGEAL1.0ST-200-A40-B90', 'RGEASL1.0HT-100-A35',
              'RGEAML0.8N-280', 'RGEAL3.0N-20', 'RGEAL3.0N-477', 'LRGEA3.0Z-980-K12-B80', 'LRGEA1.0HT-600-K3-B200-WMC3',
-             'LRGEAS2.0ST-500-K2-B100')
+             'LRGEAS2.0ST-500-K2-B100', 'RGEAS1.0-300-Z', 'RGEAS3.0-1000-A', 'RGEAS2.5-1000-ST', 'LRGEA3.0HT-980-K12-B80',
+             'RGEAL2.0ST-300-A50-B100-C90')
 
     def test_the_recipe_passes_the_check(self):
         for code in self.CODES:
@@ -285,6 +334,14 @@ class Model(unittest.TestCase):
         swapped = {'bodies': [{'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [296.85, 25, 20]}}]}
         self.assertIn('W width', failed('RGEA2.0-300-A', (swapped, faces, edges, threads)))
         self.assertIn('tapped holes', failed('RGEA2.0-300-A', (measurement, faces, edges, threads[:-1])))
+
+    def test_a_plain_hole_in_the_wrong_place_or_depth_fails(self):
+        for code in ('LRGEA3.0HT-980-K12-B80', 'RGEAS3.0-1000-ST'):
+            measurement, faces, edges, threads = built(code)
+            x = GEN.parse(code).positions[0]
+            moved = [{k: [p[0] + 1 if abs(p[0] - x) < 9 and p[2] < 30 and e['start'][2] < 20 else p[0], p[1], p[2]]
+                      for k, p in e.items()} for e in edges]
+            self.assertTrue(any('plain hole' in n for n in failed(code, (measurement, faces, moved, threads))), code)
 
     def test_the_far_end_is_a_declared_gap_where_the_length_is_no_whole_number_of_pitches(self):
         rows = checker.evaluate(GEN.parse('RGEA1.0-100-N'), *built('RGEA1.0-100-N')).rows
