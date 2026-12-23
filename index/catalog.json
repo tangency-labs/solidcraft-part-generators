@@ -1957,7 +1957,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.6.1",
+   "version": "0.6.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2198,7 +2198,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Reviewed",
-   "sources_hash": "sha256:e3697e74212c7c2eeba91c1c5a35db97e1b970d9000b637fe78c13e5a0e17cf9"
+   "sources_hash": "sha256:8fb8e272d6924dfd11cd7423939daa06ca26b8323e3f9567e95066d72965a594"
   },
   {
    "id": "misumi.jln.lock-nut",
