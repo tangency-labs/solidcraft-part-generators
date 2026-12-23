@@ -63,7 +63,7 @@ def evaluate(part, measurement, faces, edges=()):
     got = sorted({c for c in map(flat_circle, edges) if c})
     rows.eq("circle edges: d2 on the S face, 90 degree countersink d1 on the N face", sorted((z, d) for z, d in want), got, src)
     rows.eq("one countersink cone", 1, sum(f.get("surface_type") == "cone" for f in faces), src)
-    rows.num("volume", volume(part), body.get("volume"), .05, src)
+    rows.num("volume", volume(part), body.get("volume_mm3"), .05, src)
     rows.rows.append((GAP, "magnetization, N and S marking", "printed", "-", "", src, "not modeled"))
     rows.rows.append((GAP, f"accessory flat head screw {part.screw}", "printed", "-", "", src, "not modeled"))
     rows.rows.append((GAP, "tolerances and nickel plating", "printed", "-", "", src, "nominal values only"))
