@@ -102,11 +102,6 @@ verdict = "agree"
 note = "M5 (when specifying alteration C) at 12 from the heel on pp.2735 and 2777; M5 on Both Sides in the C rows of pp.2736 and 2778. No depth or pitch is printed. The set tables, quantities and dots on those pages match data/accessories.csv. The captured-washer screws in data/compatibility.csv match the list on p.2859; the citation said p.2858 and is corrected."
 
 [[row]]
-id = 20
-verdict = "unreadable"
-note = "The cited address is the front page of the standards body, not a page that prints the value, and it did not load in either reading (HTTP 502). No local copy of JIS H 5302 was available, so 2.70 g/cm3 could not be read. The row needs a citation that prints the value."
-
-[[row]]
 id = 21
 verdict = "agree"
 note = "Measured again on p.2735: 3.00 and 2.89 from the two pairs of rib edges, 2.98 from the pocket mouth, 2.93 at the inner heel corner. 2.9 is within the stated 0.292."

@@ -1,8 +1,8 @@
 # HIWIN QE quiet low-profile guideway
 
-`hiwin.qe.guideway` 0.2.0 models blocks and assemblies of one through
+`hiwin.qe.guideway` 0.2.2 models blocks and assemblies of one through
 four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
-printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
+printed pages 108-118. The guarantee level is in `PROVENANCE.md`. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 

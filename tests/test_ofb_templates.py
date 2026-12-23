@@ -21,6 +21,17 @@ class ReaderTemplates(unittest.TestCase):
                 rows = {row['key']: row for row in csv.DictReader(stream)}
             yield folder, template, rows
 
+    def test_outer_end_radius_only_where_the_page_prints_one(self):
+        # p.443 prints R0.2-0.3 for MPBZU; the SHFZ (p.449) and MPGZ (p.446) drawings print no outer end radius.
+        with (ROOT / 'data/end-profile-values.csv').open(newline='') as stream:
+            values = {row['key']: row['end_outer_r'] for row in csv.DictReader(stream)}
+        for key, value in values.items():
+            with self.subTest(key=key):
+                if key.startswith(('SHFZ', 'MPGZ')):
+                    self.assertEqual(value, '')
+                else:
+                    self.assertEqual(value, '0.25' if key.startswith('MPBZU') else '0')
+
     def test_choices_cover_only_design_table_types(self):
         import re
         for folder, template, rows in self.designs():
