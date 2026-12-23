@@ -1,0 +1,75 @@
+id = "misumi.cbbt.cover-screw"
+name = "MISUMI cover screws (CBBT, FCBBS, FGUTM, FGUTS, FRNCS, GUTBG and GUTBT)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CBBT5-20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cover screw", "Captive screw", "CBBT", "FCBBS", "FGUTM", "FGUTS", "FRNCS", "GUTBG", "GUTBT"]
+keywords = ["cover screw", "captive screw", "relieved shank", "button head", "low head", "extra low head", "socket head", "knurled", "thumb screw", "M3"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "button-cover-screw-fixed"
+generator  = "button-cover-screw"
+pattern    = '^(?P<type>CBBT)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["CBBT5-20", "CBBT3-8"]
+negative_examples = ["CBBT5", "CBBT5-6-20", "CB5-20"]
+
+[[declares.matches]]
+id         = "button-cover-screw"
+generator  = "button-cover-screw"
+pattern    = '^(?P<type>FCBBS)(?P<size>\d{1,2})-(?P<thread>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", thread_length = "{thread}", length = "{length}" }
+examples          = ["FCBBS5-10-25"]
+negative_examples = ["FCBBS5-25", "FCBBS5-10-25-1"]
+
+[[declares.matches]]
+id         = "socket-cover-screw"
+generator  = "socket-cover-screw"
+pattern    = '^(?P<type>FGUTM|FGUTS|GUTBG|GUTBT)(?P<size>\d{1,2})-(?P<thread>\d{1,2}(?:\.\d)?)-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", thread_length = "{thread}", length = "{length}" }
+examples          = ["GUTBG5-3-16", "GUTBT8-10-20", "FGUTM6-8-20", "GUTBG3-3.5-8"]
+negative_examples = ["GUTBG5-16", "FGUT6-8-20"]
+
+[[declares.matches]]
+id         = "knurled-cover-screw"
+generator  = "knurled-cover-screw"
+pattern    = '^(?P<type>FRNCS)(?P<size>\d{1,2})-(?P<thread>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", thread_length = "{thread}", length = "{length}" }
+examples          = ["FRNCS6-8-20"]
+negative_examples = ["FRNCS6-20"]
+
+[inputs]
+part_type = { choices = ["CBBT", "FCBBS", "FGUTM", "FGUTS", "FRNCS", "GUTBG", "GUTBT"] }
+size_code = { choices = ["3", "4", "5", "6", "8"] }
+thread_length = { min = 2, max = 45 }
+length = { min = 4, max = 50 }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder at the major diameter M: no helix, pitch or run-out. The catalog says coarse thread for GUTBG and GUTBT only. The chamfer at the tip is drawn without a size and is left out.",
+  "FGUTM and FGUTS: the depth of the hexagon is not printed. It is scaled from the drawing (0.5996 of the head height E, rounded down to 0.1 mm: 1.7, 2.3, 2.9, 3.5 and 4.7 mm for M3 to M8) and never dimension-checked.",
+  "GUTBG: the printed t is the largest depth, to the tip of the cone under the hexagon. The depth to the hexagon's flat floor is not printed. It is scaled from the drawing (the smaller result against E and t, rounded down to 0.1 mm: 1.5 mm for M3, 1.8 mm for M4 to M8) and never dimension-checked.",
+  "The cone under the hexagon is drawn for every type with a socket and is not modeled. CBBT and FCBBS are drawn at the printed minimum depth C, GUTBT at the printed maximum depth t, both to the flat floor.",
+  "CBBT and FCBBS: the flat top of the button head is scaled from the drawing (2.4, 3.3, 4.2, 4.9 and 6.9 mm for M3 to M8), and the head curve is one arc from its edge to the rim at the seat. The printed A, B, C and E are checked; the curve is not. E is a maximum and the head is drawn at it.",
+  "FRNCS: the knurl is not modeled; the head is a plain cylinder at the printed A1. No round is printed between its collar and the shank, so the corner is sharp.",
+  "FGUTM and FGUTS: the chamfer on the head's top edge is drawn without a size and is left out.",
+  "The shank is drawn at the nominal d; the printed limits are d 0/-0.3 mm. When the thread length equals L, which the page allows for the types with configurable lengths, the thread reaches the head and there is no shank and no round.",
+  "Material, surface treatment and strength class are stated as printed and never checked. The tensile breaking loads of p.2401 are reference values and are left out. The catalog prints no weight, so there is no mass check. No washer or ring is printed as supplied with these screws."
+]

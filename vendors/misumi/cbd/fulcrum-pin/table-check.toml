@@ -1,0 +1,372 @@
+# Catalog spread 954-955, one PDF page. The standard tables give A, E and F by head style; the configurable table and the
+# PC table give the sizes by D. Lists spread over many columns (listed L, A choices, types) are not read by this tool.
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1"
+page = 954
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [150, 370, 540, 443]
+header_y = [434, 441]
+body_y = [370, 430]
+key_x = [154, 166]
+shared_distance = 60
+row_page = "954"
+merged_columns = ["A", "E", "F"]
+body_x = [340, 540]
+anchors = ["(Coarse Thread)", "˜"]
+row_filter = { style = "slot" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"F" = "F"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1"
+page = 954
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [150, 270, 540, 343]
+header_y = [334, 342]
+body_y = [270, 330]
+key_x = [154, 166]
+shared_distance = 60
+row_page = "954"
+merged_columns = ["A", "E", "F"]
+body_x = [340, 540]
+anchors = ["(Coarse Thread)", "˜"]
+row_filter = { style = "socket" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"F" = "F"
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1"
+page = 954
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [150, 170, 540, 244]
+header_y = [235, 243]
+body_y = [170, 232]
+key_x = [154, 166]
+shared_distance = 60
+row_page = "954"
+merged_columns = ["A", "E", "F"]
+body_x = [340, 540]
+anchors = ["(Coarse Thread)", "˜"]
+row_filter = { style = "open" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"F" = "F"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 955
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [720, 295, 1110, 428]
+header_y = [420, 428]
+body_y = [295, 415]
+key_x = [720, 740]
+shared_distance = 60
+row_page = "955"
+merged_columns = ["M", "run_l", "slot_w", "sock_b", "slot_h", "sock_h1", "C", "flat_w", "hex_af", "F", "E"]
+body_x = [878, 1110]
+anchors = ["A"]
+value_templates = { M = "{dia}x{pitch}", E = "{e_min}|{e_max}", F = "{f_min}|{f_max}" }
+header_x = { M = [940, 965], run_l = [970, 985], slot_w = [986, 1000], sock_b = [1004, 1018], slot_h = [1022, 1036], sock_h1 = [1038, 1052], C = [1055, 1070], flat_w = [1072, 1090], hex_af = [1092, 1105], F = [912, 940], E = [884, 912] }
+row_filter = { key = "4" }
+[table.columns]
+"M" = "M"
+"run_l" = "run_l"
+"slot_w" = "slot_w"
+"sock_b" = "sock_b"
+"slot_h" = "slot_h"
+"sock_h1" = "sock_h1"
+"C" = "C"
+"flat_w" = "flat_w"
+"hex_af" = "hex_af"
+"F" = "F"
+"E" = "E"
+[table.rules.E]
+csv_range = "|"
+[table.rules.F]
+list_values = true
+list_separator = ","
+[table.rules.slot_w]
+empty_dash = "Š"
+[table.rules.slot_h]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 955
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [720, 295, 1110, 428]
+header_y = [420, 428]
+body_y = [295, 415]
+key_x = [720, 740]
+shared_distance = 60
+row_page = "955"
+merged_columns = ["M", "run_l", "slot_w", "sock_b", "slot_h", "sock_h1", "C", "flat_w", "hex_af", "F", "E"]
+body_x = [878, 1110]
+anchors = ["A"]
+value_templates = { M = "{dia}x{pitch}", E = "{e_min}|{e_max}", F = "{f_min}|{f_max}" }
+header_x = { M = [940, 965], run_l = [970, 985], slot_w = [986, 1000], sock_b = [1004, 1018], slot_h = [1022, 1036], sock_h1 = [1038, 1052], C = [1055, 1070], flat_w = [1072, 1090], hex_af = [1092, 1105], F = [912, 940], E = [884, 912] }
+row_filter = { key = ["5", "6", "8", "10", "12"] }
+[table.columns]
+"M" = "M"
+"run_l" = "run_l"
+"slot_w" = "slot_w"
+"sock_b" = "sock_b"
+"slot_h" = "slot_h"
+"sock_h1" = "sock_h1"
+"C" = "C"
+"flat_w" = "flat_w"
+"hex_af" = "hex_af"
+"F" = "F"
+"E" = "E"
+[table.rules.E]
+csv_range = "|"
+[table.rules.F]
+csv_range = "|"
+[table.rules.slot_w]
+empty_dash = "Š"
+[table.rules.slot_h]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 955
+pdf_page = 1
+key_template = '*{D}'
+row_pattern = '\*?\d+'
+key_header = "D"
+region = [720, 295, 1110, 428]
+header_y = [420, 428]
+body_y = [295, 415]
+key_x = [720, 740]
+shared_distance = 60
+row_page = "955"
+merged_columns = ["M", "run_l", "slot_w", "sock_b", "slot_h", "sock_h1", "C", "flat_w", "hex_af", "F", "E"]
+body_x = [878, 1110]
+anchors = ["A"]
+value_templates = { M = "{dia}x{pitch}", E = "{e_min}|{e_max}", F = "{f_min}|{f_max}" }
+header_x = { M = [940, 965], run_l = [970, 985], slot_w = [986, 1000], sock_b = [1004, 1018], slot_h = [1022, 1036], sock_h1 = [1038, 1052], C = [1055, 1070], flat_w = [1072, 1090], hex_af = [1092, 1105], F = [912, 940], E = [884, 912] }
+row_filter = { key = ["13", "15"] }
+[table.columns]
+"M" = "M"
+"run_l" = "run_l"
+"slot_w" = "slot_w"
+"sock_b" = "sock_b"
+"slot_h" = "slot_h"
+"sock_h1" = "sock_h1"
+"C" = "C"
+"flat_w" = "flat_w"
+"hex_af" = "hex_af"
+"F" = "F"
+"E" = "E"
+[table.rules.E]
+csv_range = "|"
+[table.rules.F]
+csv_range = "|"
+[table.rules.slot_w]
+empty_dash = "Š"
+[table.rules.slot_h]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 955
+pdf_page = 1
+key_template = '{D}'
+row_pattern = '\d+'
+key_header = "D"
+region = [965, 35, 1060, 100]
+header_y = [95, 99]
+body_y = [35, 93]
+key_x = [970, 982]
+shared_distance = 10
+row_page = "955"
+merged_columns = ["relief_g", "relief_d"]
+anchors = ["M x Pitch"]
+row_filter = { key = ["4", "5", "6", "8", "10", "15"] }
+[table.columns]
+"relief_g" = "g"
+"relief_d" = "f"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 955
+pdf_page = 1
+key_template = '12Œ13'
+row_pattern = '12Œ13|\d+'
+key_header = "D"
+region = [965, 35, 1060, 100]
+header_y = [95, 99]
+body_y = [35, 93]
+key_x = [965, 982]
+shared_distance = 10
+row_page = "955"
+merged_columns = ["relief_g", "relief_d"]
+anchors = ["M x Pitch"]
+row_filter = { key = ["12", "13"] }
+[table.columns]
+"relief_g" = "g"
+"relief_d" = "f"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "D"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "style"
+reason = "the head style of the table the row is read from"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "lengths"
+reason = "blue numbers spread over many columns: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "thread"
+reason = "the M size of the thread feature, 0 for M2.6 which SolidCraft has no thread for"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "a_list"
+reason = "blue numbers spread over one merged cell: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "g6_upper"
+reason = "two stacked limits keyed by a D range in the figure box: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "g6_lower"
+reason = "two stacked limits keyed by a D range in the figure box: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "style"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "form"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "grade"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type and availability tables of names and dots: read by eye by two readers"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "type and availability tables of names and dots: read by eye by two readers"

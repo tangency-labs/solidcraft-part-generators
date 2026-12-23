@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0fd0a9651fd9d31ae4ab32937b22c4a11d561cec99cf0b6882f1bdf682da78c2"
+catalogue = "MISUMI FA catalog 2019 US: Post Clamps, Equal & Unequal Diameter Perpendicular Configuration Split / Equal Diameter T-Shaped Perpendicular Configuration Split"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2260.pdf"
+pages = "2260 and 2261 (one spread)"
+
+[[dimension]]
+id = 1
+item = "Sizes A, A1, B, C, C1, D1, E, F, F1, G, G1, H, K, S, d, M, S1, d1 and M1 by D (equal and unequal types)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2260 size table"
+status = "published"
+note = "data/perpendicular.csv; merged cells read by their painted lines. An empty cell is a printed dash."
+
+[[dimension]]
+id = 2
+item = "Equal and unequal types: E from the left face to the first bore axis, F (F1) from it to the second bore axis, G (G1) from there to the right face; the two bores on crossed axes; a 2 mm slit through the first bore separates the cap; a 2 mm slit from the second bore opens to the right face"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2260 drawings"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 3
+item = "d clearance holes through the cap and M threads Mx2 deep from the slit face, pitch S, on the first bore's screws"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2260 drawings"
+status = "labelled"
+note = "Mx2 is printed on the drawing; the tap drill runs on into the second bore as the hidden lines show."
+
+[[dimension]]
+id = 4
+item = "d1 clearance holes in the front half and M1 threads through the back half, pitch S1, H (K for unequal) from the second bore axis"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2260 drawings"
+status = "labelled"
+note = "The front half is the one seen in the A by B view."
+
+[[dimension]]
+id = 5
+item = "Sizes A, B, C, E, F, G, H, K, M, N, S1, S2, S3, T and W by D (T-shaped types)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2261 size table"
+status = "published"
+note = "data/t-shaped.csv"
+
+[[dimension]]
+id = 6
+item = "T-shaped types: a bore along B at E from the left end, a bore along A from the right end K deep to the side of the first, a slit W between two halves of thickness T; N holes in the front half, M in the back half: an S1 pair H left of the first bore, an S2 pair F right of it and from D 15 a second S2 pair S3 nearer"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2261 drawings"
+status = "labelled"
+note = "Third-angle views: the left half of the end view is the front."
+
+[[dimension]]
+id = 7
+item = "Included screws by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2260-2261 Included Screws"
+status = "published"
+note = "A property only; the screws are not modeled."
+
+[[dimension]]
+id = 8
+item = "Offered types and D, material and surface treatment, ALW clear anodize on ASBC and ASLC"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "2260-2261"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Tap drill diameters of M4, M5, M6 and M8 (ISO coarse, nominal less pitch); not printed"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "2260-2261"
+status = "approximate"
+note = "Appearance, approximate; never dimension-checked against the page."

@@ -1,0 +1,7 @@
+key,screws1,screws2,keyway1,keyway2,source,page,status
+CPJ14,-Y|-Z,-Y|-Z,,,S1,1116,labelled
+CPJ20,-Y|-Z,-Y|-Z,,,S1,1116,labelled
+CPJ30,-Y|-Z,-Y|-Z,,,S1,1116,labelled
+CPJ40,-Y|-Z,-Y|+Z,,,S1,1116,labelled
+CPJK30,-Y|+Z,-Y|+Z,+Z,-Y,S1,1116,labelled
+CPJK40,-Y|-Z,-Y|+Z,-Y,-Y,S1,1116,labelled

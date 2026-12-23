@@ -1,0 +1,62 @@
+# Row names are the printed No. (set screw) or D (wide). `suppress:` cells switch the bores, threads and base holes; tests/test_misumi_shtbt.py compares them with M and T1.
+[[rows]]
+designs = ["shtbt-set-screw"]
+data = "set-sizes.csv"
+key = "{No}"
+[rows.values]
+shaft_d = "D"
+axis_h = "H"
+base_l = "L"
+top_h = "H1"
+depth_t = "T"
+pitch_l = "L1"
+hole_d = "d"
+tower_l = "L2"
+bore_a = "A"
+foot_s = "S"
+
+[[rows]]
+designs = ["shtbt-wide-slit"]
+data = "wide-slit-sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+axis_h = "H"
+base_l = "L"
+top_h = "H1"
+depth_t = "T"
+base_t1 = "T1"
+pitch_l = "L1"
+hole_d = "d"
+tower_l = "L2"
+foot_s = "S"
+screw_e = "E"
+slit_c = "C"
+cbore_d = "d1"
+clearance_d = "d2"
+cbore_l = "l"
+[rows.blank]
+base_t1 = "the page prints no T1 for D 10 to 16, which has two base holes; the holes that use it are switched off"
+
+[[rows]]
+designs = ["shtbt-wide-split"]
+data = "wide-split-sizes.csv"
+key = "{D}"
+[rows.values]
+shaft_d = "D"
+axis_h = "H"
+base_l = "L"
+top_h = "H1"
+depth_t = "T"
+base_t1 = "T1"
+pitch_l = "L1"
+hole_d = "d"
+tower_l = "L2"
+foot_s = "S"
+screw_e = "E"
+slit_c = "C"
+cbore_d = "d1"
+clearance_d = "d2"
+cbore_l = "l"
+[rows.blank]
+base_t1 = "the page prints no T1 for D 10 to 16, which has two base holes; the holes that use it are switched off"

@@ -1,0 +1,112 @@
+# Every M size of every design, coarse and fine, once; the types and H in turn.
+AJLTT3-15
+AJLTTM4-20
+AJLTTS5-15
+AJLTT6-20
+AJLTTM8-30
+AJLTTS10-35
+AJLTT12-25
+AJLTTM16-40
+AJLTTS20-35
+AJLSTT3-15
+AJLSTTM4-20
+AJLSTT5-15
+AJLSTTM6-20
+AJLSTT8-30
+AJLSTTM10-35
+AJLSTT12-25
+AJLSTTM16-40
+AJLSTT20-35
+AJLCTY3-10
+AJLCTYM4-15
+AJLCTY5-15
+AJLCTYM6-20
+AJLCTY8-25
+AJLCTYM10-30
+AJLCTY12-20
+AJLCTYM16-35
+AJLCTY20-40
+AJTN3-15
+AJTNM4-20
+AJTNS5-15
+AJTN6-20
+AJTNM8-25
+AJTNS10-30
+AJTN12-20
+AJTNM16-30
+AJTNS20-40
+AJTS3-15
+AJTSM4-20
+AJTSS5-15
+AJTS6-20
+AJTSM8-25
+AJTSS10-30
+AJTS12-20
+AJTSM16-30
+AJTSS20-40
+AJFN3-20
+AJFNM4-25
+AJFNS5-20
+AJFN6-20
+AJFNM8-40
+AJFNS10-50
+AJFN12-35
+AJFNM16-50
+AJFNS20-40
+AJFS3-20
+AJFSM4-25
+AJFSS5-20
+AJFS6-20
+AJFSM8-40
+AJFSS10-50
+AJFS12-35
+AJFSM16-50
+AJFSS20-40
+# Two-hole: every thread of each side (its own feature) once, then plain holes and the page's example.
+AJWB1-M3-MA3-H15
+AJWM1-M4-MA4-H20
+AJWS1-M5-MA5-H25
+AJWB1-M6-MA6-H15
+AJWM1-MS3-MA8-H20
+AJWS1-MS4-MA10-H25
+AJWB1-MS5-MA12-H15
+AJWM1-MS6-MSA3-H20
+AJWS1-M3-MSA4-H25
+AJWB1-M4-MSA5-H15
+AJWM1-M3-MSA6-H20
+AJWS1-M4-MSA8-H25
+AJWB1-M3-MSA10-H15
+AJWM1-M4-MSA12-H20
+AJWS2-M8-MA16-H20
+AJWB2-M10-MA20-H25
+AJWM2-M12-MSA16-H30
+AJWS2-MS8-MSA20-H20
+AJWB2-MS10-MA8-H25
+AJWM2-MS12-MA10-H30
+AJWS2-MS14-MA8-H20
+AJWB3-M16-MA16-H20
+AJWM3-M20-MA20-H25
+AJWS3-MS16-MA16-H30
+AJWB3-MS20-MA20-H40
+AJWB1-D5-DA12-H15
+AJWM2-D10-MA16-H30
+AJWS3-M16-DA20-H40
+AJWM2-M8-MSA12-H30
+!AJLTT7-15  # AJLTT7-15: M7 is not listed (2019 US catalog p.1700); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20
+!AJLTT5-25  # AJLTT5-25: H 25 mm is not offered for M5 (2019 US catalog p.1700); printed: 15, 20
+!AJLSTTS5-15  # AJLSTTS5-15: the page prints no stainless steel type with a fine thread (2019 US catalog p.1700); printed stainless: AJLTTS (coarse)
+!AJLCTYS5-15  # AJLCTYS5-15: the page prints no stainless steel type of the perpendicular block (2019 US catalog p.1700); printed: AJLCTY, AJLCTYM
+!AJLN5-20  # AJLN5-20: the page prints a table for the Bottom Mounting Type but no drawing of it, so its letters cannot be tied to features and it is not made (2019 US catalog p.1700)
+!AJLNS8-25  # AJLNS8-25: the page prints a table for the Bottom Mounting Type but no drawing of it, so its letters cannot be tied to features and it is not made (2019 US catalog p.1700)
+!AJLCTY3-20  # AJLCTY3-20: H 20 mm is not offered for M3 (2019 US catalog p.1700); printed: 10, 15
+!AJTN6-15  # AJTN6-15: H 15 mm is not offered for M6 (2019 US catalog p.1701); printed: 20, 25, 30
+!AJFN6-40  # AJFN6-40: H 40 mm is not offered for M6 (2019 US catalog p.1701); printed: 20, 25, 35
+!AJTN825  # AJTN825: did you mean AJTN8-25?
+!AJWM2-M14-MA8-H20  # AJWM2-M14-MA8-H20: M14 is not offered: (14) is for MS, the fine thread, only (2019 US catalog p.1701)
+!AJWM2-D14-MA8-H20  # AJWM2-D14-MA8-H20: D14 is not offered: (14) is for MS, the fine thread, only (2019 US catalog p.1701)
+!AJWB1-M8-MA8-H15  # AJWB1-M8-MA8-H15: M8 is not listed for No. 1 (2019 US catalog p.1701); listed: 3, 4, 5, 6
+!AJWB1-M5-MA16-H15  # AJWB1-M5-MA16-H15: MA16 is not listed for No. 1 (2019 US catalog p.1701); listed: 3, 4, 5, 6, 8, 10, 12
+!AJWB1-MA5-MA8-H15  # AJWB1-MA5-MA8-H15: the first hole is written M, MS or D and its size (2019 US catalog p.1701)
+!AJWB1-M5-MA8-H30  # AJWB1-M5-MA8-H30: H 30 mm is not offered for No. 1 (2019 US catalog p.1701); printed: 15, 20, 25
+!AJWB1-M5-MA8-15  # AJWB1-M5-MA8-15: H is written H15 (2019 US catalog p.1701)
+!AJWB4-M5-MA8-H15  # AJWB4-M5-MA8-H15: No. 4 is not listed (2019 US catalog p.1701); listed: 1, 2, 3

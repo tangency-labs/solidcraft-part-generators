@@ -1,0 +1,111 @@
+# every offered type and D, the ALW alteration, and the refusals
+KSBC8
+KSBC10
+KSBC12
+KSBC15
+KSBC20
+KSBC25
+KSBC30
+KSBC35
+MSBC8
+MSBC10
+MSBC12
+MSBC15
+MSBC20
+MSBC25
+MSBC30
+MSBC35
+ASBC8
+ASBC10
+ASBC12
+ASBC15
+ASBC20
+ASBC25
+ASBC30
+SSBC8
+SSBC10
+SSBC12
+SSBC15
+SSBC20
+SSBC25
+SSBC30
+KSLC10
+KSLC12
+KSLC15
+KSLC20
+KSLC25
+KSLC30
+KSLC35
+MSLC12
+MSLC15
+MSLC20
+MSLC25
+MSLC30
+MSLC35
+ASLC10
+ASLC12
+ASLC15
+ASLC20
+ASLC25
+ASLC30
+ASLC35
+SSLC10
+SSLC12
+SSLC15
+SSLC20
+SSLC25
+SSLC30
+SSLC35
+KLTTS10
+KLTTS12
+KLTTS15
+KLTTS20
+KLTTS25
+KLTTS30
+MLTTS10
+MLTTS12
+MLTTS15
+MLTTS20
+MLTTS25
+MLTTS30
+ALTTS10
+ALTTS12
+ALTTS15
+ALTTS20
+ALTTS25
+SLTTS10
+SLTTS12
+SLTTS15
+SLTTS20
+ASBC8-ALW
+ASBC10-ALW
+ASBC12-ALW
+ASBC15-ALW
+ASBC20-ALW
+ASBC25-ALW
+ASBC30-ALW
+ASLC10-ALW
+ASLC12-ALW
+ASLC15-ALW
+ASLC20-ALW
+ASLC25-ALW
+ASLC30-ALW
+ASLC35-ALW
+!KSLC8  # D 8 is not offered as KSLC; offered: 10, 12, 15, 20, 25, 30, 35
+!MSLC10  # D 10 is not offered as MSLC; offered: 12, 15, 20, 25, 30, 35
+!ASBC35  # D 35 is not offered as ASBC; offered: 8, 10, 12, 15, 20, 25, 30
+!SSBC35  # D 35 is not offered as SSBC; offered: 8, 10, 12, 15, 20, 25, 30
+!ALTTS30  # D 30 is not offered as ALTTS; offered: 10, 12, 15, 20, 25
+!SLTTS25  # D 25 is not offered as SLTTS; offered: 10, 12, 15, 20
+!SLTTS30  # D 30 is not offered as SLTTS; offered: 10, 12, 15, 20
+!KSBC14  # D 14 is not listed; offered: 8, 10, 12, 15, 20, 25, 30, 35
+!KLTTS8  # D 8 is not listed; offered: 10, 12, 15, 20, 25, 30
+!KSBC15-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order KSBC15
+!ALTTS15-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order ALTTS15
+!SSLC20-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order SSLC20
+!KSBC015  # did you mean KSBC15?
+!KSBC15.0  # did you mean KSBC15?
+!ASBC15ALWX  # is not a MISUMI perpendicular post clamp ordering code
+!KSLC15-10  # the code names D only, D1 of D 15 is 10; did you mean KSLC15?
+!KSBC  # is not a MISUMI perpendicular post clamp ordering code
+!KSBC15A  # is not a MISUMI perpendicular post clamp ordering code

@@ -1,0 +1,51 @@
+== AJWS3-MS16-MA16-H30
+PASS      closed bodies                                          spec     Block  got      Block           [S1 2019 US p.1701]
+PASS      envelope X from                                        spec       -43  got   -43.0000  +-0.005  [S1 2019 US p.1701]
+PASS      envelope X to                                          spec        43  got    43.0000  +-0.005  [S1 2019 US p.1701]
+PASS      envelope Y from                                        spec       -11  got   -11.0000  +-0.005  [S1 2019 US p.1701]
+PASS      envelope Y to                                          spec        11  got    11.0000  +-0.005  [S1 2019 US p.1701]
+PASS      envelope Z from                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1701]
+PASS      envelope Z to                                          spec        50  got    50.0000  +-0.005  [S1 2019 US p.1701]
+PASS      faces toward +X: number of flat faces                  spec         1  got          1           [S1 2019 US p.1701]
+PASS      faces toward +X: L/2 end                               spec        43  got    43.0000  +-0.005  [S1 2019 US p.1701]
+PASS      faces toward -X: number of flat faces                  spec         1  got          1           [S1 2019 US p.1701]
+PASS      faces toward -X: L/2 end                               spec        43  got    43.0000  +-0.005  [S1 2019 US p.1701]
+PASS      faces toward -Z: number of flat faces                  spec         1  got          1           [S1 2019 US p.1701]
+PASS      faces toward -Z: mounting face                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1701]
+PASS      left chamfer C                                         spec         1  got     1.0000  +-0.01   [S1 2019 US p.1701]
+PASS      right chamfer C                                        spec         1  got     1.0000  +-0.01   [S1 2019 US p.1701]
+PASS      H + H1 top face                                        spec        50  got    50.0000  +-0.005  [S1 2019 US p.1701]
+PASS      left vertical hole (P): 2-N: thread                    spec       M10  got        M10           [S1 2019 US p.1701]
+PASS      left vertical hole (P): 2-N: thread from               spec         0  got     0.0000  +-0.01   [S1 2019 US p.1701]
+PASS      left vertical hole (P): 2-N: thread to                 spec        20  got    20.0000  +-0.01   [S1 2019 US p.1701]
+PASS      left vertical hole (P): 2-N: bore on the thread axis   spec       yes  got        yes           [S1 2019 US p.1701] H and the position across the face
+GAP       left vertical hole (P): 2-N: tap drill bore diameter   spec         -  got          -           [S1 2019 US p.1701] not printed, appearance, approximate; never checked
+PASS      left vertical hole (P): coaxial cylinders              spec         3  got          3           [S1 2019 US p.1701]
+PASS      left vertical hole (P): d2 through                     spec         9  got     9.0000  +-0.005  [S1 2019 US p.1701]
+PASS      left vertical hole (P): d1 counterbore                 spec        14  got    14.0000  +-0.005  [S1 2019 US p.1701]
+PASS      left vertical hole (P): floor l below the top face     spec        41  got    41.0000  +-0.005  [S1 2019 US p.1701]
+PASS      right vertical hole (P): 2-N: thread                   spec       M10  got        M10           [S1 2019 US p.1701]
+PASS      right vertical hole (P): 2-N: thread from              spec         0  got     0.0000  +-0.01   [S1 2019 US p.1701]
+PASS      right vertical hole (P): 2-N: thread to                spec        20  got    20.0000  +-0.01   [S1 2019 US p.1701]
+PASS      right vertical hole (P): 2-N: bore on the thread axis  spec       yes  got        yes           [S1 2019 US p.1701] H and the position across the face
+GAP       right vertical hole (P): 2-N: tap drill bore diameter  spec         -  got          -           [S1 2019 US p.1701] not printed, appearance, approximate; never checked
+PASS      right vertical hole (P): coaxial cylinders             spec         3  got          3           [S1 2019 US p.1701]
+PASS      right vertical hole (P): d2 through                    spec         9  got     9.0000  +-0.005  [S1 2019 US p.1701]
+PASS      right vertical hole (P): d1 counterbore                spec        14  got    14.0000  +-0.005  [S1 2019 US p.1701]
+PASS      right vertical hole (P): floor l below the top face    spec        41  got    41.0000  +-0.005  [S1 2019 US p.1701]
+PASS      left front hole: MS: thread                            spec   M16x1.5  got    M16x1.5           [S1 2019 US p.1701]
+PASS      left front hole: MS: thread from                       spec       -11  got   -11.0000  +-0.01   [S1 2019 US p.1701]
+PASS      left front hole: MS: thread to                         spec        11  got    11.0000  +-0.01   [S1 2019 US p.1701]
+PASS      left front hole: MS: bore on the thread axis           spec       yes  got        yes           [S1 2019 US p.1701] H and the position across the face
+GAP       left front hole: MS: tap drill bore diameter           spec         -  got          -           [S1 2019 US p.1701] not printed, appearance, approximate; never checked
+PASS      right front hole: MA: thread                           spec       M16  got        M16           [S1 2019 US p.1701]
+PASS      right front hole: MA: thread from                      spec       -11  got   -11.0000  +-0.01   [S1 2019 US p.1701]
+PASS      right front hole: MA: thread to                        spec        11  got    11.0000  +-0.01   [S1 2019 US p.1701]
+PASS      right front hole: MA: bore on the thread axis          spec       yes  got        yes           [S1 2019 US p.1701] H and the position across the face
+GAP       right front hole: MA: tap drill bore diameter          spec         -  got          -           [S1 2019 US p.1701] not printed, appearance, approximate; never checked
+PASS      threads in all                                         spec         4  got          4           [S1 2019 US p.1701]
+PASS      volume                                                 spec 7.985e+04  got 79845.8940  +-0.798459 [S1 2019 US p.1701] from the printed letters and the tapped bores as measured: no other material or cut
+GAP       material                                               spec         -  got          -           [S1 2019 US p.1701] stated or left out, not geometry; never checked
+GAP       surface treatment                                      spec         -  got          -           [S1 2019 US p.1701] stated or left out, not geometry; never checked
+GAP       surface roughness                                      spec         -  got          -           [S1 2019 US p.1701] stated or left out, not geometry; never checked
+42/42 passed, 7 declared gaps (GAP rows: shown, not counted)

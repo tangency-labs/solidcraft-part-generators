@@ -1,0 +1,6 @@
+CPJ30-WH-10-8	CPJ30-WH-10-8: the smaller bore comes first (d1 ≤ d2): did you mean CPJ30-WH-8-10?
+CPJ55-GR-12-14	CPJ55-GR-12-14: D 55 is not modeled: the page draws CPJ for D 14, 20, 30 and 40 only, so it does not show where the set screws of D 55 are (2019 US catalog p.1116)
+CPJ30-GR-8-10	CPJ30-GR-8-10: spacer GR is printed for D 55 to 104 only; D 30 takes BL, WH, RD (2019 US catalog p.1116)
+CPJ14-WH-LDC3.5-RDC5.5	CPJ14-WH-LDC3.5-RDC5.5: LDC3.5 is not an offered size: the page prints 1 mm steps and 3.175, 4.5, 9, 12.7, 15.875; its example writes LDC3.5 and RDC5.5, which are neither (2019 US catalog p.1117)
+CPJK30-WH-LDC11-12	CPJK30-WH-LDC11-12: LDC and RDC are printed for CPJ only (2019 US catalog p.1117)
+CPJK30-WH-9-10	CPJK30-WH-9-10: bore d1 9 mm is not listed for CPJK30; listed: 10, 11, 12, 14 (2019 US catalog p.1116)

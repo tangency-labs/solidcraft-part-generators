@@ -1,0 +1,23 @@
+key,design,thread,material,surface,source,page,status
+AJLTT,parallel,coarse,1045 carbon steel or equivalent,black oxide,S1,1700,published
+AJLTTM,parallel,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1700,published
+AJLTTS,parallel,coarse,304 stainless steel,none printed,S1,1700,published
+AJLSTT,parallel,fine,1045 carbon steel or equivalent,black oxide,S1,1700,published
+AJLSTTM,parallel,fine,1045 carbon steel or equivalent,electroless nickel plating,S1,1700,published
+AJLCTY,perpendicular,coarse,1045 carbon steel or equivalent,black oxide,S1,1700,published
+AJLCTYM,perpendicular,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1700,published
+AJTN,t-shaped,coarse,1018 carbon steel or equivalent,black oxide,S1,1701,published
+AJTNM,t-shaped,coarse,1018 carbon steel or equivalent,electroless nickel plating,S1,1701,published
+AJTNS,t-shaped,coarse,304 stainless steel,none printed,S1,1701,published
+AJTS,t-shaped,fine,1018 carbon steel or equivalent,black oxide,S1,1701,published
+AJTSM,t-shaped,fine,1018 carbon steel or equivalent,electroless nickel plating,S1,1701,published
+AJTSS,t-shaped,fine,304 stainless steel,none printed,S1,1701,published
+AJFN,side-counterbored,coarse,1018 carbon steel or equivalent,black oxide,S1,1701,published
+AJFNM,side-counterbored,coarse,1018 carbon steel or equivalent,electroless nickel plating,S1,1701,published
+AJFNS,side-counterbored,coarse,304 stainless steel,none printed,S1,1701,published
+AJFS,side-counterbored,fine,1018 carbon steel or equivalent,black oxide,S1,1701,published
+AJFSM,side-counterbored,fine,1018 carbon steel or equivalent,electroless nickel plating,S1,1701,published
+AJFSS,side-counterbored,fine,304 stainless steel,none printed,S1,1701,published
+AJWB,two-hole,any,1018 carbon steel or equivalent,black oxide,S1,1701,published
+AJWM,two-hole,any,1018 carbon steel or equivalent,electroless nickel plating,S1,1701,published
+AJWS,two-hole,any,304 stainless steel,none printed,S1,1701,published

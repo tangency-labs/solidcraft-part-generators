@@ -1,0 +1,110 @@
+id = "misumi.hxf.magnet-with-holder"
+name = "MISUMI magnets with holders (HXF, HXU, HX, HXG, HXD, HXK, HXE)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HXUMN16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Magnet with holder", "Holder magnet", "Pot magnet", "HXF", "HXU", "HXGS"]
+keywords = ["magnet", "magnet holder", "pot magnet", "tapped magnet", "neodymium", "samarium cobalt", "latch"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "flush-magnet"
+generator  = "flush-magnet"
+pattern    = '^(?P<type>HXF)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXF10"]
+negative_examples = ["HXF", "HXG10"]
+
+[[declares.matches]]
+id         = "ringed-magnet"
+generator  = "ringed-magnet"
+pattern    = '^(?P<type>HXUMNH|HXUMN|HXUSN|HXUM|HXUS|HXU)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXUMN10", "HXU6"]
+negative_examples = ["HXUMN", "HXF10"]
+
+[[declares.matches]]
+id         = "thin-magnet"
+generator  = "thin-magnet"
+pattern    = '^(?P<type>HXMN-S|HXSNS|HXMNH|HXMNS|HXMN|HXM|HX)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXMN20", "HXMN-S20"]
+negative_examples = ["HXMN", "HXUMN10"]
+
+[[declares.matches]]
+id         = "eccentric-magnet"
+generator  = "eccentric-magnet"
+pattern    = '^(?P<type>HXE)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXE10"]
+negative_examples = ["HXE", "HXK10"]
+
+[[declares.matches]]
+id         = "covered-magnet"
+generator  = "covered-magnet"
+pattern    = '^(?P<type>HXK)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXK10"]
+negative_examples = ["HXK", "HXE10"]
+
+[[declares.matches]]
+id         = "blind-magnet"
+generator  = "blind-magnet"
+pattern    = '^(?P<type>HXD)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXD8"]
+negative_examples = ["HXD", "HXG10"]
+
+[[declares.matches]]
+id         = "pole-magnet"
+generator  = "pole-magnet"
+pattern    = '^(?P<type>HXG)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXG10"]
+negative_examples = ["HXG", "HXGS10"]
+
+[[declares.matches]]
+id         = "cup-magnet"
+generator  = "cup-magnet"
+pattern    = '^(?P<type>HXGS)(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXGS10"]
+negative_examples = ["HXGS", "HXG10"]
+
+[inputs]
+part_type = { choices = ["HXF", "HXU", "HXUM", "HXUS", "HXUMN", "HXUSN", "HXUMNH", "HX", "HXM", "HXMN", "HXMN-S", "HXSNS", "HXMNH", "HXE", "HXK", "HXD", "HXG", "HXGS"] }
+
+[guarantee]
+not_guaranteed = [
+  "No magnetism: the poles are not marked on the model.",
+  "Recess of the magnet face (HXU, HX 0.25 of the printed 0.2 to 0.3; HXD, HXE 0.2 of 0.1 to 0.3) and the HXK cover thickness (0.2 of 0.1 to 0.3): the middle of the printed range.",
+  "Tap drill diameter of the tapped hole (appearance, approximate): not printed. The thread runs through the whole wall behind the magnet, as drawn.",
+  "The HXD drill point in the floor under the magnet is drawn without any size and is not modeled.",
+  "The HXF front outer edge is drawn with a small unlabeled round and no size: it is left sharp, as are other edges the page does not label.",
+  "The clearance around the magnet is the printed d1 and d2 step; the adhesive, the HXK cover fit and the press fit of the brass ring are not modeled.",
+  "Tolerances (Dh7 and the minus 0.1 limits), materials, plating, temperature, attraction force and flux density are stated or left out and never checked."
+]

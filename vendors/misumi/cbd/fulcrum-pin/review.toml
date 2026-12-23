@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "071224042bf63156c84e2977e0f5796f1f26647c"
+sources_hash = "sha256:1ded7dc75f6f2a9984bd7672f89781435c626a70c69fba88e6b9c992b2e8a2ed"
+method = "Rendered the spread pp.954-955 (pinned sha256 matches) and enlarged every figure and table. Wrote down the feature each printed letter ends at and typed every table before opening data/, recipes, readers or checker, then compared 269 values and type facts by script (no difference), the reader tables against data/, and the recipe configuration rows against data/. Added table-check.toml for the merged scalar cells; lists (listed L, A choices), types and g6 limits were read by eye. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.954: three tables, every D row, every blue L, merged A, E, F, run-out, W, h, B, h1, W1, G and C followed to their ruled edges. E differs by head style (slot 2 to 5, socket, flats and hex 3.5 to 5)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.955: D4 to D15, A choices, E and F ranges (D4 F is 3 or 4), M, run-out, W and h (dash at D13 and D15), B, h1, C (0.5 to D6, 1 from D8), W1, G. L 1.0 to 20.0, 5.0 to 20.0 with a hex hole."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.954-955: 14 standard and 13 configurable types, no configurable precision slot type. Available Types: D13 and D15 no slot type, D13 no precision socket type, D15 has one. Materials, hardness and black oxide by type."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.954-955 figures: E head end face to seat, L seat to shoulder end face, F shoulder end face to thread tip, h and h1 from the head end face, W1 between the two flats over E, G across two opposite sides of the hexagon, B across flats. The small l runs from the shoulder end face to where the full thread starts, with a slant from the root: an incomplete thread, not a neck (a neck is the separate PC alteration, which adds a relief)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.955: f and g for D4 to D15, merged cells followed (g 1 for D4 and D5, 1.7 for D10 to D13). g is measured from the shoulder end face. The alteration is printed on the configurable page only, with no type restriction."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.954-955: -0.01/-0.05, g6 for D4-6, 8 and 10, 12-15; L +0.15/+0.05 standard unhardened, +0.1/0 configurable unhardened, +0.2/0 hardened."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "p.955 names FCBDBR, FCBDBRH and FCBDR. The generator also refused FCBDGBR and FCBDGR under it; the page does not, and their socket stays inside the shoulder, so the condition was removed for the two precision types."

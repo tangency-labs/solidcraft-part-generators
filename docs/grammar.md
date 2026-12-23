@@ -35,6 +35,38 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## misumi.spj.hollow-shaft
+
+`{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
+
+| Field | Values | Where |
+| --- | --- | --- |
+| type | SPJ (plain), SPJT (one end tapped), SPTR (tapped, wrench flats); prefix S (stainless), P (hard chrome), R (black chrome) | p.276 type table |
+| D | 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50; stainless 8 to 30; R types 30 or less | p.276 size table |
+| L | 1 mm steps in the printed range; stainless has its own maximum, R types at most 500 | p.276 size table |
+| M | tapped types: the thread printed for D; T1 to T3 are refused (no printed depth); M x 2 at most L | p.276 size table |
+| SC | SPTR types: 1 mm steps, SC + l1 at most L; D 25 or less also SC at least M x 2 | p.276 |
+| DKC, LKC | tolerances only; LKC allows L in 0.1 mm steps; no DKC on S and R types | p.277 |
+
+VC, WVC, WSC, RH and LH are refused as not modeled.
+
+## misumi.ajltt.stopper-block
+
+`{type}{M}-{H}`, for example `AJLTT5-15`; two-hole: `{type}{No}-{first hole}-{second hole}-H{H}`, for example `AJWM2-M8-MSA12-H30`.
+Source: MISUMI FA catalog 2019 US, pp.1700 and 1701.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | parallel L: AJLTT, AJLTTM, AJLTTS (coarse), AJLSTT, AJLSTTM (fine); perpendicular L: AJLCTY, AJLCTYM; T: AJTN, AJTS; side counterbored: AJFN, AJFS (each also with M and S); two-hole: AJWB, AJWM, AJWS | pp.1700, 1701 |
+| M | 3, 4, 5, 6, 8, 10, 12, 16, 20 | size tables |
+| H | the printed selection of the type and M, 10 to 50 | size tables |
+| No | 1, 2, 3 (two-hole) | p.1701 |
+| first hole | M, MS or D and a size listed for the No.; 14 as MS only | p.1701 |
+| second hole | MA, MSA or DA and a size listed for the No. | p.1701 |
+
+Refused: a type, M or H the page does not print (the refusal names the printed list), the Bottom Mounting Type (AJLN, AJLS: no
+drawing on the page), and a hole written for the other side.
+
 ## misumi.tbc.belt-clamp
 
 `{type}-{belt}{width}`, for example `TBCS-XL025` or `TBCR-S8M300`. Source: MISUMI FA catalog 2019 US, pp.1450-1451.
@@ -356,6 +388,21 @@ pp.826 and 827.
 Refused: values the page does not print (the refusal names the list or the range), a code that leaves no thread, the types without A or B, and
 every alteration of p.827 (printed, not modeled).
 
+## misumi.bssc.ball-screw
+
+`BSSC{No}-{L}` or `BSSCK{No}-{L}-F{F}-P{P}`, for example `BSSC1004-200` or `BSSCK0802-200-F10-P4.5`. Source: MISUMI FA catalog 2019 US, pp.770
+and 771.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | shaft diameter and lead, two digits each: BSSC 0802, 1004; BSSCK 0802 | p.770 size table |
+| L | whole mm, overall; 100 to 400 (0802), 150 to 600 (1004) | p.770 size table |
+| F | BSSCK only: whole mm, 8 to 13, at most 3 x P; fixed for BSSC at 7.5 (0802) and 10 (1004) | p.770 size table and note |
+| P | BSSCK only: 4, 4.5; fixed for BSSC at 4.5 (0802) and 6 (1004) | p.770 size table |
+
+Refused: every BSSCK1004 code (the page prints F 150 to 600 and F at most 3 x P for it; the refusal names the BSSC1004 code), F and P on a BSSC
+code, any other size, and the alterations of p.771 (NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS), printed but not modeled.
+
 ## misumi.sselb.miniature-guide
 
 `{type}[-MX]{H}[{grease}]-{L}[-{alteration}]`, for example `SSELB10-275`, `SSEL2BL16-450-MC` or `SSELB10L-75`. Source: MISUMI FA catalog 2019 US,
@@ -415,6 +462,21 @@ pp.2322 and 2323.
 | L | 0.1 mm steps: 1 to 50 (stepped), 1 to 50 or 100 (grinding), DWSSS from 2 | tables |
 
 Refused besides: stepped L + T over V x 8; grinding L over V x 8 (not applied to V 0) and D - V under the printed value for L.
+
+## misumi.cbbt.cover-screw
+
+`CBBT{M}-{L}`, for example `CBBT5-20`; every other type `{type}{M}-{thread length}-{L}`, for example `GUTBG5-3-16` or `FRNCS6-8-20`. Source:
+MISUMI FA catalog 2019 US, pp.2400 and 2401.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CBBT, FCBBS (button head), FGUTM, FGUTS (hexagon socket head), FRNCS (knurled), GUTBG (extra low head), GUTBT (low head) | pp.2400, 2401 |
+| M | 3, 4, 5, 6, 8 | the size tables |
+| thread length | GUTBG, GUTBT: the printed ones of the size, 2 to 10 mm (3.5 for M3); FCBBS, FGUTM, FGUTS, FRNCS: 1 mm steps in the printed range, at most L; CBBT: fixed per size, not in the code | the size tables |
+| L | CBBT, GUTBG, GUTBT: the lengths printed for the size and thread length; the others: 1 mm steps in the printed range | the size tables |
+
+L is measured from the seat under the head to the tip; for FRNCS from the face of its 2 mm collar. Refused: any size or length the page does
+not print, with the printed list or range and the near code (`GUTBG5-16-3`: did you mean `GUTBG5-3-16`; `CBBT5-6-20`: did you mean `CBBT5-20`).
 
 ## misumi.jln.lock-nut
 
@@ -710,6 +772,22 @@ and `-YC` on an aluminum type, each with the codes offered instead. A code witho
 
 Refused: any other D or B. A code without B or without a hyphen is answered with the real code.
 
+## misumi.cpj.jaw-coupling
+
+`<type><D>-<spacer>-<d1>-<d2>` for a jaw coupling with set screws, for example `CPJ30-WH-8-10` or `CPJ14-BL-LDC3.175-RDC5`. Source: MISUMI FA
+catalog 2019 US, pp.1116 and 1117.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `CPJ` (round bores), `CPJK` (keyed bores) | p.1116 |
+| D | 14, 20, 30, 40 (`CPJ`); 30, 40 (`CPJK`) | p.1116 size tables |
+| spacer | `BL`, `WH`, `RD` | p.1116 |
+| d1, d2 | a bore the size table lists for D, written as printed; `CPJ` also `LDC<size>` / `RDC<size>`: 1 mm steps and 3.175, 4.5, 9, 12.7, 15.875 inside the printed range; d1 ≤ d2 | pp.1116, 1117 |
+
+Refused: D 55, 65, 80 and 104 as not modeled (no view shows their screws), an unlisted D or bore (naming the printed list and, where it
+can be ordered, the `LDC` or `RDC` spelling), `GR` below D 55, d1 larger than d2 (with the swapped code), `LDC` or `RDC` on `CPJK` or in the
+wrong place, and `LDC3.5` / `RDC5.5`, which the page's example writes but its text does not offer.
+
 ## misumi.cpdw.disc-coupling
 
 `<type><D>-<d1>-<d2>` for a clamping disc coupling, for example `CPDW40-12-14` or `CPDD40-LDC8.5-14`. Source: MISUMI FA catalog 2019 US, p.1096.
@@ -899,3 +977,34 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.hxf.magnet-with-holder
+
+`<type><D>`, for example `HXUMN16` or `HXMN-S20`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HXF, HXU, HXUM, HXUS, HXUMN, HXUSN, HXUMNH, HX, HXM, HXMN, HXMN-S, HXSNS, HXMNH (p.2480); HXG, HXGS, HXD, HXK, HXE (p.2481) | type tables |
+| D | per type: 4 to 25; the samarium-cobalt types (HXU, HXUM, HXUS, HX, HXM) start at 6 | size tables |
+
+## misumi.hok.knurled-knob
+
+Handwheels: `{type}{D}[-{d}]`, `{type}{D}-HC{d}` or `{type}{D}-SC{n}`, for example `HOK50-10`, `HOKP63-12`, `HBK50-HC10`. Knobs with a stud:
+`{type}{M}-{L}`, thick `{type}{M}-{L}-{A}`, for example `NOB3-10`, `NOBA4-6-7`. Tapped knobs: `{type}{M}`, thick `{type}{M}-{A}`, `NKMS{M}-MC`,
+for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| handwheel type | with set screw: HOK, HOKW, HOKS, HOKN, HOKNW, HOKNS; without: HBK, HBKW, HBKN, HBKNW, HBKNS; with slit: HOKP, HOKNP. N is without handle, W clear anodize, S stainless steel | p.3210 type table |
+| D, d | 40-8, 50-10, 63-12, 80-16; also 40-6, 50-8, 63-10, 80-12 for HOK and HOKN; D 40, 50, 63 with slit. d left out is the first value | p.3210 size table |
+| HC | bore in 1 mm steps: D 40: 8 to 12, 50: 10 to 15, 63: 12 to 20, 80: 16 to 24; not with slit | p.3210 Alterations |
+| SC | square hole in 1 mm steps: D 40 and 50: 10 to 12, 63: 10 to 15, 80: 10 to 23; the types without set screw only | p.3210 Alterations |
+| knob type, stud | NOB, NOOS, NOBB, NOOSF, stepped NKB, NKOS, NKBB, NKOSF; thick NOBA, NOOSA, NOBAB, NOOSAF, stepped NKBA, NKOSA, NKBAB, NKOSAF | p.3211 type tables |
+| knob type, tapped | NOM, NOMS, NOMB, stepped NKM, NKMS, NKMB; thick NOMA, NOMSA, NOMAB, stepped NKMA, NKMSA, NKMAB | p.3211 type tables |
+| M | 3, 4, 5, 6, 8, 10 | p.3211 |
+| L | the stock lengths of the size; 1 mm steps between the shortest and the longest for the types ending in F | p.3211 |
+| A | thick knobs only: the head thicknesses printed for the thread size | p.3211 |
+| MC | NKMS6, NKMS8 and NKMS10 | p.3211 Alteration |
+
+Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
+the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.

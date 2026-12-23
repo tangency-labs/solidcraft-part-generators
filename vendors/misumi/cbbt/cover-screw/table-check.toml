@@ -1,0 +1,485 @@
+# The head and range tables of p.2400 (left page) and p.2401 (right page). The key is the M cell; families are told apart by region.
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [110, 530, 542, 583]
+header_y = [573, 583]
+body_y = [530, 570]
+shared_distance = 40
+anchors = ["L", "˜"]      # the second is the script l of the thread length
+key_x = [125, 140]
+row_filter = { family = "CBBT" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"B" = "B"
+"d" = "d"
+"C_min" = "C"
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [46, 90, 542, 150]
+header_y = [144, 150]
+body_y = [90, 140]
+shared_distance = 40
+anchors = ["A", "A1", "E", "E1", "B", "d2"]
+key_x = [60, 75]
+row_filter = { family = "FCBBS" }
+[table.columns]
+"A" = "A2"
+"E" = "E2"
+"B" = "B2"
+"C_min" = "C"
+"d" = "d"
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [46, 90, 542, 150]
+header_y = [144, 150]
+body_y = [90, 140]
+shared_distance = 40
+anchors = ["A1", "A2", "E1", "E2", "B2", "C", "d2"]
+key_x = [60, 75]
+row_filter = { family = "FGUT" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"B" = "B"
+"d" = "d"
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [46, 90, 542, 150]
+header_y = [144, 150]
+body_y = [90, 140]
+shared_distance = 40
+anchors = ["A", "A2", "E", "E2", "B", "B2", "C"]
+key_x = [60, 75]
+row_filter = { family = "FRNCS" }
+[table.columns]
+"A" = "A1"
+"E" = "E1"
+"d" = "d"
+"collar_d" = "d2"
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2401
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [610, 420, 1106, 545]
+header_y = [532, 545]
+body_y = [420, 530]
+shared_distance = 40
+anchors = ["L"]
+key_x = [685, 700]
+merged_columns = ["E"]
+row_filter = { family = "GUTBG" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"B" = "B"
+"d" = "d"
+"t_max" = "t"
+
+[[table]]
+csv = "data/heads.csv"
+source = "S1"
+page = 2401
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [610, 120, 1106, 235]
+header_y = [222, 235]
+body_y = [120, 220]
+shared_distance = 40
+anchors = ["L"]
+key_x = [685, 700]
+row_filter = { family = "GUTBT" }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"B" = "B"
+"d" = "d"
+"t_max" = "t"
+
+[[table]]
+csv = "data/ranges.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [110, 160, 542, 222]
+header_y = [211, 217.5]
+body_y = [160, 205]
+shared_distance = 40
+body_x = [120, 480]          # left of the note on the thread length
+key_x = [120, 135]
+header_bands = { M = [216, 217.5] }
+row_filter = { family = "FGUT" }
+header_x = { thread_min = [173.0, 175.0], length_min = [337.0, 339.5], frncs_thread = [228.0, 230.0], frncs_length = [392.0, 394.0], fcbbs_thread = [283.0, 285.0], fcbbs_length = [447.0, 449.0] }      # the other types' columns bound these
+[table.columns]
+"thread_min" = "@thread_min"
+"thread_max" = "@thread_min"
+"length_min" = "@length_min"
+"length_max" = "@length_min"
+[table.rules.thread_min]
+range_part = "min"
+[table.rules.thread_max]
+range_part = "max"
+[table.rules.length_min]
+range_part = "min"
+[table.rules.length_max]
+range_part = "max"
+
+[[table]]
+csv = "data/ranges.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [110, 160, 542, 222]
+header_y = [211, 217.5]
+body_y = [160, 205]
+shared_distance = 40
+body_x = [120, 480]          # left of the note on the thread length
+key_x = [120, 135]
+header_bands = { M = [216, 217.5] }
+row_filter = { family = "FRNCS" }
+header_x = { thread_min = [228.0, 230.0], length_min = [392.0, 394.0], fgut_thread = [173.0, 175.0], fgut_length = [337.0, 339.5], fcbbs_thread = [283.0, 285.0], fcbbs_length = [447.0, 449.0] }      # the other types' columns bound these
+[table.columns]
+"thread_min" = "@thread_min"
+"thread_max" = "@thread_min"
+"length_min" = "@length_min"
+"length_max" = "@length_min"
+[table.rules.thread_min]
+range_part = "min"
+[table.rules.thread_max]
+range_part = "max"
+[table.rules.length_min]
+range_part = "min"
+[table.rules.length_max]
+range_part = "max"
+
+[[table]]
+csv = "data/ranges.csv"
+source = "S1"
+page = 2400
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '[34568]'
+key_header = "M"
+region = [110, 160, 542, 222]
+header_y = [211, 217.5]
+body_y = [160, 205]
+shared_distance = 40
+body_x = [120, 480]          # left of the note on the thread length
+key_x = [120, 135]
+header_bands = { M = [216, 217.5] }
+row_filter = { family = "FCBBS" }
+header_x = { thread_min = [283.0, 285.0], length_min = [447.0, 449.0], fgut_thread = [173.0, 175.0], fgut_length = [337.0, 339.5], frncs_thread = [228.0, 230.0], frncs_length = [392.0, 394.0] }      # the other types' columns bound these
+[table.columns]
+"thread_min" = "@thread_min"
+"thread_max" = "@thread_min"
+"length_min" = "@length_min"
+"length_max" = "@length_min"
+[table.rules.thread_min]
+range_part = "min"
+[table.rules.thread_max]
+range_part = "max"
+[table.rules.length_min]
+range_part = "min"
+[table.rules.length_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "key"
+reason = "made from the family and M"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "family"
+reason = "the types of a printed table, told apart by its place on the page"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "E_kind"
+reason = "max. or no note in the column header; pinned in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/heads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "key"
+reason = "made from the family and M"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "family"
+reason = "the types of a printed table, told apart by its place on the page"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "key"
+reason = "a row of cells per thread length, whose column is the length itself; pinned cell by cell in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "family"
+reason = "a row of cells per thread length, whose column is the length itself; pinned cell by cell in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "M"
+reason = "a row of cells per thread length, whose column is the length itself; pinned cell by cell in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "thread_length"
+reason = "a row of cells per thread length, whose column is the length itself; pinned cell by cell in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "lengths"
+reason = "a row of cells per thread length, whose column is the length itself; pinned cell by cell in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "style"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "strength_class"
+reason = "printed in the type tables and drawing labels, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "key"
+reason = "a distance measured in the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "figure"
+reason = "a distance measured in the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "feature"
+reason = "a distance measured in the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "points"
+reason = "a distance measured in the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "derived from data/figures.csv and the printed sizes; recomputed in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "family"
+reason = "derived from data/figures.csv and the printed sizes; recomputed in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "M"
+reason = "derived from data/figures.csv and the printed sizes; recomputed in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "socket_depth"
+reason = "derived from data/figures.csv and the printed sizes; recomputed in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "dome_top_d"
+reason = "derived from data/figures.csv and the printed sizes; recomputed in tests/test_misumi_cbbt.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

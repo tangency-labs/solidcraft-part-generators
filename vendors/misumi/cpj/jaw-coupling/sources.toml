@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1ff4abd106aabc2feb13172a9891b21293736edbb963f199c1d5476f980b0111"
+catalogue = "MISUMI FA catalog 2019 US: Couplings, Jaw Set Screw"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1116_001.pdf"
+pages = "1116 (left page of the PDF) and 1117 (right page)"
+
+[[dimension]]
+id = 1
+item = "Sizes by type and D: listed bores, L, l, B, C, F, M and the tightening torque, D 14 to 40"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1116 size tables, CPJ and CPJK"
+status = "published"
+note = "data/sizes.csv. The rows D 55 to 104 are not taken: the page draws no view for them."
+
+[[dimension]]
+id = 2
+item = "L runs end face to end face; l from an outer end to the hub face behind the jaws; B the spider; C the gap between that face and the spider; F from the outer end to the set screw axis"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1116 views CPJ D=14, 20, 30, CPJ D=40, CPJK D=30, CPJK D=40"
+status = "labelled"
+note = "The D=40 views put C on that gap, and L = 2 l + B + 2 C in the table. The D=14 to 30 views draw the letter C between the screw axis and the hub face, which the printed numbers do not fit (F + C is not l). The page contradicts itself there: the printed C is modeled as the gap and is not verified on D 14 to 30."
+
+[[dimension]]
+id = 3
+item = "Set screws: two in each hub, 90 degrees apart; one in each hub when d1 and d2 are both 4 mm or less; which way they point"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1116 views and the note at 4-M"
+status = "labelled"
+note = "data/views.csv, per size from the side view of that size. On CPJK one screw of each hub sits in the keyway. The CPJ D=14 to 30 end view shows the second screw at the top, against the side view and the LDC figure, which show it at the bottom: that sense is not verified, nor which position is kept when a hub has one screw."
+
+[[dimension]]
+id = 4
+item = "Keyway width b and depth t for the bores 10 to 17 mm, and the side of each hub's keyway"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1117 Keyway Dimension; 1116 CPJK views"
+status = "published"
+note = "data/keyway.csv and data/views.csv. D=30: the d1 hub's keyway is up, the d2 hub's toward the viewer. D=40: both toward the viewer. t is drawn from the bore diameter (the table is the JIS B 1301 hub keyway, key sizes 4x4 and 5x5); the small view's lower extension line ends at the keyway's corner, up to 0.4 mm closer to the axis."
+
+[[dimension]]
+id = 5
+item = "LDC and RDC: CPJ only, the range per D, 1 mm steps and 3.175, 4.5, 9, 12.7 and 15.875"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1117 Part Number Alterations"
+status = "published"
+note = "data/ldc.csv and data/alteration-rules.csv. The example writes LDC3.5 and RDC5.5, which the text does not offer; both are refused."
+
+[[dimension]]
+id = 6
+item = "Spacers of D 14 to 40: BL, WH, RD with their color and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1116 spacer table"
+status = "published"
+note = "data/spacers.csv"
+
+[[dimension]]
+id = 7
+item = "Jaw and spider radii and angles, tap drill diameters"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1116"
+status = "approximate"
+note = "Appearance; never checked."

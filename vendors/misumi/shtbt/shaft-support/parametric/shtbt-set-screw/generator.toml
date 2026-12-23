@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "shtbt-set-screw"
+name = "MISUMI T-shaped cast shaft support with set screw"
+license = "CC0-1.0"
+model = "shtbt-set-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHTBT", "SHTBM", "SHTBS", "SHTBA"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."815"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."1020"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."1220"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."1320"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."1625"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."2025"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."2030"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."2530"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"
+
+[rows."3030"]
+source = "S1"
+page = "2019 US p.304"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, L1, d, L2, A, S and set screw M"

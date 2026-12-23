@@ -1,0 +1,16 @@
+key,family,M,thread_min,thread_max,length_min,length_max,source,page,status
+FCBBS3,FCBBS,3,5,20,6,25,S1,2400,published
+FCBBS4,FCBBS,4,5,25,6,30,S1,2400,published
+FCBBS5,FCBBS,5,5,25,8,30,S1,2400,published
+FCBBS6,FCBBS,6,8,30,8,35,S1,2400,published
+FCBBS8,FCBBS,8,10,45,10,50,S1,2400,published
+FGUT3,FGUT,3,2,18,4,20,S1,2400,published
+FGUT4,FGUT,4,3,18,6,20,S1,2400,published
+FGUT5,FGUT,5,3,23,8,25,S1,2400,published
+FGUT6,FGUT,6,4,28,8,30,S1,2400,published
+FGUT8,FGUT,8,5,38,8,40,S1,2400,published
+FRNCS3,FRNCS,3,4,16,6,20,S1,2400,published
+FRNCS4,FRNCS,4,4,16,6,20,S1,2400,published
+FRNCS5,FRNCS,5,5,20,8,25,S1,2400,published
+FRNCS6,FRNCS,6,8,20,8,25,S1,2400,published
+FRNCS8,FRNCS,8,10,20,10,25,S1,2400,published

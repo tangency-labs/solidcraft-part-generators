@@ -1,0 +1,16 @@
+key,figure,feature,points,source,page,status
+CBBT-A,CBBT,A,28.33,S1,2400,measured
+CBBT-d,CBBT,d,12.75,S1,2400,measured
+CBBT-M,CBBT,M,16.19,S1,2400,measured
+CBBT-B,CBBT,B,10.12,S1,2400,measured
+CBBT-dome_top,CBBT,dome_top,14.17,S1,2400,measured
+FCBBS-A,FCBBS,A,28.06,S1,2400,measured
+FCBBS-d,FCBBS,d,12.63,S1,2400,measured
+FCBBS-M,FCBBS,M,16.03,S1,2400,measured
+FCBBS-B,FCBBS,B,10.02,S1,2400,measured
+FCBBS-dome_top,FCBBS,dome_top,14.03,S1,2400,measured
+FGUT-E,FGUT,E,15.31,S1,2400,measured
+FGUT-socket_depth,FGUT,socket_depth,9.18,S1,2400,measured
+GUTBG-E,GUTBG,E,5.55,S1,2401,measured
+GUTBG-t_max,GUTBG,t_max,9.04,S1,2401,measured
+GUTBG-socket_depth,GUTBG,socket_depth,6.82,S1,2401,measured

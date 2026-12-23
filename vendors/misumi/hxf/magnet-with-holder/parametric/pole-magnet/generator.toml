@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "hxf-pole-magnet"
+name = "MISUMI magnet with holder, H7 with pole piece, HXG"
+license = "CC0-1.0"
+model = "pole-magnet.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HXG"] }
+rest = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 6; recess and chamfer as data/drawing.csv says"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 8; recess and chamfer as data/drawing.csv says"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 10; recess and chamfer as data/drawing.csv says"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 13; recess and chamfer as data/drawing.csv says"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 16; recess and chamfer as data/drawing.csv says"

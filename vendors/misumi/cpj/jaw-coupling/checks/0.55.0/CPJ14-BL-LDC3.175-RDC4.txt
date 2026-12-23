@@ -1,0 +1,28 @@
+== CPJ14-BL-LDC3.175-RDC4
+PASS      closed bodies                                  spec Hub1, Hub2, Spider  got Hub1, Hub2, Spider           [S1 2019 US p.1116]
+PASS      every body has volume                          spec       yes  got        yes           [S1 2019 US p.1116]
+PASS      outer end of the d1 hub at x = 0               spec         0  got     0.0000  +-0.002  [S1 2019 US p.1116]
+PASS      L overall length                               spec        22  got    22.0000  +-0.002  [S1 2019 US p.1116]
+PASS      B spider                                       spec         6  got     6.0000  +-0.002  [S1 2019 US p.1116]
+GAP       C gap between hub and spider                   spec      1 mm  got          -           [S1 2019 US p.1116] the view draws the letter C from the screw axis to the hub face; never checked
+PASS      Hub1: D outer diameter (Y)                     spec        14  got    14.0000  +-0.002  [S1 2019 US p.1116]
+PASS      Hub1: D outer diameter (Z)                     spec        14  got    14.0000  +-0.002  [S1 2019 US p.1116]
+PASS      Hub1: l from the outer end to the hub face     spec       yes  got        yes           [S1 2019 US p.1116] a face at x = 7
+PASS      Hub1: d1 bore                                  spec     3.175  got     3.1750  +-0.002  [S1 2019 US p.1116]
+PASS      Hub1: no keyway                                spec      none  got       none           [S1 2019 US p.1116]
+PASS      Hub2: D outer diameter (Y)                     spec        14  got    14.0000  +-0.002  [S1 2019 US p.1116]
+PASS      Hub2: D outer diameter (Z)                     spec        14  got    14.0000  +-0.002  [S1 2019 US p.1116]
+PASS      Hub2: l from the outer end to the hub face     spec       yes  got        yes           [S1 2019 US p.1116] a face at x = 15
+PASS      Hub2: d2 bore                                  spec         4  got     4.0000  +-0.002  [S1 2019 US p.1116]
+PASS      Hub2: no keyway                                spec      none  got       none           [S1 2019 US p.1116]
+PASS      Hub1: F from the outer end, set screws toward  spec    radial  got     radial           [S1 2019 US p.1116]
+PASS      Hub1: M thread                                 spec        M3  got         M3           [S1 2019 US p.1116]
+PASS      Hub2: F from the outer end, set screws toward  spec    radial  got     radial           [S1 2019 US p.1116]
+PASS      Hub2: M thread                                 spec        M3  got         M3           [S1 2019 US p.1116]
+PASS      threads in the part                            spec         2  got          2           [S1 2019 US p.1116]
+GAP       which way the one screw of each hub points     spec not printed  got          -           [S1 2019 US p.1116] chosen; never checked
+GAP       jaws and spider shape                          spec not printed  got          -           [S1 2019 US p.1116] appearance, approximate; never checked
+GAP       tap drill of the set screws                    spec not printed  got          -           [S1 2019 US p.1116] appearance, approximate; never checked
+GAP       turning of the two hubs to each other          spec not printed  got          -           [S1 2019 US p.1116] as the views show them; never checked
+GAP       material and surface                           spec aluminum alloy, clear anodize; polyurethane  got          -           [S1 2019 US p.1116] stated as printed; never checked
+20/20 passed, 6 declared gaps (GAP rows: shown, not counted)

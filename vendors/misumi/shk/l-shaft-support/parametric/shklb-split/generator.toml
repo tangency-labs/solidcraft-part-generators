@@ -1,0 +1,62 @@
+format = "solidcraft-generator/2"
+id = "shklb-split"
+name = "MISUMI L-shaped cast shaft support, split type"
+license = "CC0-1.0"
+model = "shklb-split.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHKPBT", "SHKPMT", "SHKPST"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+unlisted_type = { type = "choice", values = ["SHKPB", "SHKPM", "SHKPS", "SHKPAT", "SHKPKT"] }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[[template]]    # D is not a plain number: refused
+pattern = '{part_type}{joined}'
+
+[[template]]    # a type the page does not print: refused, with the printed type
+pattern = '{unlisted_type}{joined}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.315"
+status = "needs_review"
+note = "Printed D, H, L, H1, T, S, W, W1, A, L1, d, M, E, d2, d1, l and C; the depths below the slit are scaled from the drawing"

@@ -1,0 +1,266 @@
+# The CPJ and CPJK size tables of p.1116 (one PDF page), D 14 to 40. l is the second column headed L in the text layer.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1116
+pdf_page = 1
+key_template = "{D}"
+row_filter = { type = "CPJ" }
+row_pattern = '(14|20|30|40)'
+key_header = "D"
+key_x = [78, 96]
+header_y = [370, 374]
+body_y = [315, 362]
+body_x = [300, 505]
+[table.header_bands]
+"D" = [370, 374]
+[table.header_x]
+L = [370, 385]
+l = [392, 405]
+B = [412, 425]
+C = [432, 445]
+F = [453, 465]
+M = [472, 485]
+[table.columns]
+"L" = "L"
+"l" = "l"
+"B" = "B"
+"C" = "C"
+"F" = "F"
+"M" = "M"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1116
+pdf_page = 1
+key_template = "{D}"
+row_filter = { type = "CPJK" }
+row_pattern = '(30|40)'
+key_header = "D"
+key_x = [78, 96]
+header_y = [229, 234]
+body_y = [200, 222]
+body_x = [300, 505]
+[table.header_bands]
+"D" = [229, 234]
+[table.header_x]
+L = [320, 335]
+l = [352, 367]
+B = [385, 397]
+C = [415, 430]
+F = [447, 460]
+M = [478, 492]
+[table.columns]
+"L" = "L"
+"l" = "l"
+"B" = "B"
+"C" = "C"
+"F" = "F"
+"M" = "M"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from type and D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "type"
+reason = "the row filter of the two tables"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "torque"
+reason = "a screw tightening torque, not geometry; a merged cell"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "bores"
+reason = "a list in one text run; pinned size by size in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata"
+
+[[unchecked]]
+csv = "data/alteration-rules.csv"
+column = "key"
+reason = "the alteration text and the 4-M note; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/alteration-rules.csv"
+column = "value"
+reason = "the alteration text and the 4-M note; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/alteration-rules.csv"
+column = "source"
+reason = "the alteration text and the 4-M note; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/alteration-rules.csv"
+column = "page"
+reason = "the alteration text and the 4-M note; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/alteration-rules.csv"
+column = "status"
+reason = "the alteration text and the 4-M note; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "key"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "low"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "high"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "b"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "t"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "source"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "page"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "status"
+reason = "keyway table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "key"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "min"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "max"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "source"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "page"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "status"
+reason = "the alteration table of p.1117; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "key"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "color"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "hardness"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "source"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "page"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "status"
+reason = "the spacer table, colors and hardness; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "key"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "screws1"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "screws2"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "keyway1"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "keyway2"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "source"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "page"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/views.csv"
+column = "status"
+reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"

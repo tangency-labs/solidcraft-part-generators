@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "34baec344e0298d1a2e16966c2b77a9f0f5d7eb6"
+sources_hash = "sha256:a62a0b86c0dd0c5693f3637b8e6498d2c28f6c6b870a86e6174039a8f6381faa"
+method = "Rendered the newest edition of p.2400 and its spread (2019_US_2400_001.pdf, pinned sha256 matches, no _002 on the server) and enlarged every figure and table. Wrote down the two ends of every letter and typed every table before opening data/, recipes, readers or checker, then compared heads, ranges, lists and the 6,230 code count by script. Followed the values through recipe rows and checker by reading and by the family tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.2400: CBBT table and the lower configurable table, 5 sizes each. E and E2 are maximum, C minimum; C's lines end at the head's top face and the flat floor where the cone starts, E's at the top face and the seat. CBBT A, B, E, C, d equal FCBBS A2, B2, E2, C, d."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2400: A, E, B, d of FGUTM and FGUTS; A1, E1, d, d2 of FRNCS, 5 sizes. L of FRNCS starts at the collar's face; the printed 2 runs from the knurled disk to that face; E1 is the disk alone. No socket depth is lettered for FGUTM and FGUTS, no round for FRNCS."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2401: A, E, B, d, t of GUTBG and GUTBT, merged E cell of M4 to M8 followed. Seen at 10x: the t line ends at the tip of the cone on GUTBG (beyond the seat) and at the flat floor on GUTBT."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.2400, 2401: thread length and listed L of CBBT, GUTBG and GUTBT cell by cell, 94 codes, including the gaps (GUTBT6-8 has no L 16, GUTBT8-10 lists 20, 30, 40)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2400: the 15 range rows and the condition thread length <= L. 6,136 codes. FRNCS M3 and M4 thread length starts at 4 in the newest edition (_001; the server has no _002) and at 5 in the first one; 4 is used. Thread length equal to L is inside the printed condition: the thread reaches the seat."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.2400, 2401: d 0/-0.3 and r 0.3 from the drawings, no r on FRNCS; the collar height 2. The thread is drawn at the tip, the thin shank next to the head, on every figure."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.2400, 2401: types, materials, surface treatment, strength classes, part number forms. Coarse thread is printed for GUTBG and GUTBT only; the tensile loads are marked as reference."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.2400, 2401: not printed. The distances in the figures give the listed depths by the smallest result, rounded down; for GUTBG the flat floor plus a 118 degree cone stays inside t. The check now lists the depth as never checked."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.2400: not printed. The smallest result of the two button head figures gives the listed diameters; each is wider than the hexagon's corners. The check now lists it as never checked."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Appearance only: one arc from the flat top to the rim at the seat, marked approximate and not checked."

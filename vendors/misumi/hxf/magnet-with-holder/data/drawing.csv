@@ -1,0 +1,9 @@
+key,recess_min,recess_max,recess_modeled,back_c,front_c,source,page,status
+flush-magnet,0,0,0,0.5,0,S1,2480,labelled
+ringed-magnet,0.2,0.3,0.25,0.5,0.2,S1,2480,labelled
+thin-magnet,0.2,0.3,0.25,0.5,0.2,S1,2480,labelled
+eccentric-magnet,0.1,0.3,0.2,0.5,0.2,S1,2481,labelled
+covered-magnet,0.1,0.3,0.2,0.5,0.2,S1,2481,labelled
+blind-magnet,0.1,0.3,0.2,0.5,0.2,S1,2481,labelled
+pole-magnet,0,0,0,0.5,0.3,S1,2481,labelled
+cup-magnet,0.3,0.3,0.3,0.5,0.3,S1,2481,labelled

@@ -1,0 +1,30 @@
+== HXD13
+PASS      closed bodies                                                 spec Holder, Magnet  got Holder, Magnet           [S1 2019 US p.2481]
+PASS      Holder: diameter along X                                      spec        13  got    13.0000  +-0.002  [S1 2019 US p.2481]
+PASS      Holder: centered along X                                      spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      Holder: diameter along Y                                      spec        13  got    13.0000  +-0.002  [S1 2019 US p.2481]
+PASS      Holder: centered along Y                                      spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      Holder: back face height                                      spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2481]
+PASS      Holder: front face height                                     spec         4  got     4.0000  +-0.002  [S1 2019 US p.2481]
+PASS      Holder: flat faces (side along Z, height)                     spec [(-1, 0.0), (1, 2.0), (1, 2.5), (1, 4.0)]  got [(-1, 0.0), (1, 2.0), (1, 2.5), (1, 4.0)]           [S1 2019 US p.2481]
+PASS      Holder: flat face -Z at z = 0                                 spec     113.1  got   113.0973  +-0.02   [S1 2019 US p.2481]
+PASS      Holder: flat face +Z at z = 4                                 spec     29.66  got    29.6566  +-0.02   [S1 2019 US p.2481]
+PASS      Holder: flat face +Z at z = 2                                 spec     70.88  got    70.8822  +-0.02   [S1 2019 US p.2481]
+PASS      Holder: flat face +Z at z = 2.5                               spec     24.15  got    24.1510  +-0.02   [S1 2019 US p.2481]
+PASS      Holder: circle edges (z, center x, diameter)                  spec [(0.0, 0.0, 12.0), (0.5, 0.0, 13.0), (2.0, 0.0, 9.5), (2.5, 0.0, 9.5), (2.5, 0.0, 11.0), (3.8, 0.0, 13.0), (4.0, 0.0, 11.0), (4.0, 0.0, 12.6)]  got [(0.0, 0.0, 12.0), (0.5, 0.0, 13.0), (2.0, 0.0, 9.5), (2.5, 0.0, 9.5), (2.5, 0.0, 11.0), (3.8, 0.0, 13.0), (4.0, 0.0, 11.0), (4.0, 0.0, 12.6)]           [S1 2019 US p.2481]
+PASS      Holder: chamfer cones                                         spec         2  got          2           [S1 2019 US p.2481]
+PASS      Holder: volume                                                spec     347.2  got   347.1557  +-0.05   [S1 2019 US p.2481]
+PASS      Magnet: face behind the front face, within the printed range  spec       0.2  got     0.2000  +-0.102  [S1 2019 US p.2481] 0.2 modeled
+PASS      Magnet: diameter along X                                      spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.2481]
+PASS      Magnet: centered along X                                      spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      Magnet: diameter along Y                                      spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.2481]
+PASS      Magnet: centered along Y                                      spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      Magnet: back face height                                      spec         2  got     2.0000  +-0.002  [S1 2019 US p.2481]
+PASS      Magnet: front face height                                     spec       3.8  got     3.8000  +-0.002  [S1 2019 US p.2481]
+PASS      Magnet: back face area                                        spec     70.88  got    70.8822  +-0.02   [S1 2019 US p.2481]
+PASS      Magnet: front face area                                       spec     70.88  got    70.8822  +-0.02   [S1 2019 US p.2481]
+PASS      Magnet: volume                                                spec     127.6  got   127.5879  +-0.05   [S1 2019 US p.2481]
+PASS      no thread                                                     spec         0  got          0           [S1 2019 US p.2481]
+GAP       magnetization, N and S marking                                spec   printed  got          -           [S1 2019 US p.2481] not modeled
+GAP       tolerances, materials, plating and forces                     spec   printed  got          -           [S1 2019 US p.2481] nominal values only
+26/26 passed, 2 declared gaps (GAP rows: shown, not counted)

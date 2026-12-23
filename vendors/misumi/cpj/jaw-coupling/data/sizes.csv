@@ -1,0 +1,7 @@
+key,type,D,L,l,B,C,F,M,torque,bores,source,page,status
+CPJ14,CPJ,14,22,7,6,1,3.5,M3,0.7,3|4|5|6,S1,1116,published
+CPJ20,CPJ,20,30,10,8,1,5,M3,0.7,5|6|6.35|7|8|9.525,S1,1116,published
+CPJ30,CPJ,30,35,11,10,1.5,5.5,M4,1.7,7|8|9.525|10|11|12|14,S1,1116,published
+CPJ40,CPJ,40,66,25,12,2,12.5,M5,4,10|11|12|14|15|16,S1,1116,published
+CPJK30,CPJK,30,35,11,10,1.5,5.5,M4,1.7,10|11|12|14,S1,1116,published
+CPJK40,CPJK,40,66,25,12,2,12.5,M5,4,10|11|12|14|15|16,S1,1116,published

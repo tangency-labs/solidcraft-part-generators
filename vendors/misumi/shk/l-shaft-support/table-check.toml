@@ -1,0 +1,363 @@
+# The four size tables: p.314 upper (standard) and lower (with slit), p.315 (side slit, split). Merged cells are read inside the painted cell lines.
+# "˜" is the script l (counterbore depth) as this PDF encodes it.
+
+[[table]]
+csv = "data/standard-sizes.csv"
+source = "S1"
+page = 314
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [46.5, 420.2, 539.6, 509.5]
+header_y = [489.8, 509.5]
+body_y = [420.3, 489.6]
+key_x = [107.0, 137.5]
+shared_distance = 200
+body_x = [137.5, 539.6]
+merged_columns = ["H", "L", "H1", "T", "S", "W", "W1", "A", "M", "L1", "d", "B1", "B2", "B3", "mass"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+S = "S"
+W = "W"
+W1 = "W1"
+A = "A"
+M = "M"
+L1 = "L1"
+d = "d"
+B1 = "B1"
+B2 = "B2"
+B3 = "B3"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+
+[[table]]
+csv = "data/slit-sizes.csv"
+source = "S1"
+page = 314
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [46.5, 122.8, 539.6, 219.9]
+header_y = [198.4, 219.9]
+body_y = [122.9, 198.2]
+key_x = [105.0, 124.5]
+shared_distance = 200
+body_x = [124.5, 539.6]
+merged_columns = ["H", "L", "H1", "T", "S", "W", "W1", "A", "L1", "d", "E", "M", "d2", "d1", "l", "C", "B1", "B2", "B3", "mass"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+S = "S"
+W = "W"
+W1 = "W1"
+A = "A"
+L1 = "L1"
+d = "d"
+E = "E"
+M = "M"
+d2 = "d2"
+d1 = "d1"
+l = "˜"
+C = "C"
+B1 = "B1"
+B2 = "B2"
+B3 = "B3"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+
+[[table]]
+csv = "data/side-slit-sizes.csv"
+source = "S1"
+page = 315
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [612.7, 422.1, 1105.2, 510.7]
+header_y = [491.1, 510.7]
+body_y = [422.2, 490.9]
+key_x = [660.8, 683.3]
+shared_distance = 200
+body_x = [683.3, 1105.2]
+merged_columns = ["H", "L", "H1", "T", "S", "W", "W1", "A", "L1", "d", "E", "M", "d2", "d1", "l", "C", "B1", "B2", "B3", "mass"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+S = "S"
+W = "W"
+W1 = "W1"
+A = "A"
+L1 = "L1"
+d = "d"
+E = "E"
+M = "M"
+d2 = "d2"
+d1 = "d1"
+l = "˜"
+C = "C"
+B1 = "B1"
+B2 = "B2"
+B3 = "B3"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+
+[[table]]
+csv = "data/split-sizes.csv"
+source = "S1"
+page = 315
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [612.7, 129.8, 1105.2, 219.1]
+header_y = [199.3, 219.1]
+body_y = [129.9, 199.1]
+key_x = [677.5, 697.3]
+shared_distance = 200
+body_x = [697.3, 1105.2]
+merged_columns = ["H", "L", "H1", "T", "S", "W", "W1", "A", "L1", "d", "E", "M", "d2", "d1", "l", "C", "B1", "B2", "B3", "mass"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+S = "S"
+W = "W"
+W1 = "W1"
+A = "A"
+L1 = "L1"
+d = "d"
+E = "E"
+M = "M"
+d2 = "d2"
+d1 = "d1"
+l = "˜"
+C = "C"
+B1 = "B1"
+B2 = "B2"
+B3 = "B3"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "thread_depth"
+reason = "scaled from the drawing (data/drawing.csv); tests/test_misumi_shk.py works it out again"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "pilot_depth"
+reason = "scaled from the drawing (data/drawing.csv); tests/test_misumi_shk.py works it out again"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-slit-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "thread_depth"
+reason = "scaled from the drawing (data/drawing.csv); tests/test_misumi_shk.py works it out again"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "pilot_depth"
+reason = "scaled from the drawing (data/drawing.csv); tests/test_misumi_shk.py works it out again"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/split-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed as text in the type table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed as text in the type table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed as text in the type table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed as text in the type table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessories"
+reason = "printed as text in the type table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "lengths read from the vectors of the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "design"
+reason = "lengths read from the vectors of the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "letter"
+reason = "lengths read from the vectors of the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "points"
+reason = "lengths read from the vectors of the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "lengths read from the vectors of the drawing, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

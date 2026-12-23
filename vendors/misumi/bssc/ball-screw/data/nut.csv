@@ -1,0 +1,3 @@
+key,nut_l,barrel_l,flange_l,barrel_d,flange_h,flange_w,pcd,hole_d,cb_d,cb_depth,oil_thread,oil_depth,source,page,status
+0802,22.5,16.5,6,16,32,19,24,4.5,,,M3x0.5,6,S1,770,labelled
+1004,31,20,11,22,41,25,31,4.5,8,4.5,M4x0.7,6,S1,770,labelled

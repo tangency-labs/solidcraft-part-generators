@@ -15,10 +15,22 @@ EXPECTED_CLASHES = {
     **{("misumi.nmm.plastic-knob", code, "vendors/misumi/sntrc/nut/parametric/tall-nut"):
        "NT is a tall nut type and a text field also takes letters, so the template reads this knob code; its reader always refuses it."
        for code in ("NTM5-10", "NTM6-20", "NTM8-30", "NTM10-20", "NTLF5", "NTLF6", "NTLF8", "NTLF10")},
+
+    **{("misumi.cbd.fulcrum-pin", code, "vendors/misumi/cb/cap-screw/parametric/cb-screw"):
+       "CB is a cap screw type and its size field also takes letters, so the template reads size D4 to D8; its reader refuses those sizes."
+       for code in ("CBD4-1", "CBD6-10")},
+
     **{("misumi.scsbr.bearing-fixing-collar", code, "vendors/misumi/scs/collar/parametric/scs-slit"):
        "SCS is a collar type and a text field also takes letters, so the template reads bore BR3; its reader always refuses that bore."
        for code in ("SCSBR3-5", "SCSBS3-5", "SSCSBR3-6", "SSCSBS3-6", "SSCSBR4-6", "SSCSBS4-6", "PSCSBR5-7", "PSCSBS5-7", "PSCSBR5-8",
                     "PSCSBS5-8", "SCSBR6-8", "SCSBS6-8", "SSCSBR8-11", "SSCSBS8-11", "PSCSBR8-12", "PSCSBS8-12")},
+    **{("misumi.hxn.round-magnet", code, "vendors/misumi/hxf/magnet-with-holder/parametric/thin-magnet"):
+       "HX is a thin magnet type and a text field also takes letters, so the template reads size NJ3; its reader always refuses that size."
+       for code in ("HXNJ3", "HXNJ4", "HXNJ5", "HXNJ6", "HXNJ8", "HXNJ10")},
+    **{("misumi.shtbt.shaft-support", type_ + size, "vendors/misumi/shtb/set-screw-support/parametric/set-screw"):
+       "SHTB is a set screw type and its field for a missing hyphen also takes letters; its reader refuses every size that has letters."
+       for type_ in ("SHTBT", "SHTBM", "SHTBS", "SHTBA")
+       for size in ("815", "1020", "1220", "1320", "1625", "2025", "2030", "2530", "3030")},
 }
 
 

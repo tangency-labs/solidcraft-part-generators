@@ -1,0 +1,125 @@
+format = "solidcraft-generator/2"
+id = "ajltt-t-shaped"
+name = "MISUMI threaded stopper block, T-shaped type"
+license = "CC0-1.0"
+model = "ajltt-t-shaped.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AJTN", "AJTNM", "AJTNS", "AJTS", "AJTSM", "AJTSS"] }
+m_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+h_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{m_code}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing
+pattern = '{part_type}{joined}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."3F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."4F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."5F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."6F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."8F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."10F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."12F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."16F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"
+
+[rows."20F"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, W, P1, d1, S and the thread; tap drill derived"

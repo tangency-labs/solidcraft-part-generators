@@ -1,0 +1,8 @@
+key,name,family,style,material,surface,strength_class,source,page,status
+CBBT,button head cover screw,CBBT,fixed,304 stainless steel or equivalent,none printed,A2-50 equivalent,S1,2400,published
+FCBBS,button head cover screw with configurable lengths,FCBBS,range,304 stainless steel or equivalent,none printed,A2-50 equivalent,S1,2400,published
+FGUTM,hexagon socket head cover screw with configurable lengths,FGUT,range,4137 alloy steel,electroless nickel plating,8.8 equivalent,S1,2400,published
+FGUTS,hexagon socket head cover screw with configurable lengths,FGUT,range,304 stainless steel or equivalent,none printed,A2-70 equivalent,S1,2400,published
+FRNCS,knurled cover screw with configurable lengths,FRNCS,range,303 stainless steel or equivalent,none printed,none printed,S1,2400,published
+GUTBG,extra low head cover screw,GUTBG,list,304 stainless steel,none printed,none printed,S1,2401,published
+GUTBT,low head cover screw,GUTBT,list,304 stainless steel,none printed,none printed,S1,2401,published

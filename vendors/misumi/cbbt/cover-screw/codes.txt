@@ -1,0 +1,148 @@
+# CBBT, GUTBG, GUTBT: every size with every printed thread length, at its shortest and its longest L.
+CBBT3-8
+CBBT3-20
+CBBT4-10
+CBBT4-20
+CBBT5-12
+CBBT5-25
+CBBT6-12
+CBBT6-25
+CBBT8-12
+CBBT8-25
+GUTBG3-2-5
+GUTBG3-2-10
+GUTBG3-3.5-6
+GUTBG3-3.5-10
+GUTBG3-4-8
+GUTBG3-4-10
+GUTBG4-3-6
+GUTBG4-3-12
+GUTBG4-5-10
+GUTBG4-5-12
+GUTBG5-3-8
+GUTBG5-3-16
+GUTBG5-6-12
+GUTBG5-6-16
+GUTBG6-4-8
+GUTBG6-4-20
+GUTBG6-8-12
+GUTBG6-8-25
+GUTBG8-5-10
+GUTBG8-5-20
+GUTBG8-10-12
+GUTBG8-10-25
+GUTBT3-2-6
+GUTBT3-2-8
+GUTBT3-3.5-6
+GUTBT3-3.5-12
+GUTBT3-4-8
+GUTBT3-4-16
+GUTBT4-3-6
+GUTBT4-3-16
+GUTBT4-5-10
+GUTBT4-5-20
+GUTBT5-6-12
+GUTBT5-6-25
+GUTBT6-4-12
+GUTBT6-4-16
+GUTBT6-8-12
+GUTBT6-8-30
+GUTBT8-5-10
+GUTBT8-5-16
+GUTBT8-10-20
+GUTBT8-10-40
+GUTBG3-3.5-8
+# The printed examples.
+CBBT5-20
+FRNCS6-8-20
+# The types with length ranges: every size at both ends, and threaded up to the head (thread length equal to L).
+FCBBS3-5-25
+FCBBS3-20-25
+FCBBS3-6-6
+FCBBS4-5-30
+FCBBS4-25-30
+FCBBS4-6-6
+FCBBS5-5-30
+FCBBS5-25-30
+FCBBS5-8-8
+FCBBS6-8-35
+FCBBS6-30-35
+FCBBS6-8-8
+FCBBS8-10-50
+FCBBS8-45-50
+FCBBS8-10-10
+FGUTS3-2-20
+FGUTM3-18-20
+FGUTS3-4-4
+FGUTM4-3-20
+FGUTS4-18-20
+FGUTM4-6-6
+FGUTS5-3-25
+FGUTM5-23-25
+FGUTS5-8-8
+FGUTM6-4-30
+FGUTS6-28-30
+FGUTM6-8-8
+FGUTS8-5-40
+FGUTM8-38-40
+FGUTS8-8-8
+FRNCS3-4-20
+FRNCS3-16-20
+FRNCS3-6-6
+FRNCS4-4-20
+FRNCS4-16-20
+FRNCS4-6-6
+FRNCS5-5-25
+FRNCS5-20-25
+FRNCS5-8-8
+FRNCS6-8-25
+FRNCS6-20-25
+FRNCS6-8-8
+FRNCS8-10-25
+FRNCS8-20-25
+FRNCS8-10-10
+# Refusals.
+!CBBT2-8  # CBBT2-8: M2 is not listed (2019 US catalog p.2400); listed: M3, M4, M5, M6, M8
+!CBBT10-20  # CBBT10-20: M10 is not listed (2019 US catalog p.2400); listed: M3, M4, M5, M6, M8
+!CBBT3-25  # CBBT3-25: L 25 mm is not listed for M3 (2019 US catalog p.2400); listed: 8, 10, 12, 15, 20
+!CBBT5-18  # CBBT5-18: L 18 mm is not listed for M5 (2019 US catalog p.2400); listed: 12, 15, 20, 25; L 18 mm is offered as FCBBS5-6-18
+!CBBT5-10  # CBBT5-10: L 10 mm is not listed for M5 (2019 US catalog p.2400); listed: 12, 15, 20, 25; L 10 mm is offered as FCBBS5-6-10
+!CBBT8-10  # CBBT8-10: L 10 mm is not listed for M8 (2019 US catalog p.2400); listed: 12, 15, 20, 25; L 10 mm is offered as FCBBS8-10-10
+!CBBT5-6-20  # CBBT5-6-20: CBBT takes no thread length; for M5 it is always 6 mm (2019 US catalog p.2400); did you mean CBBT5-20?
+!CBBT5-7-20  # CBBT5-7-20: CBBT takes no thread length; for M5 it is always 6 mm (2019 US catalog p.2400); did you mean FCBBS5-7-20?
+!CBBT5-30-20  # CBBT5-30-20: CBBT takes no thread length; for M5 it is always 6 mm (2019 US catalog p.2400)
+!CBBT520  # CBBT520: did you mean CBBT5-20?
+!CBBT3-9.5  # CBBT3-9.5: L 9.5 mm is not listed for M3 (2019 US catalog p.2400); listed: 8, 10, 12, 15, 20
+!GUTBG5-4-16  # GUTBG5-4-16: thread length 4 mm is not listed for M5 (2019 US catalog p.2401); listed: 3, 6
+!GUTBG5-16-3  # GUTBG5-16-3: thread length 16 mm is not listed for M5 (2019 US catalog p.2401); listed: 3, 6; did you mean GUTBG5-3-16?
+!GUTBG3-4-6  # GUTBG3-4-6: L 6 mm is not listed for M3 with thread length 4 mm (2019 US catalog p.2401); listed: 8, 10; L 6 mm is offered as GUTBG3-2-6 or GUTBG3-3.5-6
+!GUTBG8-5-25  # GUTBG8-5-25: L 25 mm is not listed for M8 with thread length 5 mm (2019 US catalog p.2401); listed: 10, 12, 16, 20; L 25 mm is offered as GUTBG8-10-25
+!GUTBG8-5-9  # GUTBG8-5-9: L 9 mm is not listed for M8 with thread length 5 mm (2019 US catalog p.2401); listed: 10, 12, 16, 20
+!GUTBG5-16  # GUTBG5-16: the thread length is missing; the code is GUTBG5-<thread length>-<L> (2019 US catalog p.2401); L 16 mm is offered as GUTBG5-3-16 or GUTBG5-6-16
+!GUTBG5-14  # GUTBG5-14: the thread length is missing; the code is GUTBG5-<thread length>-<L> (2019 US catalog p.2401)
+!GUTBG53-16  # GUTBG53-16: did you mean GUTBG5-3-16?
+!GUTBG10-5-20  # GUTBG10-5-20: M10 is not listed (2019 US catalog p.2401); listed: M3, M4, M5, M6, M8
+!GUTBT6-8-16  # GUTBT6-8-16: L 16 mm is not listed for M6 with thread length 8 mm (2019 US catalog p.2401); listed: 12, 20, 25, 30; L 16 mm is offered as GUTBT6-4-16
+!GUTBT5-3-12  # GUTBT5-3-12: thread length 3 mm is not listed for M5 (2019 US catalog p.2401); listed: 6
+!GUTBT8-10-16  # GUTBT8-10-16: L 16 mm is not listed for M8 with thread length 10 mm (2019 US catalog p.2401); listed: 20, 30, 40; L 16 mm is offered as GUTBT8-5-16
+!GUTBT8-20-10  # GUTBT8-20-10: thread length 20 mm is not listed for M8 (2019 US catalog p.2401); listed: 5, 10; did you mean GUTBT8-10-20?
+!GUTBT3-3.0-6  # GUTBT3-3.0-6: thread length 3.0 mm is not listed for M3 (2019 US catalog p.2401); listed: 2, 3.5, 4
+!GUTBT8-1020  # GUTBT8-1020: did you mean GUTBT8-10-20?
+!FGUTM3-1-10  # FGUTM3-1-10: thread length 1 mm is outside the printed range 2 to 18 mm for M3 (2019 US catalog p.2400)
+!FGUTM5-10-26  # FGUTM5-10-26: L 26 mm is outside the printed range 8 to 25 mm for M5 (2019 US catalog p.2400)
+!FGUTS5-12-10  # FGUTS5-12-10: thread length 12 mm is longer than L 10 mm; the page allows at most L (2019 US catalog p.2400); did you mean FGUTS5-10-12?
+!FGUTM5-2-20  # FGUTM5-2-20: thread length 2 mm is outside the printed range 3 to 23 mm for M5 (2019 US catalog p.2400)
+!FGUTM8-38-37  # FGUTM8-38-37: thread length 38 mm is longer than L 37 mm; the page allows at most L (2019 US catalog p.2400); did you mean FGUTM8-37-38?
+!FGUTS5-3.5-20  # FGUTS5-3.5-20: the thread length and L come in 1 mm steps (2019 US catalog p.2400), such as FGUTS5-3-25
+!FGUTM6-20  # FGUTM6-20: the thread length is missing; the code is FGUTM6-<thread length>-<L> (2019 US catalog p.2400)
+!FGUTM5-20-8  # FGUTM5-20-8: thread length 20 mm is longer than L 8 mm; the page allows at most L (2019 US catalog p.2400); did you mean FGUTM5-8-20?
+!FGUTS4-05-10  # FGUTS4-05-10: the thread length and L come in 1 mm steps (2019 US catalog p.2400), such as FGUTS4-3-20
+!FRNCS3-3-10  # FRNCS3-3-10: thread length 3 mm is outside the printed range 4 to 16 mm for M3 (2019 US catalog p.2400)
+!FRNCS6-20-8  # FRNCS6-20-8: thread length 20 mm is longer than L 8 mm; the page allows at most L (2019 US catalog p.2400); did you mean FRNCS6-8-20?
+!FRNCS6-820  # FRNCS6-820: did you mean FRNCS6-8-20?
+!FRNCS8-25-25  # FRNCS8-25-25: thread length 25 mm is outside the printed range 10 to 20 mm for M8 (2019 US catalog p.2400)
+!FRNCS12-8-20  # FRNCS12-8-20: M12 is not listed (2019 US catalog p.2400); listed: M3, M4, M5, M6, M8
+!FCBBS5-26-30  # FCBBS5-26-30: thread length 26 mm is outside the printed range 5 to 25 mm for M5 (2019 US catalog p.2400)
+!FCBBS3-20-19  # FCBBS3-20-19: thread length 20 mm is longer than L 19 mm; the page allows at most L (2019 US catalog p.2400); did you mean FCBBS3-19-20?
+!FCBBS8-10-51  # FCBBS8-10-51: L 51 mm is outside the printed range 10 to 50 mm for M8 (2019 US catalog p.2400)
+!FCBBS3-5-5  # FCBBS3-5-5: L 5 mm is outside the printed range 6 to 25 mm for M3 (2019 US catalog p.2400)

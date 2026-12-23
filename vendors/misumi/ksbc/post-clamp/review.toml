@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "bf1dece51281af2888a0d5d5e5fad9f018f02b72"
+sources_hash = "sha256:d070e9c24da296bd03d5045b459a1431d720df0f3a9814578466b633fe1b378a"
+method = "Rendered the cited spread 2019_US_2260.pdf (pinned sha256 matches) and enlarged the three drawings and both size tables. Wrote down the two faces of every letter, the side of every one-sided feature, the slits, the screw sides, every size row, the availability marks and the notes before opening data/, recipes, readers or checker. Then compared data/, the printed tables typed in the tests, recipes, both readers, the checker and codes.txt with that reading; every offered code followed through reader and recipe by calculation. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2260: A, A1, B, C, C1, D1, E, F, F1, G, G1, H, K, S, d, M, S1, d1, M1 for all eight D, merged cells followed to their ruled lines. A = E + F + G and A1 = E + F1 + G1 on every row. D8 has dashes for every unequal column."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2260 drawings: E left face to the first bore axis, F (F1) to the second bore axis, G (G1) to the right face; first bore along C, second along B. Both slits are printed 2 on both drawings and no gap by size or material is printed. The first slit cuts the whole B and C, so the cap is separate; the second runs from the second bore to the right face."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2260: 2-d clears the cap, 2-M is tapped in the block, pitch S along A; Mx2 runs from the slit face. The hidden lines carry the drill on to the second bore."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2260: 2-d1 and 2-M1 run along C, pitch S1, H (equal) or K (unequal) right of the second bore axis. The A by B view shows 2-d1 as plain circles and, in third angle, the upper half of the view below is that face: clearance in front (+z), thread in the back half."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2261: A, B, C, E, F, G, H, K, M, N, S1, S2, S3, T, W for D 10 to 30. A = E + F + G, C = 2T + W and K = A - E - D/2 on every row. S3 is a dash for D 10 and 12."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "p.2261: features as drawn, clearance in the front half and thread in the back. K was checked from the printed D and not from the model: it is now measured from the through bore. The bore along A is cut to the axis of the crossing bore, the same shape. Equal bores on intersecting axes are tangent at two points by the printed sizes; not built in SolidCraft."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.2260-2261: screw sizes, lengths and counts for every D. CB with black oxide and black anodize, SCB with the others and with ALW; the D1 side screws of the unequal types are printed only as shorter than listed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.2260-2261: availability marks and notes: no unequal D 8, no MSLC10, no ASBC35 or SSBC35, no ALTTS30, SLTTS from 10 to 20; ALW for ASBC and ASLC only; the part numbers name D only. 92 codes."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "Not printed and marked approximate. The checker compared positions and volumes with the assumed tap drill diameters: it now takes the diameter from the model and lists it as never checked."

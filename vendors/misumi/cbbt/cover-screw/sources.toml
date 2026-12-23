@@ -1,0 +1,108 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "612db98bba74d1334690eec7b371ca7a6b6678442703b31550f55a8c32fd2ec2"
+catalogue = "MISUMI FA catalog 2019 US: Cover Screws, Button Head / Configurable Length and Extra Low Head / Low Head"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2400_001.pdf"
+pages = "2400 (left page of the PDF) and 2401 (right page); _001 is the newest edition of this file. The first edition (2019_US_2400.pdf) differs in one place: it prints the thread length of FRNCS M3 and M4 as 5 to 16 mm, the newest as 4 to 16 mm"
+
+[[dimension]]
+id = 1
+item = "Head diameter A, head height E, width across flats B, smallest socket depth C and shank diameter d of CBBT; A2, E2, B2, C and d of FCBBS (the same numbers)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2400 CBBT table and the lower configurable table"
+status = "published"
+note = "data/heads.csv. E and E2 are maximum values, C a minimum."
+
+[[dimension]]
+id = 2
+item = "A, E, B and d of FGUTM and FGUTS; A1, E1, d and d2 of FRNCS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2400 lower configurable table"
+status = "published"
+note = "data/heads.csv. No socket depth is printed for FGUTM and FGUTS."
+
+[[dimension]]
+id = 3
+item = "A, E, B, d and t (maximum) of GUTBG and GUTBT"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2401 GUTBG table and GUTBT table"
+status = "published"
+note = "data/heads.csv. t ends at the tip of the cone on the GUTBG drawing, and at the flat floor of the hexagon on the GUTBT drawing."
+
+[[dimension]]
+id = 4
+item = "Thread lengths and the L listed for each: CBBT (one thread length per size), GUTBG and GUTBT"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2400 CBBT table; 2401 GUTBG table and GUTBT table"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 5
+item = "Ranges of the thread length and of L in 1 mm steps for FGUTM, FGUTS, FRNCS and FCBBS; the thread length is at most L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2400 upper configurable table"
+status = "published"
+note = "data/ranges.csv"
+
+[[dimension]]
+id = 6
+item = "Shank diameter limits d 0/-0.3; round r 0.3 between the seat and the shank (not printed for FRNCS); collar height 2 of FRNCS"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2400 and 2401 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatment and strength classes; part number forms CBBT<M>-<L> and <type><M>-<thread length>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2400 and 2401"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "Depth of the hexagon to its flat floor for FGUTM and FGUTS (1.7, 2.3, 2.9, 3.5, 4.7) and GUTBG (1.5, 1.8, 1.8, 1.8, 1.8)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing; not a printed dimension"
+page = "2400 and 2401 drawings"
+status = "derived"
+note = "data/figures.csv holds the distances in the drawing, data/scaled.csv the results: the smallest against the printed lengths of the head in the same direction (E, and t for GUTBG), rounded down to 0.1 mm. L and the thread length are chosen by the buyer and set no scale for the head."
+
+[[dimension]]
+id = 9
+item = "Flat top of the button head of CBBT and FCBBS (2.4, 3.3, 4.2, 4.9, 6.9)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing; not a printed dimension"
+page = "2400 drawings"
+status = "derived"
+note = "data/figures.csv and data/scaled.csv: the smallest against the printed diameters A, d, M and B, over the drawings of CBBT and FCBBS, which print the same head; rounded down to 0.1 mm."
+
+[[dimension]]
+id = 10
+item = "Head curve of CBBT and FCBBS: one arc from the edge of the flat top to the rim at the seat, its center on the seat plane"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "Appearance only, never checked."

@@ -1,0 +1,24 @@
+== GUTBG6-4-8
+PASS      one closed screw body                                                                  spec         1  got          1           [S1 2019 US p.2401]
+PASS      A head diameter (Y)                                                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.2401]
+PASS      A head diameter (Z)                                                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.2401]
+PASS      E head height, seat to top face                                                        spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.2401]
+PASS      L from the seat to the tip                                                             spec         8  got     8.0000  +-0.005  [S1 2019 US p.2401] the head is not part of L
+PASS      A cylindrical head, from top to seat (x)                                               spec    -1.5 0  got     -1.5 0  +-0.005  [S1 2019 US p.2401]
+PASS      M thread, at the tip (x)                                                               spec       4 8  got        4 8  +-0.005  [S1 2019 US p.2401] thread length 4 mm; a plain cylinder at the major diameter
+PASS      M thread cylinder                                                                      spec       yes  got        yes           [S1 2019 US p.2401]
+PASS      d shank diameter                                                                       spec      4.35  got     4.5000  +-0.150001 [S1 2019 US p.2401] printed limits 4.2 to 4.5 mm
+PASS      d relieved shank, from the head to the thread (x)                                      spec     0.3 4  got      0.3 4  +-0.005  [S1 2019 US p.2401] starts at the end of the seat round
+PASS      r seat round, radial                                                                   spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.2401] between the seat and the shank
+PASS      hex socket flats                                                                       spec         6  got          6           [S1 2019 US p.2401]
+PASS      B across flats 0                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      B across flats 1                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      B across flats 2                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      B across flats 3                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      B across flats 4                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      B across flats 5                                                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.2401]
+PASS      hex socket opens at the head's top face and has a flat floor                           spec       yes  got        yes           [S1 2019 US p.2401] in the head, not at the tip
+PASS      t ends beyond the flat floor of the hexagon                                            spec       yes  got        yes           [S1 2019 US p.2401] measured 1.7999999999999998; the printed maximum 4 ends at the tip of the cone, which is not modeled
+GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2401] drawn without a number; never checked
+GAP       depth of the hexagon to its flat floor                                                 spec not printed  got          -           [S1 2019 US p.2401] scaled from the drawing; never checked
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

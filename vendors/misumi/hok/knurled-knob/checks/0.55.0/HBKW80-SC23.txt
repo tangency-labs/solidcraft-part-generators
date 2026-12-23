@@ -1,0 +1,32 @@
+== HBKW80-SC23
+PASS      closed bodies                                  spec ['Handle', 'Handwheel']  got ['Handle', 'Handwheel']           [S1 2019 US p.3210]
+PASS      front face of the rim at x = 0                 spec         0  got     0.0000  +-0.002  [S1 2019 US p.3210]
+PASS      H front face to hub end                        spec        40  got    40.0000  +-0.002  [S1 2019 US p.3210]
+PASS      D rim diameter (Y)                             spec        80  got    80.0000  +-0.002  [S1 2019 US p.3210] knurl not modeled
+PASS      D rim diameter (Z)                             spec        80  got    80.0000  +-0.002  [S1 2019 US p.3210] knurl not modeled
+PASS      rim starts at the front face                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.3210]
+PASS      A rim width                                    spec        15  got    15.0000  +-0.002  [S1 2019 US p.3210]
+PASS      D1 hub starts at the back of the rim           spec        15  got    15.0000  +-0.002  [S1 2019 US p.3210]
+PASS      S hub length behind the rim                    spec        25  got    25.0000  +-0.002  [S1 2019 US p.3210]
+PASS      square hole: four sides at 45 degrees          spec         4  got          4           [S1 2019 US p.3210] corners up, down, left and right, as drawn
+PASS      SC across the flats, side 1                    spec        23  got    23.0000  +-0.002  [S1 2019 US p.3210]
+PASS      SC across the flats, side 2                    spec        23  got    23.0000  +-0.002  [S1 2019 US p.3210]
+PASS      SC across the flats, side 3                    spec        23  got    23.0000  +-0.002  [S1 2019 US p.3210]
+PASS      SC across the flats, side 4                    spec        23  got    23.0000  +-0.002  [S1 2019 US p.3210]
+PASS      C at four corners                              spec         4  got          4           [S1 2019 US p.3210]
+PASS      C leg along the side, corner 1                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.3210]
+PASS      C leg along the side, corner 2                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.3210]
+PASS      C leg along the side, corner 3                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.3210]
+PASS      C leg along the side, corner 4                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.3210]
+PASS      square hole through from face to face          spec       yes  got        yes           [S1 2019 US p.3210]
+PASS      threads in all                                 spec         0  got          0           [S1 2019 US p.3210]
+PASS      G handle end in front of the rim               spec     -23.8  got   -23.8000  +-0.002  [S1 2019 US p.3210]
+PASS      handle ends at the front face                  spec         0  got     0.0000  +-0.002  [S1 2019 US p.3210]
+PASS      B handle diameter                              spec        16  got    16.0000  +-0.002  [S1 2019 US p.3210]
+PASS      P handle axis below the wheel axis             spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.3210] opposite the set screw or the slot
+PASS      handle axis on the vertical center line        spec         0  got    -0.0000  +-0.002  [S1 2019 US p.3210]
+GAP       knurl                                          spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       edge chamfers and rounds                       spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       tap drill diameter                             spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       handle screw, its hole and the gap to the rim  spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

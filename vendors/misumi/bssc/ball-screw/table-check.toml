@@ -1,0 +1,511 @@
+# The size table of p.770 (left page of the PDF). The ball center diameter is the row key: the only cell that is printed once per
+# size and is a plain number. d and lead are printed as 08 and 02.
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 770
+pdf_page = 1
+key_template = "{center_d}"
+row_pattern = '\d+\.\d\d'
+key_header = "Center"
+region = [118, 104, 440, 176]
+header_y = [155, 161]
+body_y = [105, 142]
+key_x = [345, 360]
+header_x = {d = [150, 153], ball_d = [322, 326]}
+anchors = ["Type", "*F", "*P", "Y", "Root"]
+[table.columns]
+"d" = "Screw"
+"lead" = "Lead"
+"ball_d" = "Dia."
+"l_min" = "L"
+"l_max" = "L"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from d and lead, which are both compared"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "center_d"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "root_d"
+reason = "printed in parentheses; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "circuits"
+reason = "words, not a number; appearance is not modeled"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "configurable"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw_material"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut_material"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "collar_material"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "example"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "example_page"
+reason = "type names and materials, not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "key"
+reason = "cells of two rows per size with ranges, lists and formulas; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "f_min"
+reason = "cells of two rows per size with ranges, lists and formulas; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "f_max"
+reason = "cells of two rows per size with ranges, lists and formulas; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "p_list"
+reason = "cells of two rows per size with ranges, lists and formulas; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "y_less"
+reason = "cells of two rows per size with ranges, lists and formulas; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "support_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "support_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "groove_far"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "groove_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "groove_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "c_support"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "c_shoulder"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "seat_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "seat_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "fine_thread"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "thread_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "c_thread"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "c_tip"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "nut_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "barrel_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "flange_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "barrel_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "flange_h"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "flange_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "pcd"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "cb_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "cb_depth"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "oil_thread"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "oil_depth"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/nut.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "length"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "bore"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "outer"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/collar.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "meaning"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "upper"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "lower"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "key"
+reason = "a note and a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "value"
+reason = "a note and a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "meaning"
+reason = "a note and a drawing label, not a table cell; pinned in tests/test_misumi_bssc.py"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rules.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "oil_x"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "meaning"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "made from the thread labels of the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "designation"
+reason = "made from the thread labels of the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "drill"
+reason = "made from the thread labels of the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "meaning"
+reason = "made from the thread labels of the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "names of the alteration table of p.771, not dimensions"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "name"
+reason = "names of the alteration table of p.771, not dimensions"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "0f62d203f8de5a2ac4eea4730b7267f3d5d55bae"
+sources_hash = "sha256:4d4cf4fe8a1ceee1f9845b8cd306ae23874dda15c0d6c71400f8029371edc445"
+method = "Rendered pp.770 and 771 (cited PDF; no later edition on the server) and enlarged every drawing and table. Read the faces of every letter, the side of every one-sided feature, the size table and the alterations before opening data/, recipe, readers or checker; typed a copy and compared 84 cells of data/ by script; measured the oil inlet on the page's vector lines. Corrected in the checker and recipe, no data change: the chosen nut place is a GAP row, only plane faces count as flats, and the 1004 threads are made with every size of their row. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.770 size table: shaft 8 and 10, leads 2 and 4, L 100-400 and 150-600 in 1 mm steps, balls 1.2 and 2, ball center 8.15 and 10.25, root (7) and (8.4) in parentheses, 4 turns 1 row and 3.5 turns 1 row. The availability table of p.771 agrees."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "F 7.5, P 4.5 and F 10, P 6 fixed; BSSCK0802 F 8-13 with P 4, 4.5; F at most 3 x P ends F at 12 with P 4 and at 13 with P 4.5. 301, 451 and 3311 codes."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The F cell of BSSCK 10 04 reads 150-600, as the L cell of the same row, against F at most 3 x P (18). The refusal stands. The p.771 example F15 - P6 is written under BSSZK1004, a type in no table, and gives no range."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Y = L-46, L-(38.5+F), L-54, L-(44+F); 9 + 7 + 22.5 and 9 + 8 + 27 close the chains."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Left (support) end: 9, 6 (-0.002/-0.010), C0.5, groove 5.7 wide 0.8 with its wall farther from the shoulder at 6.8, C0.2 or C0.5 on the left shoulder only, R0.2 at both shoulders. Right (fixed) end: collar 7 or 8, 22.5 or 27 from the collar's free face to the step, seat 6 or 8, thread 7 or 9 back from the step, C0.5, F, P, C0.3 or C0.5. No center holes are drawn. Recipe change: the M8 thread is made with every size of the 1004 row."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Barrel on the support side, flange on the fixed side; 22.5/16.5/6 and 31/20/11; 16 and 22; flange 32 x 19 and 41 x 25; circle 24 and 31, holes 30 degrees either side of the vertical; 4 x 4.5, on 1004 with 8 x 4.5 deep counterbores in the fixed side face; M3x0.5 and M4x0.7, 6 deep, from the top. Recipe change: the M4 inlet is made with every size of the 1004 row."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Collar figures: 7 x 6 (+0.1/0) x 9.5 (+-0.1) and 8 x 8 x 10. The 0802 side view draws it dashed as high as the 8 mm shaft; the printed 9.5 is used."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Journals, groove, seats, P, barrel, collar: all limits match the drawings."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Center line of the inlet on the vector page: 3.000 mm of 6 (0802) and 5.500 mm of 11 (1004) from the barrel side; the checker shows it as a GAP row."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "3 - 0.5 and 4 - 0.7; not printed, shown as a GAP row."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.771: order <No.>-<L>-<F>-<P>; NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS, each refused as printed and not modeled."

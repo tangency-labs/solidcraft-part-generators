@@ -1,0 +1,5 @@
+tool_version = "2"
+data_sha256 = "b787f866386a40019a7ba0b9ffaf59fe2c96a53ea907ea48a1b30f0923b8d0d9"
+
+[catalogs]
+"S1" = "d077a6102bfee9feba8dadf557e00b486ceb49af554eac5a9912a8f381010da0"

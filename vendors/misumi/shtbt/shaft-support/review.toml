@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "53ad0dec6abda3d45b245baeb35deafa53607a36"
+sources_hash = "sha256:3186bb6759f24eea6ce6bd85db1e08c52c50041ac7789d6aa138fbc7f4090826"
+method = "Rendered the spread of pp.304 and 305 (cited PDF, pinned sha256 matches, no _001 or _002 edition on the server) and enlarged the five drawings and five tables. Read where every letter ends, the side of the slit, the screw and hole counts, footnotes and types, and typed the five size tables before opening data/, recipes, readers or checker. Then by script: 369 cells of data/ against that typing, none differ. Read the vectors of both wide front views for the thread and drill depths, and p.2409 for the three pitches. Read reader, recipes and checker against the reading. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.304 upper table: all nine rows, merged cells followed. A from the left end of the flange to the bore axis, B1 to B3 around the cast lettering, one set screw on the bore axis. The 29 g of No. 815 is as printed; the printed dimensions give about 38 g of steel, and aluminum is printed as 10 g, the same ratio as the steel figure."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.304 lower table: all six rows. Slit and its one screw on the right of the front view. D 10 to 16 has two base holes on T/2, D 20 to 30 four on T1."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.305 lower table: all six rows. Two screws E apart, two blocks C apart on the bore axis, base holes as for the slit type."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.304, 305: 2-R1 on the top corners of the upright in both views; the R1 or 2-R1 leader of the side view ends at the front and back top edges of the flange. 2-C1 on the bore."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Both wide front views: thread 12.03 pt and drill 14.85 pt below the lower face, the same printed heights in points. The nine scaled values follow and are marked approximate."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.304, 305: types, materials, treatments, screw counts and bore tolerances. The narrow clamp types print M and E but no d1, d2 or l on either page, so their refusal stands."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.304, 305: the printed examples SHTBT3030, SHTCS2025, SHTCTN20, SHTDT1320 and SHTDMN25. SHTCS2025 and SHTDT1320 are types that are refused."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2409: 4x0.7, 6x1.0, 8x1.25. The drill sizes 3.3, 5.0 and 6.8 are derived, not printed."

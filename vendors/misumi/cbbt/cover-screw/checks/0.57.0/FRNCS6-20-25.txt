@@ -1,0 +1,15 @@
+== FRNCS6-20-25
+PASS      one closed screw body                                                                  spec         1  got          1           [S1 2019 US p.2400]
+PASS      A head diameter (Y)                                                                    spec        24  got    24.0000  +-0.005  [S1 2019 US p.2400]
+PASS      A head diameter (Z)                                                                    spec        24  got    24.0000  +-0.005  [S1 2019 US p.2400]
+PASS      E head height, seat to top face                                                        spec         7  got     7.0000  +-0.005  [S1 2019 US p.2400] E1 plus the 2 mm collar
+PASS      L from the seat to the tip                                                             spec        25  got    25.0000  +-0.005  [S1 2019 US p.2400] the head is not part of L
+PASS      A1 knurled head, from top to collar (x)                                                spec     -7 -2  got      -7 -2  +-0.005  [S1 2019 US p.2400] E1 is the knurled part only
+PASS      d2 collar, 2 mm high, ending at the seat (x)                                           spec      -2 0  got       -2 0  +-0.005  [S1 2019 US p.2400]
+PASS      M thread, at the tip (x)                                                               spec      5 25  got       5 25  +-0.005  [S1 2019 US p.2400] thread length 20 mm; a plain cylinder at the major diameter
+PASS      M thread cylinder                                                                      spec       yes  got        yes           [S1 2019 US p.2400]
+PASS      d shank diameter                                                                       spec      4.35  got     4.5000  +-0.150001 [S1 2019 US p.2400] printed limits 4.2 to 4.5 mm
+PASS      d relieved shank, from the head to the thread (x)                                      spec       0 5  got        0 5  +-0.005  [S1 2019 US p.2400] no round printed for FRNCS
+PASS      no hex socket                                                                          spec         0  got          0           [S1 2019 US p.2400] none drawn on FRNCS
+GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2400] drawn without a number; never checked
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

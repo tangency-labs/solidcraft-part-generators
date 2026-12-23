@@ -1,0 +1,10 @@
+key,L,M,d1,d2,B,source,page,status
+4,5,M2,2,3,2.5,S1,2480,labelled
+5,5,M2,2.5,3.5,2.5,S1,2480,labelled
+6,8,M3,4,5,3,S1,2480,labelled
+8,8,M3,6,7,3,S1,2480,labelled
+10,8,M4,8,9,3,S1,2480,labelled
+13,10,M4,10,11,4,S1,2480,labelled
+16,10,M5,12,14,5,S1,2480,labelled
+20,10,M5,15,18,5,S1,2480,labelled
+25,13,M6,18,23,5,S1,2480,labelled

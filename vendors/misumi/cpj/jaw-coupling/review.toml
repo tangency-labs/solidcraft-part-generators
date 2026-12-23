@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "778fcade0c1f694cf2f7f321712ee6c1ef2853d6"
+sources_hash = "sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e2835a9"
+method = "Rendered the spread pp.1116-1117 (cited PDF, pinned sha256 matches, no later edition on the server) and enlarged every view and table. Read the two faces of every letter, the screw and keyway sides and the whole of each table from the images before opening data/, recipe, readers or checker. Then compared sizes, bore lists, keyway rows, LDC ranges and special sizes with data/ by script, read the keyway view's line positions from the PDF paths, and read the recipe, both code readers and the checker. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1116: D, L, l, B, C, F, M, torque and every listed bore of CPJ 14, 20, 30, 40 and CPJK 30, 40. L = 2 l + B + 2 C on every row. The views are titled D=14, 20, 30 and D=40 (CPJ), D=30 and D=40 (CPJK); none covers D 55 to 104, which stay not modeled."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "L, l, B and F end where the note says. C is on the gap in the D=40 views; the D=14, 20, 30 views draw it from the screw axis to the hub face. The checker counted it as verified there; it is now a never-checked row on those sizes and not_guaranteed says why."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Screw and keyway sides read per view as in data/views.csv. The CPJ D=14 to 30 end view shows the second screw at the top where the side view and the LDC figure show it at the bottom, and no view says which screw stays when a hub has one. Neither is counted as verified now. Two screws in all only when both bores are 4 mm or less."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1117: 10-12 b 4 t 1.8, 13-17 b 5 t 2.3. The keyway view's lower extension line is at the keyway's corner; t is kept from the bore diameter, the meaning of this table in JIS B 1301, and not_guaranteed says so. D=30 d1 keyway up, d2 toward the viewer; D=40 both toward the viewer."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1117: CPJ only, D 14 3-6, 20 5-9, 30 7-14, 40 10-16, 1 mm steps and 3.175, 4.5, 9, 12.7, 15.875; D 55 to 104 cannot be changed. The example LDC3.5 and RDC5.5 is neither a step nor a listed size and stays refused with that reason."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1116: D 14, 20, 30, 40 take BL (blue, 80), WH (white, 92), RD (red, 98 JIS A). GR belongs to D 48 to 104."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "No jaw or spider radius, angle or tap drill is printed. They are appearance and the checker lists them as never checked."

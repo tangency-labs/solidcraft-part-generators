@@ -1,0 +1,56 @@
+# The depth of the hexagon is printed as C (button heads) or t (GUTBT); for FGUTM, FGUTS and GUTBG it is scaled from the drawing (data/scaled.csv).
+[[rows]]
+designs = ["button-cover-screw"]
+data = "heads.csv"
+key = "{family}{M}"
+[rows.values]
+thread_d = "M"
+shank_d = "d"
+head_d = "A"
+head_h = "E"
+socket_af = "B"
+socket_depth = "C_min"
+dome_top_d = "scaled.dome_top_d"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{family}{M}"
+
+[[rows]]
+designs = ["socket-cover-screw"]
+match = "GUTBT\\d"
+data = "heads.csv"
+key = "{family}{M}"
+[rows.values]
+thread_d = "M"
+shank_d = "d"
+head_d = "A"
+head_h = "E"
+socket_af = "B"
+socket_depth = "t_max"
+
+[[rows]]
+designs = ["socket-cover-screw"]
+match = "(?:FGUT|GUTBG)\\d"
+data = "heads.csv"
+key = "{family}{M}"
+[rows.values]
+thread_d = "M"
+shank_d = "d"
+head_d = "A"
+head_h = "E"
+socket_af = "B"
+socket_depth = "scaled.socket_depth"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{family}{M}"
+
+[[rows]]
+designs = ["knurled-cover-screw"]
+data = "heads.csv"
+key = "{family}{M}"
+[rows.values]
+thread_d = "M"
+shank_d = "d"
+head_d = "A"
+head_h = "E"
+collar_d = "collar_d"

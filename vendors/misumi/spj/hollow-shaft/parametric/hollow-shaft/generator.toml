@@ -1,0 +1,137 @@
+format = "solidcraft-generator/2"
+id = "spj-hollow-shaft"
+name = "MISUMI hollow linear shafts, plain and one end tapped"
+license = "CC0-1.0"
+model = "hollow-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SPJ", "SSPJ", "PSPJ", "RSPJ", "SPJT", "SSPJT", "PSPJT", "RSPJT", "SPTR", "SSPTR", "PSPTR", "RSPTR"] }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+tap = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9.]" }
+sc = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+# Every alteration is read here; the code reader names those it does not draw.
+alts = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{length}[\-M{tap}][\-SC{sc}][\-{alts}]'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."8-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."10-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."12-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."13-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."16-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."20-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."25-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."30-ss"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.276"
+status = "needs_review"
+note = "Printed D, d, L range, threads, W, l1 and C; the tap drill is not printed; C is drawn at its largest value"

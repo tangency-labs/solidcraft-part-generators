@@ -1,0 +1,13 @@
+key,shape,stainless,black_chrome,material,surface
+SPJ,plain,0,0,52100 bearing steel equivalent,none printed
+SSPJ,plain,1,0,SUS440C (13Cr) stainless steel equivalent,none printed
+PSPJ,plain,0,0,52100 bearing steel equivalent,hard chrome plating
+RSPJ,plain,0,1,52100 bearing steel equivalent,low temperature black chrome plating
+SPJT,tapped,0,0,52100 bearing steel equivalent,none printed
+SSPJT,tapped,1,0,SUS440C (13Cr) stainless steel equivalent,none printed
+PSPJT,tapped,0,0,52100 bearing steel equivalent,hard chrome plating
+RSPJT,tapped,0,1,52100 bearing steel equivalent,low temperature black chrome plating
+SPTR,flats,0,0,52100 bearing steel equivalent,none printed
+SSPTR,flats,1,0,SUS440C (13Cr) stainless steel equivalent,none printed
+PSPTR,flats,0,0,52100 bearing steel equivalent,hard chrome plating
+RSPTR,flats,0,1,52100 bearing steel equivalent,low temperature black chrome plating

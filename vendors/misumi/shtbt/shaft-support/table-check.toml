@@ -1,0 +1,308 @@
+# The three size tables: p.304 (set screw, top; wide slit, bottom) and p.305 (wide split). Most cells are merged over several rows and are
+# read inside the painted cell lines. Mass is printed as steel (aluminum) in one cell.
+
+[[table]]
+csv = "data/set-sizes.csv"
+source = "S1"
+page = 304
+pdf_page = 1
+key_template = "{No}"
+row_pattern = '\d{2,4}'
+key_header = "No."
+region = [48, 503, 544, 598]
+header_y = [576, 595]
+body_y = [504, 576]
+key_x = [105, 140]
+shared_distance = 200
+body_x = [145, 544]
+merged_columns = ["D", "H", "L", "H1", "T", "L1", "d", "L2", "A", "S", "B1", "B2", "B3", "M"]
+[table.columns]
+D = "D"
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+L1 = "L1"
+d = "d"
+L2 = "L2"
+A = "A"
+S = "S"
+B1 = "B1"
+B2 = "B2"
+B3 = "B3"
+M = "M"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+mass = "{mass}({mass_al})"
+
+[[table]]
+csv = "data/wide-slit-sizes.csv"
+source = "S1"
+page = 304
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2,4}'
+key_header = "D"
+region = [48, 85, 544, 165]
+header_y = [143, 162]
+body_y = [86, 143]
+key_x = [95, 125]
+shared_distance = 200
+body_x = [128, 544]
+merged_columns = ["H", "L", "H1", "T", "T1", "L1", "d", "L2", "S", "E", "C", "M", "d1", "d2", "l"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+T1 = "T1"
+L1 = "L1"
+d = "d"
+L2 = "L2"
+S = "S"
+E = "E"
+C = "C"
+M = "Screw M"
+d1 = "d1"
+d2 = "d2"
+l = "˜"
+mass = "Weight"
+[table.value_templates]
+M = "M{M}"
+mass = "{mass}({mass_al})"
+[table.rules.T1]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/wide-split-sizes.csv"
+source = "S1"
+page = 305
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2,4}'
+key_header = "D"
+region = [618, 218, 1106, 305]
+header_y = [284, 303]
+body_y = [219, 284]
+key_x = [670, 700]
+shared_distance = 200
+body_x = [703, 1106]
+merged_columns = ["H", "L", "H1", "T", "T1", "L1", "d", "L2", "S", "E", "C", "M", "d1", "d2", "l"]
+[table.columns]
+H = "H"
+L = "L"
+H1 = "H1"
+T = "T"
+T1 = "T1"
+L1 = "L1"
+d = "d"
+L2 = "L2"
+S = "S"
+E = "E"
+C = "C"
+M = "Screw M"
+d1 = "d1"
+d2 = "d2"
+l = "˜"
+mass = "Mass"
+[table.value_templates]
+M = "M{M}"
+mass = "{mass}({mass_al})"
+[table.rules.T1]
+empty_dash = "Š"
+
+[[unchecked]]
+csv = "data/set-sizes.csv"
+column = "No"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/set-sizes.csv"
+column = "mass_al"
+reason = "compared as part of the mass cell"
+
+[[unchecked]]
+csv = "data/set-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-slit-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/wide-slit-sizes.csv"
+column = "mass_al"
+reason = "compared as part of the mass cell"
+
+[[unchecked]]
+csv = "data/wide-slit-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-slit-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-slit-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-split-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/wide-split-sizes.csv"
+column = "mass_al"
+reason = "compared as part of the mass cell"
+
+[[unchecked]]
+csv = "data/wide-split-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-split-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-split-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "made"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessories"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "fit"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "reason"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nearest"
+reason = "printed as text in the type tables, or why a type is not made"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "D"
+reason = "scaled from the drawing: not printed; tests/test_misumi_shtbt.py repeats the scaling"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "thread_depth"
+reason = "scaled from the drawing: not printed; tests/test_misumi_shtbt.py repeats the scaling"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "drill_depth"
+reason = "scaled from the drawing: not printed; tests/test_misumi_shtbt.py repeats the scaling"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-depths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

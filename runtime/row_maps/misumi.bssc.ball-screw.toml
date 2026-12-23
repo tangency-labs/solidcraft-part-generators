@@ -1,0 +1,50 @@
+# One row per printed size, No. 0802 and 1004. L, F and P come from the code and are in no row.
+[[rows]]
+designs = ["bssc-ball-screw"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["BSSC{key}-200"]
+[rows.join.screw]
+data = "screw.csv"
+key = "{key}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{key}"
+[rows.join.collar]
+data = "collar.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+[rows.join.oil]
+data = "threads.csv"
+key = "{key}"
+find = "{nut.oil_thread}"
+[rows.values]
+d = 'd'
+support_l = 'screw.support_l'
+support_d = 'screw.support_d'
+groove_far = 'screw.groove_far'
+groove_w = 'screw.groove_w'
+groove_d = 'screw.groove_d'
+c_support = 'screw.c_support'
+c_shoulder = 'screw.c_shoulder'
+seat_d = 'screw.seat_d'
+collar_l = 'collar.length'
+collar_d = 'collar.outer'
+seat_l = 'screw.seat_l'
+thread_l = 'screw.thread_l'
+c_thread = 'screw.c_thread'
+c_tip = 'screw.c_tip'
+barrel_l = 'nut.barrel_l'
+flange_l = 'nut.flange_l'
+barrel_d = 'nut.barrel_d'
+flange_h = 'nut.flange_h'
+flange_w = 'nut.flange_w'
+pcd = 'nut.pcd'
+hole_d = 'nut.hole_d'
+cb_d = 'nut.cb_d if nut.cb_d else 8'
+cb_depth = 'nut.cb_depth if nut.cb_depth else 4.5'
+oil_x = 'scaled.oil_x'
+oil_depth = 'nut.oil_depth'
+oil_drill = 'oil.drill'

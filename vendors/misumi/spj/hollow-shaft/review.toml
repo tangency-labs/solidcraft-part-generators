@@ -1,0 +1,92 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "b8b0231278da1aa7b327bef21fd55c41f261125d"
+sources_hash = "sha256:fc1797febd1419e583f22143ab612f356b3d95f332d7e0db550da275208c3503"
+method = "Rendered the pp.276 and 277 spread (2019_US_0276_001.pdf) large and read every letter, table, alteration and footnote before opening the generator. Then by script: 108 table cells and 60 values derived from them, read from the PDF text inside each row and column, against data/sizes.csv: no difference. D tolerance, types and alteration rules compared with the data, readers, recipe and checker by eye. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Types: SPJ, SSPJ, PSPJ, RSPJ (plain), the same four ending JT (one end tapped) and TR (with wrench flats): materials and surface treatments as data/types.csv. Hardness (effective depth on p.199; 58 HRC min, 56 HRC min stainless) and hard chrome 750 HV, 5 um or more, are printed and not carried."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D, L: 12 rows. L from the two end faces; lower and upper limits, the stainless maxima in parentheses, and R types D 30 and L 500 or less. 1 mm steps. d: 12 values and the 8 stainless values in parentheses; the dashed bore runs the whole length. +-0.5 and the wall thickness deviation table of p.277 are not geometry. M per D: compared cell by cell. * marks D 8 to 30; stainless threads are only the starred ones (D8 M5 not M4, D10 M6 not M5). The tapped end is the M side, one end only. Taper taps (MT1 to MT3, RC1/8 to RC3/8): refused. No thread depth, length or drill depth for them is printed anywhere on the spread; M x 2 has no number for a T size. DKC (h5; refused on stainless and low temperature black chrome, allowed on hard chrome) and LKC (L in 0.1 mm steps) change tolerances only. The h5 limits are not carried as numbers. VC, WVC (bore V H7 by D from D 10, 3 < K <= V x 2; WVC plain shafts only), RH, LH (hole d1 by D from D 10, d1 + 1 < position <= D x 3, not at a tapped end): printed, refused as not modeled. Table cross-check: no tools/table-check map. Its extract() stops on the whole page (cannot locate joined text run at its origin), so no part of the tables can be mapped without changing runtime."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D g6: the five limit pairs match data/sizes.csv."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "M x 2: from the M end face to the end of the full thread lines, where the cone down to the bore starts. Read as the thread depth. No drill depth is dimensioned: the drill, its diameter and its depth are appearance and a GAP row. The footnote M x 2.5 + 4 >= L says the pilot can go through, so the real pilot is deeper than M x 2. A tap whose M x 2 is longer than L (for example D20 M16 at L 30 or 31) is refused. The page lists those lengths and does not say how such a thread is cut; a cautious reading, the page does not settle it. Tap drill in src/check.py: the radius, hole-edge and volume rows passed on the drill from the design's table. The pilot is now measured and the volume is a GAP where a drill is drawn. Chamfer 2-C: 0.5 or less for D 6 to 16, 1.0 or less for D 20 to 50, outer edge of both ends. The legs were checked as above 0 and not above C, but the volume row asked for the largest value. It now uses the measured legs, and each chamfer is checked to be 45 degrees. SC, W, l1: SC from the M end face to the near edge of the flats, l1 along them, W between the two faces. 12 W values and l1 8, 10, 15, 20 by their ruled cells; the WSC table repeats them. SC 1 mm steps; D 25 or less SC + l1 <= L and SC >= M x 2; D 30 or more SC + l1 <= L and SC >= 0."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.276: R types D 30 or less and L 500 or less; S types only the * sizes. Refusals in both readers follow."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "WSC: refused as not modeled. p.277 contradicts itself: it says not applicable to one end tapped shafts, while its figure marks an M side and its example order is SPJT30 with WSC. Settle this before modeling it."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "M3 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "M4 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "M5 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "M6 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "M8 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "M10 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "M12 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "M16 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "M20 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "M24 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "M30 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."

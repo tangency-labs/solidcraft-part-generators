@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "hxf-covered-magnet"
+name = "MISUMI magnet with holder, with cover, HXK"
+license = "CC0-1.0"
+model = "covered-magnet.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HXK"] }
+rest = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 8; recess and chamfer as data/drawing.csv says; the tap drill is not printed (appearance, approximate)"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 10; recess and chamfer as data/drawing.csv says; the tap drill is not printed (appearance, approximate)"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 13; recess and chamfer as data/drawing.csv says; the tap drill is not printed (appearance, approximate)"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.2481"
+status = "needs_review"
+note = "Printed sizes of D 16; recess and chamfer as data/drawing.csv says; the tap drill is not printed (appearance, approximate)"
