@@ -1,0 +1,19 @@
+== CGR25T280H
+PASS      body count                                spec         1  got          1           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every expected body is present            spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every body is closed                      spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail length                               spec       280  got   280.0000  +-0.005  [ordering code]
+PASS      WR                                        spec        23  got    23.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      HR                                        spec     24.25  got    24.2500  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail base datum                           spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail cylindrical surface count            spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail S thread hole count                  spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      S thread                                  spec         6  got     6.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E first (S thread)                        spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E last (S thread)                         spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      P (S thread, worst step)                  spec        60  got    60.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail holes on the center line (S thread)  spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      tapped hole ends                          spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      h thread depth from the base              spec        12  got    12.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+GAP       rail mass kg/m                            spec      3.38  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

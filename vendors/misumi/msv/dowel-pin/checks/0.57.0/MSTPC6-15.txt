@@ -1,0 +1,22 @@
+== MSTPC6-15
+PASS      one closed pin body                  spec         1  got          1           [S1 2019 US p.2450]
+PASS      left end face at x = 0               spec         0  got     0.0000  +-0.001  [S1 2019 US p.2450]
+PASS      L length                             spec        15  got    15.0000  +-0.001  [S1 2019 US p.2450] end face to end face
+PASS      D across the pin (Y)                 spec         6  got     6.0000  +-0.001  [S1 2019 US p.2450]
+PASS      D less the air vent flat (Z)         spec      5.85  got     5.8500  +-0.001  [S1 2019 US p.2450] printed 0.15 +-0.05
+PASS      outside cylinder of diameter D       spec         1  got          1           [S1 2019 US p.2450]
+PASS      l1 chamfer at x = L, radial          spec    0.5359  got     0.5359  +-0.001  [S1 2019 US p.2450]
+PASS      l1 chamfer at x = L, axial           spec         2  got     2.0000  +-0.001  [S1 2019 US p.2450]
+PASS      R0.1~0.2 at x = 0, radial            spec      0.15  got     0.1000  +-0.051  [S1 2019 US p.2450]
+PASS      R0.1~0.2 at x = 0, axial             spec      0.15  got     0.1000  +-0.051  [S1 2019 US p.2450]
+PASS      coaxial holes                        spec         1  got          1           [S1 2019 US p.2450]
+PASS      tapped bore opens on x = 0           spec       yes  got        yes           [S1 2019 US p.2450]
+PASS      no tapped bore on x = L              spec       yes  got        yes           [S1 2019 US p.2450]
+PASS      tapped bore ends at l = 8            spec       yes  got        yes           [S1 2019 US p.2450]
+GAP       tap drill bore diameter              spec not printed  got          -           [S1 2019 US p.2450] appearance, approximate; never checked
+PASS      one thread                           spec         1  got          1           [S1 2019 US p.2450]
+PASS      thread size                          spec        M4  got         M4           [S1 2019 US p.2450]
+PASS      thread starts at x = 0               spec         0  got     0.0000  +-0.01   [S1 2019 US p.2450]
+PASS      thread ends at l                     spec         8  got     8.0000  +-0.01   [S1 2019 US p.2450]
+GAP       pilot hole and drill point beyond l  spec not dimensioned  got          -           [S1 2019 US p.2450] not modeled
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

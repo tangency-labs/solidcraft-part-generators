@@ -1,0 +1,16 @@
+FXCA7-12-F15-G6	FXCA7: No. 7 is not listed for FXCA (2019 US catalog p.920)
+LXCA3A-10-F20-G5	LXCA3A: no No. 3A is listed for LXCA (2019 US catalog p.921); did you mean LXCA3?
+HFXCA5-12-F15-G5	HFXCA5: HFXCA is offered for D 6 and larger (2019 US catalog p.920)
+PLXNCA16-10-F20-G5-N12	PLXNCA16: PLXNCA is offered for No. 3 to 15 only (2019 US catalog p.921)
+FXCA12-12-F15-G6-N20	FXCA12-12-F15-G6-N20: FXCA has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.920); did you mean FXNCA12-12-F15-G6-N20?
+FXNCA12-12-F15-G6	FXNCA12-12-F15-G6: FXNCA needs the thread length, -N<N> after -G<G> (2019 US catalog p.920)
+SLXNC12-12-F15-G6-N20	SLXNC12-12-F15-G6-N20: p.921 prints SLXNC once; the type table prints SLXNCA; did you mean SLXNCA12-12-F15-G6-N20?
+HFXNCA12-12-F15-G6-N20	HFXNCA12-12-F15-G6-N20: no HFXNCA is offered: HFXCA has the fixed thread length only
+FXCA12-61-F15-G6	FXCA12-61-F15-G6: Y must be 2 to 60 for FXCA12 (2019 US catalog p.920)
+FXCA12-12.5-F15-G6	FXCA12-12.5-F15-G6: Y takes 1 mm steps (2019 US catalog p.920)
+FXCA12-12-F9-G6	FXCA12-12-F9-G6: F must be 10 to 150 for FXCA12 (2019 US catalog p.920)
+FXDA12-6-F15-G6	FXDA12-6-F15-G6: Y must be 7 to 60 for FXDA12 (2019 US catalog p.920)
+FXCA12-12-F15-G6-SET	FXCA12-12-F15-G6-SET: SET adds a retaining ring, whose dimensions are not printed, so it is not modeled; order the shaft without -SET (2019 US catalog p.920)
+LXCA12-12-F15-G6-WSC	LXCA12-12-F15-G6-WSC: WSC applies to the standard and stepped types only (2019 US catalog p.921)
+FXCA12-12-F15-G6-LKC	FXCA12-12-F15-G6-LKC: LKC is not an alteration of FXCA; the page lists YKC, WSC and SET (2019 US catalog p.920)
+FXCA1212-F15-G6	FXCA1212-F15-G6: did you mean FXCA12-12-F15-G6?

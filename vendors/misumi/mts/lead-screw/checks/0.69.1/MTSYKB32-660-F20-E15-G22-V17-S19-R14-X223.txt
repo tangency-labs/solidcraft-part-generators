@@ -1,0 +1,28 @@
+== MTSYKB32-660-F20-E15-G22-V17-S19-R14-X223
+PASS      one closed screw body                        spec         1  got          1           [S1 2019 US p.826]
+PASS      left end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.826]
+PASS      L, end face to end face, all steps included  spec       660  got   660.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Y)                     spec        32  got    32.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Z)                     spec        32  got    32.0000  +-0.002  [S1 2019 US p.826]
+PASS      flat faces across the axis                   spec         5  got          5           [S1 2019 US p.826] the two end faces and every shoulder
+PASS      other flat faces                             spec         0  got          0           [S1 2019 US p.826] no flat, slot or keyway
+PASS      every cylinder is on the axis                spec       yes  got        yes           [S1 2019 US p.826] no cross hole or keyway
+PASS      no center hole or tapped hole                spec       yes  got        yes           [S1 2019 US p.826] one circle on each end face
+PASS      F, left: length of E                         spec        20  got    20.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      E diameter, left (F)                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      G, left: length of V                         spec        22  got    22.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      V diameter, left (G)                         spec        17  got    17.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      thread, middle                               spec       599  got   599.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      D diameter, middle (thread)                  spec        32  got    32.0000  +-0.002  [S1 2019 US p.826] crest of the thread
+PASS      S, right: length of R                        spec        19  got    19.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      R diameter, right (S)                        spec        14  got    14.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      R0.3 at the foot of E, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of V, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of R, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      volume of the nominal shape                  spec 4.932e+05  got 493199.8754  +-4.932  [S1 2019 US p.826] derived from the printed values; mm3
+PASS      part number                                  spec MTSYKB32-660-F20-E15-G22-V17-S19-R14-X223  got MTSYKB32-660-F20-E15-G22-V17-S19-R14-X223           [-]
+PASS      hand, pitch and extent of the thread         spec D 32 mm, pitch 6 mm, left-hand from x = 42 to 265 mm, right-hand from x = 295 to 641 mm  got D 32 mm, pitch 6 mm, left-hand from x = 42 to 265 mm, right-hand from x = 295 to 641 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
+GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
+GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
+GAP       30 mm between the threads                    spec      D h7  got          -           [S1 2019 US p.826] same diameter as the threads, so it cannot be told apart on the solid; in the description
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

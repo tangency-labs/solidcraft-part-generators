@@ -1,0 +1,21 @@
+SE200F-1-055-10	SE200F-1-055-10: SE200F is listed, but p.740 gives no dimension across the carrier for the two round countersunk holes of its brackets, so it is not modeled
+SZ200F-2-075-10	SZ200F-2-075-10: SZ200F is listed, but p.740 gives no dimension across the carrier for the two round countersunk holes of its brackets, so it is not modeled
+SE300F-1-075-10	SE300F-1-075-10: SE300F is listed, but p.740 gives no dimension across the carrier for the two round countersunk holes of its brackets, so it is not modeled
+SZ300F-2-300-41	SZ300F-2-300-41: SZ300F is listed, but p.740 gives no dimension across the carrier for the two round countersunk holes of its brackets, so it is not modeled
+SE14F-1-048-20	SE14F-1-048-20: SE14F-1 is listed, but p.741 prints no F for No. 1, so the places of its bracket slots are unknown and it is not modeled
+SZ14F-1-028-5	SZ14F-1-028-5: SZ14F-1 is listed, but p.741 prints no F for No. 1, so the places of its bracket slots are unknown and it is not modeled
+SE08F-25-028-10	SE08F-25-028-10: SE08F is offered with No. 16, 20, 30, 40, 50 (2019 US catalog pp.740-741)
+SE045F-20-018-10	SE045F-20-018-10: SE045F is offered with No. 16 (2019 US catalog pp.740-741)
+SE16F-1-060-10	SE16F-1-060-10: SE16F is offered with No. 2, 3, 4 (2019 US catalog pp.740-741)
+SE08F-16-28-10	SE08F-16-28-10: the bending radius is written with three digits; did you mean SE08F-16-028-10?
+SE08F-16-018-10	SE08F-16-018-10: SE08F is offered with bending radius 028, 038, 048 (2019 US catalog pp.740-741)
+SE14F-3-060-10	SE14F-3-060-10: SE14F is offered with bending radius 028, 038, 048, 075, 100 (2019 US catalog pp.740-741)
+SE045F-16-018-0	SE045F-16-018-0: SE045F with bending radius 018 takes 1 to 27 links (2019 US catalog pp.740-741)
+SE045F-16-018-28	SE045F-16-018-28: SE045F with bending radius 018 takes 1 to 27 links (2019 US catalog pp.740-741)
+SE045F-16-038-32	SE045F-16-038-32: SE045F with bending radius 038 takes 1 to 31 links (2019 US catalog pp.740-741)
+SE14F-3-048-31	SE14F-3-048-31: SE14F with bending radius 048 takes 1 to 30 links (2019 US catalog pp.740-741)
+SE08F-16-028-05	SE08F-16-028-05: the number of links is written without a leading zero (2019 US catalog pp.740-741)
+SE08F-16-028	SE08F is ordered as SE08F-<No.>-<bending radius>-<links> (2019 US catalog pp.740-741)
+SE08F-16-028-10-K	SE08F is ordered as SE08F-<No.>-<bending radius>-<links> (2019 US catalog pp.740-741)
+SE08F-16028-10	SE08F-16028-10: did you mean SE08F-16-028-10?
+SE08F-16-028-X	SE08F is ordered as SE08F-<No.>-<bending radius>-<links> (2019 US catalog pp.740-741)

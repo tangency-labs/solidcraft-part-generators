@@ -1,0 +1,15 @@
+== TBCR-S3M060
+PASS      closed bodies                                     spec     Plate  got      Plate           [S1 2019 US p.1451]
+PASS      Plate: A along the belt                           spec        21  got    21.0000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: B across the belt                          spec        20  got    20.0000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: T thickness                                spec         4  got     4.0000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: face toward -Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1451] back face
+PASS      Plate: number of holes                            spec         4  got          4           [S1 2019 US p.1451]
+PASS      Plate: L along the belt, equal columns, P across  spec       yes  got        yes           [S1 2019 US p.1451] expected [(-7.5, -5.5), (-7.5, 5.5), (7.5, -5.5), (7.5, 5.5)]
+PASS      Plate: d of hole 0                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: d of hole 1                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: d of hole 2                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: d of hole 3                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1451]
+PASS      Plate: volume with every hole through             spec      1535  got  1534.7328  +-0.153473 [S1 2019 US p.1451] derived from the values above; mm3
+GAP       teeth                                             spec depth h 1.14  got          -           [S1 2019 US p.1451] not modeled: no tooth form is printed; flat at the tooth tips
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

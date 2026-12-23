@@ -1,0 +1,8 @@
+TBCS-2GT060	TBCS-2GT060: no 2GT fitting is listed (2019 US catalog p.1450); S2M has the same pitch, another tooth form, and is not interchangeable
+TBCR-3GT100	TBCR-3GT100: no 3GT fitting is listed (2019 US catalog p.1451); S3M has the same pitch, another tooth form, and is not interchangeable
+TBCS-P5M100	TBCS-P5M100: the page lists no P_M fitting; an S_M fitting can be used with a P_M belt (2019 US catalog p.1450); did you mean TBCS-S5M100?
+TBCR-S2M060	TBCR-S2M060: S2M is not offered as TBCR (2019 US catalog p.1451); TBCR belt types: XL, L, H, S3M, S5M, S8M, T5, T10
+TBCR-MXL025	TBCR-MXL025: MXL is not offered as TBCR (2019 US catalog p.1451); TBCR belt types: XL, L, H, S3M, S5M, S8M, T5, T10
+TBCS-XL075	TBCS-XL075: not a listed width (2019 US catalog p.1450); TBCS-XL widths: 025, 031, 037, 050
+TBCS-S2M030	TBCS-S2M030: not a listed width (2019 US catalog p.1450); TBCS-S2M widths: 040, 060, 100
+TBCSXL025	TBCSXL025: did you mean TBCS-XL025?

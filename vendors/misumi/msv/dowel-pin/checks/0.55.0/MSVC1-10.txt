@@ -1,0 +1,14 @@
+== MSVC1-10
+PASS      one closed pin body             spec         1  got          1           [S1 2019 US p.2450]
+PASS      left end face at x = 0          spec         0  got    -0.0000  +-0.001  [S1 2019 US p.2450]
+PASS      L length                        spec        10  got    10.0000  +-0.001  [S1 2019 US p.2450] end face to end face
+PASS      D across the pin (Y)            spec         1  got     1.0000  +-0.001  [S1 2019 US p.2450]
+PASS      D across the pin (Z)            spec         1  got     1.0000  +-0.001  [S1 2019 US p.2450]
+PASS      outside cylinder of diameter D  spec         1  got          1           [S1 2019 US p.2450]
+PASS      l1 chamfer at x = L, radial     spec    0.1072  got     0.1072  +-0.001  [S1 2019 US p.2450]
+PASS      l1 chamfer at x = L, axial      spec       0.4  got     0.4000  +-0.001  [S1 2019 US p.2450]
+PASS      l2 chamfer at x = 0, radial     spec   0.02679  got     0.0268  +-0.001  [S1 2019 US p.2450]
+PASS      l2 chamfer at x = 0, axial      spec       0.1  got     0.1000  +-0.001  [S1 2019 US p.2450]
+PASS      coaxial holes                   spec         0  got          0           [S1 2019 US p.2450]
+PASS      no thread                       spec         0  got          0           [S1 2019 US p.2450]
+12/12 passed
