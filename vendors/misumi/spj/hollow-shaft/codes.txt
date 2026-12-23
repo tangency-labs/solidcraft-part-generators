@@ -68,36 +68,36 @@ SPJ30-250.5-LKC
 PSPJ12-100-DKC-LKC
 SSPTR12-100-M8-SC20-LKC
 # Not offered.
-!SPJ7-100
-!SPJ06-100
-!SSPJ6-100
-!SSPJ35-100
-!RSPJ35-100
-!RSPJ30-501
-!SPJ6-19
-!SPJ6-601
-!SSPJ8-301
-!SPJ20-350.5
-!SPJ20-0350
-!SPJ20-350-M16
-!SPJT20-525
-!SPJT20-525-M12
-!SSPJT8-100-M4
-!SPJT20-525-MT3
-!SPJT12-100-MT1
-!SPJT20-30-M16
-!SPTR35-47-M24-SC0
-!SPJ20-350-SC8
-!SPTR30-730-M20
-!SPTR30-100-M20-SC86
-!SPTR20-200-M16-SC31
-!SSPJ12-100-DKC
-!RSPJ12-100-DKC
-!SPJ30-250-WSC12-X8
-!SPJ30-250-VC-K5
-!SPJ30-250-WVC-K10
-!SPJ30-250-RH5
-!SPJ30-250-LH6
-!SPJ30-250-DKC-DKC
-!SPJ30-250-XYZ
-!SPJ30
+!SPJ7-100  # D 7 is not listed; listed: 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+!SPJ06-100  # D 06 is not listed; listed: 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+!SSPJ6-100  # SSPJ is offered only in the sizes marked *: D 8, 10, 12, 13, 16, 20, 25, 30
+!SSPJ35-100  # SSPJ is offered only in the sizes marked *: D 8, 10, 12, 13, 16, 20, 25, 30
+!RSPJ35-100  # RSPJ is offered only for D 30 or less
+!RSPJ30-501  # RSPJ is offered only for L 500 or less
+!SPJ6-19  # L 19 mm is outside the printed range 20 to 600 mm for D 6 in SPJ
+!SPJ6-601  # L 601 mm is outside the printed range 20 to 600 mm for D 6 in SPJ
+!SSPJ8-301  # L 301 mm is outside the printed range 20 to 300 mm for D 8 in SSPJ
+!SPJ20-350.5  # L 350.5 is not a length in 1 mm steps; 0.1 mm steps need -LKC
+!SPJ20-0350  # L 0350 is not a length in 1 mm steps; 0.1 mm steps need -LKC
+!SPJ20-350-M16  # SPJ has no tapped end; the one end tapped type is SPJT
+!SPJT20-525  # SPJT needs a thread; printed for D 20: M16, MT3
+!SPJT20-525-M12  # M12 is not printed for D 20 in SPJT; printed: M16, MT3
+!SSPJT8-100-M4  # M4 is not printed for D 8 in SSPJT; printed: M5
+!SPJT20-525-MT3  # MT3 is a tapered pipe tap, and the page prints no depth for it, so it is not made
+!SPJT12-100-MT1  # MT1 is a tapered pipe tap, and the page prints no depth for it, so it is not made
+!SPJT20-30-M16  # the tap is M x 2 = 32 mm deep, longer than L 30 mm
+!SPTR35-47-M24-SC0  # the tap is M x 2 = 48 mm deep, longer than L 47 mm
+!SPJ20-350-SC8  # wrench flats (SC) belong to SPTR, not to SPJ
+!SPTR30-730-M20  # SPTR needs the position of the flats, -SC<n>
+!SPTR30-100-M20-SC86  # SC + l1 = 86 + 15 mm is longer than L 100 mm
+!SPTR20-200-M16-SC31  # for D 25 or less SC is at least M x 2 = 32 mm
+!SSPJ12-100-DKC  # DKC is not applicable to stainless steel and low temperature black chrome plated shafts
+!RSPJ12-100-DKC  # DKC is not applicable to stainless steel and low temperature black chrome plated shafts
+!SPJ30-250-WSC12-X8  # the alteration WSC is printed but not modeled
+!SPJ30-250-VC-K5  # the alteration VC is printed but not modeled
+!SPJ30-250-WVC-K10  # the alteration WVC is printed but not modeled
+!SPJ30-250-RH5  # the alteration RH is printed but not modeled
+!SPJ30-250-LH6  # the alteration LH is printed but not modeled
+!SPJ30-250-DKC-DKC  # DKC is written twice
+!SPJ30-250-XYZ  # XYZ is not an alteration that is read here; read: DKC, LKC, after M and SC
+!SPJ30  # is not a MISUMI hollow linear shafts ordering code
