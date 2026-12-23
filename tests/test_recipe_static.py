@@ -45,6 +45,13 @@ class RecipeStatic(unittest.TestCase):
             with self.subTest(design=str(design.relative_to(root))):
                 self.assertEqual([e for e in check(design) if e.startswith('parameter ')], [])
 
+    def test_thread_points_are_plain_numbers(self):
+        self.commands.insert(2, self.cmd('solid.thread', name='Tap', faces=[{'body': 'Body', 'point': [1.5, 0, 2]}], **{'from': [0, 0, -500]}))
+        self.assertEqual(self.errors(), [])
+        self.commands[2]['params']['faces'][0]['point'][0] = 'size/2'
+        self.commands[2]['params']['from'][1] = 'size'
+        self.assertEqual(self.errors(), ["thread 'Tap': `faces` needs plain numbers, not ['size/2', 0, 2]", "thread 'Tap': `from` needs plain numbers, not [0, 'size', -500]"])
+
     def test_activated_row_exists(self):
         self.commands[-1]['params']['row'] = 'missing'
         self.assertIn('activated row', ' '.join(self.errors()))

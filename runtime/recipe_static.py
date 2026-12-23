@@ -112,6 +112,10 @@ def check(design):
         for c in commands:
             p = c.get('params', {}); command = c['command']
             if command == 'config.activate' and p['row'] not in rows: errors.append(f'activated row {p["row"]!r} does not exist')
+            if command == 'solid.thread':       # SolidCraft evaluates no expressions there and refuses the recipe
+                points = [('faces', f['point']) for f in p.get('faces', []) if 'point' in f] + ([('from', p['from'])] if 'from' in p else [])
+                for field, point in points:
+                    if any(isinstance(v, str) for v in point): errors.append(f"thread {p.get('name')!r}: `{field}` needs plain numbers, not {point}")
             if command == 'config.configure':
                 for kind, field in [('param', 'params'), ('feature', 'features')]:
                     for name in p.get(field, []): target(kind + ':' + name)
