@@ -1,0 +1,9 @@
+key,design,sizes,selectable,sibling,material,hardness,surface,source,page,status
+FJKB,squared-bolt,12|16|20|24,no,FJKBF,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate,S1,3181,published
+FJKBF,squared-bolt,12|16|20,yes,,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate,S1,3181,published
+FJKBB,squared-bolt,20|24|30,no,,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate,S1,3181,published
+FJKBS,squared-bolt,12|16|20|24,no,,304 stainless steel,,,S1,3181,published
+FJKC,hex-bolt,12|16|20,no,FJKCF,1045 carbon steel or equivalent,,trivalent chromate,S1,3181,published
+FJKCF,hex-bolt,12|16|20,yes,,1045 carbon steel or equivalent,,trivalent chromate,S1,3181,published
+FJKCS,hex-bolt,12|16|20,no,,304 stainless steel,,,S1,3181,published
+FJKF,flanged-bolt,12|16|20,yes,,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate,S1,3181,published

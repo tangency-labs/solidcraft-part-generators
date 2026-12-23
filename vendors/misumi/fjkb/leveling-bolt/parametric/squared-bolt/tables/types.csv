@@ -1,0 +1,5 @@
+key,selectable,sibling,fixed_type,sizes,material,hardness,surface
+FJKB,no,FJKBF,,12|16|20|24,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate
+FJKBF,yes,,FJKB,12|16|20,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate
+FJKBB,no,,,20|24|30,1045 carbon steel or equivalent,"tip induction hardened, 50 to 56 HRC min.",trivalent chromate
+FJKBS,no,,,12|16|20|24,304 stainless steel,,
