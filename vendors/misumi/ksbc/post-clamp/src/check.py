@@ -2,7 +2,7 @@
 
 The first bore (equal and unequal: D with the cap; T-shaped: the bore along B) passes through x = 0, y = 0; A runs along x with the E end at
 -x, B along y, C along z. The front of the drawing's A by B view is +z: the d1 (N) clearance holes are in the front, the M1 (M) threads in
-the back. Equal and unequal: the first bore runs along z, the second along y at x = F; bodies Cap (left) and Body. T-shaped: the first bore
+the back. Equal and unequal: the first bore runs along z, the second along y at x = F; bodies Cap (left) and Main. T-shaped: the first bore
 runs along y, the second along x from the right end; bodies Front and Back.
 """
 import math
@@ -13,7 +13,7 @@ TOL = 2e-3
 
 
 def bodies_of(part):
-    return ("Front", "Back") if part.family == "t" else ("Cap", "Body")
+    return ("Front", "Back") if part.family == "t" else ("Cap", "Main")
 
 
 def near(a, b, tol=TOL):
@@ -63,7 +63,7 @@ def drills(part, faces):
     if part.family == "t":
         first = line_radius(faces.get("Back", []), 2, (part.f, part.s2 / 2))
         return (first or _tap(part.thread) / 2,) * 2
-    main = faces.get("Body", [])
+    main = faces.get("Main", [])
     first = line_radius(main, 0, (part.s / 2, 0))
     second = line_radius(main, 2, (part.f + part.h, part.s1 / 2), part.hole1 / 2)
     return first or _tap(part.thread) / 2, second or _tap(part.thread1) / 2
@@ -100,7 +100,7 @@ def _perpendicular_volumes(part, taps):
     main = (part.a - part.e - half) * part.b * part.c - end - disc(r2) * part.b - slit
     main -= 2 * to_bore(tap, part.f - half, r2)
     main -= 2 * (disc(part.hole1 / 2) + disc(tap1)) * (part.c / 2 - half)
-    return {"Cap": cap, "Body": main}
+    return {"Cap": cap, "Main": main}
 
 
 def _t_volumes(part, taps):
@@ -158,29 +158,29 @@ def _perpendicular(rows, part, box, faces, edges, threads, src):
     second = "D" if part.family == "equal" else "D1"
     one = "" if part.family == "equal" else "1"
     rows.num("E left face to the first bore axis", part.e, _diff(0, box("Cap", "min", 0)), TOL, src)
-    rows.num(f"A{one} overall length", part.a, _diff(box("Body", "max", 0), box("Cap", "min", 0)), TOL, src)
+    rows.num(f"A{one} overall length", part.a, _diff(box("Main", "max", 0), box("Cap", "min", 0)), TOL, src)
     rows.num("slit 2 through the first bore: cap face", -half, box("Cap", "max", 0), TOL, src)
-    rows.num("slit 2 through the first bore: body face", half, box("Body", "min", 0), TOL, src)
-    for name in ("Cap", "Body"):
+    rows.num("slit 2 through the first bore: body face", half, box("Main", "min", 0), TOL, src)
+    for name in ("Cap", "Main"):
         rows.num(f"{name}: B width", part.b, _diff(box(name, "max", 1), box(name, "min", 1)), TOL, src)
         rows.num(f"{name}: B centered on the first bore", -part.b / 2, box(name, "min", 1), TOL, src)
         rows.num(f"{name}: C{one} thickness", part.c, _diff(box(name, "max", 2), box(name, "min", 2)), TOL, src)
         rows.num(f"{name}: C{one} centered", -part.c / 2, box(name, "min", 2), TOL, src)
         rows.num(f"{name}: D bore along C", part.d, diameter_at(faces.get(name, []), 2, (0, 0)), TOL, src, "H7, nominal")
 
-    main = faces.get("Body", [])
+    main = faces.get("Main", [])
     other = [c for c in hole_cylinders(main) if abs(c["axis"][1]) > .999999 and near(c["origin"][2], 0)]
     rows.eq("one second bore along B", 1, len(other), src)
     x = other[0]["origin"][0] if len(other) == 1 else None
     rows.num(f"F{one} bore axis to second bore axis", part.f, x, TOL, src, "printed ±0.2; toward the right end")
-    rows.num(f"G{one} second bore axis to the right face", part.g, _diff(box("Body", "max", 0), x), TOL, src)
+    rows.num(f"G{one} second bore axis to the right face", part.g, _diff(box("Main", "max", 0), x), TOL, src)
     rows.num(f"{second} second bore", part.d2, 2 * other[0]["radius"] if len(other) == 1 else None, TOL, src, "H7, nominal")
     slits = [f for f in main if f.get("surface_type") == "plane" and f.get("plane_normal") and f.get("centroid")
              and abs(f["plane_normal"][2]) > .999999 and abs(abs(f["centroid"][2]) - half) <= TOL]
     rows.eq("side slit 2: its two faces", [-half, half], sorted({round(f["centroid"][2], 3) for f in slits}), src)
     rows.true(f"side slit opens from {second} toward the right face", slits and all(f["centroid"][0] > part.f for f in slits), src)
 
-    body_edges, cap_edges = edges.get("Body", []), edges.get("Cap", [])
+    body_edges, cap_edges = edges.get("Main", []), edges.get("Cap", [])
     for side, sign in (("-B side", -1), ("+B side", 1)):
         at = (sign * part.s / 2, 0)
         name = f"clamp screw, {side}"
