@@ -1,0 +1,5 @@
+key,material,surface,hardness,note,page
+NT,1045 carbon steel or equivalent,trivalent bright chromate plating,25 to 30 HRC min.,tall,2430
+SNT,304 stainless steel,-,-,tall,2430
+NTFL,1018 carbon steel,electroless nickel plating,-,configurable length,2430
+NTFLS,304 stainless steel,-,-,configurable length,2430

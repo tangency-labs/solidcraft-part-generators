@@ -132,6 +132,20 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
 modeled; the refusal names the nut alone).
 
+## misumi.sntrc.nut
+
+`{type}{M}`, `{type}{M}-{L}` (NTFL, NTFLS) or `{type}{M}-{D}-{T}` (FRNT, FRNTS), for example `SNTRC5`, `NTFL6-10` or `FRNT8-30-10`. Source:
+MISUMI FA catalog 2019 US, pp.2430 and 2431.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SNTRC, SNTRCS, PACK-SNTRC, PACK-SNTRCS, FNT, NT, SNT, NTFL, NTFLS, FRNT, FRNTS (p.2430); FRNUT, FRSNUT, RBNT, RNSB, RNSM, RNLB, RNLM, CRNT, CRNTS, SCRNT, SCRNTS (p.2431) | type tables |
+| M | the sizes printed for the type; CRNTS, SCRNT and SCRNTS only 10, 12 and 16 | size tables |
+| L | NTFL and NTFLS: 1 mm steps inside the range printed for M | configurable length table |
+| D, T | FRNT and FRNTS: the one D and the two T printed for M | knurled table |
+
+Refused: any size, length, D or T the pages do not print (the refusal names the printed values). A missing hyphen is answered with the code.
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
