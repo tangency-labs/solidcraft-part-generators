@@ -2,11 +2,11 @@
 
 The follower lies along X: the head face at x = 0, the thread end at x = L. Checked: one closed body; L, D, B1 and B; the shank
 diameter and its ends; the outer ring rounds r and, on a crowned ring, where the printed crown radius puts them; the grease hole in the
-head face and none at the thread end; the thread, its size, length and end. The side plate diameter and the hole depth are scaled.
+head face and none at the thread end; the thread, its size, length and end. The side plate diameter and the hole depth are not printed: GAP rows.
 """
 import math
 
-from runtime.check import Rows, run_measure
+from runtime.check import GAP, Rows, run_measure
 
 TOL = 1e-6
 
@@ -52,7 +52,6 @@ def along_shaft(threads):
 def evaluate(part, measurement, edges, threads=()):
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
-    scaled = "scaled from the drawing, not printed (data/scaled.csv)"
     bodies = measurement.get("bodies", [])
     rows.eq("one closed body", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, src)
     box = bodies[0].get("bbox", {}) if len(bodies) == 1 else {}
@@ -67,23 +66,21 @@ def evaluate(part, measurement, edges, threads=()):
     def has(radius, x):
         return any(abs(r - radius) < .002 and abs(s - x) < .002 for r, s in circles)
 
-    plate, gap = part.plate_d / 2, (part.overall - part.width) / 2
+    gap, hole = (part.overall - part.width) / 2, part.hole_d / 2
     for name, x in (("head face", 0), ("head side of the ring", gap), ("thread side of the ring", part.overall - gap),
                     ("B1 far face", part.overall)):
-        rows.true(f"side plate edge, {name}", has(plate, x), src, f"x = {x:g}; diameter {scaled}")
+        rows.true(f"side plate face, {name}", any(r > hole + .002 and abs(s - x) < .002 for r, s in circles), src, f"x = {x:g}")
     head, far = round_points(part), [(r, part.overall - x) for r, x in round_points(part)]
     for name, points in (("head side", head), ("thread side", far)):
         rows.true(f"r round meets the ring side face, {name}", has(*points[0]), src, f"B {part.width:g} centered in B1; r {part.round_r:g}")
         surface = f"crown R{part.crown_r:g}" if part.crown_r else "flat outer surface"
         rows.true(f"r round meets the {surface}, {name}", has(*points[1]), src)
-    ring = [s for r, s in circles if r > plate + .002]
+    ring = [s for r, s in circles if r >= head[0][0] - .002]       # from the r rounds out
     rows.num("B outer ring width", part.width, max(ring) - min(ring) if ring else None, .001, src)
     shank = part.d / 2
     rows.true("d shank starts at the B1 face", has(shank, part.overall), src)
     rows.true("d shank ends at L", has(shank, part.length), src)
-    hole = part.hole_d / 2
     rows.true("d1 grease hole opens in the head face", has(hole, 0), src)
-    rows.true("grease hole depth", has(hole, part.hole_h), src, scaled)
     rows.true("no hole at the thread end", not any(r < shank - .002 and abs(s - part.length) < .002 for r, s in circles), src,
               "the page: grease hole on the head only")
     placed = along_shaft(threads)
@@ -92,6 +89,8 @@ def evaluate(part, measurement, edges, threads=()):
     rows.eq("thread size", part.thread, one[0], src)
     rows.num("thread ends at L", part.length, one[2], .01, src)
     rows.num("l thread length", part.thread_length, None if one[1] is None else one[2] - one[1], .01, src)
+    for name in ("side plate diameter", "grease hole depth"):
+        rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate; never checked"))
     return rows
 
 

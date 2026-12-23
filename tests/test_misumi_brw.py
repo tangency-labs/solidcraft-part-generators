@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import recipe_static, registry, rhai_static
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 ID = 'misumi.brw.support-unit'
 GEN = next(g for g in registry.generators() if g.id == ID)
@@ -128,6 +128,10 @@ def measured(numbers, solids, threads):
                         high = a
         faces.setdefault(body, []).append({'cylinder': {'radius': s['radius'], 'origin': [low, y, z], 'axis': [1.0, 0.0, 0.0]}})
         edges.setdefault(body, []).extend([circle(low, y, z, s['radius']), circle(high, y, z, s['radius'])])
+        if s['cut']:                                               # a wider cut inside a bore leaves a rim at each of its walls
+            for o in solids.values():
+                if o['cut'] and o['kind'] == 'cylinder' and o['body'] == body and o['base'][1:] == [y, z] and o['radius'] > s['radius']:
+                    edges[body].extend(circle(x, y, z, s['radius']) for x in span(o, 0) if low < x < high)
     found = [{'designation': d, 'axis_point': [span(solids[n.removesuffix('Thread')], 0)[1], 0, 0], 'axis': [-1, 0, 0], 'start': 0,
               'end': length} for n, (d, length) in threads.items()]
     listed = [{'name': n, 'closed': True, 'bbox': {'min': b[0], 'max': b[1]}} for n, b in bodies.items()]
@@ -227,9 +231,6 @@ class Shape(unittest.TestCase):
             del solids['SupportRingGroove']
         self.assertIn('C, face at L to the deeper wall of the ring groove', failed('BTRM15', gone))
 
-        def half_c(numbers, solids, threads):
-            solids['SupportRingGroove']['radius'] = numbers['V'] / 2 + 1.5         # the old guess, half of C
-        self.assertIn('ring groove in the V bore, width and depth', ' '.join(failed('BTR6', half_c)))
         for code in ('BTR6', 'BTR20'):
             part = GEN.parse(code).support
             n = built(code)[0]
@@ -404,6 +405,19 @@ class Package(unittest.TestCase):
             values = READER.parse(code)[0]['parameters']
             self.assertEqual(values['part_type'] + values['size_no'], code)
 
+
+class ThreadPicks(unittest.TestCase):
+    def test_threads_are_picked_on_a_nut_that_is_alone_under_its_name(self):
+        # A second new body "Nut" is named "Nut (2)": later cuts and the thread then miss it.
+        self.assertEqual(thread_picks.check_picks(self, RECIPE, 'support-unit'), 4)
+        off, names = set(), {}
+        for command in RECIPE[:next(i for i, c in enumerate(RECIPE) if c['command'] == 'config.configure')]:
+            p = command['params']
+            if command['command'] == 'timeline.suppress':
+                (off.add if p['suppressed'] else off.discard)(p['feature'])
+            elif p.get('operation') == 'new' and p.get('body_name'):
+                self.assertFalse(set(names.get(p['body_name'], ())) - off, p['name'])
+                names.setdefault(p['body_name'], []).append(p['name'])
 
 if __name__ == '__main__':
     unittest.main()

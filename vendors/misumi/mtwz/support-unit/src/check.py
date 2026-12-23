@@ -4,12 +4,12 @@ Every value is read from the model's body bounds and faces; data/ gives only the
 fails its rows. X runs along the shaft from the lead screw face of the fixed unit; left and right are as seen from the stop plate end
 (+X), so the viewer's right is +Y: the clamp screw is tapped and the relief arc is cut on that side.
 """
-from runtime.check import Rows, run_measure, hole_cylinders
-from .catalogue import ACCESSORY, APPROX, BODY, PLATES, SUPPORT, UNITS, num
+from runtime.check import GAP, Rows, run_measure, hole_cylinders
+from .catalogue import ACCESSORY, BODY, PLATES, SUPPORT, UNITS, num
 
 TOL = .005
 SCREWS = 10.0          # half the printed 20 mm screw spacing
-DRAWN = '; measured from the drawing, not a printed dimension'
+M6 = 6.0               # the printed thread of the unit's face screws and of the clamp screw
 NUT = 'Bearing nut (appearance, approximate)'
 
 
@@ -118,17 +118,14 @@ def fixed_rows(rows, part, boxes, faces):
     pocket = lead + 2*width
     bore = bores(hf, 0, num(seat, 'V')/2, ((1, 0), (2, h)))
     rows.eq('bearing seat V on the axis h', 1, len(bore), seat_source)
-    far = round(APPROX['far_bore_ratio']*num(seat, 'V'), 1)
-    drawn = cite(unit) + DRAWN
-    rows.eq('bore behind the bearings', 1, len(bores(hf, 0, far/2, ((1, 0), (2, h)))), drawn)
     step = flats(hf, 0, -1, ((1, 0, .01), (2, h, .01)))
     rows.num('seat depth from the lead screw face, l + 2 U', pocket, closest(step, pocket), TOL, source)
-    holes = sorted(bores(hf, 0, BODY['tap_drill']/2), key=lambda o: o[1])
+    holes = sorted((c['origin'] for c in along(hf, 0) if c['radius'] < M6/2), key=lambda o: o[1])      # any tap drill
     depth = BODY['tap_depth']
     rows.eq('M6 screw holes', 2, len(holes), source)
     rows.num('M6 spacing', BODY['tap_pitch'], holes[-1][1] - holes[0][1] if len(holes) > 1 else None, TOL, source)
     rows.num('H below the shaft axis', num(unit, 'H'), worst([h - o[2] for o in holes], num(unit, 'H')), TOL, source)
-    floors = [flats(hf, 0, 1, ((1, o[1], 2.5), (2, o[2], 2.5))) for o in holes]
+    floors = [flats(hf, 0, 1, ((1, o[1], M6/2), (2, o[2], M6/2))) for o in holes]
     rows.eq('M6 holes end inside, open at the stop plate face', 2, sum(bool(f) for f in floors), source)
     rows.num('M6 depth from the stop plate face', depth, worst([length - x for f in floors for x in f], depth), TOL, source)
     for i in (1, 2):
@@ -141,11 +138,13 @@ def fixed_rows(rows, part, boxes, faces):
     rows.num('collar ID', q, min((2*c['radius'] for c in along(faces.get('Collar', []), 0)), default=None), TOL, extra_source)
     rows.num('nut starts at the collar', pocket + num(extra, 'collar_t'), side(nut, 'min', 0), TOL, extra_source)
     rows.num('nut ends at l + l1', lead + num(unit, 'l1'), side(nut, 'max', 0), TOL, source)
+    for name in ('bore behind the bearings', 'M6 tap drill'):
+        rows.rows.append((GAP, name, "not printed", "-", "", source, "appearance, approximate; never checked"))
 
 
 def plate_rows(rows, part, boxes, faces):
     unit, plate, extra = UNITS[part.q], PLATES[part.variant], ACCESSORY[part.q]
-    source, drawn = cite(plate), cite(plate) + DRAWN
+    source = cite(plate)
     body, pf = boxes.get('Stop plate'), faces.get('Stop plate', [])
     length, thick, h = num(unit, 'L'), num(unit, 'R'), num(unit, 'h')
     width = num(plate, 'width')
@@ -167,8 +166,6 @@ def plate_rows(rows, part, boxes, faces):
     rows.num('counterbore depth from the outer face', num(plate, 'cbore_depth'),
              worst([length + thick - x for f in floors for x in f], num(plate, 'cbore_depth')), TOL, source)
     rows.eq('shaft bore E on the axis', 1, len(bores(pf, 0, num(unit, 'E')/2, ((1, 0), (2, h)))), cite(unit))
-    recess = num(extra, 'spanner') + APPROX['recess_add']
-    rows.eq('nut recess in the unit side face', 1, len(bores(pf, 0, recess/2, ((1, 0), (2, h)))), drawn)
     rows.num('nut recess ends at l + l1', num(unit, 'l') + num(unit, 'l1'),
              closest(flats(pf, 0, -1, ((1, 0, .01), (2, h, .01))), num(unit, 'l') + num(unit, 'l1')), TOL, cite(unit))
     for name, way in (('left', -1), ('right', 1)):
@@ -177,19 +174,24 @@ def plate_rows(rows, part, boxes, faces):
     up = float(plate['clamp_up'] or unit['G'])
     # the two halves of the clamp screw share an axis line, so their side is read from the face centroid, not the cylinder origin
     screws = [(f['cylinder'], f['centroid']) for f in pf if f.get('cylinder') and f.get('centroid') and abs(f['cylinder']['axis'][1]) > .999999]
-    tapped = [(c['origin'], m) for c, m in screws if abs(c['radius'] - BODY['tap_drill']/2) < TOL]
-    clear = [(c['origin'], m) for c, m in screws if abs(c['radius'] - APPROX['clear_d']/2) < TOL]
+    tapped = [(c['origin'], m) for c, m in screws if c['radius'] < M6/2]     # any tap drill
+    clear = [(c['origin'], m) for c, m in screws if c['radius'] > M6/2]
     rows.eq('clamp screw tapped on the right (+Y)', 1, int(any(m[1] > 0 for o, m in tapped) and not any(m[1] < 0 for o, m in tapped)), source)
-    rows.eq('clamp screw clearance on the left (-Y)', 1, int(any(m[1] < 0 for o, m in clear) and not any(m[1] > 0 for o, m in clear)), drawn)
+    rows.eq('clamp screw clearance on the left (-Y)', 1, int(any(m[1] < 0 for o, m in clear) and not any(m[1] > 0 for o, m in clear)), source)
     rows.num('clamp screw above the shaft axis', up, worst([o[2] - h for o, m in tapped + clear], up), TOL, source)
     radius, gap = num(plate, 'notch_r'), float(plate['notch_gap'] or unit['X'])
     arcs = [o for o in bores(pf, 0, radius, ((2, h),)) if abs(o[1]) > TOL]      # the nut recess is on the axis
     rows.eq('relief arc on the right (+Y) side face', 1, len([o for o in arcs if o[1] > 0]), source)
     rows.num('web between the bore E and the relief arc', gap, worst([o[1] - radius - num(unit, 'E')/2 for o in arcs], gap), TOL, source)
     if part.variant in ('CP', 'LP'):
-        pins = [o for o in bores(pf, 0, APPROX['pin_d']/2, ((1, 0),)) if o[2] > h + TOL]    # Q8's shaft bore has the same diameter
+        pins = [c['origin'] for c in along(pf, 0) if abs(c['origin'][1]) < TOL and c['origin'][2] > h + TOL]    # above the shaft bore
         rows.num('indicator pin hole above the shaft axis', num(plate, 'pin_up'),
                  worst([o[2] - h for o in pins], num(plate, 'pin_up')), TOL, source)
+    hidden = ['nut recess diameter', 'clamp screw clearance and tap drill']
+    if part.variant in ('CP', 'LP'):
+        hidden.append('indicator pin hole diameter')
+    for name in hidden:
+        rows.rows.append((GAP, name, "not printed", "-", "", source, "appearance, approximate; never checked"))
 
 
 def support_rows(rows, part, tag, names, boxes, faces):
