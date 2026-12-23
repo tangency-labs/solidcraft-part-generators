@@ -10,7 +10,7 @@ from math import acos, pi, sqrt
 
 from runtime.check import GAP, Rows, run_measure
 
-from .catalogue import RULES, TAP_DRILL
+from .catalogue import RULES
 
 TOL = .002
 
@@ -43,7 +43,7 @@ def depth(part):
     return RULES['thread_factor'] * part.M
 
 
-def planes(part):
+def planes(part, bore, f):
     """{(sign of the normal along X, x): total area} of every flat face across the axis."""
     out = {}
 
@@ -52,15 +52,15 @@ def planes(part):
             key = (sign, round(x, 4))
             out[key] = out.get(key, 0) + area
 
-    tap, x0, far, end = TAP_DRILL[part.M], start(part), part.Y + part.F, part.Y + part.F + part.length
+    x0, far, end = start(part), part.Y + part.F, part.Y + part.F + part.length
     hexagon = sqrt(3) / 2 * part.B ** 2 if part.shape == 'hex' else 0
     face = hexagon if part.shape == 'hex' else collar_section(part, part.H)
     if part.apc:
-        add(-1, x0, disk(part.D - 2 * RULES['apc_chamfer']) - disk(tap))
+        add(-1, x0, disk(part.D - 2 * RULES['apc_chamfer']) - bore)
         add(-1, 0, face - disk(part.D))
     else:
-        add(-1, 0, face - disk(tap))
-    add(-1, x0 + depth(part), disk(tap))                          # bottom of the tapped hole
+        add(-1, 0, face - bore)
+    add(-1, x0 + depth(part), bore)                               # bottom of the tapped hole
     if part.shape == 'hex':
         add(1, part.Y, hexagon - disk(part.D))
     else:
@@ -72,16 +72,16 @@ def planes(part):
         if part.flats < part.Y:
             add(-1, part.flats, (4 if part.four else 2) * segment(boss, part.W))
     if part.relieved:
-        add(1, far, disk(part.D) - disk(part.f))
-        add(-1, far + part.g, disk(part.MA) - disk(part.f))
+        add(1, far, disk(part.D) - disk(f))
+        add(-1, far + part.g, disk(part.MA) - disk(f))
     add(1, end, disk(part.MA))
     return out
 
 
-def volume(part):
-    tap, L = TAP_DRILL[part.M], part.length
-    total = disk(part.D) * part.F - disk(tap) * depth(part)
-    total += disk(part.f) * part.g + disk(part.MA) * (L - part.g) if part.relieved else disk(part.D) * L
+def volume(part, bore, f, g):
+    L = part.length
+    total = disk(part.D) * part.F - bore * depth(part)
+    total += disk(f) * g + disk(part.MA) * (L - g) if part.relieved else disk(part.D) * L
     if part.apc:
         c, d = RULES['apc_chamfer'], part.D
         total += disk(d) * (RULES['apc_length'] - c) + pi * c / 12 * (d * d + d * (d - 2 * c) + (d - 2 * c) ** 2)
@@ -134,11 +134,37 @@ def evaluate(part, measurement, faces, threads=()):
     for i in (1, 2):
         rows.num('axis ' + 'XYZ'[i], 0, None if low[i] is None else (low[i] + high[i]) / 2, TOL, 'recipe convention')
 
-    expected = planes(part)
     across, along = flat_faces(faces)
+
+    def area_at(sign, x):
+        return next((a for (s, at), a in across.items() if s == sign and abs(at - x) < .002), None)
+
+    # The page prints no tap drill and only ranges for the undercut: the bore and the undercut are read from the part,
+    # taken as they are in the printed areas and volume, and f and g are held to their printed ranges.
+    drilled = (-1, round(x0 + depth(part), 4))
+    g, f = 0.0, 0.0
+    if part.relieved:
+        limits = {k: float(part.thread[k]) for k in ('g_min', 'g_max', 'f_min', 'f_max')}
+        step = area_at(1, far)
+        f = sqrt(max(0.0, disk(part.D) - step) * 4 / pi) if step is not None else 0.0
+        g = next((at - far for (s, at) in sorted(across, key=lambda k: k[1])
+                  if s < 0 and far + .002 < at <= far + limits['g_max'] + .002), 0.0)
+        for name, got, low_end, high_end in (('undercut width g', g, limits['g_min'], limits['g_max']),
+                                             ('undercut diameter f', f, limits['f_min'], limits['f_max'])):
+            rows.true(f'{name} within the printed {low_end:g} to {high_end:g}', low_end - .002 <= got <= high_end + .002, src,
+                      f'read {got:.3f}')
+    # the bottom of the tapped hole can lie on the plane where the flats end: what is left there is the bore
+    bore = max(0.0, (area_at(*drilled) or 0.0) - planes(part, 0.0, f).get(drilled, 0.0))
+    expected = planes(part, bore, f)
+    if part.relieved:
+        expected = {(sign, round(far + g, 4)) if sign < 0 and abs(x - (far + part.g)) < .002 else (sign, x): area
+                    for (sign, x), area in expected.items()}
     for (sign, x), area in sorted(expected.items(), key=lambda item: item[0][1]):
-        got = next((a for (s, at), a in across.items() if s == sign and abs(at - x) < .002), None)
-        rows.num(f'face at x = {x:g} looking {"+" if sign > 0 else "-"}X', area, got, max(.01, area * 1e-5), src, 'mm2')
+        got = area_at(sign, x)
+        if (sign, x) == drilled:
+            rows.true(f'tapped hole ends M x 1.5 = {depth(part):g} deep', got is not None and 0 < bore < disk(part.M), src)
+        elif not (part.relieved and sign > 0 and abs(x - far) < .002):      # that area gave f, above
+            rows.num(f'face at x = {x:g} looking {"+" if sign > 0 else "-"}X', area, got, max(.01, area * 1e-5), src, 'mm2')
     rows.eq('no other faces across the axis', len(expected), len(across), src)
 
     if part.shape == 'hex':
@@ -163,10 +189,11 @@ def evaluate(part, measurement, faces, threads=()):
             got = along.get(key, [None, None])
             rows.num(f'W/2 flat {key}', part.W / 2, got[0], TOL, src)
             rows.num(f'flat {key} length x chord', area, got[1], .01, src, 'mm2')
-    total = volume(part)
-    rows.num('volume', total, body.get('volume_mm3'), total * 1e-6, 'derived from the printed values', 'tap drill bore, cosmetic threads')
+    total = volume(part, bore, f, g)
+    rows.num('volume', total, body.get('volume_mm3'), total * 1e-6, 'derived from the printed values',
+             'with the bore and undercut as read; cosmetic threads')
     stud, hole = part.thread['designation'], f'M{part.M}'
-    wanted = [('stud thread ' + stud, stud, far + part.g, end), ('tapped hole ' + hole, hole, x0, x0 + depth(part))]
+    wanted = [('stud thread ' + stud, stud, far + g, end), ('tapped hole ' + hole, hole, x0, x0 + depth(part))]
     rows.eq('two threads and no other', 2, len(threads), src)
     for name, designation, low_x, high_x in wanted:
         found = [t for t in threads if t.get('designation') == designation and abs(abs(t['axis'][0]) - 1) < 1e-9
@@ -174,8 +201,9 @@ def evaluate(part, measurement, faces, threads=()):
         rows.eq(name, 1, len(found), src)
         rows.num(name + ': length', high_x - low_x, thread_span(found[0])[1] - thread_span(found[0])[0] if found else None, .01, src)
     rows.rows.append((GAP, 'D g6 limits', f'{part.D_upper:+g} / {part.D_lower:+g}', '-', '', src, 'the model has the nominal diameter'))
-    rows.rows.append((GAP, 'thread helix, tap drill, drill point, chamfers, reliefs, undercut radius, center holes', 'not printed', '-', '',
-                      src, 'not modeled or appearance'))
+    rows.rows.append((GAP, 'tap drill bore and its flat bottom', 'not printed', '-', '', src, 'appearance, approximate; never checked'))
+    rows.rows.append((GAP, 'thread helix, drill point, chamfers, reliefs, undercut radius, center holes', 'not printed', '-', '',
+                      src, 'not modeled'))
     return rows
 
 
