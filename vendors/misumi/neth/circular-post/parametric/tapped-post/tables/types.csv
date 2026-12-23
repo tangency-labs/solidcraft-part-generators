@@ -1,0 +1,9 @@
+key,kind,flats,material,surface,large,page
+NETH,H,no,1018 carbon steel,none,yes,2220
+NETHS,H,yes,1018 carbon steel,none,yes,2220
+ETKH,H,no,1018 carbon steel,black oxide,yes,2220
+ETKHS,H,yes,1018 carbon steel,black oxide,yes,2220
+PETH,H,no,1018 carbon steel,electroless nickel plating,yes,2220
+PETHS,H,yes,1018 carbon steel,electroless nickel plating,yes,2220
+SETH,H,no,304 stainless steel,none,no,2220
+SETHS,H,yes,304 stainless steel,none,no,2220

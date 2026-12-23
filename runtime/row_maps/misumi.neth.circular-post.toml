@@ -1,0 +1,61 @@
+# One row per M, N and wrench flats; everything else a row switches is a feature (suppress:).
+
+[[rows]]
+designs = ["tapped-post"]
+match = "M(?P<m>[0-9.]+)-N(?P<n>[0-9.]+)"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["NETH5-100-F10-M{m}-N{n}", "NETH6-100-F10-M{m}-N{n}", "NETH8-100-F10-M{m}-N{n}", "NETH10-100-F10-M{m}-N{n}", "NETH12-100-F10-M{m}-N{n}", "NETH15-100-F12-M{m}-N{n}", "NETH20-100-F15-M{m}-N{n}", "NETH25-100-F20-M{m}-N{n}", "NETH30-100-F25-M{m}-N{n}", "NETH35-100-F30-M{m}-N{n}", "NETH40-100-F35-M{m}-N{n}", "NETH50-100-F40-M{m}-N{n}"]
+[rows.join.other]
+data = "tap.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_m = "key"
+thread_n = "other.key"
+
+[[rows]]
+designs = ["tapped-post"]
+match = "M(?P<m>[0-9.]+)-N(?P<n>[0-9.]+)-SC"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["NETHS5-100-F10-SC0-M{m}-N{n}", "NETHS6-100-F10-SC0-M{m}-N{n}", "NETHS8-100-F10-SC0-M{m}-N{n}", "NETHS10-100-F10-SC0-M{m}-N{n}", "NETHS12-100-F10-SC0-M{m}-N{n}", "NETHS15-100-F12-SC0-M{m}-N{n}", "NETHS20-100-F15-SC0-M{m}-N{n}", "NETHS25-100-F20-SC0-M{m}-N{n}", "NETHS30-100-F25-SC0-M{m}-N{n}", "NETHS35-100-F30-SC0-M{m}-N{n}", "NETHS40-100-F35-SC0-M{m}-N{n}", "NETHS50-100-F40-SC0-M{m}-N{n}"]
+[rows.join.other]
+data = "tap.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_m = "key"
+thread_n = "other.key"
+
+[[rows]]
+designs = ["stud-post"]
+match = "M(?P<m>[0-9.]+)-N(?P<n>[0-9.]+)"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["NETL5-100-F10-M{m}-N{n}", "NETL6-100-F10-M{m}-N{n}", "NETL8-100-F10-M{m}-N{n}", "NETL10-100-F10-M{m}-N{n}", "NETL12-100-F10-M{m}-N{n}", "NETL15-100-F12-M{m}-N{n}", "NETL20-100-F15-M{m}-N{n}", "NETL25-100-F20-M{m}-N{n}", "NETL30-100-F25-M{m}-N{n}", "NETL35-100-F30-M{m}-N{n}", "NETL40-100-F35-M{m}-N{n}", "NETL50-100-F40-M{m}-N{n}", "PETP5-100-F10-G10-M{m}-N{n}", "PETP6-100-F10-G10-M{m}-N{n}", "PETP8-100-F10-G10-M{m}-N{n}", "PETP10-100-F10-G10-M{m}-N{n}", "PETP12-100-F10-G10-M{m}-N{n}", "PETP15-100-F12-G12-M{m}-N{n}", "PETP20-100-F15-G15-M{m}-N{n}", "PETP25-100-F20-G20-M{m}-N{n}", "PETP30-100-F25-G25-M{m}-N{n}", "PETP35-100-F30-G30-M{m}-N{n}", "PETP40-100-F35-G35-M{m}-N{n}", "PETP50-100-F40-G40-M{m}-N{n}"]
+[rows.join.other]
+data = "tap.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_m = "key"
+thread_n = "other.key"
+
+[[rows]]
+designs = ["stud-post"]
+match = "M(?P<m>[0-9.]+)-N(?P<n>[0-9.]+)-SC"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["NETLS5-100-F10-SC0-M{m}-N{n}", "NETLS6-100-F10-SC0-M{m}-N{n}", "NETLS8-100-F10-SC0-M{m}-N{n}", "NETLS10-100-F10-SC0-M{m}-N{n}", "NETLS12-100-F10-SC0-M{m}-N{n}", "NETLS15-100-F12-SC0-M{m}-N{n}", "NETLS20-100-F15-SC0-M{m}-N{n}", "NETLS25-100-F20-SC0-M{m}-N{n}", "NETLS30-100-F25-SC0-M{m}-N{n}", "NETLS35-100-F30-SC0-M{m}-N{n}", "NETLS40-100-F35-SC0-M{m}-N{n}", "NETLS50-100-F40-SC0-M{m}-N{n}", "NETPS5-100-F10-G10-SC0-M{m}-N{n}", "NETPS6-100-F10-G10-SC0-M{m}-N{n}", "NETPS8-100-F10-G10-SC0-M{m}-N{n}", "NETPS10-100-F10-G10-SC0-M{m}-N{n}", "NETPS12-100-F10-G10-SC0-M{m}-N{n}", "NETPS15-100-F12-G12-SC0-M{m}-N{n}", "NETPS20-100-F15-G15-SC0-M{m}-N{n}", "NETPS25-100-F20-G20-SC0-M{m}-N{n}", "NETPS30-100-F25-G25-SC0-M{m}-N{n}", "NETPS35-100-F30-G30-SC0-M{m}-N{n}", "NETPS40-100-F35-G35-SC0-M{m}-N{n}", "NETPS50-100-F40-G40-SC0-M{m}-N{n}"]
+[rows.join.other]
+data = "tap.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_m = "key"
+thread_n = "other.key"

@@ -1,0 +1,12 @@
+key,pitch,drill,drill_depth,point_height,source,page,status
+2.6,0.45,2.1,7.6,0.7,S1,2220,approximate
+3,0.5,2.5,8.8,0.8,S1,2220,approximate
+4,0.7,3.3,11.7,1.1,S1,2220,approximate
+5,0.8,4.2,14.7,1.4,S1,2220,approximate
+6,1,5,17.6,1.6,S1,2220,approximate
+8,1.25,6.8,23.5,2.2,S1,2220,approximate
+10,1.5,8.5,29.4,2.8,S1,2220,approximate
+12,1.75,10.2,35.3,3.4,S1,2220,approximate
+16,2,14,47.1,4.6,S1,2220,approximate
+20,2.5,17.5,58.9,5.8,S1,2220,approximate
+24,3,21,70.7,7,S1,2220,approximate
