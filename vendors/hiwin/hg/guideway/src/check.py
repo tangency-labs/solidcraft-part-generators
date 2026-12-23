@@ -162,7 +162,11 @@ def channel(rows, edges, part, box):
 
 
 def side_steps(rows, edges, part, box):
-    """Measure T (and T1 on flange blocks) from full-length longitudinal edges near the two sides."""
+    """Measure T (and T1 on flange blocks) from full-length longitudinal edges near the two sides.
+
+    Left and right are as seen from the grease nipple end. The nipple is at -X, so
+    the viewer's left is +Y. Only the left side steps in (pp.38-42); the right one has no ledge.
+    """
     detail = next(r for r in read_csv(DATA/'block-details.csv')
                   if r['key'] == part.series+part.size+part.load+part.mount)
     source = detail['source']+' '+detail['page']
@@ -194,16 +198,18 @@ def side_steps(rows, edges, part, box):
     ledges = {}
     for side, levels in ((-1, low), (1, opposite)):
         levels = uniq(levels)
-        paired = [z for z in levels if any(abs(z-o) < .005 for o in outer[side])]
-        ledges[side] = paired[0] if len(paired) == 1 else None
-        rows.num(f'block T side {side}', float(detail['T']),
-                 box['max'][2]-ledges[side] if ledges[side] is not None else None,
-                 .005, source)
+        ledges[side] = [z for z in levels if any(abs(z-o) < .005 for o in outer[side])]
+    left = ledges[1][0] if len(ledges[1]) == 1 else None
+    rows.num('block T, left side seen from the nipple end (+Y)', float(detail['T']),
+             box['max'][2]-left if left is not None else None, .005, source)
+    rows.eq('steps on the right side seen from the nipple end (-Y)', 0,
+            len(ledges[-1]) if outer[-1] else None, source)
     if part.series == 'HGW':
-        left = [z for z in uniq(low) if ledges[-1] is not None and z < ledges[-1]-.005]
-        right = [z for z in uniq(opposite) if ledges[1] is not None and z < ledges[1]-.005]
-        actual = (box['max'][2]-left[0]
-                  if len(left) == len(right) == 1 and abs(left[0]-right[0]) < .005
+        under = [z for z in uniq(opposite) if left is not None and z < left-.005]
+        # The flange underside is on the right too: at the plain face, or inside it on a part with a step there.
+        plain = [z for z in uniq(low if ledges[-1] else outer[-1]) if left is not None and z < left-.005]
+        actual = (box['max'][2]-under[0]
+                  if len(under) == 1 and plain and abs(min(plain)-under[0]) < .005
                   else None)
         rows.num('block T1', float(detail['T1']), actual, .005, source)
 

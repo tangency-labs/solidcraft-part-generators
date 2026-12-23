@@ -57,10 +57,10 @@ PASS      block 1 thread_depth                                                sp
 PASS      block 2 thread_depth                                                spec        17  got    17.0000  +-0.005  [S103 p.103]
 PASS      block 3 thread_depth                                                spec        17  got    17.0000  +-0.005  [S103 p.103]
 PASS      block 4 thread_depth                                                spec        17  got    17.0000  +-0.005  [S103 p.103]
-PASS      block 1 T                                                           spec        16  got    16.0000  +-0.005  [S103 p.103]
-PASS      block 2 T                                                           spec        16  got    16.0000  +-0.005  [S103 p.103]
-PASS      block 3 T                                                           spec        16  got    16.0000  +-0.005  [S103 p.103]
-PASS      block 4 T                                                           spec        16  got    16.0000  +-0.005  [S103 p.103]
+PASS      block 1 T, left side seen from the nipple end (+Y)                  spec        16  got    16.0000  +-0.005  [S103 p.103]
+PASS      block 2 T, left side seen from the nipple end (+Y)                  spec        16  got    16.0000  +-0.005  [S103 p.103]
+PASS      block 3 T, left side seen from the nipple end (+Y)                  spec        16  got    16.0000  +-0.005  [S103 p.103]
+PASS      block 4 T, left side seen from the nipple end (+Y)                  spec        16  got    16.0000  +-0.005  [S103 p.103]
 PASS      block 1 H2                                                          spec      18.5  got    18.5000  +-0.005  [S103 p.103]
 PASS      block 2 H2                                                          spec      18.5  got    18.5000  +-0.005  [S103 p.103]
 PASS      block 3 H2                                                          spec      18.5  got    18.5000  +-0.005  [S103 p.103]
@@ -89,6 +89,10 @@ PASS      block 1 mounting pattern centered along L1                          sp
 PASS      block 2 mounting pattern centered along L1                          spec         0  got    -0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
 PASS      block 3 mounting pattern centered along L1                          spec         0  got    -0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
 PASS      block 4 mounting pattern centered along L1                          spec         0  got     0.0000  +-0.005  [S103 p.103] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
+PASS      block 1 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
+PASS      block 2 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
+PASS      block 3 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
+PASS      block 4 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
 PASS      block 1 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
 PASS      block 2 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
 PASS      block 3 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
@@ -96,4 +100,4 @@ PASS      block 4 side ports on the right face seen from the nipple end (-Y)  sp
 PASS      rail ordered length                                                 spec      1620  got  1620.0000  +-0.005  [S94 p.94 ordering length; S95 p.95 table 2-5-3 range]
 PASS      rail mounting holes                                                 spec        16  got         16           [S103 p.103; L = 2E + (n-1)P]
 PASS      blocks within the rail and apart                                    spec       yes  got        yes           [S94 p.94]
-92/92 passed, 5 declared gaps (GAP rows: shown, not counted)
+96/96 passed, 5 declared gaps (GAP rows: shown, not counted)

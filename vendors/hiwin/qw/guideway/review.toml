@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "4d4ac7e9f4cf1a48bfb3da019fb7174308d1393a"
-sources_hash = "sha256:103cf29abe2f1e07e331f788207cb4b25e51b81d5c23f888dd2675bf3e6cebb6"
+sources_hash = "sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b717e3aa"
 method = "Rendered printed pages 120, 121 and 123-130 and read them as images. Typed the size, dimension and mass cells of the two dimension tables from the images and compared them by script with dimensions.csv and the rows here, no difference; compared the smaller tables of pp.124-128 with their files cell by cell. Read the end views from the PDF vectors. They are drawn at sizes 17, 21 and 27 on p.129 and 17 and 35 on p.130, and W and H give the same scale in each. The rail base is as wide as printed at all four sizes and the section points lie on the drawn lines. The seal lip covers the rail there, so the head is 0.1 to 0.2 mm narrower than WR; free rails on pp.126 and 128 have a waist of 62.0 mm at size 35 and 37.0 mm at size 27, against 61.8 and 36.8 mm here. Points derived for shared views were recomputed. No model was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.129 and 130 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took rows 521 to 523 and the status and page changes of rows 495 to 516 (no value changed) and followed the values to the faces by calculation. No model was built. The same later reviewer then re-read row 524 and the four edge_chamfer rows after QWW35CC was corrected, and evaluated both recipes. No model was built."
 
 [[row]]
@@ -2599,7 +2599,7 @@ note = "QWH35CA drill end 12 mm: declared approximate. No drawing of its own; an
 [[row]]
 id = 521
 verdict = "agree"
-note = "p.130 front view drawn at size 35 (0.934 pt/mm): hidden lines give the thread to 8.0 mm below the top, then an 11 mm pocket to 12.0 mm. flange-details.csv, the recipe (CenterThread and CenterPocket, on only at W 120) and the checker agree. QWW21CC and QWW27CC keep center holes as deep as the outer ones, as generator.toml says."
+note = "p.130 front view drawn at size 35 (0.934 pt/mm): hidden lines give the thread to 8.0 mm below the top, then an 11 mm pocket to 12.0 mm. flange-details.csv, the recipe (CenterThread and CenterPocket, on only at W 120) and the checker agree. QWW21CC and QWW27CC have their own scaled depths (id 525)."
 
 [[row]]
 id = 522
@@ -2615,3 +2615,8 @@ note = "p.129 front views of QWH21 and QWH27: cap walls 26.7 and 30.7 mm from th
 id = 524
 verdict = "agree"
 note = "pp.129 and 130 front views seen from the grease nipple end: the left side steps in below T and the right one is flush; corner chamfers 1.0 mm on the size-35 view and 0.5 mm on QWW17CC and the square blocks. flange-details.csv agrees; qw-block and qw-assembly at shape revision 2 put them on both top corners and the right flange edge for QWW17 to QWW35. QWW21CC and QWW27CC are derived and marked so: the shared size-35 view, scaled, would give 0.6 and 0.8 mm, and their right flange edge value rests on QWW17CC, as a square block has no flange edge."
+
+[[row]]
+id = 525
+verdict = "corrected"
+note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. QWW21 4.5 (by H2), QWW27 5.7 (by T)."

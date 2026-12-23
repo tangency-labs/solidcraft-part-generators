@@ -214,6 +214,9 @@ fn block_or_set(code) {
             if load == "C" { params.pocket_pairs = "2"; }
         }
     }
+    // T is where the left side step starts (pp.57-59); a flange block gets the step cut from shape revision 2.
+    params.ledge_t = tnum(tbl, size, "T").to_string()+" mm";
+    if series == "EGW" { params.ledge_blocks = count.to_string(); }
     params.hole_d = diameter.to_string()+" mm";
     params.hole_depth = depth.to_string()+" mm";
     let center = length/2.0;

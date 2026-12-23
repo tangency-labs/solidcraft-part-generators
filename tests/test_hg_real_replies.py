@@ -22,6 +22,16 @@ def replay(code, records):
         return CHECK.check(CHECK.parse(code), None, None).rows
 
 
+# The recordings are of shape revision 1, which steps in on both sides. p.38-42 step in on the left only, so on them
+# every block fails its right-hand row and nothing else: the proof that the released shape fails.
+RIGHT = 'steps on the right side seen from the nipple end (-Y)'
+
+
+def row_name(name):
+    """A row name of hg_real_mutations.json as the checker names it now; +Y is the left seen from the nipple end."""
+    return name.replace('T side 1', 'T, left side seen from the nipple end (+Y)').replace('T side -1', RIGHT)
+
+
 def mutations(records):
     """Move bounds, cylinder axes, or complete edge boundaries; remove features."""
     bodies = records['hg-envelope']['reply'][0]['bodies']
@@ -91,7 +101,10 @@ class RealRepliesTests(unittest.TestCase):
             with self.subTest(code=code):
                 rows = replay(code, records)
                 self.assertTrue(rows)
-                self.assertFalse([r for r in rows if r[0] is False])
+                part = CHECK.parse(code)
+                blocks = 0 if part.kind == 'rail' else part.n_blocks
+                self.assertEqual([r[1] for r in rows if r[0] is False],
+                                 [f'block {i} {RIGHT}' for i in range(1, blocks+1)])
 
     def test_every_measured_row_rejects_a_damaged_feature(self):
         cases = json.loads(FIXTURE.with_name('hg_real_mutations.json').read_text())
@@ -102,9 +115,10 @@ class RealRepliesTests(unittest.TestCase):
                 damaged = copy.deepcopy(records)
                 apply(damaged, case['edits'])
                 failed = {r[1] for r in replay(code, damaged) if r[0] is False}
+                names = {row_name(name) for name in case['rows']}
                 with self.subTest(code=code, rows=case['rows']):
-                    self.assertTrue(set(case['rows']) <= failed)
-                covered.update(case['rows'])
+                    self.assertTrue(names <= failed)
+                covered.update(names)
             # Grid labels contain measured coordinates, which change under damage.
             def label(name):
                 return name.split('mounting grid')[0]+'mounting grid' if 'mounting grid' in name else name
@@ -115,9 +129,9 @@ class RealRepliesTests(unittest.TestCase):
         for code, records in json.loads(FIXTURE.read_text()).items():
             part = CHECK.parse(code)
             rows = replay(code, records)
-            measured = [r for r in rows if 'T side' in r[1]]
+            measured = [r for r in rows if 'T, left side' in r[1]]
             with self.subTest(code=code):
-                count = 0 if part.kind == 'rail' else 2*part.n_blocks
+                count = 0 if part.kind == 'rail' else part.n_blocks
                 self.assertEqual(len(measured), count)
                 self.assertTrue(all(r[0] is True for r in measured))
 

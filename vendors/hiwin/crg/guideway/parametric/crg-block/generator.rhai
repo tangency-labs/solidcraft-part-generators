@@ -292,7 +292,11 @@ fn center_hole_note(model) {
     if !flange_of(model) { return ""; }
     let depth = table("center_holes", model, "thread_depth");
     if type_of(depth) == "()" { return " Depth of the two center-row holes: approximate, not in the catalog."; }
-    " The two center-row threads are " + depth.to_string() + " mm deep: measured from the drawing; not a printed dimension."
+    let text = " The two center-row threads are " + depth.to_string() + " mm deep: ";
+    if table("center_holes", model, "status").to_string() == "derived" {
+        return text + "scaled from the drawing of another size, may differ from the real block.";
+    }
+    text + "measured from the drawing; not a printed dimension."
 }
 fn placement(values, item) {
     let size = item.size;

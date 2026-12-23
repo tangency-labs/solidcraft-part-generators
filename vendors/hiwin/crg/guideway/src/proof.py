@@ -237,9 +237,12 @@ def notes(code, props, drw):
     elif part.kind == 'block':
         lines.append('Only the left side wall steps in; the right wall is drawn flush with W/2 down to the bottom chamfer, '
                      'and the model follows the drawing.')
-    if part.kind != 'rail' and part.model in CENTER_HOLES:
+    if part.kind != 'rail' and CENTER_HOLES.get(part.model, {}).get('pocket_diameter'):
         lines.append('The center-row thread depth (7.8 mm) and the pocket below it (diameter 14 mm) are measured from the '
                      'hidden lines on p.185; they are not printed dimensions.')
+    elif part.kind != 'rail' and part.model in CENTER_HOLES:
+        lines.append(f"The center-row thread depth ({CENTER_HOLES[part.model]['thread_depth']} mm) is scaled from the p.185 view, "
+                     'which is drawn for size 35; it may differ from the real block.')
     if part.size == '35':
         if part.kind != 'block':
             lines.append('The drawn rail base has local 0.497 mm steps above Z=0; printed HR remains exact. '

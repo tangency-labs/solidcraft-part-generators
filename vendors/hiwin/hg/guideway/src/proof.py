@@ -79,8 +79,10 @@ def outline(code, pdf, spec):
     from runtime.proof.pdfvec import page_paths
     paths = None if parse(code).kind == 'block' else rail_paths(
         page_paths(str(pdf), spec['page']), spec['clip'], spec['stroke_pt'])
-    return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                      spec['size_mm'], spec['origin_mm'], paths=paths)
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
+    # The block views look from the grease nipple end (-X), a section on an X plane from +X.
+    return dr.mirrored(result) if parse(code).kind == 'block' else result
 
 
 def dimensions(code, props, drw):

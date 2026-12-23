@@ -66,6 +66,23 @@ def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.
                                                for p in paths if in_clip(p, clip)],
             "clip_mm": [tr((clip[0], clip[3])), tr((clip[2], clip[1]))]}
 
+def mirrored(result):
+    """An outline mirrored left to right about u = 0: for a view drawn from the other end than the section looks, so that
+    what the page has on its left lies on that side of the part."""
+    def point(q): return (-q[0], q[1])
+    def segments(items): return [[kind, [point(q) for q in points]] for kind, points in items]
+    result = dict(result)
+    result["segments"] = segments(result["segments"])
+    result["all_paths_mm"] = [[op, width, segments(items)] for op, width, items in result["all_paths_mm"]]
+    if "raster_transform" in result:            # SVG matrix(a b c d e f): negate the x row
+        a, b, c, d, e, f = result["raster_transform"]
+        result["raster_transform"] = [-a, b, -c, d, -e, f]
+    else:
+        result["raster_clip_mm"], result["raster_transform"] = result["clip_mm"], [-1, 0, 0, 1, 0, 0]
+    (u0, v0), (u1, v1) = result["clip_mm"]
+    result["clip_mm"] = [(-u1, v0), (-u0, v1)]
+    return result
+
 def raster(pdf: Path, page: int, clip, out_png: Path, dpi=864) -> bool:
     """A picture of the clip as the page prints, lettering included (render.clip_png: pypdfium2). False when
     it is not installed: the page then redraws the drawing's vector paths (lines only, no lettering) and says so."""

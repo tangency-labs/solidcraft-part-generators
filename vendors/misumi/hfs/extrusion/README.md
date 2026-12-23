@@ -533,4 +533,7 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 - 2 (0.20.0): slot-floor groove 0.3 mm deep on every 6 series size (the 30300 with the EFS form, one groove more either side); 60120 bosses 6 thick and 10 long;
   50100 central chamber 18 across; 606030 end walls 2; 5050 bore notches as drawn (0.987 half width, was 1.051); 30300 chamber walls 12.4 and 9.0 from the center (0.001 mm).
 
+Revision 2 of the 5050 has its own sketch and extrusion with plain numbers (`Profile5050R2`), under the body name `Extrusion5050`; revision 1 keeps the released
+sketch. Points written as a choice between two numbers changed the body of a saved part, and SolidCraft 0.55.0 and 0.57.0 refused the 4000 mm bar.
+
 `hfs-extrusion` has no correction and no revision.

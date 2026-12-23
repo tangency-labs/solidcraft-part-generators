@@ -215,12 +215,19 @@ def steel_measurements(bounds, faces, datum):
                 depth = same(depths)
                 if depth is not None:
                     result['T2'] = depth
+    if faces:
+        result['right_depths'] = sorted({round(hi[2]-z, 6) for point, z in down
+                                         if point[1] < middle})
     if down:
-        step = max(z for _, z in down)
-        result['T'] = hi[2]-step
+        # Left is as seen from the grease nipple end. The nipple is at -X, so
+        # the viewer's left is +Y: only that side steps in below T (p.103).
+        left = [z for point, z in down if point[1] > middle]
         under = min(z for _, z in down)
-        if step-under > TOL:
-            result['T1'] = hi[2]-under
+        if left:
+            step = max(left)
+            result['T'] = hi[2]-step
+            if step-under > TOL:
+                result['T1'] = hi[2]-under
     return result
 
 
@@ -326,7 +333,8 @@ def evaluate(part, measurement, faces):
         if spec.component == 'rail':
             targets = [('rail '+spec.label, rail)]
         else:
-            targets = [(f'block {i} {spec.label}', blocks[i]) for i in blocks]
+            side = ', left side seen from the nipple end (+Y)' if spec.label == 'T' else ''
+            targets = [(f'block {i} {spec.label}{side}', blocks[i]) for i in blocks]
         for name, observed in targets:
             if spec.unit != 'mm':
                 rows.rows.append(('GAP', name, str(spec.expected), '-', '', spec.source, MASS_GAP))
@@ -343,6 +351,14 @@ def evaluate(part, measurement, faces):
                  observed.get('mounting_center_x'), TOL,
                  BLOCKS[part.block]['source']+' p.'+BLOCKS[part.block]['page'],
                  'Symmetric mounting pattern in the catalog top view; not an additional printed dimension.')
+    # On a flange block the underside at T1 is on both sides; anything else is a step.
+    under = next((spec.expected for spec in specifications(part)
+                  if spec.component != 'rail' and spec.label == 'T1'), None)
+    for i, observed in blocks.items():
+        depths = observed.get('right_depths')
+        steps = None if depths is None else sum(
+            1 for depth in depths if under is None or abs(depth-float(under)) > TOL)
+        rows.eq(f'block {i} steps on the right side seen from the nipple end (-Y)', 0, steps, source)
     for i, observed in blocks.items():
         rows.eq(f'block {i} side ports on the right face seen from the nipple end (-Y)', '-Y',
                 observed.get('side_face', 'unknown'), 'S103 p.103')

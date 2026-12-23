@@ -14,7 +14,7 @@ PASS      block 1 K1                                                          sp
 PASS      block 1 K2                                                          spec       7.5  got     7.5000  +-0.005  [S106 p.106]
 PASS      block 1 G                                                           spec        12  got    12.0000  +-0.005  [S106 p.106]
 PASS      block 1 nominal_hole                                                spec        10  got    10.0000  +-0.005  [S106 p.106]
-PASS      block 1 T                                                           spec      10.1  got    10.1000  +-0.005  [S106 p.106]
+PASS      block 1 T, left side seen from the nipple end (+Y)                  spec      10.1  got    10.1000  +-0.005  [S106 p.106]
 PASS      block 1 H2                                                          spec       8.5  got     8.5000  +-0.005  [S106 p.106]
 PASS      block 1 H3                                                          spec       6.5  got     6.5000  +-0.005  [S106 p.106]
 GAP       block 1 block_kg                                                    spec      2.06  got          -           [S106 p.106] DECLARED GAP: chapter 2-5 states no material density; no mass comparison and no density fitting.
@@ -30,8 +30,9 @@ PASS      rail E                                                              sp
 GAP       rail rail_kg_m                                                      spec       6.3  got          -           [S103 p.103] DECLARED GAP: chapter 2-5 states no material density; no mass comparison and no density fitting.
 PASS      block 1 end_seal_t                                                  spec       2.5  got     2.5000  +-0.005  [S100 p.100 table 2-5-15]
 PASS      block 1 mounting pattern centered along L1                          spec         0  got    -0.0000  +-0.005  [S106 p.106] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
+PASS      block 1 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
 PASS      block 1 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
 PASS      rail ordered length                                                 spec       360  got   360.0000  +-0.005  [S94 p.94 ordering length; S95 p.95 table 2-5-3 range]
 PASS      rail mounting holes                                                 spec         5  got          5           [S103 p.103; L = 2E + (n-1)P]
 PASS      blocks within the rail and apart                                    spec       yes  got        yes           [S94 p.94]
-33/33 passed, 2 declared gaps (GAP rows: shown, not counted)
+34/34 passed, 2 declared gaps (GAP rows: shown, not counted)
