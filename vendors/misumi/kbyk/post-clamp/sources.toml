@@ -23,7 +23,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2270 table and drawings"
 status = "published"
-note = "data/parallel_sizes.csv. B_stainless is the 25 in parentheses of D 15 and its footnote: B = 25 for KBYS in 304 stainless steel. The footnote names KBYS; the set KBYSS holds that clamp and is given the same B (our reading)."
+note = "data/parallel_sizes.csv. B_stainless is the 25 in parentheses of D 15 and its footnote: B = 25 for KBYS in 304 stainless steel. The footnote names KBYS, the clamp of the set KBYSS: the type table pairs the set KBYSS with the clamp KBYS, and the note under it says that a set is one clamp of this page and one post. The set gets the same B."
 
 [[dimension]]
 id = 2

@@ -427,6 +427,18 @@ class Shape(unittest.TestCase):
                 self.assertTrue(found, (code, word))
                 self.assertEqual(set(found), {'GAP'}, (code, word))
 
+    def test_unprinted_sizes_of_the_clamp_piece_and_the_drill_are_never_a_pass(self):
+        """The page prints no diameter or place for the clamp piece and no depth for the tap drill: none is borrowed from d1, D1 or M x 2."""
+        rows = checker.evaluate(GEN.parse('KBYMS15-250'), *replies('KBYMS15-250')).rows
+        for word in ('clamp piece: diameter', 'clamp piece: its flat on the post side', 'tapped hole: end of the tap drill'):
+            found = {r[0] for r in rows if word in r[1]}
+            self.assertEqual(found, {'GAP'}, word)
+        measured, faces, threads = replies('KBYMS15-250')                 # a drill shorter than the printed thread is still wrong
+        for face in faces['Clamp block']:
+            if face['surface_type'] == 'plane' and face['plane_normal'][0] > .9 and face['centroid'][0] < 24:
+                face['centroid'][0] += .5
+        self.assertIn('upper tapped hole: drilled at least as deep as the thread', failed('KBYMS15-250', (measured, faces, threads)))
+
     def test_bore_limits(self):
         """The nominal square bore lies outside its own printed limits; a bore exactly on a limit passes."""
         for bore, passes in ((20, False), (20.065, True), (20.098, True), (20.0985, False)):

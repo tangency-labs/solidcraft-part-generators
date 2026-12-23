@@ -148,7 +148,7 @@ def _block(rows, part, body, faces, threads, src):
     taps = cylinders(faces, X)
     floors = [p for p in planes(faces, X, 1) if hi[X] is not None and p[X] < hi[X] - TOL]
     rows.eq("2-M: tapped holes in the right end", 2, len({(round(c[1][Y], 2) + 0.0, round(c[1][Z], 2) + 0.0) for c in taps}), src)
-    found = ranges(threads, X)
+    found, drilled = ranges(threads, X), []
     for name, y in (("upper", s["S"] / 2), ("lower", -s["S"] / 2)):
         at = (y, 0)
         holes, mine = near(taps, lambda c: c[1][1:], at), near(found, lambda t: t[1][1:], at)
@@ -156,15 +156,19 @@ def _block(rows, part, body, faces, threads, src):
         rows.eq(f"{name} tapped hole: M", f"M{s['M']}", ", ".join(str(t[0]) for t in mine), src)
         rows.num(f"{name} tapped hole: thread starts at the right end", s["P"], mine[0][3] if len(mine) == 1 else None, .01, src)
         rows.num(f"{name} tapped hole: M x 2 thread depth", part.thread_depth, mine[0][3] - mine[0][2] if len(mine) == 1 else None, .01, src)
-        ends = near(floors, lambda p: p[1:], at)
-        rows.num(f"{name} tapped hole: end wall at M x 2 from the right end", s["P"] - part.thread_depth, level(ends, X), TOL, src)
+        end = level(near(floors, lambda p: p[1:], at), X)
+        rows.true(f"{name} tapped hole: drilled at least as deep as the thread", end is not None and end <= s["P"] - part.thread_depth + TOL, src)
+        rows.gap(f"{name} tapped hole: end of the tap drill from the right end", part.thread_depth, None if end is None else s["P"] - end, src,
+                 "no depth is printed for the drill; drawn flat at the thread depth; never checked")
+        drilled.append(None if end is None else s["P"] - end)
         rows.gap(f"{name} tapped hole: tap drill", part.pilot, single([c[0] for c in holes]), "S2 2019 US p.2409",
                  "thread size less the coarse pitch; not printed on p.2270, never checked")
     rows.eq("threads in all", 2, len(threads), src)
     pilot = single([c[0] for c in taps])
-    if depth is not None and pilot is not None:
-        want = block_volume(s["A"], s["B"], s["C"], s["D"], s["d1"], -s["F"], depth, pilot, part.thread_depth)
-        rows.num("block volume", want, body.get("volume_mm3"), want * 1e-5, src, "from the printed letters, with the measured d1 depth and tap drill")
+    drill = single([v for v in drilled if v is not None]) if None not in drilled else None
+    if None not in (depth, pilot, drill):
+        want = block_volume(s["A"], s["B"], s["C"], s["D"], s["d1"], -s["F"], depth, pilot, drill)
+        rows.num("block volume", want, body.get("volume_mm3"), want * 1e-5, src, "from the printed letters, with the measured d1 depth and tap drill and its depth")
     else:
         rows.num("block volume", 0, None, 0, src, "the bores were not found")
     return floor
@@ -173,10 +177,12 @@ def _block(rows, part, body, faces, threads, src):
 def _piece(rows, part, body, faces, floor, src):
     s, (lo, hi) = part.spec, bounds(body)
     pin = cylinders(faces, Y)
-    rows.num("clamp piece: d1", s["d1"], single([c[0] for c in pin]), TOL, src, "drawn as wide as its bore")
+    rows.gap("clamp piece: diameter", s["d1"], single([c[0] for c in pin]), src, "not printed: drawn as wide as its bore d1; never checked")
     rows.num("clamp piece: F left of the bore axis", -s["F"], single([c[1][X] for c in pin]), TOL, src)
     rows.num("clamp piece: middle of C", 0, single([c[1][Z] for c in pin]), TOL, src)
-    rows.num("clamp piece: its flat faces the post, D1 - D/2 left of the bore axis", -part.flat, level(planes(faces, X, 1), X), TOL, src)
+    flat = level(planes(faces, X, 1), X)
+    rows.true("clamp piece: its flat faces the post, on the right of the piece", flat is not None and -s["F"] < flat < 0, src)
+    rows.gap("clamp piece: its flat on the post side", -part.flat, flat, src, "chosen in contact with the flat of the post; never checked")
     rows.true("clamp piece: inside its bore", floor is not None and hi[Y] is not None and hi[Y] <= floor + NOISE and lo[Y] >= -s["B"] / 2 - NOISE, src)
     rows.gap("clamp piece: length", s["piece_l"], hi[Y] - lo[Y] if body else None, src, "scaled from the drawing, not printed; never checked")
     rows.gap("clamp piece: its lower end", -s["B"] / 2, lo[Y], src, "chosen flush with the block; it moves with the screw; never checked")

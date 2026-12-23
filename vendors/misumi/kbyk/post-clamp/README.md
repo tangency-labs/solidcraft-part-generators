@@ -29,7 +29,8 @@ holes are at +X, the knurled screw is on top at +Y.
   S apart, thread M x 2 deep, the knurled screw H above the block with its head D2, the post D and L with one flat at D1. B is 25 instead of 22
   for D 15 in stainless steel.
 - **Scaled from the drawing, not printed:** depth of the d1 bore, length of the brass clamp piece, neck under the knurled head.
-- **Chosen:** the clamp sits halfway up the post; the clamp piece touches the flat and ends flush with the bottom of the block.
+- **Chosen, never checked:** the clamp sits halfway up the post; the clamp piece is as wide as its bore, touches the flat and ends flush with the
+  bottom of the block; the tap drill ends at the thread depth.
 - **Not modeled:** knurl, the step on the head, the screw inside the block and its hole, drill run-out, edge breaks.
 
 **Square-bore clamp** (body `Clamp`). The left bore is the Z axis, the second bore lies F to the right and runs along Y.
