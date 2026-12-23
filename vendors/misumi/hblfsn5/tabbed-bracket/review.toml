@@ -1,0 +1,146 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "c4868e2dafe5c9db67ad4b223039f25745bec6fa"
+sources_hash = "sha256:e3c90a6c4f484b5f4be084efadd26e8aab2e757ce41878d2f2af25032a399439"
+method = "Read pp.2692 to 2695 (cited PDFs, pinned sha256 match) and 2014 p.2-541 with every figure and table enlarged, counted the holes from the pages before the recipe was opened, compared every printed data cell, and re-measured tab places from the page vectors. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "HBLFSNF5: corner to tips 20 (foot) and 30 (upright), 4.5 thick in both views, one dia 5.2 hole per leg at 10 and 18, M5 at 12 and 12, tabs 1."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Five types share one drawing: 30 and 30, foot holes at 10 and 18, one upright hole at 18, dia 5.3 (4.2 for M4)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "HBLFSR5 letters match the side and rear views. The upright slot has no dimension: the figure draws its end at the same distance as the foot slot end labeled 22.3, and 23.0 is that distance at the scale of the printed 12; it stays scaled."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "HBLFSNK5 tabs behind the upright only, HBLFSNE5 under the foot only; holes as HBLFSN5 in dia 5.2."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "Sizes agree. The note said a dia label lost a digit: the broken label is the one of the M5 holes; the screw holes are labeled 4 x 5.2 correctly."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Sizes agree. The 6-M5 label is on the side view, not the isometric view; it repeats the screw hole count. The 2014 page labels the same view M5."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2014 p.2-541 draws HBLFSDK5 with tabs behind the upright and none under the foot. The 2019 US page has no HBLFSDK5 view, so only the missing drawing is taken from it."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "HBLFUD5 was made as a solid. Its side view draws a hollow back as hidden lines and no view shows the width of that hollow, so a solid was the wrong shape (about 103 g against 76 g) and HBLFUD5-C had no M5 holes where the page shows them. Now refused."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Every mass, screw, nut, quantity, load, material and finish compared with the tables."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Alteration dots and dashes compared type by type on pp.2693 and 2695."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Re-measured from the page vectors: tab places, lengths and HBLFSR5 end tabs match. Wall, rib, toe, top and curve sizes were not all re-measured; they are marked approximate and never checked."
+
+[[holes]]
+codes = '(HBLFSNF5)(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 2
+source = "S1"
+page = "2692"
+note = "one screw hole in each leg"
+
+[[holes]]
+codes = 'HBLFSNF5-C'
+holes = 4
+source = "S1"
+page = "2692"
+note = "one screw hole in each leg and one M5 tap in each side wall"
+
+[[holes]]
+codes = '(HBLFSN5|HBLFSN5-4|HBLFSNB5|HBLFSNM5|CHBLFSN5|HBLFSNK5|HBLFSNE5)(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 3
+source = "S1"
+page = "2692-2693"
+note = "one screw hole in the upright and two in the foot"
+
+[[holes]]
+codes = '(HBLFSN5|HBLFSN5-4|HBLFSNB5|HBLFSNM5|CHBLFSN5|HBLFSNK5|HBLFSNE5)-C'
+holes = 5
+source = "S1"
+page = "2692-2693"
+note = "three screw holes and one M5 tap in each side wall"
+
+[[holes]]
+codes = 'HBLFSR5(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 0
+source = "S1"
+page = "2692"
+note = "each leg has one elongated screw slot, no round hole"
+
+[[holes]]
+codes = 'HBLFSR5-C'
+holes = 2
+source = "S1"
+page = "2692"
+note = "one M5 tap in each side wall; the screw openings are slots"
+
+[[holes]]
+codes = '(HBLFSSW5|HBLFSSWB5)(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 4
+source = "S2"
+page = "2694"
+note = "two screw holes in each leg"
+
+[[holes]]
+codes = '(HBLFSSW5|HBLFSSWB5)-C'
+holes = 6
+source = "S2"
+page = "2694"
+note = "four screw holes and one M5 tap in each side wall"
+
+[[holes]]
+codes = '(HBLFSD5(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLFSDK5)'
+holes = 6
+source = "S2"
+page = "2694"
+note = "two screw holes in the upright and four in the foot"
+
+[[holes]]
+codes = 'HBLFSD5-C'
+holes = 8
+source = "S2"
+page = "2694"
+note = "six screw holes and one M5 tap in each side wall"
+
+[[holes]]
+codes = 'HBLFSDW5(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 8
+source = "S2"
+page = "2695"
+note = "four screw holes in each leg"
+
+[[holes]]
+codes = 'HBLFSDW5-C'
+holes = 10
+source = "S2"
+page = "2695"
+note = "eight screw holes and one M5 tap in each outer wall, none in the middle rib"
