@@ -196,6 +196,15 @@ class Shape(unittest.TestCase):
         self.assertAlmostEqual(GEN.parse('UNKA10').floor, math.sqrt(25 - 2.25) + 1.4)
 
 
+class Note(unittest.TestCase):
+    def test_the_stated_keyway_difference(self):
+        """not_guaranteed states how much shallower the drawn corner reading is than t above the bore."""
+        parts = [GEN.parse(code) for code in CODES]
+        less = [p.d / 2 + p.t - p.floor for p in parts]
+        self.assertEqual((round(min(less), 2), round(max(less), 2)), (0.23, 0.46))
+        self.assertIn('0.23 to 0.46 mm deeper', (GEN.dir / 'generator.toml').read_text())
+
+
 class Readers(unittest.TestCase):
     def test_codes_txt_reads_the_same(self):
         valid = []

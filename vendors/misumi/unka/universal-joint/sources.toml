@@ -36,7 +36,7 @@ source = ["S1"]
 source_text = "extension lines of t"
 page = "1130"
 status = "labelled"
-note = "shallower than the JIS B1301 reading by up to 0.3 mm"
+note = "shallower than the JIS B1301 reading by 0.23 to 0.46 mm"
 
 [[dimension]]
 id = 4

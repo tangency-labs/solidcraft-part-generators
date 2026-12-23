@@ -39,7 +39,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 2 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:369c320c70faacd73f350e5364cd36a059c240524c5ef574ec3700338eaffbb7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f373d33d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +59,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Yokes, cross pins and the body between the two joints have no printed size: they are simple shapes inside the diameter D (appearance, approximate).
 - The strong set pins, snap pins and set screws, the grooves and chamfers of the hubs and any hole through the middle body are not modeled.
 - Tap drill sizes of the set screw holes are ISO coarse, not printed.
-- The keyway floor is t above the corner where a keyway wall meets the bore, where p.1130 ends its extension lines. Under the JIS B1301 convention (t above the bore itself) it would be up to 0.3 mm deeper; check the key fit.
+- The keyway floor is t above the corner where a keyway wall meets the bore, where p.1130 ends its extension lines. Under the JIS B1301 convention (t above the bore itself) it would be 0.23 to 0.46 mm deeper, so a standard JIS key may not seat in the modeled keyway; check the key fit.
 - The rubber covers CSC are not made: only their outside diameter is printed.
 - Tolerances (H7, JS9, m6), surface treatment and material are not geometry: nominal values are drawn, material is never checked.
 
@@ -70,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.unka.universal-joint",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:369c320c70faacd73f350e5364cd36a059c240524c5ef574ec3700338eaffbb7"
+  "sources_hash": "sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f373d33d"
 }
 ```
 
