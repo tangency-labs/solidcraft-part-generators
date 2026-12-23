@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -75,7 +75,7 @@ Sources hash: `sha256:1b5b44a885751e77561f49a40ac5824f46d7499d579712e62247f07448
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 52.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (19 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -84,7 +84,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The mounting threads of the block (S) and the rail threads of alteration MC are plain holes of the nominal thread diameter, without helices. The drill under the blind block threads is drawn deeper than l but has no printed depth, so it is left out: the hole ends flat at l.
 - The threads of the wide blocks go through the block, as both views draw them; the page prints no depth for them.
-- The width of the end caps and the small step from the block top down to the cap top are scaled from the drawings (smallest result against every printed length of the same view in that direction, rounded down to 0.1 mm); they are not printed dimensions and not checked. On the small and the large sizes the real caps can be up to about the width of the standard block.
+- The width of the end caps and the small step from the block top down to the cap top are scaled from the drawings (smallest result against every printed length of the end and side views in that direction, which are drawn at one scale, rounded down to 0.1 mm); they are not printed dimensions and not checked. On the small and the large sizes the real caps can be up to about the width of the standard block.
 - Only the length over both ends of a block (L1) is printed; the equal split over both ends is as drawn. Each end is one plain part of the whole length: seal lips, return caps and cap screws are not modeled apart.
 - The rail section inside the block and the end caps is drawn at the printed rail width W1 and height H1, without clearance: the page prints none (appearance, approximate).
 - The position of the blocks on the rail and the 5 mm between neighboring blocks are an illustration; the blocks slide.
