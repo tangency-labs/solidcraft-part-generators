@@ -1013,6 +1013,62 @@
    "sources_hash": "sha256:0126c43bb5ca3ba7705953e7f3aed17e1bed61c595d07c5a412757c5b3b02c98"
   },
   {
+   "id": "misumi.abg.angular-housing",
+   "name": "MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Angular contact bearings with housing",
+    "Bearing housing",
+    "Spindle bearing unit",
+    "ABGC",
+    "ABGCB"
+   ],
+   "keywords": [
+    "angular contact bearing",
+    "bearing with housing",
+    "back-to-back",
+    "spindle housing",
+    "bearing holder",
+    "flanged bearing housing",
+    "7005"
+   ],
+   "prefixes": [
+    "ABGC",
+    "ABGCB"
+   ],
+   "valid_codes": 108,
+   "matches": [
+    {
+     "id": "angular-housing",
+     "generator": "angular-housing",
+     "pattern": "^(?P<type>ABGCB|ABGC)(?P<number>\\d{4})-(?P<cover>[NSR])-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "number": "{number}",
+      "cover": "{cover}",
+      "length": "{length}"
+     },
+     "examples": [
+      "ABGC7005-R-100",
+      "ABGCB7010-S-250"
+     ],
+     "negative_examples": [
+      "ABGC7005-R",
+      "ABGC7005-100",
+      "BGBK7005-N-100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/abg/angular-housing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:9bdefa14f73911cc986dfd8adf3fdc212c72f0688217f4d3ba0257a8bc31ee9f"
+  },
+  {
    "id": "misumi.afbd.idler",
    "name": "MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)",
    "version": "0.1.0",
@@ -1611,6 +1667,187 @@
    "path": "vendors/misumi/bgb/bearing-housing",
    "level": "Reviewed",
    "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
+  },
+  {
+   "id": "misumi.bgc.bearing-housing",
+   "name": "MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Thrust bearing with housing",
+    "Bearing housing",
+    "BGCSB",
+    "BGCS",
+    "SBGCS",
+    "BGCTB",
+    "BGCT",
+    "BGREB",
+    "BGRE",
+    "SBGRE",
+    "BGSEB",
+    "BGSE",
+    "SBGSE",
+    "BGCEB",
+    "BGCE",
+    "SBGCE"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "housed bearing",
+    "thrust bearing",
+    "double bearing",
+    "retained bearing",
+    "flange bearing housing"
+   ],
+   "prefixes": [
+    "BGREB",
+    "BGRE",
+    "SBGRE",
+    "BGSEB",
+    "BGSE",
+    "SBGSE",
+    "BGCEB",
+    "BGCE",
+    "SBGCE",
+    "BGCSB",
+    "BGCS",
+    "SBGCS",
+    "BGCTB",
+    "BGCT"
+   ],
+   "valid_codes": 73,
+   "matches": [
+    {
+     "id": "thrust",
+     "generator": "thrust",
+     "pattern": "^(?P<type>SBGCS|BGCSB|BGCS|BGCTB|BGCT)(?P<d>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{d}"
+     },
+     "examples": [
+      "BGCSB20",
+      "BGCT7",
+      "SBGCS14"
+     ],
+     "negative_examples": [
+      "BGCSB",
+      "BGRE6000ZZ",
+      "BGCSB20-NA"
+     ]
+    },
+    {
+     "id": "short-double",
+     "generator": "short-double",
+     "pattern": "^(?P<type>(?:S?BG[RSC]E)|BG[RSC]EB)(?P<rest>\\d{3,4}(?:ZZ|VV|DD)(?:-NA)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "BGRE6000VV",
+      "BGSEB606ZZ",
+      "SBGCE6004DD-NA"
+     ],
+     "negative_examples": [
+      "BGRE6000",
+      "BGCSB20",
+      "BGRE6000VV-KC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgc/bearing-housing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:0acff055da0b30ca862ec076b257143140835eca0f7cdce07f091fa3b214e6b0"
+  },
+  {
+   "id": "misumi.bgr.bearing-housing",
+   "name": "MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR, SBGRR), square (BGSR, BASR, SBGSR), compact (BGCR, BACR, SBGCR)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing with housing",
+    "Bearing housing",
+    "Flanged bearing housing with pilot",
+    "BGRRB",
+    "BGRR",
+    "BARR",
+    "SBARR",
+    "SBGRR",
+    "BGSRB",
+    "BGSR",
+    "BASR",
+    "SBASR",
+    "SBGSR",
+    "BGCRB",
+    "BGCR",
+    "BACR",
+    "SBACR",
+    "SBGCR"
+   ],
+   "keywords": [
+    "bearing with housing",
+    "bearing holder",
+    "housed bearing",
+    "retained bearing",
+    "flange bearing housing",
+    "pilot",
+    "spigot"
+   ],
+   "prefixes": [
+    "BGRRB",
+    "BGRR",
+    "BARR",
+    "SBARR",
+    "SBGRR",
+    "BGSRB",
+    "BGSR",
+    "BASR",
+    "SBASR",
+    "SBGSR",
+    "BGCRB",
+    "BGCR",
+    "BACR",
+    "SBACR",
+    "SBGCR"
+   ],
+   "valid_codes": 62,
+   "matches": [
+    {
+     "id": "retained",
+     "generator": "retained",
+     "pattern": "^(?P<type>BGRRB|SBARR|SBGRR|BGSRB|SBASR|SBGSR|BGCRB|SBACR|SBGCR|BGRR|BARR|BGSR|BASR|BGCR|BACR)(?P<rest>\\d{3,4}(?:ZZ|VV|DD)(?:-NA)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "BGRR6000ZZ",
+      "BGCR6903DD",
+      "SBASR606VV-NA"
+     ],
+     "negative_examples": [
+      "BGRR6000",
+      "BGRE6000ZZ",
+      "BGRR6000ZZ-KC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bgr/bearing-housing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:57ac78ba85032904c2b72fc935590d9f9903b6061ff2f81304e6f4da79da3179"
   },
   {
    "id": "misumi.bjs.motor-joint",
@@ -2310,6 +2547,125 @@
    "sources_hash": "sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b542d2d"
   },
   {
+   "id": "misumi.cbss.low-head-screw",
+   "name": "MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Low head cap screw",
+    "Ultra low head screw",
+    "CBSS",
+    "CBSM",
+    "CBSA",
+    "CBSR",
+    "CBSTS",
+    "CBSSE",
+    "CBSKE",
+    "CBSTSE",
+    "CBSTSR",
+    "CBSTNR",
+    "CBSTBR"
+   ],
+   "keywords": [
+    "cap screw",
+    "low head",
+    "extra low head",
+    "ultra low head",
+    "thin head",
+    "hex socket",
+    "hexalobular",
+    "SHCS",
+    "M3"
+   ],
+   "prefixes": [
+    "CBSS",
+    "CBSM",
+    "CBSA",
+    "CBSR",
+    "CBSTS",
+    "CBSTSR",
+    "CBSTNR",
+    "CBSTBR",
+    "CBSSE",
+    "CBSKE",
+    "CBSTSE"
+   ],
+   "valid_codes": 71,
+   "matches": [
+    {
+     "id": "extra-low-screw",
+     "generator": "extra-low-screw",
+     "pattern": "^(?P<type>CBSS|CBSM|CBSA|CBSR|CBSTS)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSA6-12",
+      "CBSS2.5-8",
+      "CBSTS10-10"
+     ],
+     "negative_examples": [
+      "CBSA6",
+      "CBSSE2-3",
+      "CBSTSR3-8"
+     ]
+    },
+    {
+     "id": "ultra-low-hex-screw",
+     "generator": "ultra-low-hex-screw",
+     "pattern": "^(?P<type>CBSTSR|CBSTNR|CBSTBR)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSTSR3-8",
+      "CBSTNR2.5-6",
+      "CBSTBR6-25"
+     ],
+     "negative_examples": [
+      "CBSTSR3",
+      "CBSTS3-8",
+      "CBSTSE3-8"
+     ]
+    },
+    {
+     "id": "ultra-low-lobe-screw",
+     "generator": "ultra-low-lobe-screw",
+     "pattern": "^(?P<type>CBSSE|CBSKE|CBSTSE)(?P<size>\\d{1,2}(?:\\.\\d)?)-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length": "{length}"
+     },
+     "examples": [
+      "CBSKE5-16",
+      "CBSSE2.6-3",
+      "CBSTSE6-40"
+     ],
+     "negative_examples": [
+      "CBSKE5",
+      "CBSS5-16",
+      "CBSTS5-16"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cbss/low-head-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:e2de56cef4534bb7d17943803d7f4907841c85b8c7578428b4829685f3fb5cfe"
+  },
+  {
    "id": "misumi.cfu.cam-follower",
    "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
    "version": "0.1.0",
@@ -2390,6 +2746,93 @@
    "path": "vendors/misumi/cfu/cam-follower",
    "level": "Reviewed",
    "sources_hash": "sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4"
+  },
+  {
+   "id": "misumi.ckz.caster",
+   "name": "MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Caster",
+    "Swivel caster",
+    "Fixed caster",
+    "CKZJ",
+    "CKZK",
+    "CGZJ",
+    "CSTUN",
+    "CSTUNS"
+   ],
+   "keywords": [
+    "caster",
+    "castor",
+    "swivel caster",
+    "fixed caster",
+    "wheel",
+    "heavy load caster",
+    "low profile caster",
+    "screw-in caster",
+    "brake caster"
+   ],
+   "prefixes": [
+    "CKZJ",
+    "CKZK",
+    "CGZJ",
+    "CSTUN",
+    "CSTUNS",
+    "CLTUN",
+    "CLTUNS"
+   ],
+   "valid_codes": 47,
+   "matches": [
+    {
+     "id": "plate-caster",
+     "generator": "plate-caster",
+     "pattern": "^(?P<type>CKZJ|CKZK|CGZJ)(?P<d>50|65|75|80|100)-(?P<wheel>[HPND])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "caster_type": "{type}",
+      "d_code": "{d}",
+      "wheel": "{wheel}"
+     },
+     "examples": [
+      "CKZJ65-P",
+      "CKZK50-H",
+      "CGZJ75-N"
+     ],
+     "negative_examples": [
+      "CKZJ65",
+      "CKZJ65-R",
+      "CLTUN65A-R"
+     ]
+    },
+    {
+     "id": "screw-caster",
+     "generator": "screw-caster",
+     "pattern": "^(?P<type>CSTUNS?)(?P<d>(?:50|65|75)[AB])-(?P<wheel>R)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "caster_type": "{type}",
+      "d_code": "{d}",
+      "wheel": "{wheel}"
+     },
+     "examples": [
+      "CSTUN75B-R",
+      "CSTUNS50A-R"
+     ],
+     "negative_examples": [
+      "CSTUN50-R",
+      "CSTUN75B",
+      "CLTUN40-R"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ckz/caster",
+   "level": "Reviewed",
+   "sources_hash": "sha256:43851910b2cf19ae17fe0403b7637953482cba8e5ba186566a63d05dceaca59f"
   },
   {
    "id": "misumi.clbs.bearing-spacer",
@@ -2669,6 +3112,306 @@
    "path": "vendors/misumi/cpf/set-screw-coupling",
    "level": "Reviewed",
    "sources_hash": "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
+  },
+  {
+   "id": "misumi.cpr.rigid-coupling",
+   "name": "MISUMI rigid couplings, set screw and clamping (CPR, CPRS, CPRC, CPRSC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft coupling",
+    "Rigid coupling",
+    "Clamping coupling",
+    "Set screw coupling",
+    "CPR"
+   ],
+   "keywords": [
+    "coupling",
+    "shaft coupling",
+    "rigid coupling",
+    "clamp coupling",
+    "set screw coupling"
+   ],
+   "prefixes": [
+    "CPR",
+    "CPRS",
+    "CPRC",
+    "CPRSC"
+   ],
+   "valid_codes": 29,
+   "matches": [
+    {
+     "id": "rigid-set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>CPRS?)(?P<rest>\\d{2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "CPR16-3-4",
+      "CPR40-18-20",
+      "CPRS25-10-12"
+     ],
+     "negative_examples": [
+      "CPR16",
+      "CPR16-3",
+      "CPRC25-8-10"
+     ]
+    },
+    {
+     "id": "rigid-clamp",
+     "generator": "clamp",
+     "pattern": "^(?P<type>CPRS?C)(?P<rest>\\d{2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "CPRC25-8-10",
+      "CPRC50-20-24",
+      "CPRSC32-12-14"
+     ],
+     "negative_examples": [
+      "CPRC25",
+      "CPRC25-8",
+      "CPR25-8-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cpr/rigid-coupling",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
+  },
+  {
+   "id": "misumi.dclb.stepped-spacer",
+   "name": "MISUMI stepped spacers and simultaneous grinding spacers (DCL, MCL and DWSS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Stepped spacer",
+    "Grinding spacer",
+    "Ground spacer",
+    "DCLB",
+    "DCLS",
+    "MCLB",
+    "DWSSB",
+    "DWSSS"
+   ],
+   "keywords": [
+    "spacer",
+    "stepped spacer",
+    "ground spacer",
+    "shoulder spacer",
+    "flanged spacer",
+    "sleeve"
+   ],
+   "prefixes": [
+    "DWSSB",
+    "DWSSM",
+    "DWSSS",
+    "DWSSKB",
+    "DWSSKM",
+    "DCLB",
+    "DCLM",
+    "DCLS",
+    "MCLB",
+    "MCLM",
+    "MCLS"
+   ],
+   "valid_codes": 28,
+   "matches": [
+    {
+     "id": "stepped-spacer",
+     "generator": "stepped-spacer",
+     "pattern": "^(?P<type>[DM]CL[BMS])-(?P<rest>D\\d{1,2}(?:\\.\\d)?-V\\d{1,2}(?:\\.\\d)?-H\\d{1,2}(?:\\.\\d)?-T\\d{1,2}(?:\\.\\d)?-L\\d{1,2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "DCLS-D25.5-V12.5-H33.5-T10.7-L40.2",
+      "MCLB-D10-V4-H14-T5-L20"
+     ],
+     "negative_examples": [
+      "DCLS-D25.5-V12.5-L40.2",
+      "DCLK-D10-V4-H14-T5-L20",
+      "DCLB-D10-V4-H14-T5"
+     ]
+    },
+    {
+     "id": "grinding-spacer",
+     "generator": "grinding-spacer",
+     "pattern": "^(?P<type>DWSSK[BM]|DWSS[BMS])-(?P<rest>D\\d{1,2}(?:\\.\\d)?-V\\d{1,2}(?:\\.\\d)?-L\\d{1,3}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "DWSSS-D35.5-V12.5-L58.4",
+      "DWSSKM-D10-V0-L20"
+     ],
+     "negative_examples": [
+      "DWSSS-D35.5-V12.5",
+      "DWSSK-D10-V4-L20",
+      "DWSSB-D20-V8-H26-T5-L30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/dclb/stepped-spacer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:74d3ac032fc58f933f86a2abb8c06fdd639233523e6af3cad404d78f8324f3c2"
+  },
+  {
+   "id": "misumi.fjkb.leveling-bolt",
+   "name": "MISUMI leveling bolts (FJKB square end, FJKC hexagon end, FJKF flanged tip)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Leveling bolt",
+    "Adjusting bolt",
+    "Jack bolt",
+    "FJKB",
+    "FJKC",
+    "FJKF"
+   ],
+   "keywords": [
+    "leveling bolt",
+    "leveling screw",
+    "adjusting bolt",
+    "jack bolt",
+    "machine foot",
+    "lock nut"
+   ],
+   "prefixes": [
+    "FJKF",
+    "FJKC",
+    "FJKCF",
+    "FJKCS",
+    "FJKB",
+    "FJKBF",
+    "FJKBB",
+    "FJKBS"
+   ],
+   "valid_codes": 35,
+   "matches": [
+    {
+     "id": "square-end-fixed",
+     "generator": "squared-bolt",
+     "pattern": "^(?P<type>FJKB|FJKBB|FJKBS)(?P<size>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "FJKB12",
+      "FJKBB30",
+      "FJKBS16"
+     ],
+     "negative_examples": [
+      "FJKB12-80",
+      "FJKBF12"
+     ]
+    },
+    {
+     "id": "square-end-selectable",
+     "generator": "squared-bolt",
+     "pattern": "^(?P<type>FJKBF)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "FJKBF12-60",
+      "FJKBF16-120"
+     ],
+     "negative_examples": [
+      "FJKBF12",
+      "FJKBF12100"
+     ]
+    },
+    {
+     "id": "hex-end-fixed",
+     "generator": "hex-bolt",
+     "pattern": "^(?P<type>FJKC|FJKCS)(?P<size>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "FJKC12",
+      "FJKCS20"
+     ],
+     "negative_examples": [
+      "FJKC12-100",
+      "FJKCF12"
+     ]
+    },
+    {
+     "id": "hex-end-selectable",
+     "generator": "hex-bolt",
+     "pattern": "^(?P<type>FJKCF)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "FJKCF16-80",
+      "FJKCF20-120"
+     ],
+     "negative_examples": [
+      "FJKCF16",
+      "FJKC16-80"
+     ]
+    },
+    {
+     "id": "flanged-tip",
+     "generator": "flanged-bolt",
+     "pattern": "^(?P<type>FJKF)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "FJKF12-60",
+      "FJKF20-120"
+     ],
+     "negative_examples": [
+      "FJKF12",
+      "FJKF12100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fjkb/leveling-bolt",
+   "level": "Reviewed",
+   "sources_hash": "sha256:7962478d04505bce71f40b3580e610aa14c2cf28e2f6c3f64d4a2078c54e11e4"
   },
   {
    "id": "misumi.funt.fine-u-nut",
@@ -3393,6 +4136,124 @@
    "path": "vendors/misumi/hblts845/extruded-bracket",
    "level": "Reviewed",
    "sources_hash": "sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51"
+  },
+  {
+   "id": "misumi.hdh.bearing-unit",
+   "name": "MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing unit",
+    "Pillow block",
+    "Flanged bearing",
+    "Take-up unit",
+    "HDH",
+    "HDF",
+    "HDHCP",
+    "HDMC",
+    "HDTKP"
+   ],
+   "keywords": [
+    "bearing unit",
+    "pillow block",
+    "flanged bearing",
+    "flange unit",
+    "take-up",
+    "cast housing",
+    "set screw bearing"
+   ],
+   "prefixes": [
+    "HDH",
+    "HDHCP",
+    "HDMC",
+    "HDF",
+    "HDTKP"
+   ],
+   "valid_codes": 46,
+   "matches": [
+    {
+     "id": "diamond",
+     "generator": "diamond",
+     "pattern": "^(?P<type>HDHCP|HDH)(?P<d>12|15|17|20|25|30|35|40|45|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}"
+     },
+     "examples": [
+      "HDH20",
+      "HDHCP25"
+     ],
+     "negative_examples": [
+      "HDH22",
+      "HDH20-LTP",
+      "HDH"
+     ]
+    },
+    {
+     "id": "square",
+     "generator": "square",
+     "pattern": "^(?P<type>HDF)(?P<d>12|15|17|20|25|30|35|40|45|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}"
+     },
+     "examples": [
+      "HDF25",
+      "HDF50"
+     ],
+     "negative_examples": [
+      "HDF60",
+      "HDF"
+     ]
+    },
+    {
+     "id": "pilot",
+     "generator": "pilot",
+     "pattern": "^(?P<type>HDMC)(?P<d>12|15|17|20|25|30|35|40|45|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}"
+     },
+     "examples": [
+      "HDMC20",
+      "HDMC45"
+     ],
+     "negative_examples": [
+      "HDMC10",
+      "HDMC"
+     ]
+    },
+    {
+     "id": "take-up",
+     "generator": "take-up",
+     "pattern": "^(?P<type>HDTKP)(?P<d>12|15|17|20|25|30|35|40|45|50)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}"
+     },
+     "examples": [
+      "HDTKP15",
+      "HDTKP50"
+     ],
+     "negative_examples": [
+      "HDTKP55",
+      "HDTKP"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hdh/bearing-unit",
+   "level": "Reviewed",
+   "sources_hash": "sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd7e9368"
   },
   {
    "id": "misumi.hfbcm.extrusion-screw",
@@ -4858,6 +5719,92 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Reviewed",
    "sources_hash": "sha256:8fb8e272d6924dfd11cd7423939daa06ca26b8323e3f9567e95066d72965a594"
+  },
+  {
+   "id": "misumi.hxn.round-magnet",
+   "name": "MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Magnet",
+    "Round magnet",
+    "Disc magnet",
+    "Neodymium magnet",
+    "Samarium-cobalt magnet",
+    "HXNN",
+    "HXN",
+    "HXNH",
+    "HXMS",
+    "HXNJ",
+    "RHXN"
+   ],
+   "keywords": [
+    "magnet",
+    "round magnet",
+    "disc magnet",
+    "cylinder magnet",
+    "neodymium",
+    "samarium cobalt",
+    "diametral magnet",
+    "6x3 magnet",
+    "Voron"
+   ],
+   "prefixes": [
+    "HXNN",
+    "HXN",
+    "HXNH",
+    "HXMS",
+    "HXNJ",
+    "RHXN"
+   ],
+   "valid_codes": 70,
+   "matches": [
+    {
+     "id": "round-magnet",
+     "generator": "round-magnet",
+     "pattern": "^(?P<type>HXNN|HXNH|HXMS|HXN|RHXN)(?P<rest>\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "HXN6-3",
+      "HXNN3-3",
+      "RHXN5-10"
+     ],
+     "negative_examples": [
+      "HXN6",
+      "HXCW25-6-1",
+      "NHXCC8-3"
+     ]
+    },
+    {
+     "id": "epoxy-round-magnet",
+     "generator": "round-magnet",
+     "pattern": "^(?P<type>HXNJ)(?P<rest>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "HXNJ3",
+      "HXNJ10"
+     ],
+     "negative_examples": [
+      "HXNJ3-5",
+      "HXN3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hxn/round-magnet",
+   "level": "Reviewed",
+   "sources_hash": "sha256:59ba835f2655393793c8c625f175c964fc1c4091f65190a63215ca852b78f9f7"
   },
   {
    "id": "misumi.jln.lock-nut",
@@ -6806,6 +7753,132 @@
    "sources_hash": "sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc5971ceb3"
   },
   {
+   "id": "misumi.rtwn.ring-and-pin",
+   "name": "MISUMI internal retaining rings, hair pins and cotter pins",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Retaining ring",
+    "Hair pin",
+    "Cotter pin",
+    "RTWN",
+    "RTWS",
+    "RNPN",
+    "JNPN",
+    "JNSPN",
+    "NPN",
+    "NSPN"
+   ],
+   "keywords": [
+    "retaining ring",
+    "circlip",
+    "internal circlip",
+    "C-ring",
+    "hair pin",
+    "R pin",
+    "cotter pin",
+    "split pin"
+   ],
+   "prefixes": [
+    "NPN",
+    "NSPN",
+    "JNPN",
+    "JNSPN",
+    "RNPN",
+    "RTWN",
+    "RTWS"
+   ],
+   "valid_codes": 118,
+   "matches": [
+    {
+     "id": "internal-ring",
+     "generator": "internal-ring",
+     "pattern": "^(?P<type>RTWN|RTWS)(?P<size>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "RTWN20",
+      "RTWS80",
+      "RTWN10"
+     ],
+     "negative_examples": [
+      "RTWN",
+      "RTWN20-1",
+      "STWN20"
+     ]
+    },
+    {
+     "id": "cotter-pin",
+     "generator": "cotter-pin",
+     "pattern": "^(?P<type>NPN|NSPN)(?P<size>\\d(?:\\.\\d)?)-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "NPN2-15",
+      "NSPN3.2-20",
+      "NPN0.8-8"
+     ],
+     "negative_examples": [
+      "NPN2",
+      "JNPN4",
+      "NPN-15"
+     ]
+    },
+    {
+     "id": "hair-pin-rn",
+     "generator": "hair-pin-rn",
+     "pattern": "^(?P<type>RNPN)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "RNPN6",
+      "RNPN12"
+     ],
+     "negative_examples": [
+      "RNPN",
+      "NPN6"
+     ]
+    },
+    {
+     "id": "hair-pin-jn",
+     "generator": "hair-pin-jn",
+     "pattern": "^(?P<type>JNPN|JNSPN)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "JNPN4",
+      "JNSPN12"
+     ],
+     "negative_examples": [
+      "JNPN",
+      "JPN4"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rtwn/ring-and-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:026910edc1079b6361591faee869eda212bfa20164773edb57372f4ddaeeef13"
+  },
+  {
    "id": "misumi.sbpp.set-screw",
    "name": "MISUMI soft tip set screws (SBPP, SBCP, SBCT), cap set screws (CBPP, CBCP) and crush pads (SEPN)",
    "version": "0.1.0",
@@ -6921,6 +7994,74 @@
    "path": "vendors/misumi/sbpp/set-screw",
    "level": "Reviewed",
    "sources_hash": "sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f38be43d"
+  },
+  {
+   "id": "misumi.sccn.set-screw-collar",
+   "name": "MISUMI set screw shaft collars (standard, wide and compact)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft collar",
+    "Set screw collar",
+    "Set collar",
+    "SCCN",
+    "SCC",
+    "SCCJ",
+    "SCCA"
+   ],
+   "keywords": [
+    "shaft collar",
+    "set screw collar",
+    "set collar",
+    "stopper",
+    "compact collar",
+    "wide collar"
+   ],
+   "prefixes": [
+    "SCCN",
+    "PSCCN",
+    "SSCCN",
+    "SCCA",
+    "SCCAW",
+    "SCCAB",
+    "SCC",
+    "PSCC",
+    "SSCC",
+    "SCCJ",
+    "PSCCJ",
+    "SSCCJ"
+   ],
+   "valid_codes": 99,
+   "matches": [
+    {
+     "id": "set-screw-collar",
+     "generator": "set-screw-collar",
+     "pattern": "^(?P<type>(?:PS|SS|S)CC(?:N|J)?|SCCA[WB]?)(?P<size>\\d{1,2})-(?P<width>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "width_code": "{width}"
+     },
+     "examples": [
+      "SCCN12-10",
+      "SSCC8-8",
+      "SCCAB20-10",
+      "PSCCJ25-10"
+     ],
+     "negative_examples": [
+      "SCCN12",
+      "PSCS10-10",
+      "SDSJ16-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sccn/set-screw-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:074a0acf9ee64093d841e6c71054321819c5f5172ce7314a3b81e9b526430937"
   },
   {
    "id": "misumi.scs.collar",
@@ -7921,6 +9062,124 @@
    "sources_hash": "sha256:77c102e8e761dc1434ad23a94744901eb79a4d73450d2575ff1049b0cc18cbfb"
   },
   {
+   "id": "misumi.shmtb.compact-shaft-support",
+   "name": "MISUMI compact shaft supports (SHMT, SHMW, SHMP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "Compact shaft support",
+    "Set screw shaft support",
+    "Side slit shaft support",
+    "Split shaft support",
+    "SHMTB",
+    "SHMWB",
+    "SHMPB"
+   ],
+   "keywords": [
+    "shaft support",
+    "shaft holder",
+    "compact",
+    "set screw",
+    "side slit",
+    "split",
+    "dowel hole",
+    "linear shaft",
+    "SHM"
+   ],
+   "prefixes": [
+    "SHMTB",
+    "SHMTBN",
+    "SHMTM",
+    "SHMTMN",
+    "SHMTS",
+    "SHMTSN",
+    "SHMWB",
+    "SHMWM",
+    "SHMWS",
+    "SHMPB",
+    "SHMPBK",
+    "SHMPBN",
+    "SHMPM",
+    "SHMPMK",
+    "SHMPMN",
+    "SHMPS",
+    "SHMPSK",
+    "SHMPSN"
+   ],
+   "valid_codes": 68,
+   "matches": [
+    {
+     "id": "set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>SHMT[BMS]N?)(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMTB10-10",
+      "SHMTSN40-35",
+      "SHMTM6-5"
+     ],
+     "negative_examples": [
+      "SHMTB10",
+      "SHTB10-10",
+      "SHMTBK10-10"
+     ]
+    },
+    {
+     "id": "side-slit",
+     "generator": "side-slit",
+     "pattern": "^(?P<type>SHMW[BMS])(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMWB6-5",
+      "SHMWS40-35"
+     ],
+     "negative_examples": [
+      "SHMWB6",
+      "SHWTB8-10"
+     ]
+    },
+    {
+     "id": "split",
+     "generator": "split",
+     "pattern": "^(?P<type>SHMP[BMS][KN]?)(?P<d>\\d{1,2})-(?P<height>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHMPB8-10",
+      "SHMPSN40-30",
+      "SHMPBK8-15"
+     ],
+     "negative_examples": [
+      "SHMPB8",
+      "SHPTB8-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shmtb/compact-shaft-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:bf257af6e2ee4fbbd9a0d9da27f63d038ab25bf3e136d7d2edd36e23170023ba"
+  },
+  {
    "id": "misumi.shsp.bottom-mount-support",
    "name": "MISUMI bottom mount shaft supports: split (SHSP) and side slit (SHSW)",
    "version": "0.1.0",
@@ -8036,6 +9295,75 @@
    "path": "vendors/misumi/shsp/bottom-mount-support",
    "level": "Reviewed",
    "sources_hash": "sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202"
+  },
+  {
+   "id": "misumi.shtb.set-screw-support",
+   "name": "MISUMI T-shaped shaft supports with set screw (SHTB)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft support",
+    "T-shaped shaft support",
+    "Set screw shaft support",
+    "SHTB",
+    "SHTBN"
+   ],
+   "keywords": [
+    "shaft support",
+    "shaft holder",
+    "T-shaped",
+    "set screw",
+    "linear shaft",
+    "dowel hole",
+    "SHT"
+   ],
+   "prefixes": [
+    "SHTB",
+    "SHTBH",
+    "SHTBK",
+    "SHTBN",
+    "SHTM",
+    "SHTMH",
+    "SHTMK",
+    "SHTMN",
+    "SHTS",
+    "SHTSH",
+    "SHTSK",
+    "SHTSN",
+    "SHTA",
+    "SHTAH"
+   ],
+   "valid_codes": 49,
+   "matches": [
+    {
+     "id": "set-screw",
+     "generator": "set-screw",
+     "pattern": "^(?P<type>SHT(?:[BMS][KN]?|[BMSA]H?))(?P<d>\\d{1,2})-(?P<height>\\d{2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "h_code": "{height}"
+     },
+     "examples": [
+      "SHTB8-25",
+      "SHTMH15-25.6",
+      "SHTBN35-50",
+      "SHTSK20-30"
+     ],
+     "negative_examples": [
+      "SHTB8",
+      "SHSTB8-25",
+      "SHTBT10-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shtb/set-screw-support",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f8527a22c91282fccb366b099ab04e07d04124bc3c04a1202ac01df13d14d6b2"
   },
   {
    "id": "misumi.sntrc.nut",
