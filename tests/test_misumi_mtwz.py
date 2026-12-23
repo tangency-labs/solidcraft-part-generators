@@ -10,7 +10,7 @@ import unittest
 
 from runtime import registry
 from runtime.check import GAP
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 GEN = next(g for g in registry.generators() if g.id == 'misumi.mtwz.support-unit')
 CAT, CHECK = GEN.module('catalogue'), GEN.module('check')
@@ -177,14 +177,14 @@ class Shapes(unittest.TestCase):
         for code in ('MTWZ8', 'MTWZ-S8', 'MTWZ-LP15-SET'):
             model = Model(code)
             count = 2 if model.part.variant == 'N' else 3
-            live = [t for t in model.threads if t[0] in model.bodies]
-            self.assertEqual(len(live), count)
-            for body, point, length in live:
-                on = [c for c in model.cuts if c[0] == body and abs(c[1] - 2.5) < 1e-9
-                      and c[3][c[2]] - 1e-9 <= point[c[2]] <= c[3][c[2]] + c[4] + 1e-9
-                      and abs(math.dist([point[i] for i in range(3) if i != c[2]], [c[3][i] for i in range(3) if i != c[2]]) - 2.5) < 1e-9]
-                self.assertTrue(on, (code, body, point))
-                self.assertLessEqual(length, max(c[4] for c in on))
+            self.assertEqual(len([t for t in model.threads if t[0] in model.bodies]), count)
+        # picked while the recipe is built, at its seed values, on the 5 mm tap holes
+        commands = json.loads((GEN.dir / 'parametric/mtwz/mtwz.recipe.json').read_text())['commands']
+        self.assertEqual(thread_picks.check_picks(self, commands, 'mtwz'), 3)
+        for thread, _, live in thread_picks.picks(commands):
+            on = [c for c in thread_picks.walls(thread_picks.pick_of(thread), live) if c['radius'] == 2.5]
+            self.assertTrue(on, thread['name'])
+            self.assertLessEqual(thread['length'], max(c['height'] for c in on))
 
     def test_the_mirror_image_of_a_plate_fails(self):
         for code in ('MTWZ-S8', 'MTWZ-CP10', 'MTWZ-LP15-SET'):
