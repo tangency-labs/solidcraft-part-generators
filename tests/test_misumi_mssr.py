@@ -226,8 +226,8 @@ class Shape(unittest.TestCase):
         measurement, faces, edges, threads = good
         short = [dict(t, end=t['end'] - 1) if t['axis'][2] else t for t in threads]
         self.assertTrue(any(name.startswith('M1 (top face)') for name in failures('MSSRH8', (measurement, faces, edges, short))))
-        flipped = {'Bracket': [{k: [25 - v[0], v[1], v[2]] for k, v in e.items()} for e in edges['Bracket']]}
-        self.assertTrue(any(name.startswith('M (face A)') for name in failures('MSSRH8', (measurement, faces, flipped, threads))))
+        far = [dict(t, start=t['start'] + 19, end=t['end'] + 19) if t['axis'][0] else t for t in threads]     # tapped in the far face
+        self.assertTrue(any(name.startswith('M (face A)') for name in failures('MSSRH8', (measurement, faces, edges, far))))
 
 
 class Codes(unittest.TestCase):
