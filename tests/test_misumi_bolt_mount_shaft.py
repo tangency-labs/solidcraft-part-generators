@@ -1,6 +1,7 @@
 import csv
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from math import acos, pi, sqrt
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
 import rhai_reader  # noqa: E402
+import thread_picks  # noqa: E402
 
 GEN = ROOT / 'vendors/misumi/fxhc/cantilever-shaft'
 spec = importlib.util.spec_from_file_location('fxhc_src', GEN / 'src/__init__.py', submodule_search_locations=[str(GEN / 'src')])
@@ -246,6 +248,25 @@ class Recipe(unittest.TestCase):
             for m, drill in catalogue.TAP_DRILL.items():
                 self.assertEqual((made[f'Bore{m}']['diameter'], made[f'Tap{m}']['designation']), (drill, f'M{m}'), design)
 
+
+class ThreadPicks(unittest.TestCase):
+    def test_a_stud_without_undercut_is_picked_with_the_shaft_at_its_size(self):
+        # D = MA: stud and shaft are one face. Picked while they differ, the face is gone in the configuration that merges them.
+        for design in READERS:
+            commands = json.loads((GEN / f'parametric/{design}/{design}.recipe.json').read_text())['commands']
+            self.assertGreater(thread_picks.check_picks(self, commands, design), 39)
+            merged = 0
+            for thread, params, live in thread_picks.picks(commands):
+                if not thread['name'].startswith('Thread'):
+                    continue
+                on = {c['name']: 2 * c['radius'] for c in thread_picks.walls(thread_picks.pick_of(thread), live)}
+                size = float(re.match(r'M(\d+)', thread['designation'])[1])
+                if thread['name'].endswith('P'):
+                    merged += 1
+                    self.assertEqual((params['shaft_d'], on.get('Stud' + thread['name'][6:])), (size, size), thread['name'])
+                else:
+                    self.assertNotEqual(params['shaft_d'], size, thread['name'])
+            self.assertTrue(merged)
 
 if __name__ == '__main__':
     unittest.main()

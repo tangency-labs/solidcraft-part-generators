@@ -183,7 +183,8 @@ fn reading(text) {
     if found != () { return found; }
     let m = cell("sizes", no, "M");
     let long = count_of(y) + count_of(f);
-    if long.to_float() < parse_float(cell("holes", m, "yf_min")) {
+    let least = cell("holes", m, "yf_min");
+    if long.to_float() < parse_float(least) {
         let message = text + ": Y + F must be " + least + " or more for the M" + m;
         return bad(message + " tapped hole, Table 1" + page);
     }
