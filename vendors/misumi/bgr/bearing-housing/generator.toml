@@ -1,5 +1,5 @@
 id = "misumi.bgr.bearing-housing"
-name = "MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR, SBGRR), square (BGSR, BASR, SBGSR), compact (BGCR, BACR, SBGCR)"
+name = "MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR), square (BGSR, BASR), compact (BGCR, BACR)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
