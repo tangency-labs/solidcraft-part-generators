@@ -1,0 +1,11 @@
+SHKLB8	SHKLB8: the type is printed with a T, SHKLBT; order SHKLBT8 (2019 US catalog p.314)
+SHKLS30	SHKLS30: the type is printed with a T, SHKLST; order SHKLST30 (2019 US catalog p.314)
+SHKSM10	SHKSM10: the type is printed with a T, SHKSMT; order SHKSMT10 (2019 US catalog p.314)
+SHKWAT8	SHKWAT is not a printed type; printed: SHKWBT, SHKWMT, SHKWST (2019 US catalog p.315)
+SHKPKT12	SHKPKT is not a printed type; printed: SHKPBT, SHKPMT, SHKPST (2019 US catalog p.315)
+SHKLBT15	SHKLBT15: D 15 is not listed for SHKLBT (2019 US catalog p.314); listed: 8, 10, 12, 16, 20, 25, 30
+SHKSBT13	SHKSBT13: D 13 is not listed for SHKSBT (2019 US catalog p.314); listed: 8, 10, 12, 16, 20, 25, 30
+SHKWBT40	SHKWBT40: D 40 is not listed for SHKWBT (2019 US catalog p.315); listed: 8, 10, 12, 16, 20, 25, 30
+SHKPBT6	SHKPBT6: D 6 is not listed for SHKPBT (2019 US catalog p.315); listed: 8, 10, 12, 16, 20, 25, 30
+SHKLBT08	SHKLBT08: D 08 is not listed for SHKLBT (2019 US catalog p.314); listed: 8, 10, 12, 16, 20, 25, 30; order SHKLBT8
+SHKPMT	SHKPM: the type is printed with a T, SHKPMT (2019 US catalog p.315)

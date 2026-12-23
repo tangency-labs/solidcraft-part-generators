@@ -1,0 +1,22 @@
+== NKMSA4-7
+PASS      closed bodies                          spec  ['Knob']  got   ['Knob']           [S1 2019 US p.3211]
+PASS      outer face at x = 0                    spec         0  got    -0.0000  +-0.002  [S1 2019 US p.3211]
+PASS      D head diameter (Y)                    spec        16  got    16.0000  +-0.002  [S1 2019 US p.3211] knurl not modeled
+PASS      D head diameter (Z)                    spec        16  got    16.0000  +-0.002  [S1 2019 US p.3211] knurl not modeled
+PASS      D head starts at the outer face        spec         0  got     0.0000  +-0.002  [S1 2019 US p.3211]
+PASS      A head thickness                       spec         7  got     7.0000  +-0.002  [S1 2019 US p.3211]
+PASS      H outer face to the end of the boss    spec        13  got    13.0000  +-0.002  [S1 2019 US p.3211] the boss of diameter d
+PASS      boss length behind the head            spec         6  got     6.0000  +-0.002  [S1 2019 US p.3211] printed S
+PASS      d boss starts at the back of the head  spec         7  got     7.0000  +-0.002  [S1 2019 US p.3211]
+PASS      M thread on the axis                   spec        M4  got         M4           [S1 2019 US p.3211]
+PASS      overall length                         spec        13  got    13.0000  +-0.002  [S1 2019 US p.3211]
+PASS      one tapped hole on the axis            spec         1  got          1           [S1 2019 US p.3211]
+PASS      tapped hole is open at the outer face  spec         0  got    -0.0000  +-0.002  [S1 2019 US p.3211] a through hole
+PASS      thread reaches the outer face          spec         0  got    -0.0000  +-0.01   [S1 2019 US p.3211]
+PASS      tapped hole is open at the boss end    spec        13  got    13.0000  +-0.002  [S1 2019 US p.3211] a through hole
+PASS      thread reaches the boss end            spec        13  got    13.0000  +-0.01   [S1 2019 US p.3211]
+PASS      threads in all                         spec         1  got          1           [S1 2019 US p.3211]
+GAP       knurl                                  spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       edge chamfers and rounds               spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       tap drill diameter                     spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

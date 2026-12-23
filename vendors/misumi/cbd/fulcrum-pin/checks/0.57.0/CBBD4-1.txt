@@ -1,0 +1,25 @@
+== CBBD4-1
+PASS      one closed body                                                  spec         1  got          1           [S1 2019 US p.954]
+PASS      head end face at -E                                              spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.954] x = 0 is the seat
+PASS      thread tip at L + F                                              spec         5  got     5.0000  +-0.002  [S1 2019 US p.954]
+PASS      size along Y                                                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.954]
+PASS      axis Y                                                           spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      size along Z                                                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.954]
+PASS      axis Z                                                           spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      face at x = -2 looking -X                                        spec     15.65  got    15.6521  +-0.01   [S1 2019 US p.954] mm2
+PASS      face at x = -1 looking -X                                        spec     4.786  got     4.7857  +-0.01   [S1 2019 US p.954] mm2
+PASS      face at x = 0 looking +X                                         spec     15.71  got    15.7080  +-0.01   [S1 2019 US p.954] mm2
+PASS      face at x = 1 looking +X                                         spec     7.257  got     7.2571  +-0.01   [S1 2019 US p.954] mm2
+PASS      face at x = 5 looking +X                                         spec     5.309  got     5.3093  +-0.01   [S1 2019 US p.954] mm2
+PASS      no other faces across the axis                                   spec         5  got          5           [S1 2019 US p.954]
+PASS      flat faces along the axis: their normals                         spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.954]
+PASS      distance of flat (0.0, -1.0)                                     spec      -0.4  got    -0.4000  +-0.002  [S1 2019 US p.954] negative: the wall of a slot or socket
+PASS      area of flat (0.0, -1.0)                                         spec     5.694  got     5.6939  +-0.01   [S1 2019 US p.954] mm2
+PASS      distance of flat (0.0, 1.0)                                      spec      -0.4  got    -0.4000  +-0.002  [S1 2019 US p.954] negative: the wall of a slot or socket
+PASS      area of flat (0.0, 1.0)                                          spec     5.694  got     5.6939  +-0.01   [S1 2019 US p.954] mm2
+PASS      volume                                                           spec     83.54  got    83.5418  +-0.001  [derived from the printed values] cosmetic threads
+PASS      no thread feature                                                spec         0  got          0           [S1 2019 US p.954]
+GAP       M2.6 thread                                                      spec 2.6 x 0.45  got          -           [S1 2019 US p.954] no thread feature; plain stud
+GAP       D limits                                                         spec -0.01 / -0.05  got          -           [S1 2019 US p.954] the model has the nominal diameter
+GAP       thread helix, tip chamfer, socket drill point, hex head chamfer  spec not printed  got          -           [S1 2019 US p.954] drawn without a size, not modeled; never checked
+20/20 passed, 3 declared gaps (GAP rows: shown, not counted)

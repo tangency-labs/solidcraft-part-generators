@@ -1,0 +1,25 @@
+== CBBT8-25
+PASS      one closed screw body                                                                  spec         1  got          1           [S1 2019 US p.2400]
+PASS      A head diameter (Y)                                                                    spec        14  got    14.0000  +-0.005  [S1 2019 US p.2400]
+PASS      A head diameter (Z)                                                                    spec        14  got    14.0000  +-0.005  [S1 2019 US p.2400]
+PASS      E head height, seat to top face                                                        spec       4.4  got     4.4000  +-0.005  [S1 2019 US p.2400] the model sits at the printed maximum
+PASS      L from the seat to the tip                                                             spec        25  got    25.0000  +-0.005  [S1 2019 US p.2400] the head is not part of L
+PASS      A widest circle of the head at the seat (x)                                            spec         0  got  2.297e-16  +-0.005  [S1 2019 US p.2400] the button head's curve starts there
+PASS      the head narrows to its top face                                                       spec       yes  got        yes           [S1 2019 US p.2400]
+PASS      M thread, at the tip (x)                                                               spec     15 25  got      15 25  +-0.005  [S1 2019 US p.2400] thread length 10 mm; a plain cylinder at the major diameter
+PASS      M thread cylinder                                                                      spec       yes  got        yes           [S1 2019 US p.2400]
+PASS      d shank diameter                                                                       spec      6.15  got     6.3000  +-0.150001 [S1 2019 US p.2400] printed limits 6 to 6.3 mm
+PASS      d relieved shank, from the head to the thread (x)                                      spec    0.3 15  got     0.3 15  +-0.005  [S1 2019 US p.2400] starts at the end of the seat round
+PASS      r seat round, radial                                                                   spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.2400] between the seat and the shank
+PASS      hex socket flats                                                                       spec         6  got          6           [S1 2019 US p.2400]
+PASS      B across flats 0                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      B across flats 1                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      B across flats 2                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      B across flats 3                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      B across flats 4                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      B across flats 5                                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.2400]
+PASS      hex socket opens at the head's top face and has a flat floor                           spec       yes  got        yes           [S1 2019 US p.2400] in the head, not at the tip
+PASS      C hexagon depth at least the printed minimum                                           spec       yes  got        yes           [S1 2019 US p.2400] measured 2.5999999999999996, printed minimum 2.6, to the flat floor
+GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2400] drawn without a number; never checked
+GAP       diameter of the flat top of the button head                                            spec not printed  got          -           [S1 2019 US p.2400] scaled from the drawing; never checked
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

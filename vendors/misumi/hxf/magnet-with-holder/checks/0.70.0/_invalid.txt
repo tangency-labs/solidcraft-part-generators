@@ -1,0 +1,12 @@
+HXF7	HXF7: HXF is offered with D 4, 5, 6, 8, 10, 13, 16, 20, 25 (2019 US catalog p.2480)
+HXF010	HXF010: the catalog writes this size 10; did you mean HXF10?
+HXU4	HXU4: HXU is offered with D 6, 8, 10, 13, 16, 20, 25 (2019 US catalog p.2480): the page prints a dash for the samarium-cobalt magnet at D 4 and 5
+HXM5	HXM5: HXM is offered with D 6, 8, 10, 13, 16, 20, 25 (2019 US catalog p.2480): the page prints a dash for the samarium-cobalt magnet at D 4 and 5
+HXUMN11	HXUMN11: HXUMN is offered with D 4, 5, 6, 8, 10, 13, 16, 20, 25 (2019 US catalog p.2480)
+HX4	HX4: HX is offered with D 6, 8, 10, 13, 16, 20, 25 (2019 US catalog p.2480): the page prints a dash for the samarium-cobalt magnet at D 4 and 5
+HXMNS20	HXMNS20: the catalog writes this type HXMN-S; did you mean HXMN-S20?
+HXG20	HXG20: HXG is offered with D 6, 8, 10, 13, 16 (2019 US catalog p.2481)
+HXGS4	HXGS4: HXGS is offered with D 6, 8, 10, 13, 16 (2019 US catalog p.2481)
+HXD16	HXD16: HXD is offered with D 6, 8, 10, 13 (2019 US catalog p.2481)
+HXK6	HXK6: HXK is offered with D 8, 10, 13, 16 (2019 US catalog p.2481)
+HXE20	HXE20: HXE is offered with D 8, 10, 13, 16 (2019 US catalog p.2481)

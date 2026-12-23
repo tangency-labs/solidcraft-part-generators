@@ -1,0 +1,44 @@
+== SHTBM1320
+PASS      closed bodies                                              spec   Support  got    Support           [S1 2019 US p.304]
+PASS      mounting face at z = 0                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.304]
+PASS      H1 mounting face to the top face                           spec        32  got    32.0000  +-0.005  [S1 2019 US p.304]
+PASS      L left end of the flange                                   spec       -21  got   -21.0000  +-0.005  [S1 2019 US p.304]
+PASS      L right end of the flange                                  spec        21  got    21.0000  +-0.005  [S1 2019 US p.304]
+PASS      T front face                                               spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.304]
+PASS      T back face                                                spec         5  got     5.0000  +-0.005  [S1 2019 US p.304]
+PASS      L2 left side of the upright                                spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.304]
+PASS      L2 right side of the upright                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.304]
+PASS      D shaft bore                                               spec        13  got    13.0000  +-0.005  [S1 2019 US p.304]
+PASS      H mounting face to the bore axis                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.304]
+PASS      A left end of the flange to the bore axis                  spec        21  got    21.0000  +-0.005  [S1 2019 US p.304]
+PASS      S left flange                                              spec         6  got     6.0000  +-0.005  [S1 2019 US p.304]
+PASS      S right flange                                             spec         6  got     6.0000  +-0.005  [S1 2019 US p.304]
+PASS      R1 upright top corners seen from the front: rounded edges  spec         2  got          2           [S1 2019 US p.304]
+PASS      R1 upright top edges seen from the side: rounded edges     spec         2  got          2           [S1 2019 US p.304]
+PASS      R1 flange top edges seen from the side: rounded edges      spec         2  got          2           [S1 2019 US p.304]
+PASS      left base hole: L1 / 2                                     spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.304]
+PASS      left base hole: on the middle of T                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.304]
+PASS      left base hole: d                                          spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.304]
+PASS      right base hole: L1 / 2                                    spec        16  got    16.0000  +-0.005  [S1 2019 US p.304]
+PASS      right base hole: on the middle of T                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.304]
+PASS      right base hole: d                                         spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.304]
+PASS      vertical hole axes in the lower part                       spec         3  got          3           [S1 2019 US p.304]
+PASS      set screw on the bore axis, across                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.304]
+PASS      set screw on the middle of T                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.304]
+PASS      M set screw thread                                         spec        M4  got         M4           [S1 2019 US p.304]
+PASS      set screw thread opens at the top face                     spec        32  got    32.0000  +-0.01   [S1 2019 US p.304]
+PASS      set screw thread reaches the bore                          spec       yes  got        yes           [S1 2019 US p.304]
+PASS      set screw hole is smaller than its thread                  spec       yes  got        yes           [S1 2019 US p.304]
+GAP       set screw tap drill diameter                               spec not printed  got      3.300           [S1 2019 US p.304] a tap drill size; never checked
+PASS      threads in all                                             spec         1  got          1           [S1 2019 US p.304]
+PASS      Support: volume with R1 and C1                             spec      5995  got  5995.2145  +-0.119904 [S1 2019 US p.304] from the printed letters and the tapped bores as measured: no other material or cut
+GAP       D tolerance                                                spec        H7  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       H tolerance                                                spec +-0.02 mm  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       mass                                                       spec 46 g, aluminum 16 g  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       cast lettering                                             spec drawn on the set screw and narrow types, size not dimensioned for it  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       cast draft                                                 spec not printed  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       surface roughness                                          spec  6.3 / 25  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       material                                                   spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       surface treatment                                          spec electroless nickel plating  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+GAP       accessories                                                spec 1 hex socket set screw (stainless steel)  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
+32/32 passed, 10 declared gaps (GAP rows: shown, not counted)

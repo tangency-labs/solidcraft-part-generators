@@ -1,0 +1,20 @@
+CBD8-11	CBD8-11: 11 mm is not a listed L of CBD8 (2019 US catalog p.954); listed: 5, 6, 7, 8, 9, 10, 12, 20; did you mean FCBD8-11.0-A12-E3.0-F10?
+CBD5-9	CBD5-9: 9 mm is not a listed L of CBD5 (2019 US catalog p.954); listed: 1, 2, 3, 4, 5, 6, 7, 8, 10; did you mean FCBD5-9.0-A8-E2.0-F6?
+CBD6-10-PC	CBD6-10-PC: PC is an alteration of the configurable types only (p.955); did you mean FCBD6-10.0-A10-E2.5-F8-PC?
+CBDR13-10	CBDR13: the page lists no D13 for CBDR; it is offered as D 4, 5, 6, 8, 10, 12 (2019 US catalog p.954)
+FCBD13-10.0-A18-E3.0-F8	FCBD13: the page lists no D13 for FCBD; it is offered as D 4, 5, 6, 8, 10, 12 (2019 US catalog p.955)
+FCBDGR13-10.0-A18-E3.0-F8	FCBDGR13: the page lists no D13 for FCBDGR; it is offered as D 4, 5, 6, 8, 10, 12, 15 (2019 US catalog p.955)
+FCBDG6-10.0-A10-E2.5-F6	FCBDG6-10.0-A10-E2.5-F6: the configurable table has no precision slot type; CBDG is the standard one, FCBD the configurable one with D -0.01/-0.05 (2019 US catalog p.955)
+FCBDBL6-10.0-A10-E2.5-F6	FCBDBL6-10.0-A10-E2.5-F6: FCBDBL takes no A, the hex head is G across flats (2019 US catalog p.955); did you mean FCBDBL6-10.0-E2.5-F6?
+FCBD6-10.0-A11-E3.0-F6	FCBD6-10.0-A11-E3.0-F6: A must be 10 or 12 for D6 (2019 US catalog p.955)
+FCBD6-10.0-A10-E4.1-F6	FCBD6-10.0-A10-E4.1-F6: E must be 2.5 to 4.0 for D6 (2019 US catalog p.955)
+FCBD10-10.0-A16-E2.9-F6	FCBD10-10.0-A16-E2.9-F6: E must be 3.0 to 5.0 for D10 (2019 US catalog p.955)
+FCBDW4-10.0-A6-E2.0-F5	FCBDW4-10.0-A6-E2.0-F5: F must be 3 to 4 for D4 (2019 US catalog p.955)
+FCBDW6-20.1-A10-E3.0-F6	FCBDW6-20.1-A10-E3.0-F6: L must be 1.0 to 20.0 for FCBDW (2019 US catalog p.955)
+FCBDR4-4.9-A6-E4.0-F4	FCBDR4-4.9-A6-E4.0-F4: L must be 5.0 to 20.0 for FCBDR (2019 US catalog p.955)
+FCBDR12-5.0-A18-E4.9-F8	FCBDR12-5.0-A18-E4.9-F8: E + L must be 2 x h1 + 2 or more, h1 is 4 for D12 (2019 US catalog p.955)
+FCBD6-10.05-A10-E3.0-F6	FCBD is ordered as FCBD<D>-<L>-A<A>-E<E>-F<F>, then -PC when wanted; L and E take 0.1 steps, A and F are whole (2019 US catalog p.955)
+FCBD6-10.0-E3.0-F6	FCBD is ordered as FCBD<D>-<L>-A<A>-E<E>-F<F>, then -PC when wanted (2019 US catalog p.955)
+FCBD6-10.0-A10-E3.0-F6.5	FCBD is ordered as FCBD<D>-<L>-A<A>-E<E>-F<F>, then -PC when wanted; L and E take 0.1 steps, A and F are whole (2019 US catalog p.955)
+CBD610	CBD610: did you mean CBD6-10?
+CBDBLH6-10	`CBDBLH6-10` is not a MISUMI fulcrum pin, wrench flat head ordering code

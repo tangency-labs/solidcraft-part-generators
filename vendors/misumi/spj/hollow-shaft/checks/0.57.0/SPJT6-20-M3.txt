@@ -1,0 +1,28 @@
+== SPJT6-20-M3
+PASS      one closed body                                                      spec         1  got          1           [S1 2019 US p.276]
+PASS      M end face at x                                                      spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      L length                                                             spec        20  got    20.0000  +-0.002  [S1 2019 US p.276]
+PASS      D outer diameter (Y)                                                 spec         6  got     6.0000  +-0.002  [S1 2019 US p.276]
+PASS      axis Y                                                               spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                               spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      d bore                                                               spec         2  got     2.0000  +-0.002  [S1 2019 US p.276]
+PASS      d bore runs out through the far end                                  spec       yes  got        yes           [S1 2019 US p.276]
+PASS      coaxial cylinder radii, the drawn pilot aside                        spec [1.0, 3.0]  got [1.0, 3.0]           [S1 2019 US p.276]
+PASS      one thread                                                           spec         1  got          1           [S1 2019 US p.276]
+PASS      M thread size                                                        spec        M3  got         M3           [S1 2019 US p.276]
+PASS      M thread starts at the M end face                                    spec         0  got     0.0000  +-0.01   [S1 2019 US p.276]
+PASS      M x 2 thread length                                                  spec         6  got     6.0000  +-0.01   [S1 2019 US p.276]
+GAP       tap drill and its depth                                              spec   2.5 x 6  got 2.5, floor area 1.767           [S1 2019 US p.276] not printed; appearance, approximate; never checked
+PASS      C chamfer, M end, radial leg                                         spec      0.25  got     0.5000  +-0.25   [S1 2019 US p.276] printed C0.5 or less: checked as not above it
+PASS      C chamfer, M end, axial leg                                          spec      0.25  got     0.5000  +-0.25   [S1 2019 US p.276] printed C0.5 or less: checked as not above it
+PASS      C chamfer, M end, 45 degrees (axial leg = radial leg)                spec       0.5  got     0.5000  +-0.002  [S1 2019 US p.276]
+PASS      no chamfer on the hole, M end                                        spec       yes  got        yes           [S1 2019 US p.276] as drawn: the hole reaches the end face
+PASS      C chamfer, far end, radial leg                                       spec      0.25  got     0.5000  +-0.25   [S1 2019 US p.276] printed C0.5 or less: checked as not above it
+PASS      C chamfer, far end, axial leg                                        spec      0.25  got     0.5000  +-0.25   [S1 2019 US p.276] printed C0.5 or less: checked as not above it
+PASS      C chamfer, far end, 45 degrees (axial leg = radial leg)              spec       0.5  got     0.5000  +-0.002  [S1 2019 US p.276]
+PASS      no chamfer on the hole, far end                                      spec       yes  got        yes           [S1 2019 US p.276] as drawn: the hole reaches the end face
+PASS      no wrench flats                                                      spec         0  got          0           [S1 2019 US p.276]
+GAP       volume                                                               spec         -  got          -           [S1 2019 US p.276] holds the tap drill, which is not printed; faces and edges are checked
+GAP       D g6 limits                                                          spec -0.004 / -0.012  got          -           [S1 2019 US p.276] the model has the nominal diameter
+GAP       d +-0.5, wall thickness deviation, LKC, surface roughness, material  spec   printed  got          -           [S1 2019 US p.276] not geometry of the model; never checked
+22/22 passed, 4 declared gaps (GAP rows: shown, not counted)
