@@ -1,0 +1,9 @@
+key,lengths,makers,screws,bore_limits,rod_limits
+8,12|30|50,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB3-8,+0.015/0 mm,-0.005/-0.014 mm
+10,13|30|50,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB4-8,+0.015/0 mm,-0.005/-0.014 mm
+12,13|30|50,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB4-10,+0.018/0 mm,-0.006/-0.017 mm
+15,19|30|50,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB4-15,+0.018/0 mm,-0.006/-0.017 mm
+20,25|50|70,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB4-25,+0.021/0 mm,-0.007/-0.02 mm
+25,30|50|70,KLKA|MKA|ALKA|SLKA,1 hex socket head cap screw CB5-30,+0.021/0 mm,-0.007/-0.02 mm
+30,35|50|70,KLKA|MKA|ALKA|SLKA,2 hex socket head cap screws CB5-35,+0.021/0 mm,-0.007/-0.02 mm
+35,40|70|90,KLKA|MKA|ALKA,2 hex socket head cap screws CB5-40,+0.025/0 mm,-0.009/-0.025 mm

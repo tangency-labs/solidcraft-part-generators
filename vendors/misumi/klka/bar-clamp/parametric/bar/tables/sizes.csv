@@ -1,0 +1,9 @@
+key,lengths,makers,screws,bore_limits,rod_limits
+6,25|40,BCLB|BCLM|BCLS,1 hex socket head cap screw M3-8,+0.012/0 mm,-0.005/-0.014 mm
+8,25|40,BCLB|BCLM|BCLA|BCLS,1 hex socket head cap screw M4-8,+0.015/0 mm,-0.005/-0.014 mm
+10,30|50,BCLB|BCLM|BCLA|BCLS,1 hex socket head cap screw M5-10,+0.015/0 mm,-0.006/-0.017 mm
+12,30|50,BCLB|BCLM|BCLA|BCLS,1 hex socket head cap screw M5-10,+0.015/0 mm,-0.006/-0.017 mm
+13,30|50,BCLB|BCLM|BCLA|BCLS,1 hex socket head cap screw M5-15,+0.018/0 mm,-0.006/-0.017 mm
+15,50|70,BCLB|BCLM|BCLS,1 hex socket head cap screw M6-15,+0.018/0 mm,-0.006/-0.017 mm
+16,50|70,BCLB|BCLM|BCLS,1 hex socket head cap screw M6-15,+0.018/0 mm,-0.007/-0.02 mm
+20,50|70,BCLB|BCLM|BCLA|BCLS,1 hex socket head cap screw M6-20,+0.021/0 mm,-0.007/-0.02 mm

@@ -1257,3 +1257,18 @@ hyphen is answered with the code.
 
 Refused: any other size (the refusal names the printed list), a sealed form of MPRA, MPSA, MPCA or MPBA (none is printed), and an `S` after the
 size, an `S` without its dash or a leading zero (the refusal names the right code).
+
+## misumi.klka.bar-clamp
+
+`{type}{D}-{P}` for an arm type, for example `MKA10-30`, and `{type}{D}-{L}` for a bar type, for example `BCLB16-70`. Source: MISUMI FA catalog
+2019 US, p.2274.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | arm: KLKA (black oxide), MKA (electroless nickel plating), ALKA (aluminum alloy), SLKA (stainless steel); bar: BCLB, BCLM, BCLA, BCLS in the same order | p.2274 type tables |
+| D | arm: 8, 10, 12, 15, 20, 25, 30, 35 (SLKA up to 30); bar: 6, 8, 10, 12, 13, 15, 16, 20 (BCLA: 8, 10, 12, 13, 20) | p.2274 size tables |
+| P | the three lengths listed for D, 12 to 90 mm, from the shoulder to the end of the arm | p.2274 upper table |
+| L | the two lengths listed for D, 25 to 70 mm, from the head to the end of the bar | p.2274 lower table |
+
+Refused: any D, P or L the page does not print (the refusal names the printed list), and a D that is not offered in the type (the refusal names the
+types that have it).
