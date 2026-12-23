@@ -1,0 +1,59 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "b6f5da73792e505a2a689fef01bdf1e92dc49909"
+sources_hash = "sha256:4172f45821bcb94feaf14be674fa20b698cb5ff424f5f17113523984c078730c"
+method = "Read pp.740-741 (cited PDF, pinned sha256 matches) as enlarged images and wrote down values, hole places and sides before opening data, recipe, reader or checker; then compared them and ran the family test. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "P, B and l of all series agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 14 radius rows and link counts agree for 045F to 16F."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All 12 size rows agree; F is a dash for 045F, 08F-16, 08F-20 and 14F-1."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Both brackets: two 3 holes on the centerline at 10.3 and 18.3 from the pivot."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "No. 30 to 50 are drawn with all four holes on both brackets: two on the centerline, two at F in the column 5 from the end."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Sizes agree; the slot side was wrong. In words: the fixed comb points to -x and its screw-head face looks +z (into the cable space), so its right hand is +y. The moving comb points to +x and its screw-head face looks -z, so its right hand is +y too. The page puts the nearer slot on the right in both plan views, so it is at +y at both ends; data and recipe had -y. 14F draws no countersink: that its views are from the screw-head face is read from the 08F and 16F views. The moving face follows from the side view, plate on the inner circumference."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Two holes at F, 17 from the pivot; countersink as detailed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "17 long, 10 pitch, the tooth counts of the table, centered."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Fixed plate outer, moving plate inner as drawn (H1 = 2R); SE cable insertion from the outer radius."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Appearance only; not compared with a printed value."
+
+# Refusals, read on the page: 200F and 300F print no distance across the carrier for their round holes; 14F No. 1 prints no F. Rightly refused.

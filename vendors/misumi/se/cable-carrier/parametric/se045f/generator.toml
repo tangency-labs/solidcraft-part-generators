@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "se045f"
+name = "MISUMI cable carrier with slit, 045F"
+license = "CC0-1.0"
+model = "se045f.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SE045F", "SZ045F"] }
+rest = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[rows."16"]
+source = "S1"
+page = "2019 US pp.740-741"
+status = "needs_review"
+note = "Printed pitch, link sections, bracket length, width, holes and comb count; link and bracket shapes are appearance"
