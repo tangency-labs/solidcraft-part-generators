@@ -32,3 +32,6 @@ The coupling lies along the X axis, the d1 hub first, as three bodies: two hubs 
 - **Scaled from the drawing, approximate:** the hub tongues; the clamp slit, screw clearance bore, head bore and head seat; the slots of
   the MFJGWK spacer. MFJGWK's spacer fills the space between the hubs.
 - **Left out:** thread helix (screw holes are plain cylinders at M), the screws themselves, hub end chamfers.
+
+The spacer's place is assumed: L - 2l is 2 mm more than T on MFJ, MFJWK and MFJC, taken as 1 mm on each side. The page draws the hubs
+touching the spacer and prints no clearance.

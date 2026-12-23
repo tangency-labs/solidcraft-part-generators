@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import random
 import sys
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -284,6 +285,23 @@ class Check(unittest.TestCase):
         self.assertIn('Hub1: D, d1 bore and d3 about the shaft axis', failed('MFJ55-20-22', swap('Hub1Bore', 'Hub2Bore', 'diameter')))
         self.assertTrue(failed('MFJWK70-22-35', swap('Hub1Keyway', 'Hub2Keyway', 'body')))
         self.assertTrue(failed('MFJC55-20-25', swap('Hub1Clearance', 'Hub1HeadBore', 'diameter')))
+
+
+class Clearances(unittest.TestCase):
+    def test_no_clamp_screw_bore_breaks_into_a_shaft_bore(self):
+        """The nearest point of each screw bore to the shaft axis, for the largest bore of every clamping size."""
+        for size in ('44', '55', '70'):
+            row, scaled = cat.SIZES['clamp' + size], cat.SCALED['clamp' + size]
+            radius, offset = float(row['ldc_max']) / 2, float(row['A'])
+            head = math.hypot(float(scaled['cbore_seat']), offset - float(scaled['cbore_d']) / 2)
+            self.assertGreater(head, radius, size)
+            self.assertGreater(offset - float(scaled['clear_d']) / 2, radius, size)
+            self.assertGreater(offset - float(row['M']) / 2, radius, size)
+
+    def test_the_stated_limits(self):
+        limits = ' '.join(tomllib.loads((GEN.dir / 'generator.toml').read_text())['guarantee']['not_guaranteed'])
+        self.assertIn('its position is assumed', limits)
+        self.assertNotIn('head bore reaches', limits)
 
 
 if __name__ == '__main__':

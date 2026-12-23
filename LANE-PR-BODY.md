@@ -37,7 +37,7 @@ Spacer: the slot on the d1 face runs along Y, the slot on the d2 face along Z.
 
 ## For the second reader
 
-1. L minus 2 l is 2 mm more than T for MFJ and MFJC: 1 mm is drawn on each side of the spacer.
+1. L minus 2 l is 2 mm more than T for MFJ and MFJC. The 1 mm on each side of the spacer is assumed: the page draws the hubs touching the spacer.
 2. MFJGWK prints no spacer size: it fills L minus 2 l at diameter D.
-3. The scaled MFJC head bore reaches slightly into the 25 and 35 mm bores.
+3. The scaled MFJC head bore stays clear of every shaft bore (closest: 19.3 mm from the axis against a 17.5 mm bore radius).
 4. The keyway of the clamp type is not offered here; the keyed clamping types (MFJCWK and others) are refused as not modeled.
