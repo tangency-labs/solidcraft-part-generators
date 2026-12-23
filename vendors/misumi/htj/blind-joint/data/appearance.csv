@@ -1,0 +1,9 @@
+key,value,note,source,page,status
+button_flat,0.65,"button head: flat end diameter as a fraction of A",S1,2844,approximate
+button_through_x,0.357,"button head: a point of the dome, depth from the end face as a fraction of E",S1,2844,approximate
+button_through_r,0.905,"button head: the same point, radius as a fraction of A/2",S1,2844,approximate
+button_rim,0.125,"button head: straight rim as a fraction of E",S1,2844,approximate
+neck_flat,0.668,"M12 head: flat end diameter as a fraction of A",S1,2844,approximate
+neck_rim,0.285,"M12 head: straight rim as a fraction of E",S1,2844,approximate
+valley,0.738,"Torx bit: radius between two lobes as a fraction of the lobe radius",S1,2844,approximate
+groove_lift,0.1,"Torx bit: the groove arc starts this far outside F/2",S1,2844,approximate

@@ -1,0 +1,98 @@
+# Screw joints: the screw bolt of the No. (sets.csv), its joint plate, and for 8-60 the drawn plate. hex_af is B, hex_depth (C),
+# e_len (e), neck_d d; 0 stands for a feature the row does not have.
+[[rows]]
+designs = ["htj-screw-joint"]
+match = "5|6|8|8-45"
+data = "sets.csv"
+key = "{key}"
+[rows.join.bolt]
+data = "screws.csv"
+key = "{key}"
+find = "{screw}"
+[rows.join.pl]
+data = "plates.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+thread_m = "bolt.m"
+length = "bolt.l"
+head_d = "bolt.a"
+head_h = "bolt.e"
+hex_af = "bolt.b"
+hex_depth = "bolt.c"
+e_len = "bolt.e_ref"
+neck_d = "bolt.d"
+plate_n = "pl.n"
+plate_a = "pl.a"
+plate_b = "pl.b"
+plate_e = "pl.e"
+plate_l = "pl.l"
+plate_h = "pl.height"
+plate_t = "pl.thk"
+plate_k = "pl.k"
+[rows.blank]
+neck_d = "M5 and M8 print a dash for d: no neck, 0"
+[rows.unchecked]
+hole_x = "used by the 8-60 plate only: 0 here"
+
+[[rows]]
+designs = ["htj-screw-joint"]
+match = "8-60"
+data = "angle_plate.csv"
+key = "{key}"
+[rows.join.set]
+data = "sets.csv"
+key = "{key}"
+find = "{row}"
+[rows.join.bolt]
+data = "screws.csv"
+key = "{key}"
+find = "{set.screw}"
+[rows.join.hole]
+data = "scaled.csv"
+key = "{key}"
+find = "hole_x"
+[rows.values]
+thread_m = "bolt.m"
+length = "bolt.l"
+head_d = "bolt.a"
+head_h = "bolt.e"
+hex_af = "bolt.b"
+hex_depth = "bolt.c"
+e_len = "bolt.e_ref"
+neck_d = "bolt.d"
+plate_n = "n"
+plate_a = "a"
+plate_b = "b"
+plate_l = "l"
+plate_h = "height"
+plate_t = "thk"
+hole_x = "hole.value"
+[rows.unchecked]
+plate_e = "the 8-60 plate has no strips: 0"
+plate_k = "the 8-60 plate has one leg and no K: 0"
+
+[[rows]]
+designs = ["htj-torx-bit"]
+data = "bits.csv"
+key = "{key}"
+[rows.join.len]
+data = "scaled.csv"
+key = "{key}"
+find = "tip_len"
+[rows.join.wide]
+data = "scaled.csv"
+key = "{key}"
+find = "groove_w"
+[rows.join.dia]
+data = "scaled.csv"
+key = "{key}"
+find = "groove_d{row}"
+[rows.values]
+tip_b = "tip_b"
+length = "l"
+groove_e = "e"
+hex_f = "f"
+tip_len = "len.value"
+groove_w = "wide.value"
+groove_d = "dia.value"

@@ -1,0 +1,62 @@
+id = "misumi.htj.blind-joint"
+name = "MISUMI blind joint screws and plates: HCJ and SHCJ screw joints, and HTJXL Torx bits"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HCJ6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Blind joint", "Screw joint", "Joint plate", "Torx bit", "HCJ", "SHCJ", "HTJXL"]
+keywords = ["blind joint", "screw joint", "joint plate", "extrusion connector", "hidden joint", "wrench hole", "torx bit", "2020 extrusion", "3030 extrusion", "4040 extrusion"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "htj-screw-joint"
+generator  = "htj-screw-joint"
+pattern    = '^(?P<type>HCJ)(?P<size>5|6|8|8-45|8-60)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HCJ5", "HCJ8-45", "HCJ8-60"]
+negative_examples = ["HCJ7", "HCJ845", "HTJ6"]
+
+[[declares.matches]]
+id         = "htj-screw-joint-stainless"
+generator  = "htj-screw-joint"
+pattern    = '^(?P<type>SHCJ)(?P<size>6)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["SHCJ6"]
+negative_examples = ["SHCJ5", "SHCJ8"]
+
+[[declares.matches]]
+id         = "htj-torx-bit"
+generator  = "htj-torx-bit"
+pattern    = '^(?P<type>HTJXL)(?P<size>25|40)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HTJXL25", "HTJXL40"]
+negative_examples = ["HTJXL30", "HTJ5"]
+
+[inputs]
+part_type = { choices = ["HCJ", "SHCJ", "HTJXL"] }
+size_code = { choices = ["5", "6", "8", "8-45", "8-60", "25", "40"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tapping joints HTJ5, HTJ6 and HTJ8 are refused: the catalog prints no shank or thread diameter for them.",
+  "Head outlines (appearance, approximate): the button head's flat end, dome and rim and the M12 head's cone and rim are proportions taken from the drawing. The small flare under the M5 and M8 heads, the transition under the M12 head, tip chamfers and the socket's drill point are not modeled.",
+  "Threads are SolidCraft thread features over L - (e) from the tip; the form of the thread and its runout are not guaranteed.",
+  "Joint plates: the tab bend radius is not printed and is drawn sharp.",
+  "The joint plate is drawn against the head with its tabs or leg toward the thread. That is a chosen display position, not a catalog assembly.",
+  "HCJ8-60 plate: where the hole lies along the 34.5 mm is not printed; 17.2 mm from the outer face of the bent leg is scaled from the drawing (approximate).",
+  "HTJXL: the lobe form is appearance, approximate (a twelve-point outline); the lobed tip length 9.9 mm, the groove width 4.0 mm and the groove bottom diameter 3.6 mm (25) or 4.7 mm (40) are scaled from the drawing.",
+  "Material and surface treatment are stored as printed and never checked. The catalog prints no mass."
+]

@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "htj-screw-joint"
+name = "MISUMI HCJ and SHCJ screw joints"
+license = "CC0-1.0"
+model = "htj-screw-joint.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HCJ", "SHCJ"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed screw bolt and joint plate rows; head forms and the plate position are appearance"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed screw bolt and joint plate rows; head forms and the plate position are appearance"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed screw bolt and joint plate rows; head forms and the plate position are appearance"
+
+[rows."8-45"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed screw bolt and joint plate rows; head forms and the plate position are appearance"
+
+[rows."8-60"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed screw bolt and joint plate rows; head forms and the plate position are appearance"

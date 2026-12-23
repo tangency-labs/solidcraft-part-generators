@@ -1,0 +1,333 @@
+# The printed tables of the PDF: the screw bolt and joint plate tables (p.2845) and the Torx bit table (p.2844). The drawing labels of
+# the 8-60 plate and the scaled or appearance values are not table cells.
+
+[[table]]
+csv = "data/screws.csv"
+source = "S1"
+page = 2844
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'M(5|8|12)'
+key_header = "(A) Screw"
+region = [610, 215, 775, 285]
+header_y = [265, 275]
+body_y = [220, 262]
+[table.columns]
+m = "M x P"
+l = "L"
+a = "A"
+e = "E"
+b = "B"
+c = "(c)"
+d = "d"
+e_ref = "(e)"
+[table.value_templates]
+m = "{m} x {p}"
+[table.rules.d]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 2844
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '5|6|8|8-45'
+key_header = "(B) Joint Plate"
+region = [778, 215, 945, 285]
+header_y = [265, 275]
+body_y = [220, 262]
+shared_distance = 20
+[table.columns]
+n = "N"
+a = "A"
+b = "B"
+e = "E"
+l = "L"
+height = "T"
+thk = "t"
+k = "K"
+
+[[table]]
+csv = "data/bits.csv"
+source = "S1"
+page = 2844
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '25|40'
+key_header = "No."
+region = [60, 320, 570, 360]
+header_y = [340, 357]
+body_y = [322, 340]
+shared_distance = 20
+[table.columns]
+drive = "Applicable Drive for Torx Bit"
+tip_b = "(B)"
+l = "L"
+e = "E"
+f = "F"
+
+[[unchecked]]
+csv = "data/screws.csv"
+column = "p"
+reason = "compared together with m, in the printed M x P cell"
+
+[[unchecked]]
+csv = "data/screws.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/screws.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/screws.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/screws.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bits.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/bits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "plate_material"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "names and materials printed outside the size tables"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "key"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "screw"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "plate"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "types"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "extrusions"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "source"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "page"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "status"
+reason = "availability dots, names and extrusion lists, pinned in tests/test_misumi_htj.py"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "key"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "n"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "a"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "b"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "l"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "height"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "leg_in"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "thk"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "source"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "page"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/angle_plate.csv"
+column = "status"
+reason = "drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "for_part"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "how"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "key"
+reason = "appearance only"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "appearance only"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "note"
+reason = "appearance only"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "source"
+reason = "appearance only"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "page"
+reason = "appearance only"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "status"
+reason = "appearance only"
