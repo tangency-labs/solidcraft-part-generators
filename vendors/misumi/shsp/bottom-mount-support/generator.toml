@@ -57,6 +57,6 @@ not_guaranteed = [
   "With the alteration HC the top moves with the bore: H1 is HC plus the printed number. The page says to change H to HC and prints H1 as H plus a number; it shows no H1 for an altered part.",
   "Tolerances are not modeled; the part has the nominal sizes: D +0.1/0 (split) or H7, which may become H8 (side slit), H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
   "The page prints no edge chamfers or rounds; the edges are sharp.",
-  "The clamp screws that come with the part are named in the part properties and not modeled. The gap is drawn open at its printed width C.",
+  "The clamp screws that come with the part are not modeled and are not named on the part. The gap is drawn open at its printed width C.",
   "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
 ]
