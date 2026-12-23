@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -32,7 +32,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 5 | R0.3 at the inner corner of each of the three steps | 0.3 | S1 | 826, all five drawings | labelled |
 | 6 | Which step is at which end, and the hand of each thread |  | S1 | 826, all five drawings | labelled |
 | 7 | (80) and (30) mm between the two threads |  | S1 | 826, drawings of the W and Y types | labelled |
-| 8 | Diameter of the 80 mm center: D less the pitch |  | S1 | 826, drawings of the W types | approximate |
+| 8 | Diameter of the 80 mm center: drawn at the printed D |  | S1 | 826, drawings of the W types | approximate |
 | 9 | Part number form, lengths offered for D 12 and 14, alterations |  | S1 | 827 | published |
 
 Data tables (every row cites a source id and page):
@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 12 rows
 - `data/types.csv`: 18 rows
 
-Sources hash: `sha256:d0ae7c404228b4467d236b8f2def71d3ca5370b87b7fe1b6ef4fdbfe68c3ef24` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5cd955fd73916e5077bc70e84a3867bcb823c93ca98778a5778a0d4d9fefdb56` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -53,7 +53,7 @@ Sources hash: `sha256:d0ae7c404228b4467d236b8f2def71d3ca5370b87b7fe1b6ef4fdbfe68
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 39.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (8 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -61,7 +61,7 @@ Sources hash: `sha256:d0ae7c404228b4467d236b8f2def71d3ca5370b87b7fe1b6ef4fdbfe68
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The thread is a plain cylinder of diameter D (appearance, approximate): the catalog prints D and the pitch, no root diameter and no flank angle. The hand, the pitch and the extent of each thread are part properties. A right-hand and a left-hand screw of one size have the same solid.
-- The 80 mm between the two threads of the MTSWK, MTSBWK and RMTSWK types is an incomplete thread, not usable, drawn narrower than D without a printed diameter: D less the pitch is drawn (appearance, approximate). The 80 mm themselves are printed as about 80 mm.
+- The 80 mm between the two threads of the MTSWK, MTSBWK and RMTSWK types is an incomplete thread, not usable. The page draws it narrower than the threads but prints no diameter, so it is drawn at the printed D (appearance, approximate) and the solid does not show where it starts. The 80 mm themselves are printed as about 80 mm.
 - The 30 mm between the two threads of the MTSYK and MTSBYK types has the printed diameter D, the same as the threads, so the solid does not show where it starts. It holds about 1.5 pitches of incomplete thread at each end.
 - The bevels at the two ends and at the inner ends of the threads are drawn without a size and are left out.
 - The catalog prints no smallest length for the thread of the one-thread types and for the right-hand thread Y; any length from 1 mm is accepted.
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mts.lead-screw",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d0ae7c404228b4467d236b8f2def71d3ca5370b87b7fe1b6ef4fdbfe68c3ef24"
+  "sources_hash": "sha256:5cd955fd73916e5077bc70e84a3867bcb823c93ca98778a5778a0d4d9fefdb56"
 }
 ```
 
