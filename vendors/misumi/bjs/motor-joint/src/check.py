@@ -114,6 +114,16 @@ def bores(rows, part, faces, edges, src):
     rows.true("56 x 16 counterbore from the screw side (No. 20A only)", found == want, src)
 
 
+def corner_dip(part, z, radius):
+    """How far short of the motor wall's face a tap hole of this radius opens. Under the deck the base's window ends in the
+    printed 4-R5 corners; a hole whose outer side reaches past where a corner starts has its mouth on that round."""
+    r = DRAWING["R"]
+    reach = part.PCD / 2 / math.sqrt(2) + radius - (part.K / 2 - r)
+    if z >= part.H2 - part.E or reach <= 0:
+        return 0
+    return r - math.sqrt(r ** 2 - reach ** 2)
+
+
 def screws(rows, part, threads, src):
     q = part.PCD / 2 / math.sqrt(2)
     start = part.B1 - part.depth
@@ -121,9 +131,10 @@ def screws(rows, part, threads, src):
         name = f"{part.M2} at y {'+' if y > 0 else '-'}, z {'+' if z > 0 else '-'}"
         found = [t for t in threads if near(t["axis_point"][1], y) and near(t["axis_point"][2], z) and abs(t["axis"][0]) > .999999]
         ends = sorted(found[0]["axis_point"][0] + found[0]["axis"][0] * found[0][k] for k in ("start", "end")) if len(found) == 1 else []
+        dip = corner_dip(part, z, found[0].get("radius", 0)) if part.through and len(found) == 1 else 0
         rows.eq(f"{name}: thread on the P.C.D. diagonal", part.M2, found[0].get("designation") if len(found) == 1 else None, src)
         rows.true(f"{name}: {'through the motor wall' if part.through else f'{part.depth:g} deep from the motor face'}",
-                  len(ends) == 2 and near(ends[0], start, .01) and near(ends[1], part.B1, .01), src)
+                  len(ends) == 2 and near(ends[0], start - dip, .01) and near(ends[1], part.B1, .01), src)
     rows.eq("threads in the part", 4, len(threads), src)
 
 

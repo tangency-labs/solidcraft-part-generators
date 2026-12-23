@@ -317,12 +317,10 @@ fn suggest(typ, rest) {                 // the code lacks a hyphen: names every 
 fn keyway(text, wider) {                // [b, t] of a bore, or of the wider keyway KLH or KRH orders
     let value = parse_float(text);
     if wider != "" { return [parse_float(wider), parse_float(cell("klh", text, "t"))]; }
-    for band in ["17", "22", "30", "38"] {
-        if value <= parse_float(cell("keyways", band, "d_max")) {
-            return [parse_float(cell("keyways", band, "b")), parse_float(cell("keyways", band, "t"))];
-        }
-    }
-    refuse("invalid", "no keyway row for a bore of " + value.to_string() + " mm");
+    let band = band_row(text);
+    let b = cell("keyways", band, "b");
+    let t = cell("keyways", band, "t");
+    [parse_float(b), parse_float(t)]
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string();

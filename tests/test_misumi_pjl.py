@@ -92,7 +92,7 @@ class Model:
                 self.steps.append((p['operation'] == 'cut', 'hex', (x, x + number(p['distance'], v), corner * math.sqrt(3) / 2)))
             elif kind == 'solid.revolve':
                 arc = sketches['NoseCut']['sketch.arc.three_point']
-                radius = number(arc['end'][0], v)
+                radius = number(sketches['NoseCut']['sketch.line']['points'][0][0], v)
                 a, b = (number(c, v) for c in arc['through'])
                 assert math.isclose(math.hypot(a - radius, b), radius), 'the nose arc is not a ball end'
                 self.nose = radius
@@ -130,6 +130,32 @@ class Model:
                 xs.update((0, data))
         return sorted({round(v, 6) for v in xs}), sorted({0} | {round(v, 6) for v in rs})
 
+    def area(self, r, start, stop, xs):
+        """The area of a cylinder wall: a flat takes part of the way round, its edges found by halving."""
+        total = 0
+        for a, b in zip(xs, xs[1:]):
+            if a < start or b > stop:
+                continue
+            x = (a + b) / 2
+
+            def on(t):              # the surface itself: just inside is metal and just outside is not, at the radius r
+                return self.inside(x, (r - 1e-9) * math.cos(t), (r - 1e-9) * math.sin(t)) and not self.inside(x, (r + E) * math.cos(t), (r + E) * math.sin(t))
+
+            turns = [2 * math.pi * (k + .5) / 720 for k in range(721)]
+            share = 0
+            for u, v in zip(turns, turns[1:]):
+                here, there = on(u), on(v)
+                if here and there:
+                    share += v - u
+                elif here or there:
+                    lo, hi = u, v
+                    for _ in range(30):
+                        mid = (lo + hi) / 2
+                        lo, hi = (mid, hi) if on(mid) == here else (lo, mid)
+                    share += lo - u if here else v - lo
+            total += r * share * (b - a)
+        return total
+
     def reply(self):
         """(measurement, faces, edges) as SolidCraft would answer, for the faces the check reads."""
         xs, rs = self.stations()
@@ -144,8 +170,8 @@ class Model:
                     runs[-1][1] = b
                 elif differs:
                     runs.append([a, b])
-            faces += [{'cylinder': {'axis': [1, 0, 0], 'radius': r}, 'centroid': [(a + b) / 2, 0, 0]} for a, b in runs]
-        radii = [(a + b) / 2 for a, b in zip(rs, rs[1:])] + [r - 5 * E for r in rs[1:]] + [E]
+            faces += [{'cylinder': {'axis': [1, 0, 0], 'radius': r}, 'centroid': [(a + b) / 2, 0, 0], 'area': self.area(r, a, b, xs)} for a, b in runs]
+        radii = [(a + b) / 2 for a, b in zip(rs, rs[1:])] + [r - 5 * E for r in rs[1:]]    # none on the axis: a ball tip is no face
         for x in xs:
             for side in (-1, 1):
                 if any(self.inside(x - side * E / 2, r * math.cos(t), r * math.sin(t)) and not self.inside(x + side * E / 2, r * math.cos(t), r * math.sin(t))
@@ -267,6 +293,27 @@ class Geometry(unittest.TestCase):
                      for f in faces]
             edges = [{k: turn(p) for k, p in e.items()} for e in edges]
             self.assertNotEqual(failures(part, (measurement, faces, edges)), [], code)
+
+    def test_a_ball_nose_has_no_face_and_the_pin_wall_is_measured_by_area(self):
+        # both as SolidCraft measured them: a round tip is no plane face, and a face's centroid is that of its area
+        part = built('PJLR10-5').reply()
+        self.assertNotIn(0, [f['centroid'][0] for f in part[1] if f.get('plane_normal', [0])[0] == -1])
+        self.assertEqual(failures(GEN.parse('PJLR10-5'), part), [])
+        flat_ended = (part[0], part[1] + [{'plane_normal': [-1, 0, 0], 'centroid': [0, 0, 0]}], part[2])
+        self.assertIn('flat faces across the pin nose (it is a ball end)', failures(GEN.parse('PJLR10-5'), flat_ended))
+        for code, area in (('PJLTP16-30', 713.5534),):       # SolidCraft's exact area of that face
+            family = GEN.parse(code)
+            self.assertAlmostEqual(checker.pin_wall_area(family, 0, family.values['stroke']), area, delta=.001)
+
+    def test_the_nose_arc_joins_the_two_ends_of_the_cutter_outline(self):
+        # naming the arc's own ends from the outline once closed it with a straight line from the tip: a cone, not the ball
+        steps = steps_of('pjr-plunger')
+        at = next(i for i, c in enumerate(steps) if c['command'] == 'sketch.arc.three_point')
+        line, arc = steps[at - 1], steps[at]['params']
+        self.assertEqual(line['command'], 'sketch.line')
+        points = line['params']['points']
+        self.assertEqual((points[0], points[-1]), (['nose_r', 'nose_r'], [0, 0]))
+        self.assertEqual((arc['start'], arc['end']), (f'l{len(points) - 1}.end', 'l1.start'))
 
     def test_the_check_fails_for_swapped_letters(self):
         for code, a, b in (('JJPPN4-3.5', 'm', 'l2'), ('JJPPN4-3.5', 'l1', 'l'), ('JJPPN4-3.5', 'tip_d', 'boss_d'), ('PJLTP16-20', 'l', 'l1'),

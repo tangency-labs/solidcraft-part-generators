@@ -1,4 +1,6 @@
 # The printed examples, then every alteration shape, with and without a hole.
+FWSSC-D71-V50-T10
+# The next code is the same part as FWSSC-D71-V50-T10, typed another way.
 FWSSC-D71-V50.0-T10.0
 FWASB-D15.5-V5.5-T2.6
 FWASS-D20-V10-T5-VKC

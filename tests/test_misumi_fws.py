@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import recipe_static, registry
+from runtime import model, recipe_static, registry
 from tests import rhai_reader
 
 ID = 'misumi.fws.metal-washer'
@@ -298,6 +298,25 @@ class Codes(unittest.TestCase):
     def test_no_code_of_another_generator(self):
         for code in ('FWSSC-D30-V10-T5', 'FWASU-D30-V10-T2'):
             self.assertEqual(registry.find(code).id, ID)
+
+class Spelling(unittest.TestCase):
+    def test_the_check_reaches_the_body_under_another_spelling_of_the_code(self):
+        # the inserted body keeps the recipe's name; the check once asked for one named after the canonical code
+        asked, real = [], checker.run_measure
+
+        def measure(sc_path, commands, out, name):
+            asked.extend(c['params']['body'] for c in commands if 'body' in c['params'])
+            raise SystemExit('stop before measuring')
+
+        checker.run_measure = measure
+        try:
+            for code in ('FWSSC-D71-V50.0-T10.0', 'FWSSC-D71-V50-T10'):
+                with self.assertRaises(SystemExit):
+                    model.spec_check(GEN, GEN.parse(code), Path('x.sc'), Path('.'), 'Washer', code)
+        finally:
+            checker.run_measure = real
+        self.assertEqual(asked, ['Washer'] * 2)
+        self.assertEqual(GEN.parse('FWSSC-D71-V50.0-T10.0').code, 'FWSSC-D71-V50-T10')
 
 
 class Package(unittest.TestCase):
