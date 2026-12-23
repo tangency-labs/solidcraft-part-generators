@@ -1,0 +1,29 @@
+== RGEAM1.0-500-ST-MC3
+PASS      one closed rack body                                                   spec         1  got          1           [S1504 2019 US p.1505]
+PASS      datum end at x = 0, front face at y = 0, bottom at z = 0               spec         0  got     0.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      L overall length                                                       spec     499.5  got   499.5100  +-1e-05  [S1504 2019 US p.1505]
+PASS      W width                                                                spec        10  got    10.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      H height to the tips                                                   spec        12  got    12.0000  +-1e-05  [S1504 2019 US p.1505]
+PASS      P pitch (module x pi against the printed P)                            spec     3.142  got     3.1416  +-0.001  [S1504 2019 US p.1505]
+PASS      tip lands on the front face                                            spec       159  got        159           [S1504 2019 US p.1505] first crest P/2 from the datum end
+PASS      tip land ends from x = 0                                               spec         0  got     0.0000  +-0.0001 [S1504 2019 US p.1505] crests at P/2 + i x P; tooth thickness P/2 on the pitch line
+PASS      printed number of effective teeth                                      spec       159  got        159           [S1504 2019 US p.1505]
+PASS      P/2 from the last crest to the far end                                 spec     1.571  got     1.5676  +-0.02   [S1504 2019 US p.1505]
+PASS      tooth flanks on the front face                                         spec       yes  got        yes           [S1504 2019 US p.1505] 318 flanks
+PASS      flank angle from upright: 20 deg pressure angle                        spec         0  got     0.0000  +-0.001  [S1504 2019 US p.1505]
+PASS      flanks cross the pitch line h a quarter pitch from each gap center     spec         0  got     0.0000  +-0.0001 [S1504 2019 US p.1505]
+GAP       tooth depth below the pitch line and root shape                        spec not printed  got          -           [S1504 2019 US p.1505] standard tooth form (1.25 x module), not printed; never checked
+PASS      tapped holes                                                           spec         4  got          4           [S1504 2019 US p.1505]
+PASS      side hole 1: position and depth M x 1.5                                spec       yes  got        yes           [S1504 2019 US p.1505] x = 69.755, z = 5.5, y 0 to 4.5
+PASS      side hole 1: thread                                                    spec        M3  got         M3           [S1504 2019 US p.1505]
+PASS      side hole 2: position and depth M x 1.5                                spec       yes  got        yes           [S1504 2019 US p.1505] x = 249.755, z = 5.5, y 0 to 4.5
+PASS      side hole 2: thread                                                    spec        M3  got         M3           [S1504 2019 US p.1505]
+PASS      side hole 3: position and depth M x 1.5                                spec       yes  got        yes           [S1504 2019 US p.1505] x = 429.755, z = 5.5, y 0 to 4.5
+PASS      side hole 3: thread                                                    spec        M3  got         M3           [S1504 2019 US p.1505]
+PASS      datum end tap: position and depth M x 2                                spec       yes  got        yes           [S1504 2019 US p.1505] z = 5.5, x 0 to 6
+PASS      datum end tap: thread                                                  spec        M3  got         M3           [S1504 2019 US p.1505]
+GAP       tap drills, and the position of bottom and end holes across the width  spec not printed  got          -           [S1504 2019 US p.1505] appearance; never checked
+PASS      cylinder faces along X (one per hole and diameter)                     spec         1  got          1           [S1504 2019 US p.1505]
+PASS      cylinder faces along Y (one per hole and diameter)                     spec         3  got          3           [S1504 2019 US p.1505]
+PASS      cylinder faces along Z (one per hole and diameter)                     spec         0  got          0           [S1504 2019 US p.1505]
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)
