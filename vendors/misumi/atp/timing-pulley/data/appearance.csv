@@ -1,0 +1,6 @@
+key,value,unit,source,page,status,why
+tap_hole_m4,3.3,mm,S1,2019 US p.1360,approximate,drill of an M4 tapped hole; not printed
+tap_hole_m5,4.2,mm,S1,2019 US p.1360,approximate,drill of an M5 tapped hole; not printed
+tap_hole_m6,5,mm,S1,2019 US p.1360,approximate,drill of an M6 tapped hole; not printed
+tap_hole_m8,6.8,mm,S1,2019 US p.1360,approximate,drill of an M8 tapped hole; not printed
+tap_hole_m10,8.5,mm,S1,2019 US p.1360,approximate,drill of an M10 tapped hole; not printed

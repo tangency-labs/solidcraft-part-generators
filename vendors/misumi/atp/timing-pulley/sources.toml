@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD."
+
+[[source]]
+id = "S1"
+sha256 = "ec1b9e9346e40d53acac022be1d7f3b2917466260132fc5e62c5d5658d21ca44"
+catalogue = "MISUMI FA catalog 2019 US: Timing Pulleys, H Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1360.pdf"
+pages = "1360 and 1361 (one spread)"
+
+[[dimension]]
+id = 0
+item = "Pitch diameter P.D., outside diameter O.D., hub diameter D, flange diameter F and shoulder or recess diameter E by number of teeth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1360 Number of Teeth / Dimension"
+status = "labelled"
+note = "data/teeth.csv pd, od, hub_d, flange_f, e_ab, e_d; the values in parentheses are E of the D shape"
+
+[[dimension]]
+id = 1
+item = "Belt width A, overall width W, overall length L by nominal width and teeth; recess depth H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1360 Belt Nominal Width / Dimension and the D shape note"
+status = "labelled"
+note = "data/widths.csv"
+
+[[dimension]]
+id = 2
+item = "Shaft bore ranges by teeth, shape and bore specification; Z, Q and R ranges"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1360 selection table"
+status = "labelled"
+note = "data/teeth.csv"
+
+[[dimension]]
+id = 3
+item = "2.5 mm from each end of W to the flange, set screw 8 (B) and 15 (D) from the hub end, 120 degrees between the tapped holes, J, S, T and step limits"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1360 pulley shape drawings, shaft bore drawings and table notes"
+status = "labelled"
+note = "data/dimensions.csv"
+
+[[dimension]]
+id = 4
+item = "Flange thickness 1.6 mm, 2.0 mm for 38 to 50 teeth"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1360 t1.6 and note *1"
+status = "labelled"
+note = "data/teeth.csv flange_t"
+
+[[dimension]]
+id = 5
+item = "Tapped hole size and set screw by shaft bore"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1360 Tapped Hole Dimensions"
+status = "labelled"
+note = "data/threads.csv"
+
+[[dimension]]
+id = 6
+item = "Inch bore letters"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1361 Inch Hole Specifications"
+status = "labelled"
+note = "data/inch.csv"
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1360 header table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "Tap drill of the tapped holes"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1360 (not printed)"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked"

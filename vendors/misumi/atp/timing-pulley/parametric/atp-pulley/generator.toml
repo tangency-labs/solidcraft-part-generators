@@ -1,0 +1,15 @@
+format = "solidcraft-generator/2"
+id = "atp-pulley"
+name = "MISUMI H type timing pulleys ATP, ATPA, ATPT families"
+license = "CC0-1.0"
+model = "atp-pulley.sc"
+
+[parameters]
+kind = { type = "choice", values = ["ATPA", "ATPB", "ATPK", "ATPN", "ATPT", "ATPP", "ATP"] }
+teeth = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+width = { type = "text", min = 4, max = 4, escape = "[Hh0-9]" }
+shape = { type = "text", min = 1, max = 1, escape = "[A-Za-z]" }
+rest = { type = "text", min = 2, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{kind}{teeth}{width}\-{shape}\-{rest}'
