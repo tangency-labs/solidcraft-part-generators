@@ -18,6 +18,8 @@ examples one line off; pp.374 and 381 print L, G and H against L, G and H.)
 | Double, black chrome | `LHFRWR`, `LHFSWR`, `LHFCWR` | 6 to 30 (p.374) |
 | Double, counterbored from the other side | `LHZRW`, `LHZSW`, `LHZCW` | 3 to 50 |
 
+p.381 also prints that dr 3 and 4 come without a seal, as the `-N` types do. Seals are not modeled and no property names one.
+
 A code that is not in the catalog is refused with the reason, in the same words from SolidCraft and from the checker.
 
 ## What is modeled

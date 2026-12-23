@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/single_sizes.csv`: 5 rows
 - `data/types.csv`: 33 rows
 
-Sources hash: `sha256:c831b3ff7378e0e83deac285d8d1711093c8e1790af44b86e1eab529c52f625a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:31b59f8df9f18c48a69fe92c07c82ca1f3e2c5a68b3e9ccac21a832f3e570c3f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -74,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lhrk.flanged-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c831b3ff7378e0e83deac285d8d1711093c8e1790af44b86e1eab529c52f625a"
+  "sources_hash": "sha256:31b59f8df9f18c48a69fe92c07c82ca1f3e2c5a68b3e9ccac21a832f3e570c3f"
 }
 ```
 

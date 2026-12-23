@@ -1,10 +1,10 @@
 key,shape,style,sizes,printed,citation,material,hardness_hrc_min,surface,treated,balls,retainer,seal,ambient_max_c,source,page,status
-LHRK,round,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
-LHRKM,round,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
-LHSK,square,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
-LHSKM,square,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
-LHCK,compact,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
-LHCKM,compact,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHRK,round,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,None,0,52100 Bearing Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHRKM,round,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHSK,square,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,None,0,52100 Bearing Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHSKM,square,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHCK,compact,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,None,0,52100 Bearing Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
+LHCKM,compact,single,6|8|10|12|16,"6, 8, 10, 12 and 16",380,52100 Bearing Steel Equivalent,58,Electroless Nickel Plating,1,440C Stainless Steel Equivalent,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,380,published
 LHZRW,round,opposite,3|4|5|6|8|10|12|13|16|20|25|30|35|40|50,"3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50",381,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,381,published
 LHFRW-N,round,double,3|4|5|6|8|10|12|13|16|20|25|30|35|40|50,"3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50",381,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),None,80,S1,381,published
 LHFRW,round,double,3|4|5|6|8|10|12|13|16|20|25|30|35|40|50,"3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40 and 50",381,52100 Bearing Steel,58,None,0,52100 Bearing Steel,Plastic (Duracon M90 Equivalent),Nitrile Rubber,80,S1,381,published

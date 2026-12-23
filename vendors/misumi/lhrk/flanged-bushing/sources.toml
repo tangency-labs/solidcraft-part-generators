@@ -43,7 +43,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "380 and 381 type tables"
 status = "published"
-note = "data/types.csv"
+note = "data/types.csv. p.380 prints 52100 Bearing Steel Equivalent, p.381 52100 Bearing Steel. A p.381 footnote prints no seal for dr 3 and 4 and for the -N types; the seal column is the type table's, and seals are not modeled."
 
 [[dimension]]
 id = 4

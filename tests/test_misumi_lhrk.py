@@ -152,8 +152,8 @@ class Printed(unittest.TestCase):
             self.assertEqual({r['length_tolerance'] for r in table.values()}, {'0.3'})
 
     def test_type_table(self):
-        for key, expected in (('LHRK', ('52100 Bearing Steel', 'None', 'Nitrile Rubber', '80')),
-                              ('LHRKM', ('52100 Bearing Steel', 'Electroless Nickel Plating', 'Nitrile Rubber', '80')),
+        for key, expected in (('LHRK', ('52100 Bearing Steel Equivalent', 'None', 'Nitrile Rubber', '80')),
+                              ('LHRKM', ('52100 Bearing Steel Equivalent', 'Electroless Nickel Plating', 'Nitrile Rubber', '80')),
                               ('LHFSW-N', ('52100 Bearing Steel', 'None', 'None', '80')),
                               ('LHFCWF', ('52100 Bearing Steel', 'None', 'Nitrile Rubber', '110')),
                               ('LHFRWMF', ('52100 Bearing Steel', 'Electroless Nickel Plating', 'Nitrile Rubber', '110')),
@@ -161,6 +161,16 @@ class Printed(unittest.TestCase):
             row = cat.TYPES[key]
             with self.subTest(key=key):
                 self.assertEqual((row['material'], row['surface'], row['seal'], row['ambient_max_c']), expected)
+
+    def test_single_types_keep_the_word_equivalent_of_p380(self):
+        for code in ('LHRK12', 'LHSKM8', 'LHCK16'):
+            with self.subTest(code=code):
+                design = GEN.parse(code).design_name
+                reply = rhai_reader.readers(GEN.dir)[design].parse(code)[0]
+                self.assertEqual(reply['properties']['material'], '52100 Bearing Steel Equivalent')
+        for key in ('LHRK', 'LHSK', 'LHCK'):
+            self.assertEqual(cat.TYPES[key]['balls'], '52100 Bearing Steel Equivalent')
+        self.assertEqual(cat.TYPES['LHFRW']['material'], '52100 Bearing Steel')
 
     def test_recess_radius_is_half_of_d1(self):
         for row in cat.SINGLE.values():
