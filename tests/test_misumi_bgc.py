@@ -367,6 +367,25 @@ class Recipes(unittest.TestCase):
                 else:
                     self.assertLess(start[0], -50, p['name'])       # the thread starts at the mounting face end of its bore
 
+    def test_every_thread_is_made_on_a_clean_hole(self):
+        """The seeds have their own values while the threads are made: every counterbore there still cuts, every hole stays clear."""
+        drills = {'M5': 4.3, 'M6': 5.2, 'M8': 6.8, 'M10': 8.5}
+        for design, inner in (('thrust', 'pocket_d'), ('short-double', 'spigot_d')):
+            values = {}
+            for command in recipe(design):
+                kind, p = command['command'], command['params']
+                if kind in ('parameters.add', 'parameters.change'):
+                    values[p['name']] = p['expression']
+                if kind != 'solid.thread' or p['name'].startswith('SetScrew'):
+                    continue
+                v = {k: float(x) for k, x in values.items() if x.replace('.', '', 1).isdigit()}
+                with self.subTest(design=design, thread=p['name']):
+                    self.assertEqual(v['tap_d2'], drills[p['designation']])
+                    self.assertGreater(v['cbore_d'], v['tap_d2'])
+                    reach = v['pcd'] / 2 if design == 'short-double' else math.hypot(v['pitch_a'], v['pitch_f']) / 2
+                    self.assertGreater(reach - v['tap_d2'] / 2, v[inner] / 2)
+                    self.assertLess(reach + v['cbore_d'] / 2, v['outer_h'] / 2)
+
     def test_each_hole_has_one_thread_of_its_size(self):
         for code in every_code():
             part = GEN.parse(code)

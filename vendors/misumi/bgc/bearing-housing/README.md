@@ -13,6 +13,8 @@ retained); every data row in `data/` cites it. Not made, endorsed or checked by 
 d is 7, 9, 12, 14, 17, 20, 25 or 30 mm (`SBGCS` up to 14). Each flange shape comes as `..B` (black oxide), without a letter (electroless
 nickel) and with a leading `S` (stainless). The bearings are 606 to 6006 (the `S` types up to 6004), seals ZZ, VV and DD (VV not for 606).
 NA ships the bearings and the retaining ring not assembled.
+For d 17 to 30 the type column of the p.970 size table names only `BGCSB` among the standard types; its Available Types table
+prints a dot for `BGCS` at those sizes too, so `BGCS17` to `BGCS30` are offered.
 
 A code the page does not offer is refused with the reason, in the same words from SolidCraft and from the checker, with the code
 that is offered when there is a near one.
