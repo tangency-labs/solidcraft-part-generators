@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -33,7 +33,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 6 | LMSB types: listed L by D, and the lengths with an asterisk (the only ones in g6 and h7) |  | S1 | 2415 Selectable L-Dimension | published |
 | 7 | FMSB types: A, B, C, E, M x P, T, the limits, the L range and the largest L + F by D; M <= F <= M x 3 in 1 mm steps |  | S1 | 2415 lower size table and Configurable L and F Dimensions | published |
 | 8 | MSBY: L, M x P, A, E, F and the e9 limits by D; collar D + 4, 2 wide; A and E 0/-0.2 |  | S1 | 2414 Large Head Shoulder Screws | published |
-| 9 | Types: tolerance, material, hardness, strength class and identification groove or dots |  | S1 | 2414 and 2415 | published |
+| 9 | Types: tolerance, material, hardness, strength class and identification groove or mark |  | S1 | 2414 and 2415 | published |
 | 10 | Undercut under the head, at most 2.5 wide; tolerance of L 0.1 or 0.05 |  | S1 | 2414 and 2415 | labelled |
 
 Data tables (every row cites a source id and page):
@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 32 rows
 - `data/types.csv`: 21 rows
 
-Sources hash: `sha256:4578acaa7c11cf6f5cdff9b91f0203d94e422e71288aa1a7dbff72f47ba1a27d` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:13b2ffac4b6b60a90c9e95e1e04e6314b4233543a6183c5561d3424c089e28f2` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -54,7 +54,7 @@ Sources hash: `sha256:4578acaa7c11cf6f5cdff9b91f0203d94e422e71288aa1a7dbff72f47b
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 38.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -66,8 +66,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The undercut between the shoulder and the thread, and the neck under the MSBY collar, are drawn on the page without a size and left out. The thread is drawn over all of F.
 - The threads are cosmetic: no helix is cut. With M = D the page prints a run-out of 1 to 2 turns past F; it is not drawn.
 - The hex socket has a flat floor at the printed depth C; the drill point under it has no printed size and is left out.
-- The chamfers of the head and of the thread tip have no printed size and are left out.
-- The identification grooves (g6: a line around the head, h7: a ring on its end face) and dots (LMSB types: 1 for g6, 2 for h7) have no printed size; they are stated in the part and not drawn.
+- The chamfers of the head and of both ends of the thread have no printed size and are left out.
+- The identification grooves (g6: a line around the head, h7: a ring on its end face) and marks (low head types: mark 1 for g6, 2 for h7, 0 for e9; the page does not say whether stamped or counted in dots) have no printed size; they are stated in the part and not drawn.
 - MSBY: the knurl has no printed pitch or depth; the disk is a plain cylinder of the printed diameter A.
 - Tolerances of L, A and E, surface finish, material, hardness, strength class and mass are stated or left out and never checked.
 
@@ -78,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.gmsb.shoulder-screw",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:4578acaa7c11cf6f5cdff9b91f0203d94e422e71288aa1a7dbff72f47ba1a27d"
+  "sources_hash": "sha256:13b2ffac4b6b60a90c9e95e1e04e6314b4233543a6183c5561d3424c089e28f2"
 }
 ```
 

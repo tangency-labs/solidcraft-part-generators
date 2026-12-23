@@ -27,8 +27,9 @@ F long toward +X. On MSBY, E includes the 2 mm collar of diameter D + 4.
 - **Printed and checked:** D, L, E, F, A, the hex socket B x C, M, the MSBY collar, and that the seat is flat from T outward.
 - **M = D** (GDMSB types): no step between shoulder and thread, as drawn; the thread is F long.
 - **Nominal D:** the g6, h7 and e9 limits are stated in the part and not drawn.
-- **Left out, because the page prints no size:** the undercuts under the head and before the thread, all chamfers, the drill point of the socket, the
-  thread run-out of M = D, the knurl of MSBY, and the identification grooves and dots.
+- **Left out, because the page prints no size:** the undercuts under the head and before the thread, the chamfers of the head and of both ends of
+  the thread, the drill point of the socket, the thread run-out of M = D, the knurl of MSBY, and the identification grooves and marks (p.2415 prints
+  mark 1 for g6, 2 for h7 and 0 for e9, and does not say whether the number is stamped or counted in dots).
 
 F of the FMSB types in D4 (M2.5) is read as whole millimeters, 3 to 7: the page prints "M<=F<=Mx3" and "1 mm Increment".
 

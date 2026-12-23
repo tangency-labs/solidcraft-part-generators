@@ -7,12 +7,12 @@ GDMSB,GDMSB,g6,4137 alloy steel,33 to 38 HRC min.,10.9,,,2414,4|4.5|5|5.5|6|6.5|
 GDSMSB,GDMSB,g6,304 stainless steel or equivalent,,A2-50,,,2414,4|4.5|5|5.5|6|6.5|8|10,
 HDMSB,GDMSB,h7,4137 alloy steel,33 to 38 HRC min.,10.9,,,2414,4|4.5|5|5.5|6|6.5|8|10,
 HDSMSB,GDMSB,h7,304 stainless steel or equivalent,,A2-50,,,2414,4|4.5|5|5.5|6|6.5|8|10,
-LMSB,LMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,no dot on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSB
-LSMSB,LMSB,e9,304 stainless steel or equivalent,,A2-50,,no dot on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSB
-LMSBG,LMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,1 dot on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSBG
-LSMSBG,LMSB,g6,304 stainless steel or equivalent,,A2-50,,1 dot on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSBG
-LMSBH,LMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,2 dots on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSBH
-LSMSBH,LMSB,h7,304 stainless steel or equivalent,,A2-50,,2 dots on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSBH
+LMSB,LMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,identification mark 0 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSB
+LSMSB,LMSB,e9,304 stainless steel or equivalent,,A2-50,,identification mark 0 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSB
+LMSBG,LMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,identification mark 1 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSBG
+LSMSBG,LMSB,g6,304 stainless steel or equivalent,,A2-50,,identification mark 1 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSBG
+LMSBH,LMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,identification mark 2 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FMSBH
+LSMSBH,LMSB,h7,304 stainless steel or equivalent,,A2-50,,identification mark 2 on the head,2415,4|4.5|5|5.5|6|6.5|8|10,FSMSBH
 FMSB,FMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,2415,4|4.5|5|5.5|6|6.5|8|10,
 FSMSB,FMSB,e9,302 HQ stainless steel,,A2-50,,,2415,4|4.5|5|5.5|6|6.5|8|10,
 FMSBG,FMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,2415,4|4.5|5|5.5|6|6.5|8|10,

@@ -7,12 +7,12 @@ GDMSB,GDMSB,g6,4137 alloy steel,33 to 38 HRC min.,10.9,,,,S1,2414,published
 GDSMSB,GDMSB,g6,304 stainless steel or equivalent,,A2-50,,,,S1,2414,published
 HDMSB,GDMSB,h7,4137 alloy steel,33 to 38 HRC min.,10.9,,,,S1,2414,published
 HDSMSB,GDMSB,h7,304 stainless steel or equivalent,,A2-50,,,,S1,2414,published
-LMSB,LMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,no dot on the head,S1,2415,published
-LSMSB,LMSB,e9,304 stainless steel or equivalent,,A2-50,,LMSB,no dot on the head,S1,2415,published
-LMSBG,LMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,1 dot on the head,S1,2415,published
-LSMSBG,LMSB,g6,304 stainless steel or equivalent,,A2-50,,LMSB,1 dot on the head,S1,2415,published
-LMSBH,LMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,2 dots on the head,S1,2415,published
-LSMSBH,LMSB,h7,304 stainless steel or equivalent,,A2-50,,LMSB,2 dots on the head,S1,2415,published
+LMSB,LMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 0 on the head,S1,2415,published
+LSMSB,LMSB,e9,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 0 on the head,S1,2415,published
+LMSBG,LMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 1 on the head,S1,2415,published
+LSMSBG,LMSB,g6,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 1 on the head,S1,2415,published
+LMSBH,LMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 2 on the head,S1,2415,published
+LSMSBH,LMSB,h7,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 2 on the head,S1,2415,published
 FMSB,FMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,,S1,2415,published
 FSMSB,FMSB,e9,302 HQ stainless steel,,A2-50,,,,S1,2415,published
 FMSBG,FMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,,S1,2415,published

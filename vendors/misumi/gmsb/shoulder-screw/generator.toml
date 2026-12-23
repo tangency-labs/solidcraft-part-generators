@@ -65,8 +65,8 @@ not_guaranteed = [
   "The undercut between the shoulder and the thread, and the neck under the MSBY collar, are drawn on the page without a size and left out. The thread is drawn over all of F.",
   "The threads are cosmetic: no helix is cut. With M = D the page prints a run-out of 1 to 2 turns past F; it is not drawn.",
   "The hex socket has a flat floor at the printed depth C; the drill point under it has no printed size and is left out.",
-  "The chamfers of the head and of the thread tip have no printed size and are left out.",
-  "The identification grooves (g6: a line around the head, h7: a ring on its end face) and dots (LMSB types: 1 for g6, 2 for h7) have no printed size; they are stated in the part and not drawn.",
+  "The chamfers of the head and of both ends of the thread have no printed size and are left out.",
+  "The identification grooves (g6: a line around the head, h7: a ring on its end face) and marks (low head types: mark 1 for g6, 2 for h7, 0 for e9; the page does not say whether stamped or counted in dots) have no printed size; they are stated in the part and not drawn.",
   "MSBY: the knurl has no printed pitch or depth; the disk is a plain cylinder of the printed diameter A.",
   "Tolerances of L, A and E, surface finish, material, hardness, strength class and mass are stated or left out and never checked."
 ]

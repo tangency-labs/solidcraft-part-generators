@@ -93,7 +93,7 @@ note = "data/sizes.csv, data/lengths.csv and data/drawing.csv. E ends at the fac
 
 [[dimension]]
 id = 9
-item = "Types: tolerance, material, hardness, strength class and identification groove or dots"
+item = "Types: tolerance, material, hardness, strength class and identification groove or mark"
 value = ""
 source = ["S1"]
 source_text = "printed type tables and drawing labels"

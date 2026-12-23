@@ -185,7 +185,8 @@ class Codes(unittest.TestCase):
         marks = {t: catalogue.TYPES[t]['identification'] for t in catalogue.TYPES}
         self.assertEqual({marks[t] for t in ('GMSB', 'SGMSB')}, {'a line around the head'})
         self.assertEqual({marks[t] for t in ('MSBH', 'SHMSB')}, {'a ring on the end face of the head'})
-        self.assertEqual([marks[t][0] for t in ('LMSB', 'LMSBG', 'LMSBH')], ['n', '1', '2'])
+        # p.2415 prints the number of the mark for each tolerance and does not say whether it is stamped or counted in dots
+        self.assertEqual([marks[t] for t in ('LMSB', 'LMSBG', 'LMSBH')], [f'identification mark {n} on the head' for n in (0, 1, 2)])
 
     def test_the_readers_agree_at_every_edge(self):
         codes = []
