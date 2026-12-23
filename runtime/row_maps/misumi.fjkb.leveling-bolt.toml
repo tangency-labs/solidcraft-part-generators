@@ -1,0 +1,48 @@
+# p.3181: one configuration row per printed thread size.
+[[rows]]
+designs = ["squared-bolt"]
+data = "squared.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+thread_size = 'join("", "M", text(M)) if key in ("12", "16", "20", "24") else join("", "M", text(M), "x", text(pitch))'
+length = "L"
+sq_l = "l"
+pilot_d = "d"
+foot = "E"
+sq_af = "H"
+sr = "SR"
+face_d = "J"
+max_d = "K"
+round_r = "r"
+nut_af = "B"
+nut_t = "T"
+
+[[rows]]
+designs = ["hex-bolt"]
+data = "hex.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+thread_size = 'join("", "M", text(M))'
+length = "L"
+head_af = "A"
+pilot_d = "d"
+sr = "SR"
+nut_af = "B"
+nut_t = "T"
+
+[[rows]]
+designs = ["flanged-bolt"]
+data = "flanged.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+thread_size = 'join("", "M", text(M))'
+l1 = "L1"
+pilot_d = "d"
+foot = "E"
+sr = "SR"
+round_r = "r"
+nut_af = "B"
+nut_t = "T"

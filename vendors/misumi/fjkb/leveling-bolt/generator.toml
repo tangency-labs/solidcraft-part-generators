@@ -1,0 +1,82 @@
+id = "misumi.fjkb.leveling-bolt"
+name = "MISUMI leveling bolts (FJKB square end, FJKC hexagon end, FJKF flanged tip)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FJKB16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Leveling bolt", "Adjusting bolt", "Jack bolt", "FJKB", "FJKC", "FJKF"]
+keywords = ["leveling bolt", "leveling screw", "adjusting bolt", "jack bolt", "machine foot", "lock nut"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "square-end-fixed"
+generator  = "squared-bolt"
+pattern    = '^(?P<type>FJKB|FJKBB|FJKBS)(?P<size>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["FJKB12", "FJKBB30", "FJKBS16"]
+negative_examples = ["FJKB12-80", "FJKBF12"]
+
+[[declares.matches]]
+id         = "square-end-selectable"
+generator  = "squared-bolt"
+pattern    = '^(?P<type>FJKBF)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["FJKBF12-60", "FJKBF16-120"]
+negative_examples = ["FJKBF12", "FJKBF12100"]
+
+[[declares.matches]]
+id         = "hex-end-fixed"
+generator  = "hex-bolt"
+pattern    = '^(?P<type>FJKC|FJKCS)(?P<size>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["FJKC12", "FJKCS20"]
+negative_examples = ["FJKC12-100", "FJKCF12"]
+
+[[declares.matches]]
+id         = "hex-end-selectable"
+generator  = "hex-bolt"
+pattern    = '^(?P<type>FJKCF)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["FJKCF16-80", "FJKCF20-120"]
+negative_examples = ["FJKCF16", "FJKC16-80"]
+
+[[declares.matches]]
+id         = "flanged-tip"
+generator  = "flanged-bolt"
+pattern    = '^(?P<type>FJKF)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["FJKF12-60", "FJKF20-120"]
+negative_examples = ["FJKF12", "FJKF12100"]
+
+[inputs]
+part_type = { choices = ["FJKB", "FJKBF", "FJKBB", "FJKBS", "FJKC", "FJKCF", "FJKCS", "FJKF"] }
+size_code = { choices = ["12", "16", "20", "24", "30"] }
+length = { min = 60, max = 136 }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic on a cylinder at the printed M, with the printed pitch; the thread core diameter and the thread end rounds and chamfers drawn without a size are not modeled.",
+  "The loose nut drawn on every bolt is a second body: a plain hexagon of the printed B and T with a plain bore at M. Its place on the thread, its chamfers and the thread in its bore are appearance, approximate, and never checked. The chamfers of the flange of FJKF are not modeled either.",
+  "Hexagon end types (FJKC, FJKCF, FJKCS): the axial length of the cone from the hexagon to the thread (2.4 mm) and of the chamfer between the thread and the pilot (1.7 mm) have no printed dimension. They are scaled from the drawing against the printed 10 and 6 and never checked.",
+  "F, the height of the spherical tip on the square end types, follows from SR and d; the page prints it rounded (up to 0.33 mm more, on FJKBB30). It is not checked.",
+  "FJKBB30 prints K = 25 mm, more than the 24.04 mm the corners of its H = 17 mm square reach: the corners stay sharp and K is not checked. The 30 degree chamfer of that square end has no circular edge there and is not checked either.",
+  "FJKBB20 is built with the pitch the page prints for it, 2.5 mm, in both the Coarse and the Fine column, although the type is listed as fine thread. Confirm the pitch with the maker before ordering a mating part.",
+  "Lengths are drawn at their nominal value. Load capacity and mass are printed values in the part properties; material, hardness and surface treatment are stated and not modeled."
+]
