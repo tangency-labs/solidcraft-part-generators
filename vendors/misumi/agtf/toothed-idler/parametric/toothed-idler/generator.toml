@@ -1,0 +1,186 @@
+format = "solidcraft-generator/2"
+id = "toothed-idler"
+name = "MISUMI AGTF and BGTF toothed idlers for 2GT, 3GT and 5GT belts"
+license = "CC0-1.0"
+model = "toothed-idler.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AGTF", "BGTF", "AGTFW", "BGTFW"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."C40GT2060"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C40GT2090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C30GT3060"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C30GT3090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C20GT5090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C20GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C24GT5090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C24GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C28GT5090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C28GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C30GT5090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."C30GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and S; flange thickness and the opening beside the bearing are appearance"
+
+[rows."W30GT2040"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT2060"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT2090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W20GT3090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W20GT3150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W24GT3090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W24GT3150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT3090"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT3150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W20GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W20GT5150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W30GT5150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W32GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W32GT5150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W36GT5120"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"
+
+[rows."W36GT5150"]
+source = "S1"
+page = "2019 US p.1425"
+status = "needs_review"
+note = "Printed O.D., E, F, A, W, d, D, B and Dh; flange thickness are appearance"

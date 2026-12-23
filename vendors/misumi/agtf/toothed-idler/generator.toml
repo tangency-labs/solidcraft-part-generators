@@ -1,0 +1,40 @@
+id = "misumi.agtf.toothed-idler"
+name = "MISUMI toothed idlers with bearings for 2GT, 3GT and 5GT belts (AGTF, BGTF, AGTFW, BGTFW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AGTFW30-GT2060-5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Toothed idler", "GT2 idler", "2GT idler", "Timing belt idler", "AGTF", "AGTFW"]
+keywords = ["idler", "toothed idler", "GT2", "2GT", "3GT", "5GT", "timing belt idler", "flanged idler", "idler with bearing", "Voron"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "toothed-idler"
+generator  = "toothed-idler"
+pattern    = '^(?P<type>[AB]GTFW?)(?P<rest>\d{2}-?GT\d{4}(?:-\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["AGTF40GT2060", "AGTFW30-GT2060-5", "BGTF20GT5120", "BGTFW36-GT5150-15"]
+negative_examples = ["AGTF40", "APTF20P5M100", "AGTF40GT2060-A"]
+
+[inputs]
+part_type = { choices = ["AGTF", "BGTF", "AGTFW", "BGTFW"] }
+
+[guarantee]
+not_guaranteed = [
+  "The teeth are not modeled: the tooth zone is a plain cylinder at the printed O.D. over the printed width A between the flanges (appearance, approximate). The tooth groove, the pitch and the tooth count are not drawn; P.D. is in the part properties and is not a feature.",
+  "Each flange is a straight 1.0 mm disc of the printed diameter F against the end of the tooth zone (appearance, approximate). The drawing leans the rim outward to the overall width W; the lean, the thickness and the edge rounds are not modeled, so the outer side of each disc lies inside the end faces.",
+  "Each bearing is one plain ring of the printed d, D and B (appearance, approximate): balls, cage, shields and edge radii are not modeled.",
+  "The opening beside a center bearing, on the side away from the retaining ring, has no printed size: it is drawn 1 mm smaller than D (appearance, approximate).",
+  "The retaining ring beside a center bearing and its groove are not modeled: the page prints no size for them. The ring side is the end at x = W.",
+  "The alterations FC, NFC, LFC and RFC, the 8YU sizes of the same tables and the P2M to P8M idlers (APTF and others) are not modeled.",
+  "Edge breaks, surface roughness, material, surface treatment, bearing accuracy and all tolerances are not modeled: the part has the nominal sizes. The pages print no weight, so there is no mass check."
+]

@@ -1,0 +1,32 @@
+# One recipe row per size. A center bearing (table "center") has one seat from S to the right end face; a bearing on both sides has one
+# seat at each end. Flange thickness and the shoulder step are appearance (data/appearance.csv).
+[[rows]]
+designs = ["toothed-idler"]
+data = "sizes.csv"
+find = "{row}"
+[rows.join.flange]
+data = "appearance.csv"
+find = "flange_t"
+[rows.join.step]
+data = "appearance.csv"
+find = "shoulder_step"
+[rows.values]
+width = "W"
+od = "od"
+flange_d = "F"
+body_e = "E"
+edge_gap = "(W - A) / 2"
+flange_t = "flange.value"
+through_d = "Dh if table == 'both' else D - step.value"
+seat_d = "D"
+bore_d = "d"
+bearing_b = "B"
+seat1_x = "-1 if table == 'both' else S"
+seat1_l = "B + 1 if table == 'both' else W - S + 1"
+seat2_x = "W - B"
+seat2_l = "B + 1"
+bearing1_x = "0 if table == 'both' else S"
+bearing2_x = "W - B if table == 'both' else S + B"
+"suppress:SeatRight" = "table != 'both'"
+"suppress:BearingRing2" = "n != 2"
+"suppress:BearingBore2" = "n != 2"

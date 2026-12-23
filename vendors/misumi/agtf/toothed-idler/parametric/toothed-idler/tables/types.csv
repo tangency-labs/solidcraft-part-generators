@@ -1,0 +1,5 @@
+key,table,column,material,flange_material,bearing_material,surface
+AGTF,center,aluminum,2000 series aluminum alloy,aluminum alloy,steel or equivalent,clear anodize
+BGTF,center,steel,1045 carbon steel or equivalent,low carbon steel,steel or equivalent,black oxide
+AGTFW,both,aluminum,2000 series aluminum alloy,aluminum alloy,steel or equivalent,clear anodize
+BGTFW,both,steel,1045 carbon steel or equivalent,low carbon steel,steel or equivalent,black oxide
