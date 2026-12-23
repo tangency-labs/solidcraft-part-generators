@@ -29,6 +29,26 @@ Every generator page (PROVENANCE.md) carries a **Verified by** line built from t
 dimension row against the cited pages (cell by cell, <date>); not reviewed by a person". A page never implies a person checked it
 unless `reviewer_kind = "person"`.
 
+## Counting the holes
+
+A recipe and its check are often written from one reading of the drawing. If that reading takes a circle for a bore, the recipe drills it
+and the check asks for it, so the check passes. That happened: `HBLDSWT8-45` was released with four bores the page does not show.
+
+So the reviewer counts the holes on the page **before opening the recipe or the check**, and writes the number to `review.toml`:
+
+```toml
+[[holes]]
+codes = "HBLDSWT8-45(-SET)?"         # a regular expression for the whole code; every valid code of codes.txt matches one entry
+holes = 4
+source = "S1"
+page = "2820"
+note = "two screw holes in each leg; the access bore over each counterbore belongs to it"
+```
+
+`tools/check` asks SolidCraft for the holes of the finished part (`inspect.holes`) and compares the two numbers; `runtime/holes.py` says
+what counts as one hole. `tools/lint` wants the counts of every new generator. The generators from before are in
+`tools/holes-exempt.toml`, which only gets shorter. If the numbers differ, look at the page again: never change the count to fit the part.
+
 ## Values no code builds
 
 `tools/check` measures only what the codes in `codes.txt` build. The other rows of a design are read by `tools/row-check`, which runs on
