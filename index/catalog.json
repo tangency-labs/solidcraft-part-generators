@@ -3608,6 +3608,64 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.bnf.nut-bracket",
+   "name": "MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw nut bracket",
+    "Nut bracket",
+    "Nut housing block",
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
+   ],
+   "keywords": [
+    "ball screw",
+    "nut bracket",
+    "nut housing",
+    "ball screw nut",
+    "bracket block",
+    "lead screw table"
+   ],
+   "prefixes": [
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
+   ],
+   "valid_codes": 84,
+   "matches": [
+    {
+     "id": "nut-bracket",
+     "generator": "nut-bracket",
+     "pattern": "^(?P<type>BNF[BMRA])(?P<size>\\d{3,4}[CRSX])-(?P<height>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{size}-{height}"
+     },
+     "examples": [
+      "BNFB802S-20",
+      "BNFA1505C-45",
+      "BNFM3210R-40"
+     ],
+     "negative_examples": [
+      "BNFB802S",
+      "BNF802S-20",
+      "BJS8A"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bnf/nut-bracket",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
   }
  ]
 }
