@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+tap_angle,120,"angle between the two tapped holes, degrees; clockwise from the keyway seen from the hub end",S1,1512 and 1513,labelled
+tip_offset,0.5,"largest offset between tooth tip and keyway, mm",S1,1512 and 1513,published
+flank_angle,30,"half opening angle of the tooth gap, degrees: chosen, the tooth form is not printed",S1,not printed (appearance only),approximate

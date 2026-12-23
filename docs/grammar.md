@@ -799,3 +799,17 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.sp25b.sprocket
+
+`{type}{teeth}-{S or N}-{bore}`, for example `SP25B16-N-10` or `SSP35B17-S-11`. Source: MISUMI FA catalog 2019 US, pp.1512 and 1513.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SP25B, SP35B (carbon steel), BSP35B (black oxide), SSP25B, SSP35B (stainless steel) | type tables |
+| teeth | SP25B: 16-26, 28, 30, 32, 34-36, 38, 40; SSP25B: 16-26, 28, 30, 32; BSP35B: 9-26, 28, 30, 32, 34-36, 38, 40; SP35B: the same from 10; SSP35B: 10-18, 20-24, 30, 32, 40 | size tables |
+| S or N | S (plain pilot bore; not for BSP35B) or N (keyway and two tapped holes) | size tables |
+| bore | S: the one pilot bore of the size, 8 to 12; N: the bores printed for the size, from 10 to 20 (25B) or 30 (35B); 10K is a 10 mm bore with a 4 mm keyway | size tables |
+
+Refused: SP35B9 (the page prints Dp 27.5 for it and 27.85 for BSP35B9), any number of teeth or bore not printed for the type (the refusal
+names the printed list), and the chains of the same pages, which are not modeled.

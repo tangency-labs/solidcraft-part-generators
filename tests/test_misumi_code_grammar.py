@@ -123,6 +123,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.sselb.miniature-guide', 'SSELB10275', 'SSELB10-275'),
                 ('misumi.sselb.miniature-guide', 'SSELBMX10-275', 'SSELB-MX10-275'),
                 ('misumi.sselb.miniature-guide', 'SSEL2BL16-450MC', 'SSEL2BL16-450-MC'),
+                ('misumi.sp25b.sprocket', 'SP25B16N-10', 'SP25B16-N-10'),
+                ('misumi.sp25b.sprocket', 'SSP35B17-S11', 'SSP35B17-S-11'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

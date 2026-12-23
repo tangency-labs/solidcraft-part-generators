@@ -1,0 +1,42 @@
+id = "misumi.sp25b.sprocket"
+name = "MISUMI roller chain sprockets 25B and 35B (SP25B, SSP25B, SP35B, BSP35B, SSP35B)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SP25B16-N-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sprocket", "Roller chain sprocket", "Chain wheel", "25B sprocket", "35B sprocket"]
+keywords = ["sprocket", "roller chain", "chain wheel", "chain drive", "pilot bore", "keyway", "set screw", "6.35 mm pitch", "9.525 mm pitch"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sprocket"
+generator  = "sp25b-sprocket"
+pattern    = '^(?P<type>S?SP25B|[BS]?SP35B)(?P<teeth>[1-9]\d?)-(?P<spec>[SN])-(?P<bore>[1-9]\d?K?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", teeth_code = "{teeth}", spec = "{spec}", bore_code = "{bore}" }
+examples          = ["SP25B16-N-10", "SSP25B22-S-9", "SP35B16-N-10K", "SSP35B17-S-11"]
+negative_examples = ["SP25B16", "SP25B16-10", "BSP25B16-N-10", "SP40B16-N-10"]
+
+[inputs]
+part_type = { choices = ["SP25B", "SSP25B", "SP35B", "BSP35B", "SSP35B"] }
+teeth = { min = 9, max = 40 }
+bore = { min = 8, max = 30 }
+
+[guarantee]
+not_guaranteed = [
+  "The tooth form is appearance only (approximate): the page prints the number of teeth, Dp, Do and the plate width, and no tooth profile. Each gap is a roller seat centered on the pitch circle Dp with the printed roller diameter of the matching chain (3.3 or 5.08 mm) and two straight flanks at a chosen angle of 30 degrees to the gap's center line. Do not use the teeth for making a sprocket or for studying how the chain runs in.",
+  "The taper of the tooth tips and the round on the edge of the hub are drawn on the page without sizes and are not modeled: the plate and the hub have sharp edges.",
+  "The page allows an offset of up to 0.5 mm between tooth tip and keyway; a tooth is drawn exactly on the keyway. The page prints no such figure for the pilot bore S.",
+  "The bore of the two tapped holes is not printed. It is drawn with the basic minor diameter of the coarse thread, computed from the pitch. With the 10 mm and 12 mm bores the tapped hole over the keyway is wider than the keyway and also cuts its side walls.",
+  "The second tapped hole is drawn 120 degrees clockwise from the keyway, seen from the end of the hub. The page does not name the side its detail is seen from; it follows from the arrangement of the views.",
+  "Tolerances are not modeled: bores are drawn at the nominal size. For the 25B pilot bore the page prints H8 in the table head and H7 in the drawing.",
+  "Material, surface treatment, the induction hardened tooth tips and the printed mass are stated or left out and are never checked. The set screws are not modeled."
+]

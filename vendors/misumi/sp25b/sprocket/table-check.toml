@@ -1,0 +1,466 @@
+# The five size tables on one PDF page: 25B on the left (p.1512), 35B on the right (p.1513). The key is the number of teeth. H, GD, L, script l and
+# mass are merged cells, bounded by the painted cell lines. Script l is a symbol glyph, so its column is placed by position.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1512
+pdf_page = 1
+key_template = "{teeth}"
+row_filter = { type = "SP25B" }
+row_pattern = '\d{1,2}'
+key_header = "Number of Teeth"
+region = [45, 383, 500, 546]
+header_y = [532, 545]
+body_y = [383, 524]
+key_x = [106, 118]
+shared_distance = 200
+body_x = [305, 425]
+anchors = ["Available Types"]
+merged_columns = ["H", "L", "l", "mass"]
+[table.header_x]
+"l" = [386, 392]
+[table.columns]
+"Dp" = "Dp"
+"Do" = "Do"
+"H" = "H"
+"L" = "L"
+"l" = "l"
+"mass" = "Mass"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1512
+pdf_page = 1
+key_template = "{teeth}"
+row_filter = { type = "SSP25B" }
+row_pattern = '\d{1,2}'
+key_header = "Number of Teeth"
+region = [45, 276, 500, 546]
+header_y = [532, 545]
+body_y = [276, 381]
+key_x = [106, 118]
+shared_distance = 200
+body_x = [305, 425]
+anchors = ["Available Types"]
+merged_columns = ["H", "L", "l", "mass"]
+[table.header_x]
+"l" = [386, 392]
+[table.columns]
+"Dp" = "Dp"
+"Do" = "Do"
+"H" = "H"
+"L" = "L"
+"l" = "l"
+"mass" = "Mass"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1513
+pdf_page = 1
+key_template = "{teeth}"
+row_filter = { type = "SP35B" }
+row_pattern = '\d{1,2}'
+key_header = "No. of Teeth"
+region = [612, 440, 1110, 596]
+header_y = [585, 595]
+body_y = [440, 581]
+key_x = [655, 670]
+shared_distance = 200
+body_x = [889, 1015]
+anchors = ["Spec. (Other"]
+merged_columns = ["H", "GD", "L", "l", "mass"]
+[table.header_x]
+"l" = [985, 991]
+[table.columns]
+"Dp" = "Dp"
+"Do" = "Do"
+"H" = "H"
+"GD" = "GD"
+"L" = "L"
+"l" = "l"
+"mass" = "Mass"
+[table.rules.GD]
+empty_dash = "Š"          # the printed dash, as pypdf decodes this glyph
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1513
+pdf_page = 1
+key_template = "{teeth}"
+row_filter = { type = "BSP35B" }
+row_pattern = '\d{1,2}'
+key_header = "No. of Teeth"
+region = [612, 299, 1110, 596]
+header_y = [585, 595]
+body_y = [299.5, 439.5]
+key_x = [655, 670]
+shared_distance = 200
+body_x = [889, 1015]
+anchors = ["Spec. (Other"]
+merged_columns = ["H", "GD", "L", "l", "mass"]
+[table.header_x]
+"l" = [985, 991]
+[table.columns]
+"Dp" = "Dp"
+"Do" = "Do"
+"H" = "H"
+"GD" = "GD"
+"L" = "L"
+"l" = "l"
+"mass" = "Mass"
+[table.rules.GD]
+empty_dash = "Š"          # the printed dash, as pypdf decodes this glyph
+[table.rules.H.by_key.9]
+strip_prefix = ["*"]
+[table.rules.H.by_key.10]
+strip_prefix = ["*"]
+[table.rules.H.by_key.11]
+strip_prefix = ["*"]
+[table.rules.H.by_key.12]
+strip_prefix = ["*"]
+[table.rules.H.by_key.13]
+strip_prefix = ["*"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1513
+pdf_page = 1
+key_template = "{teeth}"
+row_filter = { type = "SSP35B" }
+row_pattern = '\d{1,2}'
+key_header = "No. of Teeth"
+region = [612, 207, 1110, 596]
+header_y = [585, 595]
+body_y = [207, 299]
+key_x = [655, 670]
+shared_distance = 200
+body_x = [889, 1015]
+anchors = ["Spec. (Other"]
+merged_columns = ["H", "GD", "L", "l", "mass"]
+[table.header_x]
+"l" = [985, 991]
+[table.columns]
+"Dp" = "Dp"
+"Do" = "Do"
+"H" = "H"
+"GD" = "GD"
+"L" = "L"
+"l" = "l"
+"mass" = "Mass"
+[table.rules.GD]
+empty_dash = "Š"          # the printed dash, as pypdf decodes this glyph
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from type and teeth"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "type"
+reason = "the row filter of this comparison"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "teeth"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "s_bore"
+reason = "several bores in one row of cells; every row is pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "n_bores"
+reason = "several bores in one row of cells; every row is pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "in_stock"
+reason = "dots, dashes and one empty cell, not numbers; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "series"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "key"
+reason = "printed as drawing labels and in the chain table, not in the size table"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "tooth_w"
+reason = "printed as drawing labels and in the chain table, not in the size table"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "pitch"
+reason = "printed as drawing labels and in the chain table, not in the size table"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "roller_d"
+reason = "printed as drawing labels and in the chain table, not in the size table"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "groove_w"
+reason = "printed as drawing labels and in the chain table, not in the size table"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/series.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "key"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "series"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "bore_code"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "D"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "b2"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "t2"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "M"
+reason = "the shaft bore specification table, whose rows are ranges of bores; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "key"
+reason = "a note on p.1513; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "teeth"
+reason = "a note on p.1513; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "bore_code"
+reason = "a note on p.1513; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "M"
+reason = "a note on p.1513; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "meaning"
+reason = "a note on p.1513; pinned in tests/test_misumi_sp25b.py"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore_exceptions.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "from another document (S2); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "from another document (S2); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "from another document (S2); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels, a note and a chosen angle, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, a note and a chosen angle, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels, a note and a chosen angle, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "key"
+reason = "two cells of the size table side by side; both are compared there"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "item"
+reason = "two cells of the size table side by side; both are compared there"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "printed"
+reason = "two cells of the size table side by side; both are compared there"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "other"
+reason = "two cells of the size table side by side; both are compared there"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "why"
+reason = "two cells of the size table side by side; both are compared there"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/conflicts.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
