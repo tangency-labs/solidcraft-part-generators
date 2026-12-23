@@ -32,13 +32,13 @@
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"sketch": "NutSectionA", "distance": "nut_len", "operation": "new", "name": "NutABlock", "body_name": "Nut A"}},
 {"command": "solid.cylinder", "params": {"name": "NutDrillA", "diameter": "tap_drill", "height": "nut_h+2", "base": ["nut_a", "nut_len/2", -1], "axis": "Z", "operation": "cut", "targets": ["Nut A"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Nut A", "point": [13.65, 7.5, 0.8]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "nut_h", "name": "NutTapA", "from": ["nut_a", "nut_len/2", -500]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Nut A", "point": [13.65, 7.5, 0.8]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "nut_h", "name": "NutTapA", "from": [12.0, 7.5, -500.0]}},
 {"command": "sketch.create", "params": {"name": "NutSectionB", "plane": {"origin": [0, "nut_len", 0], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}}},
 {"command": "sketch.line", "params": {"points": [["nut_b-nut_low_w/2", 0], ["nut_b+nut_low_w/2", 0], ["nut_b+nut_w/2", "nut_chamfer"], ["nut_b+nut_w/2", "nut_step"], ["nut_b+nut_top_w/2", "nut_step"], ["nut_b+nut_top_w/2", "nut_h"], ["nut_b-nut_top_w/2", "nut_h"], ["nut_b-nut_top_w/2", "nut_step"], ["nut_b-nut_w/2", "nut_step"], ["nut_b-nut_w/2", "nut_chamfer"], ["nut_b-nut_low_w/2", 0]]}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"sketch": "NutSectionB", "distance": "nut_len", "operation": "new", "name": "NutBBlock", "body_name": "Nut B"}},
 {"command": "solid.cylinder", "params": {"name": "NutDrillB", "diameter": "tap_drill", "height": "nut_h+2", "base": ["nut_b", "nut_len/2", -1], "axis": "Z", "operation": "cut", "targets": ["Nut B"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Nut B", "point": [25.65, 7.5, 0.8]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "nut_h", "name": "NutTapB", "from": ["nut_b", "nut_len/2", -500]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Nut B", "point": [25.65, 7.5, 0.8]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "nut_h", "name": "NutTapB", "from": [24.0, 7.5, -500.0]}},
 {"command": "config.configure", "params": {"params": ["leg", "width", "end_t", "end_len", "mid_t", "back", "round_in", "round_out", "nut_w", "nut_top_w", "nut_len", "nut_h", "nut_step", "slant", "nut_low_w", "nut_chamfer", "tap_drill", "nut_a", "nut_b"], "features": []}},
 {"command": "config.row", "params": {"name": "HABLBS5", "values": {"param:leg": "27", "param:width": "6", "param:end_t": "2", "param:end_len": "15", "param:mid_t": "5.8", "param:back": "5.8", "param:round_in": "1", "param:round_out": "1", "param:nut_w": "7.8", "param:nut_top_w": "5.8", "param:nut_len": "15", "param:nut_h": "3", "param:nut_step": "1.6", "param:slant": "0.9", "param:nut_low_w": "5.7", "param:nut_chamfer": "0.9", "param:tap_drill": "3.3", "param:nut_a": "12", "param:nut_b": "24"}}}
 ]}

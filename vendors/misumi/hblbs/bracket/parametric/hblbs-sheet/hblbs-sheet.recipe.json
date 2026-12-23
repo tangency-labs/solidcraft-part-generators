@@ -22,9 +22,9 @@
 {"command": "solid.box", "params": {"name": "NotchRightBase", "length": "(width-neck_w)/2+1", "width": "neck_len+1", "height": "thick+1", "corner": ["neck_w/2", -1, -1], "operation": "cut", "targets": ["Main"]}},
 {"command": "solid.box", "params": {"name": "NotchRightUpright", "length": "(width-neck_w)/2+1", "width": "thick+1", "height": "neck_len+1", "corner": ["neck_w/2", -1, -1], "operation": "cut", "targets": ["Main"]}},
 {"command": "solid.cylinder", "params": {"name": "DrillUpright", "diameter": "tap_drill", "height": "thick+2", "base": [0, -1, "hole1"], "axis": "Y", "operation": "cut", "targets": ["Main"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [1.65, 1.15, 15.0]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "thick", "name": "TapUpright", "from": [0, -500, "hole1"]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [1.65, 1.15, 15.0]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "thick", "name": "TapUpright", "from": [0.0, -500.0, 15.0]}},
 {"command": "solid.cylinder", "params": {"name": "DrillBase", "diameter": "tap_drill", "height": "thick+2", "base": [0, "hole1", -1], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [1.65, 15.0, 1.15]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "thick", "name": "TapBase", "from": [0, "hole1", -500]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Main", "point": [1.65, 15.0, 1.15]}], "single_face_selection": true, "designation": "M4", "extent": "length", "length": "thick", "name": "TapBase", "from": [0.0, 15.0, -500.0]}},
 {"command": "config.configure", "params": {"params": ["leg", "width", "neck_w", "neck_len", "thick", "hole1", "bend_out", "bend_in", "tap_drill"], "features": []}},
 {"command": "config.row", "params": {"name": "HBLPBS5", "values": {"param:leg": "23", "param:width": "9", "param:neck_w": "5.5", "param:neck_len": "6", "param:thick": "2.3", "param:hole1": "15", "param:bend_out": "0.9", "param:bend_in": "0.5", "param:tap_drill": "3.3"}}}
 ]}
