@@ -83,7 +83,7 @@ source = ["S1"]
 source_text = "drawing"
 page = "1201"
 status = "approximate"
-note = "data/scaled.csv: the smallest result against every printed length of the figure, rounded down to 0.1"
+note = "data/scaled.csv: the smallest result over every printed length of the same figure in that direction (along the axis, or across it in either view), rounded down to 0.1"
 
 [[dimension]]
 id = 8

@@ -218,6 +218,10 @@ def mirrored(shape):
 
 
 class Data(unittest.TestCase):
+    def test_scaled_lengths(self):
+        # The smallest result over every printed length in the same direction, rounded down to 0.1 mm.
+        self.assertEqual(cat.SCALED, {'T_body': 30.5, 'Y_flange_t': 1.7, 'Y_hole': 5.3, 'Y_width': 50.0, 'H_flange_t': 5.5})
+
     def test_every_letter_as_printed(self):
         for code, values in PRINTED.items():
             part = GEN.parse(code)
