@@ -86,7 +86,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "1512 and 1513 section and detail N"
 status = "labelled"
-note = "data/drawing.csv tap_angle. The section of the 25B drawing prints a capital L at the tapped hole; the table column is the script l. The side the angle turns to follows from the arrangement of the views (third-angle projection)."
+note = "data/drawing.csv tap_angle. The section of the 25B drawing prints a capital L at the tapped hole; the table column is the script l. The detail shows the hub alone and names no viewing end, so the side the angle turns to is chosen and not verified."
 
 [[dimension]]
 id = 8
@@ -116,17 +116,17 @@ source = ["S1"]
 source_text = "printed table"
 page = "1513 size table"
 status = "published"
-note = "data/conflicts.csv. The pitch 9.525 gives 9.525 / sin(20 degrees) = 27.85. SP35B9 is refused; BSP35B9 is made."
+note = "data/conflicts.csv. The pitch 9.525 gives 9.525 / sin(20 degrees) = 27.85 and every other row follows that relation, so 27.5 is a misprint. Both are made with 27.85; nothing else in the row depends on Dp."
 
 [[dimension]]
 id = 11
-item = "Bore of the tapped holes: basic minor diameter, nominal minus 1.082532 x coarse pitch, M4 to M8"
+item = "Bore of the tapped holes: tap drill, nominal less coarse pitch, M4 to M8; 4.8 for M6 with a 5 mm keyway"
 value = ""
 source = ["S2"]
 source_text = "printed table"
 page = "2409 M x P (Coarse) table"
 status = "derived"
-note = "data/threads.csv; the page prints no tap drill. Never checked."
+note = "data/threads.csv; the page prints no tap drill. 6K5 is a choice: the 5.0 drill would just touch the walls of a 5 mm keyway. Never checked."
 
 [[dimension]]
 id = 12

@@ -1,5 +1,5 @@
 """Reader tables of the design, written from data/ (tools/tables): the types, the bores of each size, the keyways, the set screw
-exception, the bore of the tapped holes, the listed tooth counts and the declared conflict."""
+exception, the bore of the tapped holes, the listed tooth counts and the declared misprint."""
 from .catalogue import BORES, CONFLICTS, EXCEPTIONS, LISTED, SIZES, THREADS, TYPES, printed
 
 COLUMNS = {"types.csv": (TYPES, ["key", "series", "material", "surface", "page"]),

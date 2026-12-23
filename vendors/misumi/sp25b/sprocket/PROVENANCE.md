@@ -36,7 +36,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 8 | Offset between tooth tip and keyway: within 0.5 mm | 0.5 | S1 | 1512 and 1513 note beside the drawings | published |
 | 9 | Types, materials and surface treatments |  | S1 | 1512 and 1513 type tables | published |
 | 10 | Declared conflict: Dp of 9 teeth is 27.5 for SP35B and 27.85 for BSP35B |  | S1 | 1513 size table | published |
-| 11 | Bore of the tapped holes: basic minor diameter, nominal minus 1.082532 x coarse pitch, M4 to M8 |  | S2 | 2409 M x P (Coarse) table | derived |
+| 11 | Bore of the tapped holes: tap drill, nominal less coarse pitch, M4 to M8; 4.8 for M6 with a 5 mm keyway |  | S2 | 2409 M x P (Coarse) table | derived |
 | 12 | Tooth form: seat of the printed roller diameter on Dp, straight flanks at 30 degrees to the center line of the gap, tips on Do |  |  | not printed as dimensions | approximate |
 
 Data tables (every row cites a source id and page):
@@ -47,17 +47,17 @@ Data tables (every row cites a source id and page):
 - `data/drawing.csv`: 3 rows
 - `data/series.csv`: 2 rows
 - `data/sizes.csv`: 102 rows
-- `data/threads.csv`: 4 rows
+- `data/threads.csv`: 5 rows
 - `data/types.csv`: 5 rows
 
-Sources hash: `sha256:749be449301719e596ca0c5ff1316fa87f0c758634af43da1d7acb3c69dc1022` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:eb9335c1348aef1a85794bdea0b6fcaed46c6019b84a819564b9078d2bb78e79` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 30.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -69,8 +69,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The tooth form is appearance only (approximate): the page prints the number of teeth, Dp, Do and the plate width, and no tooth profile. Each gap is a roller seat centered on the pitch circle Dp with the printed roller diameter of the matching chain (3.3 or 5.08 mm) and two straight flanks at a chosen angle of 30 degrees to the gap's center line. Do not use the teeth for making a sprocket or for studying how the chain runs in.
 - The taper of the tooth tips and the round on the edge of the hub are drawn on the page without sizes and are not modeled: the plate and the hub have sharp edges.
 - The page allows an offset of up to 0.5 mm between tooth tip and keyway; a tooth is drawn exactly on the keyway. The page prints no such figure for the pilot bore S.
-- The bore of the two tapped holes is not printed. It is drawn with the basic minor diameter of the coarse thread, computed from the pitch. With the 10 mm and 12 mm bores the tapped hole over the keyway is wider than the keyway and also cuts its side walls.
-- The second tapped hole is drawn 120 degrees clockwise from the keyway, seen from the end of the hub. The page does not name the side its detail is seen from; it follows from the arrangement of the views.
+- The bore of the two tapped holes is not printed. It is drawn at the usual tap drill (M4 3.3, M5 4.2, M6 5.0, M8 6.8), except M6 with a 5 mm keyway, where 4.8 is chosen so that the hole does not just touch the keyway walls. With the 10 mm and 12 mm bores the tapped hole over the keyway is wider than the keyway and also cuts its side walls.
+- The second tapped hole is drawn 120 degrees clockwise from the keyway, seen from the end of the hub. The page prints the 120 degrees but does not settle the side: its detail shows only the hub and names no viewing end. The side is not verified.
+- The pitch diameter of SP35B9 is taken from the BSP35B9 row (27.85): the SP35B9 row prints 27.5, which does not fit the 9.525 mm pitch.
 - Tolerances are not modeled: bores are drawn at the nominal size. For the 25B pilot bore the page prints H8 in the table head and H7 in the drawing.
 - Material, surface treatment, the induction hardened tooth tips and the printed mass are stated or left out and are never checked. The set screws are not modeled.
 
@@ -81,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sp25b.sprocket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:749be449301719e596ca0c5ff1316fa87f0c758634af43da1d7acb3c69dc1022"
+  "sources_hash": "sha256:eb9335c1348aef1a85794bdea0b6fcaed46c6019b84a819564b9078d2bb78e79"
 }
 ```
 

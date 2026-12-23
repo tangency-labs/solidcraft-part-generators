@@ -2,8 +2,8 @@
 design's tables).
 
 The sides are named from the page, not from the recipe. The axis is X. The free face of the toothed plate is at x = 0 and the hub ends at
-x = L, on the +X side. The keyway, the tapped hole over it and a tooth tip are on +Y. The second tapped hole is 120 degrees clockwise from
-the keyway for someone who looks at the end of the hub, so it points toward -Y and -Z.
+x = L, on the +X side. The keyway, the tapped hole over it and a tooth tip are on +Y. The second tapped hole is 120 degrees from the keyway.
+The page does not settle to which side, so the side is not checked.
 """
 import math
 
@@ -103,9 +103,9 @@ def tapped(rows, part, faces, threads, src):
         ends.append(sorted(both, key=radius))
     from .catalogue import DRAWING
     for name, angle, start in (("over the keyway", 0.0, part.bore / 2 + part.key_t), ("in the plain wall", float(DRAWING["tap_angle"]), part.bore / 2)):
-        pair = min(ends, key=lambda e: abs(clockwise(e[1]) - angle), default=None)
-        note = "clockwise from the keyway, seen from the hub end"
-        rows.num(f"angle of the tapped hole {name}", angle, clockwise(pair[1]) if pair else None, .01, src, note)
+        pair = min(ends, key=lambda e: abs(abs(clockwise(e[1])) - angle), default=None)
+        note = "from the keyway, to either side"
+        rows.num(f"angle of the tapped hole {name}", angle, abs(clockwise(pair[1])) if pair else None, .01, src, note)
         rows.num(f"x of the thread {name}", x, pair[1][0] if pair else None, TOL, src)
         rows.num(f"the thread {name} ends at the outside of the hub", part.hub_d / 2, radius(pair[1]) if pair else None, THREAD_TOL, src)
         rows.num(f"the thread {name} starts at the " + ("keyway floor" if angle == 0 else "bore"), start, radius(pair[0]) if pair else None,
@@ -149,7 +149,9 @@ def evaluate(part, measurement, faces, edges, threads=()):
     tapped(rows, part, faces, threads, src)
     for name, note in (("tooth form: seat radius, flank and tip width", "not printed; the seat has the printed roller diameter, the flank angle is chosen"),
                        ("taper of the tooth tips and round of the hub edge", "drawn without a size; not modeled"),
-                       *([("bore of the tapped holes (tap drill)", "not printed; basic minor diameter of the thread")] if part.screw else [])):
+                       *([("bore of the tapped holes (tap drill)", "not printed; a usual tap drill, chosen"),
+                        ("side of the second tapped hole", "the page does not settle it; drawn clockwise from the keyway, seen from the hub end")]
+                      if part.screw else [])):
         rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate; never checked: " + note))
     return rows
 

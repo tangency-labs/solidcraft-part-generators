@@ -1,2 +1,2 @@
 key,item,printed,other,why,source,page,status
-SP35B9,Dp,27.5,27.85,The page prints Dp 27.5 for SP35B with 9 teeth and 27.85 for BSP35B with 9 teeth. The two rows are otherwise the same. The printed pitch 9.525 divided by sin(180/9 degrees) gives 27.85. SP35B9 is refused.,S1,1513,published
+SP35B9,Dp,27.5,27.85,"The page prints Dp 27.5 for SP35B with 9 teeth and 27.85 for BSP35B with 9 teeth. The two rows are otherwise the same. The printed pitch 9.525 divided by sin(180/9 degrees) gives 27.85. Every other row of both series follows that relation, so 27.5 is a misprint: SP35B9 is made with 27.85.",S1,1513,published

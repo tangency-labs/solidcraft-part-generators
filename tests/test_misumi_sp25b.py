@@ -289,10 +289,32 @@ class Printed(unittest.TestCase):
                          {'SP35B17-N-25': 6, 'BSP35B17-N-25': 6, 'SP35B17-N-24': 8, 'SP35B18-N-25': 8})
 
 
+    def test_the_misprinted_pitch_diameter_is_replaced_and_said(self):
+        for code in ('SP35B9-N-10', 'SP35B9-S-8'):
+            self.assertEqual(GEN.parse(code).pitch_d, 27.85, code)
+            self.assertEqual(solve(code)[0]['ref_d'], 27.85, code)
+            said = READER.parse(code)[0]['properties']['description']
+            self.assertIn('Dp 27.85 mm as printed for BSP35B9 (the SP35B9 row prints 27.5', said)
+        self.assertIn('Dp 27.85 mm, outside', READER.parse('BSP35B9-N-10')[0]['properties']['description'])
+
+    def test_the_tap_drills(self):
+        """A usual tap drill, except where it would be exactly as wide as the keyway."""
+        got = {c: solve(c)[0]['pilot'] for c in ('SP25B16-N-10', 'SP25B16-N-10K', 'SP25B25-N-16', 'SP35B17-N-17', 'SP35B17-N-25', 'SP35B18-N-25')}
+        self.assertEqual(got, {'SP25B16-N-10': 3.3, 'SP25B16-N-10K': 4.2, 'SP25B25-N-16': 4.8, 'SP35B17-N-17': 4.8, 'SP35B17-N-25': 5,
+                               'SP35B18-N-25': 6.8})
+
+    def test_the_groove_cut_stays_inside_the_roots(self):
+        box = next(c['params'] for c in RECIPE if c['command'] == 'sketch.line' and c['params'].get('closed'))['points']
+        for code in cat.all_codes():
+            names, off = solve(code)
+            if 'Groove' not in off:
+                self.assertLess(value(box[2][1], names), names['root_r'], code)
+
+
 class Codes(unittest.TestCase):
     REFUSED = {
-        'SP35B9-N-10': 'BSP35B9-N-10 (black oxide) is', 'SP35B9-S-8': '27.5 for SP35B and 27.85 for BSP35B', 'SP35B9-N-12': 'is not made',
-        'BSP35B16-S-9': 'SP35B16-S-9 (no black oxide) is', 'BSP35B9-S-8': 'not offered with the pilot bore S',
+        'SP35B9-N-12': 'printed: 10, 10K',
+        'BSP35B16-S-9': 'SP35B16-S-9 (no black oxide) is', 'BSP35B9-S-8': 'SP35B9-S-8 (no black oxide) is',
         'SSP35B9-N-10': 'listed: 10-18', 'SSP35B19-N-12': 'listed: 10-18, 20-24', 'SP25B15-N-10': 'listed: 16-26',
         'SP25B27-N-12': '27 teeth is not listed', 'SP25B16-S-10': 'write SP25B16-S-9, or SP25B16-N-10', 'SP25B16-S-8': 'write SP25B16-S-9',
         'SP25B16-N-9': 'the pilot bore is SP25B16-S-9', 'SP25B16-N-15': 'printed: 10, 10K, 12', 'SP25B22-N-10': 'printed: 12, 15',
@@ -309,7 +331,7 @@ class Codes(unittest.TestCase):
             self.assertEqual(solidcraft(code), (None, message), code)
 
     def test_the_suggested_codes_are_made(self):
-        for code in ('BSP35B9-N-10', 'SP35B16-S-9', 'SP25B16-S-9', 'SP25B16-N-10'):
+        for code in ('BSP35B9-N-10', 'SP35B9-S-8', 'SP35B16-S-9', 'SP25B16-S-9', 'SP25B16-N-10'):
             self.assertEqual(python(code), (code, None))
 
     def test_both_readers_agree_on_every_bore_and_every_number_of_teeth(self):
@@ -323,7 +345,7 @@ class Codes(unittest.TestCase):
     def test_every_offered_code(self):
         codes = cat.all_codes()
         self.assertEqual(len(codes), len(set(codes)))
-        self.assertEqual(len(codes), 696)
+        self.assertEqual(len(codes), 699)
         for code in codes:
             self.assertEqual(python(code), (code, None))
 
@@ -343,7 +365,7 @@ class Codes(unittest.TestCase):
         codes = listed_codes()
         self.assertLess(len(codes), 150)
         parts = [GEN.parse(c) for c in codes]
-        self.assertEqual({p.key for p in parts}, set(cat.SIZES) - {'SP35B9'})
+        self.assertEqual({p.key for p in parts}, set(cat.SIZES))
         self.assertEqual({f'{p.series}-{p.bore_code}' for p in parts if p.spec == 'N'}, set(cat.BORES))
 
 
@@ -375,7 +397,8 @@ class Model(unittest.TestCase):
             self.assertGreater(part.length - part.tap_off - names['pilot'] / 2, part.tooth_w + part.groove_w + .5, code)
             corner = gap(names)[2]
             self.assertGreater(math.atan2(corner[1], corner[0]) * part.outside_d / 2, .3, code)      # half the tip width
-            self.assertGreater(abs(names['pilot'] - names['key_b']), .05, code)       # the tapped hole never just touches the keyway walls
+            if part.screw:                                                              # never just touching the keyway walls
+                self.assertGreater(abs(names['pilot'] - names['key_b']), .19, code)
 
     def test_every_thread_is_picked_on_its_own_hole(self):
         """The pick and `from` are plain numbers; the pick lies on the hole as it is at that step, in the wall of the hub."""
@@ -415,7 +438,7 @@ class Checker(unittest.TestCase):
     def test_mirrored_models_fail(self):
         parts = built(self.CODE)
         self.assertEqual(failed(self.CODE, parts), set())
-        self.assertIn('angle of the tapped hole in the plain wall', failed(self.CODE, mirrored(parts, 2)))
+        self.assertEqual(failed(self.CODE, mirrored(parts, 2)), set())       # the side of the second tap is not on the page
         found = failed(self.CODE, mirrored(parts, 1))
         self.assertIn('t2 keyway floor above the shaft axis (+Y): D/2 + t2', found)
         self.assertIn('angle of the tapped hole over the keyway', found)
@@ -467,7 +490,7 @@ class Checker(unittest.TestCase):
     def test_what_is_not_printed_is_a_gap(self):
         rows = checker.evaluate(GEN.parse(self.CODE), *built(self.CODE)).rows
         gaps = ' '.join(r[1] for r in rows if label(r[0]) == 'GAP')
-        for word in ('tooth form', 'taper', 'hub edge', 'tap drill'):
+        for word in ('tooth form', 'taper', 'hub edge', 'tap drill', 'side of the second tapped hole'):
             self.assertIn(word, gaps)
 
 

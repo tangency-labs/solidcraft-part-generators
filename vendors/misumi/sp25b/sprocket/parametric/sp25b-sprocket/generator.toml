@@ -215,6 +215,12 @@ page = "2019 US p.1512"
 status = "needs_review"
 note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
 
+[rows."SP35B9"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Do, H, L and l; Dp 27.85 as printed for BSP35B9 (this row prints 27.5); the tooth form is approximate"
+
 [rows."SP35B10"]
 source = "S1"
 page = "2019 US p.1513"

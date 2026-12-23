@@ -43,17 +43,6 @@ fn spelled(items) {
     }
     text
 }
-fn conflict_problem(name, typ, teeth, spec, bore, page) {
-    let key = typ + teeth;
-    let text = name + ": the page prints two pitch diameters Dp for " + teeth;
-    text += " teeth, " + cell("conflicts", key, "printed");
-    text += " for " + typ + " and ";
-    text += cell("conflicts", key, "other") + " for B" + typ;
-    text += ", so " + key + " is not made ";
-    text += page;
-    if spec == "N" && offered(key, bore) { text += "; B" + name + " (black oxide) is"; }
-    text
-}
 fn pilot_problem(name, typ, teeth, bore, page) {
     let key = typ + teeth;
     let pilot = cell("sizes", key, "s_bore");
@@ -61,7 +50,6 @@ fn pilot_problem(name, typ, teeth, bore, page) {
         let near = typ.sub_string(1) + teeth;
         let text = name + ": " + typ;
         text += " is not offered with the pilot bore S " + page;
-        if table("conflicts", near, "printed") != () { return text; }
         text += "; " + near + "-S-";
         return text + cell("sizes", near, "s_bore") + " (no black oxide) is";
     }
@@ -103,7 +91,6 @@ fn problem(typ, teeth, spec, bore) {
         text += page + "; listed: ";
         return text + cell("lists", typ, "items");
     }
-    if table("conflicts", key, "printed") != () { return conflict_problem(name, typ, teeth, spec, bore, page); }
     if spec == "S" { return pilot_problem(name, typ, teeth, bore, page); }
     keyed_problem(name, key, bore, page)
 }
@@ -137,8 +124,16 @@ fn screw_size(typ, teeth, bore) {
 }
 fn describe(number, key, page) {
     let desc = "MISUMI " + number + " roller chain sprocket, 2019 US catalog p.";
-    desc += page + ". Pitch diameter Dp " + cell("sizes", key, "Dp");
-    desc += " mm, outside diameter Do " + cell("sizes", key, "Do");
+    desc += page + ". Pitch diameter Dp ";
+    if table("conflicts", key, "other") == () {
+        desc += cell("sizes", key, "Dp") + " mm";
+    } else {
+        desc += cell("conflicts", key, "other") + " mm as printed for B";
+        desc += key + " (the " + key;
+        desc += " row prints " + cell("conflicts", key, "printed");
+        desc += ", a misprint for the 9.525 mm pitch)";
+    }
+    desc += ", outside diameter Do " + cell("sizes", key, "Do");
     desc += " mm. The tooth form is not printed and is drawn approximately; the taper of the tooth tips and the rounded hub edge are not modeled.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
@@ -170,6 +165,7 @@ fn resolve(fields) {
         screw = screw_size(typ, teeth, bore);
         key_on = 1;
         tap_row = screw.to_string();
+        if screw == 6 && tnum("bores", size, "b2") == 5.0 { tap_row = "6K5"; }   // the 5.0 drill would just touch the keyway walls
         bore_text = cell("bores", size, "D") + " mm H7 with New JIS keyway " + cell("bores", size, "b2");
         bore_text += " x " + cell("bores", size, "t2") + " mm (N)";
     }

@@ -100,16 +100,11 @@ def problem(typ, teeth, spec, bore):
     row = SIZES[key]
     offered = printed(row["n_bores"]).split("|")
     pilot = printed(row["s_bore"])
-    if key in CONFLICTS:
-        clash = CONFLICTS[key]
-        text = (f"{name}: the page prints two pitch diameters Dp for {teeth} teeth, {printed(clash['printed'])} for {typ} and "
-                f"{printed(clash['other'])} for B{typ}, so {key} is not made {page}")
-        return text + (f"; B{name} (black oxide) is" if spec == "N" and bore in offered else "")
     if spec == "S":
         if pilot == "":
             near = typ[1:] + teeth
             text = f"{name}: {typ} is not offered with the pilot bore S {page}"
-            return text + ("" if near in CONFLICTS else f"; {near}-S-{printed(SIZES[near]['s_bore'])} (no black oxide) is")
+            return text + f"; {near}-S-{printed(SIZES[near]['s_bore'])} (no black oxide) is"
         if bore == pilot:
             return ""
         text = f"{name}: the pilot bore S of {key} is {pilot} mm {page}; write {key}-S-{pilot}"
@@ -147,7 +142,7 @@ def _sprocket(typ, teeth, spec, bore):
     odd = EXCEPTIONS.get(f"{kind['series']}-{teeth}-{bore}")
     grooved = row["GD"] not in ("", None)
     return Sprocket(code=f"{typ}{teeth}-{spec}-{bore}", key=row["key"], part_type=typ, series=kind["series"], teeth=int(teeth), spec=spec,
-                    bore_code=bore, bore=float(keyed["D"] if keyed else row["s_bore"]), pitch_d=float(row["Dp"]), outside_d=float(row["Do"]),
+                    bore_code=bore, bore=float(keyed["D"] if keyed else row["s_bore"]), pitch_d=float(CONFLICTS[row["key"]]["other"] if row["key"] in CONFLICTS else row["Dp"]), outside_d=float(row["Do"]),
                     tooth_w=float(series["tooth_w"]), hub_d=float(row["H"]), groove_d=float(row["GD"]) if grooved else 0.0,
                     groove_w=float(series["groove_w"]) if grooved else 0.0, length=float(row["L"]), tap_off=float(row["l"]),
                     key_b=float(keyed["b2"]) if keyed else 0.0, key_t=float(keyed["t2"]) if keyed else 0.0,
@@ -159,8 +154,6 @@ def all_codes():
     """Every code this generator makes."""
     out = []
     for key, row in SIZES.items():
-        if key in CONFLICTS:
-            continue
         if printed(row["s_bore"]):
             out.append(f"{key}-S-{printed(row['s_bore'])}")
         out += [f"{key}-N-{bore}" for bore in printed(row["n_bores"]).split("|")]

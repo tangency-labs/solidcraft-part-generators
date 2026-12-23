@@ -108,6 +108,8 @@ SP35B16-N-10
 SP35B17-N-25
 SP35B18-N-25
 # The thinnest walls: hub groove with the largest bore, smallest hub with the largest keyway; the pilot bore in a grooved hub.
+SP35B9-N-10K
+SP35B9-S-8
 BSP35B9-N-10K
 SP35B10-N-12
 SP35B12-N-17
@@ -121,11 +123,8 @@ SP25B17-N-10K
 BSP35B14-N-10
 BSP35B14-N-10K
 # Refused, with the reason both readers give.
-!SP35B9-N-10  # SP35B9-N-10: the page prints two pitch diameters Dp for 9 teeth, 27.5 for SP35B and 27.85 for BSP35B, so SP35B9 is not made (2019 US catalog p.1513); BSP35B9-N-10 (black oxide) is
-!SP35B9-N-12  # SP35B9-N-12: the page prints two pitch diameters Dp for 9 teeth, 27.5 for SP35B and 27.85 for BSP35B, so SP35B9 is not made (2019 US catalog p.1513)
-!SP35B9-S-8  # SP35B9-S-8: the page prints two pitch diameters Dp for 9 teeth, 27.5 for SP35B and 27.85 for BSP35B, so SP35B9 is not made (2019 US catalog p.1513)
 !BSP35B16-S-9  # BSP35B16-S-9: BSP35B is not offered with the pilot bore S (2019 US catalog p.1513); SP35B16-S-9 (no black oxide) is
-!BSP35B9-S-8  # BSP35B9-S-8: BSP35B is not offered with the pilot bore S (2019 US catalog p.1513)
+!BSP35B9-S-8  # BSP35B9-S-8: BSP35B is not offered with the pilot bore S (2019 US catalog p.1513); SP35B9-S-8 (no black oxide) is
 !SSP35B9-N-10  # SSP35B9-N-10: SSP35B with 9 teeth is not listed (2019 US catalog p.1513); listed: 10-18, 20-24, 30, 32, 40
 !SSP35B19-N-12  # SSP35B19-N-12: SSP35B with 19 teeth is not listed (2019 US catalog p.1513); listed: 10-18, 20-24, 30, 32, 40
 !SP25B15-N-10  # SP25B15-N-10: SP25B with 15 teeth is not listed (2019 US catalog p.1512); listed: 16-26, 28, 30, 32, 34-36, 38, 40

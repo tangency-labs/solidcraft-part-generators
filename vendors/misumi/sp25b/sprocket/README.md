@@ -12,7 +12,7 @@ included. Not made, endorsed or checked by MISUMI.
 | --- | --- | --- | --- |
 | `SP25B` | 1045 carbon steel or equivalent | 16-26, 28, 30, 32, 34-36, 38, 40 | 73 |
 | `SSP25B` | 304 stainless steel equivalent | 16-26, 28, 30, 32 | 39 |
-| `SP35B` | 1045 carbon steel or equivalent, induction hardened teeth tip | 10-26, 28, 30, 32, 34-36, 38, 40 | 256 |
+| `SP35B` | 1045 carbon steel or equivalent, induction hardened teeth tip | 9-26, 28, 30, 32, 34-36, 38, 40 | 259 |
 | `BSP35B` | 1045 carbon steel or equivalent, induction hardened teeth tip, black oxide | 9-26, 28, 30, 32, 34-36, 38, 40 | 233 |
 | `SSP35B` | 304 stainless steel equivalent | 10-18, 20-24, 30, 32, 40 | 95 |
 
@@ -27,18 +27,22 @@ The axis is X. The toothed plate runs from x = 0 to 2.8 (25B) or 4.3 mm (35B) an
 first tapped hole are on +Y.
 
 - **Printed and checked:** number of teeth, Dp, Do, H, L, script l, the plate width, bore D, keyway b2 x t2, thread size, the 120 degrees between the
-  tapped holes, and the hub groove 4.4 x GD of the 35B sprockets with 9 to 13 teeth.
+  tapped holes (not their side), and the hub groove 4.4 x GD of the 35B sprockets with 9 to 13 teeth.
 - **M6 instead of M8** for 17 teeth with the 25 mm bore, as the note on p.1513 says.
 - **Appearance only:** the tooth form. The page prints none. Each gap is a roller seat on Dp with the printed roller diameter of the chain, and two
   straight flanks at a chosen angle of 30 degrees.
-- **Not held by the page:** a tooth tip is drawn on the keyway; the page allows 0.5 mm between them. The side of the second tapped hole (clockwise from the
-  keyway, seen from the hub end) follows from the arrangement of the views.
-- **Not modeled:** the taper of the tooth tips, the rounded hub edge, tolerances and the set screws. The bore of the tapped holes is the computed minor
-  diameter of the thread, not a printed value.
+- **Not held by the page:** a tooth tip is drawn on the keyway; the page allows 0.5 mm between them. The side of the second tapped hole is not settled by the
+  page; it is drawn clockwise from the keyway, seen from the hub end, and not checked.
+- **Not modeled:** the taper of the tooth tips, the rounded hub edge, tolerances and the set screws. The bore of the tapped holes is not printed: it is drawn at the
+  tap drill (M4 3.3, M5 4.2, M6 5.0, M8 6.8), except M6 with a 5 mm keyway (4.8), where the 5.0 drill would just touch the keyway walls.
+
+## A misprint on the page
+
+- `SP35B9` prints Dp 27.5, `BSP35B9`, whose other sizes are the same, 27.85. The pitch 9.525 mm gives 27.85, as every other row does.
+  `SP35B9` is made with Dp 27.85 and its description says so.
 
 ## Refused
 
-- `SP35B9`: the page prints Dp 27.5 for it and 27.85 for BSP35B9, whose other sizes are the same. The pitch 9.525 mm gives 27.85. BSP35B9 is made.
 - The pilot bore S for BSP35B, which the page does not offer.
 - Any number of teeth or bore that the page does not print for the type; the refusal names the printed ones.
 
