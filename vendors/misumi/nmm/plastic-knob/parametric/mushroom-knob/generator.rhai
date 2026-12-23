@@ -1,7 +1,10 @@
 // MISUMI plastic knobs: 2019 US catalog pp.3220-3221. One row per type and printed size; src/catalogue.py gives the same words.
 fn text_of(tbl, key, column) {
     let value = table(tbl, key, column);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column); }
+    if value == () { let cell = tbl;
+        cell += "/" + key;
+        cell += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell); }
     value.to_string()
 }
 fn listed(items, wanted) {
