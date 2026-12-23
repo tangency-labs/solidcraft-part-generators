@@ -19,14 +19,15 @@ THREADS = read_csv(DATA / "threads.csv")
 TYPES = {r["key"]: r for r in read_csv(DATA / "types.csv")}
 TAPS = {r["key"]: float(r["value"]) for r in read_csv(DATA / "appearance.csv")}
 DIM = {r["key"]: float(r["value"]) for r in read_csv(DATA / "dimensions.csv")}
+KEYWAYS = {r["key"]: r for r in read_csv(DATA / "keyways.csv")}
 PAGE = "1360"
 LETTERS = "ABCDEFGHJKLMNPQRS"
 SPECS = ("HU", "PU", "NU", "WB", "H", "P", "N", "C", "V", "F", "Y")
 ALTERATIONS = ("KC90", "QSC", "QFC", "QTC", "ZTC", "ZFC", "ZSC", "SRG", "BTC", "NFC", "RFC", "LFC", "TPC", "SLH", "KSC", "KTC", "KFC", "BC", "FC")
 TEETH_TEXT = "14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 48, 50, 60, 72"
-FORMS = {"H": "H<d>", "HU": "HU<letter>", "P": "P<d>", "V": "V<d>-Z<Z>-J<J>", "F": "F<d>-Z<Z>-J<J>",
+FORMS = {"H": "H<d>", "HU": "HU<letter>", "P": "P<d>", "N": "N<d>", "V": "V<d>-Z<Z>-J<J>", "F": "F<d>-Z<Z>-J<J>",
          "Y": "Y<d>-Q<Q>-R<R>-S<S>-T<T>", "WB": "WB<d>-Q<Q>-R<R>-S<S>-T<T>"}
-RANGES = {"H": "h", "HU": "hu", "P": "p", "V": "v_d", "F": "v_d", "Y": "y_d", "WB": "y_d"}
+RANGES = {"H": "h", "HU": "hu", "P": "p", "N": "n", "V": "v_d", "F": "v_d", "Y": "y_d", "WB": "y_d"}
 HEAD = re.compile(r"^(ATPA|ATPB|ATPK|ATPN|ATPT|ATPP|ATP)([0-9]{2})(H[0-9]{3})-([A-Z])-([A-Z0-9.\-]+)$")
 INTEGER = re.compile(r"^[1-9][0-9]{0,2}$")
 LENGTH = re.compile(r"^[1-9][0-9]?(\.[0-9])?$")
@@ -64,6 +65,8 @@ class Pulley:
     screw_reach: float     # radius of the surface the tapped holes open on
     page: str = PAGE
     source: str = "S1"
+    key_b: float = 0.0     # N: keyway width, 0 without a keyway
+    key_t: float = 0.0     # N: keyway depth from the bore on the keyway center line
 
 
 def number(value):
@@ -125,13 +128,13 @@ def check_shape(name, count, shape):
 
 
 def check_spec(name, spec, shape):
-    if spec in ("N", "NU", "C"):
+    if spec in ("NU", "C"):
         raise ValueError(f"{name}: the keyed bore {spec} is not modeled: its keyway dimensions are on p.1338, not on p.{PAGE}")
     if spec == "PU":
         raise ValueError(f"{name}: the tapped inch bore PU is not modeled: the tapped hole table on p.{PAGE} is headed P / N / C and prints "
                          "no thread size for an inch bore")
     if spec == "":
-        raise ValueError(f"{name}: unknown shaft bore specification (2019 US catalog p.{PAGE}); offered here: H, HU, P, V, F, Y, WB")
+        raise ValueError(f"{name}: unknown shaft bore specification (2019 US catalog p.{PAGE}); offered here: H, HU, P, N, V, F, Y, WB")
     if spec == "V" and shape == "D":
         raise ValueError(f"{name}: the V bore is not available for the D shape (2019 US catalog p.{PAGE})")
     if spec == "F" and shape != "B":
@@ -171,13 +174,15 @@ def bore_mm(spec, value):
 
 def near_bore(spec, value, low, high, head):
     """A bore code next to a refused one, or "" when none is certain."""
-    if spec not in ("H", "HU", "P"):
+    if spec not in ("H", "HU", "P", "N"):
         return ""
     if spec == "HU":
         pick = low if LETTERS.index(value) < LETTERS.index(low) else high
     else:
         if spec == "P":
             high = str(min(int(high), 65))
+        if spec == "N":
+            high = str(min(int(high), 50))
         pick = low if int(value) < int(low) else high
     return f"; did you mean {head}{spec}{pick}?"
 
@@ -199,6 +204,14 @@ def check_thread(name, head, value):
     if thread_of(bore) is None:
         near = f"; did you mean {head}P65?"
         raise ValueError(f"{name}: no tapped hole size is printed for a {number(bore)} mm bore (the table gives 12, 13-17, 18-30, 31-46 and 47-65, p.{PAGE}){near}")
+
+
+def check_keyway(name, head, value):
+    bore = int(value)
+    if 51 <= bore <= 54:
+        raise ValueError(f"{name}: N bores of 51 to 54 mm cannot be manufactured (2019 US catalog p.{PAGE}); did you mean {head}N50?")
+    if value not in KEYWAYS:
+        raise ValueError(f"{name}: no keyway size is printed for a {value} mm bore (the New JIS table, European catalog p.1498, ends at 50N); did you mean {head}N50?")
 
 
 def check_stepped(name, row, spec, side, shape, bore, found, width_w, overall):
@@ -256,7 +269,11 @@ def parse(code: str, **opts) -> Pulley:
     width_w = float(size["part_w"])
     hub_length = size["l_14_36" if count <= 36 else "l_72" if count == 72 else "l_38_60"]
     overall = width_w if shape == "A" else float(hub_length)
-    tapped = spec == "P"
+    tapped = spec in ("P", "N")
+    key = None
+    if spec == "N":
+        check_keyway(name, head, value)
+        key = KEYWAYS[value]
     if tapped:
         check_thread(name, head, value)
     if spec in ("V", "F"):
@@ -285,4 +302,5 @@ def parse(code: str, **opts) -> Pulley:
         0.0 if shape == "D" else float(row["flange_f"]), 0.0 if shape == "D" else float(row["flange_t"]),
         float(row["e_d" if shape == "D" else "e_ab"]), hub_d, float(size["part_a"]), width_w, overall,
         float(size["recess_h"]) if shape == "D" else 0.0, thread["thread"] if thread else "", int(thread["size"]) if thread else 0,
-        TAPS["tap_hole_m" + thread["size"]] if thread else 0.0, screw_x, (od if shape == "A" else hub_d) / 2 if tapped else 0.0)
+        TAPS["tap_hole_m" + thread["size"]] if thread else 0.0, screw_x, (od if shape == "A" else hub_d) / 2 if tapped else 0.0,
+        key_b=float(key["b"]) if key else 0.0, key_t=float(key["t"]) if key else 0.0)

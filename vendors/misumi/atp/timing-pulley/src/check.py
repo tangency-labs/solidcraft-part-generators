@@ -78,6 +78,32 @@ def surfaces(faces):
     return coaxial, radial, planes
 
 
+def side_planes(faces):
+    """(axis 1 = Y or 2 = Z, centroid) of the flat faces whose normal is across the pulley axis."""
+    out = []
+    for face in faces:
+        normal, at = face.get("plane_normal"), face.get("centroid")
+        if normal and at:
+            out += [(axis, at) for axis in (1, 2) if abs(normal[axis]) > .999]
+    return out
+
+
+def keyway(rows, part, faces, holes, src):
+    """The keyway of the N bore: toward +Z, under one of the tapped holes."""
+    flat = side_planes(faces)
+    if not part.key_b:
+        rows.eq("no keyway", 0, len(flat), src)
+        return
+    floor = [at[2] for axis, at in flat if axis == 2]
+    walls = sorted(at[1] for axis, at in flat if axis == 1 and at[2] > 0)
+    rows.eq("keyway floor and two walls", 3, len(flat), src)
+    rows.num("t keyway floor above the bore center line (+Z)", part.bore / 2 + part.key_t, floor[0] if len(floor) == 1 else None, TOL,
+             "European p.1498")
+    rows.num("b keyway width", part.key_b, walls[-1] - walls[0] if len(walls) == 2 else None, TOL, "European p.1498")
+    rows.num("middle of the keyway", 0, (walls[-1] + walls[0]) / 2 if len(walls) == 2 else None, TOL, src)
+    rows.num("angle of the tapped hole over the keyway", 0, min((abs((h + 180) % 360 - 180) for h in holes), default=None), .1, src)
+
+
 def nearest(values, want):
     return min(values, key=lambda v: abs(v - want), default=None)
 
@@ -114,6 +140,7 @@ def evaluate(part, measurement, faces):
             rows.num(f"x of tapped hole face {index + 1} ({side})", part.screw_x, at[0], TOL, src)
         gap = abs(holes[1] - holes[0]) if len(holes) == 2 else None
         rows.num("angle between the two tapped holes", 120, min(gap, 360 - gap) if gap is not None else None, .1, src)
+    keyway(rows, part, faces, holes, src)
     rows.rows.append((GAP, "teeth, flange rim slant, shoulder end, drill of the tapped holes", "not printed", "-", "", src,
                       "appearance, approximate; never checked"))
     return rows

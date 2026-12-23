@@ -83,13 +83,13 @@ fn check_shape(name, count, shape) {
 }
 
 fn check_spec(name, spec, shape) {
-    if spec == "N" || spec == "NU" || spec == "C" {
+    if spec == "NU" || spec == "C" {
         no(name + ": the keyed bore " + spec + " is not modeled: its keyway dimensions are on p.1338, not on p.1360");
     }
     if spec == "PU" {
         no(name + ": the tapped inch bore PU is not modeled: the tapped hole table on p.1360 is headed P / N / C and prints no thread size for an inch bore");
     }
-    if spec == "" { bad(name + ": unknown shaft bore specification (" + page() + "); offered here: H, HU, P, V, F, Y, WB"); }
+    if spec == "" { bad(name + ": unknown shaft bore specification (" + page() + "); offered here: H, HU, P, N, V, F, Y, WB"); }
     if spec == "V" && shape == "D" { bad(name + ": the V bore is not available for the D shape (" + page() + ")"); }
     if spec == "F" && shape != "B" { bad(name + ": the F bore is for the B shape only (" + page() + ")"); }
     if (spec == "Y" || spec == "WB") && shape != "A" { bad(name + ": the " + spec + " bore is for the A shape only (" + page() + ")"); }
@@ -99,6 +99,7 @@ fn form(spec) {
     if spec == "H" { return "H<d>"; }
     if spec == "HU" { return "HU<letter>"; }
     if spec == "P" { return "P<d>"; }
+    if spec == "N" { return "N<d>"; }
     if spec == "V" || spec == "F" { return spec + "<d>-Z<Z>-J<J>"; }
     spec + "<d>-Q<Q>-R<R>-S<S>-T<T>"
 }
@@ -153,9 +154,10 @@ fn near_bore(spec, value, low, high, head) {
         let pick = if letter_at(value) < letter_at(low) { low } else { high };
         return "; did you mean " + head + spec + pick + "?";
     }
-    if spec != "H" && spec != "P" { return ""; }
+    if spec != "H" && spec != "P" && spec != "N" { return ""; }
     let top = high.parse_int();
     if spec == "P" && top > 65 { top = 65; }
+    if spec == "N" && top > 50 { top = 50; }
     let pick = if value.parse_int() < low.parse_int() { low.parse_int() } else { top };
     "; did you mean " + head + spec + pick + "?"
 }
@@ -187,6 +189,18 @@ fn check_thread(name, head, bore) {
         let near = "P65";
         let text = name + ": no tapped hole size is printed for a " + shown(bore) + " mm bore ";
         text += "(the table gives 12, 13-17, 18-30, 31-46 and 47-65, p.1360); did you mean " + head + near + "?";
+        bad(text);
+    }
+}
+
+fn check_keyway(name, head, value) {
+    let bore = value.parse_int();
+    if bore >= 51 && bore <= 54 {
+        bad(name + ": N bores of 51 to 54 mm cannot be manufactured (" + page() + "); did you mean " + head + "N50?");
+    }
+    if table("keyways", value, "b") == () {
+        let text = name + ": no keyway size is printed for a " + value + " mm bore ";
+        text += "(the New JIS table, European catalog p.1498, ends at 50N); did you mean " + head + "N50?";
         bad(text);
     }
 }
@@ -246,7 +260,7 @@ fn screws(p, spec, shape, bore, od, hub_d, w, overall) {
     p.screw = 0;
     p.screw_x = w / 2.0;
     p.screw_reach = od / 2.0;
-    if spec != "P" && spec != "PU" { return p; }
+    if spec != "P" && spec != "PU" && spec != "N" { return p; }
     let key = thread_row(bore);
     p.screw = table("threads", key, "size");
     if shape != "A" { p.screw_reach = hub_d / 2.0; }
@@ -291,11 +305,20 @@ fn resolve(fields) {
     let w = table("widths", width, "part_w").to_float();
     let overall = w;
     if shape != "A" { overall = hub_length(width, count).to_float(); }
-    if spec == "P" { check_thread(name, head, bore); }
+    if spec == "N" { check_keyway(name, head, value); }
+    if spec == "P" || spec == "N" { check_thread(name, head, bore); }
     if spec == "V" || spec == "F" { check_stepped(name, teeth, spec, shape, bore, found, w, overall); }
     if spec == "Y" || spec == "WB" { check_both(name, teeth, spec, bore, found, w); }
     let p = screws(steps(spec, found), spec, shape, bore, table("teeth", "T" + teeth, "od").to_float(), table("teeth", "T" + teeth, "hub_d").to_float(), w, overall);
     p.bore = bore;
+    p.key_on = 0;
+    p.key_b = 6.0;
+    p.key_t = 2.8;
+    if spec == "N" {
+        p.key_on = 1;
+        p.key_b = table("keyways", value, "b").to_float();
+        p.key_t = table("keyways", value, "t").to_float();
+    }
     p.overall = overall;
     p.flanged = if shape == "D" { 0 } else { 1 };
     p.hub = if shape == "B" { 1 } else { 0 };

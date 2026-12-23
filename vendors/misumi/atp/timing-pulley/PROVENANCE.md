@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Ordering codes
 
@@ -19,8 +19,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Timing Pulleys, H Type | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1360.pdf | 1360 and 1361 (one spread) |
+| S2 | MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions | https://de.misumi-ec.com/files/images/products/docs/gears.pdf | 1498 (right page of the first sheet of the PDF) |
 
-9 cited rows (1 approximate, 7 labelled, 1 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+10 cited rows (1 approximate, 7 labelled, 2 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -33,6 +34,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 6 | Inch bore letters |  | S1 | 1361 Inch Hole Specifications | labelled |
 | 7 | Types, materials, surface treatments |  | S1 | 1360 header table | published |
 | 8 | Tap drill of the tapped holes |  | S1 | 1360 (not printed) | approximate |
+| 9 | Keyway width b and depth t of the N bore (New JIS), 12 to 50 mm, from the bore on the keyway center line |  | S2 | 1498 N: New JIS (B1301) Keyway Dimensions; p.1360 names the N bore New JIS and refers to p.1338, which is not served | published |
 
 Data tables (every row cites a source id and page):
 
@@ -40,21 +42,22 @@ Data tables (every row cites a source id and page):
 - `data/conflicts.csv`: 1 rows
 - `data/dimensions.csv`: 10 rows
 - `data/inch.csv`: 17 rows
+- `data/keyways.csv`: 39 rows
 - `data/teeth.csv`: 25 rows
 - `data/threads.csv`: 5 rows
 - `data/types.csv`: 7 rows
 - `data/widths.csv`: 4 rows
 
-Sources hash: `sha256:25a1868d59d881f4434ae332f6ceaddd1e42d6b6c97f09c42cff0ed960eef572` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a22eebc9faec2866f74c12beb3b9e3e0072a0863d4de8a4be57741ac4cb755e2` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (7 rows agree, 2 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (7 rows agree, 2 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 9.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -64,7 +67,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The teeth are not drawn: the tooth zone is a plain cylinder at the printed O.D. (appearance, approximate). The tooth groove profile and the 12.7 mm pitch are not modeled; the pitch diameter P.D. is in the part description.
 - The flanges are straight discs of the printed diameter F and thickness (1.6 mm, 2.0 mm for 38 to 50 teeth) whose inner faces stand 2.5 mm inside the overall width W. The slant and edge rounds of the flange rim are not modeled, and the shoulder of diameter E runs out to W (appearance, approximate).
 - Tapped holes are drawn with the usual tap drill, which the page does not print. The page draws them 120 degrees apart (around 120 degrees on the A shape); which way round they sit is our choice.
-- Not offered: the keyed bores N, NU and C (their keyway dimensions are on p.1338, not on this page), the H300 width, the D shape at 50 teeth, the tapped inch bore PU (the tapped hole table is headed P / N / C) and tapped bores above 65 mm (no thread size is printed) and every alteration.
+- Not offered: the keyed bores NU and C (their keyway dimensions are on p.1338, not on this page), N bores above 50 mm (51 to 54 cannot be made; the keyway table ends at 50N), the H300 width, the D shape at 50 teeth, the tapped inch bore PU (the tapped hole table is headed P / N / C) and tapped bores above 65 mm (no thread size is printed) and every alteration.
+- The keyway of the N bore (New JIS) takes its width and depth from the table on the MISUMI European catalog p.1498, because the US keyway page p.1338 is not served; its corner radius is not modeled.
 - Mass, material and surface treatment are stated in the part properties and are not modeled; set screws are not included.
 
 ## Stamp stored on a placed part
@@ -74,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.atp.timing-pulley",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:25a1868d59d881f4434ae332f6ceaddd1e42d6b6c97f09c42cff0ed960eef572"
+  "sources_hash": "sha256:a22eebc9faec2866f74c12beb3b9e3e0072a0863d4de8a4be57741ac4cb755e2"
 }
 ```
 

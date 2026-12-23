@@ -59,7 +59,7 @@ def sweep():
                 if width != 'H150':
                     continue
                 side = 'a' if shape == 'A' else 'b'
-                for spec, column in (('H', 'h_'), ('P', 'p_'), ('HU', 'hu_'), ('PU', 'hu_')):
+                for spec, column in (('H', 'h_'), ('P', 'p_'), ('N', 'n_'), ('HU', 'hu_'), ('PU', 'hu_')):
                     if not row[column + side]:
                         continue
                     for end in row[column + side].split(':'):
@@ -120,7 +120,11 @@ class Readers(unittest.TestCase):
 
     def test_refusals_say_why_and_name_a_near_code(self):
         for code, words in (
-                ('ATP18H150-B-N20', 'keyway dimensions are on p.1338'),
+                ('ATP30H150-A-N52', 'did you mean ATP30H150-A-N50?'),
+                ('ATP30H150-A-N55', 'ends at 50N'),
+                ('ATP30H150-A-N56', 'did you mean ATP30H150-A-N50?'),
+                ('ATP18H150-B-N36', 'did you mean ATP18H150-B-N35?'),
+                ('ATP18H150-B-N11', 'did you mean ATP18H150-B-N12?'),
                 ('ATP18H150-B-C20', 'keyway dimensions'),
                 ('ATP18H150-B-NUJ', 'keyway dimensions'),
                 ('ATP18H300-A-H20', 'H300 is not offered'),
@@ -204,6 +208,44 @@ class Geometry(unittest.TestCase):
             part = python(code)[0]
             swapped = dataclasses.replace(part, **{a: getattr(part, b), b: getattr(part, a)})
             self.assertNotEqual(failures(swapped, *built(code)), [], (code, a, b))
+
+
+class Keyway(unittest.TestCase):
+    def test_every_n_bore_of_every_row_builds_and_passes(self):
+        """The floor stays inside the material and the screw over the keyway still has length."""
+        count = 0
+        for key, row in cat.TEETH.items():
+            for shape, side in (('A', 'a'), ('B', 'b'), ('D', 'b')):
+                if not row['n_' + side]:
+                    continue
+                low, high = map(int, row['n_' + side].split(':'))
+                for d in range(low, min(high, 50) + 1):
+                    code = f'ATP{key[1:]}H150-{shape}-N{d}'
+                    part, message = python(code)
+                    if not part:
+                        self.assertIn('shape', message, code)
+                        continue
+                    self.assertEqual(solidcraft(code)[1], None, code)
+                    self.assertEqual(failures(part, *built(code)), [], code)
+                    self.assertGreater(part.screw_reach - part.bore / 2 - part.key_t, 1, code)
+                    count += 1
+        self.assertGreater(count, 500)
+
+    def test_printed_keyways(self):
+        for d, printed in ((12, (4, 1.8)), (13, (5, 2.3)), (17, (5, 2.3)), (18, (6, 2.8)), (22, (6, 2.8)), (23, (8, 3.3)),
+                           (30, (8, 3.3)), (31, (10, 3.3)), (38, (10, 3.3)), (39, (12, 3.3)), (44, (12, 3.3)), (45, (14, 3.8)),
+                           (50, (14, 3.8))):
+            part = python(f'ATP40H100-D-N{max(d, 20)}')[0] if d >= 20 else python(f'ATP18H150-A-N{d}')[0]
+            self.assertEqual((part.key_b, part.key_t), printed, d)
+
+    def test_a_wrong_keyway_fails_the_check(self):
+        code = 'ATP18H150-B-N20'
+        part = python(code)[0]
+        measurement, faces = built(code)
+        for change in (dict(key_b=8.0), dict(key_t=3.3), dict(key_b=0.0, key_t=0.0)):
+            self.assertNotEqual(failures(dataclasses.replace(part, **change), measurement, faces), [], change)
+        mirrored = [dict(f, centroid=[*f['centroid'][:2], -f['centroid'][2]]) for f in faces]
+        self.assertNotEqual(failures(part, measurement, mirrored), [])
 
 
 class Recipe(unittest.TestCase):

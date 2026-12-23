@@ -30,14 +30,18 @@ The page prints no ordering example for `WB`; its form follows the column order 
 
 The pulley lies along X: the toothed body from x = 0 to W, the hub of the B and D shapes from W to L. Checked: W or L, the outside, hub,
 flange and shoulder or recess diameters, the 2.5 mm from each end to the flange, the flange thickness, the recess depth H, the bore and
-its steps with their depths and sides, and the position and angle of the tapped holes.
+its steps with their depths and sides, the keyway width and depth of the `N` bore, and the position and angle of the tapped holes.
+
+The `N` bore (p.1360: New JIS Keywayed Bore + Tap) takes b and t from the New JIS (B1301) table on the MISUMI European catalog p.1498,
+because the US keyway page p.1338 is not served. The keyway lies under one of the two tapped holes, as p.1360 draws it.
 
 Appearance, approximate (never checked): the teeth (a plain cylinder at the O.D.), the slant of the flange rim, the shoulder running out
 to W, and the tap drill of the tapped holes.
 
 ## Left out
 
-- The keyed bores `N`, `NU` and `C`: their keyway dimensions are on p.1338, not on this page.
+- The keyed bores `NU` and `C`: their keyway dimensions are on p.1338, not on this page.
+- `N` bores above 50 mm: 51 to 54 cannot be manufactured (p.1360) and the New JIS keyway table ends at 50N.
 - `H300`: printed in the dimension table but not in the part number table.
 - The D shape at 50 teeth: the table prints E (175) under 50 teeth, the note gives the parenthesized values to 38-48 teeth.
 - The tapped inch bore `PU`: the tapped hole table is headed P / N / C and prints no thread size for an inch bore.

@@ -42,7 +42,15 @@ def build(steps, configuration, extra):
             across = math.dist((x, y, z), (float(made['screw_x']), along * direction[1], along * direction[2]))
             assert math.isclose(across, radius, abs_tol=1e-6), 'the thread point is not on its hole'
             assert float(made['bore']) / 2 < along < float(made['screw_reach']), 'the thread point is beyond its hole'
-            assert math.isclose(number(p['length'], values), reach - values['bore'] / 2)
+            past = values.get('keyway_floor', values['bore'] / 2) if p['name'].startswith('Thread1') else values['bore'] / 2
+            assert past < reach and math.isclose(number(p['length'], values), reach - past)
+            continue
+        if kind == 'solid.box':             # the keyway: along X, key_b wide in Y, from the axis toward +Z
+            corner = [number(v, values) for v in p['corner']]
+            size = [number(p[k], values) for k in ('length', 'width', 'height')]
+            assert p['operation'] == 'cut' and corner[0] < 0 and corner[2] == 0 and min(size) > 0, p['name']
+            assert math.isclose(corner[1], -size[1] / 2)
+            values['keyway_half'], values['keyway_floor'] = size[1] / 2, size[2]
             continue
         assert kind == 'solid.cylinder', kind
         height, radius = number(p['height'], values), number(p['diameter'], values) / 2
@@ -88,6 +96,13 @@ def reply(steps, configuration, extra):
     for x, direction, radius, reach in holes:
         middle = (values['bore'] / 2 + reach) / 2
         faces.append({'cylinder': {'axis': list(direction), 'radius': radius}, 'centroid': [x, middle * direction[1], middle * direction[2]]})
+    if 'keyway_floor' in values:                # floor and walls face into the slot
+        length = max(x for c in cylinders for x in c[1:3] if x <= values['overall'])
+        half, floor, bore = values['keyway_half'], values['keyway_floor'], values['bore'] / 2
+        assert half < bore < floor
+        faces.append({'plane_normal': [0, 0, -1], 'centroid': [length / 2, 0, floor]})
+        for side in (-1, 1):
+            faces.append({'plane_normal': [0, -side, 0], 'centroid': [length / 2, side * half, (math.sqrt(bore ** 2 - half ** 2) + floor) / 2]})
     used = [(xs[i], xs[i + 1], rs[j + 1]) for i, j in cells]
     top = max(u[2] for u in used)
     box = {'min': [min(u[0] for u in used), -top, -top], 'max': [max(u[1] for u in used), top, top]}
