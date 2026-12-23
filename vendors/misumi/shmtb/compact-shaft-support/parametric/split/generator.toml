@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "split"
+id = "shmtb-split"
 name = "MISUMI compact split shaft support"
 license = "CC0-1.0"
 model = "split.sc"
