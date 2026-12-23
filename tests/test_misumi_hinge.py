@@ -129,7 +129,7 @@ class Printed(unittest.TestCase):
                          ['shot blasted', 'baked finish (black)', 'baked finish (silver metallic)'])
 
     def test_drawn_sizes_follow_from_the_readings(self):
-        """Smallest result against every printed height of the figure, or along L, or around R; rounded down to 0.1 mm (reading error 0.01)."""
+        """Smallest result against every printed height of the figure, or along L, or around R; rounded down to 0.1 mm (reading error 0.01; none for a depth)."""
         with (GEN.dir / 'data/readings.csv').open(newline='') as f:
             marks = list(csv.DictReader(f))
         for family, (letters, sizes) in PRINTED.items():
@@ -137,17 +137,19 @@ class Printed(unittest.TestCase):
             own = [m for m in marks if m['figure'] == figure]
             points = {m['name']: float(m['points']) for m in own}
             for key, values in sizes.items():
-                printed = {'L': 80, 'P': 43, 'K': 18.5, 'T': 8.1} if figure == 'cast' else {'T': 3.5, **dict(zip(letters.split(), values))}
+                printed = {'L': 80, 'P': 43, 'K': 18.5, 'T': 8.1, 'h': dict(zip(letters.split(), values)).get('h')} if figure == 'cast' else {'T': 3.5, **dict(zip(letters.split(), values))}
                 for m in own:
-                    if m['kind'] != 'feature':
+                    if m['kind'] not in ('feature', 'depth'):
                         continue
                     against = [n['name'] for n in own if n['kind'] == 'height'] if m['scaled_by'] == 'heights' else [m['scaled_by']]
                     exact = min(points[m['name']] * printed[a] / points[a] for a in against)
                     drawn = cat.DRAWN[family, key][m['name']]
-                    self.assertTrue(drawn <= exact + .01 + 1e-9 and drawn > exact - .1, (family, key, m['name'], exact, drawn))
+                    self.assertTrue(drawn <= exact + (0 if m['kind'] == 'depth' else .01) + 1e-9 and drawn > exact - .1, (family, key, m['name'], exact, drawn))
                     self.assertAlmostEqual(drawn * 10, round(drawn * 10), 9)
         self.assertEqual(cat.DRAWN['aluminum', '8'], {'knuckle': 31, 'pin_reach': 29.7, 'pin_out': 3.5, 'washer_t': 1, 'ring_end': 1.7,
                                                       'clearance': .5, 'pin_d': 5, 'washer_d': 10, 'ring_d': 9})
+        for key in ('6-5', '845-5', '8-6', '845-6'):     # the unprinted J1 depth: smallest scaling, never rounded up
+            self.assertEqual(cat.DRAWN['mixed', key]['wide_h'], 4.3, key)
 
 
 class Geometry(unittest.TestCase):

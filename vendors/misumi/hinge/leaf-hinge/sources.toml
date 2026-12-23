@@ -86,7 +86,7 @@ source = ["S1"]
 source_text = "measured from the drawing"
 page = "2940 and 2941 drawings"
 status = "measured"
-note = "data/readings.csv. Each size gets the smallest result against all printed heights of the same figure, rounded down to 0.1 mm; lengths along the axis scale with L. These are not printed dimensions."
+note = "data/readings.csv. Each size gets the smallest result against all printed heights of the same figure, rounded down to 0.1 mm; lengths along the axis scale with L. These are not printed dimensions. The J1 counterbore depth is a depth without a printed value: the drawn 2.680 against every printed height, the printed h of the same size's other counterbore (drawn 2.500) among them, rounded down with no reading tolerance."
 
 [[dimension]]
 id = 9

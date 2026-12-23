@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,11 +47,11 @@ Data tables (every row cites a source id and page):
 - `data/drawing.csv`: 11 rows
 - `data/heavy.csv`: 3 rows
 - `data/mixed.csv`: 5 rows
-- `data/readings.csv`: 38 rows
+- `data/readings.csv`: 39 rows
 - `data/slotted.csv`: 3 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:ba0d5763a7fd6e8700aa0c157fe27e5d1c6404a4d1712498fa55b334942c7b46` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:53a2d831efd97e6668deeb9c3985122230c0a1854949e769aa45a6bf785fbbef` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -60,7 +60,7 @@ Sources hash: `sha256:ba0d5763a7fd6e8700aa0c157fe27e5d1c6404a4d1712498fa55b33494
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Measured from the drawing, not printed dimensions (data/readings.csv): the lengths of the knuckles, the gaps between knuckles and leaves, the corner and front edge radii of SHHPSZ and the cast types, and the step in the back face of the cast types. The knuckles of SHPSNA divide L into four equal parts, as drawn.
 - Pin diameter and pin length of HHPNL and HHPNR, the washer, the retaining ring and the pin end below the lower knuckle (appearance, approximate). They are measured from the drawing, which has the size of No. 8; for No. 5 and 6 they are scaled and rounded down. Leave room below the hinge.
 - The countersinks of SHHPSZ, HHPNL and HHPNR are 90 degrees, as drawn; the page prints only the through and the countersunk diameter.
-- The counterbore depth in the J1/F1 half of HHPNDLK and HHPNDRK. The page prints h for the other half only; 4.4 mm is measured from the drawing.
+- The counterbore depth in the J1/F1 half of HHPNDLK and HHPNDRK. The page prints h for the other half only; this one is scaled from the drawing against every printed height, h of the size among them, and rounded down: 4.3 mm, where the same hole on other sizes prints 4.4.
 - The Z number pair of SHPSNA is read as width x overall length of the slot. The drawn slot has another proportion than the printed numbers.
 - The gap between pin and bore and the polyacetal bushings: the page prints neither, so the bore is drawn at the pin diameter and the bushings are left out.
 - The cap of the cast types is a plain disc of the knuckle diameter with the printed reference height (1.5) (appearance, approximate).
@@ -87,7 +87,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hinge.leaf-hinge",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ba0d5763a7fd6e8700aa0c157fe27e5d1c6404a4d1712498fa55b334942c7b46"
+  "sources_hash": "sha256:53a2d831efd97e6668deeb9c3985122230c0a1854949e769aa45a6bf785fbbef"
 }
 ```
 

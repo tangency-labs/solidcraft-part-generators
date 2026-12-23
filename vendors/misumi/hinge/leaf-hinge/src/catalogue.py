@@ -43,10 +43,11 @@ def drawn(figure, printed):
     heights = [name for name, m in marks.items() if m["kind"] == "height"]
     out = {}
     for name, mark in marks.items():
-        if mark["kind"] == "feature":
+        if mark["kind"] in ("feature", "depth"):
             against = heights if mark["scaled_by"] == "heights" else [mark["scaled_by"]]
             value = min(mark["points"] / marks[a]["points"] * printed[a] for a in against)
-            out[name] = math.floor(round((value + READING) * 10, 6)) / 10
+            slack = 0 if mark["kind"] == "depth" else READING          # an unprinted depth is never rounded up
+            out[name] = math.floor(round((value + slack) * 10, 6)) / 10
     return out
 
 
@@ -54,7 +55,7 @@ def _all_drawn():
     out = {}
     for family, rows in SIZES.items():
         for key, row in rows.items():
-            printed = CAST_FIGURE if family in ("cast", "mixed") else {**row, "T": row.get("T", DRAWING["aluminum_t"])}
+            printed = {**CAST_FIGURE, "h": row["h"]} if family in ("cast", "mixed") else {**row, "T": row.get("T", DRAWING["aluminum_t"])}
             out[family, key] = drawn("cast" if family == "mixed" else family, printed)
     return out
 

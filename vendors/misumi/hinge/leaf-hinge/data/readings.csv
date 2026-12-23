@@ -32,8 +32,9 @@ cast L,cast,L,height,48.7207,,printed height as drawn,S1,2941,measured
 cast P,cast,P,height,26.19,,printed height as drawn,S1,2941,measured
 cast K,cast,K,height,11.267,,printed height as drawn,S1,2941,measured
 cast T,cast,T,height,4.934,,printed height as drawn,S1,2941,measured
+cast h,cast,h,height,2.500,,"printed h as drawn (its own counterbore, 4.1 or 4.4 by size)",S1,2941,measured
 cast knuckle,cast,knuckle,feature,24.056,L,length of a knuckle,S1,2941,measured
 cast clear_edge,cast,clear_edge,feature,5.4211,heights,hinge axis to the edge of the leaf beside the knuckle of the other half,S1,2941,measured
 cast recess,cast,recess,feature,2.4375,heights,half width of the step in the back face under the hinge axis,S1,2941,measured
 cast corner_r,cast,corner_r,feature,1.827,heights,radius of the leaf corners and of the front edge along the outer side,S1,2941,measured
-cast wide_h,cast,wide_h,feature,2.68,heights,counterbore depth in the J1 leaf of HHPNDLK (its figure has the same scale),S1,2941,measured
+cast wide_h,cast,wide_h,depth,2.680,heights,counterbore depth in the J1 leaf of HHPNDLK (its figure has the same scale),S1,2941,measured

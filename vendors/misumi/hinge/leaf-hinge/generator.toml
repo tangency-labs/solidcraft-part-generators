@@ -106,7 +106,7 @@ not_guaranteed = [
   "Measured from the drawing, not printed dimensions (data/readings.csv): the lengths of the knuckles, the gaps between knuckles and leaves, the corner and front edge radii of SHHPSZ and the cast types, and the step in the back face of the cast types. The knuckles of SHPSNA divide L into four equal parts, as drawn.",
   "Pin diameter and pin length of HHPNL and HHPNR, the washer, the retaining ring and the pin end below the lower knuckle (appearance, approximate). They are measured from the drawing, which has the size of No. 8; for No. 5 and 6 they are scaled and rounded down. Leave room below the hinge.",
   "The countersinks of SHHPSZ, HHPNL and HHPNR are 90 degrees, as drawn; the page prints only the through and the countersunk diameter.",
-  "The counterbore depth in the J1/F1 half of HHPNDLK and HHPNDRK. The page prints h for the other half only; 4.4 mm is measured from the drawing.",
+  "The counterbore depth in the J1/F1 half of HHPNDLK and HHPNDRK. The page prints h for the other half only; this one is scaled from the drawing against every printed height, h of the size among them, and rounded down: 4.3 mm, where the same hole on other sizes prints 4.4.",
   "The Z number pair of SHPSNA is read as width x overall length of the slot. The drawn slot has another proportion than the printed numbers.",
   "The gap between pin and bore and the polyacetal bushings: the page prints neither, so the bore is drawn at the pin diameter and the bushings are left out.",
   "The cap of the cast types is a plain disc of the knuckle diameter with the printed reference height (1.5) (appearance, approximate).",

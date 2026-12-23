@@ -48,7 +48,7 @@ or lifted off.
   and from the lower end, hole, slot, countersink and counterbore sizes, leaf thickness, height of the hinge axis, knuckle radius, widths, heights,
   CR and R1, pin diameter of SHPSNA, SHHPSZ and the cast types, the cap (1.5).
 - **Read from the drawing** (`data/readings.csv`), because the page prints no size: knuckle lengths, the gaps between knuckles and leaves, the
-  corner radii of SHHPSZ and of the cast types, the step in the back face of the cast types, and the counterbore depth in the J1 leaf of HHPNDLK.
+  corner radii of SHHPSZ and of the cast types, the step in the back face of the cast types, and the counterbore depth in the J1 leaf of HHPNDLK (4.3 mm: a depth is never rounded up).
   Each size gets the smallest result against all printed heights of the same figure, rounded down to 0.1 mm; lengths along the axis scale with L.
 - **Approximate, appearance only:** pin diameter and length, washer and retaining ring of HHPNL and HHPNR, and the shape of the cap.
 - **Read as:** the slot size Z, two numbers, is width x overall length; the drawn slot has another proportion. The countersinks are 90 degrees, as
