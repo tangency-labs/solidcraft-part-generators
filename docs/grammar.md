@@ -571,3 +571,20 @@ swapped code), `LDC` in the second place or `RDC` in the first, and the keyways 
 | A-T | 8-2, 8-3, 10-3, 10-4, 12-3, 12-4.5, 15-3, 15-5, 20-4, 20-5.5, 25-4, 25-6 | p.2477 |
 
 A missing hyphen or a padded number (`8.0`) is refused with the code it stands for.
+
+## misumi.neth.circular-post
+
+`{type}{D}-{L}-F{F}[-G{G}][-SC{SC}]-M{M}-N{N}`, for example `ETKH15-210.5-F40-M6-N8` or `NETPS12-300-F40-G20-SC150-M8-N8`. Source: MISUMI FA
+catalog 2019 US, pp.2220 (one end threaded and one tapped, both ends threaded) and 2221 (both thread lengths configurable). L is the body
+only; SC runs from the body face at the M end.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `NETH`, `ETKH`, `PETH`, `SETH`, `NETL`, `ETKL`, `PETL`, `SETL`, `PETP`, `SETP`, each with `S` for wrench flats, and `NETPS`, `ETKPS` | pp.2220, 2221 |
+| D | 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50; 35 and up only for types starting with N, E or P | pp.2220, 2221 |
+| L | the range of D; 0.1 mm steps, 0.5 mm for D 5, 35, 40, 50; on the pp.2220 types at least N x 3 + 2 | pp.2220, 2221 |
+| F, G | the range of D in 0.5 mm steps; G only on the pp.2221 types | pp.2220, 2221 |
+| SC | wrench flat types only, 0.5 mm steps, up to the printed maximum and L - l1; on the pp.2220 types W - N at least 2 when L - SC is N x 3 or less | pp.2220, 2221 |
+| M, N | the threads listed for D | pp.2220, 2221 |
+
+Refused as not modeled: the alterations FC, HL, LKC, ND and MD.

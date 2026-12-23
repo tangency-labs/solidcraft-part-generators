@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+root_fillet,0.5,fillet where the M stud meets the body (R0.5),S1,2220,labelled
+tap_factor,2,full thread depth of the tapped end is N x 2,S1,2220,labelled
+stud_factor,1.5,right stud length of the L types is N x 1.5,S1,2220,labelled
