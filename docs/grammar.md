@@ -605,3 +605,25 @@ only; SC runs from the body face at the M end.
 | M, N | the threads listed for D | pp.2220, 2221 |
 
 Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
+
+## misumi.hok.knurled-knob
+
+Handwheels: `{type}{D}[-{d}]`, `{type}{D}-HC{d}` or `{type}{D}-SC{n}`, for example `HOK50-10`, `HOKP63-12`, `HBK50-HC10`. Knobs with a stud:
+`{type}{M}-{L}`, thick `{type}{M}-{L}-{A}`, for example `NOB3-10`, `NOBA4-6-7`. Tapped knobs: `{type}{M}`, thick `{type}{M}-{A}`, `NKMS{M}-MC`,
+for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| handwheel type | with set screw: HOK, HOKW, HOKS, HOKN, HOKNW, HOKNS; without: HBK, HBKW, HBKN, HBKNW, HBKNS; with slit: HOKP, HOKNP. N is without handle, W clear anodize, S stainless steel | p.3210 type table |
+| D, d | 40-8, 50-10, 63-12, 80-16; also 40-6, 50-8, 63-10, 80-12 for HOK and HOKN; D 40, 50, 63 with slit. d left out is the first value | p.3210 size table |
+| HC | bore in 1 mm steps: D 40: 8 to 12, 50: 10 to 15, 63: 12 to 20, 80: 16 to 24; not with slit | p.3210 Alterations |
+| SC | square hole in 1 mm steps: D 40 and 50: 10 to 12, 63: 10 to 15, 80: 10 to 23; the types without set screw only | p.3210 Alterations |
+| knob type, stud | NOB, NOOS, NOBB, NOOSF, stepped NKB, NKOS, NKBB, NKOSF; thick NOBA, NOOSA, NOBAB, NOOSAF, stepped NKBA, NKOSA, NKBAB, NKOSAF | p.3211 type tables |
+| knob type, tapped | NOM, NOMS, NOMB, stepped NKM, NKMS, NKMB; thick NOMA, NOMSA, NOMAB, stepped NKMA, NKMSA, NKMAB | p.3211 type tables |
+| M | 3, 4, 5, 6, 8, 10 | p.3211 |
+| L | the stock lengths of the size; 1 mm steps between the shortest and the longest for the types ending in F | p.3211 |
+| A | thick knobs only: the head thicknesses printed for the thread size | p.3211 |
+| MC | NKMS6, NKMS8 and NKMS10 | p.3211 Alteration |
+
+Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
+the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.

@@ -1,0 +1,127 @@
+# status: published = printed table; labelled = printed on the drawing; derived = scaled or calculated; approximate = appearance.
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "6971fa3bc9a717441ca9802c26fc760819c27d08254ec32f35d00a7dc8cab9b6"
+catalogue = "MISUMI FA catalog 2019 US: Knurled Handwheels; Knurled Knobs / Thick Knurled Knobs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3210.pdf"
+pages = "3210 (left half of the PDF page) and 3211 (right half)"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA catalog 2019 US: hexagon socket set screws, M x P (Coarse)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Handwheels: D, d, H, A, S, D1, Lr, h, P, B, G, M and mass of the four sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3210 size table"
+status = "published"
+note = "data/handwheels.csv. H = A + S in every row. Lr is the depth of the blind bore from the hub end; the small d is printed for HOK and HOKN only."
+
+[[dimension]]
+id = 2
+item = "Handwheels with slit: h1, W, X, Y, d1, d2, M1 of D 40, 50 and 63"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3210 size table, With Slit"
+status = "published"
+note = "data/slit.csv"
+
+[[dimension]]
+id = 3
+item = "Width of the slot along the hub of the slit types"
+value = "1.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "3210 With Slit Handle, view from the hub end"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Depth of the cross slit, scaled: drawn 12.80 pt from the top of the hub against every printed vertical length of the same drawing, smallest result per size, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "3210 With Slit Handle"
+status = "derived"
+note = "data/scaled.csv. Drawn D 34.21, D1 18.79, d 6.845, P 12.41, B 11.12, X 5.98, d1 7.26, d2 3.85 and M1 3.43 pt. The drawing is to scale for D 40. Not a printed dimension."
+
+[[dimension]]
+id = 5
+item = "Place of the clamp screw along the hub: the middle of h1"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3210 With Slit Handle"
+status = "derived"
+note = "The label reads h/2, which would be 3.25 mm for D 40 and put the d1 seat through the hub end. Drawn: 4.28 pt from the hub end at 0.855 pt/mm = 5.0 mm = h1/2."
+
+[[dimension]]
+id = 6
+item = "Handwheel types, handle, tap, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3210 type table"
+status = "published"
+note = "data/handwheel-types.csv. The cell for a stainless steel wheel with handle and without tap is a dash."
+
+[[dimension]]
+id = 7
+item = "Alterations HC (H8 bore, two set screw threads 2-M) and SC (square hole with corner chamfer C)"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawings"
+page = "3210 Alterations"
+status = "published"
+note = "data/hc.csv, data/hc-threads.csv, data/sc.csv, data/sc-corners.csv. The altered bore goes through; not applicable to the slit types. KC (keyway) is refused: the lines of its depth t end where the keyway walls meet the bore, the key standards count the same values from the top of the bore."
+
+[[dimension]]
+id = 8
+item = "Knobs: M, L, A, D, d, T, H, S and l of 6 thin and 22 thick sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3211 size tables"
+status = "published"
+note = "data/knobs.csv. H = A + S in every row; T is the length of a tapped knob without step."
+
+[[dimension]]
+id = 9
+item = "Knob types, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3211 type tables"
+status = "published"
+note = "data/knob-types.csv"
+
+[[dimension]]
+id = 10
+item = "Alteration MC: set screw thread in the boss of NKMS, S/2 from the boss end, M6, M8 and M10 only"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "3211 Alteration"
+status = "published"
+note = "data/mc.csv"
+
+[[dimension]]
+id = 11
+item = "Tap drills: nominal diameter less the coarse pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "calculated"
+page = "2409 M x P (Coarse)"
+status = "approximate"
+note = "data/threads.csv; the drill is not printed for these parts."

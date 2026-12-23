@@ -1,0 +1,17 @@
+key,group,step,L_form,longer,thick,material,surface,page
+NOB,thin,plain,stock,,NOBA,1215 carbon steel,buff polished chrome plating,3211
+NOOS,thin,plain,stock,NOOSF,NOOSA,303 stainless steel,brushed finish,3211
+NOBB,thin,plain,stock,,NOBAB,1215 carbon steel,black oxide,3211
+NOOSF,thin,plain,every mm,,NOOSAF,303 stainless steel,brushed finish,3211
+NKB,thin,stepped,stock,,NKBA,1215 carbon steel,buff polished chrome plating,3211
+NKOS,thin,stepped,stock,NKOSF,NKOSA,303 stainless steel,brushed finish,3211
+NKBB,thin,stepped,stock,,NKBAB,1215 carbon steel,black oxide,3211
+NKOSF,thin,stepped,every mm,,NKOSAF,303 stainless steel,brushed finish,3211
+NOBA,thick,plain,stock,,,1212 carbon steel,buff polished chrome plating,3211
+NOOSA,thick,plain,stock,NOOSAF,,303 stainless steel,brushed finish,3211
+NOBAB,thick,plain,stock,,,1212 carbon steel,black oxide,3211
+NOOSAF,thick,plain,every mm,,,303 stainless steel,brushed finish,3211
+NKBA,thick,stepped,stock,,,1212 carbon steel,buff polished chrome plating,3211
+NKOSA,thick,stepped,stock,NKOSAF,,303 stainless steel,brushed finish,3211
+NKBAB,thick,stepped,stock,,,1212 carbon steel,black oxide,3211
+NKOSAF,thick,stepped,every mm,,,303 stainless steel,brushed finish,3211

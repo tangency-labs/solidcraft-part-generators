@@ -1,0 +1,202 @@
+# Every configuration row once: 28 sizes as plain and as stepped knob, threaded and tapped, the MC alteration, and every handwheel shape.
+NOB3-10
+NOOS4-20
+NOBB5-16
+NOOSF6-11
+NOB8-20
+NOOS10-40
+NOBA3-10-5
+NOOSA3-10-6
+NOBAB3-10-8
+NOOSAF3-7-12
+NOBA4-6-7
+NOOSA4-16-9
+NOBAB4-10-11
+NOOSAF4-8-17
+NOBA5-20-8
+NOOSA5-16-10
+NOBAB5-10-12
+NOOSAF5-13-26
+NOBA6-20-10
+NOOSA6-30-13
+NOBAB6-16-15
+NOOSAF6-11-25
+NOBA8-20-12
+NOOSA8-30-15
+NOBAB8-20-30
+NOOSAF10-22-16
+NOBA10-25-20
+NOOSA10-40-40
+NKB3-10
+NKOS4-20
+NKBB5-16
+NKOSF6-11
+NKB8-20
+NKOS10-40
+NKBA3-10-5
+NKOSA3-10-6
+NKBAB3-10-8
+NKOSAF3-7-12
+NKBA4-6-7
+NKOSA4-16-9
+NKBAB4-10-11
+NKOSAF4-8-17
+NKBA5-20-8
+NKOSA5-16-10
+NKBAB5-10-12
+NKOSAF5-13-26
+NKBA6-20-10
+NKOSA6-30-13
+NKBAB6-16-15
+NKOSAF6-11-25
+NKBA8-20-12
+NKOSA8-30-15
+NKBAB8-20-30
+NKOSAF10-22-16
+NKBA10-25-20
+NKOSA10-40-40
+NOM3
+NOMS4
+NOMB5
+NOM6
+NOMS8
+NOMB10
+NOMA3-5
+NOMSA3-6
+NOMAB3-8
+NOMA3-12
+NOMSA4-7
+NOMAB4-9
+NOMA4-11
+NOMSA4-17
+NOMAB5-8
+NOMA5-10
+NOMSA5-12
+NOMAB5-26
+NOMA6-10
+NOMSA6-13
+NOMAB6-15
+NOMA6-25
+NOMSA8-12
+NOMAB8-15
+NOMA8-30
+NOMSA10-16
+NOMAB10-20
+NOMA10-40
+NKM3
+NKMS4
+NKMB5
+NKM6
+NKMS8
+NKMB10
+NKMA3-5
+NKMSA3-6
+NKMAB3-8
+NKMA3-12
+NKMSA4-7
+NKMAB4-9
+NKMA4-11
+NKMSA4-17
+NKMAB5-8
+NKMA5-10
+NKMSA5-12
+NKMAB5-26
+NKMA6-10
+NKMSA6-13
+NKMAB6-15
+NKMA6-25
+NKMSA8-12
+NKMAB8-15
+NKMA8-30
+NKMSA10-16
+NKMAB10-20
+NKMA10-40
+NKMS6-MC
+NKMS8-MC
+NKMS10-MC
+HOKN40-8
+HBKN40-8
+HBKNW40-HC12
+HBKNS40-SC10
+HOKNW50-10
+HBKN50-10
+HBKNW50-HC10
+HBKNS50-SC12
+HOKNS63-12
+HBKN63-12
+HBKNW63-HC13
+HOKN63-HC20
+HBKNS63-SC15
+HOKNW80-16
+HBKN80-16
+HOKNS80-HC16
+HBKNW80-HC24
+HBKNS80-SC23
+HOK40-8
+HBK40-8
+HBKW40-HC12
+HBK40-SC10
+HOKW50-10
+HBKW50-10
+HBK50-HC10
+HBKW50-SC12
+HOKS63-12
+HBK63-12
+HBKW63-HC13
+HOK63-HC20
+HBK63-SC15
+HOKW80-16
+HBKW80-16
+HOKS80-HC16
+HBK80-HC24
+HBKW80-SC23
+HOKNP40-8
+HOKNP50-10
+HOKNP63-12
+HOKP40-8
+HOKP50-10
+HOKP63-12
+# d left out: the page gives 8, 10, 12 or 16 mm.
+HOK40
+# Refused, with the reason both readers give.
+!HOK45-8  # HOK45-8: D 45 mm is not listed for HOK (2019 US catalog p.3210); listed: 40, 50, 63, 80
+!HOK40-7  # HOK40-7: d 7 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 6, 8
+!HBK40-6  # HBK40-6: d 6 mm is printed for HOK and HOKN only (2019 US catalog p.3210); HBK40-8 is offered
+!HOKW80-12  # HOKW80-12: d 12 mm is printed for HOK and HOKN only (2019 US catalog p.3210); HOKW80-16 is offered
+!HOK408  # HOK408: did you mean HOK40-8?
+!HOK40HC10  # HOK40HC10: did you mean HOK40-HC10?
+!HBKS40-8  # HBKS40-8: a stainless steel handwheel with handle and without tap is not offered (2019 US catalog p.3210); HBKNS40-8 is offered
+!HBK50-HC9  # HBK50-HC9: HC 9 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
+!HBK50-HC16  # HBK50-HC16: HC 16 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
+!HBK50-10-HC12  # HBK50-10-HC12: an alteration takes the place of d (2019 US catalog p.3210); HBK50-HC12 is offered
+!HBK40-KC10  # HBK40-KC10: the keyway KC is not modeled: the page draws its depth t from the edge of the bore wall, the key standards count the same t from the top of the bore (2019 US catalog p.3210)
+!HOK50-SC12  # HOK50-SC12: SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole (2019 US catalog p.3210); HBK50-SC12 is offered
+!HOKS50-SC12  # HOKS50-SC12: SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole (2019 US catalog p.3210)
+!HBK40-SC13  # HBK40-SC13: SC 13 mm is outside the printed range 10 to 12 mm for D 40 mm (2019 US catalog p.3210)
+!HBK80-SC24  # HBK80-SC24: SC 24 mm is outside the printed range 10 to 23 mm for D 80 mm (2019 US catalog p.3210)
+!HOKP80-16  # HOKP80-16: D 80 mm is not listed for HOKP (2019 US catalog p.3210); listed: 40, 50, 63
+!HOKP40-6  # HOKP40-6: d 6 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 8
+!HOKP50-HC10  # HOKP50-HC10: HC, KC and SC are not applicable to the types with slit (2019 US catalog p.3210)
+!HOKP408  # HOKP408: did you mean HOKP40-8?
+!NOB7-10  # NOB7-10: M7 is not listed (2019 US catalog p.3211); listed: 3, 4, 5, 6, 8, 10
+!NOB3  # NOB3: the stud length L is missing (2019 US catalog p.3211); printed for M3: 6, 10, 16
+!NOB310  # NOB310: did you mean NOB3-10?
+!NOB3-12  # NOB3-12: L 12 mm is not a stock length for M3 (2019 US catalog p.3211); listed: 6, 10, 16
+!NOOS3-12  # NOOS3-12: L 12 mm is not a stock length for M3 (2019 US catalog p.3211); listed: 6, 10, 16; NOOSF3-12 is offered
+!NOOSF3-17  # NOOSF3-17: L 17 mm is outside the printed range 6 to 16 mm for M3 (2019 US catalog p.3211)
+!NOB3-10-5  # NOB3-10-5: a thin knob takes no A, M3 has A 2.5 mm (2019 US catalog p.3211); NOBA3-10-5 is offered
+!NOBA4-6  # NOBA4-6: the head thickness A is missing (2019 US catalog p.3211); printed for M4: 7, 9, 11, 17
+!NOBA4-6-8  # NOBA4-6-8: A 8 mm is not listed for M4 (2019 US catalog p.3211); listed: 7, 9, 11, 17
+!NOBA4-20-7  # NOBA4-20-7: L 20 mm is not a stock length for M4 (2019 US catalog p.3211); listed: 6, 10, 16
+!NOOSAF3-11-5  # NOOSAF3-11-5: L 11 mm is outside the printed range 6 to 10 mm for M3 (2019 US catalog p.3211)
+!NOM7  # NOM7: M7 is not listed (2019 US catalog p.3211); listed: 3, 4, 5, 6, 8, 10
+!NOM3-10  # NOM3-10: a tapped knob takes no length L (2019 US catalog p.3211); NOM3 is offered
+!NOMA4  # NOMA4: the head thickness A is missing (2019 US catalog p.3211); printed for M4: 7, 9, 11, 17
+!NOMA4-6-7  # NOMA4-6-7: a tapped knob takes no length L (2019 US catalog p.3211); NOMA4-7 is offered
+!NOMA4-8  # NOMA4-8: A 8 mm is not listed for M4 (2019 US catalog p.3211); listed: 7, 9, 11, 17
+!NKM6-MC  # NKM6-MC: MC is printed for NKMS only (2019 US catalog p.3211); NKMS6-MC is offered
+!NKMS5-MC  # NKMS5-MC: MC is printed for M6, M8, M10 only (2019 US catalog p.3211)
+!NKMSA6-10-MC  # NKMSA6-10-MC: MC is printed for NKMS only (2019 US catalog p.3211); NKMS6-MC is offered
+!NKMS6MC  # NKMS6MC: did you mean NKMS6-MC?
+!NOB3-10X  # `NOB3-10X` is not a MISUMI knurled handwheel or knurled knob ordering code
+!NOB03-10  # `NOB03-10` is not a MISUMI knurled handwheel or knurled knob ordering code

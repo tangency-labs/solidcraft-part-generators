@@ -1,0 +1,774 @@
+# The two halves of one PDF page: handwheels on the left (p.3210), knobs on the right (p.3211). Merged cells are bounded by the painted lines.
+
+[[table]]
+csv = "data/handwheels.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(40|50|63|80)'
+key_header = "D"
+region = [150, 325, 545, 412]
+header_y = [401, 404]
+body_y = [328, 381]
+key_x = [150, 163.8]
+shared_distance = 17
+merged_columns = ["B", "G", "M"]
+anchors = ["h1", "Torque (Nm)"]
+[table.header_bands]
+"D" = [397, 399]
+"(Selectable)" = [405, 408]
+"Slit" = [405, 408]
+"d" = [392, 395]
+"h1" = [397, 399]
+"Torque (Nm)" = [390, 392]
+"Aluminum" = [393, 395]
+"Stainless" = [396, 398]
+[table.columns]
+"H" = "H"
+"A" = "A"
+"S" = "S"
+"D1" = "D1"
+"Lr" = "Lr"
+"h" = "h"
+"P" = "P"
+"B" = "B"
+"G" = "G"
+"M" = "M"
+"d_star" = "(Selectable)"
+"d_std" = "d"
+"d_slit" = "Slit"
+"mass_aluminum" = "Aluminum"
+"mass_stainless" = "Stainless"
+[table.rules.d_star]
+strip_prefix = ["*"]
+
+[[table]]
+csv = "data/slit.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(40|50|63)'
+key_header = "D"
+region = [150, 325, 545, 412]
+header_y = [397, 399]
+body_y = [340, 381]
+key_x = [150, 163.8]
+shared_distance = 17
+merged_columns = ["W", "d1", "d2", "M1"]
+anchors = ["h", "Torque (Nm)"]
+[table.header_bands]
+"h" = [401, 404]
+"M1" = [393, 395]
+"Torque (Nm)" = [390, 392]
+[table.columns]
+"h1" = "h1"
+"W" = "W"
+"X" = "X"
+"Y" = "Y"
+"d1" = "d1"
+"d2" = "d2"
+"M1" = "M1"
+[table.rules.M1]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/hc.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(40|50|63|80)'
+key_header = "D"
+region = [85, 82, 160, 116]
+[table.columns]
+"HC_min" = "HC (H8)"
+"HC_max" = "HC (H8)"
+[table.rules.HC_min]
+range_part = "min"
+[table.rules.HC_max]
+range_part = "max"
+
+[[table]]
+csv = "data/hc-threads.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{HC_min}Œ{HC_max}"
+row_pattern = '[0-9]+Œ[0-9]+'
+key_header = "HC (H8)"
+region = [85, 50, 160, 76]
+[table.columns]
+"M" = "M"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/sc.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(63|80)'
+key_header = "D"
+region = [415, 66, 465, 90]
+row_filter = { key = ["63", "80"] }
+[table.columns]
+"SC_min" = "SC"
+"SC_max" = "SC"
+[table.rules.SC_min]
+range_part = "min"
+[table.rules.SC_max]
+range_part = "max"
+
+[[table]]
+csv = "data/sc-corners.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{SC_min}Œ{SC_max}"
+row_pattern = '[0-9]+Œ[0-9]+'
+key_header = "SC"
+region = [466, 58, 540, 90]
+anchors = ["Tolerance"]
+[table.columns]
+"C" = "C"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '(3|4|5|6|8|10)'
+key_header = "M"
+region = [755, 440, 1130, 524]
+row_filter = { group = "thin" }
+header_y = [520, 524]
+header_x = { l = [1088, 1091], L_min = [858, 859] }
+body_y = [440, 510]
+key_x = [760, 772]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [518, 520]
+"in 1 mm Increment" = [515, 517]
+[table.columns]
+"D" = "D"
+"d" = "d"
+"A" = "A"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(5|6|8|12)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "3" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [232, 264]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(7|9|11|17)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "4" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [204, 232]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(8|10|12|26)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "5" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [175, 204]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(10|13|15|25)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "6" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [147, 175]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(12|15|30)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "8" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [126, 147]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[table]]
+csv = "data/knobs.csv"
+source = "S1"
+page = 3211
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '(16|20|40)'
+key_header = "A"
+region = [712, 104, 1130, 272]
+row_filter = { group = "thick", M = "10" }
+header_y = [270, 272]
+header_x = { l = [1086, 1088], L_min = [822, 823] }
+body_y = [104, 126]
+key_x = [880, 895]
+shared_distance = 26
+merged_columns = ["M", "D", "d", "S", "l", "L_min", "L_max"]
+anchors = ["Stationary", "in 1 mm Increment"]
+[table.header_bands]
+"Stationary" = [267, 269]
+"in 1 mm Increment" = [264, 266]
+[table.columns]
+"M" = "M"
+"D" = "D"
+"d" = "d"
+"T" = "T"
+"H" = "H"
+"S" = "S"
+"l" = "@l"
+"L_min" = "@L_min"
+"L_max" = "@L_min"
+[table.rules.L_min]
+range_part = "min"
+[table.rules.L_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheels.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheels.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheels.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/handwheels.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/hc.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mc.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mc.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mc.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mc.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sc.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slit.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "group"
+reason = "citation or key, not a printed dimension"
+
+[[unchecked]]
+csv = "data/knobs.csv"
+column = "L_stock"
+reason = "several cells side by side; typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "HC_min"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/hc-threads.csv"
+column = "HC_max"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "SC_min"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sc-corners.csv"
+column = "SC_max"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/mc.csv"
+column = "MC"
+reason = "three small cells next to the drawing; typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "label on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "label on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "slit_depth"
+reason = "scaled from the drawing, not printed; calculated again in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "note"
+reason = "scaled from the drawing, not printed; calculated again in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "the coarse pitch of S2 and the difference to the nominal diameter; typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "drill"
+reason = "the coarse pitch of S2 and the difference to the nominal diameter; typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "design"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "group"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "step"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "L_form"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "material"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/knob-types.csv"
+column = "surface"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "design"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "handle"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "tapped"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "small_d"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "untapped"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "material"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "surface"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
+
+[[unchecked]]
+csv = "data/handwheel-types.csv"
+column = "handle_material"
+reason = "words, not numbers; the types are typed a second time in tests/test_misumi_hok.py"
