@@ -33,6 +33,6 @@ A nut along the X axis: the flange end face at x = 0, the pilot boss toward +X.
 - **Printed and checked:** D (pilot), L1, D1, T, K, P.C.D., the hole or slot angles, the C0.5 chamfers and the R0.4 at the boss. On
   `MTSPNR` the two flats are D apart and the holes lie between them; on `MTSQR` each slot ends 35 degrees each side of its middle.
 - **Appearance, approximate:** the threaded hole is a plain bore at d minus the pitch, the diameter the front view draws. The pitch and
-  the hand are in the part properties. A right-hand and a left-hand nut of one size have the same solid.
+  the hand are stated in the part description. A right-hand and a left-hand nut of one size have the same solid.
 - **Left out:** the identification mark of `MTRFR`, which is drawn without a size.
 - **Not checked:** the fit h8 (the nominal D is drawn), the printed mass (no density is printed) and the material.

@@ -7,6 +7,7 @@ or the slot center line. The threaded hole is a plain bore whose diameter is not
 value. The volume ties the features together.
 """
 import math
+import re
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure, uniq
 
@@ -91,6 +92,12 @@ def volume(part):
     return v
 
 
+def stated_thread(description):
+    """The thread as the part's description states it ("Thread: ... ."), else None."""
+    found = re.search(r"Thread: (.*?)\.(?= |$)", description or "")
+    return found.group(1) if found else None
+
+
 def evaluate(part, measurement, faces, edges, metadata):
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
@@ -152,7 +159,7 @@ def evaluate(part, measurement, faces, edges, metadata):
     rows.num("volume of the nominal shape", nominal, body.get("volume_mm3"), nominal * 1e-4, src, "derived from the printed values; mm3")
     meta = metadata.get("metadata") or metadata
     rows.eq("part number", part.code, meta.get("part_number"), "-")
-    rows.eq("screw size, pitch and hand of the thread", part.thread_size, meta.get("thread_size"), src, "the solid is the same for either hand")
+    rows.eq("screw size, pitch and hand of the thread", part.thread_size, stated_thread(meta.get("description")), src, "the solid is the same for either hand")
 
     unprinted = "appearance, approximate; never checked"
     rows.rows.append((GAP, "threaded hole diameter and thread form", f"d - pitch = {part.bore_d:g}", "-", "", src, "a plain bore; " + unprinted))
