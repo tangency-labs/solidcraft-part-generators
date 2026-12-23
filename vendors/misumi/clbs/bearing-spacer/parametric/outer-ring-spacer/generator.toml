@@ -1,0 +1,216 @@
+format = "solidcraft-generator/2"
+id = "outer-ring-spacer"
+name = "MISUMI CLBS and CLBT bearing spacers for the outer ring"
+license = "CC0-1.0"
+model = "outer-ring-spacer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CLBS", "CLBSB", "CLBSM", "CLBSS", "CLBT", "CLBTB", "CLBTM", "CLBTS"] }
+outer_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{outer_code}\-{length_code}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."7"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."11"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."14"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."19A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."21"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."24A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."26"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."26A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."28"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."32A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."37A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."42"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."42A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."47"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."47A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."52"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."52A"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."55"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."62"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"
+
+[rows."70"]
+source = "S1"
+page = "2019 US p.1065"
+status = "needs_review"
+note = "Printed D, d, their limits, L range and chamfer (drawing on p.1064); drawn at the middle of the limits of d and D"

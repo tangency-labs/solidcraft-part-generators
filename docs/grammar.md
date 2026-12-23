@@ -106,6 +106,20 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
+## misumi.clbs.bearing-spacer
+
+`{type}{D}-{L}[-{alteration}]`, for example `CLBS19-25.4` or `CLBS19-25.4-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | negative L tolerance: CLBS (aluminum alloy), CLBSB (carbon steel, black oxide), CLBSM (carbon steel, nickel plated), CLBSS (stainless steel); positive L tolerance: CLBT, CLBTB, CLBTM, CLBTS in the same order | p.1064 |
+| D | 33 of the 34 printed sizes, 6 to 70; the letter A (19A, 24A, 26A, 32A, 37A, 42A, 47A, 52A) is part of the size and names the larger bore; D 70 not in stainless steel | p.1065 size table |
+| L | 0.1 mm steps, inside the range printed for the size: from 1 or 3 to 50 or 100 mm; CLBSS and CLBTS 42A only to 25 mm | p.1065 size table |
+| alteration | LKC with the negative tolerance types, UKC with the positive ones | p.1065 |
+
+Refused: any D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
+material, and D 37, whose printed d 34 and Dh 32 contradict each other (not modeled).
+
 ## misumi.clbu.bearing-spacer
 
 `{type}{d}-{D}-{L}[-{alteration}]`, for example `CLBU10-17-33.5` or `CLBU10-17-26.3-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
@@ -117,8 +131,8 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 | L | 0.1 mm steps, inside the range printed for the pair: from 1, 2 or 3 to 50 or 100 mm; CLBUS and CLBPS 25-31 only to 25 mm | p.1064 size table |
 | alteration | LKC with the negative tolerance types, UKC with the positive ones | p.1065 |
 
-Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
-material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
+Refused: any d, D or L the page does not print (the refusal names the printed list or range), and a size with a dash or an empty
+cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-spacer`.
 
 ## misumi.funt.fine-u-nut
 
