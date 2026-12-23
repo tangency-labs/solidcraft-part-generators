@@ -1,0 +1,58 @@
+id = "misumi.stwn.external-ring"
+name = "MISUMI external retaining rings and E-rings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STWN20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Retaining ring", "E-ring", "STWN", "STWS", "NETW", "NETWS"]
+keywords = ["retaining ring", "circlip", "external circlip", "C-ring", "snap ring", "E-clip"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "c-ring"
+generator  = "stwn-c-ring"
+pattern    = '^(?P<type>STWN|STWS)(?P<size>[1-8]\d)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["STWN20", "STWS80", "STWN10"]
+negative_examples = ["STWN", "STWN6", "RTWN20"]
+
+[[declares.matches]]
+id         = "c-ring-slot"
+generator  = "stwn-c-ring-slot"
+pattern    = '^(?P<type>STWN|STWS)(?P<size>[3-8])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["STWN3", "STWS6", "STWN8"]
+negative_examples = ["STWN9", "STWN20", "NETW6"]
+
+[[declares.matches]]
+id         = "e-ring"
+generator  = "stwn-e-ring"
+pattern    = '^(?P<type>NETWS|NETW)(?P<size>\d(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["NETW9", "NETWS1.5", "NETW2.5"]
+negative_examples = ["NETW", "NETW10", "STWN9"]
+
+[inputs]
+part_type = { choices = ["STWN", "STWS", "NETW", "NETWS"] }
+size_code = { choices = ["1.2", "1.5", "2", "2.5", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "28", "29", "30", "32", "35", "40", "45", "50", "52", "60", "80"] }
+
+[guarantee]
+not_guaranteed = [
+  "C-rings: modeled free (not stretched over the shaft) with the printed d3, t, b, a and d0. b and a are printed as approximate and d0 as a minimum. The gap between the jaws is scaled from the drawing and narrower than on many real rings; the outer outline, the ear outline and the hole or slot position are appearance.",
+  "E-rings: modeled free with the printed d, D, H and t. The relief pockets, the width of the three contact lands and the angle of the jaw faces are appearance.",
+  "The shaft and groove values d1, d2, m, n and the clearance d4 are data, not modeled, and printed tolerances are not modeled.",
+  "Only the sizes printed on 2019 US p.2459 are accepted."
+]

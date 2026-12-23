@@ -1,0 +1,42 @@
+# External ring and E-ring recipe rows against data/*.csv.
+[[rows]]
+designs = ["stwn-c-ring"]
+data = "large.csv"
+codes = ["STWN{key}"]
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+d3 = "d3"
+t = "t"
+b = "b"
+a = "a"
+d0 = "d0"
+gap = "scaled.value"
+
+[[rows]]
+designs = ["stwn-c-ring-slot"]
+data = "small.csv"
+codes = ["{key}"]
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+d3 = "d3"
+t = "t"
+b = "b"
+a = "a"
+d0 = "d0"
+gap = "scaled.value"
+
+[[rows]]
+designs = ["stwn-e-ring"]
+data = "ering.csv"
+codes = ["NETW{key}"]
+[rows.values]
+ring_d = "d"
+ring_od = "D"
+open_h = "H"
+t = "t"

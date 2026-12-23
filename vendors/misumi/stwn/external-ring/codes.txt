@@ -1,0 +1,106 @@
+# Codes CI builds and checks. `CODE` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every ring No. of every type.
+
+STWN3
+STWN4
+STWN5
+STWN6
+STWN7
+STWN8
+STWS4
+STWS5
+STWS6
+STWS7
+STWS8
+STWN10
+STWN11
+STWN12
+STWN13
+STWN14
+STWN15
+STWN16
+STWN17
+STWN18
+STWN19
+STWN20
+STWN21
+STWN22
+STWN23
+STWN24
+STWN25
+STWN26
+STWN28
+STWN29
+STWN30
+STWN32
+STWN35
+STWN40
+STWN45
+STWN50
+STWN52
+STWN60
+STWN80
+STWS10
+STWS11
+STWS12
+STWS13
+STWS14
+STWS15
+STWS16
+STWS17
+STWS18
+STWS19
+STWS20
+STWS21
+STWS22
+STWS23
+STWS24
+STWS25
+STWS26
+STWS28
+STWS29
+STWS30
+STWS32
+STWS35
+STWS40
+STWS45
+STWS50
+STWS52
+STWS60
+STWS80
+NETW1.2
+NETW1.5
+NETW2
+NETW2.5
+NETW3
+NETW4
+NETW5
+NETW6
+NETW7
+NETW8
+NETW9
+NETWS1.2
+NETWS1.5
+NETWS2
+NETWS2.5
+NETWS3
+NETWS4
+NETWS5
+NETWS6
+NETWS7
+NETWS8
+NETWS9
+
+!STWN9       # no No. 9 ring
+!STWS3       # stainless starts at No. 4; STWN3 is spring steel
+!STWN27      # no No. 27 ring
+!STWN37      # No. 37 is an internal ring size only
+!STWN2       # below the first size
+!STWS90      # above the last size
+!STWN08      # No. 8 is written 8
+!NETW10      # no E-ring above No. 9
+!NETW1       # no No. 1 E-ring
+!NETWS3.5    # no No. 3.5 E-ring
+!NETW2.0     # No. 2 is written 2
+!STWN20-1    # ring codes take no suffix
+!STW10       # not a type on the page
