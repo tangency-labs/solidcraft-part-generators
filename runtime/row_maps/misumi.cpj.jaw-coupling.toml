@@ -1,0 +1,16 @@
+# Every configuration row against data/sizes.csv (p.1116). CPJ14x2 is the D 14 row with one set screw per hub.
+[[rows]]
+designs = ["cpj-jaw-coupling"]
+match = '(?P<base>CPJK?\d\d)(?:x2)?'
+data = "sizes.csv"
+key = "{key}"
+find = "{base}"
+[rows.values]
+D = 'D'
+L = 'L'
+hub_len = 'l'
+gap = 'C'
+spider = 'B'
+F = 'F'
+[rows.unchecked]
+tap = "appearance: tap drill"

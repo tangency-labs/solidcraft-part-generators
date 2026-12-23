@@ -772,6 +772,22 @@ and `-YC` on an aluminum type, each with the codes offered instead. A code witho
 
 Refused: any other D or B. A code without B or without a hyphen is answered with the real code.
 
+## misumi.cpj.jaw-coupling
+
+`<type><D>-<spacer>-<d1>-<d2>` for a jaw coupling with set screws, for example `CPJ30-WH-8-10` or `CPJ14-BL-LDC3.175-RDC5`. Source: MISUMI FA
+catalog 2019 US, pp.1116 and 1117.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `CPJ` (round bores), `CPJK` (keyed bores) | p.1116 |
+| D | 14, 20, 30, 40 (`CPJ`); 30, 40 (`CPJK`) | p.1116 size tables |
+| spacer | `BL`, `WH`, `RD` | p.1116 |
+| d1, d2 | a bore the size table lists for D, written as printed; `CPJ` also `LDC<size>` / `RDC<size>`: 1 mm steps and 3.175, 4.5, 9, 12.7, 15.875 inside the printed range; d1 ≤ d2 | pp.1116, 1117 |
+
+Refused: D 55, 65, 80 and 104 as not modeled (no view shows their screws), an unlisted D or bore (naming the printed list and, where it
+can be ordered, the `LDC` or `RDC` spelling), `GR` below D 55, d1 larger than d2 (with the swapped code), `LDC` or `RDC` on `CPJK` or in the
+wrong place, and `LDC3.5` / `RDC5.5`, which the page's example writes but its text does not offer.
+
 ## misumi.cpdw.disc-coupling
 
 `<type><D>-<d1>-<d2>` for a clamping disc coupling, for example `CPDW40-12-14` or `CPDD40-LDC8.5-14`. Source: MISUMI FA catalog 2019 US, p.1096.
