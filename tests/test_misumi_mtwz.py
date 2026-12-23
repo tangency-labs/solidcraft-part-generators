@@ -256,8 +256,12 @@ class Shapes(unittest.TestCase):
             floors = [f for f in model.faces['Stop plate'] if f.get('plane_normal') == [-1, 0, 0]
                       and abs(f['centroid'][0] - end) < .001]
             self.assertEqual(len(floors), 1, code)
-            floors[0]['centroid'][1] -= 1.5                       # the relief arc's bite moves the centroid
+            floors[0]['centroid'][1] -= .3                        # the relief arc's bite, -S and -CP
+            floors[0]['centroid'][2] -= .35                       # the slot above the bore, every plate
             self.assertNotIn(row, failures(model.part, model.measurement(), model.faces), code)
+            floors[0]['centroid'][1] -= 1.5                       # a recess off the axis
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
+            floors[0]['centroid'][1] += 1.5
             floors[0]['centroid'][0] += .5
             self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
             model.faces['Stop plate'].remove(floors[0])

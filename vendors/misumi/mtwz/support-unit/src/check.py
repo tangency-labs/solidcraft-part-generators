@@ -10,6 +10,7 @@ from .catalogue import ACCESSORY, BODY, PLATES, SUPPORT, UNITS, num
 TOL = .005
 SCREWS = 10.0          # half the printed 20 mm screw spacing
 M6 = 6.0               # the printed thread of the unit's face screws and of the clamp screw
+OFF_AXIS = 1.0         # how far the slot and the relief arc can move the nut recess floor's centroid (under 0.4 as drawn)
 NUT = 'Bearing nut (appearance, approximate)'
 
 
@@ -176,10 +177,9 @@ def plate_rows(rows, part, boxes, faces):
     rows.num('counterbore depth from the outer face', num(plate, 'cbore_depth'),
              worst([length + thick - x for f in floors for x in f], num(plate, 'cbore_depth')), TOL, source)
     rows.eq('shaft bore E on the axis', 1, len(bores(pf, 0, num(unit, 'E')/2, ((1, 0), (2, h)))), cite(unit))
-    # The recess floor: the plane inside the plate facing the unit, within the nut's radius of the axis. The relief arc bites into
-    # it, so its centroid is off the axis.
-    near_axis = num(ACCESSORY[part.q], 'spanner')/2
-    floor = [x for x in flats(pf, 0, -1, ((1, 0, near_axis), (2, h, near_axis)))
+    # The recess floor: the plane inside the plate facing the unit, around the axis. The 2 mm slot above the shaft bore cuts it on
+    # every plate (and the relief arc, except on LP), so its centroid is off the axis by a few tenths.
+    floor = [x for x in flats(pf, 0, -1, ((1, 0, OFF_AXIS), (2, h, OFF_AXIS)))
              if body_min(body) + TOL < x < body_max(body) - TOL]
     seen = '' if floor else 'planes facing -X: ' + '; '.join(
         f'x={c[0]:.3f} y={c[1]:.3f} z={c[2]:.3f}' for n, c in planes(pf) if -n[0] > .999999)
