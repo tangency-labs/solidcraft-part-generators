@@ -209,6 +209,16 @@ fn known_type(typ, rest) {
     let text = "`" + typ + rest;
     refuse("invalid", text + "` is not a MISUMI bottom mount shaft supports ordering code");
 }
+// The note beside each wide table: D 30 to 40 come with two screws (set screws on the set screw type).
+fn accessories(typ, size) {
+    let text = kind(typ, "accessories");
+    if kind(typ, "series") != "wide" || parse_int(size) < 30 { return text; }
+    let rest = text.sub_string(1);
+    if typ.starts_with("SHSC") || typ.starts_with("SHBM") {      // the set screw types take set screws
+        rest = rest.split("head cap screw")[0] + "set screw";
+    }
+    "2" + rest + "s"
+}
 fn row_name(typ, size) {
     if kind(typ, "series") == "wide" { return "W" + size; }
     if kind(typ, "aluminum") != "yes" { return size; }
@@ -239,7 +249,7 @@ fn resolve(fields) {
     if height.starts_with("HC") { value = height.sub_string(2); }
     let params = #{ part_type: typ, d_code: size, h_code: height, height: parse_float(value) };
     let props = #{ part_number: number, material: kind(typ, "material"), surface: kind(typ, "surface") };
-    props.accessories = kind(typ, "accessories") + ", not modeled";
+    props.accessories = accessories(typ, size) + ", not modeled";
     props.description = description(number);
     #{ configuration: row_name(typ, size), parameters: params, properties: props }
 }

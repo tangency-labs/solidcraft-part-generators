@@ -53,6 +53,10 @@ WIDE = {'SHSCN', 'SHBMN', 'SHSBBN', 'SHSBMN', 'SHSBSN'}
 ALUMINUM = {'SHSA', 'SHSBA', 'SHSBK'}
 
 
+def catalogue_accessories(code):
+    return cat.accessories(GEN.parse(code))
+
+
 def python(code):
     try:
         return GEN.parse(code).code, None
@@ -128,7 +132,7 @@ def built(design, values, off):
             cylinders[p['name']] = axis, base, at(p['diameter']) / 2, base[axis], base[axis] + at(p['height'])
     (x0, y0, z0), (x1, y1, z1) = boxes['SupportBlock']
     T, faces = x1 - x0, []
-    flat = lambda centroid, normal, area: faces.append({'centroid': centroid, 'plane_normal': normal, 'area': area})
+    flat = lambda centroid, normal, area: faces.append({'centroid': centroid, 'plane_normal': normal, 'area': area, 'surface_type': 'plane'})
     for name, (axis, base, r, _, _) in cylinders.items():
         origin = list(base)
         origin[axis] = 0.0
@@ -199,9 +203,6 @@ def built(design, values, off):
 
 def failed(code, replies):
     replies = json.loads(json.dumps(replies))
-    for body in replies[0]['bodies']:           # the inserted body carries the code
-        if body['name'] == 'Shaft support':
-            body['name'] = GEN.parse(code).code
     return [r[1] for r in checker.evaluate(GEN.parse(code), *replies).rows if not r[0]]
 
 
@@ -312,6 +313,32 @@ class Shape(unittest.TestCase):
                 with self.subTest(code=line.code):
                     self.assertEqual(failed(line.code, built(*parameters(line.code))), [])
 
+    def test_the_checker_asks_for_the_body_the_recipe_names(self):
+        # tools/check inserts the part and its body keeps the model's own name, not the code.
+        for design in DESIGNS:
+            self.assertEqual([c['params']['body_name'] for c in RECIPES[design] if 'body_name' in c['params']], [checker.BODY])
+        part = GEN.parse('SHSC8-15')
+        replies = built(*parameters(part.code))
+        self.assertEqual(replies[0]['bodies'][0]['name'], checker.BODY)
+        self.assertEqual([r[1] for r in checker.evaluate(part, *replies).rows if not r[0]], [])
+        asked = []
+
+        def measured(design, commands, out, name):
+            asked.extend(c['params']['body'] for c in commands if 'body' in c['params'])
+            return [replies[0], {'faces': replies[1]}, {'threads': replies[2]}]
+
+        original, checker.run_measure = checker.run_measure, measured
+        try:
+            checker.check(part, 'part.sc', 'out')
+        finally:
+            checker.run_measure = original
+        self.assertEqual(asked, [checker.BODY])
+
+    def test_only_plane_faces_count_as_flats(self):
+        face = {'centroid': [0, 0, 0], 'plane_normal': [0, 0, -1], 'area': 1}
+        self.assertEqual(checker.flats([dict(face, surface_type='cone'), face], 2, -1, 0), [])
+        self.assertEqual(len(checker.flats([dict(face, surface_type='plane')], 2, -1, 0)), 1)
+
     def test_swapped_letters_fail(self):
         swaps = ['block_l hole_pitch', 'thickness shaft_d', 'height top_h', 'clear_d cbore_d', 'clear_d cbore_depth', 'thickness top_h',
                  'slit_c cbore_depth', 'screw_e top_h', 'tap_len screw_e', 'hole_pitch shaft_d']
@@ -381,6 +408,15 @@ class Codes(unittest.TestCase):
     def test_printed_examples(self):
         for code in ('SHBM16-25', 'SHSCN20-30', 'SHBM16-HC35.6', 'SHSB20-HC41.5', 'SHSBS20-30', 'SHSBMN30-30', 'SHSBS20-HC41.5'):
             self.assertEqual(self.same(code), (code, None))
+
+    def test_the_wide_d30_to_40_come_with_two_screws(self):
+        for code, text in (('SHSCN25-40', '1 hex socket head cap screw'), ('SHSCN30-40', '2 hex socket set screws'),
+                           ('SHBMN40-50', '2 stainless hex socket set screws'), ('SHSBBN35-40', '2 hex socket head cap screws'),
+                           ('SHSBSN30-40', '2 stainless hex socket head cap screws'), ('SHSC30-40', '1 hex socket set screw'),
+                           ('SHSBB40-50', '1 hex socket head cap screw')):
+            design, _ = rhai_reader.read(GEN.dir, code)
+            made = READERS[design].parse(code)[0]['properties']['accessories']
+            self.assertEqual((made, catalogue_accessories(code)), (text + ', not modeled', text), code)
 
     def test_exactly_the_printed_heights_are_accepted(self):
         for typ, typed in TYPED.items():

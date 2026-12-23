@@ -63,6 +63,16 @@ class Support:
         return self.series == "wide" and int(self.size) >= 30
 
 
+def accessories(part):
+    """The accessories of the type table; the note beside each wide table gives D 30 to 40 two screws (set screws on the set screw type)."""
+    text = part.kind["accessories"]
+    if not part.two:
+        return text
+    if part.shape == "set-screw":
+        text = text.replace("head cap screw", "set screw")
+    return "2" + text.removeprefix("1") + "s"
+
+
 def printed(text):
     return [] if text in ("", None) else str(text).split("|")
 

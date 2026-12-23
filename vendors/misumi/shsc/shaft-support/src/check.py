@@ -16,7 +16,10 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
+from .catalogue import accessories
+
 TOL = .005
+BODY = "Shaft support"  # the recipe's body; an inserted part keeps the model's own body name
 
 
 def disk(diameter):
@@ -39,7 +42,7 @@ def above_bore(pilot, bore, top_h, steps=4000):
 
 def flats(faces, axis, sign, level):
     """The flat faces whose outward normal is this direction and whose centroid lies at `level` on that axis."""
-    return [f for f in faces if f.get("plane_normal") and f.get("centroid") and f["plane_normal"][axis] * sign > .9999
+    return [f for f in faces if f.get("surface_type") == "plane" and f.get("plane_normal") and f.get("centroid") and f["plane_normal"][axis] * sign > .9999
             and abs(f["centroid"][axis] - level) < .01]
 
 
@@ -121,8 +124,8 @@ def evaluate(part, measurement, faces, threads=()):
     rows, s, at = Rows(), part.spec, Layout(part)
     src = f"{s['source']} 2019 US p.{s['page']}"
     bodies = measurement.get("bodies", [])
-    body = next((b for b in bodies if b.get("closed") and b.get("name") == part.code), {})
-    rows.eq("closed bodies", part.code, ", ".join(str(b.get("name")) for b in bodies if b.get("closed")), src)
+    body = next((b for b in bodies if b.get("closed") and b.get("name") == BODY), {})
+    rows.eq("closed bodies", BODY, ", ".join(str(b.get("name")) for b in bodies if b.get("closed")), src)
     box = body.get("bbox") or {"min": [None] * 3, "max": [None] * 3}
     rows.num("T back face at x = 0", 0, box["min"][0], TOL, src)
     rows.num("T front face", at.T, box["max"][0], TOL, src)
@@ -156,7 +159,7 @@ def evaluate(part, measurement, faces, threads=()):
     for name, value in (("drill beyond the thread depth", "drawn, no number: left out"), ("D tolerance", "H7" + (" (may be H8)" if at.slit else "")),
                         ("H tolerance", "+-0.02 mm"), ("bore parallel to A", "0.02 mm"), ("face perpendicular to A", "0.05/100 mm"),
                         ("surface roughness", "1.6 / 6.3 / 25"), ("material", part.kind["material"]), ("surface treatment", part.kind["surface"]),
-                        ("accessories", part.kind["accessories"])):
+                        ("accessories", accessories(part))):
         rows.rows.append((GAP, name, value, "-", "", src, "DECLARED GAP: printed or stated, not modeled; never checked"))
     return rows
 
@@ -220,8 +223,7 @@ def slit(rows, part, at, faces, threads, screw_r, src):
 
 
 def check(part, design, out):
-    # the inserted body carries the canonical code as its name
-    commands = [{"command": "inspect.measure", "params": {}}, {"command": "model.faces", "params": {"body": part.code}},
+    commands = [{"command": "inspect.measure", "params": {}}, {"command": "model.faces", "params": {"body": BODY}},
                 {"command": "model.threads", "params": {}}]
     result = run_measure(design, commands, out, "shaft-support")
     faces = result[1]["faces"] if isinstance(result[1], dict) else result[1][0]["faces"]

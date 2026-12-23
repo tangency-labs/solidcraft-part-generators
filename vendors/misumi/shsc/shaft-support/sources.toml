@@ -73,7 +73,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "318-319 type tables"
 status = "published"
-note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one."
+note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one. The note beside each wide table gives D 30-40 two screws (two set screws on p.318, against the head cap screw of its accessory column)."
 
 [[dimension]]
 id = 7

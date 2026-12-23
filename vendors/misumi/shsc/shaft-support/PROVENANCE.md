@@ -47,7 +47,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 3 rows
 - `data/types.csv`: 14 rows
 
-Sources hash: `sha256:44d1042bec8bf6ecc67a2306821a002bfd2921cfda1759cb5e4770c17142f0a4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:43a196de9c8b33cd3e26b9fb6fea1afbc6122e6484387656f90920f7dfbf6675` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -77,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shsc.shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:44d1042bec8bf6ecc67a2306821a002bfd2921cfda1759cb5e4770c17142f0a4"
+  "sources_hash": "sha256:43a196de9c8b33cd3e26b9fb6fea1afbc6122e6484387656f90920f7dfbf6675"
 }
 ```
 

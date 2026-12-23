@@ -16,7 +16,8 @@ endorsed or checked by MISUMI.
 | `SHSBB`, `SHSBM`, `SHSBS`, `SHSBA`, `SHSBK` | slit | carbon steel, stainless steel, aluminum (clear or black anodize) | 8 to 40 |
 | `SHSBBN`, `SHSBMN`, `SHSBSN` | wide slit | carbon steel, stainless steel | 10 to 40 |
 
-The aluminum types are thinner from D 18 (T printed in parentheses). The wide D 30 to 40 have two screws and four mounting taps.
+The aluminum types are thinner from D 18 (T printed in parentheses). The wide D 30 to 40 have two screws and four mounting taps; their accessories are two screws (set screws on the set screw type),
+as the note beside each wide table says.
 A code that is not in the catalog is refused with the reason, in the same words from SolidCraft and from the checker.
 
 ## What is modeled
