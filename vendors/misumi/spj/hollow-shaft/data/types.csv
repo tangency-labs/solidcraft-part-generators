@@ -1,0 +1,13 @@
+key,name,shape,stainless,black_chrome,material,surface,source,page,status
+SPJ,hollow shaft,plain,0,0,52100 bearing steel equivalent,none printed,S1,276,published
+SSPJ,hollow shaft,plain,1,0,SUS440C (13Cr) stainless steel equivalent,none printed,S1,276,published
+PSPJ,hollow shaft,plain,0,0,52100 bearing steel equivalent,hard chrome plating,S1,276,published
+RSPJ,hollow shaft,plain,0,1,52100 bearing steel equivalent,low temperature black chrome plating,S1,276,published
+SPJT,one end tapped hollow shaft,tapped,0,0,52100 bearing steel equivalent,none printed,S1,276,published
+SSPJT,one end tapped hollow shaft,tapped,1,0,SUS440C (13Cr) stainless steel equivalent,none printed,S1,276,published
+PSPJT,one end tapped hollow shaft,tapped,0,0,52100 bearing steel equivalent,hard chrome plating,S1,276,published
+RSPJT,one end tapped hollow shaft,tapped,0,1,52100 bearing steel equivalent,low temperature black chrome plating,S1,276,published
+SPTR,one end tapped hollow shaft with wrench flats,flats,0,0,52100 bearing steel equivalent,none printed,S1,276,published
+SSPTR,one end tapped hollow shaft with wrench flats,flats,1,0,SUS440C (13Cr) stainless steel equivalent,none printed,S1,276,published
+PSPTR,one end tapped hollow shaft with wrench flats,flats,0,0,52100 bearing steel equivalent,hard chrome plating,S1,276,published
+RSPTR,one end tapped hollow shaft with wrench flats,flats,0,1,52100 bearing steel equivalent,low temperature black chrome plating,S1,276,published

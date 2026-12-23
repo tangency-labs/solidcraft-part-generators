@@ -35,6 +35,21 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## misumi.spj.hollow-shaft
+
+`{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
+
+| Field | Values | Where |
+| --- | --- | --- |
+| type | SPJ (plain), SPJT (one end tapped), SPTR (tapped, wrench flats); prefix S (stainless), P (hard chrome), R (black chrome) | p.276 type table |
+| D | 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50; stainless 8 to 30; R types 30 or less | p.276 size table |
+| L | 1 mm steps in the printed range; stainless has its own maximum, R types at most 500 | p.276 size table |
+| M | tapped types: the thread printed for D; T1 to T3 are refused (no printed depth); M x 2 at most L | p.276 size table |
+| SC | SPTR types: 1 mm steps, SC + l1 at most L; D 25 or less also SC at least M x 2 | p.276 |
+| DKC, LKC | tolerances only; LKC allows L in 0.1 mm steps; no DKC on S and R types | p.277 |
+
+VC, WVC, WSC, RH and LH are refused as not modeled.
+
 ## misumi.tbc.belt-clamp
 
 `{type}-{belt}{width}`, for example `TBCS-XL025` or `TBCR-S8M300`. Source: MISUMI FA catalog 2019 US, pp.1450-1451.

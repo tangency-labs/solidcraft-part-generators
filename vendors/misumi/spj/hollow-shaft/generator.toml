@@ -1,0 +1,48 @@
+id = "misumi.spj.hollow-shaft"
+name = "MISUMI hollow linear shafts, plain and one end tapped"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SPTR20-200-M16-SC50"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Hollow shaft", "Hollow linear shaft", "SPJ", "SPJT", "SPTR"]
+keywords = ["hollow shaft", "linear shaft", "tube shaft", "tapped end", "wrench flats", "shaft"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hollow-shaft"
+generator  = "spj-hollow-shaft"
+pattern    = '^(?P<type>[SPR]?SP(?:JT|J|TR))(?P<size>\d+)-(?P<length>[0-9.]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length = "{length}" }
+examples          = ["SPJ20-350", "PSPJ6-100"]
+negative_examples = ["SPJ20", "SFJ20-350", "SPJT20-525-MT3"]
+
+[[declares.matches]]
+id         = "hollow-shaft-options"
+generator  = "spj-hollow-shaft"
+pattern    = '^(?P<type>[SPR]?SP(?:JT|J|TR))(?P<size>\d+)-(?P<length>[0-9.]+)-(?P<rest>(?:M|SC|DKC|LKC|WSC|VC|WVC|RH|LH)[A-Za-z0-9.-]*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length = "{length}" }
+examples          = ["SPJT20-525-M16", "SPTR30-730-M20-SC8", "SPJ30-250-DKC"]
+negative_examples = ["SPJ20-350", "SFJT20-525-M16"]
+
+[inputs]
+part_type = { choices = ["SPJ", "SSPJ", "PSPJ", "RSPJ", "SPJT", "SSPJT", "PSPJT", "RSPJT", "SPTR", "SSPTR", "PSPTR", "RSPTR"] }
+length = { min = 20, max = 1500 }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic: no helix is cut. The page prints no tap drill: a tapped end has a drill of the nominal size less the coarse pitch, M x 2 deep, with a flat bottom (appearance, approximate). Where the drill is no larger than the bore there is no drilled step.",
+  "The pilot hole may go through on short shafts (the page's note for M x 2.5 + 4 >= L); that is not modeled.",
+  "The end chamfer is printed as C or less; the largest value is drawn.",
+  "The bore is drawn at the printed d; its +-0.5 tolerance, the wall thickness deviation, D g6 (h5 with DKC), the LKC length tolerance, surface roughness, material, hardness and surface treatment are never checked. The catalog prints no weight, so there is no mass check."
+]

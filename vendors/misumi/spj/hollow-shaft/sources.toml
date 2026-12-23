@@ -1,0 +1,165 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d4164ba493be2f31005bf4366a23b4835bb77306278f0684c329f174eadfaa84"
+catalogue = "MISUMI FA catalog 2019 US: Hollow / One End Tapped Hollow Shafts / One End Tapped Hollow Shafts with Wrench Flats"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0276_001.pdf"
+pages = "276 (left page of the PDF) and 277 (right page)"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[source]]
+id = "S2431"
+sha256 = "feeb89413f48f2c2f50127218654d6cf58d35e1a8f33513b20c8a4bb6692bfb5"
+catalogue = "MISUMI FA 2019 US round nuts with side holes: M x pitch coarse, M10 to M30"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2430.pdf"
+pages = "2431"
+
+[[dimension]]
+id = 1
+item = "Types, materials, hardness and surface treatment of the twelve type codes"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "276 top table"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D, L range (stainless maximum in parentheses), M selection with * for stainless, SC rules, W, l1, d (stainless in parentheses), C"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "276 size table"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "D g6 limits"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "276 D Tolerance table"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "Tapped end: thread M, M x 2 deep from the end face; SC from the M end; 2-C on both outer edges"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "276 drawings"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "Black chrome types only to D 30 and L 500; stainless only the * sizes"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "276 size table, type column and notes"
+status = "published"
+
+[[dimension]]
+id = 6
+item = "Ordering code example; DKC and LKC, and DKC not for stainless or low temperature black chrome"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "277"
+status = "published"
+
+[[dimension]]
+id = 7
+item = "M3 tap drill (appearance)"
+value = "2.5"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 8
+item = "M4 tap drill (appearance)"
+value = "3.3"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 9
+item = "M5 tap drill (appearance)"
+value = "4.2"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 10
+item = "M6 tap drill (appearance)"
+value = "5"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 11
+item = "M8 tap drill (appearance)"
+value = "6.8"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 12
+item = "M10 tap drill (appearance)"
+value = "8.5"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 13
+item = "M12 tap drill (appearance)"
+value = "10.2"
+source = ["S2409"]
+page = "2409, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 14
+item = "M16 tap drill (appearance)"
+value = "14"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 15
+item = "M20 tap drill (appearance)"
+value = "17.5"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 16
+item = "M24 tap drill (appearance)"
+value = "21"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
+status = "derived"
+
+[[dimension]]
+id = 17
+item = "M30 tap drill (appearance)"
+value = "26.5"
+source = ["S2431"]
+page = "2431, nominal diameter minus the printed coarse pitch"
+status = "derived"
