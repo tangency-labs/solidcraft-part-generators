@@ -1,0 +1,10 @@
+key,value
+tap_factor,1.5
+end_factor,2
+pos_min,5
+pos_max,475
+pos_margin,5
+end_clear,30
+f_min,15
+b_min,50
+b_max,500
