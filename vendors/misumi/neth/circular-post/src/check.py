@@ -3,7 +3,7 @@
 The post lies along X as the page draws it. x = 0 is the left body face: the M stud runs from there to x = -F, the body to x = L and,
 on the both-ends-threaded types, the N stud to x = L + its length. Wrench flats are at y = -W/2 and y = +W/2. Checked: one closed
 body; the lengths and D; each stud's diameter and thread on its own end; R0.5 at the root of the M stud and the plain length A; the
-tapped end's bore, its depth and thread; the flats, W, SC and l1.
+tapped end's bore on the right end only and its thread with the printed depth (the drill itself is not printed); the flats, W, SC and l1.
 """
 import math
 
@@ -73,11 +73,11 @@ def evaluate(part, bodies, faces, edges, threads):
     rows.true(f"M stud diameter {part.m}", cylinder(m) and ring(m, -part.f), src, "at the left tip")
     rows.true("R0.5 where the M stud meets the body", ring(m, -fillet) and ring(m + fillet, 0), src)
     if part.kind == "H":
-        r = part.drill / 2
-        rows.true(f"tap drill bore opens on x = L, for M{part.n}", cylinder(r) and ring(r, part.length), src, "drill not printed")
-        rows.true("tap drill bore ends flat with the printed thread, N x 2 deep", ring(r, part.length - part.drill_depth), src,
-                  f"{part.drill_depth:g} mm deep; the drill beyond the thread is not modeled")
-        rows.true("no bore in the M end", not ring(r, -part.f), src)
+        rows.true(f"tapped bore for M{part.n} opens on x = L", any(r < n - TOL and abs(s - part.length) < TOL for r, s in circles), src)
+        rows.true("tapped bore reaches the printed thread depth, N x 2",
+                  any(r < n - TOL and TOL < s <= part.length - part.drill_depth + TOL for r, s in circles), src)
+        rows.true("no bore in the M end", not any(r < m - TOL and abs(s + part.f) < TOL for r, s in circles), src)
+        rows.rows.append((GAP, "tap drill bore, its diameter and floor", "not printed", "-", "", src, "appearance, approximate; never checked"))
     else:
         rows.true(f"N stud diameter {part.n}", cylinder(n) and ring(n, end) and ring(n, part.length), src, "from x = L to the right tip")
         rows.rows.append((GAP, "relief neck at the root of the N stud", "drawn without a size", "-", "", src, "not modeled"))

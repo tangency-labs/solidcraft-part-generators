@@ -96,7 +96,8 @@ def built(code):
         elif c["name"].startswith("TapN"):
             start, stop = numbers["length"] - length, numbers["length"]
         else:
-            start, stop = numbers["length"], numbers["length"] + numbers["tip_len"]
+            stop = numbers["length"] + numbers["tip_len"]
+            start = stop - length
         threads.append({"designation": c["designation"], "axis": [1, 0, 0], "axis_point": [0, 0, 0], "start": start, "end": stop})
     return [{"closed": True, "bbox": {"min": lo, "max": hi}}], faces, edges, threads
 
@@ -212,10 +213,23 @@ class Shape(unittest.TestCase):
 
     def test_wrong_values_fail(self):
         shape, part = built("NETHS12-100-F30-SC20-M8-N6"), GEN.parse("NETHS12-100-F30-SC20-M8-N6")
-        for name, value in (("a", 4.0), ("drill", 4.2), ("drill_depth", 14.0), ("flats", False), ("sc", 30.0)):
+        for name, value in (("a", 4.0), ("drill_depth", 14.0), ("flats", False), ("sc", 30.0)):
             wrong = copy.copy(part)
             setattr(wrong, name, value)
             self.assertNotEqual(failures(wrong, shape), [], name)
+        wrong = copy.copy(part)
+        wrong.drill = 4.2                          # the tap drill is not printed: a GAP row, never counted
+        self.assertEqual(failures(wrong, shape), [])
+        bodies, faces, edges, threads = copy.deepcopy(shape)
+        max(threads, key=lambda t: t["end"])["start"] += 1          # the printed thread depth, N x 2
+        self.assertIn("N thread, right: starts", failures(part, (bodies, faces, edges, threads)))
+
+    def test_stud_threads_state_their_length(self):
+        # M and N studs of one size lie on one cylinder surface, where SolidCraft 0.55 and 0.57 run a "full" thread over both
+        recipe = json.loads((GEN.dir / "parametric/stud-post/stud-post.recipe.json").read_text())["commands"]
+        for command in recipe:
+            if command["command"] == "solid.thread":
+                self.assertEqual(command["params"]["extent"], "length", command["params"]["name"])
 
 
 if __name__ == "__main__":
