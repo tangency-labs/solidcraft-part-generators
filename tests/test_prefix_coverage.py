@@ -46,6 +46,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.tns.chain-tensioner':
+        # The idler set THBS (p.1531) is read only so that it reaches its "not modeled" refusal.
+        return prefixes - {'THBS'}
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}

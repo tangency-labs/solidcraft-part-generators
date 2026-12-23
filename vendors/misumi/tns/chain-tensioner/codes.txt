@@ -1,0 +1,30 @@
+# every D of the link bar, both types, the ends of Y, F and L
+TNSRL6-Y7-F6-L30
+TNSNL8-Y50-F75-L200
+TNSRL10-Y20-F20-L80
+TNSNL12-Y7-F10-L30
+TNSRL15-Y12-F10-L50
+TNSNL17-Y25-F40-L120
+TNSRL20-Y50-F75-L200
+TNSNL20-Y7-F10-L30
+TNSRL12-Y30-F75-L150
+# every slide plate
+SDPT8
+SDPT10
+SDPT12
+
+# refused
+!TNSRL9-Y12-F10-L50  # D 9 is not listed
+!TNSRL15-Y6-F10-L50  # Y below 7
+!TNSRL15-Y51-F10-L50  # Y above 50
+!TNSRL15-Y12-F9-L50  # F below 10 for D 15
+!TNSRL15-Y12-F76-L50  # F above 75
+!TNSRL6-Y12-F5-L50  # F below 6 for D 6
+!TNSRL15-Y12-F10-L29  # L below 30
+!TNSRL15-Y12-F10-L201  # L above 200
+!TNSRL15-Y12-F10-L50.5  # L is not a whole number
+!TNSRL15Y12-F10-L50  # a hyphen is missing
+!TNSNL15-12-10-50  # the letters Y, F and L are missing
+!SDPT9  # D 9 is not listed
+!SDPT15  # D 15 is not listed
+!THBS35  # idler set of p.1531, not modeled

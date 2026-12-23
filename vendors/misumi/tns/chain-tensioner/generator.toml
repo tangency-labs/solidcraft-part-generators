@@ -1,0 +1,53 @@
+id = "misumi.tns.chain-tensioner"
+name = "MISUMI chain tensioner link bars (TNSRL, TNSNL) and slide plates for tension (SDPT)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TNSRL15-Y12-F10-L50"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Chain tensioner", "Link bar tensioner", "Tension pin", "Slide plate for tension", "TNSRL", "TNSNL", "SDPT"]
+keywords = ["chain tensioner", "tensioner", "idler arm", "link bar", "slide plate", "take-up plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "link-bar"
+generator  = "link-bar"
+pattern    = '^(?P<type>TNS[RN]L)(?P<d>\d{1,2})-Y(?P<y>\d{1,2})-F(?P<f>\d{1,2})-L(?P<l>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", y_code = "{y}", f_code = "{f}", l_code = "{l}" }
+examples          = ["TNSRL15-Y12-F10-L50", "TNSNL6-Y7-F6-L30"]
+negative_examples = ["TNSRL15", "TNSRL15-Y12-F10", "TNSR15-Y12-F10-L50"]
+
+[[declares.matches]]
+id         = "slide-plate"
+generator  = "slide-plate"
+pattern    = '^(?P<type>SDPT)(?P<d>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["SDPT8", "SDPT12"]
+negative_examples = ["SDPT", "SDPT8-10"]
+
+[inputs]
+part_type = { choices = ["TNSRL", "TNSNL", "SDPT"] }
+y = { min = 7, max = 50 }
+f = { min = 6, max = 75 }
+l = { min = 30, max = 200 }
+
+[guarantee]
+not_guaranteed = [
+  "The width of the retaining ring groove and the length of the pin end beyond it are not printed: they are scaled from the tension pin figure, rounded down to 0.1 mm.",
+  "The idler (optional, not included), the retaining ring, the clamp screw, the nuts and the washers are not modeled.",
+  "The tapped half of the clamp hole is a plain hole at the nominal screw diameter without a helix. Which half is tapped is read from the drawing's thread lines; the clamp screw axis is drawn at the middle of T.",
+  "The chamfers of the pin and its thread, and the printed R 0.5 or less at the collar, are not modeled. The two collar flats are drawn facing the sides of the bar; the real pin turns until it is tight.",
+  "The inner radius at the tab of the SDPT slide plate is not printed: it is scaled from the drawing. The corner rounds of the plate and tab outline are not modeled.",
+  "Tolerances (D g6, P g6 and H7, D H7, V 0/-0.2, W 0/-0.3), surface roughness, material and surface treatment are not geometry: every size is drawn at its nominal value.",
+  "The chain tensioner idler set THBS (2019 US catalog p.1531) is refused as not modeled."
+]

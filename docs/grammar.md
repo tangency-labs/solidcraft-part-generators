@@ -166,3 +166,18 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.tns.chain-tensioner
+
+`{type}{D}-Y{Y}-F{F}-L{L}` for a link bar tensioner, for example `TNSRL15-Y12-F10-L50`, and `SDPT{D}` for a slide plate, for example
+`SDPT8`. Source: MISUMI FA catalog 2019 US, p.1530.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TNSRL (black oxide), TNSNL (electroless nickel plating), SDPT (slide plate) | p.1530 |
+| D | link bar 6, 8, 10, 12, 15, 17, 20; slide plate 8, 10, 12 | p.1530 tables |
+| Y | whole mm, 7 to 50 | p.1530 Part Number table |
+| F | whole mm, 6 to 75 for D 6, 8 and 10; 10 to 75 for D 12, 15, 17 and 20 | p.1530 Part Number table |
+| L | whole mm, 30 to 200 | p.1530 Part Number table |
+
+Refused: any D, Y, F or L the page does not print (the refusal names the printed list or range), and the idler set THBS of p.1531 (not modeled).

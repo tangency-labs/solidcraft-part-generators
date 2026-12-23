@@ -1,0 +1,265 @@
+# p.1530 (the only PDF page read): the tension pin table, the link bar table and the SDPT table.
+
+[[table]]
+csv = "data/link_sizes.csv"
+source = "S1"
+page = 1530
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [55, 468, 232, 550]
+header_y = [537, 545]
+body_y = [470, 536]
+key_x = [55, 75]
+shared_distance = 200
+[table.columns]
+"V" = "V"
+"d" = "d"
+"H" = "H"
+"W" = "W"
+"P" = "P"
+"M" = "M (Coarse)"
+[table.value_templates]
+"M" = "M{M}"
+
+[[table]]
+csv = "data/link_sizes.csv"
+source = "S1"
+page = 1530
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [80, 336, 350, 412]
+header_y = [398, 412]
+body_y = [336, 396]
+key_x = [85, 105]
+shared_distance = 200
+merged_columns = ["B", "T", "N", "screw", "F_min", "F_max"]
+anchors = ["Y", "L"]
+[table.columns]
+"ell_add" = "˜"
+"B" = "B"
+"T" = "T"
+"E" = "E"
+"G" = "G"
+"N" = "N"
+"screw" = "Screws"
+"F_min" = "F"
+"F_max" = "F"
+[table.rules.ell_add]
+strip_prefix = ["L+"]
+[table.rules.F_min]
+range_part = "min"
+[table.rules.F_max]
+range_part = "max"
+
+[[table]]
+csv = "data/slide_sizes.csv"
+source = "S1"
+page = 1530
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [60, 138, 545, 182]
+header_y = [168, 178]
+body_y = [140, 168]
+key_x = [108, 130]
+shared_distance = 200
+[table.columns]
+"A" = "A"
+"B" = "B"
+"H" = "H"
+"F" = "F"
+"E" = "E"
+"G" = "G"
+"T" = "T"
+"C" = "C"
+"J" = "J"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "D"
+reason = "the key cell itself"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "end_add"
+reason = "printed on the drawing and its footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/link_sizes.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "D"
+reason = "the key cell itself"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "hole_x"
+reason = "A/2 on the drawing, 25.5 from its footnote"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/slide_sizes.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "key"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "groove_w"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "land_w"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "source"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "page"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/link_scaled.csv"
+column = "status"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/slide_scaled.csv"
+column = "key"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/slide_scaled.csv"
+column = "R"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/slide_scaled.csv"
+column = "source"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/slide_scaled.csv"
+column = "page"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/slide_scaled.csv"
+column = "status"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "printed on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessories"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the type and accessory tables, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the type and accessory tables, not in a size table"
