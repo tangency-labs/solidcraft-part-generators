@@ -3,8 +3,8 @@
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.2540 (drawings, UL table) and
 p.2541 (UTT table). Code: <type><D>-<L>, D the outside diameter and L the free length. Public catalog pages only; no MISUMI CAD.
 
-The page prints no number of turns. It is derived from two printed values of the same row: an open helix of wire d that is `solid` long with
-the wire closed turn on turn has solid / d - 1 turns.
+The page prints no number of turns. It is derived from two printed values of the same row and the printed kind of end (closed; both ends
+ground, or not ground): a closed and ground spring of n turns is n x d long when solid, one that is not ground (n + 1) x d.
 """
 from __future__ import annotations
 import re
@@ -24,6 +24,7 @@ def _load(name):
 
 TYPES = _load("types.csv")
 SIZES = _load("sizes.csv")
+ENDS = _load("ends.csv")
 RULES = {k: r["value"] for k, r in _load("drawing.csv").items()}
 # One separator may stand between the type and D.
 CODE = re.compile(r"^(UTT|UL)(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I | re.A)
@@ -45,7 +46,7 @@ class Spring:
     deflection: int        # F max
     load: float            # N max
     ground: bool           # both ends ground on the real part (not drawn)
-    turns: float           # derived: solid / d - 1
+    turns: float           # derived: solid / d, less 1 when the ends are not ground
     pitch: float           # (L - d) / turns
     material: str
     page: str
@@ -96,7 +97,7 @@ def parse(code: str, **opts) -> Spring:
             raise ValueError(message)
         if extra == "LKC":
             raise ValueError(f"{whole}: the alteration LKC, a tighter length and spring constant tolerance, is printed "
-                             f"(2019 US catalog p.2540) but not modeled; without it: {base}")
+                             f"(2019 US catalog p.{'2540' if typ == 'UL' else '2541'}) but not modeled; without it: {base}")
         if extra:
             raise ValueError(f"{whole}: {extra} is not a printed option (2019 US catalog p.2540); without it: {base}")
         return _spring(typ, base)
@@ -106,7 +107,7 @@ def parse(code: str, **opts) -> Spring:
 
 def _spring(typ, key):
     r = SIZES[key]
-    turns = r["solid"] / r["d"] - 1
+    turns = r["solid"] / r["d"] - ENDS[r["ground"]]["solid_wires_over_turns"]
     return Spring(code=key, part_type=typ, outer_d=r["D"], length=r["L"], wire_d=r["d"], solid=r["solid"], deflection=r["deflection"],
                   load=r["load"], ground=r["ground"] == "yes", turns=turns, pitch=(r["L"] - r["d"]) / turns,
                   material=TYPES[typ]["material"], page=str(r["page"]), source=r["source"])

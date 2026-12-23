@@ -3,8 +3,12 @@
 designs = ["round-wire-spring"]
 data = "sizes.csv"
 key = "{key}"
+[rows.join.ends]
+data = "ends.csv"
+find = "{ground}"
 [rows.values]
 outer_d = 'D'
 length = 'L'
 wire = 'd'
 solid = 'solid'
+end_wires = 'ends.solid_wires_over_turns'

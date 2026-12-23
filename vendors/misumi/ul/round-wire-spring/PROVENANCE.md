@@ -30,17 +30,18 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Closed ends; both ends not ground for sizes with an asterisk, ground for the others |  | S1 | 2540 | labelled |
 | 5 | Tolerances of D and L |  | S1 | 2540 | labelled |
 | 6 | Material 304 stainless steel (WPB) |  | S1 | 2540 | labelled |
-| 7 | Number of turns: solid length / d - 1 |  | S1 | 2540 and 2541, columns d and Solid Length | derived |
+| 7 | Number of turns: solid length / d for ground ends, solid length / d - 1 for ends not ground |  | S1 | 2540 and 2541, columns d and Solid Length | derived |
 | 8 | Hand of the coil: right-hand |  | S1 | 2540 | approximate |
 | 9 | Part number form <type><D>-<L> and the alteration LKC |  | S1 | 2540 and 2541 | published |
 
 Data tables (every row cites a source id and page):
 
 - `data/drawing.csv`: 6 rows
+- `data/ends.csv`: 2 rows
 - `data/sizes.csv`: 200 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:42be7b043e5c3fdf87801386ff19eda75daf72dd7bd2934c0960ed3988cf155f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:461e40366c8e2216fefadac5d597df8a8f0569980773c2e34c330ab7e76c32b6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -56,9 +57,9 @@ Sources hash: `sha256:42be7b043e5c3fdf87801386ff19eda75daf72dd7bd2934c0960ed3988
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The number of turns is not printed. It is derived from two printed values of the same size, solid length / wire diameter - 1 (derived, not a catalog dimension). The page calls its solid lengths reference values that vary with the lot, so the real turns and the pitch can differ.
-- The closed ends of every size, and the ground ends of the sizes without an asterisk, have no printed dimensions and are not modeled: the spring is one open helix with one pitch from end to end, so its two ends are not flat.
-- The page prints no hand. A right-hand coil is drawn (appearance, approximate).
+- The number of turns is not printed. It is derived (not a catalog dimension) from the printed solid length, wire diameter and kind of end: solid length / d for ground ends, solid length / d - 1 for ends not ground. The page calls its solid lengths reference values that vary with the lot, so the real turns and the pitch can differ.
+- The page draws every size with closed ends, and the sizes without an asterisk with ground ends, but prints no dimension for either. Neither is modeled: the spring is one open helix with one pitch from end to end, so its ends are open wire and not flat.
+- The page prints no hand in words; its figures look right-hand. A right-hand coil is drawn (appearance, approximate).
 - D, d and L are drawn at their printed nominal values. The tolerances of D (0/-0.5 or 0/-0.8) and of L (+/-1.5 or +/-2.5) are not modeled.
 - Spring constant, load, allowable deflection, solid length, material and the printed operation frequency are stated or left out and are never checked. The catalog prints no weight.
 - The alteration LKC (tighter length and spring constant tolerance, with ground ends) is refused as not modeled.
@@ -70,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ul.round-wire-spring",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:42be7b043e5c3fdf87801386ff19eda75daf72dd7bd2934c0960ed3988cf155f"
+  "sources_hash": "sha256:461e40366c8e2216fefadac5d597df8a8f0569980773c2e34c330ab7e76c32b6"
 }
 ```
 

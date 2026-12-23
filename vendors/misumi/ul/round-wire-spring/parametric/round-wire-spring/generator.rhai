@@ -84,7 +84,7 @@ fn problem(typ, name, parts) {
     base += "-" + parts[1];
     if parts[2] == "LKC" {
         let text = name + ": the alteration LKC, a tighter length and spring constant tolerance, is printed ";
-        text += "(2019 US catalog p.2540) but not modeled; without it: ";
+        text += page_of(typ) + " but not modeled; without it: ";
         return text + base;
     }
     if parts[2] != "" {
@@ -101,7 +101,10 @@ fn accepts(typ, rest) {
 }
 fn no_leading_zero(text) {
     for i in 1..text.len() {
-        if text.sub_string(i - 1, 2) == "-0" && text.len() > i + 1 && "0123456789".contains(text.sub_string(i + 1, 1)) { return false; }
+        if text.sub_string(i - 1, 2) != "-0" { continue; }
+        if text.len() <= i + 1 { continue; }
+        let next = text.sub_string(i + 1, 1);
+        if "0123456789".contains(next) { return false; }
     }
     true
 }
@@ -133,11 +136,18 @@ fn misread(typ, rest) {
 }
 fn about(typ, key) {
     let desc = "MISUMI " + key + " stainless compression spring, 2019 US catalog " + page_of(typ);
-    desc += ". Outside diameter D, free length L and wire d as printed. The turns are not printed: solid length / d - 1.";
-    desc += " Drawn as an open right-hand helix; the closed";
-    if cell("sizes", key, "ground") == "yes" { desc += " and ground"; }
+    let ground = cell("sizes", key, "ground") == "yes";
+    desc += ". Outside diameter D, free length L and wire d as printed. The turns are not printed; derived as solid length / d";
+    if !ground { desc += " - 1"; }
+    desc += ". Drawn as an open right-hand helix; the closed";
+    if ground { desc += " and ground"; }
     desc += " ends are not modeled.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
+}
+// Wire diameters of the solid length beyond the turns (data/ends.csv).
+fn end_wires(key) {
+    if cell("sizes", key, "ground") == "yes" { return 0.0; }
+    1.0
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
@@ -150,7 +160,7 @@ fn resolve(fields) {
     size += parts[1];
     let key = typ + size;
     let params = #{ part_type: typ, size_code: size, outer_d: cell("sizes", key, "D").to_float(), length: cell("sizes", key, "L").to_float(),
-                    wire: cell("sizes", key, "d").to_float(), solid: cell("sizes", key, "solid").to_float() };
+                    wire: cell("sizes", key, "d").to_float(), solid: cell("sizes", key, "solid").to_float(), end_wires: end_wires(key) };
     let props = #{ part_number: key, material: cell("types", typ, "material"), description: about(typ, key) };
     #{ configuration: key, parameters: params, properties: props }
 }

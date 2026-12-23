@@ -30,9 +30,9 @@ part_type = { choices = ["UL", "UTT"] }
 
 [guarantee]
 not_guaranteed = [
-  "The number of turns is not printed. It is derived from two printed values of the same size, solid length / wire diameter - 1 (derived, not a catalog dimension). The page calls its solid lengths reference values that vary with the lot, so the real turns and the pitch can differ.",
-  "The closed ends of every size, and the ground ends of the sizes without an asterisk, have no printed dimensions and are not modeled: the spring is one open helix with one pitch from end to end, so its two ends are not flat.",
-  "The page prints no hand. A right-hand coil is drawn (appearance, approximate).",
+  "The number of turns is not printed. It is derived (not a catalog dimension) from the printed solid length, wire diameter and kind of end: solid length / d for ground ends, solid length / d - 1 for ends not ground. The page calls its solid lengths reference values that vary with the lot, so the real turns and the pitch can differ.",
+  "The page draws every size with closed ends, and the sizes without an asterisk with ground ends, but prints no dimension for either. Neither is modeled: the spring is one open helix with one pitch from end to end, so its ends are open wire and not flat.",
+  "The page prints no hand in words; its figures look right-hand. A right-hand coil is drawn (appearance, approximate).",
   "D, d and L are drawn at their printed nominal values. The tolerances of D (0/-0.5 or 0/-0.8) and of L (+/-1.5 or +/-2.5) are not modeled.",
   "Spring constant, load, allowable deflection, solid length, material and the printed operation frequency are stated or left out and are never checked. The catalog prints no weight.",
   "The alteration LKC (tighter length and spring constant tolerance, with ground ends) is refused as not modeled."

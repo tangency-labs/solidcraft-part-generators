@@ -16,7 +16,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2540"
 status = "published"
-note = "data/sizes.csv, 119 rows. D 2 to 20, L 5 to 80."
+note = "data/sizes.csv, 115 rows. D 2 to 20, L 5 to 80."
 
 [[dimension]]
 id = 2
@@ -26,7 +26,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2541"
 status = "published"
-note = "data/sizes.csv, 81 rows. D 3 to 20; the Fa% column is not needed, F max is printed for every row."
+note = "data/sizes.csv, 85 rows. D 3 to 20; the Fa% column is not needed, F max is printed for every row."
 
 [[dimension]]
 id = 3
@@ -70,13 +70,13 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 7
-item = "Number of turns: solid length / d - 1"
+item = "Number of turns: solid length / d for ground ends, solid length / d - 1 for ends not ground"
 value = ""
 source = ["S1"]
 source_text = "not printed; derived"
 page = "2540 and 2541, columns d and Solid Length"
 status = "derived"
-note = "An open helix of wire d closed turn on turn is (turns + 1) x d long. Used only to place the turns; the page calls the solid length a reference value."
+note = "data/ends.csv. The page prints closed ends, ground or not ground: n turns closed up are n x d long with ground ends and (n + 1) x d without grinding (the usual rule for compression springs, not printed on the page). The page calls the solid length a reference value. The figures are schematic: their coil count matches no size."
 
 [[dimension]]
 id = 8
@@ -86,7 +86,7 @@ source = ["S1"]
 source_text = "not printed"
 page = "2540"
 status = "approximate"
-note = "Drawn right-hand."
+note = "Drawn right-hand. In both figures the front strands rise to the right."
 
 [[dimension]]
 id = 9
