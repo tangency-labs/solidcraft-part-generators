@@ -148,7 +148,7 @@ source = ["S1", "S2"]
 source_text = "printed tables"
 page = "614 and 610 dimension tables, column MX, and the exploded view"
 status = "published"
-note = "data/sizes.csv, column mx; refused, because no block length with the unit is printed"
+note = "data/sizes.csv, column mx; offered with the dimensions of the row, the unit itself is not drawn"
 
 [[dimension]]
 id = 11

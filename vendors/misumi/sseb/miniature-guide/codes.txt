@@ -95,6 +95,16 @@ SSEB10-255-B3
 SSEBS16-190-B4
 SSEBML13-275-B4
 
+# The lubrication unit MX, not drawn: standard and short blocks of H 10 to 20, every group of types
+SSEB-MX10-275
+SSE2BV-MX13-95
+SSEBL-MX16-128
+SSE2BLZ-MX20-280
+SSEBS-MX13-95
+SSE2BSZ-MX16-110
+SSEBSL-MX10-87
+SSE2BSL-MX13-96
+
 # Alteration MC, tapped rail holes: every block and H
 SSEB6-25-MC
 SSEB8-40-MC
@@ -179,11 +189,13 @@ SSEBM20-280-B4
 !SSEBS20-160  # SSEBS20-160: H 20 is not printed for the short blocks (2019 US catalog p.610); printed: 8, 10, 13, 16
 !SSEBV6-40  # SSEBV6-40: H 6 is printed for the high grade types only (2019 US catalog p.614); the high grade type is SSEB
 !SSE2BLZ6-70  # SSE2BLZ6-70: H 6 is printed for the high grade types only (2019 US catalog p.614); the high grade type is SSE2BL
-!SSEB-MX10-275  # SSEB-MX10-275: the lubrication unit MX is not modeled: it sits at the ends of the block and the page prints no length with it (2019 US catalog p.614); without it: SSEB10-275
-!SSEBS-MX13-95  # SSEBS-MX13-95: the lubrication unit MX is not modeled: it sits at the ends of the block and the page prints no length with it (2019 US catalog p.610); without it: SSEBS13-95
+!SSEB-MX6-40  # SSEB-MX6-40: the lubrication unit MX is not printed for the standard blocks of H 6 (2019 US catalog p.614); without it: SSEB6-40
 !SSEB-MX8-55  # SSEB-MX8-55: the lubrication unit MX is not printed for the standard blocks of H 8 (2019 US catalog p.614); without it: SSEB8-55
+!SSEBS-MX8-55  # SSEBS-MX8-55: the lubrication unit MX is not printed for the short blocks of H 8 (2019 US catalog p.610); without it: SSEBS8-55
 !SSEBM-MX10-75  # SSEBM-MX10-75: the lubrication unit MX is not printed for the wide blocks of H 10 (2019 US catalog p.618); without it: SSEBM10-75
-!SSEB-MX10-81  # SSEB-MX10-81: the lubrication unit MX is not modeled: it sits at the ends of the block and the page prints no length with it (2019 US catalog p.614)
+!SSEB-MX10L-275  # SSEB-MX10L-275: the greases L, G are not offered with the lubrication unit MX (2019 US catalog p.608)
+!SSEBS-MX13G-95  # SSEBS-MX13G-95: the greases L, G are not offered with the lubrication unit MX (2019 US catalog p.608)
+!SSEB-MX10-81  # SSEB-MX10-81: L 81 mm is not a selectable length: 35 to 355 mm in steps of the hole pitch 20 mm (2019 US catalog p.614); order SSEBL-MX10-81
 !SSEB10H-75  # SSEB10H-75: grease H is not printed; printed: L, G (2019 US catalog p.608)
 !SSEB10-75.5  # SSEB10-75.5: L 75.5 is not a whole number of mm (2019 US catalog p.608)
 !SSEB10-15  # SSEB10-15: L 15 mm is outside the printed range 35 to 355 mm for H 10 with 1 block (2019 US catalog p.614)

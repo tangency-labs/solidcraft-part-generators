@@ -291,7 +291,7 @@ class Shape(unittest.TestCase):
         self.assertEqual({(p.row, p.alteration) for p in parts if p.alteration in ('LLC', 'RLC')},
                          {(k, a) for k in PRINTED if height_of(k) in CUT for a in ('LLC', 'RLC')})
         self.assertEqual({(p.row, p.blocks) for p in parts if p.blocks > 2}, {(k, n) for k, l in LENGTHS.items() for n in (3, 4) if l[n - 1]})
-        self.assertLess(len(VALID), 150)
+        self.assertLess(len(VALID), 160)
 
     def test_swapped_letters_fail(self):
         """Every size built with two printed letters exchanged fails, unless the page prints the same number for both."""
@@ -478,8 +478,24 @@ class Codes(unittest.TestCase):
             message = self.same(f'{typ}13-120')[1]
             self.assertIn('the precision grade V is printed for the standard blocks only', message)
             self.assertIn(f"; order {typ.replace('V', '')}13-120", message)
-        self.assertIn('; without it: SSEB13-95', self.same('SSEB-MX13-95')[1])
-        self.assertIsNone(READER.parse('SSEB-MX13-95')[0])
+        self.assertIn('; without it: SSEB8-55', self.same('SSEB-MX8-55')[1])
+        self.assertIsNone(READER.parse('SSEB-MX8-55')[0])
+        self.assertIn('are not offered with the lubrication unit MX', self.same('SSEB-MX13L-95')[1])
+
+    def test_the_lubrication_unit_keeps_the_printed_sizes(self):
+        for typ in TYPES:
+            for k, limits in LENGTHS.items():
+                if block_of(k) != cat.TYPES[typ]['block']:
+                    continue
+                blocks = 1 if typ.startswith('SSEB') else 2
+                code = f'{typ}-MX{height_of(k)}-{limits[blocks - 1]}'
+                offered = block_of(k) != 'SSEBM' and int(height_of(k)) >= 10 and python(code.replace('-MX', ''))[0] is not None
+                self.assertEqual(python(code)[0], solidcraft(code)[0], code)
+                self.assertEqual(python(code)[1] is None, offered, code)
+                if offered:
+                    plain, unit = GEN.parse(code.replace('-MX', '')), GEN.parse(code)
+                    self.assertEqual((unit.row, unit.rail_length, unit.holes, unit.blocks), (plain.row, plain.rail_length, plain.holes, plain.blocks), code)
+                    self.assertEqual(READER.parse(code)[0]['parameters']['mx_code'], 'MX', code)
 
     def test_the_misprinted_type_is_not_read_as_a_part(self):
         self.assertIn('in the place of SSEBV', self.same('SE2BL10-75')[1])

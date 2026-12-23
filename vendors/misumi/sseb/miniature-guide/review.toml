@@ -3,8 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
 commit = "0844c8ab5100c3e57d70aae1fd16354613a74f9d"
-sources_hash = "sha256:1b5b44a885751e77561f49a40ac5824f46d7499d579712e62247f0744837c478"
-method = "pp.614-615, 610-611, 618-619 (pinned _001 pdfs), p.608-609 (_002) and the first files rendered and read; holes counted per code from the pages before the recipe was opened, all 147 valid codes agree. No geometry was built."
+sources_hash = "sha256:b9eb319d06fe4fc07f88ab5e3457519fddbbe747a50421167c74b4a818eba15f"
+method = "pp.614-615, 610-611, 618-619 (pinned _001 pdfs), p.608-609 (_002) and the first files rendered and read; holes counted per code from the pages before the recipe was opened, all valid codes agree (155 with the -MX codes, same counts as without). No geometry was built."
 
 [[row]]
 id = 1
@@ -53,8 +53,8 @@ note = "Type tables of all three pages; no precision column on pp.610 and 618; S
 
 [[row]]
 id = 10
-verdict = "agree"
-note = "MX column and exploded view read as printed. Refused as not modeled; the merged long-block guide offers -MX from the same table layout (p.620)."
+verdict = "corrected"
+note = "MX column and exploded view read as printed. Offered with the dimensions of the row, as the long-block guide does from p.620; the unit is not drawn."
 
 [[row]]
 id = 11
@@ -135,7 +135,7 @@ page = "614, 610, 618, 608"
 note = "1 block(s) with 2 threads each plus 3 tapped rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSEBSLZ10-87'
+codes = 'SSEBSLZ10-87|SSEBS-MX13-95|SSEBSL-MX10-87'
 holes = 6
 source = "S1"
 page = "614, 610, 618, 608"
@@ -170,21 +170,21 @@ page = "614, 610, 618, 608"
 note = "1 block(s) with 4 threads each plus 3 tapped rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSE2BS16-110|SSE2BS16-110-LLC'
+codes = 'SSE2BS16-110|SSE2BSZ-MX16-110|SSE2BS16-110-LLC'
 holes = 7
 source = "S1"
 page = "614, 610, 618, 608"
 note = "2 block(s) with 2 threads each plus 3 counterbored rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSEBL16-128|SSEBML8-51|SSEBML10-68|SSEBMLZ13-83|SSEBL10L-70|SSEBL10G-70|SSEBM10G-75'
+codes = 'SSEBL16-128|SSEBML8-51|SSEBML10-68|SSEBMLZ13-83|SSEBL10L-70|SSEBL10G-70|SSEBM10G-75|SSEBL-MX16-128'
 holes = 8
 source = "S1"
 page = "614, 610, 618, 608"
 note = "1 block(s) with 4 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSE2BSZ8-55|SSE2BS10-75|SSE2BSZ13-95|SSE2BSLZ13-96'
+codes = 'SSE2BSZ8-55|SSE2BS10-75|SSE2BSZ13-95|SSE2BSLZ13-96|SSE2BSL-MX13-96'
 holes = 8
 source = "S1"
 page = "614, 610, 618, 608"
@@ -233,7 +233,7 @@ page = "614, 610, 618, 608"
 note = "3 block(s) with 2 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSE2BV10-75|SSE2B13-95|SSE2BM16-150'
+codes = 'SSE2BV10-75|SSE2B13-95|SSE2BM16-150|SSE2BV-MX13-95'
 holes = 12
 source = "S1"
 page = "614, 610, 618, 608"
@@ -261,7 +261,7 @@ page = "614, 610, 618, 608"
 note = "2 block(s) with 2 threads each plus 9 counterbored rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSE2B8-70|SSE2BMZ8-70|SSE2BM10-95|SSE2BMZ13-120|SSE2BLV10-100|SSE2BLZ13-121|SSE2BMLZ20-280|SSE2BM13-120-RLC'
+codes = 'SSE2B8-70|SSE2BMZ8-70|SSE2BM10-95|SSE2BMZ13-120|SSE2BLV10-100|SSE2BLZ13-121|SSE2BMLZ20-280|SSE2BLZ-MX20-280|SSE2BM13-120-RLC'
 holes = 13
 source = "S1"
 page = "614, 610, 618, 608"
@@ -338,7 +338,7 @@ page = "614, 610, 618, 608"
 note = "3 block(s) with 4 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
 
 [[holes]]
-codes = 'SSEBZ10-275|SSEBMZ10-275|SSEB10-275'
+codes = 'SSEBZ10-275|SSEBMZ10-275|SSEB10-275|SSEB-MX10-275'
 holes = 18
 source = "S1"
 page = "614, 610, 618, 608"

@@ -6,7 +6,7 @@ cites its page. Not made, endorsed or checked by MISUMI. The guides with long bl
 
 ## Codes
 
-`<type><H>[L|G]-<L>[-<alteration>]`, for example `SSEB10-275`: one standard block, height 10, rail 275 mm long.
+`<type>[-MX]<H>[L|G]-<L>[-<alteration>]`, for example `SSEB10-275`: one standard block, height 10, rail 275 mm long.
 
 | Block | 1 block | 2 blocks | 1 block, rail cut to length | 2 blocks, rail cut to length | H |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,9 @@ Shortest rail in mm for 1, 2, 3 (`B3`) and 4 blocks (`B4`), and the longest one:
   720 mm on H 13.
 - The types cut to length come in 1 mm steps. The number of holes M is in the table on p.608 (from 41 mm on H 6 and 8), and both ends have
   G = (L - (M - 1) x F) / 2.
-- `L` or `G` after H: another grease.
+- `-MX` before H: lubrication unit, standard and short blocks of H 10 and larger. The pages print one dimension table with and without it. **The
+  unit is not drawn**: it sits at the block ends and may need room beyond the printed block length; the page prints no length for it.
+- `L` or `G` after H: another grease. Not with `-MX`.
 - `-MC`: tapped rail holes instead of counterbored ones. `-LLC`, `-RLC`: the left or right rail end cut, H 10, 13 and 16, selectable lengths
   only, not on 35 mm of H 10 and 45 mm of H 13. `-B3`, `-B4`: 3 or 4 blocks on a 1-block type. One alteration per code: the pages print no
   combination.
@@ -58,7 +60,7 @@ everything that is not guaranteed (`not_guaranteed`).
 Each refusal names the reason, and the right code where there is one:
 
 - heights and lengths the page does not print for that block, and alterations it does not offer;
-- `-MX` (lubrication unit): it sits at the ends of the block and no length with it is printed;
+- `-MX` on H 6 and 8 and on the wide blocks, and a grease letter with `-MX`;
 - `WC` (two matched rails) and the plated `RSEB` types;
 - the carbon steel `SEB`, `SEBS` and `SEBM` types, which the newest files of the pages no longer print. For `SEB10-275` the answer is `SSEB10-275`,
   which has the same dimensions;

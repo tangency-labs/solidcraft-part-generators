@@ -13,7 +13,7 @@ alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
 joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
 other_type = { type = "choice", values = ["SEB", "SEBV", "SEBZ", "SEBL", "SEBLV", "SEBLZ", "SE2B", "SE2BV", "SE2BZ", "SE2BL", "SE2BLV", "SE2BLZ", "SEBS", "SEBSZ", "SEBSL", "SEBSLZ", "SE2BS", "SE2BSZ", "SE2BSL", "SE2BSLZ", "SEBM", "SEBMZ", "SEBML", "SEBMLZ", "SE2BM", "SE2BMZ", "SE2BML", "SE2BMLZ", "RSEB", "RSE2B", "RSEBL", "RSE2BL"] }
 
-[[template]]    # -MX is read only to be refused with its reason
+[[template]]    # the code as printed, -MX before H
 pattern = '{part_type}[\-{mx}]{height_code}\-{length_code}[\-{alt}]'
 
 [[template]]    # a hyphen is missing: refused, with the code it stands for

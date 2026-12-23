@@ -18,11 +18,11 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "sseb-miniature-guide"
 generator  = "sseb-miniature-guide"
-pattern    = '^(?P<type>SSE2?B(?:L?[VZ]?|[SM]L?Z?))(?P<height>(?:6|8|10|13|16|20)[LG]?)-(?P<length>\d{2,3})(?:-(?P<alt>MC|RLC|LLC|B3|B4))?$'
+pattern    = '^(?P<type>SSE2?B(?:L?[VZ]?|[SM]L?Z?))(?P<mx>-MX)?(?P<height>(?:6|8|10|13|16|20)[LG]?)-(?P<length>\d{2,3})(?:-(?P<alt>MC|RLC|LLC|B3|B4))?$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", height_code = "{height}", length_code = "{length}" }
-examples          = ["SSEB10-275", "SSE2BSL16-450-MC", "SSEBM10-275-B3"]
+examples          = ["SSEB10-275", "SSE2BSL16-450-MC", "SSEBM10-275-B3", "SSEB-MX13-270"]
 negative_examples = ["SSEB10", "SSELB10-275", "SEB10-275"]
 
 [inputs]
@@ -41,6 +41,7 @@ not_guaranteed = [
   "The straight groove that marks the reference side is drawn without dimensions and not modeled. The reference side is +Y on block and rail; without that groove a guide with equal rail ends has no geometry that shows it.",
   "The ball grooves of the rail, the balls, the retainers, the shallow recesses in the block top, the bevels on the bottom edges and ends of the block and the small bevels on the rail ends are drawn without dimensions and not modeled.",
   "The pages print the shortest and the longest selectable L; the lengths between them follow from the printed G and F (L = 2 G + a whole number of F). The printed example SSEBS10-120-B3 does not fit the printed G and F and is refused; the rail of 120 mm is the cut-to-length type SSEBSL10-120-B3.",
+  "The lubrication unit MX is not drawn; it sits at the block ends and may need room beyond the printed block length, the page prints no length for it. It is offered for H 10 and larger of the standard and short blocks, whose dimension tables are the same with and without it. The position of -MX in the code follows the column order of those tables; the pages print no complete example with it.",
   "Grade, preload, grease and tolerances are stated or left out and never checked. The printed masses are shown as declared gaps, because balls, grooves and end caps are not modeled and no density is printed.",
-  "Refused as not modeled: the lubrication unit MX (the page prints no block length with it), alteration WC (2 matched rails), the plated types RSEB, RSEBL, RSE2B and RSE2BL, and the carbon steel types SEB, SEBS and SEBM with their variants, which the newest files of the pages no longer print."
+  "Refused as not modeled: alteration WC (2 matched rails), the plated types RSEB, RSEBL, RSE2B and RSE2BL, and the carbon steel types SEB, SEBS and SEBM with their variants, which the newest files of the pages no longer print."
 ]

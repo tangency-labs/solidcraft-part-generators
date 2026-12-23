@@ -5,7 +5,7 @@ Sources (every number is in data/*.csv, each row citing sources.toml), MISUMI FA
 pp.610 and 611 (short blocks); S3, pp.618 and 619 (wide blocks): types, drawings, dimensions, length ranges, alterations, shortest rails for 3 and 4
 blocks; S4, pp.608 and 609 (greases, number of rail holes and end distance of a rail cut to length, plated types); S5 to S7, the first files of
 the same pages, only for the types that left the newest ones.
-Code: <type><H>[L|G]-<L>[-<alteration>]. Public catalog pages only; no MISUMI CAD.
+Code: <type>[-MX]<H>[L|G]-<L>[-<alteration>]. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
 import re
@@ -57,6 +57,7 @@ class Guide:
     block: str               # SSEB standard, SSEBS short, SSEBM wide
     row: str                 # the row of the size table: block and printed H
     height: str
+    mx: bool                 # the lubrication unit: the same dimensions, not drawn
     grease: str
     ordered_length: int      # L in the code
     alteration: str
@@ -113,10 +114,10 @@ def _fits(typ, h, value, alt):
     return low <= value <= high and holes_of(typ, h, value) is not None
 
 
-def _order(typ, h, grease, length, alt):
+def _order(typ, mx, h, grease, length, alt):
     """"; order <code>" when the same guide is offered as `typ` (the other length type of the same block and grade), else nothing."""
     offered = not alteration_problem("", typ, h, length, alt) and _fits(typ, h, int(length), alt)
-    return f"; order {_name(typ, '', h, grease, length, alt)}" if offered else ""
+    return f"; order {_name(typ, mx, h, grease, length, alt)}" if offered else ""
 
 
 def problem(typ, mx, h, grease, length, alt):
@@ -128,31 +129,31 @@ def problem(typ, mx, h, grease, length, alt):
         return f"{name}: H {h} is not printed for the {block['name']} blocks {page}; printed: {', '.join(heights(kind['block']))}"
     if h == "6" and kind["grade"] != "high":
         return f"{name}: H 6 is printed for the high grade types only {page}; the high grade type is {kind['high_grade']}"
-    if mx:
+    if mx and SIZES[kind["block"] + h]["mx"] != "yes":
         plain = (typ, "", h, grease, length, alt)
         without = "" if problem(*plain) else f"; without it: {_name(*plain)}"
-        if SIZES[kind["block"] + h]["mx"] != "yes":
-            return f"{name}: the lubrication unit MX is not printed for the {block['name']} blocks of H {h} {page}{without}"
-        return f"{name}: the lubrication unit MX is not modeled: it sits at the ends of the block and the page prints no length with it {page}{without}"
+        return f"{name}: the lubrication unit MX is not printed for the {block['name']} blocks of H {h} {page}{without}"
     if grease and grease not in GREASES:
         return f"{name}: grease {grease} is not printed; printed: {', '.join(GREASES)} (2019 US catalog p.608)"
+    if grease and mx:
+        return f"{name}: the greases {', '.join(GREASES)} are not offered with the lubrication unit MX (2019 US catalog p.608)"
     if "." in length:
         return f"{name}: L {length} is not a whole number of mm (2019 US catalog p.608)"
-    return alteration_problem(name, typ, h, length, alt) or length_problem(name, typ, h, grease, length, alt)
+    return alteration_problem(name, typ, h, length, alt) or length_problem(name, typ, mx, h, grease, length, alt)
 
 
-def length_problem(name, typ, h, grease, length, alt):
+def length_problem(name, typ, mx, h, grease, length, alt):
     kind, value = TYPES[typ], int(length)
     blocks, low, high, page = catalog_length(typ, h, alt)
     cut = kind["length"] == "configurable"
     near = kind["selectable"] if cut else kind["configurable"]
     if not low <= value <= high:
-        order = _order(near, h, grease, length, alt) if cut else ""
+        order = _order(near, mx, h, grease, length, alt) if cut else ""
         return (f"{name}: L {length} mm is outside the printed range {low} to {high} mm for H {h} with {blocks} "
                 f"block{'s' if blocks > 1 else ''} (2019 US catalog p.{page}){order}")
     if holes_of(typ, h, value):
         return ""
-    order = _order(near, h, grease, length, alt)
+    order = _order(near, mx, h, grease, length, alt)
     if cut:
         return f"{name}: L {length} mm is not in the table of rails cut to length (2019 US catalog p.608){order}"
     return (f"{name}: L {length} mm is not a selectable length: {low} to {high} mm in steps of the hole pitch {SIZES[kind['block'] + h]['F']} mm "
@@ -247,14 +248,14 @@ def parse(code: str, **opts) -> Guide:
         raise NotPrinted(_unread(typ, rest))
     if message := problem(typ, *fields):
         raise ValueError(message)
-    _, h, grease, length, alt = fields
+    mx, h, grease, length, alt = fields
     kind = TYPES[typ]
     key, block = kind["block"] + h, BLOCKS[kind["block"]]
     size, option, value = SIZES[key], OPTIONS[key], int(length)
     holes = holes_of(typ, h, value)
     end = (value - (holes - 1) * size["F"]) / 2
     cut = option["cut"] if alt in ("LLC", "RLC") else 0
-    return Guide(code=typ + rest, part_type=typ, block=kind["block"], row=key, height=h, grease=grease, ordered_length=value, alteration=alt,
+    return Guide(code=typ + rest, part_type=typ, block=kind["block"], row=key, height=h, mx=bool(mx), grease=grease, ordered_length=value, alteration=alt,
                  blocks=catalog_length(typ, h, alt)[0], rail_length=value - cut, holes=holes, end_left=option["N"] if alt == "LLC" else end,
                  end_right=option["N"] if alt == "RLC" else end, tapped=option["MC"] if alt == "MC" else "", size=size, scaled=SCALED[key],
                  source=size["source"], page=str(block["page"]), page2=str(block["page2"]))

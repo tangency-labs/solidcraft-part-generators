@@ -162,16 +162,12 @@ fn order_text(typ, order) {
     if alteration_problem("", typ, order) != "" || !fits(typ, order) { return ""; }
     "; order " + code_name(typ, order)
 }
-fn mx_problem(name, typ, order) {
-    let text = name + ": the lubrication unit MX is not ";
-    if table("sizes", row_of(typ, order[1]), "mx") == "yes" {
-        text += "modeled: it sits at the ends of the block and the page prints no length with it";
-    } else {
-        text += "printed for the " + block_text(typ, "name");
-        text += " blocks of H " + order[1];
-    }
-    text += type_page(typ);
-    let plain = ["", order[1], order[2], order[3], order[4]];
+fn mx_problem(name, typ, order) {      // "" when the pages print MX for the block and H
+    let height = order[1];
+    if table("sizes", row_of(typ, height), "mx") == "yes" { return ""; }
+    let text = name + ": the lubrication unit MX is not printed for the ";
+    text += block_text(typ, "name") + " blocks of H " + height + type_page(typ);
+    let plain = ["", height, order[2], order[3], order[4]];
     if problem(typ, plain) == "" { text += "; without it: " + code_name(typ, plain); }
     text
 }
@@ -189,11 +185,19 @@ fn height_problem(name, typ, height) {
 fn size_problem(name, typ, order) {
     let wrong = height_problem(name, typ, order[1]);
     if wrong != "" { return wrong; }
-    if order[0] != "" { return mx_problem(name, typ, order); }
+    if order[0] != "" {
+        wrong = mx_problem(name, typ, order);
+        if wrong != "" { return wrong; }
+    }
     let grease = order[2];
-    if grease == "" || listed("greases", grease) { return ""; }
-    let text = name + ": grease " + grease + " is not printed; printed: ";
-    text + spelled(shown("lists", "greases", "items")) + " (2019 US catalog p.608)"
+    if grease == "" { return ""; }
+    if !listed("greases", grease) {
+        let text = name + ": grease " + grease + " is not printed; printed: ";
+        return text + spelled(shown("lists", "greases", "items")) + " (2019 US catalog p.608)";
+    }
+    if order[0] == "" { return ""; }
+    let text = name + ": the greases " + spelled(shown("lists", "greases", "items"));
+    text + " are not offered with the lubrication unit MX (2019 US catalog p.608)"
 }
 fn range_problem(name, typ, order, plan) {
     let row = row_of(typ, order[1]);
@@ -338,13 +342,14 @@ fn refuse_other(other, rest) {
     if is_code(near, rest) { text += rest; }
     refuse("not_modelled", text);
 }
-fn describe(number, typ) {
+fn describe(number, typ, mx) {
     let text = "MISUMI " + number + " miniature linear guide with " + block_text(typ, "name");
     text += " blocks, 2019 US catalog pp." + block_text(typ, "page") + ", " + block_text(typ, "page2");
     text += " and 608. The reference side is +Y; the rail end at x = 0 is the left (LLC) end.";
     text += " Mounting threads are plain holes of the nominal diameter. End cap width and height scaled from the drawing, not printed dimensions;";
     text += " clearance to the rail (appearance, approximate); the block position on the rail is an illustration.";
     text += " Ball grooves, seals and the groove that marks the reference side are not modeled.";
+    if mx != "" { text += " The lubrication unit MX is not drawn; it may need room beyond the printed block length."; }
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn rail_holes_text(row, alt, holes) {
@@ -380,16 +385,19 @@ fn resolve(fields) {
     let number = typ + rest;
     let shown_alt = "NONE";
     if alt != "" { shown_alt = alt; }
-    let params = #{ part_type: typ, height_code: order[1] + order[2], length_code: order[3], alt_code: shown_alt,
+    let params = #{ part_type: typ, height_code: order[1] + order[2], length_code: order[3], alt_code: shown_alt, mx_code: "NONE",
         rail_length: rail, hole_count: holes, end_distance: end, block_count: plan[0], tapped: tapped };
+    if order[0] != "" { params.mx_code = "MX"; }
     let props = #{ part_number: number, material: table("types", typ, "material"), grade: table("types", typ, "grade"),
         preload: table("types", typ, "preload"), block_threads: mounting_text(row), rail_holes: rail_holes_text(row, alt, holes),
-        reference_side: "+Y", description: describe(number, typ) };
+        reference_side: "+Y", description: describe(number, typ, order[0]) };
     #{ configuration: row, parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {
     let alt = ();
     if parameters.alt_code != "NONE" { alt = parameters.alt_code; }
-    #{ part_type: parameters.part_type, height_code: parameters.height_code, length_code: parameters.length_code, alt: alt }
+    let mx = ();
+    if parameters.mx_code != "NONE" { mx = parameters.mx_code; }
+    #{ part_type: parameters.part_type, mx: mx, height_code: parameters.height_code, length_code: parameters.length_code, alt: alt }
 }

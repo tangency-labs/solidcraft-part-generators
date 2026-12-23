@@ -1,5 +1,6 @@
 {"commands": [
 {"command": "parameters.add", "params": {"name": "part_type", "expression": "SSELB", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "mx_code", "expression": "NONE", "unit": "text", "comment": "MX when the lubrication unit is ordered, else NONE"}},
 {"command": "parameters.add", "params": {"name": "height_code", "expression": "10", "unit": "text", "comment": "Printed H with the grease letter, as written in the code"}},
 {"command": "parameters.add", "params": {"name": "length_code", "expression": "275", "unit": "text", "comment": "Printed L as written in the code"}},
 {"command": "parameters.add", "params": {"name": "alt_code", "expression": "NONE", "unit": "text", "comment": "Alteration MC, RLC, LLC, B3 or B4, or NONE"}},

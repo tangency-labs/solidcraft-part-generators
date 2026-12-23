@@ -66,16 +66,16 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 15 rows
 - `data/types.csv`: 28 rows
 
-Sources hash: `sha256:1b5b44a885751e77561f49a40ac5824f46d7499d579712e62247f0744837c478` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b9eb319d06fe4fc07f88ab5e3457519fddbbe747a50421167c74b4a818eba15f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 52.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 54.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (19 rows agree, 1 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (18 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -91,8 +91,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The straight groove that marks the reference side is drawn without dimensions and not modeled. The reference side is +Y on block and rail; without that groove a guide with equal rail ends has no geometry that shows it.
 - The ball grooves of the rail, the balls, the retainers, the shallow recesses in the block top, the bevels on the bottom edges and ends of the block and the small bevels on the rail ends are drawn without dimensions and not modeled.
 - The pages print the shortest and the longest selectable L; the lengths between them follow from the printed G and F (L = 2 G + a whole number of F). The printed example SSEBS10-120-B3 does not fit the printed G and F and is refused; the rail of 120 mm is the cut-to-length type SSEBSL10-120-B3.
+- The lubrication unit MX is not drawn; it sits at the block ends and may need room beyond the printed block length, the page prints no length for it. It is offered for H 10 and larger of the standard and short blocks, whose dimension tables are the same with and without it. The position of -MX in the code follows the column order of those tables; the pages print no complete example with it.
 - Grade, preload, grease and tolerances are stated or left out and never checked. The printed masses are shown as declared gaps, because balls, grooves and end caps are not modeled and no density is printed.
-- Refused as not modeled: the lubrication unit MX (the page prints no block length with it), alteration WC (2 matched rails), the plated types RSEB, RSEBL, RSE2B and RSE2BL, and the carbon steel types SEB, SEBS and SEBM with their variants, which the newest files of the pages no longer print.
+- Refused as not modeled: alteration WC (2 matched rails), the plated types RSEB, RSEBL, RSE2B and RSE2BL, and the carbon steel types SEB, SEBS and SEBM with their variants, which the newest files of the pages no longer print.
 
 ## Stamp stored on a placed part
 
@@ -101,7 +102,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sseb.miniature-guide",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1b5b44a885751e77561f49a40ac5824f46d7499d579712e62247f0744837c478"
+  "sources_hash": "sha256:b9eb319d06fe4fc07f88ab5e3457519fddbbe747a50421167c74b4a818eba15f"
 }
 ```
 
