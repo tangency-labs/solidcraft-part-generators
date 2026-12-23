@@ -1,0 +1,15 @@
+key,value,meaning,source,page,status
+grind_V_upper,0.3,simultaneous grinding: upper deviation of V,S1,2322,labelled
+grind_V_lower,0.1,simultaneous grinding: lower deviation of V,S1,2322,labelled
+grind_D_upper,0,simultaneous grinding: upper deviation of D,S1,2322,labelled
+grind_D_lower,-0.2,simultaneous grinding: lower deviation of D,S1,2322,labelled
+step_H_upper,0,stepped: upper deviation of H,S1,2323,labelled
+step_H_lower,-0.2,stepped: lower deviation of H,S1,2323,labelled
+step_T_tol,0.05,stepped: T plus or minus,S1,2323,labelled
+relief_upper,0.5,central relief: upper deviation of V,S1,2323,labelled
+relief_lower,0.1,central relief: lower deviation of V,S1,2323,labelled
+relief_land,2,"central relief: H7 effective length at each end, times V",S1,2323,labelled
+relief_v_min,8,central relief when V is at least this,S1,2323,labelled
+relief_ratio,4,central relief when L+T is at least V times this,S1,2323,labelled
+length_ratio,8,machining condition: L (stepped L+T) at most V times this,S1,2322,labelled
+stainless_l_min,2,simultaneous grinding: shortest L in DWSSS,S1,2322,labelled
