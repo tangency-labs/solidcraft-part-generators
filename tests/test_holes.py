@@ -87,6 +87,7 @@ class Holes(unittest.TestCase):
         from runtime import registry
         listed = tomllib.loads(holes.EXEMPT.read_text())["exempt"]
         self.assertEqual(listed, sorted(set(listed)))
+        self.assertLessEqual(len(listed), 24, "a new generator needs its holes counted; this list only gets shorter")
         self.assertEqual(set(listed) - {g.id for g in registry.generators()}, set())
 
 

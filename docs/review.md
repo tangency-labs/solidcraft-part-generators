@@ -42,7 +42,7 @@ codes = "HBLDSWT8-45(-SET)?"         # a regular expression for the whole code; 
 holes = 4
 source = "S1"
 page = "2820"
-note = "two screw holes in each leg; the access bore over each counterbore belongs to it"
+note = "two counterbored screw holes in each leg"
 ```
 
 `tools/check` asks SolidCraft for the holes of the finished part (`inspect.holes`) and compares the two numbers; `runtime/holes.py` says
