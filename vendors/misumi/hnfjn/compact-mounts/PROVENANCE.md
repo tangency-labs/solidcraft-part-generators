@@ -47,7 +47,7 @@ Data tables (every row cites a source id and page):
 - `data/pad.csv`: 2 rows
 - `data/types.csv`: 6 rows
 
-Sources hash: `sha256:5cdca7c62d00ae7130623703b95963d365d1f0692b18183e86c7be197b64a166` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4dbf25eba763c66454c497886db828a322c0153483a5eba8e0ee9afdbc85aab4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -79,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hnfjn.compact-mounts",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5cdca7c62d00ae7130623703b95963d365d1f0692b18183e86c7be197b64a166"
+  "sources_hash": "sha256:4dbf25eba763c66454c497886db828a322c0153483a5eba8e0ee9afdbc85aab4"
 }
 ```
 

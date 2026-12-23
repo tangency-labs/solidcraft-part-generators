@@ -185,6 +185,14 @@ class Recipes(unittest.TestCase):
             self.assertEqual([k for k, n in ends.items() if n != 2], [], code)
 
 
+    def test_unsized_caster_features_are_named_appearance(self):
+        # the stud's thread M8 is printed, its place and length are not; the wheel's D is printed
+        printed = {'Upright', 'Leg', 'UpperHole', 'LowerHole', 'Wheel', 'StudThread'}
+        unmarked = [c['params']['name'] for c in commands('hnfjn-door-caster') if c['command'].startswith('solid.')
+                    and c['params']['name'] not in printed and not c['params']['name'].endswith('(appearance, approximate)')]
+        self.assertEqual(unmarked, [])
+
+
 class Check(unittest.TestCase):
     def test_every_code_passes(self):
         for code in valid_codes():
@@ -211,6 +219,18 @@ class Check(unittest.TestCase):
         self.assertIn('back face to the end of the floor face', failed('HFDANK8', relief=55))
         self.assertIn('top chamfer width, on the front side', failed('HFDANK6', ledge=8))
         self.assertIn('width of the upright at the top (R5 axes + 2 R)', failed('HFDANK6', top_w=34))
+
+    def test_anchor_mirrored_front_to_back(self):
+        part = GEN.parse('HFDANK6')
+        measurement, faces, edges, threads = anchor_shape(values('HFDANK6'))
+        for face in faces[0]:
+            face['cylinder']['origin'][0] = 70 - face['cylinder']['origin'][0]
+        for edge in edges[0]:
+            for key in ('start', 'mid', 'end'):
+                edge[key] = [70 - edge[key][0], *edge[key][1:]]
+        bad = {r[1] for r in checker.evaluate(part, measurement, faces, edges, threads).rows if not r[0]}
+        self.assertTrue({'floor hole axis from the back face', 'top chamfer width, on the front side',
+                         'back face to the end of the floor face'} <= bad, bad)
 
     def test_scaled_values_are_gaps(self):
         part = GEN.parse('HFDANK6')

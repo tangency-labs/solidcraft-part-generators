@@ -23,6 +23,11 @@ and the anchor hole across the width.
   stud up through the leg, and the swivel caster below with its wheel bottom at -H.
 - **Anchor foot:** the back face at x = 0, the foot toward +x, the floor at z = 0: upright, slope, foot, slot with its flat, both holes.
 
+## Notes printed on the pages
+
+- p.2930: the leveling mounts go into the end of an extrusion that has one tapped hole, not one with several tapped holes.
+- p.2931: "Not applicable to HFS8-45" stands under the HFDANK table (no row there carries the asterisk).
+
 ## Approximate, and not checked
 
 See `generator.toml` `not_guaranteed`: the pad outline, the caster, the nut place, and on the anchor feet every number in
