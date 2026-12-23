@@ -1,0 +1,27 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "6018d6ca846a305beaaca441bdcb5f97e980bfaf"
+sources_hash = "sha256:4e319d46b72e74b272da494635ffcfae0ab2a0b155366c7f7555bb86c58f8bbd"
+method = "Rendered the spread of pp.344 and 345 (pinned sha256) large and enlarged the drawings and tables. Wrote down the faces of every letter, the shoulder side, the set screws, every chamfer leader, the notes and the whole size table before opening the generator. Then by script: 570 cells of data/sizes.csv and of the design's table against that reading, 304 availability marks by position in the PDF text, and 67 recipe rows against the table. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "Sizes, set screws and marks agree except one: D 5 Ds 8 is printed with * (not for SCSRAW or SCSSAW) and with dots under both. The two disagree, so the aluminum types are no longer offered for it."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D1 is the body, Ds the shoulder, D the bore. B and B1 run from the shoulder end face to the far face, b across the body, b/2 from the far face to the screw axis. 2-C: both outer edges of the body and both ends of the bore. The shoulder end of the bore is drawn shallower than 45 degrees; the printed C is kept. The chamfer drawn on the shoulder edge has no leader and no size and is left out."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "No angle is printed. The model keeps 90 degrees as drawn; the checker reports it as a GAP row and no longer passes or fails on it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "No tap drill is printed; the values are appearance, marked approximate, and never counted as verified."
