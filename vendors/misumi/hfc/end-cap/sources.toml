@@ -59,27 +59,27 @@ source = ["S1"]
 source_text = "worked out from the reference heights"
 page = "2721"
 status = "derived"
-note = "data/sizes.csv mitre_mid: with R1 and both arms 20 wide it gives 23.29, 23.73 and 23.29 for the three printed heights"
+note = "data/sizes.csv mitre_mid, the length of each arm from the meeting point: with R1 and both arms 20 wide it gives 23.29, 23.73 and 23.29 for the three printed heights. The places that follow from it are never checked"
 
 [[dimension]]
 id = 6
-item = "Pin lengths above the plate: 5.3 (2020 corner pins), 8 (2040), 7 (2060, 4040), 6 (4060, 404020), 5.5 (2525), 7 (2550, HFCR5-2020), 8 and 7 (angled caps)"
+item = "Pin lengths above the plate: 8 (2040), 7 (2060, 4040), 6 (4060, 404020), 5.5 (2525), 7 (2550, HFCR5-2020), 8 and 7 (angled caps)"
 value = ""
 source = ["S1"]
 source_text = "drawing label"
 page = "2721"
 status = "labelled"
-note = "data/sizes.csv and data/pins.csv; on 2020 the extension lines of 5.3 end at the pin tip and the outer face, but the figure draws a 5.3 pin above the plate"
+note = "data/sizes.csv and data/pins.csv"
 
 [[dimension]]
 id = 7
-item = "Pin diameters, pin places and the length of the 2020 center pin"
+item = "Pin diameters, pin places and both pin lengths of HFC5-2020"
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing"
 page = "2721"
 status = "approximate"
-note = "data/pins.csv: measured on the vector drawing against the printed lengths of the same figure, smallest result, rounded down to 0.1 mm"
+note = "data/pins.csv: measured on the vector drawing against the printed lengths of the same figure, smallest result, rounded down to 0.1 mm. HFC5-2020: the extension lines of 5.3 end on the pin tip and the outer face (pin 2.8 above the 2.5 plate), while the figure draws the pin 5.3 above the plate; the shorter reading is built, and the center pin (2.4) is scaled from the same outer face"
 
 [[dimension]]
 id = 8

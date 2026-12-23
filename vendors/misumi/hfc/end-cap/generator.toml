@@ -61,8 +61,8 @@ color = { choices = ["B", "S"] }
 [guarantee]
 not_guaranteed = [
   "The press-in pins are (appearance, approximate). Their lengths are the printed dimensions above the plate; their diameters and places are scaled from the drawing, rounded down to 0.1 mm, and drawn as plain round pins (the flat pins of HFC30A5 and HFC60A5 too). The page says their shape and number may be changed.",
-  "On HFC5-2020 the length of the center pin is scaled from the drawing (4.8 mm). The printed 5.3 of the corner pins has its extension line on the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate: the drawn pin is modeled.",
+  "HFC5-2020 pin lengths: the extension lines of the printed 5.3 end on the pin tip and the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate. The shorter reading is built (corner pins 2.8 mm above the plate, center pin 2.4 mm, scaled) and never checked.",
   "Left out because no size is printed: the rounds of the outer face edge, the shallow pocket and ribs on the pin side, the splits and barbs of the pins and the recesses around the pins of the angled caps.",
-  "(23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked.",
+  "(23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked, nor are the places of the slanted arm that follow from them.",
   "Color and material (polyamide) are stated in the part properties and never checked. The catalog prints no weight."
 ]

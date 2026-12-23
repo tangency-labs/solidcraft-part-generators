@@ -3,7 +3,10 @@
 Orientation: the outer face is z = 0, the pins point to +z, and the view is from the pin side as the page draws it: x to the right,
 y up. Flat and angled caps have the middle of their lower width at x = 0 and their lower edge at y = 0; the L-shaped cap is centered.
 Checked: one closed body, the plate thickness, every side face of the outline and every corner round with its place, so a swapped or
-mirrored outline fails. The height (23.29) or (23.73) of an angled cap is a reference dimension and the pins are appearance: GAP rows.
+mirrored outline fails, and the printed pin lengths above the plate. The height (23.29) or (23.73) of an angled cap is a reference
+dimension: where the arms meet is worked out from it, so on an angled cap the places of the slanted arm's three faces and two rounds
+are GAP rows; its 20 width, its angle and its radii are checked. The 5.3 of HFC5-2020 reads two ways: GAP. Pin diameters, places and
+number are appearance.
 """
 import math
 
@@ -85,16 +88,30 @@ def evaluate(part, measurement, faces):
 
     got = side_faces(faces)
     wanted = sides(points)
+    angled = size["shape"] == "angle"
+    derived = {2, 3, 4} if angled else set()     # the slanted arm: its sides and end face sit where (23.29) puts them
     matched = set()
-    for nx, ny, offset in wanted:
+    for k, (nx, ny, offset) in enumerate(wanted):
         along = []
         for i, ((gx, gy), d) in enumerate(got):
             sign = 1 if gx * nx + gy * ny > 0 else -1
             if math.dist((sign * gx, sign * gy), (nx, ny)) < 1e-4:
                 along.append((abs(sign * d - offset), sign * d, i))
         near = min(along, default=(None, None, None))
-        matched.update(i for miss, _, i in along if miss <= TOL)
-        rows.num(f"{side_name((nx, ny))} at {offset:.4g} from the origin", offset, near[1], TOL, src)
+        name = f"{side_name((nx, ny))} at {offset:.4g} from the origin"
+        if k in derived:
+            matched.update(i for _, _, i in along)
+            rows.gap(name, offset, near[1], src, "worked out from the reference height; never checked")
+        else:
+            matched.update(i for miss, _, i in along if miss <= TOL)
+            rows.num(name, offset, near[1], TOL, src)
+    if angled:
+        nx, ny, _ = wanted[2]
+        across = [d * (gx * nx + gy * ny) for (gx, gy), d in got if abs(abs(gx * nx + gy * ny) - 1) < 1e-8]
+        rows.num("slanted arm width", size["width"], max(across) - min(across) if len(across) == 2 else None, TOL, src)
+        ax, ay, _ = wanted[3]
+        ends = [1 for (gx, gy), _ in got if abs(abs(gx * ax + gy * ay) - 1) < 1e-8]
+        rows.eq(f"end face of the slanted arm, {size['angle']:g} degrees from the lower side", 1, len(ends), src)
     rows.eq("side faces that are not a side of the outline", 0, len(got) - len(matched), src)
 
     plate = [f for f in faces if f.get("cylinder") and f.get("centroid") and abs(f["cylinder"]["axis"][2]) > .9999
@@ -102,22 +119,31 @@ def evaluate(part, measurement, faces):
     rounds = hole_cylinders(plate)
     corners = [(i, p) for i, p in enumerate(points) if p[2]]
     rows.eq("corner rounds", len(corners), len(rounds), src)
+    top_left = None
     for i, (x, y, radius, corner) in corners:
         cx, cy = center(points[i - 1], (x, y), points[(i + 1) % len(points)], radius)
         near = min(rounds, key=lambda c: math.dist(c["origin"][:2], (cx, cy)), default=None)
-        there = near is not None and math.dist(near["origin"][:2], (cx, cy)) <= TOL
+        free = angled and i in (3, 4)          # its place is worked out from the reference height
+        there = near is not None and (free or math.dist(near["origin"][:2], (cx, cy)) <= TOL)
         rows.num(f"R{radius:g} {corner} corner", radius, near["radius"] if there else None, TOL, src)
+        if corner == "top left":
+            top_left = near
 
-    top = box.get("max", [None] * 3)
-    if size["shape"] == "angle":
-        a, r = math.radians(size["angle"]), size["corner_r"]
-        apex = points[4]
-        rows.gap(f"({size['h_ref']}) height of the angled cap", size["h_ref"], center(points[3], apex[:2], points[5], r)[1] + r, src,
+    tips = [f["centroid"][2] - size["thickness"] for f in faces if f.get("plane_normal") and f.get("centroid")
+            and abs(f["plane_normal"][2]) > .9999 and f["centroid"][2] > size["thickness"] + TOL]
+    if angled:
+        height = None if top_left is None else top_left["origin"][1] + top_left["radius"]
+        rows.gap(f"({size['h_ref']}) height of the angled cap", size["h_ref"], height, src,
                  "a reference dimension in parentheses; never checked")
-        got_angle = size["angle"]
-        rows.true(f"{got_angle} degree side faces present", any(abs(abs(g[0] * math.sin(a) + g[1] * math.cos(a)) - 1) < 1e-4 for g, _ in got), src)
-    rows.rows.append((GAP, f"press-in pins ({size['pins']}), length {size['pin_h']} as printed", "printed", "-" if top[2] is None else f"{top[2]:g}",
-                      "", src, "appearance, approximate: shape, diameter and place are not printed; never checked"))
+    if part.key == "HFC5-2020":
+        rows.gap("5.3 of the corner pins", size["pin_h"], box.get("max", [None] * 3)[2], src,
+                 "its extension lines end on the outer face, the figure draws 5.3 above the plate: the shorter reading is built")
+    else:
+        lengths = [(size["pin_h"], size["pins"] - bool(size["blade_h"]))] + ([(size["blade_h"], 1)] if size["blade_h"] else [])
+        for length, count in lengths:
+            rows.eq(f"press-in pins {length:g} above the plate", count, sum(abs(h - length) <= TOL for h in tips), src)
+    rows.rows.append((GAP, "press-in pin shape, diameter and place", "not printed", "-", "", src,
+                      "appearance, approximate; never checked"))
     rows.rows.append((GAP, f"fit on {part.extrusion}, polyamide, color {part.color_name}", "printed", "-", "", src, "not geometry; never checked"))
     return rows
 

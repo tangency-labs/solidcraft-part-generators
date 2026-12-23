@@ -31,7 +31,7 @@ def solidcraft(code):
 
 
 def built(code):
-    """(vertices, radius per vertex, thickness, longest pin) of the recipe row the reader picks."""
+    """(vertices, radius per vertex, thickness, pin lengths) of the recipe row the reader picks."""
     design, message = rhai_reader.read(GEN.dir, code)
     assert design, message
     reply = rhai_reader.readers(GEN.dir)[design].parse(code)[0]
@@ -51,12 +51,13 @@ def built(code):
             for name in c['params']['points']:          # l<i>.end is the vertex after the i-th line
                 radii[int(name[1:-4]) % len(points)] = float(values[c['params']['radius']])
     pins = int(values.get('pin_count', 3))
-    return points, radii, float(values['thickness']), max(float(values[f'pin{i}_h']) for i in range(1, pins + 1))
+    return points, radii, float(values['thickness']), [float(values[f'pin{i}_h']) for i in range(1, pins + 1)]
 
 
-def measured(points, radii, t, pin):
+def measured(points, radii, t, pins):
     faces = [{'plane_normal': [0, 0, -1], 'centroid': [0, 0, 0]}, {'plane_normal': [0, 0, 1], 'centroid': [0, 0, t]},
-             {'cylinder': {'radius': 1.0, 'origin': [0, 0, t], 'axis': [0, 0, 1]}, 'centroid': [0, 0, t + pin / 2]}]
+             *({'plane_normal': [0, 0, 1], 'centroid': [0, 0, t + h]} for h in pins),
+             {'cylinder': {'radius': 1.0, 'origin': [0, 0, t], 'axis': [0, 0, 1]}, 'centroid': [0, 0, t + max(pins) / 2]}]
     for i, p in enumerate(points):
         q = points[(i + 1) % len(points)]
         d = math.dist(p, q)
@@ -70,7 +71,7 @@ def measured(points, radii, t, pin):
             center = [p[0] + reach * u[0] - turn * radii[i] * u[1], p[1] + reach * u[1] + turn * radii[i] * u[0], 0]
             faces.append({'cylinder': {'radius': radii[i], 'origin': center, 'axis': [0, 0, 1]}, 'centroid': [center[0], center[1], t / 2]})
     xs, ys = [p[0] for p in points], [p[1] for p in points]
-    body = {'closed': True, 'bbox': {'min': [min(xs), min(ys), 0], 'max': [max(xs), max(ys), t + pin]}}
+    body = {'closed': True, 'bbox': {'min': [min(xs), min(ys), 0], 'max': [max(xs), max(ys), t + max(pins)]}}
     return {'bodies': [body]}, faces
 
 
@@ -165,12 +166,41 @@ class Shape(unittest.TestCase):
         points, radii, t, pin = built('HFC5-2020-B')
         self.assertIn('plate thickness', failures('HFC5-2020-B', (points, radii, 3.0, pin)))
 
-    def test_reference_height_and_pins_are_never_counted(self):
-        rows = checker.evaluate(GEN.parse('HFC30A5-B'), *measured(*built('HFC30A5-B'))).rows
-        gaps = [r[1] for r in rows if r[0] == 'GAP']
-        self.assertTrue(any('(23.29)' in name for name in gaps))
-        self.assertTrue(any('press-in pins' in name for name in gaps))
-        self.assertFalse([r[1] for r in rows if r[0] is True and ('pin' in r[1] or '23.29' in r[1])])
+    def rows(self, code, shape=None):
+        return checker.evaluate(GEN.parse(code), *measured(*(shape or built(code)))).rows
+
+    def test_reference_height_is_never_counted(self):
+        for key in cat.ANGLED:
+            rows = self.rows(f'{key}-B')
+            h = cat.SIZES[key]['h_ref']
+            gap = next(r for r in rows if r[1].startswith(f'({h})'))
+            self.assertEqual(gap[0], 'GAP')
+            self.assertAlmostEqual(float(gap[3]), h, delta=.006)          # measured on the part, not recomputed
+            # only the lower, right and left sides are verified places; the slanted arm follows from the reference height
+            self.assertEqual(len([r for r in rows if r[0] is True and ' from the origin' in r[1]]), 3, key)
+
+    def test_a_moved_meeting_point_is_not_judged_but_the_arm_width_is(self):
+        points, radii, t, pins = built('HFC45A5-B')
+        longer = list(points)
+        for i in (3, 4):                                                  # the end face 1 mm further along the arm
+            longer[i] = (points[i][0] + math.sin(math.radians(45)), points[i][1] + math.cos(math.radians(45)))
+        self.assertEqual(failures('HFC45A5-B', (longer, radii, t, pins)), [])
+        wider = list(points)
+        for i in (4, 5):
+            wider[i] = (points[i][0] - math.cos(math.radians(45)), points[i][1] + math.sin(math.radians(45)))
+        self.assertIn('slanted arm width', failures('HFC45A5-B', (wider, radii, t, pins)))
+
+    def test_printed_pin_lengths_are_checked(self):
+        for key in CAPS:
+            points, radii, t, pins = built(f'{key}-B')
+            if key != 'HFC5-2020':
+                wrong = [h - .5 for h in pins]
+                self.assertTrue(any('above the plate' in n for n in failures(f'{key}-B', (points, radii, t, wrong))), key)
+
+    def test_2020_pins_are_the_shorter_reading_and_never_counted(self):
+        self.assertEqual(built('HFC5-2020-B')[3], [2.4, 2.8, 2.8, 2.8, 2.8])
+        rows = self.rows('HFC5-2020-B')
+        self.assertEqual([r[0] for r in rows if 'pin' in r[1]], ['GAP', 'GAP'])
 
     def test_every_pin_starts_inside_the_plate(self):
         for design in ('cap', 'l-cap'):

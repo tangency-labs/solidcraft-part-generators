@@ -33,8 +33,8 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Plate thickness: 2.5 (2020, 2525), 3 (all others) |  | S1 | 2721 | labelled |
 | 4 | Angled caps: 30, 45 and 60 degrees, both arms 20 wide, heights (23.29), (23.73), (23.29) |  | S1 | 2721 | labelled |
 | 5 | Angled caps: the arms meet on the bisector, 10 mm above the lower edge at the middle of the width | 10 | S1 | 2721 | derived |
-| 6 | Pin lengths above the plate: 5.3 (2020 corner pins), 8 (2040), 7 (2060, 4040), 6 (4060, 404020), 5.5 (2525), 7 (2550, HFCR5-2020), 8 and 7 (angled caps) |  | S1 | 2721 | labelled |
-| 7 | Pin diameters, pin places and the length of the 2020 center pin |  | S1 | 2721 | approximate |
+| 6 | Pin lengths above the plate: 8 (2040), 7 (2060, 4040), 6 (4060, 404020), 5.5 (2525), 7 (2550, HFCR5-2020), 8 and 7 (angled caps) |  | S1 | 2721 | labelled |
+| 7 | Pin diameters, pin places and both pin lengths of HFC5-2020 |  | S1 | 2721 | approximate |
 | 8 | Part numbers, colors B (black) and S (light gray), applicable extrusions, material polyamide |  | S1 | 2721 | published |
 
 Data tables (every row cites a source id and page):
@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/pins.csv`: 12 rows
 - `data/sizes.csv`: 12 rows
 
-Sources hash: `sha256:5a86fd3a6283db69f9507006560bec131395f0d84869021b01e4793ac70c7d99` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:64ebcd28058c5108d557d355d23639e2ef24fc79b81ae4e41d0531b534ad3661` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,9 +61,9 @@ Sources hash: `sha256:5a86fd3a6283db69f9507006560bec131395f0d84869021b01e4793ac7
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The press-in pins are (appearance, approximate). Their lengths are the printed dimensions above the plate; their diameters and places are scaled from the drawing, rounded down to 0.1 mm, and drawn as plain round pins (the flat pins of HFC30A5 and HFC60A5 too). The page says their shape and number may be changed.
-- On HFC5-2020 the length of the center pin is scaled from the drawing (4.8 mm). The printed 5.3 of the corner pins has its extension line on the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate: the drawn pin is modeled.
+- HFC5-2020 pin lengths: the extension lines of the printed 5.3 end on the pin tip and the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate. The shorter reading is built (corner pins 2.8 mm above the plate, center pin 2.4 mm, scaled) and never checked.
 - Left out because no size is printed: the rounds of the outer face edge, the shallow pocket and ribs on the pin side, the splits and barbs of the pins and the recesses around the pins of the angled caps.
-- (23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked.
+- (23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked, nor are the places of the slanted arm that follow from them.
 - Color and material (polyamide) are stated in the part properties and never checked. The catalog prints no weight.
 
 ## Stamp stored on a placed part
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfc.end-cap",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5a86fd3a6283db69f9507006560bec131395f0d84869021b01e4793ac70c7d99"
+  "sources_hash": "sha256:64ebcd28058c5108d557d355d23639e2ef24fc79b81ae4e41d0531b534ad3661"
 }
 ```
 

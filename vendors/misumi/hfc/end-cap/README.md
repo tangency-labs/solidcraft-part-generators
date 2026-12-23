@@ -21,8 +21,9 @@ to use two HFC5-2040. A code without a color is refused: the page says some prod
 
 The plate lies from z = 0 (the outer face) to its thickness, the pins point to +z.
 
-- **Printed and checked:** the widths and leg widths, the height of the straight caps, the corner rounds and their places, the plate thickness
-  and the angle of the angled caps.
-- **Approximate:** the pins (diameters and places scaled from the drawing, lengths as printed).
-- **Not checked:** the reference heights (23.29) and (23.73), the pins, color and material.
+- **Printed and checked:** the widths and leg widths, the height of the straight caps, the corner radii, the plate thickness, the angle of the
+  angled caps and the pin lengths above the plate (not on `HFC5-2020`). Corner places, except on the slanted arm of an angled cap.
+- **Approximate:** the pins' diameters and places (scaled from the drawing). On `HFC5-2020` the printed 5.3 reads two ways, so the shorter
+  reading is built: corner pins 2.8 above the plate, center pin 2.4.
+- **Not checked:** the reference heights (23.29) and (23.73) and the places on the slanted arm that follow from them, color and material.
 - **Left out:** the rounds of the outer face, the pocket and ribs on the pin side, pin splits and barbs.
