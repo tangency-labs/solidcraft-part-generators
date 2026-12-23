@@ -1,7 +1,7 @@
 """Spec check of an inserted spring pin or plunger against the values of 2019 US p.1760-1761.
 
 The part lies along X with the pin fully out: pin nose at x = 0, body on +X. Every surface is expected at its own place and side: plane
-faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their area, flats and hexagon
+faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their length (the PJTP pin by the area of its wall), flats and hexagon
 faces by their distance from the axis, whether they face away from it, and position along it. Springs are not drawn. A size the page does
 not print (scaled or appearance) is never compared: a surface that has one is found by its place or type, and the size is a GAP row.
 """
@@ -60,18 +60,21 @@ def surfaces(faces):
     return cylinders, planes, flats
 
 
+def walls(faces, diameter):
+    """The areas of the round faces of this diameter."""
+    return [f["area"] for f in faces if f.get("cylinder") and f.get("area") is not None and abs(2 * f["cylinder"]["radius"] - diameter) <= TOL]
+
+
 def nearest(values, want):
     return min(values, key=lambda v: abs(v - want), default=None)
 
 
-def middle_of(part, name, start, stop):
-    """Where SolidCraft puts a cylinder face's centroid: the middle of its area. On PJTP the two W flats, T long, take the share
-    2 acos(W / d) / pi of the pin's round wall over that length, which moves the middle away from the flats."""
-    if part.family != "pjtp" or not name.startswith("d pin"):
-        return (start + stop) / 2
-    v, length = part.values, stop - start
+def pin_wall_area(part, start, stop):
+    """The round wall of the PJTP pin: the whole way round, less the share 2 acos(W / d) / pi that the two W flats take over T.
+    (The face's centroid is not used: SolidCraft takes it from facets, 0.03 out on the longest pin; its area is exact.)"""
+    v = part.values
     share = 2 * math.acos(min(1, v["w"] / v["pin_d"])) / math.pi     # no flat when W is the pin itself
-    return start + (length ** 2 - share * v["t"] ** 2) / (2 * (length - share * v["t"]))
+    return math.pi * v["pin_d"] * (stop - start - share * v["t"])
 
 
 def nose_radius(part, edges):
@@ -96,8 +99,11 @@ def evaluate(part, measurement, faces, edges=()):
         same = [x for d, x in cylinders if diameter is None or abs(d - diameter) <= TOL]
         if diameter is not None:
             rows.num(name + " diameter", diameter, diameter if same else nearest([d for d, _ in cylinders], diameter), TOL, src)
-        middle = middle_of(part, name, start, stop)
-        rows.num("x of the middle of: " + name, middle, nearest(same, middle), TOL, src)
+        if part.family == "pjtp" and name.startswith("d pin"):
+            want = pin_wall_area(part, start, stop)
+            rows.num("area of the round wall of: " + name, want, nearest(walls(faces, diameter), want), TOL, src)
+        else:
+            rows.num("x of the middle of: " + name, (start + stop) / 2, nearest(same, (start + stop) / 2), TOL, src)
     for name, x, side in want_planes:
         rows.num("x of the " + name, x, nearest([p for p, s in planes if s == side], x), TOL, src, "faces %+d X" % side)
     for name, distance, outward, count, middle in want_flats:
