@@ -88,7 +88,8 @@ def vertical(threads):
     return out
 
 
-def expected_volumes(part):
+def expected_volumes(part, pilot=None):
+    """`pilot`: the bore under the set screw thread as found in the part; its size is not printed and is not verified."""
     s = part.spec
     D, H, T, L, C = float(part.size), part.height, s["T"], s["L"], s.get("C") or 0
     top = H + s["H1_less_H"]
@@ -103,7 +104,7 @@ def expected_volumes(part):
     if part.shape == "slit":
         volume -= T * (L / 2 * C - band(D / 2, C / 2)) - disk(s["d"]) * C
     else:
-        volume -= above_bore(THREADS[str(s["M"])]["pilot"], D, s["H1_less_H"])
+        volume -= above_bore(pilot, D, s["H1_less_H"]) if pilot else 0
     return [volume]
 
 
@@ -120,7 +121,9 @@ def evaluate(part, measurement, faces, threads=()):
     every = [f for name in names for f in faces.get(name, [])]
     low, high = faces.get(names[0], []), faces.get(names[-1], [])
 
-    for name, volume in zip(names, expected_volumes(part)):
+    pilot = found_pilot(part, faces.get(BODY, [])) if part.shape == "set-screw" else None
+
+    for name, volume in zip(names, expected_volumes(part, pilot)):
         body = found.get(name, {})
         box = body.get("bbox") or {"min": [None] * 3, "max": [None] * 3}
         rows.num(f"{name}: T back face at x = 0", 0, box["min"][0], TOL, src)
@@ -163,11 +166,11 @@ def evaluate(part, measurement, faces, threads=()):
     under = flats(low, 2, -1, 0)
     dowels = 2 * disk(s["Q"]) if part.dowel else 0
     rows.num("mounting face area", T * L - 2 * disk(s["d"]) - dowels, area(under), .02, src, "derived from T, L, d and Q")
-    tapped = disk(THREADS[str(s["M"])]["pilot"]) if part.shape == "set-screw" else 0
+    tapped = disk(pilot) if pilot else 0
     rows.num("top face area", T * L - 2 * disk(s["d1"]) - tapped, area(flats(high, 2, 1, top)), .02, src, "derived from T, L, d1 and M")
 
     if part.shape == "set-screw":
-        set_screw(rows, part, faces.get(BODY, []), threads, src)
+        set_screw(rows, part, pilot, threads, src)
     else:
         rows.eq("threads in all", 0, len(threads), src)
         slit(rows, part, low, high, src)
@@ -181,20 +184,27 @@ def evaluate(part, measurement, faces, threads=()):
     return rows
 
 
-def set_screw(rows, part, faces, threads, src):
-    """A tap drill hole from the top face into the shaft bore, threaded over its whole wall."""
+def found_pilot(part, faces):
+    """Diameter of the one vertical hole on the middle of L at T / 2, if the set screw thread M can be cut in it; else None."""
+    here = [p for p in places(faces) if math.hypot(p[0] - part.spec["T"] / 2, p[1]) < .02]
+    sizes = {round(2 * r, 6) for p in here for r in p[2]}
+    size = sizes.pop() if len(sizes) == 1 else None
+    return size if size and size < part.spec["M"] else None
+
+
+def set_screw(rows, part, pilot, threads, src):
+    """A bore from the top face into the shaft bore, threaded over its whole wall."""
     s = part.spec
     D, H, T = float(part.size), part.height, s["T"]
     top = H + s["H1_less_H"]
-    pilot = THREADS[str(s["M"])]["pilot"]
     placed = vertical(threads)
-    here = [p for p in places(faces) if math.hypot(p[0] - T / 2, p[1]) < .02]
-    rows.true("set screw: tap drill hole on the middle of L, T / 2", here and any(abs(2 * r - pilot) < TOL for r in here[0][2]), src,
-              f"S2 2019 US p.2409: tap drill {pilot:g}, M less the coarse pitch")
+    rows.true("set screw: threaded bore on the middle of L, T / 2, smaller than M", pilot, src)
+    rows.rows.append((GAP, "set screw: bore under the thread (tap drill)", f"{THREADS[str(s['M'])]['pilot']:g}", "-" if not pilot else f"{pilot:g}", "",
+                      "S2 2019 US p.2409", "DECLARED GAP: M less the coarse pitch; the page prints no tap drill; never checked"))
     mine = [t for t in placed if math.hypot(t[1] - T / 2, t[2]) < .02]
     rows.eq("set screw: M", f"M{s['M']}", ", ".join(str(t[0]) for t in mine), src)
     rows.num("set screw: thread starts at the top face", top, mine[0][4] if len(mine) == 1 else None, .01, src)
-    lowest = H + math.sqrt((D / 2) ** 2 - (pilot / 2) ** 2)
+    lowest = H + math.sqrt((D / 2) ** 2 - ((pilot or 0) / 2) ** 2)
     rows.true("set screw: thread runs down into the shaft bore", len(mine) == 1 and lowest - .01 <= mine[0][3] <= H + D / 2 + .01, src)
     rows.eq("threads in all", 1, len(threads), src)
 

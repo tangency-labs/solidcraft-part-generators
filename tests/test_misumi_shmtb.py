@@ -275,7 +275,21 @@ class Printed(unittest.TestCase):
             self.assertLess(abs(float(size) - row['pitch'] - row['pilot']), .051)
 
 
+    def test_every_row_cites_the_page_that_prints_it(self):
+        for (shape, series), table in cat.TABLES.items():
+            for d, row in table.items():
+                self.assertEqual(row['page'], 311 if shape == 'split' else 310, f'{shape} {series} {d}')
+        for key, row in {**cat.TYPES, **cat.NOT_PRINTED}.items():
+            self.assertEqual(row['page'], 311 if row['shape'] == 'split' else 310, key)
+
+
 class Shape(unittest.TestCase):
+    def test_the_tap_drill_size_is_never_verified(self):
+        for code in ('SHMTB6-5', 'SHMTBN40-35'):
+            rows_ = checker.evaluate(GEN.parse(code), *built(*parameters(code))).rows
+            self.assertEqual([r[0] for r in rows_ if 'tap drill' in r[1]], [checker.GAP], code)
+            self.assertEqual([r[1] for r in rows_ if r[0] != checker.GAP and 'tap drill' in ' '.join(map(str, r[1:]))], [], code)
+
     def test_rows(self):
         self.assertEqual(list(config('set-screw')), [*D, *('W' + d for d in WD)])
         self.assertEqual(list(config('side-slit')), D)

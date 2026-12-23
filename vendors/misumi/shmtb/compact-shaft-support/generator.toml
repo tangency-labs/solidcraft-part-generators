@@ -52,7 +52,7 @@ height = { min = 5, max = 35 }
 
 [guarantee]
 not_guaranteed = [
-  "The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. It has no printed depth: the hole runs from the top face into the shaft bore.",
+  "The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only, and the size of that bore is never checked. It has no printed depth: the hole runs from the top face into the shaft bore.",
   "The dowel holes of the K types are drawn in the front view only: their place along T (the middle) is appearance, approximate, and never checked. They end flat at l1; the drawn drill point has no number and is left out.",
   "Tolerances are not modeled; the part has the nominal sizes: D H7 or +0.1/0, H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
   "The page prints no edge chamfers or rounds; the edges are sharp.",

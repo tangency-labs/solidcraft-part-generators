@@ -26,6 +26,6 @@ The shaft lies along X, the mounting face is z = 0, the back face x = 0. The fro
 
 - **Printed and checked:** D, H, H1, L, T, L1, d, d1, l; the set screw thread M; the slit width C; the dowel holes Q x l1 at P.
 - **Drawn, not dimensioned:** the slit centered on the bore axis, and to the right side in the side slit type.
-- **Thread** is cosmetic on a bore of tap drill size, over the whole wall above the shaft bore.
+- **Thread** is cosmetic on a bore of tap drill size, over the whole wall above the shaft bore. The tap drill size is not printed and never checked.
 - **Approximate:** the place of the dowel holes along T, and their flat bottom.
 - **Not modeled:** the set screws that come with the SHMT types, tolerances, surface roughness, material and surface treatment.

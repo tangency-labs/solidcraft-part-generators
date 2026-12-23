@@ -51,7 +51,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 4 rows
 - `data/types.csv`: 18 rows
 
-Sources hash: `sha256:439049e2e774193bd91795806ab044bdeac7bdbc8981042316aea77130cd6580` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:bf257af6e2ee4fbbd9a0d9da27f63d038ab25bf3e136d7d2edd36e23170023ba` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -67,7 +67,7 @@ Sources hash: `sha256:439049e2e774193bd91795806ab044bdeac7bdbc8981042316aea77130
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. It has no printed depth: the hole runs from the top face into the shaft bore.
+- The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only, and the size of that bore is never checked. It has no printed depth: the hole runs from the top face into the shaft bore.
 - The dowel holes of the K types are drawn in the front view only: their place along T (the middle) is appearance, approximate, and never checked. They end flat at l1; the drawn drill point has no number and is left out.
 - Tolerances are not modeled; the part has the nominal sizes: D H7 or +0.1/0, H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.
 - The page prints no edge chamfers or rounds; the edges are sharp.
@@ -81,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shmtb.compact-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:439049e2e774193bd91795806ab044bdeac7bdbc8981042316aea77130cd6580"
+  "sources_hash": "sha256:bf257af6e2ee4fbbd9a0d9da27f63d038ab25bf3e136d7d2edd36e23170023ba"
 }
 ```
 

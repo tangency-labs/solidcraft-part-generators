@@ -150,7 +150,7 @@ fn resolve(fields) {
     let size = parts[0];
     let height = parts[1];
     let number = typ + size + "-" + height;
-    let params = #{ part_type: typ, d_code: size, h_code: height, height: parse_float(height) };
+    let params = #{ part_type: typ, d_code: size, h_code: height, height: height.parse_int() };
     let props = #{ part_number: number, material: kind(typ, "material"), surface: kind(typ, "surface") };
     props.accessories = kind(typ, "accessories") + ", not modeled";
     props.description = description(number);
