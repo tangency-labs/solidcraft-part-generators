@@ -2,13 +2,19 @@
 
 Seen from the front, as on the page: x to the right, y up, z toward you; hinge axis x = 0, lower ends of the leaves y = 0, lowest face z = 0.
 Every row that has a side measures it with its sign, on the body it belongs to, so a mirrored hinge, swapped leaves or two swapped letters
-fail. Everything is read from faces, edges and volumes of the inserted bodies, never from the parameters given to the recipe.
+fail. Everything is read from faces and edges of the inserted bodies, never from the parameters given to the recipe.
+Lengths scaled from the drawing (data/readings.csv) and a volume that depends on them are listed as gaps, never compared.
 """
 import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure, uniq
 
 TOL = .005
+UNPRINTED = "appearance, approximate; never checked"
+
+
+def _gap(rows, what, src):
+    rows.rows.append((GAP, what, "not printed", "-", "", src, UNPRINTED))
 
 
 def bodies_of(part):
@@ -125,7 +131,7 @@ def walls(body):
     return sorted(xs), sorted(zs)
 
 
-def _outline(rows, body, box, edges, src):
+def _outline(rows, part, body, box, edges, src):
     want = extent(body)
     lo, hi = (box["min"], box["max"]) if box else ([None] * 3, [None] * 3)
     for i, (axis, text) in enumerate((("x", "left and right"), ("y", "lower and upper"), ("z", "lowest and highest"))):
@@ -134,6 +140,9 @@ def _outline(rows, body, box, edges, src):
     points = [p for e in edges for p in (e.get("start"), e.get("end")) if p]
     xs, zs = walls(body)
     for x in xs:
+        if any(abs(abs(x) - v) < 1e-5 for v in part.scaled_x):
+            _gap(rows, f"{body.name}: upright face at a scaled x = {x:g}", src)
+            continue
         rows.num(f"{body.name}: upright face at x = {x:g} (leaf cut back, web or upright)", x, nearest([p[0] for p in points], x), TOL, src)
     for z in zs:
         rows.num(f"{body.name}: face of the leaf at z = {z:g}", z, nearest([p[2] for p in points], z), TOL, src)
@@ -144,7 +153,10 @@ def _knuckles(rows, part, body, faces, edges, src):
              if abs(c["axis"][1]) > .999999 and math.hypot(c["origin"][0], c["origin"][2] - part.axis_h) < TOL]
     rows.num(f"{body.name}: knuckle radius around the axis", part.knuckle_r, nearest(radii, part.knuckle_r), TOL, src)
     for _, r in next((s.bores for s in body.segments if s.bores), []):
-        rows.num(f"{body.name}: bore diameter around the same axis", 2 * r, 2 * nearest(radii, r) if radii else None, TOL, src)
+        if part.scaled_bore:
+            _gap(rows, f"{body.name}: bore diameter", src)
+        else:
+            rows.num(f"{body.name}: bore diameter around the same axis", 2 * r, 2 * nearest(radii, r) if radii else None, TOL, src)
     spans = []
     for s in body.segments:
         if s.disks:
@@ -156,15 +168,26 @@ def _knuckles(rows, part, body, faces, edges, src):
     got = at_radius(circles(edges, "y", (0, part.axis_h)), part.knuckle_r)
     rows.eq(f"{body.name}: ends of its knuckles along the axis", len(want), len(got), src, "which leaf has which knuckle")
     for i, y in enumerate(want):
-        rows.num(f"{body.name}: knuckle end {i + 1}", y, got[i] if len(got) == len(want) else nearest(got, y), TOL, src, "position as drawn")
+        if TOL < y < part.L - TOL:          # only an end level with an end of the leaves has a printed place
+            _gap(rows, f"{body.name}: knuckle end {i + 1} inside the length", src)
+            continue
+        rows.num(f"{body.name}: knuckle end {i + 1}", y, got[i] if len(got) == len(want) else nearest(got, y), TOL, src, "level with the leaf")
 
 
-def _holes(rows, body, faces, edges, src):
+def _holes(rows, part, body, faces, edges, src):
     upright = [c for c in hole_cylinders(faces) if abs(c["axis"][2]) > .999999]
+    corners = []                    # the cylinders that round the corners
     for i, (x, y, r, _, _) in enumerate(body.corners):
-        here = [c for c in upright if math.hypot(c["origin"][0] - x, c["origin"][1] - y) < TOL]
-        rows.num(f"{body.name}: corner radius {i + 1}", r, here[0]["radius"] if len(here) == 1 else None, TOL, src)
-    holes = [c for c in upright if all(math.hypot(c["origin"][0] - x, c["origin"][1] - y) >= TOL for x, y, _, _, _ in body.corners)]
+        if part.scaled_corner:      # any radius: its axis lies that far in from the outer side and from the same end of the leaf
+            here = [c for c in upright if abs(c["origin"][0] - math.copysign(part.W / 2 - c["radius"], x)) < TOL
+                    and abs(c["origin"][1] - (c["radius"] if y < part.L / 2 else part.L - c["radius"])) < TOL]
+            rows.eq(f"{body.name}: corner {i + 1} rounded", 1, len(here), src)
+            _gap(rows, f"{body.name}: corner radius {i + 1}", src)
+        else:
+            here = [c for c in upright if math.hypot(c["origin"][0] - x, c["origin"][1] - y) < TOL]
+            rows.num(f"{body.name}: corner radius {i + 1}", r, here[0]["radius"] if len(here) == 1 else None, TOL, src)
+        corners += here
+    holes = [c for c in upright if c not in corners]
     rows.eq(f"{body.name}: hole walls", sum(2 if h.depth else 1 for h in body.holes), len(holes), src)
     for i, hole in enumerate(body.holes):
         label = f"{body.name}: hole {i + 1}"
@@ -188,11 +211,24 @@ def _holes(rows, body, faces, edges, src):
 def _pin(rows, part, box, faces, src):
     walls_ = [c for c in hole_cylinders(faces) if abs(c["axis"][1]) > .999999]
     pin = walls_[0] if len(walls_) == 1 else None
-    rows.num("Pin: diameter", part.pin_d, 2 * pin["radius"] if pin else None, TOL, src)
+    if part.scaled_bore:
+        rows.true("Pin: one round pin", pin, src)
+        _gap(rows, "Pin: diameter", src)
+    else:
+        rows.num("Pin: diameter", part.pin_d, 2 * pin["radius"] if pin else None, TOL, src)
     rows.num("Pin: on the hinge axis, across", 0, pin["origin"][0] if pin else None, TOL, src)
     rows.num("Pin: height of the axis", part.axis_h, pin["origin"][2] if pin else None, TOL, src)
     for text, i, want in (("lower", "min", 0), ("upper", "max", part.L)):
         rows.num(f"Pin: {text} end", want, box[i][1] if box else None, TOL, src, "level with the leaves, as drawn")
+
+
+def _upright_side(rows, part, faces, src):
+    """Where the upright stands is scaled; that it stands to the right of the axis is how the hinge is drawn. Its walls are the flat faces
+    across x that rise above the leaf, inside the width."""
+    _, t = part.upright
+    walls_ = [f["centroid"][0] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) > .999999
+              and f["centroid"][2] > t + TOL and abs(f["centroid"][0]) < part.W / 2 - TOL]
+    rows.true("upright of the right vane to the right of the axis only", walls_ and min(walls_) > TOL, src)
 
 
 def evaluate(part, measurement, faces, edges):
@@ -206,12 +242,12 @@ def evaluate(part, measurement, faces, edges):
     rows.num("W overall width, open flat", part.W, max(b["max"][0] for b in all_boxes) - min(b["min"][0] for b in all_boxes)
              if all(all_boxes) else None, TOL, src)
     for body in part.bodies:
-        _outline(rows, body, boxes[body.name], edges.get(body.name, []), src)
+        _outline(rows, part, body, boxes[body.name], edges.get(body.name, []), src)
         _knuckles(rows, part, body, faces.get(body.name, []), edges.get(body.name, []), src)
-        _holes(rows, body, faces.get(body.name, []), edges.get(body.name, []), src)
-        want = volume(body)
-        rows.num(f"{body.name}: volume", want, found.get(body.name, {}).get("volume_mm3"), want / 1000, src,
-                 "of all printed and drawn dimensions together, mm3")
+        _holes(rows, part, body, faces.get(body.name, []), edges.get(body.name, []), src)
+        _gap(rows, f"{body.name}: volume (it depends on the scaled lengths)", src)
+    if part.upright:
+        _upright_side(rows, part, faces.get(part.bodies[0].name, []), src)
     if part.pin_d:
         _pin(rows, part, boxes["Pin"], faces.get("Pin", []), src)
     for what, why in (("springs, friction parts, bushings, screw heads", "not modeled"),

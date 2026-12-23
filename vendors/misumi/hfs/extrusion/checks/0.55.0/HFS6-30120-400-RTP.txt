@@ -19,6 +19,16 @@ PASS      slot depth, slot 10 (outer face to floor)                             
 PASS      slot-floor center groove: two flank planes in the first slot                                           spec         2  got          2           [S41 p.2728 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S41 p.2728 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S41 p.2728 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      core up, -51 to -39                                                                                    spec        12  got    12.0000  +-0.005  [S41 p.2728 '12']
+PASS      chamber up, -39 to -21                                                                                 spec        18  got    18.0000  +-0.005  [S41 p.2728 '18']
+PASS      core up, -21 to -9                                                                                     spec        12  got    12.0000  +-0.005  [S41 p.2728 '12']
+PASS      chamber up, -9 to 9                                                                                    spec        18  got    18.0000  +-0.005  [S41 p.2728 '18']
+PASS      core up, 9 to 21                                                                                       spec        12  got    12.0000  +-0.005  [S41 p.2728 '12']
+PASS      chamber up, 21 to 39                                                                                   spec        18  got    18.0000  +-0.005  [S41 p.2728 '18']
+PASS      core up, 39 to 51                                                                                      spec        12  got    12.0000  +-0.005  [S41 p.2728 '12']
+PASS      core across, -6 to 6                                                                                   spec        12  got    12.0000  +-0.005  [S41 p.2728 '12']
+PASS      chamber wall to outer face                                                                             spec         3  got     3.0000  +-0.005  [S41 p.2728 '3']
+PASS      web between a slot flank and the chamber flank                                                         spec         2  got     2.0000  +-0.005  [S36 p.576 and p.577 '2' (printed on the 3090 and 6090; the series web here)]
 PASS      cross-section area vs drawing                                                                          spec      1189  got  1189.4990  +-1.1895 [S36 p.576 drawing] area from the dimensions
 PASS      cross-section area vs published 1188                                                                   spec      1188  got  1189.4990  +-3.564  [S36 p.576] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
 CONFLICT  mass per meter vs published 3.21 kg/m (consistency)                                                    spec      3.21  got     3.2152  +-0.005  [S36 p.576] SOURCE CONFLICT: At the pooled A6N01SS-T5 density 2.703 g/cm3, section mass 3.215216 kg/m differs from printed 3.21 by more than rounding 0.005. Pool uses surviving printed mass/area figures only. (data/conflicts.csv)
@@ -44,6 +54,12 @@ PASS      tapped bore (0, 15): diameter of the M8 thread's hole = printed pilot 
 PASS      tapped bore (0, -15): diameter of the M8 thread's hole = printed pilot bore                            spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tapped bore (0, -45): diameter of the M8 thread's hole = printed pilot bore                            spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tap R: M8 threads present                                                                              spec         4  got          4           [S2 p.757] 4 tapped hole(s) per end
+PASS      tap R: M8 on the bore at (0, 45)                                                                       spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (0, 15)                                                                       spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (0, -15)                                                                      spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (0, -45)                                                                      spec         1  got          1           [S2 p.757]
 PASS      tap R: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS6-30120-400-RTP  got HFS6-30120-400-RTP           [-]
-46/46 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+62/62 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

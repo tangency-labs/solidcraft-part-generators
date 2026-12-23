@@ -20,6 +20,13 @@ PASS      slot depth, L slot 1 (outer face to floor)                            
 PASS      slot depth, L slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
 PASS      slot depth, B slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
 PASS      slot depth, B slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      core across, -14 to -6                                                                                 spec         8  got     8.0000  +-0.005  [S1 p.530 '8']
+PASS      chamber across, -6 to 6                                                                                spec        12  got    12.0000  +-0.005  [S1 p.530 '12']
+PASS      core across, 6 to 14                                                                                   spec         8  got     8.0000  +-0.005  [S1 p.530 '8']
+PASS      core up, -14 to -6                                                                                     spec         8  got     8.0000  +-0.005  [S1 p.530 '8']
+PASS      chamber up, -6 to 6                                                                                    spec        12  got    12.0000  +-0.005  [S1 p.530 '12']
+PASS      core up, 6 to 14                                                                                       spec         8  got     8.0000  +-0.005  [S1 p.530 '8']
+PASS      arm between the two slots of a corner (flank to flank)                                                 spec       1.5  got     1.4991  +-0.005  [S1 p.530 '1.5']
 PASS      slot-floor center groove: two flank planes in the top slot                                             spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
@@ -38,5 +45,7 @@ PASS      outer corners R1 (count)                                              
 PASS      lip-tip rounds R0.3 (count)                                                                            spec      >=24  got         24           [S1 p.530 drawing] measured
 PASS      opening rounds R0.5 (count)                                                                            spec       >=8  got          8           [S1 p.530 drawing] measured from the drawing, not printed
 PASS      volume = area x L                                                                                      spec 1.192e+06  got 1192011.3376  +-5      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSB5-4040-2500  got HFSB5-4040-2500           [-]
-36/36 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+45/45 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

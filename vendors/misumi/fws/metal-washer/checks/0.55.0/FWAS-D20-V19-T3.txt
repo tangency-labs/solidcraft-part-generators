@@ -1,0 +1,14 @@
+== FWAS-D20-V19-T3
+PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2311]
+PASS      from X                             spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to X                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2311]
+PASS      from Y                             spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to Y                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2311]
+PASS      from Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to Z                               spec         3  got     3.0000  +-0.005  [S1 2019 US p.2311]
+PASS      volume of the nominal shape        spec     91.89  got    91.8916  +-0.000918916 [S1 2019 US p.2311] derived from the code's sizes; mm3
+PASS      outer diameter on the top face     spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      hole on the top face               spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      outer diameter on the bottom face  spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      hole on the bottom face            spec       yes  got        yes           [S1 2019 US p.2311]
+12/12 passed

@@ -28,7 +28,7 @@ left of the page. With one bearing, that is the side of the shoulder; the bearin
   the shoulder.
 - **Appearance, approximate:** the thickness and lean of the flanges and the shoulder that carries them (measured from the drawing of
   AFDF16-40, used for every size), the opening beside the bearing, and the bearing itself, which is a plain ring.
-- **Left out:** the retaining ring and its groove (no size on the page; the part properties name the ring) and all edge breaks.
+- **Left out:** the retaining ring and its groove (no size on the page; the ring is not named on the part) and all edge breaks.
 
 The page heads the column of flanged aluminum idlers in the first table AFBD; it is read as AFDF, as in the rest of the page.
 

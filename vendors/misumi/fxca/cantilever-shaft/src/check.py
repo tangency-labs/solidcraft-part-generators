@@ -41,7 +41,8 @@ def side_faces(faces):
     out = {}
     for f in faces:
         n, c = f.get('plane_normal'), f.get('centroid')
-        if not n or not c or abs(n[0]) > 1e-6:
+        # SolidCraft gives a normal for a piece of a cylinder too (what a flat leaves of the collar); a flat is a plane.
+        if f.get('surface_type', 'plane') != 'plane' or not n or not c or abs(n[0]) > 1e-6:
             continue
         key = (round(n[1], 3) + 0.0, round(n[2], 3) + 0.0)
         at = n[1] * c[1] + n[2] * c[2]

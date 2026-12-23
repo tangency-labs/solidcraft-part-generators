@@ -1,0 +1,16 @@
+== GEAKB1.5-54-15-A-12N
+PASS      one closed gear body                            spec         1  got          1           [S1 2019 US p.1480]
+PASS      toothed zone starts at x = 0                    spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      B face width (shape A)                          spec        15  got    15.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      teeth on the x = 0 face                         spec        54  got         54           [S1 2019 US p.1480]
+PASS      tooth thickness on the tip circle D             spec      1.17  got     1.1699  +-0.005  [S1 2019 US p.1480] involute, no backlash
+PASS      a tooth is centered on +Y                       spec       yes  got        yes           [S1 2019 US p.1480] the page leaves the position open
+PASS      tooth flanks on the x = 0 face                  spec       108  got        108           [S1 2019 US p.1480]
+PASS      flank distance from the involute                spec         0  got     0.0004  +-0.025  [S1 2019 US p.1480] module 1.5, 20 degrees
+PASS      G root diameter                                 spec     77.25  got    77.2500  +-0.0001 [S1 2019 US p.1480]
+PASS      D tip diameter                                  spec        84  got    84.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      P bore                                          spec        12  got    12.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      t keyway floor above the bore center line (+Y)  spec       7.8  got     7.8000  +-0.0001 [S1 2019 US p.1480]
+PASS      b keyway width                                  spec         4  got     4.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      no tapped hole                                  spec         0  got          0           [S1 2019 US p.1480]
+14/14 passed

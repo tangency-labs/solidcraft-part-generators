@@ -127,7 +127,13 @@ def evaluate(part, measurement, faces):
         rows.num(name, diameter, diameter if same else nearest([d for d, *_ in coaxial], diameter), TOL, src)
         if placed:
             rows.num("x of the middle of: " + name, (start + stop) / 2, nearest(same, (start + stop) / 2), TOL, src)
-    rows.eq("coaxial diameters", sorted({round(d, 2) for _, d, *_ in wanted}), sorted({round(d, 2) for d, *_ in coaxial}), src)
+    printed = [d for _, d, *_ in wanted]
+
+    def shown(d):
+        # an inch bore such as 47.625 is halfway between two roundings: take the expected diameter it matches before rounding
+        same = nearest(printed, d)
+        return round(same if abs(same - d) <= TOL else d, 2)
+    rows.eq("coaxial diameters", sorted({shown(d) for d in printed}), sorted({shown(d) for d, *_ in coaxial}), src)
     for name, x, side in expected_planes(part):
         rows.num("x of the " + name, x, nearest([p for p, s in planes if s == side], x), TOL, src, "faces %+d X" % side)
     rows.eq("plane faces across the axis (position, side)", sorted({(round(x, 2) + 0, s) for _, x, s in expected_planes(part)}),

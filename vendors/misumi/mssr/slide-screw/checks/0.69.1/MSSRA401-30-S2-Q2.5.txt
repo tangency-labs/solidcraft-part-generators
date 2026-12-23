@@ -1,0 +1,20 @@
+== MSSRA401-30-S2-Q2.5
+PASS      closed bodies                                    spec ['Nut', 'Screw']  got ['Nut', 'Screw']           [S850 2019 US p.850]
+PASS      A nut length                                     spec      11.5  got    11.5000  +-1e-05  [S850 2019 US p.850]
+PASS      B flange width (Y)                               spec        15  got    15.0000  +-1e-05  [S850 2019 US p.850]
+PASS      H flange height (Z)                              spec        23  got    23.0000  +-1e-05  [S850 2019 US p.850]
+PASS      D1 nut body at the left face                     spec        10  got    10.0000  +-1e-05  [S850 2019 US p.850] printed 0/-0.2; drawn at the nominal value
+PASS      D bore at the left face                          spec         4  got     4.0000  +-1e-05  [S850 2019 US p.850] drawn at the screw diameter
+PASS      H flange at the right (+X) end                   spec        23  got    23.0000  +-1e-05  [S850 2019 US p.850] the flange is on the right of the nut
+PASS      T flange thickness                               spec       3.5  got     3.5000  +-1e-05  [S850 2019 US p.850]
+PASS      R0.2 between nut body and flange                 spec       0.2  got     0.2000  +-1e-05  [S850 2019 US p.850]
+PASS      4-d holes on P, 30 degrees from the H direction  spec       yes  got        yes           [S850 2019 US p.850] expected (-3.750, -6.495) (-3.750, 6.495) (3.750, -6.495) (3.750, 6.495); got (-3.750, -6.495) (-3.750, 6.495) (3.750, -6.495) (3.750, 6.495)
+PASS      L overall length                                 spec        30  got    30.0000  +-1e-05  [S850 2019 US p.850]
+PASS      left end at x = 0                                spec         0  got     0.0000  +-1e-05  [S850 2019 US p.850]
+PASS      D screw diameter (Y)                             spec         4  got     4.0000  +-1e-05  [S850 2019 US p.850] plain cylinder; the thread is not modeled
+PASS      F left step length                               spec         0  got     0.0000  +-1e-05  [S850 2019 US p.850] 0 where the page draws no left step
+PASS      S right step length                              spec         2  got     2.0000  +-1e-05  [S850 2019 US p.850] 0 where the page draws no right step
+PASS      Q right journal diameter                         spec       2.5  got     2.5000  +-1e-05  [S850 2019 US p.850] h7; drawn at the nominal value
+PASS      R0.3 at the right journal root                   spec       0.3  got     0.3000  +-1e-05  [S850 2019 US p.850]
+PASS      nut centered on the threaded length              spec       yes  got        yes           [S850 2019 US p.850] its position is not dimensioned; on a short thread it reaches over the journals
+18/18 passed

@@ -3,13 +3,11 @@
 Frame as the front view is printed: axis Z, faces at z = 0 and z = B, +X right, +Y up. Checked: one body (slit) or two (split); the
 outside circle, the flat on top at H and the width; the bore; the slit W and, on slit collars, its blind end Z on the right; the clamp
 screw on the left (both sides on split collars) with its thread above the slit, its clearance hole d and its head seat at Y below; the
-two M1 holes in the flat at P, threaded to h; the edge chamfers on the outside and the bore of both faces.
+two M1 threads in the flat at P, to h (the tap drills are not printed); the edge chamfers on the outside and the bore of both faces.
 """
 import math
 
-from runtime.check import Rows, run_measure
-
-from .catalogue import DRILLS
+from runtime.check import GAP, Rows, run_measure
 
 TOL = .002
 
@@ -80,13 +78,9 @@ def evaluate(part, bodies, faces, edges, threads):
     else:
         rows.num("Z, blind end of the slit, on the right", part.z, ends[0] if len(ends) == 1 else None, .001, src,
                  "lower bound of the printed Z")
-    drill = DRILLS[part.m] / 2
     xs = [-part.x] + ([part.x] if split else [])
-    for radius, name in ((drill, f"{part.m} tap drill above the slit"), (part.clearance / 2, "d clearance below the slit"),
-                         (part.r, "R screw head seat")):
+    for radius, name in ((part.clearance / 2, "d clearance below the slit"), (part.r, "R screw head seat")):
         found = _cylinders(faces, 1, radius)
-        if radius == drill and part.m1 == part.m:            # the M1 holes have the same drill: those at P are checked below
-            found = [o for o in found if abs(abs(o[0]) - part.p / 2) > TOL]
         if radius == part.r and not split:
             rows.true(f"{name} round", bool(found), src)
         rows.eq(f"{name}: clamp screw axes at x", " ".join(f"{v:g}" for v in xs),
@@ -99,24 +93,20 @@ def evaluate(part, bodies, faces, edges, threads):
         sides = _spread(c[2] for c in _planes(faces, 2) if c[1] < -part.y + TOL)
         rows.eq("seats open to the outside, walls 2R apart", f"{part.b / 2 - part.r:g} {part.b / 2 + part.r:g}",
                 " ".join(f"{round(v, 3):g}" for v in sides if TOL < v < part.b - TOL), src)
-    top = DRILLS[part.m1] / 2
-    found = _cylinders(faces, 1, top)
-    if part.m1 == part.m:                                  # the clamp holes have the same drill: keep those at P
-        found = [o for o in found if all(abs(o[0] - x) > TOL for x in xs)]
-    rows.eq(f"{part.m1} holes in the flat at -P/2 and +P/2", f"{-part.p / 2:g} {part.p / 2:g}",
-            " ".join(f"{round(v, 3):g}" for v in _spread(o[0] for o in found)), src)
     wanted = sorted([(part.m, -part.x)] + ([(part.m, part.x)] if split else []) + [(part.m1, -part.p / 2), (part.m1, part.p / 2)],
                     key=lambda t: t[1])
     got = sorted(((t.get("designation"), round(t["axis_point"][0], 3)) for t in threads), key=lambda t: t[1])
     rows.eq("threads and their x", " ".join(f"{m}@{x:g}" for m, x in wanted), " ".join(f"{m}@{x:g}" for m, x in got), src)
     for thread in threads:
         x = thread["axis_point"][0]
+        rows.num(f"thread at x = {x:g}: at B/2", part.b / 2, thread["axis_point"][2], TOL, src)
         ys = sorted(thread["axis_point"][1] + thread["axis"][1] * thread[k] for k in ("start", "end"))
         if abs(abs(x) - part.p / 2) < TOL:
             rows.num(f"M1 thread at x = {x:g} starts at the flat", part.h_flat, ys[1], .01, src)
             rows.num(f"M1 thread at x = {x:g}, depth h", part.h, ys[1] - ys[0], .01, src)
         else:
             rows.true(f"clamp thread at x = {x:g} is above the slit", ys[0] > -TOL and ys[1] > half_w + 1, src)
+    rows.rows.append((GAP, f"tap drill bores for {part.m} and {part.m1}", "not printed", "-", "", src, "appearance, approximate; never checked"))
     circles = rings(edges)
     c = part.chamfer
     for z, inward in ((0, c), (part.b, part.b - c)):

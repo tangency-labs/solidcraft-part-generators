@@ -90,11 +90,11 @@ Sources hash: `sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc59
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The thread is a plain cylinder bore at the printed nominal diameter M (appearance, approximate): no helix, pitch or core diameter. The printed fine pitch and the accuracy (ISO class 4H) are stated in the part properties only.
+- The thread is a plain cylinder bore at the printed nominal diameter M (appearance, approximate): no helix, pitch or core diameter. The printed fine pitch and the accuracy (ISO class 4H) are not stored on the part.
 - Set-screw holes: their number and thread size m are printed; they are drawn as plain holes at the nominal diameter, square to the axis and open into the bore. Their place along the axis, the middle of the outside wall, is measured from the drawing; not a printed dimension.
 - Angle between the set-screw holes, M20 and larger (three screws): 110 degrees from the first to each of the others, measured from the drawing; not a printed dimension. The page prints one drawing, with the proportions of M20, for all sizes.
 - Angle between the set-screw holes, M8 to M17 (two screws; appearance, approximate): the page does not draw a nut with two. They are drawn opposite each other, halfway between slots; a real nut may have them elsewhere.
-- The set screws and the phosphor bronze locking metal at their tips are left out: the page prints no length for them. The thread size, the number and the maximum tightening torque are stated in the part properties.
+- The set screws and the phosphor bronze locking metal at their tips are left out: the page prints no length for them. The thread size, the number and the maximum tightening torque are not stored on the part.
 - The chamfer on the outer edge of the far end face is drawn on the page without a size and is left out: that edge is sharp here.
 - T is taken from the line between the two corners of a slot to its floor, as the page's extension lines end. In M12 and M15 the printed numbers then put the slot floors 0.11 and 0.09 mm inside the edge of the raised end face, so the slots are cut through it, although the one drawing (M20 proportions) shows that face whole.
 - The catalog prints no tolerances for D, d, B, S, T and the 0.5 mm raised face, so the nominal values are drawn.

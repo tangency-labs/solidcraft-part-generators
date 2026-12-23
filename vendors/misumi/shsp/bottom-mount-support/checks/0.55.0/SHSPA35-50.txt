@@ -1,0 +1,64 @@
+== SHSPA35-50
+PASS      closed bodies                                                  spec Lower block, Upper block  got Lower block, Upper block           [S1 2019 US p.320]
+PASS      Lower block: T back face at x = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: T front face                                      spec        20  got    20.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: L left side                                       spec       -35  got   -35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: L right side                                      spec        35  got    35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: D shaft bore                                      spec        35  got    35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: H mounting face to the bore axis                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.320]
+PASS      Lower block: bore axis on the middle of L                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: T back face at x = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: T front face                                      spec        20  got    20.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: L left side                                       spec       -35  got   -35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: L right side                                      spec        35  got    35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: D shaft bore                                      spec        35  got    35.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: H mounting face to the bore axis                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.320]
+PASS      Upper block: bore axis on the middle of L                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.320]
+PASS      mounting face A at z = 0                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.320]
+PASS      H1 mounting face to the top face                               spec        80  got    80.0000  +-0.005  [S1 2019 US p.320] H + 30
+PASS      C height of the gap                                            spec         3  got     3.0000  +-0.005  [S1 2019 US p.320]
+PASS      C centered on the bore axis                                    spec        50  got    50.0000  +-0.005  [S1 2019 US p.320]
+PASS      clamp screw holes                                              spec         2  got          2           [S1 2019 US p.320]
+PASS      left clamp screw: L1 / 2 from the bore axis                    spec       -24  got   -24.0000  +-0.005  [S1 2019 US p.320] + is the right side of the printed front view
+PASS      left clamp screw: T / 2                                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.320]
+PASS      left clamp screw: d clearance hole                             spec         9  got     9.0000  +-0.005  [S1 2019 US p.320]
+PASS      left clamp screw: d1 counterbore                               spec        14  got    14.0000  +-0.005  [S1 2019 US p.320]
+PASS      left clamp screw: l counterbore depth from the top face        spec         9  got     9.0000  +-0.005  [S1 2019 US p.320]
+PASS      left clamp screw: M: threads from the gap down                 spec        M8  got         M8           [S1 2019 US p.320]
+PASS      left clamp screw: M: thread depth                              spec        16  got    16.0000  +-0.01   [S1 2019 US p.320]
+PASS      left clamp screw: M: bore reaches the printed thread depth     spec       yes  got        yes           [S1 2019 US p.320]
+GAP       left clamp screw: M: tap drill bore, its diameter and floor    spec not printed  got          -           [S1 2019 US p.320] appearance, approximate; never checked
+PASS      right clamp screw: L1 / 2 from the bore axis                   spec        24  got    24.0000  +-0.005  [S1 2019 US p.320] + is the right side of the printed front view
+PASS      right clamp screw: T / 2                                       spec        10  got    10.0000  +-0.005  [S1 2019 US p.320]
+PASS      right clamp screw: d clearance hole                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.320]
+PASS      right clamp screw: d1 counterbore                              spec        14  got    14.0000  +-0.005  [S1 2019 US p.320]
+PASS      right clamp screw: l counterbore depth from the top face       spec         9  got     9.0000  +-0.005  [S1 2019 US p.320]
+PASS      right clamp screw: M: threads from the gap down                spec        M8  got         M8           [S1 2019 US p.320]
+PASS      right clamp screw: M: thread depth                             spec        16  got    16.0000  +-0.01   [S1 2019 US p.320]
+PASS      right clamp screw: M: bore reaches the printed thread depth    spec       yes  got        yes           [S1 2019 US p.320]
+GAP       right clamp screw: M: tap drill bore, its diameter and floor   spec not printed  got          -           [S1 2019 US p.320] appearance, approximate; never checked
+PASS      base threads M1                                                spec         2  got          2           [S1 2019 US p.320]
+PASS      left base thread: L1 / 2 from the bore axis                    spec       -24  got   -24.0000  +-0.005  [S1 2019 US p.320]
+PASS      left base thread: T / 2                                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.320]
+PASS      left base thread: M1: threads from the mounting face up        spec        M8  got         M8           [S1 2019 US p.320]
+PASS      left base thread: M1: thread depth                             spec        12  got    12.0000  +-0.01   [S1 2019 US p.320]
+PASS      left base thread: M1: bore reaches the printed thread depth    spec       yes  got        yes           [S1 2019 US p.320]
+GAP       left base thread: M1: tap drill bore, its diameter and floor   spec not printed  got          -           [S1 2019 US p.320] appearance, approximate; never checked
+PASS      right base thread: L1 / 2 from the bore axis                   spec        24  got    24.0000  +-0.005  [S1 2019 US p.320]
+PASS      right base thread: T / 2                                       spec        10  got    10.0000  +-0.005  [S1 2019 US p.320]
+PASS      right base thread: M1: threads from the mounting face up       spec        M8  got         M8           [S1 2019 US p.320]
+PASS      right base thread: M1: thread depth                            spec        12  got    12.0000  +-0.01   [S1 2019 US p.320]
+PASS      right base thread: M1: bore reaches the printed thread depth   spec       yes  got        yes           [S1 2019 US p.320]
+GAP       right base thread: M1: tap drill bore, its diameter and floor  spec not printed  got          -           [S1 2019 US p.320] appearance, approximate; never checked
+PASS      threads in all                                                 spec         4  got          4           [S1 2019 US p.320]
+PASS      Lower block: volume                                            spec 5.706e+04  got 57061.4164  +-0.570614 [S1 2019 US p.320] derived from the printed letters and the tapped bores as measured: no other material or cut
+PASS      Upper block: volume                                            spec 2.608e+04  got 26075.6278  +-0.260756 [S1 2019 US p.320] derived from the printed letters and the tapped bores as measured: no other material or cut
+GAP       D tolerance                                                    spec    +0.1/0  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       H tolerance                                                    spec +-0.02 mm  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       bore parallel to A                                             spec   0.02 mm  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       face perpendicular to A                                        spec 0.05/100 mm  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface roughness                                              spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       material                                                       spec aluminum alloy 6000 series  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       surface treatment                                              spec clear anodize  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+GAP       accessories                                                    spec 2 hex socket head cap screws (stainless steel)  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
+50/50 passed, 12 declared gaps (GAP rows: shown, not counted)

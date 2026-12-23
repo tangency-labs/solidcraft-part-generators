@@ -94,7 +94,7 @@ def built(code):
     edges, faces = [], []
     cylinder = lambda r, origin, axis, center: faces.append(
         {'cylinder': {'radius': r, 'origin': origin, 'axis': axis}, 'centroid': center})
-    plane = lambda normal, center: faces.append({'plane_normal': normal, 'centroid': center})
+    plane = lambda normal, center: faces.append({'surface_type': 'plane', 'plane_normal': normal, 'centroid': center})
     for command in RECIPE:
         if command['command'] != 'sketch.arc.three_point':
             continue
@@ -302,6 +302,17 @@ class Model(unittest.TestCase):
         found = failed(results(code, mirrored(parts, 0, 27.0)))
         self.assertIn('teeth on the x = 0 face', found)
         self.assertIn('l2 tapped hole axis from the hub end', found)
+
+    def test_a_tip_or_root_face_at_z_is_not_a_keyway_wall(self):
+        """As SolidCraft measures: the face of a tooth (or gap) on +Z reports a normal along Z and a centroid just above y = 0."""
+        for code in ('GEAHB1.5-12-15-A-12', 'GEAKB1.5-20-15-A-8N'):
+            measurement, faces, edges, threads = built(code)
+            tooth = {'surface_type': 'cylinder', 'plane_normal': [0, 0, 1], 'centroid': [7.5, 1e-15, GEN.parse(code).tip_d / 2 - .003]}
+            self.assertEqual(failed(results(code, (measurement, faces + [tooth], edges, threads))), set(), code)
+        # a real flat there still counts: a keyway on a gear that orders none
+        measurement, faces, edges, threads = built('GEAHB1.5-20-15-A-8')
+        wall = {'surface_type': 'plane', 'plane_normal': [0, 0, 1], 'centroid': [7.5, 4.5, 1.5]}
+        self.assertIn('no keyway', failed(results('GEAHB1.5-20-15-A-8', (measurement, faces + [wall], edges, threads))))
 
     def test_wrong_values_fail(self):
         code = 'GEAKB1.5-20-15-B-10N'

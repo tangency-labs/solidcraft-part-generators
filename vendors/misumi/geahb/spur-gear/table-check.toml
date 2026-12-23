@@ -187,22 +187,22 @@ reason = "citation metadata, not a printed dimension"
 [[unchecked]]
 csv = "data/keyways.csv"
 column = "key"
-reason = "from another document (K1); pinned in tests/test_misumi_geahb.py"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
 
 [[unchecked]]
 csv = "data/keyways.csv"
 column = "P"
-reason = "from another document (K1); pinned in tests/test_misumi_geahb.py"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
 
 [[unchecked]]
 csv = "data/keyways.csv"
 column = "b"
-reason = "from another document (K1); pinned in tests/test_misumi_geahb.py"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
 
 [[unchecked]]
 csv = "data/keyways.csv"
 column = "t"
-reason = "from another document (K1); pinned in tests/test_misumi_geahb.py"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
 
 [[unchecked]]
 csv = "data/keyways.csv"

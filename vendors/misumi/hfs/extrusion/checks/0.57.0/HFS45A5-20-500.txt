@@ -27,5 +27,7 @@ PASS      rounds R1 of the outline and cavities (count, as built)               
 PASS      arcs R2.5 of the outline and cavities (count)                                                          spec       >=2  got          2           [S33 p.2689 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      arcs R3.99 of the outline and cavities (count)                                                         spec       >=1  got          1           [S33 p.2689 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      volume = area x L                                                                                      spec 1.104e+05  got 110389.0127  +-1      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS45A5-20-500  got HFS45A5-20-500           [-]
-26/26 passed, 3 declared source conflicts (CONFLICT rows: shown, not counted)
+28/28 passed, 3 declared source conflicts (CONFLICT rows: shown, not counted)

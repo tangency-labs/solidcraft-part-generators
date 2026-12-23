@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "straight"
+id = "mssr-straight"
 name = "MISUMI MSSR straight slide screw with resin nut"
 license = "CC0-1.0"
 model = "straight.sc"

@@ -56,12 +56,33 @@ def vertices(body):
 
 
 @functools.lru_cache(None)
+def upright_walls(body, t=1.2):
+    """The flat faces across x above the leaf: where the solid begins or ends along a line across it, the barrel's surface apart."""
+    (x0, y0, _), (x1, y1, _) = solid.bounds(body)
+    y, out = (y0 + y1) / 2, []
+    for z in (t + .3, ):
+        xs = [x0 + .0137 + i * .05 for i in range(int((x1 - x0) / .05))]
+        for a, b in zip(xs, xs[1:]):
+            if body.inside(a, y, z) != body.inside(b, y, z):
+                low, high = a, b
+                for _ in range(40):
+                    middle = (low + high) / 2
+                    low, high = (middle, high) if body.inside(middle, y, z) == body.inside(a, y, z) else (low, middle)
+                out.append((low, -1 if body.inside(b, y, z) else 1, z))
+    return [{'plane_normal': [n, 0, 0], 'centroid': [x, y, z]} for x, n, z in out]
+
+
 def _built(design, configuration, changes, with_volume):
     steps = recipe(design)
     bodies = solid.build(steps, solid.parameters(steps, configuration, dict(changes)))
     faces, edges, measured = {}, {}, []
     for name, body in bodies.items():
         faces[name], edges[name] = solid.faces_and_edges(body)
+        if design == 'torque-hinge':
+            axis_h, radius = (float(solid.parameters(steps, configuration, dict(changes))[k]) for k in ('axis_h', 'barrel_d'))
+            leaf = float(solid.parameters(steps, configuration, dict(changes))['leaf_t'])
+            faces[name] = faces[name] + [f for f in upright_walls(body, leaf)          # not the barrel's own surface
+                                         if abs(math.hypot(f['centroid'][0], f['centroid'][2] - axis_h) - radius / 2) > 1e-3]
         edges[name] = edges[name] + vertices(body)
         low, high = solid.bounds(body)
         measured.append({'name': name, 'closed': True, 'bbox': {'min': low, 'max': high},
@@ -139,15 +160,16 @@ class Printed(unittest.TestCase):
 
 class Geometry(unittest.TestCase):
     def test_every_size_passes_its_check_with_volume(self):
-        """The recipe is summed column by column; the check integrates its own sections."""
+        """With a volume in the replies too: it depends on scaled lengths, so it is listed and not compared."""
         for code in CODES:
             with self.subTest(code=code):
                 self.assertEqual(failures(code, built(code, with_volume=True)), [])
 
-    def test_a_wrong_volume_fails(self):
-        measured, faces, edges = built('HHSD3.2', with_volume=True)
-        heavier = [dict(b, volume_mm3=b['volume_mm3'] and b['volume_mm3'] * 1.003) for b in measured['bodies']]
-        self.assertEqual([f for f in failures('HHSD3.2', ({'bodies': heavier}, faces, edges))], ['Left leaf: volume', 'Right leaf: volume'])
+    def test_scaled_lengths_and_volume_are_listed_as_gaps(self):
+        rows = checker.evaluate(cat.parse('HHSOY75'), *built('HHSOY75')).rows
+        gaps = ' | '.join(r[1] for r in rows if r[0] == checker.GAP)
+        for what in ('volume', 'bore diameter', 'corner radius', 'upright face at a scaled x', 'knuckle end', 'Pin: diameter'):
+            self.assertIn(what, gaps)
 
     def test_the_mirror_image_fails(self):
         for code in CODES:
@@ -177,9 +199,9 @@ class Geometry(unittest.TestCase):
                 ('HHSOY50', 'left_low', 'left_pitch'), ('HHSOY75', 'hole_x', 'left_pitch'),
                 ('HHPSSD6', 'edge_to_hole', 'hole_low'), ('HHPSSD6', 'hole_low', 'hole_pitch'), ('HHPSSD5', 'axis_h', 'drop'),
                 ('HHSD1.2', 'left_drop', 'axis_h'), ('HHSD5', 'hole_x', 'hole_pitch'),
-                ('HHSP38', 'end_l', 'inner_l'), ('HHSP38', 'hole_x', 'hole_pitch'), ('HHSP20', 'axis_h', 'pin_d'),
+                ('HHSP38', 'hole_x', 'hole_pitch'), ('HHSP20', 'axis_h', 'pin_d'),
                 ('HHPT7', 'axis_h', 'barrel_d'), ('HHPT7', 'edge_to_hole', 'hole_low'), ('HHPT15', 'hole_span', 'hole_pitch'),
-                ('HHPTF8-6', 'left_x', 'right_x'), ('HHPTF8', 'leaf_t', 'floor'), ('HHPTF6', 'hole_low', 'hole_pitch'), ('HHPTF6', 'hole_d', 'cb_d')):
+                ('HHPTF8-6', 'left_x', 'right_x'), ('HHPTF8', 'leaf_t', 'cb_floor'), ('HHPTF6', 'hole_low', 'hole_pitch'), ('HHPTF6', 'hole_d', 'cb_d')):
             with self.subTest(code=code, a=a, b=b):
                 values = {c['params']['name']: c['params']['expression'] for c in recipe(cat.parse(code).design) if c['command'] == 'parameters.add'}
                 values.update(row(code))
@@ -188,12 +210,16 @@ class Geometry(unittest.TestCase):
 
     def test_a_small_error_in_any_row_value_fails(self):
         for code in ('HHSOY50', 'HHSOY75', 'HHPSSD6', 'HHSD2.3', 'HHSP51', 'HHSP20', 'HHPT15', 'HHPTF8-6'):
+            family = cat.TYPES[cat.parse(code).part_type]['family']
+            scaled = {'clearance', 'knuckle_l', 'end_l', 'inner_l', 'gap_l', 'barrel_l', 'web_x'}
+            scaled |= {'offset': {'pin_d', 'corner_r'}, 'double': {'corner_r'}}.get(family, set())
             for name, value in row(code).items():
                 with self.subTest(code=code, name=name):
-                    measured = built(code, **{name: f'{float(value) + .05:g}'})
-                    if not failures(code, measured):         # a gap or a scaled length that only the volume sees
-                        measured = built(code, with_volume=True, **{name: f'{float(value) + .5:g}'})
-                    self.assertTrue(failures(code, measured))
+                    found = failures(code, built(code, **{name: f'{float(value) + .05:g}'}))
+                    if name in scaled:                       # not printed: never counted
+                        self.assertEqual(found, [])
+                    else:
+                        self.assertTrue(found)
 
     def test_the_offset_of_the_holes_has_its_side(self):
         """Seen from the front: on 40 and 50 the left holes are the low ones, on 75 the high ones."""

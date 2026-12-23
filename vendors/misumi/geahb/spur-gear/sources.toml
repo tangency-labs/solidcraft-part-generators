@@ -12,7 +12,7 @@ url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1480.pdf"
 pages = "1480 (left page of the PDF) and 1481 (Available Types)"
 
 [[source]]
-id = "K1"
+id = "S1498"
 sha256 = "4cdf8665312c28dd25294ca62d3fec79d6681aab32b469bf3169ee4ba99def39"
 catalogue = "MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions"
 url = "https://de.misumi-ec.com/files/images/products/docs/gears.pdf"
@@ -69,11 +69,11 @@ note = "data/types.csv"
 id = 5
 item = "Gear shapes by bore specification and number of teeth: A, B, K; shape when none is written: K for 12 and 13, B for 14 to 120"
 value = ""
-source = ["S1", "K1"]
+source = ["S1", "S1498"]
 source_text = "printed table"
 page = "1480 shape list, bore specification box, table and note; European 1505"
 status = "published"
-note = "data/shapes.csv. Keyway + Tap in shape K: the box on 2019 US p.1480 prints (Shape B), the list beside the table Shape B / Shape K, and the MISUMI European catalog p.1505 (in the K1 file) prints Shape B, Shape K in both places. It is offered."
+note = "data/shapes.csv. Keyway + Tap in shape K: the box on 2019 US p.1480 prints (Shape B), the list beside the table Shape B / Shape K, and the MISUMI European catalog p.1505 (in the S1498 file) prints Shape B, Shape K in both places. It is offered."
 
 [[dimension]]
 id = 6
@@ -89,7 +89,7 @@ note = "data/drawing.csv"
 id = 7
 item = "Keyway width b (JS9) and depth t (+0.1/0, from the bore on the keyway center line) for 8N to 47N and 10K"
 value = ""
-source = ["K1"]
+source = ["S1498"]
 source_text = "printed table"
 page = "1498 N: New JIS (B1301) Keyway Dimensions"
 status = "published"

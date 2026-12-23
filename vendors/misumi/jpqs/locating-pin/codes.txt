@@ -1,6 +1,8 @@
 # The printed examples, every D of every table and shape, and every configuration row.
 JPQSTA6-4.00
 FPQSTA6-P4.00-L10-B5.5
+FPQSTA6-P4.00-L10-B5.5-RC
+# The next code is the same part as FPQSTA6-P4.00-L10-B5.5-RC, typed another way.
 FPQSTA6-4.00-10-B5.5-RC
 JPQSTB6-4
 JPQSTB6-5

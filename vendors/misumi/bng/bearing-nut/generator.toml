@@ -71,7 +71,7 @@ size_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "16", "17", 
 
 [guarantee]
 not_guaranteed = [
-  "The main thread and the set-screw threads are plain cylindrical holes at the major diameters M, m and M1: no helix, no pitch. A coarse and a fine nut of the same size therefore have the same shape; the thread is stated in the part properties as printed.",
+  "The main thread and the set-screw threads are plain cylindrical holes at the major diameters M, m and M1: no helix, no pitch. A coarse and a fine nut of the same size therefore have the same shape; the pitch is not stored on the part: the ordering code identifies it.",
   "The set screw and the copper alloy set piece that come with the nut are not modeled.",
   "Square nuts: the bevel of the bore edge at the collar end is drawn without a size; it is left out.",
   "Square nuts BNGC and BNRC: the identification mark (C) on the side is not modeled; no size is printed.",

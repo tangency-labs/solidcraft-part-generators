@@ -1,0 +1,18 @@
+== PJLR12-10
+PASS      one closed body                                               spec         1  got          1           [S1 2019 US p.1760-1761]
+PASS      x of the pin nose                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      overall length, pin fully out                                 spec        53  got    53.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      M body to the end of the threaded length diameter             spec        12  got    12.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: M body to the end of the threaded length  spec      27.5  got    27.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: reduced far end                           spec        49  got    49.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the far end                                              spec        53  got    53.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the near face of the body at S                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the end of the threaded length, L1 from the body face    spec        45  got    45.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      H hex nose pin faces                                          spec         6  got          6           [S1 2019 US p.1760-1761]
+PASS      B hex socket faces                                            spec         6  got          6           [S1 2019 US p.1760-1761]
+PASS      flat faces across the pin nose (it is a ball end)             spec         0  got          0           [S1 2019 US p.1760-1761]
+PASS      R ball nose (where its arcs on the hexagon faces begin)       spec      1.43  got     1.4303  +-0.02   [S1 2019 US p.1760-1761] R 2.9
+GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
+GAP       depth of the B hex socket                                     spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
+GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

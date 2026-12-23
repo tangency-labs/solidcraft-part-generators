@@ -4,9 +4,10 @@ The screw lies along X as the page draws it: left end face at x = 0, right end f
 extension lines end at: the flat faces across the axis, taken in order from the left, give L and the length of every step and thread;
 the circular edges at a step's own face give its diameter. The features are picked by their place, never by their value. The two ends
 have different steps, so a mirrored screw fails, and so does an A type built as a B type. The thread is a plain cylinder: its hand, pitch and
-extent are part properties, compared with the data. The volume ties the features together.
+extent are stated in the part's description, compared with the data. The volume ties the features together.
 """
 import math
+import re
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure, uniq
 
@@ -49,6 +50,12 @@ def volume(part):
         if letter != "D":
             total += 2 * math.pi * r * r * (1 - math.pi / 4) * (across / 2 + r * (10 - 3 * math.pi) / (12 - 3 * math.pi))
     return total
+
+
+def stated_thread(description):
+    """The thread as the part's description states it ("Thread: ... ."), else None."""
+    found = re.search(r"Thread: (.*?)\.(?= |$)", description or "")
+    return found.group(1) if found else None
 
 
 def evaluate(part, measurement, faces, edges, metadata):
@@ -103,14 +110,14 @@ def evaluate(part, measurement, faces, edges, metadata):
     rows.num("volume of the nominal shape", nominal, body.get("volume_mm3"), nominal * 1e-5, src, "derived from the printed values; mm3")
     meta = metadata.get("metadata") or metadata
     rows.eq("part number", part.code, meta.get("part_number"), "-")
-    rows.eq("hand, pitch and extent of the thread", part.thread_text, meta.get("screw_thread"), src, "a property: the thread is a plain cylinder")
+    rows.eq("hand, pitch and extent of the thread", part.thread_text, stated_thread(meta.get("description")), src, "in the description: the thread is a plain cylinder")
     gap = lambda name, spec, why: rows.rows.append((GAP, name, spec, "-", "", src, why))
     gap("thread form", "drawn", "a plain cylinder of diameter D; the page prints no root diameter or flank angle")
     gap("end chamfers", "drawn", "no size is printed; left out")
     if part.center == 30:
-        gap("30 mm between the threads", "D h7", "same diameter as the threads, so it cannot be told apart on the solid; in the thread property")
+        gap("30 mm between the threads", "D h7", "same diameter as the threads, so it cannot be told apart on the solid; in the description")
     if part.center == 80:
-        gap("80 mm between the threads", "incomplete thread", "no diameter is printed; drawn at D like the threads; in the thread property")
+        gap("80 mm between the threads", "incomplete thread", "no diameter is printed; drawn at D like the threads; in the description")
     return rows
 
 

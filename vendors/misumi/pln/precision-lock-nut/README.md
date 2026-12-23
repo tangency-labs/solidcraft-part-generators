@@ -33,7 +33,7 @@ A nut along the X axis: the raised end face, the bearing side, at x = 0 and the 
 - **Left out:** the set screws with their phosphor bronze tips (no length is printed) and the chamfer on the outer edge of the far end, which the
   page draws without a size.
 - **Not checked:** perpendicularity, thread accuracy (ISO class 4H), material, hardness, surface treatment and the maximum tightening torque of the
-  set screws; all are in the part properties. The page prints no tolerances for the sizes, and the nominal values are drawn.
+  set screws; none of this is stored on the part. The page prints no tolerances for the sizes, and the nominal values are drawn.
 
 In M12 and M15 the slot floors are 0.11 and 0.09 mm nearer to the axis than the edge of the raised face, so each slot cuts a small flat into it.
 That is what the printed D, S, T and d give; the page's one drawing has other proportions and shows the raised face whole.

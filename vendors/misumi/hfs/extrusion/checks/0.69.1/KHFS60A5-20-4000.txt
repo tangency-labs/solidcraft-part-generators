@@ -25,5 +25,7 @@ PASS      arcs R0.5 of the outline and cavities (count)                         
 PASS      rounds R1 of the outline and cavities (count, as built)                                                spec       >=9  got          9           [S33 p.2689 drawing] measured from the drawing; the printed count is the row above
 PASS      arcs R4.5 of the outline and cavities (count)                                                          spec       >=1  got          1           [S33 p.2689 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      volume = area x L                                                                                      spec 9.095e+05  got 909513.1323  +-8      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec KHFS60A5-20-4000  got KHFS60A5-20-4000           [-]
-27/27 passed
+29/29 passed

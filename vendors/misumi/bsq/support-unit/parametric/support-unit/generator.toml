@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "support-unit"
+id = "bsq-support-unit"
 name = "MISUMI support units, square, fixed side"
 license = "CC0-1.0"
 model = "support-unit.sc"

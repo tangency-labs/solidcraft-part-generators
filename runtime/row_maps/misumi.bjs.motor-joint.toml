@@ -7,6 +7,9 @@ data = "sizes.csv"
 key = "{key}"
 codes = ["BJS{key}"]
 same = true
+[rows.values]
+dim_J = 'J'
+dim_N = 'N'
 [rows.unchecked]
 part_type = "the type as typed; the reader test checks it"
 size_no = "the No. as typed; the reader test checks it"

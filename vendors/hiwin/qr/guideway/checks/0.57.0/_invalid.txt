@@ -1,0 +1,20 @@
+QRQ20CAZAP	`QRQ20CAZAP` is not a HIWIN QR block ordering code
+QRH15CAZAP	p.189: size must be 20, 25, 30, 35 or 45
+QRH20HAZAP	pp.199-201: QRH20HA is not tabulated; the catalog lists QRH20CA
+QRW20CAZAP	pp.199-201: QRW20CA is not tabulated; the catalog lists QRW20CC
+QRH20CCZAP	pp.199-201: QRH20CC is not tabulated; the catalog lists QRH20CA
+QRH25CAEZAP	p.189: an E special block has no standard dimensions; it is not modeled
+QRH25CAZAC	p.189: accuracy must be H or P (SP and UP on matched sets only)
+QRH25CAZBP	p.189: ZB preload is for matched sets only; a block on its own is Z0 or ZA
+QRH25CAZASP	p.189: SP and UP accuracy are for matched sets only; a block on its own is H or P
+QRH25CAZAP+CS	p.189: a code ends after the accuracy (and rail count), or with +ZZ, +DD or +KK
+QRH25CAZAP+E2	p.189: the E2 self-lubricant module changes the block and is not modeled
+QRH25CAZAP+RC	p.189: the reinforced cap RC has no printed dimensions; it is not modeled
+QRH25CA2R220EZAP	p.189: an E special rail has no standard dimensions; it is not modeled
+QRH20CA1R150Z0H	p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 150 is not. Write QRH20CA1R160Z0H
+QRH20CA1R70Z0H	p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 70 is not. Write QRH20CA1R100Z0H
+QRH45CA1R100Z0H	p.165: an RGR45 rail is 2 x 22.5 + (n - 1) x 52.5 mm long with two or more holes, 100 to 4000 mm; 100 is not. Write QRH45CA1R255Z0H
+QRH20CA1R4020Z0H	p.165: an RGR20 rail is 2 x 20 + (n - 1) x 30 mm long with two or more holes, 100 to 4000 mm; 4020 is not. Write QRH20CA1R4000Z0H
+QRH25CA5R1600ZAP	p.189: assemblies are modeled with 1 to 4 blocks per rail
+QRH25CA4R220ZAP	p.195: 4 blocks of 97.9 mm with a G + 5 mm running gap need 442.6 mm; the rail is 220 mm. Write QRH25CA4R460ZAP
+QRH25CA2R1600ZAPI	p.189: a single rail has no numeral, as in the other HIWIN series: leave out the I

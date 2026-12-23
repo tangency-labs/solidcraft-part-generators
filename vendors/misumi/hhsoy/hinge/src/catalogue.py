@@ -171,6 +171,10 @@ class Hinge:
     finish: str = ""
     page: str = ""
     source: str = ""
+    scaled_x: tuple = ()           # |x| of the upright faces placed by a scaled length, not a printed one
+    scaled_bore: bool = False      # the pin and bore diameter is scaled
+    scaled_corner: bool = False    # the corner radius is scaled
+    upright: tuple = ()            # (barrel radius, leaf thickness): an upright stands right of the axis, at a scaled x
 
 
 def _leaf(name, sign, L, knuckles, section, beside, holes, corners=()):
@@ -212,7 +216,8 @@ def _offset(row, extra):
         knuckles = [(s, 2 * s), (3 * s, 4 * s)], [(0, s), (2 * s, 3 * s), (4 * s, L)]
     holes = [(-x, row["P3"], N), (-x, row["P3"] + row["P2"], N)], [(x, row["L3"], N), (x, row["L3"] + row["L2"], N)]
     bodies = _flat(row, W, L, t, r, extra["clearance"], extra["pin_d"], knuckles, holes, extra.get("corner_r", 0))
-    return Hinge("", "", "", "", bodies, W, L, r, r, extra["pin_d"])
+    return Hinge("", "", "", "", bodies, W, L, r, r, extra["pin_d"], scaled_x=(r + extra["clearance"],), scaled_bore=True,
+                 scaled_corner=True)
 
 
 def _spring(row, extra):
@@ -252,7 +257,7 @@ def _double(row, extra):
     x, n, c = DRAWING["double_span"] / 2, DRAWING["double_hole"], extra["corner_r"]
     bodies = [_upright("Left leaf", -1, L, [(e, e + m), (e + 2 * m, e + 3 * m)], W, row["T"], t, h, r, d, [(-x, y, n) for y in ys], c),
               _upright("Right leaf", 1, L, [(0, e), (e + m, e + 2 * m), (L - e, L)], W, 0, t, h, r, d, [(x, y, n) for y in ys], c)]
-    return Hinge("", "", "", "", bodies, W, L, h, r, d)
+    return Hinge("", "", "", "", bodies, W, L, h, r, d, scaled_corner=True)
 
 
 def _torque(row, extra):
@@ -266,7 +271,7 @@ def _torque(row, extra):
     holes = [Hole(x, y, DRAWING["torque_hole"], 0, T) for x in (-W / 2 + row["J"], -W / 2 + row["J"] + row["S"]) for y in (low, low + row["P"])]
     c = DRAWING["torque_corner"]
     body = Body("Hinge", segments, holes, _corners(-W / 2, L, c, 0, T) + _corners(W / 2, L, c, 0, T))
-    return Hinge("", "", "", "", [body], W, L, E, r)
+    return Hinge("", "", "", "", [body], W, L, E, r, scaled_x=(abs(w - T), abs(w)), upright=(r, T))
 
 
 def _adjustable(row, extra):

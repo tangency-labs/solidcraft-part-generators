@@ -117,7 +117,10 @@ def _reply(result, key):
     return reply.get(key, [])
 
 
+BODY = "Washer"            # the recipe's name, whatever spelling of the code was typed
+
+
 def check(part, design, out):
     result = run_measure(design, [{"command": "inspect.measure", "params": {}},
-                                  {"command": "model.edges", "params": {"body": part.code}}], out, "metal-washer")
+                                  {"command": "model.edges", "params": {"body": BODY}}], out, "metal-washer")
     return evaluate(part, result[0], _reply(result[1], "edges"))

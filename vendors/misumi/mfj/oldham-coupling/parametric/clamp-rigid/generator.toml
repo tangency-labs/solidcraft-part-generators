@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "clamp-rigid"
+id = "mfj-clamp-rigid"
 name = "MISUMI MFJCGWK Oldham couplings, high rigidity, clamping"
 license = "CC0-1.0"
 model = "clamp-rigid.sc"

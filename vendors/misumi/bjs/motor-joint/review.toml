@@ -4,7 +4,7 @@ author = "Ray"
 date = "2026-12-23"
 commit = "d7e4b51f5ed5714e7b02d57268748cc057f88875"
 sources_hash = "sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772ec04c3"
-method = "Second reading: the 2019 US p.811 page rendered and read before the data, recipe and checker. No SolidCraft build or person review."
+method = "Second reading: the 2019 US p.811 page rendered and read before the data, recipe and checker. No SolidCraft build or person review. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: p.811 plan view looked at again (4-R5, K, Through for No. 12C). J and N are renamed dim_J and dim_N in recipe and reader. A tap hole under the deck may open on the R5 corner, computed from R, K, P.C.D. and the hole radius (0.073 on 12C); a hole that stops short still fails. No row changed."
 
 [[row]]
 id = 1

@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-22"
 commit = "2e03fdc67769ad1ec1c07c88e9d980f8d1eb5b39"
 sources_hash = "sha256:e8b8e49e955cee1e100f682af27fd4a8969f5eb61313fd1a1467dfc422208a6d"
-method = "Independent AI reading of 2019 US pp.1580-1581 (_002), written down before opening the entry; recipe compared line by line"
+method = "Independent AI reading of 2019 US pp.1580-1581 (_002), written down before opening the entry; recipe compared line by line Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the check asks for the recipe's body name under any spelling of a code; one spelling was added to codes.txt. No printed value is involved and no row changed; the page was not re-read for this."
 
 [[row]]
 id = 1

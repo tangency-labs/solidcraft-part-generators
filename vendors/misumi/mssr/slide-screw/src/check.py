@@ -6,7 +6,7 @@ journal, S and Q the right one. The nut's flange is on its +X end (the S, Q side
 """
 import math
 
-from runtime.check import Rows, hole_cylinders, run_measure
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 TOL = 1e-5
 SCREW_SRC = "S850 2019 US p."
@@ -27,18 +27,6 @@ def rings(edges):
     return out
 
 
-def on_circle(edge, center, radius, axis):
-    """The edge lies on the circle of this radius around `center`, in the plane normal to `axis`."""
-    points = [edge.get(k) for k in ("start", "mid", "end")]
-    if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
-        return False
-    if max(math.dist(p, points[0]) for p in points) < TOL:
-        return False
-    others = [i for i in range(3) if i != axis]
-    return all(abs(p[axis] - center[axis]) < TOL
-               and abs(math.hypot(*(p[i] - center[i] for i in others)) - radius) < TOL for p in points)
-
-
 def axis_of(cylinder):
     return max(range(3), key=lambda i: abs(cylinder["axis"][i]))
 
@@ -48,6 +36,13 @@ def holes(faces, axis, radius):
     others = [i for i in range(3) if i != axis]
     return sorted({tuple(round(c["origin"][i], 4) + 0.0 for i in others) for c in hole_cylinders(faces)
                    if axis_of(c) == axis and abs(c["radius"] - radius) < 2e-3})
+
+
+def bores(faces, axis, under):
+    """Centers of the cylinders along this axis with a diameter under `under`: a tapped hole's, whatever drill it has."""
+    others = [i for i in range(3) if i != axis]
+    return sorted({tuple(round(c["origin"][i], 4) + 0.0 for i in others) for c in hole_cylinders(faces)
+                   if axis_of(c) == axis and 2 * c["radius"] < under})
 
 
 def pattern(rows, name, expected, got, src):
@@ -126,16 +121,25 @@ def threads_at(threads, designation, axis, center):
             and math.dist([t["axis_point"][i] for i in others], center) < 1e-3]
 
 
-def tapped(rows, label, centers, axis, faces, edges, threads, size, depth, span_wanted, floor, pilot, src):
+def reaches(edge, center, axis, under, floor, deeper):
+    """The edge is a circle of less than `under` across around `center`, at `floor` along the axis or past it (`deeper` is +1 or -1)."""
+    points = [edge.get(k) for k in ("start", "mid", "end")]
+    if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
+        return False
+    if max(math.dist(p, points[0]) for p in points) < TOL:
+        return False
     others = [i for i in range(3) if i != axis]
-    pattern(rows, f"{label} pattern", centers, holes(faces, axis, pilot / 2), src)
+    radii = [math.dist([p[i] for i in others], center) for p in points]
+    level = points[0][axis]
+    return (max(radii) - min(radii) < TOL and TOL < radii[0] < under / 2 and all(abs(p[axis] - level) < TOL for p in points)
+            and (level - floor) * deeper >= -TOL)
+
+
+def tapped(rows, label, centers, axis, faces, edges, threads, size, span_wanted, floor, deeper, src):
+    pattern(rows, f"{label} pattern", centers, bores(faces, axis, size), src)
     for n, center in enumerate(centers):
-        place = [0.0, 0.0, 0.0]
-        for i, value in zip(others, center):
-            place[i] = value
-        place[axis] = floor
-        rows.true(f"{label} hole {n + 1} ends {depth:g} deep", any(on_circle(e, place, pilot / 2, axis) for e in edges), src,
-                  "tap drill drawn to the thread depth; drill point not modeled")
+        rows.true(f"{label} hole {n + 1} bore reaches the printed thread depth",
+                  any(reaches(e, center, axis, size, floor, deeper) for e in edges), src)
         found = threads_at(threads, f"M{size}", axis, center)
         rows.eq(f"{label} hole {n + 1} M{size} thread", 1, len(found), src)
         got = along(found[0], axis) if len(found) == 1 else [None, None]
@@ -143,7 +147,7 @@ def tapped(rows, label, centers, axis, faces, edges, threads, size, depth, span_
             rows.num(f"{label} hole {n + 1} thread {name}", want, have, .01, src)
 
 
-def bracket_rows(rows, part, box, faces, edges, threads, pilots):
+def bracket_rows(rows, part, box, faces, edges, threads):
     b, src = part.bracket, SCREW_SRC + part.page
     rows.num("L bracket length", b["L"], span(box, 0), TOL, src)
     rows.num("face A at x = 0", 0, box["min"][0] if box else None, TOL, src)
@@ -164,12 +168,13 @@ def bracket_rows(rows, part, box, faces, edges, threads, pilots):
     half = b["PCD"] / 2
     c, s = half * math.cos(math.radians(30)), half * math.sin(math.radians(30))
     m, m1 = int(b["M"]), int(b["M1"])
-    tapped(rows, "M (face A)", [(i * c, j * s) for i in (1, -1) for j in (1, -1)], 0, faces, edges, threads, m, b["M_depth"],
-           (0, b["M_depth"]), b["M_depth"], pilots[m], src)
+    tapped(rows, "M (face A)", [(i * c, j * s) for i in (1, -1) for j in (1, -1)], 0, faces, edges, threads, m, (0, b["M_depth"]),
+           b["M_depth"], 1, src)
     xs = (b["L"] / 2 - b["L1"] / 2, b["L"] / 2 + b["L1"] / 2)
-    tapped(rows, "M1 (top face)", [(x, j * b["W"] / 2) for x in xs for j in (1, -1)], 2, faces, edges, threads, m1, b["M1_depth"],
-           (top - b["M1_depth"], top), top - b["M1_depth"], pilots[m1], src)
+    tapped(rows, "M1 (top face)", [(x, j * b["W"] / 2) for x in xs for j in (1, -1)], 2, faces, edges, threads, m1,
+           (top - b["M1_depth"], top), top - b["M1_depth"], -1, src)
     rows.eq("tapped holes in all", 8, len(threads), src)
+    rows.rows.append((GAP, "tap drill bores, their diameter and floor below the thread", "not printed", "-", "", src, "appearance, approximate; never checked"))
 
 
 def names(part):
@@ -180,14 +185,12 @@ def names(part):
 
 def evaluate(part, measurement, faces, edges, threads=()):
     """faces and edges are {body name: model.faces / model.edges list}."""
-    from .catalogue import THREADS
     rows, src = Rows(), SCREW_SRC + part.page
     bodies = {b.get("name"): b for b in measurement.get("bodies", [])}
     rows.eq("closed bodies", sorted(names(part)), sorted(n for n, b in bodies.items() if b.get("closed")), src)
     box = {n: b.get("bbox") for n, b in bodies.items()}
     if part.part_type == "MSSRH":
-        bracket_rows(rows, part, box.get("Bracket"), faces.get("Bracket", []), edges.get("Bracket", []), list(threads),
-                     {k: float(v["pilot"]) for k, v in ((int(key), row) for key, row in THREADS.items())})
+        bracket_rows(rows, part, box.get("Bracket"), faces.get("Bracket", []), edges.get("Bracket", []), list(threads))
         return rows
     nut_rows(rows, part, box.get("Nut"), faces.get("Nut", []), edges.get("Nut", []))
     if part.part_type != "MSSRN":

@@ -68,7 +68,7 @@ def built(code):
     at = lambda v: float(eval(v, {'__builtins__': {}}, space)) if isinstance(v, str) else float(v)
     features = {c['params']['name']: c['params'] for c in RECIPE if 'name' in c['params'] and c['command'].startswith('solid.')
                 and c['params']['name'] not in off}
-    n, b1 = numbers['N'], numbers['B1']
+    n, b1 = numbers['dim_N'], numbers['B1']
     faces = {'Bracket': [], 'Support unit': []}
     edges = {'Bracket': [], 'Support unit': []}
 
@@ -176,7 +176,14 @@ def built(code):
             y, z = at(hole['base'][1]), at(hole['base'][2])
             start = b1 - n if p['extent'] == 'full' else b1 - at(p['length'])
             assert at(hole['base'][0]) <= start + 1e-9 and at(hole['base'][0]) + at(hole['height']) >= b1
-            threads.append({'designation': p['designation'], 'axis': [1, 0, 0], 'axis_point': [0, y, z], 'start': start, 'end': b1})
+            radius = at(hole['diameter']) / 2
+            if p['extent'] == 'full' and z < numbers['H2'] - numbers['E']:    # in the base, where the window has round corners
+                corner = features['WindowCorner3']
+                x0, y0, turn = at(corner['base'][0]), abs(at(corner['base'][1])), at(corner['diameter']) / 2
+                if abs(y) + radius > y0:
+                    start = min(start, x0 + math.sqrt(turn ** 2 - (abs(y) + radius - y0) ** 2))
+            threads.append({'designation': p['designation'], 'axis': [1, 0, 0], 'axis_point': [0, y, z], 'start': start, 'end': b1,
+                            'radius': radius})
     # the support unit
     flange, spigot = features['UnitFlange'], features['UnitSpigot']
     ulow = [at(v) for v in flange['corner']]
@@ -240,6 +247,17 @@ class Data(unittest.TestCase):
 
 
 class Shape(unittest.TestCase):
+    def test_a_hole_that_opens_on_a_window_corner_still_goes_through(self):
+        # SolidCraft's starts for BJS12C: the two holes under the deck open 0.073 before the face, on the R5 corners
+        measurement, faces, edges, threads = built('BJS12C')
+        for thread in threads:
+            thread['start'] = 70.0 if thread['axis_point'][2] > 0 else 69.9276
+        self.assertEqual(failures(GEN.parse('BJS12C'), (measurement, faces, edges, threads)), [])
+        for short in (0, 2):        # a hole that stops in the wall is still found, above the deck and under it
+            stopped = copy.deepcopy(threads)
+            stopped[short]['start'] = 70.5
+            self.assertEqual(len(failures(GEN.parse('BJS12C'), (measurement, faces, edges, stopped))), 1)
+
     def test_every_code_passes(self):
         for code in CODES:
             self.assertEqual(failures(GEN.parse(code), built(code)), [], code)

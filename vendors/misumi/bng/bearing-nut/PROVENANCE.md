@@ -122,7 +122,7 @@ Sources hash: `sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The main thread and the set-screw threads are plain cylindrical holes at the major diameters M, m and M1: no helix, no pitch. A coarse and a fine nut of the same size therefore have the same shape; the thread is stated in the part properties as printed.
+- The main thread and the set-screw threads are plain cylindrical holes at the major diameters M, m and M1: no helix, no pitch. A coarse and a fine nut of the same size therefore have the same shape; the pitch is not stored on the part: the ordering code identifies it.
 - The set screw and the copper alloy set piece that come with the nut are not modeled.
 - Square nuts: the bevel of the bore edge at the collar end is drawn without a size; it is left out.
 - Square nuts BNGC and BNRC: the identification mark (C) on the side is not modeled; no size is printed.

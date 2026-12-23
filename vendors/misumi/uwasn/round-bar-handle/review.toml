@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-23"
 commit = "fda51b339de7abfa1d80d213a9493c10c502e504"
 sources_hash = "sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af629a010"
-method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension. Rows 11-13 (the oval grip handles, added later by another agent) were read the same way, from the page before that writer's notes."
+method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension. Rows 11-13 (the oval grip handles, added later by another agent) were read the same way, from the page before that writer's notes. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.3240-3241 spread looked at again: the grips stand above the mounting face, which the recipes now draw by negating the XZ sketch's v. No row changed."
 
 [[row]]
 id = 1

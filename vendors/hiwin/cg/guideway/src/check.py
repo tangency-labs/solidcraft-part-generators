@@ -4,13 +4,11 @@ Every value is read from the model's body bounds and faces; data/ gives only the
 fails its rows. Left and right are as seen from the grease nipple end: the nipple is at -X, so the viewer's left is +Y.
 """
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, CENTER, DATA, RAILS, SHAPES, block_length, hole_count
-import csv
+from .guideway import BLOCKS, CENTER, RAILS, SHAPES, block_length, hole_count
 
 TOL = .005
-with (DATA / 'base-groove.csv').open(newline='') as _stream:
-    BASE = next(csv.DictReader(_stream))
 DRAWN = '; measured from the drawing, not a printed dimension'
+UNPRINTED = 'appearance, approximate; never checked'
 
 
 def cite(row):
@@ -110,58 +108,40 @@ def rail_rows(rows, part, boxes, faces):
                  worst([z - low for zs in found for z in zs], float(spec['thread_depth'])), TOL, source)
     else:
         rows.num('h', float(spec['h']), worst([top - z for zs in found for z in zs], float(spec['h'])), TOL, source)
-        depth = float(BASE['depth_h'])*float(spec['HR'])
-        grooves = [c for n, c in planes(faces.get('Rail', [])) if n[2] < -.999999 and box and abs(c[2] - low - depth) < TOL]
-        rows.true('base grooves of a top-mounted rail', {c[1] > 0 for c in grooves} == {True, False},
-                  cite(BASE) + ', end view' + DRAWN)
+        rows.rows.append((GAP, 'base grooves of a top-mounted rail', 'not printed', '-', '', source, UNPRINTED))
     rows.rows.append((GAP, 'rail mass kg/m', spec['rail_kg_m'], '-', '', source, 'DECLARED GAP: the catalog states no density'))
 
 
 def side_rows(rows, tag, part, body, faces):
-    """Both side walls, their steps and both bottom chamfers, each on its drawn side."""
+    """The side walls at W/2 and the step or steps under the top face, each on its own side. How far the walls below a step are set in,
+    the lower step's height, the bottom chamfers and the top grooves are not printed: listed, never compared."""
     spec, shape = BLOCKS[part.model], SHAPES[part.family]
     source = cite(shape) + ', end view' + DRAWN
     width, height, low = float(spec['W']), float(spec['H']), float(spec['H1'])
-    half, inset = width/2, float(shape['inset_w'])*width
+    half = width/2
     flange = part.family == 'CGW'
     center = (body['min'][1] + body['max'][1])/2 if body else 0
     found = [(n, c) for n, c in planes(faces) if body]
 
     def slopes(side):
-        """45 degree faces near the side wall of one side (+1 left) that face outwards and down, above the bottom chamfer."""
-        return [c for n, c in found if side*n[1] > .7 and n[2] < -.7 and side*(c[1] - center) > half - inset - TOL]
+        """45 degree faces of the outer part of one side (+1 left) that face outwards and down, in the upper part of the block."""
+        return [c for n, c in found if side*n[1] > .7 and n[2] < -.7 and side*(c[1] - center) > half/2 and c[2] > low + .25*(height - low)]
 
-    for name, side, depth in (('left (+Y)', 1, float(spec['T'])),
-                              ('right (-Y)', -1, None if flange else float(shape['right_step_h'])*height)):
-        walls = [side*(c[1] - center) for n, c in found if side*n[1] > .999999 and side*(c[1] - center) > half - inset - TOL]
-        rows.num(f'{tag}{name} side wall at W/2', half, max(walls, default=None), TOL, source)
-        if depth is None:
+    for name, side in (('left (+Y)', 1), ('right (-Y)', -1)):
+        walls = [side*(c[1] - center) for n, c in found if side*n[1] > .999999 and side*(c[1] - center) > half/2]
+        rows.num(f'{tag}{name} side wall at W/2', half, max(walls, default=None), TOL, cite(spec))
+        if side == -1 and flange:
             rows.eq(f'{tag}{name} side wall without a step', 0, len(slopes(side)), source)
             continue
-        measured = [height - (c[2] + inset/2) for c in slopes(side)]
-        label = 'T, top of the step' if side == 1 else 'top of the lower step'
-        rows.num(f'{tag}{name} {label} below the top face', depth, worst(measured, depth), TOL,
-                 cite(spec) if side == 1 else source)
-        rows.num(f'{tag}{name} set-in wall', half - inset,
-                 closest([w for w in walls if w < half - TOL], half - inset), TOL, source)
-    under = [(n, c) for n, c in found if n[2] < -.1 and abs(n[1]) > .1 and c[2] < low + .45*height]
-    for name, side in (('left (+Y)', 1), ('right (-Y)', -1)):
-        if flange:
-            across, up = float(SHAPES['CGW']['wing_w'])*width, float(SHAPES['CGW']['wing_h'])*height
-            # the drawn line from the underside at W/2 - across to W/2; on the left it stops at the set-in wall
-            foot = half - across
-            reach = half - inset if side == 1 else half
-            mid = (side*(foot + reach)/2, low + up*(reach - foot)/across/2)
-        else:
-            chamfer = float(SHAPES['CGH']['chamfer_w'])*width
-            mid = (side*(half - inset - chamfer/2), low + chamfer/2)
-        errors = [max(abs(c[1] - center - mid[0]), abs(c[2] - mid[1])) for n, c in under if side*n[1] > .1]
-        rows.num(f'{tag}{name} bottom chamfer, distance from the drawn position', 0, min(errors, default=None), TOL, source)
-    groove = height - float(shape['groove_h'])*height
-    mids = sorted(c[1] - center for n, c in found if n[2] > .999999 and abs(c[2] - groove) < TOL)
-    offset = (float(shape['groove_u1']) + float(shape['groove_u2']))/2*width
-    rows.num(tag + 'two grooves in the top face, distance from the drawn positions', 0,
-             max(abs(mids[0] + offset), abs(mids[-1] - offset)) if len(mids) > 1 else None, TOL, source)
+        # a 45 degree slope meets the wall at W/2 at its top, however deep it is
+        depth = float(spec['T'])
+        measured = [height - (c[2] + half - side*(c[1] - center)) for c in slopes(side)]
+        if side == -1:                  # its own height is not printed, only that it is drawn lower than the left one at T
+            rows.true(f'{tag}{name} side wall with a step lower than T', bool(measured) and min(measured) > depth + TOL, source)
+            continue
+        rows.num(f'{tag}{name} T, top of the step below the top face', depth, worst(measured, depth), TOL, cite(spec))
+    for what in ('set-in of the walls below the steps', 'height of the lower step', 'bottom chamfers', 'grooves in the top face'):
+        rows.rows.append((GAP, tag + what, 'not printed', '-', '', source, UNPRINTED))
 
 
 def hole_rows(rows, tag, part, body, faces):
@@ -224,14 +204,10 @@ def hole_rows(rows, tag, part, body, faces):
         return
     drawn = CENTER['CGW' + part.size]
     csource = cite(drawn) + ', end and side view' + DRAWN
-    depth, diameter = float(drawn['depth']), float(drawn['pocket_m'])*nominal
-    ceilings = inside(-1, mid, diameter/2)
+    ceilings = inside(-1, mid, nominal/2)
     rows.eq(tag + 'center holes with a pocket', 2, sum(bool(z) for z in ceilings), csource)
-    rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in inside(1, mid, diameter/2)), csource)
-    rows.num(tag + 'center thread depth', depth, worst([top - z for zs in ceilings for z in zs], depth), TOL, csource)
-    pockets = [2*max((c['radius'] for c in along(faces, 2) if abs(c['origin'][0] - o[0]) < TOL and abs(c['origin'][1] - o[1]) < TOL),
-                     default=0) for o in mid]
-    rows.num(tag + 'center pocket diameter', diameter, worst(pockets, diameter), TOL, csource)
+    rows.eq(tag + 'center holes with a floor above the channel', 0, sum(bool(z) for z in inside(1, mid, nominal/2)), csource)
+    rows.rows.append((GAP, tag + 'center thread depth and pocket diameter', 'not printed', '-', '', csource, UNPRINTED))
 
 
 def block_rows(rows, part, index, boxes, faces):

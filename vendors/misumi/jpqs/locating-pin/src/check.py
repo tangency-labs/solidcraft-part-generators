@@ -182,7 +182,10 @@ def _reply(result, key):
     return reply.get(key, [])
 
 
+BODY = "Pin"            # the recipe's name, whatever spelling of the code was typed
+
+
 def check(part, design, out):
-    result = run_measure(design, [{"command": "inspect.measure", "params": {}}, {"command": "model.edges", "params": {"body": part.code}},
+    result = run_measure(design, [{"command": "inspect.measure", "params": {}}, {"command": "model.edges", "params": {"body": BODY}},
                                   {"command": "model.threads", "params": {}}], out, "locating-pin")
     return evaluate(part, result[0], _reply(result[1], "edges"), _reply(result[2], "threads"))

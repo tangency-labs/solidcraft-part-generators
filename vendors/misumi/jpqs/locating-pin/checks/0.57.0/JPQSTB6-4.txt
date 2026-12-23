@@ -1,0 +1,21 @@
+== JPQSTB6-4
+PASS      one closed body                      spec         1  got          1           [S1 2019 US p.1580]
+PASS      from X                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to X                                 spec        17  got    17.0000  +-0.005  [S1 2019 US p.1580]
+PASS      from Y                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to Y                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      from Z                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to Z                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      volume of the nominal shape          spec     334.3  got   334.3361  +-0.00868672 [S1 2019 US p.1580] derived from the code's sizes; mm3
+GAP       bore of the tapped hole (tap drill)  spec not printed  got          -           [S1 2019 US p.1580] appearance, approximate; never checked
+PASS      end chamfer on the tapped end        spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      shoulder at L                        spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      sphere starts at L+B                 spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      relief bottom                        spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      relief width                         spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      threads                              spec         1  got          1           [S1 2019 US p.1580]
+PASS      thread size                          spec        M3  got         M3           [S1 2019 US p.1580]
+PASS      thread on the pin axis               spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      thread opens in the tapped end       spec         0  got     0.0000  +-0.01   [S1 2019 US p.1580]
+PASS      thread depth                         spec         5  got     5.0000  +-0.01   [S1 2019 US p.1580]
+18/18 passed, 1 declared gap (GAP rows: shown, not counted)

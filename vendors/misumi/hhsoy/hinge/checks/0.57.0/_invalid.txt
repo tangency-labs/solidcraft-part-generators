@@ -1,0 +1,19 @@
+HHSOY45	HHSOY45: 45 is not a listed size of HHSOY (2019 US catalog p.3260); listed: 40, 50, 75
+HHSOY7	HHSOY7: 7 is not a listed size of HHSOY (2019 US catalog p.3260); listed: 40, 50, 75
+HHPSSD8	HHPSSD8: 8 is not a listed size of HHPSSD (2019 US catalog p.3260); listed: 5, 6
+HHSD12	HHSD12: did you mean HHSD1.2?
+HHSD3	HHSD3: did you mean HHSD3.2?
+HHSD1.5	HHSD1.5: 1.5 is not a listed size of HHSD (2019 US catalog p.3260); listed: 1.2, 2.3, 3.2, 5
+HHSP50	HHSP50: 50 is not a listed size of HHSP (2019 US catalog p.3260); listed: 20, 25, 38, 51
+HHSP2	HHSP2: 2 is not a listed size of HHSP (2019 US catalog p.3260); listed: 20, 25, 38, 51
+HHPT8	HHPT8: 8 is not a listed size of HHPT (2019 US catalog p.3261); listed: 3, 7, 15
+HHPTF86	HHPTF86: did you mean HHPTF8-6?
+HHPTF7	HHPTF7: 7 is not a listed size of HHPTF (2019 US catalog p.3261); listed: 6, 8-6, 8
+HHPTF8-8	HHPTF8-8: 8-8 is not a listed size of HHPTF (2019 US catalog p.3261); listed: 6, 8-6, 8
+HHPT7-SET	HHPT7-SET: the set of screws and nuts is not modeled (2019 US catalog p.3261); the hinge alone is HHPT7
+HHPT7-SST	HHPT7-SST: SST is not printed for this type (2019 US catalog p.3261); the hinge is HHPT7
+HHPTF8-SET	HHPTF8-SET: the set of screws and nuts is not modeled (2019 US catalog p.3261); the hinge alone is HHPTF8
+HHPTFB6-SST	HHPTFB6-SST: the set of screws and nuts is not modeled (2019 US catalog p.3261); the hinge alone is HHPTFB6
+HHSP38-SET	HHSP38-SET: SET is not printed for this type (2019 US catalog p.3260); the hinge is HHSP38
+HHSOY40-SST	HHSOY40-SST: SST is not printed for this type (2019 US catalog p.3260); the hinge is HHSOY40
+HHPTB6	`HHPTB6` is not a MISUMI HHPTF adjustable torque hinge ordering code

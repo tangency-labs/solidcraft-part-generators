@@ -1,0 +1,27 @@
+== MTSBLK28-678-F19-R14-T21-Q16-S19-E14
+PASS      one closed screw body                        spec         1  got          1           [S1 2019 US p.826]
+PASS      left end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.826]
+PASS      L, end face to end face, all steps included  spec       678  got   678.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Y)                     spec        28  got    28.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Z)                     spec        28  got    28.0000  +-0.002  [S1 2019 US p.826]
+PASS      flat faces across the axis                   spec         5  got          5           [S1 2019 US p.826] the two end faces and every shoulder
+PASS      other flat faces                             spec         0  got          0           [S1 2019 US p.826] no flat, slot or keyway
+PASS      every cylinder is on the axis                spec       yes  got        yes           [S1 2019 US p.826] no cross hole or keyway
+PASS      no center hole or tapped hole                spec       yes  got        yes           [S1 2019 US p.826] one circle on each end face
+PASS      F, left: length of R                         spec        19  got    19.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      R diameter, left (F)                         spec        14  got    14.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      thread, middle                               spec       619  got   619.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      D diameter, middle (thread)                  spec        28  got    28.0000  +-0.002  [S1 2019 US p.826] crest of the thread
+PASS      T, right: length of Q                        spec        21  got    21.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      Q diameter, right (T)                        spec        16  got    16.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      S, right: length of E                        spec        19  got    19.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      E diameter, right (S)                        spec        14  got    14.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      R0.3 at the foot of R, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of Q, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of E, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      volume of the nominal shape                  spec 3.912e+05  got 391225.2273  +-3.91225 [S1 2019 US p.826] derived from the printed values; mm3
+PASS      part number                                  spec MTSBLK28-678-F19-R14-T21-Q16-S19-E14  got MTSBLK28-678-F19-R14-T21-Q16-S19-E14           [-]
+PASS      hand, pitch and extent of the thread         spec D 28 mm, pitch 5 mm, left-hand from x = 19 to 638 mm  got D 28 mm, pitch 5 mm, left-hand from x = 19 to 638 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
+GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
+GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

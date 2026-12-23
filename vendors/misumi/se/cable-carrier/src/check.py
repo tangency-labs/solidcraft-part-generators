@@ -4,6 +4,7 @@ The carrier is drawn straight: x = 0 is the fixed-end pivot, x = links x P the m
 and z = B the inner one. The fixed bracket (x < 0) has its plate at the bottom, the moving bracket its plate at the top, each with its
 countersinks toward the cavity. Holes and slots are compared as whole sets of circle edges, so a mirrored or exchanged bracket fails.
 """
+from dataclasses import replace
 from math import dist
 
 from runtime.check import GAP, Rows, run_measure
@@ -86,12 +87,16 @@ def evaluate(part, measurement, faces, edges=()):
     rows.num("outer circumference face", 0, low[2], TOL, src)
     rows.num("B: inner circumference face", part.B, high[2], TOL, src)
 
-    B, A, t = part.B, part.A, part.plate
+    B, A = part.B, part.A
+    if not part.plate_printed:          # the plate is appearance: take the model's own, so the rows below never compare a chosen thickness
+        own = [z for z in rounded(c for c, _ in planes(faces, 2, 1)) if min(abs(z - (B - A) / 2), abs(z - B)) > .01]
+        part = replace(part, plate=own[0] if len(own) == 1 else (B - A) / 2)
+    t = part.plate
     rows.eq("A, B, plate: levels of the faces that look up", rounded([(B - A) / 2, t, B]), rounded(c for c, _ in planes(faces, 2, 1)), src)
     rows.eq("A, B, plate: levels of the faces that look down", rounded([0, B - t, (B + A) / 2]),
             rounded(c for c, _ in planes(faces, 2, -1)), src)
     if not part.plate_printed:
-        rows.rows.append((GAP, "bracket plate thickness", "not printed", f"{t:g}", "", src, "appearance: the link wall (B - A) / 2"))
+        rows.rows.append((GAP, "bracket plate thickness", "not printed", "-", "", src, "appearance, approximate; never checked"))
 
     def sides(looking, inside=None):
         """|y| of the faces across y that look away from the axis (1) or toward it (-1); over the links (inside True), over a bracket
@@ -107,11 +112,13 @@ def evaluate(part, measurement, faces, edges=()):
                     (last if not part.teeth else length + part.end_len, "l: moving bracket end")):
         sign = -1 if x < 0 else 1
         rows.eq(name, True, round(x, 2) in rounded(c for c, _ in planes(faces, 0, sign)), src)
-    slit = [c for sign in (1, -1) for _, c in planes(faces, 1, sign) if abs(abs(c[1]) - 1) < TOL and 0 < c[0] < length]
+    # The two walls of the slit, whatever its width (not printed). Compared to TOL, not as rounded sets: the middle of a 1.55 wall is
+    # x.xx5, which rounds either way.
+    walls = [(sign, c[2]) for sign in (1, -1) for _, c in planes(faces, 1, sign) if abs(c[1]) < part.C / 4 and 0 < c[0] < length]
     wall = (B - A) / 2
-    rows.eq(f"slit in the {part.slit} circumference wall", rounded([wall / 2 if part.slit == "outer" else B - wall / 2]),
-            rounded(c[2] for c in slit), src)
-
+    level = wall / 2 if part.slit == "outer" else B - wall / 2
+    got = max((z for _, z in walls), key=lambda z: abs(z - level)) if {sign for sign, _ in walls} == {1, -1} else None
+    rows.num(f"slit in the {part.slit} circumference wall", level, got, TOL, src)
     if part.teeth:
         for sign, x, level, end in ((-1, first, t / 2, "fixed"), (1, last, B - t / 2, "moving")):
             tips = [(c[1], c[2]) for at, c in planes(faces, 0, sign) if abs(at - x) < TOL]

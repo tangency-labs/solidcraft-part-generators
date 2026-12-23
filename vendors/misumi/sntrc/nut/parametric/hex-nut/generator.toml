@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "hex-nut"
+id = "sntrc-hex-nut"
 name = "MISUMI compact hex nuts (SNTRC, SNTRCS)"
 license = "CC0-1.0"
 model = "hex-nut.sc"

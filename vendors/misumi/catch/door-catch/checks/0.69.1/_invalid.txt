@@ -1,0 +1,6 @@
+MGCC5	MGCC5: No. 5 is not offered for MGCC (2019 US catalog p.3270); offered: 1, 2, 3, 4
+MGCCU2	MGCCU2: No. 2 is not offered for MGCCU (2019 US catalog p.3270); offered: 1
+JMCG1B	JMCG1B: No. 1 is printed in white only; write JMCG1W (2019 US catalog p.3270)
+JMCG2	JMCG2: No. 2 is printed in black and in white; write JMCG2B or JMCG2W (2019 US catalog p.3270)
+JMCG3W	JMCG3W: No. 3W is not offered for JMCG (2019 US catalog p.3270); offered: 1W, 2B, 2W
+MGCC1W	MGCC1W: No. 1W is not offered for MGCC (2019 US catalog p.3270); offered: 1, 2, 3, 4

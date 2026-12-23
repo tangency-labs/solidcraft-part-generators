@@ -1,7 +1,7 @@
 """MISUMI spur gears, module 1.5, pressure angle 20 degrees (GEAHB, GEAB, GEAKB and their BB, BG and S forms): code parser and dimensions.
 
 Sources (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.1480 (drawings, types, shapes,
-the table of d, D, G, H, L, l1, l2, M and the bore ranges) and p.1481 (Available Types); K1, the keyway dimension table; S2409, the
+the table of d, D, G, H, L, l1, l2, M and the bore ranges) and p.1481 (Available Types); S1498, the keyway dimension table; S2409, the
 coarse pitch and tap drill of M4 to M6.
 Code: <type>1.5-<teeth>-15-[<shape>-]<bore>. Public catalog pages only; no MISUMI CAD.
 """

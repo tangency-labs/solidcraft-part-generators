@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-22"
 commit = "267df79deae40b5e85e14b02d446c6ff54cee5a5"
 sources_hash = "sha256:c5b41e29803d0dd74c148e17ebb69c696cdde2bfd408a3882c4f339ae260948c"
-method = "Second agent read the rendered 2019 US pp.2310-2311 spread (2310_001 edition) before the writer's notes, then compared every table, footnote and alteration condition."
+method = "Second agent read the rendered 2019 US pp.2310-2311 spread (2310_001 edition) before the writer's notes, then compared every table, footnote and alteration condition. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the check asks for the recipe's body name under any spelling of a code; one printed-style spelling was added to codes.txt. No printed value is involved and no row changed; the page was not re-read for this."
 
 [[row]]
 id = 1

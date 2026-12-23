@@ -1,0 +1,22 @@
+== MTSPNR28
+PASS      one closed nut body                                        spec         1  got          1           [S1 2019 US p.836]
+PASS      flange end face at x = 0                                   spec         0  got    -0.0000  +-0.002  [S1 2019 US p.836] the boss points toward +X
+PASS      L1 length, flange included                                 spec        45  got    45.0000  +-0.002  [S1 2019 US p.836] end face to end face
+PASS      D1 flange diameter (Z)                                     spec        58  got    58.0000  +-0.002  [S1 2019 US p.836]
+PASS      width across the flange (Y)                                spec        34  got    34.0000  +-0.002  [S1 2019 US p.836] two_hole: the flats, D apart
+PASS      D1 flange rim (cylinder)                                   spec       yes  got        yes           [S1 2019 US p.836] radius 29 on the axis
+PASS      D boss (cylinder)                                          spec       yes  got        yes           [S1 2019 US p.836] radius 17 on the axis; fit h8, the nominal is drawn
+PASS      one threaded hole, smaller than d, through both end faces  spec       yes  got        yes           [S1 2019 US p.836] diameter not printed, not checked
+PASS      T: faces across the axis at x = 0, T and L1 only           spec       yes  got        yes           [S1 2019 US p.836] x = 0, 7 and 45
+PASS      two flats D apart, normal to Y                             spec       yes  got        yes           [S1 2019 US p.836] planes at y = -17 and +17
+PASS      C0.5 at the flange end face                                spec       yes  got        yes           [S1 2019 US p.836] flange rim at x = 0
+PASS      C0.5 at the boss side of the flange                        spec       yes  got        yes           [S1 2019 US p.836] flange rim at x = T
+PASS      C0.5 at the boss end                                       spec       yes  got        yes           [S1 2019 US p.836] boss rim at x = L1
+PASS      R0.4 where the boss meets the flange                       spec       yes  got        yes           [S1 2019 US p.836]
+PASS      K and P.C.D.: 2 holes at 90, 270 degrees                   spec       yes  got        yes           [S1 2019 US p.836] K 6.6 on P.C.D. 46
+PASS      volume of the nominal shape                                spec 2.826e+04  got 28264.2699  +-2.82643 [S1 2019 US p.836] derived from the printed values; mm3
+PASS      part number                                                spec  MTSPNR28  got   MTSPNR28           [-]
+PASS      screw size, pitch and hand of the thread                   spec d 28, pitch 5, right-hand  got d 28, pitch 5, right-hand           [S1 2019 US p.836] the solid is the same for either hand
+GAP       threaded hole diameter and thread form                     spec d - pitch = 23  got          -           [S1 2019 US p.836] a plain bore; appearance, approximate; never checked
+GAP       printed mass                                               spec     170 g  got          -           [S1 2019 US p.836] no density is printed and the thread is a plain bore; never checked
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

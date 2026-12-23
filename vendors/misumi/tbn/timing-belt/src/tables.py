@@ -5,10 +5,13 @@ from .catalogue import BELTS, TAKEN, TYPES, UNCLEAR, WIDTHS, numbers
 def tables(design):
     if design != "tbn-tun":
         raise ValueError(design)
-    offered = [["key", "numbers"]]
+    offered = [["key", "numbers", "more"]]     # the list in two halves: SolidCraft refuses a cell over 512 characters
     for kind, row in TYPES.items():
         maker, family = kind.split("-")
-        offered += [[f"{kind}-{w}", "|".join(map(str, found))] for w in row["widths"].split("|") if (found := numbers(maker, family, w))]
+        for w in row["widths"].split("|"):
+            if found := numbers(maker, family, w):
+                half = (len(found) + 1) // 2
+                offered.append([f"{kind}-{w}", "|".join(map(str, found[:half])), "|".join(map(str, found[half:]))])
     return {
         "offered.csv": offered,
         "taken.csv": [["key", "length", "note"]] + [[k, r["length"], r["note"]] for k, r in TAKEN.items()],

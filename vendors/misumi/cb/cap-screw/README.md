@@ -52,7 +52,7 @@ that would be a new data row with its page, not a guess.
   thread helix and any chamfer.
   See `data/appearance.csv`.
 - Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's d and e, masses, hardness and
-  strength class (these are in the part's properties as printed).
+  strength class (none of this is stored on the part).
 
 ## Left out
 

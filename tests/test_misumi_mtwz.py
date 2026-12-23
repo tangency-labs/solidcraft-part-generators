@@ -8,9 +8,9 @@ import math
 import re
 import unittest
 
-from runtime import registry
+from runtime import registry, rhai_static
 from runtime.check import GAP
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 GEN = next(g for g in registry.generators() if g.id == 'misumi.mtwz.support-unit')
 CAT, CHECK = GEN.module('catalogue'), GEN.module('check')
@@ -165,6 +165,12 @@ class Readers(unittest.TestCase):
                 CAT.parse(word)
 
 
+class ReaderDepth(unittest.TestCase):
+    def test_readers_stay_under_solidcrafts_expression_depth(self):
+        for path in GEN.dir.glob('parametric/*/generator.rhai'):
+            self.assertEqual([x for x in rhai_static.nesting(path.read_text()) if x[1] >= x[2]], [], path.parent.name)
+
+
 class Shapes(unittest.TestCase):
     def test_every_offered_code_passes_its_own_check(self):
         for code in CODES:
@@ -177,14 +183,14 @@ class Shapes(unittest.TestCase):
         for code in ('MTWZ8', 'MTWZ-S8', 'MTWZ-LP15-SET'):
             model = Model(code)
             count = 2 if model.part.variant == 'N' else 3
-            live = [t for t in model.threads if t[0] in model.bodies]
-            self.assertEqual(len(live), count)
-            for body, point, length in live:
-                on = [c for c in model.cuts if c[0] == body and abs(c[1] - 2.5) < 1e-9
-                      and c[3][c[2]] - 1e-9 <= point[c[2]] <= c[3][c[2]] + c[4] + 1e-9
-                      and abs(math.dist([point[i] for i in range(3) if i != c[2]], [c[3][i] for i in range(3) if i != c[2]]) - 2.5) < 1e-9]
-                self.assertTrue(on, (code, body, point))
-                self.assertLessEqual(length, max(c[4] for c in on))
+            self.assertEqual(len([t for t in model.threads if t[0] in model.bodies]), count)
+        # picked while the recipe is built, at its seed values, on the 5 mm tap holes
+        commands = json.loads((GEN.dir / 'parametric/mtwz/mtwz.recipe.json').read_text())['commands']
+        self.assertEqual(thread_picks.check_picks(self, commands, 'mtwz'), 3)
+        for thread, _, live in thread_picks.picks(commands):
+            on = [c for c in thread_picks.walls(thread_picks.pick_of(thread), live) if c['radius'] == 2.5]
+            self.assertTrue(on, thread['name'])
+            self.assertLessEqual(thread['length'], max(c['height'] for c in on))
 
     def test_the_mirror_image_of_a_plate_fails(self):
         for code in ('MTWZ-S8', 'MTWZ-CP10', 'MTWZ-LP15-SET'):
@@ -228,6 +234,38 @@ class Shapes(unittest.TestCase):
                 self.assertTrue(failures(model.part, model.measurement(), model.faces), (code, key))
             finally:
                 table[model.part.q] = row
+
+    def test_end_faces_are_no_floor_and_a_floor_in_the_bore_is(self):
+        row = 'support side no floor in the bearing bore'
+        model = Model('MTWZ-S8-SET')
+        lo, hi = model.bodies['Support side housing']
+        h = float(CAT.UNITS['8']['h'])
+        for x, way in ((lo[0], -1), (hi[0], 1)):                 # the end faces SolidCraft reports, centered across
+            model.plane('Support side housing', (way, 0, 0), (x, 0, h + 1))
+        model.faces['Support side housing'].append({'surface_type': 'cylinder', 'plane_normal': [1, 0, 0],
+                                                    'centroid': [(lo[0] + hi[0])/2, 0, h]})
+        self.assertNotIn(row, failures(model.part, model.measurement(), model.faces))
+        model.plane('Support side housing', (-1, 0, 0), ((lo[0] + hi[0])/2, 0, h))
+        self.assertIn(row, failures(model.part, model.measurement(), model.faces))
+
+    def test_the_nut_recess_floor_is_found_off_center_and_only_at_its_depth(self):
+        row = 'nut recess ends at l + l1'
+        for code in ('MTWZ-S8', 'MTWZ-LP15'):
+            model = Model(code)
+            end = float(CAT.UNITS[model.part.q]['l']) + float(CAT.UNITS[model.part.q]['l1'])
+            floors = [f for f in model.faces['Stop plate'] if f.get('plane_normal') == [-1, 0, 0]
+                      and abs(f['centroid'][0] - end) < .001]
+            self.assertEqual(len(floors), 1, code)
+            floors[0]['centroid'][1] -= .3                        # the relief arc's bite, -S and -CP
+            floors[0]['centroid'][2] -= .35                       # the slot above the bore, every plate
+            self.assertNotIn(row, failures(model.part, model.measurement(), model.faces), code)
+            floors[0]['centroid'][1] -= 1.5                       # a recess off the axis
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
+            floors[0]['centroid'][1] += 1.5
+            floors[0]['centroid'][0] += .5
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
+            model.faces['Stop plate'].remove(floors[0])
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
 
     def test_the_wrong_part_fails(self):
         model = Model('MTWZ-S12')

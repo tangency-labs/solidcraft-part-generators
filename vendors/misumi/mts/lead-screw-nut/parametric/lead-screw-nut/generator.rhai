@@ -62,11 +62,13 @@ fn resolve(fields) {
     let thread_size = table("parts", code, "thread");
     let desc = "MISUMI " + code + " brass lead screw nut, " + table("parts", code, "hand").to_string() + "-hand thread, 2019 US catalog p.";
     desc += table("types", typ, "page").to_string();
+    desc += ". Thread: " + thread_size + ". Printed mass " + table("parts", code, "mass").to_string() + " (not checked)";
     desc += ". The threaded hole is a plain bore at the drawn minor diameter d - pitch (appearance, approximate): the model is the same for either hand.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, size_code: size };
     let props = #{ part_number: code, material: table("parts", code, "material"), thread_size: thread_size, reference_weight: table("parts", code, "mass"), description: desc };
-    #{ configuration: row, parameters: params, properties: props }
+    // SolidCraft stores the top-level description on the part; it does not read `properties`.
+    #{ configuration: row, parameters: params, properties: props, description: desc }
 }
 
 fn fields(configuration, parameters) {

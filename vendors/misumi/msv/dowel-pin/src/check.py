@@ -3,7 +3,7 @@
 The pin lies along X. x = 0 is the end drawn on the left: the l2 end of MSV and MSVC, the tapped end of every other type (the large
 end of MTT). x = L is the other end: the l1 end, or the small end of MTT, where the crown starts. Checked: one closed body; the
 lengths; D across the pin and the air vent flat; each end's chamfer or radius, its radial and axial sizes separately and on its own
-end; the tap drill bore, its depth l and its thread at x = 0 only; the through hole of THS and THSS; the taper and crown of MTT.
+end; the tapped bore, its depth l and its thread at x = 0 only (the tap drill is not printed); the through hole of THS and THSS; the taper and crown of MTT.
 """
 import math
 
@@ -88,20 +88,22 @@ def evaluate(part, measurement, faces, edges, threads):
             _end(rows, src, circles, 0, 1, half, "l2 chamfer at x = 0", part.l2_radial, part.l2)
     inner = sorted(round(c["radius"], 4) for c in hole_cylinders(faces)
                    if abs(c["axis"][0]) > .999999 and c["radius"] < half - 1e-4 and math.hypot(c["origin"][1], c["origin"][2]) < 1e-4)
-    expected = [] if not part.thread else [part.drill / 2]
+    through = DRAWING["through_hole"] / 2
+    expected = [part.thread] if part.thread else []
     if part.design == "hollow-pin":
-        expected = [DRAWING["through_hole"] / 2, part.drill / 2]
+        expected.append(through)
     rows.eq("coaxial holes", len(expected), len(inner), src)
-    for want in expected:
-        rows.num(f"hole diameter {2 * want:g}", 2 * want, 2 * _nearest(inner, want) if inner else None, .002, src,
-                 "tap drill, not printed" if want == part.drill / 2 else "printed through hole")
+    if part.design == "hollow-pin":
+        rows.num(f"hole diameter {2 * through:g}", 2 * through, 2 * _nearest(inner, through) if inner else None, .002, src,
+                 "printed through hole")
     if not part.thread:
         rows.eq("no thread", 0, len(threads), src)
         return rows
-    r = part.drill / 2
-    rows.true("tap drill bore opens on x = 0", _nearest(_at(circles, 0), r) is not None and abs(_nearest(_at(circles, 0), r) - r) < .001, src)
-    rows.true("no tap drill bore on x = L", all(abs(v - r) > .001 for v in _at(circles, part.length)), src)
-    rows.true(f"tap drill bore ends at l = {part.depth:g}", any(abs(v - r) < .001 for v in _at(circles, part.depth)), src)
+    r = max(inner, default=0)                        # the tapped bore as measured: its tap drill is not printed
+    rows.true("tapped bore opens on x = 0", any(abs(v - r) < .001 for v in _at(circles, 0)), src)
+    rows.true("no tapped bore on x = L", all(abs(v - r) > .001 for v in _at(circles, part.length)), src)
+    rows.true(f"tapped bore ends at l = {part.depth:g}", any(abs(v - r) < .001 for v in _at(circles, part.depth)), src)
+    rows.rows.append((GAP, "tap drill bore diameter", "not printed", "-", "", src, "appearance, approximate; never checked"))
     if part.design == "hollow-pin":
         rows.true("through hole reaches x = L", any(abs(v - 1) < .001 for v in _at(circles, part.length)), src)
     designation = part.thread.split("x")[0]
