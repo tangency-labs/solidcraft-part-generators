@@ -1,0 +1,5 @@
+key,page,reason
+NLSBRK,2209,no carbon steel type without surface treatment is printed with selectable L; with configurable L it is NLSFB
+BLSBRK,2209,no trivalent chromate type is printed with selectable L; with configurable L it is BLSFB
+ALSBRK,2209,no aluminum type is printed with selectable L; with configurable L it is ALSFB
+SLSFB,2209,the stainless steel type with configurable L is printed as SLSBFA
