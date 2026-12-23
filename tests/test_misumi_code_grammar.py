@@ -19,7 +19,8 @@ REST = tuple('misumi.' + name for name in ('hfbcm.extrusion-screw',
                                            'sfr.rotary-shaft',
                                            'cb.cap-screw',
                                            'gbn.belt-2gt',
-                                           'gpa.timing-pulley'))
+                                           'gpa.timing-pulley',
+                                           'shsp.bottom-mount-support'))
 
 
 def designs(generator, code):
@@ -105,6 +106,9 @@ class Grammar(unittest.TestCase):
 
                 ('misumi.azf.counterbored-bumper', 'AZFSD22-V5-H10-G10-L38-N', 'AZFS-D22-V5-H10-G10-L38-N'),
                 ('misumi.azf.counterbored-bumper', 'AZFS-D22-V5-H10-G10-L38N', 'AZFS-D22-V5-H10-G10-L38-N'),
+
+                ('misumi.shsp.bottom-mount-support', 'SHSPB1025', 'SHSPB10-25'),
+                ('misumi.shsp.bottom-mount-support', 'SHSWB20HC41.5', 'SHSWB20-HC41.5'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

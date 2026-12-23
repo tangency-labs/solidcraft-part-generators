@@ -333,6 +333,21 @@ MISUMI FA catalog 2019 US, pp.2430 and 2431.
 
 Refused: any size, length, D or T the pages do not print (the refusal names the printed values). A missing hyphen is answered with the code.
 
+## misumi.shsp.bottom-mount-support
+
+`{type}{D}-{H}` or, with the altered mounting height, `{type}{D}-HC{height}`, for example `SHSPB10-25`, `SHSPBN16-30`, `SHSWB8-30` or
+`SHSPB25-HC31.5`. Source: MISUMI FA catalog 2019 US, pp.320 (split) and 321 (side slit).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | split: SHSPB, SHSPM, SHSPS, SHSPA, SHSPK; split, wide: SHSPBN, SHSPMN, SHSPSN; side slit: SHSWB, SHSWM, SHSWS, SHSWA | pp.320, 321 |
+| D | 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40; the wide type without 8, 13 and 18 | the size tables |
+| H | the heights printed for D: 25, 30 up to D 13; 25, 30, 40 for D 15 and 16; 30, 40, 50 for D 18 to 25; 40, 50, 60 from D 30 | the size tables |
+| HC | 0.1 mm steps, more than the lowest and less than the highest H of D; not for the wide type | Part Number Alterations |
+
+Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
+of its range, HC on the wide type, and types the page does not print, such as SHSPAN or SHSWK (the refusal names the nearest type).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

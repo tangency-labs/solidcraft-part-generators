@@ -1,0 +1,428 @@
+# The three size tables: p.320 upper (standard split) and lower (wide split), p.321 (side slit). Most cells are merged over several rows and are
+# read inside the painted cell lines. T is printed as 16 (15) from D 18 on: the number in parentheses is the T of the aluminum types.
+# "˜" is the script l (counterbore depth) as this PDF encodes it.
+
+[[table]]
+csv = "data/standard-sizes.csv"
+source = "S1"
+page = 320
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [118, 438, 546, 552]
+header_y = [541.5, 550]
+body_y = [439, 541]
+key_x = [118, 140]
+shared_distance = 200
+body_x = [258, 546]     # right of the listed heights
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "d", "d1", "l", "C", "T_aluminum"]
+anchors = ["H"]     # the listed heights, see [[unchecked]]
+row_filter = { D = ["8", "10", "12", "13", "15", "16"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+T_aluminum = "T"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}Depth{M_depth}"
+[table.rules.M]
+multiline = true
+
+[[table]]
+csv = "data/standard-sizes.csv"
+source = "S1"
+page = 320
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [118, 438, 546, 552]
+header_y = [541.5, 550]
+body_y = [439, 541]
+key_x = [118, 140]
+shared_distance = 200
+body_x = [258, 546]     # right of the listed heights
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "d", "d1", "l", "C", "T_aluminum"]
+anchors = ["H"]     # the listed heights, see [[unchecked]]
+row_filter = { D = ["18", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+T_aluminum = "T"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}Depth{M_depth}"
+T_aluminum = "{T}/{T_aluminum}"
+[table.rules.M]
+multiline = true
+[table.rules.T]
+multiline = true
+parenthetical_maximum = true
+[table.rules.T_aluminum]
+multiline = true
+printed_alternative = "()"
+list_separator = "/"
+
+[[table]]
+csv = "data/wide-sizes.csv"
+source = "S1"
+page = 320
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [118, 170, 546, 270]
+header_y = [258.5, 266]
+body_y = [171, 258]
+key_x = [118, 140]
+shared_distance = 200
+body_x = [258, 546]     # right of the listed heights
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "d", "d1", "l", "C", "T1"]
+anchors = ["H"]     # the listed heights, see [[unchecked]]
+row_filter = { D = ["10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+T1 = "T1"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}Depth{M_depth}"
+[table.rules.M]
+multiline = true
+[table.rules.M1]
+thread = "M"
+
+[[table]]
+csv = "data/side-sizes.csv"
+source = "S1"
+page = 321
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [688, 298, 1110, 462]
+header_y = [450.99, 458]
+body_y = [299, 450.9]
+key_x = [688, 710]
+shared_distance = 200
+body_x = [805, 1110]     # right of the listed heights
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "d", "d1", "l", "C", "E", "T_aluminum"]
+anchors = ["H"]     # the listed heights, see [[unchecked]]
+row_filter = { D = ["8", "10", "12", "13", "15", "16"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+E = "E"
+T_aluminum = "T"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}Depth{M_depth}"
+[table.rules.M]
+multiline = true
+
+[[table]]
+csv = "data/side-sizes.csv"
+source = "S1"
+page = 321
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [688, 298, 1110, 462]
+header_y = [450.99, 458]
+body_y = [299, 450.9]
+key_x = [688, 710]
+shared_distance = 200
+body_x = [805, 1110]     # right of the listed heights
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "d", "d1", "l", "C", "E", "T_aluminum"]
+anchors = ["H"]     # the listed heights, see [[unchecked]]
+row_filter = { D = ["18", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+E = "E"
+T_aluminum = "T"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}Depth{M_depth}"
+T_aluminum = "{T}/{T_aluminum}"
+[table.rules.M]
+multiline = true
+[table.rules.T]
+multiline = true
+parenthetical_maximum = true
+[table.rules.T_aluminum]
+multiline = true
+printed_alternative = "()"
+list_separator = "/"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "heights"
+reason = "one column per height, without a header of its own; tests/test_misumi_shsp.py holds a second typing"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "M_depth"
+reason = "compared as part of the M cell, \"M4 Depth 8\""
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "heights"
+reason = "one column per height, without a header of its own; tests/test_misumi_shsp.py holds a second typing"
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "M_depth"
+reason = "compared as part of the M cell, \"M4 Depth 8\""
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "heights"
+reason = "one column per height, without a header of its own; tests/test_misumi_shsp.py holds a second typing"
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "M_depth"
+reason = "compared as part of the M cell, \"M4 Depth 8\""
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/side-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thickness_column"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hc"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessories"
+reason = "printed as text in the type table, or a switch made from the notes"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "key"
+reason = "types the page does not print"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "reason"
+reason = "types the page does not print"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "nearest"
+reason = "types the page does not print"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a label on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a label on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a label on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

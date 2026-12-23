@@ -1,0 +1,62 @@
+id = "misumi.shsp.bottom-mount-support"
+name = "MISUMI bottom mount shaft supports: split (SHSP) and side slit (SHSW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHSPB20-40"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "Bottom mount shaft support", "Split shaft support", "Side slit shaft support", "SHSPB", "SHSWB"]
+keywords = ["shaft support", "shaft holder", "bottom mount", "split", "side slit", "linear shaft", "shaft clamp", "SHSP", "SHSW"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "split-standard"
+generator  = "split-standard"
+pattern    = '^(?P<type>SHSP[BMSAK])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHSPB10-25", "SHSPB25-HC31.5"]
+negative_examples = ["SHSPB10", "SHSPBN16-30", "SHSWB8-30"]
+
+[[declares.matches]]
+id         = "split-wide"
+generator  = "split-wide"
+pattern    = '^(?P<type>SHSP[BMS]N)(?P<d>\d{1,2})-(?P<height>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHSPBN16-30", "SHSPSN40-60"]
+negative_examples = ["SHSPBN16", "SHSPB10-25", "SHSPBN16-HC35"]
+
+[[declares.matches]]
+id         = "side-slit"
+generator  = "side-slit"
+pattern    = '^(?P<type>SHSW[BMSA])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHSWB8-30", "SHSWB20-HC41.5"]
+negative_examples = ["SHSWB8", "SHSPB10-25", "SHSWK10-25"]
+
+[inputs]
+part_type = { choices = ["SHSPB", "SHSPM", "SHSPS", "SHSPA", "SHSPK", "SHSPBN", "SHSPMN", "SHSPSN", "SHSWB", "SHSWM", "SHSWS", "SHSWA"] }
+d_code = { choices = ["8", "10", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40"] }
+height = { min = 25, max = 60 }
+
+[guarantee]
+not_guaranteed = [
+  "Threads M and M1 are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only and no pitch.",
+  "The tap drill below each thread is drawn and has no printed depth: each bore ends flat 0.2 x M below the printed thread depth, without the drill point (appearance, approximate). A real part's hole is usually deeper.",
+  "With the alteration HC the top moves with the bore: H1 is HC plus the printed number. The page says to change H to HC and prints H1 as H plus a number; it shows no H1 for an altered part.",
+  "Tolerances are not modeled; the part has the nominal sizes: D +0.1/0 (split) or H7, which may become H8 (side slit), H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
+  "The page prints no edge chamfers or rounds; the edges are sharp.",
+  "The clamp screws that come with the part are named in the part properties and not modeled. The gap is drawn open at its printed width C.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]
