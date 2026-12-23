@@ -76,7 +76,7 @@ source = ["S1"]
 source_text = "measured from the drawing; not a printed dimension"
 page = "1170 Shape B drawing"
 status = "derived"
-note = "data/lip.csv. In the vector drawing the lip is 2.815 pt high ((65.60 - 59.97) / 2), D is 77.84 pt, D1 65.60 pt and d 30.73 pt. The drawing is one schematic for all sizes, so the three printed diameters give different scales; the smallest result is taken and rounded down to 0.1 mm. Never checked."
+note = "data/lip.csv. In the vector drawing the lip is 2.815 pt high ((65.60 - 59.97) / 2, the mean of 2.48 pt at the top of the section and 3.15 pt at the bottom), D is 77.84 pt, D1 65.60 pt and d 30.73 pt. The drawing is one schematic for all sizes, so the three printed diameters give different scales; the smallest result is taken and rounded down to 0.1 mm. Never checked."
 
 [[dimension]]
 id = 8
@@ -86,4 +86,4 @@ source = ["S1"]
 source_text = "drawn without a size"
 page = "1170 drawings"
 status = "approximate"
-note = "Left out. The bearing is a plain ring from d to D1, and the crown is one arc R from side face to side face."
+note = "Left out. The bearing is a plain ring from d to D1, and the crown is one arc R from side face to side face, although both section drawings turn tighter near the side faces than in the middle."

@@ -31,7 +31,7 @@ Two bodies along the X axis, the tire and the bearing, with one side face of the
   drawn at their printed minimum.
 - **Scaled from the drawing, never checked:** in shape B the tire reaches a little below D1 on both sides of the bearing. The page draws this lip
   without a size (`data/lip.csv`, 0.7 to 2.2 mm).
-- **Left out:** the balls, the cage, the shields and the ring lands, the edges of the outer ring, and the rounder tire corners of the shape B
-  drawing. None of them has a size on the page.
+- **Left out:** the balls, the cage, the shields and the ring lands, the edges of the outer ring, and the rounder tire corners of the two section
+  drawings. None of them has a size on the page.
 
 The plain ball bearings are `misumi.brg.ball-bearing`.

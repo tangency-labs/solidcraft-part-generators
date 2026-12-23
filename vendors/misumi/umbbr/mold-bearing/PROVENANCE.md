@@ -42,7 +42,7 @@ Data tables (every row cites a source id and page):
 - `data/shape-b.csv`: 8 rows
 - `data/types.csv`: 5 rows
 
-Sources hash: `sha256:b8ff1283ec8daab7148278b72d0f7e624715963a620bbe2e22238bee09b73490` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3cade80e62d41de916b9fcabcf5cb9bb8bc6ff55f6bbf4295d8493980e6aaba4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -60,8 +60,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Lip of the tire in shape B (d-D 8-30 and from 10-30 up): the tire reaches below D1 on both sides of the bearing, drawn without a size. Its height is measured from the drawing; not a printed dimension: scaled against D, D1 and d, the smallest result, rounded down to 0.1 mm. The opening it leaves is approximate too.
 - The bearing is a plain ring from d to D1 (appearance, approximate): the balls, the cage, the shields, the ring lands and the edges of the outer ring have no size on the page and are not modeled.
-- r is printed as a minimum and is drawn at the minimum at both ends of the bore. The round of a real bearing is larger, so check a shaft shoulder against the printed R1 (max.) and Ds of the catalog.
-- Outer corners of the tire: the crown is drawn as one arc R from side face to side face. The shape B drawing shows the corners rounder; the page gives them no size.
+- r is printed as a minimum and is drawn at the minimum at both ends of the bore. The round of a real bearing can be larger, so check a shaft shoulder against the printed R1 (max.) and Ds of the catalog.
+- Outer corners of the tire: the crown is drawn as one arc R from side face to side face. Both section drawings show the corners rounder than one arc; the page gives them no size.
 - D is printed with +-0.1 mm (shape A) or +-0.3 mm (shape B) and B with +-0.2 or +-0.5 mm. The part is drawn at the nominal values.
 - Material, hardness, color, bearing number and bearing accuracy are stated as printed and are never checked. The catalog prints no weight, so there is no mass check. The allowable load is printed for reference and is not stored on the part.
 
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.umbbr.mold-bearing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b8ff1283ec8daab7148278b72d0f7e624715963a620bbe2e22238bee09b73490"
+  "sources_hash": "sha256:3cade80e62d41de916b9fcabcf5cb9bb8bc6ff55f6bbf4295d8493980e6aaba4"
 }
 ```
 
