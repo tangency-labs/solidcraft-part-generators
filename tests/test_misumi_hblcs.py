@@ -257,6 +257,12 @@ class Shape(unittest.TestCase):
 
 
 class Check(unittest.TestCase):
+    def test_the_recess_is_named_on_the_face_the_uprights_stand_on(self):
+        """The drawings show it on the face the uprights rise from, against the end of the post: not the outer face at z = 0."""
+        names = [r[1] for r in rows_of('HBLBCA6')]
+        self.assertIn('recess in the inner face of the plate', names)
+        self.assertNotIn('recess in the outer face of the plate', names)
+
     def test_every_bracket_passes(self):
         for code in BLIND + ['S' + c for c in BLIND] + ANGLED + ['HBL45TD5-SSP']:
             self.assertEqual(failed(code), [], code)

@@ -33,7 +33,7 @@ fn alt_problem(base, alt) {             // why the alteration is not offered for
     if listed(alts, alt) { return ""; }
     let text = code + ": " + alt + " is not one printed alteration code of ";
     text += base + " " + page_of(base);
-    return text + "; printed, one per part number: " + spelled(alts, ", ");
+    return text + "; the page writes one alteration after the part number, from: " + spelled(alts, ", ");
 }
 fn joined_to(code) {                    // the real code that `code` is with its hyphens moved; () when there is none
     let found = ();

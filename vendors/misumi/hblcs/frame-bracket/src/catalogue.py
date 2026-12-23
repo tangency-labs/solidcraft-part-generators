@@ -60,7 +60,7 @@ def alt_problem(base, alt):
         return f"{code}: no alteration is printed for {base} {page}"
     if alt in _alts(base):
         return ""
-    return f"{code}: {alt} is not one printed alteration code of {base} {page}; printed, one per part number: {', '.join(_alts(base))}"
+    return f"{code}: {alt} is not one printed alteration code of {base} {page}; the page writes one alteration after the part number, from: {', '.join(_alts(base))}"
 
 
 def _joined_to(code):

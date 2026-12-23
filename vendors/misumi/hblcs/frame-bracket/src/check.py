@@ -193,7 +193,7 @@ def blind_rows(rows, part, faces, edges, threads, box, source):
         leg_rows(rows, name, s, edges, threads, source)
     rows.eq("threads in the part", len(names), len(threads), source)
     gap(rows, "tap drill of the threaded holes", source, "from the coarse pitch; never checked")
-    gap(rows, "recess in the outer face of the plate", source, "drawn without a size, left out")
+    gap(rows, "recess in the inner face of the plate", source, "drawn without a size, left out")
 
 
 # ---------------------------------------------------------------- angled brackets

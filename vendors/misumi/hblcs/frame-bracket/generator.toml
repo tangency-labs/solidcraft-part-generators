@@ -51,7 +51,7 @@ type = { choices = ["HBLBCA5", "HBLBCB5", "HBLBCA6", "HBLBCB6", "SHBLBCA5", "SHB
 [guarantee]
 not_guaranteed = [
   "Angled brackets: the wall of the arms, the strut or diagonal, the screw boss, the webs that hold it and the radius of the outer corner are not printed: scaled from the drawing, rounded down (approximate). Small rounds inside are left sharp.",
-  "Corner blind brackets: the shallow square recess drawn in the outer face of the end plate has no printed size and is left out.",
+  "Corner blind brackets: the shallow square recess drawn in the inner face of the end plate, the one the uprights stand on, has no printed size and is left out.",
   "Tap drills are not printed: from the coarse pitch of M4 and M6.",
   "A leg on the middle of its plate edge, and the one hole of a 14 mm wide bracket on the middle of the width, are drawn so without a number.",
   "Set screws, and the screws and nuts of the set codes, are not part of the solid.",

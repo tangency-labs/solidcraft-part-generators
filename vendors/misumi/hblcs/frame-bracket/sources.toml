@@ -33,7 +33,7 @@ source = ["S2"]
 source_text = "drawing label"
 page = "2750 Corner Blind Brackets, two-way and three-way drawing"
 status = "labelled"
-note = "data/blind.csv. The wide part, 3 thick, reaches the inside; the narrow part, 2 thick, is on the outside and alone crosses the gap of 5."
+note = "data/blind.csv. The wide part, 3 thick, reaches the inside; the narrow part, 2 thick, is on the outside and alone crosses the gap of 5. The lengths 5, 20 and 10 are printed along the horizontal legs only; the uprights are drawn as the same leg and take them."
 
 [[dimension]]
 id = 3
@@ -106,7 +106,7 @@ note = "data/tap.csv. Nominal diameter less the coarse pitch, rounded to the usu
 
 [[dimension]]
 id = 10
-item = "Shallow square recess in the outer face of the end plate"
+item = "Shallow square recess in the inner face of the end plate, the one the uprights stand on"
 value = ""
 source = []
 page = "not printed"
