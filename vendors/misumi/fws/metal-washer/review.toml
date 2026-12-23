@@ -40,3 +40,8 @@ note = "VKC, DKC, HKC D-V by D"
 id = 7
 verdict = "corrected"
 note = "alteration limits as printed (T-CC, T-2WCC at least 5 is the remaining thickness); no upper limit is printed for WVE, and only CC/WCC with CV/WCV and WVE with VKC are forbidden"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Third reading of pp.2310-2311, pairs with a tolerance code: printed outright are VKC with DKC or HKC (concentricity note) and the bans WVE with VKC and CC/WCC with CV/WCV. No sentence allows the other pairs; they rest on those bans, which only make sense where alterations combine (the WVE ban is itself a tolerance code against a shape). A tolerance code changes no nominal geometry and keeps its own printed limits. FWASSA in the ** footnote is not a listed type and stands where FWSAA belongs in the type list."
