@@ -78,9 +78,9 @@ def screws(rows, part, threads, src):
 
 
 def centers(rows, part, faces, src):
-    """The pin axes, not their diameter: the screw holes along Y are told apart by the tap drill."""
+    """The pin axes, not their diameter: the screw holes along Y are told apart by their place, E from an end face."""
     found = sorted({round(c["origin"][0], 3) for c in cylinders(faces, 1)
-                    if near(c["origin"][2], 0) and not near(2 * c["radius"], part.drill)})
+                    if near(c["origin"][2], 0) and not near(c["origin"][0], part.E) and not near(c["origin"][0], part.length - part.E)})
     want = [part.ell] + ([part.ell + part.A] if part.joints == 2 else [])
     rows.eq("joint centers: l from the left end" + (", A apart" if part.joints == 2 else ""),
             ", ".join(f"{v:g}" for v in (round(w, 3) for w in want)), ", ".join(f"{v:g}" for v in found), src)
@@ -98,6 +98,7 @@ def evaluate(part, measurement, faces, threads):
     keyway(rows, part, faces, src)
     screws(rows, part, threads, src)
     centers(rows, part, faces, src)
+    rows.rows.append((GAP, "bore of the tapped holes (tap drill)", "not printed", "-", "", src, "appearance, approximate; never checked"))
     for name, spec, why in (("yokes, cross pins and middle body", "not printed", "appearance, approximate"),
                             ("set pins, snap pins, set screws, grooves, chamfers", "no size printed", "left out"),
                             ("angle between the shafts", "0 degrees", "drawn straight"),
