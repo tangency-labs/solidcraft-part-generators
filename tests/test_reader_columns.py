@@ -8,9 +8,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARDED = {"wrench_h": ("wrench_modelled", "1"), "wrench_j": ("wrench_modelled", "1"), "wrench_k": ("wrench_modelled", "1"),
            "tap_depth": ("tap_thread", "*")}
 # columns the reader tests for an empty cell itself before reading the number
-OPTIONAL = {"void_r", "max_len_carbon"}
+OPTIONAL = {"void_r", "max_len_carbon", "below"}
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
-PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
+PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
+       re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
+# readers that turn only the code's own text into numbers, never a table cell
+CODE_NUMBERS_ONLY = {"vendors/misumi/mts/lead-screw/parametric/lead-screw"}
 
 def reader_cells(src):
     return {m.groups() for p in PAT for m in p.finditer(src)}
@@ -39,6 +42,13 @@ class ReaderColumns(unittest.TestCase):
             cells = reader_cells(src_)
             if not cells and "to_float" not in src_ and "parse_float" not in src_:
                 continue                      # a lookup-only reader (it turns no cell into a number): nothing to check
+            if "fn num(tbl, key, column) { parse_float(cell(" in src_:
+                # The circular posts pick the size table by type (`sheet`), so the table is not a literal.
+                for t, col in re.findall(r'\bnum\(\s*(sheet|"\w+")\s*,\s*[\w.]+\s*,\s*"(\w+)"\s*\)', src_):
+                    names = ("sizes", "psizes") if t == "sheet" else (t.strip('"'),)
+                    cells |= {(x, col) for x in names if os.path.exists(os.path.join(d, "tables", f"{x}.csv"))}
+            if not cells and os.path.relpath(d, ROOT).replace(os.sep, "/") in CODE_NUMBERS_ONLY:
+                continue
             self.assertTrue(cells, rhai)
             for tbl, col in sorted(cells):
                 if tbl == "params":

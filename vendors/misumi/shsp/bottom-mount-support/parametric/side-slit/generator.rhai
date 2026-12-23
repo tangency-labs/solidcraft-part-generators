@@ -25,7 +25,7 @@ fn digits(text) {
 fn page(typ) { "(2019 US catalog p." + table("types", typ, "page").to_string() + ")" }
 fn tnum(size, column) {
     let value = table("sizes", size, column);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: sizes/" + size + "/" + column); }
+    if value == () { refuse("invalid", "a table value the reader needs is missing: sizes/" + size + "/" + column + " has no value"); }
     value.to_float()
 }
 fn tenths(text) {                       // 27.5 as 275.0; -1.0 when it is not a height in 0.1 mm steps

@@ -26,6 +26,12 @@ fn after(text, count) {             // the text after its first `count` letters
 }
 fn cell(tbl, key, column) {
     let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
     value.to_string()
 }
 fn count_of(text) { parse_int(text) }
