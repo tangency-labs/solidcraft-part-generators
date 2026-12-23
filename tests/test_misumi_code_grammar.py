@@ -155,6 +155,11 @@ class Grammar(unittest.TestCase):
             with self.subTest(code=loose):
                 self.answers('misumi.pln.precision-lock-nut', loose, f'{loose}: did you mean {meant}?')
 
+    def test_a_mold_bearing_code_without_its_hyphen_is_answered(self):
+        for loose, meant in (('UMBBR2565', 'UMBBR25-65'), ('SUMBBR3X12', 'SUMBBR3-12'), ('UMSWR8-030', 'UMSWR8-30')):
+            with self.subTest(code=loose):
+                self.answers('misumi.umbbr.mold-bearing', loose, f'{loose}: did you mean {meant}?')
+
     def test_no_code_is_suggested_when_none_is_one_hyphen_away(self):
         for generator, code in (('misumi.hnt.nut', 'HNTT69'), ('misumi.hblfs.bracket', 'HBLFS6X'), ('misumi.scs.collar', 'SCS999'),
                                 ('misumi.hfs.extrusion', 'HFS5-20209999'), ('misumi.hfs.extrusion', 'HFS52020800'),

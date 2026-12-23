@@ -1,0 +1,34 @@
+# The printed values go to the recipe as they are. Shape A has no B1: the bearing is as wide as the tire and the tire is open at D1.
+[[rows]]
+designs = ["umbbr-mold-bearing"]
+match = '(?:3-12|4-13|4-16|5-16|5-20|6-20|6-28|8-28)'
+data = "shape-a.csv"
+key = "{key}"
+[rows.values]
+bore_d = 'd'
+tire_d = 'D'
+bearing_d = 'D1'
+tire_b = 'B'
+bearing_b = 'B'
+crown_r = 'R'
+corner_r = 'r'
+opening_d = 'D1'
+
+# Shape B: the opening in the side faces is D1 less the lip on both sides, which data/lip.csv scales from the drawing.
+[[rows]]
+designs = ["umbbr-mold-bearing"]
+match = '(?:8-30|10-30|10-40|15-40|15-45|20-45|20-55|25-65)'
+data = "shape-b.csv"
+key = "{key}"
+[rows.join.lip]
+data = "lip.csv"
+key = "{key}"
+[rows.values]
+bore_d = 'd'
+tire_d = 'D'
+bearing_d = 'D1'
+tire_b = 'B'
+bearing_b = 'B1'
+crown_r = 'R'
+corner_r = 'r'
+opening_d = 'D1 - 2*lip.lip_h'
