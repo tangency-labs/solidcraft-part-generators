@@ -59,6 +59,13 @@ class Holes(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.row("AB1", broken)
 
+    def test_a_page_that_cannot_be_counted_is_a_gap_with_its_reason(self):
+        self.review(ENTRY.replace("holes = 4", 'uncounted = "no view of the inside"').replace('note = "two in each leg"\n', ""))
+        self.assertEqual(holes.problems(self.gen, []), [])
+        self.assertEqual(self.row("AB1", None), [(GAP, "-", "-", "no view of the inside")])
+        self.review(ENTRY + 'uncounted = "both"\n')
+        self.assertIn("holes", holes.problems(self.gen, [])[0])
+
     def test_a_generator_without_counts_is_left_alone_only_when_exempt(self):
         self.assertEqual(self.row("AB1", None), [])
         self.assertEqual(holes.problems(self.gen, [self.gen.id]), [])

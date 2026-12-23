@@ -32,7 +32,7 @@ unless `reviewer_kind = "person"`.
 ## Counting the holes
 
 A recipe and its check are often written from one reading of the drawing. If that reading takes a circle for a bore, the recipe drills it
-and the check asks for it, so the check passes. That happened: `HBLDSWT8-45` was released with four bores the page does not show.
+and the check asks for it, so the check passes. That happened: `HBLDSWT8-45` was merged with four bores the page does not show.
 
 So the reviewer counts the holes on the page **before opening the recipe or the check**, and writes the number to `review.toml`:
 
@@ -46,7 +46,8 @@ note = "two screw holes in each leg; the access bore over each counterbore belon
 ```
 
 `tools/check` asks SolidCraft for the holes of the finished part (`inspect.holes`) and compares the two numbers; `runtime/holes.py` says
-what counts as one hole. `tools/lint` wants the counts of every new generator. The generators from before are in
+what counts as one hole. A part without holes has `holes = 0`; for a page that cannot be counted write `uncounted = "why, in one line"` in place of
+`holes`, and the check reports it as never checked. `tools/lint` wants the counts of every new generator. The generators from before are in
 `tools/holes-exempt.toml`, which only gets shorter. If the numbers differ, look at the page again: never change the count to fit the part.
 
 ## Values no code builds

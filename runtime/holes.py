@@ -16,6 +16,8 @@ What counts as one hole:
 - a bore that crosses a cavity counts once for each wall it is cut into, except where it only clears the way to another hole;
 - slots, hexagon sockets and keyways are not holes;
 - holes of parts that are not modeled (loose screws, nuts) are not counted.
+A part without holes has `holes = 0`. Where the page cannot be counted, `uncounted = "why, in one line"` stands in place of `holes`;
+the check then says "never checked" with that reason.
 A generator without counts is named in tools/holes-exempt.toml; that list only gets shorter."""
 import re
 import tomllib
@@ -23,7 +25,8 @@ from pathlib import Path
 
 from .check import GAP, run_measure
 
-FIELDS = {"codes": str, "holes": int, "source": str, "page": str, "note": str}
+COUNTED = {"codes": str, "holes": int, "source": str, "page": str, "note": str}
+UNCOUNTED = {"codes": str, "uncounted": str, "source": str, "page": str}
 NAME = "number of holes, counted on the page"
 EXEMPT = Path(__file__).resolve().parent.parent / "tools" / "holes-exempt.toml"
 
@@ -47,7 +50,8 @@ def problems(gen, exempt=None):
     out = [f"review.toml has [[holes]]: remove {gen.id} from tools/holes-exempt.toml"] if gen.id in exempt else []
     known = {s.get("id") for s in tomllib.loads((gen.dir / "sources.toml").read_text()).get("source", [])}
     for r in rows:
-        wrong = [f for f, kind in FIELDS.items() if type(r.get(f)) is not kind or r[f] == ""] + sorted(set(r) - set(FIELDS))
+        fields = UNCOUNTED if "uncounted" in r else COUNTED
+        wrong = [f for f, kind in fields.items() if type(r.get(f)) is not kind or r[f] == ""] + sorted(set(r) - set(fields))
         if wrong:
             return out + [f"review.toml [[holes]] {r.get('codes')!r}: missing, empty, of the wrong type or unknown: {', '.join(wrong)}"]
         if r["source"] not in known:
@@ -77,6 +81,9 @@ def add_row(result, gen, code, host, out_dir, measure=run_measure):
         return result
     row = hits[0]
     source = f"{row['source']} p.{row['page']}"
+    if "uncounted" in row:
+        result.rows.append((GAP, NAME, "-", "-", "", source, row["uncounted"]))
+        return result
     try:
         found = measure(str(host), [{"command": "inspect.holes", "params": {}}], str(out_dir), "holes")[0]
     except SystemExit as ex:
