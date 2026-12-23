@@ -679,12 +679,12 @@ note = "Drawn-only rail section. Channel coordinates offset the principal rail f
 
 [[dimension]]
 id = 79
-item = "end cap and its chamfers, seal outline, grease fitting, lube port and bolt relief diameters, cover strip width, center-row hole depth of the CRGW sizes other than 35, block gap"
+item = "end cap and its chamfers, seal outline, grease fitting, lube port and bolt relief diameters, cover strip width, block gap"
 value = ""
 source = []
 page = ""
 status = "approximate"
-note = "Not catalog dimensions. The center-row holes of CRGW15 to 30 and 45 to 65 are modeled to depth T; their depth is neither printed nor drawn at their scale."
+note = "Not catalog dimensions. The center-row depth of the other CRGW sizes is scaled (id 86)."
 
 [[dimension]]
 id = 80
@@ -739,3 +739,12 @@ source = ["S183", "S184", "S185"]
 page = "183-185, end views"
 status = "measured"
 note = "Vector outline of the size-35 views: the left side line leaves W/2 and runs 0.50 mm in over 0.50 mm down. CRGH: Z 43 to 42.5 (H 55, T 12); CRGW: Z 36 to 35.5 (H 48, T 12); CRGL: Z 43 to 42.5 (5.0 to 5.5 below the top, H 48). The slope starts at T on CRGH and CRGW. Other sizes scale the slope height with H and its width with W. Half-stroke uncertainty 0.24 to 0.25 mm; drawn, not printed."
+
+[[dimension]]
+id = 86
+item = "CRGW center-row thread depth, sizes 15, 20, 25, 30, 45, 55, 65, mm (data/center-holes.csv)"
+value = "3.1; 2.6; 3.7; 4.5; 8.6; 10.2; 9.2"
+source = ["S185"]
+page = "185, end view and side view drawn at size 35"
+status = "derived"
+note = "No depth is printed and the view is drawn for another size. The drawn depth is scaled by every printed height of the same figure (side view included where it is drawn at the same scale; widths do not count), the smallest result is taken and rounded down to 0.1 mm."

@@ -69,6 +69,11 @@ Each feature of the part falls into one of three tiers:
 
 An unmarked guess counts as a claim, and the source has to back it up.
 
+**Scaled values.** A depth without a printed dimension of its own size never comes from another feature: it stays out, or is
+marked as scaled. When a view drawn for another size is scaled, every printed height of the same figure counts, whichever view
+shows it at the same scale; widths (W, WR, WB, B) don't, because a block's width says nothing about its heights. The smallest
+result is taken, rounded down, and the data row is `derived`.
+
 If the source's own printed figures contradict each other, see "Declared source conflicts" in `docs/review.md`.
 
 ### Proof in the pull request

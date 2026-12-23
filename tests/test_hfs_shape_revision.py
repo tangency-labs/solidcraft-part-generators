@@ -18,6 +18,12 @@ LAST = "E30300"                                                                 
 RELEASED = "7dd2e012f83e952d665988c253b22c25140d5ea506c2c353fdc524168aff40c1"       # the recipe of 0.17.3 to 0.19.2
 SHAPE_NO = {"3030": 7, "3060": 8, "3090": 9, "30120": 10, "6060": 11, "6090": 12, "60120": 13, "5050": 14, "50100": 15, "100100": 16, "606030": 17, "E30300": 28}
 WALLS = ("60120", "5050", "50100", "606030", "E30300")
+OWN = ("5050",)      # sizes whose revision 2 is its own sketch and extrusion with plain numbers, not numbers switched inside one sketch
+V057_5050 = "31649ff053408ee074374aa46a68fd93ad6ec0b414edabaa99fd6226acedeab2"     # Profile5050 of v0.5.7: SHA-256 of its commands
+
+
+def profile(key, revision):
+    return f"Profile{key}R2" if key in OWN and revision >= 2 else "Profile" + key
 
 
 def flat(key):
@@ -74,6 +80,11 @@ class SavedParts(unittest.TestCase):
         for c in cmds:
             if c["command"] == "solid.thread" and c["params"]["name"].startswith("TapR"):
                 c["params"]["from"][0] -= 1100
+            if c["command"] == "config.rule":                                      # revision 2's own 5050 body switches the released threads off
+                for r in c["params"]["rules"]:
+                    cond = r["condition"].get("condition", r["condition"])
+                    if "conditions" in cond:
+                        cond["conditions"] = [x for x in cond["conditions"] if x != {"type": "parameter", "parameter": "shape_revision", "operator": "le", "expression": "1"}]
         self.assertEqual(rev.digest(cmds), RELEASED)
 
     def test_right_threads_start_beyond_half_of_every_length(self):
@@ -89,15 +100,43 @@ class SavedParts(unittest.TestCase):
         want = []
         for s in (x for lp in pr.free_of(pr.P["5050"]).loops.values() for x in lp):
             want += [s[1], s[2]] if s[0] == "L" else [(s[1][0] + s[2] * math.cos(s[3] + f * s[4]), s[1][1] + s[2] * math.sin(s[3] + f * s[4])) for f in (0, .5, 1)]
-        new, n = re.compile(r"if\(ge\(shape_revision, 2\), (\S+) mm, \S+ mm\)"), 0
-        for c in sketch(self.cmds, "Profile5050"):
+        n = 0
+        for c in sketch(self.cmds, "Profile5050R2"):
             p = c["params"]
             for q in [q for q in p.get("points", []) if isinstance(q, list)] + [p[k] for k in ("start", "end", "through") if isinstance(p.get(k), list)]:
-                m = [new.fullmatch(v) if isinstance(v, str) else None for v in q]
-                if any(m):
-                    y, z = (float(x[1]) for x in m); n += 1
-                    self.assertLess(min(math.hypot(y - e[0], z - e[1]) for e in want), 1e-11, q)
-        self.assertEqual(n, 156)
+                if min(math.hypot(q[0] - e[0], q[1] - e[1]) for e in want) < 1e-11:
+                    n += 1
+        was = [q for c in sketch(self.cmds, "Profile5050") for q in self.points(c)]
+        now = [q for c in sketch(self.cmds, "Profile5050R2") for q in self.points(c)]
+        moved = [b for a, b in zip(was, now) if a != b]
+        for q in moved:
+            self.assertLess(min(math.hypot(q[0] - e[0], q[1] - e[1]) for e in want), 1e-11, q)
+        self.assertEqual((len(was), len(now), len(moved) >= 78, n >= len(moved)), (len(now), len(was), True, True))
+
+    @staticmethod
+    def points(c):
+        p = c["params"]
+        return [q for q in p.get("points", []) if isinstance(q, list)] + [p[k] for k in ("start", "end", "through") if isinstance(p.get(k), list)]
+
+    def test_revision_1_of_the_5050_is_drawn_with_plain_numbers_as_in_v057(self):
+        """Points written as if(ge(shape_revision, ...)) changed the body of a saved part even at the released numbers; SolidCraft 0.55.0 and 0.57.0 refused the 4000 mm bar."""
+        for k in OWN:
+            self.assertNotIn("shape_revision", str(sketch(self.cmds, "Profile" + k) + sketch(self.cmds, f"Profile{k}R2")), k)
+        self.assertEqual(rev.digest(sketch(self.cmds, "Profile5050")), V057_5050)
+
+    def test_revision_2_of_the_5050_is_its_own_body_under_the_same_name(self):
+        for k in OWN:
+            made = {c["params"]["name"]: c["params"] for c in self.cmds if c["command"] == "solid.extrude" and c["params"]["name"].startswith("Extrusion" + k)}
+            self.assertEqual({n: p["body_name"] for n, p in made.items()}, {"Extrusion" + k: "Extrusion" + k, f"Extrusion{k}R2": "Extrusion" + k})
+            old = [c["params"] for c in self.cmds if c["command"] == "solid.thread" and c["params"]["name"].startswith((f"TapL{k}_", f"TapR{k}_"))]
+            new = [c["params"] for c in self.cmds if c["command"] == "solid.thread" and c["params"]["name"].startswith((f"TapL{k}R2_", f"TapR{k}R2_"))]
+            self.assertEqual([{**t, "name": t["name"].replace(k, k + "R2")} for t in old], new)
+            rules = {r["effect"]["feature"]: r["condition"] for c in self.cmds if c["command"] == "config.rule" for r in c["params"]["rules"]
+                     if r["effect"]["type"] == "drive_suppression" and r["id"].endswith("-on")}
+            for t in old + new + [made["Extrusion" + k], made[f"Extrusion{k}R2"]]:
+                want = ("ge", "2") if "R2" in t["name"] else ("le", "1")
+                got = [(c["operator"], c["expression"]) for c in rules[t["name"]]["conditions"] if c["parameter"] == "shape_revision"]
+                self.assertEqual(got, [want], t["name"])
 
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         add = [c["params"] for c in self.cmds if c["command"] == "parameters.add" and c["params"]["name"] == "shape_revision"]
@@ -113,17 +152,25 @@ class SavedParts(unittest.TestCase):
         new = rev.added(self.cmds, LAST)
         self.assertEqual([c for c in new if c["command"] in ("config.row", "config.configure", "parameters.add")], [])
         made = [c["params"]["name"] for c in new if c["command"] in ("sketch.create", "solid.extrude", "solid.thread")]
-        off = [c["params"]["feature"] for c in new if c["command"] == "timeline.suppress" and c["params"]["suppressed"]]
-        self.assertEqual(sorted(made), sorted(off))
+        state = {}                                                                  # the last suppression each feature is given
+        for c in new:
+            if c["command"] == "timeline.suppress":
+                state[c["params"]["feature"]] = c["params"]["suppressed"]
+        self.assertEqual(sorted(made), sorted(f for f, off in state.items() if off))
+        self.assertEqual(sorted(f for f, off in state.items() if not off), sorted("Extrusion" + k for k in OWN))   # switched off to reuse the body name, then back
         rules = [r for c in new if c["command"] == "config.rule" for r in c["params"]["rules"]]
-        self.assertEqual(sorted(made * 2), sorted(r["effect"]["feature"] for r in rules))
+        replaced = [f + k for k in OWN for f in ("Profile", "Extrusion")]           # released features that revision 2 switches off
+        self.assertEqual(sorted((made + replaced) * 2), sorted(r["effect"]["feature"] for r in rules))
         old = {r["id"] for c in self.cmds[:-len(new)] if c["command"] == "config.rule" for r in c["params"]["rules"]}
         self.assertFalse(old & {r["id"] for r in rules})
         for on, off in zip(rules[::2], rules[1::2]):
             self.assertEqual((on["effect"]["value"], off["effect"]["value"]), (False, True))
             self.assertEqual(off["condition"], {"type": "not", "condition": on["condition"]})
             want = {c["parameter"]: (c["operator"], c["expression"]) for c in on["condition"]["conditions"]}
-            if on["effect"]["feature"].startswith("Groove"):
+            feature = on["effect"]["feature"]
+            if feature in replaced:
+                self.assertEqual(want["shape_revision"], ("le", "1"))
+            elif feature.startswith("Groove") or any(k + "R2" in feature for k in OWN):
                 self.assertEqual(want["shape_revision"], ("ge", "2"))
             else:                                                                  # the R2020's tapping: a code that was refused before, so no saved part has it
                 self.assertEqual(want["shape_no"], ("eq", "6"))
@@ -150,7 +197,7 @@ class NewShape(unittest.TestCase):
             near = {(a + i * 1e-4, b + j * 1e-4) for a, b in pts for i in (-1, 0, 1) for j in (-1, 0, 1)}
             near = {(round(a, 4), round(b, 4)) for a, b in near}
             seen = 0
-            for c in sketch(self.cmds, "Profile" + k):
+            for c in sketch(self.cmds, profile(k, 2)):
                 q = c["params"]
                 for p in (q.get("points") or []) + [q.get(x) for x in ("start", "end", "through")]:
                     if isinstance(p, list):

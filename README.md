@@ -59,15 +59,15 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
 |------|----|---------|-------|-------------|------------------------|
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.10 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
-| [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.0 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
+| [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.1 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
 | [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.3 | Reviewed | 22 | EGH, EGW, EGR |
 | [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.1 | Reviewed | 98 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.9 | Reviewed | 10 | MGN7, MGN9, MGN12, MGN15 |
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.1 | Reviewed | 185 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.2 | Reviewed | 101 | QH |
-| [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.2 | Reviewed | 21 | QWH, QWW |
-| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.2 | Reviewed | 207 | RGH, RGW, RGR |
-| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.1 | Reviewed | 45 | WER, WEH, WEW |
+| [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.3 | Reviewed | 21 | QWH, QWW |
+| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.3 | Reviewed | 207 | RGH, RGW, RGR |
+| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.2 | Reviewed | 45 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.1 | Reviewed | 16 | SLR, LDO |
 | [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.1 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |
 | [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Reviewed | 15 | B, BR, FL, MFL |
@@ -75,9 +75,9 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)](vendors/misumi/clbu/bearing-spacer/) | misumi.clbu.bearing-spacer | 0.1.0 | Reviewed | 76 | CLBU, CLBUB, CLBUM, CLBUS, CLBP, … |
 | [MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide](vendors/misumi/gbn/belt-2gt/) | misumi.gbn.belt-2gt | 0.1.3 | Reviewed | 10 | GBN |
 | [MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape](vendors/misumi/gpa/timing-pulley/) | misumi.gpa.timing-pulley | 0.1.3 | Reviewed | 84 | GPA |
-| [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.1 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
+| [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.2 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.2.1 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
-| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.1 | Reviewed | 542 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
+| [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.3 | Checked | 542 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.6.1 | Reviewed | 136 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI lock nuts for bearings (JLN and JLNS)](vendors/misumi/jln/lock-nut/) | misumi.jln.lock-nut | 0.1.0 | Reviewed | 22 | JLNK, JLNSK, JLN, JLNS |
 | [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.4 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |

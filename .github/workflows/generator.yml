@@ -221,14 +221,14 @@ jobs:
       - name: MISUMI SCS through collar saved with v0.5.7 gets the corrected mounting holes
         env: { SCS_057: 1a37f500c41b8b4a23612e5371c4fd0bbf0d03fd }   # v0.5.7
         run: tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-through --old-ref "$SCS_057" --code PSCSM13-15 --corrected-now
-      - name: CRG blocks keep their side walls, new input gets the drawn ones, and CRGW35 gets the measured center holes on a link update
+      - name: CRG blocks keep their side walls, new input gets the drawn ones, and the CRGW sizes get the corrected center holes on a link update
         env: { CRG_010: 90c58c3fbefadcf0f6e6b1fc897cc5007c4eb87a }   # hiwin.crg.guideway/v0.1.0 (this design is the same on main)
         run: |
           crg=vendors/hiwin/crg/guideway/parametric
-          for code in CRGH15CAZAP+CS CRGH65HAZAP+CS CRGL15CAZAP+CS CRGL35CAZAP+CS CRGL55HAZAP+CS CRGW15CCZAP+CS CRGW20HCZAP+CS CRGW25CCZAP+CS CRGW30CCZAP+CS CRGW45CCZAP+CS CRGW55CCZAP+CS CRGW65HCZAP+CS; do
+          for code in CRGH15CAZAP+CS CRGH65HAZAP+CS CRGL15CAZAP+CS CRGL35CAZAP+CS CRGL55HAZAP+CS; do
             tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --new-shape
           done
-          for code in CRGH35CA2R440ZAPII+CS CRGW30CC2R440ZAPII+CS; do
+          for code in CRGH35CA2R440ZAPII+CS; do
             tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code "$code" --new-shape
           done
           # per center hole: a 14 mm pocket from the channel roof (31.1) to 40.2 around the old 10 mm hole, which ends at 36
@@ -236,25 +236,53 @@ jobs:
             tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change -2141.938
           done
           tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now --saved-change -4283.876
-      - name: QW blocks keep their end caps and side walls, new input gets the drawn ones, and QWW35, WEW17 and WEW27 get the measured center holes on a link update
+          # the other sizes: the hole now ends at the scaled depth, no pocket
+          while read -r code mm3; do
+            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          CRGW15CCZAP+CS 113.883
+          CRGW20HCZAP+CS 305.363
+          CRGW25CCZAP+CS 583.080
+          CRGW30CCZAP+CS 785.398
+          CRGW45CCZAP+CS 1221.451
+          CRGW55CCZAP+CS 1785.681
+          CRGW65HCZAP+CS 5147.185
+          CODES
+          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW30CC2R440ZAPII+CS --corrected-now --saved-change 1570.796
+      - name: QW blocks keep their end caps and side walls, new input gets the drawn ones, and the QWW and WEW sizes get the corrected center holes on a link update
         env:
           QW_013: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.qw.guideway/v0.1.3
           WE_016: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.we.guideway/v0.1.6
         run: |
           qw=vendors/hiwin/qw/guideway/parametric we=vendors/hiwin/we/guideway/parametric/we-carriage
-          for code in QWW17CCZAC QWW21CCZAC QWW27CCZAC QWH17CAZAC QWH27CAZAC QWH35CAZAC; do
+          for code in QWW17CCZAC QWH17CAZAC QWH27CAZAC QWH35CAZAC; do
             tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --new-shape
           done
-          for code in QWW21CC2R380ZAUP QWH27CA2R460Z0P; do
+          for code in QWH27CA2R460Z0P; do
             tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code "$code" --new-shape
           done
           # two holes: 8 mm wide to 14 and 6.8 to 15 mm deep before; 8 mm wide to 8 and 11 to 12 mm deep now
           tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code QWW35CCZAC --corrected-now --saved-change -84.446
+          # the other sizes: the hole now ends at the scaled depth, no pocket
+          while read -r code mm3; do
+            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          QWW21CCZAC 137.445
+          QWW27CCZAC 243.159
+          CODES
+          tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code QWW21CC2R380ZAUP --corrected-now --saved-change 274.889
           # WE shape revision 2 (no step on the right wall) is for new input; a saved WEW17 or WEW27 gets the center holes alone
           tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CCZ0H+ZZ --corrected-now --saved-change -68.889
           tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW27CCZ0H+ZZ --corrected-now --saved-change -271.495
           tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CC2R1000ZBUPII+KK+RC --corrected-now --saved-change -137.778
-          for code in WEW21CCZ0H+ZZ WEW35CCZ0H+ZZ WEW50CCZ0H+ZZ WEH17CAZAP WEH27CAZAP WEH35CA2R1000ZAP; do
+          while read -r code mm3; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          WEW21CCZ0H+ZZ 153.153
+          WEW35CCZ0H+ZZ 844.460
+          WEW50CCZ0H+ZZ 1303.761
+          CODES
+          for code in WEH17CAZAP WEH27CAZAP WEH35CA2R1000ZAP; do
             tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --new-shape
           done
           tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-rail --old-ref "$WE_016" --code WER17R110C

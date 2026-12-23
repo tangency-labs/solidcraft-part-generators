@@ -14,10 +14,14 @@ from tests import shape_revision as rev, test_hiwin_qw_recipe as qw, test_hiwin_
 QW = 'vendors/hiwin/qw/guideway/parametric/'
 LAST = 'QWW35CC'                                                   # the last released configuration row of both QW designs
 # SHA-256 of the released recipe (QW 0.1.3, WE 0.1.6), evaluated for every size, without the holes that are corrected for everyone
-QW_RELEASED = {'qw-block': 'c535ad8cd7391ffbcb379a0d1d78a2a056aaeab54f7115789f80dd04dbb4beea', 'qw-assembly': 'feadb603ae185783e8f70edfeed40f8072b75b759c1c006094fc591b87c6b218'}
-WE_RELEASED = '637fc8f217e78e44aecd6dadb4fbb43e78d6baa4560e3d423bbea1b10d895d82'
+QW_RELEASED = {'qw-block': '7c091c197f28da452dd231eb17414dbdfd0eeca11fc542bfb40cdde6c3e0cb23', 'qw-assembly': '915c495d47ae1d98133dd1b7f0a6525da824eccb2ffa9a71eb3ab42de9610029'}
+WE_RELEASED = '21e18e9ed0774825c2c7c443735119357f4001f1cc8cade5d53d4f02dfb5e7c2'
 WE_HOLES = ('MountCenterFrontHole', 'MountCenterFrontHoleLower', 'MountCenterBackHole', 'MountCenterBackHoleLower')
-WE_CORRECTED = ('WEW17CC', 'WEW27CC')
+WE_CORRECTED = ('WEW17CC', 'WEW27CC', 'WEW21CC', 'WEW35CC', 'WEW50CC')
+WE_DRAWN = ('WEW17CC', 'WEW27CC')                                  # their own drawing, with the pocket
+WE_SCALED = {'WEW21CC': 4.1, 'WEW35CC': 5.6, 'WEW50CC': 9.7}
+QW_SCALED = {'QWW21CC': 4.5, 'QWW27CC': 5.7}
+QW_CENTER_ROW = (*QW_SCALED, LAST)
 
 
 def data(path):
@@ -32,7 +36,7 @@ def qw_values(design, model, revision):
 
 def qw_released(design, cmds, revision=1):
     at = max(i for i, c in enumerate(cmds) if c['command'] == 'config.row' and c['params']['name'] == LAST)
-    return {m: rev.evaluated(cmds[:at + 1], qw_values(design, m, revision), ('MountHoles',) if m == LAST else ()) for m in qw.MODELS}
+    return {m: rev.evaluated(cmds[:at + 1], qw_values(design, m, revision), ('MountHoles',) if m in QW_CENTER_ROW else ()) for m in qw.MODELS}
 
 
 def we_released(cmds):
@@ -87,7 +91,7 @@ class SavedParts(unittest.TestCase):
         for design, want in QW_RELEASED.items():
             self.assertEqual(rev.digest(qw_released(design, rev.commands(QW + design))), want, design)
 
-    def test_we_is_the_released_recipe_but_for_two_sizes(self):
+    def test_we_is_the_released_recipe_but_for_the_center_holes_of_the_flange_blocks(self):
         self.assertEqual(rev.digest(we_released(we.COMMANDS)), WE_RELEASED)
 
     def test_the_default_revision_is_1_and_no_row_sets_it(self):
@@ -157,9 +161,17 @@ class Corrected(unittest.TestCase):
         for design, model, revision in itertools.product(QW_RELEASED, qw.MODELS, (1, 2)):
             with self.subTest(design=design, model=model, revision=revision):
                 made = {k: v for k, v in qw_drawn(design, model, revision).items() if k.startswith('Center')}
-                self.assertEqual(len(made), 4 if model == LAST else 0)
+                self.assertEqual(len(made), 4 if model in QW_CENTER_ROW else 0)
                 height = qw_values(design, model, revision)['assembly_height']
-                for end in ('Front', 'Back') if made else ():
+                for end in ('Front', 'Back') if model in QW_SCALED else ():
+                    bore, below = made['CenterThread' + end], made['CenterPocket' + end]
+                    depth = QW_SCALED[model]
+                    self.assertEqual(want[model, 'center_thread'], depth)
+                    self.assertAlmostEqual(height - bore['base'][2], depth, places=6)
+                    self.assertAlmostEqual(bore['height'], depth, places=6)
+                    self.assertAlmostEqual(height - below['base'][2], depth + 1, places=6)           # the approximate drill, not a pocket
+                    self.assertLess(below['diameter'], bore['diameter'])
+                for end in ('Front', 'Back') if model == LAST else ():
                     pocket = made['CenterPocket' + end]
                     self.assertAlmostEqual(height - pocket['base'][2], want[LAST, 'center_pocket_end'], places=6)
                     self.assertAlmostEqual(height - pocket['base'][2] - pocket['height'], want[LAST, 'center_thread'], places=6)
@@ -167,9 +179,19 @@ class Corrected(unittest.TestCase):
 
     def test_wew17_and_wew27_get_the_measured_center_holes(self):
         want = data('we/guideway/data/center-holes.csv')
+        self.assertEqual({m: v for (m, n), v in want.items() if m in WE_SCALED}, WE_SCALED)
         for name, made in we_released([c for c in we.COMMANDS if c['command'] == 'parameters.add' or c['params'].get('name') in WE_HOLES]).items():
             self.assertEqual(len(made), 0 if name.startswith(WE_CORRECTED) else 4, name)
-        for name in WE_CORRECTED:
+        for name, depth in WE_SCALED.items():
+            given = {'block_y': 100, 'total_l': 150, **{k[6:]: v for k, v in we.CONFIGS[name + '_block'].items() if k.startswith('param:')}}
+            made = {c['params']['name']: c['params'] for c in rev.evaluated(we.COMMANDS, given) if c['params'].get('name') in WE_HOLES}
+            for end in ('Front', 'Back'):
+                bore, below, height = made[f'MountCenter{end}Hole'], made[f'MountCenter{end}HoleLower'], float(given['block_h'])
+                self.assertAlmostEqual(bore['height'], depth, places=6)
+                self.assertAlmostEqual(height - bore['base'][2], depth, places=6)
+                self.assertAlmostEqual(below['base'][2] + below['height'], bore['base'][2], places=6)
+                self.assertLess(below['diameter'], bore['diameter'])
+        for name in WE_DRAWN:
             given = {'block_y': 100, 'total_l': 150, **{k[6:]: v for k, v in we.CONFIGS[name + '_block'].items() if k.startswith('param:')}}
             made = {c['params']['name']: c['params'] for c in rev.evaluated(we.COMMANDS, given) if c['params'].get('name') in WE_HOLES}
             for end in ('Front', 'Back'):

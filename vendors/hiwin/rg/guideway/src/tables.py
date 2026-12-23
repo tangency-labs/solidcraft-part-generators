@@ -64,10 +64,10 @@ def tables(design):
     out['rails.csv'] = [['key', *next(iter(RAILS.values())).keys()]] + [
         [size, *row.values()] for size, row in RAILS.items()]
     dims = [['key', 'block_width', 'block_height', 'block_bottom', 'block_length',
-             'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth', 'aux_k1', 'aux_k2', 'aux_g', 'aux_h2', 'aux_h3', 'side_t', 'flange_in',
+             'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth', 'center_depth', 'center_roof', 'aux_k1', 'aux_k2', 'aux_g', 'aux_h2', 'aux_h3', 'side_t', 'flange_in',
              'underside_pad', 'pocket_d', 'pocket_roof', 'cap_width', 'cap_top']]
     from runtime.table import read_csv
-    from .catalogue import DATA, UNDERSIDE, cap_dims
+    from .catalogue import CENTER_DEPTH, DATA, UNDERSIDE, cap_dims
     details = read_csv(DATA/'supplement.csv')
     for code in block_configurations():
         part = parse(code)
@@ -81,6 +81,8 @@ def tables(design):
         flange = part.series == 'RGW'
         dims.append([code[2:], b['W'], b['H'], b['H1'], b['L'], b['L1'],
                      b['B'], b['C'], b['C1'] or b['C'], b['M'][1:], b['M_depth'],
+                     CENTER_DEPTH[part.size] if flange else b['M_depth'],
+                     round(b['H']-CENTER_DEPTH[part.size] if flange else b['H1']-1, 6),
                      *[detail[k] for k in ('K1', 'K2', 'G', 'H2', 'H3')], detail['T'],
                      b['W']*UNDERSIDE['slope_run_per_width'][0] if flange else 0,
                      0 if flange else 1,

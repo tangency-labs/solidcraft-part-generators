@@ -35,11 +35,11 @@ PASS      mounting column alignment 2                               spec        
 PASS      C column 3                                                spec        60  got    60.0000  +-0.005  [S130 p.130]
 PASS      mounting column alignment 3                               spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      mounting pattern centered on block                        spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
-PASS      center hole 1 floor count                                 spec         2  got          2           [S130 p.130] Thread end and pocket floor
+PASS      center hole 1 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
 PASS      center hole 1 thread depth                                spec         8  got     8.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
 PASS      center hole 1 pocket floor depth                          spec        12  got    12.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
 PASS      center hole 1 pocket diameter                             spec        11  got    11.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
-PASS      center hole 2 floor count                                 spec         2  got          2           [S130 p.130] Thread end and pocket floor
+PASS      center hole 2 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
 PASS      center hole 2 thread depth                                spec         8  got     8.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
 PASS      center hole 2 pocket floor depth                          spec        12  got    12.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension
 PASS      center hole 2 pocket diameter                             spec        11  got    11.0000  +-0.005  [S130 p.130] measured from the drawing, +/- 0.1 mm; not a printed dimension

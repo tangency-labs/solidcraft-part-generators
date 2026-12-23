@@ -58,5 +58,55 @@ class Verdict(unittest.TestCase):
         self.assertTrue(held.verdict({}, {}, None))
 
 
+
+class Refusals(unittest.TestCase):
+    def check(self, error):
+        quiet = mock.patch('builtins.print')
+        with quiet, mock.patch.object(held.model, '_run', return_value=(None, error)), mock.patch.object(held.model, 'build_design'), \
+                mock.patch.object(held.rebuild, 'replace_contents'):
+            return held.check(Path('/old'), Path('vendors/a/b/c/parametric/crg-block'), ['QWW35CC'], {})
+
+    def test_a_code_of_another_design_is_skipped(self):
+        text = 'invalid parameters for `generator.insert`: `QWW35CC` is not a HIWIN CRG block ordering code'
+        self.assertEqual(self.check({'command': 'generator.insert', 'error': text, 'step': 1}), {})   # as SolidCraft sends it
+        self.assertEqual(self.check(text), {})
+        self.assertEqual(self.check({'error': 'invalid parameters for `generator.insert`: This design accepts assemblies only'}), {})
+
+    def test_a_code_nobody_took_is_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, g = Path(tmp), Path('vendors/a/b/c')
+            for name in ('one', 'two'):
+                (old / g / 'parametric' / name).mkdir(parents=True)
+                (old / g / 'parametric' / name / 'generator.toml').touch()
+            one = g / 'parametric' / 'one'
+            work, results = [(one, ['A', 'B', 'C'])], {one: {'A': []}}
+            self.assertEqual(held.untaken(old, work, {g: {'one'}}, results, {'C': 1}), (['B'], ['C']))
+            self.assertEqual(held.untaken(old, work, {g: {'one', 'two'}}, results, {}), ([], ['B', 'C']))
+
+    def test_a_design_for_a_newer_solidcraft_is_left_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            toml = Path(tmp) / 'generator.toml'
+            toml.write_text('min_solidcraft = "0.57.0"\n')
+            self.assertEqual(held.newer_than('0.55.0', Path(tmp)), '0.57.0')
+            self.assertIsNone(held.newer_than('0.57.0', Path(tmp)))
+            self.assertIsNone(held.newer_than('0.100.0', Path(tmp)))
+            toml.write_text('id = "x"\n')
+            self.assertIsNone(held.newer_than('0.55.0', Path(tmp)))
+
+    def test_a_part_that_does_not_rebuild_fails_and_the_next_one_is_still_checked(self):
+        same = {'a': body(1)}
+        with mock.patch('builtins.print'), mock.patch.object(held.model, '_run', return_value=(None, None)), \
+                mock.patch.object(held.model, 'build_design'), mock.patch.object(held.rebuild, 'replace_contents'), \
+                mock.patch.object(held.rebuild, 'measure', return_value=same), \
+                mock.patch.object(held.rebuild, 'run', side_effect=[SystemExit('body `Extrusion5050`: the operation failed'), None]):
+            out = held.check(Path('/old'), Path('vendors/a/b/c/parametric/x'), ['A', 'B'], {})
+        self.assertIn('does not rebuild', out['A'][0])
+        self.assertEqual(out['B'], [])
+
+    def test_any_other_error_stops(self):
+        with self.assertRaises(SystemExit):
+            self.check({'command': 'generator.insert', 'error': 'the sketch does not close', 'step': 1})
+
+
 if __name__ == '__main__':
     unittest.main()

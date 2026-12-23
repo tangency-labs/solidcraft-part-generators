@@ -32,16 +32,26 @@ def outline(part, names=None):
     return crg.interpret(part, names)[2]['Body1'][1]
 
 
+POCKETED = {m for m, h in crg.reader.CENTER_HOLES.items() if h['pocket_diameter']}
+SCALED = {'15': 3.1, '20': 2.6, '25': 3.7, '30': 4.5, '45': 8.6, '55': 10.2, '65': 9.2}   # sizes drawn nowhere: the smallest scaling
+
+
 class SavedParts(unittest.TestCase):
     def test_revision_1_is_the_released_recipe(self):
-        """Everything up to the last released row, center holes included: the correction of those is only the pockets added after it."""
+        """Everything up to the last released row, center holes included: the correction of those is the pockets added after it
+        and, for the other CRGW sizes, the depth the center-row holes are cut to."""
         for design, (last, digest) in RELEASED.items():
             commands = rev.commands(PACKAGE + design)
             for command in commands:                                             # three values became formulas with the same result
                 name = command['params'].get('name') if command['command'] == 'parameters.add' else None
                 if name in FORMULA_BEFORE:
                     command['params']['expression'] = FORMULA_BEFORE[name]
-            self.assertEqual(rev.digest(rev.released(commands, last, new_parameters=('foot_z',))), digest, design)
+            released = rev.released(commands, last, new_parameters=('foot_z', 'mid_large', 'mid_thread'))
+            for command in released:                             # the center row takes its own depth, which is mid_depth at size 35 and on square blocks
+                if command['params'].get('name', '').startswith('MidHole'):
+                    self.assertEqual((command['params']['height'], command['params']['base'][2]), ('mid_thread', 'blk_top-mid_thread'))
+                    command['params']['height'], command['params']['base'][2] = 'mid_depth', 'blk_top-mid_depth'
+            self.assertEqual(rev.digest(released), digest, design)
 
     def test_only_the_center_pockets_are_added_after_the_rows(self):
         for design, (last, _) in RELEASED.items():
@@ -97,6 +107,26 @@ class SavedParts(unittest.TestCase):
                                 and f['centroid'][2] > 35]
                     self.assertEqual([round(48 - z, 9) for z in ceilings], [7.8, 7.8], code)
 
+    def test_saved_and_new_blocks_of_the_other_sizes_get_the_scaled_depth(self):
+        """The recipe's own formulas give it, over what a saved part has stored: none of the new parameters."""
+        for design in RELEASED:
+            formulas = {c['params']['name']: c['params']['expression'] for c in rev.commands(PACKAGE + design)
+                        if c['command'] == 'parameters.add' and c['params']['name'] in ('mid_large', 'mid_thread')}
+            for model, spec in crg.reader.BLOCKS.items():
+                part = crg.reader.parse(model + 'ZAP+CS')
+                stored = {k: v for k, v in crg.released_parameters(part).items() if k not in formulas}
+                for name in ('mid_large', 'mid_thread'):
+                    stored[name] = rev.number(formulas[name], stored)
+                want = SCALED[spec['size']] if model.startswith('CRGW') and spec['size'] != '35' else stored['mid_depth']
+                self.assertAlmostEqual(stored['mid_thread'], want, places=9, msg=(design, model))
+
+    def test_the_checker_fails_the_height_T_at_the_other_sizes(self):
+        for size in SCALED:
+            part = crg.reader.parse(f'CRGW{size}CCZAP+CS')
+            self.assertEqual(failed(part), set(), size)
+            names = crg.layout.parameters(part)
+            self.assertEqual(failed(part, dict(names, mid_thread=names['mid_depth'])), {'center thread depth'}, size)
+
     def test_no_other_block_gets_a_pocket(self):
         seen = {}
         for code in crg.codes()[0]:
@@ -106,13 +136,14 @@ class SavedParts(unittest.TestCase):
             for names in (crg.layout.parameters(part), crg.released_parameters(part)):
                 cmds = crg.recipe(crg.DESIGNS[part.kind])
                 on = {c['params']['name'] for c in cmds if c['params'].get('name', '').startswith('MidPocket')} - crg.ruled_off(cmds, names)
-                want = {f'MidPocket{i}_{j}' for i in range(1, part.count + 1) for j in (1, 2)} if part.model in crg.reader.CENTER_HOLES else set()
+                want = {f'MidPocket{i}_{j}' for i in range(1, part.count + 1) for j in (1, 2)} if part.model in POCKETED else set()
                 self.assertEqual(on, want, code)
-            seen.setdefault(part.model in crg.reader.CENTER_HOLES, set()).add((part.kind, part.count))
+            seen.setdefault(part.model in POCKETED, set()).add((part.kind, part.count))
         self.assertEqual(seen[False], {('block', 1), *(('assembly', n) for n in (1, 2, 3, 4))})
 
     def test_the_pocket_numbers_are_the_data(self):
-        self.assertEqual({(h['thread_depth'], h['pocket_diameter']) for h in crg.reader.CENTER_HOLES.values()}, {('7.8', '14')})
+        self.assertEqual({(m, h['thread_depth'], h['pocket_diameter']) for m, h in crg.reader.CENTER_HOLES.items() if m in POCKETED},
+                         {('CRGW35CC', '7.8', '14'), ('CRGW35HC', '7.8', '14')})
         for design in RELEASED:
             for c in rev.commands(PACKAGE + design):
                 if c['params'].get('name', '').startswith('MidPocket'):
@@ -169,8 +200,8 @@ class NewShape(unittest.TestCase):
             self.assertIsNone(refusal, code)
             values = rhai_reader.readers(str(crg.GEN))[design].parse(code)[0]['parameters']
             wanted = crg.layout.parameters(part)
-            self.assertEqual(set(values) - {'ordering'}, set(wanted) - set(crg.layout.FORMULAS), code)
-            for name in set(wanted) - set(crg.layout.FORMULAS):
+            self.assertEqual(set(values) - {'ordering'}, set(wanted) - set(crg.layout.FORMULAS) - set(crg.layout.CENTER_FORMULAS), code)
+            for name in set(wanted) - set(crg.layout.FORMULAS) - set(crg.layout.CENTER_FORMULAS):
                 number = wanted[name]
                 self.assertAlmostEqual(float(values[name]), number, places=9, msg=f'{code} {name}')
             self.assertEqual(values.get('shape_revision'), None if part.kind == 'rail' else '2', code)
@@ -194,7 +225,7 @@ class NewShape(unittest.TestCase):
             design = rhai_reader.read(str(crg.GEN), code)[0]
             return rhai_reader.readers(str(crg.GEN))[design].parse(code)[0]['properties']['description']
         self.assertIn('7.8 mm deep: measured from the drawing; not a printed dimension', text('CRGW35CC2R440ZAPII+CS'))
-        self.assertIn('center-row holes: approximate', text('CRGW30CCZAP+CS'))
+        self.assertIn('4.5 mm deep: scaled from the drawing of another size, may differ from the real block', text('CRGW30CCZAP+CS'))
         self.assertNotIn('center-row', text('CRGL35CAZAP+CS'))
 
 

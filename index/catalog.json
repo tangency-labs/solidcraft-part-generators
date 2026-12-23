@@ -53,7 +53,7 @@
   {
    "id": "hiwin.crg.guideway",
    "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -132,7 +132,7 @@
    ],
    "path": "vendors/hiwin/crg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:807d151e7f540635a04fe4469dd4856719e418b2cf20f369af14f62c6f2e91ac"
+   "sources_hash": "sha256:eaf852051558598fb54798b90b670e72f3080873d5d83212ccde4691eedcb93a"
   },
   {
    "id": "hiwin.eg.guideway",
@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -550,12 +550,12 @@
    ],
    "path": "vendors/hiwin/qw/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:103cf29abe2f1e07e331f788207cb4b25e51b81d5c23f888dd2675bf3e6cebb6"
+   "sources_hash": "sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b717e3aa"
   },
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -661,12 +661,12 @@
    ],
    "path": "vendors/hiwin/rg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:6595968f617e6c33d59f62c15c0d76961dbd84f1724573a88791265664b33760"
+   "sources_hash": "sha256:8055de943d6a2396fb38cfc14b15b34fb27e8775ca986b94ed2666ff000b3577"
   },
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -753,7 +753,7 @@
    ],
    "path": "vendors/hiwin/we/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:f6889503acacd10d27a28540dfab07b0d80607086eb3907b40b7c3c1044b069a"
+   "sources_hash": "sha256:7b351930ef2e2794e0aa60788f6d8da10550b2d4f72ea503766a8b593e435a4e"
   },
   {
    "id": "ldo.mgn.rail-set",
@@ -1375,7 +1375,7 @@
   {
    "id": "misumi.hblcr.corner-bracket",
    "name": "MISUMI HBLCR5 three-way corner bracket (HFS5 series)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1423,7 +1423,7 @@
    ],
    "path": "vendors/misumi/hblcr/corner-bracket",
    "level": "Reviewed",
-   "sources_hash": "sha256:0ebab32bd23baf5983b0e86d8bb16bf0c086c84da44df5e418ceb7d755848531"
+   "sources_hash": "sha256:99a5cd556e4fcbf72506b66fae3ad6cef67c574f8b355623d57579949ba91bfc"
   },
   {
    "id": "misumi.hblfs.bracket",
@@ -1478,7 +1478,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.20.2",
+   "version": "0.20.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

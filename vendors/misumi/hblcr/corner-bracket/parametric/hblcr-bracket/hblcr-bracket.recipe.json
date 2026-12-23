@@ -5,14 +5,14 @@
 {"command": "parameters.add", "params": {"name": "height_z", "expression": "19", "unit": "mm", "comment": "Printed label 19; see data/drawing.csv"}},
 {"command": "parameters.add", "params": {"name": "access_d", "expression": "10", "unit": "mm", "comment": "Printed label 2-10; see data/drawing.csv"}},
 {"command": "parameters.add", "params": {"name": "screw_d", "expression": "5.1", "unit": "mm", "comment": "Printed label 3-5.1; see data/drawing.csv"}},
-{"command": "parameters.add", "params": {"name": "pocket_depth", "expression": "4", "unit": "mm", "comment": "Appearance, approximate: not printed; see data/appearance.csv"}},
+{"command": "parameters.add", "params": {"name": "wall", "expression": "2.3", "unit": "mm", "comment": "Scaled from the drawing, not printed; see data/scaled.csv"}},
 {"command": "component.create", "params": {"name": "Corner bracket"}},
 {"command": "solid.box", "params": {"length": "width_x", "width": "depth_y", "height": "height_z", "corner": [0, 0, 0], "operation": "new", "name": "Block", "body_name": "Bracket"}},
-{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "width_x/2", "base": [0, "depth_y/2", "height_z/2"], "axis": "X", "operation": "cut", "name": "ScrewHoleX"}},
-{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "depth_y/2", "base": ["width_x/2", 0, "height_z/2"], "axis": "Y", "operation": "cut", "name": "ScrewHoleY"}},
-{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "height_z/2", "base": ["width_x/2", "depth_y/2", 0], "axis": "Z", "operation": "cut", "name": "ScrewHoleZ"}},
-{"command": "solid.cylinder", "params": {"diameter": "access_d", "height": "pocket_depth", "base": ["width_x-pocket_depth", "depth_y/2", "height_z/2"], "axis": "X", "operation": "cut", "name": "AccessPocketX"}},
-{"command": "solid.cylinder", "params": {"diameter": "access_d", "height": "pocket_depth", "base": ["width_x/2", "depth_y/2", "height_z-pocket_depth"], "axis": "Z", "operation": "cut", "name": "AccessPocketZ"}},
-{"command": "config.configure", "params": {"params": ["width_x", "depth_y", "height_z", "access_d", "screw_d", "pocket_depth"], "features": []}},
-{"command": "config.row", "params": {"name": "HBLCR5", "values": {"param:width_x": "19", "param:depth_y": "18", "param:height_z": "19", "param:access_d": "10", "param:screw_d": "5.1", "param:pocket_depth": "4"}}}
+{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "wall", "base": [0, "depth_y/2", "height_z/2"], "axis": "X", "operation": "cut", "name": "ScrewHoleX"}},
+{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "wall", "base": ["width_x/2", 0, "height_z/2"], "axis": "Y", "operation": "cut", "name": "ScrewHoleY"}},
+{"command": "solid.cylinder", "params": {"diameter": "screw_d", "height": "wall", "base": ["width_x/2", "depth_y/2", 0], "axis": "Z", "operation": "cut", "name": "ScrewHoleZ"}},
+{"command": "solid.cylinder", "params": {"diameter": "access_d", "height": "wall", "base": ["width_x-wall", "depth_y/2", "height_z/2"], "axis": "X", "operation": "cut", "name": "AccessPocketX"}},
+{"command": "solid.cylinder", "params": {"diameter": "access_d", "height": "wall", "base": ["width_x/2", "depth_y/2", "height_z-wall"], "axis": "Z", "operation": "cut", "name": "AccessPocketZ"}},
+{"command": "config.configure", "params": {"params": ["width_x", "depth_y", "height_z", "access_d", "screw_d", "wall"], "features": []}},
+{"command": "config.row", "params": {"name": "HBLCR5", "values": {"param:width_x": "19", "param:depth_y": "18", "param:height_z": "19", "param:access_d": "10", "param:screw_d": "5.1", "param:wall": "2.3"}}}
 ]}
