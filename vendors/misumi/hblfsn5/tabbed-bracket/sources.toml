@@ -1,0 +1,132 @@
+[meta]
+clean_room = "Public MISUMI catalog pages only; no CAD and no page image in the repository. The 2014 catalog settles one fact, the leg of HBLFSDK5 that has the tabs."
+
+[[source]]
+id = "S1"
+sha256 = "179aa6117fa82a4bc14d798e6145ec4d8fe47ebcbea32e5ca5524482719eb8f1"
+catalogue = "MISUMI FA catalog 2019 US: Tabbed Brackets, 5 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2692.pdf"
+pages = "2692 (left page of the PDF) and 2693 (right page)"
+
+[[source]]
+id = "S2"
+sha256 = "0f099e3da18e6917c7e746b18e48ee5bfc05847999b520148a092b17393c0492"
+catalogue = "MISUMI FA catalog 2019 US: Tabbed Brackets, 5 series, continued"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2694.pdf"
+pages = "2694 (left page of the PDF) and 2695 (right page)"
+
+[[source]]
+id = "S3"
+sha256 = "36f01852e2b249b15b8a05630a9d843a7481785bd87e60a60c331a9443eea989"
+catalogue = "MISUMI FA catalog 2014: brackets for 5 series extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_541.pdf"
+pages = "2-541"
+
+[[dimension]]
+id = 1
+item = "HBLFSNF5 legs, width, thicknesses, holes, M5 holes and tab heights"
+value = "20, 30, 20, 4.5, 4.5, dia 5.2, 10, 18, 12, 12, 1, 1"
+source = ["S1"]
+source_text = "drawing label"
+page = "2692 Thin Brackets isometric and side view"
+status = "labelled"
+note = "The upright is the longer leg (30)."
+
+[[dimension]]
+id = 2
+item = "HBLFSN5 and HBLFSN5-4, HBLFSNB5, HBLFSNM5, CHBLFSN5 (one drawing) legs, width, foot thickness, holes and tab heights"
+value = "30, 30, 20, 4.5, dia 5.3 (4.2), 10, 18, 18, 12, 12, 1, 1"
+source = ["S1"]
+source_text = "drawing label"
+page = "2692 isometric and side view"
+status = "labelled"
+note = "The foot has two holes (10 and 18), the upright one (18)."
+
+[[dimension]]
+id = 3
+item = "HBLFSR5 legs, width, foot thickness, foot slot, tab and M5 holes"
+value = "28, 28, 20, 4, 5.2, 11.7, 15, 22.3, 4, 6, 12, 12"
+source = ["S1"]
+source_text = "drawing label"
+page = "2692 isometric, side view and rear view"
+status = "labelled"
+note = "The two 4s differ: foot thickness in the isometric, height of the long tab in the rear view."
+
+[[dimension]]
+id = 4
+item = "HBLFSNK5 and HBLFSNE5 legs, width, foot thickness, holes, tabs"
+value = "30, 30, 20, 4.5, dia 5.2, 10, 18, 18, 12, 12, 1"
+source = ["S1"]
+source_text = "drawing label"
+page = "2693 isometrics and side views"
+status = "labelled"
+note = "Tabs behind the upright only on HBLFSNK5, under the foot only on HBLFSNE5; the holes stay."
+
+[[dimension]]
+id = 5
+item = "HBLFSSW5, HBLFSSWB5 and HBLFSDW5 legs, width, foot thickness, holes, tab heights"
+value = "45, 38, 20 (40), 5, dia 5.2, 22, 37, 10, 30, 12, 12, 0.8, 0.8"
+source = ["S2"]
+source_text = "drawing label"
+page = "2694 and 2695 isometrics and side views"
+status = "labelled"
+note = "The hole label of the HBLFSSW5 isometric lost a digit in print; the side view and the text give 5.2."
+
+[[dimension]]
+id = 6
+item = "HBLFSD5 and HBLFSDK5 legs, width, foot thickness, holes, tab height"
+value = "30, 30, 40 (10 + 20 + 10), 4.5, dia 5.2, 10, 18, 18, 12, 12, 1"
+source = ["S2"]
+source_text = "drawing label"
+page = "2694 isometric and side views"
+status = "labelled"
+note = "The M5 label of the isometric counts 6; the text and the drawing give one in each side wall."
+
+[[dimension]]
+id = 7
+item = "HBLFSDK5: tabs behind the upright only"
+value = ""
+source = ["S3"]
+source_text = "drawing label"
+page = "2-541 HBLFSDK5 Side View (Without Tab on the lower side)"
+status = "labelled"
+note = "No size is taken from this edition."
+
+[[dimension]]
+id = 8
+item = "HBLFUD5 legs, width, foot thickness, holes, tab height"
+value = "56, 56, 34 (7 + 20 + 7), 9, dia 5.5, 41, 0.8"
+source = ["S2"]
+source_text = "drawing label"
+page = "2695 isometric and side view"
+status = "labelled"
+
+[[dimension]]
+id = 9
+item = "Mass, applicable screws and nuts, allowable load, material, surface treatment"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2692 and 2693 tables (S2: 2694 and 2695)"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 10
+item = "Alteration codes and the brackets they apply to"
+value = "C, SET, SST, SEU, SSU, SEP, SSP, SEC"
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2693 alteration tables (S2: 2695)"
+status = "published"
+note = "HBLFSDK5 is not listed: refused with any alteration."
+
+[[dimension]]
+id = 11
+item = "Unprinted walls, ribs, free edges, tab places and lengths"
+value = ""
+source = ["S1", "S2"]
+source_text = "measured from the figure"
+page = "2692 and 2693 figures (S2: 2694 and 2695)"
+status = "measured"
+note = "Line positions from the vector drawing, divided by the largest points-per-mm scale among the printed lengths of the same figure and direction, rounded down to 0.1 mm. The 0.8 tab heights are drawn enlarged and were left out of the scale."

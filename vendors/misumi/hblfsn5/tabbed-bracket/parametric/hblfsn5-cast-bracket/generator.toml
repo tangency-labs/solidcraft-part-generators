@@ -1,0 +1,70 @@
+format = "solidcraft-generator/2"
+id = "hblfsn5-cast-bracket"
+name = "MISUMI cast tabbed brackets for 5 series extrusions"
+license = "CC0-1.0"
+model = "hblfsn5-cast-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLFSNF5", "HBLFSN5", "HBLFSNB5", "HBLFSNM5", "CHBLFSN5", "HBLFSNK5", "HBLFSNE5", "HBLFSSW5", "HBLFSSWB5", "HBLFSDK5", "HBLFSDW5", "HBLFSD5", "HBLFSL5", "HBLFSLB5", "HBLFSLM5", "HBLFSNT5", "HABL5"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLFSNF5"]
+source = "S1"
+page = "2019 US p.2692"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSN5"]
+source = "S1"
+page = "2019 US p.2692"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSN5-4"]
+source = "S1"
+page = "2019 US p.2692"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSNK5"]
+source = "S1"
+page = "2019 US p.2693"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSNE5"]
+source = "S1"
+page = "2019 US p.2693"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSSW5"]
+source = "S2"
+page = "2019 US p.2694"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSD5"]
+source = "S2"
+page = "2019 US p.2694"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSDK5"]
+source = "S2"
+page = "2019 US p.2694"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
+
+[rows."HBLFSDW5"]
+source = "S2"
+page = "2019 US p.2695"
+status = "needs_review"
+note = "Printed outline, holes and tab heights; walls, outline cuts and tab places scaled from the figure"
