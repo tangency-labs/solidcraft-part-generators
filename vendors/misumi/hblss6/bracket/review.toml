@@ -89,38 +89,38 @@ note = "three round holes in each leg"
 
 [[holes]]
 codes = 'HBLTH6'
-holes = 2
-source = "S1"
-page = "2742"
-note = "one screw hole in each leg; the open C-shaped screw channel is a groove"
-
-[[holes]]
-codes = 'HBLTH6-C'
-holes = 4
-source = "S1"
-page = "2742"
-note = "two screw holes plus the added M5 tap at each end of the open screw channel"
-
-[[holes]]
-codes = 'HBLTF6(-SEC)?'
 holes = 3
 source = "S1"
 page = "2742"
-note = "three screw holes, two in the long leg; the screw channel is a groove"
+note = "one screw hole in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTH6-C'
+holes = 3
+source = "S1"
+page = "2742"
+note = "one screw hole in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLTF6(-SEC)?'
+holes = 4
+source = "S1"
+page = "2742"
+note = "three screw holes, two in the long leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLTF6-C'
-holes = 5
+holes = 4
 source = "S1"
 page = "2742"
-note = "three screw holes plus the added M5 tap at each end of the open screw channel"
+note = "three screw holes, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
 
 [[holes]]
 codes = 'HBLTSW6'
-holes = 4
+holes = 5
 source = "S1"
 page = "2743"
-note = "two screw holes in each leg; the screw channel is a groove"
+note = "two screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLDSWT?6'
@@ -131,56 +131,56 @@ note = "two counterbored screw holes in each leg; the access openings in the sla
 
 [[holes]]
 codes = 'NBLTT6|HBLTT6(-SEC)?|HBLUT6(-SET)?'
-holes = 6
+holes = 7
 source = "S2"
 page = "2746"
-note = "three screw holes in each leg; the screw channel is a groove"
+note = "three screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLTT6-C'
-holes = 8
+holes = 7
 source = "S2"
 page = "2746"
-note = "six screw holes plus the added M5 tap at each end of the open screw channel"
+note = "three screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
 
 [[holes]]
 codes = 'HBLUF6(-SST)?'
-holes = 8
+holes = 9
 source = "S2"
 page = "2746"
-note = "four screw holes in each leg; the screw channel is a groove"
+note = "four screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLUF6-C'
-holes = 10
+holes = 9
 source = "S2"
 page = "2746"
-note = "eight screw holes plus the added M5 tap at each end of the open screw channel"
+note = "four screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
 
 [[holes]]
 codes = 'HBLTTW6(-SEU)?'
-holes = 12
+holes = 13
 source = "S2"
 page = "2746"
-note = "six screw holes in each leg"
+note = "six screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLTTW6-C'
-holes = 14
+holes = 13
 source = "S2"
 page = "2746"
-note = "twelve screw holes plus the added M5 tap at each end of the open screw channel"
+note = "six screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
 
 [[holes]]
 codes = 'HBLTFW6(-SEP)?'
-holes = 16
+holes = 17
 source = "S2"
 page = "2746"
-note = "eight screw holes in each leg"
+note = "eight screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
 
 [[holes]]
 codes = 'HBLTFW6-C'
-holes = 18
+holes = 17
 source = "S2"
 page = "2746"
-note = "sixteen screw holes plus the added M5 tap at each end of the open screw channel"
+note = "eight screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
