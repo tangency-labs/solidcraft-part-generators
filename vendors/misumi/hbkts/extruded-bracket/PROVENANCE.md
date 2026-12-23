@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -35,7 +35,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Tabs of HBKTST5, HBKTS5, HBKTSB5, HBKUS5 and HBKUSB5 | width 6, 1 and 0.4 proud | S1 | 2696 isometrics and section views | labelled |
 | 5 | Tab lengths and chamfers | 3, 0.6, 2.6 | S1 | 2696 section views | measured |
 | 6 | Ramp, boss diameter and slot opening of the thick brackets | ramp 16.8 to 21.8, boss 9.4 | S1 | 2696 section view of HBKTS5 and the profile faces of the isometrics | measured |
-| 7 | Web, cavity and boss of HBKUS5 and HBLUS5 | diagonal 40, cavity 5 and 35, boss 9 | S1 | 2696 section view of HBKUS5 and the HBLUS5 isometric | measured |
+| 7 | Web, cavity and boss of HBKUS5 and HBLUS5 | HBKUS5: diagonal 40, cavity 5 and 35; HBLUS5: diagonal 39.4, cavity 4.8 and 34.4; boss 9 | S1 | 2696 section view of HBKUS5; the HBLUS5 isometric | measured |
 | 8 | Mass, applicable screws and nuts, allowable load, material, surface treatment |  | S1 | 2696 and 2697 tables | published |
 | 9 | Alteration codes and the brackets they apply to | C, SET, SST, SEU, SSU, SEP, SSP, SEC | S1 | 2697 alteration tables | published |
 
@@ -48,7 +48,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 18 rows
 - `data/ultra.csv`: 3 rows
 
-Sources hash: `sha256:0910ad04d05e16698b0e6705e100c58439f02d1ed94087bc832be8ad81a4dec2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a6a7bb31cda1a09f7be49599a056fca8eef8b1f4195a3fc17bf97d3ead805b5b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -57,7 +57,7 @@ Sources hash: `sha256:0910ad04d05e16698b0e6705e100c58439f02d1ed94087bc832be8ad81
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -65,7 +65,7 @@ Sources hash: `sha256:0910ad04d05e16698b0e6705e100c58439f02d1ed94087bc832be8ad81
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The ramps to the screw boss, the boss outside diameter and the opening of its slot are not printed: scaled from the figures (appearance, approximate). The lips of the boss are simplified.
-- HBKUS5, HBKUSB5 and HBLUS5: the diagonal web, the cavity walls and the boss are not printed: scaled from the section view of HBKUS5 (appearance, approximate).
+- HBKUS5, HBKUSB5 and HBLUS5: the diagonal web, the cavity walls and the boss are not printed: scaled from the section view of HBKUS5, and for HBLUS5 from its own isometric (appearance, approximate).
 - Tab lengths and chamfers of the tabbed types are not printed: scaled from the section views (appearance, approximate).
 - Small rounds that the figures show without a printed radius are left sharp.
 - The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.
@@ -78,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hbkts.extruded-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0910ad04d05e16698b0e6705e100c58439f02d1ed94087bc832be8ad81a4dec2"
+  "sources_hash": "sha256:a6a7bb31cda1a09f7be49599a056fca8eef8b1f4195a3fc17bf97d3ead805b5b"
 }
 ```
 
