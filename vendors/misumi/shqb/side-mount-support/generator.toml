@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Shaft support", "Side mount shaft support", "Slit shaft support", "Split shaft support", "SHQB", "SHYB", "SHUB", "SHZB"]
-keywords = ["shaft support", "shaft holder", "side mount", "slit", "side slit", "split", "linear shaft", "shaft clamp", "SHQB", "SHYB", "SHUB", "SHZB"]
+keywords = ["shaft support", "shaft holder", "side mount", "slit", "side slit", "split", "linear shaft", "shaft clamp"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
@@ -70,5 +70,3 @@ not_guaranteed = [
   "The screws that come with the part are not modeled and are not named on the part. The slit or gap is drawn open at its printed width C.",
   "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
 ]
-[meta]
-clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
