@@ -66,7 +66,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.1 | Reviewed | 185 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.2 | Reviewed | 101 | QH |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.2 | Reviewed | 21 | QWH, QWW |
-| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.2 | Reviewed | 207 | RGH, RGW, RGR |
+| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.3 | Reviewed | 207 | RGH, RGW, RGR |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.1 | Reviewed | 45 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.1 | Reviewed | 16 | SLR, LDO |
 | [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.1 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |

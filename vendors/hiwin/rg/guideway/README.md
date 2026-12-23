@@ -40,10 +40,13 @@ incorrect dimensions. `checks/` holds the spec check of every code in
 ## Gaps
 
 Block mass, rail mass, rail mounting bolts and drawing overlays remain
-declared GAPs. No density is assumed. The two center nominal M bores of RGW
-open into the rail channel (p.168 end view). Center thread depth and the wider
-lower bore diameter are not printed and remain GAPs; the wider lower bore is
-omitted. RGH p.166 labels all six blind holes 6-M×l; all six have the printed
+declared GAPs. No density is assumed. Under each of the two center
+threads of RGW a wider bore runs down into the rail channel (p.168 front view).
+Its diameter, 1.4 times the thread diameter, and the thread depth are not
+printed: the depth is measured on the view drawn as size 35 (5.8 mm) and scaled
+to every other size by the printed height that gives the smallest result,
+rounded down to 0.1 mm (data/center-holes.csv): 2.3, 1.9, 2.7, 3.3, 5.8, 6.4,
+7.7 and 6.9 mm for sizes 15 to 65. RGH p.166 labels all six blind holes 6-M×l; all six have the printed
 depth l.
 
 End cap details, grease fitting shapes, port diameters and
