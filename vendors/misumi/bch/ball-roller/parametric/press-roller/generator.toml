@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "press-roller"
+name = "MISUMI press formed ball rollers, press-fit and flange (BCHW, BCHY)"
+license = "CC0-1.0"
+model = "press-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BCHW", "BCHY"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BCHW20"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHW20"
+
+[rows."BCHW26"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHW26"
+
+[rows."BCHY69"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHY69"

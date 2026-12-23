@@ -1,0 +1,82 @@
+[[rows]]
+designs = ["atp-pulley"]
+match = "(?P<pulley>T(1[4-9]|2\\d|3[0-6]))(?P<belt>H\\d+)"
+data = "teeth.csv"
+find = "{pulley}"
+[rows.join.size]
+data = "widths.csv"
+find = "{belt}"
+[rows.values]
+od = "od"
+hub_d = "hub_d"
+belt_a = "size.part_a"
+width_w = "size.part_w"
+len_l = "size.l_14_36"
+flange_d = "flange_f"
+e_ab = "e_ab"
+flange_t = "flange_t"
+[rows.unchecked]
+e_d = "the D shape starts at 38 teeth: this row never builds a recess"
+recess_h = "the D shape starts at 38 teeth: this row never builds a recess"
+
+[[rows]]
+designs = ["atp-pulley"]
+match = "(?P<pulley>T(38|4\\d|50))(?P<belt>H\\d+)"
+data = "teeth.csv"
+find = "{pulley}"
+[rows.join.size]
+data = "widths.csv"
+find = "{belt}"
+[rows.values]
+od = "od"
+hub_d = "hub_d"
+belt_a = "size.part_a"
+width_w = "size.part_w"
+len_l = "size.l_38_60"
+flange_d = "flange_f"
+e_ab = "e_ab"
+e_d = "e_d"
+flange_t = "flange_t"
+recess_h = "size.recess_h"
+
+[[rows]]
+designs = ["atp-pulley"]
+match = "(?P<pulley>T60)(?P<belt>H\\d+)"
+data = "teeth.csv"
+find = "{pulley}"
+[rows.join.size]
+data = "widths.csv"
+find = "{belt}"
+[rows.values]
+od = "od"
+hub_d = "hub_d"
+belt_a = "size.part_a"
+width_w = "size.part_w"
+len_l = "size.l_38_60"
+e_ab = "e_ab"
+e_d = "e_d"
+recess_h = "size.recess_h"
+[rows.unchecked]
+flange_d = "no flange at 60 and 72 teeth: the flange features are suppressed"
+flange_t = "no flange at 60 and 72 teeth: the flange features are suppressed"
+
+[[rows]]
+designs = ["atp-pulley"]
+match = "(?P<pulley>T72)(?P<belt>H\\d+)"
+data = "teeth.csv"
+find = "{pulley}"
+[rows.join.size]
+data = "widths.csv"
+find = "{belt}"
+[rows.values]
+od = "od"
+hub_d = "hub_d"
+belt_a = "size.part_a"
+width_w = "size.part_w"
+len_l = "size.l_72"
+e_ab = "e_ab"
+e_d = "e_d"
+recess_h = "size.recess_h"
+[rows.unchecked]
+flange_d = "no flange at 60 and 72 teeth: the flange features are suppressed"
+flange_t = "no flange at 60 and 72 teeth: the flange features are suppressed"

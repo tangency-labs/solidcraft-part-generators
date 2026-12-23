@@ -1,0 +1,11 @@
+CSC10	CSC10: the rubber cover is not made here: 2019 US p.1130 prints only its outside diameter KC (32 for d 10), not its length or its openings
+CSC12	CSC12: the rubber cover is not made here: 2019 US p.1130 prints only its outside diameter KC (35 for d 12), not its length or its openings
+CSC14	CSC14: the rubber cover is not made here: 2019 US p.1130 prints only its outside diameter KC (40 for d 14), not its length or its openings
+CSC16	CSC16: the rubber cover is not made here: 2019 US p.1130 prints only its outside diameter KC (46 for d 16), not its length or its openings
+CSC20	CSC20: the rubber cover is not made here: 2019 US p.1130 prints only its outside diameter KC (58 for d 20), not its length or its openings
+UNKA15	UNKA15: d 15 is not listed for UNKA; listed: 10, 12, 14, 16, 20 (2019 US catalog p.1130)
+UNKW18	UNKW18: d 18 is not listed for UNKW; listed: 10, 12, 14, 16, 20 (2019 US catalog p.1130)
+UNKA010	UNKA010: did you mean UNKA10?
+CSC15	CSC15: d 15 is not listed for CSC; listed: 10, 12, 14, 16, 20 (2019 US catalog p.1130)
+UNKA16A	`UNKA16A` is not a MISUMI universal joints ordering code
+UNKW12-KC	`UNKW12-KC` is not a MISUMI universal joints ordering code

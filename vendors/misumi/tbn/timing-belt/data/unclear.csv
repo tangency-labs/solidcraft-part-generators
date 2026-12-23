@@ -1,0 +1,6 @@
+key,reason,source,page,status
+TBN194XL-050,the page prints a dot and a dash in the same cell,S1,1435,published
+TBN196XL-050,the page prints a dot and a dash in the same cell,S1,1435,published
+TBN198XL-050,the page prints a dot and a dash in the same cell,S1,1435,published
+TBN200XL-050,the page prints a dot and a dash in the same cell,S1,1435,published
+TBN-XL-019,"the XL table prints no width in mm for the code 019; 4.8 mm is printed only beside the MXL table",S1,1435,published

@@ -1,0 +1,11 @@
+key,p_min,p_max,l,b,m,depth,w,source,page,status
+5,3,5,10,5,M2,3,1.2,S1,1580,published
+6,4,6,10,5,M3,5,1.5,S1,1580,published
+6T,4,6,10,5,M2.6,4,1.5,S1,1580,published
+8,6,8,15,6,M5,8,1.8,S1,1580,published
+8T,6,8,15,6,M4,6,1.8,S1,1580,published
+10,7,10,15,8,M5,8,2.2,S1,1580,published
+12,7,12,15,8,M5,8,2.5,S1,1580,published
+13,8,13,22,8,M8,12,3,S1,1580,published
+16,10,16,22,10,M8,12,4,S1,1580,published
+20,13,20,30,10,M8,12,5,S1,1580,published

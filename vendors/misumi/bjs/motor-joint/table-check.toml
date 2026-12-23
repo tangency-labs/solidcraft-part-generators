@@ -1,0 +1,113 @@
+# p.811. Merged cells are read by their painted lines. M1, M2 and the depth column are read by eye (printed with words).
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 811
+pdf_page = 1
+key_template = "{printed}"
+row_pattern = '\*?(8A|8B|10A|10B|12A|12B|12C|15A|15B|20A|20B)'
+key_header = "No."
+header_y = [303, 314]
+body_y = [212, 298]
+key_x = [630, 645]
+region = [600, 210, 1110, 325]
+body_x = [648, 1035]
+shared_distance = 200
+merged_columns = ["d", "B1", "B2", "D1", "D2", "D3", "E", "F", "H1", "H2", "J", "K", "L", "N", "Q", "S", "T1", "T2", "W1", "W2", "X1", "X2", "Y1", "Y2", "PCD", "d1"]
+[table.header_x]
+M1 = [967, 968.5]
+M2 = [993.5, 995.5]
+[table.columns]
+d = "d"
+B1 = "B1"
+B2 = "B2"
+D1 = "D1"
+D2 = "D2"
+D3 = "D3"
+E = "E"
+F = "F"
+H1 = "H1"
+H2 = "H2"
+J = "J"
+K = "K"
+L = "L"
+N = "N"
+Q = "Q"
+S = "S"
+T1 = "T1"
+T2 = "T2"
+W1 = "W1"
+W2 = "W2"
+X1 = "X1"
+X2 = "X2"
+Y1 = "Y1"
+Y2 = "Y2"
+PCD = "P.C.D."
+d1 = "d1"
+M2 = "M2"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "M1"
+reason = "read by eye: row key, thread names and the depth with the word Through"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "depth"
+reason = "read by eye: row key, thread names and the depth with the word Through"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type table of p.811, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type table of p.811, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "unit_surface"
+reason = "the type table of p.811, read by eye"
+
+[[unchecked]]
+csv = "data/offered.csv"
+column = "sizes"
+reason = "the No. column and its footnote, read by eye"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed: ISO coarse"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pitch"
+reason = "not printed: ISO coarse"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed: ISO coarse"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "printed"
+reason = "the No. with its footnote mark, the row key"

@@ -1,0 +1,9 @@
+key,kind,material,surface,hardness,source,page,status
+JPQS,fixed,O1 tool steel or equivalent,None,60-63 HRC,S1,1580,published
+SJPQS,fixed,304 stainless steel or equivalent,None,,S1,1580,published
+GJPQS,fixed,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC,S1,1580,published
+CJPQS,fixed,440C or 420 stainless steel,None,50-55 HRC,S1,1580,published
+FPQS,free,O1 tool steel or equivalent,None,60-63 HRC,S1,1580,published
+GFPQS,free,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC,S1,1580,published
+SFPQS,free,304 stainless steel or equivalent,None,,S1,1580,published
+CFPQS,free,440C or 420 stainless steel,None,50-55 HRC,S1,1580,published

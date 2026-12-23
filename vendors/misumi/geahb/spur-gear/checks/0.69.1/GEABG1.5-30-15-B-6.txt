@@ -1,0 +1,22 @@
+== GEABG1.5-30-15-B-6
+PASS      one closed gear body                  spec         1  got          1           [S1 2019 US p.1480]
+PASS      toothed zone starts at x = 0          spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      L overall length                      spec        27  got    27.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      teeth on the x = 0 face               spec        30  got         30           [S1 2019 US p.1480]
+PASS      tooth thickness on the tip circle D   spec     1.106  got     1.1061  +-0.005  [S1 2019 US p.1480] involute, no backlash
+PASS      a tooth is centered on +Y             spec       yes  got        yes           [S1 2019 US p.1480] the page leaves the position open
+PASS      tooth flanks on the x = 0 face        spec        60  got         60           [S1 2019 US p.1480]
+PASS      flank distance from the involute      spec         0  got     0.0012  +-0.025  [S1 2019 US p.1480] module 1.5, 20 degrees
+PASS      G root diameter                       spec     41.25  got    41.2500  +-0.0001 [S1 2019 US p.1480]
+PASS      D tip diameter                        spec        48  got    48.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      P bore                                spec         6  got     6.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      teeth end at x = B                    spec       yes  got        yes           [S1 2019 US p.1480]
+PASS      H hub diameter at x = L               spec        35  got    35.0000  +-0.0001 [S1 2019 US p.1480] hub on the +X side
+PASS      no keyway                             spec         0  got          0           [S1 2019 US p.1480]
+PASS      l2 tapped hole axis from the hub end  spec       yes  got        yes           [S1 2019 US p.1480] x = 22
+GAP       bore of the tapped hole (tap drill)   spec not printed  got          -           [S1 2019 US p.1480] appearance, approximate; never checked
+PASS      one tapped hole                       spec         1  got          1           [S1 2019 US p.1480]
+PASS      M5 thread                             spec       yes  got        yes           [S1 2019 US p.1480]
+PASS      thread ends at the hub surface (+Y)   spec      17.5  got    17.4999  +-0.5    [S1 2019 US p.1480]
+PASS      thread starts at the bore or keyway   spec         3  got     2.9999  +-0.5    [S1 2019 US p.1480]
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

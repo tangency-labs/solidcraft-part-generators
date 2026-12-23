@@ -1,0 +1,68 @@
+id = "misumi.pjl.spring-plunger"
+name = "MISUMI micro spring pins and spring plungers, JJPPN and PJ types"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PJLR12-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Spring plunger", "Spring pin", "JJPPN", "PJLTP", "PJLH", "PJLR"]
+keywords = ["spring plunger", "plunger", "spring pin", "indexing", "hex socket", "tapped plunger", "JJPPN", "PJLTP", "PJHTP", "PJLH", "PJLR", "PJHR"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jjppn-pin"
+generator  = "jjppn-pin"
+pattern    = '^JJPPN(?P<size>\d{1,2})-(?P<tip>\d\.\d)(?:-NT(?P<nut>\d))?$'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", tip = "{tip}" }
+examples          = ["JJPPN4-3.5", "JJPPN2-1.5"]
+negative_examples = ["JJPPN4", "PJLTP12-20"]
+
+[[declares.matches]]
+id         = "pjtp-plunger"
+generator  = "pjtp-plunger"
+pattern    = '^(?P<kind>PJLTP|PJHTP)(?P<size>\d{1,2})-(?P<stroke>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { kind = "{kind}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PJLTP12-20", "PJHTP16-15"]
+negative_examples = ["PJLTP12", "PJLR12-10"]
+
+[[declares.matches]]
+id         = "pjlh-plunger"
+generator  = "pjlh-plunger"
+pattern    = '^(?P<kind>PJLH)(?P<size>\d{1,2})-(?P<stroke>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { kind = "{kind}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PJLH8-3"]
+negative_examples = ["PJLH8", "PJLTP12-20"]
+
+[[declares.matches]]
+id         = "pjr-plunger"
+generator  = "pjr-plunger"
+pattern    = '^(?P<kind>PJLR|PJHR)(?P<size>\d{1,2})-(?P<stroke>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { kind = "{kind}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PJHR10-10", "PJLR12-10"]
+negative_examples = ["PJHR10", "PJLH10-5"]
+
+[inputs]
+size = { min = 2, max = 20 }
+
+[guarantee]
+not_guaranteed = [
+  "Every part is drawn with the pin fully out and no spring; the loads are text in the part description only and are not modeled.",
+  "Appearance, scaled from the page's drawings and never dimension-checked: the rod of JJPPN under the spring (no letter; 1, 1.7, 2.4 and 2.9 mm for M2 to M5, so on M5 it is narrower than d1 although drawn alike), the diameter of the reduced far end of the PJ plungers, and the depth of the hex socket of PJLR and PJHR.",
+  "Left out because the page prints no size: the hex socket B of PJLTP and PJHTP at the far end, and both hex sockets of PJLH, B2 at the pin end around the pin and B1 at the far end (no depth is drawn), the round pin nose of PJLH (the pin ends flat), all chamfers, and the drill point and drill depth beyond the thread in the pin end.",
+  "PJLH bodies and the M2 sleeve of JJPPN are plain cylinders at M: the page prints no coarse pitch for them. The drill of the tapped pin end is the usual tap drill, which is not printed.",
+  "JJPPN is one body; the clearance between pin and sleeve is not printed and is filled, and the collar flats are turned as we chose. Nuts (NT1, NT2) are not offered."
+]

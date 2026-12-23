@@ -1,0 +1,205 @@
+# The profile tables of pp.1444-1445 (one PDF spread), read by the printed text positions. The teeth ranges and widths stand in merged
+# cells and are pinned, as is H of the open S3M, S5M and S8M (its cell starts left of its column), in tests/test_misumi_tbo.py as typed from the page.
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1445
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Belt"
+row_filter = {key = ["open-XL", "open-L", "open-H", "open-T5", "open-T10", "open-AT5", "open-AT10"]}
+region = [612, 450, 760, 512]
+header_y = [506, 510]
+body_y = [452, 500]
+key_x = [612, 635]
+shared_distance = 3
+anchors = ["2", "L"]
+[table.columns]
+pitch = "Pitch"
+H = "H"
+h = "h"
+i = "i"
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1444
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Belt"
+row_filter = {key = ["long-L", "long-H", "long-T5", "long-T10", "long-AT5", "long-AT10"]}
+region = [45, 392, 185, 450]
+header_y = [444, 448]
+body_y = [394, 434]
+key_x = [45, 70]
+shared_distance = 3
+anchors = ["2", "L"]
+[table.columns]
+pitch = "Pitch"
+H = "H"
+h = "h"
+i = "i"
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1444
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Type of Belt"
+row_filter = {key = ["long-S5M", "long-S8M"]}
+region = [45, 340, 215, 380]
+header_y = [374, 380]
+body_y = [342, 372]
+key_x = [45, 75]
+shared_distance = 3
+anchors = ["Ra", "Lr"]
+[table.columns]
+pitch = "Pitch"
+H = "H"
+h = "h"
+i = "i"
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1445
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Belt"
+row_filter = {key = ["open-S3M"]}
+region = [868, 465, 1030, 504]
+header_y = [499, 503]
+body_y = [466, 486]
+key_x = [868, 890]
+shared_distance = 3
+anchors = ["Ra", "Lr", "PLD"]
+[table.columns]
+pitch = "Pitch"
+h = "h"
+i = "i"
+[table.value_templates]
+i = "{i} ({i_pu})"
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1445
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Belt"
+row_filter = {key = ["open-S5M", "open-S8M"]}
+region = [868, 465, 1030, 504]
+header_y = [499, 503]
+body_y = [466, 486]
+key_x = [868, 890]
+shared_distance = 3
+anchors = ["Ra", "Lr", "PLD"]
+[table.columns]
+pitch = "Pitch"
+h = "h"
+i = "i"
+[table.value_templates]
+i = "{i} ({i_pu})"
+h = "{h} ({h_pu})"
+
+[[table]]
+csv = "data/profiles.csv"
+source = "S1"
+page = 1445
+pdf_page = 1
+key_template = "{belt}"
+row_pattern = '[A-Z]+[0-9]*M?'
+key_header = "Belt"
+row_filter = {key = ["open-P5M", "open-P8M"]}
+region = [868, 426, 1000, 452]
+header_y = [443, 451]
+body_y = [427, 440]
+key_x = [868, 890]
+shared_distance = 3
+anchors = ["˜", "PLD"]
+[table.columns]
+pitch = "Pitch"
+H = "H"
+h = "h"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "key"
+reason = "the row name of this repository"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "series"
+reason = "the table the row stands in"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "belt"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "H_pu"
+reason = "printed in parentheses beside H and compared there; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "h_pu"
+reason = "compared with h in one cell; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "i_pu"
+reason = "compared with i in one cell; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "teeth_min"
+reason = "a range in a merged cell; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/profiles.csv"
+column = "teeth_max"
+reason = "a range in a merged cell; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "key"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "belt"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "code"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "width_mm"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "rubber"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "polyurethane"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "long"
+reason = "the width rows and their dashes stand in merged cells; pinned in tests/test_misumi_tbo.py"

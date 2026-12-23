@@ -1,0 +1,9 @@
+key,value,source,page,status
+chamfer,0.5,S1,1580,published
+relief_width,1,S1,1580,published
+relief_less,0.2,S1,1580,published
+angle,60,S1,1580,published
+rc_radius,0.5,S1,1581,published
+rc_gap,2,S1,1581,published
+lac_round_d,8,S1,1581,published
+lac_diamond_d,10,S1,1581,published

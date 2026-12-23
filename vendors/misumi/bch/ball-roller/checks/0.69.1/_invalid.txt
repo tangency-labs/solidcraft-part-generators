@@ -1,0 +1,5 @@
+BCHG32	BCHG32: No. 32 is not listed for BCHG; listed: 24 (2019 US catalog p.1201)
+BCHW21	BCHW21: No. 21 is not listed for BCHW; listed: 20, 26 (2019 US catalog p.1201)
+BUHL300	BUHL300: overall length 300 is not listed for BUHL; listed: 200, 400, 600 (2019 US catalog p.1200)
+BCHO032	BCHO032: did you mean BCHO32?
+BUHA1200	BUHA1200: overall length 1200 is not listed for BUHA; listed: 200, 400, 600 (2019 US catalog p.1200)

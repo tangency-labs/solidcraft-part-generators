@@ -1,0 +1,46 @@
+# The link bar: one row per D; the slide plate: one row per D. Scaled values come from their own tables.
+[[rows]]
+designs = ["link-bar"]
+data = "link_sizes.csv"
+[rows.join.scaled]
+data = "link_scaled.csv"
+key = "{key}"
+find = "{D}"
+[rows.values]
+pin_d = "D"
+boss_d = "V"
+groove_d = "d"
+collar_d = "H"
+flat_w = "W"
+spigot_d = "P"
+thread_m = "M"
+bar_b = "B"
+bar_t = "T"
+screw_e = "E"
+reach_g = "G"
+screw_n = "N"
+tap_d = 'thread(item(screw, 0, " "))'
+end_a = "H/2 + end_add"
+groove_w = "scaled.groove_w"
+land_w = "scaled.land_w"
+
+[[rows]]
+designs = ["slide-plate"]
+data = "slide_sizes.csv"
+[rows.join.scaled]
+data = "slide_scaled.csv"
+key = "{key}"
+find = "{D}"
+[rows.values]
+bore_d = "D"
+len_a = "A"
+wid_b = "B"
+height_h = "H"
+slot_f = "F"
+slot_e = "E"
+slot_w = "G"
+thick_t = "T"
+tab_c = "C"
+slot_j = "J"
+hole_x = "hole_x"
+tab_r = "scaled.R"

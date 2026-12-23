@@ -1,0 +1,311 @@
+# Which data column each recipe parameter stands for (tools/row-check).
+
+[[rows]]
+designs = ["mushroom-knob"]
+match = 'NMM(?P<K>\d+-\d+)'
+data = "mushroom.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "item(K, 1, '-')"
+[rows.unchecked]
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["mushroom-knob"]
+match = 'NMF(?P<K>\d+-\d+)'
+data = "mushroom.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "item(K, 1, '-')"
+lf = "Lf"
+
+[[rows]]
+designs = ["butterfly-knob"]
+match = 'NWGMC(?P<K>\d+)'
+data = "butterfly.csv"
+key = "{key}"
+find = "{K}"
+[rows.join.fixed_h]
+data = "butterfly_drawing.csv"
+key = "{key}"
+find = "head_h"
+[rows.join.fixed_boss_s]
+data = "butterfly_drawing.csv"
+key = "{key}"
+find = "boss_s"
+[rows.join.fixed_boss_d]
+data = "butterfly_drawing.csv"
+key = "{key}"
+find = "boss_d"
+[rows.join.fixed_span]
+data = "butterfly_drawing.csv"
+key = "{key}"
+find = "span"
+[rows.join.fixed_thick]
+data = "butterfly_drawing.csv"
+key = "{key}"
+find = "thick"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "fixed_h.value"
+boss_d = "fixed_boss_d.value"
+span = "fixed_span.value"
+boss_s = "fixed_boss_s.value"
+thick = "fixed_thick.value"
+
+[[rows]]
+designs = ["wing-knob"]
+match = 'NWGM(?P<K>\d+-\d+)'
+data = "wing.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "item(K, 1, '-')"
+boss_s = "S"
+wing_b = "B"
+[rows.unchecked]
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["wing-knob"]
+match = 'NWGF(?P<K>\d+-\d+)'
+data = "wing.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "item(K, 1, '-')"
+boss_s = "S"
+wing_b = "B"
+lf = "Lf"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NTM(?P<K>\d+)'
+data = "three.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "3"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NTLF(?P<K>\d+)'
+data = "three.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "3"
+lf = "Lf"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NKPM(?P<K>\d+)'
+data = "star.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "4"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NKPF(?P<K>\d+)'
+data = "star.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "4"
+lf = "Lf"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NCRM(?P<K>\d+)'
+data = "cross.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "4"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NCRF(?P<K>\d+)'
+data = "cross.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "4"
+lf = "Lf"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NPEM(?P<K>\d+)'
+data = "five.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "5"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NPEF(?P<K>\d+)'
+data = "five.csv"
+key = "{key}"
+find = "{K}"
+[rows.join.boss]
+data = "five_tapped_boss.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H1"
+boss_d = "d"
+outer_d = "D"
+boss_s = "boss.S"
+lobes = "5"
+lf = "Lf"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+bottom_d = "appearance, approximate: a part of D, data/appearance.csv"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NHM(?P<K>\d+)'
+data = "six.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "6"
+bottom_d = "D1"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NHMS(?P<K>\d+)'
+data = "six.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "0"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "6"
+bottom_d = "D1"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"
+lf = "a threaded knob has no tapped hole: the hole features are suppressed"
+
+[[rows]]
+designs = ["lobed-knob"]
+match = 'NHF(?P<K>\d+)'
+data = "six.csv"
+key = "{key}"
+find = "{K}"
+[rows.values]
+thread_m = "item(K, 0, '-')"
+tapped = "1"
+head_h = "H"
+boss_d = "d"
+outer_d = "D"
+boss_s = "S"
+lobes = "6"
+bottom_d = "D1"
+lf = "Lf"
+[rows.unchecked]
+notch_k = "appearance, approximate: data/appearance.csv (checked by tests/test_misumi_nmm.py)"

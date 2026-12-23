@@ -1,0 +1,4 @@
+key,answer
+JMCG1B,No. 1 is printed in white only; write JMCG1W
+JMCG1,No. 1 is written with its color letter; write JMCG1W
+JMCG2,No. 2 is printed in black and in white; write JMCG2B or JMCG2W

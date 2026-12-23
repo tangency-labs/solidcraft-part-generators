@@ -1,0 +1,11 @@
+key,shape,material,page,status,source
+BCHG,milled threaded stud,"52100 bearing steel ball; 1018 carbon steel spacer; SCM415 body and stud",1201,published,S1
+BCHO,milled threaded stud,"52100 bearing steel ball; 1018 carbon steel spacer; SCM415 body and stud",1201,published,S1
+BCHT,milled threaded stud,"52100 bearing steel ball; low carbon steel spacer; SCM415 body; 4137 stud",1201,published,S1
+BCHW,press-fit with spring,"52100 bearing steel ball; low carbon steel body and frame; ASTM A228 spring",1201,published,S1
+BCHY,press formed flange,"SWRM12 ball; low carbon steel body",1201,published,S1
+BCHC,press formed screw mounted,"SWRM12 ball; low carbon steel spacer; 304 stainless steel body",1201,published,S1
+BCHE,press formed screw mounted,"SWRM12 ball; low carbon steel spacer; 304 stainless steel body",1201,published,S1
+BCHH,press formed threaded stud,"SWRM12 ball; low carbon steel spacer and body; 1018 stud",1201,published,S1
+BUHL,unit with hex head stud rollers BCHL16,"6063 aluminum frame, clear anodized; 304 stainless rollers, 440C balls",1200,published,S1
+BUHA,unit with press-fit rollers BCHA24,"6063 aluminum frame, clear anodized; 304 stainless rollers, 440C balls",1200,published,S1

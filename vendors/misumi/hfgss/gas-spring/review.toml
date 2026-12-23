@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "835f155abf26a8718af0f4c4d024c4beb754d9a4"
+sources_hash = "sha256:5cc9bc3bcdeb60d8e10f05b656059ba9919625abda2ae873ef5a9e392bae0cac"
+method = "Rendered the 2019 US p.2560 spread from the manufacturer's PDF and read the tables and every drawing at up to 20x, and wrote down sizes, the faces each length starts from, hole positions and the one-sided parts before opening the data. Then compared every data cell, the code reader, the recipes and the checker with that reading. Read the vector paths to scale each unprinted size by its own drawing and direction. Printed values all agreed; the unprinted sizes were corrected. No geometry was built and no design was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "HFGSS table: strokes 40 to 150, Lmax 106 to 326, weights 49 to 113 g, 126 % and 128 % at 150."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "20 to 400 N in 10 N steps for all strokes; the example writes N300."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "L and (L-Stroke) end at the tips' base faces, not at the eye centers; rod 6, cylinder 15."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Tips A, B and C: every label and the face it starts from. B and C are one-sided."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "FRGSS table: forces per stroke, Lmax, M, A 18, B 8 and weights."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "FRGSS tips. Tip A ends 25 from the base face, 7 past the eye center."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "HFBRA: all labels and mass 10 g. The printed 8 spans a circle drawn as large as the 10 top of the plate; the print is used and this is declared."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "HFBRB: all labels and mass 55 g. Along the pin: head 4, wall 2.5, spacer 3, 7, spacer 3, wall 2.5, washer 2.5, then nut and pin end inside the reference 30."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "Unprinted sizes rescaled per drawing and direction, ball-joint necks no longer take the stud size, HFGSS cylinder end bosses left out. Tap drill bores are standard sizes, not from the page."

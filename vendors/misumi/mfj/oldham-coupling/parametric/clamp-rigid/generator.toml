@@ -1,0 +1,31 @@
+format = "solidcraft-generator/2"
+id = "mfj-clamp-rigid"
+name = "MISUMI MFJCGWK Oldham couplings, high rigidity, clamping"
+license = "CC0-1.0"
+model = "clamp-rigid.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MFJCGWK"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+d1_code = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+d2_code = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+alts = { type = "text", min = 1, max = 16, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{d1_code}\-{d2_code}[\-{alts}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."45"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."55"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"

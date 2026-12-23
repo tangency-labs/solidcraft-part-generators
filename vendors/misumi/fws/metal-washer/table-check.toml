@@ -1,0 +1,119 @@
+# p.2311 (left of this file's page 1 is p.2310): the KC keyway table. The key is b, different in every row.
+
+[[table]]
+csv = "data/keyway.csv"
+source = "S1"
+page = 2311
+pdf_page = 1
+key_template = "{b}"
+row_pattern = '[0-9]+'
+key_header = "b"
+region = [690, 200, 800, 280]
+header_y = [272, 280]
+body_y = [203, 271]
+key_x = [720, 733]
+[table.columns]
+"t" = "T"
+"gap" = "D-V"
+[table.rules.gap]
+literal_suffix = " or More"
+
+[[unchecked]]
+csv = "data/keyway.csv"
+column = "v_to"
+reason = "Upper end of a V range cell printed with a range mark the text layer encodes as another glyph; transcribed."
+
+[[unchecked]]
+csv = "data/tolerance_gaps.csv"
+column = "gap"
+reason = "Each cell is D-V, the at-least sign and the number as separate text pieces; transcribed."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "grade"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "d_max"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "wall"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "t_min"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/diameters.csv"
+column = "from"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/diameters.csv"
+column = "to"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/diameters.csv"
+column = "step"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/diameters.csv"
+column = "t_min"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/diameters.csv"
+column = "t_max"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "from"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "to"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/bores.csv"
+column = "step"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/walls.csv"
+column = "wall"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/walls.csv"
+column = "d_to"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/walls.csv"
+column = "less"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "value"
+reason = "Printed in notes, footnotes or a range cell, not in a keyed row; transcribed and tested at its limits."

@@ -1,0 +1,22 @@
+# MISUMI universal joints, 2019 US p.1130: every made code, and what is refused.
+UNKA10
+UNKA12
+UNKA14
+UNKA16
+UNKA20
+UNKW10
+UNKW12
+UNKW14
+UNKW16
+UNKW20
+!CSC10  # only the outside diameter of the cover is printed
+!CSC12  # only the outside diameter of the cover is printed
+!CSC14  # only the outside diameter of the cover is printed
+!CSC16  # only the outside diameter of the cover is printed
+!CSC20  # only the outside diameter of the cover is printed
+!UNKA15  # d not listed
+!UNKW18  # d not listed
+!UNKA010  # leading zero
+!CSC15  # d not listed
+!UNKA16A  # no such suffix
+!UNKW12-KC  # no alterations are printed

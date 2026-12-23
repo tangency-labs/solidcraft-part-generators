@@ -1,0 +1,4 @@
+key,a_w,b_pitch,e_pos,g_w,h_pitch,l_t,d1_w,d1_l,d2,base_d,strike_t,height,strike_h,total,tip,retention_kgf,latching_kgf,mass_g,color,source,page,status
+JMCG1W,26,18,6,24.5,17,2.5,3.3,6,3.3,12,2.5,7.5,7.5,21.5,12.5,1.3,1.7,2,white,S1,3270,published
+JMCG2B,24,17,7,22,15.5,2,2.5,5.5,2.5,12,2.5,7.5,7.5,21.5,12.5,2.3,2.8,1.5,black,S1,3270,published
+JMCG2W,24,17,7,22,15.5,2,2.5,5.5,2.5,12,2.5,7.5,7.5,21.5,12.5,2.3,2.8,1.5,white,S1,3270,published

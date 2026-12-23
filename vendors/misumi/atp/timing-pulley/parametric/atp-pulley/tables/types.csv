@@ -1,0 +1,8 @@
+key,material,surface,max_teeth
+ATPA,"7075 aluminum alloy, flanges aluminum alloy",clear anodize,36
+ATPB,"7075 aluminum alloy, flanges aluminum alloy",black anodize,36
+ATPK,"7075 aluminum alloy, flanges aluminum alloy",hard clear anodize,36
+ATPN,"7075 aluminum alloy, flanges aluminum alloy",electroless nickel plating,36
+ATPT,"1045 carbon steel or equivalent, flanges low carbon steel",none,72
+ATP,"1045 carbon steel or equivalent, flanges low carbon steel",black oxide,72
+ATPP,"1045 carbon steel or equivalent, flanges low carbon steel",electroless nickel plating,72

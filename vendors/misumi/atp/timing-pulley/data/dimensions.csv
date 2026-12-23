@@ -1,0 +1,11 @@
+key,value,unit,source,page,status
+flange_margin,2.5,mm,S1,2019 US p.1360,labelled
+screw_from_end_b,8,mm,S1,2019 US p.1360,labelled
+screw_from_end_d,15,mm,S1,2019 US p.1360,labelled
+screw_angle,120,deg,S1,2019 US p.1360,labelled
+j_min,3,mm,S1,2019 US p.1360,labelled
+j_margin,3,mm,S1,2019 US p.1360,labelled
+s_min,3,mm,S1,2019 US p.1360,labelled
+s_max,28,mm,S1,2019 US p.1360,labelled
+st_margin,3,mm,S1,2019 US p.1360,labelled
+step_min,2,mm,S1,2019 US p.1360,labelled

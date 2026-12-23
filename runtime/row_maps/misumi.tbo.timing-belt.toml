@@ -1,0 +1,9 @@
+# One row per belt type and width code; length and H are sent by the reader.
+[[rows]]
+designs = ["tbo"]
+data = "widths.csv"
+key = "{key}"
+[rows.values]
+belt = "belt"
+width = "code"
+belt_w = "width_mm"

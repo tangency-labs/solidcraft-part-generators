@@ -1,0 +1,82 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text, printed dimension tables and drawings). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD."
+
+[[source]]
+id = "S1"
+sha256 = "2a2f36454c8d06e28a5d5418faf69d90313a60aa7963dbb89be3afbc3123ff19"
+catalogue = "MISUMI FA catalog 2019 US: Micro Spring Pins / Spring Plungers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1760.pdf"
+pages = "1760 and 1761 (one spread)"
+
+[[dimension]]
+id = 1
+item = "JJPPN sizes, stroke and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1760 Micro Spring Pins"
+status = "labelled"
+note = "data/jjppn.csv"
+
+[[dimension]]
+id = 2
+item = "PJLTP and PJHTP sizes and loads by M and stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1760 Tapped Spring Plunger"
+status = "labelled"
+note = "data/pjtp.csv"
+
+[[dimension]]
+id = 3
+item = "PJLH sizes and loads by M and stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1761 Spring Plungers with Hex Socket"
+status = "labelled"
+note = "data/pjlh.csv"
+
+[[dimension]]
+id = 4
+item = "PJLR and PJHR sizes and loads by M and stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1761 Spring Plungers, Hex Nose"
+status = "labelled"
+note = "data/pjr.csv"
+
+[[dimension]]
+id = 5
+item = "Types, loads and pin surface"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1760-1761 material tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Drawing measurements for the JJPPN rod under the spring, the reduced far ends and the hex socket depth"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "1760-1761 drawings"
+status = "approximate"
+note = "data/figure.csv; appearance only, never checked"
+
+[[dimension]]
+id = 7
+item = "Tap drill of the tapped pin ends"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1760 (not printed)"
+status = "approximate"
+note = "data/appearance.csv"

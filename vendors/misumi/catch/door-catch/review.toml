@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "14ae509d62a23935469725bd17468eedd3bf225d"
+sources_hash = "sha256:d345e47aa97cbae7840992e6f7659f76e5712ccc97237ce82d9619145aa2e228"
+method = "Page 3270 rendered and read before the generator's data or notes were opened, then every cell of data/ compared with that reading. The MGCCU drawing was also measured from its vector paths: recess corners, end height and recess floor, end arc. No geometry was built in SolidCraft. Afterwards only the note of row 9 in sources.toml changed, to say what the check compares; data/ is unchanged and the hash was updated for that note."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Body 29, 15, 11.2; ears 45, 9 high; wall holes 4 at 36 and 5 up; base 1.5 thick and 12 deep; wall 2.5; slot 4 wide with its round end center 7 from the back face."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "51, 16, 1.5, 40, 3.5 through and 6.7 countersink; no angle is printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "MGCC1 to 4: 1.0, 1.4, 2.0, 3.3 kgf; 21, 22, 24, 25 g; black, gray, white, white."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "63.2, 15, 38, 28, 5.3, 2, 11, 6.5, 4.2 and (10.6). The vectors put both the end of the slope and the recess floor 2 above the back face. The hole is a 6.5 circle cut by flats 4.2 apart."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "MGCCU1: 1 kgf, 14 g."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "A, B, E, G, H, L, d1, d2, forces, mass and color of 1W, 2B and 2W."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "12, 2.5, 7.5, 7.5, 21.5 and 12.5 end at the features the model uses."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "No. 1 is printed in white only; No. 2 in black and in white."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "The corners of radius 5 at the inner end of the MGCCU screw recess have no printed radius and were a formula of two printed sizes without a mention in not_guaranteed. Now their own row in data/appearance.csv (5.10 pt at 1.0205 pt per mm on the drawn curves) and named as not guaranteed. The MGCCU end set of 2.0 agrees with the drawn arc."

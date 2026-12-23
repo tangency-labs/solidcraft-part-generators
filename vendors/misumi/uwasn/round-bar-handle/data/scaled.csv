@@ -1,0 +1,9 @@
+key,value,source,page,status,note
+ugfn_bend,9.7,S1,3240,derived,"bend centerline radius, smallest scaling"
+uwasn_bend,6.9,S1,3241,derived,"bend centerline radius, smallest scaling"
+uwang_bend,14.5,S1,3241,derived,"bend centerline radius, smallest scaling"
+tab_corner,5,S1,3241,derived,outer corner radius of the tab
+ped_end,8,S1,3241,approximate,end radius of the pedestal (half its width)
+sink_angle,90,S1,3241,approximate,countersink angle in degrees
+usast_tab_corner,5,S1,3241,derived,outer corner radius of the tab
+usast_section_r,2.9,S1,3241,approximate,"corner radius of the oval grip section, taken from the top view; drawn inside the printed 12 x 8"

@@ -1,0 +1,7 @@
+key,type,no,rollers,source,page,status
+BUHL200,BUHL,200,4,S1,1200,published
+BUHL400,BUHL,400,8,S1,1200,published
+BUHL600,BUHL,600,12,S1,1200,published
+BUHA200,BUHA,200,4,S1,1200,published
+BUHA400,BUHA,400,8,S1,1200,published
+BUHA600,BUHA,600,12,S1,1200,published

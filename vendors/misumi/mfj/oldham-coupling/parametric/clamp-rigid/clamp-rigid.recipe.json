@@ -1,0 +1,1120 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "MFJCGWK",
+    "unit": "text",
+    "comment": "Ordering type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "45",
+    "unit": "text",
+    "comment": "D as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1_code",
+    "expression": "15",
+    "unit": "text",
+    "comment": "d1 as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2_code",
+    "expression": "20",
+    "unit": "text",
+    "comment": "d2 as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alts_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Alterations, or NONE"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1",
+    "expression": "15",
+    "unit": "mm",
+    "comment": "Bore d1"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2",
+    "expression": "20",
+    "unit": "mm",
+    "comment": "Bore d2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b1",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "d1 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t1",
+    "expression": "2.3",
+    "unit": "mm",
+    "comment": "d1 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b2",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "d2 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t2",
+    "expression": "2.8",
+    "unit": "mm",
+    "comment": "d2 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D",
+    "expression": "45",
+    "unit": "mm",
+    "comment": "Coupling outer diameter D"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "46",
+    "unit": "mm",
+    "comment": "Overall length L"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "l",
+    "expression": "16.2",
+    "unit": "mm",
+    "comment": "Hub length without the tongue"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "F",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "Screw axis from the outer end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "M",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "Screw thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d3",
+    "expression": "22.5",
+    "unit": "mm",
+    "comment": "Printed spacer bore d3"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw",
+    "expression": "8.4",
+    "unit": "mm",
+    "comment": "Hub tongue width, scaled from the drawing (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th",
+    "expression": "7.3",
+    "unit": "mm",
+    "comment": "Hub tongue length, scaled from the drawing (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Hub face to spacer face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "T",
+    "expression": "13.6",
+    "unit": "mm",
+    "comment": "Spacer thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D1",
+    "expression": "45",
+    "unit": "mm",
+    "comment": "Spacer diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dim_W",
+    "expression": "8.4",
+    "unit": "mm",
+    "comment": "Spacer slot width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_g",
+    "expression": "7.3",
+    "unit": "mm",
+    "comment": "Spacer slot depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "A",
+    "expression": "14.5",
+    "unit": "mm",
+    "comment": "Clamp screw axis from the shaft axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit",
+    "expression": "1.5",
+    "unit": "mm",
+    "comment": "Slit width, scaled (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "5.4",
+    "unit": "mm",
+    "comment": "Screw clearance bore, scaled (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cbore_d",
+    "expression": "8.5",
+    "unit": "mm",
+    "comment": "Screw head bore, scaled (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seat",
+    "expression": "7.4",
+    "unit": "mm",
+    "comment": "Head seat from the slit plane, scaled (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "relief_d",
+    "expression": "3.9",
+    "unit": "mm",
+    "comment": "Hole at the slit end, scaled from the drawing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "relief_x",
+    "expression": "12.8",
+    "unit": "mm",
+    "comment": "Its axis from the outer end, scaled from the drawing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_x",
+    "expression": "12.1",
+    "unit": "mm",
+    "comment": "Ring groove from the outer end, scaled from the drawing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_w",
+    "expression": "1.4",
+    "unit": "mm",
+    "comment": "Ring groove width, scaled from the drawing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_d",
+    "expression": "35",
+    "unit": "mm",
+    "comment": "Diameter left in the ring groove, scaled from the drawing"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Oldham coupling"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Body",
+    "diameter": "D",
+    "height": "groove_x",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Hub1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Neck",
+    "diameter": "groove_d",
+    "height": "groove_w",
+    "base": [
+     "groove_x",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Flange",
+    "diameter": "D",
+    "height": "l+th-groove_x-groove_w",
+    "base": [
+     "groove_x+groove_w",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1SidePlus",
+    "length": "th+1",
+    "width": "2*D",
+    "height": "D",
+    "corner": [
+     "l",
+     "-D",
+     "tw/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1SideMinus",
+    "length": "th+1",
+    "width": "2*D",
+    "height": "D",
+    "corner": [
+     "l",
+     "-D",
+     "-tw/2-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Relief",
+    "diameter": "d3",
+    "height": "th+1",
+    "base": [
+     "l",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Bore",
+    "diameter": "d1",
+    "height": "l+1",
+    "base": [
+     -1,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Body",
+    "diameter": "D",
+    "height": "groove_x",
+    "base": [
+     "L-groove_x",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Hub2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Neck",
+    "diameter": "groove_d",
+    "height": "groove_w",
+    "base": [
+     "L-groove_x-groove_w",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Flange",
+    "diameter": "D",
+    "height": "l+th-groove_x-groove_w",
+    "base": [
+     "L-l-th",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2SidePlus",
+    "length": "th+1",
+    "width": "D",
+    "height": "2*D",
+    "corner": [
+     "L-l-th-1",
+     "tw/2",
+     "-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2SideMinus",
+    "length": "th+1",
+    "width": "D",
+    "height": "2*D",
+    "corner": [
+     "L-l-th-1",
+     "-tw/2-D",
+     "-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Relief",
+    "diameter": "d3",
+    "height": "th+1",
+    "base": [
+     "L-l-th-1",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Bore",
+    "diameter": "d2",
+    "height": "l+1",
+    "base": [
+     "L-l",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpacerBody",
+    "diameter": "D1",
+    "height": "T",
+    "base": [
+     "l+gap",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Spacer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpacerBore",
+    "diameter": "d3",
+    "height": "T+2",
+    "base": [
+     "l+gap-1",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpacerSlot1",
+    "length": "slot_g+1",
+    "width": "2*D1",
+    "height": "dim_W",
+    "corner": [
+     "l+gap-1",
+     "-D1",
+     "-dim_W/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpacerSlot2",
+    "length": "slot_g+1",
+    "width": "dim_W",
+    "height": "2*D1",
+    "corner": [
+     "l+gap+T-slot_g",
+     "-dim_W/2",
+     "-D1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Hub1KeywayProfile",
+    "offset": "-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0.7071067811865475*b1/2",
+      "0.7071067811865475*b1/2"
+     ],
+     [
+      "0.7071067811865475*(b1/2-(d1/2+t1))",
+      "0.7071067811865475*((d1/2+t1)+b1/2)"
+     ],
+     [
+      "-0.7071067811865475*((d1/2+t1)+b1/2)",
+      "0.7071067811865475*((d1/2+t1)-b1/2)"
+     ],
+     [
+      "-0.7071067811865475*b1/2",
+      "-0.7071067811865475*b1/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "l+1",
+    "name": "Hub1Keyway",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Hub2KeywayProfile",
+    "offset": "L-l"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0.7071067811865475*b2/2",
+      "0.7071067811865475*b2/2"
+     ],
+     [
+      "0.7071067811865475*(b2/2-(d2/2+t2))",
+      "0.7071067811865475*((d2/2+t2)+b2/2)"
+     ],
+     [
+      "-0.7071067811865475*((d2/2+t2)+b2/2)",
+      "0.7071067811865475*((d2/2+t2)-b2/2)"
+     ],
+     [
+      "-0.7071067811865475*b2/2",
+      "-0.7071067811865475*b2/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "l+1",
+    "name": "Hub2Keyway",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1Slit",
+    "length": "relief_x+1",
+    "width": "slit",
+    "height": "2*D",
+    "corner": [
+     -1,
+     "-slit/2",
+     "-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1SlitEnd",
+    "diameter": "relief_d",
+    "height": "2*D",
+    "base": [
+     "relief_x",
+     0,
+     "-D"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Thread",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "F",
+     "-D",
+     "A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Clearance",
+    "diameter": "clear_d",
+    "height": "seat",
+    "base": [
+     "F",
+     0,
+     "A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1HeadBore",
+    "diameter": "cbore_d",
+    "height": "D",
+    "base": [
+     "F",
+     "seat",
+     "A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Thread2",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "F",
+     0,
+     "-A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Clearance2",
+    "diameter": "clear_d",
+    "height": "seat",
+    "base": [
+     "F",
+     "-seat",
+     "-A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1HeadBore2",
+    "diameter": "cbore_d",
+    "height": "D",
+    "base": [
+     "F",
+     "-seat-D",
+     "-A"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2Slit",
+    "length": "relief_x+1",
+    "width": "2*D",
+    "height": "slit",
+    "corner": [
+     "L-relief_x",
+     "-D",
+     "-slit/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2SlitEnd",
+    "diameter": "relief_d",
+    "height": "2*D",
+    "base": [
+     "L-relief_x",
+     "-D",
+     0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Thread",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "L-F",
+     "-A",
+     0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Clearance",
+    "diameter": "clear_d",
+    "height": "seat",
+    "base": [
+     "L-F",
+     "-A",
+     "-seat"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2HeadBore",
+    "diameter": "cbore_d",
+    "height": "D",
+    "base": [
+     "L-F",
+     "-A",
+     "-seat-D"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Thread2",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "L-F",
+     "A",
+     "-D"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Clearance2",
+    "diameter": "clear_d",
+    "height": "seat",
+    "base": [
+     "L-F",
+     "A",
+     0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2HeadBore2",
+    "diameter": "cbore_d",
+    "height": "D",
+    "base": [
+     "L-F",
+     "A",
+     "seat"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "part_type",
+     "size_code",
+     "d1_code",
+     "d2_code",
+     "alts_code",
+     "d1",
+     "d2",
+     "b1",
+     "t1",
+     "b2",
+     "t2",
+     "D",
+     "L",
+     "l",
+     "F",
+     "M",
+     "d3",
+     "tw",
+     "th",
+     "gap",
+     "T",
+     "D1",
+     "dim_W",
+     "slot_g",
+     "A",
+     "slit",
+     "clear_d",
+     "cbore_d",
+     "seat",
+     "relief_d",
+     "relief_x",
+     "groove_x",
+     "groove_w",
+     "groove_d"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "45",
+    "values": {
+     "param:D": "45",
+     "param:L": "46",
+     "param:l": "16.2",
+     "param:F": "6",
+     "param:M": "5",
+     "param:d3": "22.5",
+     "param:tw": "8.4",
+     "param:th": "7.3",
+     "param:gap": "0",
+     "param:T": "13.6",
+     "param:D1": "45",
+     "param:dim_W": "8.4",
+     "param:slot_g": "7.3",
+     "param:A": "14.5",
+     "param:slit": "1.5",
+     "param:clear_d": "5.4",
+     "param:cbore_d": "8.5",
+     "param:seat": "7.4",
+     "param:relief_d": "3.9",
+     "param:relief_x": "12.8",
+     "param:groove_x": "12.1",
+     "param:groove_w": "1.4",
+     "param:groove_d": "35"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "20.8",
+     "param:F": "7",
+     "param:M": "6",
+     "param:d3": "29",
+     "param:tw": "10.4",
+     "param:th": "8.6",
+     "param:gap": "0",
+     "param:T": "15.4",
+     "param:D1": "55",
+     "param:dim_W": "10.4",
+     "param:slot_g": "8.6",
+     "param:A": "18.5",
+     "param:slit": "1.8",
+     "param:clear_d": "6.8",
+     "param:cbore_d": "10.7",
+     "param:seat": "9.3",
+     "param:relief_d": "4.6",
+     "param:relief_x": "15",
+     "param:groove_x": "14.2",
+     "param:groove_w": "1.7",
+     "param:groove_d": "42.6"
+    }
+   }
+  }
+ ]
+}

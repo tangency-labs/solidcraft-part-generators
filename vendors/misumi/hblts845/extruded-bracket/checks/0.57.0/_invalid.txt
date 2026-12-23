@@ -1,0 +1,6 @@
+HBLTS845	HBLTS845: did you mean HBLTS845-6L or HBLTS845-6R?
+HBLDSWT8	HBLDSWT8: did you mean HBLDSWT8-45?
+HBLDSWT8-45-C	HBLDSWT8-45-C: p.2820 lists C for HBLDSWT8 but p.2821, which defines C as M5 taps in the boss hole, does not list this bracket, and it has no boss hole
+NBLTD8-45-C	NBLTD8-45-C: C is not one printed alteration code of NBLTD8-45 (2019 US catalog p.2821); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP, SEC
+HBLTSW8-SET	HBLTSW8-SET: no alteration is printed for HBLTSW8 (2019 US catalog p.2820)
+HBLTDW8-45	HBLTDW8-45: HBLTDW8-45 is printed (2019 US catalog p.2821) but this generator does not make it

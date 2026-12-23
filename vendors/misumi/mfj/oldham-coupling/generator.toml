@@ -1,0 +1,74 @@
+id = "misumi.mfj.oldham-coupling"
+name = "MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MFJC55-20-25"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Oldham coupling", "Shaft coupling", "MFJ", "MFJC", "MFJWK", "MFJGWK", "MFJCLK", "MFJCRK", "MFJCWK", "MFJCGWK"]
+keywords = ["coupling", "oldham", "oldham coupling", "shaft coupling", "large bore", "keyway", "clamp coupling"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw"
+generator  = "set-screw"
+pattern    = '^(?P<type>MFJ)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJ44-15-20", "MFJ55-LDC19.5-RDC21", "MFJ44-15-20-LK5-RK6"]
+negative_examples = ["MFJ44", "MFJ44-15", "MFJS70"]
+
+[[declares.matches]]
+id         = "set-screw-keyed"
+generator  = "set-screw-keyed"
+pattern    = '^(?P<type>MFJG?WK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJGWK45-15-20", "MFJWK70-22-35", "MFJWK55-22-26-KLH8"]
+negative_examples = ["MFJGWK45", "MFJCGWK55-22-25"]
+
+[[declares.matches]]
+id         = "clamp"
+generator  = "clamp"
+pattern    = '^(?P<type>MFJC(?:LK|RK|WK)?)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJC70-22-35", "MFJC44-LDC14.5-20", "MFJCWK70-22-35", "MFJC70-25-30-LK8"]
+negative_examples = ["MFJC70", "MFJCGWK55-22-25"]
+
+[[declares.matches]]
+id         = "clamp-rigid"
+generator  = "clamp-rigid"
+pattern    = '^(?P<type>MFJCGWK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJCGWK55-22-25", "MFJCGWK45-15-20", "MFJCGWK55-22-25-KLH8"]
+negative_examples = ["MFJCGWK55", "MFJGWK55-22-25"]
+
+[inputs]
+part_type = { choices = ["MFJ", "MFJWK", "MFJC", "MFJCLK", "MFJCRK", "MFJCWK", "MFJGWK", "MFJCGWK"] }
+size_code = { choices = ["44", "45", "55", "70"] }
+
+[guarantee]
+not_guaranteed = [
+  "Hub tongues are not dimensioned: width and length are scaled from the drawing against every printed length in that direction, the smallest result rounded down (approximate); on D 70 of MFJ and MFJC the width is held to the printed spacer slot W = 15.",
+  "MFJGWK and MFJCGWK: the spacer prints only d3. Its thickness is L less two l (no axial clearance, as drawn), its diameter is D, and its slot width and depth are scaled from the drawing like the hub tongues (approximate).",
+  "MFJ, MFJC and their keyed types: the spacer is the printed MFJS spacer; its position is assumed: L less two l less T leaves 2 mm, taken as 1 mm on each side. The page draws the hubs touching the spacer and prints no clearance.",
+  "Threads are plain cylinders at the thread size M: no helix or pitch, and the screws are not drawn.",
+  "Clamping types: slit width, screw clearance bore, head bore and head seat are not printed; they are scaled from the drawing (approximate).",
+  "MFJCGWK: the ring groove (place, width and the diameter left) and the round hole at the end of each slit are not printed; they are scaled from the drawing (approximate). The groove is taken to run all the way round, as the side view suggests; the end views do not show it.",
+  "Which way the tongues, keyways, set screws, slits and screw heads point follows the drawings. The only angle the catalog prints for it is the 45 degrees of the MFJCGWK keyway.",
+  "LK and RK: the alteration figure shows one end only, so each keyway is clocked as on the keyed type of the same hub; a 45 degree note on the MFJ figure points at the set screw hole over the keyway, gives no angle between two drawn things, and nothing is turned by it.",
+  "Hub end chamfers are drawn without a size and are left out. The MFJS spacer on its own is not modeled.",
+  "Tolerances (H8 bores, keyway limits), torque, mass, misalignment and speed values are not geometry and are never checked."
+]

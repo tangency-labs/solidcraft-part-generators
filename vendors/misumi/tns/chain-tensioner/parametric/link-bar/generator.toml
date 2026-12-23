@@ -1,0 +1,65 @@
+format = "solidcraft-generator/2"
+id = "link-bar"
+name = "MISUMI chain tensioner link bars TNSRL and TNSNL"
+license = "CC0-1.0"
+model = "link-bar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["TNSRL", "TNSNL"] }
+d_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+y_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+f_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+l_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+set_type = { type = "choice", values = ["THBS"] }
+
+[[template]]
+pattern = '{part_type}{d_code}\-Y{y_code}\-F{f_code}\-L{l_code}'
+
+[[template]]    # not written as the page prints it
+pattern = '{part_type}{joined}'
+
+[[template]]    # the idler set of p.1531: refused as not modeled
+pattern = '{set_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1530"
+status = "needs_review"
+note = "Printed bar and pin dimensions; ring groove width and end land are scaled, accessories are not modeled"
