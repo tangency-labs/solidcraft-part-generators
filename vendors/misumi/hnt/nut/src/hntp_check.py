@@ -25,8 +25,15 @@ def evaluate(part, measurement, faces, distances):
     rows.num('L1 from the X = 0 end to the thread axis', s['hole_x'], x-lo[0] if x is not None and lo else None, .005, src)
     rows.num('thread axis to the far end (L - L1)', s['length']-s['hole_x'], hi[0]-x if x is not None and hi else None, .005, src)
     rows.num('thread axis on the nut center plane (Y)', 0, hole['origin'][1] if hole else None, .005, src+'; centered in drawing')
-    # The tip face (ball side) is at Z = 0 and the neck face at Z = T: a part turned over fails here.
-    rows.num('tip face at Z = 0, neck face at Z = T', s['thickness'], hi[2] if hi else None, .005, src)
+    # A part turned over has the same bounding box, so the faces are told apart by where they look: the tip face (ball side)
+    # at Z = 0 looks away from the neck, both shoulders at Z = E and the neck face at Z = T look toward it.
+    def facing(z, up):
+        return [f for f in faces if f.get('plane_normal') and f['plane_normal'][2]*up > .999999
+                and abs(f['centroid'][2]-z) <= .005]
+    rows.eq('tip face at Z = 0 looks away from the neck', True, bool(facing(0, -1)), src)
+    rows.eq('neck face at Z = T looks toward +Z', True, bool(facing(s['thickness'], 1)), src)
+    rows.eq('shoulder faces at Z = E look toward the neck, one each side', 2,
+            len({f['centroid'][1] > 0 for f in facing(s['shoulder'], 1)}), src)
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('side outline, never checked (volume shown, not an outline measurement)', 0, volume, src,
              'The tip face width and the flank height are scaled from the drawing: never checked. Small drawn detents, ball, spring '

@@ -157,7 +157,8 @@ Version 0.7.0 adds the post-assembly spring nuts in the new design `hntp-nut`: t
 The thread is mandatory (a bare code is refused). Printed L x B, A, T, E: 17 x 8.3, 5.8, 3.8, 3.2 (5); 17 x 11.5, 7.8, 6.8, 6.3 (6);
 20 x 14.5, 9.8, 7, 6.3 (8). L1 is measured from the end away from the ball. The tip face half width and the flank height are not
 printed; they are scaled from each side view (2.52 / 2.3, 3.5 / 4.4, 4.3 / 4.6 mm) and never counted as checked. The 5 series
-half width is rounded down to 0.01 mm instead of 0.1: at 2.5 the M5 thread hole would only touch the flank edges. Ball, spring,
+half width (measured 2.526) is an exception, rounded down to 0.01 mm instead of 0.1: the
+modeled hole is the nominal M5 cylinder, which at 2.5 would only touch the flank edges. Ball, spring,
 their recess and the shoulder detents are not modeled.
 
 ## Shape revisions

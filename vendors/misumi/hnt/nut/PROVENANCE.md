@@ -49,7 +49,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S9 | MISUMI FA catalogue 2019 US: HFS5 series post-assembly spring nuts (HNTP5 types), drawing, M and L1 table and bulk packages | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2716.pdf | 2716; PDF page index 0, left page |
 | S10 | MISUMI FA catalogue 2019 US: HFS6 series post-assembly spring nuts (HNTP6 types), drawing, M and L1 table and bulk packages | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2760.pdf | 2760; PDF page index 0, left page |
 | S11 | MISUMI FA catalogue 2019 US: HFS8 series post-assembly spring nuts (HNTP8 types), drawing, M and L1 table and bulk packages | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2800.pdf | 2800; PDF page index 0, left page |
-| S12 | MISUMI FA catalogue 2019 US: HFS5 spread bulk packages of nuts, PACK-HNTP table (A, B, E, T, L, L1 and M of the 5, 6 and 8 series) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720.pdf | 2720; PDF page index 0, left page |
+| S12 | MISUMI FA catalogue 2019 US: HFS5 spread bulk packages of nuts, PACK-HNTP table (A, B, E, T, L, L1 and M of the 5, 6 and 8 series) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720_001.pdf | 2720; PDF page index 0, left page |
 
 148 cited rows (12 derived, 93 labelled, 43 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -227,7 +227,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 3 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:08df19418104924d3a9296544b9926ab3d5a52086d6058c9873950b1e2927555` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9ef3cb45daa7262164e91a87097f9c7a9649b666cf33fed730d9bc49a8443a43` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -453,7 +453,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hnt.nut",
   "version": "0.7.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:08df19418104924d3a9296544b9926ab3d5a52086d6058c9873950b1e2927555"
+  "sources_hash": "sha256:9ef3cb45daa7262164e91a87097f9c7a9649b666cf33fed730d9bc49a8443a43"
 }
 ```
 

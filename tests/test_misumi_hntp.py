@@ -1,6 +1,7 @@
 """HNTP post-assembly spring nuts: offered codes, refusals in both readers, scaled outline and the signed checker."""
 import csv
 import json
+import tomllib
 import types
 import unittest
 from pathlib import Path
@@ -48,6 +49,15 @@ class Codes(unittest.TestCase):
             self.assertEqual(str(caught.exception), message, code)
 
 
+class Sources(unittest.TestCase):
+    def test_the_pack_page_address_is_the_file_that_was_read(self):
+        # p.2720 exists twice; the hash on file is the newer 2021 file, whose name ends in _001.
+        with (GEN / 'sources.toml').open('rb') as stream:
+            pack = next(s for s in tomllib.load(stream)['source'] if s['id'] == 'S12')
+        self.assertTrue(pack['sha256'].startswith('45e1d2db'))
+        self.assertTrue(pack['url'].endswith('/2019_US_2720_001.pdf'), pack['url'])
+
+
 class Geometry(unittest.TestCase):
     def test_tables_and_recipe(self):
         made = tables.tables('hntp-nut')
@@ -71,6 +81,23 @@ class Geometry(unittest.TestCase):
             self.assertGreater(v['bottom_half'] - largest / 2, 0.01, key)
 
 
+def planes(s):
+    """The four faces normal to Z: tip face, two shoulders, neck face."""
+    side = (s['neck'] + s['width']) / 4
+    return [{'plane_normal': [0, 0, up], 'centroid': [s['length'] / 2, y, z]} for y, z, up in
+            ((0, 0, -1), (-side, s['shoulder'], 1), (side, s['shoulder'], 1), (0, s['thickness'], 1))]
+
+
+def turned_over(faces, thickness):
+    out = []
+    for f in faces:
+        if 'plane_normal' in f:
+            x, y, z = f['centroid']
+            f = {'plane_normal': [0, 0, -f['plane_normal'][2]], 'centroid': [x, -y, thickness - z]}
+        out.append(f)
+    return out
+
+
 def measured(part, **change):
     """The reply of a correct part, or with one feature moved."""
     s = {k: float(part.spec[k]) for k in hntp_check.PRINTED}
@@ -78,13 +105,14 @@ def measured(part, **change):
     reply = {'bodies': [{'closed': True, 'volume_mm3': 1.0,
                          'bbox': {'min': [0, -s['width'] / 2, 0], 'max': [s['length'], s['width'] / 2, s['thickness']]}}]}
     faces = [{'kind': 'cylinder', 'axis': [0, 0, 1], 'origin': [s['hole_x'], 0, -1], 'radius': part.m / 2}]
+    faces += planes(s)
     return reply, faces, [s['neck'], s['shoulder']]
 
 
 class Checker(unittest.TestCase):
     def setUp(self):
         self.hole_cylinders = hntp_check.hole_cylinders
-        hntp_check.hole_cylinders = lambda faces: faces
+        hntp_check.hole_cylinders = lambda faces: [f for f in faces if 'axis' in f]
         self.addCleanup(setattr, hntp_check, 'hole_cylinders', self.hole_cylinders)
 
     def failed(self, part, **change):
@@ -99,13 +127,23 @@ class Checker(unittest.TestCase):
             self.assertEqual(len(gap), 1)
             self.assertIn('never checked', gap[0][1])
 
+    def test_a_part_turned_over_fails_although_its_box_and_distances_match(self):
+        for code in ('HNTP5-5', 'HNTP8-8'):
+            part = nut.parse(code)
+            reply, faces, distances = measured(part)
+            flipped = turned_over(faces, float(part.spec['thickness']))
+            rows = hntp_check.evaluate(part, reply, flipped, distances).rows
+            self.assertTrue([r for r in rows if r[0] is False], code)
+
     def test_mirror_image_and_swapped_letters_fail(self):
         part = nut.parse('HNTP8-8')
         s = {k: float(part.spec[k]) for k in hntp_check.PRINTED}
         mirrored = self.failed(part, hole_x=s['length'] - s['hole_x'])
         self.assertIn('L1 from the X = 0 end to the thread axis', mirrored)
         self.assertIn('thread axis to the far end (L - L1)', mirrored)
-        self.assertEqual(len(self.failed(part, neck=s['shoulder'], shoulder=s['neck'])), 2)
+        swapped = self.failed(part, neck=s['shoulder'], shoulder=s['neck'])
+        for letter in ('neck A', 'shoulder E'):
+            self.assertTrue([r for r in swapped if r.startswith(letter)], letter)
         self.assertTrue(self.failed(part, thickness=s['shoulder'], shoulder=s['thickness']))
         self.assertTrue(self.failed(part, length=s['width'], width=s['length']))
         # The stainless part (L1 8.5) is not the carbon steel part (L1 8).

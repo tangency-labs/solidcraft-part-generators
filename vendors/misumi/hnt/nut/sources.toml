@@ -1172,7 +1172,7 @@ pages = "2800; PDF page index 0, left page"
 id = "S12"
 sha256 = "45e1d2db112b2d44a9516937b0d2dc5401254a49ae9e10630e0a0c94ad92a0e6"
 catalogue = "MISUMI FA catalogue 2019 US: HFS5 spread bulk packages of nuts, PACK-HNTP table (A, B, E, T, L, L1 and M of the 5, 6 and 8 series)"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720_001.pdf"
 pages = "2720; PDF page index 0, left page"
 
 [[dimension]]
@@ -1371,7 +1371,7 @@ value = 2.52
 status = "derived"
 source = ["S9"]
 page = "2019 US p.2716 side view"
-note = "Scaled from the side view. Half the tip face against the printed A and the printed B (same direction): the smaller result is 2.526 mm, rounded down to 2.52. Rounded down to 0.01, not 0.1: 2.5 would let the M5 thread hole touch the flank edges."
+note = "Scaled from the side view. Half the tip face against the printed A and the printed B (same direction): the smaller result is 2.526 mm, rounded down to 2.52. Exception: rounded down to 0.01 mm, not 0.1. The modeled hole is the nominal M5 cylinder (major diameter, no tap drill), and at 2.5 it would only touch the two flank edges; 2.52 leaves a 0.02 mm strip of tip face on each side."
 
 [[dimension]]
 id = 144
