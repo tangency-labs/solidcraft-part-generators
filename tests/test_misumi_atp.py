@@ -292,5 +292,24 @@ class Codes(unittest.TestCase):
         self.assertEqual(len(rows), sum(c['command'] == 'config.row' for c in STEPS))
 
 
+class CoaxialDiameters(unittest.TestCase):
+    def test_an_inch_bore_halfway_between_two_roundings(self):
+        """SolidCraft measures 47.625 a float bit above or below it: both are the printed R bore."""
+        part = GEN.parse('ATPA16H075-A-HUR')
+        printed = [d for _, d, *_ in checker.expected_cylinders(part)]
+        self.assertIn(47.625, printed)
+
+        def state(diameters):
+            faces = [{'cylinder': {'radius': d / 2, 'axis': [1, 0, 0]}, 'centroid': [0, 0, 0]} for d in diameters]
+            rows = checker.evaluate(part, {'bodies': []}, faces)
+            return next(r[0] for r in rows.rows if r[1] == 'coaxial diameters')
+
+        good = state(printed)
+        for noise in (-1e-11, 1e-11):
+            self.assertEqual(state([d + noise for d in printed]), good, noise)
+        for wrong in ([d + .01 if d == 47.625 else d for d in printed], printed + [47.64], [d for d in printed if d != 47.625]):
+            self.assertNotEqual(state(wrong), good)
+
+
 if __name__ == '__main__':
     unittest.main()
