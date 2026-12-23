@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import registry
+from runtime import fieldtemplate, registry
 from tests import rhai_reader
 
 GEN = next(g for g in registry.generators() if g.id == 'misumi.lhrk.flanged-bushing')
@@ -222,23 +222,22 @@ class Readers(unittest.TestCase):
             self.assertEqual(values(GEN.parse(code).design_name, code)['cb_back'], back)
 
 
-class Neighbour(unittest.TestCase):
-    def test_the_linear_bushing_generator_names_this_one(self):
+class Ownership(unittest.TestCase):
+    """These types were on misumi.lb.linear-bushing's "valid type, not modeled" list, so it never built one and no saved part holds one."""
+    def test_every_code_has_one_owner(self):
+        designs = [(g.id, fieldtemplate.load(m.parent)) for g in registry.generators() if g.id.split('.')[1] in ('lb', 'lhrk', 'lhbb', 'lmu')
+                   for m in sorted(g.dir.glob('parametric/*/generator.toml'))]
+        self.assertGreater(len({owner for owner, _ in designs}), 3)
+        for code in [e.code for e in GEN.codes() if e.valid] + [t + '12' for t in cat.TYPES]:
+            with self.subTest(code=code):
+                self.assertEqual({owner for owner, template in designs if template.match(code) is not None}, {GEN.id})
+
+    def test_the_other_flanged_types_stay_with_the_linear_bushing(self):
         lb = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
-        parse = lb.module('bushing').parse
-        named = 'valid type, not modeled (misumi.lhrk.flanged-bushing makes it)'
-        known = set(cat.TYPES) - {'LHFRWMF'}       # lb's inventory never listed this one, so it does not claim it
-        self.assertEqual(set(lb.module('bushing').FLANGED), known)
-        reader = (lb.dir / 'parametric/straight/generator.rhai').read_text()
-        self.assertEqual(set(re.search(r'if "\|([A-Z|-]+)\|"\.contains', reader).group(1).split('|')), known)
-        for typ in sorted(known):
-            with self.subTest(typ=typ):
-                with self.assertRaises(ValueError) as caught:
-                    parse(typ + '12')
-                self.assertEqual(str(caught.exception), named)
-                self.assertEqual(rhai_reader.read(lb.dir, typ + '12'), (None, named))
-        with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
-            parse('LHICD12')
+        self.assertFalse(set(cat.TYPES) & lb.module('bushing').UNMODELLED)
+        for code in ('LHICD12', 'LHFC12', 'LHRKW12'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
+                lb.module('bushing').parse(code)
 
 
 class Check(unittest.TestCase):

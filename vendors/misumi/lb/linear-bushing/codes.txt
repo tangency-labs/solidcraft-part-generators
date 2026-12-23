@@ -244,8 +244,6 @@ SLMUW30H
 !E-LBHC50LUU  # not sold on MISUMI US (2019 US catalog)
 !E-LBHS20UU  # not sold on MISUMI US (2019 US catalog)
 !E-LBFP13LUU  # not sold on MISUMI US (2019 US catalog)
-!LHCK12  # valid type, not modeled
-!LHCKM12  # valid type, not modeled
 !LHCKW12  # valid type, not modeled
 !LHCKWM12  # valid type, not modeled
 !LHFC12  # valid type, not modeled
@@ -255,23 +253,12 @@ SLMUW30H
 !LHFCM12  # valid type, not modeled
 !LHFCMF12  # valid type, not modeled
 !LHFCR12  # valid type, not modeled
-!LHFCW12  # valid type, not modeled
-!LHFCW-N12  # valid type, not modeled
-!LHFCWF12  # valid type, not modeled
-!LHFCWM12  # valid type, not modeled
-!LHFCWMF12  # valid type, not modeled
-!LHFCWR12  # valid type, not modeled
 !LHFR-N12  # valid type, not modeled
 !LHFRD12  # valid type, not modeled
 !LHFRDM12  # valid type, not modeled
 !LHFRF12  # valid type, not modeled
 !LHFRM12  # valid type, not modeled
 !LHFRR12  # valid type, not modeled
-!LHFRW12  # valid type, not modeled
-!LHFRW-N12  # valid type, not modeled
-!LHFRWF12  # valid type, not modeled
-!LHFRWM12  # valid type, not modeled
-!LHFRWR12  # valid type, not modeled
 !LHICD12  # valid type, not modeled
 !LHICK12  # valid type, not modeled
 !LHICKW12  # valid type, not modeled
@@ -348,12 +335,8 @@ SLMUW30H
 !LHMSWMF12  # valid type, not modeled
 !LHQCW12  # valid type, not modeled
 !LHQRW12  # valid type, not modeled
-!LHRK12  # valid type, not modeled
-!LHRKM12  # valid type, not modeled
 !LHRKW12  # valid type, not modeled
 !LHRKWM12  # valid type, not modeled
-!LHSK12  # valid type, not modeled
-!LHSKM12  # valid type, not modeled
 !LHSKW12  # valid type, not modeled
 !LHSKWM12  # valid type, not modeled
 !LHTC12  # valid type, not modeled
@@ -363,20 +346,13 @@ SLMUW30H
 !LHTS12  # valid type, not modeled
 !LHTSF12  # valid type, not modeled
 !LHZC12  # valid type, not modeled
-!LHZCW12  # valid type, not modeled
 !LHZR12  # valid type, not modeled
-!LHZRW12  # valid type, not modeled
 !LHZS12  # valid type, not modeled
-!LHZSW12  # valid type, not modeled
 !LMUD12  # valid type, not modeled
 !LMUDM12  # valid type, not modeled
 !SLHFC12  # valid type, not modeled
 !SLHFCS12  # valid type, not modeled
-!SLHFCW12  # valid type, not modeled
-!SLHFCWS12  # valid type, not modeled
 !SLHFRS12  # valid type, not modeled
-!SLHFRW12  # valid type, not modeled
-!SLHFRWS12  # valid type, not modeled
 !SLHICW12  # valid type, not modeled
 !SLHICWS12  # valid type, not modeled
 !SLHIFC12  # valid type, not modeled
@@ -1458,14 +1434,6 @@ SLHFS50H
 !LHFSM12  # valid type, not modeled
 !LHFSMF12  # valid type, not modeled
 !LHFSR12  # valid type, not modeled
-!LHFSW12  # valid type, not modeled
-!LHFSW-N12  # valid type, not modeled
-!LHFSWF12  # valid type, not modeled
-!LHFSWM12  # valid type, not modeled
-!LHFSWMF12  # valid type, not modeled
-!LHFSWR12  # valid type, not modeled
 !SLHFSS12  # valid type, not modeled
-!SLHFSW12  # valid type, not modeled
-!SLHFSWS12  # valid type, not modeled
 !LMUT60  # not a size of the LMUT
 !LMUT6-N  # -N is not a grease code
