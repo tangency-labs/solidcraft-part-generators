@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Post clamp", "Perpendicular post clamp", "Strut clamp", "Cross clamp", "T-shaped post clamp"]
-keywords = ["post clamp", "strut clamp", "stand clamp", "cross clamp", "right angle clamp", "perpendicular", "split clamp", "KSBC", "KSLC", "KLTTS"]
+keywords = ["post clamp", "strut clamp", "stand clamp", "cross clamp", "right angle clamp", "perpendicular", "split clamp", "KSBC", "KSLC"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
