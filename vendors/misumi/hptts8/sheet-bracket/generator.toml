@@ -1,0 +1,68 @@
+id = "misumi.hptts8.sheet-bracket"
+name = "MISUMI sheet metal brackets for HFS8-45 extrusions (HPTTS, HPTTD, HPTPS, HPTBS, SHPTBD, HPTGS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HPTTS8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sheet metal bracket", "HPTTS8", "HPTTD8-45", "HPTPS8", "HPTBS8", "SHPTBD8-45", "HPTGS8"]
+keywords = ["bracket", "sheet metal bracket", "aluminum frame", "extrusion bracket", "slot 10", "45 series", "gusset", "joining plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tee"
+generator  = "hptts8-tee"
+pattern    = '^(?:S?HPTTS8|HPTTD8-45)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTTS8", "HPTTD8-45-SET"]
+negative_examples = ["SHPTTD8-45", "HPTTS5"]
+
+[[declares.matches]]
+id         = "cross"
+generator  = "hptts8-cross"
+pattern    = '^HPTPS8(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTPS8", "HPTPS8-SET"]
+negative_examples = ["SHPTPS8", "HPTPS5"]
+
+[[declares.matches]]
+id         = "angle"
+generator  = "hptts8-angle"
+pattern    = '^(?:S?HPTBS8|SHPTBD8-45)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTBS8", "SHPTBD8-45-SET"]
+negative_examples = ["HPTBD8-45", "HPTBS5"]
+
+[[declares.matches]]
+id         = "brace"
+generator  = "hptts8-brace"
+pattern    = '^HPTGS8(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTGS8", "HPTGS8-SET"]
+negative_examples = ["SHPTGS8", "HPTGS5"]
+
+[inputs]
+part_type = { choices = ["HPTTS8", "SHPTTS8", "HPTTD8-45", "HPTPS8", "HPTBS8", "SHPTBS8", "SHPTBD8-45", "HPTGS8"] }
+tail = { choices = ["SET"] }
+
+[guarantee]
+not_guaranteed = [
+  "Bend radii of HPTBS8, SHPTBS8 and SHPTBD8-45 are not printed: scaled from the side views, outside 2.4 mm and inside 1.2 mm (appearance, approximate). HPTGS8 is drawn and modeled with sharp bends.",
+  "Drawn in the middle without a printed number, so modeled there and never checked: the stem of HPTTD8-45 along its bar, both arms of HPTPS8 along each other and its bar holes across the bar, the upright slots of the bent angles across the width, and the two foot holes of SHPTBD8-45 across the width.",
+  "The screws and nuts of -SET are named in the properties and are not modeled.",
+  "Mass is not checked: the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added."
+]

@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hptts8-cross"
+name = "MISUMI HPTPS sheet metal bracket, cross plate, HFS8-45 series"
+license = "CC0-1.0"
+model = "hptts8-cross.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HPTPS8", "SHPTPS8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # the hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HPTPS8"]
+source = "S1"
+page = "2019 US p.2830"
+status = "needs_review"
+note = "Printed outline and holes; arms drawn in the middle of each other"

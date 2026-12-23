@@ -101,6 +101,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
         return prefixes - {'CSC'}
+    if generator.id == 'misumi.hptts8.sheet-bracket':
+        # The forms p.2830 does not list are read only so that they reach their refusal, which names the listed part.
+        return prefixes - set(generator.module('catalogue').REFUSED)
     return prefixes
 
 
