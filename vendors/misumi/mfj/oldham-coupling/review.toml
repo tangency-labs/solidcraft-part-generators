@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-23"
 commit = "a5d4a63a26fa808810ee704d2f4e5571fe56eb9f"
 sources_hash = "sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012"
-method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the notes and data: hub sides, tongue directions, set screws, keyways, slits, groove and screw sides. Compared the size tables by eye and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by test. No geometry was built."
+method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the notes and data: hub sides, tongue directions, set screws, keyways, slits, groove and screw sides. Compared the size tables by eye and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by test. No geometry was built. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: p.1110 spacer drawing and table looked at again (W 10.4, 13, 15). W is renamed dim_W in the four recipes; design ids now start with mfj; the reader takes the same keyway row as before. No row changed."
 
 [[row]]
 id = 1
