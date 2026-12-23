@@ -1,0 +1,72 @@
+id = "misumi.gmsb.shoulder-screw"
+name = "MISUMI shoulder bolts and low head shoulder screws (GMSB, GDMSB, LMSB, FMSB, MSBY and their types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GMSB8-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shoulder bolt", "Shoulder screw", "Low head shoulder screw", "Large head shoulder screw", "GMSB", "LMSB", "MSBY"]
+keywords = ["shoulder bolt", "shoulder screw", "stripper bolt", "low head", "large head", "hex socket", "knurled head", "pivot screw", "g6", "h7", "e9"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "gmsb-listed"
+generator  = "gmsb-socket-head"
+pattern    = '^(?P<type>S?GMSB|MSBH|SHMSB|LS?MSB[GH]?)(?P<rest>\d{1,2}(?:\.5)?-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["GMSB10-50", "SGMSB8-30", "LSMSB6.5-30"]
+negative_examples = ["GMSB10", "FMSB4.5-30.5-4"]
+
+[[declares.matches]]
+id         = "gmsb-configurable"
+generator  = "gmsb-socket-head"
+pattern    = '^(?P<type>[GH]DS?MSB)(?P<rest>\d{1,2}(?:\.5)?-\d{2}(?:\.\d)?-F\d{1,2}(?:\.[05])?-M\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HDSMSB6.5-30-F12-M5", "GDMSB10-35.5-F20.5-M10"]
+negative_examples = ["GDMSB10-35", "GMSB10-50"]
+
+[[declares.matches]]
+id         = "gmsb-low-head-configurable"
+generator  = "gmsb-socket-head"
+pattern    = '^(?P<type>FS?MSB[GH]?)(?P<rest>\d{1,2}(?:\.5)?-\d{2}(?:\.\d)?-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FMSB4.5-30.5-4", "FSMSBH10-60-12"]
+negative_examples = ["FMSB4.5-30.5", "LMSB6-20"]
+
+[[declares.matches]]
+id         = "gmsb-knurled"
+generator  = "gmsb-knurled-head"
+pattern    = '^(?P<type>MSBY)(?P<rest>\d{1,2}-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["MSBY6-20", "MSBY10-40"]
+negative_examples = ["MSBY6", "MSBH6-20"]
+
+[inputs]
+part_type = { choices = ["GMSB", "SGMSB", "MSBH", "SHMSB", "GDMSB", "GDSMSB", "HDMSB", "HDSMSB", "LMSB", "LSMSB", "LMSBG", "LSMSBG", "LMSBH", "LSMSBH", "FMSB", "FSMSB", "FMSBG", "FSMSBG", "FMSBH", "FSMSBH", "MSBY"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shoulder is drawn at its nominal diameter D. The printed limits (g6, h7 or e9) are stated in the part and not drawn; g6 and e9 leave out the nominal value.",
+  "The undercut under the head is left out: the page prints only its largest width (2.5 mm) and its largest diameter T at the seat. The corner is drawn sharp.",
+  "The undercut between the shoulder and the thread, and the neck under the MSBY collar, are drawn on the page without a size and left out. The thread is drawn over all of F.",
+  "The threads are cosmetic: no helix is cut. With M = D the page prints a run-out of 1 to 2 turns past F; it is not drawn.",
+  "The hex socket has a flat floor at the printed depth C; the drill point under it has no printed size and is left out.",
+  "The chamfers of the head and of the thread tip have no printed size and are left out.",
+  "The identification grooves (g6: a line around the head, h7: a ring on its end face) and dots (LMSB types: 1 for g6, 2 for h7) have no printed size; they are stated in the part and not drawn.",
+  "MSBY: the knurl has no printed pitch or depth; the disk is a plain cylinder of the printed diameter A.",
+  "Tolerances of L, A and E, surface finish, material, hardness, strength class and mass are stated or left out and never checked."
+]

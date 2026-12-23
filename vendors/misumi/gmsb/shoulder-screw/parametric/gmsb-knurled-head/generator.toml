@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "gmsb-knurled-head"
+name = "MISUMI large head shoulder screw MSBY, knurled disk head"
+license = "CC0-1.0"
+model = "gmsb-knurled-head.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MSBY"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."MSBY-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of MSBY D6"
+
+[rows."MSBY-8"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of MSBY D8"
+
+[rows."MSBY-10"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of MSBY D10"

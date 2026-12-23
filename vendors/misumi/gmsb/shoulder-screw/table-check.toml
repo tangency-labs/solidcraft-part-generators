@@ -1,0 +1,454 @@
+# Catalog spread 2414-2415, one PDF page: five size tables, one per product, and the two part number tables that print ranges.
+# "T" and the other merged cells are bounded by the painted cell lines. The limits are two lines of one cell. "L+F<=46" is three text runs
+# at one place, which the tool joins in alphabetical order: ")46L+F" (the sign is the glyph ")" of its font).
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2414
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [300, 565, 532, 625]
+header_y = [608, 617]
+body_y = [565, 607]
+key_x = [300, 320]
+shared_distance = 30
+row_page = "2414"
+row_filter = { family = "GMSB" }
+merged_columns = ["B", "C"]
+value_templates = { MP = '{M}x{P}', g6 = '{g6_upper} {g6_lower}', h7 = '{h7_upper} {h7_lower}' }
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"E" = "E"
+"F" = "F"
+"MP" = "M x P"
+"T" = "T"
+"g6" = "g6"
+"h7" = "h7"
+[table.rules.g6]
+multiline = true
+[table.rules.h7]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2414
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [330, 350, 532, 426]
+header_y = [409, 418]
+body_y = [350, 407]
+key_x = [335, 350]
+shared_distance = 30
+row_page = "2414"
+row_filter = { family = "GDMSB" }
+merged_columns = ["A", "B", "C", "E", "T", "lf_max"]
+value_templates = { lf_max = '){lf_max}L+F', g6 = '{g6_upper} {g6_lower}', h7 = '{h7_upper} {h7_lower}' }
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"E" = "E"
+"T" = "T"
+"lf_max" = "Conditions"
+"g6" = "g6"
+"h7" = "h7"
+[table.rules.g6]
+multiline = true
+[table.rules.h7]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2414
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [80, 190, 240, 258]
+header_y = [246, 257]
+body_y = [190, 245]
+key_x = [114, 122]
+shared_distance = 30
+row_page = "2414"
+row_filter = { family = "GDMSB" }
+value_templates = { L = '{l_min}:{l_max}', F = '{f_min}:{f_max}' }
+[table.columns]
+"L" = "L"
+"F" = "F"
+[table.rules.L]
+csv_range = ":"
+[table.rules.F]
+csv_range = ":"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2415
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [868, 500, 1105, 580]
+header_y = [564, 573]
+body_y = [500, 563]
+key_x = [868, 880]
+shared_distance = 30
+row_page = "2415"
+row_filter = { family = "LMSB" }
+merged_columns = ["A", "B", "C", "MP"]
+value_templates = { MP = '{M}x{P}', e9 = '{e9_upper} {e9_lower}', g6 = '{g6_upper} {g6_lower}', h7 = '{h7_upper} {h7_lower}' }
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"E" = "E"
+"F" = "F"
+"MP" = "M x P"
+"T" = "T"
+"e9" = "e9"
+"g6" = "g6"
+"h7" = "h7"
+[table.rules.e9]
+multiline = true
+[table.rules.g6]
+multiline = true
+[table.rules.h7]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2415
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [868, 170, 1105, 250]
+header_y = [231, 239]
+body_y = [170, 230]
+key_x = [868, 880]
+shared_distance = 30
+row_page = "2415"
+row_filter = { family = "FMSB" }
+merged_columns = ["A", "B", "C", "MP"]
+value_templates = { MP = '{M}x{P}', e9 = '{e9_upper} {e9_lower}', g6 = '{g6_upper} {g6_lower}', h7 = '{h7_upper} {h7_lower}' }
+[table.columns]
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"E" = "E"
+"MP" = "M x P"
+"T" = "T"
+"e9" = "e9"
+"g6" = "g6"
+"h7" = "h7"
+[table.rules.e9]
+multiline = true
+[table.rules.g6]
+multiline = true
+[table.rules.h7]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2415
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [750, 60, 1110, 150]
+header_y = [130, 143]
+body_y = [60, 128]
+key_x = [750, 765]
+shared_distance = 30
+row_page = "2415"
+row_filter = { family = "FMSB" }
+value_templates = { L = '{l_min}:{l_max}', lf_max = '){lf_max}L+F' }
+[table.columns]
+"L" = "L"
+"lf_max" = "Conditions"
+[table.rules.L]
+csv_range = ":"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2414
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [335, 105, 540, 146]
+header_y = [139, 146]
+body_y = [105, 137]
+key_x = [335, 350]
+shared_distance = 30
+row_page = "2414"
+row_filter = { family = "MSBY" }
+value_templates = { MP = '{M}x{P}' }
+[table.columns]
+"A" = "A"
+"E" = "E"
+"F" = "F"
+"MP" = "M x P"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2414
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+(?:\.5)?'
+key_header = "D"
+region = [335, 105, 375, 146]
+header_y = [139, 146]
+body_y = [105, 137]
+key_x = [335, 350]
+shared_distance = 30
+row_page = "2414"
+row_filter = { family = "MSBY" }
+value_templates = { e9 = '{e9_upper} {e9_lower}' }
+[table.columns]
+"e9" = "e9"
+[table.rules.e9]
+multiline = true
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from the family and D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "family"
+reason = "names the printed table, chosen by row_filter"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of the comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "tolerance"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "strength_class"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "length_table"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "identification"
+reason = "printed in the type tables and drawing labels, words and not dimensions"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "key"
+reason = "lists spread over many columns, with parentheses and asterisks; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "table"
+reason = "lists spread over many columns, with parentheses and asterisks; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "D"
+reason = "lists spread over many columns, with parentheses and asterisks; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "lengths"
+reason = "lists spread over many columns, with parentheses and asterisks; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "marked"
+reason = "lists spread over many columns, with parentheses and asterisks; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "key"
+reason = "the D by M cells and the M x P table are not one table of rows; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "size"
+reason = "the D by M cells and the M x P table are not one table of rows; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "D"
+reason = "the D by M cells and the M x P table are not one table of rows; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "M"
+reason = "the D by M cells and the M x P table are not one table of rows; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "P"
+reason = "the D by M cells and the M x P table are not one table of rows; pinned in tests/test_misumi_gmsb.py"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/config-threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "key"
+reason = "a printed note, not a table"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "type"
+reason = "a printed note, not a table"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "D"
+reason = "a printed note, not a table"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-available.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

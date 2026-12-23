@@ -1008,3 +1008,22 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.gmsb.shoulder-screw
+
+Listed L: `{type}{D}-{L}`, for example `GMSB10-50`, `LSMSB6.5-30`, `MSBY6-20`. Configurable: `{type}{D}-{L}-F{F}-M{M}`, for example
+`HDSMSB6.5-30-F12-M5`, and `{type}{D}-{L}-{F}`, for example `FMSB4.5-30.5-4`. Source: MISUMI FA catalog 2019 US, pp.2414 and 2415.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, listed L | GMSB, SGMSB (g6), MSBH, SHMSB (h7); low head LMSB, LSMSB (e9), LMSBG, LSMSBG (g6), LMSBH, LSMSBH (h7); knurled disk MSBY (e9) | pp.2414 and 2415 type tables |
+| type, configurable | GDMSB, GDSMSB (g6), HDMSB, HDSMSB (h7); low head FMSB, FSMSB (e9), FMSBG, FSMSBG (g6), FMSBH, FSMSBH (h7) | pp.2414 and 2415 type tables |
+| D | 4, 4.5, 5, 5.5, 6, 6.5, 8, 10; the GMSB types 4, 5, 6, 8, 10, without MSBH4 and SHMSB10; MSBY 6, 8, 10 | pp.2414 and 2415 |
+| L, listed | 5 mm steps from 10 to the end of the row; 25 and 30 of D4 and D5 for GMSB only; without asterisk for LMSB and LSMSB only; MSBY6 15, 20, MSBY8 and MSBY10 25 to 40 | pp.2414 and 2415 length tables |
+| L, configurable | 0.1 mm steps from 10 to 40, 50 or 60 | pp.2414 and 2415 |
+| F | GDMSB types: 0.5 mm steps in the range of the D; FMSB types: whole millimeters from M to 3 x M | pp.2414 and 2415 |
+| M | GDMSB types only: D4 and 4.5: 3, 4; D5 and 5.5: 3, 4, 5; D6 and 6.5: 4, 5, 6; D8: 5, 6, 8; D10: 6, 8, 10 | p.2414 |
+
+L + F is at most 46 (D4, 4.5), 47 (D5, 5.5), 59 (D6, 6.5), 70 (D8) or 72 (D10) mm for the GDMSB types, and 45, 46, 46, 47, 47, 59, 70, 72 mm
+for the FMSB types in D order. Refused: everything else, with the nearest offered code where there is one (`SGMSB4-25` with `GMSB4-25`,
+`LMSBG4.5-25` with `FMSBG4.5-25-6`). `GMSB1050` and `HDSMSB6.5-30-12-5` are answered with the code they stand for.

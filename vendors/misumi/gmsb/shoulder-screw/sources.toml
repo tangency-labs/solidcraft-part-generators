@@ -1,0 +1,112 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0068bf4e3909cab3c48fa1c8870fdad17d9741abc9b2c59d449c9f69e6539ca7"
+catalogue = "MISUMI FA catalog 2019 US: Shoulder Bolts / Large Head Shoulder Screws, Low Head Shoulder Screws"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2414.pdf"
+pages = "2414 (left page of the PDF) and 2415 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "GMSB, SGMSB, MSBH, SHMSB: A, B, C, E, F, M x P, T and the g6 and h7 limits by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2414 Dimension Selectable, size table"
+status = "published"
+note = "data/sizes.csv, rows GMSB-..; merged cells read by their borders."
+
+[[dimension]]
+id = 2
+item = "GMSB, SGMSB, MSBH, SHMSB: listed L by D, the lengths in parentheses (GMSB only), and the two sizes printed as not available"
+value = ""
+source = ["S1"]
+source_text = "printed tables and notes"
+page = "2414 length tables and the note below them"
+status = "published"
+note = "data/lengths.csv and data/not-available.csv"
+
+[[dimension]]
+id = 3
+item = "GDMSB, GDSMSB, HDMSB, HDSMSB: A, B, C, E, T, the limits and the largest L + F by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2414 Configurable Type, size table"
+status = "published"
+note = "data/sizes.csv, rows GDMSB-.."
+
+[[dimension]]
+id = 4
+item = "GDMSB, GDSMSB, HDMSB, HDSMSB: L and F ranges and the M offered for each D, with the pitch of each M"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2414 Configurable Type, part number table and M x P table"
+status = "published"
+note = "data/sizes.csv and data/config-threads.csv; L in 0.1 mm steps, F in 0.5 mm steps."
+
+[[dimension]]
+id = 5
+item = "LMSB types: A, B, C, E, F, M x P, T and the e9, g6 and h7 limits by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2415 upper size table"
+status = "published"
+note = "data/sizes.csv, rows LMSB-.."
+
+[[dimension]]
+id = 6
+item = "LMSB types: listed L by D, and the lengths with an asterisk (the only ones in g6 and h7)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2415 Selectable L-Dimension"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 7
+item = "FMSB types: A, B, C, E, M x P, T, the limits, the L range and the largest L + F by D; M <= F <= M x 3 in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2415 lower size table and Configurable L and F Dimensions"
+status = "published"
+note = "data/sizes.csv, rows FMSB-.., and data/drawing.csv. F is read as a whole number of millimeters (M2.5: 3 to 7)."
+
+[[dimension]]
+id = 8
+item = "MSBY: L, M x P, A, E, F and the e9 limits by D; collar D + 4, 2 wide; A and E 0/-0.2"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2414 Large Head Shoulder Screws"
+status = "published"
+note = "data/sizes.csv, data/lengths.csv and data/drawing.csv. E ends at the face of the collar, where L starts."
+
+[[dimension]]
+id = 9
+item = "Types: tolerance, material, hardness, strength class and identification groove or dots"
+value = ""
+source = ["S1"]
+source_text = "printed type tables and drawing labels"
+page = "2414 and 2415"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 10
+item = "Undercut under the head, at most 2.5 wide; tolerance of L 0.1 or 0.05"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2414 and 2415"
+status = "labelled"
+note = "data/drawing.csv. T is the diameter where the corner radius meets the seat; the undercut itself has no full set of sizes and is not drawn."
