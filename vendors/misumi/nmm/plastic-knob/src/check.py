@@ -103,8 +103,12 @@ def head_rows(rows, part, cyls, pts, lo, hi, src):
 
 
 def notch_rows(rows, part, cyls, src):
-    found = [(r, y, z) for r, y, z in cyls if math.hypot(y, z) > TOL and abs(r - part.notch_r) < .002]
+    # The notch radius is not printed, so the notches are found by their place off the axis, never by their size.
+    found = [(r, y, z) for r, y, z in cyls if math.hypot(y, z) > TOL]
     rows.eq("lobe notches", part.lobes, len(found), src)
+    radii = [r for r, y, z in found]
+    rows.gap("notch radius (appearance, approximate)", part.notch_r, radii[0] if radii and max(radii) - min(radii) < .002 else None,
+             src, "the page prints no size for the lobe outline")
     start = {3: 60, 4: 45, 5: 36, 6: 30}[part.lobes]
     first = 180 if part.lobes in (3, 5) else start
     want = sorted(round((first + k * 360 / part.lobes) % 360, 2) for k in range(part.lobes))
