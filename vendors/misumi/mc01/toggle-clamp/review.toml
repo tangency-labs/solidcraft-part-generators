@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "800cf6f08eeccbe06185ec94e3ca68497af58c82"
+sources_hash = "sha256:334addc1fc3b3e83357c446dad92494cf3f643c1c4c3af90027255af2f7542f5"
+method = "Rendered the two cited PDFs (p.1780-1781, p.1790-1791; sha256 equal to sources.toml), enlarged all 23 drawings and followed the doubtful extension lines at high zoom. Typed 421 printed values for the 23 codes and compared them with data/ by script; read the recipes, both readers and src/check.py. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Widths, depths, thicknesses, slot and hole sizes and pitches of all 19 flange base codes typed again from the drawings; no difference."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1780-1781: arm height and thickness, reach, slot width, thread, stud top or length re-typed; 43 and 44 are the printed values although drawn about 38 and 49."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Linkage heights 17.4, 17.1, 34.6 end at the top of the upper pivot eye; the lengths in parentheses are reference and not passed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1791: base, holes, arm, spindle and handle height values agree. 16.3 runs from the inner slot end center to the base edge; drawn about 14."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1790: plate width, gap, holes, arm, slot, bolt length and handle height agree; 22.5 starts at the hole center line, the others at the plate bottom."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1780-1781 data tables: force, weight and material match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1790-1791 data tables: force, weight and material match."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "No other code is printed on the four pages; the refusals rest on that."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "p.1780-1781: bolt head or pad bottom at base level was passed without a printed dimension of its own; now scaled, a GAP row."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "MC04-8, MC04-S8: 10.8 was used as the slot position and passed; it ends at the arm bend (52.2 + 10.8 = 63). Slot inner end now 11.6, scaled. MC04-7 bolt bottom scaled."
