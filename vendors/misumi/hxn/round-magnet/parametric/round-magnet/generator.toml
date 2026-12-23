@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "round-magnet"
+id = "hxn-round-magnet"
 name = "MISUMI round magnet"
 license = "CC0-1.0"
 model = "round-magnet.sc"
