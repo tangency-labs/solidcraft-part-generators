@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -32,7 +32,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |---|------|-------|--------|-----------|--------|
 | 1 | HBLSS6, HBLSSB6, HBLSD6, HBLSDB6, HBLSD6-50 and HBLST6 legs, thickness, width and holes | 30, 5, 20/50/40/80, dia 7, foot 20, upright 15, 10-10, 10-30-10, 10-20-10, 10-30-30-10 | S2 | 2747 Thin Brackets, one isometric per type | labelled |
 | 2 | HBLSD6-P moved holes | 20, 20, 10; 15, 15 | S2 | 2747 Hole Position Alteration | labelled |
-| 3 | HBLSP6 legs, thickness, width, holes and tab height | 25, 3, 20, 17, 17, dia 7, 0.9 | S2 | 2747 Thin Stainless Steel Tabbed Brackets, and Feature of HBLSP (Depth: 0.9mm) | labelled |
+| 3 | HBLSP6, not made: the only printed tab size | 0.9 | S2 | 2747 Feature of HBLSP (Depth: 0.9mm) | labelled |
 | 4 | HBLTH6, HBLTF6 and HBLTSW6 legs, thickness, width, holes and boss hole | 51/55 and 85/85, 9, 22/20/20, dia 7, 41/45/45-75, 12, dia 4.2 | S1 | 2742 Eccentric and Scalene Brackets, 2743 Thick Brackets | labelled |
 | 5 | NBLTT6, HBLTT6 (one drawing for both), HBLUT6, HBLUF6, HBLTTW6 and HBLTFW6 legs, thickness, width, holes and boss hole | 51/80/85, 9/14, 80/100, dia 7, 41/70/45-75, 10-30-30-10, 15-20-30-20-15, 12, dia 4.2 | S2 | 2746 isometrics | labelled |
 | 6 | HBLDSW6 and HBLDSWT6 legs, thickness, width, hole places; HBLDSWT6 counterbore floor, tabs and rounds | 60, 5, 26, 15, 30; 3.5, 8, 1, 4.5, 3, R1, R6 | S1 | 2743 Triangle Brackets isometrics, section and front view | labelled |
@@ -47,22 +47,22 @@ Data tables (every row cites a source id and page):
 
 - `data/alterations.csv`: 10 rows
 - `data/flange.csv`: 13 rows
-- `data/not_offered.csv`: 2 rows
+- `data/not_offered.csv`: 3 rows
 - `data/refused.csv`: 8 rows
-- `data/thin.csv`: 8 rows
+- `data/thin.csv`: 7 rows
 - `data/triangle.csv`: 2 rows
-- `data/types.csv`: 18 rows
+- `data/types.csv`: 17 rows
 
-Sources hash: `sha256:9ba11296a518cb616eed59aa31b46b0b9ff952b69dc60317f1fe73d00d2391ad` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:55c9cf48271547b7dda3d82437a381b8c86ebd969e0071e9ff1e4fdc3ca06d2f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (11 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -73,9 +73,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The two slots in the diagonal of HBLUT6 and HBLUF6, the rib between them and their round ends are not dimensioned: scaled from the figure (appearance, approximate).
 - The figures show the screw boss open toward the diagonal; it is modeled closed. Small rounds that the figures show without a radius are left sharp.
 - HBLDSW6 and HBLDSWT6: the diagonal wall, the screw hole diameter and the diameter of the counterbore and access bore are not printed: scaled from the figures (appearance, approximate). On HBLDSW6 the rounds are scaled too; the page prints R1 and R6 for HBLDSWT6 only.
-- HBLSP6: the tabs are printed 0.9 mm high; their distance from the corner, length and width are scaled from the figures. The dents behind the tabs and the bend radius have no printed size and are left out.
-- HBLSP6: the catalog prints 33 g, but a bracket with the printed 3 mm thickness weighs about 20 g. The printed thickness is modeled.
+- HBLSP6, the stainless steel bracket with slot tabs, is not made: the page prints the tab height (0.9 mm) only, not the width, length or position.
 - HBLDSW6 and HBLDSWT6: the catalog prints 100 g and 110 g, but the printed 60 x 60 x 26 frame with 5 mm legs weighs about 60 g in aluminum. The printed lengths are modeled.
+- HBLDSW6 and HBLDSWT6: the counterbore note of the isometrics (2-Counterbore for M6) is read as the two access bores in the diagonal; HBLDSW6 is drawn with plain leg holes and is modeled so.
 - The leg thickness is printed once, at the foot; the upright is drawn with the same thickness.
 - Cover taps (C): M5 coarse thread, 15 mm deep, on HBLTT6, HBLUF6, HBLTTW6 and HBLTFW6; the pitch is not printed. For HBLTH6 and HBLTF6 the page prints no depth, so the taps are stated in the part properties and not drawn.
 - Screw and nut sets are accessories and are not part of the solid. Mass is a declared gap; material and surface treatment are stated as printed and never checked.
@@ -87,7 +87,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblss6.bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:9ba11296a518cb616eed59aa31b46b0b9ff952b69dc60317f1fe73d00d2391ad"
+  "sources_hash": "sha256:55c9cf48271547b7dda3d82437a381b8c86ebd969e0071e9ff1e4fdc3ca06d2f"
 }
 ```
 
