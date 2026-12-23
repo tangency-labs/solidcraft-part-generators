@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "set-screw-keyed"
+id = "mfj-set-screw-keyed"
 name = "MISUMI MFJWK and MFJGWK Oldham couplings, set screw, keyed bores"
 license = "CC0-1.0"
 model = "set-screw-keyed.sc"
