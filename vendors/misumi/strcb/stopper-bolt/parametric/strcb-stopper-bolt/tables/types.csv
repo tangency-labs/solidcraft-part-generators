@@ -1,0 +1,13 @@
+key,sizes,suffix,page,lc,m3,base,title,material,hardness,surface,nut
+STRCB,4|5|6|8|10|12,F,1697,yes,STRB,,stopper bolt,4137 alloy steel,45 to 50 HRC,black oxide,
+STRCN,4|5|6|8|10|12,F,1697,yes,STRN,,stopper bolt,4137 alloy steel,45 to 50 HRC,electroless nickel plating,
+SSTRCB,4|5|6|8|10|12,F,1697,yes,other,,stopper bolt,410 stainless steel,45 to 50 HRC,,
+STRB,3|4|5|6|8|10|12,C,1697,yes,,,stopper bolt,4137 alloy steel,45 to 50 HRC,black oxide,
+STRN,3|4|5|6|8|10|12,C,1697,yes,,,stopper bolt,4137 alloy steel,45 to 50 HRC,electroless nickel plating,
+SSTRB,4|5|6|8|10|12,C,1697,yes,other,,stopper bolt,410 stainless steel,45 to 50 HRC,,
+STRCC,4|5|6|8|10|12,FH,1697,yes,other,,hex socket stopper bolt,4137 alloy steel,45 to 50 HRC,black oxide,
+STRNCC,4|5|6|8|10|12,FH,1697,yes,other,,hex socket stopper bolt,4137 alloy steel,45 to 50 HRC,electroless nickel plating,
+SSTRCC,4|5|6|8|10|12,FH,1697,yes,other,,hex socket stopper bolt,410 stainless steel,45 to 50 HRC,,
+STRC,4|5|6|8|10|12,CH,1697,yes,other,,hex socket stopper bolt,4137 alloy steel,45 to 50 HRC,black oxide,
+STRNC,4|5|6|8|10|12,CH,1697,yes,other,,hex socket stopper bolt,4137 alloy steel,45 to 50 HRC,electroless nickel plating,
+SSTRC,4|5|6|8|10|12,CH,1697,yes,other,,hex socket stopper bolt,410 stainless steel,45 to 50 HRC,,

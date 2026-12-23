@@ -1,0 +1,263 @@
+# p.1696 and p.1697: one configuration row per size, thread (C coarse, F fine) and socket (H).
+
+[[rows]]
+designs = ["strcb-stopper-bolt"]
+match = '(?P<m>\d+)C'
+data = "stopper.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l'
+tip_c = 'ch.stopper'
+tip_r = 'ch.stopper_radial'
+[rows.unchecked]
+sock_b = "the socket is suppressed in a plain type"
+sock_l = "the socket is suppressed in a plain type"
+
+[[rows]]
+designs = ["strcb-round-head"]
+match = '(?P<m>\d+)C'
+data = "round-head.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+head_h = 'H'
+hex_b = 'B'
+sr = 'SR2'
+round_r = 'r'
+neck_l = 'l1'
+tip_c = 'ch.round_head'
+nut_t = 'nut.T'
+[rows.unchecked]
+sock_b = "the socket is suppressed in a plain type"
+sock_l = "the socket is suppressed in a plain type"
+
+[[rows]]
+designs = ["strcb-stopper-bolt"]
+match = '(?P<m>\d+)CH'
+data = "stopper.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l'
+tip_c = 'ch.stopper_socket'
+tip_r = 'ch.stopper_socket_radial'
+sock_b = 'B1'
+sock_l = 'l1'
+
+[[rows]]
+designs = ["strcb-round-head"]
+match = '(?P<m>\d+)CH'
+data = "round-head.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+head_h = 'H'
+hex_b = 'B'
+sr = 'SR2'
+round_r = 'r'
+neck_l = 'l1'
+tip_c = 'ch.round_head_socket'
+nut_t = 'nut.T'
+sock_b = 'B1'
+sock_l = 'l2'
+
+[[rows]]
+designs = ["strcb-round-tip"]
+match = '(?P<m>\d+)C'
+data = "round-tip.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l1'
+tip_z = 'Z'
+pilot_d = 'd'
+sr = 'SR1'
+nut_t = 'nut.T'
+
+[[rows]]
+designs = ["strcb-stopper-bolt"]
+match = '(?P<m>\d+)F'
+data = "stopper.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch_fine))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l'
+tip_c = 'ch.stopper'
+tip_r = 'ch.stopper_radial'
+[rows.unchecked]
+sock_b = "the socket is suppressed in a plain type"
+sock_l = "the socket is suppressed in a plain type"
+
+[[rows]]
+designs = ["strcb-round-head"]
+match = '(?P<m>\d+)F'
+data = "round-head.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch_fine))'
+head_h = 'H'
+hex_b = 'B'
+sr = 'SR2'
+round_r = 'r'
+neck_l = 'l1'
+tip_c = 'ch.round_head'
+nut_t = 'nut.T1'
+[rows.unchecked]
+sock_b = "the socket is suppressed in a plain type"
+sock_l = "the socket is suppressed in a plain type"
+
+[[rows]]
+designs = ["strcb-stopper-bolt"]
+match = '(?P<m>\d+)FH'
+data = "stopper.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch_fine))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l'
+tip_c = 'ch.stopper_socket'
+tip_r = 'ch.stopper_socket_radial'
+sock_b = 'B1'
+sock_l = 'l1'
+
+[[rows]]
+designs = ["strcb-round-head"]
+match = '(?P<m>\d+)FH'
+data = "round-head.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch_fine))'
+head_h = 'H'
+hex_b = 'B'
+sr = 'SR2'
+round_r = 'r'
+neck_l = 'l1'
+tip_c = 'ch.round_head_socket'
+nut_t = 'nut.T1'
+sock_b = 'B1'
+sock_l = 'l2'
+
+[[rows]]
+designs = ["strcb-round-tip"]
+match = '(?P<m>\d+)F'
+data = "round-tip.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch_fine))'
+head_h = 'H'
+hex_b = 'B'
+round_r = 'r'
+neck_l = 'l1'
+tip_z = 'Z'
+pilot_d = 'd'
+sr = 'SR1'
+nut_t = 'nut.T1'
+
+[[rows]]
+designs = ["strcb-stopper-screw"]
+match = '(?P<m>\d+)F'
+data = "screw.csv"
+key = "{M}"
+find = "{m}"
+[rows.join.ch]
+data = "chamfers.csv"
+key = "{M}"
+find = "{m}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M), "x", text(pitch))'
+tip_d = 'd'
+sock_b = 'B1'
+sock_l = 'l'
+end_c = 'ch.screw_socket_end'
