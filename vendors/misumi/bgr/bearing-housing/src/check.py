@@ -3,7 +3,7 @@
 The shaft axis lies along X. x = 0 is the end of the pilot, x = T is the counterbore face; the retaining ring is at that end. Hole distances A lie along Z, the
 flats W face -Y and +Y, F lies along Y. Every cylinder is checked by the stations of its end circles, so a part that is mirrored along the
 shaft, or has two letters exchanged, fails. What the page does not print (the inside of the bearing, the retaining ring and its groove
-width and diameter, which are scaled from the drawing or appearance) is a declared gap, never a pass.
+width and diameter, which are scaled from the drawing or appearance) is a declared gap, never a pass. So is the tap drill d2.
 """
 import math
 
@@ -138,14 +138,20 @@ def mounting(rows, part, circles, threads, start, src):
     places = hole_places(part)
     for i, (y, z) in enumerate(places, 1):
         found = around(circles, 0, (0, y, z))
-        walls(rows, found, [("d2 tap drill", part.v("d2"), [start, floor]), ("d1 counterbore", part.v("d1"), [floor, part.v("T")])],
-              f"hole {i} at y {y:g}, z {z:g}: ", src)
+        # inside the counterbore is the tapped hole: its ends and place are checked, never its diameter (the tap drill d2)
+        hole = [(x, r) for x, r in found if r < part.v("d1") / 2 - TOL]
+        name = f"hole {i} at y {y:g}, z {z:g}: "
+        rows.eq(f"{name}tapped hole from the flange face to the counterbore floor, ends at x", text([start, floor]),
+                text(x for x, _ in hole), src)
+        rows.eq(f"{name}tapped hole has one diameter", 1, len({round(r, 3) for _, r in hole}), src)
+        walls(rows, [f for f in found if f not in hole], [("d1 counterbore", part.v("d1"), [floor, part.v("T")])], name, src)
         on = [t for t in threads if abs(t["axis"][0]) > .999 and math.dist(t["axis_point"][1:], (y, z)) < TOL]
         rows.eq(f"hole {i}: M thread", size, ", ".join(sorted(str(t.get("designation")) for t in on)) or "none", src)
-    others = [c for c in circles if any(abs(2 * c[1] - d) < 2 * TOL for d in (part.v("d2"), part.v("d1")))
-              and all(abs(p[0] - c[0][0]) < TOL for p in c[2])
+    others = [c for c in circles if all(abs(p[0] - c[0][0]) < TOL for p in c[2])
               and min(math.hypot(c[0][1] - y, c[0][2] - z) for y, z in places) > TOL and math.hypot(*c[0][1:]) > TOL]
     rows.eq("no further mounting hole", 0, len(others), src)
+    rows.rows.append((GAP, "diameter of the tapped mounting holes (tap drill d2)", "not checked", "-", "", src,
+                      "tap drill of the thread; never checked"))
 
 
 def retained(rows, part, body, threads, src):

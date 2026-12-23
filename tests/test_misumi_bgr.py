@@ -349,6 +349,19 @@ class Shape(unittest.TestCase):
                 self.assertNotIn('appearance', r[1] + r[6])
                 self.assertNotIn('scaled', r[1] + r[6])
 
+    def test_the_tap_drill_is_a_gap_never_a_pass(self):
+        part = GEN.parse('BGRR6000ZZ')
+        rows = checker.evaluate(part, *Model('BGRR6000ZZ').measured()).rows
+        self.assertEqual([r[1] for r in rows if r[0] is True and ('tap drill' in r[1] or 'd2' in r[1])], [])
+        self.assertTrue([r for r in rows if r[0] == checker.GAP and 'tap drill' in r[1]])
+        part.row = dict(part.row, d2='4')                # another drill under the same thread is not judged
+        self.assertEqual(failed(part, Model('BGRR6000ZZ').measured()), [])
+
+    def test_a_further_hole_of_any_size_fails(self):
+        measurement, body, threads = Model('BGRR6000ZZ').measured()
+        body['Housing']['edges'].append({'start': [2, 16, 15], 'mid': [2, 14, 15], 'end': [2, 16, 15]})
+        self.assertIn('no further mounting hole', failed(GEN.parse('BGRR6000ZZ'), (measurement, body, threads)))
+
     def test_mirrored_parts_fail(self):
         for code in ('BGRR6000ZZ', 'BGSR608ZZ', 'BGCR6005DD', 'BGCR6210ZZ'):
             part = GEN.parse(code)

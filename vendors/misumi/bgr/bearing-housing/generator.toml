@@ -36,6 +36,6 @@ not_guaranteed = [
   "The page prints R0.3 or less at the foot of the pilot; the corner is left sharp.",
   "With the alteration NA the bearing and the retaining ring lie beside the housing on the shaft axis; where they lie is (appearance, approximate).",
   "Printed tolerances (D H7, D1 g7, B +0.1/0, coaxiality, perpendicularity), surface roughness, material, surface treatment and the bearing accuracy class are not modeled: the part has the nominal sizes.",
-  "The threads are cosmetic thread features on bores of the printed tap drill d2; no helix is cut.",
+  "The threads are cosmetic thread features on bores of the printed tap drill d2; no helix is cut. The diameter d2 of the hole under each thread is never checked.",
   "Left out: the seals VV and DD for the bearings 6010 and 6210. The size table on p.967 prints ZZ only for them while the Available Types table lists ZZ, VV and DD together."
 ]

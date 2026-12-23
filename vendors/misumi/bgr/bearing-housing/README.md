@@ -24,7 +24,7 @@ The shaft axis is X. x = 0 is the end of the pilot; x = T is the counterbore fac
 along Z, the flats W face -Y and +Y.
 
 - **Printed and checked:** pilot D1 and S, dh bore and l1, D bore, outline, mounting holes with counterbores and thread size, the
-  bearing sizes, the start of the retaining ring groove at l1 + B.
+  bearing sizes, the start of the retaining ring groove at l1 + B. The diameter d2 of the tapped holes (the tap drill) is modeled but never checked.
 - **Scaled from the drawing:** the retaining ring and its groove.
 - **Approximate:** the inside of the bearing (a plain body), the opening of the ring, the place of the loose parts with NA.
 - **Not modeled:** tolerances, surface roughness, materials and the R0.3 or less at the foot of the pilot (left sharp).
