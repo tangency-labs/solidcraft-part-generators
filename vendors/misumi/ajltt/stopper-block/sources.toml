@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "213c324fbc6eb2d785ace3bb6fc0f650455f29285be84bda98ad53b4b807f4b7"
+catalogue = "MISUMI FA catalog 2019 US: Threaded Stopper Blocks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1700.pdf"
+pages = "1700 (left page of the PDF, L-shaped types) and 1701 (right page: T-shaped, side counterbored and two-hole types)"
+
+[[dimension]]
+id = 1
+item = "Parallel mounting type: H selections, H1, T1, M x pitch, W1, L1, S, P, G1, d1, d2, l"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1700 table Parallel Mounting Type"
+status = "published"
+note = "data/parallel.csv"
+
+[[dimension]]
+id = 2
+item = "Perpendicular mounting type: H selections, H1, T, M x pitch, L, W, S, C, P, G, d1, d2, l"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1700 table Perpendicular Mounting Type"
+status = "published"
+note = "data/perpendicular.csv"
+
+[[dimension]]
+id = 3
+item = "T-shaped type: H selections, H1, T, M x pitch, L, W, P1, d1, S"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1701 T-Shaped Type table"
+status = "published"
+note = "data/t-shaped.csv"
+
+[[dimension]]
+id = 4
+item = "Side counterbored type: H selections, H1, T, M x pitch, L (stainless steel in parentheses), P, d1, d2, l, G"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1701 Side Counterbored Type table and the note below it"
+status = "published"
+note = "data/side-counterbored.csv"
+
+[[dimension]]
+id = 5
+item = "Two-hole type: hole sizes, H, H1, T, L, P, P1, d1, d2, l, N and the pitches; (14) for MS only"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1701 Two-Hole Type tables and note"
+status = "published"
+note = "data/two-hole.csv and data/two-hole-pitch.csv"
+
+[[dimension]]
+id = 6
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1700 and 1701 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Chamfers 2-C2 (parallel) and 2-C1 (T-shaped, side counterbored, two-hole), R2 or less, the depth Nx2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1700 and 1701 drawings"
+status = "labelled"
+note = "data/drawing.csv; 2-C of the perpendicular type is the table column C"
+
+[[dimension]]
+id = 8
+item = "Tap drill bores of the threads (major less pitch, rounded)"
+value = ""
+source = ["S1"]
+source_text = "ISO metric practice, not printed"
+page = "1700 and 1701 drawings show only the thread"
+status = "approximate"
+note = "data/taps.csv; appearance, never checked"

@@ -1,0 +1,37 @@
+format = "solidcraft-generator/2"
+id = "ajltt-two-hole"
+name = "MISUMI threaded stopper block, two-hole type"
+license = "CC0-1.0"
+model = "ajltt-two-hole.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AJWB", "AJWM", "AJWS"] }
+no_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+first_hole = { type = "text", min = 1, max = 6, escape = "[A-Za-z0-9]" }
+second_hole = { type = "text", min = 1, max = 6, escape = "[A-Za-z0-9]" }
+h_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{no_code}\-{first_hole}\-{second_hole}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing
+pattern = '{part_type}{joined}'
+
+[rows."1"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, P, P1, d1, d2, l and N; the tap drill of N derived"
+
+[rows."2"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, P, P1, d1, d2, l and N; the tap drill of N derived"
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.1701"
+status = "needs_review"
+note = "Printed H1, T, L, P, P1, d1, d2, l and N; the tap drill of N derived"
