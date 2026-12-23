@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -406,7 +406,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -496,7 +496,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -550,7 +550,7 @@
    ],
    "path": "vendors/hiwin/qw/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b717e3aa"
+   "sources_hash": "sha256:b3b56ad16d185e1b05649b78d33d15642869a55a0afe5a2e5a811c3d52be1423"
   },
   {
    "id": "hiwin.rg.guideway",
@@ -1316,7 +1316,7 @@
   {
    "id": "misumi.gpa.timing-pulley",
    "name": "MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1428,7 +1428,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -1473,7 +1473,7 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:646f17f0aa16789bac1e9ff171afe83c33d58972ffaa0acefe747393e9e23b16"
+   "sources_hash": "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
   },
   {
    "id": "misumi.hfs.extrusion",
@@ -2612,7 +2612,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2666,7 +2666,7 @@
    ],
    "path": "vendors/misumi/ofb/oil-free-bushing",
    "level": "Checked",
-   "sources_hash": "sha256:327415a6fbc6d54598cf2d4986d6d3b205a8ef1cc1fb44bebe996995980edb2f"
+   "sources_hash": "sha256:6c4f4ea34fdf9b2ec9f357500094f0c399c9abcc1f9e84b374e4b8e2c5eb9e36"
   },
   {
    "id": "misumi.scs.collar",
