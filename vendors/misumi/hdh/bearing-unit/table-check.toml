@@ -1,0 +1,225 @@
+# Page points of the 2019 US p.1052 / 1053 spread. The key is D; most cells are merged over several sizes and bounded by painted rules.
+
+[[table]]
+csv = "data/hdh-hdf.csv"
+source = "S1"
+page = 1052
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d\d'
+key_header = "D"
+region = [40, 205, 580, 345]
+header_y = [325, 342]
+body_y = [205, 320]
+shared_distance = 200
+merged_columns = ["jis_hdh", "jis_hdf", "cr", "cor", "mass_hdh", "mass_hdf", "flange_f", "pitch_f1", "width_w", "side_l", "pitch_l1", "flange_t", "depth_a", "depth_a1", "center_z", "hole_d", "hole_d1", "ring_b", "ring_s", "m1"]
+header_x = {jis_hdh = [91.64, 92.84], jis_hdf = [120.76, 121.96], cr = [354.88, 356.08], cor = [386.44, 387.64], mass_hdh = [498.17, 499.37], mass_hdf = [522.29, 523.49], flange_f = [145.80, 147.00], pitch_f1 = [160.45, 161.65], width_w = [175.93, 177.13], side_l = [192.33, 193.53], pitch_l1 = [206.97, 208.17], flange_t = [223.84, 225.04], depth_a = [238.57, 239.77], depth_a1 = [253.22, 254.42], center_z = [268.72, 269.92], hole_d = [285.26, 286.46], hole_d1 = [299.91, 301.11], ring_b = [316.11, 317.31], ring_s = [331.73, 332.93], m1 = [419.81, 421.01]}
+anchors = ['Tightening', 'Capacity']
+[table.columns]
+"jis_hdh" = "HDH"
+"jis_hdf" = "HDF"
+"cr" = "Cr"
+"cor" = "Cor"
+"mass_hdh" = "HDH"
+"mass_hdf" = "HDF"
+"flange_f" = "F"
+"pitch_f1" = "F1"
+"width_w" = "W"
+"side_l" = "L"
+"pitch_l1" = "L1"
+"flange_t" = "t"
+"depth_a" = "A"
+"depth_a1" = "A1"
+"center_z" = "A2"
+"hole_d" = "d"
+"hole_d1" = "d1"
+"ring_b" = "B"
+"ring_s" = "S"
+"m1" = "M1"
+
+[[table]]
+csv = "data/hdhcp.csv"
+source = "S1"
+page = 1052
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d\d'
+key_header = "D"
+region = [40, 90, 580, 185]
+header_y = [160, 182]
+body_y = [90, 160]
+shared_distance = 200
+merged_columns = ["cr", "cor", "mass", "flange_f", "pitch_f1", "width_w", "flange_t", "depth_a", "depth_a1", "center_z", "hole_d", "ring_b", "ring_s", "m1"]
+header_x = {cr = [364.64, 365.84], cor = [396.75, 397.95], mass = [520.36, 521.56], flange_f = [115.17, 116.37], pitch_f1 = [138.56, 139.76], width_w = [162.89, 164.09], flange_t = [188.65, 189.85], depth_a = [212.23, 213.43], depth_a1 = [235.72, 236.92], center_z = [260.08, 261.28], hole_d = [285.48, 286.68], ring_b = [309.67, 310.87], ring_s = [334.14, 335.34], m1 = [426.06, 427.26]}
+anchors = ['Tightening', 'Capacity (N)']
+[table.columns]
+"cr" = "Cr"
+"cor" = "Cor"
+"mass" = "Mass"
+"flange_f" = "F"
+"pitch_f1" = "F1"
+"width_w" = "W"
+"flange_t" = "t"
+"depth_a" = "A"
+"depth_a1" = "A1"
+"center_z" = "A2"
+"hole_d" = "d"
+"ring_b" = "B"
+"ring_s" = "S"
+"m1" = "M1"
+
+[[table]]
+csv = "data/hdmc.csv"
+source = "S1"
+page = 1053
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d\d'
+key_header = "D"
+region = [610, 310, 1110, 430]
+header_y = [398, 420]
+body_y = [310, 398]
+shared_distance = 200
+merged_columns = ["jis", "cr", "cor", "mass", "flange_f", "pitch_p", "pcd", "flange_t", "depth_a", "depth_a1", "center_z", "pilot_j", "pilot_e", "hole_d", "ring_b", "ring_s", "m1"]
+header_x = {jis = [663.57, 664.77], cr = [933.27, 934.47], cor = [961.60, 962.80], mass = [1082.27, 1083.47], flange_f = [696.74, 697.94], pitch_p = [715.95, 717.15], pcd = [729.84, 731.04], flange_t = [755.38, 756.58], depth_a = [773.98, 775.18], depth_a1 = [792.50, 793.70], center_z = [811.88, 813.08], pilot_j = [832.40, 833.60], pilot_e = [851.73, 852.93], hole_d = [871.05, 872.25], ring_b = [890.27, 891.47], ring_s = [909.76, 910.96], m1 = [992.33, 993.53]}
+anchors = ['Tightening', 'Capacity (N)']
+[table.columns]
+"jis" = "HDMC"
+"cr" = "Cr"
+"cor" = "Cor"
+"mass" = "Mass"
+"flange_f" = "F"
+"pitch_p" = "P"
+"pcd" = "P.C.D."
+"flange_t" = "t"
+"depth_a" = "A"
+"depth_a1" = "A1"
+"center_z" = "A2"
+"pilot_j" = "J"
+"pilot_e" = "E"
+"hole_d" = "d"
+"ring_b" = "B"
+"ring_s" = "S"
+"m1" = "M1"
+
+[[table]]
+csv = "data/hdtkp.csv"
+source = "S1"
+page = 1053
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d\d'
+key_header = "D"
+region = [610, 170, 1110, 285]
+header_y = [268, 283]
+body_y = [170, 265]
+shared_distance = 200
+merged_columns = ["jis", "cr", "cor", "mass", "height_h1", "groove_h2", "lug_h3", "window_h4", "length_l", "length_l1", "boss_a", "depth_a1", "groove_a2", "window_w1", "wall_w2", "guide_z", "hole_d", "ring_b", "ring_s", "m1"]
+header_x = {jis = [676.44, 677.64], cr = [949.44, 950.64], cor = [977.61, 978.81], mass = [1085.87, 1087.07], height_h1 = [707.11, 708.31], groove_h2 = [722.68, 723.88], lug_h3 = [738.25, 739.45], window_h4 = [753.82, 755.02], length_l = [770.53, 771.73], length_l1 = [785.23, 786.43], boss_a = [801.39, 802.59], depth_a1 = [816.10, 817.30], groove_a2 = [831.66, 832.86], window_w1 = [846.62, 847.82], wall_w2 = [862.19, 863.39], guide_z = [879.46, 880.66], hole_d = [894.97, 896.17], ring_b = [910.37, 911.57], ring_s = [926.05, 927.25], m1 = [1005.71, 1006.91]}
+anchors = ['Tightening', 'Capacity']
+[table.columns]
+"jis" = "HDTKP"
+"cr" = "Cr"
+"cor" = "Cor"
+"mass" = "Mass"
+"height_h1" = "H1"
+"groove_h2" = "H2"
+"lug_h3" = "H3"
+"window_h4" = "H4"
+"length_l" = "L"
+"length_l1" = "L1"
+"boss_a" = "A"
+"depth_a1" = "A1"
+"groove_a2" = "A2"
+"window_w1" = "W1"
+"wall_w2" = "W2"
+"guide_z" = "Z"
+"hole_d" = "d"
+"ring_b" = "B"
+"ring_s" = "S"
+"m1" = "M1"
+
+[[unchecked]]
+csv = "data/hdh-hdf.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/hdhcp.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/hdmc.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/hdtkp.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "collar_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "insert_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "insert_w"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "screw_pos"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "boss_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "relief_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "figure"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "kind"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "name"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "pixels"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "direction"
+reason = "measured on the drawing, not a table cell"

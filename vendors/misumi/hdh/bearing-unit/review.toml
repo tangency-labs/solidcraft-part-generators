@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "46a387f606c74b8c2b1ff5d573c332bb54c57f3a"
+sources_hash = "sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd7e9368"
+method = "Rendered the pinned PDF (2019 US p.1052/1053), enlarged the six figures and four tables, and wrote down every letter, side and table before opening the generator. Then compared data/, recipes, readers, checker and codes; ran tools/table-check against the PDF; read the drawing's vector lines for the shaft diameter lengths. The page prints no availability marks, footnotes on sizes or alterations. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1052 first table: ten HDH and HDF rows, merged cells followed to their rules (d changes after 20 and 40, d1 after 30 and 35, B and S merge at 40/45 and 40-50)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1052 second table: six HDHCP rows. t equals A2 in every row. The table prints no JIS number."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1053 first table: ten HDMC rows, merged cells of t, A1, A2, J and d followed to their rules."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1053 second table: ten HDTKP rows. A equals H4 in every row. HDTKP35 prints L - L1 = H1/2 = 51 and HDTKP50 prints 59 against H1/2 = 58.5; both are printed values of different features."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "pp.1052, 1053 drawings. HDH and HDF t ends on the front face of the lug plate; on HDH that line runs close to the center line, and t < A2 rules the center line out. HDHCP draws t from the center line, where its flange face is drawn, and prints t = A2. HDTKP A is the diameter of the outer arc around the adjusting screw hole in the side view (arrow through the center, A/d as printed). S runs from the ball center to the inner ring end away from the collar; A1 and A2 of HDTKP are centered; J lies beyond the mounting face, away from the collar; lug at +X and collar toward the viewer in the front view."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "data/drawing.csv: the shaft diameter D of HDH, HDF and HDHCP was 162, 146 and 159 px; the extension lines are 166, 149 and 143 px apart at the same scale as the other lengths of each figure."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "data/scaled.csv recomputed from the corrected D. The smallest scaling over the printed lengths of the same figure and direction often is D, which the drawing shows large against the housing, so small sizes get a small bearing (HDH12 29.5 mm outside diameter): that is the rule applied, not a measured bearing. Appearance only, never checked."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.1052, 1053 Part Number Example boxes: HDH20, HDF25, HDHCP25, HDMC20, HDTKP15; type and D only."

@@ -1,0 +1,86 @@
+[[source]]
+id = "S1"
+sha256 = "1369644bd98519b34098bbc331990a0f0124382f78833695d4c333d4891f3169"
+catalogue = "MISUMI FA catalog 2019 US: Pillow Blocks, Cast Housings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1052_001.pdf"
+pages = "1052 (left page of the PDF) and 1053 (right page)"
+
+[[dimension]]
+id = 1
+item = "HDH and HDF: F, F1, W, L, L1, t, A, A1, A2, d, d1, B, S, M1 of D 12 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1052 first table"
+status = "published"
+note = "data/hdh-hdf.csv; merged cells read by their ruled lines"
+
+[[dimension]]
+id = 2
+item = "HDHCP: F, F1, W, t, A, A1, A2, d, B, S, M1 of D 12 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1052 second table"
+status = "published"
+note = "data/hdhcp.csv"
+
+[[dimension]]
+id = 3
+item = "HDMC: F, P, P.C.D., t, A, A1, A2, J, E, d, B, S, M1 of D 12 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1053 first table"
+status = "published"
+note = "data/hdmc.csv"
+
+[[dimension]]
+id = 4
+item = "HDTKP: H1 to H4, L, L1, A, A1, A2, W1, W2, Z, d, B, S, M1 of D 12 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1053 second table"
+status = "published"
+note = "data/hdtkp.csv"
+
+[[dimension]]
+id = 5
+item = "Which feature each letter is: A from the collar end of the inner ring to the mounting face, A1 the housing front, A2 the bearing center, S the bearing center to the inner ring end away from the collar, t the flange thickness, J the pilot height beyond the mounting face; HDTKP A the lug boss diameter, A1 the body thickness, A2 the guide groove width"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1052 and 1053 drawings"
+status = "labelled"
+note = "A = A2 + B - S holds in every flanged row"
+
+[[dimension]]
+id = 6
+item = "Printed lengths of each drawing and the features it draws without a size, in pixels of one rendering per figure"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "1052 and 1053 drawings"
+status = "measured"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Bearing outside diameter, inner ring outside diameter, outer ring width, set screw position, HDF and HDMC round housing, HDHCP cutout"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1052 and 1053 drawings"
+status = "approximate"
+note = "data/scaled.csv: appearance, never checked"
+
+[[dimension]]
+id = 8
+item = "Part number form <type><D>; no alteration is printed"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1052 and 1053 Part Number Example"
+status = "published"
+note = ""
