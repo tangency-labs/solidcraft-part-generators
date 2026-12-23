@@ -26,7 +26,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2830"
 status = "labelled"
-note = "data/cross.csv. The place of each arm along the other and of the bar holes across the bar are drawn in the middle without a number."
+note = "data/cross.csv. The place of each arm along the other and of the holes across the bar and across the upright arm are drawn in the middle without a number."
 
 [[dimension]]
 id = 3
@@ -36,7 +36,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2830"
 status = "labelled"
-note = "data/angle.csv. Slot positions are to the arc centers, from the outside face of the foot."
+note = "data/angle.csv. Slot positions are to the arc centers, from the outside face of the foot. 4-R2 counts two corners on each leg; the end view of HPTBS8 draws the upright corners square."
 
 [[dimension]]
 id = 4
@@ -46,7 +46,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2830"
 status = "labelled"
-note = "data/brace.csv. The bend points lie on the lower right skin."
+note = "data/brace.csv. The bend points lie on the lower right skin. 19 is drawn in the view of the top tab; no view shows the foot tab holes across the width."
 
 [[dimension]]
 id = 5

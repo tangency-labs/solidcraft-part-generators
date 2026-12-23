@@ -343,12 +343,22 @@ class Check(unittest.TestCase):
             self.assertEqual(failed(code, (measurement, [*faces, floor])), ['openings along Z go through the plate: floors found'], code)
 
     def test_sizes_that_are_not_printed_are_never_a_pass(self):
-        for code, words in {'HPTTD8-45': ['stem along the bar'], 'HPTPS8': ['upright arm along', 'bar across along', 'bar holes across'],
+        for code, words in {'HPTTD8-45': ['stem along the bar'], 'HPTPS8': ['upright arm along', 'bar across along', 'bar holes across', 'arm holes across'],
                             'HPTBS8': ['bend radii', 'upright slots'], 'SHPTBD8-45': ['bend radii', 'upright slots', 'foot holes'],
-                            'HPTGS8': ['bend radii']}.items():
+                            'HPTGS8': ['bend radii', 'foot tab holes across']}.items():
             gaps = [r[1] for r in verdicts(code) if label(r[0]) == 'GAP']
             for word in words:
                 self.assertTrue(any(g.startswith(word) for g in gaps), (code, word))
+
+    def test_the_brace_foot_holes_are_not_judged_across_the_width(self):
+        """19 is drawn in the view of the top tab only. The two foot holes still have to lie in one line."""
+        for shifts, fails in (((3, 3), False), ((3, 0), True)):
+            measurement, faces = built('HPTGS8')
+            foot = [f['cylinder'] for f in faces if 'cylinder' in f and abs(f['cylinder']['radius'] - HOLE) < 1e-6 and f['cylinder']['axis'][2]]
+            self.assertEqual(len(foot), 2)
+            for hole, dx in zip(foot, shifts):
+                hole['origin'] = [hole['origin'][0] + dx, *hole['origin'][1:]]
+            self.assertEqual(bool(failed('HPTGS8', (measurement, faces))), fails, shifts)
 
     def test_an_empty_measurement_fails(self):
         for code in THICKNESS:

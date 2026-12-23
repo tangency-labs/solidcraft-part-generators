@@ -32,7 +32,10 @@ All holes are 9 mm, all slots 9 mm wide, for M8 screws. An `S` in front is 304 s
 
 - **Printed and checked:** outline, T, corner rounds and chamfers, every hole and slot with its place, and the bend points of the brace.
 - **Scaled from the drawing, approximate:** the bend radii of the angles, 2.4 mm outside and 1.2 mm inside.
-- **Drawn in the middle without a number, not checked:** the stem of `HPTTD8-45`, the arms of `HPTPS8` and its bar holes across the bar, the upright
+- **Drawn in the middle without a number, not checked:** the stem of `HPTTD8-45`, the arms of `HPTPS8` and its holes across the bar and the upright arm, the upright
   slots of the angles across the width, and the foot holes of `SHPTBD8-45` across the width.
+- **In no view, not checked:** the foot tab holes of `HPTGS8` across the width; 19 is drawn for the top tab only.
+- **Where the page differs from itself:** `4-R2` counts two round corners on each leg, while the small end view of `HPTBS8` draws the upright's
+  corners square. The part follows the printed count.
 - **Not checked:** mass, material and surface treatment.
 - **Not modeled:** the screws and nuts of `-SET`.

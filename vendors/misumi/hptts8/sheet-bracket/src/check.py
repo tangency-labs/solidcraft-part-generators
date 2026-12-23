@@ -214,6 +214,7 @@ def cross_rows(rows, s, box, faces, source):
     places(rows, "holes", {"bar left hole": (-b + s["end"], my), "bar right hole": (b - s["end"], my), "bottom end hole": (mx, first),
                            "bottom next hole": (mx, second), "top end hole": (mx, h - first), "top next hole": (mx, h - second)}, found, source)
     not_checked(rows, "bar holes across the bar", source, "drawn in the middle without a number")
+    not_checked(rows, "arm holes across the upright arm", source, "drawn in the middle without a number")
     through(rows, faces, 2, found, 0, t, source)
 
 
@@ -234,7 +235,9 @@ def brace_rows(rows, s, box, faces, source):
         rows.true(f"C5 top tab, {side}", has_face(faces, (x, 0, 1), (x * (w - c / 2), l - t / 2, l - c / 2)), source)
     x, first, second = s["hole_side"] - w, s["first_at"], s["first_at"] + s["pitch"]
     foot, top = round_places(faces, 2, s["hole_d"] / 2), round_places(faces, 1, s["hole_d"] / 2)
-    places(rows, "foot tab holes", {"foot tab hole near the bend": (x, tab - first), "foot tab hole far from the bend": (x, tab - second)}, foot, source)
+    m = middle(foot)                        # 19 is drawn in the view of the top tab only; no view shows the foot tab across its width
+    places(rows, "foot tab holes", {"foot tab hole near the bend": (m, tab - first), "foot tab hole far from the bend": (m, tab - second)}, foot, source)
+    not_checked(rows, "foot tab holes across the width", source, "no view shows them across the width; modeled in the middle, as the top tab's")
     places(rows, "top tab holes", {"top tab hole near the bend": (x, s["rise"] + first), "top tab hole far from the bend": (x, s["rise"] + second)}, top, source)
     through(rows, faces, 2, foot, 0, t, source)
     through(rows, faces, 1, top, l - t, l, source)

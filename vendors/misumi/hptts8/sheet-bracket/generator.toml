@@ -62,7 +62,8 @@ tail = { choices = ["SET"] }
 [guarantee]
 not_guaranteed = [
   "Bend radii of HPTBS8, SHPTBS8 and SHPTBD8-45 are not printed: scaled from the side views, outside 2.4 mm and inside 1.2 mm (appearance, approximate). HPTGS8 is drawn and modeled with sharp bends.",
-  "Drawn in the middle without a printed number, so modeled there and never checked: the stem of HPTTD8-45 along its bar, both arms of HPTPS8 along each other and its bar holes across the bar, the upright slots of the bent angles across the width, and the two foot holes of SHPTBD8-45 across the width.",
+  "Drawn in the middle without a printed number, so modeled there and never checked: the stem of HPTTD8-45 along its bar, both arms of HPTPS8 along each other and its holes across the bar and across the upright arm, the upright slots of the bent angles across the width, and the two foot holes of SHPTBD8-45 across the width.",
+  "The foot tab holes of HPTGS8 across the width are in no view (19 is drawn for the top tab): modeled in the middle like the top tab, never checked.",
   "The screws and nuts of -SET are named in the properties and are not modeled.",
   "Mass is not checked: the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added."
 ]
