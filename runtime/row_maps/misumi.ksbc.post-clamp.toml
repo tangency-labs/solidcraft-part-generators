@@ -1,0 +1,67 @@
+# Every number of the configuration rows against p.2260 (data/perpendicular.csv) and p.2261 (data/t-shaped.csv).
+
+[[rows]]
+designs = ["perpendicular"]
+match = "equal-(?P<size>\\d+)"
+data = "perpendicular.csv"
+key = "{key}"
+find = "{size}"
+codes = ["KSBC{key}"]
+[rows.values]
+bore_d = "key"
+bore2_d = "key"
+width_a = "A"
+thick_c = "C"
+depth_b = "B"
+end_e = "E"
+axis_f = "F"
+screw_h = "H"
+pitch_s = "S"
+pitch_s1 = "S1"
+clear_d = "d"
+clear1_d = "d1"
+
+[[rows]]
+designs = ["perpendicular"]
+match = "unequal-(?P<size>\\d+)"
+data = "perpendicular.csv"
+key = "{key}"
+find = "{size}"
+codes = ["KSLC{key}"]
+[rows.values]
+bore_d = "key"
+bore2_d = "D1"
+width_a = "A1"
+thick_c = "C1"
+depth_b = "B"
+end_e = "E"
+axis_f = "F1"
+screw_h = "K"
+pitch_s = "S"
+pitch_s1 = "S1"
+clear_d = "d"
+clear1_d = "d1"
+
+[[rows]]
+designs = ["t-shaped"]
+match = "t-(?P<size>\\d+)"
+data = "t-shaped.csv"
+key = "{key}"
+find = "{size}"
+codes = ["KLTTS{key}"]
+[rows.values]
+bore_d = "key"
+width_a = "A"
+depth_b = "B"
+thick_t = "T"
+slit_w = "W"
+end_e = "E"
+axis_f = "F"
+screw_h = "H"
+pitch_s1 = "S1"
+pitch_s2 = "S2"
+pitch_s3 = "S3"
+clear_d = "N"
+tap_d = "4.2"
+[rows.blank]
+pitch_s3 = "a printed dash: D 10 and 12 have no S3 pair"

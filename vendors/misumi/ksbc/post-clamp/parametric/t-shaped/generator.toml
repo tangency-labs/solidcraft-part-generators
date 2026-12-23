@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "ksbc-t-shaped"
+name = "MISUMI T-shaped perpendicular post clamps"
+license = "CC0-1.0"
+model = "t-shaped.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["KLTTS", "MLTTS", "ALTTS", "SLTTS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # the page spelling
+pattern = '{part_type}{size_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when there is one
+pattern = '{part_type}{joined}'
+
+[rows."t-10"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"
+
+[rows."t-12"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"
+
+[rows."t-15"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"
+
+[rows."t-20"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"
+
+[rows."t-25"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"
+
+[rows."t-30"]
+source = "S1"
+page = "2019 US p.2261"
+status = "needs_review"
+note = "Printed sizes"

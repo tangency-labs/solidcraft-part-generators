@@ -1,0 +1,9 @@
+key,family,sizes,material,surface,screws
+KSBC,equal,8|10|12|15|20|25|30|35,1018 carbon steel or equivalent,black oxide,CB
+MSBC,equal,8|10|12|15|20|25|30|35,1018 carbon steel or equivalent,electroless nickel plating,SCB
+ASBC,equal,8|10|12|15|20|25|30,6063 aluminum alloy,black anodize,CB
+SSBC,equal,8|10|12|15|20|25|30,304 stainless steel,none,SCB
+KSLC,unequal,10|12|15|20|25|30|35,1018 carbon steel or equivalent,black oxide,CB
+MSLC,unequal,12|15|20|25|30|35,1018 carbon steel or equivalent,electroless nickel plating,SCB
+ASLC,unequal,10|12|15|20|25|30|35,6063 aluminum alloy,black anodize,CB
+SSLC,unequal,10|12|15|20|25|30|35,304 stainless steel,none,SCB

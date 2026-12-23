@@ -1,0 +1,5 @@
+key,family,sizes,material,surface,screws
+KLTTS,t,10|12|15|20|25|30,1018 carbon steel or equivalent,black oxide,CB
+MLTTS,t,10|12|15|20|25|30,1018 carbon steel or equivalent,electroless nickel plating,SCB
+ALTTS,t,10|12|15|20|25,6063 aluminum alloy,black anodize,CB
+SLTTS,t,10|12|15|20,304 stainless steel,none,SCB

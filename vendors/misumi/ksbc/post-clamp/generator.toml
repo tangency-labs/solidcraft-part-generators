@@ -1,0 +1,59 @@
+id = "misumi.ksbc.post-clamp"
+name = "MISUMI perpendicular post clamps (KSBC, KSLC, KLTTS and their materials)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "KSBC20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Post clamp", "Perpendicular post clamp", "Strut clamp", "Cross clamp", "T-shaped post clamp"]
+keywords = ["post clamp", "strut clamp", "stand clamp", "cross clamp", "right angle clamp", "perpendicular", "split clamp", "KSBC", "KSLC", "KLTTS"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "perpendicular"
+generator  = "perpendicular"
+pattern    = '^(?P<type>KSBC|MSBC|ASBC|SSBC|KSLC|MSLC|ASLC|SSLC)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["KSBC15", "MSLC30", "SSBC8"]
+negative_examples = ["KSBC", "KSB15", "KSCBC15"]
+
+[[declares.matches]]
+id         = "perpendicular-clear"
+generator  = "perpendicular"
+pattern    = '^(?P<type>ASBC|ASLC)(?P<size>\d{1,2})-(?P<alt>ALW)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", alteration = "{alt}" }
+examples          = ["ASBC15-ALW"]
+negative_examples = ["ASBC15ALWX", "KSBC15-ALW"]
+
+[[declares.matches]]
+id         = "t-shaped"
+generator  = "t-shaped"
+pattern    = '^(?P<type>KLTTS|MLTTS|ALTTS|SLTTS)(?P<size>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["KLTTS15", "SLTTS20"]
+negative_examples = ["KLTTS", "KLTS15"]
+
+[inputs]
+part_type = { choices = ["KSBC", "MSBC", "ASBC", "SSBC", "KSLC", "MSLC", "ASLC", "SSLC", "KLTTS", "MLTTS", "ALTTS", "SLTTS"] }
+alteration = { choices = ["ALW"] }
+
+[guarantee]
+not_guaranteed = [
+  "The mounting threads are drawn with the ISO coarse pitch on a tap drill that the page does not print (appearance, approximate).",
+  "The included screws are stated as a property and not modeled. The D1 side screws of the unequal types are shorter than listed, and the page prints no length for them.",
+  "No edge breaks, chamfers or screw seats are drawn on the page and none are modeled.",
+  "The F ±0.2, H7 and perpendicularity tolerances and the surface roughness are not geometry: the nominal values are drawn and checked.",
+  "Material, surface treatment and mass are stated as printed or left out and are never checked.",
+]
