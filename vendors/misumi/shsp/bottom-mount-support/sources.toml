@@ -107,11 +107,10 @@ note = "data/threads.csv"
 
 [[dimension]]
 id = 10
-item = "Floor of the threaded bores, flat at the printed thread depth"
-value = ""
+item = "Tap drill below each thread: 0.2 x M past the printed thread depth, flat floor"
+value = "data/drawing.csv runout_factor"
 source = ["S1"]
-source_text = "a simplification"
+source_text = "drawing, 0.5 pt vector strokes"
 page = "320 and 321 drawings"
 status = "approximate"
-note = "The drill hole below the thread is drawn and has no printed depth. Its drawn depth, scaled by the heights printed for the figure, comes out less than the printed thread depth for most sizes, so no depth is taken from the drawing."
-
+note = "The drill below the thread is drawn and has no printed depth. On the vectors of the standard and side slit views it runs 0.25 of the thread depth past the clamp thread (0.5 x M) and 0.15 of it past the base thread (0.23 x M); the smaller, rounded down to 0.2 x M, is used for both. The drill point is left out."

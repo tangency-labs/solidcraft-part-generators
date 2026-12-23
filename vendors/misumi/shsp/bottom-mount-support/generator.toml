@@ -53,7 +53,7 @@ height = { min = 25, max = 60 }
 [guarantee]
 not_guaranteed = [
   "Threads M and M1 are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only and no pitch.",
-  "The page draws the drill running on below each thread, with its point, and prints no depth for it. It is left out: each bore ends flat at the printed thread depth (appearance, approximate). A real part has a deeper hole.",
+  "The tap drill below each thread is drawn and has no printed depth: each bore ends flat 0.2 x M below the printed thread depth, without the drill point (appearance, approximate). A real part's hole is usually deeper.",
   "With the alteration HC the top moves with the bore: H1 is HC plus the printed number. The page says to change H to HC and prints H1 as H plus a number; it shows no H1 for an altered part.",
   "Tolerances are not modeled; the part has the nominal sizes: D +0.1/0 (split) or H7, which may become H8 (side slit), H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
   "The page prints no edge chamfers or rounds; the edges are sharp.",

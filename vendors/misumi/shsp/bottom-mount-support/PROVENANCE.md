@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -41,11 +41,11 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 7 | Types, materials, surface treatments and accessories |  | S1 | 320 and 321 type tables | published |
 | 8 | Part number form <type><D>-<H> and the alteration <type><D>-HC<height>: 0.1 mm steps, more than the lowest and less than the highest H; not for the wide type |  | S1 | 320 and 321 Part Number Example and Part Number Alterations | published |
 | 9 | Coarse pitch of M4, M6 and M8, and the tap drill bore: thread size less pitch, as a drill size |  | S2 | 2409 | derived |
-| 10 | Floor of the threaded bores, flat at the printed thread depth |  | S1 | 320 and 321 drawings | approximate |
+| 10 | Tap drill below each thread: 0.2 x M past the printed thread depth, flat floor | data/drawing.csv runout_factor | S1 | 320 and 321 drawings | approximate |
 
 Data tables (every row cites a source id and page):
 
-- `data/drawing.csv`: 1 rows
+- `data/drawing.csv`: 2 rows
 - `data/not-printed-types.csv`: 7 rows
 - `data/side-sizes.csv`: 12 rows
 - `data/standard-sizes.csv`: 12 rows
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 12 rows
 - `data/wide-sizes.csv`: 9 rows
 
-Sources hash: `sha256:971493921d96e740e4090eae8a8e5808196a70cac23aa089c06729277d3d3bd5` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:971493921d96e740e4090eae8a8e5808196a70cac23aa089c06729277d
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 28.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -70,7 +70,7 @@ Sources hash: `sha256:971493921d96e740e4090eae8a8e5808196a70cac23aa089c06729277d
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Threads M and M1 are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only and no pitch.
-- The page draws the drill running on below each thread, with its point, and prints no depth for it. It is left out: each bore ends flat at the printed thread depth (appearance, approximate). A real part has a deeper hole.
+- The tap drill below each thread is drawn and has no printed depth: each bore ends flat 0.2 x M below the printed thread depth, without the drill point (appearance, approximate). A real part's hole is usually deeper.
 - With the alteration HC the top moves with the bore: H1 is HC plus the printed number. The page says to change H to HC and prints H1 as H plus a number; it shows no H1 for an altered part.
 - Tolerances are not modeled; the part has the nominal sizes: D +0.1/0 (split) or H7, which may become H8 (side slit), H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.
 - The page prints no edge chamfers or rounds; the edges are sharp.
@@ -84,7 +84,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shsp.bottom-mount-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:971493921d96e740e4090eae8a8e5808196a70cac23aa089c06729277d3d3bd5"
+  "sources_hash": "sha256:5888b84f4eaeb7b81c49815136feea57c8230aea1baa00c6b62fb62e592b0202"
 }
 ```
 

@@ -26,6 +26,7 @@ NOT_PRINTED = _load("not-printed-types.csv")
 SIZES = {"split-standard": _load("standard-sizes.csv", "D"), "split-wide": _load("wide-sizes.csv", "D"), "side-slit": _load("side-sizes.csv", "D")}
 THREADS = _load("threads.csv")
 BASE_DEPTH = _load("drawing.csv")["base_depth_factor"]["value"]
+RUNOUT = _load("drawing.csv")["runout_factor"]["value"]     # the tap drill below a thread, x M: drawn, not printed
 
 # SolidCraft takes one separator between the type and D, and ignores case; the other hyphen is part of the code.
 TYPE = re.compile(rf"^({'|'.join(sorted([*TYPES, *NOT_PRINTED], key=len, reverse=True))})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)

@@ -12,7 +12,7 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
-from .catalogue import THREADS
+from .catalogue import RUNOUT, THREADS
 
 TOL = .005
 SIDE = {-1: "left", 1: "right"}
@@ -86,16 +86,17 @@ def nearest(items, x, y):
 
 
 def thread_row(rows, label, size, depth, seat, up, disc, threads, x, y, src):
-    """A tapped hole: its thread from the open end, and the flat floor of its bore. Returns the bore volume."""
+    """A tapped hole: its thread from the open end, and the flat floor of its bore a little below it. Returns the bore volume."""
     pilot = THREADS[str(size)]["pilot"]
-    end = seat + depth if up else seat - depth
+    bored = depth + RUNOUT * size
+    end = seat + bored if up else seat - bored
     mine = [t for t in threads if math.hypot(t[1] - x, t[2] - y) < .02 and abs((t[3] if up else t[4]) - seat) < .01]
     rows.eq(f"{label}: threads from the {'mounting face up' if up else 'gap down'}", f"M{size}", ", ".join(str(t[0]) for t in mine), src)
     rows.num(f"{label}: thread depth", depth, mine[0][4] - mine[0][3] if len(mine) == 1 else None, .01, src)
-    rows.num(f"{label}: floor of the bore", end, disc[0][2] if disc else None, TOL, src, "flat at the printed thread depth; the drill point is left out")
+    rows.num(f"{label}: floor of the bore", end, disc[0][2] if disc else None, TOL, src, "0.2 x M below the thread, drawn and not dimensioned (appearance, approximate); no drill point")
     rows.num(f"{label}: tap drill bore", pilot, math.sqrt(4 * disc[1] / math.pi) if disc and disc[1] else None, .002, "S2 2019 US p.2409",
              "derived: M less the coarse pitch, as a drill size")
-    return disk(pilot) * depth
+    return disk(pilot) * bored
 
 
 def evaluate(part, measurement, faces, threads=()):

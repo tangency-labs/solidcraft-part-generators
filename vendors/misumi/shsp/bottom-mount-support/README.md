@@ -32,6 +32,6 @@ The shaft lies along X, the mounting face is z = 0, the back face x = 0. The fro
   gap down and the base threads M1 from the mounting face up, each with its printed depth. The slit and the screw of the side slit type are on the right.
 - **Two bodies** for the split types, `Lower block` and `Upper block`, with the gap C between them.
 - **Threads** are cosmetic on bores of tap drill size.
-- **Approximate:** the bores end flat at the printed thread depth. The page draws the drill hole deeper and gives no number for it.
+- **Approximate:** each bore ends flat 0.2 x M below the printed thread depth. The page draws the drill running on below the thread and gives no number for it.
 - **HC:** H1 moves with the bore, HC plus the printed number.
 - **Not modeled:** the clamp screws that come with the part, tolerances, surface roughness, material and surface treatment.

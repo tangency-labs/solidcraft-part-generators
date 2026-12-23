@@ -1,2 +1,3 @@
 key,value,meaning,source,page,status
 base_depth_factor,1.5,effective depth of the base threads in multiples of M1 (M1 x 1.5),S1,320,labelled
+runout_factor,0.2,"tap drill below each thread, in multiples of the thread size: drawn and not dimensioned",S1,320,approximate
