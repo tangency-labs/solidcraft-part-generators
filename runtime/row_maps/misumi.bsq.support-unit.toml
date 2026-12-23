@@ -1,0 +1,422 @@
+# Every number of the configuration rows against pp.796-797 (data/<series>.csv). The nuts and the tapped holes carry their one printed
+# size in the feature itself; tests/test_misumi_bsq.py checks them row by row.
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSQ(?P<no>8|10S|10|12|15)'
+data = "bsq.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSQ{key}"]
+[rows.values]
+B = 'B'
+C = 'C'
+H = 'H'
+H1 = 'H'
+L = 'L'
+P = 'P'
+boss = '0'
+d = 'd'
+ell = 'ell'
+face = 'L2'
+h = 'h'
+reach = 'L1'
+seal = 'seal'
+[rows.unchecked]
+B1 = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+d1 = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSV(?P<no>6)'
+data = "bsv.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSV{key}"]
+[rows.values]
+B = 'B'
+H = 'H'
+H1 = 'H'
+L = 'L'
+P = 'P'
+boss = '0'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+[rows.unchecked]
+B1 = "a placeholder: no active feature of these rows reads it"
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+seal = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSV(?P<no>8S)'
+data = "bsv.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSV{key}"]
+[rows.values]
+B = 'B'
+H = 'H'
+H1 = 'H'
+L = 'L'
+P = 'P'
+boss = '0'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+B1 = "a placeholder: no active feature of these rows reads it"
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSV(?P<no>10S|10|12|15|20)'
+data = "bsv.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSV{key}"]
+[rows.values]
+B = 'B'
+H = 'H'
+H1 = 'H'
+L = 'L'
+P = 'P'
+boss = 'L1'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+B1 = "a placeholder: no active feature of these rows reads it"
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSA(?P<no>10S|10|12|15)'
+data = "bsa.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSA{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+C = 'C'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+boss = 'L1'
+d = 'd'
+d1 = 'd1'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWG(?P<no>8S|8)'
+data = "bswg.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWG{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+Y = 'Y'
+boss = '0'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWG(?P<no>1022|10S|10|1223|12|1526|1528|15)'
+data = "bswg.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWG{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+Y = 'Y'
+boss = 'L1'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWG(?P<no>20)'
+data = "bswg.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWG{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+C = '22'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+Y = 'Y'
+boss = 'L1'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWG(?P<no>25)'
+data = "bswg.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWG{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+C = '30'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+Y = 'Y'
+boss = 'L1'
+d = 'd'
+d1 = 'd1'
+face = 'L3'
+h = 'h'
+reach = 'L2'
+seal = 'seal'
+[rows.unchecked]
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+a = "a placeholder: no active feature of these rows reads it"
+b = "a placeholder: no active feature of these rows reads it"
+c = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+r = "a placeholder: no active feature of these rows reads it"
+t = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWD(?P<no>1022|10S|10|1223|12|1526|1528|15)'
+data = "bswd.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWD{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+a = 'a'
+b = 'b'
+boss = 'L1'
+c = 'c'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+r = 'r'
+reach = 'L2'
+seal = 'seal'
+t = 't'
+[rows.unchecked]
+C = "a placeholder: no active feature of these rows reads it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWD(?P<no>20)'
+data = "bswd.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWD{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+C = '22'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+a = 'a'
+b = 'b'
+boss = 'L1'
+c = 'c'
+d = 'd'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+face = 'L3'
+h = 'h'
+r = 'r'
+reach = 'L2'
+seal = 'seal'
+t = 't'
+[rows.unchecked]
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BSWD(?P<no>25)'
+data = "bswd.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BSWD{key}"]
+[rows.values]
+B = 'B'
+B1 = 'B1'
+C = '30'
+H = 'H'
+H1 = 'H1'
+L = 'L'
+P = 'P'
+a = 'a'
+b = 'b'
+boss = 'L1'
+c = 'c'
+d = 'd'
+d1 = 'd1'
+face = 'L3'
+h = 'h'
+r = 'r'
+reach = 'L2'
+seal = 'seal'
+t = 't'
+[rows.unchecked]
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Wc = "appearance: cover width"
+Y = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"

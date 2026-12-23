@@ -1,0 +1,7 @@
+key,value,meaning,source,page
+dowel_d,6.0,dowel hole diameter,S1,797
+dowel_depth,6.0,dowel hole depth,S1,797
+slot_length,7,elongated dowel hole length across the unit,S1,797
+rows_20,22,hole rows of BSWG and BSWD No.20 (10-22-10 of 42),S1,797
+rows_25,30,hole rows of BSWG and BSWD No.25 (9-30-9 of 48),S1,797
+screw_head,2,how far the BSA cover screw heads stand out,S1,796

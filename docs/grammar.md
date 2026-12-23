@@ -335,3 +335,14 @@ Refused as not modeled: the alterations FC, NFC, LFC and RFC, and the 8YU belts 
 | links | 1 to the printed number for the series and radius, no leading zero | p.741 |
 
 Refused: SE200F, SZ200F, SE300F and SZ300F (two bracket holes have no printed places), and SE14F-1 and SZ14F-1 (no F is printed).
+
+## misumi.bsq.support-unit
+
+`<type><No.>` for a square support unit, fixed side, for example `BSQM8`, `BSV10S` or `BSWD1022`. Source: MISUMI FA catalog 2019 US, pp.796-797.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `BSQ`, `BSQM`, `BSV`, `BSVM`, `BSA`, `BSAM`, `BSWG`, `BSWGN`, `BSWD` | type tables |
+| No. | the numbers each type's size table lists (see the generator's README); no other size and no option | pp.796-797 size tables |
+
+Refused: an unlisted No. (with the near listed one where there is one, such as `BSV8` for `BSV8S`) and any suffix.
