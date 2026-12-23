@@ -1,0 +1,378 @@
+# The configuration rows against pp.802 and 808-809 (data/*.csv). The nuts carry their printed sizes in the features themselves;
+# tests/test_misumi_brw.py checks them row by row.
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>6|8S|8)'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}"]
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sd = "a placeholder: no active feature of these rows reads it"
+sL = "a placeholder: no active feature of these rows reads it"
+sF = "a placeholder: no active feature of these rows reads it"
+sDp = "a placeholder: no active feature of these rows reads it"
+sA = "a placeholder: no active feature of these rows reads it"
+sB = "a placeholder: no active feature of these rows reads it"
+sPCD = "a placeholder: no active feature of these rows reads it"
+V = "a placeholder: no active feature of these rows reads it"
+sd1 = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+sbw = "a placeholder: no active feature of these rows reads it"
+off = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>10S|10|12|20)'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}"]
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H/2'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sd = "a placeholder: no active feature of these rows reads it"
+sL = "a placeholder: no active feature of these rows reads it"
+sF = "a placeholder: no active feature of these rows reads it"
+sDp = "a placeholder: no active feature of these rows reads it"
+sA = "a placeholder: no active feature of these rows reads it"
+sB = "a placeholder: no active feature of these rows reads it"
+sPCD = "a placeholder: no active feature of these rows reads it"
+V = "a placeholder: no active feature of these rows reads it"
+sd1 = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+sbw = "a placeholder: no active feature of these rows reads it"
+off = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>6|8S|8)-SET'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}-SET"]
+[rows.join.unit]
+data = "cbur.csv"
+key = "{key}"
+find = "6"
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H'
+sd = 'unit.d'
+sL = 'unit.L'
+sF = 'unit.F'
+sDp = 'unit.D'
+sA = 'unit.A'
+sB = 'unit.B'
+sPCD = 'unit.PCD'
+V = 'unit.V'
+sd1 = 'unit.d1'
+sd2 = 'unit.d2'
+sell = 'unit.ell'
+off = '(B + unit.B)/2 + 10'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sbw = "appearance: support bearing width"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>10S|10)-SET'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}-SET"]
+[rows.join.unit]
+data = "cbur.csv"
+key = "{key}"
+find = "10"
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H/2'
+sd = 'unit.d'
+sL = 'unit.L'
+sF = 'unit.F'
+sDp = 'unit.D'
+sA = 'unit.A'
+sB = 'unit.B'
+sPCD = 'unit.PCD'
+V = 'unit.V'
+sd1 = 'unit.d1'
+sd2 = 'unit.d2'
+sell = 'unit.ell'
+off = '(B + unit.B)/2 + 10'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sbw = "appearance: support bearing width"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>12)-SET'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}-SET"]
+[rows.join.unit]
+data = "cbur.csv"
+key = "{key}"
+find = "12"
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H/2'
+sd = 'unit.d'
+sL = 'unit.L'
+sF = 'unit.F'
+sDp = 'unit.D'
+sA = 'unit.A'
+sB = 'unit.B'
+sPCD = 'unit.PCD'
+V = 'unit.V'
+sd1 = 'unit.d1'
+sd2 = 'unit.d2'
+sell = 'unit.ell'
+off = '(B + unit.B)/2 + 10'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sbw = "appearance: support bearing width"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BRW(?P<no>20)-SET'
+data = "brw.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BRW{key}-SET"]
+[rows.join.unit]
+data = "cbur.csv"
+key = "{key}"
+find = "20"
+[rows.values]
+d = 'd'
+L = 'L'
+F = 'F'
+H = 'H'
+Dp = 'D'
+A = 'A'
+B = 'B'
+PCD = 'PCD'
+T1 = 'T1'
+bw = 'E/2'
+seal = 'seal'
+d1 = 'd1'
+d2 = 'd2'
+ell = 'ell'
+Hh = 'H/2'
+sd = 'unit.d'
+sL = 'unit.L'
+sF = 'unit.F'
+sDp = 'unit.D'
+sA = 'unit.A'
+sB = 'unit.B'
+sPCD = 'unit.PCD'
+V = 'unit.V'
+sd1 = 'unit.d1'
+sd2 = 'unit.d2'
+sell = 'unit.ell'
+off = '(B + unit.B)/2 + 10'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+Db = "appearance: bearing outer diameter"
+Dso = "appearance: seal outer diameter"
+Dc = "appearance: collar outer diameter"
+cb = "appearance: cover bore"
+ns = "appearance: nut start; tests/test_misumi_brw.py checks that the nut ends at L+L1"
+sbw = "appearance: support bearing width"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BUR(?P<no>\d+)'
+data = "cbur.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BUR{key}"]
+[rows.values]
+sd = 'd'
+sL = 'L'
+sF = 'F'
+sDp = 'D'
+sA = 'A'
+sB = 'B'
+sPCD = 'PCD'
+V = 'V'
+sd1 = 'd1'
+sd2 = 'd2'
+sell = 'ell'
+off = '0'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+d = "a placeholder: no active feature of these rows reads it"
+L = "a placeholder: no active feature of these rows reads it"
+F = "a placeholder: no active feature of these rows reads it"
+H = "a placeholder: no active feature of these rows reads it"
+Dp = "a placeholder: no active feature of these rows reads it"
+A = "a placeholder: no active feature of these rows reads it"
+B = "a placeholder: no active feature of these rows reads it"
+PCD = "a placeholder: no active feature of these rows reads it"
+T1 = "a placeholder: no active feature of these rows reads it"
+bw = "a placeholder: no active feature of these rows reads it"
+seal = "a placeholder: no active feature of these rows reads it"
+d1 = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+Hh = "a placeholder: no active feature of these rows reads it"
+Db = "a placeholder: no active feature of these rows reads it"
+Dso = "a placeholder: no active feature of these rows reads it"
+Dc = "a placeholder: no active feature of these rows reads it"
+cb = "a placeholder: no active feature of these rows reads it"
+ns = "a placeholder: no active feature of these rows reads it"
+sbw = "appearance: support bearing width"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'BUR(?P<no>\d+)'
+data = "bur.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BUR{key}"]
+[rows.values]
+sd = 'd'
+sL = 'L'
+sF = 'F'
+sDp = 'D'
+sA = 'A'
+sB = 'B'
+sPCD = 'PCD'
+V = 'V'
+sd1 = 'd1'
+sd2 = 'd2'
+sell = 'ell'
+off = '0'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"
+d = "a placeholder: no active feature of these rows reads it"
+L = "a placeholder: no active feature of these rows reads it"
+F = "a placeholder: no active feature of these rows reads it"
+H = "a placeholder: no active feature of these rows reads it"
+Dp = "a placeholder: no active feature of these rows reads it"
+A = "a placeholder: no active feature of these rows reads it"
+B = "a placeholder: no active feature of these rows reads it"
+PCD = "a placeholder: no active feature of these rows reads it"
+T1 = "a placeholder: no active feature of these rows reads it"
+bw = "a placeholder: no active feature of these rows reads it"
+seal = "a placeholder: no active feature of these rows reads it"
+d1 = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+Hh = "a placeholder: no active feature of these rows reads it"
+Db = "a placeholder: no active feature of these rows reads it"
+Dso = "a placeholder: no active feature of these rows reads it"
+Dc = "a placeholder: no active feature of these rows reads it"
+cb = "a placeholder: no active feature of these rows reads it"
+ns = "a placeholder: no active feature of these rows reads it"
+sbw = "appearance: support bearing width"

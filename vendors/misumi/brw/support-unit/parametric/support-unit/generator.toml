@@ -1,0 +1,162 @@
+format = "solidcraft-generator/2"
+id = "support-unit"
+name = "MISUMI round support units"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["C-BRW", "CBRW", "C-BUR", "CBUR", "BUR", "BURM", "BURR", "BTR", "BTRM"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."C-BRW6"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 6 of C-BRW"
+
+[rows."C-BRW8S"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 8S of C-BRW"
+
+[rows."C-BRW8"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 8 of C-BRW"
+
+[rows."C-BRW10S"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 10S of C-BRW"
+
+[rows."C-BRW10"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 10 of C-BRW"
+
+[rows."C-BRW12"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 12 of C-BRW"
+
+[rows."C-BRW20"]
+source = "S1"
+page = "2019 US p.808"
+status = "needs_review"
+note = "Printed row 20 of C-BRW"
+
+[rows."C-BRW6-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 6 of C-BRW"
+
+[rows."C-BRW8S-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 8S of C-BRW"
+
+[rows."C-BRW8-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 8 of C-BRW"
+
+[rows."C-BRW10S-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 10S of C-BRW"
+
+[rows."C-BRW10-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 10 of C-BRW"
+
+[rows."C-BRW12-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 12 of C-BRW"
+
+[rows."C-BRW20-SET"]
+source = "S1"
+page = "2019 US pp.808-809"
+status = "needs_review"
+note = "Printed row 20 of C-BRW"
+
+[rows."C-BUR6"]
+source = "S1"
+page = "2019 US p.809"
+status = "needs_review"
+note = "Printed row 6 of C-BUR"
+
+[rows."C-BUR10"]
+source = "S1"
+page = "2019 US p.809"
+status = "needs_review"
+note = "Printed row 10 of C-BUR"
+
+[rows."C-BUR12"]
+source = "S1"
+page = "2019 US p.809"
+status = "needs_review"
+note = "Printed row 12 of C-BUR"
+
+[rows."C-BUR15"]
+source = "S1"
+page = "2019 US p.809"
+status = "needs_review"
+note = "Printed row 15 of C-BUR"
+
+[rows."C-BUR20"]
+source = "S1"
+page = "2019 US p.809"
+status = "needs_review"
+note = "Printed row 20 of C-BUR"
+
+[rows."BUR6"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 6 of BUR"
+
+[rows."BUR10"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 10 of BUR"
+
+[rows."BUR12"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 12 of BUR"
+
+[rows."BUR15"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 15 of BUR"
+
+[rows."BUR20"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 20 of BUR"
+
+[rows."BUR25"]
+source = "S2"
+page = "2019 US p.802"
+status = "needs_review"
+note = "Printed row 25 of BUR"

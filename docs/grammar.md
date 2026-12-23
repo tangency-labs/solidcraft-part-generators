@@ -120,6 +120,19 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
 material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 
+## misumi.brw.support-unit
+
+`{type}{No.}[-SET]`, for example `C-BRW10`, `C-BRW10-SET`, `C-BUR15` or `BURM25`. Source: MISUMI FA catalog 2019 US, p.802 and pp.808-809.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | C-BRW (fixed side), C-BUR (support side), BUR, BURM, BURR (support side) | pp.808-809, p.802 |
+| No. | C-BRW: 6, 8S, 8, 10S, 10, 12, 20; C-BUR: 6, 10, 12, 15, 20; BUR, BURM, BURR: 6, 10, 12, 15, 20, 25 | size tables |
+| -SET | C-BRW only: the fixed unit and the support unit of the SET table | p.809 |
+
+Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15 and C-BRW15S (the printed pilot D 57 is wider than
+the flange width B 52), BTR and BTRM, and -SET on a support-side type.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

@@ -1,0 +1,136 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f0e9d82ddcf08b96084041972779adf3ded9319b64bdcb0263122775bfad34d0"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Fixed Side, Round) and (Support Side, Round), Standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0808_001.pdf"
+pages = "808-809 (one PDF page)"
+
+[[source]]
+id = "S2"
+sha256 = "8ecce9f60aa9fd8d85dba499ce77d454d0654655dfdfc0872fd0510cc77b6a31"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Round), Standard Type / Support Side Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0802.pdf"
+pages = "802-803 (one PDF page)"
+
+[[dimension]]
+id = 1
+item = "C-BRW: every letter of the nine printed rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "808 size table"
+status = "published"
+note = "data/brw.csv; merged cells read by their painted lines."
+
+[[dimension]]
+id = 2
+item = "C-BUR: every letter of the five rows, bearing and retaining ring names"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "809 size table"
+status = "published"
+note = "data/cbur.csv"
+
+[[dimension]]
+id = 3
+item = "BUR, BURM, BURR: every letter of the six rows"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "802 size table"
+status = "published"
+note = "data/bur.csv. The C column belongs to the inside ring of BTR and BTRM and is not taken."
+
+[[dimension]]
+id = 4
+item = "Fixed side: D g6 is the round pilot, F long from the screw-side end; H is the flange from there to the far face, L = F + H; the counterbores are in the far face"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "808 side section and front view"
+status = "labelled"
+note = "The front view looks from the nut end (it shows the nut flats T) and shows the counterbores."
+
+[[dimension]]
+id = 5
+item = "Fixed side: T1 from the screw-side end to the bearing face, E from the bearing face to the nut end, L1 from the far face of the flange to the nut end"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "808 side section"
+status = "labelled"
+note = "T1 + E = L + L1 in every row."
+
+[[dimension]]
+id = 6
+item = "The flange is a square B wide with its corners on the circle A; four holes d1 counterbored d2 x ell on the square's diagonals on the P.C.D."
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "808 front views, 809 front view"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 7
+item = "T is the width across the flats of the bearing nut, M its fine thread; the oil seal value is the shaft diameter at the screw-side seal"
+value = ""
+source = ["S1"]
+source_text = "drawing and table"
+page = "808"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 8
+item = "Support side: D g6 pilot F long, flange H, counterbores in the face away from the pilot; V H7 is the bore of the bearing, through"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "809 side section and front view"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 9
+item = "BUR, BURM, BURR: the same drawing and letters"
+value = ""
+source = ["S2"]
+source_text = "drawing"
+page = "802 side section and front view"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 10
+item = "SET part numbers: which support unit goes with each fixed unit"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "809 SET Part"
+status = "published"
+note = "data/sets.csv"
+
+[[dimension]]
+id = 11
+item = "Types, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "808-809"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 12
+item = "BUR, BURM, BURR material and surface treatment"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "802"
+status = "published"
+note = "data/types.csv"

@@ -1,0 +1,42 @@
+id = "misumi.brw.support-unit"
+name = "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "C-BRW10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Support unit", "Ball screw support", "Fixed side support unit", "Support side unit", "C-BRW", "C-BUR", "BUR", "BURM", "BURR"]
+keywords = ["ball screw", "support unit", "round support unit", "fixed side", "support side", "bearing block", "ball screw end support"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "support-unit"
+generator  = "support-unit"
+pattern    = '^(?P<type>C-BRW|C-BUR|BURM|BURR|BUR)(?P<no>\d{1,3}S?(-SET)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["C-BRW10", "C-BRW12-SET", "C-BUR15", "BURM25"]
+negative_examples = ["C-BRW", "BRW15", "BSWG10", "BNFB802S-20"]
+
+[inputs]
+part_type = { choices = ["C-BRW", "C-BUR", "BUR", "BURM", "BURR"] }
+
+[guarantee]
+not_guaranteed = [
+  "C-BRW No. 15S and 15 (and their SETs) are refused: p.808 prints the pilot D 57 for them, wider than the flange width B 52.",
+  "C-BRW No. 20 (and its SET) is made with the pilot D 50 as printed; the support unit of the same flange (C-BUR20) prints D 57. Check the frame bore before machining.",
+  "Fixed side: the bearing pair is one plain ring with bore d from T1; its outer diameter and width are appearance, approximate, as are the oil seal section, the collar, the cover bore, the cover's split from the housing flange (No. 10 to 20, at half of H), and the nut's length and outline. The nut thickness is scaled from the drawing, not printed.",
+  "Support side: the bearing is one plain ring with bore d and outer diameter V; its width and place along V are appearance, approximate.",
+  "The cover screws and their holes, the spanner holes of the flush covers (No. 6 and 8), the second collar and second oil seal, the nut's set screw and set piece, the retaining ring and the R0.3 corner are not drawn.",
+  "In a SET the support unit stands beside the fixed unit, 10 mm clear of it; that place is not a catalog dimension.",
+  "Nut threads are cosmetic on a tap drill the page does not print.",
+  "Tolerances (g6, H7) and surface finishes are not geometry: the nominal values are drawn and checked.",
+  "Material and surface treatment are stated as printed and are never checked."
+]

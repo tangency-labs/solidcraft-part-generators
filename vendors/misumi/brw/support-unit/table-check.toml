@@ -1,0 +1,274 @@
+# pp.802, 808 and 809. Merged cells are read by their painted lines.
+
+[[table]]
+csv = "data/brw.csv"
+source = "S1"
+page = 808
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10S|15S|8S|10|12|15|20|6|8)'
+key_header = "No."
+region = [40, 236, 545, 345]
+header_y = [336, 343]
+body_y = [238, 326]
+key_x = [100, 114]
+shared_distance = 200
+body_x = [140, 540]
+merged_columns = ["d", "L", "H", "F", "E", "D", "A", "PCD", "B", "L1", "T1", "d1", "d2", "ell", "M", "T", "seal"]
+[table.header_x]
+d = [174, 182]
+L = [193, 202]
+H = [214, 221]
+F = [234, 242]
+E = [254, 261]
+D = [273, 282]
+A = [292, 302]
+PCD = [310, 324]
+B = [332, 342]
+L1 = [352, 362]
+T1 = [372, 382]
+d1 = [391, 402]
+d2 = [411, 422]
+ell = [433, 440]
+M = [448, 474]
+T = [482, 492]
+seal = [505, 532]
+[table.columns]
+d = "d"
+L = "L"
+H = "H"
+F = "F"
+E = "E"
+D = "D"
+A = "A"
+PCD = "PCD"
+B = "B"
+L1 = "L1"
+T1 = "T1"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+M = "M"
+T = "T"
+seal = "seal"
+
+[[table]]
+csv = "data/cbur.csv"
+source = "S1"
+page = 809
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10|12|15|20|6)'
+key_header = "No."
+region = [610, 370, 1110, 445]
+header_y = [430, 437]
+body_y = [372, 420]
+key_x = [662, 678]
+shared_distance = 200
+body_x = [680, 1055]
+merged_columns = ["d", "L", "H", "F", "D", "A", "PCD", "B", "V", "d1", "d2", "ell", "bearing"]
+[table.header_x]
+d = [692, 699]
+L = [715, 724]
+H = [740, 748]
+F = [764, 773]
+D = [788, 798]
+A = [812, 822]
+PCD = [834, 850]
+B = [862, 871]
+V = [885, 895]
+d1 = [910, 920]
+d2 = [934, 945]
+ell = [958, 970]
+bearing = [995, 1025]
+[table.columns]
+d = "d"
+L = "L"
+H = "H"
+F = "F"
+D = "D"
+A = "A"
+PCD = "PCD"
+B = "B"
+V = "V"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+bearing = "bearing"
+
+[[table]]
+csv = "data/bur.csv"
+source = "S2"
+page = 802
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10|12|15|20|25|6)'
+key_header = "No."
+region = [40, 336, 545, 420]
+header_y = [412, 420]
+body_y = [338, 402]
+key_x = [90, 104]
+shared_distance = 200
+body_x = [108, 363]
+merged_columns = ["d", "L", "H", "F", "D", "A", "PCD", "B", "V", "d1", "d2", "ell"]
+[table.header_x]
+d = [111, 121]
+L = [132, 141]
+H = [154, 163]
+F = [176, 184]
+D = [196, 206]
+A = [218, 228]
+PCD = [236, 252]
+B = [261, 270]
+V = [282, 292]
+d1 = [303, 314]
+d2 = [325, 335]
+ell = [346, 357]
+[table.columns]
+d = "d"
+L = "L"
+H = "H"
+F = "F"
+D = "D"
+A = "A"
+PCD = "PCD"
+B = "B"
+V = "V"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+
+[[unchecked]]
+csv = "data/brw.csv"
+column = "key"
+reason = "the row name, the printed No. or type"
+
+[[unchecked]]
+csv = "data/brw.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/brw.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/brw.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cbur.csv"
+column = "key"
+reason = "the row name, the printed No. or type"
+
+[[unchecked]]
+csv = "data/cbur.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cbur.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cbur.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "key"
+reason = "the row name, the printed No. or type"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "key"
+reason = "the row name, the printed No. or type"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the row name, the printed No. or type"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cbur.csv"
+column = "ring"
+reason = "the retaining ring name as printed; not used for geometry"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "ring"
+reason = "the retaining ring name as printed; not used for geometry"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "series"
+reason = "typed from the type tables; pinned in tests/test_misumi_brw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "typed from the type tables; pinned in tests/test_misumi_brw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "typed from the type tables; pinned in tests/test_misumi_brw.py"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "support"
+reason = "the SET table of p.809; pinned in tests/test_misumi_brw.py"
+
+[[unchecked]]
+csv = "data/bur.csv"
+column = "bearing"
+reason = "the bearing name as printed; not used for geometry"
