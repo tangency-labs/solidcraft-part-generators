@@ -143,6 +143,23 @@ axis, which gave the right back round only for the 45 degree flank of the SHNTE8
 
 Version 0.6.0 gives new `SHNTE6` and `HNTE6` parts that 1.0 mm back round.
 
+Version 0.7.0 adds the post-assembly spring nuts in the new design `hntp-nut`: the 5 series (2019 US p.2716), the 6 series
+(p.2760), the 8 series (p.2800) and the PACK-HNTP table of p.2720. No released code, table row or reply changes.
+
+| Codes | M, 5 series | M, 6 series | M, 8 series | L1 (5, 6, 8) |
+|---|---|---|---|---|
+| `HNTP` | 3, 4, 5 | 3, 4, 5, 6 | 3, 4, 5, 6, 8 | 6, 6, 8 |
+| `HNTPV`, `HNTPZ` (thread locking) | 5 | 6 | 8 | 6, 6, 8 |
+| `SHNTP` (316 stainless, sintering) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6.5, 6.5, 8.5 |
+| `PACK-HNTP` (quantity 100) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6, 6, 8 |
+| `PACK-SHNTP` (quantity 100) | 3, 4, 5 | 3, 4, 5, 6 | 4, 5, 6, 8 | 6.5, 6.5, 8.5 |
+
+The thread is mandatory (a bare code is refused). Printed L x B, A, T, E: 17 x 8.3, 5.8, 3.8, 3.2 (5); 17 x 11.5, 7.8, 6.8, 6.3 (6);
+20 x 14.5, 9.8, 7, 6.3 (8). L1 is measured from the end away from the ball. The tip face half width and the flank height are not
+printed; they are scaled from each side view (2.52 / 2.3, 3.5 / 4.4, 4.3 / 4.6 mm) and never counted as checked. The 5 series
+half width is rounded down to 0.01 mm instead of 0.1: at 2.5 the M5 thread hole would only touch the flank edges. Ball, spring,
+their recess and the shoulder detents are not modeled.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape

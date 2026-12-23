@@ -1,0 +1,55 @@
+format = "solidcraft-generator/2"
+id = "hntp-nut"
+name = "MISUMI post-assembly spring nuts"
+license = "CC0-1.0"
+model = "hntp-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTP5", "HNTPV5", "HNTPZ5", "SHNTP5", "PACK-HNTP5", "PACK-SHNTP5", "HNTP6", "HNTPV6", "HNTPZ6", "SHNTP6", "PACK-HNTP6", "PACK-SHNTP6", "HNTP8", "HNTPV8", "HNTPZ8", "SHNTP8", "PACK-HNTP8", "PACK-SHNTP8"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+tail = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[\-{m}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[[template]]
+pattern = '{bulk: PACKHNTP5|PACKSHNTP5|PACKHNTP6|PACKSHNTP6|PACKHNTP8|PACKSHNTP8}\-{m}'
+
+[rows."5"]
+source = "S12"
+page = "2019 US p.2720"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"
+
+[rows."6"]
+source = "S12"
+page = "2019 US p.2720"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"
+
+[rows."8"]
+source = "S12"
+page = "2019 US p.2720"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"
+
+[rows."s5"]
+source = "S9"
+page = "2019 US p.2716"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"
+
+[rows."s6"]
+source = "S10"
+page = "2019 US p.2760"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"
+
+[rows."s8"]
+source = "S11"
+page = "2019 US p.2800"
+status = "needs_review"
+note = "Printed dimensions; scaled outline and omitted ball mechanism require review"

@@ -1,0 +1,7 @@
+key,size,name,value,uncertainty,scale_x,scale_y,status,source,page
+5_bottom_half,5,bottom_half,2.52,0.059195,6.298750,4.814578,derived,S9,2716
+5_crest_z,5,crest_z,2.3,0.045247,6.298750,4.814578,derived,S9,2716
+6_bottom_half,6,bottom_half,3.5,0.082017,3.321912,3.474872,derived,S10,2760
+6_crest_z,6,crest_z,4.4,0.085794,3.321912,3.474872,derived,S10,2760
+8_bottom_half,8,bottom_half,4.3,0.118443,2.807429,2.406224,derived,S11,2800
+8_crest_z,8,crest_z,4.6,0.101516,2.807429,2.406224,derived,S11,2800

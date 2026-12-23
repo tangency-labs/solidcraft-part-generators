@@ -1146,3 +1146,274 @@ status = "measured"
 source = ["S6"]
 page = "2019 US p.2797 HNTU side drawing"
 note = "Flank end point from the vector outline. Two-axis scales 2.934611, 2.65821 pt/mm, each the mean of two printed dimensions (shoulder and thickness; neck and width); uncertainty 0.107215 mm. Drawn-only, no back-solve; both pages use the same artwork, so no drawing-match claim."
+
+[[source]]
+id = "S9"
+sha256 = "0db3cbadc5fcde47b1ceae9605e4a44780163e957f7ebc93ebd2efc628adcd98"
+catalogue = "MISUMI FA catalogue 2019 US: HFS5 series post-assembly spring nuts (HNTP5 types), drawing, M and L1 table and bulk packages"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2716.pdf"
+pages = "2716; PDF page index 0, left page"
+
+[[source]]
+id = "S10"
+sha256 = "0f913c3a9ff47ebd9ea9b73f48701a5e322bc76bc69cefbae22bec02f204ac59"
+catalogue = "MISUMI FA catalogue 2019 US: HFS6 series post-assembly spring nuts (HNTP6 types), drawing, M and L1 table and bulk packages"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2760.pdf"
+pages = "2760; PDF page index 0, left page"
+
+[[source]]
+id = "S11"
+sha256 = "f8a2a1c3b3a51969503f105f80bbd35beba724c7fc7efd00bb7a12834956136c"
+catalogue = "MISUMI FA catalogue 2019 US: HFS8 series post-assembly spring nuts (HNTP8 types), drawing, M and L1 table and bulk packages"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2800.pdf"
+pages = "2800; PDF page index 0, left page"
+
+[[source]]
+id = "S12"
+sha256 = "45e1d2db112b2d44a9516937b0d2dc5401254a49ae9e10630e0a0c94ad92a0e6"
+catalogue = "MISUMI FA catalogue 2019 US: HFS5 spread bulk packages of nuts, PACK-HNTP table (A, B, E, T, L, L1 and M of the 5, 6 and 8 series)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720.pdf"
+pages = "2720; PDF page index 0, left page"
+
+[[dimension]]
+id = 122
+item = "HNTP5 length"
+value = 17
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L: the two ends of the nut in the front view."
+
+[[dimension]]
+id = 123
+item = "HNTP5 width"
+value = 8.3
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed B: the two long edges in the front view."
+
+[[dimension]]
+id = 124
+item = "HNTP5 thickness"
+value = 3.8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed T: from the tip face (ball side) to the neck face, without the ball."
+
+[[dimension]]
+id = 125
+item = "HNTP5 neck"
+value = 5.8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed A: the two neck sides in the side view."
+
+[[dimension]]
+id = 126
+item = "HNTP5 shoulder"
+value = 3.2
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed E: from the tip face to the shoulders in the side view."
+
+[[dimension]]
+id = 127
+item = "HNTP5 hole_x"
+value = 6
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L1: from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 128
+item = "SHNTP5 hole_x"
+value = 6.5
+status = "labelled"
+source = ["S9"]
+page = "2019 US p.2716 L1 table"
+note = "Printed L1 of the SHNTP and PACK-SHNTP rows; from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 129
+item = "HNTP6 length"
+value = 17
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L: the two ends of the nut in the front view."
+
+[[dimension]]
+id = 130
+item = "HNTP6 width"
+value = 11.5
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed B: the two long edges in the front view."
+
+[[dimension]]
+id = 131
+item = "HNTP6 thickness"
+value = 6.8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed T: from the tip face (ball side) to the neck face, without the ball."
+
+[[dimension]]
+id = 132
+item = "HNTP6 neck"
+value = 7.8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed A: the two neck sides in the side view."
+
+[[dimension]]
+id = 133
+item = "HNTP6 shoulder"
+value = 6.3
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed E: from the tip face to the shoulders in the side view."
+
+[[dimension]]
+id = 134
+item = "HNTP6 hole_x"
+value = 6
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L1: from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 135
+item = "SHNTP6 hole_x"
+value = 6.5
+status = "labelled"
+source = ["S10"]
+page = "2019 US p.2760 L1 table"
+note = "Printed L1 of the SHNTP and PACK-SHNTP rows; from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 136
+item = "HNTP8 length"
+value = 20
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L: the two ends of the nut in the front view."
+
+[[dimension]]
+id = 137
+item = "HNTP8 width"
+value = 14.5
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed B: the two long edges in the front view."
+
+[[dimension]]
+id = 138
+item = "HNTP8 thickness"
+value = 7
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed T: from the tip face (ball side) to the neck face, without the ball."
+
+[[dimension]]
+id = 139
+item = "HNTP8 neck"
+value = 9.8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed A: the two neck sides in the side view."
+
+[[dimension]]
+id = 140
+item = "HNTP8 shoulder"
+value = 6.3
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed E: from the tip face to the shoulders in the side view."
+
+[[dimension]]
+id = 141
+item = "HNTP8 hole_x"
+value = 8
+status = "labelled"
+source = ["S12"]
+page = "2019 US p.2720 PACK-HNTP table"
+note = "Printed L1: from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 142
+item = "SHNTP8 hole_x"
+value = 8.5
+status = "labelled"
+source = ["S11"]
+page = "2019 US p.2800 L1 table"
+note = "Printed L1 of the SHNTP and PACK-SHNTP rows; from the end away from the ball to the thread axis."
+
+[[dimension]]
+id = 143
+item = "HNTP5 bottom_half"
+value = 2.52
+status = "derived"
+source = ["S9"]
+page = "2019 US p.2716 side view"
+note = "Scaled from the side view. Half the tip face against the printed A and the printed B (same direction): the smaller result is 2.526 mm, rounded down to 2.52. Rounded down to 0.01, not 0.1: 2.5 would let the M5 thread hole touch the flank edges."
+
+[[dimension]]
+id = 144
+item = "HNTP5 crest_z"
+value = 2.3
+status = "derived"
+source = ["S9"]
+page = "2019 US p.2716 side view"
+note = "Scaled from the side view. Tip face to the widest point against the printed E and the printed T (same direction): the smaller result is 2.372 mm, rounded down to 2.3."
+
+[[dimension]]
+id = 145
+item = "HNTP6 bottom_half"
+value = 3.5
+status = "derived"
+source = ["S10"]
+page = "2019 US p.2760 side view"
+note = "Scaled from the side view. Half the tip face against the printed A and the printed B (same direction): the smaller result is 3.500 mm, rounded down to 3.5."
+
+[[dimension]]
+id = 146
+item = "HNTP6 crest_z"
+value = 4.4
+status = "derived"
+source = ["S10"]
+page = "2019 US p.2760 side view"
+note = "Scaled from the side view. Tip face to the widest point against the printed E and the printed T (same direction): the smaller result is 4.498 mm, rounded down to 4.4."
+
+[[dimension]]
+id = 147
+item = "HNTP8 bottom_half"
+value = 4.3
+status = "derived"
+source = ["S11"]
+page = "2019 US p.2800 side view"
+note = "Scaled from the side view. Half the tip face against the printed A and the printed B (same direction): the smaller result is 4.398 mm, rounded down to 4.3."
+
+[[dimension]]
+id = 148
+item = "HNTP8 crest_z"
+value = 4.6
+status = "derived"
+source = ["S11"]
+page = "2019 US p.2800 side view"
+note = "Scaled from the side view. Tip face to the widest point against the printed E and the printed T (same direction): the smaller result is 4.631 mm, rounded down to 4.6."
