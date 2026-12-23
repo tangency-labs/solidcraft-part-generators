@@ -5,6 +5,7 @@ them: the d1 hub's tongue runs along Y and the d2 hub's along Z; set screws poin
 the d2 keyway at +Y (the clamping types: the d1 keyway at -Z, away from the slit); the d1 clamp slit is at +Z with the screw along Y and
 its head at +Y; the d2 slit is at -Y with the screw along Z and its head at -Z. MFJCGWK has both slits of each hub (the second screw turned
 half around the shaft) and both keyways 45 degrees between -Y and +Z. Sides are measured with signs, so a mirrored or turned part fails.
+A size the page does not print (data/scaled.csv) is never compared: its faces are found by their type and side, and it is a GAP row.
 """
 import math
 
@@ -38,6 +39,10 @@ def flat(rows, name, faces, axis, at, src, want=None, note=""):
     rows.true(name, bool(found), src, f"a face at {axis.lower()} = {at:g}" + (f"; {note}" if note else ""))
 
 
+def gap(rows, name, src):
+    rows.rows.append((GAP, name, "not printed", "-", "", src, "scaled from the drawing; never checked"))
+
+
 def evaluate(part, measurement, faces):
     """faces: {body: model.faces of it}."""
     rows = Rows()
@@ -53,29 +58,31 @@ def evaluate(part, measurement, faces):
 
     rows.num("outer end of the d1 hub at x = 0", 0, box("Hub1", "min", 0), TOL, src)
     rows.num("L overall length", part.L, box("Hub2", "max", 0), TOL, src)
-    rows.num("d1 hub: tongue tip (l and the tongue)", part.l + part.th, box("Hub1", "max", 0), TOL, src)
-    rows.num("d2 hub: tongue tip (l and the tongue)", part.L - part.l - part.th, box("Hub2", "min", 0), TOL, src)
+    for name in ("length of the hub tongues", "width of the hub tongues"):
+        gap(rows, name, src)
     hubs = (("Hub1", "d1", part.d1, 0.0, 1, part.b1, part.t1), ("Hub2", "d2", part.d2, part.L, -1, part.b2, part.t2))
     for name, letter, d, outer, into, b, t in hubs:
         hub = faces.get(name, [])
         for axis, label in ((1, "Y"), (2, "Z")):
-            spec = part.D
             if part.family == "clamp" and axis == (2 if name == "Hub1" else 1):     # the slit takes the outermost line away
-                spec = part.D / 2 + math.sqrt((part.D / 2) ** 2 - (part.slit / 2) ** 2)
-            rows.num(f"{name}: D outer diameter ({label})", spec, extent(name, axis), TOL, src)
+                away = box(name, "min" if name == "Hub1" else "max", axis)
+                rows.num(f"{name}: D/2 away from the slit ({label})", part.D / 2, None if away is None else abs(away), TOL, src)
+                continue
+            rows.num(f"{name}: D outer diameter ({label})", part.D, extent(name, axis), TOL, src)
         inner = sorted({round(v, 3) for v, o, c in cylinders(hub, "X") if math.hypot(o[1], o[2]) < TOL})
-        wanted = sorted({round(part.D, 3), round(d, 3), round(part.d3, 3)} | ({round(part.groove_d, 3)} if part.groove_d else set()))
-        rows.true(f"{name}: D, {letter} bore and d3 about the shaft axis",
-                  len(inner) == len(wanted) and all(near(a, v) for a, v in zip(inner, wanted)), src,
+        wanted = sorted({round(part.D, 3), round(d, 3), round(part.d3, 3)})
+        groove = 1 if part.family == "rigidclamp" else 0                   # the bottom of the ring groove, of a size not printed
+        rows.true(f"{name}: D, {letter} bore and d3 about the shaft axis" + (", and the ring groove" if groove else ""),
+                  len(inner) == len(wanted) + groove and all(any(near(a, v) for a in inner) for v in wanted), src,
                   f"measured {inner}, wanted {wanted}")
         # The bore must end at the hub face l, the d3 bore must go on from there.
         flat(rows, f"{name}: l hub face", hub, "X", outer + into * part.l, src)
         # The hub's tongue: d1 along Y (its sides face Z), d2 along Z (its sides face Y).
         side = "Z" if name == "Hub1" else "Y"
-        x_in = lambda c, lo=outer + into * part.l, hi=outer + into * (part.l + part.th): min(lo, hi) < c[0] < max(lo, hi)
         for sign in (1, -1):
-            flat(rows, f"{name}: tongue side {side}{'+' if sign > 0 else '-'}", hub, side, sign * part.tw / 2, src, x_in,
-                 "scaled from the drawing, approximate")
+            rows.true(f"{name}: tongue side toward {side}{'+' if sign > 0 else '-'}",
+                      any(into * (c[0] - outer - into * part.l) > 0 and sign * c[AXES.index(side)] > 0 for x, c in planes(hub, side)),
+                      src, "a flat face past the hub face")
         x_hub = lambda c, o=outer, n=into: 0 < n * (c[0] - o) < part.l
         if part.family in ("clamp", "rigidclamp"):
             clamp_rows(rows, part, name, hub, outer + into * part.F, src, x_hub)
@@ -110,23 +117,36 @@ def evaluate(part, measurement, faces):
     for axis, label in ((1, "Y"), (2, "Z")):
         rows.num(f"spacer: D1 ({label})", part.D1, extent("Spacer", axis), TOL, src)
     rows.true("spacer: d3 bore", any(near(v, part.d3) for v, o, c in cylinders(spacer, "X")), src)
-    flat(rows, "spacer: G, floor of the slot on the d1 side", spacer, "X", near_face + part.G, src)
-    flat(rows, "spacer: G, floor of the slot on the d2 side", spacer, "X", far_face - part.G, src)
-    for sign in (1, -1):
-        flat(rows, f"spacer: W, d1 slot wall Z{'+' if sign > 0 else '-'}", spacer, "Z", sign * part.W / 2, src,
-             lambda c: near_face < c[0] < near_face + part.G)
-        flat(rows, f"spacer: W, d2 slot wall Y{'+' if sign > 0 else '-'}", spacer, "Y", sign * part.W / 2, src,
-             lambda c: far_face - part.G < c[0] < far_face)
+    if part.family.startswith("rigid"):                                    # no W or G is printed: the slots by type and side
+        # Slots as deep as half the spacer or more cross each other, so the two floors are told apart only by their places.
+        floors = {round(x, 3) for x, c in planes(spacer, "X") if near_face + TOL < x < far_face - TOL}
+        rows.true("spacer: floors of the two slots, one from each face", len(floors) >= 2, src)
+        for end, wall in (("d1", "Z"), ("d2", "Y")):
+            for sign in (1, -1):
+                rows.true(f"spacer: {end} slot wall {wall}{'+' if sign > 0 else '-'}",
+                          any(near_face < c[0] < far_face and sign * c[AXES.index(wall)] > 0 for x, c in planes(spacer, wall)), src)
+        for name in ("width W of the spacer slots", "depth G of the spacer slots"):
+            gap(rows, name, src)
+    else:
+        flat(rows, "spacer: G, floor of the slot on the d1 side", spacer, "X", near_face + part.G, src)
+        flat(rows, "spacer: G, floor of the slot on the d2 side", spacer, "X", far_face - part.G, src)
+        for sign in (1, -1):
+            flat(rows, f"spacer: W, d1 slot wall Z{'+' if sign > 0 else '-'}", spacer, "Z", sign * part.W / 2, src,
+                 lambda c: near_face < c[0] < near_face + part.G)
+            flat(rows, f"spacer: W, d2 slot wall Y{'+' if sign > 0 else '-'}", spacer, "Y", sign * part.W / 2, src,
+                 lambda c: far_face - part.G < c[0] < far_face)
     rows.rows.append((GAP, "hub end chamfers, thread helix and pitch", "not printed", "-", "", src, "not modeled; never checked"))
     return rows
 
 
 def on_no_slit(part, name, face):
-    """False for the two walls of a clamp slit, which are flat faces beside the bore too."""
+    """False for the walls of a clamp slit, which are flat faces beside the bore too: square across the slit, on its side."""
     if part.family not in ("clamp", "rigidclamp"):
         return True
-    i = 1 if name == "Hub1" else 2
-    return not (abs(face["plane_normal"][i]) > .999 and near(abs(face["centroid"][i]), part.slit / 2))
+    across, side, sense = (1, 2, 1) if name == "Hub1" else (2, 1, -1)
+    if abs(face["plane_normal"][across]) <= .999:
+        return True
+    return part.family == "clamp" and sense * face["centroid"][side] < 0
 
 
 def turned_keyway(rows, name, hub, d, b, t, x_hub, src):
@@ -145,13 +165,12 @@ def turned_keyway(rows, name, hub, d, b, t, x_hub, src):
 
 
 def groove_rows(rows, part, name, hub, outer, into, src):
-    approx = "scaled from the drawing, approximate"
-    for label, at in (("near wall", part.groove_x), ("far wall", part.groove_x + part.groove_w)):
-        flat(rows, f"{name}: ring groove {label}", hub, "X", outer + into * at, src, note=approx)
-    rows.true(f"{name}: diameter left in the ring groove", any(near(v, part.groove_d) for v, o, c in cylinders(hub, "X")), src, approx)
-    axis, i = ("Z", 2) if name == "Hub1" else ("Y", 1)
+    """The ring groove and the round hole at the slit end have no printed size: only that the hole is there."""
+    axis = "Z" if name == "Hub1" else "Y"
     rows.true(f"{name}: round hole at the slit end, along {axis}",
-              any(near(v, part.relief_d) and near(o[0], outer + into * part.relief_x) for v, o, c in cylinders(hub, axis)), src, approx)
+              any(0 < into * (o[0] - outer) < part.l for v, o, c in cylinders(hub, axis)), src)
+    for what in ("ring groove, place, width and diameter", "round hole at the slit end, size and place"):
+        gap(rows, f"{name}: {what}", src)
 
 
 def clamp_rows(rows, part, name, hub, x, src, x_hub):
@@ -164,17 +183,17 @@ def clamp_rows(rows, part, name, hub, x, src, x_hub):
             along, offset, value, head, slit, up = "Z", 1, -turn * part.A, -turn, "Z", (lambda c, q=turn: -q * c[1] > 0)
         where_slit = "" if turn > 0 else " (second slit)"
         for sign in (1, -1):
-            flat(rows, f"{name}: slit wall {slit}{'+' if sign > 0 else '-'}{where_slit}", hub, slit, sign * part.slit / 2, src,
-                 lambda c: x_hub(c) and up(c), "width scaled from the drawing, approximate")
+            rows.true(f"{name}: slit wall {slit}{'+' if sign > 0 else '-'}{where_slit}",
+                      any(x_hub(c) and up(c) and sign * c[AXES.index(slit)] > 0 for at, c in planes(hub, slit)), src)
         which = "" if turn > 0 else " (second screw)"
         i = AXES.index(along)
         screw = [(v, c) for v, o, c in cylinders(hub, along) if near(o[0], x) and near(o[offset], value) and c]
-        for label, diameter, where in (("M thread side", part.M, lambda c: head * c[i] < 0),
-                                       ("clearance", part.clear_d, lambda c: 0 < head * c[i] < part.seat),
-                                       ("head bore", part.cbore_d, lambda c: head * c[i] > part.seat)):
-            rows.true(f"{name}: {label} at F and A{which}", any(near(v, diameter) and where(c) for v, c in screw), src,
-                      f"diameter {diameter:g}; measured {[round(v, 3) for v, c in screw]}")
-        flat(rows, f"{name}: head seat{which}", hub, along, head * part.seat, src, x_hub, "scaled from the drawing, approximate")
+        rows.true(f"{name}: M thread side at F and A{which}", any(near(v, part.M) and head * c[i] < 0 for v, c in screw), src,
+                  f"diameter {part.M:g}; measured {[round(v, 3) for v, c in screw]}")
+        rows.true(f"{name}: clearance and head bore on the other side{which}",
+                  len({round(v, 3) for v, c in screw if head * c[i] > 0}) == 2, src, "two round faces on the screw axis")
+        for what in ("width of the slit", "clearance, head bore and head seat of the clamp screw"):
+            gap(rows, f"{name}: {what}{which}", src)
 
 
 def _reply(result):
