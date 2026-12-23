@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Bearing lock nut", "Bearing nut", "Square lock nut", "Hexagon lock nut", "BNG", "BNR", "BNCM", "BNSC"]
-keywords = ["nut", "bearing nut", "lock nut", "bearing lock nut", "square nut", "hexagon nut", "set screw", "bearing", "BNG", "BNGC", "BNGS", "BNR", "BNRC", "BNRS", "BNCM", "BNCMS", "BNSC", "BNSCC"]
+keywords = ["nut", "bearing nut", "lock nut", "bearing lock nut", "square nut", "hexagon nut", "set screw", "bearing", "BNG", "BNGC", "BNGS", "BNR", "BNRC", "BNRS"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
