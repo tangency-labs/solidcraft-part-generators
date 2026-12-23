@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/hdtkp.csv`: 10 rows
 - `data/scaled.csv`: 46 rows
 
-Sources hash: `sha256:c3c61a427ee0c4ef704bdafb82483f5139479821ee03ac0e051479fd9fca8d40` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd7e9368` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -74,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hdh.bearing-unit",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c3c61a427ee0c4ef704bdafb82483f5139479821ee03ac0e051479fd9fca8d40"
+  "sources_hash": "sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd7e9368"
 }
 ```
 

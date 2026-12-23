@@ -199,6 +199,12 @@ class Data(unittest.TestCase):
                         self.assertEqual(float(row[name]), down(scaled(name, 'y')))
 
 
+    def test_shaft_diameter_lengths_are_the_distance_between_their_extension_lines(self):
+        # Read from the page's vector lines at 12 px per point (HDHCP: 11.9 pt, HDH: 13.8 pt, HDF: 12.4 pt).
+        drawing = {r['key']: float(r['pixels']) for r in csv.DictReader(open(GEN.dir / 'data/drawing.csv'))}
+        self.assertEqual([drawing[f'{t}-D'] for t in ('HDH', 'HDF', 'HDHCP')], [166, 149, 143])
+
+
 class Readers(unittest.TestCase):
     def test_every_size_of_every_type_reads(self):
         for typ, sizes in TYPES.items():
@@ -276,9 +282,77 @@ class Recipes(unittest.TestCase):
                     self.assertAlmostEqual(got['BodyRound']['diameter'], 2 * (v['length_l'] - v['length_l1']))
                     self.assertAlmostEqual(got['GrooveTop']['corner'][1], v['groove_h2'] / 2)
 
-    def test_only_the_fifty_take_up_needs_its_round_body_trimmed(self):
+    def test_the_round_body_never_touches_the_guide_top_in_a_line(self):
+        # HDTKP35 prints L - L1 = H1/2 = 51: the round back is trimmed 0.5 below the guide top, then the guides are joined.
         for d in SIZES:
-            self.assertEqual('TrimTop' in evaluated('HDTKP', d), d == 50)
+            got, part = evaluated('HDTKP', d), GEN.parse(f'HDTKP{d}')
+            reach = got['BodyRound']['diameter'] / 2
+            if 'TrimTop' in got:
+                reach = min(reach, got['TrimTop']['corner'][1])
+                self.assertAlmostEqual(got['TrimBottom']['corner'][1] + got['TrimBottom']['width'], -got['TrimTop']['corner'][1])
+            with self.subTest(code=part.code):
+                self.assertGreaterEqual(abs(part.height_h1 / 2 - reach), .4)
+                self.assertEqual('TrimTop' in got, d in (35, 50))
+
+    def test_the_flange_outline_crosses_the_round_faces_it_joins(self):
+        for typ in ('HDH', 'HDHCP'):
+            for d in TYPES[typ]:
+                got = evaluated(typ, d)
+                (x1, y1), (x2, y2) = got['FlangeOutline']['points'][:2]
+                length = math.hypot(x2 - x1, y2 - y1)
+                for name, cx in (('HousingDrum', 0), ('EarRight', got['EarRight']['base'][0])):
+                    distance = abs((x2 - x1) * -y1 - (cx - x1) * (y2 - y1)) / length
+                    with self.subTest(code=f'{typ}{d}', face=name):
+                        self.assertLess(distance, got[name]['diameter'] / 2 - .3)
+
+    def test_the_square_corners_are_not_tangent_at_a_box_edge(self):
+        for d in SIZES:
+            got = evaluated('HDF', d)
+            corner = got['CornerRightHigh']
+            with self.subTest(code=f'HDF{d}'):
+                for box, axis, side in (('PlateAcross', 1, 'width'), ('PlateUp', 0, 'length')):
+                    self.assertGreaterEqual(corner['base'][axis] - (got[box]['corner'][axis] + got[box][side]), .9)
+
+    def test_every_thread_keeps_the_wall_it_was_picked_on(self):
+        # One hole per printed M1 at the same place: each smaller one is suppressed before the next is cut over it.
+        for design in set(DESIGN.values()):
+            cmds = commands(design)
+            env = {c['params']['name']: float(c['params']['expression']) for c in cmds
+                   if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
+            value = lambda x: eval(x.replace(' mm', ''), {'__builtins__': {}}, env) if isinstance(x, str) else x
+            off, holes, threads = set(), {}, {}
+            for c in cmds:
+                p = c['params']
+                if c['command'] == 'timeline.suppress' and p['suppressed']:
+                    off.add(p['feature'])
+                if c['command'] == 'solid.cylinder' and p['name'].startswith('ScrewHole'):
+                    holes[p['name']] = p
+                if c['command'] != 'solid.thread':
+                    continue
+                threads[p['name']] = hole = p['name'].replace('Thread', 'Hole')
+                axis, base = holes[hole]['axis'], [value(v) for v in holes[hole]['base']]
+                delta = [a - b for a, b in zip(p['faces'][0]['point'], base)]
+                along = sum(a * b for a, b in zip(delta, axis))
+                with self.subTest(design=design, thread=p['name']):
+                    self.assertAlmostEqual(math.dist(delta, [along * a for a in axis]), holes[hole]['diameter'] / 2, 4)
+                    over = [n for n, h in holes.items() if n not in off and h['axis'] == axis and h['diameter'] > holes[hole]['diameter']]
+                    self.assertEqual(over, [])
+            for thread, hole in threads.items():
+                if thread in off:
+                    continue
+                with self.subTest(design=design, active=thread):
+                    self.assertNotIn(hole, off)
+                    self.assertEqual([n for n, h in holes.items() if n not in off and h['axis'] == holes[hole]['axis'] and n != hole], [])
+
+    def test_the_hdhcp_cutouts_remove_material_at_the_defaults_and_in_every_row(self):
+        cmds = commands('diamond')
+        defaults = {c['params']['name']: c['params']['expression'] for c in cmds if c['command'] == 'parameters.add'}
+        for code in [defaults['part_type'] + defaults['d_code']] + [f'HDHCP{d}' for d in SIZES[:6]]:
+            got = evaluated('HDHCP', int(code[5:])) if code.startswith('HDHCP') else None
+            with self.subTest(code=code):
+                self.assertIsNotNone(got, 'the cutout cuts nothing at an HDH size: the design must rest at an HDHCP row')
+                self.assertLess(abs(got['ReliefRight']['base'][0]) - got['ReliefRight']['diameter'] / 2,
+                                got['HousingDrum']['diameter'] / 2 - .5)
 
 
 class Check(unittest.TestCase):
