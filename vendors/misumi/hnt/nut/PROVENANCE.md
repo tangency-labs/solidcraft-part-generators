@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.70.0 for: HNTAP6-3, HNTAP6-4, HNTAP6-5, HNTAP6-6, SHNTAP6-3, SHNTAP6-4, SHNTAP6-5, SHNTAP6-6, HNTAJ6-3, HNTAJ6-4, HNTAJ6-5, HNTAJ6-6, PACK-HNTAJ6-3, PACK-HNTAJ6-4, PACK-HNTAJ6-5, PACK-HNTAJ6-6, HNTR6-3, HNTR6-4, HNTR6-5, HNTR6-6, HNTRSN6-3, HNTRSN6-4, HNTRSN6-5, HNTRSN6-6, HNTRZ6-6, HNTRP6-6)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,7 +52,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S3 | MISUMI FA catalogue 2019 US: HNTA drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2758.pdf | 2759; PDF page index 0, right page |
 | S4 | MISUMI FA catalogue 2019 US: HNTA and HNTASN drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf | 2799; PDF page index 0, right page |
 | S9 | MISUMI FA catalogue 2019 US: HFS5 series post-assembly spring nuts (HNTP5 types), drawing, M and L1 table and bulk packages | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2716.pdf | 2716; PDF page index 0, left page |
-| S10 | MISUMI FA catalogue 2019 US: HFS6 series post-assembly spring nuts (HNTP6 types), drawing, M and L1 table and bulk packages; leaf spring, short and lock nuts (HNTAP6, HNTAJ6, HNTR6, HNTRP6 types), drawings and M tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2760.pdf | 2760; PDF page index 0, left page |
+| S10 | MISUMI FA catalogue 2019 US: HFS6 series post-assembly spring nuts (HNTP6 types), drawing, M and L1 table and bulk packages; leaf spring, short and lock nuts (HNTAP6, HNTAJ6, HNTR6, HNTRP6 types), drawings and M tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2760.pdf | 2760-2761; PDF page index 0, one spread: p.2760 left, p.2761 right |
 | S11 | MISUMI FA catalogue 2019 US: HFS8 series post-assembly spring nuts (HNTP8 types), drawing, M and L1 table and bulk packages | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2800.pdf | 2800; PDF page index 0, left page |
 | S12 | MISUMI FA catalogue 2019 US: HFS5 spread bulk packages of nuts, PACK-HNTP table (A, B, E, T, L, L1 and M of the 5, 6 and 8 series) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720_001.pdf | 2720; PDF page index 0, left page |
 
@@ -213,35 +213,35 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 151 | HNTAP6 thickness | 6.3 | S10 | 2019 US p.2760 HNTAP6 drawing | labelled |
 | 152 | HNTAP6 neck | 7.8 | S10 | 2019 US p.2760 HNTAP6 drawing | labelled |
 | 153 | HNTAP6 shoulder | 5.5 | S10 | 2019 US p.2760 HNTAP6 drawing | labelled |
-| 154 | HNTAJ6 length | 10 | S10 | 2019 US p.2760 HNTAJ6 drawing | labelled |
-| 155 | HNTAJ6 width | 11.5 | S10 | 2019 US p.2760 HNTAJ6 drawing | labelled |
-| 156 | HNTAJ6 thickness | 6.3 | S10 | 2019 US p.2760 HNTAJ6 drawing | labelled |
-| 157 | HNTAJ6 neck | 7.8 | S10 | 2019 US p.2760 HNTAJ6 drawing | labelled |
-| 158 | HNTAJ6 shoulder | 5.5 | S10 | 2019 US p.2760 HNTAJ6 drawing | labelled |
-| 159 | HNTR6 length | 17 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 160 | HNTR6 width | 11.5 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 161 | HNTR6 thickness | 6.3 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 162 | HNTR6 neck | 7.8 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 163 | HNTR6 shoulder | 5.5 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 164 | HNTRP6 length | 17 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 165 | HNTRP6 width | 11.5 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 166 | HNTRP6 thickness | 6.3 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 167 | HNTRP6 neck | 7.8 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 168 | HNTRP6 shoulder | 5.5 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 169 | HNTR6 hole_far | 6.5 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 170 | HNTR6 screw_x | 3.5 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 171 | HNTR6 screw_d | 4 | S10 | 2019 US p.2760 HNTR6 drawing | labelled |
-| 172 | HNTRP6 hole_far | 6.5 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 173 | HNTRP6 screw_x | 3.5 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
-| 174 | HNTRP6 screw_d | 4 | S10 | 2019 US p.2760 HNTRP6 drawing | labelled |
+| 154 | HNTAJ6 length | 10 | S10 | 2019 US p.2761 HNTAJ6 drawing | labelled |
+| 155 | HNTAJ6 width | 11.5 | S10 | 2019 US p.2761 HNTAJ6 drawing | labelled |
+| 156 | HNTAJ6 thickness | 6.3 | S10 | 2019 US p.2761 HNTAJ6 drawing | labelled |
+| 157 | HNTAJ6 neck | 7.8 | S10 | 2019 US p.2761 HNTAJ6 drawing | labelled |
+| 158 | HNTAJ6 shoulder | 5.5 | S10 | 2019 US p.2761 HNTAJ6 drawing | labelled |
+| 159 | HNTR6 length | 17 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 160 | HNTR6 width | 11.5 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 161 | HNTR6 thickness | 6.3 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 162 | HNTR6 neck | 7.8 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 163 | HNTR6 shoulder | 5.5 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 164 | HNTRP6 length | 17 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 165 | HNTRP6 width | 11.5 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 166 | HNTRP6 thickness | 6.3 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 167 | HNTRP6 neck | 7.8 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 168 | HNTRP6 shoulder | 5.5 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 169 | HNTR6 hole_far | 6.5 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 170 | HNTR6 screw_x | 3.5 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 171 | HNTR6 screw_d | 4 | S10 | 2019 US p.2761 HNTR6 drawing | labelled |
+| 172 | HNTRP6 hole_far | 6.5 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 173 | HNTRP6 screw_x | 3.5 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
+| 174 | HNTRP6 screw_d | 4 | S10 | 2019 US p.2761 HNTRP6 drawing | labelled |
 | 175 | HNTAP6 bottom_half | 3.6 | S10 | 2019 US p.2760 HNTAP6 side view | derived |
 | 176 | HNTAP6 crest_z | 3.9 | S10 | 2019 US p.2760 HNTAP6 side view | derived |
-| 177 | HNTAJ6 bottom_half | 3.1 | S10 | 2019 US p.2760 HNTAJ6 side view | derived |
-| 178 | HNTAJ6 crest_z | 4.4 | S10 | 2019 US p.2760 HNTAJ6 side view | derived |
-| 179 | HNTR6 bottom_half | 3.5 | S10 | 2019 US p.2760 HNTR6 side view | derived |
-| 180 | HNTR6 crest_z | 3.8 | S10 | 2019 US p.2760 HNTR6 side view | derived |
-| 181 | HNTRP6 bottom_half | 3.6 | S10 | 2019 US p.2760 HNTRP6 side view | derived |
-| 182 | HNTRP6 crest_z | 3.9 | S10 | 2019 US p.2760 HNTRP6 side view | derived |
+| 177 | HNTAJ6 bottom_half | 3.1 | S10 | 2019 US p.2761 HNTAJ6 side view | derived |
+| 178 | HNTAJ6 crest_z | 4.4 | S10 | 2019 US p.2761 HNTAJ6 side view | derived |
+| 179 | HNTR6 bottom_half | 3.5 | S10 | 2019 US p.2761 HNTR6 side view | derived |
+| 180 | HNTR6 crest_z | 3.8 | S10 | 2019 US p.2761 HNTR6 side view | derived |
+| 181 | HNTRP6 bottom_half | 3.6 | S10 | 2019 US p.2761 HNTRP6 side view | derived |
+| 182 | HNTRP6 crest_z | 3.9 | S10 | 2019 US p.2761 HNTRP6 side view | derived |
 
 Data tables (every row cites a source id and page):
 
@@ -270,7 +270,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 3 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:8c3064cf60e101a8f9cd501ba4ea753af61c088679c56abe623842ec0cb3a497` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6760a53c701d38e96e684aa2d1ed2671c208e5e3a1f6ddff6e0b20191a91aadd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -496,14 +496,14 @@ Sources hash: `sha256:8c3064cf60e101a8f9cd501ba4ea753af61c088679c56abe623842ec0c
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 83.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (148 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (155 rows agree, 27 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- HNTAP6, SHNTAP6, HNTAJ6 and the HNTR6, HNTRSN6, HNTRZ6, HNTRP6 lock nuts: the tip face width and the height of the flank are scaled from each drawn side view, not printed. Corner rounds, the leaf spring, the loose set screw and the resin of a coating are not modeled. The set screw hole is a nominal 4 mm cylinder through the nut (no depth is printed; the screw must reach the slot floor), and its end is toward X = 0.
+- HNTAP6, SHNTAP6, HNTAJ6 and the HNTR6, HNTRSN6, HNTRZ6, HNTRP6 lock nuts: the tip face width and the height of the flank are scaled from each drawn side view, not printed. Corner rounds, the leaf spring, the loose set screw and coatings are not modeled. The set screw hole is a nominal 4 mm cylinder through the nut (no depth is printed and its depth is never checked; the application section draws the screw coming out of the tip face), and its end is toward X = 0.
 - HNTP, HNTPV, HNTPZ and SHNTP post-assembly spring nuts: the tip face width and the height of the flank are scaled from the schematic side view, not printed (5 series tip face rounded down to 0.01 mm so the M5 thread does not touch the flank edges). Ball, spring, their recess and the small shoulder detents are not modeled; thread-locking adhesive and resin are not modeled.
 - HNTT5/HNTA5 (5 series, 2020 extrusion): flank positions and rounds are drawn-only, measured from the vector side view; the tip rounds (and the HNTA5 crest round) are derived (HNTT5 0.12; HNTA5 0.105 and crest 0.75, each inside its measured uncertainty) to fit between the crest round and the printed shoulder. HNTTV5, HNTTSN5 and HNTTBS5 (and the PACK-HNTTSN5 bulk type) are not offered: the page prints a different E and T for the sintered type and the others share the HNTT drawing; HNTF, HNTAT, HNTBT, HNAST and HNBST are stopper or set types and are not modeled. HNTA5-5 has a thin wall near the tap (printed note).
 - HNTU: drawn-only flanks; detents, ball, spring and recess not modeled. SHNTU8 material CONFLICT: 316 in ordering table versus 304 in material table.
@@ -523,7 +523,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hnt.nut",
   "version": "0.8.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8c3064cf60e101a8f9cd501ba4ea753af61c088679c56abe623842ec0cb3a497"
+  "sources_hash": "sha256:6760a53c701d38e96e684aa2d1ed2671c208e5e3a1f6ddff6e0b20191a91aadd"
 }
 ```
 
