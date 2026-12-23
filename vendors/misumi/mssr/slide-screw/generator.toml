@@ -1,0 +1,83 @@
+id = "misumi.mssr.slide-screw"
+name = "MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MSSRA812-300-S10-Q5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide screw", "Lead screw", "Slide screw nut", "MSSRA", "MSSRW", "MSSR", "MSSRN", "MSSRH"]
+keywords = ["slide screw", "lead screw", "resin nut", "leadscrew", "nut bracket"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "one-end"
+generator  = "one-end-stepped"
+pattern    = '^MSSRA(?P<size>\d{3,4})-(?P<rest>\d{1,4}-S\d+-Q\d(\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { size_code = "{size}", rest = "{rest}" }
+examples          = ["MSSRA812-300-S10-Q5"]
+negative_examples = ["MSSRA812", "MSSRW812-300"]
+
+[[declares.matches]]
+id         = "both-ends"
+generator  = "both-ends-stepped"
+pattern    = '^MSSRW(?P<size>\d{3,4})-(?P<rest>\d{1,4}-F\d+-V\d(\.\d)?-S\d+-Q\d(\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { size_code = "{size}", rest = "{rest}" }
+examples          = ["MSSRW1202-250-F20-V6-S8-Q6"]
+negative_examples = ["MSSRW1202-250", "MSSRA812-300-S10-Q5"]
+
+[[declares.matches]]
+id         = "straight"
+generator  = "straight"
+pattern    = '^MSSR(?P<size>\d{3,4})-(?P<rest>\d{1,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { size_code = "{size}", rest = "{rest}" }
+examples          = ["MSSR812-300"]
+negative_examples = ["MSSR812", "MSSRA812-300-S10-Q5"]
+
+[[declares.matches]]
+id         = "nut"
+generator  = "nut"
+pattern    = '^MSSRN(?P<size>\d{3,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { size_code = "{size}" }
+examples          = ["MSSRN812"]
+negative_examples = ["MSSRN812-300", "MSSR812-300"]
+
+[[declares.matches]]
+id         = "bracket"
+generator  = "nut-bracket"
+pattern    = '^MSSRH(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { size_code = "{size}" }
+examples          = ["MSSRH8"]
+negative_examples = ["MSSRH", "MSSRN812"]
+
+[inputs]
+size = { choices = ["401", "402", "601", "602", "609", "618", "801", "802", "812", "824", "1002", "1015", "1030", "1202", "1218", "1236"] }
+length = { min = 30, max = 550 }
+
+[guarantee]
+not_guaranteed = [
+  "The screw and nut threads are not modeled: the screw is a plain cylinder of D and the nut bore is D. Lead, number of starts and the right hand are stated in the part properties.",
+  "The nut is drawn in the middle of the screw between the steps; its position is not a catalog dimension. It is a separate body.",
+  "Chamfers drawn on the journal ends and the possible center holes in machined ends are not modeled.",
+  "D1 is drawn at its nominal value (printed 0/-0.2) and the journals V and Q at nominal (h7).",
+  "MSSRH: the height of the bore axis is not printed; it is scaled from the drawing (half of T). The bore is drawn at D + 0.35, the middle of D +0.2 to +0.5.",
+  "MSSRH: the tap drills are drawn exactly to the printed thread depths, without a drill point; their real depth is not printed. Drill diameters are nominal less the coarse pitch.",
+  "Alterations (retaining ring groove, flats, tapping, threaded ends, square chamfering, keyway) are refused as not modeled.",
+  "Not offered here although the page does not refuse them: F or S of 12 mm and more with V or Q 4 on leads 12 and 24 (the footnote says less than 3 times), On a thread shorter than the nut length A the nut reaches over the journals and can pass the screw's end.",
+  "Surface roughness, material, surface treatment, loads, speeds, torques, accuracy and mass are never checked."
+]

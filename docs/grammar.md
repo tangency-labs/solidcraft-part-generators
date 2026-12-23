@@ -329,6 +329,23 @@ GEH series and the sealed versions.
 
 Refused: any M or L the page does not list for the type (the refusal names the printed list). A missing hyphen is answered with the code.
 
+## misumi.mssr.slide-screw
+
+`MSSRA{D}{lead}-{L}-S{S}-Q{Q}`, `MSSRW{D}{lead}-{L}-F{F}-V{V}-S{S}-Q{Q}`, `MSSR{D}{lead}-{L}`, `MSSRN{D}{lead}` and `MSSRH{No}`, for
+example `MSSRA812-300-S10-Q5`, `MSSRW1202-250-F20-V6-S8-Q6`, `MSSR812-300`, `MSSRN812` and `MSSRH8`. Source: MISUMI FA catalog 2019 US,
+pp.850 and 851.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D and lead | 401, 402, 601, 602, 609, 618, 801, 802, 812, 824, 1002, 1015, 1030, 1202, 1218, 1236 | tables, pp.850 and 851 |
+| L | whole mm in the range of the size, from 30, 40 or 50 to 150 ... 550 mm | tables, pp.850 and 851 |
+| V, Q | the printed journal diameters of the size, 2.5 to 9 | p.850 table |
+| F, S | whole mm, 2 to 3, 4 or 5 times V or Q as printed for the size; with leads 12 and 24 and V or Q 4, at most 11 | p.850 table and footnote |
+| No. | bracket 6, 8, 10, 12 | p.851 bracket table |
+
+Refused: anything the page does not print (the refusal names the printed list or range), steps that leave less thread than the nut
+length A, and the alterations of p.850 (AC, AQ, SC, SQ, SW, SY, MC, MQ, BV, BC, ZC, ZQ, KV, KC and their extra letters), not modeled.
+
 ## misumi.sfa.stepped-shaft
 
 `{type}{D}-{L}-F{F}-P{P}[-M{M}][-T{T}][-N{N}][-LKC]` for a stepped shaft, for example `SFAH20-400-F25-P16-M10-T20`, and `{type}{D}-{L}[-NWC]` for a
