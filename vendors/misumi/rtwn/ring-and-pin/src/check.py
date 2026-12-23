@@ -49,17 +49,18 @@ def _planes(faces):
     return [(f["plane_normal"], f["centroid"]) for f in faces if f.get("plane_normal")]
 
 
-def _spline_legs(faces, end, wire):
+def _spline_legs(faces, start, end, wire):
     """The straight leg where SolidCraft returns its tube as a spline face (No. 12 of RNPN): a side face whose area and centroid are those of
-    a straight tube of the wire diameter running along X to the end face at the right. A wrong diameter or a bent face does not fit."""
+    a straight tube of the wire diameter running along X from under the loop center (start) to the end face at the right. A wrong length or
+    diameter or a turned face does not fit."""
     ys = [c[1] for n, c in _planes(faces) if n[0] > .999 and _near(c[0], end)]
     for face in faces:
         c, area = face.get("centroid"), face.get("area")
         if face.get("surface_type") != "spline" or not c or not area:
             continue
         for y in ys:
-            length = 2 * (end - c[0])
-            if _near(c[1], y) and _near(c[2], 0) and abs(area - math.pi * wire * length) <= 1e-4 * area:
+            length = end - start
+            if _near(c[0], (start + end) / 2) and _near(c[1], y) and _near(c[2], 0) and abs(area - math.pi * wire * length) <= 1e-4 * area:
                 return [("X", wire / 2, [0, y, 0])]
     return []
 
@@ -120,8 +121,9 @@ def _hair(rows, part, box, faces, src):
     lo, hi = box
     wire = d["d"]
     tori, cylinders = _tori(faces), _cylinders(faces)
-    if hi and not any(c[0] == "X" for c in cylinders):
-        cylinders += _spline_legs(faces, hi[0], wire)
+    if hi and tori and not any(c[0] == "X" for c in cylinders):
+        loop_x = min(tori, key=lambda t: t["center"][0] - t["major"])["center"][0]
+        cylinders += _spline_legs(faces, loop_x, hi[0], wire)
     rows.true("d wire diameter (every bend and straight)", bool(tori) and bool(cylinders)
               and all(_near(t["minor"], wire / 2) for t in tori) and all(_near(c[1], wire / 2) for c in cylinders), src)
     rows.num("d thickness (Z)", wire, hi[2] - lo[2] if hi else None, TOL, src)

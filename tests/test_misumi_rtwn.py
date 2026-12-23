@@ -244,6 +244,10 @@ class Checker(unittest.TestCase):
         self.assertEqual(failed(part, (box, others + [tube])), [])
         thin = dict(tube, area=0.9 * tube['area'])
         self.assertIn('one straight leg along X', failed(part, (box, others + [thin])))
+        short = dict(tube, centroid=[end - (length - 1) / 2, y, 0], area=math.pi * wire * (length - 1))
+        self.assertIn('one straight leg along X', failed(part, (box, others + [short])))
+        turned = dict(tube, centroid=[end - length / 2, y + length / 2 * math.sin(math.radians(1)), 0])
+        self.assertIn('one straight leg along X', failed(part, (box, others + [turned])))
 
     def test_swapped_letters_fail(self):
         swaps = {'RTWN20': [('b', 'a'), ('d3', 'd2'), ('t', 'd0')], 'NPN2-15': [('a', 'b'), ('b', 'c'), ('d', 'c')],
