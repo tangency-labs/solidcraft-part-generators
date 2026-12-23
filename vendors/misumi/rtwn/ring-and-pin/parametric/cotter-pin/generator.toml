@@ -7,7 +7,7 @@ model = "cotter-pin.sc"
 [parameters]
 part_type = { type = "choice", values = ["NPN", "NSPN"] }
 size_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
-L = { type = "number", min = 8, max = 35, unit = "mm" }
+L = { type = "int", min = 8, max = 35, unit = "mm" }
 length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 
 [[template]]

@@ -77,7 +77,10 @@ fn lengths(size) {
 fn no_length(typ, size) {
     if table("sizes", size, "key") != () {
         let text = typ + size + ": add the length L (" + page() + "): ";
-        refuse("invalid", text + either(typ + size + "-", lengths(size)));
+        let stem = typ + size + "-";
+        let listed_lengths = lengths(size);
+        text += either(stem, listed_lengths);
+        refuse("invalid", text);
     }
     for key in table("types", typ, "sizes_text").to_string().split(", ") {
         joined(typ, size, key);
