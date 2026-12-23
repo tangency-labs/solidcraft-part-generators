@@ -90,6 +90,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.sntrc.nut', 'FRNT8-3010', 'FRNT8-30-10'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
                 ('misumi.sfrhp.stepped-rotary-shaft', 'SFRHP25-200F25-P15', 'SFRHP25-200-F25-P15'),
+
+                ('misumi.hnfjn.compact-mounts', 'HFDANK6SET', 'HFDANK6-SET'),
                 ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
                 ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
                 ('misumi.afbd.idler', 'AFDF2640W', 'AFDF26-40W'),

@@ -1167,3 +1167,18 @@ and B swapped is answered with the codes it can stand for.
 
 Refused: any D the page does not print for the type (the refusal names the type that has it, or the printed list), and any suffix, because
 no alteration is printed. The flanged and take-up units of pp.1052 and 1053 are `misumi.hdh.bearing-unit`.
+
+## misumi.hnfjn.compact-mounts
+
+`HNFJN{D}-{M}-{A}`, `HNFJR{D}-{M}-{A}`, `SQCM{No.}` and `HFDANK{No.}[-{alteration}]`, for example `HNFJN28-8-50`, `SQCM6` or `HFDANK8-SET`. Source:
+MISUMI FA catalog 2019 US, pp.2930 and 2931.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D, M | 28-8, 38-12, 48-8, 48-12, 58-8, 58-12 | p.2930, Rotary Type table |
+| A | 20, 50, 100 with M 8; 30, 80, 100 with M 12 | p.2930 |
+| No. | SQCM and HFDANK: 6, 8 | pp.2930 and 2931 |
+| alteration | HFDANK only: SET or SST (screw and nut set; the anchor is the same) | p.2931, Part Number Alterations |
+
+Refused: any D, M, A or No. the page does not print (with the near code where there is one), an alteration on SQCM, and HFSANK and HFSANKW,
+which the page draws only as isometric sketches.

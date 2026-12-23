@@ -123,6 +123,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
         return prefixes - {'CSC'}
+    if generator.id == 'misumi.hnfjn.compact-mounts':
+        # The isometric-only anchors are read only so that they reach their "not modeled" refusal.
+        return prefixes - {'HFSANK', 'HFSANKW'}
     return prefixes
 
 

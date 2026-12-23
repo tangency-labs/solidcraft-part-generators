@@ -1,0 +1,7 @@
+key,design,name,material,surface,reason,source,page,status
+HNFJN,hnfjn-leveling-mount,"compact leveling mount with a swivel pad, 7 degrees",1018 carbon steel or equivalent,trivalent chromate,none,S1,2930,published
+HNFJR,hnfjn-leveling-mount,"compact leveling mount with a ball joint pad, 15 degrees",1018 carbon steel or equivalent,trivalent chromate,none,S1,2930,published
+SQCM,hnfjn-door-caster,caster kit for doors,"plate 1018 carbon steel or equivalent; caster low carbon steel, rubber wheel",trivalent chromate,none,S1,2930,published
+HFDANK,hnfjn-anchor-foot,space saving anchor foot for aluminum extrusions,not printed,not printed,none,S1,2931,published
+HFSANK,hnfjn-anchor-foot,anchor for aluminum extrusions,low carbon steel,chromate,drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed,S1,2931,published
+HFSANKW,hnfjn-anchor-foot,corner anchor for aluminum extrusions,low carbon steel,chromate,drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed,S1,2931,published

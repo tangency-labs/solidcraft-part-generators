@@ -1,0 +1,62 @@
+id = "misumi.hnfjn.compact-mounts"
+name = "MISUMI compact swivel leveling mounts, door caster kits and anchor feet (HNFJN, HNFJR, SQCM, HFDANK)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HNFJR48-12-80"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Leveling mount", "Swivel foot", "Door caster", "Anchor foot"]
+keywords = ["leveling mount", "leveling foot", "swivel leveling mount", "compact leveling mount", "door caster", "caster kit", "anchor foot", "extrusion anchor", "floor anchor"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "leveling-mount"
+generator  = "hnfjn-leveling-mount"
+pattern    = '^(?P<type>HNFJ[NR])(?P<rest>\d{2}-\d{1,2}-\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HNFJN28-8-50", "HNFJR48-12-100"]
+negative_examples = ["HNFJN28-8", "HNFJQ28-8-50"]
+
+[[declares.matches]]
+id         = "door-caster"
+generator  = "hnfjn-door-caster"
+pattern    = '^SQCM(?P<rest>\d)$'
+flags      = "i"
+confidence = "exact"
+params     = { rest = "{rest}" }
+examples          = ["SQCM6", "SQCM8"]
+negative_examples = ["SQCM", "SQCM6-SET"]
+
+[[declares.matches]]
+id         = "anchor-foot"
+generator  = "hnfjn-anchor-foot"
+pattern    = '^(?P<type>HFDANK)(?P<rest>\d(?:-(?:SET|SST))?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HFDANK6", "HFDANK8-SST"]
+negative_examples = ["HFSANK6", "HFDANK6SET"]
+
+[inputs]
+part_type = { choices = ["HNFJN", "HNFJR", "SQCM", "HFDANK"] }
+a = { min = 20, max = 100 }
+
+[guarantee]
+not_guaranteed = [
+  "HNFJN and HNFJR: the outline of the pad (rim height, cone, the narrow neck of the ball joint type) is appearance, approximate, in proportions scaled from the drawing; the ball and socket and the swivel joint are not modeled inside, and the 7 and 15 degrees of swivel are not modeled: the mount is drawn upright.",
+  "HNFJN and HNFJR: the place of the loose nut on the stud has no dimension (appearance, approximate); the threads are cosmetic with the coarse pitch, and the stud end chamfer and nut chamfers are left out.",
+  "SQCM: the swivel caster (neck, race, fork, axle, wheel width) is appearance, approximate. The stud position on the leg (20.5 mm), the wheel trail (21.4 mm) and the stud length (32.1 mm) are scaled from the drawing and never checked. The corner radii and the bend radius of the plate are left out; the leg is drawn with the printed T. The mounting screws and nuts of the kit are not modeled.",
+  "HFDANK: the slope of the front, its foot radius, the curve of the back, the top and end chamfer lengths that are not printed and, on HFDANK6, the heights where the width changes from 34 to 28 mm are scaled from the drawing and never checked. The small chamfers along the other edges are left out.",
+  "HFDANK6: the front and top view draw the upright about 23.5 mm wide where 28 mm is printed; the printed 28 mm is used.",
+  "HFDANK: the SET and SST codes order a screw and nut set with the same anchor; the screws and nuts are not modeled.",
+  "HFSANK and HFSANKW (p.2931) are refused: the page draws them only as isometric sketches.",
+  "Materials, surface treatments, loads and masses are stated as printed, not modeled and never checked."
+]
