@@ -46,7 +46,7 @@ source = ["S1"]
 source_text = "drawing labels"
 page = "811"
 status = "labelled"
-note = "data/drawing.csv; the counterbore inset is labeled BJS20A and applies to BJSM20A, the same body"
+note = "data/drawing.csv; the counterbore inset is labeled BJS20A; applied to BJSM20A because the table prints one 20A row and one main body material and finish for both types, and the plan view note names both for the wrench relief in that wall"
 
 [[dimension]]
 id = 5

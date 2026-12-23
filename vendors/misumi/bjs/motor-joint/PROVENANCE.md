@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -40,7 +40,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 4 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:7b2eebb44f31f04e6a41add73c47dada6bd9686325b3bbaf3366518c9539f5e9` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772ec04c3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -49,7 +49,7 @@ Sources hash: `sha256:7b2eebb44f31f04e6a41add73c47dada6bd9686325b3bbaf3366518c95
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (7 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -58,7 +58,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The support unit is its printed envelope (W2, B2), a spigot in the D2 bore and the bores d and D3. Its flange corners are drawn square, the spigot is as long as the wall, and its bearings, seals and screws are not modeled (appearance, approximate).
 - The screw holes for the support unit in the frame are not dimensioned on p.811 and are left out.
-- The wrench relief of No. 20A in the motor wall has no printed size and is left out.
+- The pocket the plan view draws in the motor wall of No. 20A (wrench relief) has no printed size and is left out.
+- The 56 x 16 counterbore comes from the inset labeled BJS20A only. BJSM20A gets it too: the table has one 20A row and one main body entry for both types (our reading; no label on the inset names BJSM20A).
 - The collar and the bearing nut are supplied loose and are not modeled.
 - Tap drill sizes of the motor screw holes are ISO coarse, not printed; blind holes end flat at the printed depth.
 - Tolerances (G6, G7, E -0.05), geometric tolerances, finishes, material and surface treatment are not geometry: nominal values are drawn, material is never checked.
@@ -70,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bjs.motor-joint",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7b2eebb44f31f04e6a41add73c47dada6bd9686325b3bbaf3366518c9539f5e9"
+  "sources_hash": "sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772ec04c3"
 }
 ```
 

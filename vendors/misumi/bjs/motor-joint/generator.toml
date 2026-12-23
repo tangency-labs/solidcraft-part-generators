@@ -32,7 +32,8 @@ part_type = { choices = ["BJS", "BJSM"] }
 not_guaranteed = [
   "The support unit is its printed envelope (W2, B2), a spigot in the D2 bore and the bores d and D3. Its flange corners are drawn square, the spigot is as long as the wall, and its bearings, seals and screws are not modeled (appearance, approximate).",
   "The screw holes for the support unit in the frame are not dimensioned on p.811 and are left out.",
-  "The wrench relief of No. 20A in the motor wall has no printed size and is left out.",
+  "The pocket the plan view draws in the motor wall of No. 20A (wrench relief) has no printed size and is left out.",
+  "The 56 x 16 counterbore comes from the inset labeled BJS20A only. BJSM20A gets it too: the table has one 20A row and one main body entry for both types (our reading; no label on the inset names BJSM20A).",
   "The collar and the bearing nut are supplied loose and are not modeled.",
   "Tap drill sizes of the motor screw holes are ISO coarse, not printed; blind holes end flat at the printed depth.",
   "Tolerances (G6, G7, E -0.05), geometric tolerances, finishes, material and surface treatment are not geometry: nominal values are drawn, material is never checked."
