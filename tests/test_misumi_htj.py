@@ -257,5 +257,24 @@ class Recipe(unittest.TestCase):
         self.assertEqual(names, {'M5', 'M8', 'M12'})
 
 
+class SecondReading(unittest.TestCase):
+    def test_both_bits_have_one_drive_end_groove(self):
+        # E, F and L are shared by both bits, so the groove is too; the reference (B) does not scale it.
+        self.assertEqual({values_of(c)[1]['groove_d'] for c in ('HTJXL25', 'HTJXL40')}, {float(cat.SCALED['groove_d']['value'])})
+        self.assertEqual(cat.SCALED['groove_d']['value'], '4.7')
+
+    def test_screw_joints_cite_the_right_hand_page(self):
+        for table in (cat.SCREWS, cat.PLATES, cat.ANGLE, cat.SETS):
+            self.assertEqual({r['page'] for r in table.values()}, {'2845'})
+        self.assertEqual(GEN.parse('HCJ6').page, '2845')
+        self.assertIn('p.2845', python('SHCJ5')[1])
+        self.assertIn('p.2844', python('HTJ6')[1])
+
+    def test_the_tapping_joint_refusal_claims_only_what_the_page_shows(self):
+        # No.6 scaled against A would be larger than its 6.8 pilot hole.
+        for code in ('HTJ5', 'HTJ6', 'HTJ8'):
+            self.assertNotIn('smaller than that hole', python(code)[1])
+
+
 if __name__ == '__main__':
     unittest.main()

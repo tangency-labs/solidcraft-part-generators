@@ -1,5 +1,5 @@
-// HCJ and SHCJ screw joints (screw bolt and joint plate): MISUMI 2019 US catalog p.2844, one row per No.
-fn page() { " (2019 US catalog p.2844)" }
+// HCJ and SHCJ screw joints (screw bolt and joint plate): MISUMI 2019 US catalog p.2845, one row per No.
+fn page() { " (2019 US catalog p.2845)" }
 fn unhyphen(text) {
     let plain = "";
     for part in text.split("-") { plain += part; }
@@ -45,7 +45,7 @@ fn resolve(fields) {
         refuse("invalid", text + page());
     }
     let screw = table("sets", size, "screw").to_string();
-    let desc = "MISUMI " + code + " screw joint, 2019 US catalog p.2844: " + screw + " screw bolt and joint plate. ";
+    let desc = "MISUMI " + code + " screw joint, 2019 US catalog p.2845: " + screw + " screw bolt and joint plate. ";
     desc += "Head forms, the plate's place on the bolt and the parts marked not guaranteed are appearance, approximate. ";
     desc += "https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: kind, size_code: size };

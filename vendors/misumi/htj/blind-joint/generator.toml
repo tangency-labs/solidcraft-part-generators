@@ -57,6 +57,6 @@ not_guaranteed = [
   "Joint plates: the tab bend radius is not printed and is drawn sharp.",
   "The joint plate is drawn against the head with its tabs or leg toward the thread. That is a chosen display position, not a catalog assembly.",
   "HCJ8-60 plate: where the hole lies along the 34.5 mm is not printed; 17.2 mm from the outer face of the bent leg is scaled from the drawing (approximate).",
-  "HTJXL: the lobe form is appearance, approximate (a twelve-point outline); the lobed tip length 9.9 mm, the groove width 4.0 mm and the groove bottom diameter 3.6 mm (25) or 4.7 mm (40) are scaled from the drawing.",
+  "HTJXL: the lobe form is appearance, approximate (a twelve-point outline); the lobed tip length 9.9 mm, the groove width 4.0 mm and the groove bottom diameter 4.7 mm (both bits) are scaled from the drawing.",
   "Material and surface treatment are stored as printed and never checked. The catalog prints no mass."
 ]

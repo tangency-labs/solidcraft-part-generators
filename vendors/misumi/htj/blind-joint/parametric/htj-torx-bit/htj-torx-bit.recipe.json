@@ -7,7 +7,7 @@
 {"command": "parameters.add", "params": {"name": "hex_f", "expression": "6.35", "unit": "mm", "comment": "Printed catalog value; tip_len, groove_w and groove_d are scaled from the drawing; see data/"}},
 {"command": "parameters.add", "params": {"name": "tip_len", "expression": "9.9", "unit": "mm", "comment": "Printed catalog value; tip_len, groove_w and groove_d are scaled from the drawing; see data/"}},
 {"command": "parameters.add", "params": {"name": "groove_w", "expression": "4.0", "unit": "mm", "comment": "Printed catalog value; tip_len, groove_w and groove_d are scaled from the drawing; see data/"}},
-{"command": "parameters.add", "params": {"name": "groove_d", "expression": "3.6", "unit": "mm", "comment": "Printed catalog value; tip_len, groove_w and groove_d are scaled from the drawing; see data/"}},
+{"command": "parameters.add", "params": {"name": "groove_d", "expression": "4.7", "unit": "mm", "comment": "Printed catalog value; tip_len, groove_w and groove_d are scaled from the drawing; see data/"}},
 {"command": "parameters.add", "params": {"name": "valley", "expression": "0.738", "unit": "", "comment": "Appearance, approximate: radius between lobes / lobe radius"}},
 {"command": "parameters.add", "params": {"name": "groove_lift", "expression": "0.1", "unit": "mm", "comment": "Appearance, approximate: the groove arc starts this far outside F/2"}},
 {"command": "component.create", "params": {"name": "Torx bit"}},
@@ -25,7 +25,7 @@
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.revolve", "params": {"sketch": "GrooveProfile", "axis": "X", "angle": "360 deg", "operation": "cut", "name": "Groove", "targets": ["Bit"]}},
 {"command": "config.configure", "params": {"params": ["part_type", "size_code", "tip_b", "length", "groove_e", "hex_f", "tip_len", "groove_w", "groove_d"], "features": []}},
-{"command": "config.row", "params": {"name": "25", "values": {"param:tip_b": "4.40", "param:length": "75", "param:groove_e": "9", "param:hex_f": "6.35", "param:tip_len": "9.9", "param:groove_w": "4.0", "param:groove_d": "3.6"}}},
+{"command": "config.row", "params": {"name": "25", "values": {"param:tip_b": "4.40", "param:length": "75", "param:groove_e": "9", "param:hex_f": "6.35", "param:tip_len": "9.9", "param:groove_w": "4.0", "param:groove_d": "4.7"}}},
 {"command": "config.row", "params": {"name": "40", "values": {"param:tip_b": "6.6", "param:length": "75", "param:groove_e": "9", "param:hex_f": "6.35", "param:tip_len": "9.9", "param:groove_w": "4.0", "param:groove_d": "4.7"}}},
 {"command": "config.activate", "params": {"row": "25"}}
 ]}

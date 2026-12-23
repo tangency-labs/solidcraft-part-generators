@@ -40,12 +40,12 @@ Data tables (every row cites a source id and page):
 - `data/appearance.csv`: 8 rows
 - `data/bits.csv`: 2 rows
 - `data/plates.csv`: 4 rows
-- `data/scaled.csv`: 5 rows
+- `data/scaled.csv`: 4 rows
 - `data/screws.csv`: 3 rows
 - `data/sets.csv`: 5 rows
 - `data/types.csv`: 3 rows
 
-Sources hash: `sha256:d1be7e39a70aba5a86ff7a50a2fdd917f58d87f93fed4f78b74b6d8562e9f04c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4381fd282ff73c9d312b67435599a5fa6ecc7fd0624574c882f94d6d3b6266e4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Joint plates: the tab bend radius is not printed and is drawn sharp.
 - The joint plate is drawn against the head with its tabs or leg toward the thread. That is a chosen display position, not a catalog assembly.
 - HCJ8-60 plate: where the hole lies along the 34.5 mm is not printed; 17.2 mm from the outer face of the bent leg is scaled from the drawing (approximate).
-- HTJXL: the lobe form is appearance, approximate (a twelve-point outline); the lobed tip length 9.9 mm, the groove width 4.0 mm and the groove bottom diameter 3.6 mm (25) or 4.7 mm (40) are scaled from the drawing.
+- HTJXL: the lobe form is appearance, approximate (a twelve-point outline); the lobed tip length 9.9 mm, the groove width 4.0 mm and the groove bottom diameter 4.7 mm (both bits) are scaled from the drawing.
 - Material and surface treatment are stored as printed and never checked. The catalog prints no mass.
 
 ## Stamp stored on a placed part
@@ -77,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.htj.blind-joint",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d1be7e39a70aba5a86ff7a50a2fdd917f58d87f93fed4f78b74b6d8562e9f04c"
+  "sources_hash": "sha256:4381fd282ff73c9d312b67435599a5fa6ecc7fd0624574c882f94d6d3b6266e4"
 }
 ```
 

@@ -1,4 +1,4 @@
 key,name,material,plate_material,surface,source,page,status
-HCJ,"Screw joint, steel",4137 alloy steel,low carbon steel,trivalent chromate,S1,2844,labelled
-SHCJ,"Screw joint, stainless steel",304 stainless steel,304 stainless steel,none printed,S1,2844,labelled
+HCJ,"Screw joint, steel",4137 alloy steel,low carbon steel,trivalent chromate,S1,2845,labelled
+SHCJ,"Screw joint, stainless steel",304 stainless steel,304 stainless steel,none printed,S1,2845,labelled
 HTJXL,Torx bit,SNCM447,,none printed,S1,2844,labelled

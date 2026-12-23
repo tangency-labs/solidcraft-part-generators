@@ -1,6 +1,5 @@
 key,for_part,value,how,source,page,status
-hole_x,8-60 plate,17.2,"hole center from the outer face of the bent leg: scaled from the plate views against the printed 34.5 and 2, smallest result, rounded down",S1,2844,approximate
+hole_x,8-60 plate,17.2,"hole center from the outer face of the bent leg: scaled from the plate views against the printed 34.5 and 2, smallest result, rounded down",S1,2845,approximate
 tip_len,HTJXL,9.9,"length of the lobed tip: scaled against the printed L 75 and E 9, smallest result, rounded down",S1,2844,approximate
 groove_w,HTJXL,4.0,"width of the groove: scaled against the printed L 75 and E 9, smallest result, rounded down",S1,2844,approximate
-groove_d25,HTJXL25,3.6,"diameter at the bottom of the groove: scaled against (B) 4.40 and F 6.35, smallest result, rounded down",S1,2844,approximate
-groove_d40,HTJXL40,4.7,"diameter at the bottom of the groove: scaled against (B) 6.6 and F 6.35, smallest result, rounded down",S1,2844,approximate
+groove_d,HTJXL,4.7,"diameter at the bottom of the groove, the same drive end on both bits: scaled against the printed F 6.35, E 9 and L 75 (not the reference (B)), smallest result, rounded down",S1,2844,approximate

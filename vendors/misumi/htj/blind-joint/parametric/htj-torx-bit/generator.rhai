@@ -9,8 +9,8 @@ fn htj_problem(size) {
     let plain = size;
     while plain.starts_with("-") { plain = plain.sub_string(1); }
     if ["5", "6", "8"].contains(plain) {
-        let text = "HTJ" + plain + ": not built: the catalog prints no shank or thread diameter for HTJ, only the pilot hole, ";
-        text += "and the diameter scaled from the drawing comes out smaller than that hole";
+        let text = "HTJ" + plain + ": not built: the catalog prints no shank or thread diameter for HTJ, only the extrusion's pilot hole, ";
+        text += "and draws one figure for all three sizes";
         return text + page();
     }
     "HTJ" + size + ": HTJ is listed as No.5, 6 and 8, and none of them is built" + page()

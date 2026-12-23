@@ -87,7 +87,7 @@ find = "groove_w"
 [rows.join.dia]
 data = "scaled.csv"
 key = "{key}"
-find = "groove_d{row}"
+find = "groove_d"
 [rows.values]
 tip_b = "tip_b"
 length = "l"

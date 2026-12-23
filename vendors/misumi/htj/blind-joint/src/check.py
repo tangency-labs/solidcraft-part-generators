@@ -1,4 +1,4 @@
-"""Spec check of an inserted screw joint or Torx bit against MISUMI 2019 US p.2844, read from data/ on its own (never the design's tables).
+"""Spec check of an inserted screw joint or Torx bit against MISUMI 2019 US pp.2844-2845, read from data/ on its own (never the design's tables).
 
 Screw joint: two bodies, Bolt and Plate, on the X axis. The bolt's head is toward -X, its seat at x = 0 and its tip at x = L. The plate
 lies against the seat (x = 0 to t) with its two tabs toward +X and apart along Y; on No.8-60 the one bent leg is at the -Y end.

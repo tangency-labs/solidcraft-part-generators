@@ -21,9 +21,10 @@ def _rows(name):
 TYPES, SETS, SCREWS, PLATES = _rows("types"), _rows("sets"), _rows("screws"), _rows("plates")
 ANGLE, BITS, SCALED, APPEARANCE = _rows("angle_plate"), _rows("bits"), _rows("scaled"), _rows("appearance")
 CODE = re.compile(r"^(HTJXL|SHCJ|HCJ|HTJ)[- ]?([0-9A-Z-]{1,20})$", re.I)
-PAGE = "(2019 US catalog p.2844)"
-HTJ_REASON = ("not built: the catalog prints no shank or thread diameter for HTJ, only the pilot hole, and the diameter scaled from "
-              "the drawing comes out smaller than that hole")
+PAGE = "(2019 US catalog p.2844)"            # HTJ and HTJXL
+JOINT_PAGE = "(2019 US catalog p.2845)"      # screw joints
+HTJ_REASON = ("not built: the catalog prints no shank or thread diameter for HTJ, only the extrusion's pilot hole, and draws one "
+              "figure for all three sizes")
 HTJ_SIZES = ("5", "6", "8")
 BIT_FOR_HTJ = {"5": "25", "6": "40", "8": "40"}
 NUMBER = lambda v: float(v) if v else None
@@ -70,13 +71,13 @@ def joint_problem(kind, size):
     if size not in listed:
         same = near_size(size, listed)
         if same:
-            return f"{code}: did you mean {kind}{same}? {PAGE}"
+            return f"{code}: did you mean {kind}{same}? {JOINT_PAGE}"
         base = option_size(size, listed)
         if base:
-            return f"{code}: no option is printed for screw joints; order {kind}{base} {PAGE}"
-        return f"{code}: No.{size} is not listed for {kind}; listed: {', '.join(listed)} {PAGE}"
+            return f"{code}: no option is printed for screw joints; order {kind}{base} {JOINT_PAGE}"
+        return f"{code}: No.{size} is not listed for {kind}; listed: {', '.join(listed)} {JOINT_PAGE}"
     if kind not in SETS[size]["types"].split("|"):
-        return f"{code}: SHCJ is listed for No.6 only; No.{size} is made in steel, HCJ{size} {PAGE}"
+        return f"{code}: SHCJ is listed for No.6 only; No.{size} is made in steel, HCJ{size} {JOINT_PAGE}"
     return None
 
 
@@ -122,7 +123,7 @@ def parse(code: str, **opts) -> Part:
     plate = {k: NUMBER(v) for k, v in table[size].items() if k not in ("key", "source", "page", "status")}
     if size == "8-60":
         plate["hole_x"] = float(SCALED["hole_x"]["value"])
-    return Part(code=shown, part_type=kind, size=size, material=t["material"], surface=t["surface"], screw=screw, plate=plate)
+    return Part(code=shown, part_type=kind, size=size, material=t["material"], surface=t["surface"], page="2845", screw=screw, plate=plate)
 
 
 if __name__ == "__main__":
