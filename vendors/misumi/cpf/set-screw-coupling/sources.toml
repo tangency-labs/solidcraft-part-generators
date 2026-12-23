@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b067b06028c6010c087ed5f9f8038d7e649c86bfc8694be495be8cab01ef5dda"
+catalogue = "MISUMI FA catalog 2019 US: Couplings, Sleeved Set Screw"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1120.pdf"
+pages = "1120 (left page of the PDF); 1121, the right page, is the CPJLW coupling, which is not modeled. No later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Sizes by D: listed bores d1 and d2 (d1 at most d2), L, B, l, t, F, sleeve C, K and H, set screw M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1120 size table"
+status = "published"
+note = "data/sizes.csv. H is printed as two numbers; torque and the specification table are not geometry."
+
+[[dimension]]
+id = 2
+item = "L is the whole coupling, B each casing, t the gap between them; l runs from an outer end face to the floor of the sleeve pocket (the end of the shaft bore); F from the outer end face to the set screw axis"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1120 CPF side view"
+status = "labelled"
+note = "The extension lines of l end at the corners of the sleeve in the section. F is drawn on the d1 casing only; the d2 casing, the same part, takes it from its own outer end."
+
+[[dimension]]
+id = 3
+item = "Two set screw locations per casing, 90 degrees apart: one up and one toward the viewer of the side view"
+value = "90"
+source = ["S1"]
+source_text = "drawing"
+page = "1120 end view and side view"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Only one set screw location when d1 and d2 are 4 mm or less"
+value = "4"
+source = ["S1"]
+source_text = "printed note"
+page = "1120 beside the drawing"
+status = "published"
+note = "data/drawing.csv. Read per casing: a casing whose own bore is 4 mm or less has one."
+
+[[dimension]]
+id = 5
+item = "LDC and RDC: bores in 0.1 mm steps, range by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1120 Part Number Alterations"
+status = "published"
+note = "data/ldc.csv"
+
+[[dimension]]
+id = 6
+item = "Sleeve: eight teeth, diameter between them 0.75 of K, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "measured on the vector drawing"
+page = "1120 sleeve end view"
+status = "approximate"
+note = "data/scaled.csv and data/drawing.csv. Appearance; the casing pockets take the same outline."
+
+[[dimension]]
+id = 7
+item = "Length of the larger H bore of D 32: 0.507 of C, 10.1 mm"
+value = "10.1"
+source = ["S1"]
+source_text = "measured on the vector drawing"
+page = "1120 sleeve side view"
+status = "approximate"
+note = "data/scaled.csv. The step is scaled against C, the only printed length of that view along the axis, rounded down to 0.1 mm."
