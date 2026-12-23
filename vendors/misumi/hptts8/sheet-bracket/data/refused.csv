@@ -1,0 +1,7 @@
+key,design,why,source,page,status
+SHPTTD8-45,tee,not listed in stainless steel (2019 US catalog p.2830); did you mean HPTTD8-45?,S1,2830,published
+HPTTD8,tee,the part number ends in -45 (2019 US catalog p.2830); did you mean HPTTD8-45?,S1,2830,published
+SHPTPS8,cross,not listed in stainless steel (2019 US catalog p.2830); did you mean HPTPS8?,S1,2830,published
+HPTBD8-45,angle,listed in stainless steel only (2019 US catalog p.2830); did you mean SHPTBD8-45?,S1,2830,published
+SHPTBD8,angle,the part number ends in -45 (2019 US catalog p.2830); did you mean SHPTBD8-45?,S1,2830,published
+SHPTGS8,brace,not listed in stainless steel (2019 US catalog p.2830); did you mean HPTGS8?,S1,2830,published

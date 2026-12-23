@@ -136,6 +136,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hnfjn.compact-mounts':
         # The isometric-only anchors are read only so that they reach their "not modeled" refusal.
         return prefixes - {'HFSANK', 'HFSANKW'}
+
+    if generator.id == 'misumi.hptts8.sheet-bracket':
+        # The forms p.2830 does not list are read only so that they reach their refusal, which names the listed part.
+        return prefixes - set(generator.module('catalogue').REFUSED)
     return prefixes
 
 
