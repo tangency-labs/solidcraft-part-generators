@@ -575,7 +575,7 @@ Sources hash: `sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b7
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 3787 of 3787 dimension rows match, over 21 codes.
+   - SolidCraft 0.69.1: 3823 of 3823 dimension rows match, over 21 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -585,21 +585,21 @@ Sources hash: `sha256:9d724f20b2bd5eb1cfee410bb5818d46ea91c4254a880a55ee0d4c90b7
    | `QWH27CAZAP` | - | 52/52 | `checks/0.69.1/QWH27CAZAP.txt` |
    | `QWH35CAZAC` | - | 52/52 | `checks/0.69.1/QWH35CAZAC.txt` |
    | `QWW17CCZAC` | - | 43/43 | `checks/0.69.1/QWW17CCZAC.txt` |
-   | `QWW21CCZ0H` | - | 52/52 | `checks/0.69.1/QWW21CCZ0H.txt` |
-   | `QWW27CCZAP` | - | 52/52 | `checks/0.69.1/QWW27CCZAP.txt` |
+   | `QWW21CCZ0H` | - | 56/56 | `checks/0.69.1/QWW21CCZ0H.txt` |
+   | `QWW27CCZAP` | - | 56/56 | `checks/0.69.1/QWW27CCZAP.txt` |
    | `QWW35CCZAC` | - | 60/60 | `checks/0.69.1/QWW35CCZAC.txt` |
    | `QWH27CAZAC+ZZ` | - | 52/52 | `checks/0.69.1/QWH27CAZAC_ZZ.txt` |
-   | `QWW21CCZAH+DD` | - | 52/52 | `checks/0.69.1/QWW21CCZAH_DD.txt` |
+   | `QWW21CCZAH+DD` | - | 56/56 | `checks/0.69.1/QWW21CCZAH_DD.txt` |
    | `QWH35CAZ0C+KK` | - | 52/52 | `checks/0.69.1/QWH35CAZ0C_KK.txt` |
    | `QWH17CA2R310ZAC` | - | 255/255 | `checks/0.69.1/QWH17CA2R310ZAC.txt` |
    | `QWH21CA2R380ZAH` | - | 259/259 | `checks/0.69.1/QWH21CA2R380ZAH.txt` |
    | `QWH27CA2R460Z0P` | - | 277/277 | `checks/0.69.1/QWH27CA2R460Z0P.txt` |
    | `QWH35CA2R760ZBSP` | - | 315/315 | `checks/0.69.1/QWH35CA2R760ZBSP.txt` |
    | `QWW17CC1R190ZAC` | - | 153/153 | `checks/0.69.1/QWW17CC1R190ZAC.txt` |
-   | `QWW21CC2R380ZAUP` | - | 277/277 | `checks/0.69.1/QWW21CC2R380ZAUP.txt` |
-   | `QWW27CC2R460ZAP` | - | 277/277 | `checks/0.69.1/QWW27CC2R460ZAP.txt` |
+   | `QWW21CC2R380ZAUP` | - | 285/285 | `checks/0.69.1/QWW21CC2R380ZAUP.txt` |
+   | `QWW27CC2R460ZAP` | - | 285/285 | `checks/0.69.1/QWW27CC2R460ZAP.txt` |
    | `QWW35CC2R760ZAC` | - | 331/331 | `checks/0.69.1/QWW35CC2R760ZAC.txt` |
-   | `QWW27CC2R1600ZAPII+KK+RC` | - | 638/638 | `checks/0.69.1/QWW27CC2R1600ZAPII_KK_RC.txt` |
+   | `QWW27CC2R1600ZAPII+KK+RC` | - | 646/646 | `checks/0.69.1/QWW27CC2R1600ZAPII_KK_RC.txt` |
    | `QWW35CC3R1000Z0H+ZZ` | - | 454/454 | `checks/0.69.1/QWW35CC3R1000Z0H_ZZ.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
