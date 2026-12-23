@@ -110,3 +110,33 @@ source_text = "not printed"
 page = "3241"
 status = "approximate"
 note = "data/scaled.csv"
+
+[[dimension]]
+id = 11
+item = "USAST, USASTS: L, L1 and L2 of the six sizes, types and materials"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3241"
+status = "published"
+note = "data/usast.csv and data/types.csv"
+
+[[dimension]]
+id = 12
+item = "Oval grip handles: section 12 x 8, outer bend radius 11, 32 and 40 above the tabs, tab thickness 4, width 17, hole 5.5"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3241"
+status = "published"
+note = "data/drawing.csv usast_ rows"
+
+[[dimension]]
+id = 13
+item = "Oval grip section corner radius (curve not printed) and tab corner radius"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "3241"
+status = "derived"
+note = "data/scaled.csv usast_section_r and usast_tab_corner"

@@ -1,4 +1,4 @@
-"""MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG): code parser and dimensions.
+"""MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS): code parser and dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, pp.3240 and 3241 "Handles".
 Code: <type><L>. Public catalog pages only; no MISUMI CAD.
@@ -19,11 +19,12 @@ def _load(name):
 
 
 TYPES = _load("types.csv")
-SIZES = {family: _load(family + ".csv") for family in ("ugfn", "uwasn", "uwang")}
+SIZES = {family: _load(family + ".csv") for family in ("ugfn", "uwasn", "uwang", "usast")}
 DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
 SCALED = {k: r["value"] for k, r in _load("scaled.csv").items()}
 # Spellings the page does not print, each with the printed type it stands next to.
-NEAR = {("UWASN", "SS"): "UWANSS", ("UWANG", "S"): "UWANSG", ("UWANG", "SS"): "UWANSG"}
+NEAR = {("UWASN", "SS"): "UWANSS", ("UWANG", "S"): "UWANSG", ("UWANG", "SS"): "UWANSG",
+        ("USAST", "SS"): "USASTS", ("USASTS", "S"): "USASTS"}
 # SolidCraft takes one separator between an offered type and what follows it.
 TYPE = re.compile(r"^(%s)(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$" % "|".join(sorted(TYPES, key=len, reverse=True)), re.I)
 DIGITS = re.compile(r"^[0-9]{1,3}$")
@@ -33,13 +34,13 @@ DIGITS = re.compile(r"^[0-9]{1,3}$")
 class Handle:
     code: str
     part_type: str
-    family: str             # ugfn (tapped), uwasn (tabs) or uwang (pedestals)
+    family: str             # ugfn (tapped), uwasn (tabs), uwang (pedestals) or usast (oval grip, tabs)
     key: str
     length: float           # L
     overall: float          # L1
-    span: float             # L2, tab handles only
+    span: float             # L2, tab and oval handles
     pitch: float            # P, pedestal handles only
-    bend: float             # scaled
+    bend: float             # centerline radius: scaled, or R11 less half the section (USAST)
     material: str
     surface: str
     accessory: str
@@ -75,7 +76,7 @@ def parse(code: str, **opts) -> Handle:
     family = kind["family"]
     row = SIZES[family][rest]
     return Handle(code=typ + rest, part_type=typ, family=family, key=rest, length=row["L"], overall=row["L1"], span=row.get("L2", 0),
-                  pitch=row.get("P", 0), bend=SCALED[family + "_bend"], material=kind["material"], surface=kind["surface"],
+                  pitch=row.get("P", 0), bend=DRAWING["usast_outer_r"] - DRAWING["usast_t"] / 2 if family == "usast" else SCALED[family + "_bend"], material=kind["material"], surface=kind["surface"],
                   accessory=kind["accessory"], page=f"{row['page']:g}", source=row["source"])
 
 

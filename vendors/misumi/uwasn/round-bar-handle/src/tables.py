@@ -1,7 +1,7 @@
-"""Reader tables of the three designs, written from data/ (tools/tables): the types and the listed lengths."""
+"""Reader tables of the four designs, written from data/ (tools/tables): the types and the listed lengths."""
 from .catalogue import SIZES, TYPES
 
-FAMILIES = {"rubber-handle": "ugfn", "tab-handle": "uwasn", "pedestal-handle": "uwang"}
+FAMILIES = {"rubber-handle": "ugfn", "tab-handle": "uwasn", "pedestal-handle": "uwang", "oval-handle": "usast"}
 
 
 def tables(design):

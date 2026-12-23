@@ -56,6 +56,25 @@ L = [345, 350]
 P = "P"
 L1 = "L1"
 
+[[table]]
+csv = "data/usast.csv"
+source = "S1"
+page = 3241
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '110|120|125|160|200|250'
+key_header = "L"
+header_y = [101, 110]
+body_y = [36, 99]
+body_x = [660, 800]
+region = [610, 30, 900, 116]
+key_x = [678, 693]
+[table.header_bands]
+L = [101, 110]
+[table.columns]
+L1 = "L1"
+L2 = "L2"
+
 [[unchecked]]
 csv = "data/ugfn.csv"
 column = "key"
@@ -83,5 +102,15 @@ reason = "the same printed cell as L"
 
 [[unchecked]]
 csv = "data/uwang.csv"
+column = "L"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/usast.csv"
+column = "key"
+reason = "the same printed cell as L"
+
+[[unchecked]]
+csv = "data/usast.csv"
 column = "L"
 reason = "the row key of this comparison: a wrong value is reported as a missing row"

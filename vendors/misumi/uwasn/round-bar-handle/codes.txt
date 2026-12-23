@@ -36,6 +36,18 @@ UWANSG125
 UWANSG160
 UWANSG200
 UWANSG250
+USAST110
+USAST120
+USAST125
+USAST160
+USAST200
+USAST250
+USASTS110
+USASTS120
+USASTS125
+USASTS160
+USASTS200
+USASTS250
 
 # Refusals.
 !UGFN50  # UGFN50: L 50 mm is not listed for UGFN (2019 US catalog p.3240); listed: 40, 53, 70
@@ -46,3 +58,5 @@ UWANSG250
 !UWANSG70  # UWANSG70: L 70 mm is not listed for UWANSG (2019 US catalog p.3241); listed: 80, 100, 110, 120, 125, 160, 200, 250
 !UWASNSS110  # UWASNSS110: the page prints this handle as UWANSS; did you mean UWANSS110?
 !UWANGS200  # UWANGS200: the page prints this handle as UWANSG; did you mean UWANSG200?
+!USAST80  # USAST80: L 80 mm is not listed for USAST (2019 US catalog p.3241); listed: 110, 120, 125, 160, 200, 250
+!USASTSS110  # USASTSS110: the page prints this handle as USASTS; did you mean USASTS110?

@@ -2,7 +2,8 @@
 
 The holes and legs lie along X, symmetric about x = 0; the mounting face is z = 0 and the grip is toward +Z. Checked: the bodies and their
 extents; the leg ends and the height of the grip, with the bar diameter; the holes, countersinks and threads with the face each opens in.
-The bend radius, the tab corner radius, the pedestal ends and the countersink angle are not printed and are not checked.
+The oval grip handles are checked at the section outlines where the bends start and end.
+The bend radius of the round bar, the tab corner radius, the corners of the oval section, the pedestal ends and the countersink angle are not printed and are not checked.
 """
 import math
 
@@ -72,6 +73,23 @@ def _sides(x):
     return (("left", -x), ("right", x))
 
 
+def outline(edges, axis, value):
+    """[min, max] on each axis of the edge points lying at `value` on `axis`, or None."""
+    points = [p for edge in edges for p in (edge.get(k) for k in ("start", "mid", "end")) if p and abs(p[axis] - value) < TOL]
+    return [[min(p[i] for p in points), max(p[i] for p in points)] for i in range(3)] if points else None
+
+
+def _section(rows, name, edges, axis, value, want, src):
+    """The edges at `value` on `axis` within the box `want` (one (lo, hi) per axis) reach each of its sides."""
+    near = [e for e in edges if all(p and all(want[i][0] - 1 <= p[i] <= want[i][1] + 1 for i in range(3))
+                                    for p in (e.get(k) for k in ("start", "mid", "end")))]
+    got = outline(near, axis, value)
+    for i, letter in enumerate("XYZ"):
+        if i != axis:
+            rows.num(f"{name} from {letter}", want[i][0], got[i][0] if got else None, .005, src)
+            rows.num(f"{name} to {letter}", want[i][1], got[i][1] if got else None, .005, src)
+
+
 def _height(body):
     return body.get("bbox", {}).get("max", [0, 0, 0])[2]
 
@@ -81,7 +99,7 @@ def evaluate(part, measurement, edges, threads=()):
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
     d = DRAWING
-    r = d["bar_d"] / 2
+    r = d["bar_d"] / 2          # the round bar types
     bodies = measurement.get("bodies", [])
     count = 3 if part.family == "uwang" else 1
     rows.eq("closed bodies", count, len(bodies) if all(b.get("closed") for b in bodies) else 0, src)
@@ -94,11 +112,25 @@ def evaluate(part, measurement, edges, threads=()):
     elif part.family == "uwasn":
         leg, base, top = (part.span - d["bar_d"]) / 2, d["tab_t"], d["tab_t"] + d["uwasn_clear"] + d["bar_d"]
         half, wide = part.overall / 2, d["tab_w"] / 2
+    elif part.family == "usast":
+        leg, base, top = (part.span - d["usast_t"]) / 2, d["usast_tab_t"], d["usast_tab_t"] + d["usast_top"]
+        half, wide = part.overall / 2, d["usast_tab_w"] / 2
     else:
         leg, base, top = part.length / 2, d["ped_t"], d["ped_t"] + d["uwang_height"]
         half, wide = part.length / 2 + r, r
     _extent(rows, "handle", handle, (-half, -wide, 0 if part.family != "uwang" else base), (half, wide, top), src)
-    for side, x in _sides(leg):
+    round_bar = part.family != "usast"
+    if not round_bar:
+        own = edges.get(handle.get("name"), []) if handle else []
+        t, w, bend = d["usast_t"], d["usast_w"], d["usast_outer_r"] - d["usast_t"] / 2
+        under = base + d["usast_clear"]
+        for side, x in _sides(leg):
+            sign = -1 if x < 0 else 1
+            joint = top - d["usast_outer_r"]
+            _section(rows, f"{side} leg section under the bend", own, 2, joint, [(x - t / 2, x + t / 2), (-w / 2, w / 2), (joint, joint)], src)
+            inner = x - sign * bend
+            _section(rows, f"{side} grip section past the bend", own, 0, inner, [(inner, inner), (-w / 2, w / 2), (under, top)], src)
+    for side, x in _sides(leg) if round_bar else ():
         rows.true(f"{side} leg of the bar stands on z = {base:g}", has(found, x, base, r), src)
         inner = x + math.copysign(part.bend, -x)
         rows.true(f"{side} bend meets the grip at the printed height", has(found, inner, top - r, r, 0), src, "bend radius scaled, not printed")
@@ -116,8 +148,8 @@ def evaluate(part, measurement, edges, threads=()):
     else:
         rows.eq("threads", 0, len(threads), src)
 
-    if part.family == "uwasn":
-        hole = d["tab_hole"] / 2
+    if part.family in ("uwasn", "usast"):
+        hole = d["tab_hole" if round_bar else "usast_tab_hole"] / 2
         for side, x in _sides(part.length / 2):
             rows.true(f"{side} tab hole, underside", has(found, x, 0, hole), src)
             rows.true(f"{side} tab hole, top of the tab", has(found, x, base, hole), src)

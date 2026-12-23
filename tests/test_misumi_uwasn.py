@@ -17,7 +17,7 @@ from tests import rhai_reader
 ID = 'misumi.uwasn.round-bar-handle'
 GEN = next(g for g in registry.generators() if g.id == ID)
 cat, checker = GEN.module('catalogue'), GEN.module('check')
-DESIGNS = ('rubber-handle', 'tab-handle', 'pedestal-handle')
+DESIGNS = ('rubber-handle', 'tab-handle', 'pedestal-handle', 'oval-handle')
 READERS = rhai_reader.readers(GEN.dir)
 
 # 2019 US pp.3240-3241, typed from the page.
@@ -25,7 +25,8 @@ UGFN = {40: (50,), 53: (63,), 70: (80,)}                                        
 UWASN = {110: (130, 80), 120: (140, 90), 125: (145, 95), 160: (180, 130), 200: (220, 170), 250: (270, 220)}   # L: L1, L2
 UWANG = {80: (104, 118), 100: (124, 138), 110: (134, 148), 120: (144, 158), 125: (149, 163), 160: (184, 198),
          200: (224, 238), 250: (274, 288)}                                                                # L: P, L1
-TYPES = {'UGFN': UGFN, 'UWASN': UWASN, 'UWASNB': UWASN, 'UWANSS': UWASN, 'UWANG': UWANG, 'UWANSG': UWANG}
+USAST = {110: (130, 78), 120: (140, 88), 125: (145, 93), 160: (180, 128), 200: (220, 168), 250: (270, 218)}   # L: L1, L2
+TYPES = {'USAST': USAST, 'USASTS': USAST, 'UGFN': UGFN, 'UWASN': UWASN, 'UWASNB': UWASN, 'UWANSS': UWASN, 'UWANG': UWANG, 'UWANSG': UWANG}
 
 
 def python(code):
@@ -55,6 +56,23 @@ def circle(center, radius, axis):
     return {'start': start, 'mid': [cx - radius, cy, cz], 'end': start}
 
 
+def section(center, u, v, hu, hv, r):
+    """The edges of a rounded rectangle section, as model.edges gives them: half sizes hu along axis u and hv along axis v."""
+    def at(a, b):
+        point = list(center)
+        point[u] += a
+        point[v] += b
+        return point
+    c = r * (1 - math.sqrt(0.5))
+    out = []
+    for s in (-1, 1):
+        for start, end in ((at(s * hu, -hv + r), at(s * hu, hv - r)), (at(-hu + r, s * hv), at(hu - r, s * hv))):
+            out.append({'start': start, 'mid': [(a + b) / 2 for a, b in zip(start, end)], 'end': end})
+        for t in (-1, 1):
+            out.append({'start': at(s * hu, t * (hv - r)), 'mid': at(s * (hu - c), t * (hv - c)), 'end': at(s * (hu - r), t * hv)})
+    return out
+
+
 def built(code, change=None):
     """(measurement, edges by body, threads) of what the recipe's commands draw with the row the reader picks for `code`."""
     design, _ = rhai_reader.read(GEN.dir, code)
@@ -62,7 +80,7 @@ def built(code, change=None):
     commands = recipe(design)
     row = next(c['params'] for c in commands if c['command'] == 'config.row' and c['params']['name'] == reply['configuration'])
     given = {k.removeprefix('param:'): v for k, v in row['values'].items()}
-    values, points, extrudes, holes, curves, profile, path, count = {}, {}, [], [], {}, [], [], {}
+    values, points, extrudes, holes, curves, profile, path, count, swept = {}, {}, [], [], {}, [], [], {}, []
 
     def at(e):
         if isinstance(e, list):
@@ -91,15 +109,29 @@ def built(code, change=None):
             if ident == 'l3' and not path:
                 path += [curves[n] for n in ('l1', 'a1', 'l2', 'a2', 'l3')]
             profile += shape
+        elif c['command'] == 'solid.sweep':
+            swept = profile
         elif c['command'] == 'solid.extrude':
             extrudes.append((p, profile, at(p['distance'])))
         elif c['command'] == 'solid.hole':
             holes.append(p)
-    r = values['bar_d'] / 2
+    r = values.get('bar_d', 0) / 2
     xs, zs = [q[0] for s in path for q in s], [q[1] for s in path for q in s]
     boxes = {'Handle': [[min(xs) - r, -r, min(zs)], [max(xs) + r, r, max(zs) + r]]}
     edges = {'Handle': [circle((path[0][0][0], 0, path[0][0][1]), r, 2), circle((path[4][-1][0], 0, path[4][-1][1]), r, 2),
                         circle((path[2][0][0], 0, path[2][0][1]), r, 0), circle((path[2][-1][0], 0, path[2][-1][1]), r, 0)]}
+    if swept:                                               # the oval grip: the section carried along the path
+        t = max(q[0] for q in swept) - min(q[0] for q in swept)
+        w = max(q[1] for q in swept) - min(q[1] for q in swept)
+        corner = values['sec_r']
+        boxes = {'Handle': [[min(xs) - t / 2, -w / 2, min(zs)], [max(xs) + t / 2, w / 2, max(zs) + t / 2]]}
+        edges = {'Handle': []}
+        for leg in (path[0], path[4]):
+            x = leg[0][0]
+            for z in (values['tab_t'], max(leg[0][1], leg[-1][1])):
+                edges['Handle'] += section((x, 0, z), 0, 1, t / 2, w / 2, corner)
+        for x, z in (path[2][0], path[2][-1]):
+            edges['Handle'] += section((x, 0, z), 2, 1, t / 2, w / 2, corner)
     for p, shape, depth in extrudes:
         lo = [min(q[0] for q in shape), min(q[1] for q in shape), 0]
         hi = [max(q[0] for q in shape), max(q[1] for q in shape), depth]
@@ -154,6 +186,16 @@ class Printed(unittest.TestCase):
         self.assertEqual({int(k): (r['L1'], r['L2']) for k, r in cat.SIZES['uwasn'].items()}, UWASN)
         self.assertEqual({int(k): (r['P'], r['L1']) for k, r in cat.SIZES['uwang'].items()}, UWANG)
 
+    def test_oval_table(self):
+        self.assertEqual({int(k): (r['L1'], r['L2']) for k, r in cat.SIZES['usast'].items()}, USAST)
+        self.assertEqual({(v[0] - L, L - v[1]) for L, v in USAST.items()}, {(20, 32)})
+
+    def test_oval_section_stays_inside_the_printed_size(self):
+        measurement, edges, _ = built('USAST160')
+        ys = [p[1] for e in edges['Handle'] for p in (e['start'], e['mid'], e['end']) if abs(p[1]) < 7]
+        self.assertEqual(max(abs(y) for y in ys), 6)
+        self.assertLessEqual(cat.SCALED['usast_section_r'], 4)
+
     def test_columns_agree_with_the_drawings(self):
         self.assertEqual({v[0] - L for L, v in UGFN.items()}, {10})                              # L1 = L + the bar
         self.assertEqual({(v[0] - L, L - v[1]) for L, v in UWASN.items()}, {(20, 30)})           # 10 beyond each hole
@@ -165,6 +207,7 @@ class Printed(unittest.TestCase):
                  'uwasn': (9.25, [(6.17, 10), (16.65, 37), (5.3, 4), (9.85, 17), (6.08, 10), (98.65, 110), (110.97, 130), (80.14, 80)]),
                  'uwang': (10.43, [(7.18, 10), (25.94, 37), (9.1, 13), (3.38, 5), (19.55, 28), (55.39, 80), (82.1, 118)])}
         smallest = {family: min(radius / pt * mm for pt, mm in lengths) for family, (radius, lengths) in drawn.items()}
+        self.assertEqual(GEN.parse('USAST110').bend, 7)                                          # R11 less half of 8
         for family, value in smallest.items():
             self.assertEqual(cat.SCALED[family + '_bend'], math.floor(value * 10) / 10, family)
 
@@ -180,11 +223,11 @@ class Shape(unittest.TestCase):
         for line in GEN.codes():
             if line.valid:
                 part = GEN.parse(line.code)
-                leg = (part.span - 10) / 2 if part.family == 'uwasn' else part.length / 2
+                leg = {'uwasn': (part.span - 10) / 2, 'usast': (part.span - 8) / 2}.get(part.family, part.length / 2)
                 self.assertGreater(leg, part.bend + 1, line.code)
 
     def test_mirror_image_fails(self):
-        for code, height in (('UGFN70', 32), ('UWASN110', 51), ('UWANG80', 42)):
+        for code, height in (('UGFN70', 32), ('UWASN110', 51), ('UWANG80', 42), ('USAST110', 44)):
             self.assertTrue(failed(code, upside_down(built(code), height)), code)
 
     def test_countersink_sides(self):
@@ -200,6 +243,9 @@ class Shape(unittest.TestCase):
         for code, first, second, name in [('UGFN70', 'length', 'overall', 'handle from X'), ('UWASN110', 'overall', 'span', 'handle from X'),
                                           ('UWASN110', 'length', 'span', 'left tab hole, underside'),
                                           ('UWANG80', 'pitch', 'overall', 'left pedestal from X'),
+                                          ('USAST110', 'overall', 'span', 'handle from X'),
+                                          ('USAST110', 'length', 'span', 'left leg section under the bend from X'),
+                                          ('USAST110', 'length', 'overall', 'left tab hole, underside'),
                                           ('UWANG80', 'length', 'pitch', 'left pedestal screw hole, top')]:
             part = GEN.parse(code)
             a, b = getattr(part, first), getattr(part, second)
@@ -214,7 +260,11 @@ class Shape(unittest.TestCase):
                 ('UWASN120', 'clear', 32, 'handle to Z'), ('UWASN120', 'tab_w', 16, 'handle from Y'),
                 ('UWASN120', 'hole_d', 5, 'right tab hole, underside'), ('UWASN120', 'tab_t', 5, 'right tab hole, top of the tab'),
                 ('UWANG80', 'height', 32, 'handle to Z'), ('UWANG80', 'ped_l', 24, 'left pedestal to X'),
-                ('UWANG80', 'sink_d', 9, 'left pedestal mounting countersink, top'), ('UWANG80', 'depth', 10, 'right thread depth')]:
+                ('UWANG80', 'sink_d', 9, 'left pedestal mounting countersink, top'), ('UWANG80', 'depth', 10, 'right thread depth'),
+                ('USAST120', 'sec_t', 10, 'left leg section under the bend from X'), ('USAST120', 'sec_w', 10, 'right leg section under the bend to Y'),
+                ('USASTS120', 'outer_r', 14, 'left grip section past the bend from Z'), ('USAST120', 'clear', 30, 'handle to Z'),
+                ('USAST120', 'tab_w', 16, 'handle from Y'), ('USAST120', 'hole_d', 5, 'right tab hole, underside'),
+                ('USAST120', 'tab_t', 5, 'right tab hole, top of the tab')]:
             self.assertIn(row, failed(code, built(code, {name: float(value)})), f'{code} {name}={value}')
 
     def test_arc_and_circle_reading(self):
