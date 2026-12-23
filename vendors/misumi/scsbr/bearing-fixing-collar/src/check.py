@@ -42,7 +42,7 @@ def flats(faces):
     for face in faces:
         normal, at = face.get("plane_normal"), face.get("centroid")
         if face.get("surface_type") == "plane" and normal and at and abs(normal[2]) > .999999:
-            out.append(round(at[2], 3))
+            out.append(round(at[2], 3) + 0.0)     # -0.0 is 0
     return " ".join(f"{z:g}" for z in sorted(set(out)))
 
 

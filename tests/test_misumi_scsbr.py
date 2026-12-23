@@ -276,6 +276,11 @@ class Shape(unittest.TestCase):
         angle = [r for r in rows if "between the set screws" in r[1]]
         self.assertEqual([r[0] for r in angle], [checker.GAP])
 
+    def test_a_face_just_below_zero_is_at_zero(self):
+        # SolidCraft 0.55 and 0.57 report -1e-17 for the back face
+        faces = [{"surface_type": "plane", "plane_normal": [0, 0, 1], "centroid": [0, 0, z]} for z in (-1e-17, 7)]
+        self.assertEqual(GEN.module("check").flats(faces), '0 7')
+
     def test_only_planes_are_flats(self):
         bodies, faces, edges, threads = built("SCSBS12-18")
         unnamed = {"plane_normal": [0, 0, 1], "centroid": [0, 0, 3.0]}       # no surface_type: not known to be a plane
