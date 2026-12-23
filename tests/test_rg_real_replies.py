@@ -2,6 +2,9 @@
 
 The replies were recorded from version 0.1.1, before the rail, the RGW
 underside and the end caps were corrected. known_failures lists the rows that report its shape.
+It also has the RGW center holes threaded down to the rail channel with no wider bore under them. p.168 draws a short thread over a
+wider bore, so the recorded shape fails the two center thread depth rows and the three rows of each center bore, per block. Those rows
+cannot take part in the damage faults here; test_hiwin_rg_port.py and test_rg_rim_depth.py hold their passing and failing cases.
 """
 import copy
 import json
