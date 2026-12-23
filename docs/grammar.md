@@ -950,6 +950,18 @@ hyphen is answered with the code.
 
 The alteration `-LKC` is printed and refused as not modeled.
 
+## misumi.wfspring.round-wire-spring
+
+`{type}{D}-{L}`, for example `WF13-60` or `WM3-25`. Source: MISUMI FA catalog 2019 US, pp.2530 to 2533.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | WF, WL, WT, WM | pp.2530 to 2533 |
+| D | outside diameter: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27; WL also 2; WT not 12, 14 and 20 | pp.2530 to 2533 |
+| L | free length, as listed for the type and D (`data/sizes.csv`), 5 to 100 | pp.2530 to 2533 |
+
+The asterisk and the parentheses printed at some lengths are not part of the code. No alteration is printed; a suffix is refused.
+
 ## misumi.mfj.oldham-coupling
 
 `{type}{D}-{d1}-{d2}[-KLH{b}][-KRH{b}]`, for example `MFJ44-15-20`, `MFJ55-LDC19.5-RDC21` or `MFJWK55-22-26-KLH8`. Source: MISUMI FA

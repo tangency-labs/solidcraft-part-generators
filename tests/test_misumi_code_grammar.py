@@ -86,6 +86,7 @@ class Grammar(unittest.TestCase):
                 ('misumi.abg.angular-housing', 'ABGC7005R-100', 'ABGC7005-R-100'),
                 ('misumi.abg.angular-housing', 'ABGC7005-R100', 'ABGC7005-R-100'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
+                ('misumi.wfspring.round-wire-spring', 'WF1360', 'WF13-60'),
                 ('misumi.sntrc.nut', 'NTFL610', 'NTFL6-10'),
                 ('misumi.pcwn.clamp-plate', 'PCWN5020-100', 'PCWN50-20-100'),
                 ('misumi.pcwn.clamp-plate', 'CPWC50-275', 'CPWC50-2-75'),
