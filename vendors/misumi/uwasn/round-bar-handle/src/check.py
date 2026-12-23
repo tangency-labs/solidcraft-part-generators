@@ -7,7 +7,7 @@ The bend radius of the round bar, the tab corner radius, the corners of the oval
 """
 import math
 
-from runtime.check import Rows, run_measure
+from runtime.check import GAP, Rows, run_measure
 
 from .catalogue import DRAWING
 
@@ -132,8 +132,12 @@ def evaluate(part, measurement, edges, threads=()):
             _section(rows, f"{side} grip section past the bend", own, 0, inner, [(inner, inner), (-w / 2, w / 2), (under, top)], src)
     for side, x in _sides(leg) if round_bar else ():
         rows.true(f"{side} leg of the bar stands on z = {base:g}", has(found, x, base, r), src)
-        inner = x + math.copysign(part.bend, -x)
-        rows.true(f"{side} bend meets the grip at the printed height, bend radius scaled", has(found, inner, top - r, r, 0), src, "bend radius scaled, not printed")
+        # The bend radius is not printed: the section where the bend meets the grip is found by its height, on this side of the middle.
+        meets = any(abs(c[1]) < TOL and abs(c[2] - (top - r)) < TOL and abs(rad - r) < TOL and _axis(n) in (None, 0) and 0 < c[0] * x < x * x
+                    for c, rad, n in found)
+        rows.true(f"{side} bend meets the grip at the printed height", meets, src)
+    if round_bar:
+        rows.rows.append((GAP, "bend radius of the bar", "not printed", "-", "", src, "scaled from the drawing; never checked"))
 
     placed = threads_at(threads)
     if part.family in ("ugfn", "uwang"):

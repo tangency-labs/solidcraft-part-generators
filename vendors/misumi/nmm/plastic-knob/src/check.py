@@ -8,7 +8,7 @@ has no printed size and is not checked.
 """
 import math
 
-from runtime.check import Rows, run_measure
+from runtime.check import GAP, Rows, run_measure
 
 TOL = 1e-5
 
@@ -97,9 +97,11 @@ def head_rows(rows, part, cyls, pts, lo, hi, src):
         rows.num("D head diameter (the lobes)", part.D, across, .002, src)
         outer = [p[0] for p in pts if abs(math.hypot(p[1], p[2]) - part.D / 2) < TOL]
         back = max(outer) if outer else None
-    if part.family != "mushroom":
-        rows.num("S boss, mounting face to the back of the head (-X)", part.S, -back if back is not None else None, .002,
-                 src if part.part_type != "NPEF" else "data/five_tapped_boss.csv, scaled from the Tapped figure")
+    if part.part_type == "NPEF":            # no S is printed for NPEF
+        rows.rows.append((GAP, "S boss, mounting face to the back of the head (-X)", "not printed", "-", "", src,
+                          "scaled from the drawing; never checked"))
+    elif part.family != "mushroom":
+        rows.num("S boss, mounting face to the back of the head (-X)", part.S, -back if back is not None else None, .002, src)
 
 
 def notch_rows(rows, part, cyls, src):
@@ -125,13 +127,18 @@ def notch_rows(rows, part, cyls, src):
 
 def end_rows(rows, part, cyls, circles, threads, src):
     """The stud or the tapped hole, and the thread."""
-    radius = part.tap_drill / 2 if part.tapped else part.m / 2
+    # The bore of a tapped hole (tap drill) is not printed: it is found as the one round face on the axis inside the thread size.
+    radius = part.m / 2
+    if part.tapped:
+        inside = [r for r, y, z in cyls if math.hypot(y, z) < TOL and r < part.m / 2 - TOL]
+        radius = inside[0] if len(inside) == 1 else -1.0
     there = any(abs(r - radius) < TOL and math.hypot(y, z) < TOL for r, y, z in cyls)
     placed = along_x(threads)
     mine = [t for t in placed if t[0] == f"M{part.m}"]
     rows.eq("one thread", 1, len(threads), src)
     if part.tapped:
-        rows.true(f"M{part.m} tapped hole at the tap drill", there, "ISO coarse pitch, data/threads.csv")
+        rows.true(f"M{part.m} tapped hole on the axis", there, src)
+        rows.rows.append((GAP, "bore of the tapped hole (tap drill)", "not printed", "-", "", src, "appearance, approximate; never checked"))
         rows.true("Lf hole bottom, depth from the mounting face (-X)", _ring_at(circles, radius, -part.Lf), src)
         rows.true("hole opens on the mounting face", _ring_at(circles, radius, 0), src)
         want = (-part.Lf, 0)

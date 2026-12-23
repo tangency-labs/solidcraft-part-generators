@@ -14,6 +14,8 @@ from runtime import recipe_static, registry
 from tests import rhai_reader
 
 ID = 'misumi.bch.ball-roller'
+from runtime.check import label
+
 GEN = next(g for g in registry.generators() if g.id == ID)
 cat, checker = GEN.module('catalogue'), GEN.module('check')
 CODES = ('BCHG24 BCHO32 BCHT42 BCHW20 BCHW26 BCHY69 BCHC40 BCHE55 BCHH50 '
@@ -257,9 +259,20 @@ class Shape(unittest.TestCase):
                      'cbore_depth', 'S', 'H', 'body_d', 'body_len')
             for name in names:
                 value = part.values.get(name)
-                if not value or (name == 'core_len' and part.design == 'stud-roller' and part.part_type != 'BCHT'):
+                unprinted = {'BCHT': ('core_len',), 'BCHY': ('flange_t', 'flange_w', 'hole_d')}.get(part.part_type, ())
+                if not value or name in unprinted or (name == 'core_len' and part.design == 'stud-roller'):
                     continue
                 self.assertNotEqual(failures(changed(part, name, value + 0.05), shape), [], (code, name))
+
+    def test_a_scaled_size_is_never_compared(self):
+        for code, name in (('BCHT42', 'core_len'), ('BCHY69', 'flange_t'), ('BCHY69', 'flange_w'), ('BCHY69', 'hole_d')):
+            part = GEN.parse(code)
+            self.assertEqual(failures(changed(part, name, part.values[name] + 0.05), built(code)), [], (code, name))
+        for code in ('BCHT42', 'BCHH50', 'BCHY69'):
+            rows = checker.evaluate(GEN.parse(code), *built(code)).rows
+            gaps = {r[1]: r[2] for r in rows if label(r[0]) == 'GAP'}
+            for name in checker.SCALED[GEN.parse(code).part_type]:
+                self.assertEqual(gaps[name], 'not printed', (code, name))
 
     def test_swapped_letters_fail(self):
         for code, pairs in (('BCHG24', (('F1', 'stud_len'), ('top', 'core_d'))), ('BCHT42', (('core_d', 'nose_d'), ('top', 'stud_len'))),

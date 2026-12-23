@@ -5,7 +5,7 @@ lies toward +X. The keyway and the tapped hole are on the +Y side, where a tooth
 """
 import math
 
-from runtime.check import Rows, hole_cylinders, run_measure
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 TOL = 1e-5
 FLANK_TOL = 0.025          # the arc through three involute points is within 0.02 mm of the involute
@@ -80,7 +80,7 @@ def cylinders(faces, axis):
 
 
 def evaluate(part, measurement, faces, edges, threads=()):
-    from .catalogue import THREADS, half_angle
+    from .catalogue import half_angle
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
     bodies = measurement.get("bodies", [])
@@ -121,10 +121,10 @@ def evaluate(part, measurement, faces, edges, threads=()):
 
     holes = cylinders(faces, 1)
     if part.screw:
-        pilot = float(THREADS[str(part.screw)]["pilot"])
         x = part.length - part.hub_off
-        found = [c for c in holes if abs(c["radius"] - pilot / 2) < 1e-4 and abs(c["origin"][0] - x) < 1e-4 and abs(c["origin"][2]) < 1e-4]
+        found = [c for c in holes if abs(c["origin"][0] - x) < 1e-4 and abs(c["origin"][2]) < 1e-4]
         rows.true("l2 tapped hole axis from the hub end", len(holes) >= 1 and len(found) == len(holes), src, f"x = {x:g}")
+        rows.rows.append((GAP, "bore of the tapped hole (tap drill)", "not printed", "-", "", src, "appearance, approximate; never checked"))
         rows.eq("one tapped hole", 1, len(threads), src)
         thread = threads[0] if len(threads) == 1 else None
         ok = thread and thread.get("designation") == f"M{part.screw}" and abs(abs(thread["axis"][1]) - 1) < 1e-9

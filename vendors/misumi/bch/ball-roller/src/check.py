@@ -43,9 +43,11 @@ def planes(faces, axis, way, value):
             and f["plane_normal"][axis] * way > .999999 and near(f["centroid"][axis], value)]
 
 
-def box(rows, name, body, low, high, src, note=""):
+def box(rows, name, body, low, high, src, note="", skip=()):
     found = (body or {}).get("bbox") or {}
     for i, axis in enumerate("xyz"):
+        if axis in skip:
+            continue
         for end, want, way in (("min", low[i], "-"), ("max", high[i], "+")):
             rows.num(f"{name}: {way}{axis} end", want, (found.get(end) or [None] * 3)[i], TOL, src, note)
 
@@ -80,50 +82,63 @@ def circles(part):
                 ("B, the dome", part.B, (0,))]
     found = []
     if part.design == "press-roller":
-        inner = part.flange_t if part.part_type == "BCHY" else 0
+        inner = None if part.part_type == "BCHY" else 0
         found.append(("D, the body" if part.part_type == "BCHW" else "D1, the body", part.core_d, (inner, part.core_len)))
         found.append(("D1, the lip" if part.part_type == "BCHW" else "D2, the lip", part.nose_d, (part.core_len, face)))
     elif part.part_type == "BCHH":
-        found.append(("B, the can", part.core_d, (0, part.flange_x)))
-        found.append(("D, the flange", part.flange_d, (part.flange_x, part.flange_x + part.flange_t)))
+        found.append(("B, the can", part.core_d, (0, None)))
+        found.append(("D, the flange", part.flange_d, (None, part.flange_x + part.flange_t)))
         found.append(("D1, the lip", part.nose_d, (part.flange_x + part.flange_t, face)))
     else:
-        found.append(("D, the body", part.core_d, (0, part.core_len)))
+        found.append(("D, the body", part.core_d, (0, None if part.part_type == "BCHT" else part.core_len)))
         if part.nose_len:
-            found.append(("D1, the lip", part.nose_d, (part.core_len, face)))
+            found.append(("D1, the lip", part.nose_d, (None, face)))
     return found
 
 
+def fits(found, want):
+    """The positions of the edges; None stands for one the page does not print, which may lie anywhere."""
+    return len(found) == len(want) and all(w is None or near(f, w) for f, w in zip(found, want))
+
+
+def hole_by_place(edges, y):
+    """A round hole opening on the mounting face about (y, 0), whatever its size."""
+    radii = {round(math.hypot(p[0][1] - y, p[0][2]), 3) for p in map(points, edges) if p}
+    return any(0 in levels(edges, 0, (y, 0), radius) for radius in radii if 0 < radius < abs(y) / 2)
+
+
 def holes(part):
-    """(offset of the hole axis from the middle along Y, diameter, far face) of the two mounting holes."""
+    """(offset of the hole axis from the middle along Y, diameter, far face) of the two mounting holes; None where not printed."""
     if part.part_type == "BCHY":
-        return [(s * part.P / 2, part.hole_d, part.flange_t) for s in (-1, 1)]
+        return [(s * part.P / 2, None, None) for s in (-1, 1)]
     if part.design == "flange-roller":
         return [(s * part.hole_pitch / 2, part.hole_d, part.F2) for s in (-1, 1)]
     return []
 
 
-# Sizes the page does not print, scaled from its drawing (data/scaled.csv): the rows that rest on one say so.
-SCALED_IN = {"BCHT": " (body length scaled)", "BCHH": " (flange thickness scaled)",
-             "BCHY": " (flange width, flange thickness and hole diameter scaled)"}
+# Sizes the page does not print (data/scaled.csv): never compared.
+SCALED = {"BCHT": ("length of the D body",), "BCHH": ("thickness of the flange",),
+          "BCHY": ("flange width", "flange thickness", "diameter of the mounting holes")}
 
 
 def roller(rows, part, bodies, faces, edges, threads, src):
-    mark = SCALED_IN.get(part.part_type, "")
     low, high = seat_range(part)
     half_y, half_z = half_widths(part)
     half = part.d / 2
     box(rows, "ball d, top at the printed height", bodies.get("Ball"), (part.top - part.d, -half, -half), (part.top, half, half), src)
-    box(rows, "body and its stud or dome" + mark, bodies.get("Roller"), (low, -half_y, -half_z), (high, half_y, half_z), src)
+    box(rows, "body and its stud or dome", bodies.get("Roller"), (low, -half_y, -half_z), (high, half_y, half_z), src,
+        skip=("z",) if part.part_type == "BCHY" else ())
     body, sharp = edges.get("Roller", []), faces.get("Roller", [])
     for what, diameter, at in circles(part):
-        rows.true(f"{what} {diameter:g}{mark}", levels(body, 0, (0, 0), diameter / 2) == level(*at), src)
+        rows.true(f"{what} {diameter:g}", fits(levels(body, 0, (0, 0), diameter / 2), at), src)
     rows.true("the opening the ball stands out of", levels(body, 0, (0, 0), opening(part)) == level(high), src,
               "the circle of the ball in the lip face")
     wanted = holes(part)
     for y, diameter, far in wanted:
-        rows.true(f"mounting hole at y {'+' if y > 0 else '-'}{abs(y):g}{mark}",
-                  levels(body, 0, (y, 0), diameter / 2) == level(0, far), src)
+        rows.true(f"mounting hole at y {'+' if y > 0 else '-'}{abs(y):g}",
+                  hole_by_place(body, y) if diameter is None else levels(body, 0, (y, 0), diameter / 2) == level(0, far), src)
+    for name in SCALED.get(part.part_type, ()):
+        rows.rows.append((GAP, name, "not printed", "-", "", src, "scaled from the drawing; never checked"))
     stud = part.design == "stud-roller"
     rows.eq("threads", 1 if stud else 0, len(threads), src)
     if stud:

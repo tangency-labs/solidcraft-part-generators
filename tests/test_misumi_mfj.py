@@ -342,7 +342,20 @@ class Check(unittest.TestCase):
 
         self.assertIn('Hub1: D, d1 bore and d3 about the shaft axis', failed('MFJ55-20-22', swap('Hub1Bore', 'Hub2Bore', 'diameter')))
         self.assertTrue(failed('MFJWK70-22-35', swap('Hub1Keyway', 'Hub2Keyway', 'body')))
-        self.assertTrue(failed('MFJC55-20-25', swap('Hub1Clearance', 'Hub1HeadBore', 'diameter')))
+
+        def one_bore(shapes, part):
+            by = {s['name']: s for s in shapes}
+            by['Hub1HeadBore']['diameter'] = by['Hub1Clearance']['diameter']
+        self.assertIn('Hub1: clearance and head bore on the other side', failed('MFJC55-20-25', one_bore))
+
+    def test_a_scaled_size_is_never_compared(self):
+        for code in ('MFJ55-20-22', 'MFJC55-20-25', 'MFJCGWK55-22-25'):
+            part = GEN.parse(code)
+            for name in ('th', 'tw', 'slit', 'clear_d', 'seat'):
+                if getattr(part, name):
+                    other = copy.deepcopy(part)
+                    setattr(other, name, getattr(part, name) * 1.1)
+                    self.assertEqual([r for r in checker.evaluate(other, *measured(solids(code), part)).rows if r[0] is False], [], (code, name))
 
 
 class Sides(unittest.TestCase):

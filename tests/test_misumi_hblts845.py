@@ -175,16 +175,20 @@ class Check(unittest.TestCase):
                 c = f.get('cylinder')
                 if c and c['axis'] == [0, 1, 0] and abs(c['radius'] - 6.95) < 0.01 and c['origin'][2] not in (22.5, 67.5):
                     c['origin'][2] -= 2 * 8.9
-        self.assertTrue(any(n.startswith('upright counterbore or keyhole') for n in failed('HBLDSWT8-45', turned)))
+        self.assertTrue(any(n.startswith('upright keyhole') for n in failed('HBLDSWT8-45', turned)))
 
-    def test_slot_ends_toward_the_corner_fail(self):
-        def turned(measurement, faces):
-            for f in faces:
-                c = f.get('cylinder')
-                if c and c['axis'] == [1, 0, 0] and abs(c['radius'] - 5.7) < 0.01:
-                    c['origin'][1], c['origin'][2] = c['origin'][2], c['origin'][1]
-                    c['origin'][1] += 3
-        self.assertTrue(any(n.startswith('round end') for n in failed('HBLUD8-45', turned)))
+    def test_a_scaled_size_is_never_compared(self):
+        for code in MADE:
+            def resized(measurement, faces, code=code):
+                part = GEN.parse(code)
+                row = cat.TRIANGLE.get(part.key) or cat.FLANGE[part.key]
+                printed = {row.get('hole_d', 0) / 2 if part.key in cat.FLANGE else None, row.get('core_d', 0) / 2}
+                for f in faces:
+                    if 'cylinder' in f and f['cylinder']['radius'] not in printed:
+                        f['cylinder']['radius'] += 0.3
+            self.assertEqual(failed(code, resized), [], code)
+            rows = checker.evaluate(GEN.parse(code), *built(code)).rows
+            self.assertTrue([r for r in rows if label(r[0]) == 'GAP' and r[2] == 'not printed'], code)
 
     def test_tabs_on_the_inner_side_fail(self):
         def inner(measurement, faces):

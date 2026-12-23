@@ -2,19 +2,19 @@
 
 The bracket stands in the corner of its two mounting faces: the foot runs along +Y with its mounting face at z = 0, the upright along +Z
 with its mounting face at y = 0, the width along X about x = 0. Every one-sided position is a signed distance from a named face, so a
-part with swapped hole letters, or a mirrored HBLTS845, fails. Sizes marked "scaled" are measured from the figure, not printed.
+part with swapped hole letters, or a mirrored HBLTS845, fails. A size measured from the figure, not printed, is never compared: a hole
+that has one is found by its printed place, and the size is a GAP row.
 """
-from runtime.check import Rows, hole_cylinders, run_measure
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
 from .catalogue import FLANGE, TRIANGLE
 
 TOL = 0.005
-SCALED = "scaled from the figure, not printed (sources.toml)"
 AXES = {0: "X", 1: "Y", 2: "Z"}
 
 
-def cylinders(faces, axis, radius):
-    return [h for h in hole_cylinders(faces) if abs(h["axis"][axis]) > 0.999 and abs(h["radius"] - radius) < TOL]
+def cylinders(faces, axis, radius=None):
+    return [h for h in hole_cylinders(faces) if abs(h["axis"][axis]) > 0.999 and (radius is None or abs(h["radius"] - radius) < TOL)]
 
 
 def centers(faces, axis, radius):
@@ -39,6 +39,11 @@ def match(rows, name, want, have, source, note=""):
     rows.true(f"{name} at ({want[0]:g}, {want[1]:g})", ok, source, note or f"nearest found {near}")
 
 
+def gap(rows, names, source):
+    for name in names:
+        rows.rows.append((GAP, name, "not printed", "-", "", source, "scaled from the drawing; never checked"))
+
+
 def outline(rows, measurement, s, low, source):
     bodies = measurement.get("bodies", [])
     rows.eq("one closed bracket body", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, source)
@@ -56,9 +61,6 @@ def legs(rows, faces, s, source):
     t = s["leg_t"]
     rows.true("foot thickness: inner face at z", plane(faces, (0, 0, 1), t, lambda c: c[1] > t), source)
     rows.true("upright thickness: inner face at y", plane(faces, (0, 1, 0), t, lambda c: c[2] > t), source)
-
-
-DIAGONAL = (0, 0.7071067812, 0.7071067812)
 
 
 def flange_rows(rows, part, faces, source):
@@ -82,18 +84,9 @@ def flange_rows(rows, part, faces, source):
             rows.num(f"upright hole from the {side} side face", want, got, TOL, source)
     at = s["boss_at"]
     match(rows, "screw boss hole (y, z)", (at, at), centers(faces, 0, s["core_d"] / 2), source)
-    match(rows, "screw boss outside, scaled (y, z)", (at, at), centers(faces, 0, s["boss_d"] / 2), source)
-    k = 0.7071067812
-    rows.true("inner face of the diagonal web, scaled", plane(faces, DIAGONAL, s["web_k"] * k), source, SCALED)
-    rows.true("cavity face under the diagonal web, scaled", plane(faces, DIAGONAL, s["cav_k"] * k), source, SCALED)
-    rows.true("cavity wall at the upright back, scaled", plane(faces, (0, 1, 0), s["cav_off"]), source, SCALED)
-    rows.true("cavity wall at the foot underside, scaled", plane(faces, (0, 0, 1), s["cav_off"]), source, SCALED)
+    gap(rows, ["screw boss outside diameter", "diagonal web", "cavity face under the diagonal web", "cavity walls"], source)
     if part.key == "HBLUD8-45":
-        cap = s["cap_r"]
-        inner, outer = s["cav_off"] + cap, s["slot_out"] - s["cav_off"] - cap * 2.41421356
-        have = centers(faces, 0, cap)
-        match(rows, "round end of the upright slot, toward the upright tip (y, z)", (inner, outer), have, source)
-        match(rows, "round end of the foot slot, toward the foot tip (y, z)", (outer, inner), have, source)
+        gap(rows, ["slots of the foot and the upright, with their round ends"], source)
 
 
 def triangle_rows(rows, part, faces, source):
@@ -107,21 +100,20 @@ def triangle_rows(rows, part, faces, source):
     rows.true("end tab of the foot starts tab_len from the foot tip", plane(faces, (0, 1, 0), leg - s["tab_len"], lambda c: c[2] < 0), source)
     rows.true("end tab of the upright starts tab_len from the upright tip", plane(faces, (0, 0, 1), leg - s["tab_len"], lambda c: c[1] < 0), source)
     holes = [(0, s["at_1"]), (0, s["at_2"])]
-    seats = sorted(holes + [(0, at + s["key_off"]) for _, at in holes])
+    reach = (s["at_2"] - s["at_1"]) / 2
     for name, axis in (("foot", 2), ("upright", 1)):
-        found = centers(faces, axis, s["hole_d"] / 2)
-        rows.eq(f"{name} screw hole count, scaled diameter", 2, len(found), source)
-        for i, want in enumerate(holes, 1):
-            match(rows, f"{name} screw hole {i} (x, distance from the corner)", want, found, source)
-        found = centers(faces, axis, s["cb_d"] / 2)
-        rows.eq(f"{name} counterbore and keyhole circle count", 4, len(found), source)
-        for want in seats:
-            match(rows, f"{name} counterbore or keyhole circle, keyhole toward the tip", want, found, source)
+        keep = [i for i in range(3) if i != axis]
+        found = [(h["origin"][keep[0]], h["origin"][keep[1]], h["radius"]) for h in cylinders(faces, axis)]
+        here = lambda p, at: abs(p[0]) < TOL and abs(p[1] - at) < TOL
+        for i, (x, at) in enumerate(holes, 1):
+            match(rows, f"{name} screw hole {i} (x, distance from the corner)", (x, at), [p[:2] for p in found], source)
+            rows.true(f"{name} counterbore on screw hole {i}", len({round(p[2], 3) for p in found if here(p, at)}) >= 2, source,
+                      "a second round face on the same axis")
+            rows.true(f"{name} keyhole of screw hole {i} toward the tip",
+                      any(abs(p[0]) < TOL and at + TOL < p[1] < at + reach for p in found), source)
     rows.true("foot counterbore floor", plane(faces, (0, 0, 1), s["cb_floor"]), source)
     rows.true("upright counterbore floor", plane(faces, (0, 1, 0), s["cb_floor"]), source)
-    k = 0.7071067812
-    rows.true("outer face of the diagonal wall, scaled", plane(faces, DIAGONAL, s["k_out"] * k), source, SCALED)
-    rows.true("inner face of the diagonal wall, scaled", plane(faces, DIAGONAL, s["k_in"] * k), source, SCALED)
+    gap(rows, ["screw hole diameter", "counterbore and keyhole diameters", "keyhole offset", "diagonal wall"], source)
 
 
 def evaluate(part, measurement, faces):

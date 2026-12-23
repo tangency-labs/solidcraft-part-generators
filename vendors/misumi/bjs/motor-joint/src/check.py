@@ -129,15 +129,18 @@ def screws(rows, part, threads, src):
 
 def support(rows, part, box, faces, edges, src):
     half = part.W2 / 2
-    for name, end, axis, want in (("B2, outer face of the support unit", "min", 0, -part.B2), ("spigot end", "max", 0, part.N),
-                                  ("W2 at -y", "min", 1, -half), ("W2 at +y", "max", 1, half),
+    for name, end, axis, want in (("B2, outer face of the support unit", "min", 0, -part.B2), ("W2 at -y", "min", 1, -half), ("W2 at +y", "max", 1, half),
                                   ("W2 at -z", "min", 2, -half), ("W2 at +z", "max", 2, half)):
-        rows.num(name, want, ((box or {}).get(end) or [None] * 3)[axis], TOL, src, "length not printed" if name == "spigot end" else "")
-    rows.true("D2 spigot in the screw-side wall", part.N in levels(edges, 0, (0, 0), part.D2 / 2), src)
+        rows.num(name, want, ((box or {}).get(end) or [None] * 3)[axis], TOL, src)
+    # The spigot's length is not printed: its end is found on the body, never compared.
+    tip = ((box or {}).get("max") or [None])[0]
+    spigot = levels(edges, 0, (0, 0), part.D2 / 2)
+    rows.true("D2 spigot in the screw-side wall", tip is not None and tip > 0 and round(tip, 3) in spigot, src)
+    rows.rows.append((GAP, "length of the D2 spigot", "not printed", "-", "", src, "appearance, approximate; never checked"))
     bearing = level(-part.B2 + part.X1, -part.B2 + part.X1 + part.X2)
     rows.true("d bearing bore from X1, X2 long", levels(edges, 0, (0, 0), part.d / 2) == bearing, src)
     rows.true("D3 bores on both sides of the bearing",
-              levels(edges, 0, (0, 0), part.D3 / 2) == level(-part.B2, *bearing, part.N), src)
+              tip is not None and levels(edges, 0, (0, 0), part.D3 / 2) == level(-part.B2, *bearing, tip), src)
 
 
 def evaluate(part, measurement, faces, edges, threads):
