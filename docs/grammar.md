@@ -75,6 +75,21 @@ L is the length under the head for CB and BCB and the overall length for the fla
 catalog does not print (the refusal names the printed list), the stainless SCB and SBCB, the flanged BCBFB and BCBFS and
 sizes above M8 (M10 and up). Numbers are written as printed, without leading zeros.
 
+## misumi.hfbcm.extrusion-screw
+
+`{type}{M}-{L}[-SET1]`, for example `HFBCM4-6`, `HBCBM6-20`, `HCBM5-12` or `HFBCM5-10-SET1`. Source: MISUMI FA catalog 2019 US,
+pp.2860-2861.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFBCM, SHFBS, HFBMB (flat head), HBCBM, SBCB (button head), HCBM, SHCBM, HCBMB (truss head) | pp.2860-2861 |
+| M | HFBCM 3 to 10, SHFBS 3 to 12, HFBMB 3 to 8; HBCBM 5, 6, 8; SBCB 4, 6, 8, 10, 12; HCBM and SHCBM 3 to 6; HCBMB 4, 5, 6 (metric coarse sizes) | the dimension tables |
+| L | only the lengths marked as available for that type and size | the availability tables |
+| SET1 | the 500-piece pack, only where the pack table has a dot | p.2861 |
+
+L is the overall length for the flat heads and the length under the head for the others. Refused: any type, size, length or pack
+the page does not mark as available, including HFBCM5-45 and HFBMB10-16. Numbers are written as printed, without leading zeros.
+
 ## misumi.brg.ball-bearing
 
 `{type}{series}ZZ`, for example `B625ZZ`, `B682AZZ`, `BR148ZZ`, `FL695ZZ` or `MFL104ZZ`. Source: MISUMI FA catalog 2019 US,

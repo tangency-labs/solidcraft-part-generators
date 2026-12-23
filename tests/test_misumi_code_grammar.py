@@ -11,7 +11,8 @@ from runtime import fieldtemplate, model, registry
 from tests import rhai_reader
 
 GENERATORS = {g.id: g for g in registry.generators()}
-REST = tuple('misumi.' + name for name in ('sfj.shaft',
+REST = tuple('misumi.' + name for name in ('hfbcm.extrusion-screw',
+                                           'sfj.shaft',
                                            'sfa.stepped-shaft',
                                            'lbnr.nut-washer-shim',
                                            'ofb.oil-free-bushing',
@@ -93,6 +94,11 @@ class Grammar(unittest.TestCase):
                 ('misumi.agtf.toothed-idler', 'AGTFW30GT2060-5', 'AGTFW30-GT2060-5'),
 
                 ('misumi.se.cable-carrier', 'SE14F-3048-20', 'SE14F-3-048-20'),
+
+                ('misumi.hfbcm.extrusion-screw', 'HFBCM410', 'HFBCM4-10'),
+                ('misumi.hfbcm.extrusion-screw', 'HCBM512-SET1', 'HCBM5-12-SET1'),
+                ('misumi.hfbcm.extrusion-screw', 'HBCBM620', 'HBCBM6-20'),
+                ('misumi.hfbcm.extrusion-screw', 'HFBCM4-10SET1', 'HFBCM4-10-SET1'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

@@ -1,0 +1,91 @@
+id = "misumi.hfbcm.extrusion-screw"
+name = "MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFBCM5-12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Flat head screw", "Button head screw", "Truss head screw", "HFBCM", "HBCBM", "HCBM"]
+keywords = ["extrusion screw", "FHCS", "BHCS", "truss screw", "countersunk", "button head", "machine screw", "hex socket", "M5", "2020 extrusion"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "extrusion-flat-screw"
+generator  = "extrusion-flat-screw"
+pattern    = '^(?P<type>HFBCM|SHFBS|HFBMB)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["HFBCM4-6", "SHFBS5-45", "HFBMB3-12"]
+negative_examples = ["HFBCM4", "HCBM5-12", "HFBCM4-6-SET1"]
+
+[[declares.matches]]
+id         = "extrusion-flat-screw-pack"
+generator  = "extrusion-flat-screw"
+pattern    = '^(?P<type>HFBCM|SHFBS|HFBMB)(?P<size>\d{1,2})-(?P<length>\d{1,2})-(?P<pack>SET1)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}", pack = "{pack}" }
+examples          = ["HFBCM4-6-SET1", "SHFBS5-45-SET1", "HFBMB3-12-SET1"]
+negative_examples = ["HFBCM4-6"]
+
+[[declares.matches]]
+id         = "extrusion-button-screw"
+generator  = "extrusion-button-screw"
+pattern    = '^(?P<type>HBCBM|SBCB)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["HBCBM6-20", "SBCB4-12", "SBCB12-35"]
+negative_examples = ["SBCB4", "HFBCM4-6", "HBCBM6-20-SET1"]
+
+[[declares.matches]]
+id         = "extrusion-button-screw-pack"
+generator  = "extrusion-button-screw"
+pattern    = '^(?P<type>HBCBM|SBCB)(?P<size>\d{1,2})-(?P<length>\d{1,2})-(?P<pack>SET1)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}", pack = "{pack}" }
+examples          = ["HBCBM6-20-SET1", "SBCB4-12-SET1", "SBCB12-35-SET1"]
+negative_examples = ["HBCBM6-20"]
+
+[[declares.matches]]
+id         = "extrusion-truss-screw"
+generator  = "extrusion-truss-screw"
+pattern    = '^(?P<type>HCBM|SHCBM|HCBMB)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["HCBM5-12", "SHCBM3-6", "HCBMB4-8"]
+negative_examples = ["HCBM5", "HBCBM5-10", "HCBM5-12-SET1"]
+
+[[declares.matches]]
+id         = "extrusion-truss-screw-pack"
+generator  = "extrusion-truss-screw"
+pattern    = '^(?P<type>HCBM|SHCBM|HCBMB)(?P<size>\d{1,2})-(?P<length>\d{1,2})-(?P<pack>SET1)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}", pack = "{pack}" }
+examples          = ["HCBM5-12-SET1", "SHCBM3-6-SET1", "HCBMB4-8-SET1"]
+negative_examples = ["HCBM5-12"]
+
+[inputs]
+part_type = { choices = ["HFBCM", "SHFBS", "HFBMB", "HBCBM", "SBCB", "HCBM", "SHCBM", "HCBMB"] }
+size_code = { choices = ["3", "4", "5", "6", "8", "10", "12"] }
+length = { min = 5, max = 45 }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder at the major diameter M over the whole length: no helix, pitch, tip chamfer or under-head transition. The printed pitch, the 16 mm thread length of the M5 flat heads at 35 to 45 mm and the button heads' d and e are not modeled.",
+  "The hex socket depth of the flat heads is not printed: it is 60 percent of the head height (appearance, approximate) and never dimension-checked. Button head sockets are drawn at the printed minimum depth C. Socket corner rounds and the cone at its bottom are not modeled.",
+  "Flat heads: a 90 degree countersink from the shank (the catalog prints 45 degrees) with a cylindrical rim at diameter A above it, E - (A - M)/2 high (appearance, approximate). The drawing shows no rim; the printed values require it.",
+  "Button heads: the dome is a straight chamfer between a flat top (60 percent of the head radius) and a straight rim of half the head height (appearance, approximate).",
+  "Truss heads: the dome is the spherical cap through the printed D and H (appearance, approximate). The cross recess has no printed size and is not modeled, so the head has no drive.",
+  "Mass, hardness and surface treatment are stated in the part properties where the page prints them and are not modeled. A -SET1 code draws one screw of the pack."
+]

@@ -71,11 +71,17 @@ def reader_keys(source):
     return keys
 
 
+PARAMETER_TYPES = ('choice', 'map', 'int', 'decimal', 'text')   # what SolidCraft reads; a [E:flag] field is not declared
+
+
 def check(design):
     """Return diagnostics for one design folder; never load or build a model."""
     errors = []
     try:
         manifest = tomllib.loads((design / 'generator.toml').read_text())
+        for name, spec in manifest.get('parameters', {}).items():
+            if spec.get('type') not in PARAMETER_TYPES:
+                errors.append(f"parameter {name!r}: the type {spec.get('type')} is not {', '.join(PARAMETER_TYPES[:-1])} or {PARAMETER_TYPES[-1]}")
         recipe = design / (manifest['model'][:-3] + '.recipe.json')
         if not recipe.is_file(): return errors   # tools/lint already reports a design without its recipe
         commands = json.loads(recipe.read_text())['commands']
