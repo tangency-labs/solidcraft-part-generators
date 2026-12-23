@@ -18,41 +18,41 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "set-screw"
 generator  = "set-screw"
-pattern    = '^(?P<type>MFJ)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)$'
+pattern    = '^(?P<type>MFJ)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
 flags      = "i"
 confidence = "exact"
-params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}" }
-examples          = ["MFJ44-15-20", "MFJ55-LDC19.5-RDC21"]
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJ44-15-20", "MFJ55-LDC19.5-RDC21", "MFJ44-15-20-LK5-RK6"]
 negative_examples = ["MFJ44", "MFJ44-15", "MFJS70"]
 
 [[declares.matches]]
 id         = "set-screw-keyed"
 generator  = "set-screw-keyed"
-pattern    = '^(?P<type>MFJG?WK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)$'
+pattern    = '^(?P<type>MFJG?WK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
 flags      = "i"
 confidence = "exact"
-params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}" }
-examples          = ["MFJGWK45-15-20", "MFJWK70-22-35"]
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJGWK45-15-20", "MFJWK70-22-35", "MFJWK55-22-26-KLH8"]
 negative_examples = ["MFJGWK45", "MFJCGWK55-22-25"]
 
 [[declares.matches]]
 id         = "clamp"
 generator  = "clamp"
-pattern    = '^(?P<type>MFJC(?:LK|RK|WK)?)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)$'
+pattern    = '^(?P<type>MFJC(?:LK|RK|WK)?)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
 flags      = "i"
 confidence = "exact"
-params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}" }
-examples          = ["MFJC70-22-35", "MFJC44-LDC14.5-20", "MFJCWK70-22-35"]
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJC70-22-35", "MFJC44-LDC14.5-20", "MFJCWK70-22-35", "MFJC70-25-30-LK8"]
 negative_examples = ["MFJC70", "MFJCGWK55-22-25"]
 
 [[declares.matches]]
 id         = "clamp-rigid"
 generator  = "clamp-rigid"
-pattern    = '^(?P<type>MFJCGWK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)$'
+pattern    = '^(?P<type>MFJCGWK)(?P<size>\d{2})-(?P<first>(?:LDC)?\d{2}(?:\.\d)?)-(?P<second>(?:RDC)?\d{2}(?:\.\d)?)(?:-(?P<alts>[A-Z][A-Z0-9.\-]{0,15}))?$'
 flags      = "i"
 confidence = "exact"
-params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}" }
-examples          = ["MFJCGWK55-22-25", "MFJCGWK45-15-20"]
+params     = { part_type = "{type}", size_code = "{size}", d1_code = "{first}", d2_code = "{second}", alts = "{alts}" }
+examples          = ["MFJCGWK55-22-25", "MFJCGWK45-15-20", "MFJCGWK55-22-25-KLH8"]
 negative_examples = ["MFJCGWK55", "MFJGWK55-22-25"]
 
 [inputs]
