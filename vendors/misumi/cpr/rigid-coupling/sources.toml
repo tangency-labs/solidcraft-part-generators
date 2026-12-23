@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "cb29f4580cf20a6fe2e80403e49fd59ca3e465013b6d77934620b9af642cb23e"
+catalogue = "MISUMI FA catalog 2019 US: Couplings, Rigid Set Screw / Rigid Clamping"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1124.pdf"
+pages = "1125 (right page of the PDF); 1124, the left page, is the slit coupling family, not used. No later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "CPR and CPRS sizes by D: listed bores d1 and d2 (d1 at most d2), L, M (coarse), F; CPRS is not available for D40"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "1125 upper size table"
+status = "published"
+note = "data/set_screw_sizes.csv, data/types.csv"
+
+[[dimension]]
+id = 2
+item = "CPRC and CPRSC sizes by D: listed bores, L, M (coarse), A, t, F; CPRSC is not available for D40 and D50"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "1125 lower size table"
+status = "published"
+note = "data/clamp_sizes.csv, data/types.csv"
+
+[[dimension]]
+id = 3
+item = "F runs from the right end face to the screw axis (both ends alike); A from the shaft axis to the clamp screw axis; t across the middle cut; d1 is the left bore and d2 the right one"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1125 side and end views"
+status = "labelled"
+note = "F is drawn on the right end only; the left screws sit mirrored in the side view"
+
+[[dimension]]
+id = 4
+item = "Set screws: two at each end, one up and one toward the viewer of the side view (4-M). Clamp screws: counterbore above, tapped hole below the lengthwise slit, both toward the viewer (2-M)"
+value = ""
+source = ["S1"]
+source_text = "drawing, third angle"
+page = "1125 side and end views"
+status = "approximate"
+note = "The 90 degrees is drawn without a number"
+
+[[dimension]]
+id = 5
+item = "Not printed: chamfers, counterbore, lengthwise slit width, groove depth"
+value = ""
+source = ["S1"]
+source_text = "vector paths of the drawing"
+page = "1125 side and end views"
+status = "approximate"
+note = "data/figure.csv holds the drawn lengths in points; data/set_screw_scaled.csv and clamp_scaled.csv the smallest scaling against the printed lengths, rounded down to 0.1 mm"
+
+[[dimension]]
+id = 6
+item = "Tap drill of the coarse threads M2.5 to M6"
+value = ""
+source = ["S1"]
+source_text = "M (Coarse) is printed; the drill is M minus the coarse pitch"
+page = "1125 size tables"
+status = "approximate"
+note = "data/tapdrill.csv"

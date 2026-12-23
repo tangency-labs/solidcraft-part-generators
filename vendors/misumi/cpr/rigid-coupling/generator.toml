@@ -1,0 +1,51 @@
+id = "misumi.cpr.rigid-coupling"
+name = "MISUMI rigid couplings, set screw and clamping (CPR, CPRS, CPRC, CPRSC)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CPRC25-8-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft coupling", "Rigid coupling", "Clamping coupling", "Set screw coupling", "CPR"]
+keywords = ["coupling", "shaft coupling", "rigid coupling", "clamp coupling", "set screw coupling"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rigid-set-screw"
+generator  = "set-screw"
+pattern    = '^(?P<type>CPRS?)(?P<rest>\d{2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["CPR16-3-4", "CPR40-18-20", "CPRS25-10-12"]
+negative_examples = ["CPR16", "CPR16-3", "CPRC25-8-10"]
+
+[[declares.matches]]
+id         = "rigid-clamp"
+generator  = "clamp"
+pattern    = '^(?P<type>CPRS?C)(?P<rest>\d{2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["CPRC25-8-10", "CPRC50-20-24", "CPRSC32-12-14"]
+negative_examples = ["CPRC25", "CPRC25-8", "CPR25-8-10"]
+
+[inputs]
+part_type = { choices = ["CPR", "CPRS", "CPRC", "CPRSC"] }
+
+[guarantee]
+not_guaranteed = [
+  "End chamfers are drawn without a size: scaled from the drawing (approximate).",
+  "Where the two bores meet is drawn on the middle center line without a dimension: modeled at L/2 (approximate).",
+  "Set screw types: the 90 degrees between the two screws of an end is drawn on the center lines without a number; the screws are not drawn.",
+  "Clamping types: the counterbore diameter and depth, the width of the lengthwise slit and the depth of the groove opposite it are not printed; they are scaled from the drawing (approximate). The counterbore can be narrower than the head of the supplied screw.",
+  "Clamping types: the hole above the slit is drawn as wide as the thread size M (approximate); the real clearance hole is larger.",
+  "Clamping types: the cut across the middle is t wide as printed; its place at L/2 and its depth to the shaft axis are read from the drawing, not dimensioned.",
+  "Tapped holes start from the coarse tap drill of the printed M; thread class and lead-in are not given.",
+  "Tolerances (H8 bores, concentricity), torque, mass, speed and inertia values are not geometry and are never checked. Material and surface are stated as printed."
+]
