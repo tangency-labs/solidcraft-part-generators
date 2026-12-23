@@ -6,7 +6,7 @@ diamond's lands and side ridges, the wrench hole on both sides, and the thread w
 """
 import math
 
-from runtime.check import Rows, run_measure
+from runtime.check import GAP, Rows, run_measure
 
 from .catalogue import LIMITS
 
@@ -119,9 +119,15 @@ def evaluate(part, measurement, edges, threads=()):
     for i, (axis, low, high) in enumerate((("X", 0, tip), ("Y", -d, d), ("Z", -d, d))):
         rows.num(f"from {axis}", low, lo[i] if lo else None, .005, src)
         rows.num(f"to {axis}", high, hi[i] if hi else None, .005, src)
-    want = volume(part)
-    rows.num("volume of the nominal shape", want, body.get("volume_mm3"), want * 2e-5 + .002, src, "derived from the code's sizes; mm3")
     lines = [p for p in map(_points, edges) if p]
+    # The bore under the thread (tap drill) is not printed: it is found at the bottom of the hole and only taken off the volume.
+    bottom = [math.hypot(line[0][1], line[0][2]) for line in lines
+              if all(abs(p[0] - part.depth) < TOL and abs(math.hypot(p[1], p[2]) - math.hypot(line[0][1], line[0][2])) < TOL for p in line)]
+    bore = min((radius for radius in bottom if radius < float(part.m[1:]) / 2), default=None)
+    want = None if bore is None else volume(part) + math.pi * ((part.pilot / 2) ** 2 - bore ** 2) * part.depth
+    rows.num("volume of the nominal shape", volume(part) if want is None else want, None if want is None else body.get("volume_mm3"),
+             volume(part) * 2e-5 + .002, src, "derived from the code's sizes; mm3")
+    rows.rows.append((GAP, "bore of the tapped hole (tap drill)", "not printed", "-", "", src, "appearance, approximate; never checked"))
     points = [p for line in lines for p in line]
 
     def ring(x, radius):

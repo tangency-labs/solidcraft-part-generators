@@ -179,7 +179,7 @@ class Drawn:
         head, top = self.cuts['Head'], self.radius_top()
         sphere = max(x for x, y in head if abs(y - top) < 1e-6)
         tip = max(x for x, _ in head)
-        edges = [ring(0, self.radius(1e-9)), ring(.5, self.d), ring(self.l, self.d)]
+        edges = [ring(0, self.radius(1e-9)), ring(.5, self.d), ring(self.l, self.d), ring(self.depth, self.pilot)]
         diamond = 'FlatsPlus' in self.cuts
         if diamond:
             flats = self.cuts['FlatsPlus']
@@ -302,8 +302,15 @@ class Shape(unittest.TestCase):
     def test_wrong_recipe_values_fail(self):
         for code, name, value in [('JPQSTA8-6.00', 'shank_d', 7.9), ('JPQSTA8-6.00', 'head_d', 6.1), ('JPQSTA8-6.00', 'shank_l', 14.5),
                                   ('JPQSTA8-6.00', 'head_b', 6.2), ('JPQSTD12-8.00', 'land_w', 2.2), ('JPQSTD12-8.00', 'flare', .3639702343),
-                                  ('JPQSTA8-6.00-LAC', 'wrench_q', 2.2), ('JPQSTA8-6.00', 'pilot_d', 4.4)]:
+                                  ('JPQSTA8-6.00-LAC', 'wrench_q', 2.2)]:
             self.assertTrue(failed(code, Drawn(code, {name: value}).measured()), f'{code} {name}={value}')
+
+    def test_the_tap_drill_is_never_compared(self):
+        code = 'JPQSTA8-6.00'
+        self.assertEqual(failed(code, Drawn(code, {'pilot_d': 4.4}).measured()), set())
+        measurement, edges, threads = Drawn(code).measured()
+        rows = checker.evaluate(GEN.parse(code), measurement, edges, threads).rows
+        self.assertIn(('bore of the tapped hole (tap drill)', 'not printed'), [(r[1], r[2]) for r in rows])
 
     def test_the_m26_thread_is_read_with_its_pitch(self):
         code = 'SJPQSTA6T-4.00'
