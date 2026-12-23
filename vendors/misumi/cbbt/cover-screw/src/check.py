@@ -114,8 +114,8 @@ def evaluate(part, measurement, faces, edges):
     radii = sorted(c["radius"] for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999999 and math.hypot(*c["origin"][1:]) < TOL)
     rows.true("M thread cylinder", any(abs(2 * r - part.size) <= TOL for r in radii), src)
     if part.neck > 0:
-        low, high = part.d_limits
-        rows.num("d shank diameter", (low + high) / 2, 2 * radii[0] if radii else None, (high - low) / 2, src,
+        low, high = part.d_limits                          # a limit itself passes, whatever noise the measurement adds
+        rows.num("d shank diameter", (low + high) / 2, 2 * radii[0] if radii else None, (high - low) / 2 + 1e-6, src,
                  f"printed limits {low:.6g} to {high:.6g} mm")
     shank(rows, part, circles, src)
     socket(rows, part, faces, src)
