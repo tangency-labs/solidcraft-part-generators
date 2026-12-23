@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "f7b8d27bc006f68d4010239f28d6024a881b8b22"
+sources_hash = "sha256:4dbf25eba763c66454c497886db828a322c0153483a5eba8e0ee9afdbc85aab4"
+method = "Rendered pp.2930-2931 (cited PDF) large and wrote down every table and the side of every letter before opening the generator; then compared data, readers, recipe and checker and ran the family tests. No data value corrected; the stud feature named appearance and two page notes added to the README. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All six D and M rows typed from the page first: A lists, H of both types, l1, l2, B, extrusion, load, both masses."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "H runs from the pad's bottom face to the stud-side face of the lower hexagon, where A begins; A ends at the free end of the stud. l1 is that hexagon, l2 the loose nut; 7 and 15 degrees."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "B, W, T, d, D 50, H 68, load, mass, screws and nuts for No. 6 and 8."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "150, 15, 35, 36 and M8 as drawn. 36 runs from the upright's back face to the end of the leg. Every size the kit is mounted by is printed; the stud's place and length are inside the sold kit."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All labels of both figures. HFDANK6's 28 stands on the upright's outline, which is drawn about 23.5 wide. The recess floor is the upright's front face: no edge crosses the mouth of the recess."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Masses, series, screws, SET and SST. The HFS8-45 note stands under the table with no asterisk in its rows."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Status and method checked, several values measured again on an enlarged rendering; not every scaled value was measured again. Never checked by the check."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Status checked: appearance only, a GAP row; the trail runs toward the upright side as drawn."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Status checked: proportions, appearance only."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Isometric views only: the bent sheet's form and the places of slot and anchor hole across the width cannot be read."
