@@ -1,0 +1,630 @@
+format = "solidcraft-generator/2"
+id = "sp25b-sprocket"
+name = "MISUMI roller chain sprockets 25B and 35B"
+license = "CC0-1.0"
+model = "sp25b-sprocket.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SP25B", "SSP25B", "SP35B", "BSP35B", "SSP35B"] }
+teeth_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+spec = { type = "text", min = 1, max = 1, escape = "[A-Za-z]" }
+bore_code = { type = "text", min = 1, max = 4, escape = "[0-9Kk]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{teeth_code}\-{spec}\-{bore_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."SP25B16"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B17"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B18"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B19"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B20"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B21"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B22"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B23"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B24"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B25"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B26"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B28"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B30"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B32"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B34"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B35"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B36"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B38"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP25B40"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B16"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B17"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B18"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B19"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B20"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B21"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B22"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B23"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B24"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B25"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B26"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B28"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B30"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP25B32"]
+source = "S1"
+page = "2019 US p.1512"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B9"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Do, H, L and l; Dp 27.85 as printed for BSP35B9 (this row prints 27.5); the tooth form is approximate"
+
+[rows."SP35B10"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SP35B11"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SP35B12"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SP35B13"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SP35B14"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B15"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B16"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B17"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B18"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B19"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B20"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B21"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B22"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B23"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B24"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B25"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B26"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B28"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B30"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B32"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B34"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B35"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B36"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B38"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SP35B40"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B9"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."BSP35B10"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."BSP35B11"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."BSP35B12"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."BSP35B13"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."BSP35B14"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B15"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B16"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B17"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B18"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B19"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B20"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B21"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B22"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B23"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B24"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B25"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B26"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B28"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B30"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B32"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B34"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B35"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B36"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B38"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."BSP35B40"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B10"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SSP35B11"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SSP35B12"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SSP35B13"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, GD, L and l; the tooth form is approximate"
+
+[rows."SSP35B14"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B15"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B16"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B17"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B18"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B20"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B21"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B22"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B23"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B24"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B30"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B32"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
+
+[rows."SSP35B40"]
+source = "S1"
+page = "2019 US p.1513"
+status = "needs_review"
+note = "Printed Dp, Do, H, L and l; the tooth form is approximate"
