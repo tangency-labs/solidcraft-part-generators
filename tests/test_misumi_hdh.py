@@ -385,6 +385,14 @@ class Check(unittest.TestCase):
                 with self.subTest(code=code, axis=axis):
                     self.assertTrue(Model(typ, d, v).mirrored(axis).failed(GEN.parse(code)))
 
+    def test_the_hole_circle_is_measured_on_the_part(self):
+        model = Model('HDMC', 40, PRINTED['HDMC40'])
+        for f in model.faces['Housing']:
+            origin = f.get('cylinder', {}).get('origin')
+            if origin and origin[0] and origin[1]:
+                origin[0], origin[1] = 1.1 * origin[0], 1.1 * origin[1]
+        self.assertIn('P.C.D. of the holes (printed to 1 mm)', model.failed(GEN.parse('HDMC40')))
+
     def test_set_screws_on_the_wrong_side_fail(self):
         model = Model('HDH', 20, PRINTED['HDH20'])
         for f in model.faces['Bearing'][-2:]:

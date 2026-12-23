@@ -121,8 +121,10 @@ def _pilot(rows, part, box, faces, src):
     rows.eq(f"E pilot: one cylinder of diameter {part.pilot_e:g}", 1, len(pilot), src)
     p = part.pitch_p / 2
     _holes(rows, faces, "4-d on P", part.hole_d, [(x, y) for x in (-p, p) for y in (-p, p)], src)
-    radius = math.hypot(p, p)
-    rows.num("P.C.D. of the holes (printed to 1 mm)", part.pcd, 2 * radius, .15, src, "from the P positions above")
+    circle = [2 * math.hypot(c["origin"][0], c["origin"][1]) for c in cylinders(faces, 2)
+              if abs(2 * c["radius"] - part.hole_d) <= TOL and math.hypot(c["origin"][0], c["origin"][1]) > TOL]
+    pcd = sum(circle) / 4 if len(circle) == 4 and max(circle) - min(circle) < TOL else None
+    rows.num("P.C.D. of the holes (printed to 1 mm)", part.pcd, pcd, .15, src, "from the measured hole axes")
 
 
 def _takeup(rows, part, box, faces, src):
