@@ -15,6 +15,9 @@ FLANGE_SIZES = {r['key']: r for r in read('flange_single_sizes')}
 TYPES = {r['key']: r for r in read('types')}
 from .pending import UNMODELED_SPREADS
 UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT', 'LMK', 'LMKW', 'LHFR', 'SLHFR', 'LHFS', 'SLHFS'}
+# The unmodeled types of this inventory that misumi.lhrk.flanged-bushing reads (2019 US catalog pp.380-381).
+FLANGED = frozenset(
+    'LHRK LHRKM LHSK LHSKM LHCK LHCKM LHZRW LHFRW-N LHFRW LHFRWF LHFRWR LHFRWM SLHFRW SLHFRWS LHZSW LHFSW-N LHFSW LHFSWF LHFSWR LHFSWM LHFSWMF SLHFSW SLHFSWS LHZCW LHFCW-N LHFCW LHFCWF LHFCWR LHFCWM LHFCWMF SLHFCW SLHFCWS'.split())
 @dataclass(frozen=True)
 class Bushing:
     code: str
@@ -61,7 +64,8 @@ def parse(code, **opts):
             raise ValueError('ordering rule: shaft size must appear in the page 379 single flange table')
         return Bushing(code, typ, key, grease or 'NONE', 'square_flange' if typ.endswith('S') else 'round_flange')
     if typ in UNMODELLED:
-        raise ValueError('valid type, not modeled')
+        maker = ' (misumi.lhrk.flanged-bushing makes it)' if typ in FLANGED else ''
+        raise ValueError('valid type, not modeled' + maker)
     if typ not in TYPES:
         raise ValueError('invalid US linear-bushing type or ordering code')
     key = TYPES[typ]['shape'] + size

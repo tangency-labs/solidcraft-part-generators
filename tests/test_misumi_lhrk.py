@@ -5,6 +5,7 @@ model.faces and model.edges would list of the cylinders, the recess outlines and
 import json
 import math
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -219,6 +220,25 @@ class Readers(unittest.TestCase):
     def test_only_the_opposite_types_turn_the_counterbores(self):
         for code, back in (('LHZRW12', 1), ('LHFRW12', 0), ('LHZCW16', 1), ('SLHFSWS20', 0)):
             self.assertEqual(values(GEN.parse(code).design_name, code)['cb_back'], back)
+
+
+class Neighbour(unittest.TestCase):
+    def test_the_linear_bushing_generator_names_this_one(self):
+        lb = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        parse = lb.module('bushing').parse
+        named = 'valid type, not modeled (misumi.lhrk.flanged-bushing makes it)'
+        known = set(cat.TYPES) - {'LHFRWMF'}       # lb's inventory never listed this one, so it does not claim it
+        self.assertEqual(set(lb.module('bushing').FLANGED), known)
+        reader = (lb.dir / 'parametric/straight/generator.rhai').read_text()
+        self.assertEqual(set(re.search(r'if "\|([A-Z|-]+)\|"\.contains', reader).group(1).split('|')), known)
+        for typ in sorted(known):
+            with self.subTest(typ=typ):
+                with self.assertRaises(ValueError) as caught:
+                    parse(typ + '12')
+                self.assertEqual(str(caught.exception), named)
+                self.assertEqual(rhai_reader.read(lb.dir, typ + '12'), (None, named))
+        with self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
+            parse('LHICD12')
 
 
 class Check(unittest.TestCase):
