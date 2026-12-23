@@ -1,0 +1,71 @@
+# Positions in the designs are measured from the middle of the width or length; the page prints them from the ends.
+[[rows]]
+designs = ["hblss-thin-bracket"]
+match = "(?!HBLST5-P$).*"
+data = "angle.csv"
+same = true
+[rows.values]
+upright_t = 'cell("scaled.csv", "value", "shape", key, "name", "upright_t")'
+foot_x1 = "width/2 - foot_1"
+foot_x2 = "width/2 - foot_2"
+foot_x3 = "width/2 - foot_3"
+upright_x1 = "width/2 - upright_1"
+upright_x2 = "width/2 - upright_2"
+upright_x3 = "width/2 - upright_3"
+[rows.blank]
+foot_x2 = "the bracket has fewer holes in each leg"
+foot_x3 = "the bracket has fewer holes in each leg"
+upright_x2 = "the bracket has fewer holes in each leg"
+upright_x3 = "the bracket has fewer holes in each leg"
+
+[[rows]]
+designs = ["hblss-thin-bracket"]
+match = "HBLST5-P"
+data = "angle.csv"
+same = true
+[rows.values]
+upright_t = 'cell("scaled.csv", "value", "shape", key, "name", "upright_t")'
+foot_x1 = 'width/2 - cell("scaled.csv", "value", "shape", key, "name", "foot_1")'
+foot_x2 = 'width/2 - cell("scaled.csv", "value", "shape", key, "name", "foot_2")'
+upright_x1 = "width/2 - upright_1"
+upright_x2 = "width/2 - upright_2"
+foot_x3 = "width/2 - foot_3"
+upright_x3 = "width/2 - upright_3"
+[rows.blank]
+foot_x3 = "alteration P leaves two holes in each leg"
+upright_x3 = "alteration P leaves two holes in each leg"
+
+[[rows]]
+designs = ["hblss-block-bracket"]
+data = "block.csv"
+same = true
+[rows.values]
+bore_x = "length - from_closed_end"
+bore_z = "height - from_top"
+lower_wall = 'cell("scaled.csv", "value", "shape", key, "name", "lower_wall")'
+
+# The outer tip of the 45 degree cut is sqrt(2) times the bar depth from its inner corner.
+[[rows]]
+designs = ["hblss-strut"]
+data = "strut.csv"
+same = true
+[rows.values]
+floor_t = "floor"
+from_tip = 'from_tip if from_tip != "" else depth/sin(45) - from_inner'
+hole_x = 'cell("scaled.csv", "value", "shape", key, "name", "pitch")/2 if key == "HFBL5-2040" else 0'
+
+[[rows]]
+designs = ["hblss-plate-bracket"]
+match = "(?P<plate>HBLPL5-4040)(?:-DC)?"
+data = "plate.csv"
+find = "{plate}"
+same = true
+[rows.values]
+plate_l = "length"
+plate_w = "width"
+back_cb_d = "cb_d"
+back_hole_d = "hole_d"
+back_depth = 'cell("scaled.csv", "value", "shape", key, "name", "back_depth")'
+inner_x = "length/2 - inner_from_end"
+outer_x = "length/2 - outer_from_end"
+row_y = "width/2 - row_from_side"
