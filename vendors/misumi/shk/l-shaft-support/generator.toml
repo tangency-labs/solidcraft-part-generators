@@ -1,0 +1,71 @@
+id = "misumi.shk.shaft-support"
+name = "MISUMI L-shaped cast shaft supports (SHKL, SHKS, SHKW, SHKP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHKSBT20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "L-shaped shaft support", "Split shaft support", "Side slit shaft support"]
+keywords = ["shaft support", "shaft holder", "L-shaped", "precision casting", "linear shaft", "shaft clamp", "SHKL", "SHKS", "SHKW", "SHKP"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "shklb-standard"
+generator  = "shklb-standard"
+pattern    = '^(?P<type>SHKL[BMS]T)(?P<d>8|10|12|16|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["SHKLBT8", "SHKLST30"]
+negative_examples = ["SHKLB8", "SHKLBT15"]
+
+[[declares.matches]]
+id         = "shklb-slit"
+generator  = "shklb-slit"
+pattern    = '^(?P<type>SHKS[BMS]T)(?P<d>8|10|12|16|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["SHKSBT8", "SHKSMT20"]
+negative_examples = ["SHKSB8", "SHKSBT13"]
+
+[[declares.matches]]
+id         = "shklb-side-slit"
+generator  = "shklb-side-slit"
+pattern    = '^(?P<type>SHKW[BMS]T)(?P<d>8|10|12|16|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["SHKWBT12", "SHKWST30"]
+negative_examples = ["SHKWB12", "SHKWBT40"]
+
+[[declares.matches]]
+id         = "shklb-split"
+generator  = "shklb-split"
+pattern    = '^(?P<type>SHKP[BMS]T)(?P<d>8|10|12|16|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["SHKPBT8", "SHKPMT25"]
+negative_examples = ["SHKPB8", "SHKPAT8"]
+
+[inputs]
+part_type = { choices = ["SHKLBT", "SHKLMT", "SHKLST", "SHKSBT", "SHKSMT", "SHKSST", "SHKWBT", "SHKWMT", "SHKWST", "SHKPBT", "SHKPMT", "SHKPST"] }
+d_code = { choices = ["8", "10", "12", "16", "20", "25", "30"] }
+
+[guarantee]
+not_guaranteed = [
+  "The cast characters on the back face (the page dimensions their area as B1 x B2 at B3, with no depth) are not modeled.",
+  "Threads are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only and no pitch.",
+  "Side slit and split types: the depth of the thread and of the drill hole below the slit is not printed. Both are scaled from the drawing against every printed height of the figure, the smallest result, rounded down to 0.1 mm (appearance, approximate). The drill point is left out. A real part's hole may be much deeper or run through.",
+  "R1 is drawn on the right hand edges and along L; the left face, which is machined, has sharp edges. Where two rounds meet, the corner is their plain intersection, and the flange's right hand round stops 1 mm short of the upright.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7 (split +0.1/0), H +-0.02, A +-0.05.",
+  "The screws that come with the part are not modeled. The set screw type and the material are stated as printed.",
+  "The printed mass is not compared. For the standard type it is 1.14 to 1.16 (D 8 to 16) and 1.43 to 1.52 (D 20 to 30) times what the printed sizes give; it would fit the T and W of the slit type. The printed T and W of the standard type are built."
+]
