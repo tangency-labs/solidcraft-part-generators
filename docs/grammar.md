@@ -327,6 +327,23 @@ pp.826 and 827.
 Refused: values the page does not print (the refusal names the list or the range), a code that leaves no thread, the types without A or B, and
 every alteration of p.827 (printed, not modeled).
 
+## misumi.sselb.miniature-guide
+
+`{type}[-MX]{H}[{grease}]-{L}[-{alteration}]`, for example `SSELB10-275`, `SSEL2BL16-450-MC` or `SSELB10L-75`. Source: MISUMI FA catalog 2019 US,
+pp.620 and 621 (newest file, January 2020), 608 and 609.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SSELB (1 block), SSEL2B (2 blocks), SSELBL and SSEL2BL (the same, rail cut to length); each also with V (precision grade) or Z (standard grade, slight clearance) | p.620 |
+| MX | lubrication unit, H 10 to 20 | p.620 |
+| H | 6 (high grade only), 8, 10, 13, 16, 20 | p.620 |
+| grease | L or G, not with MX | pp.608, 621 |
+| L | whole mm inside the range printed for H and the number of blocks; SSELB and SSEL2B types in steps of the hole pitch F, SSELBL and SSEL2BL types in 1 mm steps as listed on p.608 | pp.608, 620, 621 |
+| alteration | MC (tapped rail holes); LLC, RLC (rail end cut: H 10, 13, 16, not for the types cut to length); B3, B4 (3 or 4 blocks on a 1-block type, B4 from H 10) | p.621 |
+
+Refused: more than one alteration, WC (two matched rails), the plated RSELB types, and the carbon steel SELB types, which the newest file of p.620
+no longer prints. The refusal names the stainless steel code with the same dimensions.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

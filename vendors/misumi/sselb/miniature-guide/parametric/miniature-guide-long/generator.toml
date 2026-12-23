@@ -1,0 +1,59 @@
+format = "solidcraft-generator/2"
+id = "miniature-guide-long"
+name = "MISUMI SSELB miniature linear guides with long blocks"
+license = "CC0-1.0"
+model = "miniature-guide-long.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SSELB", "SSELBV", "SSELBZ", "SSELBL", "SSELBLV", "SSELBLZ", "SSEL2B", "SSEL2BV", "SSEL2BZ", "SSEL2BL", "SSEL2BLV", "SSEL2BLZ"] }
+mx = { type = "choice", values = ["MX"] }
+height_code = { type = "text", min = 1, max = 3, escape = "[A-Za-z0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+other_type = { type = "choice", values = ["SELB", "SELBV", "SELBZ", "SELBL", "SELBLV", "SELBLZ", "SEL2B", "SEL2BV", "SEL2BZ", "SEL2BL", "SEL2BLV", "SEL2BLZ", "RSELB", "RSEL2B", "RSELBL", "RSEL2BL"] }
+
+[[template]]
+pattern = '{part_type}[\-{mx}]{height_code}\-{length_code}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}[\-{mx}]{joined}'
+
+[[template]]    # carbon steel and plated types: refused, with the stainless steel code
+pattern = '{other_type}[\-{mx}]{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"
+
+[rows."8"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"
+
+[rows."10"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"
+
+[rows."13"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"
+
+[rows."16"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"
+
+[rows."20"]
+source = "S1"
+page = "2019 US pp.620, 621"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap section and channel clearance are appearance"

@@ -1,0 +1,98 @@
+# Codes CI builds and checks. `CODE` = valid (built, then every dimension checked); `!CODE  # why` = refused with exactly this message.
+
+# Every H, one block: the shortest and the longest selectable rail
+SSELB6-40
+SSELB6-100
+SSELB8-40
+SSELB8-130
+SSELB10-55
+SSELB10-275
+SSELB13-70
+SSELB13-470
+SSELB16-110
+SSELB16-670
+SSELB20-160
+SSELB20-700
+# Every H, two blocks on the shortest rail
+SSEL2B6-70
+SSEL2B8-85
+SSEL2B10-95
+SSEL2B13-120
+SSEL2B13-270
+SSEL2B16-150
+SSEL2B20-220
+# Every H, rail cut to length: G at both ends from the p.608 table
+SSELBL6-41
+SSELBL8-129
+SSELBL10-67
+SSELBL10-68
+SSELBL13-469
+SSELBL16-128
+SSELBL20-699
+SSEL2BL16-450
+# The V and Z grades, MX and the greases
+SSELBV10-75
+SSELBZ13-95
+SSELBLV16-111
+SSELBLZ20-161
+SSEL2BV8-100
+SSEL2BZ20-280
+SSEL2BLV10-100
+SSEL2BLZ13-121
+SSELB-MX10-275
+SSEL2BL-MX16-333
+SSELB10L-75
+SSELB10G-75
+# Alterations: tapped rail holes on every H, both cut ends, 3 and 4 blocks
+SSELB6-40-MC
+SSELB8-55-MC
+SSELB10-75-MC
+SSELB13-95-MC
+SSEL2BL16-450-MC
+SSELB20-220-MC
+SSELB10-55-LLC
+SSELB10-55-RLC
+SSELB13-95-LLC
+SSELB13-95-RLC
+SSEL2B16-150-LLC
+SSEL2B16-150-RLC
+SSELB6-85-B3
+SSELB8-115-B3
+SSELB10-215-B3
+SSELB13-170-B3
+SSELB16-230-B3
+SSELB20-280-B3
+SSELB10-195-B4
+SSELBZ13-220-B4
+SSELB16-270-B4
+SSELB20-340-B4
+
+# Refused
+!SELB10-275  # SELB: carbon steel type that the newest file of p.620 no longer prints (2019 US catalog p.620); the same dimensions in stainless steel: SSELB10-275
+!SEL2BLZ16-450-MC  # SEL2BLZ: carbon steel type that the newest file of p.620 no longer prints (2019 US catalog p.620); the same dimensions in stainless steel: SSEL2BLZ16-450-MC
+!SELB9-55  # SELB: carbon steel type that the newest file of p.620 no longer prints (2019 US catalog p.620); the same dimensions in stainless steel: SSELB
+!RSELB10-75  # RSELB: type with low temperature black chrome plating, not modeled (2019 US catalog p.609); the same dimensions in stainless steel: SSELB10-75
+!SSELB9-55  # SSELB9-55: H 9 is not printed (2019 US catalog p.620); printed: 6, 8, 10, 13, 16, 20
+!SSELBV6-40  # SSELBV6-40: H 6 is printed for the high grade types only (2019 US catalog p.620); the high grade type is SSELB
+!SSELBLZ8-140  # SSELBLZ8-140: L 140 mm is outside the printed range 40 to 130 mm for H 8 with 1 block (2019 US catalog p.620)
+!SSEL2BLZ6-70  # SSEL2BLZ6-70: H 6 is printed for the high grade types only (2019 US catalog p.620); the high grade type is SSEL2BL
+!SSELB-MX8-55  # SSELB-MX8-55: the lubrication unit MX is not printed for H 8 (2019 US catalog p.620)
+!SSELB10H-75  # SSELB10H-75: grease H is not printed; printed: L, G (2019 US catalog p.608)
+!SSELB-MX10L-75  # SSELB-MX10L-75: the greases L, G are not offered with the lubrication unit MX (2019 US catalog p.608)
+!SSELB10-75.5  # SSELB10-75.5: L 75.5 is not a whole number of mm (2019 US catalog p.608)
+!SSELB10-35  # SSELB10-35: L 35 mm is outside the printed range 55 to 275 mm for H 10 with 1 block (2019 US catalog p.620)
+!SSELB10-295  # SSELB10-295: L 295 mm is outside the printed range 55 to 275 mm for H 10 with 1 block (2019 US catalog p.620)
+!SSEL2B10-75  # SSEL2B10-75: L 75 mm is outside the printed range 95 to 275 mm for H 10 with 2 blocks (2019 US catalog p.620)
+!SSELB10-60  # SSELB10-60: L 60 mm is not a selectable length: 55 to 275 mm in steps of the hole pitch 20 mm (2019 US catalog p.620); SSELBL is the type cut to length
+!SSELBL8-130  # SSELBL8-130: L 130 mm is not in the table of rails cut to length (2019 US catalog p.608); order SSELB8-130
+!SSELBL6-40  # SSELBL6-40: L 40 mm is not in the table of rails cut to length (2019 US catalog p.608); order SSELB6-40
+!SSELB10-75-WC  # SSELB10-75-WC: alteration WC is not modeled: 2 rails matched in height, ordered in quantities of 2 (2019 US catalog p.621)
+!SSELB10-75-XX  # SSELB10-75-XX: alteration XX is not printed; printed: MC, RLC, LLC, B3, B4, WC (2019 US catalog p.621)
+!SSELBL10-75-LLC  # SSELBL10-75-LLC: LLC is printed for the selectable lengths only (2019 US catalog p.621); the selectable type is SSELB
+!SSELB8-55-RLC  # SSELB8-55-RLC: RLC is not printed for H 8 (2019 US catalog p.621)
+!SSEL2B10-215-B3  # SSEL2B10-215-B3: B3 is printed for the 1-block types only (2019 US catalog p.621)
+!SSELB10-135-B3  # SSELB10-135-B3: L 135 mm is outside the printed range 155 to 275 mm for H 10 with 3 blocks (2019 US catalog p.621)
+!SSELB8-130-B4  # SSELB8-130-B4: B4 is not printed for H 8 (2019 US catalog p.621)
+!SSELB10275  # SSELB10275: did you mean SSELB10-275?
+!SSELBMX10-275  # SSELBMX10-275: did you mean SSELB-MX10-275?
+!SSELB-L10-56  # SSELB-L10-56: did you mean SSELBL10-56?
