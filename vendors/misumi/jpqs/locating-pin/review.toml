@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "2e03fdc67769ad1ec1c07c88e9d980f8d1eb5b39"
+sources_hash = "sha256:e8b8e49e955cee1e100f682af27fd4a8969f5eb61313fd1a1467dfc422208a6d"
+method = "Independent AI reading of 2019 US pp.1580-1581 (_002), written down before opening the entry; recipe compared line by line Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the check asks for the recipe's body name under any spelling of a code; one spelling was added to codes.txt. No printed value is involved and no row changed; the page was not re-read for this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "types, materials, treatments, hardness agree"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "selectable rows agree"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "configurable rows agree, D13 depth 12"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "P, L, B ranges and diamond limits agree, D13 depth 10"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "LAC applicability agrees"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Q by P agrees"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "agree: C0.5, relief 1.0 and P-0.2, (60) as printed though drawn about 38, R0.5, D-P 2, LAC D 8 and 10"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "not printed; usual coarse tap drills, declared as appearance"

@@ -1,0 +1,35 @@
+AZFS-D81-V5-H10-G10-L38-N	AZFS-D81-V5-H10-G10-L38-N: D 81 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+AZFS-D87-V5-H10-G10-L38-N	AZFS-D87-V5-H10-G10-L38-N: D 87 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+AZFS-D7-V2-H3-G3-L10-N	AZFS-D7-V2-H3-G3-L10-N: D 7 mm is not offered; offered: 8 to 80 mm in 1 mm steps, 85 to 100 mm in 5 mm steps (2019 US catalog p.2580)
+AZFS-D22.5-V5-H10-G10-L38-N	AZFS-D22.5-V5-H10-G10-L38-N: D 22.5 is not a whole number of millimeters (2019 US catalog p.2580)
+AZFS-D22-V17-H10-G18-L38-N	AZFS-D22-V17-H10-G18-L38-N: V 17 mm is outside the printed range 2 to 16 mm for D 16 to 30 mm (2019 US catalog p.2580)
+AZFS-D31-V4-H10-G10-L38-N	AZFS-D31-V4-H10-G10-L38-N: V 4 mm is outside the printed range 5 to 25 mm for D 31 to 45 mm (2019 US catalog p.2580)
+AZFS-D22-V5-H10-G10-L81-N	AZFS-D22-V5-H10-G10-L81-N: L 81 mm is outside the printed range 6 to 80 mm for D 16 to 30 mm (2019 US catalog p.2580)
+AZFS-D46-V5-H10-G10-L24-N	AZFS-D46-V5-H10-G10-L24-N: L 24 mm is outside the printed range 25 to 150 mm for D 46 to 60 mm (2019 US catalog p.2580)
+AZFS-D22-V5-H2-G10-L38-N	AZFS-D22-V5-H2-G10-L38-N: H 2 mm must be at least 3 mm for D 16 to 30 mm and less than L 38 mm (2019 US catalog p.2580)
+AZFS-D31-V5-H4-G10-L38-N	AZFS-D31-V5-H4-G10-L38-N: H 4 mm must be at least 5 mm for D 31 to 45 mm and less than L 38 mm (2019 US catalog p.2580)
+AZFS-D22-V5-H38-G10-L38-N	AZFS-D22-V5-H38-G10-L38-N: H 38 mm must be at least 3 mm for D 16 to 30 mm and less than L 38 mm (2019 US catalog p.2580)
+AZFS-D22-V2-H51-G10-L60-N	AZFS-D22-V2-H51-G10-L60-N: H 51 mm is not offered with V 2 mm, only up to 50 mm (2019 US catalog p.2580)
+AZFS-D22-V2-H10-G2-L38-N	AZFS-D22-V2-H10-G2-L38-N: G 2 mm is outside the printed range 3 to 90 mm (2019 US catalog p.2580)
+AZFS-D22-V5-H10-G19-L38-N	AZFS-D22-V5-H10-G19-L38-N: G 19 mm is too wide for D 22 mm: at most 18 mm when the counterbore depth L - H is 30 mm or less (2019 US catalog p.2580)
+AZFS-D22-V5-H7-G17-L38-N	AZFS-D22-V5-H7-G17-L38-N: G 17 mm is too wide for D 22 mm: at most 16 mm when the counterbore depth L - H is more than 30 mm (2019 US catalog p.2580)
+AZFS-D100-V5-H100-G91-L120-N	AZFS-D100-V5-H100-G91-L120-N: G 91 mm is outside the printed range 3 to 90 mm (2019 US catalog p.2580)
+AZFS-D22-V10-H10-G5-L38-N	AZFS-D22-V10-H10-G5-L38-N: G 5 mm is not wider than V 10 mm; the counterbore G is drawn wider than the hole V (2019 US catalog p.2580)
+AZFS-D22-V5-H10-G5-L38-N	AZFS-D22-V5-H10-G5-L38-N: G 5 mm is not wider than V 5 mm; the counterbore G is drawn wider than the hole V (2019 US catalog p.2580)
+AZFS-D22-V5-H10-G10-L38	AZFS-D22-V5-H10-G10-L38: the color is missing; the codes are AZFS-D22-V5-H10-G10-L38-N (natural color) and AZFS-D22-V5-H10-G10-L38-B (black) (2019 US catalog p.2580)
+AZFS-D22-V5-H10-G10-L38-X	AZFS-D22-V5-H10-G10-L38-X: color X is not printed; the codes are AZFS-D22-V5-H10-G10-L38-N (natural color) and AZFS-D22-V5-H10-G10-L38-B (black) (2019 US catalog p.2580)
+AZFHE-D22-V5-H10-G10-L38-N	AZFHE-D22-V5-H10-G10-L38-N: the color of AZFHE is not selectable (gray); the code is AZFHE-D22-V5-H10-G10-L38 (2019 US catalog p.2580)
+AZFAN-D22-V5-H10-G10-L38-B	AZFAN-D22-V5-H10-G10-L38-B: the color of AZFAN is not selectable (gray); the code is AZFAN-D22-V5-H10-G10-L38 (2019 US catalog p.2580)
+ZVULFH-D22-V5-H10-G10-L38-N	ZVULFH-D22-V5-H10-G10-L38-N: the color of ZVULFH is not selectable (beige); the code is ZVULFH-D22-V5-H10-G10-L38 (2019 US catalog p.2581)
+ZVULFH-D85-V5-H10-G10-L38	ZVULFH-D85-V5-H10-G10-L38: D 85 mm is not offered in super abrasion resistant Vulkollan, only up to 80 mm (2019 US catalog p.2581)
+ZVULFM-D22-V5-H30-G10-L51	ZVULFM-D22-V5-H30-G10-L51: L 51 mm is not offered in super abrasion resistant Vulkollan, only up to 50 mm (2019 US catalog p.2581)
+AZFSD22-V5-H10-G10-L38-N	AZFSD22-V5-H10-G10-L38-N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+AZFS-D22V5-H10-G10-L38-N	AZFS-D22V5-H10-G10-L38-N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+AZFS-D22-V5-H10-G10-L38N	AZFS-D22-V5-H10-G10-L38N: did you mean AZFS-D22-V5-H10-G10-L38-N?
+AZFS-D22-V5-H10-G10	`AZFS-D22-V5-H10-G10` is not a MISUMI counterbored urethane bumpers ordering code
+AZFS-22-5-10-10-38-N	`AZFS-22-5-10-10-38-N` is not a MISUMI counterbored urethane bumpers ordering code
+AZFS-D22-G10-V5-H10-L38-N	`AZFS-D22-G10-V5-H10-L38-N` is not a MISUMI counterbored urethane bumpers ordering code
+AZC7	AZC7: No. 7 is not listed (2019 US catalog p.2580); listed: 3, 4, 4A, 5, 6, 8, 8A, 10
+AZM10	AZM10: No. 10 is for AZC only (2019 US catalog p.2580); the code is AZC10
+AZS10	AZS10: No. 10 is for AZC only (2019 US catalog p.2580); the code is AZC10
+AZC4B	AZC4B: No. 4B is not listed (2019 US catalog p.2580); listed: 3, 4, 4A, 5, 6, 8, 8A, 10

@@ -1,0 +1,31 @@
+== UNKA10
+PASS      closed bodies                                                            spec     Joint  got      Joint           [S1 2019 US p.1130]
+PASS      left end face at x = 0                                                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.1130]
+PASS      L, right end face                                                        spec        42  got    42.0000  +-0.002  [S1 2019 US p.1130]
+PASS      D at -y                                                                  spec      -9.5  got    -9.5000  +-0.002  [S1 2019 US p.1130]
+PASS      D at +y                                                                  spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.1130]
+PASS      D at -z                                                                  spec      -9.5  got    -9.5000  +-0.002  [S1 2019 US p.1130]
+PASS      D at +z                                                                  spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.1130]
+PASS      D, hub diameter                                                          spec       yes  got        yes           [S1 2019 US p.1130]
+PASS      d, bore diameter                                                         spec       yes  got        yes           [S1 2019 US p.1130] H7 nominal
+PASS      C, bore depth of the left hub                                            spec       yes  got        yes           [S1 2019 US p.1130]
+PASS      C, bore depth of the right hub                                           spec       yes  got        yes           [S1 2019 US p.1130]
+PASS      left keyway on +z: floor, t above the corner                             spec       yes  got        yes           [S1 2019 US p.1130]
+PASS      left keyway on +z: b wall at -y                                          spec       yes  got        yes           [S1 2019 US p.1130] JS9 nominal
+PASS      left keyway on +z: b wall at +y                                          spec       yes  got        yes           [S1 2019 US p.1130] JS9 nominal
+PASS      right keyway on -y: floor, t above the corner                            spec       yes  got        yes           [S1 2019 US p.1130]
+PASS      right keyway on -y: b wall at -z                                         spec       yes  got        yes           [S1 2019 US p.1130] JS9 nominal
+PASS      right keyway on -y: b wall at +z                                         spec       yes  got        yes           [S1 2019 US p.1130] JS9 nominal
+PASS      M5 of the left hub on +z (over the keyway): tapped E from the end face   spec        M5  got         M5           [S1 2019 US p.1130]
+PASS      M5 of the left hub on +y (second): tapped E from the end face            spec        M5  got         M5           [S1 2019 US p.1130]
+PASS      M5 of the right hub on -y (over the keyway): tapped E from the end face  spec        M5  got         M5           [S1 2019 US p.1130]
+PASS      M5 of the right hub on -z (second): tapped E from the end face           spec        M5  got         M5           [S1 2019 US p.1130]
+PASS      tapped holes in the part                                                 spec         4  got          4           [S1 2019 US p.1130]
+PASS      joint centers: l from the left end                                       spec        21  got         21           [S1 2019 US p.1130]
+PASS      l, from the right end face to its joint center                           spec        21  got    21.0000  +-0.002  [S1 2019 US p.1130]
+GAP       bore of the tapped holes (tap drill)                                     spec not printed  got          -           [S1 2019 US p.1130] appearance, approximate; never checked
+GAP       yokes, cross pins and middle body                                        spec not printed  got          -           [S1 2019 US p.1130] appearance, approximate; never checked
+GAP       set pins, snap pins, set screws, grooves, chamfers                       spec no size printed  got          -           [S1 2019 US p.1130] left out; never checked
+GAP       angle between the shafts                                                 spec 0 degrees  got          -           [S1 2019 US p.1130] drawn straight; never checked
+GAP       material                                                                 spec SCM415 alloy steel (carburized)  got          -           [S1 2019 US p.1130] stated as printed; never checked
+24/24 passed, 5 declared gaps (GAP rows: shown, not counted)

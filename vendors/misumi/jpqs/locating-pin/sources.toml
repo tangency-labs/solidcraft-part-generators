@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; derived = scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e586aab1f056e7ca8439ca0257c8721e8f4fb700bbbb27950beec6e62b5a2190"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins (Spherical Small Head), Tapped Shank (added specifications printed in red)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1580_002.pdf"
+pages = "1580 (left page of the PDF) and 1581 (right page). The files without a suffix and with _001 are older: the first has shorter L and B ranges."
+
+[[dimension]]
+id = 1
+item = "Types, materials, surface treatments, hardness"
+value = ""
+source = ["S1"]
+source_text = "material table"
+page = "1580"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "P selectable: P values, L, B, M and thread depth by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1580"
+status = "published"
+note = "data/selectable.csv"
+
+[[dimension]]
+id = 3
+item = "P configurable: P range, L, B, M, thread depth and W by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1580"
+status = "published"
+note = "data/configurable.csv"
+
+[[dimension]]
+id = 4
+item = "P, L, B configurable: ranges by D, with the diamond limits"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1581"
+status = "published"
+note = "data/free.csv"
+
+[[dimension]]
+id = 5
+item = "LAC: applicable P and B by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1581"
+status = "published"
+note = "data/wrench.csv"
+
+[[dimension]]
+id = 6
+item = "LAC: hole Q by P"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1581"
+status = "published"
+note = "data/wrench_holes.csv"
+
+[[dimension]]
+id = 7
+item = "C0.5, relief 1.0 wide and P-0.2 across, 60 degrees, R0.5, D-P of RC, least D of LAC"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and alteration text"
+page = "1580, 1581"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 8
+item = "Tap hole diameters"
+value = ""
+source = ["S1"]
+source_text = "not printed: the usual tap drill of the printed coarse thread"
+page = "1580"
+status = "approximate"
+note = "data/tap_holes.csv"

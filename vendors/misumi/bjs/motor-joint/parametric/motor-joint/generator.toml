@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "motor-joint"
+name = "MISUMI motor joint units for AC servo motors"
+license = "CC0-1.0"
+model = "motor-joint.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BJSM", "BJS"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."8A"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 8A"
+
+[rows."8B"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 8B"
+
+[rows."10A"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 10A"
+
+[rows."10B"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 10B"
+
+[rows."12A"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 12A"
+
+[rows."12B"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 12B"
+
+[rows."12C"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 12C"
+
+[rows."15A"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 15A"
+
+[rows."20A"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 20A"
+
+[rows."20B"]
+source = "S1"
+page = "2019 US p.811"
+status = "needs_review"
+note = "Printed row 20B"

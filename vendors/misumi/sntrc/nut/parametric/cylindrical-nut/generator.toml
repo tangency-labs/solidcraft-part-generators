@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "cylindrical-nut"
+id = "sntrc-cylindrical-nut"
 name = "MISUMI cylindrical nuts (RBNT)"
 license = "CC0-1.0"
 model = "cylindrical-nut.sc"

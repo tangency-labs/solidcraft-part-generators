@@ -1,0 +1,106 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "18b1f4563aa53b4de23631ead44475d3d88b3842d8ff694116fc5eaa8da1dc0b"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (Compact Type, Machined)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0310.pdf"
+pages = "310-311 (one spread); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M4 to M10"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Set screw type and wide set screw type: listed H, H1 as H + a number, L, T, L1, d, d1, l and set screw M per D"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "310 upper and middle tables and drawings"
+status = "labelled"
+note = "data/set-screw-sizes.csv and data/set-screw-wide-sizes.csv; merged cells read by the drawn cell lines. H and H1 start at the mounting face A."
+
+[[dimension]]
+id = 2
+item = "Side slit type: listed H, H1, L, T, L1, d, d1, l and slit width C per D"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "310 lower table and drawing"
+status = "labelled"
+note = "data/slit-sizes.csv. The H, H1 and L1 differ from the set screw table for the same D."
+
+[[dimension]]
+id = 3
+item = "Split type, with and without dowel holes: listed H (those in parentheses without dowel hole only), H1, L, T, L1, d, d1, l, Q, P, l1 and C"
+value = ""
+source = ["S1"]
+source_text = "printed table, drawings and notes"
+page = "311 upper table, drawings and the notes below it"
+status = "labelled"
+note = "data/split-sizes.csv. D 6 has no dowel hole form (Q and l1 are dashes)."
+
+[[dimension]]
+id = 4
+item = "Wide split type: listed H, H1, L, T, L1, d, d1, l and C per D"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "311 lower table and drawing"
+status = "labelled"
+note = "data/split-wide-sizes.csv"
+
+[[dimension]]
+id = 5
+item = "Where the slit lies: centered on the bore axis; in the side slit type from the bore to the right side of the front view"
+value = ""
+source = ["S1"]
+source_text = "published vector drawings"
+page = "310 side slit drawing; 311 split drawings"
+status = "measured"
+note = "Drawn, not dimensioned: the two slit lines lie the same distance above and below the axis line. The width C is printed."
+
+[[dimension]]
+id = 6
+item = "The counterbores open at the top face; the set screw is on the middle of L from the top face; the dowel holes open at the mounting face"
+value = ""
+source = ["S1"]
+source_text = "drawings"
+page = "310-311"
+status = "labelled"
+note = "Front and side views of each type."
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "310-311 type tables"
+status = "published"
+note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one."
+
+[[dimension]]
+id = 8
+item = "Part number form <type><D>-<H>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "311 Part Number Example"
+status = "published"
+note = "SHMPB8-10, SHMPSN40-30; the size comparison also writes SHMTB10-10"
+
+[[dimension]]
+id = 9
+item = "Coarse pitch of M4, M6, M8 and M10, and the tap drill bore: thread size less pitch"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"

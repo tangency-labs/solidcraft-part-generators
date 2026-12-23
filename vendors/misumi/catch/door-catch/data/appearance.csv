@@ -1,0 +1,13 @@
+key,design,value,meaning,source,page,status
+end_set,mgccu,2.0,how far the rounded ends fall back at the corners; scaled from the drawing,S1,3270,approximate
+recess_r,mgccu,5.0,"radius of the two corners at the inner end of the screw recess, centers on the screw hole axis; read from the drawn curves, not printed",S1,3270,approximate
+jaw_x0,jmcg,5.8,back of the female jaws from the rear edge,S1,3270,approximate
+jaw_x1,jmcg,16.8,front of the female jaws,S1,3270,approximate
+jaw_in,jmcg,2.6,half gap between the jaws,S1,3270,approximate
+jaw_out,jmcg,5.0,half width over the jaws,S1,3270,approximate
+web_x,jmcg,8.5,front of the web joining the jaws,S1,3270,approximate
+strike_z,jmcg,0.5,underside of the male piece above the cabinet face,S1,3270,approximate
+tongue_half,jmcg,2.5,half width of the tongue head,S1,3270,approximate
+stem_half,jmcg,1.25,half width of the tongue stem,S1,3270,approximate
+head_back,jmcg,13.0,widest point of the tongue head from the rear edge,S1,3270,approximate
+neck,jmcg,14.0,end of the head at the stem,S1,3270,approximate

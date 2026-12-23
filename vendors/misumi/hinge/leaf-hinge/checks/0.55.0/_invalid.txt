@@ -1,0 +1,19 @@
+SHPSNA8-45	SHPSNA8-45: No. 8-45 is not listed for this type (2019 US catalog p.2940); listed: 5, 6, 8
+SHHPSZ5	SHHPSZ5: No. 5 is not listed for this type (2019 US catalog p.2940); listed: 6, 8, 8-45
+SHHPSZ845	SHHPSZ845: did you mean SHHPSZ8-45?
+SHHPSZ6-SET	SHHPSZ6-SET: the set of screws and nuts is not modeled (2019 US catalog p.2941); the hinge alone is SHHPSZ6
+SHPSNA6-SST	SHPSNA6-SST: the set of screws and nuts is not modeled (2019 US catalog p.2941); the hinge alone is SHPSNA6
+HHPNR8-SET	HHPNR8-SET: the set of screws and nuts is not modeled (2019 US catalog p.2941); the hinge alone is HHPNR8
+HHPNL8-45	HHPNL8-45: No. 8-45 is not listed for this type (2019 US catalog p.2941); HHPNLK8-45 is offered
+HHPNL7	HHPNL7: No. 7 is not listed for this type (2019 US catalog p.2941); listed: 5, 6, 8
+HHPNLK5	HHPNLK5: did you mean HHPNLK5-25?
+HHPNLK6-B	HHPNLK6-B: did you mean HHPNLK-B6?
+HHPNRKB6	HHPNRKB6: did you mean HHPNRK-B6?
+HHPNLK6-5	HHPNLK6-5: No. 6-5 is not listed for this type (2019 US catalog p.2941); HHPNDLK6-5 is offered
+HHPNRK8-SST	HHPNRK8-SST: SET and SST are not printed for this type (2019 US catalog p.2941); the hinge is HHPNRK8
+HHPNDLK6	HHPNDLK6: did you mean HHPNDLK6-5?
+HHPNDLK8	HHPNDLK8: did you mean HHPNDLK8-5 or HHPNDLK8-6?
+HHPNDRK845	HHPNDRK845: did you mean HHPNDRK845-5 or HHPNDRK845-6?
+HHPNDLK-B6-5	HHPNDLKB6-5: the black and the silver metallic finish are not offered for this type (2019 US catalog p.2941); the shot blasted hinge is HHPNDLK6-5
+HHPNDRK5-25	HHPNDRK5-25: No. 5-25 is not listed for this type (2019 US catalog p.2941); HHPNRK5-25 is offered
+HHPNDLK5-6	HHPNDLK5-6: No. 5-6 is not listed for this type (2019 US catalog p.2941); listed: 6-5, 8-5, 845-5, 8-6, 845-6

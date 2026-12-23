@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "side-hole-nut"
+id = "sntrc-side-hole-nut"
 name = "MISUMI round nuts with side holes (CRNT, CRNTS, SCRNT, SCRNTS)"
 license = "CC0-1.0"
 model = "side-hole-nut.sc"

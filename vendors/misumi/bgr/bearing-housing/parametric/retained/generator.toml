@@ -1,0 +1,269 @@
+format = "solidcraft-generator/2"
+id = "retained"
+name = "MISUMI bearings with housing, with pilot, retained"
+license = "CC0-1.0"
+model = "retained.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BGRRB", "BGRR", "BARR", "SBARR", "SBGRR", "BGSRB", "BGSR", "BASR", "SBASR", "SBGSR", "BGCRB", "BGCR", "BACR", "SBACR", "SBGCR"] }
+joined = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+bearing = { type = "choice", values = ["623", "624", "605", "625", "606", "626", "698", "608", "628", "6800", "6900", "6000", "6200", "6801", "6901", "6001", "6201", "6802", "6902", "6002", "6202", "6903", "6003", "6203", "6804", "6904", "6004", "6204", "6805", "6905", "6005", "6205", "6806", "6906", "6006", "6206", "6007", "6207", "6008", "6208", "6010", "6210"] }
+seal = { type = "choice", values = ["ZZ", "VV", "DD"] }
+square = { type = "int", min = 0, max = 1 }
+compact = { type = "int", min = 0, max = 1 }
+loose = { type = "int", min = 0, max = 1 }
+
+[[template]]    # the reader reads what follows the type, so that every refusal names the code
+pattern = '{part_type}{joined}'
+
+[rows."B623"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B624"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B605"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B625"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B606"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B626"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B698"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B608"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B628"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6800"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6900"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6000"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6200"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6801"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6901"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6001"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6201"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6802"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6902"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6002"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6202"]
+source = "S1"
+page = "2019 US p.966"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6903"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6003"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6203"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6804"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6904"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6004"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6204"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6805"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6905"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6005"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6205"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6806"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6906"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6006"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6206"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6007"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6207"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6008"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6208"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6010"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"
+
+[rows."B6210"]
+source = "S1"
+page = "2019 US p.967"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, l1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1; retaining ring and groove size scaled, ring opening and bearing details appearance"

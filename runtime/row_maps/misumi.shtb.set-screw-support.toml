@@ -1,0 +1,60 @@
+# Rows are the printed D (standard), K and D (with dowel hole), W and D (wide). `suppress:` cells are compared with M, screws and holes by tests/test_misumi_shtb.py.
+[[rows]]
+designs = ["set-screw"]
+match = '(?P<size>\d+)'
+data = "standard-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHTBH{D}-{h_min}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+flange_h = "S"
+stem_w = "W"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+station_x = "T / 2"
+[rows.unchecked]
+"dowel_*" = "no dowel hole in this row: the hole is suppressed"
+
+[[rows]]
+designs = ["set-screw"]
+match = 'K(?P<size>\d+)'
+data = "standard-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHTBK{D}-30"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+flange_h = "S"
+stem_w = "W"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+station_x = "T / 2"
+dowel_d = "Q"
+dowel_depth = "l1"
+
+[[rows]]
+designs = ["set-screw"]
+match = 'W(?P<size>\d+)'
+data = "wide-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHTBN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+flange_h = "S"
+stem_w = "W"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+station_x = "T / (2 * screws)"
+[rows.unchecked]
+"dowel_*" = "no dowel hole in this row: the hole is suppressed"

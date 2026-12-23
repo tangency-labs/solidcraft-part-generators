@@ -1,0 +1,10 @@
+key,value,meaning,source,page,status
+y_min,7,shortest Y,S1,1530,published
+y_max,50,longest Y,S1,1530,published
+l_min,30,shortest L,S1,1530,published
+l_max,200,longest L,S1,1530,published
+collar_t,5,thickness of the pin collar against the bar,S1,1530,labelled
+spigot_l,3,length of the P spigot behind the collar,S1,1530,labelled
+tail_factor,2,the pin reaches M x 2 behind the collar face,S1,1530,labelled
+slit_w,1.5,width of the clamp slit,S1,1530,labelled
+slide_edge_r,0.5,R0.5 on the top edge of the slide plate at the end away from the tab,S1,1530,labelled

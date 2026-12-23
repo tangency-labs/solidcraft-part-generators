@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "eeb284da94fb92cb155137a29f06616c1c99c534"
+sources_hash = "sha256:be1fd2b49dd9b5a1b0a223a4104c9f0ce60350050e4de5212970293f7f8ce6ce"
+method = "Rendered and enlarged 2019 US pp.1480-1481 (pinned sha256 matches) and read them before the writer's notes: every cell of the dimension table and Available Types, the shape drawings and their extension lines, the notes. Compared data/ with that reading. Read the keyway table on European p.1498 and the M x P table on p.2409 the same way. Recomputed the involute by unwinding the base circle for all tooth counts in data/: the three-point arc stays within 0.02 mm; at 12 teeth the thickness on the pitch circle is 2.322 against pi x m / 2 = 2.356, inside twice that, and 2.357 at 120 teeth. No geometry was built. The keyway and tapped hole in shape K, added afterwards, was read separately on 2026-12-23 (p.1480 table, K drawing, bore box and list; European p.1505). Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.1480-1481 looked at again (keyway shapes). The check counts only flat faces as keyway walls; a flat wall on a gear without a keyway still fails. No row changed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "69 rows: d, D, G, H, L, l2 and M match; M4 up to 24, M5 25 to 49, M6 from 50 by the ruled lines. d, D and G agree with module 1.5."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Straight and keyway ranges match per tooth count; 9N is excluded for Keyway + Tap, 10K printed for Keyway + Tap only, 6.35 for straight bores."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "52 counts have an Available Types row; the other 17 of the dimension table have none. 304 stainless is dashed at 15, 32 and 80."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Twelve types, materials, surface treatments and set screw materials match the Type table."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "A or K at 12 and 13, A or B from 14; default K, then B. Keyway + Tap in shape K: the US box prints B, the US list and European p.1505 (box and list) print B and K; offered."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Module, pressure angle and B match; hub on one side in B, l2 measured from the hub end to the hole axis, H equals D in K."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "8N to 47N and 10K match p.1498 in b and t; no 9 mm row."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2409 prints 4x0.7, 5x0.8 and 6x1.0; the tap drill is derived as nominal minus pitch."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Checked against an independently drawn involute; arc error at most 0.0196 mm."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Listed as appearance; the page prints no sizes for these."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Shape K at 12 and 13 teeth with keyway and tap: rows 12 and 13 print keyway 8N, shapes A and K, H = D, L 30, l1 15, l2 4, M4; the K drawing shows the tapped hole in the hub; the US list and European p.1505 (box and list) print Keyway + Tap for shape K, only the US box prints (Shape B). The tapped hole is over the keyway as drawn in the box, l2 from the hub end; the keyway corner stays inside the root diameter."

@@ -1,0 +1,96 @@
+# Every geometry parameter of a row is a printed cell of the type's table (data/) or a scaled value (data/scaled.csv).
+
+[[rows]]
+designs = ["diamond"]
+match = 'HDH(?P<d>\d+)'
+data = "hdh-hdf.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "HDH{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+relief_d = "hole_d"
+
+[[rows]]
+designs = ["diamond"]
+match = 'HDHCP(?P<d>\d+)'
+data = "hdhcp.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "HDHCP{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+relief_d = "sc.relief_d"
+
+[[rows]]
+designs = ["square"]
+match = 'HDF(?P<d>\d+)'
+data = "hdh-hdf.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "HDF{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+boss_d = "sc.boss_d"
+hole_d = "hole_d1"
+
+[[rows]]
+designs = ["pilot"]
+match = 'HDMC(?P<d>\d+)'
+data = "hdmc.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "HDMC{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+boss_d = "sc.boss_d"
+
+[[rows]]
+designs = ["take-up"]
+match = 'HDTKP(?P<d>\d+)'
+data = "hdtkp.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "HDTKP{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"

@@ -1,0 +1,10 @@
+key,lengths,source,page,status
+FJKBF12,60|100,S1,3181,published
+FJKBF16,80|100|120,S1,3181,published
+FJKBF20,120,S1,3181,published
+FJKCF12,60|80|100,S1,3181,published
+FJKCF16,80|100|120,S1,3181,published
+FJKCF20,100|120,S1,3181,published
+FJKF12,60|80|100,S1,3181,published
+FJKF16,80|100|120,S1,3181,published
+FJKF20,100|120,S1,3181,published

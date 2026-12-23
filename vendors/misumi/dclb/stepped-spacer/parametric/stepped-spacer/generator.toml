@@ -1,0 +1,46 @@
+format = "solidcraft-generator/2"
+id = "stepped-spacer"
+name = "MISUMI DCL and MCL stepped spacers"
+license = "CC0-1.0"
+model = "stepped-spacer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["DCLB", "DCLM", "DCLS", "MCLB", "MCLM", "MCLS"] }
+after = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{after}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."5-10"]
+source = "S1"
+page = "2019 US p.2323"
+status = "needs_review"
+note = "Printed D, V, H, T and L ranges"
+
+[rows."10.5-20"]
+source = "S1"
+page = "2019 US p.2323"
+status = "needs_review"
+note = "Printed D, V, H, T and L ranges"
+
+[rows."20.5-30"]
+source = "S1"
+page = "2019 US p.2323"
+status = "needs_review"
+note = "Printed D, V, H, T and L ranges"
+
+[rows."30.5-40"]
+source = "S1"
+page = "2019 US p.2323"
+status = "needs_review"
+note = "Printed D, V, H, T and L ranges"
+
+[rows."40.5-50"]
+source = "S1"
+page = "2019 US p.2323"
+status = "needs_review"
+note = "Printed D, V, H, T and L ranges"

@@ -1,0 +1,12 @@
+FJKB30	FJKB30: M30 is not listed for FJKB (2019 US catalog p.3181); listed: 12, 16, 20, 24; M30 is made with fine thread only: FJKBB30
+FJKBB12	FJKBB12: M12 is not listed for FJKBB (2019 US catalog p.3181); listed: 20, 24, 30; did you mean FJKB12 (coarse thread)?
+FJKB12-80	FJKB12-80: L of FJKB12 is fixed at 80 mm and is not part of the code (2019 US catalog p.3181); did you mean FJKB12?
+FJKBF12	FJKBF12: L is missing (2019 US catalog p.3181); listed: 60, 100, such as FJKBF12-60
+FJKBF12-80	FJKBF12-80: L 80 mm is not listed for FJKBF12 (2019 US catalog p.3181); listed: 60, 100; did you mean FJKB12 (L 80)?
+FJKBF12100	FJKBF12100: did you mean FJKBF12-100?
+FJKBF24-100	FJKBF24-100: M24 is not listed for FJKBF (2019 US catalog p.3181); listed: 12, 16, 20; M24 is made with the fixed L of 112 mm: FJKB24
+FJKC12-100	FJKC12-100: L of FJKC12 is fixed at 136 mm and is not part of the code (2019 US catalog p.3181); did you mean FJKCF12-100?
+FJKC24	FJKC24: M24 is not listed for FJKC (2019 US catalog p.3181); listed: 12, 16, 20
+FJKCF20-80	FJKCF20-80: L 80 mm is not listed for FJKCF20 (2019 US catalog p.3181); listed: 100, 120
+FJKF12	FJKF12: L is missing (2019 US catalog p.3181); listed: 60, 80, 100, such as FJKF12-60
+FJKF16-60	FJKF16-60: L 60 mm is not listed for FJKF16 (2019 US catalog p.3181); listed: 80, 100, 120

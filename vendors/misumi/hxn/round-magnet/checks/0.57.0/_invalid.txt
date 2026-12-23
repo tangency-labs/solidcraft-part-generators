@@ -1,0 +1,15 @@
+HXN6	HXN is ordered as HXN<D>-<L> (2019 US catalog p.2474)
+HXMS3-1	HXMS3-1: HXMS with D 3 is offered with L 2, 3, 4, 5 (2019 US catalog p.2474)
+HXMS2-4	HXMS2-4: HXMS with D 2 is offered with L 2, 3, 5 (2019 US catalog p.2474)
+HXMS6-8	HXMS6-8: HXMS with D 6 is offered with L 2, 3, 4, 5, 6 (2019 US catalog p.2474)
+HXMS20-3	HXMS20-3: HXMS is offered with D 1, 2, 3, 4, 5, 6, 8, 10, 12, 15 (2019 US catalog p.2474)
+HXN6-7	HXN6-7: HXN with D 6 is offered with L 2, 3, 4, 5, 6, 8, 10 (2019 US catalog p.2474)
+HXNN7-3	HXNN7-3: HXNN is offered with D 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 (2019 US catalog p.2474)
+HXNJ3-5	HXNJ3-5: the catalog writes this code without L and leading zeros; did you mean HXNJ3?
+HXNJ3-6	HXNJ3-6: HXNJ with D 3 comes only with L 5 and is ordered as HXNJ3 (2019 US catalog p.2474)
+HXNJ12	HXNJ12: HXNJ is offered with D 3, 4, 5, 6, 8, 10 (2019 US catalog p.2474)
+RHXN6-3	RHXN6-3: RHXN is offered with D 5, 10 (2019 US catalog p.2474)
+RHXN5-20	RHXN5-20: RHXN with D 5 is offered with L 5, 10, 15 (2019 US catalog p.2474)
+HXN63	HXN63: did you mean HXN6-3?
+HXN06-3	HXN06-3: the catalog writes this size 6-3; did you mean HXN6-3?
+HXNH6-3.0	HXNH6-3.0: the catalog writes this size 6-3; did you mean HXNH6-3?

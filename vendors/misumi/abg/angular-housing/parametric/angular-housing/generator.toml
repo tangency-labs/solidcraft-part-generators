@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "angular-housing"
+name = "MISUMI angular contact bearings with housings"
+license = "CC0-1.0"
+model = "angular-housing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ABGC", "ABGCB"] }
+number = { type = "text", min = 1, max = 6, escape = "[0-9]" }
+cover = { type = "text", min = 1, max = 6, escape = "[A-Za-z]" }
+length = { type = "text", min = 1, max = 6, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{number}\-{cover}\-{length}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing
+pattern = '{part_type}{joined}'
+
+[rows."N7002"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7003"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7004"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7005"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7006"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7007"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7008"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7009"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"
+
+[rows."N7010"]
+source = "S1"
+page = "2019 US p.1014-1015"
+status = "needs_review"
+note = "Printed housing, cover, collar and spacer sizes; the S recess depth and the R groove position are scaled from the drawing; the blind screw holes are not modeled"

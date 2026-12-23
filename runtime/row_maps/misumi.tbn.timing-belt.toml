@@ -1,0 +1,9 @@
+# One row per printed width code; length and H are sent by the reader.
+[[rows]]
+designs = ["tbn-tun"]
+data = "widths.csv"
+key = "{key}"
+codes = ["TBN45MXL-019", "TBN45MXL-025", "TUN70XL-031", "TBN45MXL-037", "TBN90MXL-050", "TBN109L-075", "TBN109L-100", "TBN135L-150", "TBN225H-200"]
+[rows.values]
+width = "code"
+belt_w = "width_mm"

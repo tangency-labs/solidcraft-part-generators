@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "8443d1b8dae8369d309ec9b388f153fe7bc153d2"
+sources_hash = "sha256:074a0acf9ee64093d841e6c71054321819c5f5172ce7314a3b81e9b526430937"
+method = "Rendered pp.330 and 331 (pinned sha256 matches; _001 to _003 are not on the server) and enlarged the drawings and tables. Read every table, dot, star, drawing letter and footnote from the images before opening data/, recipe, readers or checker. Then by script: 1560 cells of data/ and of the 98 recipe rows against that reading (B, star, D1, d1, C, screw, dots, H7 limit, the chamfer lengths, the holes switched on). Tables, readers and checker were followed through the family's tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "p.330: all 17 printed lines, stars, D1, d1, C, screw cells and dots agree. D 12 to 15 read M5 x 4, for B6 M4 x 3; D 16 to 25 M6 x 5, for B8 M5 x 4. Corrected: the star note prints SCCN, PSCCN and SCCN; the repeated name is the third column, SSCCN, which was refused. D 18 and the D 50 B 20 note agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.330: 20 printed lines, stars, D1, d1, C, screws, H7 limits and dots. Both notes say a starred B is not available for PSCC or SSCC, yet 11 lines with only starred B have their dots (and every line with a dash has no star). The page contradicts itself, so those codes stay refused and the message says so. D 5 and D 6 have d1 = D1, also the D 6 B 10 line."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.331: 19 lines, B, D1, d1 or its dash, C, screws and dots. The size comparison table beside it repeats the same B and D1."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.330, 331: D +0.05/+0.01, D1 and B +-0.1, 30 degrees between the end face and the chamfer, on one end only; KB and WKB for D 3 to 25 and B 8 to 18, not for the compact type. The screws are drawn 90 degrees apart on every front view; no angle is printed in a drawing, table, note or example."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "pp.330, 331: materials and surface treatments agree. Corrected: the compact accessory cell spanning PSCCJ and SSCCJ is 2 Set Screws (304 Stainless Steel or Equivalent)."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "No tap drill is printed. Marked approximate, used for a cosmetic thread bore only and reported as never checked."

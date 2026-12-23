@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "657f6ec4950776c02d08f928e5bff3b14e5cad7f"
+sources_hash = "sha256:74d3ac032fc58f933f86a2abb8c06fdd639233523e6af3cad404d78f8324f3c2"
+method = "Rendered the cited PDF (pinned sha256 matches) large and enlarged the four drawings, both tables and the notes. Wrote down the two ends of every letter, the side of the flange, whether L includes it, every table row, increment, mark and condition before opening data/, recipes, readers, checker, codes or PR text. Then compared by hand, and ran the family's tests, which follow both code readers and the recipe cylinders through the checker. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2323 table: the five D rows with V, V <= D - 2, 2, 2, 4, 6, H and D + 2 to D + 6 or D + 10; D, V, H in 0.5 steps; T 1-20 and L 1-50 in 0.1 steps are one merged cell each. No dot, dash or unlisted value."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2323, both drawings: T from the outer flange face to the step, L from the step to the far end of the spigot (T not included), H on the flange, D on the spigot, V a through bore. Flange at one end only. h7, H7, H 0/-0.2, T +-0.05, L 0/-0.1 (DCL) and +0.1/0 (MCL) as printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2323 Central relief: V +0.5/+0.1 is the wider middle bore; each V x 2 H7 length runs from an outer end face to the relief. The note prints V >= 8 and L + T >= V x 4; at equality the length is zero. V + 0.3 is inside the printed limits and the checker accepts only those limits."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2323 note (1): L + T <= V x 8. data/drawing.csv holds the one ratio under p.2322, which prints L <= V x 8; p.2323 is cited here."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "p.2322 table: six D rows, V 0, 2.0, 2.6 and 3.0 up, D - V tiers, L ranges and quantities agree. The * on D 30.5 and up goes with \"Not available for DWSSKB and DWSSKM\" (the other asterisk on the page is the chamfer note). Corrected: the refusal of such a size named a DWSSB or DWSSM code even when V or L was wrong too, a code the page does not offer."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2322 drawing: D 0/-0.2 on the outside, V +0.3/+0.1 on the bore, L +-0.05 between the two ground faces. V + 0.2 is the middle of the bore limits. The 4-C chamfers (C0.1-0.2 up to D 16, C0.5 or less from D 20) are stated as not modeled and never checked."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2322 notes: L <= V x 8 and DWSSS L >= 2. V 0 is listed for every row, so reading L <= V x 8 as a bore condition is the only reading that offers it."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.2322 and 2323: materials, surface treatments, 55 HRC min for the two tool steel types, both part number forms and examples; grinding spacers are ordered more than one at a time."

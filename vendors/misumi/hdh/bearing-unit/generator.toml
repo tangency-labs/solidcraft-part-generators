@@ -1,0 +1,68 @@
+id = "misumi.hdh.bearing-unit"
+name = "MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HDF25"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing unit", "Pillow block", "Flanged bearing", "Take-up unit", "HDH", "HDF", "HDHCP", "HDMC", "HDTKP"]
+keywords = ["bearing unit", "pillow block", "flanged bearing", "flange unit", "take-up", "cast housing", "set screw bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "diamond"
+generator  = "diamond"
+pattern    = '^(?P<type>HDHCP|HDH)(?P<d>12|15|17|20|25|30|35|40|45|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["HDH20", "HDHCP25"]
+negative_examples = ["HDH22", "HDH20-LTP", "HDH"]
+
+[[declares.matches]]
+id         = "square"
+generator  = "square"
+pattern    = '^(?P<type>HDF)(?P<d>12|15|17|20|25|30|35|40|45|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["HDF25", "HDF50"]
+negative_examples = ["HDF60", "HDF"]
+
+[[declares.matches]]
+id         = "pilot"
+generator  = "pilot"
+pattern    = '^(?P<type>HDMC)(?P<d>12|15|17|20|25|30|35|40|45|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["HDMC20", "HDMC45"]
+negative_examples = ["HDMC10", "HDMC"]
+
+[[declares.matches]]
+id         = "take-up"
+generator  = "take-up"
+pattern    = '^(?P<type>HDTKP)(?P<d>12|15|17|20|25|30|35|40|45|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["HDTKP15", "HDTKP50"]
+negative_examples = ["HDTKP55", "HDTKP"]
+
+[inputs]
+part_type = { choices = ["HDH", "HDF", "HDHCP", "HDMC", "HDTKP"] }
+
+[guarantee]
+not_guaranteed = [
+  "The cast contour between the printed sizes (appearance, approximate): the housing is built from plain cylinders, boxes and straight flange sides. Ribs, fillets, chamfers, draft, recesses, the seal seats and the grease nipple are left out.",
+  "The bearing (appearance, approximate): one solid of an inner ring of width B and an outer ring without balls, cage, seals or a spherical seat. Its outside diameter (also the housing bore), the outer ring width and the inner ring outside diameter are scaled from the drawing (smallest scaling over the printed lengths of the same figure, rounded down to 0.1 mm); the outer ring width is also kept 0.2 mm inside 2 x S.",
+  "Scaled, not printed: the set screw distance from the collar end, the round housing diameter of HDF and HDMC, and the cutout around the holes of HDHCP. Their angles around the shaft are placed as drawn, approximately.",
+  "The set screw holes are tap drill holes with a cosmetic thread of the printed M1; the screws themselves are not modeled.",
+  "Tolerances (bore H7, JIS B 1558, B 1514, B 1559), load ratings, tightening torque, mass, materials and temperature range are not geometry; there is no mass check.",
+]

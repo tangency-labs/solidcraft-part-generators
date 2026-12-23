@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f2541fbc574de831d22cb0dd6a5f0b3b0d474e05527a666380db326168716587"
+catalogue = "MISUMI FA catalog 2019 US: Simultaneous Grinding Spacers, Stepped Spacers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2322_001.pdf"
+pages = "2322 (left page of the PDF) and 2323 (right page); the _001 file, which adds the Central relief drawing to the first file"
+
+[[dimension]]
+id = 1
+item = "Stepped spacers: D, V, H, T and L ranges, increments, and V <= D - gap and D + a <= H <= D + b for the five D rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2323 table"
+status = "published"
+note = "data/stepped.csv. T and L are one merged cell each for all rows."
+
+[[dimension]]
+id = 2
+item = "Stepped spacers: H is the flange diameter, T the flange length, L the length of the D spigot after it; D h7, V H7, H 0/-0.2, T +-0.05, L 0/-0.1 (DCL) or +0.1/0 (MCL)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2323 drawings"
+status = "labelled"
+note = "data/drawing.csv, data/types.csv. The extension lines of T end at the outer end face of the flange and at the step face; those of L at the step face and at the far end of the spigot."
+
+[[dimension]]
+id = 3
+item = "Central relief when V >= 8 and L + T >= V x 4: diameter V +0.5/+0.1, between two H7 effective lengths of V x 2 from the two end faces"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2323 Central relief drawing and the note below the table"
+status = "labelled"
+note = "data/drawing.csv. At L + T = V x 4 the relief has no length and none is cut."
+
+[[dimension]]
+id = 4
+item = "Machining condition of the stepped spacers: L + T <= V x 8"
+value = "8"
+source = ["S1"]
+source_text = "printed note"
+page = "2323 note below the table"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Simultaneous grinding spacers: D, V (0, 2.0, 2.6 and 3.0 up in 0.5 steps), D - V by L, L range and maximum quantity for the six D rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2322 table"
+status = "published"
+note = "data/grinding.csv. The rows marked * (D 30.5 and up) are not available for DWSSKB and DWSSKM."
+
+[[dimension]]
+id = 6
+item = "Simultaneous grinding spacers: D 0/-0.2, V +0.3/+0.1, L +-0.05"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2322 drawing"
+status = "labelled"
+note = "data/drawing.csv; V nominal lies outside its limits, so the middle of the limits is drawn."
+
+[[dimension]]
+id = 7
+item = "L <= V x 8, and L >= 2 for DWSSS"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2322 notes below the table"
+status = "published"
+note = "data/drawing.csv. The page lists V 0 (no bore), where L <= V x 8 would leave no length at all; the condition is read as a bore condition and not applied to V 0."
+
+[[dimension]]
+id = 8
+item = "Types, materials, surface treatments, hardness, and the part number forms"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2322 and 2323 type tables and Part Number Example"
+status = "published"
+note = "data/types.csv"

@@ -1,0 +1,710 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "CBSS",
+    "unit": "text",
+    "comment": "Type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "2",
+    "unit": "text",
+    "comment": "Thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "8",
+    "unit": "mm",
+    "comment": "Catalog length L under the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "4",
+    "unit": "mm",
+    "comment": "Printed A, head outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "1.1",
+    "unit": "mm",
+    "comment": "Printed head height (E, or the 1.5 label and its footnotes)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_af",
+    "expression": "1.3",
+    "unit": "mm",
+    "comment": "Printed B, hex across flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_depth",
+    "expression": "1.2",
+    "unit": "mm",
+    "comment": "Printed t at its limit (maximum, or minimum for hexalobular)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shank_d",
+    "expression": "2",
+    "unit": "mm",
+    "comment": "Thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fillet_r",
+    "expression": "0.1",
+    "unit": "mm",
+    "comment": "Printed r at its limit"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Extra low head screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "ScrewProfile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "length",
+      0
+     ],
+     [
+      "-head_h",
+      0
+     ],
+     [
+      "-head_h",
+      "head_d/2"
+     ],
+     [
+      0,
+      "head_d/2"
+     ],
+     [
+      0,
+      "shank_d/2+fillet_r"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": "l4.end",
+    "through": [
+     "fillet_r*(1-sqrt(2)/2)",
+     "shank_d/2+fillet_r*(1-sqrt(2)/2)"
+    ],
+    "end": [
+     "fillet_r",
+     "shank_d/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      "length",
+      "shank_d/2"
+     ],
+     "l1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "ScrewProfile",
+    "axis": "X",
+    "angle": "360 deg",
+    "name": "ScrewRevolve",
+    "body_name": "Screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SocketSection",
+    "offset": "-head_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "socket_depth",
+    "operation": "cut",
+    "name": "HexSocket"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "size_code",
+     "length",
+     "head_d",
+     "head_h",
+     "socket_af",
+     "socket_depth",
+     "shank_d",
+     "fillet_r"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS2",
+    "values": {
+     "param:head_d": "4",
+     "param:head_h": "1.1",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.2",
+     "param:shank_d": "2",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS2.5",
+    "values": {
+     "param:head_d": "5",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.5",
+     "param:shank_d": "2.5",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS3",
+    "values": {
+     "param:head_d": "6",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS4",
+    "values": {
+     "param:head_d": "8",
+     "param:head_h": "1.5",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS5",
+    "values": {
+     "param:head_d": "9",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.25"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "1.5",
+     "param:socket_af": "4.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "8",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSS10",
+    "values": {
+     "param:head_d": "16",
+     "param:head_h": "1.5",
+     "param:socket_af": "5.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "10",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSM3",
+    "values": {
+     "param:head_d": "6",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSM4",
+    "values": {
+     "param:head_d": "8",
+     "param:head_h": "1.5",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSM5",
+    "values": {
+     "param:head_d": "9",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSM6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.25"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSM8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "1.5",
+     "param:socket_af": "4.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "8",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA2",
+    "values": {
+     "param:head_d": "4",
+     "param:head_h": "1.1",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.2",
+     "param:shank_d": "2",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA2.5",
+    "values": {
+     "param:head_d": "5",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.5",
+     "param:shank_d": "2.5",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA3",
+    "values": {
+     "param:head_d": "6",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA4",
+    "values": {
+     "param:head_d": "8",
+     "param:head_h": "1.5",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA5",
+    "values": {
+     "param:head_d": "9",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.25"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "1.5",
+     "param:socket_af": "4.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "8",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSA10",
+    "values": {
+     "param:head_d": "16",
+     "param:head_h": "1.5",
+     "param:socket_af": "5.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "10",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSR3",
+    "values": {
+     "param:head_d": "6",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSR4",
+    "values": {
+     "param:head_d": "8",
+     "param:head_h": "1.5",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSR5",
+    "values": {
+     "param:head_d": "9",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSR6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.25"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSR8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "1.5",
+     "param:socket_af": "4.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "8",
+     "param:fillet_r": "0.4"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS2",
+    "values": {
+     "param:head_d": "4",
+     "param:head_h": "1.1",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.2",
+     "param:shank_d": "2",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS2.5",
+    "values": {
+     "param:head_d": "5",
+     "param:head_h": "1.3",
+     "param:socket_af": "1.3",
+     "param:socket_depth": "1.5",
+     "param:shank_d": "2.5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS3",
+    "values": {
+     "param:head_d": "6",
+     "param:head_h": "1.5",
+     "param:socket_af": "1.5",
+     "param:socket_depth": "2.0",
+     "param:shank_d": "3",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS4",
+    "values": {
+     "param:head_d": "8",
+     "param:head_h": "1.5",
+     "param:socket_af": "2.0",
+     "param:socket_depth": "2.5",
+     "param:shank_d": "4",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS5",
+    "values": {
+     "param:head_d": "9",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "3.0",
+     "param:shank_d": "5",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "1.5",
+     "param:socket_af": "3.0",
+     "param:socket_depth": "4.0",
+     "param:shank_d": "6",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "1.5",
+     "param:socket_af": "4.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "8",
+     "param:fillet_r": "0.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CBSTS10",
+    "values": {
+     "param:head_d": "15",
+     "param:head_h": "1.5",
+     "param:socket_af": "5.0",
+     "param:socket_depth": "5.0",
+     "param:shank_d": "10",
+     "param:fillet_r": "0.2"
+    }
+   }
+  }
+ ]
+}

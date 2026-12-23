@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "57fc0822229cd3120e4ff02bb81e19e64dcf5e7a"
+sources_hash = "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
+method = "Rendered p.1125 (right page of the cited PDF, pinned sha256, no later edition on the server) and enlarged both drawings. Wrote down the two ends of every letter, the side of every one-sided feature and the tables before opening data/, recipes, readers or checker. Then compared them, measured the drawing's vector paths, ran table-check against the PDF and the family and static tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "CPR and CPRS: D 16, 20, 25, 32, 40 with their bores, L, M (M3 spans D 16 and 20, M4 D 25 and 32) and F; blank bore cells are not offered, there are no dashes; CPRS not for D40. d1 <= d2 is printed in the column head."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "CPRC and CPRSC: D 16 to 50 with their bores, L, M, A, t (1 spans D 16 to 32) and F; CPRSC not for D40 and D50."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "F: right end face to the right screw axis, the left screws drawn mirrored. A: shaft axis to the clamp screw axis, in the end view. t: the two walls of the middle cut, not the lengthwise slit. d1 left bore, d2 right bore; they meet on the middle center line, L/2 as drawn and not dimensioned."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Third angle. Set screws at each end one up and one toward the viewer. Clamping: slit toward the viewer, groove opposite it, middle cut from the top down to the shaft axis, screw heads from above, tapped holes below the slit."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "Counterbores removed: the t scaling (4.5 mm on D16 to D32) is narrower than the M3 and M4 heads; D, L, F or A scaling breaks out of the side on D25 and into the bore on D50 with d2 = 24. They are declared not modeled and the screw holes run to the outer surface. Slit width kept as scaled from D: it has no letter (t is the middle cut) and is drawn as wide as the drawn t, so 3.3 mm on D50 is what the drawing shows. Chamfers and groove depth agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Coarse tap drill of the printed M: M minus the coarse pitch. Not printed, marked approximate."

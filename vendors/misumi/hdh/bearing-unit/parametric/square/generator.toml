@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "square"
+name = "MISUMI HDF square flanged cast bearing units"
+license = "CC0-1.0"
+model = "square.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HDF"] }
+d_code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._\\-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."HDF12"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF15"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF17"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF20"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF25"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF30"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF35"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF40"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF45"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDF50"]
+source = "S1"
+page = "2019 US p.1052"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"

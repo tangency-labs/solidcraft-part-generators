@@ -1,0 +1,29 @@
+# MISUMI motor joint units, 2019 US p.811: every made code, and what is refused.
+BJS8A
+BJS8B
+BJS10A
+BJS10B
+BJS12A
+BJS12B
+BJS12C
+BJS15A
+BJS20A
+BJS20B
+BJSM10B
+BJSM12B
+BJSM12C
+BJSM15A
+BJSM20A
+BJSM20B
+!BJS15B  # W1 70 equals D1 70
+!BJSM15B  # W1 70 equals D1 70
+!BJSM8A  # sold as BJS only
+!BJSM8B  # sold as BJS only
+!BJSM10A  # sold as BJS only
+!BJSM12A  # sold as BJS only
+!BJS8  # the letter is missing
+!BJS12  # the letter is missing
+!BJS-M10B  # means BJSM10B
+!BJS08A  # leading zero
+!BJS25A  # No. not listed
+!BJSM6A  # No. not listed

@@ -1,0 +1,62 @@
+format = "solidcraft-generator/2"
+id = "thrust"
+name = "MISUMI thrust bearings with housing"
+license = "CC0-1.0"
+model = "thrust.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BGCSB", "BGCS", "SBGCS", "BGCTB", "BGCT"] }
+joined = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+pilot = { type = "int", min = 0, max = 1 }
+
+[[template]]    # the reader reads what follows the type, so that every refusal names the code
+pattern = '{part_type}{joined}'
+
+[rows."d7"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d9"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d12"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d14"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d17"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d20"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d25"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"
+
+[rows."d30"]
+source = "S1"
+page = "2019 US p.970"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, dz, D1, D2, D3, T1, B1, A, F, M, d2, d1, H1 and the 2 mm pilot; bearing and set screw bore are appearance"

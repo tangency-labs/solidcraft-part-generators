@@ -1,0 +1,39 @@
+== CGH45CAZ0C+DD
+PASS      body count                                       spec         6  got          6           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every expected body is present                   spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every body is closed                             spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      L                                                spec     145.6  got   145.6000  +-0.005  [S141, G99TE24-2410 (2024), printed p.141, table 2-8-18]
+PASS      front cap meets the body                         spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rear cap meets the body                          spec         0  got    -0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      L1                                               spec      97.2  got    97.2000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      W                                                spec        86  got    86.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      H                                                spec        70  got    70.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      H1                                               spec       9.7  got     9.7000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      block on the rail center plane                   spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting holes                                   spec         4  got          4           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting nominal M                               spec        10  got    10.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      B                                                spec        60  got    60.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      C                                                spec        60  got    60.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      B1                                               spec        13  got    13.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting hole 1 axis position                    spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting hole 2 axis position                    spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting hole 3 axis position                    spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      mounting hole 4 axis position                    spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      blind hole floors                                spec         4  got          4           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      thread depth l                                   spec        17  got    17.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      left (+Y) side wall at W/2                       spec        43  got    43.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      left (+Y) T, top of the step below the top face  spec        16  got    16.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      right (-Y) side wall at W/2                      spec        43  got    43.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      right (-Y) side wall with a step lower than T    spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145, end view; measured from the drawing, not a printed dimension]
+GAP       set-in of the walls below the steps              spec not printed  got          -           [S145, G99TE24-2410 (2024), printed p.145, end view; measured from the drawing, not a printed dimension] appearance, approximate; never checked
+GAP       height of the lower step                         spec not printed  got          -           [S145, G99TE24-2410 (2024), printed p.145, end view; measured from the drawing, not a printed dimension] appearance, approximate; never checked
+GAP       bottom chamfers                                  spec not printed  got          -           [S145, G99TE24-2410 (2024), printed p.145, end view; measured from the drawing, not a printed dimension] appearance, approximate; never checked
+GAP       grooves in the top face                          spec not printed  got          -           [S145, G99TE24-2410 (2024), printed p.145, end view; measured from the drawing, not a printed dimension] appearance, approximate; never checked
+PASS      K1                                               spec        23  got    23.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      side port axes on the front cap                  spec         1  got          1           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      K2                                               spec       8.7  got     8.7000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      H3                                               spec      18.5  got    18.5000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      G                                                spec        13  got    13.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      H2                                               spec      18.5  got    18.5000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+GAP       block mass kg                                    spec      2.38  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
+32/32 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "unit-press"
+name = "MISUMI ball roller unit with press-fit rollers (BUHA)"
+license = "CC0-1.0"
+model = "unit-press.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BUHA"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BUHA200"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHA200"
+
+[rows."BUHA400"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHA400"
+
+[rows."BUHA600"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHA600"

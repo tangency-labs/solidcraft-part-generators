@@ -1,0 +1,21 @@
+CGQ15CAZAP	`CGQ15CAZAP` is not a HIWIN CG block ordering code
+CGH17CAZAP	p.133: size must be 15, 20, 25, 30, 35 or 45
+CGL20CAZAP	pp.145-148: CGL20CA is not tabulated; the catalog lists no CGL block of size 20
+CGH15HAZAP	pp.145-148: CGH15HA is not tabulated; the catalog lists CGH15CA
+CGH15CCZAP	pp.145-148: CGH15CC is not tabulated; the catalog lists CGH15CA
+CGH15CAEZAP	p.133: an E special block has no standard dimensions; it is not modeled
+CGH25CAZBP	p.133: ZB preload is for matched sets only; a block on its own is Z0 or ZA
+CGH25CAZASP	p.133: SP and UP accuracy are for matched sets only; a block on its own is C, H or P
+CGH25CAZAP+CS	p.140: the cover strip goes with the high dustproof seals on a block. Write CGH25CAZAP+DD+CS
+CGH15CAZAP+ZZ	p.133: the CG dust protection codes are none (standard) and DD; ZZ and KK are not offered
+CGR15R150P	p.144: a CGR15 rail is 2 x 20 + (n - 1) x 60 mm long with two or more holes, up to 4000 mm; 150 is not. Write CGR15R160P
+CGR15R4020P	p.144: a CGR15 rail is 2 x 20 + (n - 1) x 60 mm long with two or more holes, up to 4000 mm; 4020 is not. Write CGR15R4000P
+CGR45R100P	p.144: a CGR45 rail is 2 x 22.5 + (n - 1) x 105 mm long with two or more holes, up to 4000 mm; 100 is not. Write CGR45R150P
+CGR15R160EP	p.133: an E special rail has no standard dimensions; it is not modeled
+CGR15R160P+RC	p.133: the reinforced cap RC has no printed dimensions; it is not modeled
+CGR15T160H+CS	p.149: a CGR15T rail has no holes in its top face; a cover strip on it is not modeled. Write CGR15T160H
+CGR15R160Z	p.133: rail accuracy must be C, H or P
+CGH15CA5R400ZAP	p.133: assemblies are modeled with 1 to 4 blocks per rail
+CGH15CA4R160ZAP	p.141: 4 blocks of 58.2 mm with a G + 5 mm running gap need 265.8 mm; the rail is 160 mm
+CGH25CA2R1600ZAPI	p.133: a single rail has no numeral, as in the other HIWIN series: leave out the I
+CGH15CA2R160EZAP	p.133: an E special rail has no standard dimensions; it is not modeled

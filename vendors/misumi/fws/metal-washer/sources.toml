@@ -1,0 +1,82 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; derived = scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "38db16dbb813b0083e0035b3ea5e7e5e307066761a10444bbeb61a834e115fda"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Standard / Precision Grade with Configurable Dimensions (added specifications printed in red)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2310_001.pdf"
+pages = "2310 (left page of the PDF) and 2311 (right page). The file without _001 is the older edition: no FWSA, FWSAA, CC, WCC, CV, WCV or WVE."
+
+[[dimension]]
+id = 1
+item = "Types, materials, surface treatments, the largest D of each and the least T"
+value = ""
+source = ["S1"]
+source_text = "printed tables and footnotes"
+page = "2310, 2311"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "D ranges and steps, with the T range of each"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2310, 2311"
+status = "published"
+note = "data/diameters.csv"
+
+[[dimension]]
+id = 3
+item = "V: 0, 2.0, 2.6, or 3.0 to 90.0 in 0.5 steps"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2310, 2311"
+status = "published"
+note = "data/bores.csv"
+
+[[dimension]]
+id = 4
+item = "D/V machining conditions of the standard grade, general and for 2017 aluminum (p.2311 prints none for the precision grade)"
+value = ""
+source = ["S1"]
+source_text = "printed notes"
+page = "2310"
+status = "published"
+note = "data/walls.csv"
+
+[[dimension]]
+id = 5
+item = "KC keyway: b, t and least D-V by V"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2311"
+status = "published"
+note = "data/keyway.csv"
+
+[[dimension]]
+id = 6
+item = "VKC, DKC and HKC: least D-V by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2311"
+status = "published"
+note = "data/tolerance_gaps.csv"
+
+[[dimension]]
+id = 7
+item = "Limits of the alterations SC, WSC, KC, VKC, DKC, HKC, CC, WCC, CV, WCV and WVE"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "2311"
+status = "published"
+note = "data/limits.csv"

@@ -1,0 +1,33 @@
+== ATP18H150-B-H20
+PASS      one closed pulley body                                            spec         1  got          1           [S1 2019 US p.1360]
+PASS      x of the near end                                                 spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1360]
+PASS      overall length (W, or L with the hub on the far side)             spec        60  got    60.0000  +-0.005  [S1 2019 US p.1360]
+PASS      largest diameter (Y)                                              spec        80  got    80.0000  +-0.005  [S1 2019 US p.1360]
+PASS      largest diameter (Z)                                              spec        80  got    80.0000  +-0.005  [S1 2019 US p.1360]
+PASS      d shaft bore                                                      spec        20  got    20.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: d shaft bore                                  spec        30  got    30.0000  +-0.005  [S1 2019 US p.1360]
+PASS      O.D. outside diameter                                             spec     71.39  got    71.3900  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: O.D. outside diameter                         spec      22.5  got    22.5000  +-0.005  [S1 2019 US p.1360]
+PASS      F near flange diameter                                            spec        80  got    80.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: F near flange diameter                        spec       1.7  got     1.7000  +-0.005  [S1 2019 US p.1360]
+PASS      F far flange diameter                                             spec        80  got    80.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: F far flange diameter                         spec      43.3  got    43.3000  +-0.005  [S1 2019 US p.1360]
+PASS      E near shoulder diameter                                          spec        60  got    60.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: E near shoulder diameter                      spec      0.45  got     0.4500  +-0.005  [S1 2019 US p.1360]
+PASS      E far shoulder diameter                                           spec        60  got    60.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: E far shoulder diameter                       spec     44.55  got    44.5500  +-0.005  [S1 2019 US p.1360]
+PASS      D hub diameter, on the far side                                   spec        50  got    50.0000  +-0.005  [S1 2019 US p.1360]
+PASS      x of the middle of: D hub diameter, on the far side               spec      52.5  got    52.5000  +-0.005  [S1 2019 US p.1360]
+PASS      coaxial diameters                                                 spec [20.0, 50.0, 60.0, 71.39, 80.0]  got [20.0, 50.0, 60.0, 71.39, 80.0]           [S1 2019 US p.1360]
+PASS      x of the near end                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1360] faces -1 X
+PASS      x of the far end (W, or L past the hub)                           spec        60  got    60.0000  +-0.005  [S1 2019 US p.1360] faces +1 X
+PASS      x of the near flange outer face                                   spec       0.9  got     0.9000  +-0.005  [S1 2019 US p.1360] faces -1 X
+PASS      x of the near flange inner face, 2.5 in                           spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1360] faces +1 X
+PASS      x of the far flange inner face, 2.5 in from W                     spec      42.5  got    42.5000  +-0.005  [S1 2019 US p.1360] faces -1 X
+PASS      x of the far flange outer face                                    spec      44.1  got    44.1000  +-0.005  [S1 2019 US p.1360] faces +1 X
+PASS      x of the face of the toothed body where the hub starts, at W      spec        45  got    45.0000  +-0.005  [S1 2019 US p.1360] faces +1 X
+PASS      plane faces across the axis (position, side)                      spec [(0, -1), (0.9, -1), (2.5, 1), (42.5, -1), (44.1, 1), (45.0, 1), (60.0, 1)]  got [(0.0, -1), (0.9, -1), (2.5, 1), (42.5, -1), (44.1, 1), (45.0, 1), (60.0, 1)]           [S1 2019 US p.1360]
+PASS      tapped holes                                                      spec         0  got          0           [S1 2019 US p.1360]
+PASS      no keyway                                                         spec         0  got          0           [S1 2019 US p.1360]
+GAP       teeth, flange rim slant, shoulder end, drill of the tapped holes  spec not printed  got          -           [S1 2019 US p.1360] appearance, approximate; never checked
+30/30 passed, 1 declared gap (GAP rows: shown, not counted)

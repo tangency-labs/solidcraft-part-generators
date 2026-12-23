@@ -1,0 +1,61 @@
+# Every D row of both tables, every type, the ends of the ranges, a relief just above and at L + T = V x 4.
+DCLS-D25.5-V12.5-H33.5-T10.7-L40.2
+DCLB-D5-V2-H7-T1-L1
+DCLM-D10-V8-H16-T20-L44
+MCLB-D20-V2-H26-T1-L15
+MCLM-D20.5-V8-H22.5-T10-L22
+MCLS-D30-V28-H40-T20-L50
+DCLB-D30.5-V6-H32.5-T2.5-L45.5
+DCLM-D40-V36-H50-T20-L50
+MCLB-D40.5-V10-H42.5-T1-L1
+MCLS-D50-V44-H60-T20-L50
+DCLS-D20-V8-H26-T10-L23
+DCLB-D10-V8-H12-T12-L20
+MCLM-D12-V10-H18-T2-L30
+DWSSS-D35.5-V12.5-L58.4
+DWSSB-D4-V0-L1
+DWSSM-D4-V2-L16
+DWSSB-D10-V8-L40
+DWSSM-D10-V6-L48
+DWSSKB-D10.5-V2.6-L20.8
+DWSSKM-D16-V3-L24
+DWSSB-D15.5-V9.5-L76
+DWSSS-D20-V14-L100
+DWSSM-D20.5-V18.5-L50
+DWSSKB-D30-V24-L100
+DWSSB-D39.5-V37.5-L50
+DWSSM-D40-V34-L100
+DWSSS-D50-V48-L2
+DWSSB-D30-V0-L100
+!DCLB-D4.5-V2-H7-T5-L5  # DCLB-D4.5-V2-H7-T5-L5: D 4.5 mm is outside the printed 5 to 50 mm (2019 US catalog p.2323)
+!DCLB-D50.5-V10-H53-T5-L5  # DCLB-D50.5-V10-H53-T5-L5: D 50.5 mm is outside the printed 5 to 50 mm (2019 US catalog p.2323)
+!DCLB-D10.2-V4-H14-T5-L20  # DCLB-D10.2-V4-H14-T5-L20: D 10.2 mm is not a 0.5 mm step; the nearest are 10 and 10.5 (2019 US catalog p.2323)
+!DCLB-D10-V8.5-H14-T5-L20  # DCLB-D10-V8.5-H14-T5-L20: V 8.5 mm is not offered with D 10 mm: 0.5 mm steps from 2 to 8 (printed 2 to 8 and V <= D - 2) (2019 US catalog p.2323)
+!DCLB-D10-V2.6-H14-T5-L10  # DCLB-D10-V2.6-H14-T5-L10: V 2.6 mm is not offered with D 10 mm: 0.5 mm steps from 2 to 8 (printed 2 to 8 and V <= D - 2) (2019 US catalog p.2323)
+!DCLB-D35-V4-H40-T5-L20  # DCLB-D35-V4-H40-T5-L20: V 4 mm is not offered with D 35 mm: 0.5 mm steps from 6 to 31 (printed 6 to 36 and V <= D - 4) (2019 US catalog p.2323)
+!DCLB-D35-V31.5-H40-T5-L20  # DCLB-D35-V31.5-H40-T5-L20: V 31.5 mm is not offered with D 35 mm: 0.5 mm steps from 6 to 31 (printed 6 to 36 and V <= D - 4) (2019 US catalog p.2323)
+!DCLB-D10-V4-H11.5-T5-L20  # DCLB-D10-V4-H11.5-T5-L20: H 11.5 mm is not offered with D 10 mm: 0.5 mm steps from 12 to 16 (printed 7 to 16 and D + 2 <= H <= D + 6) (2019 US catalog p.2323)
+!DCLB-D10-V4-H16.5-T5-L20  # DCLB-D10-V4-H16.5-T5-L20: H 16.5 mm is not offered with D 10 mm: 0.5 mm steps from 12 to 16 (printed 7 to 16 and D + 2 <= H <= D + 6) (2019 US catalog p.2323)
+!DCLB-D50-V20-H61-T5-L20  # DCLB-D50-V20-H61-T5-L20: H 61 mm is not offered with D 50 mm: 0.5 mm steps from 52 to 60 (printed 42.5 to 60 and D + 2 <= H <= D + 10) (2019 US catalog p.2323)
+!DCLB-D20-V8-H26-T0.9-L20  # DCLB-D20-V8-H26-T0.9-L20: T 0.9 mm is outside the printed 1 to 20 mm (2019 US catalog p.2323)
+!DCLB-D20-V8-H26-T20.1-L20  # DCLB-D20-V8-H26-T20.1-L20: T 20.1 mm is outside the printed 1 to 20 mm (2019 US catalog p.2323)
+!DCLB-D20-V8-H26-T5-L50.1  # DCLB-D20-V8-H26-T5-L50.1: L 50.1 mm is outside the printed 1 to 50 mm (2019 US catalog p.2323)
+!DCLB-D20-V4-H26-T10-L22.1  # DCLB-D20-V4-H26-T10-L22.1: L + T is 32.1 mm, over V x 8 = 32 mm; the page prints L + T <= V x 8 (2019 US catalog p.2323)
+!DCLB-D20-V4-H26-T10.05-L20  # DCLB-D20-V4-H26-T10.05-L20: T 10.05 is not a number in 0.1 mm steps, such as 12 or 12.5 (2019 US catalog p.2323)
+!DWSSB-D3.5-V0-L10  # DWSSB-D3.5-V0-L10: D 3.5 mm is outside the printed 4 to 50 mm (2019 US catalog p.2322)
+!DWSSB-D10-V1-L10  # DWSSB-D10-V1-L10: V 1 mm is not listed for D 10 mm: 0, 2, 2.6 or 0.5 mm steps from 3 to 8 (2019 US catalog p.2322)
+!DWSSB-D10-V2.5-L10  # DWSSB-D10-V2.5-L10: V 2.5 mm is not listed for D 10 mm: 0, 2, 2.6 or 0.5 mm steps from 3 to 8 (2019 US catalog p.2322)
+!DWSSB-D10-V8.5-L10  # DWSSB-D10-V8.5-L10: V 8.5 mm is not listed for D 10 mm: 0, 2, 2.6 or 0.5 mm steps from 3 to 8 (2019 US catalog p.2322)
+!DWSSB-D10-V0-L50.1  # DWSSB-D10-V0-L50.1: L 50.1 mm is outside the printed 1 to 50 mm for D 10 mm (2019 US catalog p.2322)
+!DWSSB-D10.5-V0-L100.1  # DWSSB-D10.5-V0-L100.1: L 100.1 mm is outside the printed 1 to 100 mm for D 10.5 mm (2019 US catalog p.2322)
+!DWSSB-D10-V0-L0.9  # DWSSB-D10-V0-L0.9: L 0.9 mm is outside the printed 1 to 50 mm for D 10 mm (2019 US catalog p.2322)
+!DWSSS-D10-V4-L1.9  # DWSSS-D10-V4-L1.9: L 1.9 mm is too short for DWSSS; the page prints L >= 2 (2019 US catalog p.2322)
+!DWSSB-D10-V7-L40.1  # DWSSB-D10-V7-L40.1: D - V is 3 mm; at L 40.1 mm the page prints D - V >= 4 (2019 US catalog p.2322)
+!DWSSB-D10-V8.0-L41  # DWSSB-D10-V8.0-L41: D - V is 2 mm; at L 41 mm the page prints D - V >= 4 (2019 US catalog p.2322)
+!DWSSB-D16-V12-L80.1  # DWSSB-D16-V12-L80.1: D - V is 4 mm; at L 80.1 mm the page prints D - V >= 6 (2019 US catalog p.2322)
+!DWSSB-D4-V3-L10  # DWSSB-D4-V3-L10: D - V is 1 mm; at L 10 mm the page prints D - V >= 2 (2019 US catalog p.2322)
+!DWSSB-D20-V3-L24.1  # DWSSB-D20-V3-L24.1: L 24.1 mm is over V x 8 = 24 mm; the page prints L <= V x 8 (2019 US catalog p.2322)
+!DWSSKB-D30.5-V10-L20  # DWSSKB-D30.5-V10-L20: D 30.5 mm is not available in DWSSKB and DWSSKM; DWSSB-D30.5-V10-L20 is the 1045 carbon steel type with the same surface treatment (2019 US catalog p.2322)
+!DWSSKM-D40-V10-L20  # DWSSKM-D40-V10-L20: D 40 mm is not available in DWSSKB and DWSSKM; DWSSM-D40-V10-L20 is the 1045 carbon steel type with the same surface treatment (2019 US catalog p.2322)
+!DCLSD25.5-V12.5-H33.5-T10.7-L40.2  # DCLSD25.5-V12.5-H33.5-T10.7-L40.2: did you mean DCLS-D25.5-V12.5-H33.5-T10.7-L40.2?
+!DWSSS-D35.5V12.5-L58.4  # DWSSS-D35.5V12.5-L58.4: did you mean DWSSS-D35.5-V12.5-L58.4?

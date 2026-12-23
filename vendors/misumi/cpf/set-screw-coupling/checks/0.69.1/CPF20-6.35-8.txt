@@ -1,0 +1,35 @@
+== CPF20-6.35-8
+PASS      closed bodies                                                  spec Casing1, Casing2, Sleeve  got Casing1, Casing2, Sleeve           [S1 2019 US p.1120]
+PASS      outer end of the d1 casing at x = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1120]
+PASS      L overall length                                               spec        34  got    34.0000  +-0.005  [S1 2019 US p.1120]
+PASS      B length of the d1 casing                                      spec        15  got    15.0000  +-0.005  [S1 2019 US p.1120]
+PASS      B length of the d2 casing                                      spec        15  got    15.0000  +-0.005  [S1 2019 US p.1120]
+PASS      t gap between the casings                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.1120]
+PASS      Casing1: D outer diameter (Y)                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.1120]
+PASS      Casing1: D outer diameter (Z)                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.1120]
+PASS      Casing1: D outside                                             spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing1: d1 bore from the outer end, l long                    spec       yes  got        yes           [S1 2019 US p.1120] diameter 6.35, middle at x = 5; measured [(19.999999999999993, 7.536683560176009), (6.35, 5.0000000813329635)]
+PASS      Casing1: l to the sleeve pocket floor                          spec       yes  got        yes           [S1 2019 US p.1120] a face at x = 10
+PASS      Casing1: M3 set screw hole at F, toward +Z, up                 spec       yes  got        yes           [S1 2019 US p.1120] a plain cylinder at the thread size M
+PASS      Casing1: M3 set screw hole at F, toward -Y, toward the viewer  spec       yes  got        yes           [S1 2019 US p.1120] a plain cylinder at the thread size M
+PASS      Casing1: no set screw hole toward -Z                           spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing1: no set screw hole toward +Y                           spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing1: no other radial hole                                  spec       yes  got        yes           [S1 2019 US p.1120] at x = []
+PASS      Casing2: D outer diameter (Y)                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.1120]
+PASS      Casing2: D outer diameter (Z)                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.1120]
+PASS      Casing2: D outside                                             spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing2: d2 bore from the outer end, l long                    spec       yes  got        yes           [S1 2019 US p.1120] diameter 8, middle at x = 29; measured [(19.999999999999993, 26.463236007022193), (7.999999999999997, 29.000003425218846)]
+PASS      Casing2: l to the sleeve pocket floor                          spec       yes  got        yes           [S1 2019 US p.1120] a face at x = 24
+PASS      Casing2: M3 set screw hole at F, toward +Z, up                 spec       yes  got        yes           [S1 2019 US p.1120] a plain cylinder at the thread size M
+PASS      Casing2: M3 set screw hole at F, toward -Y, toward the viewer  spec       yes  got        yes           [S1 2019 US p.1120] a plain cylinder at the thread size M
+PASS      Casing2: no set screw hole toward -Z                           spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing2: no set screw hole toward +Y                           spec       yes  got        yes           [S1 2019 US p.1120]
+PASS      Casing2: no other radial hole                                  spec       yes  got        yes           [S1 2019 US p.1120] at x = []
+PASS      sleeve: first end at x = l                                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.1120]
+PASS      sleeve: C length                                               spec        14  got    14.0000  +-0.005  [S1 2019 US p.1120]
+PASS      sleeve: K over the teeth (Y)                                   spec        18  got    18.0000  +-0.005  [S1 2019 US p.1120]
+PASS      sleeve: K over the teeth (Z)                                   spec        18  got    18.0000  +-0.005  [S1 2019 US p.1120]
+PASS      sleeve: H bore                                                 spec       yes  got        yes           [S1 2019 US p.1120] diameter 8: [(7.999999999999997, 17.000000000000064)]
+GAP       tooth outline and depth                                        spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
+GAP       thread helix and pitch, edge chamfers                          spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
+31/31 passed, 2 declared gaps (GAP rows: shown, not counted)

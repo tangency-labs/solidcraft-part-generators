@@ -1,0 +1,276 @@
+format = "solidcraft-generator/2"
+id = "locating-pin"
+name = "MISUMI locating pins, spherical small head, tapped shank"
+license = "CC0-1.0"
+model = "locating-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JPQS", "SJPQS", "GJPQS", "CJPQS", "FPQS", "GFPQS", "SFPQS", "CFPQS"] }
+shape_code = { type = "choice", values = ["TA", "TB", "TD"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9Tt]" }
+p_code = { type = "text", min = 1, max = 9, escape = "[Pp0-9.]" }
+l_code = { type = "text", min = 1, max = 9, escape = "[Ll0-9.]" }
+b_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 5, escape = "[A-Za-z]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{shape_code}{d_code}\-{p_code}\-{l_code}\-B{b_code}[\-{alt}]'
+
+[[template]]
+pattern = '{part_type}{shape_code}{d_code}\-{p_code}[\-{alt}]'
+
+[[template]]    # anything else after a type: refused with the printed forms
+pattern = '{part_type}{joined}'
+
+[rows."diamond-LAC-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-LAC-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-LAC-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-LAC-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-LAC-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M26x4"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M2x3"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M3x5"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M26x4"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M2x3"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M3x5"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."diamond-RC-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-LAC-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-LAC-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-LAC-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-LAC-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-LAC-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M26x4"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M2x3"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M3x5"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M26x4"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M2x3"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M3x5"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M4x6"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M5x8"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M6x9"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M8x10"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"
+
+[rows."round-RC-M8x12"]
+source = "S1"
+page = "2019 US pp.1580-1581"
+status = "needs_review"
+note = "Feature switches only; D, P, L, B and W come from the code"

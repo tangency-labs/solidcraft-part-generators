@@ -1,0 +1,270 @@
+# The tables of pp.1110 and 1111 (one PDF spread), read by the printed text positions.
+# Bore lists and alteration ranges are not one number per cell: tests/test_misumi_mfj.py pins them as typed from the page.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1110
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+'
+key_header = "D"
+header_x = {l = [390, 420]}
+row_filter = {key = ["set44", "set55", "set70"]}
+region = [50, 404, 525, 445]
+header_y = [434, 444]
+body_y = [404, 430]
+key_x = [90, 104]
+body_x = [290, 492]
+shared_distance = 2
+[table.columns]
+d3 = "d3"
+L = "L"
+l = "@l"
+F = "F"
+M = "M"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1110
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+'
+key_header = "D"
+header_x = {l = [355, 385]}
+row_filter = {key = ["clamp44", "clamp55", "clamp70"]}
+region = [50, 340, 525, 386]
+header_y = [374, 385]
+body_y = [340, 371]
+key_x = [88, 104]
+body_x = [270, 495]
+shared_distance = 2
+[table.columns]
+d3 = "d3"
+L = "L"
+l = "@l"
+F = "F"
+M = "M"
+A = "A"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1111
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+'
+key_header = "D"
+header_x = {l = [945, 975]}
+row_filter = {key = ["rigid45", "rigid55", "rigid70"]}
+region = [610, 374, 1070, 425]
+header_y = [413, 424]
+body_y = [374, 408]
+key_x = [670, 686]
+body_x = [865, 1045]
+shared_distance = 2
+[table.columns]
+d3 = "d3"
+L = "L"
+l = "@l"
+F = "F"
+M = "M"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1111
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+'
+key_header = "D"
+header_x = {l = [925, 955]}
+row_filter = {key = ["rigidclamp45", "rigidclamp55"]}
+region = [610, 303, 1070, 355]
+header_y = [341, 354]
+body_y = [303, 336]
+key_x = [670, 686]
+body_x = [865, 1045]
+shared_distance = 2
+[table.columns]
+d3 = "d3"
+L = "L"
+l = "@l"
+F = "F"
+M = "M"
+A = "A"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
+csv = "data/spacers.csv"
+source = "S1"
+page = 1110
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "No."
+region = [300, 52, 500, 123]
+header_y = [108, 120]
+body_y = [52, 103]
+key_x = [334, 348]
+body_x = [355, 495]
+shared_distance = 2
+[table.columns]
+D1 = "D1"
+T = "T"
+d3 = "d3"
+W = "W"
+G = "G"
+
+[[table]]
+csv = "data/keyways.csv"
+source = "S1"
+page = 1111
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9]+'
+key_header = "d"
+header_x = {b = [712, 730]}
+region = [615, 50, 850, 100]
+header_y = [86, 100]
+body_y = [50, 84]
+key_x = [668, 692]
+body_x = [705, 775]
+shared_distance = 6
+merged_columns = ["t"]
+[table.columns]
+b = "@b"
+t = "t"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row name of this repository"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "family"
+reason = "the type group of the row, by the table it stands in"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "bores"
+reason = "a row of bore cells; pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "ldc_min"
+reason = "printed as a range in the Alterations table; pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "ldc_max"
+reason = "printed as a range in the Alterations table; pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "step"
+reason = "printed in words; pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/spacers.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "key"
+reason = "the row name of this repository"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "d_min"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "d_max"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/klh.csv"
+column = "b"
+reason = "two cells of the Alterations table; pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/klh.csv"
+column = "t"
+reason = "pinned in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "points"
+reason = "lengths measured on the drawing, not a printed table"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "tongue_w"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "tongue_l"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "slit_w"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "clear_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cbore_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cbore_seat"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "relief_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "relief_x"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_x"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_w"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"

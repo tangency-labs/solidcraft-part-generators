@@ -1,0 +1,77 @@
+[[rows]]
+designs = ["hfgss-a"]
+data = "hfgss.csv"
+key = "{key}"
+same = true
+[rows.values]
+lmax = "lmax"
+stroke = "stroke"
+[rows.unchecked]
+part_number = "the code itself"
+force_n = "gas force of the code; text, not shape"
+
+[[rows]]
+designs = ["hfgss-b"]
+data = "hfgss.csv"
+key = "{key}"
+same = true
+[rows.values]
+lmax = "lmax"
+stroke = "stroke"
+[rows.unchecked]
+part_number = "the code itself"
+force_n = "gas force of the code; text, not shape"
+
+[[rows]]
+designs = ["hfgss-c"]
+data = "hfgss.csv"
+key = "{key}"
+same = true
+[rows.values]
+lmax = "lmax"
+stroke = "stroke"
+[rows.unchecked]
+part_number = "the code itself"
+force_n = "gas force of the code; text, not shape"
+
+[[rows]]
+designs = ["frgss-a"]
+data = "frgss.csv"
+key = "{key}"
+same = true
+[rows.values]
+lmax = "lmax"
+body_l = "body_l"
+stroke = "stroke"
+[rows.unchecked]
+part_number = "the code itself"
+force_n = "gas force of the code; text, not shape"
+
+[[rows]]
+designs = ["frgss-b"]
+data = "frgss.csv"
+key = "{key}"
+same = true
+[rows.values]
+lmax = "lmax"
+body_l = "body_l"
+stroke = "stroke"
+[rows.unchecked]
+part_number = "the code itself"
+force_n = "gas force of the code; text, not shape"
+
+[[rows]]
+designs = ["hfbra"]
+data = "hfbra.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"
+
+[[rows]]
+designs = ["hfbrb"]
+data = "hfbrb.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"

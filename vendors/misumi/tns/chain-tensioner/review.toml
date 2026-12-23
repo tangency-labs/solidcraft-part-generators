@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "120717d75dd00afe260954ea3870a05b18fa1206"
+sources_hash = "sha256:97cc3003528a2a2b3712335fa83658fa5c8e877e0509985206bee19d5e4a514f"
+method = "Independent AI re-read. Rendered the cited p.1530 PDF large and wrote down the tables, the faces of every letter, the hand of the clamp screw and the origin of each length before opening data, recipe, reader or checker. Then compared every row of data/ with that reading, followed the values through the recipe and the check by reading them, and measured the drawn-only values from the vector paths. Corrected in the check and the texts: values the page does not print are no longer dimension-checked, and the THBS refusal names only the eccentric pin. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All seven D rows of V, d, H, W, P and M match; P equals the M size on every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All seven rows of B, T, E, G, N, the number after L, the F range and the included screw match, merged cells included."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "H/2+3 runs from the left end to the first hole center; the footnote H/2+5 at D 20 belongs to this drawing. L+ equals H/2+3 (or 5) + G on all seven rows. Y 7-50 and L 30-200 in 1 mm steps."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Collar 5 from its face on the bar; the P spigot 3 from that face to the thread; M x 2 from that face to the tip; Y from that face to the end of the V boss; F from there to the near wall of the groove; slit 1.5."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Drawn groove 0.91 and end 1.80 points; the smallest scale of 3, 5 and M x 2 gives every value of data/link_scaled.csv, rounded down to 0.1."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The plan view has two dashed lines per wall (thread) above the slit and one below; the N circle is in the view from the lower edge (third angle). Seen from the pin side with the clamp at +X, N is on -Y and the thread on +Y. The circle is drawn at the middle of T."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "All three rows of A, B, H, F, E, G, T, C and J match."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "A/2 runs from the tab face; the footnote 25.5 for D 10 belongs to this A/2 and equals J + E/2. R0.5 is on the top edge of the end away from the tab."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "Drawn 2.81 points; 2.6, 3.3 and 4.0 follow from the smallest scale of each row. B was missing from the listed lengths in the note and is added; no value changes."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "TNSRL black oxide with steel accessories, TNSNL electroless nickel plating with stainless, both 1045; SDPT 1045 precision casting, black oxide."

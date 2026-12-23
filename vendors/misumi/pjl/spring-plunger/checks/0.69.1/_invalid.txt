@@ -1,0 +1,8 @@
+JJPPN4-4.5	JJPPN4-4.5: D is 3.5 for JJPPN4 (2019 US catalog p.1760); did you mean JJPPN4-3.5?
+JJPPN6-5.5	JJPPN6-5.5: M6 is not offered for JJPPN (2019 US catalog p.1760); offered: 2, 3, 4, 5; did you mean JJPPN5-4.5?
+JJPPN2-1.5-NT1	JJPPN2-1.5-NT1: the nuts alteration NT1 is not modeled; the page offers NT1 and NT2 for M2 only (p.1760)
+PJLTP10-15	PJLTP10-15: M10 is not offered for PJLTP (2019 US catalog p.1760-1761); offered: 12, 16, 20
+PJLTP12-30	PJLTP12-30: stroke 30 is not offered for PJLTP12 (2019 US catalog p.1760-1761); offered: 15, 20; did you mean PJLTP12-20?
+PJLH8-10	PJLH8-10: stroke 10 is not offered for PJLH8 (2019 US catalog p.1760-1761); offered: 3, 5; did you mean PJLH8-5?
+PJLR12-20	PJLR12-20: stroke 20 is not offered for PJLR12 (2019 US catalog p.1760-1761); offered: 5, 10, 15; did you mean PJLR12-15?
+PJHR20-10	PJHR20-10: M20 is not offered for PJHR (2019 US catalog p.1760-1761); offered: 10, 12, 16

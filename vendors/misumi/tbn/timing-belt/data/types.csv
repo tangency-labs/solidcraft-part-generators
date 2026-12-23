@@ -1,0 +1,8 @@
+key,pitch,H,h,widths,material,source,page,status
+TBN-MXL,2.032,1.11,0.51,019|025|037|050,chloroprene rubber,S1,1434,published
+TUN-MXL,2.032,1.22,0.46,025|037,polyurethane,S1,1434,published
+TBN-XL,5.08,2.27,1.27,019|025|037|050,chloroprene rubber,S1,1434,published
+TUN-XL,5.08,2.27,1.27,025|031|037|050,polyurethane,S1,1434,published
+TBN-L,9.525,3.61,1.91,050|075|100|150,chloroprene rubber,S1,1434,published
+TUN-L,9.525,3.61,1.91,050|075|100,polyurethane,S1,1434,published
+TBN-H,12.7,4.59,2.29,075|100|150|200,chloroprene rubber,S1,1434,published

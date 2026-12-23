@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "support-unit"
+id = "brw-support-unit"
 name = "MISUMI round support units"
 license = "CC0-1.0"
 model = "support-unit.sc"

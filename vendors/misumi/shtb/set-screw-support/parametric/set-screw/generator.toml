@@ -1,0 +1,263 @@
+format = "solidcraft-generator/2"
+id = "shtb-set-screw"
+name = "MISUMI T-shaped shaft support with set screw"
+license = "CC0-1.0"
+model = "set-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHTB", "SHTBH", "SHTBK", "SHTBN", "SHTM", "SHTMH", "SHTMK", "SHTMN", "SHTS", "SHTSH", "SHTSK", "SHTSN", "SHTA", "SHTAH"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+h_code = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing.
+pattern = '{part_type}{joined}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1 and d"
+
+[rows."K8"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K10"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K12"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K13"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K15"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K16"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K18"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K20"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K25"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K30"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K35"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."K40"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d, Q and l1"
+
+[rows."W8"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W10"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W12"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W13"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W15"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W16"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W20"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W25"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W30"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W35"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W40"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"
+
+[rows."W50"]
+source = "S1"
+page = "2019 US p.306"
+status = "needs_review"
+note = "Printed D, H1, L, T, S, W, M, L1, d and the number of screws"

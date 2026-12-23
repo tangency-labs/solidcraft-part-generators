@@ -1,0 +1,38 @@
+== SLXHC6-60-F100-MA4
+PASS      one closed body                                                              spec         1  got          1           [S1 2019 US p.931]
+PASS      mount end (0, or -5 with the APC pilot)                                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.931] x = 0 is the mount face of the collar
+PASS      stud end face (Y + F + MA x 1.5)                                             spec       166  got   166.0000  +-0.002  [S1 2019 US p.931]
+PASS      axis Y                                                                       spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      undercut width g within the printed 1.2 to 1.5                               spec       yes  got        yes           [S1 2019 US p.931] read 1.350
+PASS      undercut diameter f within the printed 2.9 to 3.2                            spec       yes  got        yes           [S1 2019 US p.931] read 3.050
+PASS      face at x = 0 looking -X                                                     spec     50.52  got    50.5169  +-0.01   [S1 2019 US p.931] mm2
+PASS      tapped hole ends M x 1.5 = 4.5 deep                                          spec       yes  got        yes           [S1 2019 US p.931]
+PASS      face at x = 60 looking +X                                                    spec     27.15  got    27.1513  +-0.01   [S1 2019 US p.931] mm2
+PASS      face at x = 161.35 looking -X                                                spec      5.26  got     5.2602  +-0.01   [S1 2019 US p.931] mm2
+PASS      face at x = 166 looking +X                                                   spec     12.57  got    12.5664  +-0.01   [S1 2019 US p.931] mm2
+PASS      no other faces across the axis                                               spec         6  got          6           [S1 2019 US p.931]
+PASS      hex: two faces across Z, four at 60 degrees                                  spec [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]  got [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]           [S1 2019 US p.931]
+PASS      B/2 face (0.0, 1.0)                                                          spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (0.0, 1.0)                                                  spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+PASS      B/2 face (0.0, -1.0)                                                         spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (0.0, -1.0)                                                 spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+PASS      B/2 face (0.866, 0.5)                                                        spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (0.866, 0.5)                                                spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+PASS      B/2 face (0.866, -0.5)                                                       spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (0.866, -0.5)                                               spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+PASS      B/2 face (-0.866, 0.5)                                                       spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (-0.866, 0.5)                                               spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+PASS      B/2 face (-0.866, -0.5)                                                      spec         4  got     4.0000  +-0.002  [S1 2019 US p.931]
+PASS      Y x side of face (-0.866, -0.5)                                              spec     277.1  got   277.1281  +-0.01   [S1 2019 US p.931] mm2
+GAP       (C) across corners                                                           spec       9.2  got      9.238           [S1 2019 US p.931] printed in parentheses as a reference; the collar is a regular hexagon of the printed B
+PASS      volume                                                                       spec      6199  got  6199.1786  +-0.00619918 [derived from the printed values] with the bore and undercut as read; cosmetic threads
+PASS      two threads and no other                                                     spec         2  got          2           [S1 2019 US p.931]
+PASS      stud thread M4                                                               spec         1  got          1           [S1 2019 US p.931]
+PASS      stud thread M4: length                                                       spec      4.65  got     4.6500  +-0.01   [S1 2019 US p.931]
+PASS      tapped hole M3                                                               spec         1  got          1           [S1 2019 US p.931]
+PASS      tapped hole M3: length                                                       spec       4.5  got     4.5000  +-0.01   [S1 2019 US p.931]
+GAP       D g6 limits                                                                  spec -0.004 / -0.012  got          -           [S1 2019 US p.931] the model has the nominal diameter
+GAP       tap drill bore and its flat bottom                                           spec not printed  got          -           [S1 2019 US p.931] appearance, approximate; never checked
+GAP       thread helix, drill point, chamfers, reliefs, undercut radius, center holes  spec not printed  got          -           [S1 2019 US p.931] not modeled
+32/32 passed, 4 declared gaps (GAP rows: shown, not counted)

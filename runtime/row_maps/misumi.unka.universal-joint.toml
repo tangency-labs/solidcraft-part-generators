@@ -1,0 +1,28 @@
+# The configuration rows against p.1130 (data/sizes.csv): `length` is L for a single joint and LD for a double joint. The two tap
+# groups carry their printed thread in the features; tests/test_misumi_unka.py checks them row by row.
+
+[[rows]]
+designs = ["universal-joint"]
+data = "sizes.csv"
+match = "UNKA(?P<n>\\d+)"
+key = "{key}"
+find = "{n}"
+codes = ["UNKA{n}"]
+same = true
+[rows.values]
+length = "L"
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+
+[[rows]]
+designs = ["universal-joint"]
+data = "sizes.csv"
+match = "UNKW(?P<n>\\d+)"
+key = "{key}"
+find = "{n}"
+codes = ["UNKW{n}"]
+same = true
+[rows.values]
+length = "LD"
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"

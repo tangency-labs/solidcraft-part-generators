@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "flange-nut"
+id = "sntrc-flange-nut"
 name = "MISUMI flanged nuts (FRNUT, FRSNUT)"
 license = "CC0-1.0"
 model = "flange-nut.sc"

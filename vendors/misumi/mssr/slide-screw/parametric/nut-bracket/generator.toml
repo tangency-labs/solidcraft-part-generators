@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "nut-bracket"
+id = "mssr-nut-bracket"
 name = "MISUMI MSSRH slide screw nut bracket"
 license = "CC0-1.0"
 model = "nut-bracket.sc"

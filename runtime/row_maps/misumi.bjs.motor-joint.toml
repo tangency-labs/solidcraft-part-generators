@@ -1,0 +1,15 @@
+# The configuration rows against p.811 (data/sizes.csv). The thread groups carry their printed sizes in the features
+# themselves; tests/test_misumi_bjs.py checks them row by row.
+
+[[rows]]
+designs = ["motor-joint"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["BJS{key}"]
+same = true
+[rows.values]
+dim_J = 'J'
+dim_N = 'N'
+[rows.unchecked]
+part_type = "the type as typed; the reader test checks it"
+size_no = "the No. as typed; the reader test checks it"

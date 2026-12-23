@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "nut"
+id = "mssr-nut"
 name = "MISUMI MSSRN resin slide screw nut"
 license = "CC0-1.0"
 model = "nut.sc"

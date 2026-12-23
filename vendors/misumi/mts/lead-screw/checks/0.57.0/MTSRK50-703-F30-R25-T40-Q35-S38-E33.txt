@@ -1,0 +1,27 @@
+== MTSRK50-703-F30-R25-T40-Q35-S38-E33
+PASS      one closed screw body                        spec         1  got          1           [S1 2019 US p.826]
+PASS      left end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.826]
+PASS      L, end face to end face, all steps included  spec       703  got   703.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Y)                     spec        50  got    50.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Z)                     spec        50  got    50.0000  +-0.002  [S1 2019 US p.826]
+PASS      flat faces across the axis                   spec         5  got          5           [S1 2019 US p.826] the two end faces and every shoulder
+PASS      other flat faces                             spec         0  got          0           [S1 2019 US p.826] no flat, slot or keyway
+PASS      every cylinder is on the axis                spec       yes  got        yes           [S1 2019 US p.826] no cross hole or keyway
+PASS      no center hole or tapped hole                spec       yes  got        yes           [S1 2019 US p.826] one circle on each end face
+PASS      F, left: length of R                         spec        30  got    30.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      R diameter, left (F)                         spec        25  got    25.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      thread, middle                               spec       595  got   595.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      D diameter, middle (thread)                  spec        50  got    50.0000  +-0.002  [S1 2019 US p.826] crest of the thread
+PASS      T, right: length of Q                        spec        40  got    40.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      Q diameter, right (T)                        spec        35  got    35.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      S, right: length of E                        spec        38  got    38.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      E diameter, right (S)                        spec        33  got    33.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      R0.3 at the foot of R, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of Q, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of E, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      volume of the nominal shape                  spec 1.254e+06  got 1253997.5078  +-12.54  [S1 2019 US p.826] derived from the printed values; mm3
+PASS      part number                                  spec MTSRK50-703-F30-R25-T40-Q35-S38-E33  got MTSRK50-703-F30-R25-T40-Q35-S38-E33           [-]
+PASS      hand, pitch and extent of the thread         spec D 50 mm, pitch 8 mm, right-hand from x = 30 to 625 mm  got D 50 mm, pitch 8 mm, right-hand from x = 30 to 625 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
+GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
+GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

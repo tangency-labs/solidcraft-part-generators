@@ -1,0 +1,35 @@
+# Recipe rows of the round bar handles against data/: one block per design, one row per printed L.
+[[rows]]
+designs = ["rubber-handle"]
+data = "ugfn.csv"
+key = "{L}"
+[rows.values]
+grip_l = 'L'
+overall_l = 'L1'
+
+[[rows]]
+designs = ["tab-handle"]
+data = "uwasn.csv"
+key = "{L}"
+[rows.values]
+grip_l = 'L'
+overall_l = 'L1'
+span_l = 'L2'
+
+[[rows]]
+designs = ["pedestal-handle"]
+data = "uwang.csv"
+key = "{L}"
+[rows.values]
+grip_l = 'L'
+overall_l = 'L1'
+pitch_p = 'P'
+
+[[rows]]
+designs = ["oval-handle"]
+data = "usast.csv"
+key = "{L}"
+[rows.values]
+grip_l = 'L'
+overall_l = 'L1'
+span_l = 'L2'

@@ -1,0 +1,91 @@
+GEAHB1.5-12-15-A-12
+GEAHBB1.5-13-15-A-6
+GEAHBG1.5-14-15-A-8
+GEAHB1.5-15-15-B-6
+GEAB1.5-16-15-B-6
+GEABB1.5-17-15-B-12
+GEABG1.5-18-15-B-6
+GEAS1.5-19-15-B-15
+GEAKB1.5-20-15-A-8N
+GEAKBB1.5-21-15-A-12N
+GEAKBG1.5-22-15-B-8N
+GEAKS1.5-23-15-B-13N
+GEAHB1.5-24-15-A-20
+GEAHBB1.5-25-15-A-6
+GEAHBG1.5-26-15-A-22
+GEAHS1.5-27-15-B-6
+GEAB1.5-28-15-B-6
+GEABB1.5-29-15-B-24
+GEABG1.5-30-15-B-6
+GEAB1.5-32-15-B-28
+GEAKB1.5-34-15-A-8N
+GEAKBB1.5-35-15-A-24N
+GEAKBG1.5-36-15-B-8N
+GEAKS1.5-38-15-B-30N
+GEAHB1.5-40-15-A-33
+GEAHBB1.5-42-15-A-8
+GEAHBG1.5-44-15-A-33
+GEAHS1.5-45-15-B-8
+GEAB1.5-46-15-B-8
+GEABB1.5-48-15-B-38
+GEABG1.5-50-15-B-8
+GEAS1.5-52-15-B-38
+GEAKB1.5-54-15-A-12N
+GEAKBB1.5-55-15-A-33N
+GEAKBG1.5-56-15-B-12N
+GEAKS1.5-58-15-B-33N
+GEAHB1.5-60-15-A-43
+GEAHBB1.5-62-15-A-12
+GEAHBG1.5-64-15-A-43
+GEAHS1.5-65-15-B-12
+GEAB1.5-66-15-B-12
+GEABB1.5-68-15-B-43
+GEABG1.5-70-15-B-12
+GEAS1.5-72-15-B-50
+GEAKB1.5-75-15-A-12N
+GEAKBB1.5-80-15-A-44N
+GEAKBG1.5-84-15-B-12N
+GEAKS1.5-85-15-B-44N
+GEAHB1.5-90-15-A-50
+GEAHBB1.5-95-15-A-12
+GEAHBG1.5-100-15-A-50
+GEAHS1.5-120-15-B-12
+GEAB1.5-20-15-B-8
+GEAKBG1.5-30-15-A-10N
+GEAS1.5-12-15-K-8
+GEAB1.5-20-15-8
+GEAHB1.5-12-15-6
+GEAHB1.5-20-15-B-6.35
+GEAKB1.5-20-15-B-10K
+GEAKBB1.5-40-15-30N
+GEAHBG1.5-120-15-A-54
+GEAKS1.5-120-15-B-47N
+GEAB1.5-14-15-B-6
+GEAKB1.5-14-15-B-8N
+GEAKB1.5-12-15-8N
+GEAKBG1.5-13-15-K-8N
+!GEAB1.5-11-15-B-8  # GEAB1.5-11-15-B-8: 11 teeth is not in the dimension table (2019 US catalog p.1480); offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
+!GEAB1.5-31-15-B-8  # GEAB1.5-31-15-B-8: 31 teeth is not in the dimension table (2019 US catalog p.1480); offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
+!GEAB1.5-33-15-B-8  # GEAB1.5-33-15-B-8: p.1480 has a row for 33 teeth but Available Types on p.1481 has none, so it is not offered; offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
+!GEAHB1.5-99-15-A-20  # GEAHB1.5-99-15-A-20: p.1480 has a row for 99 teeth but Available Types on p.1481 has none, so it is not offered; offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
+!GEAB1.5-20-10-B-8  # GEAB1.5-20-10-B-8: the face width B is 15 mm (2019 US catalog p.1480)
+!GEAHS1.5-15-15-A-8  # GEAHS1.5-15-15-A-8: GEAHS is not available with 15 teeth (2019 US catalog p.1480 and p.1481); GEAHB in carbon steel is
+!GEAS1.5-32-15-B-10  # GEAS1.5-32-15-B-10: GEAS is not available with 32 teeth (2019 US catalog p.1480 and p.1481); GEAB in carbon steel is
+!GEAKS1.5-80-15-A-12N  # GEAKS1.5-80-15-A-12N: GEAKS is not available with 80 teeth (2019 US catalog p.1480 and p.1481); GEAKB in carbon steel is
+!GEAB1.5-20-15-A-8  # GEAB1.5-20-15-A-8: shaft bores with set screws are not available for shape A (2019 US catalog p.1480); write -B-
+!GEAHB1.5-12-15-B-8  # GEAHB1.5-12-15-B-8: shape B is not selectable with 12 teeth (2019 US catalog p.1480); selectable: A, K
+!GEAB1.5-13-15-B-8  # GEAB1.5-13-15-B-8: shape B is not selectable with 13 teeth (2019 US catalog p.1480); selectable: K
+!GEAHB1.5-20-15-K-8  # GEAHB1.5-20-15-K-8: shape K is not selectable with 20 teeth (2019 US catalog p.1480); selectable: A, B
+!GEAKB1.5-20-15-B-9N  # GEAKB1.5-20-15-B-9N: the keyway table has no 9 mm row, so bore 9N has no printed keyway size
+!GEAKB1.5-20-15-B-10  # GEAKB1.5-20-15-B-10: a keyway bore is written with N (2019 US catalog p.1480); write 10N
+!GEAKB1.5-20-15-A-10K  # GEAKB1.5-20-15-A-10K: 10K is printed for Keyway + Tap only (2019 US catalog p.1480); with shape A write 10N
+!GEAKB1.5-20-15-B-13N  # GEAKB1.5-20-15-B-13N: keyway bore 13N is not offered with 20 teeth; printed (2019 US catalog p.1480): 8N to 12N
+!GEAKB1.5-20-15-B-6.35  # GEAKB1.5-20-15-B-6.35: a keyway bore is written with N (2019 US catalog p.1480); printed for 20 teeth: 8N to 12N
+!GEAB1.5-20-15-B-8N  # GEAB1.5-20-15-B-8N: a straight bore is written without N or K (2019 US catalog p.1480); printed for 20 teeth: 6 to 16 mm in 1 mm steps, and 6.35
+!GEAB1.5-20-15-B-17  # GEAB1.5-20-15-B-17: bore 17 mm is not offered with 20 teeth; printed (2019 US catalog p.1480): 6 to 16 mm in 1 mm steps, and 6.35
+!GEAB1.5-14-15-B-9  # GEAB1.5-14-15-B-9: bore 9 mm is not offered with 14 teeth; printed (2019 US catalog p.1480): 6 to 8 mm in 1 mm steps, and 6.35
+!GEAHB1.5-40-15-A-6.35  # GEAHB1.5-40-15-A-6.35: bore 6.35 mm is not offered with 40 teeth; printed (2019 US catalog p.1480): 8 to 33 mm in 1 mm steps
+!GEAHB1.5-20-15-B-6.5  # GEAHB1.5-20-15-B-6.5: bore 6.5 mm is not offered with 20 teeth; printed (2019 US catalog p.1480): 6 to 16 mm in 1 mm steps, and 6.35
+!GEAB1.5-20-15-B-5  # GEAB1.5-20-15-B-5: bore 5 mm is not offered with 20 teeth; printed (2019 US catalog p.1480): 6 to 16 mm in 1 mm steps, and 6.35
+!GEAB1.5-020-15-B-8  # `GEAB1.5-020-15-B-8` is not a MISUMI GEAHB, GEAB and GEAKB spur gears module 1.5 ordering code
+!GEAHB1.5-20-15-B-10K  # GEAHB1.5-20-15-B-10K: a straight bore is written without N or K (2019 US catalog p.1480); printed for 20 teeth: 6 to 16 mm in 1 mm steps, and 6.35

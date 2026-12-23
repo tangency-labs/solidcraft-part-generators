@@ -1,0 +1,72 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "17cfa918777acc991c6952210068a589c8235700"
+sources_hash = "sha256:a22eebc9faec2866f74c12beb3b9e3e0072a0863d4de8a4be57741ac4cb755e2"
+method = "Second agent read the 2019 US pp.1360-1361 spread (rendered page and positioned text) before the writer's notes, then compared every table. The recorded file hash did not match the cited URL and was replaced after comparing the two files' text. The N bore added afterwards was read separately on 2026-12-23 (p.1360 selection table and bore drawings, European p.1498 table and drawing). Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.1360-1361 spread looked at again (inch hole table, R = 47.625). The reader change only splits a line; the check compares an inch bore before rounding, and a bore 0.01 off still fails. No row changed."
+
+[[row]]
+id = 0
+verdict = "agree"
+note = "PD, OD, D, F, E for 25 tooth counts read on the page; PD = 12.7z/pi and OD = PD - 1.372 hold except PD at 24 teeth, printed 97.01 where the formula gives 97.02 (kept as printed; not used by the model)"
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "A, W, L per width and H 11/14 as printed"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "bore, Z, Q/R ranges compared with the page text: no differences; P at 19 teeth B-D prints 12-38"
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Z - d >= 2 is printed for V only; F now asks only Z > d. Other limits as printed"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "t1.6 and note *1 2.0 for 38-50 teeth"
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "table is headed P / N / C: not applied to PU, which is now refused"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "inch letters as on p.1361"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "seven types, materials and finishes"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "not printed; appearance"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "N/C columns: every N range by teeth and shape matches; the page's footnote refuses 51-54, and 55 has no printed keyway size (the New JIS table ends at 50N)"
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "New JIS table: b and t for every bore 12 to 50 match European p.1498; its drawing measures t from the bore on the keyway center line, as modeled"
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.1360 names the bore New JIS Keywayed Bore and refers to p.1338, which is not served and was not read; the tie to European p.1498 is the printed name New JIS and the code N. US p.1476 prints 4.0 x 1.8 for a 10 mm keyway bore, which agrees with row 10K of p.1498"
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "N drawing: two tapped holes, one over the keyway and one at 120 degrees, as modeled"

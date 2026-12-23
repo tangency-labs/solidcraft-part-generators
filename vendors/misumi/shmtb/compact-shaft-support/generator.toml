@@ -1,0 +1,61 @@
+id = "misumi.shmtb.compact-shaft-support"
+name = "MISUMI compact shaft supports (SHMT, SHMW, SHMP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHMTB12-15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "Compact shaft support", "Set screw shaft support", "Side slit shaft support", "Split shaft support", "SHMTB", "SHMWB", "SHMPB"]
+keywords = ["shaft support", "shaft holder", "compact", "set screw", "side slit", "split", "dowel hole", "linear shaft", "SHM"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw"
+generator  = "set-screw"
+pattern    = '^(?P<type>SHMT[BMS]N?)(?P<d>\d{1,2})-(?P<height>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHMTB10-10", "SHMTSN40-35", "SHMTM6-5"]
+negative_examples = ["SHMTB10", "SHTB10-10", "SHMTBK10-10"]
+
+[[declares.matches]]
+id         = "side-slit"
+generator  = "side-slit"
+pattern    = '^(?P<type>SHMW[BMS])(?P<d>\d{1,2})-(?P<height>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHMWB6-5", "SHMWS40-35"]
+negative_examples = ["SHMWB6", "SHWTB8-10"]
+
+[[declares.matches]]
+id         = "split"
+generator  = "split"
+pattern    = '^(?P<type>SHMP[BMS][KN]?)(?P<d>\d{1,2})-(?P<height>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHMPB8-10", "SHMPSN40-30", "SHMPBK8-15"]
+negative_examples = ["SHMPB8", "SHPTB8-10"]
+
+[inputs]
+part_type = { choices = ["SHMTB", "SHMTM", "SHMTS", "SHMTBN", "SHMTMN", "SHMTSN", "SHMWB", "SHMWM", "SHMWS", "SHMPB", "SHMPM", "SHMPS", "SHMPBK", "SHMPMK", "SHMPSK", "SHMPBN", "SHMPMN", "SHMPSN"] }
+d_code = { choices = ["6", "8", "10", "12", "15", "16", "20", "25", "30", "35", "40"] }
+height = { min = 5, max = 35 }
+
+[guarantee]
+not_guaranteed = [
+  "The set screw thread M is cosmetic on a bore of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only, and the size of that bore is never checked. It has no printed depth: the hole runs from the top face into the shaft bore.",
+  "The dowel holes of the K types are drawn in the front view only: their place along T (the middle) is appearance, approximate, and never checked. They end flat at l1; the drawn drill point has no number and is left out.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7 or +0.1/0, H +-0.02, bore parallel to the mounting face 0.02, front face perpendicular 0.05/100.",
+  "The page prints no edge chamfers or rounds; the edges are sharp.",
+  "The set screws that come with the SHMT types are named in the part properties and not modeled.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]

@@ -1,0 +1,6 @@
+MSV7-10	MSV7-10: D 7 mm is not listed for MSV (2019 US catalog p.2450); listed: 2, 3, 4, 5, 6, 8, 10
+MSV2-15	MSV2-15: L 15 mm is not listed for MSV D 2 (2019 US catalog p.2450); listed: 6, 8, 10
+MSTPCS6-10	MSTPCS6-10 is left out: the MSTPCS table prints l 8 without an asterisk, and the footnote below it says l=6 when D=6 and L=10, so which thread depth this pin has is not clear (2019 US catalog p.2450)
+MSV26	MSV26: did you mean MSV2-6?
+MSTM5-35	MSTM5-35: L 35 mm is not listed for MSTM D 5 (2019 US catalog p.2451); listed: 10, 15, 20, 25, 30
+THS13-30	THS13-30: D 13 mm is not listed for THS (2019 US catalog p.2451); listed: 6, 8, 10, 12

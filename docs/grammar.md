@@ -48,6 +48,19 @@ A refused MGW code names the rule and the code to order. The `caps` option cover
 Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
 S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
+## misumi.cpf.set-screw-coupling
+
+`CPF<D>-<d1>-<d2>` for a sleeved set screw coupling, for example `CPF20-10-10` or `CPF25-LDC7.6-RDC9.1`. Source: MISUMI FA catalog 2019 US, p.1120.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 16, 20, 25, 32 | p.1120 size table |
+| d1, d2 | a bore the size table lists for D, written as printed, or `LDC<size>` / `RDC<size>` in 0.1 mm steps inside the printed range; d1 at most d2 | p.1120 size table and Alterations |
+
+Refused: an unlisted D or bore (naming the printed list and, inside the range, the `LDC` or `RDC` spelling), d1 larger than d2 (with the
+swapped code), `LDC` in the second place or `RDC` in the first, and the jaw and spider couplings `CPJLW` as not modeled. A missing hyphen is
+answered with the code.
+
 ## misumi.gbn.belt-2gt
 
 `GBN{L}-2GT-{W}`, for example `GBN188-2GT-60`. Source: MISUMI FA catalog 2019 US, p.1430 (High Torque Timing Belts, 2GT type).
@@ -120,6 +133,22 @@ and 991 (BGLK, BGLF).
 
 Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
 printed, without leading zeros.
+
+## misumi.bgc.bearing-housing
+
+`{type}{d}` for the thrust types, for example `BGCSB20`, and `{type}{bearing}{seal}[-NA]` for the short double types, for example
+`BGRE6000VV-NA`. Source: MISUMI FA catalog 2019 US, pp.970 (thrust) and 971 (short double bearings, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | thrust: BGCSB, BGCS, SBGCS, BGCTB, BGCT; short double: BGRE, BGSE, BGCE, each with B, nothing or a leading S | the type tables |
+| d | 7, 9, 12, 14, 17, 20, 25, 30 (SBGCS: 7 to 14) | p.970 Available Types |
+| bearing | 606, 608, 6900, 6000, 6901, 6001, 6902, 6002, 6903, 6003, 6904, 6004, 6005, 6006 (the S types: up to 6004) | p.971 |
+| seal | ZZ, VV or DD; VV not for 606 | p.971 |
+| alteration | none or NA (bearings and retaining ring not assembled; short double only) | p.971 Alterations |
+
+Refused: any other d or bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the type
+that is offered), a short double code without its seal, and any other alteration.
 
 ## misumi.bnf.nut-bracket
 
@@ -344,6 +373,49 @@ pp.620 and 621 (newest file, January 2020), 608 and 609.
 Refused: more than one alteration, WC (two matched rails), the plated RSELB types, and the carbon steel SELB types, which the newest file of p.620
 no longer prints. The refusal names the stainless steel code with the same dimensions.
 
+## misumi.fws.metal-washer
+
+`{type}-D{D}-V{V}-T{T}[-{alteration}[-{alteration}]]`, for example `FWSSC-D71-V50.0-T10.0`. Source: MISUMI FA catalog 2019 US, pp.2310 and 2311.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FWS, FWSSC, FWSSB, FWSSM, FWSSR, FWSA, FWSSA, FWSSAB, FWSBB, FWSSS, FWSSSR, FWSUS (standard); FWAS, FWASC, FWASB, FWASM, FWASR, FWSAA, FWASA, FWASS, FWASSR, FWASU (precision) | p.2310 type table |
+| D | 4-20 in 0.5 steps, 21-100 in 1 mm steps; a smaller top for the 316, aluminum and 304 precision types | pp.2310, 2311 |
+| V | 0, 2, 2.6, 3-90 in 0.5 steps; standard grade inside the D/V machining conditions, precision grade under D | pp.2310, 2311 |
+| T | 1-10 in 0.1 steps; 5-10 above D 60; at least 2 for aluminum, 316 stainless and brass | pp.2310, 2311 |
+| alteration | KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE with their printed conditions; two when one is VKC, DKC or HKC | p.2311 |
+
+Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote prints it as FWASSA), CC/WCC
+with CV/WCV, VKC with WVE, DKC with HKC, and two shape alterations (not modeled).
+
+## misumi.uwasn.round-bar-handle
+
+`{type}{L}`, for example `UWASN110`. Source: MISUMI FA catalog 2019 US, pp.3240 and 3241.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UGFN (rubber, M4 in the legs); UWASN, UWASNB, UWANSS (mounting tabs); UWANG, UWANSG (turnable pedestals, M5); USAST, USASTS (oval grip, mounting tabs) | pp.3240, 3241 type tables |
+| L | UGFN 40, 53, 70; tab types 110, 120, 125, 160, 200, 250; pedestal types 80, 100, 110, 120, 125, 160, 200, 250; oval grip types as the tab types | pp.3240, 3241 size tables |
+
+Refused: any other L (with the printed list), and UWASNSS or UWANGS, which the page prints as UWANSS and UWANSG (named in the refusal).
+UPFN, HHDS and TSPF on the same pages are not offered. USASTSS, which the page prints as USASTS, is refused by name.
+
+## misumi.dclb.stepped-spacer
+
+`{type}-D{D}-V{V}-H{H}-T{T}-L{L}` (DCLB, DCLM, DCLS, MCLB, MCLM, MCLS) and `{type}-D{D}-V{V}-L{L}` (DWSSB, DWSSM, DWSSS,
+DWSSKB, DWSSKM), for example `DCLS-D25.5-V12.5-H33.5-T10.7-L40.2` or `DWSSS-D35.5-V12.5-L58.4`. Source: MISUMI FA catalog 2019 US,
+pp.2322 and 2323.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 0.5 mm steps: 5 to 50 (stepped), 4 to 50 (grinding), DWSSKB and DWSSKM to 30 | tables |
+| V | stepped: 0.5 mm steps inside the range of the D row and at most D - 2, 4 or 6; grinding: 0, 2, 2.6, or 0.5 mm steps from 3 | tables |
+| H | 0.5 mm steps inside the range of the D row and from D + 2 to D + 6 or D + 10 | p.2323 |
+| T | 1 to 20 in 0.1 mm steps | p.2323 |
+| L | 0.1 mm steps: 1 to 50 (stepped), 1 to 50 or 100 (grinding), DWSSS from 2 | tables |
+
+Refused besides: stepped L + T over V x 8; grinding L over V x 8 (not applied to V 0) and D - V under the printed value for L.
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
@@ -461,6 +533,21 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.bgr.bearing-housing
+
+`{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with
+pilot, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BGRR, BGSR, BGCR, each with B or nothing; BARR, BASR, BACR, each also with a leading S; SBGRR, SBGSR, SBGCR | p.966 type table |
+| bearing | 623 to 6210, the printed list (square: not 6010 and 6210; BA types: up to 6204; S types: 606 to 6204) | pp.966-967 tables |
+| seal | ZZ, VV or DD; VV not for 623, 624, 605, 606; ZZ only for 6010 and 6210 | pp.966-967 |
+| alteration | none or NA (bearing and retaining ring not assembled) | p.967 Alterations |
+
+Refused: any other bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the types that
+are offered), a code without its seal, VV or DD where not offered, and any other alteration.
 
 ## misumi.fxca.cantilever-shaft
 
@@ -617,3 +704,140 @@ Refused as not modeled: the alterations FC, HL, LKC, ND and MD.
 
 Refused: a code without a color, other colors, sizes that are not listed (for 2080 the page says to use two HFC5-2040). A missing hyphen is
 answered with the code it stands for.
+
+## misumi.tbn.timing-belt
+
+`{TBN|TUN}{number}{type}-{width}`, for example `TBN210MXL-025` or `TUN210L-050`. Source: MISUMI FA catalog 2019 US, pp.1434 and 1435.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `MXL`, `XL`, `L`, `H`; `H` as `TBN` only | pp.1434, 1435 |
+| number | the belt numbers listed for the type | pp.1434, 1435 |
+| width | a width code whose column has a dot for that belt | pp.1434, 1435 |
+
+Refused: a cell with a dot and a dash (`TBN194XL` to `TBN200XL` in `050`), and XL in width `019`, which the XL table gives no width in
+mm for. `487MXL` and `240H` are drawn teeth x pitch long (989.584 and 609.6 mm), not the printed 989.56 and 609.50.
+
+## misumi.tbo.timing-belt
+
+`{type}-{belt}{width}-{teeth}`, for example `TBO-H100-1100` or `LTBJ-AT5150-800`. Source: MISUMI FA catalog 2019 US, pp.1444 (long)
+and 1445 (open end).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TBOG, TBO, HTBOG, HTBO, PTBOG, TTBO (open end); LTBJ, LTBN, LTBR (long) | pp.1444, 1445 |
+| belt | the belt types of the type: XL, L, H; S3M, S5M, S8M; P5M, P8M; T5, T10, AT5, AT10 | pp.1444, 1445 |
+| width | a listed width code; open end only where the material has a tension value | pp.1444, 1445 |
+| teeth | the printed range of the belt type, open end or long | pp.1444, 1445 |
+
+Refused: a belt type the type does not come in, an unlisted width, a dash in the tension column, teeth outside the range. A missing
+hyphen is answered with the code.
+
+## misumi.ul.round-wire-spring
+
+`{type}{D}-{L}`, for example `UL16-80` or `UTT6-35`. Source: MISUMI FA catalog 2019 US, pp.2540 and 2541.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UL, UTT | p.2540 |
+| D | outside diameter: UL 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20; UTT 3, 4, 5, 6, 8, 10, 13, 16, 20 | pp.2540 and 2541 |
+| L | free length, as listed for the type and D (`data/sizes.csv`), 5 to 80 | pp.2540 and 2541 |
+
+The alteration `-LKC` is printed and refused as not modeled.
+
+## misumi.mfj.oldham-coupling
+
+`{type}{D}-{d1}-{d2}[-KLH{b}][-KRH{b}]`, for example `MFJ44-15-20`, `MFJ55-LDC19.5-RDC21` or `MFJWK55-22-26-KLH8`. Source: MISUMI FA
+catalog 2019 US, pp.1110 and 1111.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MFJ, MFJWK (set screw), MFJC (clamping), MFJGWK (high rigidity set screw) | pp.1110, 1111 |
+| D | 44, 55, 70; MFJGWK 45, 55, 70 | the dimension tables |
+| d1, d2 | a listed bore of D, or `LDC`/`RDC` and a size in the printed range, in 0.1 mm steps (MFJGWK 1 mm); d1 at most d2 | the dimension tables and Alterations |
+| KLH, KRH | b 8 on a 22 mm bore, b 10 on a 30 mm bore; keyed types, not with LDC or RDC | Alterations |
+
+Refused: any D or bore the page does not list (the refusal names the list), LK and RK, the types MFJCLK, MFJCRK, MFJCWK, MFJCGWK and
+MFJS as not modeled. A missing hyphen is answered with the code.
+
+## misumi.geahb.spur-gear
+
+`{type}1.5-{teeth}-15-[{shape}-]{bore}`, for example `GEAB1.5-20-15-B-8` or `GEAKBG1.5-30-15-A-10N`. Source: MISUMI FA catalog 2019 US,
+pp.1480 and 1481 (Spur Gears, Pressure Angle 20 degrees, Module 1.5).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GEAHB, GEAB, GEAKB with the endings B, BB, BG or S (GEAHB, GEAHBB, GEAHBG, GEAHS, GEAB ... GEAKS) | p.1480 |
+| teeth | 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120 | p.1481 |
+| shape | A, B or K as the number of teeth and the bore allow; without it K for 12 and 13, else B | p.1480 |
+| bore | straight: whole mm in the printed range, and 6.35; keyway: N sizes in the printed range, 10K with a tapped hole | p.1480 |
+
+Refused: tooth counts p.1481 does not list, stainless steel at 15, 32 and 80 teeth, keyway bores in shape K, bore 9N, any face width
+but 15.
+
+## misumi.hblts845.extruded-bracket
+
+`{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLTSW8, HBLDSWT8-45, HBLTS845-6L, HBLTS845-6R, NBLTD8-45, HBLTD8-45, HBLUD8-45 | pp.2820 and 2821 part tables |
+| alteration | one of SET, SST, SEU, SSU, SEP, SSP, SEC on HBLDSWT8-45, NBLTD8-45, HBLTD8-45 and HBLUD8-45; C on HBLTD8-45 and HBLUD8-45 | pp.2820 and 2821 alteration tables |
+
+Refused: a code without its hand or without `-45` (the refusal gives the code meant), HBLDSWT8-45-C, any other alteration, and
+HBLTDW8-45 and HBLUDW8-45, which this generator does not make.
+
+## misumi.bch.ball-roller
+
+`{type}{No.}` for a ball roller, for example `BCHG24`, and `{type}{length}` for a ball roller unit, for example `BUHL400`. Source:
+MISUMI FA catalog 2019 US, pp.1200 and 1201.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BCHG, BCHO, BCHT, BCHW, BCHY, BCHC, BCHE, BCHH, BUHL, BUHA | pp.1200, 1201 |
+| No. | BCHG 24; BCHO 32; BCHT 42; BCHW 20, 26; BCHY 69; BCHC 40; BCHE 55; BCHH 50 | p.1201 tables |
+| length | 200, 400, 600 (BUHL and BUHA) | p.1200 table |
+
+Refused: any No. or length the page does not print for that type; the refusal names the printed list. A leading zero is refused with
+the code without it.
+
+## misumi.jpqs.locating-pin
+
+`<type><shape><D>-<P>` or `<type><shape><D>-P<P>-L<L>-B<B>`, for example `JPQSTA6-4.00` and `FPQSTA6-P4.00-L10-B5.5`, then `-RC` or
+`-LAC`. Source: MISUMI FA catalog 2019 US, pp.1580 and 1581.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPQS, SJPQS (all forms); GJPQS, CJPQS (P configurable); FPQS, GFPQS, SFPQS, CFPQS (P, L, B configurable) | p.1580 material table |
+| shape | TB round with P from the list (JPQS, SJPQS); TA round, TD diamond | pp.1580, 1581 |
+| D | the table's rows; 6T, 8T, 10T, 12T, 13T, 16T, 20T carry the smaller thread | pp.1580, 1581 |
+| P, L, B | the listed values or ranges of the D row; the diamond has a higher least L and, on some D, a lower most B | pp.1580, 1581 |
+| alteration | RC with D-P 2 or more; LAC inside its table; not both; none on TB | p.1581 |
+
+## misumi.tns.chain-tensioner
+
+`{type}{D}-Y{Y}-F{F}-L{L}` for a link bar tensioner, for example `TNSRL15-Y12-F10-L50`, and `SDPT{D}` for a slide plate, for example
+`SDPT8`. Source: MISUMI FA catalog 2019 US, p.1530.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TNSRL (black oxide), TNSNL (electroless nickel plating), SDPT (slide plate) | p.1530 |
+| D | link bar 6, 8, 10, 12, 15, 17, 20; slide plate 8, 10, 12 | p.1530 tables |
+| Y | whole mm, 7 to 50 | p.1530 Part Number table |
+| F | whole mm, 6 to 75 for D 6, 8 and 10; 10 to 75 for D 12, 15, 17 and 20 | p.1530 Part Number table |
+| L | whole mm, 30 to 200 | p.1530 Part Number table |
+
+Refused: any D, Y, F or L the page does not print (the refusal names the printed list or range), and the idler set THBS of p.1531 (not modeled).
+
+## misumi.ckz.caster
+
+`{type}{D}-{wheel}`, for example `CKZJ65-P` or `CSTUN75B-R`. Source: MISUMI FA catalog 2019 US, pp.3140 and 3141.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CKZJ (swivel), CKZK (fixed), CGZJ (low profile swivel), CSTUN (screw-in), CSTUNS (screw-in with brake) | pp.3140, 3141 |
+| D | CKZJ: 50, 65, 75, 80, 100; CKZK and CGZJ: 50, 65, 75; screw-in types: 50A, 50B, 65A, 65B, 75A, 75B (A is M12, B is M16) | size tables |
+| wheel | CKZJ and CKZK: H, P, N, D (CKZJ80 and CKZJ100: N only); CGZJ: P, N, D; screw-in types: R | size tables and the footnote on p.3140 |
+
+Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
+no b or t).

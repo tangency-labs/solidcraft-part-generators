@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "15face96f22ce6b25e52f3367149f4c1b0f948d67d11b628b91d9895d13f3f87"
+catalogue = "MISUMI FA catalog 2019 US: Extruded Brackets for HFS8-45 series extrusions"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2820.pdf"
+pages = "2820 (left page of the PDF) and 2821 (right page)"
+
+[[dimension]]
+id = 1
+item = "HBLTSW8 legs, width, thickness, hole chain and boss hole"
+value = "85, 30, 9, dia 9, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2820 Thick Brackets isometric"
+status = "labelled"
+note = "Chain 10, 30, 33, 12 from each free end; width 15 + 15. Hole axes therefore 45 and 75 from the corner."
+
+[[dimension]]
+id = 2
+item = "HBLDSWT8-45 legs, width, thickness, hole positions, seat, tabs and rounds"
+value = "90, 39, 9, 22.5, 45, 5, 10, 2, 5.5, 7.5, R1, R6"
+source = ["S1"]
+source_text = "drawing label"
+page = "2820 Triangle Brackets section, front view and isometric"
+status = "labelled"
+note = "The 7.5 runs from the outer tip of the other tab, so both kinds of tab end 5.5 past a face or tip."
+
+[[dimension]]
+id = 3
+item = "HBLTS845-6L and -6R legs, width, thickness, holes and boss hole"
+value = "51, 35, 9, 41, 17.5, 10, 12, dia 6.6, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2820 Assembly Brackets, one isometric per hand"
+status = "labelled"
+note = "The upright hole is 10 from one side face: toward +X (x = +7.5) in 6L, toward -X in 6R, in the frame of src/check.py."
+
+[[dimension]]
+id = 4
+item = "NBLTD8-45, HBLTD8-45 (one drawing for both) and HBLUD8-45 legs, width, thickness, holes and boss hole"
+value = "51/80, 75, 9/14, 41/70, 15-45-15, 12, dia 9, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2821 isometrics"
+status = "labelled"
+note = "data/flange.csv."
+
+[[dimension]]
+id = 5
+item = "Mass, applicable screws and nuts, allowable load, material, surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2820 and 2821 tables"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 6
+item = "Alteration codes and the brackets they apply to"
+value = "C, SET, SST, SEU, SSU, SEP, SSP, SEC"
+source = ["S1"]
+source_text = "printed table"
+page = "2820 alteration line (HBLDSWT8) and 2821 alteration tables"
+status = "published"
+note = "HBLDSWT8-45-C is refused: p.2821, which defines C as M5 taps in the boss hole, does not list it and it has no boss hole."
+
+[[dimension]]
+id = 7
+item = "Unprinted boss diameter, cavity walls, diagonal web, HBLUD8-45 slots and rib"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2820 and 2821 isometrics"
+status = "measured"
+note = "Each figure: line positions from the vector drawing, divided by the largest points-per-mm scale among its printed lengths in the profile plane, rounded down to 0.1 mm. For HBLTSW8 that scale comes from the short 12 dimension (0.49; the long 85 gives 0.40)."
+
+[[dimension]]
+id = 8
+item = "Unprinted HBLDSWT8-45 diagonal wall, hole, counterbore and keyhole"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2820 section and front views"
+status = "measured"
+note = "These views are to scale: largest 0.4564 points per mm."

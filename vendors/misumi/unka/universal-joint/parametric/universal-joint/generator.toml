@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "universal-joint"
+name = "MISUMI universal joints"
+license = "CC0-1.0"
+model = "universal-joint.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UNKA", "UNKW", "CSC"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."UNKA10"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 10, UNKA"
+
+[rows."UNKA12"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 12, UNKA"
+
+[rows."UNKA14"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 14, UNKA"
+
+[rows."UNKA16"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 16, UNKA"
+
+[rows."UNKA20"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 20, UNKA"
+
+[rows."UNKW10"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 10, UNKW"
+
+[rows."UNKW12"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 12, UNKW"
+
+[rows."UNKW14"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 14, UNKW"
+
+[rows."UNKW16"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 16, UNKW"
+
+[rows."UNKW20"]
+source = "S1"
+page = "2019 US p.1130"
+status = "needs_review"
+note = "Printed row d 20, UNKW"
