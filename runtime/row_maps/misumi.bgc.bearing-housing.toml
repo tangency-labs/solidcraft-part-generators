@@ -1,0 +1,47 @@
+[[rows]]
+designs = ["thrust"]
+data = "thrust.csv"
+find = '{replace(row, "d", "")}'
+[rows.values]
+bore_d = "key"
+outer_d = "D"
+shaft_dz = "dz"
+thrust_d = "D1"
+pocket_d = "D2"
+pilot_d = "D3"
+length_b = "B"
+outer_h = "H"
+width_w = "W"
+thick_t = "T"
+step_t = "T1"
+screw_b = "B1"
+pitch_a = "A"
+pitch_f = '0 if F == "" else F'
+tap_m = "thread(M)"
+tap_d2 = "d2"
+cbore_d = "d1"
+cbore_h = "H1"
+
+[[rows]]
+designs = ["short-double"]
+data = "short-double.csv"
+find = '{replace(row, "B", "")}'
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+bearing_b = "B"
+outer_h = "H"
+width_w = "W"
+thick_t = "T"
+flange_t = "T1"
+relief_d = "dh"
+spigot_d = "D1"
+pcd = "PCD"
+square_k = "K"
+pitch_a = "A"
+pitch_f = '0 if F == "" else F'
+tap_m = "thread(M)"
+tap_d2 = "d2"
+cbore_d = "d1"
+cbore_h = "H1"
+ring_t = 'cell("appearance.csv", "value", "name", "ring_t_19" if D <= 19 else "ring_t_32" if D <= 32 else "ring_t_47" if D <= 47 else "ring_t_62")'

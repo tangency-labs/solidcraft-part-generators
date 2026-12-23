@@ -1,0 +1,237 @@
+# The two size tables of the spread: thrust types (p.970, left half) and short double types (p.971, right half).
+
+[[table]]
+csv = "data/thrust.csv"
+source = "S1"
+page = 970
+row_page = 970
+pdf_page = 1
+key_template = "{bearing}"
+row_pattern = 'NKXZ\d+'
+key_header = "Bearing Used"
+region = [40, 335, 560, 472]
+header_y = [455, 470]
+body_y = [336, 452]
+key_x = [495, 560]
+shared_distance = 60
+merged_columns = ["D_upper", "B", "W", "T", "T1", "B1", "F", "M", "d1", "H1", "D3_upper"]
+anchors = ["Type"]
+[table.columns]
+"key" = "d"
+"D" = "D"
+"D_upper" = "DT"
+"B" = "B"
+"H" = "H"
+"W" = "W"
+"T" = "T"
+"dz" = "dz"
+"D1" = "D1"
+"D2" = "D2"
+"D3" = "D3"
+"D3_upper" = "D3T"
+"T1" = "T1"
+"B1" = "B1"
+"A" = "A"
+"F" = "F"
+"M" = "M"
+"d1" = "d1"
+"H1" = "H1"
+[table.header_x]
+"D" = [144, 148]
+"D_upper" = [162, 180]
+"D3" = [325, 329]
+"D3_upper" = [344, 362]
+[table.value_templates]
+"D_upper" = "+{D_upper}0"
+"D3_upper" = "{D3_upper}{D3_lower}"
+"M" = "{M}({d2})"
+[table.rules."D_upper"]
+multiline = true
+[table.rules."D3_upper"]
+multiline = true
+[table.rules."M"]
+multiline = true
+[table.rules."F"]
+empty_dash = "\u0160"
+
+[[table]]
+csv = "data/short-double.csv"
+source = "S1"
+page = 971
+row_page = 971
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '6\d{2,3}'
+key_header = "Bearing No."
+region = [660, 285, 1110, 437]
+header_y = [428, 431]
+body_y = [288, 421]
+key_x = [670, 700]
+shared_distance = 60
+merged_columns = ["d", "D_upper", "D1_upper", "M", "d1", "H1"]
+anchors = ["Seal", "F", "M (Coarse)"]
+[table.columns]
+"d" = "d"
+"D" = "D"
+"D_upper" = "DT"
+"B" = "B"
+"H" = "H"
+"W" = "W"
+"T" = "T"
+"T1" = "T1"
+"dh" = "dh"
+"D1" = "D1g"
+"D1_upper" = "D1T"
+"PCD" = "P.C.D."
+"K" = "K"
+"A" = "A"
+"M" = "M (Coarse)"
+"d1" = "d1"
+"H1" = "H1"
+[table.header_bands]
+"Seal" = [424, 427]
+"M (Coarse)" = [431, 434]
+"@D_upper" = [424, 427]
+"@D1_upper" = [424, 427]
+[table.header_x]
+"D_upper" = [782, 800]
+"D" = [764, 768]
+"D1" = [916, 920]
+"D1_upper" = [933, 955]
+"A" = [1011, 1016]
+[table.value_templates]
+"D_upper" = "+{D_upper}0"
+"D1_upper" = "{D1_upper}{D1_lower}"
+"M" = "{M}({d2})"
+[table.rules."D_upper"]
+multiline = true
+[table.rules."D1_upper"]
+multiline = true
+[table.rules."M"]
+multiline = true
+
+[[table]]
+csv = "data/short-double.csv"
+source = "S1"
+page = 971
+row_page = 971
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '6\d{2,3}'
+key_header = "Bearing No."
+region = [660, 285, 1110, 437]
+header_y = [428, 431]
+body_y = [288, 415]
+key_x = [670, 700]
+shared_distance = 60
+merged_columns = ["F"]
+anchors = ["K", "M (Coarse)"]
+[table.columns]
+"F" = "F"
+[table.header_bands]
+"M (Coarse)" = [431, 434]
+[table.header_x]
+"F" = [1030, 1035]
+[table.value_templates]
+[table.rules."F"]
+empty_dash = "\u0160"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "D3_lower"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "d2"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "bearing"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/short-double.csv"
+column = "D1_lower"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/short-double.csv"
+column = "d2"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/short-double.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "housing_material"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "bearing_material"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw_material"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "words and availability dots; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/seals.csv"
+column = "name"
+reason = "words; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/seals.csv"
+column = "not_for"
+reason = "words; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/seals.csv"
+column = "bearing_material"
+reason = "words; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a number printed on the drawing, not in a table; pinned in tests/test_misumi_bgc.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "design"
+reason = "the design that uses the row, not a printed value"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "applies_to"
+reason = "not printed by MISUMI: appearance"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "not printed by MISUMI: appearance"

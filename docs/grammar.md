@@ -79,6 +79,22 @@ and 991 (BGLK, BGLF).
 Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
 printed, without leading zeros.
 
+## misumi.bgc.bearing-housing
+
+`{type}{d}` for the thrust types, for example `BGCSB20`, and `{type}{bearing}{seal}[-NA]` for the short double types, for example
+`BGRE6000VV-NA`. Source: MISUMI FA catalog 2019 US, pp.970 (thrust) and 971 (short double bearings, retained).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | thrust: BGCSB, BGCS, SBGCS, BGCTB, BGCT; short double: BGRE, BGSE, BGCE, each with B, nothing or a leading S | the type tables |
+| d | 7, 9, 12, 14, 17, 20, 25, 30 (SBGCS: 7 to 14) | p.970 Available Types |
+| bearing | 606, 608, 6900, 6000, 6901, 6001, 6902, 6002, 6903, 6003, 6904, 6004, 6005, 6006 (the S types: up to 6004) | p.971 |
+| seal | ZZ, VV or DD; VV not for 606 | p.971 |
+| alteration | none or NA (bearings and retaining ring not assembled; short double only) | p.971 Alterations |
+
+Refused: any other d or bearing (the refusal names the printed list), a type with a dash in the Available Types table (with the type
+that is offered), a short double code without its seal, and any other alteration.
+
 ## misumi.lmu.linear-bushing
 
 `{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).
