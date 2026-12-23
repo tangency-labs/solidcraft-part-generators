@@ -1,0 +1,82 @@
+# One code of every row the recipe holds (D, Ds and shoulder form), the types in turn.
+SCSBR3-5
+SCSBS3-5
+SSCSBR3-6
+SSCSBS3-6
+SSCSBR4-6
+SSCSBS4-6
+SCSRAW4-7
+SCSSAW4-7
+PSCSBR5-7
+PSCSBS5-7
+PSCSBR5-8
+PSCSBS5-8
+SCSBR6-8
+SCSBS6-8
+SCSRAW6-9
+SCSSAW6-9
+SSCSBR8-11
+SSCSBS8-11
+PSCSBR8-12
+PSCSBS8-12
+SSCSBR10-13
+SSCSBS10-13
+SCSRAW10-14
+SCSSAW10-14
+SCSBR10-16
+SCSBS10-16
+PSCSBR12-15
+PSCSBS12-15
+SSCSBR12-16
+SSCSBS12-16
+SCSRAW12-18
+SCSSAW12-18
+SCSBR15-18
+SCSBS15-18
+PSCSBR15-19
+PSCSBS15-19
+SSCSBR15-21
+SSCSBS15-21
+PSCSBS17-20
+SCSBS17-21
+PSCSBS17-23
+PSCSBR20-23
+PSCSBS20-23
+SCSBR20-24
+SCSSAW20-24
+PSCSBR20-27
+SCSBS20-27
+PSCSBR25-28
+PSCSBS25-28
+SCSRAW25-29
+SSCSBS25-29
+SCSBR25-31
+SCSSAW25-31
+PSCSBR25-32
+SCSBS25-32
+SSCSBR30-33
+SSCSBS30-33
+SCSBR30-35
+SCSBS30-35
+SCSBR30-38
+SCSSAW30-38
+SSCSBS35-38
+SCSBS35-41
+PSCSBS35-43
+SSCSBS40-43
+SCSBS40-45
+PSCSBS40-48
+SCSBS20-23-YC
+
+# Refused.
+!SCSBS9-12  # D 9 mm is not listed (2019 US catalog p.344); listed: 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40
+!SCSBS8-10  # Ds 10 mm is not listed for D 8 (2019 US catalog p.344); listed: 11, 12
+!SCSBR17-20  # D 17 is printed in ( ), not available for the short shoulder types (2019 US catalog p.344); offered for this size: SCSBS17-20, PSCSBS17-20
+!PSCSBR3-6  # PSCSBR is not offered for D 3 Ds 6, the table prints a dash (2019 US catalog p.344); offered for this size: SCSBR3-6, SCSBS3-6, SSCSBR3-6, SSCSBS3-6
+!SSCSBS17-20  # SSCSBS is not offered for D 17 Ds 20, the table prints a dash (2019 US catalog p.344); offered for this size: SCSBS17-20, PSCSBS17-20
+!PSCSBS40-43  # PSCSBS is not offered for D 40 Ds 43, the table prints a dash (2019 US catalog p.344); offered for this size: SCSBS40-43, SSCSBS40-43
+!SCSRAW3-5  # Ds 5 is marked *, not available for SCSRAW or SCSSAW (2019 US catalog p.344); offered for this size: SCSBR3-5, SCSBS3-5, PSCSBR3-5, PSCSBS3-5, SSCSBR3-5, SSCSBS3-5
+!SCSSAW30-33  # Ds 33 is marked *, not available for SCSRAW or SCSSAW (2019 US catalog p.344); offered for this size: SCSBR30-33, SCSBS30-33, PSCSBR30-33, PSCSBS30-33, SSCSBR30-33, SSCSBS30-33
+!SCSRAW4-7-YC  # the thread lock alteration YC is not offered for SCSRAW or SCSSAW (2019 US catalog p.344); order SCSRAW4-7
+!SCSBS12  # Ds is missing; offered: SCSBS12-15, SCSBS12-16, SCSBS12-18
+!SCSBS1218  # did you mean SCSBS12-18?
