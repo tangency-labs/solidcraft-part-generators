@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -43,7 +43,7 @@ Data tables (every row cites a source id and page):
 - `data/near.csv`: 25 rows
 - `data/straight.csv`: 4 rows
 
-Sources hash: `sha256:b4e1b333589afd66440fdf29db2aaa509ce590c60cc055a0d260ed26206d3273` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:334addc1fc3b3e83357c446dad92494cf3f643c1c4c3af90027255af2f7542f5` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -52,7 +52,7 @@ Sources hash: `sha256:b4e1b333589afd66440fdf29db2aaa509ce590c60cc055a0d260ed2620
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -62,6 +62,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The whole linkage is appearance, approximate: the uprights, the pivot block and the handle grip are plain blocks, and link plates, pivot pins and nuts are not modeled. The clamp is shown closed; the open positions and their printed heights and reaches are not modeled.
 - The position of the spindle along the arm (except MC01-1, MC01-S1, MC04-7 and MC04-S7) and every size named in the column scaled of data/*.csv are readings of the drawing (appearance, approximate), never dimension-checked.
 - Heads and rubber pads of the spindle bolts are appearance, approximate. MC01-S3 and MC01-S4 are drawn without a rubber pad, as the page notes; the length of their stainless bolt is not printed.
+- The inner end of an arm slot is drawn pointed on several types; it is modeled round, beyond the printed straight length. The bends of the arms are not drawn.
+- The height of a bolt head or pad above the base is a reading of the drawing where no length is printed; never checked.
+- Slot lengths in parentheses are reference dimensions.
 - Stainless types share the drawing of the carbon steel types.
 - Handle lengths in parentheses are reference dimensions.
 - Corner rounds and bends of the base plates are not drawn.
@@ -74,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mc01.toggle-clamp",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b4e1b333589afd66440fdf29db2aaa509ce590c60cc055a0d260ed26206d3273"
+  "sources_hash": "sha256:334addc1fc3b3e83357c446dad92494cf3f643c1c4c3af90027255af2f7542f5"
 }
 ```
 
