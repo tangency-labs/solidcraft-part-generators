@@ -1,0 +1,19 @@
+== HBLSS5-SST
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.2700]
+PASS      far left end face, +X                            spec         7  got     7.0000  +-0.005  [S1 2019 US p.2700]
+PASS      near right end face, -X                          spec        -7  got    -7.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot tip, +Y                                     spec        20  got    20.0000  +-0.005  [S1 2019 US p.2700]
+PASS      back of the upright, -Y                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2700]
+PASS      upright tip, +Z                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.2700]
+PASS      underside of the foot, -Z                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot thickness 3: inner face over the underside  spec       yes  got        yes           [S1 2019 US p.2700]
+GAP       upright thickness                                spec         3  got     3.0000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      foot holes of dia 5.5                            spec         1  got          1           [S1 2019 US p.2700]
+PASS      upright holes of dia 5.5                         spec         1  got          1           [S1 2019 US p.2700]
+PASS      no other round face                              spec         2  got          2           [S1 2019 US p.2700]
+PASS      upright hole 1 from the far left end (+X)        spec         7  got     7.0000  +-0.005  [S1 2019 US p.2700]
+PASS      last upright hole from the near right end (-X)   spec         7  got     7.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot holes from the back of the upright: 15      spec       yes  got        yes           [S1 2019 US p.2700] found [15.0]
+PASS      upright holes over the underside: 10             spec       yes  got        yes           [S1 2019 US p.2700] found [10.0]
+PASS      foot hole 1 from the far left end (+X)           spec         7  got     7.0000  +-0.005  [S1 2019 US p.2700] drawn in line with the upright hole
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,0 +1,15 @@
+PBT8	PBT8: D 8 is not a listed size of PBT (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBT10?
+PBRSX30	PBRSX30: D 30 is not printed for PBRSX (2019 US catalog p.1050); did you mean PBRS30?
+HBT8	HBT8: D 8 is not printed for HBT (2019 US catalog p.1050); did you mean HBR8?
+HBRS8	HBRS8: D 8 is not printed for HBRS (2019 US catalog p.1050); did you mean HBR8?
+HBRSX8	HBRSX8: D 8 is not printed for HBRSX (2019 US catalog p.1050); did you mean HBR8?
+HBRSX30	HBRSX30: D 30 is not printed for HBRSX (2019 US catalog p.1050); did you mean HBRS30?
+PBR22	PBR22: D 22 is not a listed size of PBR (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBR20 or PBR25?
+PBR015	PBR015: D 015 is not a listed size of PBR (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean PBR15?
+HBT35	HBT35: D 35 is not a listed size of HBT (2019 US catalog p.1050); listed: 10, 12, 15, 17, 20, 25, 30; did you mean HBT30?
+PDR10	PDR10: D 10 is not a listed size of PDR (2019 US catalog p.1051); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean PDR12?
+PDB55	PDB55: D 55 is not a listed size of PDB (2019 US catalog p.1051); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean PDB50?
+PDRCP35	PDRCP35: D 35 is not printed for PDRCP (2019 US catalog p.1051); did you mean PDR35?
+PDRCP50	PDRCP50: D 50 is not printed for PDRCP (2019 US catalog p.1051); did you mean PDR50?
+PBR15-LTP	PBR15-LTP: no alteration or suffix is printed for PBR (2019 US catalog p.1050); did you mean PBR15?
+PDR15X	PDR15X: no alteration or suffix is printed for PDR (2019 US catalog p.1051); did you mean PDR15?

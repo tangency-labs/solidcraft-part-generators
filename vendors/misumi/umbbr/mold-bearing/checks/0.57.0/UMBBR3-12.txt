@@ -1,0 +1,24 @@
+== UMBBR3-12
+PASS      two closed bodies (tire, bearing)                    spec         2  got          2           [S1 2019 US p.1170]
+PASS      tire side face at x = 0                              spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      B width of the tire                                  spec         3  got     3.0000  +-0.002  [S1 2019 US p.1170] shape A, printed +-0.2; side face to side face
+PASS      D over the crown (Y)                                 spec        12  got    12.0000  +-0.002  [S1 2019 US p.1170] shape A, printed +-0.1
+PASS      D over the crown (Z)                                 spec        12  got    12.0000  +-0.002  [S1 2019 US p.1170] shape A, printed +-0.1
+PASS      d bore of the bearing                                spec         3  got     3.0000  +-0.002  [S1 2019 US p.1170] smallest cylinder of the bearing
+PASS      D1 outside of the bearing                            spec         7  got     7.0000  +-0.002  [S1 2019 US p.1170] largest cylinder of the bearing
+PASS      D1 bore of the tire around the bearing               spec         7  got     7.0000  +-0.002  [S1 2019 US p.1170] largest cylinder of the tire
+PASS      cylinders of the tire                                spec         1  got          1           [S1 2019 US p.1170] the bore D1
+PASS      B width of the bearing                               spec         3  got     3.0000  +-0.002  [S1 2019 US p.1170] the bearing ends in the side faces of the tire
+PASS      tire beyond the bearing, x = 0 side                  spec         0  got     0.0000  +-0.002  [S1 2019 US p.1170] the bearing is centered, as drawn
+PASS      tire beyond the bearing, x = B side                  spec         0  got     0.0000  +-0.002  [S1 2019 US p.1170] the bearing is centered, as drawn
+PASS      D1 bore of the tire ends at the bearing, x = 0 side  spec         0  got     0.0000  +-0.002  [S1 2019 US p.1170]
+PASS      D1 bore of the tire ends at the bearing, x = B side  spec         3  got     3.0000  +-0.002  [S1 2019 US p.1170]
+PASS      R crown, x = 0 side                                  spec         5  got     5.0000  +-0.05   [S1 2019 US p.1170] from the top in the middle of the width and the circle in the side face
+PASS      R crown, x = B side                                  spec         5  got     5.0000  +-0.05   [S1 2019 US p.1170] from the top in the middle of the width and the circle in the side face
+PASS      edges on the crown between the side faces            spec         0  got          0           [S1 2019 US p.1170] one arc R from side face to side face
+PASS      r round at the bore, x = 0 side, radial              spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
+PASS      r round at the bore, x = 0 side, axial               spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
+PASS      r round at the bore, x = B side, radial              spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
+PASS      r round at the bore, x = B side, axial               spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
+GAP       balls, cage, shields, ring lands                     spec not printed  got          -           [S1 2019 US p.1170] not modeled; never checked
+21/21 passed, 1 declared gap (GAP rows: shown, not counted)

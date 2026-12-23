@@ -1,0 +1,32 @@
+== PXSP6
+PASS      closed bodies                                            spec      Main  got       Main           [S1 2019 US p.1771]
+PASS      pin tip at x = 0                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1771]
+PASS      B pin diameter                                           spec      5.97  got     5.9700  +-0.010001 [S1 2019 US p.1771] printed limits 5.96 to 5.98 mm
+PASS      B pin where it leaves the body face                      spec      5.97  got     5.9700  +-0.010001 [S1 2019 US p.1771] printed limits 5.96 to 5.98 mm
+PASS      S body face from the pin tip                             spec         6  got     6.0000  +-0.005  [S1 2019 US p.1771] faces down, away from the lever or knob
+PASS      flat pin tip at x = 0                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1771]
+PASS      B at the pin tip                                         spec      5.97  got     5.9700  +-0.010001 [S1 2019 US p.1771] printed limits 5.96 to 5.98 mm
+PASS      42 block height                                          spec        42  got    42.0000  +-0.005  [S1 2019 US p.1771]
+PASS      6 pin axis to the free side of the block, on the left    spec         6  got     6.0000  +-0.005  [S1 2019 US p.1771] pin down, seen from the knob
+PASS      20 plate edge, on the right                              spec        14  got    14.0000  +-0.005  [S1 2019 US p.1771] 20 less 6 from the pin axis
+PASS      12 block across: its wall above the plate                spec         6  got     6.0000  +-0.005  [S1 2019 US p.1771] 12 less 6
+PASS      4 catch piece beyond the block, on the left              spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771]
+PASS      6 pin axis to the back face                              spec         6  got     6.0000  +-0.005  [S1 2019 US p.1771]
+PASS      4 plate thickness                                        spec         4  got     4.0000  +-0.005  [S1 2019 US p.1771] from the back face
+PASS      12 block depth                                           spec        12  got    12.0000  +-0.005  [S1 2019 US p.1771] from the back face
+PASS      6 collar in front of the block                           spec        18  got    18.0000  +-0.005  [S1 2019 US p.1771] from the back face
+PASS      34.5 back face to the knob front                         spec      34.5  got    34.5000  +-0.005  [S1 2019 US p.1771] from the back face
+PASS      2 holes of diameter 4.5                                  spec         2  got          2           [S1 2019 US p.1771]
+PASS      lower hole above the lower face                          spec         6  got     6.0000  +-0.005  [S1 2019 US p.1771]
+PASS      lower hole from the pin axis, toward the plate           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771]
+PASS      upper hole above the lower face                          spec        36  got    36.0000  +-0.005  [S1 2019 US p.1771]
+PASS      upper hole from the pin axis, toward the plate           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771]
+PASS      knob rim of diameter 18                                  spec         1  got          1           [S1 2019 US p.1771]
+PASS      28 lower face to the knob axis                           spec        28  got    28.0000  +-0.005  [S1 2019 US p.1771]
+PASS      knob axis from the pin axis                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1771]
+GAP       round of the collar                                      spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+GAP       height, length and hook of the catch piece               spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+GAP       knob hub, shaft and rim thickness, finger under the hub  spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+GAP       corners of the plate, chamfers, collar screws            spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+PASS      threads                                                  spec         0  got          0           [S1 2019 US p.1771]
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

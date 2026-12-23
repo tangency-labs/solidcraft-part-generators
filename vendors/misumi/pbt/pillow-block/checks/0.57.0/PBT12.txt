@@ -1,0 +1,40 @@
+== PBT12
+PASS      closed bodies                                                               spec Bearing, Housing  got Bearing, Housing           [S1 2019 US p.1050]
+PASS      L overall length: y from                                                    spec     -35.5  got   -35.5000  +-0.005  [S1 2019 US p.1050]
+PASS      L overall length: y to                                                      spec      35.5  got    35.5000  +-0.005  [S1 2019 US p.1050]
+PASS      base to H1 housing top: z from                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      base to H1 housing top: z to                                                spec        38  got    38.0000  +-0.005  [S1 2019 US p.1050]
+PASS      t foot thickness: upright corner edges                                      spec         4  got          4           [S1 2019 US p.1050]
+PASS      t foot thickness: lower end                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      t foot thickness: upper end                                                 spec         6  got     6.0000  +-0.005  [S1 2019 US p.1050] the corner that is farthest off
+PASS      A foot depth along the shaft: x from                                        spec        -8  got    -8.0000  +-0.005  [S1 2019 US p.1050]
+PASS      A foot depth along the shaft: x to                                          spec         8  got     8.0000  +-0.005  [S1 2019 US p.1050]
+PASS      D bearing bore                                                              spec        12  got    12.0000  +-0.005  [S1 2019 US p.1050] the smallest cylinder along the shaft
+PASS      bore axis: y                                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      H base to the shaft axis                                                    spec        19  got    19.0000  +-0.005  [S1 2019 US p.1050]
+PASS      bearing center in the middle of the foot                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050] the middle of the outer ring
+PASS      B inner ring width                                                          spec      14.5  got    14.5000  +-0.005  [S1 2019 US p.1050]
+PASS      S bearing center to the inner ring end away from the collar (-x)            spec         4  got     4.0000  +-0.005  [S1 2019 US p.1050]
+PASS      B - S bearing center to the collar end (+x)                                 spec      10.5  got    10.5000  +-0.005  [S1 2019 US p.1050]
+PASS      housing bore around the bearing, on the shaft axis                          spec         1  got          1           [S1 2019 US p.1050]
+PASS      set screws                                                                  spec         2  got          2           [S1 2019 US p.1050]
+PASS      set screw thread M3x0.35                                                    spec       yes  got        yes           [S1 2019 US p.1050] M3x0.35
+PASS      set screws in the collar (+x of the bearing center)                         spec       yes  got        yes           [S1 2019 US p.1050]
+PASS      set screws straight up (away from the base, or toward an ear)               spec         1  got          1           [S1 2019 US p.1050]
+PASS      set screws to the lower left seen from the collar                           spec         1  got          1           [S1 2019 US p.1050]
+PASS      angle between the set screws, degrees                                       spec       120  got   120.0000  +-0.01   [S1 2019 US p.1050]
+PASS      other threads                                                               spec         0  got          0           [S1 2019 US p.1050]
+PASS      2-d holes                                                                   spec         2  got          2           [S1 2019 US p.1050]
+PASS      d hole at y -: diameter                                                     spec         7  got     7.0000  +-0.005  [S1 2019 US p.1050]
+PASS      L1/2 hole at y -: y                                                         spec       -28  got   -28.0000  +-0.005  [S1 2019 US p.1050]
+PASS      hole at y -: x                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      d hole at y +: diameter                                                     spec         7  got     7.0000  +-0.005  [S1 2019 US p.1050]
+PASS      L1/2 hole at y +: y                                                         spec        28  got    28.0000  +-0.005  [S1 2019 US p.1050]
+PASS      hole at y +: x                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+GAP       cast contour, fillets, recesses and grease nipple                           spec not printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       housing depth and width, pad width, raised housing diameter and ear width   spec scaled from the drawing  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       bearing outside diameter, outer ring width and inner ring outside diameter  spec scaled from the drawing  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       balls, cage, seals and spherical seat                                       spec not printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+32/32 passed, 6 declared gaps (GAP rows: shown, not counted)

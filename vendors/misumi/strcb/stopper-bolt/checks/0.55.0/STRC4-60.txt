@@ -1,0 +1,22 @@
+== STRC4-60
+PASS      closed bodies                                               spec         1  got          1           [S1 2019 US p.1697]
+PASS      outer end face at x = 0                                     spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1697] the tip is at the far end
+PASS      M diameter under the thread                                 spec         4  got     4.0000  +-0.002  [S1 2019 US p.1697]
+PASS      H outer head face to the head underside                     spec       2.8  got     2.8000  +-0.002  [S1 2019 US p.1697]
+PASS      L head underside to the tip                                 spec        60  got    60.0000  +-0.002  [S1 2019 US p.1697]
+PASS      r round under the head                                      spec       0.2  got     0.2000  +-0.002  [S1 2019 US p.1697]
+PASS      r round reaches the shank                                   spec       0.2  got     0.2000  +-0.002  [S1 2019 US p.1697]
+PASS      B across the flats of the head                              spec         7  got     7.0000  +-0.002  [S1 2019 US p.1697]
+GAP       (C) across the corners of the head                          spec       8.1  got     8.0829           [S1 2019 US p.1697] DECLARED GAP: a reference dimension in parentheses
+PASS      chamfer on the outer head face starts at diameter B         spec         7  got     7.0000  +-0.002  [S1 2019 US p.1697]
+PASS      30 degree chamfer on the outer head face                    spec        30  got    30.0000  +-0.01   [S1 2019 US p.1697]
+GAP       tip chamfer leg along the axis                              spec       0.3  got     0.3000           [S1 2019 US p.1697] DECLARED GAP: no size is printed; scaled from the drawing
+GAP       tip chamfer leg across the axis                             spec       0.5  got     0.5000           [S1 2019 US p.1697] DECLARED GAP: no size is printed; scaled from the drawing
+PASS      chamfer on the tip end only                                 spec       yes  got        yes           [S1 2019 US p.1697] drawn, no angle printed
+PASS      one thread on the part                                      spec         1  got          1           [S1 2019 US p.1697]
+PASS      thread M4 x 0.7                                             spec       yes  got        yes           [S1 2019 US p.1697] the thread reads M4
+PASS      the thread ends at the tip end of the full thread diameter  spec       yes  got        yes           [S1 2019 US p.1697]
+PASS      (l) head underside to the start of the thread               spec       2.1  got     2.1000  +-0.002  [S1 2019 US p.1697]
+PASS      B1 across the flats of the socket                           spec         2  got     2.0000  +-0.002  [S1 2019 US p.1697]
+PASS      socket depth from the end face                              spec       2.2  got     2.2000  +-0.002  [S1 2019 US p.1697] the cone under it is not modeled
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

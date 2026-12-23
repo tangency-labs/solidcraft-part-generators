@@ -1,0 +1,26 @@
+AJST7-25	AJST7-25: M7 is not listed for AJST (2019 US catalog p.1710); listed: 3, 4, 5, 6, 8, 10, 12, 16
+AJSTS12-30	AJSTS12-30: M12 is not offered as AJSTS (2019 US catalog p.1710); offered: AJST12-30, AJSTM12-30
+AJSTF3-20	AJSTF3-20: M3 is not offered as AJSTF (2019 US catalog p.1710); offered: AJST3-20, AJSTM3-20, AJSTS3-20
+AJSTFS16-50	AJSTFS16-50: M16 is not offered as AJSTFS (2019 US catalog p.1710); offered: AJST16-50, AJSTM16-50
+AJSTC10-30	AJSTC10-30: M10 is not listed for AJSTC (2019 US catalog p.1710); listed: 4, 5, 6, 8
+AJSTR3-20	AJSTR3-20: M3 is not listed for AJSTR (2019 US catalog p.1711); listed: 4, 5, 6, 8
+AJKTNS10-50	`AJKTNS10-50` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJKTNF16-50	`AJKTNF16-50` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJKTNS3-20	`AJKTNS3-20` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJSTK10-25	AJSTK10-25: M10 is not listed for AJSTK (2019 US catalog p.1711); listed: 3, 4, 5, 6, 8
+AJST8-15	AJST8-15: L 15 mm is outside the printed range 20 to 100 mm for M8 (2019 US catalog p.1710)
+AJST3-50	AJST3-50: L 50 mm is outside the printed range 10 to 45 mm for M3 (2019 US catalog p.1710)
+AJSTK4-35	AJSTK4-35: L 35 mm is outside the printed range 10 to 30 mm for M4 (2019 US catalog p.1711)
+AJKTN8-105	`AJKTN8-105` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJST8-27	AJST8-27: L is offered in 5 mm steps (2019 US catalog p.1710); did you mean AJST8-25 or AJST8-30?
+AJSTR4-12	AJSTR4-12: L is offered in 5 mm steps (2019 US catalog p.1711); did you mean AJSTR4-10 or AJSTR4-15?
+AJST8-25.5	AJST8-25.5: L 25.5 is not a whole number of millimeters, such as 25 (2019 US catalog p.1710)
+AJST8-025	AJST8-025: L 025 is not a whole number of millimeters, such as 25 (2019 US catalog p.1710)
+AJST825	AJST825: did you mean AJST8-25?
+AJKTN1080	`AJKTN1080` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJSTK425	AJSTK425: did you mean AJSTK4-25?
+AJST-MF8-25	AJST-MF8-25: did you mean AJSTMF8-25?
+AJSTK-S4-25	AJSTK-S4-25: did you mean AJSTKS4-25?
+AJST8	`AJST8` is not a MISUMI adjusting bolts with a knurled knob: AJKTN and AJSTK types ordering code
+AJKTNFS8-30	`AJKTNFS8-30` is not a MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types ordering code
+AJSTRM4-20	`AJSTRM4-20` is not a MISUMI adjusting bolts with a knurled knob: AJKTN and AJSTK types ordering code

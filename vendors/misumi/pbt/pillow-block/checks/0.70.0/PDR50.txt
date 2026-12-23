@@ -1,0 +1,43 @@
+== PDR50
+PASS      closed bodies                                                               spec Bearing, Housing  got Bearing, Housing           [S1 2019 US p.1051]
+PASS      L overall length: y from                                                    spec      -103  got  -103.0000  +-0.005  [S1 2019 US p.1051]
+PASS      L overall length: y to                                                      spec       103  got   103.0000  +-0.005  [S1 2019 US p.1051]
+PASS      base to H1 housing top: z from                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1051]
+PASS      base to H1 housing top: z to                                                spec       114  got   114.0000  +-0.005  [S1 2019 US p.1051]
+PASS      t foot thickness: upright corner edges                                      spec         4  got          4           [S1 2019 US p.1051]
+PASS      t foot thickness: lower end                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1051]
+PASS      t foot thickness: upper end                                                 spec        22  got    22.0000  +-0.005  [S1 2019 US p.1051] the corner that is farthest off
+PASS      A foot depth along the shaft: x from                                        spec       -30  got   -30.0000  +-0.005  [S1 2019 US p.1051]
+PASS      A foot depth along the shaft: x to                                          spec        30  got    30.0000  +-0.005  [S1 2019 US p.1051]
+PASS      D bearing bore                                                              spec        50  got    50.0000  +-0.005  [S1 2019 US p.1051] the smallest cylinder along the shaft
+PASS      bore axis: y                                                                spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1051]
+PASS      H base to the shaft axis                                                    spec      57.2  got    57.2000  +-0.005  [S1 2019 US p.1051]
+PASS      bearing center in the middle of the foot                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1051] the middle of the outer ring
+PASS      B inner ring width                                                          spec      51.6  got    51.6000  +-0.005  [S1 2019 US p.1051]
+PASS      S bearing center to the inner ring end away from the collar (-x)            spec        19  got    19.0000  +-0.005  [S1 2019 US p.1051]
+PASS      B - S bearing center to the collar end (+x)                                 spec      32.6  got    32.6000  +-0.005  [S1 2019 US p.1051]
+PASS      housing bore around the bearing, on the shaft axis                          spec         1  got          1           [S1 2019 US p.1051]
+PASS      set screws                                                                  spec         2  got          2           [S1 2019 US p.1051]
+PASS      set screw thread M10x1.25                                                   spec       yes  got        yes           [S1 2019 US p.1051] M10x1.25
+PASS      set screws in the collar (+x of the bearing center)                         spec       yes  got        yes           [S1 2019 US p.1051]
+PASS      set screws straight up (away from the base, or toward an ear)               spec         1  got          1           [S1 2019 US p.1051]
+PASS      set screws to the lower left seen from the collar                           spec         1  got          1           [S1 2019 US p.1051]
+PASS      other threads                                                               spec         0  got          0           [S1 2019 US p.1051]
+PASS      round slot ends                                                             spec         4  got          4           [S1 2019 US p.1051]
+PASS      d slot at y -: width                                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1051]
+PASS      d1 slot at y -: length along L                                              spec        25  got    25.0000  +-0.005  [S1 2019 US p.1051]
+PASS      L1/2 slot at y -: middle                                                    spec     -79.5  got   -79.5000  +-0.005  [S1 2019 US p.1051]
+PASS      slot at y -: x                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1051]
+PASS      d slot at y +: width                                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1051]
+PASS      d1 slot at y +: length along L                                              spec        25  got    25.0000  +-0.005  [S1 2019 US p.1051]
+PASS      L1/2 slot at y +: middle                                                    spec      79.5  got    79.5000  +-0.005  [S1 2019 US p.1051]
+PASS      slot at y +: x                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1051]
+GAP       cast contour, fillets, recesses and grease nipple                           spec not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       housing depth and width, pad width, raised housing diameter and ear width   spec scaled from the drawing  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       bearing outside diameter, outer ring width and inner ring outside diameter  spec scaled from the drawing  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       balls, cage, seals and spherical seat                                       spec not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       angle between the set screws                                                spec drawn 135 degrees, not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+GAP       shape of the slot ends                                                      spec no view from above; round ends assumed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
+33/33 passed, 8 declared gaps (GAP rows: shown, not counted)

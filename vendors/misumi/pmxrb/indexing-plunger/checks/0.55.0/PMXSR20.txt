@@ -1,0 +1,33 @@
+== PMXSR20
+PASS      closed bodies                                       spec Main, Nut  got  Main, Nut           [S1 2019 US p.1771]
+PASS      pin tip at x = 0                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1771]
+PASS      B pin diameter                                      spec      9.97  got     9.9700  +-0.010001 [S1 2019 US p.1771] printed limits 9.96 to 9.98 mm
+PASS      B pin where it leaves the body face                 spec      9.97  got     9.9700  +-0.010001 [S1 2019 US p.1771] printed limits 9.96 to 9.98 mm
+PASS      S body face from the pin tip                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771] faces down, away from the lever or knob
+PASS      flat faces across the round pin tip                 spec         0  got          0           [S1 2019 US p.1771]
+PASS      cones on the pin (its end is a ball)                spec         0  got          0           [S1 2019 US p.1771]
+PASS      R of the round pin end                              spec         6  got     6.0000  +-0.02   [S1 2019 US p.1771] from the circle where the round end meets the pin wall
+PASS      M body at its lower face                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.1771]
+PASS      threads                                             spec       M20  got        M20           [S1 2019 US p.1771]
+PASS      thread starts at the body face                      spec        10  got    10.0000  +-0.01   [S1 2019 US p.1771]
+GAP       length of the thread                                spec not printed  got     28.000           [S1 2019 US p.1771] scaled from the drawing; never checked
+PASS      L1 body face to the underside of the upper hexagon  spec        33  got    33.0000  +-0.005  [S1 2019 US p.1771]
+PASS      L2 height of the upper hexagon                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771]
+PASS      SW1 upper hexagon across flats                      spec        24  got    24.0000  +-0.005  [S1 2019 US p.1771]
+PASS      D1 upper hexagon across corners                     spec      27.7  got    27.7128  +-0.1    [S1 2019 US p.1771] printed with one decimal; follows from SW1
+PASS      P lever, upper to lower face                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771] 15 degrees above the horizontal, toward +Y
+PASS      P lever, side to side                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.1771]
+PASS      L3 underside of the upper hexagon to the pivot      spec        30  got    30.0000  +-0.005  [S1 2019 US p.1771]
+PASS      A pivot to the lever end                            spec        50  got    50.0000  +-0.005  [S1 2019 US p.1771]
+PASS      L pin tip to the top of the lever swing             spec       123  got   123.0000  +-0.005  [S1 2019 US p.1771]
+GAP       (D) pivot axis to the lever corner                  spec      49.5  got    49.5904           [S1 2019 US p.1771] DECLARED GAP: printed as a reference; it follows from A, P and the swing
+GAP       neck and stem diameters, length of the stem         spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+GAP       fork: width, top, slot, cheeks and pivot pin        spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+GAP       corner rounds, chamfers, marks ON and OFF           spec not printed  got          -           [S1 2019 US p.1771] not printed; appearance, approximate, never checked
+PASS      L4 lock nut thickness                               spec        12  got    12.0000  +-0.005  [S1 2019 US p.1771]
+PASS      SW2 lock nut across flats                           spec        30  got    30.0000  +-0.005  [S1 2019 US p.1771]
+PASS      M lock nut bore on the body                         spec        20  got    20.0000  +-0.005  [S1 2019 US p.1771] drawn plain at the size M; no thread is drawn in the nut
+PASS      lock nut sits on the threaded body                  spec       yes  got        yes           [S1 2019 US p.1771]
+GAP       place of the lock nut along the thread              spec not printed  got          -           [S1 2019 US p.1771] adjustable; read from the drawing, never checked
+GAP       spring and inside of the body, spring load, mass    spec not printed  got          -           [S1 2019 US p.1771] not modeled; never checked
+24/24 passed, 7 declared gaps (GAP rows: shown, not counted)
