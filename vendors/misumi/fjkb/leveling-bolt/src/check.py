@@ -41,7 +41,8 @@ def flats(faces):
     out = []
     for face in faces:
         n, c = face.get("plane_normal"), face.get("centroid")
-        if n and c and abs(n[0]) < 1e-6:
+        # SolidCraft can give a plane_normal on a cylinder face too (the trimmed corners), so those are left out.
+        if n and c and abs(n[0]) < 1e-6 and not face.get("cylinder"):
             out.append((n[1], n[2], n[1] * c[1] + n[2] * c[2], c[0]))
     return out
 

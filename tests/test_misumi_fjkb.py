@@ -254,6 +254,11 @@ class Shape(unittest.TestCase):
         self.assertIn('B loose nut across flats, corners up and down',
                       failed('FJKB12', (measurement, (faces[0], turned), edges, threads)))
 
+    def test_a_cylinder_face_with_a_normal_is_not_a_flat(self):
+        measurement, faces, edges, threads = built('FJKBF12-60')
+        corner = dict(cylinder(5), plane_normal=[0, 1, 0], centroid=[2.5, 4.97, 0])
+        self.assertEqual(failed('FJKBF12-60', (measurement, (faces[0] + [corner], faces[1]), edges, threads)), set())
+
     def test_scaled_and_unreachable_values_are_never_passes(self):
         for code, names in (('FJKC12', ['cone from the hexagon to the thread, axial length', 'thread end chamfer, axial length']),
                             ('FJKBB30', ['K diameter', 'F height of the spherical tip'])):
