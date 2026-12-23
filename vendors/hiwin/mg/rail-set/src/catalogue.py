@@ -1,4 +1,4 @@
-"""HIWIN MGN miniature linear guide: ordering-code parser and catalog dimensions.
+"""HIWIN MGN miniature linear guide: ordering-code parser and catalog dimensions. MGW codes go to mgw.py.
 
 Source (every number is in data/*.csv, each row citing sources.toml): HIWIN "Linear Guideways" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4,
 https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf (printed page numbers; PDF page = printed + 3)
@@ -58,6 +58,7 @@ class MgnSet:
     rail: dict
     notes: list
     caps: bool = False
+    series: str = 'MGN'
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
     """L = (n-1)P + 2E (p.85 Eq. 2.4) with the most holes that keep E >= Es.
@@ -71,6 +72,9 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
     return n, E
 
 def parse(code: str, caps: bool = False) -> MgnSet:
+    if code.strip()[:3].upper() == "MGW":
+        from .mgw import parse as parse_mgw
+        return parse_mgw(code, caps)
     m = CODE.match(code.strip())
     if not m:
         # Text suffixes matched by the design still need catalog validation.

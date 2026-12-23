@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARDED = {"wrench_h": ("wrench_modelled", "1"), "wrench_j": ("wrench_modelled", "1"), "wrench_k": ("wrench_modelled", "1"),
            "tap_depth": ("tap_thread", "*")}
 # columns the reader tests for an empty cell itself before reading the number
-OPTIONAL = {"void_r"}
+OPTIONAL = {"void_r", "max_len_carbon"}
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
 

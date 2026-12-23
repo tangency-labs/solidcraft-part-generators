@@ -67,7 +67,7 @@ class HiwinMG(unittest.TestCase):
         samples = set()
         for line in (GEN / 'codes.txt').read_text().splitlines():
             text = line.partition('#')[0].strip()
-            if text:
+            if text and 'MGW' not in text:      # the MGW design has its own reader and tests (test_hiwin_mgw.py)
                 words = text.lstrip('!').split()
                 samples.add((words[0], 'caps' in words[1:]))
         # Table 2-4-15 prints max standard lengths, not a discrete length list.
@@ -115,7 +115,7 @@ class HiwinMG(unittest.TestCase):
         templates = load(GEN/'parametric/mg-set')
         for line in (GEN/'codes.txt').read_text().splitlines():
             code = line.split('#')[0].strip()
-            if not code or code.startswith('!'):
+            if not code or code.startswith('!') or 'MGW' in code:
                 continue
             code = code.split()[0]
             with self.subTest(code=code):
@@ -1074,3 +1074,16 @@ class DrawingNotes(unittest.TestCase):
         block = mg.BLOCKS[('15', 'C')]
         scale = 28.34/(block['H'] - block['H1'])
         self.assertAlmostEqual(float(self.rows()[46]['value'].split()[0]), 9.545/scale, places=2)
+
+
+class OmittedSideDetailTests(unittest.TestCase):
+    def test_measured_omission_is_disclosed(self):
+        import tomllib
+        manifest = tomllib.loads((GEN / 'generator.toml').read_text())
+        limits = ' '.join(manifest['guarantee']['not_guaranteed'])
+        readme = (GEN / 'README.md').read_text()
+        for term in ['p.88', 'left-side wall groove', '0.18 x 0.57', '0.21 x 0.66', '0.28 x 0.90', '0.20 x 0.80']:
+            with self.subTest(term=term):
+                self.assertIn(term, limits)
+                self.assertIn(term, readme)
+        self.assertIn('not printed dimensions', limits)

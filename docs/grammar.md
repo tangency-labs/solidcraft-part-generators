@@ -18,8 +18,22 @@ G99TE24-2410 (2024), printed page numbers.
 | precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
 | material | none, M, HC, NC | p.78 |
 
-Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt
+Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none) and `+` accessories. Bolt
 caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
+
+`MGW{size}{block}{blocks}R{length}[{preload}][{precision}][{material}]`, for example `MGW12H2R310Z0C`, is the wide guideway:
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| size | 2, 3, 7, 9, 12, 14, 15 | p.89 table 2-4-19 (2) |
+| block | C (standard), H (long); size 2 has C only | p.78, p.89 |
+| blocks | 1 to 4, and they must fit on the rail with 10 mm between them (both are limits of this design) | p.78 |
+| length | whole mm; minimum 40; maximum 250, 250, 600 (stainless) or 2000 (carbon), 2000, 2000, 1800, 2000 for sizes 2, 3, 7, 9, 12, 14, 15 | p.79 table 2-4-1, p.85 table 2-4-15 and note 8 |
+| preload | none, ZF, Z0, Z1; no Z1 for sizes 2 and 3 | p.78 and its note 7 |
+| precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
+| material | none, M, HC, NC; sizes 2 and 3 only M, size 14 never M | p.78, p.85 notes 5 and 6 |
+
+A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
 ## misumi.gbn.belt-2gt
 
