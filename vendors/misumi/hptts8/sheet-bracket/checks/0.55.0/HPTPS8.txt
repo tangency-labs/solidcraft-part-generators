@@ -1,0 +1,45 @@
+== HPTPS8
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2830]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2830]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S1 2019 US p.2830]
+PASS      left end of the bar                                  spec       -50  got   -50.0000  +-0.005  [S1 2019 US p.2830]
+PASS      right end of the bar                                 spec        50  got    50.0000  +-0.005  [S1 2019 US p.2830]
+PASS      bottom end of the arm                                spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2830]
+PASS      top end of the arm                                   spec       150  got   150.0000  +-0.005  [S1 2019 US p.2830]
+PASS      two side edges of the upright arm                    spec       yes  got        yes           [S1 2019 US p.2830]
+PASS      two long edges of the bar across                     spec       yes  got        yes           [S1 2019 US p.2830]
+GAP       upright arm along the bar across                     spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
+GAP       bar across along the upright arm                     spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
+PASS      bottom end edge                                      spec       yes  got        yes           [S1 2019 US p.2830] side face at (0, 0)
+PASS      C5 bottom end, right                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (11.5, 2.5)
+PASS      arm right edge, lower                                spec       yes  got        yes           [S1 2019 US p.2830] side face at (14, 33)
+PASS      bar lower edge, right                                spec       yes  got        yes           [S1 2019 US p.2830] side face at (29.5, 61)
+PASS      C5 bar right, lower                                  spec       yes  got        yes           [S1 2019 US p.2830] side face at (47.5, 63.5)
+PASS      bar right end edge                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (50, 75)
+PASS      C5 bar right, upper                                  spec       yes  got        yes           [S1 2019 US p.2830] side face at (47.5, 86.5)
+PASS      bar upper edge, right                                spec       yes  got        yes           [S1 2019 US p.2830] side face at (29.5, 89)
+PASS      arm right edge, upper                                spec       yes  got        yes           [S1 2019 US p.2830] side face at (14, 117)
+PASS      C5 top end, right                                    spec       yes  got        yes           [S1 2019 US p.2830] side face at (11.5, 147.5)
+PASS      top end edge                                         spec       yes  got        yes           [S1 2019 US p.2830] side face at (0, 150)
+PASS      C5 top end, left                                     spec       yes  got        yes           [S1 2019 US p.2830] side face at (-11.5, 147.5)
+PASS      arm left edge, upper                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (-14, 117)
+PASS      bar upper edge, left                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (-29.5, 89)
+PASS      C5 bar left, upper                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (-47.5, 86.5)
+PASS      bar left end edge                                    spec       yes  got        yes           [S1 2019 US p.2830] side face at (-50, 75)
+PASS      C5 bar left, lower                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (-47.5, 63.5)
+PASS      bar lower edge, left                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (-29.5, 61)
+PASS      arm left edge, lower                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (-14, 33)
+PASS      C5 bottom end, left                                  spec       yes  got        yes           [S1 2019 US p.2830] side face at (-11.5, 2.5)
+PASS      outline edges: count                                 spec        20  got         20           [S1 2019 US p.2830]
+PASS      holes: count                                         spec         6  got          6           [S1 2019 US p.2830]
+PASS      bar left hole at (-40, 75)                           spec       yes  got        yes           [S1 2019 US p.2830] nearest found (-40.0, 75.0)
+PASS      bar right hole at (40, 75)                           spec       yes  got        yes           [S1 2019 US p.2830] nearest found (40.0, 75.0)
+PASS      bottom end hole at (0, 10)                           spec       yes  got        yes           [S1 2019 US p.2830] nearest found (0.0, 10.0)
+PASS      bottom next hole at (0, 35)                          spec       yes  got        yes           [S1 2019 US p.2830] nearest found (0.0, 35.0)
+PASS      top end hole at (0, 140)                             spec       yes  got        yes           [S1 2019 US p.2830] nearest found (0.0, 140.0)
+PASS      top next hole at (0, 115)                            spec       yes  got        yes           [S1 2019 US p.2830] nearest found (0.0, 115.0)
+GAP       bar holes across the bar                             spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
+GAP       arm holes across the upright arm                     spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2830]
+GAP       mass                                                 spec     135 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
+38/38 passed, 5 declared gaps (GAP rows: shown, not counted)

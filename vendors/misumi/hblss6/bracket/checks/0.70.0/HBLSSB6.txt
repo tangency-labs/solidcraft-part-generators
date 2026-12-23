@@ -1,0 +1,20 @@
+== HBLSSB6
+PASS      one closed bracket body                                                              spec         1  got          1           [S2 2019 US p.2747]
+PASS      right side face, -X                                                                  spec       -10  got   -10.0000  +-0.005  [S2 2019 US p.2747]
+PASS      left side face, +X                                                                   spec        10  got    10.0000  +-0.005  [S2 2019 US p.2747]
+PASS      foot tip face, +Y                                                                    spec        30  got    30.0000  +-0.005  [S2 2019 US p.2747]
+PASS      upright tip face, +Z                                                                 spec        30  got    30.0000  +-0.005  [S2 2019 US p.2747]
+PASS      foot underside, -Z                                                                   spec         0  got     0.0000  +-0.005  [S2 2019 US p.2747]
+PASS      upright back, -Y                                                                     spec         0  got     0.0000  +-0.005  [S2 2019 US p.2747]
+PASS      mounting face under the foot at z = 0                                                spec       yes  got        yes           [S2 2019 US p.2747]
+PASS      mounting face behind the upright at y = 0                                            spec       yes  got        yes           [S2 2019 US p.2747]
+PASS      foot thickness: inner face at z = 5                                                  spec       yes  got        yes           [S2 2019 US p.2747]
+PASS      upright thickness: inner face at y = 5                                               spec       yes  got        yes           [S2 2019 US p.2747] drawn as thick as the foot
+PASS      foot hole count                                                                      spec         1  got          1           [S2 2019 US p.2747]
+PASS      foot hole 10 from the right side face, 20 from the upright back: across              spec        10  got    10.0000  +-0.005  [S2 2019 US p.2747]
+PASS      foot hole 10 from the right side face, 20 from the upright back: along the leg       spec        20  got    20.0000  +-0.005  [S2 2019 US p.2747]
+PASS      upright hole count                                                                   spec         1  got          1           [S2 2019 US p.2747]
+PASS      upright hole 10 from the right side face, 15 from the foot underside: across         spec        10  got    10.0000  +-0.005  [S2 2019 US p.2747]
+PASS      upright hole 10 from the right side face, 15 from the foot underside: along the leg  spec        15  got    15.0000  +-0.005  [S2 2019 US p.2747]
+GAP       mass at 2.70 g/cm3                                                                   spec        14  got    13.8109           [S2 2019 US p.2747] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

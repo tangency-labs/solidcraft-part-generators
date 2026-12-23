@@ -1,0 +1,18 @@
+== TASC2.5-0.5-10.0
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2321]
+PASS      from X                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2321]
+PASS      to X                                                spec        10  got    10.0000  +-0.005  [S1 2019 US p.2321]
+PASS      from Y                                              spec      -1.7  got    -1.7000  +-0.005  [S1 2019 US p.2321]
+PASS      to Y                                                spec       1.7  got     1.7000  +-0.005  [S1 2019 US p.2321]
+PASS      from Z                                              spec      -1.7  got    -1.7000  +-0.005  [S1 2019 US p.2321]
+PASS      to Z                                                spec       1.7  got     1.7000  +-0.005  [S1 2019 US p.2321]
+PASS      bore and outside, both on the X axis                spec       yes  got        yes           [S1 2019 US p.2321] printed r1.35 at (0, 0); r1.7 at (0, 0); found r1.35 at (0, 0); r1.7 at (0, 0)
+PASS      two end faces                                       spec       yes  got        yes           [S1 2019 US p.2321] printed 0; 10; found 0; 10
+PASS      sharp outer edge, start end                         spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, start end                          spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp outer edge, far end                           spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, far end                            spec       yes  got        yes           [S1 2019 US p.2321]
+GAP       C0.2 or less on the outer edges                     spec C0.2 or less  got          0           [S1 2019 US p.2321] drawn sharp, which the printed limit allows
+GAP       t wall                                              spec       0.5  got     0.3500           [S1 2019 US p.2321] DECLARED GAP: the wall between the drawn D and V is less than t because D and V are drawn inside their limits
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

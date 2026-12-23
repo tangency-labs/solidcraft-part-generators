@@ -1,0 +1,27 @@
+== MBXS15-1.1-DC
+PASS      closed bodies                                         spec ['Bearing', 'Main']  got ['Bearing', 'Main']           [S1 2019 US p.1331]
+PASS      open end at x = 0                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1331]
+PASS      T overall width                                       spec         9  got     9.0000  +-0.005  [S1 2019 US p.1331]
+PASS      DC cut outside diameter (Y)                           spec      15.8  got    15.8000  +-0.005  [S1 2019 US p.1331]
+PASS      DC cut outside diameter (Z)                           spec      15.8  got    15.8000  +-0.005  [S1 2019 US p.1331]
+PASS      rims: two edges on each of the three                  spec         6  got          6           [S1 2019 US p.1331]
+PASS      2xR width of the left groove                          spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.1331]
+PASS      1.8 between the grooves                               spec       1.8  got     1.8000  +-0.005  [S1 2019 US p.1331]
+PASS      2xR width of the right groove                         spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.1331]
+PASS      S groove center to groove center                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.1331]
+PASS      P.D. in the left groove, 0.1 inside the arc centers   spec        15  got    15.0000  +-0.005  [S1 2019 US p.1331] where the straight walls end
+PASS      D1 bottom of the left groove                          spec        13  got    13.0000  +-0.02   [S1 2019 US p.1331] from the area of the round bottom
+PASS      P.D. in the right groove, 0.1 inside the arc centers  spec        15  got    15.0000  +-0.005  [S1 2019 US p.1331] where the straight walls end
+PASS      D1 bottom of the right groove                         spec        13  got    13.0000  +-0.02   [S1 2019 US p.1331] from the area of the round bottom
+GAP       middle of the groove pair along T                     spec       4.5  got     4.5000           [S1 2019 US p.1331] DECLARED GAP: drawn centered, no printed number; never checked
+PASS      P bearing seat from the x = 0 end to C + B            spec       yes  got        yes           [S1 2019 US p.1331] [8.881784197001251e-16, 6.5]
+PASS      dh opening from C + B to the +X end                   spec       yes  got        yes           [S1 2019 US p.1331] [6.5, 9.0]
+PASS      cylinders about the axis: dh, P and the outside       spec [8.0, 10.0, 15.8]  got [8.0, 10.0, 15.8]           [S1 2019 US p.1331]
+PASS      C left: x = 0 end to the bearing                      spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1331]
+PASS      C right: bearing to the +X end                        spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1331]
+PASS      B bearing width                                       spec         4  got     4.0000  +-0.005  [S1 2019 US p.1331]
+PASS      bearing outer diameter in the seat P                  spec        10  got    10.0000  +-0.005  [S1 2019 US p.1331] bearing 623ZZ
+PASS      d bearing bore                                        spec         3  got     3.0000  +-0.005  [S1 2019 US p.1331]
+GAP       retaining ring left of the bearing and its groove     spec not printed  got          -           [S1 2019 US p.1331] drawn without a size; left out; never checked
+GAP       balls, cage, shields and edge radii of the bearing    spec not printed  got          -           [S1 2019 US p.1331] appearance, approximate; never checked
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

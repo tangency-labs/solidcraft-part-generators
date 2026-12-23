@@ -1,0 +1,23 @@
+== HNFJN28-8-20
+PASS      two closed bodies: the mount and its loose nut  spec         2  got          2           [S1 2019 US p.2930]
+PASS      pad bottom at z = 0                             spec         0  got     0.0000  +-0.01   [S1 2019 US p.2930]
+PASS      D pad diameter                                  spec        28  got    28.0000  +-0.01   [S1 2019 US p.2930]
+PASS      H pad bottom to the top of the lower hexagon    spec      17.7  got    17.7000  +-0.01   [S1 2019 US p.2930]
+PASS      l1 thickness of the lower hexagon               spec       5.2  got     5.2000  +-0.01   [S1 2019 US p.2930]
+PASS      B across the flats, lower hexagon (Y)           spec        13  got    13.0000  +-0.01   [S1 2019 US p.2930]
+PASS      lower hexagon across the corners (X)            spec     15.01  got    15.0111  +-0.01   [S1 2019 US p.2930]
+PASS      A stud above the lower hexagon                  spec        20  got    20.0000  +-0.01   [S1 2019 US p.2930]
+PASS      M stud diameter                                 spec         8  got     8.0000  +-0.01   [S1 2019 US p.2930]
+PASS      one thread on the stud                          spec         1  got          1           [S1 2019 US p.2930]
+PASS      M thread size                                   spec        M8  got         M8           [S1 2019 US p.2930] coarse pitch 1.25
+PASS      thread starts on the stud                       spec      17.7  got    17.7000  +-0.01   [S1 2019 US p.2930]
+PASS      thread reaches the free end of the stud         spec      37.7  got    37.7000  +-0.01   [S1 2019 US p.2930]
+PASS      l2 thickness of the loose nut                   spec       6.5  got     6.5000  +-0.01   [S1 2019 US p.2930]
+PASS      B across the flats, loose nut (Y)               spec        13  got    13.0000  +-0.01   [S1 2019 US p.2930]
+PASS      loose nut on the stud, above the hexagon        spec       yes  got        yes           [S1 2019 US p.2930]
+PASS      loose nut bored to M                            spec       yes  got        yes           [S1 2019 US p.2930]
+GAP       pad outline and joint                           spec not dimensioned  got          -           [S1 2019 US p.2930] appearance, approximate
+GAP       swivel angle                                    spec     7 deg  got          -           [S1 2019 US p.2930] a motion range; drawn upright
+GAP       place of the loose nut                          spec no dimension  got          -           [S1 2019 US p.2930] appearance, approximate
+GAP       allowable load and mass                         spec    6.5 kN  got          -           [S1 2019 US p.2930] not geometry
+17/17 passed, 4 declared gaps (GAP rows: shown, not counted)

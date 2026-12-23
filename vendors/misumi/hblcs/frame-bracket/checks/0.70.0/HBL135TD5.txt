@@ -1,0 +1,37 @@
+== HBL135TD5
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.2702]
+PASS      -X side face                                              spec       -17  got   -17.0000  +-0.005  [S1 2019 US p.2702]
+PASS      +X side face                                              spec        17  got    17.0000  +-0.005  [S1 2019 US p.2702]
+PASS      mounting face of the foot at z = 0                        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2702]
+PASS      round outer corner                                        spec       yes  got        yes           [S1 2019 US p.2702] its radius is a gap
+PASS      round outer corner touches the mounting face of the foot  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2702]
+PASS      mounting face of the second arm, 135 degrees to the foot  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2702]
+PASS      corner of the bracket at y = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2702] sharp corner of the mounting faces
+PASS      foot: length                                              spec        70  got    70.0000  +-0.005  [S1 2019 US p.2702]
+PASS      second arm: length                                        spec        70  got    70.0000  +-0.005  [S1 2019 US p.2702]
+PASS      foot: end face square to it                               spec        70  got    70.0000  +-0.005  [S1 2019 US p.2702]
+PASS      second arm: end face square to it                         spec        70  got    70.0000  +-0.005  [S1 2019 US p.2702]
+PASS      foot: thickness                                           spec         9  got     9.0000  +-0.005  [S1 2019 US p.2702]
+PASS      second arm: thickness                                     spec         9  got     9.0000  +-0.005  [S1 2019 US p.2702]
+PASS      foot: end to the diagonal                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2702]
+PASS      second arm: end to the diagonal                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.2702]
+PASS      straight diagonal between the arms                        spec     27.45  got    27.4491  +-0.005  [S1 2019 US p.2702]
+PASS      foot: holes of diameter 5.5 square to it                  spec         2  got          2           [S1 2019 US p.2702]
+PASS      foot: holes from the corner                               spec        60  got         60           [S1 2019 US p.2702]
+PASS      foot: holes across the width                              spec   -10, 10  got    -10, 10           [S1 2019 US p.2702] 7, 20 and 7 from side face to side face
+PASS      second arm: holes of diameter 5.5 square to it            spec         2  got          2           [S1 2019 US p.2702]
+PASS      second arm: holes from the corner                         spec        60  got         60           [S1 2019 US p.2702]
+PASS      second arm: holes across the width                        spec   -10, 10  got    -10, 10           [S1 2019 US p.2702] 7, 20 and 7 from side face to side face
+PASS      holes of diameter 4.2 along the width                     spec         1  got          1           [S1 2019 US p.2702]
+PASS      4.2 hole from the mounting face of the foot               spec        12  got    12.0000  +-0.005  [S1 2019 US p.2702]
+PASS      4.2 hole from the mounting face of the second arm         spec        12  got    12.0000  +-0.005  [S1 2019 US p.2702]
+PASS      4.2 hole through, its ends at x                           spec   -17, 17  got    -17, 17           [S1 2019 US p.2702]
+PASS      threads in the part                                       spec         0  got          0           [S1 2019 US p.2702]
+GAP       radius of the round outer corner                          spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       wall of the arms beside the pocket                        spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       diagonal: thickness                                       spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       screw boss: outside diameter                              spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       webs between the arms, the screw boss and the diagonal    spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       small rounds in the pocket                                spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
+GAP       mass at 2.7 g/cm3                                         spec       118  got   111.2878           [S1 2019 US p.2702] DECLARED GAP: the density is not printed, and parts of the shape are scaled or left out
+28/28 passed, 7 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,37 @@
+== HPTTD8-45
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2830]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2830]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S1 2019 US p.2830]
+PASS      left bar end                                         spec    -112.5  got  -112.5000  +-0.005  [S1 2019 US p.2830]
+PASS      right bar end                                        spec     112.5  got   112.5000  +-0.005  [S1 2019 US p.2830]
+PASS      stem end                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2830]
+PASS      top edge                                             spec       180  got   180.0000  +-0.005  [S1 2019 US p.2830]
+PASS      two side edges of the stem                           spec       yes  got        yes           [S1 2019 US p.2830]
+GAP       stem along the bar                                   spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
+PASS      stem end edge                                        spec       yes  got        yes           [S1 2019 US p.2830] side face at (0, 0)
+PASS      C5 stem end, right                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (41.5, 2.5)
+PASS      stem right edge                                      spec       yes  got        yes           [S1 2019 US p.2830] side face at (44, 48.5)
+PASS      bar lower edge, right                                spec       yes  got        yes           [S1 2019 US p.2830] side face at (75.75, 92)
+PASS      C5 bar right, lower                                  spec       yes  got        yes           [S1 2019 US p.2830] side face at (110, 94.5)
+PASS      bar right end edge                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (112.5, 136)
+PASS      C5 bar right, upper                                  spec       yes  got        yes           [S1 2019 US p.2830] side face at (110, 177.5)
+PASS      bar top edge                                         spec       yes  got        yes           [S1 2019 US p.2830] side face at (0, 180)
+PASS      C5 bar left, upper                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (-110, 177.5)
+PASS      bar left end edge                                    spec       yes  got        yes           [S1 2019 US p.2830] side face at (-112.5, 136)
+PASS      C5 bar left, lower                                   spec       yes  got        yes           [S1 2019 US p.2830] side face at (-110, 94.5)
+PASS      bar lower edge, left                                 spec       yes  got        yes           [S1 2019 US p.2830] side face at (-75.75, 92)
+PASS      stem left edge                                       spec       yes  got        yes           [S1 2019 US p.2830] side face at (-44, 48.5)
+PASS      C5 stem end, left                                    spec       yes  got        yes           [S1 2019 US p.2830] side face at (-41.5, 2.5)
+PASS      outline edges: count                                 spec        14  got         14           [S1 2019 US p.2830]
+PASS      holes: count                                         spec         8  got          8           [S1 2019 US p.2830]
+PASS      bar left hole, row 1 at (-91, 158.5)                 spec       yes  got        yes           [S1 2019 US p.2830] nearest found (-91.0, 158.5)
+PASS      bar right hole, row 1 at (91, 158.5)                 spec       yes  got        yes           [S1 2019 US p.2830] nearest found (91.0, 158.5)
+PASS      bar left hole, row 2 at (-91, 113.5)                 spec       yes  got        yes           [S1 2019 US p.2830] nearest found (-91.0, 113.5)
+PASS      bar right hole, row 2 at (91, 113.5)                 spec       yes  got        yes           [S1 2019 US p.2830] nearest found (91.0, 113.5)
+PASS      stem end hole, column 1 at (-22.5, 19)               spec       yes  got        yes           [S1 2019 US p.2830] nearest found (-22.5, 19.0)
+PASS      stem next hole, column 1 at (-22.5, 64)              spec       yes  got        yes           [S1 2019 US p.2830] nearest found (-22.5, 64.0)
+PASS      stem end hole, column 2 at (22.5, 19)                spec       yes  got        yes           [S1 2019 US p.2830] nearest found (22.5, 19.0)
+PASS      stem next hole, column 2 at (22.5, 64)               spec       yes  got        yes           [S1 2019 US p.2830] nearest found (22.5, 64.0)
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2830]
+GAP       mass                                                 spec     633 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
+33/33 passed, 2 declared gaps (GAP rows: shown, not counted)

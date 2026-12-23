@@ -1,0 +1,18 @@
+== WLS5
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2320]
+PASS      from X                                              spec    -10.95  got   -10.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to X                                                spec     10.95  got    10.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Y                                              spec    -10.95  got   -10.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to Y                                                spec     10.95  got    10.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Z                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2320]
+PASS      to Z                                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.2320]
+PASS      D, D1 and the slot ends (K along Y)                 spec       yes  got        yes           [S1 2019 US p.2320] printed r2.85 at (0, -3.5); r2.85 at (0, 3.5); r10.95 at (0, 0); found r2.85 at (0, -3.5); r2.85 at (0, 3.5); r10.95 at (0, 0)
+PASS      slot walls W apart, across X                        spec       yes  got        yes           [S1 2019 US p.2320] printed -2.85; 2.85; found -2.85; 2.85
+PASS      no flat wall across Y                               spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      faces across the axis (0, T and the pilot end)      spec       yes  got        yes           [S1 2019 US p.2320] printed 0; 3; found 0; 3
+PASS      C0.5 on D, back face, radial leg                    spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, back face, axial leg                     spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, radial leg              spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, axial leg               spec       yes  got        yes           [S1 2019 US p.2320]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
+15/15 passed, 1 declared gap (GAP rows: shown, not counted)

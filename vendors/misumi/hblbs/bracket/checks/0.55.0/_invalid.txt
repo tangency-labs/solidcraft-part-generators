@@ -1,0 +1,12 @@
+HBLBS5-SET	HBLBS5-SET: no alteration is printed for HBLBS5 (2019 US catalog p.2704)
+HBLBS6	`HBLBS6` is not a MISUMI blind brackets for HFS5 ordering code
+SHBLPBS5	`SHBLPBS5` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20	`HBLTBA20` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20-SET1	`HBLTBA20-SET1` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20-SET2	`HBLTBA20-SET2` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20-SET	`HBLTBA20-SET` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20-SET3	`HBLTBA20-SET3` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBA20-SET4	`HBLTBA20-SET4` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBBN20	`HBLTBBN20` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBBN20-SET	`HBLTBBN20-SET` is not a MISUMI blind brackets for HFS5 ordering code
+HBLTBBN20-SET3	`HBLTBBN20-SET3` is not a MISUMI blind brackets for HFS5 ordering code

@@ -1,0 +1,15 @@
+HBLCS5-B	HBLCS5-B: the corner bracket set HBLCS5-B (2019 US catalog p.2703) is not made: the wall of the casting, its inside and the crown of its cap are not printed
+HBLCS6-B	HBLCS6-B: the corner bracket set HBLCS6-B (2019 US catalog p.2750) is not made: the wall of the casting, its inside and the crown of its cap are not printed
+HBLCD5-S	HBLCD5-S: the corner bracket set HBLCD5-S (2019 US catalog p.2703) is not made: the wall of the casting, its curves and most of its cap are not printed
+HBLCD6-S	HBLCD6-S: the corner bracket set HBLCD6-S (2019 US catalog p.2750) is not made: the wall of the casting, its curves and most of its cap are not printed
+HBLBCA	HBLBCA: did you mean HBLBCA5 or HBLBCA6?
+HBLBCA8	HBLBCA8 is not in the tables of these catalog pages; HBLBCA is printed as HBLBCA5 and HBLBCA6
+HBLBCB5-SET	HBLBCB5-SET: no alteration is printed for HBLBCB5 (2019 US catalog p.2703)
+HBL45TS	HBL45TS: did you mean HBL45TS5?
+HBL45TS6	HBL45TS6 is not in the tables of these catalog pages; HBL45TS is printed as HBL45TS5
+HBL45TS5SET	HBL45TS5SET: did you mean HBL45TS5-SET?
+HBL45TD5-C	HBL45TD5-C: C is not one printed alteration code of HBL45TD5 (2019 US catalog p.2702); the page writes one alteration after the part number, from: SET, SST, SEU, SSU, SEP, SSP
+HBL45TS5-Z5	HBL45TS5-Z5: Z5 is not one printed alteration code of HBL45TS5 (2019 US catalog p.2702); the page writes one alteration after the part number, from: C, SET, SST, SEU, SSU, SEP, SSP
+HBL45TS5-C-SET	HBL45TS5-C-SET: C-SET is not one printed alteration code of HBL45TS5 (2019 US catalog p.2702); the page writes one alteration after the part number, from: C, SET, SST, SEU, SSU, SEP, SSP
+HBL135TS5-Z5	HBL135TS5-Z5: p.2702 prints the places of the counterbored holes, but not their diameters or depth, so Z5 is not made
+HBL135TD5-Z5	HBL135TD5-Z5: p.2702 prints the places of the counterbored holes, but not their diameters or depth, so Z5 is not made

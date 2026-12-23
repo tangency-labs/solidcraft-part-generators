@@ -1,0 +1,43 @@
+== BSP35B16-N-19
+PASS      one closed sprocket body                                     spec         1  got          1           [S1 2019 US p.1513]
+PASS      free face of the toothed plate at x = 0                      spec         0  got    -0.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      L overall length                                             spec        20  got    20.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Do/2 at the tooth tip on +Y                                  spec        27  got    27.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Dp pitch circle through the centers of the roller seats      spec     48.82  got    48.8200  +-0.0001 [S1 2019 US p.1513]
+PASS      roller seats                                                 spec        16  got         16           [S1 2019 US p.1513]
+PASS      teeth on the free face of the plate                          spec        16  got         16           [S1 2019 US p.1513] on the circle Do, at x = 0
+PASS      teeth on the hub-side face of the plate                      spec        16  got         16           [S1 2019 US p.1513] on the circle Do, at x = 4.3
+PASS      offset between tooth tip and keyway (+Y)                     spec         0  got     0.0000  +-0.5    [S1 2019 US p.1513] printed: within 0.5 mm
+PASS      D shaft bore                                                 spec        19  got    19.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      H hub diameter                                               spec        37  got    37.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Do outside diameter                                          spec        54  got    54.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      diameters around the shaft axis                              spec         3  got          3           [S1 2019 US p.1513] no other step
+PASS      x of the free face of the plate                              spec         0  got    -0.0000  +-0.0001 [S1 2019 US p.1513] faces -1 X
+PASS      x of the hub-side face of the plate                          spec       4.3  got     4.3000  +-0.0001 [S1 2019 US p.1513] faces +1 X
+PASS      x of the end of the hub                                      spec        20  got    20.0000  +-0.0001 [S1 2019 US p.1513] faces +1 X
+PASS      flat faces across the axis (x, side)                         spec [(0.0, -1), (4.3, 1), (20.0, 1)]  got [(0.0, -1), (4.3, 1), (20.0, 1)]           [S1 2019 US p.1513]
+PASS      H at the end of the hub (x = L)                              spec        37  got    37.0000  +-0.0001 [S1 2019 US p.1513] hub on the +X side
+PASS      t2 keyway floor above the shaft axis (+Y): D/2 + t2          spec      12.3  got    12.3000  +-0.0001 [S1 2019 US p.1513]
+PASS      b2 keyway width                                              spec         6  got     6.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      middle of the keyway                                         spec         0  got     0.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      the keyway is open at the plate end                          spec       yes  got        yes           [S1 2019 US p.1513]
+PASS      the keyway is open at the hub end                            spec       yes  got        yes           [S1 2019 US p.1513]
+PASS      tapped hole axes                                             spec         2  got          2           [S1 2019 US p.1513]
+PASS      l tapped hole axis from the end of the hub                   spec         6  got     6.0000  +-0.0001 [S1 2019 US p.1513] x = 14
+PASS      the tapped hole axis meets the shaft axis                    spec         0  got     0.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      l tapped hole axis from the end of the hub                   spec         6  got     6.0000  +-0.0001 [S1 2019 US p.1513] x = 14
+PASS      the tapped hole axis meets the shaft axis                    spec         0  got     0.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      M6 threads                                                   spec ['M6', 'M6']  got ['M6', 'M6']           [S1 2019 US p.1513]
+PASS      angle of the tapped hole over the keyway                     spec         0  got     0.0000  +-0.01   [S1 2019 US p.1513] from the keyway, to either side
+PASS      x of the thread over the keyway                              spec        14  got    14.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      the thread over the keyway ends at the outside of the hub    spec      18.5  got    18.5000  +-0.5    [S1 2019 US p.1513]
+PASS      the thread over the keyway starts at the keyway floor        spec      12.3  got    12.3000  +-0.5    [S1 2019 US p.1513]
+PASS      angle of the tapped hole in the plain wall                   spec       120  got   120.0000  +-0.01   [S1 2019 US p.1513] from the keyway, to either side
+PASS      x of the thread in the plain wall                            spec        14  got    14.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      the thread in the plain wall ends at the outside of the hub  spec      18.5  got    18.5000  +-0.5    [S1 2019 US p.1513]
+PASS      the thread in the plain wall starts at the bore              spec       9.5  got     9.5000  +-0.5    [S1 2019 US p.1513]
+GAP       tooth form: seat radius, flank and tip width                 spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: not printed; the seat has the printed roller diameter, the flank angle is chosen
+GAP       taper of the tooth tips and round of the hub edge            spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: drawn without a size; not modeled
+GAP       bore of the tapped holes (tap drill)                         spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: not printed; a usual tap drill, chosen
+GAP       side of the second tapped hole                               spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: the page does not settle it; drawn clockwise from the keyway, seen from the hub end
+37/37 passed, 4 declared gaps (GAP rows: shown, not counted)

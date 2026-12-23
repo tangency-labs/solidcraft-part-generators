@@ -1,0 +1,45 @@
+== MPSA10
+PASS      closed bodies                                                   spec      Main  got       Main           [S1 2019 US p.456]
+PASS      T free face of the flange, away from the boss                   spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.456]
+PASS      L free end of the boss, from the free face of the flange        spec        26  got    26.0000  +-0.002  [S1 2019 US p.456]
+PASS      H outer circle of the flange in both faces                      spec       yes  got        yes           [S1 2019 US p.456]
+PASS      d shaft bore                                                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.456]
+PASS      d shaft bore open at both ends                                  spec       yes  got        yes           [S1 2019 US p.456]
+PASS      D boss from the mounting face to L1                             spec       yes  got        yes           [S1 2019 US p.456]
+PASS      housing relief diameter within its printed limits               spec      19.8  got    19.8000  +-0.1    [S1 2019 US p.456]
+PASS      housing relief from L1 to the free end                          spec       yes  got        yes           [S1 2019 US p.456]
+PASS      K flat +Y, free face                                            spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat +Y, free face                      spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat +Y, mounting face                                        spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat +Y, mounting face                  spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat -Y, free face                                            spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat -Y, free face                      spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat -Y, mounting face                                        spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat -Y, mounting face                  spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat +Z, free face                                            spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat +Z, free face                      spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat +Z, mounting face                                        spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat +Z, mounting face                  spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat -Z, free face                                            spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat -Z, free face                      spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      K flat -Z, mounting face                                        spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.456]
+PASS      H circle at the ends of flat -Z, mounting face                  spec     13.04  got    13.0384  +-0.002  [S1 2019 US p.456]
+PASS      d1: number                                                      spec         4  got          4           [S1 2019 US p.456]
+PASS      d2: number                                                      spec         4  got          4           [S1 2019 US p.456]
+PASS      no other hole in the flange                                     spec         8  got          8           [S1 2019 US p.456]
+PASS      hole +Y +Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole +Y +Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole +Y -Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole +Y -Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole -Y +Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole -Y +Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole -Y -Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole -Y -Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      volume of the nominal shape                                     spec      9699  got  9699.4485  +-0.969945 [S1 2019 US p.456] derived from the values above; mm3
+GAP       retaining rings, their grooves, graphite plugs                  spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       small edge chamfers and rounds                                  spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       S length of the bushing                                         spec        25  got          -           [S1 2019 US p.456] stated, not drawn: no outside diameter is printed for the bushing; never checked
+GAP       openings of the bore ends beyond the bushing                    spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       groove at the flange root                                       spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       relief diameter within its limits                               spec      19.8  got          -           [S1 2019 US p.456] the middle of the printed limits, chosen; never checked
+37/37 passed, 6 declared gaps (GAP rows: shown, not counted)

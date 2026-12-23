@@ -1,0 +1,31 @@
+== HBLDSWT6
+PASS      one closed bracket body                                                                          spec         1  got          1           [S1 2019 US p.2743]
+PASS      right side face, -X                                                                              spec       -13  got   -13.0000  +-0.005  [S1 2019 US p.2743]
+PASS      left side face, +X                                                                               spec        13  got    13.0000  +-0.005  [S1 2019 US p.2743]
+PASS      foot tip face, +Y                                                                                spec        60  got    60.0000  +-0.005  [S1 2019 US p.2743]
+PASS      upright tip face, +Z                                                                             spec        60  got    60.0000  +-0.005  [S1 2019 US p.2743]
+PASS      foot tab underside, -Z                                                                           spec        -1  got    -1.0000  +-0.005  [S1 2019 US p.2743]
+PASS      upright tab back, -Y                                                                             spec        -1  got    -1.0000  +-0.005  [S1 2019 US p.2743]
+PASS      mounting face under the foot at z = 0                                                            spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      mounting face behind the upright at y = 0                                                        spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      foot thickness: inner face at z = 5                                                              spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      upright thickness: inner face at y = 5                                                           spec       yes  got        yes           [S1 2019 US p.2743] drawn as thick as the foot
+PASS      foot screw hole in the middle, 15 from the mounting face, with its bore through the diagonal     spec       yes  got        yes           [S1 2019 US p.2743] 2 round sizes on that axis
+PASS      foot screw hole in the middle, 45 from the mounting face, with its bore through the diagonal     spec       yes  got        yes           [S1 2019 US p.2743] 2 round sizes on that axis
+PASS      foot: no other bore                                                                              spec         0  got          0           [S1 2019 US p.2743]
+PASS      foot counterbore floor 3.5 from the mounting face                                                spec       yes  got        yes           [S1 2019 US p.2743] found [3.5]
+PASS      foot corner tab ends 3.5 past the other mounting face                                            spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      foot end tab starts 3 from the foot tip                                                          spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      upright screw hole in the middle, 15 from the mounting face, with its bore through the diagonal  spec       yes  got        yes           [S1 2019 US p.2743] 2 round sizes on that axis
+PASS      upright screw hole in the middle, 45 from the mounting face, with its bore through the diagonal  spec       yes  got        yes           [S1 2019 US p.2743] 2 round sizes on that axis
+PASS      upright: no other bore                                                                           spec         0  got          0           [S1 2019 US p.2743]
+PASS      upright counterbore floor 3.5 from the mounting face                                             spec       yes  got        yes           [S1 2019 US p.2743] found [3.5]
+PASS      upright corner tab ends 3.5 past the other mounting face                                         spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      upright end tab starts 3 from the upright tip                                                    spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      tab side face toward the right                                                                   spec       yes  got        yes           [S1 2019 US p.2743]
+PASS      tab side face toward the left                                                                    spec       yes  got        yes           [S1 2019 US p.2743]
+GAP       screw hole diameter                                                                              spec not printed  got          -           [S1 2019 US p.2743] scaled from the drawing; never checked
+GAP       counterbore and access bore diameter                                                             spec not printed  got          -           [S1 2019 US p.2743] scaled from the drawing; never checked
+GAP       diagonal wall                                                                                    spec not printed  got          -           [S1 2019 US p.2743] scaled from the drawing; never checked
+GAP       mass at 2.70 g/cm3                                                                               spec       110  got    58.6539           [S1 2019 US p.2743] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
+25/25 passed, 4 declared gaps (GAP rows: shown, not counted)

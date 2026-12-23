@@ -1,0 +1,32 @@
+== HFDANK6-SST
+PASS      one closed body                                                           spec         1  got          1           [S1 2019 US p.2931]
+PASS      overall height                                                            spec       135  got   135.0000  +-0.01   [S1 2019 US p.2931]
+PASS      floor at z = 0                                                            spec         0  got    -0.0000  +-0.01   [S1 2019 US p.2931]
+PASS      back face at x = 0                                                        spec         0  got     0.0000  +-0.01   [S1 2019 US p.2931]
+PASS      back face to the free end of the foot                                     spec        70  got    70.0000  +-0.01   [S1 2019 US p.2931]
+PASS      width of the foot                                                         spec        34  got    34.0000  +-0.01   [S1 2019 US p.2931]
+PASS      centered across (y)                                                       spec         0  got     0.0000  +-0.01   [S1 2019 US p.2931]
+PASS      width of the upright at the top (R5 axes + 2 R)                           spec        28  got    28.0000  +-0.01   [S1 2019 US p.2931]
+PASS      two R5 top corners                                                        spec         2  got          2           [S1 2019 US p.2931]
+PASS      half width                                                                spec        17  got    17.0000  +-0.01   [S1 2019 US p.2931]
+PASS      two R5 corners at the free end of the foot                                spec         2  got          2           [S1 2019 US p.2931]
+PASS      top chamfer width, on the front side                                      spec         5  got     5.0000  +-0.01   [S1 2019 US p.2931]
+PASS      top face reaches the back face                                            spec         0  got     0.0000  +-0.01   [S1 2019 US p.2931]
+PASS      round hole diameter                                                       spec         7  got     7.0000  +-0.01   [S1 2019 US p.2931]
+PASS      round hole above the upper slot end                                       spec        18  got    18.0000  +-0.01   [S1 2019 US p.2931]
+PASS      upright thickness (length of the round hole)                              spec        13  got    13.0000  +-0.01   [S1 2019 US p.2931]
+PASS      two slot ends                                                             spec         2  got          2           [S1 2019 US p.2931]
+PASS      floor to the lower slot end center                                        spec        66  got    66.0000  +-0.01   [S1 2019 US p.2931]
+PASS      slot end center to center                                                 spec        38  got    38.0000  +-0.01   [S1 2019 US p.2931]
+PASS      flat around the slot: its width                                           spec        13  got    13.0000  +-0.01   [S1 2019 US p.2931]
+PASS      flat round end centered on the lower slot end                             spec        66  got    66.0000  +-0.01   [S1 2019 US p.2931]
+PASS      flat lies at the upright thickness, on the front face                     spec        13  got    13.0000  +-0.01   [S1 2019 US p.2931]
+PASS      floor hole diameter                                                       spec        14  got    14.0000  +-0.01   [S1 2019 US p.2931]
+PASS      floor hole axis from the back face                                        spec        50  got    50.0000  +-0.01   [S1 2019 US p.2931]
+PASS      free end of the foot to the floor hole                                    spec        20  got    20.0000  +-0.01   [S1 2019 US p.2931]
+PASS      foot thickness (length of the floor hole)                                 spec        13  got    13.0000  +-0.01   [S1 2019 US p.2931]
+PASS      back face to the end of the floor face                                    spec        15  got    15.0000  +-0.01   [S1 2019 US p.2931]
+GAP       slope, its foot radius, back curve, chamfer lengths, width change height  spec not printed  got          -           [S1 2019 US p.2931] scaled from the drawing
+GAP       small edge chamfers                                                       spec   no size  got          -           [S1 2019 US p.2931] left out
+GAP       mass                                                                      spec     118 g  got          -           [S1 2019 US p.2931] not geometry
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

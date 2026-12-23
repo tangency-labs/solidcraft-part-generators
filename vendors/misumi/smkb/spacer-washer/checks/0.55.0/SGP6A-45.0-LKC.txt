@@ -1,0 +1,21 @@
+== SGP6A-45.0-LKC
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2321]
+PASS      from X                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2321]
+PASS      to X                                                spec        45  got    45.0000  +-0.005  [S1 2019 US p.2321]
+PASS      from Y                                              spec     -5.25  got    -5.2500  +-0.005  [S1 2019 US p.2321]
+PASS      to Y                                                spec      5.25  got     5.2500  +-0.005  [S1 2019 US p.2321]
+PASS      from Z                                              spec     -5.25  got    -5.2500  +-0.005  [S1 2019 US p.2321]
+PASS      to Z                                                spec      5.25  got     5.2500  +-0.005  [S1 2019 US p.2321]
+PASS      bore and outside, both on the X axis                spec       yes  got        yes           [S1 2019 US p.2321] printed r3.25 at (0, 0); r5.25 at (0, 0); found r3.25 at (0, 0); r5.25 at (0, 0)
+PASS      two end faces                                       spec       yes  got        yes           [S1 2019 US p.2321] printed 0; 45; found 0; 45
+PASS      C0.5 on the outer edge, start end, radial leg       spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the outer edge, start end, axial leg        spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the bore edge, start end, radial leg        spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the bore edge, start end, axial leg         spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the outer edge, far end, radial leg         spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the outer edge, far end, axial leg          spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the bore edge, far end, radial leg          spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      C0.5 on the bore edge, far end, axial leg           spec       yes  got        yes           [S1 2019 US p.2321]
+GAP       weld seam inside the bore                           spec   printed  got          -           [S1 2019 US p.2321] a rise of 0.5 to 1 mm, narrower than d there; place and width not printed; not drawn
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
+17/17 passed, 2 declared gaps (GAP rows: shown, not counted)
