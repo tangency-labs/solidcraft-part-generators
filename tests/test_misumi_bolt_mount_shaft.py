@@ -221,6 +221,20 @@ class Checker(unittest.TestCase):
         for code in offered():
             self.assertEqual(failed(catalogue.parse(code), *built(code)), [], code)
 
+    def test_a_missing_extra_or_turned_flat_fails_beside_a_curved_piece(self):
+        row = 'wrench flats: sides'
+        code = 'FXHC12-20-F30-MA8'
+        part = catalogue.parse(code)
+        faces, measurement, threads = built(code)
+        flat = next(f for f in faces if f['plane_normal'] == [0, 0, 1])
+        rest = [f for f in faces if f is not flat]
+        left = {'surface_type': 'cylinder', 'plane_normal': [0, .845, .535], 'centroid': [5, 9.7, 6.1], 'area': 11.1}
+        self.assertEqual(failed(part, faces + [left], measurement, threads), [])
+        self.assertIn(row, failed(part, rest + [left], measurement, threads))
+        self.assertIn(row, failed(part, faces + [dict(left, surface_type='plane')], measurement, threads))
+        turned = dict(flat, plane_normal=[0, .174, .985])
+        self.assertIn(row, failed(part, rest + [turned, left], measurement, threads))
+
     def test_the_mirror_image_fails(self):
         for code in ('FXHC12-20-F30-MA8', 'LXHC10-20-F35-MA6-APC'):
             faces, measurement, threads = built(code)
