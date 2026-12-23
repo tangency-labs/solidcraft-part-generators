@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "df354c7fd5d3e9519b3b1c7bd403f1aa262cf2d6"
+sources_hash = "sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42"
+method = "Rendered the pinned PDF of pp.1434-1435 and read the drawing, profile table, width columns and availability cells before opening data/. Dots and dashes by script from the ruled lines and glyph positions of the page, compared with data/ afterwards. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1434 Type MXL and p.1435 Type XL, L, H. Every single-glyph cell was rebuilt from the ruled lines of the rendered page before data/ was opened: each belt takes the dot or dash of the ruled cell it stands in. The result is the same set of dots as data/belts.csv; 400MXL TUN, 564XL and 630XL TUN are empty cells. Teeth and length were then compared row by row with the page text."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1434 profile table: pitch, H and h of MXL rubber, MXL polyurethane, XL, L and H."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Width columns of both pages: 019 stands in the MXL column only; 025, 031, 037, 050 in XL; 050 to 150 in L; 075 to 200 in H."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "TBN 194XL to 200XL 050 show a dot and a dash together: left out. No table is shared between MXL and XL, and the XL width column has no 019, so the XL 019 codes are left out."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "A plain strip of length, H and width; appearance beyond those three."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "487MXL: MXL belt numbers are teeth (note on p.1434), 487 x 2.032 = 989.584, printed 989.56. 240H: H belt numbers are lengths in tenths of an inch, 240 = 609.6 mm = 48 x 12.7, printed 609.50. Both are offered at teeth x pitch, with the printed length named."

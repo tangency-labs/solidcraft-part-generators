@@ -1,0 +1,211 @@
+# Teeth and length of every belt, read per table block. The two often come as one run of text, so both are compared as the joined cell.
+
+[[table]]
+csv = "data/belts.csv"
+source = "S1"
+page = 1434
+pdf_page = 1
+row_filter = { key = ["45MXL", "48MXL", "50MXL", "52MXL", "53MXL", "54MXL", "55MXL", "56MXL", "57MXL", "59MXL", "60MXL", "61MXL", "63MXL", "65MXL", "67MXL", "68MXL", "70MXL", "71MXL", "72MXL", "73MXL", "75MXL", "76MXL", "77MXL", "78MXL", "79MXL", "80MXL", "82MXL", "83MXL", "85MXL", "87MXL", "88MXL", "89MXL", "90MXL", "91MXL", "92MXL", "93MXL", "94MXL", "95MXL", "96MXL", "97MXL", "98MXL", "99MXL", "100MXL", "101MXL", "102MXL", "103MXL", "104MXL", "105MXL", "106MXL", "108MXL", "110MXL", "112MXL", "114MXL", "115MXL", "118MXL", "120MXL", "121MXL", "122MXL", "123MXL", "124MXL", "125MXL", "126MXL", "127MXL", "128MXL", "129MXL", "130MXL", "131MXL", "132MXL", "134MXL", "135MXL", "138MXL", "140MXL", "142MXL", "144MXL", "145MXL", "146MXL", "148MXL", "150MXL", "155MXL", "158MXL", "160MXL", "162MXL"] }
+key_template = "{key}"
+key_header = "@teeth"
+key_x = [80, 115]
+row_pattern = '\d+MXL'
+body_y = [0, 496.8]
+body_x = [126.1, 181.4]
+[table.header_bands]
+"@teeth" = [504.4, 507.4]
+[table.header_x]
+teeth = [132.6, 135.6]
+[table.columns]
+teeth = "teeth"
+length = "@teeth"
+[table.value_templates]
+teeth = "{teeth}{length}"
+length = "{teeth}{length}"
+
+[[table]]
+csv = "data/belts.csv"
+source = "S1"
+page = 1434
+pdf_page = 1
+row_filter = { key = ["165MXL", "170MXL", "175MXL", "180MXL", "184MXL", "190MXL", "192MXL", "195MXL", "200MXL", "210MXL", "212MXL", "221MXL", "222MXL", "224MXL", "226MXL", "228MXL", "230MXL", "232MXL", "235MXL", "236MXL", "239MXL", "240MXL", "245MXL", "248MXL", "249MXL", "250MXL", "256MXL", "260MXL", "262MXL", "265MXL", "273MXL", "275MXL", "277MXL", "280MXL", "281MXL", "285MXL", "288MXL", "290MXL", "295MXL", "296MXL", "297MXL", "300MXL", "305MXL", "310MXL", "312MXL", "315MXL", "318MXL", "320MXL", "330MXL", "332MXL", "334MXL", "336MXL", "337MXL", "340MXL", "347MXL", "350MXL", "355MXL", "358MXL", "359MXL", "360MXL", "364MXL", "365MXL", "370MXL", "372MXL", "380MXL", "390MXL", "397MXL", "400MXL", "405MXL", "420MXL", "434MXL", "435MXL", "448MXL", "453MXL", "464MXL", "487MXL", "498MXL", "500MXL", "516MXL", "525MXL", "535MXL", "550MXL"] }
+key_template = "{key}"
+key_header = "@teeth"
+key_x = [330, 370]
+row_pattern = '\d+MXL'
+body_y = [0, 497.1]
+body_x = [379.1, 438.1]
+[table.header_bands]
+"@teeth" = [504.5, 507.5]
+[table.header_x]
+teeth = [385.6, 388.6]
+[table.columns]
+teeth = "teeth"
+length = "@teeth"
+[table.value_templates]
+teeth = "{teeth}{length}"
+length = "{teeth}{length}"
+
+[[table]]
+csv = "data/belts.csv"
+source = "S1"
+page = 1435
+pdf_page = 1
+row_filter = { key = ["60XL", "68XL", "70XL", "76XL", "78XL", "80XL", "84XL", "88XL", "90XL", "92XL", "94XL", "96XL", "98XL", "100XL", "102XL", "104XL", "108XL", "110XL", "112XL", "114XL", "116XL", "118XL", "120XL", "122XL", "124XL", "126XL", "128XL", "130XL", "134XL", "136XL", "138XL", "140XL", "142XL", "144XL", "146XL", "148XL", "150XL", "152XL", "154XL", "156XL", "158XL", "160XL", "162XL", "164XL", "166XL", "168XL", "170XL", "172XL", "174XL", "176XL", "178XL", "180XL", "182XL", "184XL", "188XL", "190XL", "194XL", "196XL", "198XL", "200XL", "202XL", "206XL", "210XL", "212XL", "220XL", "228XL", "230XL", "234XL", "240XL", "250XL", "260XL", "270XL", "276XL", "280XL", "282XL", "290XL", "300XL", "310XL", "314XL", "320XL", "330XL", "340XL", "348XL", "352XL", "360XL", "370XL", "376XL", "384XL", "388XL", "390XL", "396XL", "424XL", "460XL", "490XL", "564XL", "592XL", "630XL", "828XL", "860XL"] }
+key_template = "{key}"
+key_header = "@teeth"
+key_x = [600, 650]
+row_pattern = '\d+XL'
+body_y = [0, 609.3]
+body_x = [678.8, 730.4]
+[table.header_bands]
+"@teeth" = [617.4, 620.4]
+[table.header_x]
+teeth = [685.3, 688.3]
+[table.columns]
+teeth = "teeth"
+length = "@teeth"
+[table.value_templates]
+teeth = "{teeth}{length}"
+length = "{teeth}{length}"
+
+[[table]]
+csv = "data/belts.csv"
+source = "S1"
+page = 1435
+pdf_page = 1
+row_filter = { key = ["109L", "124L", "135L", "150L", "165L", "187L", "210L", "225L", "240L", "255L", "270L", "277L", "285L", "300L", "320L", "322L", "334L", "337L", "345L", "360L", "367L", "375L", "382L", "390L", "394L", "420L", "427L", "450L", "480L", "510L", "525L", "540L", "548L", "581L", "600L", "630L", "653L", "660L", "697L", "731L"] }
+key_template = "{key}"
+key_header = "@teeth"
+key_x = [890, 912]
+row_pattern = '\d+L'
+body_y = [0, 609.3]
+body_x = [932.3, 986.0]
+[table.header_bands]
+"@teeth" = [617.4, 620.4]
+[table.header_x]
+teeth = [938.8, 941.8]
+[table.columns]
+teeth = "teeth"
+length = "@teeth"
+[table.value_templates]
+teeth = "{teeth}{length}"
+length = "{teeth}{length}"
+
+[[table]]
+csv = "data/belts.csv"
+source = "S1"
+page = 1435
+pdf_page = 1
+row_filter = { key = ["225H", "230H", "240H", "245H", "270H", "280H", "300H", "310H", "315H", "320H", "330H", "340H", "350H", "360H", "370H", "375H", "390H", "400H", "410H", "420H", "430H", "450H", "465H", "480H", "490H", "510H", "530H", "540H", "560H", "570H", "600H", "605H", "630H", "640H", "650H", "660H", "680H", "700H", "750H", "770H", "800H", "810H", "840H", "850H", "860H", "880H", "900H", "950H", "1000H", "1100H", "1130H", "1250H", "1325H", "1350H", "1400H", "1700H"] }
+key_template = "{key}"
+key_header = "@teeth"
+key_x = [890, 912]
+row_pattern = '\d+H'
+body_y = [0, 347.4]
+body_x = [947.3, 1014.0]
+[table.header_bands]
+"@teeth" = [355.6, 358.6]
+[table.header_x]
+teeth = [953.8, 956.8]
+[table.columns]
+teeth = "teeth"
+length = "@teeth"
+[table.value_templates]
+teeth = "{teeth}{length}"
+length = "{teeth}{length}"
+
+[[unchecked]]
+csv = "data/belts.csv"
+column = "key"
+reason = "the belt number with its type, the row key"
+
+[[unchecked]]
+csv = "data/belts.csv"
+column = "family"
+reason = "the table the row stands in"
+
+[[unchecked]]
+csv = "data/belts.csv"
+column = "belt_no"
+reason = "the belt number, the digits of the key"
+
+[[unchecked]]
+csv = "data/belts.csv"
+column = "tbn"
+reason = "dots in ruled cells that span several rows; read cell by cell and pinned in the test"
+
+[[unchecked]]
+csv = "data/belts.csv"
+column = "tun"
+reason = "dots in ruled cells that span several rows; read cell by cell and pinned in the test"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "pitch"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "H"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "h"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "widths"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "key"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "code"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/widths.csv"
+column = "width_mm"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "key"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "reason"
+reason = "the profile table, the width columns and the left-out codes, read by eye"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "length"
+reason = "computed as teeth x pitch, not printed; pinned in tests/test_misumi_timing_belt.py"
+
+[[unchecked]]
+csv = "data/taken.csv"
+column = "note"
+reason = "words of this repository"
