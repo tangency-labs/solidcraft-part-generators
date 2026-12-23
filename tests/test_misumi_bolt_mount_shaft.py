@@ -156,6 +156,15 @@ def failed(part, faces, measurement, threads):
     return [r[1] for r in check.evaluate(part, measurement, faces, threads).rows if r[0] is False]
 
 
+class CurvedPieces(unittest.TestCase):
+    def test_a_cylinder_left_between_two_flats_is_no_flat(self):
+        left = {'surface_type': 'cylinder', 'plane_normal': [0, .845, .535], 'centroid': [5, 9.7, 6.1], 'area': 11.1}
+        across, along = check.flat_faces([left])
+        self.assertEqual((across, along), ({}, {}))
+        _, along = check.flat_faces([dict(left, surface_type='plane')])
+        self.assertEqual(list(along), [(.845, .535)])
+
+
 class Data(unittest.TestCase):
     def test_rows_by_the_page(self):
         std, stp, hexed = rows('standard'), rows('stepped'), rows('hex')
