@@ -5,7 +5,6 @@ HBLSD6-50
 HBLSD6
 HBLSDB6
 HBLST6
-HBLSP6
 HBLTH6
 HBLTF6
 HBLTSW6
@@ -33,7 +32,6 @@ HBLSSB6-SEU
 HBLSD6-50-SSU
 HBLSDB6-SEP
 HBLST6-SSP
-HBLSP6-SET
 HBLTF6-SEC
 HBLTT6-SEC
 HBLUT6-SET
@@ -60,3 +58,5 @@ HBLTFW6-SEP
 !HBLSD6P  # HBLSD6P: did you mean HBLSD6-P?
 !HBLTT6C  # HBLTT6C: did you mean HBLTT6-C?
 !HBLTT66  # `HBLTT66` is not an ordering code of these MISUMI 6 series brackets
+!HBLSP6  # HBLSP6: printed, but not made: only the 0.9 mm height of its slot tabs is printed, not their width, length or position (2019 US catalog p.2747)
+!HBLSP6-SET  # HBLSP6-SET: printed, but not made: only the 0.9 mm height of its slot tabs is printed, not their width, length or position (2019 US catalog p.2747)

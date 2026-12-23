@@ -37,13 +37,13 @@ note = "The 10 is at the right side face, seen from the foot tip: x = -15 and +5
 
 [[dimension]]
 id = 3
-item = "HBLSP6 legs, thickness, width, holes and tab height"
-value = "25, 3, 20, 17, 17, dia 7, 0.9"
+item = "HBLSP6, not made: the only printed tab size"
+value = "0.9"
 source = ["S2"]
 source_text = "drawing label"
-page = "2747 Thin Stainless Steel Tabbed Brackets, and Feature of HBLSP (Depth: 0.9mm)"
+page = "2747 Feature of HBLSP (Depth: 0.9mm)"
 status = "labelled"
-note = "Tab distance 7.9 and length 2.9 measured from the section (largest scale 1.520 points per mm), width 5.1 from the isometric (0.927); not printed dimensions."
+note = "Width, length and position of the slot tabs are not printed, so the code is refused (data/not_offered.csv)."
 
 [[dimension]]
 id = 4
@@ -93,7 +93,7 @@ source = ["S1", "S2"]
 source_text = "printed table"
 page = "2742, 2743, 2746 and 2747 part tables"
 status = "published"
-note = "data/types.csv. HBLSP6: 33 g is printed, the printed 3 mm sheet gives about 20 g. HBLDSW6 and HBLDSWT6: 100 g and 110 g are printed, the drawn frame gives about 60 g."
+note = "data/types.csv. HBLDSW6 and HBLDSWT6: 100 g and 110 g are printed, the drawn frame gives about 60 g."
 
 [[dimension]]
 id = 9

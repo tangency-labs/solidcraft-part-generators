@@ -127,11 +127,10 @@ class Printed(unittest.TestCase):
         """p.2747: leg, thickness, width, hole, foot holes, upright holes, holes from the right side face."""
         want = {'HBLSS6': (30, 5, 20, 7, 20, 15, [10]), 'HBLSSB6': (30, 5, 20, 7, 20, 15, [10]), 'HBLSD6': (30, 5, 50, 7, 20, 15, [10, 40]),
                 'HBLSDB6': (30, 5, 50, 7, 20, 15, [10, 40]), 'HBLSD6-50': (30, 5, 40, 7, 20, 15, [10, 30]),
-                'HBLSD6-P': (30, 5, 50, 7, 15, 15, [10, 30]), 'HBLST6': (30, 5, 80, 7, 20, 15, [10, 40, 70]), 'HBLSP6': (25, 3, 20, 7, 17, 17, [10])}
+                'HBLSD6-P': (30, 5, 50, 7, 15, 15, [10, 30]),
+                'HBLST6': (30, 5, 80, 7, 20, 15, [10, 40, 70])}
         self.assertEqual({k: (*(s[n] for n in ('leg', 'leg_t', 'width', 'hole_d', 'foot_at', 'up_at')),
                               [s['width'] / 2 + s[x] for x in ('hole_x1', 'hole_x2', 'hole_x3') if s[x] is not None]) for k, s in cat.THIN.items()}, want)
-        self.assertEqual([k for k, s in cat.THIN.items() if s['tab_h']], ['HBLSP6'])
-        self.assertEqual(cat.THIN['HBLSP6']['tab_h'], 0.9)
 
     def test_extruded_brackets(self):
         """pp.2742, 2743 and 2746: foot, upright, thickness, width, foot holes, upright holes, holes from the right side face."""
@@ -163,7 +162,7 @@ class Printed(unittest.TestCase):
         self.assertEqual({k: (r['mass_g'], r['screw'], r['screw_qty'], r['nut_qty'], r['load_n']) for k, r in cat.TYPES.items()}, {
             'HBLSS6': (14, 'CBM6-12', 2, 2, 980), 'HBLSSB6': (14, 'CBM6-12', 2, 2, 980), 'HBLSD6': (35, 'CBM6-12', 4, 4, 1568),
             'HBLSDB6': (35, 'CBM6-12', 4, 4, 1568), 'HBLSD6-50': (28, 'CBM6-12', 4, 4, 1568), 'HBLST6': (56, 'CBM6-12', 6, 6, 2352),
-            'HBLSP6': (33, 'CBM6-12', 2, 2, 980), 'HBLTH6': (44, 'CBM6-15', 2, 2, 1176), 'HBLTF6': (62, 'CBM6-15', 3, 3, 1470),
+            'HBLTH6': (44, 'CBM6-15', 2, 2, 1176), 'HBLTF6': (62, 'CBM6-15', 3, 3, 1470),
             'HBLTSW6': (76, 'CBM6-15', 4, 4, 1764), 'HBLDSW6': (100, 'CBM6-12', 4, 4, 1764), 'HBLDSWT6': (110, 'CBM6-12', 4, 4, 1764),
             'NBLTT6': (180, 'CBM6-15', 6, 6, 2744), 'HBLTT6': (180, 'CBM6-15', 6, 6, 2744), 'HBLUT6': (409, 'CBM6-20', 6, 6, 2744),
             'HBLUF6': (512, 'CBM6-20', 8, 8, 2940), 'HBLTTW6': (308, 'CBM6-15', 12, 12, 4116), 'HBLTFW6': (384, 'CBM6-15', 16, 16, 4410)})
@@ -172,7 +171,7 @@ class Printed(unittest.TestCase):
     def test_alteration_tables(self):
         black, large = ['SET', 'SEU', 'SEP'], [*SETS, 'SEC']
         self.assertEqual({k: cat.split(r['alts']) for k, r in cat.TYPES.items()}, {
-            'HBLSS6': SETS, 'HBLSSB6': black, 'HBLSD6': ['P', *SETS], 'HBLSDB6': black, 'HBLSD6-50': SETS, 'HBLST6': SETS, 'HBLSP6': SETS,
+            'HBLSS6': SETS, 'HBLSSB6': black, 'HBLSD6': ['P', *SETS], 'HBLSDB6': black, 'HBLSD6-50': SETS, 'HBLST6': SETS,
             'HBLTH6': ['C'], 'HBLTF6': ['C', *large], 'HBLTSW6': [], 'HBLDSW6': [], 'HBLDSWT6': [], 'NBLTT6': [], 'HBLTT6': ['C', *large],
             'HBLUT6': large, 'HBLUF6': ['C', *large], 'HBLTTW6': ['C', *large], 'HBLTFW6': ['C', *large]})
 
@@ -222,7 +221,7 @@ class Check(unittest.TestCase):
             for f in faces:
                 if 'centroid' in f:
                     f['centroid'][1:] = [abs(v) for v in f['centroid'][1:]]
-        for code in ('HBLSP6', 'HBLDSWT6'):
+        for code in ('HBLDSWT6',):
             names = failed(code, inner)
             self.assertIn('foot tab underside, -Z', names)
             self.assertIn('upright tab back, -Y', names)
@@ -306,6 +305,8 @@ class Codes(unittest.TestCase):
         'HBLH6-SST': 'did you mean HBLTH6?',
         'HBLST6-P': 'did you mean HBLSD6-P?',
         'HBLSTB6': 'did you mean HBLST6?',
+        'HBLSP6': 'only the 0.9 mm height of its slot tabs is printed',
+        'HBLSP6-SET': 'only the 0.9 mm height of its slot tabs is printed',
         'HBLSSB6-SST': 'SST is not one printed alteration code of HBLSSB6',
         'HBLSDB6-SSP': 'SSP is not one printed alteration code of HBLSDB6',
         'HBLSDB6-P': 'P is not one printed alteration code of HBLSDB6',
@@ -336,7 +337,7 @@ class Codes(unittest.TestCase):
 
     def test_every_offered_code_reads_alike(self):
         codes = [f'{base}-{alt}' if alt else base for base, row in cat.TYPES.items() for alt in ['', *cat.split(row['alts'])]]
-        self.assertEqual(len(codes), 18 + 4 * 6 + 7 + 2 * 3 + 1 + 5 * 8 + 7)
+        self.assertEqual(len(codes), 17 + 3 * 6 + 7 + 2 * 3 + 1 + 5 * 8 + 7)
         for code in codes + ['hblsd6-50', 'Hbltt6-c']:
             part = GEN.parse(code)
             design, message = rhai_reader.read(GEN.dir, code)

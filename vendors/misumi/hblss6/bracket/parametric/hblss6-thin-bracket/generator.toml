@@ -56,9 +56,3 @@ source = "S2"
 page = "2019 US p.2747"
 status = "needs_review"
 note = "Printed outline and holes"
-
-[rows."HBLSP6"]
-source = "S2"
-page = "2019 US p.2747"
-status = "needs_review"
-note = "Printed outline and hole places; sizes that are not printed are scaled from the figure"

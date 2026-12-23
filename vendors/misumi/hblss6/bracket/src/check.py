@@ -10,7 +10,7 @@ from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import FLANGE, THIN, TRIANGLE
 
 TOL = 0.005
-DENSITY = {"A6N01SS-T5 aluminum alloy": 2.70, "6063-T5 aluminum alloy": 2.70, "304 stainless steel": 7.93}      # g/cm3, nominal, not printed
+DENSITY = {"A6N01SS-T5 aluminum alloy": 2.70, "6063-T5 aluminum alloy": 2.70}                                      # g/cm3, nominal, not printed
 
 
 def cylinders(faces, axis, radius=None):
@@ -80,16 +80,11 @@ def given(row, *names):
 
 def thin_rows(rows, part, measurement, faces, source):
     s = THIN[part.shape]
-    tab = s["tab_h"] or 0
-    body = outline(rows, measurement, s["leg"], s["leg"], s["width"], -tab, source)
+    body = outline(rows, measurement, s["leg"], s["leg"], s["width"], 0, source)
     legs(rows, faces, s["leg_t"], source)
     xs, r = given(s, "hole_x1", "hole_x2", "hole_x3"), s["hole_d"] / 2
     holes(rows, faces, "foot", 2, r, xs, [s["foot_at"]], s["width"], source)
     holes(rows, faces, "upright", 1, r, xs, [s["up_at"]], s["width"], source)
-    if tab:
-        rows.true("foot tab between the corner and the hole", flat_at(faces, 2, -tab, lambda c: 0 < c[1] < s["foot_at"] - r), source)
-        rows.true("upright tab between the corner and the hole", flat_at(faces, 1, -tab, lambda c: 0 < c[2] < s["up_at"] - r), source)
-        gap(rows, ["tab distance from the corner", "tab length", "tab width"], source)
     return body
 
 

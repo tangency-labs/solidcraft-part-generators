@@ -76,11 +76,6 @@ fn alt_text(base, alt) {                // what the alteration does; "" without 
     if listed(table("types", base, "shapes"), alt) { key += "-drawn"; }
     " " + table("alterations", key, "what").to_string() + "."
 }
-fn surface_of(base) {                   // the stainless steel bracket has no surface treatment
-    let surface = table("types", base, "surface");
-    if surface == () { return "none printed"; }
-    surface
-}
 fn resolve(fields) {
     let code = fields.stem.to_string().to_upper();
     if fields.tail != () { code += "-" + fields.tail.to_string().to_upper(); }
@@ -98,7 +93,7 @@ fn resolve(fields) {
     let shown = alt;
     if shown == "" { shown = "NONE"; }
     let params = #{ part_type: base, alt_code: shown };
-    let props = #{ part_number: code, material: table("types", base, "material"), surface: surface_of(base), description: desc };
+    let props = #{ part_number: code, material: table("types", base, "material"), surface: table("types", base, "surface"), description: desc };
     #{ configuration: shape, parameters: params, properties: props }
 }
 

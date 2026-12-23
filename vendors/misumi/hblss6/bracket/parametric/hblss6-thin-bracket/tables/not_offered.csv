@@ -1,3 +1,4 @@
 key,why
 HBLSTB6,p.2747 prints black anodize for HBLSSB6 and HBLSDB6 only; did you mean HBLST6?
 HBLH6,p.2742 prints this name in its screw set table only and draws no such bracket; did you mean HBLTH6?
+HBLSP6,"printed, but not made: only the 0.9 mm height of its slot tabs is printed, not their width, length or position (2019 US catalog p.2747)"

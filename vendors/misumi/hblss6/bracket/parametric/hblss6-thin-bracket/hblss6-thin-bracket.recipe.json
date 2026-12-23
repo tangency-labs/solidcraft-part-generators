@@ -100,42 +100,6 @@
    }
   },
   {
-   "command": "parameters.add",
-   "params": {
-    "name": "tab_h",
-    "expression": "0.9",
-    "unit": "mm",
-    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "tab_at",
-    "expression": "7.9",
-    "unit": "mm",
-    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "tab_len",
-    "expression": "2.9",
-    "unit": "mm",
-    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "tab_w",
-    "expression": "5.1",
-    "unit": "mm",
-    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
-   }
-  },
-  {
    "command": "component.create",
    "params": {
     "name": "Thin bracket"
@@ -302,36 +266,6 @@
    }
   },
   {
-   "command": "solid.box",
-   "params": {
-    "name": "FootTab",
-    "length": "tab_w",
-    "width": "tab_len",
-    "height": "tab_h+1",
-    "corner": [
-     "-(tab_w/2)",
-     "tab_at",
-     "-(tab_h)"
-    ],
-    "operation": "add"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "name": "UprightTab",
-    "length": "tab_w",
-    "width": "tab_h+1",
-    "height": "tab_len",
-    "corner": [
-     "-(tab_w/2)",
-     "-(tab_h)",
-     "tab_at"
-    ],
-    "operation": "add"
-   }
-  },
-  {
    "command": "config.configure",
    "params": {
     "params": [
@@ -343,19 +277,13 @@
      "hole_x2",
      "hole_x3",
      "foot_at",
-     "up_at",
-     "tab_h",
-     "tab_at",
-     "tab_len",
-     "tab_w"
+     "up_at"
     ],
     "features": [
      "FootHole2",
      "UprightHole2",
      "FootHole3",
-     "UprightHole3",
-     "FootTab",
-     "UprightTab"
+     "UprightHole3"
     ]
    }
   },
@@ -374,9 +302,7 @@
      "suppress:FootHole2": true,
      "suppress:UprightHole2": true,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -395,9 +321,7 @@
      "suppress:FootHole2": true,
      "suppress:UprightHole2": true,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -417,9 +341,7 @@
      "suppress:FootHole2": false,
      "suppress:UprightHole2": false,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -439,9 +361,7 @@
      "suppress:FootHole2": false,
      "suppress:UprightHole2": false,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -461,9 +381,7 @@
      "suppress:FootHole2": false,
      "suppress:UprightHole2": false,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -483,9 +401,7 @@
      "suppress:FootHole2": false,
      "suppress:UprightHole2": false,
      "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
+     "suppress:UprightHole3": true
     }
    }
   },
@@ -506,34 +422,7 @@
      "suppress:FootHole2": false,
      "suppress:UprightHole2": false,
      "suppress:FootHole3": false,
-     "suppress:UprightHole3": false,
-     "suppress:FootTab": true,
-     "suppress:UprightTab": true
-    }
-   }
-  },
-  {
-   "command": "config.row",
-   "params": {
-    "name": "HBLSP6",
-    "values": {
-     "param:leg": "25",
-     "param:leg_t": "3",
-     "param:width": "20",
-     "param:hole_d": "7",
-     "param:hole_x1": "0",
-     "param:foot_at": "17",
-     "param:up_at": "17",
-     "param:tab_h": "0.9",
-     "param:tab_at": "7.9",
-     "param:tab_len": "2.9",
-     "param:tab_w": "5.1",
-     "suppress:FootHole2": true,
-     "suppress:UprightHole2": true,
-     "suppress:FootHole3": true,
-     "suppress:UprightHole3": true,
-     "suppress:FootTab": false,
-     "suppress:UprightTab": false
+     "suppress:UprightHole3": false
     }
    }
   }
