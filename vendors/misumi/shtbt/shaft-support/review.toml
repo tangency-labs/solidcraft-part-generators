@@ -45,3 +45,38 @@ note = "pp.304, 305: the printed examples SHTBT3030, SHTCS2025, SHTCTN20, SHTDT1
 id = 8
 verdict = "agree"
 note = "p.2409: 4x0.7, 6x1.0, 8x1.25. The drill sizes 3.3, 5.0 and 6.8 are derived, not printed."
+
+[[holes]]
+codes = 'SHTB[TMSA]\d+'
+holes = 4
+source = "S1"
+page = "304"
+note = "standard: shaft bore, two base holes, one tapped set screw hole from the top"
+
+[[holes]]
+codes = 'SHTC(TN|MN)1\d'
+holes = 5
+source = "S1"
+page = "304"
+note = "wide side slit up to D16: shaft bore, two base holes, clamp screw cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHTC(TN|MN)(2\d|30)'
+holes = 7
+source = "S1"
+page = "304"
+note = "wide side slit D20 and up: shaft bore, four base holes, one clamp screw cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHTD(TN|MN)1\d'
+holes = 7
+source = "S1"
+page = "305"
+note = "wide split up to D16, two bodies: shaft bore, two base holes, two counterbored holes in the cap and two tapped holes below"
+
+[[holes]]
+codes = 'SHTD(TN|MN)(2\d|30)'
+holes = 9
+source = "S1"
+page = "305"
+note = "wide split D20 and up, two bodies: shaft bore, four base holes, two counterbored holes in the cap and two tapped holes below"

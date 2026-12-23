@@ -75,3 +75,24 @@ note = "p.400 Part Number Example: LHBBW12, LHBBL16, LHBBW12L, LHBBW16G, LHBBL20
 id = 14
 verdict = "agree"
 note = "p.401 shows the clamp collar only as hidden lines and a detail circle, with no diameter or width; the refusal's reason is true. The mounting faces and holes themselves are printed, so leaving the family out is a scope choice."
+
+[[holes]]
+codes = '(LHBBW|LHBBWF|SLHBBW|SLHBBWF)\d+[LGH]?'
+holes = 7
+source = "S1"
+page = "400"
+note = "double: housing bore, four mounting holes (tapped one end, clearance the other), grease fitting hole, one double bushing bore; retaining ring lug holes not counted"
+
+[[holes]]
+codes = 'LHBBS\d+[LGH]?'
+holes = 8
+source = "S1"
+page = "400"
+note = "medium long: housing bore, four mounting holes, grease fitting hole, two bushing bores; retaining ring lug holes not counted"
+
+[[holes]]
+codes = 'LHBBL\d+[LGH]?'
+holes = 10
+source = "S1"
+page = "400"
+note = "long: housing bore, six mounting holes, grease fitting hole, two bushing bores; retaining ring lug holes not counted"

@@ -2025,3 +2025,24 @@ note = "square front schematic calibration spans: derived or measured as documen
 id = 4003
 verdict = "agree"
 note = "thick_square front schematic calibration spans: derived or measured as documented; compared with S296, 296: front view."
+
+[[holes]]
+codes = '(ATH[RS]|BTHR|(SSTH|STH)[RS]B?N?T?|STHRN[AD])\d+M?(-MB)?'
+holes = 7
+source = "S294"
+page = "294"
+note = "shaft bore, four flange mounting holes (through or tapped), two tapped set screw holes in the sleeve at 90 degrees; thick sleeve types on p.296 alike"
+
+[[holes]]
+codes = '(SSTH|STH)[RS]B?N?L12(-MB)?'
+holes = 7
+source = "S294"
+page = "294"
+note = "long sleeve D12: shaft bore, four flange holes, two set screw holes"
+
+[[holes]]
+codes = '(SSTH|STH)[RS]B?N?L(1[6-9]|[2-9]\d)(-MB)?'
+holes = 9
+source = "S294"
+page = "294"
+note = "long sleeve D16 and up: shaft bore, four flange holes, four set screw holes (two at each of two stations)"

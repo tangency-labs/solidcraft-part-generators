@@ -50,3 +50,24 @@ note = "pp.2260-2261: availability marks and notes: no unequal D 8, no MSLC10, n
 id = 9
 verdict = "corrected"
 note = "Not printed and marked approximate. The checker compared positions and volumes with the assumed tap drill diameters: it now takes the diameter from the model and lists it as never checked."
+
+[[holes]]
+codes = "[KMAS]S(B|L)C[0-9]+(-ALW)?"
+holes = 10
+source = "S1"
+page = "2260"
+note = "two post bores (one each, split bore counted once) and four clamp screws, each a clearance hole plus a tapped hole across its slit"
+
+[[holes]]
+codes = "[KMAS]LTTS(10|12)"
+holes = 10
+source = "S1"
+page = "2261"
+note = "two post bores and four clamp screws, each a clearance hole in one half plus a tapped hole in the other"
+
+[[holes]]
+codes = "[KMAS]LTTS(15|20|25|30)"
+holes = 14
+source = "S1"
+page = "2261"
+note = "two post bores and six clamp screws, each a clearance hole in one half plus a tapped hole in the other"

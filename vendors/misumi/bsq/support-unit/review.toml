@@ -65,3 +65,80 @@ note = "Printed note on p.796."
 id = 12
 verdict = "corrected"
 note = "BSAM was entered as carbon steel; the material cell 1045 Carbon Steel is one merged cell for BSA and BSAM. Corrected in data/types.csv. The other types, finishes and plated names (BSWGN) agree."
+
+[[holes]]
+codes = 'BSQM?8'
+holes = 13
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 4 bottom taps (5), cover bore + 4 blind face holes (5), 2 bearing bores, 1 oil seal bore"
+
+[[holes]]
+codes = 'BSQM?(10S?|12|15)'
+holes = 14
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 4 bottom taps (5), cover bore + 4 blind face holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'BSVM?6'
+holes = 10
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting (3), cover bore + 4 blind face holes (5), 2 bearing bores, no oil seal"
+
+[[holes]]
+codes = 'BSVM?8S'
+holes = 11
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting (3), cover bore + 4 blind face holes (5), 2 bearing bores, 1 oil seal bore"
+
+[[holes]]
+codes = 'BSVM?(10S?|12|15|20)'
+holes = 16
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting + 4 cover screw taps (7), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'BSAM?(10S?|12|15)'
+holes = 18
+source = "S1"
+page = "796"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 4 mounting + 4 cover screw taps (9), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'BSWGN?8S?'
+holes = 12
+source = "S1"
+page = "797"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting + 1 round dowel hole, the elongated one is a slot (4), cover bore + 4 blind face holes (5), 2 bearing bores, 1 oil seal bore"
+
+[[holes]]
+codes = 'BSWGN?(1022|10S?|1223|12|1526|1528|15)'
+holes = 17
+source = "S1"
+page = "797"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting + 4 cover screw taps + 1 round dowel hole (8), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'BSWGN?(20|25)'
+holes = 19
+source = "S1"
+page = "797"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 4 mounting + 4 cover screw taps + 1 round dowel hole (10), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'BSWD(1022|10S?|1223|12|1526|1528|15)'
+holes = 16
+source = "S1"
+page = "797"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 2 mounting + 4 cover screw taps (7), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores; damper has none"
+
+[[holes]]
+codes = 'BSWD(20|25)'
+holes = 18
+source = "S1"
+page = "797"
+note = "unit without collar and nut (the page calls those accessories): housing bore + 4 mounting + 4 cover screw taps (9), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores; damper has none"

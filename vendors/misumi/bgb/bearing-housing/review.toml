@@ -85,3 +85,31 @@ note = "pp.991, 1004: bearing and retaining ring shipped unassembled; p.1005: be
 id = 16
 verdict = "agree"
 note = "None of these is printed on pp.991, 1004 or 1005, and each is marked approximate. The drawings show the drill running on below the thread to about 2.4 M (flat) and a conical end; the model stops flat at the printed thread depth and says so. Affects looks only."
+
+[[holes]]
+codes = 'BGBK(B|A|SA|S)?\d+(ZZ|VV|DD)-[\d.]+(-(KKC|KCC|NA))?'
+holes = 4
+source = "S1"
+page = "1004"
+note = "housing bearing seat (one stepped bore), two tapped holes in the bottom, plus the bore of the bearing body; retaining ring not counted"
+
+[[holes]]
+codes = 'BGBF(B|A|SA|S)?\d+(ZZ|VV|DD)-[\d.]+(-(KKC|KCC|NA))?'
+holes = 4
+source = "S1"
+page = "1004"
+note = "housing bearing seat (one stepped bore), two tapped holes in the bottom, plus the bore of the bearing body; retaining ring not counted"
+
+[[holes]]
+codes = 'BGBW(FB|TB|TA|SA|F|T|B|A|S)?\d+(ZZ|VV|DD)-[\d.]+-[\d.]+(-(KKC|KCC|NA))?'
+holes = 7
+source = "S1"
+page = "1005"
+note = "one housing bore right through, four tapped holes in the bottom, plus the bores of the two bearing bodies"
+
+[[holes]]
+codes = 'BGL[KF](B|A|SA|S)?\d+(ZZ|VV|DD)-[\d.]+(-(KKC|KCC|NA))?'
+holes = 4
+source = "S2"
+page = "991"
+note = "L-shaped: housing bearing seat (one stepped bore), two through holes in the foot, plus the bore of the bearing body; retaining ring not counted"

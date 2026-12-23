@@ -45,3 +45,38 @@ note = "data/scaled.csv recomputed from the corrected D. The smallest scaling ov
 id = 8
 verdict = "agree"
 note = "pp.1052, 1053 Part Number Example boxes: HDH20, HDF25, HDHCP25, HDMC20, HDTKP15; type and D only."
+
+[[holes]]
+codes = 'HDH\d+'
+holes = 7
+source = "S1"
+page = "1052"
+note = "housing bearing seat, two flange holes, grease fitting hole, plus the bearing insert: shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'HDF\d+'
+holes = 9
+source = "S1"
+page = "1052"
+note = "housing bearing seat, four flange holes, grease fitting hole, plus the bearing insert: shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'HDHCP\d+'
+holes = 6
+source = "S1"
+page = "1052"
+note = "compact housing with no grease fitting: bearing seat, two flange holes, plus the bearing insert: shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'HDMC\d+'
+holes = 9
+source = "S1"
+page = "1053"
+note = "housing bearing seat, four flange holes, grease fitting hole, plus the bearing insert: shaft bore and two set screw holes"
+
+[[holes]]
+codes = 'HDTKP\d+'
+holes = 6
+source = "S1"
+page = "1053"
+note = "take-up: bearing seat, adjusting screw hole in the end lug, grease fitting hole, plus the bearing insert: shaft bore and two set screw holes; window and guide grooves not counted"

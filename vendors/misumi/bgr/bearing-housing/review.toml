@@ -55,3 +55,24 @@ note = "Smallest scaling of the same figure in the same direction, rounded down 
 id = 10
 verdict = "agree"
 note = "Not printed; marked approximate and never checked."
+
+[[holes]]
+codes = '(BGRRB?|BARR|SBARR|SBGRR|BGSRB?|BASR|SBASR|SBGSR)\d+(ZZ|VV|DD)(-NA)?'
+holes = 6
+source = "S1"
+page = "966"
+note = "round and square: housing bearing seat (one stepped bore), four tapped and counterbored mounting holes, plus the bore of the bearing body; retaining ring not counted"
+
+[[holes]]
+codes = '(BGCRB?|BACR|SBACR|SBGCR)(62[3-8]|60[56]|698|608|6[0289]0[0-3])(ZZ|VV|DD)(-NA)?'
+holes = 4
+source = "S1"
+page = "966"
+note = "compact up to d17: housing bearing seat, two tapped and counterbored mounting holes, plus the bearing bore"
+
+[[holes]]
+codes = '(BGCRB?|BACR|SBACR|SBGCR)(6[0289](0[4-9]|10))(ZZ|VV|DD)(-NA)?'
+holes = 6
+source = "S1"
+page = "966"
+note = "compact d20 and up: housing bearing seat, four tapped and counterbored mounting holes, plus the bearing bore"

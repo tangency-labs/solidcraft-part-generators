@@ -80,3 +80,45 @@ note = "Half of C was a size made from another feature. Now the drawn groove (3.
 id = 15
 verdict = "agree"
 note = "BRW20 (p.800) and C-BUR20 print D 57, C-BRW20 prints 50."
+
+[[holes]]
+codes = 'C-BRW(6|8S|8)'
+holes = 13
+source = "S1"
+page = "808"
+note = "fixed side without collars and nut (accessories): housing bore + 4 mounting (5), cover bore + 4 blind face holes (5), 2 bearing bores, 1 oil seal bore"
+
+[[holes]]
+codes = 'C-BRW(10S|10|12)'
+holes = 18
+source = "S1"
+page = "808"
+note = "fixed side without collars and nut: housing bore + 4 mounting + 4 cover screw taps (9), cover bore + 4 screw holes (5), 2 bearing bores, 2 oil seal bores"
+
+[[holes]]
+codes = 'C-BRW(6|8S|8)-SET'
+holes = 19
+source = "S1"
+page = "808-809"
+note = "set: fixed side (13) plus the support side unit (6): housing bore, 4 mounting holes, bearing bore"
+
+[[holes]]
+codes = 'C-BRW(10S|10|12)-SET'
+holes = 24
+source = "S1"
+page = "808-809"
+note = "set: fixed side (18) plus the support side unit (6): housing bore, 4 mounting holes, bearing bore"
+
+[[holes]]
+codes = 'C-BUR\d+'
+holes = 6
+source = "S1"
+page = "809"
+note = "support side: housing bearing seat, four counterbored mounting holes, bearing bore; retaining ring not counted"
+
+[[holes]]
+codes = '(BUR[MR]?|BTRM?)\d+'
+holes = 6
+source = "S2"
+page = "802"
+note = "support side: housing bearing seat, four counterbored mounting holes, bearing bore; retaining rings not counted"

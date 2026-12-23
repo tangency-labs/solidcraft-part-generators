@@ -3750,3 +3750,52 @@ note = "Read PH standard type concentricity tolerance = 0.1 on p.252."
 id = 749
 verdict = "agree"
 note = "Read PH standard type perpendicularity tolerance = 0.2 on p.252."
+
+[[holes]]
+codes = '[A-Z]*(?:FJ|FU|FG)\d+-.+'
+holes = 0
+source = "S202"
+page = "202-203"
+note = "straight solid shaft; flats, grooves and keyways only"
+
+[[holes]]
+codes = '[A-Z]*(?:FJT|FUT)\d+-.+'
+holes = 1
+source = "S1204"
+page = "204"
+note = "one end tapped hole"
+
+[[holes]]
+codes = '[A-Z]*(?:FJC|FUC)\d+-.+'
+holes = 1
+source = "S1206"
+page = "206"
+note = "one end tapped hole; wrench flats are not holes"
+
+[[holes]]
+codes = '[A-Z]*(?:FJW|FUW)\d+-.+'
+holes = 2
+source = "S1208"
+page = "208"
+note = "one tapped hole in each end"
+
+[[holes]]
+codes = '[A-Z]*(?:FJZ|FUZ)\d+-.+'
+holes = 2
+source = "S1210"
+page = "210"
+note = "one tapped hole in each end; wrench flats are not holes"
+
+[[holes]]
+codes = '[A-Z]*(?:FPG|FPU)\d+-.+'
+holes = 1
+source = "S1248"
+page = "248"
+note = "one tapped hole in the stepped end"
+
+[[holes]]
+codes = '[A-Z]*(?:FPH|FHU)\d+-.+'
+holes = 2
+source = "S1252"
+page = "252"
+note = "one tapped hole in each stepped end"

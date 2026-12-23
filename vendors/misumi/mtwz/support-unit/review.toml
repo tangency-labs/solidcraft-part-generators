@@ -235,3 +235,52 @@ note = "measured or approximate value, declared in not_guaranteed; not remeasure
 id = 46
 verdict = "agree"
 note = "measured or approximate value, declared in not_guaranteed; not remeasured."
+
+[[holes]]
+codes = 'MTWZ(8|10|12|15)'
+holes = 12
+source = "S1"
+page = "822"
+note = "main body without collar and nut: housing bore + 2 mounting + 2 M6 face taps (5), cover bore + 4 face holes (5), 2 bearing bores = 12"
+
+[[holes]]
+codes = 'MTWZ(8|10|12|15)-SET'
+holes = 16
+source = "S1"
+page = "822-823"
+note = "main body (12, without collar and nut) plus support side unit (4): housing bore, 2 mounting holes, bearing bore"
+
+[[holes]]
+codes = 'MTWZ-S(8|10|12|15)'
+holes = 17
+source = "S1"
+page = "822"
+note = "main body (12) plus stop plate (5): shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes"
+
+[[holes]]
+codes = 'MTWZ-S(8|10|12|15)-SET'
+holes = 21
+source = "S1"
+page = "822-823"
+note = "stop plate set (17) plus support side unit (4)"
+
+[[holes]]
+codes = 'MTWZ-(CP|LP)(8|10|12|15)'
+holes = 18
+source = "S1"
+page = "822"
+note = "main body (12) plus indicator plate (6): shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes"
+
+[[holes]]
+codes = 'MTWZ-(CP|LP)(8|10|12|15)-SET'
+holes = 22
+source = "S1"
+page = "822-823"
+note = "indicator plate set (18) plus support side unit (4)"
+
+[[holes]]
+codes = 'MTUZ\d+'
+holes = 4
+source = "S1"
+page = "823"
+note = "support side: housing bore, 2 mounting holes, bearing bore; retaining rings not counted"

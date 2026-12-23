@@ -60,3 +60,38 @@ note = "p.971: NA, bearings and retaining rings shipped unassembled. p.970 print
 id = 11
 verdict = "agree"
 note = "Neither the set screw bore (only M5 is printed) nor the ring or groove sizes appear on the spread; d2 is printed for the mounting threads only. All are marked approximate and never dimension-checked."
+
+[[holes]]
+codes = 'S?BGC[ST]B?([79]|1[24])'
+holes = 6
+source = "S1"
+page = "970"
+note = "housing center bore, two tapped and counterbored mounting holes, two M5 set screw holes in the sides, plus the bearing unit bore"
+
+[[holes]]
+codes = 'S?BGC[ST]B?(17|2[05]|30)'
+holes = 8
+source = "S1"
+page = "970"
+note = "housing center bore, four tapped and counterbored mounting holes, two M5 set screw holes in the sides, plus the bearing unit bore"
+
+[[holes]]
+codes = '(SBG[RS]E|BG[RS]EB?)\d+(ZZ|VV|DD)(-NA)?'
+holes = 7
+source = "S1"
+page = "971"
+note = "round and square: housing bearing seat (one stepped bore), four tapped and counterbored mounting holes, plus the bores of the two bearing bodies; retaining ring not counted"
+
+[[holes]]
+codes = '(SBGCE|BGCEB?)(606|608|6[09]0[0-3])(ZZ|VV|DD)(-NA)?'
+holes = 5
+source = "S1"
+page = "971"
+note = "compact up to d17: housing bearing seat, two tapped and counterbored mounting holes, plus two bearing bores"
+
+[[holes]]
+codes = '(SBGCE|BGCEB?)(6[09]04|600[56])(ZZ|VV|DD)(-NA)?'
+holes = 7
+source = "S1"
+page = "971"
+note = "compact d20 and up: housing bearing seat, four tapped and counterbored mounting holes, plus two bearing bores"
