@@ -2,6 +2,7 @@ import copy
 import csv
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from math import sqrt
@@ -10,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
 import rhai_reader  # noqa: E402
+import thread_picks  # noqa: E402
 
 GEN = ROOT / 'vendors/misumi/fxca/cantilever-shaft'
 spec = importlib.util.spec_from_file_location('fxca_src', GEN / 'src/__init__.py', submodule_search_locations=[str(GEN / 'src')])
@@ -193,17 +195,16 @@ class Checker(unittest.TestCase):
 
 
 class Recipes(unittest.TestCase):
-    def test_every_thread_names_a_face_that_exists_when_it_is_added(self):
+    def test_every_thread_is_picked_on_the_pilot_at_its_own_size(self):
+        # A stem of the pilot's diameter merges with the pilot, and the face a thread was picked on is gone.
         for path in sorted(GEN.glob('parametric/*/*.recipe.json')):
             commands = json.loads(path.read_text())['commands']
-            for before, command in zip(commands, commands[1:]):
-                if command['command'] != 'solid.thread':
-                    continue
-                thread, stem = command['params'], before['params']
-                size = int(thread['designation'][1:])
-                self.assertEqual((before['command'], stem.get('diameter')), ('solid.cylinder', size), path.name)
-                self.assertEqual(thread['faces'][0]['point'][1], size / 2, path.name)
-
+            self.assertGreaterEqual(thread_picks.check_picks(self, commands, path.name), 9)
+            for thread, _, live in thread_picks.picks(commands):
+                on = thread_picks.walls(thread_picks.pick_of(thread), live)
+                self.assertEqual([(c['name'], 2 * c['radius']) for c in on], [('Pilot', int(thread['designation'][1:]))], path.name)
+            rows = [c['params']['values'] for c in commands if c['command'] == 'config.row']
+            self.assertTrue(all(r['param:pilot'] == r['param:thread_m'] for r in rows), path.name)
 
 if __name__ == '__main__':
     unittest.main()
