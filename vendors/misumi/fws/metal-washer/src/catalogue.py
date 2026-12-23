@@ -113,12 +113,14 @@ def base_problem(typ, d, v, t, name, texts):
         return f"{name}: D {texts[0]} is not offered: 4 to 20 in 0.5 steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2310)"
     if d > _tenths(kind["d_max"]):
         if typ == "FWSAA":
-            return f"{name}: FWSAA above D 60 is refused: the page's footnote there names FWASSA, which is not a listed type (2019 US catalog p.2311)"
+            return f"{name}: FWSAA is offered only up to D 60 (the footnote prints it as FWASSA) (2019 US catalog p.2311)"
         return f"{name}: {typ} is offered only up to D {shown(_tenths(kind['d_max']))} (2019 US catalog p.2310-2311)"
     if v is None or not any(_on_grid(v, row) for row in BORES.values()):
         return f"{name}: V {texts[1]} is not offered: 0 (no hole), 2, 2.6, or 3 to 90 in 0.5 steps (2019 US catalog p.2310)"
-    less = wall(kind["wall"], d)
-    if v and v > d - less:
+    if kind["wall"] == "none" and v >= d:          # p.2311 prints no D/V condition for the precision grade
+        return f"{name}: V {shown(v)} is not smaller than D {shown(d)} (2019 US catalog p.2311)"
+    less = wall(kind["wall"], d) if kind["wall"] != "none" else 0
+    if less and v and v > d - less:
         note = " in 2017 aluminum" if kind["wall"] == "al" else ""
         return f"{name}: V {shown(v)} leaves too little wall: D {shown(d)}{note} takes V up to {shown(d - less)} (2019 US catalog p.2310)"
     row = band(d)
@@ -186,15 +188,14 @@ def _chamfer_problem(kind, value, d, v, t):
     return ""
 
 
-def _bore_problem(value, d, v, wall_class):
+def _bore_problem(value, d, v):
     if not v:
         return "WVE changes the hole, and V is 0"
     if value is None:
         return "WVE goes in 0.1 mm steps"
     if value <= _limit("wve_over"):
         return "WVE must be over 13"
-    most = min(d - wall(wall_class, d), _tenths(BORES["range"]["to"]))
-    return f"WVE {shown(value)} leaves too little wall: at most {shown(most)}" if value > most else ""
+    return f"WVE {shown(value)} is not smaller than D {shown(d)}" if value >= d else ""          # the page prints only WVE>13
 
 
 def one_problem(typ, token, d, v, t):
@@ -211,19 +212,35 @@ def one_problem(typ, token, d, v, t):
     if kind.endswith("SC"):
         return _flat_problem(kind, value, d, v)
     if kind == "WVE":
-        return _bore_problem(value, d, v, TYPES[typ]["wall"])
+        return _bore_problem(value, d, v)
     return _chamfer_problem(kind, value, d, v, t)
 
 
 def pair_problem(a, b):
-    kinds = {split(a)[0], split(b)[0]}
-    if "VKC" in kinds and kinds & {"DKC", "HKC"}:
-        return ""
+    """The page forbids CC/WCC with CV/WCV and WVE with VKC. A tolerance change adds no shape, so it goes with anything else;
+    two alterations that both change the shape are not modeled."""
+    x, y = split(a)[0], split(b)[0]
+    kinds = {x, y}
+    if not x or not y:
+        return ""                      # one_problem names the token that is not printed
+    if x == y:
+        return f"{x} is written twice"
     if kinds & {"CC", "WCC"} and kinds & {"CV", "WCV"}:
         return "CC/WCC and CV/WCV cannot be used together"
     if kinds == {"VKC", "WVE"}:
         return "WVE cannot be used with VKC"
-    return f"the page prints no combination of {a} and {b}, only VKC with DKC or HKC"
+    if kinds == {"DKC", "HKC"}:
+        return "DKC and HKC both set the O.D. tolerance"
+    return "" if kinds & set(TOLERANCE) else f"the combination of {a} and {b} is not modeled"
+
+
+def hole_drawn(v, tokens):
+    """The hole a tolerance change is checked against: WVE's where the code changes it."""
+    for token in tokens:
+        kind, text = split(token)
+        if kind == "WVE" and (size(text) or 0) > 0:
+            return size(text)
+    return v
 
 
 def token_written(token):
@@ -240,7 +257,7 @@ def problem(typ, texts, tokens):
     if len(tokens) == 2 and (message := pair_problem(*tokens)):
         return f"{name}: {message} (2019 US catalog p.2311)"
     for token in tokens:
-        if message := one_problem(typ, token, d, v, t):
+        if message := one_problem(typ, token, d, hole_drawn(v, tokens) if split(token)[0] in TOLERANCE else v, t):
             return f"{name}: {message} (2019 US catalog p.2311)"
     return ""
 

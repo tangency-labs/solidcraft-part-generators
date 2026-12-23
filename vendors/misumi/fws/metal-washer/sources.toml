@@ -43,7 +43,7 @@ note = "data/bores.csv"
 
 [[dimension]]
 id = 4
-item = "D/V machining conditions, general and for 2017 aluminum (applied to both grades)"
+item = "D/V machining conditions of the standard grade, general and for 2017 aluminum (p.2311 prints none for the precision grade)"
 value = ""
 source = ["S1"]
 source_text = "printed notes"

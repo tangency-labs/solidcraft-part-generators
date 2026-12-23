@@ -76,7 +76,7 @@ fn d_problem(typ, d, name, texts) {
     let most = table("types", typ, "d_max").to_int();
     if d <= most { return ""; }
     if typ == "FWSAA" {
-        return name + ": FWSAA above D 60 is refused: the page's footnote there names FWASSA, which is not a listed type (2019 US catalog p.2311)";
+        return name + ": FWSAA is offered only up to D 60 (the footnote prints it as FWASSA) (2019 US catalog p.2311)";
     }
     name + ": " + typ + " is offered only up to D " + shown(most) + " (2019 US catalog p.2310-2311)"
 }
@@ -85,6 +85,10 @@ fn v_problem(typ, d, v, name, texts) {
         return name + ": V " + texts[1] + " is not offered: 0 (no hole), 2, 2.6, or 3 to 90 in 0.5 steps (2019 US catalog p.2310)";
     }
     let class = table("types", typ, "wall").to_string();
+    if class == "none" {
+        if v < d { return ""; }
+        return name + ": V " + shown(v) + " is not smaller than D " + shown(d) + " (2019 US catalog p.2311)";
+    }
     let less = step_value("wall-" + class, d);
     if v == 0 || v <= d - less { return ""; }
     let note = "";
@@ -148,14 +152,11 @@ fn chamfer_problem(kind, value, d, v, t) {
     if 2 * value >= d - v - 2 * less { return kind + shown(value) + " is too large: it must be under (D-V)/2-" + shown(less); }
     ""
 }
-fn bore_problem(typ, value, d, v) {
+fn bore_problem(value, d, v) {
     if v == 0 { return "WVE changes the hole, and V is 0"; }
     if value < 0 { return "WVE goes in 0.1 mm steps"; }
     if value <= limit("wve_over") { return "WVE must be over 13"; }
-    let most = d - step_value("wall-" + table("types", typ, "wall").to_string(), d);
-    let range = field(entries("v")[entries("v").len() - 1], 1);
-    if range < most { most = range; }
-    if value > most { return "WVE " + shown(value) + " leaves too little wall: at most " + shown(most); }
+    if value >= d { return "WVE " + shown(value) + " is not smaller than D " + shown(d); }
     ""
 }
 fn example(kind) {
@@ -176,20 +177,31 @@ fn one_problem(typ, token, d, v, t) {
     if text == "" { return kind + " needs a value, such as " + kind + example(kind); }
     let value = size(text);
     if kind.ends_with("SC") { return flat_problem(kind, value, d, v); }
-    if kind == "WVE" { return bore_problem(typ, value, d, v); }
+    if kind == "WVE" { return bore_problem(value, d, v); }
     chamfer_problem(kind, value, d, v, t)
 }
 fn pair_problem(a, b) {
     let x = split_token(a)[0];
     let y = split_token(b)[0];
-    if (x == "VKC" && is_one_of(y, ["DKC", "HKC"])) || (y == "VKC" && is_one_of(x, ["DKC", "HKC"])) { return ""; }
+    if x == "" || y == "" { return ""; }
+    if x == y { return x + " is written twice"; }
     let outer = ["CC", "WCC"];
     let inner = ["CV", "WCV"];
     if (is_one_of(x, outer) && is_one_of(y, inner)) || (is_one_of(y, outer) && is_one_of(x, inner)) {
         return "CC/WCC and CV/WCV cannot be used together";
     }
     if (x == "VKC" && y == "WVE") || (y == "VKC" && x == "WVE") { return "WVE cannot be used with VKC"; }
-    "the page prints no combination of " + a + " and " + b + ", only VKC with DKC or HKC"
+    if (x == "DKC" && y == "HKC") || (y == "DKC" && x == "HKC") { return "DKC and HKC both set the O.D. tolerance"; }
+    let tolerance = ["VKC", "DKC", "HKC"];
+    if is_one_of(x, tolerance) || is_one_of(y, tolerance) { return ""; }
+    "the combination of " + a + " and " + b + " is not modeled"
+}
+fn hole_drawn(v, tokens) {
+    for token in tokens {
+        let parts = split_token(token);
+        if parts[0] == "WVE" && size(parts[1]) > 0 { return size(parts[1]); }
+    }
+    v
 }
 fn token_written(token) {
     let parts = split_token(token);
@@ -212,7 +224,9 @@ fn problem(typ, texts, tokens, name) {
         if wrong != "" { return name + ": " + wrong + " (2019 US catalog p.2311)"; }
     }
     for token in tokens {
-        wrong = one_problem(typ, token, size(texts[0]), size(texts[1]), size(texts[2]));
+        let hole = size(texts[1]);
+        if is_one_of(split_token(token)[0], ["VKC", "DKC", "HKC"]) { hole = hole_drawn(hole, tokens); }
+        wrong = one_problem(typ, token, size(texts[0]), hole, size(texts[2]));
         if wrong != "" { return name + ": " + wrong + " (2019 US catalog p.2311)"; }
     }
     ""

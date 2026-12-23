@@ -11,13 +11,13 @@ FWSBB,standard,Brass (JIS C36000),None,100,std,2,S1,2310,published
 FWSSS,standard,304 stainless steel,None,100,std,1,S1,2310,published
 FWSSSR,standard,304 stainless steel,Low temperature black chrome plating,100,std,1,S1,2310,published
 FWSUS,standard,316 stainless steel,None,30,std,2,S1,2310,published
-FWAS,precision,1018 carbon steel or equivalent,None,100,std,1,S1,2311,published
-FWASC,precision,1045 carbon steel or equivalent,None,100,std,1,S1,2311,published
-FWASB,precision,1045 carbon steel or equivalent,Black oxide,100,std,1,S1,2311,published
-FWASM,precision,1045 carbon steel or equivalent,Electroless nickel plating,100,std,1,S1,2311,published
-FWASR,precision,1045 carbon steel or equivalent,Low temperature black chrome plating,100,std,1,S1,2311,published
-FWSAA,precision,2017 aluminum alloy,None,60,al,2,S1,2311,published
-FWASA,precision,2017 aluminum alloy,Clear anodize,60,al,2,S1,2311,published
-FWASS,precision,304 stainless steel,None,60,std,1,S1,2311,published
-FWASSR,precision,304 stainless steel,Low temperature black chrome plating,60,std,1,S1,2311,published
-FWASU,precision,316 stainless steel,None,30,std,2,S1,2311,published
+FWAS,precision,1018 carbon steel or equivalent,None,100,none,1,S1,2311,published
+FWASC,precision,1045 carbon steel or equivalent,None,100,none,1,S1,2311,published
+FWASB,precision,1045 carbon steel or equivalent,Black oxide,100,none,1,S1,2311,published
+FWASM,precision,1045 carbon steel or equivalent,Electroless nickel plating,100,none,1,S1,2311,published
+FWASR,precision,1045 carbon steel or equivalent,Low temperature black chrome plating,100,none,1,S1,2311,published
+FWSAA,precision,2017 aluminum alloy,None,60,none,2,S1,2311,published
+FWASA,precision,2017 aluminum alloy,Clear anodize,60,none,2,S1,2311,published
+FWASS,precision,304 stainless steel,None,60,none,1,S1,2311,published
+FWASSR,precision,304 stainless steel,Low temperature black chrome plating,60,none,1,S1,2311,published
+FWASU,precision,316 stainless steel,None,30,none,2,S1,2311,published

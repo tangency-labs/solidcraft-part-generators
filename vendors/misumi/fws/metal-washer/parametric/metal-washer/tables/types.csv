@@ -11,13 +11,13 @@ FWSBB,Brass (JIS C36000),None,1000,std,20
 FWSSS,304 stainless steel,None,1000,std,10
 FWSSSR,304 stainless steel,Low temperature black chrome plating,1000,std,10
 FWSUS,316 stainless steel,None,300,std,20
-FWAS,1018 carbon steel or equivalent,None,1000,std,10
-FWASC,1045 carbon steel or equivalent,None,1000,std,10
-FWASB,1045 carbon steel or equivalent,Black oxide,1000,std,10
-FWASM,1045 carbon steel or equivalent,Electroless nickel plating,1000,std,10
-FWASR,1045 carbon steel or equivalent,Low temperature black chrome plating,1000,std,10
-FWSAA,2017 aluminum alloy,None,600,al,20
-FWASA,2017 aluminum alloy,Clear anodize,600,al,20
-FWASS,304 stainless steel,None,600,std,10
-FWASSR,304 stainless steel,Low temperature black chrome plating,600,std,10
-FWASU,316 stainless steel,None,300,std,20
+FWAS,1018 carbon steel or equivalent,None,1000,none,10
+FWASC,1045 carbon steel or equivalent,None,1000,none,10
+FWASB,1045 carbon steel or equivalent,Black oxide,1000,none,10
+FWASM,1045 carbon steel or equivalent,Electroless nickel plating,1000,none,10
+FWASR,1045 carbon steel or equivalent,Low temperature black chrome plating,1000,none,10
+FWSAA,2017 aluminum alloy,None,600,none,20
+FWASA,2017 aluminum alloy,Clear anodize,600,none,20
+FWASS,304 stainless steel,None,600,none,10
+FWASSR,304 stainless steel,Low temperature black chrome plating,600,none,10
+FWASU,316 stainless steel,None,300,none,20

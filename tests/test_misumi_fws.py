@@ -180,7 +180,8 @@ class Printed(unittest.TestCase):
         self.assertEqual({k for k, r in cat.TYPES.items() if r['d_max'] == 30}, {'FWSUS', 'FWASU'})
         self.assertEqual({k for k, r in cat.TYPES.items() if r['d_max'] == 60}, {'FWSAA', 'FWASA', 'FWASS', 'FWASSR'})
         self.assertEqual({k for k, r in cat.TYPES.items() if r['t_min'] == 2}, {'FWSA', 'FWSSA', 'FWSSAB', 'FWSBB', 'FWSUS', 'FWSAA', 'FWASA', 'FWASU'})
-        self.assertEqual({k for k, r in cat.TYPES.items() if r['wall'] == 'al'}, {'FWSA', 'FWSSA', 'FWSSAB', 'FWSAA', 'FWASA'})
+        self.assertEqual({k for k, r in cat.TYPES.items() if r['wall'] == 'al'}, {'FWSA', 'FWSSA', 'FWSSAB'})
+        self.assertEqual({k for k, r in cat.TYPES.items() if r['wall'] == 'none'}, set(precision))
 
     def test_wall_conditions_at_their_limits(self):
         for typ, d, most in [('FWS', 5, 3), ('FWS', 60, 58), ('FWS', 61, 57), ('FWSA', 10, 8), ('FWSA', 10.5, 6.5), ('FWSA', 30, 26),
@@ -188,6 +189,23 @@ class Printed(unittest.TestCase):
             t = 5
             self.assertIsNone(python(f'{typ}-D{d}-V{most}-T{t}')[1], (typ, d))
             self.assertIn('too little wall', python(f'{typ}-D{d}-V{most + .5}-T{t}')[1], (typ, d))
+
+    def test_no_borrowed_limit(self):
+        """p.2311 prints no D/V condition for the precision grade and only WVE>13 for WVE: under D is all that is asked."""
+        for code in ('FWAS-D20-V19.5-T2', 'FWSAA-D60-V59.5-T2', 'FWAS-D100-V90-T5', 'FWS-D20-V5-T5-WVE19.9', 'FWS-D100-V5-T5-WVE95'):
+            self.assertIsNone(python(code)[1], code)
+        self.assertIn('not smaller than D', python('FWAS-D20-V20-T2')[1])
+        self.assertIn('not smaller than D', python('FWS-D20-V5-T5-WVE20')[1])
+
+    def test_pairs_of_alterations(self):
+        for code in ('FWS-D30-V10-T5-KC-DKC', 'FWS-D30-V10-T5-VKC-SC9', 'FWS-D20-V10-T6-CC1-HKC', 'FWS-D30-V15-T5-DKC-WVE15.2'):
+            self.assertIsNone(python(code)[1], code)
+            self.assertEqual(failed(code), set(), code)
+        for code, words in (('FWS-D30-V10-T5-DKC-HKC', 'both set'), ('FWS-D30-V10-T5-KC-KC', 'written twice'),
+                            ('FWS-D30-V10-T5-SC9-KC', 'not modeled'), ('FWS-D30-V15-T5-VKC-WVE15.2', 'cannot be used with VKC'),
+                            ('FWS-D30-V10-T5-DKC-WVE25', 'DKC needs D-V 6')):
+            self.assertIn(words, python(code)[1], code)
+            self.assertEqual(solidcraft(code), python(code), code)
 
     def test_thickness_ranges(self):
         for code, ok in [('FWS-D60-V0-T1', True), ('FWS-D61-V0-T4.9', False), ('FWS-D61-V0-T5', True), ('FWS-D20-V0-T10', True),

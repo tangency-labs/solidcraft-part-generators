@@ -128,12 +128,12 @@ material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
 | --- | --- | --- |
 | type | FWS, FWSSC, FWSSB, FWSSM, FWSSR, FWSA, FWSSA, FWSSAB, FWSBB, FWSSS, FWSSSR, FWSUS (standard); FWAS, FWASC, FWASB, FWASM, FWASR, FWSAA, FWASA, FWASS, FWASSR, FWASU (precision) | p.2310 type table |
 | D | 4-20 in 0.5 steps, 21-100 in 1 mm steps; a smaller top for the 316, aluminum and 304 precision types | pp.2310, 2311 |
-| V | 0, 2, 2.6, 3-90 in 0.5 steps, inside the D/V machining conditions | pp.2310, 2311 |
+| V | 0, 2, 2.6, 3-90 in 0.5 steps; standard grade inside the D/V machining conditions, precision grade under D | pp.2310, 2311 |
 | T | 1-10 in 0.1 steps; 5-10 above D 60; at least 2 for aluminum, 316 stainless and brass | pp.2310, 2311 |
-| alteration | KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE with their printed conditions; two only as VKC with DKC or HKC | p.2311 |
+| alteration | KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE with their printed conditions; two when one is VKC, DKC or HKC | p.2311 |
 
-Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote names FWASSA, not a listed
-type), and any other pair of alterations.
+Refused: any value outside the lists or conditions (with the printed limit), FWSAA above D 60 (the footnote prints it as FWASSA), CC/WCC
+with CV/WCV, VKC with WVE, DKC with HKC, and two shape alterations (not modeled).
 
 ## misumi.jln.lock-nut
 

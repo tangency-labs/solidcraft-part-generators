@@ -28,7 +28,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | Types, materials, surface treatments, the largest D of each and the least T |  | S1 | 2310, 2311 | published |
 | 2 | D ranges and steps, with the T range of each |  | S1 | 2310, 2311 | published |
 | 3 | V: 0, 2.0, 2.6, or 3.0 to 90.0 in 0.5 steps |  | S1 | 2310, 2311 | published |
-| 4 | D/V machining conditions, general and for 2017 aluminum (applied to both grades) |  | S1 | 2310 | published |
+| 4 | D/V machining conditions of the standard grade, general and for 2017 aluminum (p.2311 prints none for the precision grade) |  | S1 | 2310 | published |
 | 5 | KC keyway: b, t and least D-V by V |  | S1 | 2311 | published |
 | 6 | VKC, DKC and HKC: least D-V by D |  | S1 | 2311 | published |
 | 7 | Limits of the alterations SC, WSC, KC, VKC, DKC, HKC, CC, WCC, CV, WCV and WVE |  | S1 | 2311 | published |
@@ -43,14 +43,14 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 22 rows
 - `data/walls.csv`: 7 rows
 
-Sources hash: `sha256:912fe22f9330b2188b5f22daa26071a0b4e28c82d6c85b44e1d4e9c4b20b3f9a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c5b41e29803d0dd74c148e17ebb69c696cdde2bfd408a3882c4f339ae260948c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 47.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 49.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -62,6 +62,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The chamfers of the plain washer are not drawn: the page prints only a largest value (C0.2 or less up to D 16, C0.5 or less above).
 - D, V, T, SC, WSC, b and t are drawn at their nominal values. Tolerances, including the VKC (H7), DKC (g6) and HKC (h7) changes, are text and do not change the shape.
 - Which face a single CC or CV chamfer is on, and which side an SC flat and a KC keyway are on, are conventions of this model: CC and CV on the face at z = T, the SC flat toward -X, the keyway toward +Y.
+- p.2311 prints no D/V machining condition for the precision grade and no upper limit for WVE: only a hole smaller than D is required, so a very thin wall may not be orderable.
+- Two alterations that both change the shape are not modeled; a tolerance change goes with any other the page does not forbid.
 - Surface roughness, concentricity, material, surface treatment and mass are not checked.
 
 ## Stamp stored on a placed part
@@ -71,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.fws.metal-washer",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:912fe22f9330b2188b5f22daa26071a0b4e28c82d6c85b44e1d4e9c4b20b3f9a"
+  "sources_hash": "sha256:c5b41e29803d0dd74c148e17ebb69c696cdde2bfd408a3882c4f339ae260948c"
 }
 ```
 
