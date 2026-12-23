@@ -124,10 +124,6 @@ def _stepped(typ, name, page, row, values):
 
 def _grinding(typ, name, page, row, values):
     d, v, length = values
-    if typ.startswith("DWSSK") and row["tool_steel"] != "yes":
-        other = "DWSS" + typ[5:] + name[len(typ):]
-        return (f"{name}: D {shown(d)} mm is not available in DWSSKB and DWSSKM; {other} is the 1045 carbon steel type "
-                f"with the same surface treatment {page}")
     small = [tenths(row[c]) for c in ("v_solid", "v_small_1", "v_small_2")]
     low, high = tenths(row["v_from"]), tenths(row["v_max"])
     if v not in small and (v % 5 or not low <= v <= high):
@@ -148,6 +144,11 @@ def _grinding(typ, name, page, row, values):
     if v and length > most:          # V 0 has no bore, so the bore length condition has nothing to limit
         return (f"{name}: L {shown(length)} mm is over V x {DRAWING['length_ratio']} = {shown(most)} mm; "
                 f"the page prints L <= V x {DRAWING['length_ratio']} {page}")
+    # Asked last, so that the DWSS code it names is one the page does offer.
+    if typ.startswith("DWSSK") and row["tool_steel"] != "yes":
+        other = "DWSS" + typ[5:] + name[len(typ):]
+        return (f"{name}: D {shown(d)} mm is not available in DWSSKB and DWSSKM; {other} is the 1045 carbon steel type "
+                f"with the same surface treatment {page}")
     return ""
 
 

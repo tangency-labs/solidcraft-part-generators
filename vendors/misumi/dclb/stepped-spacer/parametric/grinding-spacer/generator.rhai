@@ -153,9 +153,7 @@ fn size_problem(typ, name, page, key, values) {
     let d = values[0];
     let v = values[1];
     let long = values[2];
-    let wrong = tool_steel_problem(typ, name, page, key, d);
-    if wrong != "" { return wrong; }
-    wrong = v_problem(name, page, key, d, v);
+    let wrong = v_problem(name, page, key, d, v);
     if wrong != "" { return wrong; }
     wrong = l_problem(typ, name, page, key, d, long);
     if wrong != "" { return wrong; }
@@ -166,7 +164,9 @@ fn size_problem(typ, name, page, key, values) {
         return text + " mm the page prints D - V >= " + shown(gap) + " " + page;
     }
     let ratio = tnum("drawing", "length_ratio", "value").to_int();
-    if v == 0 || long <= ratio * v { return ""; }       // V 0 has no bore, so the bore length condition has nothing to limit
+    if v == 0 || long <= ratio * v {                    // V 0 has no bore, so the bore length condition has nothing to limit
+        return tool_steel_problem(typ, name, page, key, d);     // asked last, so that the DWSS code it names is offered
+    }
     let text = name + ": L " + shown(long) + " mm is over V x " + ratio.to_string();
     text += " = " + shown(ratio * v) + " mm; the page prints L <= V x ";
     text + ratio.to_string() + " " + page

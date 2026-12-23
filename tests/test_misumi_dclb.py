@@ -201,6 +201,16 @@ class Codes(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(self.same(code), (None, message))
 
+    def test_the_code_named_for_a_tool_steel_size_is_offered(self):
+        got = self.same('DWSSKB-D40-V10-L20')[1]
+        self.assertIn('DWSSB-D40-V10-L20 is the 1045', got)
+        self.assertEqual(python('DWSSB-D40-V10-L20'), ('DWSSB-D40-V10-L20', None))
+        # V not listed, L over 100, D - V too small, L over V x 8: the refusal says that, and names no DWSS code.
+        for code in ('DWSSKB-D40-V1-L20', 'DWSSKB-D40-V10-L200', 'DWSSKM-D40-V39-L20', 'DWSSKM-D40-V3-L50'):
+            got = self.same(code)[1]
+            self.assertNotIn('1045', got, code)
+            self.assertEqual(got.split(': ', 1)[1], python(code.replace('DWSSK', 'DWSS'))[1].split(': ', 1)[1], code)
+
     def test_one_spelling_per_part(self):
         self.assertEqual(self.same('dwssm-d20.0-v2.0-l10.0'), ('DWSSM-D20-V2-L10', None))
 
