@@ -199,6 +199,11 @@ class CenterThreads(unittest.TestCase):
 
 
 class Readers(unittest.TestCase):
+    def test_the_three_designs_carry_one_reader(self):
+        readers = {design: (GEN.dir / f'parametric/{design}/generator.rhai').read_text().rsplit('fn design_name()', 1)[0]
+                   for design in ('cg-block', 'cg-rail', 'cg-set')}
+        self.assertEqual(len(set(readers.values())), 1)
+
     def test_python_and_rhai_agree(self):
         codes = every_block() + [m + 'ZAH+DD+CS' for m in CAT.BLOCKS]
         codes += [f'CGR{s}{m}{int(2*float(r["E"]) + 3*float(r["P"]))}P' for s, r in CAT.RAILS.items() for m in 'RT'
