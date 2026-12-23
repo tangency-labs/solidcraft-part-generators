@@ -58,17 +58,17 @@ note = "Isometric views only: the bent sheet's form and the places of slot and a
 
 [[holes]]
 codes = 'HNFJ[NR]\d+-\d+-\d+'
-holes = 0
+holes = 1
 source = "S1"
 page = "2930"
-note = "pad, stud and nuts as one mount; no open hole (the ball socket and nut bores are filled by the stud)"
+note = "the bore of the loose nut on the stud; the pad socket is not a hole"
 
 [[holes]]
 codes = 'SQCM[68]'
-holes = 3
+holes = 2
 source = "S1"
 page = "2930"
-note = "two screw holes in the plate upright and the M8 hole in its foot that takes the caster stud"
+note = "two screw holes in the plate upright; the hole in its foot is filled by the caster stud, plate and caster are one solid"
 
 [[holes]]
 codes = 'HFDANK[68](-SET|-SST)?'
