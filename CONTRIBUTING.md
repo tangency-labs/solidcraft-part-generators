@@ -69,6 +69,11 @@ Each feature of the part falls into one of three tiers:
 
 An unmarked guess counts as a claim, and the source has to back it up.
 
+**Scaled values.** A depth without a printed dimension of its own size never comes from another feature: it stays out, or is
+marked as scaled. When a view drawn for another size is scaled, every printed height of the same figure counts, whichever view
+shows it at the same scale; widths (W, WR, WB, B) don't, because a block's width says nothing about its heights. The smallest
+result is taken, rounded down, and the data row is `derived`.
+
 If the source's own printed figures contradict each other, see "Declared source conflicts" in `docs/review.md`.
 
 ### Proof in the pull request
@@ -140,6 +145,7 @@ python3 -m unittest discover -s tests -q
 tools/provenance --check
 tools/lint
 tools/tables --check
+tools/row-check
 tools/build-index --check
 tools/workshop --check
 tools/test-workshop
@@ -147,6 +153,14 @@ tools/versions check origin/main
 tools/privacy origin/main..HEAD
 tools/commit-scope origin/main..HEAD
 ```
+
+`tools/row-check [<dir>]` compares every configuration row of every recipe, and every table of every code reader, with the
+`data/*.csv` cells they stand for, so a wrong number is found even in a row no code of `codes.txt` builds. Which data column (or
+fixed formula of columns) a parameter stands for is written in `runtime/row_maps/<generator id>.toml`; the format is at the top of
+`runtime/row_check.py`. A new parameter or renamed column fails until the map says what it is, or `unchecked` says why it stands
+for no data value. It also lists the rows no code of `codes.txt` builds, each with a code to add (`--unbuilt` for all of them), and
+`--release <tag>` says whether a difference is in a release. A known difference that another pull request will fix goes in
+`tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.69.1.
@@ -178,7 +192,8 @@ compares every body (volume, bounding box, faces, edges, vertices); `--control O
 difference. With `--refused-now`, for a spelling that the current version refuses, the saved design also has a block of its own that is
 changed before and after the update: new input must be refused and the held part must stay the same. With `--new-shape`, for a
 corrected shape (`docs/designs.md`, "Shape revisions"), the held part must stay the same in the same way, and CODE as new input must
-give another volume. `--moved-now` makes the same steps
+give another volume. With `--corrected-now`, for the exception that saved parts get too, the held part must stay the same until its links are
+updated and must then equal CODE as new input (`--saved-change MM3` if the part has a shape revision too and only its volume may change, by MM3). `--moved-now` makes the same steps
 for a code whose bodies the current version draws elsewhere, such as blocks at another spacing on a rail: new input must show the move and no
 body of the held part may move.
 The `rebuild` job of `generator.yml` runs these checks.

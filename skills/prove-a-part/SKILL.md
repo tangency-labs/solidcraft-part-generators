@@ -170,8 +170,9 @@ The first profile of a second series meets each of these, so do them before the 
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3
 while the newer sketches used `groove_w` / `groove_d`): `tools/tables` does not reach them, and a job built on the old section fails
-every code on the area, volume and feature rows. Grep the recipe for the old number, make the sketch read the parameter, and
-smoke-test one code per profile on a worker (`tools/check <folder> --code <CODE>`, a few minutes) before the full job. The part
+every code on the area, volume and feature rows. `tools/row-check <folder>` compares every row value with `data/` (a new parameter
+needs a line in `runtime/row_maps/<id>.toml`). For literals in sketches, grep the recipe for the old number, make the sketch read
+the parameter, and smoke-test one code per profile on a worker (`tools/check <folder> --code <CODE>`, a few minutes) before the full job. The part
 text is written in two places (`src/ext.py` and the code reader's `describe_part`): change both, and keep each function of the
 reader shallow (SolidCraft refuses expressions nested more than 16 deep inside a function).
 
@@ -270,6 +271,12 @@ Most parts after the first are a new row in a design that already exists. The de
     The overlay becomes informational; dimension and spec checks still apply.
   - `dimensions(code, section, drawing)`: one row per dimension, with its tier, the printed value, the value measured on the
     drawing, ours, and the tolerance.
+  - `views(code, build)`, optional: the views the catalog page draws, made from the measured faces and edges of the built part with
+    `runtime/proof/views.py` (the MISUMI stepped shaft's is the example), with a dimension line for every printed letter at the feature it
+    ends at on the page. `views.rows` turns the same measured points into the rows of `dimensions`. Pick each feature by its place among the
+    measured faces, never as the one nearest to the printed value, and test that moving any dimensioned face by 0.1 mm fails a row.
+  - `records(code)`, optional: `{name: command}` for replies that `build.json` lacks (another body's faces and edges, `model.threads`);
+    they are read back as `build["records"][name]`.
   - `independent(code, section, build)`: values the source publishes that the design was **not built from**. Examples:
     - extrusions: area, mass per metre, second moments of area;
     - bearings: the published mass, or the envelope against a second table;

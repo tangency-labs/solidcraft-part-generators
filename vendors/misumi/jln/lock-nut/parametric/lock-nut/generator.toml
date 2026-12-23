@@ -1,0 +1,83 @@
+format = "solidcraft-generator/2"
+id = "lock-nut"
+name = "MISUMI JLN and JLNS lock nuts for bearings"
+license = "CC0-1.0"
+model = "lock-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JLN", "JLNS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+set_type = { type = "choice", values = ["JLNK", "JLNSK"] }
+set_size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]    # nut and tooth lock washer, read first: refused as not modeled, with the code of the nut alone
+pattern = '{set_type}{set_size}'
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."45"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1060"
+status = "needs_review"
+note = "Printed M, D1, D2, B, d, S and the 30 degree chamfer"

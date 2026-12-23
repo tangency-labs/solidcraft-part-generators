@@ -12,6 +12,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 TYPES = {r["key"]: r for r in read_csv(DATA / "types.csv")}
 PRODUCT = {k: num(v) for k, v in read_csv(DATA / "product.csv")[0].items()}
 DRAWING = {k: num(v) for k, v in read_csv(DATA / "drawing.csv")[0].items()}
+SCALED = {r["name"]: num(r["value"]) for r in read_csv(DATA / "scaled.csv")}
 CODE = re.compile(r"^HBLCR5-([BS])$", re.I)
 
 

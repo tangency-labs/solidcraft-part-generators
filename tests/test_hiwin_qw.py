@@ -209,6 +209,9 @@ def body(x0, x1, y0, y1, z0, z1, name='Body'):
     return {'name': name, 'closed': True, 'bbox': {'min': [x0, y0, z0], 'max': [x1, y1, z1]}}
 
 
+CAPS = {'17': 49.4, '21': 53.4, '27': 61.4, '35': 99.4}       # end cap width of the flange block, pp.129-130
+
+
 def fake_rail(part):
     """Faces of an ideal rail built from the checker's own reading of the tables."""
     spec = qw.parse(f'QWH{part.size}CAZAC').spec
@@ -219,6 +222,21 @@ def fake_rail(part):
             faces += [bore(value['d'], x, y), bore(value['D'], x, y),
                       plane(x, y, value['HR'] - value['h'], [0, 0, 1]), plane(x, y, value['HR'], [0, 0, 1])]
     return {'bodies': [body(-value['WR'] / 2, value['WR'] / 2, 0, part.length, 0, value['HR'])]}, faces
+
+
+LEFT_ROW = 'T side left, seen from the nipple end (-X)'
+RIGHT_ROW = 'right side flush with W/2, seen from the nipple end (+X)'
+SIDE_ROWS = {'left': LEFT_ROW, 'right': RIGHT_ROW}
+
+
+def right_reach(part):
+    """Top face to the lower edge of the right side wall: T1 less the drawn chamfer on a flange block (p.130: 1 on QWW35CC, 0.5 otherwise), the drawn chamfer foot
+    on a square one (p.129)."""
+    if part.model.startswith('QWW'):
+        return float(part.spec['T1']) - (1 if part.model == 'QWW35CC' else .5)
+    with (ROOT / 'vendors/hiwin/qw/guideway/data/sections.csv').open(newline='') as stream:
+        foot = next(r for r in csv.DictReader(stream) if r['key'] == part.model and r['name'] == 's_p2z')
+    return float(part.spec['H']) - float(foot['value'])
 
 
 def fake_block(part, start=0.0):
@@ -239,8 +257,13 @@ def fake_block(part, start=0.0):
                 faces.append(plane(x, y, v['H'] - v['T'], [0, 0, 1]))
                 if i in (0, per_row - 1):
                     faces += [bore(1.5 * diameter, x, y), plane(x, y, v['H'] - float(spec['T1']), [0, 0, -1])]
+                elif part.size == '35':
+                    # measured on p.130: thread to 8 mm, pocket of diameter 11 from there to 12 mm
+                    faces[-3:] = [bore(diameter, x, y), bore(11, x, y), plane(x, y, v['H'] - 8, [0, 0, -1]), plane(x, y, v['H'] - 12, [0, 0, 1])]
                 else:
-                    faces.append(plane(x, y, v['H'] - float(spec['T1']) - 1, [0, 0, 1]))
+                    # QWW21CC and QWW27CC: the scaled thread depth, then the approximate drill 1 mm further
+                    depth = {'21': 4.5, '27': 5.7}[part.size]
+                    faces[-1:] = [plane(x, y, v['H'] - depth, [0, 0, 1]), plane(x, y, v['H'] - depth - 1, [0, 0, 1])]
             else:
                 thread = float(spec['M'].split('x')[1])
                 faces += [plane(x, y, v['H'] - thread, [0, 0, 1]), plane(x, y, v['H'] - v['T'], [0, 0, 1])]
@@ -250,12 +273,20 @@ def fake_block(part, start=0.0):
                   plane(-v['W'] / 2 + 1, inner + sign * .3, v['H'] - .1, [0, -sign, 0])]
         if spec['K1'] != '-':
             faces.append(bore(2, 0, middle + sign * (v['C'] / 2 + float(spec['K1']))))
-        for x in (-v['W'] / 2, v['W'] / 2):
-            faces.append(bore(3, x, middle + sign * (v['L1'] / 2 + v['K2']), v['H'] - v['H3'], (1, 0, 0)))
+        side = CAPS[part.size] / 2 if flange else v['W'] / 2
+        for x in (-side, side):
+            y = middle + sign * (v['L1'] / 2 + v['K2'])
+            inward = -1 if x > 0 else 1
+            faces.append(dict(bore(3, x, y, v['H'] - v['H3'], (1, 0, 0)), centroid=[x + inward * .5, y, v['H'] - v['H3']]))
+            faces.append(plane(x + inward, y, v['H'] - v['H3'], [-inward, 0, 0]))
+            if flange:
+                faces.append(plane(x, middle + sign * (v['L1'] + length) / 4, (v['H'] + v['H1']) / 2, [-inward, 0, 0]))
     for sign in (-1, 1):
         x = sign * v['W'] / 2
+        # Seen from the nipple end (-Y): the left wall (-X) steps in below T, the right one (+X) runs on to its bottom chamfer.
+        reach = v['T'] if sign < 0 else right_reach(part)
         f = plane(x, middle, v['H'] - v['T']/2, [sign, 0, 0])
-        f['bbox'] = dict(min=[x, middle-v['L1']/2, v['H']-v['T']],
+        f['bbox'] = dict(min=[x, middle-v['L1']/2, v['H']-reach],
                          max=[x, middle+v['L1']/2, v['H']-.5])
         faces.append(f)
         if flange:
@@ -389,12 +420,12 @@ class QWMeasurementTests(unittest.TestCase):
                     if face.get('bbox') and face['plane_normal'][0] == sign:
                         face['bbox']['min'][2] -= 1
                 failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
-                self.assertIn('T side '+side, failures)
+                self.assertIn(SIDE_ROWS[side], failures)
                 self.assertFalse(any(n.startswith('l thread') for n in failures))
             changed = [f for f in faces if not f.get('bbox')]
             failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
-            self.assertIn('T side left', failures)
-            self.assertIn('T side right', failures)
+            self.assertIn(LEFT_ROW, failures)
+            self.assertIn(RIGHT_ROW, failures)
             if code.startswith('QWH'):
                 changed = copy.deepcopy(faces)
                 thread_z = float(part.spec['H'])-float(part.spec['M'].split('x')[1])
@@ -403,8 +434,34 @@ class QWMeasurementTests(unittest.TestCase):
                         face['centroid'][2] += .1
                 failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
                 self.assertTrue(any(n.startswith('l thread') for n in failures))
-                self.assertNotIn('T side left', failures)
-                self.assertNotIn('T side right', failures)
+                self.assertNotIn(LEFT_ROW, failures)
+                self.assertNotIn(RIGHT_ROW, failures)
+
+    def test_the_released_mirrored_and_stepless_sections_fail(self):
+        """Signed sides: seen from the grease nipple end (-Y) the left wall (-X) ends at T and the right one (+X) does not."""
+        for code in all_block_codes():
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            height, step, reach = float(part.spec['H']), float(part.spec['T']), right_reach(part)
+            for name, left, right, wanted in (('released, both sides', step, step, {RIGHT_ROW}),
+                                              ('mirrored', reach, step, {LEFT_ROW, RIGHT_ROW}),
+                                              ('no step', reach, reach, {LEFT_ROW})):
+                changed = copy.deepcopy(faces)
+                for face in changed:
+                    if 'bbox' in face:
+                        face['bbox']['min'][2] = height - (left if face['plane_normal'][0] < 0 else right)
+                with self.subTest(code=code, shape=name):
+                    failed = set(self.failures(self.check.evaluate_block(part, measurement, changed, nipple)))
+                    self.assertEqual(failed & {LEFT_ROW, RIGHT_ROW}, wanted)
+
+    def test_the_half_millimetre_chamfer_fails_on_qww35(self):
+        """p.130 draws 1 mm at size 35: a right wall that runs 0.5 further down is wrong."""
+        part = qw.parse('QWW35CCZAC')
+        measurement, faces, nipple = fake_block(part)
+        for face in faces:
+            if 'bbox' in face and face['plane_normal'][0] > 0:
+                face['bbox']['min'][2] = float(part.spec['H']) - (float(part.spec['T1']) - .5)
+        self.assertEqual(self.failures(self.check.evaluate_block(part, measurement, faces, nipple)), [RIGHT_ROW])
 
     def test_T1_requires_both_flange_undersides(self):
         for size in qw.RAILS:
@@ -418,7 +475,7 @@ class QWMeasurementTests(unittest.TestCase):
                         c[2] -= .2
                 failures = self.failures(self.check.evaluate_block(part, measurement, changed, nipple))
                 self.assertIn('T1 underside '+side, failures)
-                self.assertNotIn('T side '+side, failures)
+                self.assertNotIn(SIDE_ROWS[side], failures)
 
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():
@@ -466,7 +523,9 @@ class QWMeasurementTests(unittest.TestCase):
                         self.assertIn('nominal mounting hole count', self.failures(rows))
                         break
                 self.assertIn('G', self.failures(evaluate(part, measurement, faces, None)))
-                walls = [f for f in faces if abs(f.get('plane_normal', [0, 0, 0])[1]) < .5]
+                # a square block shows L1 at its groove walls, a flange block at the side faces of the wide flange
+                axis = 0 if part.model.startswith('QWW') else 1
+                walls = [f for f in faces if abs(f.get('plane_normal', [0, 0, 0])[axis]) < .5]
                 self.assertIn('L1', self.failures(evaluate(part, measurement, walls, nipple)))
                 moved = copy.deepcopy(faces)
                 for face in moved:
@@ -654,10 +713,10 @@ class QWMeasurementTests(unittest.TestCase):
                 for key in ('start', 'mid', 'end'):
                     edge[key] = [edge[key][0], edge[key][1], edge[key][2] + (.2 if edge[key][2] < 13 else 0)]
             self.assertEqual(set(self.failures(self.check.check(part, 'design', 'out'))),
-                             {'block 1: T side left', 'block 1: T side right'})
+                             {'block 1: ' + LEFT_ROW, 'block 1: ' + RIGHT_ROW})
             edges[0]['edges'] = []
             self.assertEqual(set(self.failures(self.check.check(part, 'design', 'out'))),
-                             {'block 1: T side left', 'block 1: T side right'})
+                             {'block 1: ' + LEFT_ROW, 'block 1: ' + RIGHT_ROW})
         finally:
             self.check.run_measure = original
 

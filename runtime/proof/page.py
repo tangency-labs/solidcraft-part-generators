@@ -38,7 +38,7 @@ def evaluate(row):
     return d, abs(d) <= row.get("tol", 0.005) + 1e-12
 
 def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, rows: list, indep: list, notes: list,
-          meta: dict, raster: Path | None, shots: list[str], zoom=None) -> Path:
+          meta: dict, raster: Path | None, shots: list[str], zoom=None, views=()) -> Path:
     W = 560
     parts = []
     svg_side = svg_over = svg_zoom = ""
@@ -91,6 +91,19 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
             ol = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{(z1 - z0) / 400:.4f}"/>'
             svg_zoom = panel("zoom", cat + ol, f"{z0} {-zv1} {z1 - z0} {zv1 - zv0}", W, W * (zv1 - zv0) / (z1 - z0),
                              f"Zoom, mm: gray = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
+    views_html = ""
+    for v in views:
+        svg, w, h = v.svg(W)
+        try:
+            ours = f'<img src="{_b64(render.svg_png(svg, out / f"fig-view-{v.name}.png", w, h))}" width="{w}" height="{h}" style="border:1px solid #ccc">'
+        except RuntimeError as ex:
+            ours = f'<div style="border:1px solid #ccc">{svg}</div><!-- inline SVG: {html.escape(str(ex))} -->'
+        src = (f'<figure><img src="{_b64(out / v.source)}" style="border:1px solid #ccc"><figcaption>Source: the same view on the vendor\'s page.'
+               '</figcaption></figure>') if v.source else ""
+        views_html += f'<div class="row">{src}<figure>{ours}<figcaption>Ours: {html.escape(v.caption)}</figcaption></figure></div>'
+    if views_html:
+        views_html = ("<h2>2a. The catalog page's views of ours, with every printed letter</h2><p>Drawn from the measured faces and edges of the inserted "
+                      "part. Each line ends at the feature it ends at on the page; its value is the distance measured there, compared in section 3.</p>" + views_html)
     dim_html = ""; bad = []
     for r in rows:
         d, ok = evaluate(r)
@@ -158,7 +171,7 @@ th,td{{padding:1px 5px;font-size:10px;line-height:1.3}}
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
 <div class="verdict{'' if not bad and not sfail and not conflicts and not sconf and not gaps else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
 <h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
-<h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
+<h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}{views_html}
 <h2>3. Dimension by dimension</h2>
 <table><thead><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr></thead><tbody>{dim_html}</tbody></table>
 <p>Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. Tier 3 = not shown: approximate or left out, marked. Blue rows were read from this same drawing when the generator was written: agreeing again only shows they were carried over correctly.</p>

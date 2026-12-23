@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "123e4773cc72c2e230cc820621d3b4a4e6913c3c27fb25bfb63ce97e8439dae7"
+catalogue = "MISUMI FA catalog 2019 US: Bearing Spacers, Bearing Inner / Outer Rings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1064.pdf"
+pages = "1064 (left page of the PDF) and 1065 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Bore d, outer diameter D, L range, Ds and applicable bearings of the 49 inner ring sizes, d 3 to 50 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1064 table (d, D, L 0.1 mm Increment, Ds, Applicable Bearing)"
+status = "published"
+note = "data/sizes.csv; the d and L cells are merged over several rows, read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Tolerances: d +0.3/+0.1, D -0.1/-0.3, L 0/-0.1 (CLBU types) or +0.1/0 (CLBP types)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1064 inner ring drawings, Negative Tolerance and Positive Tolerance"
+status = "labelled"
+note = "data/drawing.csv and data/types.csv; the nominal d and D lie outside these limits, so the middle of the limits is drawn."
+
+[[dimension]]
+id = 3
+item = "Chamfer C0.5 on both outer edges; C0.2 or less for L less than 3 mm; the bore edges are drawn sharp"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1064 inner ring drawings and the note below them"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Availability by material and length: L1.0-25.0, 25.1-50.0 and 50.1-100.0"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1064 table, Compliance with Standard"
+status = "published"
+note = "data/sizes.csv: yes is a dot, no a dash, blank an empty cell. The two empty cells (stainless steel, d 25 D 31, L above 25 mm) are refused, because the page does not say that the part is offered."
+
+[[dimension]]
+id = 5
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1064 table above the drawings"
+status = "published"
+note = "data/types.csv, data/not_modeled.csv"
+
+[[dimension]]
+id = 6
+item = "Part number form <type><d>-<D>-<L>, and the alterations LKC (L 0/-0.02, negative tolerance types) and UKC (L +0.02/0, positive tolerance types)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1065 Part Number Example and Part Number Alterations"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 7
+item = "Chamfer drawn for L less than 3 mm: 0.2 mm, the largest value the note allows"
+value = "0.2"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "1064 note below the inner ring drawings"
+status = "approximate"
+note = "The check accepts any chamfer above 0 and up to 0.2 mm."

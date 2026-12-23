@@ -19,6 +19,7 @@ ROOT = REPO / 'vendors/hiwin/qw/guideway/parametric'
 sys.path.insert(0, str(REPO))
 from runtime import fieldtemplate  # noqa: E402
 from runtime import rhai_depth  # noqa: E402
+from tests.shape_revision import number  # noqa: E402
 DESIGNS = ('qw-block', 'qw-assembly')
 MODELS = [f'QWH{s}CA' for s in ('17', '21', '27', '35')] + [f'QWW{s}CC' for s in ('17', '21', '27', '35')]
 
@@ -34,20 +35,6 @@ def table(design, name):
 
 def parameters(design):
     return {c['params']['name']: c['params'] for c in commands(design) if c['command'] == 'parameters.add'}
-
-
-def number(expression, values):
-    """Arithmetic over parameter names, as the recipe writes it."""
-    def walk(node):
-        if isinstance(node, ast.Constant):
-            return node.value
-        if isinstance(node, ast.Name):
-            return values[node.id]
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
-            return -walk(node.operand)
-        ops = {ast.Add: float.__add__, ast.Sub: float.__sub__, ast.Mult: float.__mul__, ast.Div: float.__truediv__}
-        return ops[type(node.op)](float(walk(node.left)), float(walk(node.right)))
-    return float(walk(ast.parse(str(expression), mode='eval').body))
 
 
 def values_for(model, design):
@@ -69,8 +56,13 @@ def values_for(model, design):
     return values
 
 
-def profile(design, sketch, values):
+def profile(design, sketch, values, revision=2):
+    """The sketch as (X, Z) points at one shape revision; X grows to the right as seen from the grease nipple end."""
     cmds = commands(design)
+    values = dict(values, shape_revision=revision)
+    for name, spec in parameters(design).items():
+        if name not in values and spec.get('unit') != 'text':
+            values[name] = number(spec['expression'], values)
     at = next(i for i, c in enumerate(cmds) if c['command'] == 'sketch.create' and c['params']['name'] == sketch)
     line = cmds[at + 1]['params']
     assert line['closed']
@@ -125,8 +117,8 @@ class RecipeTests(unittest.TestCase):
         def names(value):
             if isinstance(value, list):
                 return set().union(*(names(item) for item in value))
-            tree = ast.parse(str(value), mode='eval')
-            return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+            text = re.sub(r'\bif\(', 'if_(', re.sub(r'(?<=\d) mm\b', '', str(value)))
+            return {node.id for node in ast.walk(ast.parse(text, mode='eval')) if isinstance(node, ast.Name)} - {'if_', 'ge', 'gt', 'eq'}
 
         for design in DESIGNS:
             cmds = commands(design)
@@ -173,10 +165,12 @@ class RecipeTests(unittest.TestCase):
             self.assertGreater(v['side_depth'], 0)
             self.assertGreater(v['block_width']/2-v['s_e2x'], 0)
             self.assertLess(v['side_depth'], v['assembly_height']-v['block_base'])
-            points = profile(design, 'BlockSection', v)
-            self.assertTrue(any(abs(abs(x)-v['block_width']/2)<1e-6
-                                and abs(z-(v['assembly_height']-v['side_depth']))<1e-6
-                                for x,z in points))
+            # seen from the grease nipple end only the left wall (-X) steps in below T; released parts have the step on both
+            step = (v['block_width']/2, v['assembly_height']-v['side_depth'])
+            for revision, signs in ((1, (-1, 1)), (2, (-1,))):
+                points = profile(design, 'BlockSection', v, revision)
+                for sign in signs:
+                    self.assertTrue(any(abs(x-sign*step[0]) < 1e-6 and abs(z-step[1]) < 1e-6 for x, z in points))
 
     def test_holes_stay_inside_the_block_and_clear_of_the_rail(self):
         for model in MODELS:
@@ -266,7 +260,11 @@ class RecipeTests(unittest.TestCase):
                 configured = {k.removeprefix('param:') for c in commands(design)
                               if c['command'] == 'config.row' for k in c['params']['values']
                               if k.startswith('param:')}
-                self.assertEqual(declared - assigned - configured, set())
+                # these follow from the others in the recipe itself, so a saved part gets them too; side_d is 3 in every row, the recipe's default
+                derived = {'cap_width', 'side_face', 'center_row', 'center_thread', 'center_pocket_d', 'center_pocket_end', 'center_bore', 'side_d', 'out_r', 'lip_z', 'edge_r', 'edge_c'}
+                self.assertEqual(declared - assigned - configured, derived)
+                self.assertEqual(float(parameters(design)['side_d']['expression']), 3)
+                self.assertEqual({float(r['side_d']) for r in table(design, 'blocks').values()}, {3.0})
                 self.assertLessEqual(len(assigned), 64)
                 self.assertEqual(assigned - declared, set())
 

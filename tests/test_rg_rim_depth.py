@@ -36,11 +36,34 @@ class RGRimDepth(unittest.TestCase):
             return [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)] + [dict(edges=[])]
         with patch.object(self.checker, 'run_measure', side_effect=replies):
             rows = self.checker.check(self.part, None, None).rows
-        depths = [r for r in rows if 'nominal bore depth' in r[1]
-                  or 'opens into the rail channel' in r[1]]
-        self.assertEqual(len(depths), 6)
-        self.assertTrue(all(r[0] is False and 'Missing matched bore rims' in r[-1]
-                            for r in depths))
+        rows = {r[1]: r for r in rows}
+        depths = [f'Block 1 hole {j} nominal bore depth' for j in range(1, 5)]
+        depths += [f'Block 1 hole {j} center thread depth, not printed, scaled' for j in (5, 6)]
+        for name in depths:
+            self.assertIs(rows[name][0], False, name)
+            self.assertIn('Missing matched bore rims', rows[name][-1], name)
+        for j in (1, 2):
+            for what in ('wider diameter', 'wider bore starts at the thread end', 'wider bore ends in the rail channel'):
+                self.assertIs(rows[f'Block 1 center bore {j} {what}'][0], False, (j, what))
+
+    def test_one_missing_rim_of_a_center_bore_fails_its_row(self):
+        from unittest.mock import patch
+        station, top = (self.part.block['C1']/2, 0), self.part.block['H']
+        start, end = self.checker.CENTER_DEPTH[self.part.size], top-self.part.rail['HR']-.3
+        bore = dict(origin=[*station, 0], axis=[0, 0, 1], radius=.7*float(self.part.block['M'][1:]))
+
+        def rows(*depths):
+            edges = [dict(start=[station[0]+bore['radius'], 0, top-z], mid=[station[0]-bore['radius'], 0, top-z],
+                          end=[station[0]+bore['radius'], 0, top-z]) for z in depths]
+            out = self.checker.Rows()
+            with patch.object(self.checker, 'hole_cylinders', lambda faces: faces):
+                self.checker.center_bore_rows(out, self.part, 'Block 1', dict(max=[0, 0, top]), [bore], edges, [station], 'S17')
+            return [r[0] for r in out.rows]
+
+        self.assertEqual(rows(start, end), [True, True, True])
+        self.assertEqual(rows(start), [True, True, False])
+        self.assertEqual(rows(end), [True, False, False])
+        self.assertEqual(rows(), [True, False, False])
 
 
 class RGBoreDepthNoise(unittest.TestCase):

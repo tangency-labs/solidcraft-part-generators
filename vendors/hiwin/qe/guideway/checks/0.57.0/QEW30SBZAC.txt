@@ -1,20 +1,22 @@
 == QEW30SBZAC
-PASS      H         spec        42  got    42.0000  +-0.005  [S118 p.118]
-PASS      H1        spec        10  got    10.0000  +-0.005  [S118 p.118]
-PASS      K2        spec         6  got     6.0000  +-0.005  [S118 p.118]
-PASS      G         spec        12  got    12.0000  +-0.005  [S118 p.118]
-PASS      H2        spec         8  got     8.0000  +-0.005  [S118 p.118]
-PASS      H3        spec         9  got     9.0000  +-0.005  [S118 p.118]
-PASS      L1        spec      41.5  got    41.5000  +-0.005  [S118 p.118]
-PASS      L         spec      67.5  got    67.5000  +-0.005  [S114 p.114]
-PASS      L_max     spec      71.3  got    71.3000  +-0.005  [S114 p.114]
-PASS      K1        spec     25.75  got    25.7500  +-0.005  [S118 p.118]
-PASS      N         spec        31  got    31.0000  +-0.005  [S118 p.118] Outer block sides against centered printed WR (no rail body).
-PASS      W         spec        90  got    90.0000  +-0.005  [S118 p.118]
-PASS      B         spec        72  got    72.0000  +-0.005  [S118 p.118]
-PASS      B1        spec         9  got     9.0000  +-0.005  [S118 p.118]
-PASS      hole_d    spec         9  got     9.0000  +-0.005  [S118 p.118]
-PASS      T         spec         7  got     7.0000  +-0.005  [S118 p.118]
-PASS      T1        spec        10  got    10.0000  +-0.005  [S118 p.118]
-GAP       block_kg  spec      0.61  got          -           [S118 p.118] DECLARED GAP: no cited material density.
-17/17 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      H                                                                spec        42  got    42.0000  +-0.005  [S118 p.118]
+PASS      H1                                                               spec        10  got    10.0000  +-0.005  [S118 p.118]
+PASS      K2                                                               spec         6  got     6.0000  +-0.005  [S118 p.118]
+PASS      G                                                                spec        12  got    12.0000  +-0.005  [S118 p.118]
+PASS      H2                                                               spec         8  got     8.0000  +-0.005  [S118 p.118]
+PASS      H3                                                               spec         9  got     9.0000  +-0.005  [S118 p.118]
+PASS      L1                                                               spec      41.5  got    41.5000  +-0.005  [S118 p.118]
+PASS      L                                                                spec      67.5  got    67.5000  +-0.005  [S114 p.114]
+PASS      L_max                                                            spec      71.3  got    71.3000  +-0.005  [S114 p.114]
+PASS      K1                                                               spec     25.75  got    25.7500  +-0.005  [S118 p.118]
+PASS      N                                                                spec        31  got    31.0000  +-0.005  [S118 p.118] Outer block sides against centered printed WR (no rail body).
+PASS      W                                                                spec        90  got    90.0000  +-0.005  [S118 p.118]
+PASS      B                                                                spec        72  got    72.0000  +-0.005  [S118 p.118]
+PASS      B1                                                               spec         9  got     9.0000  +-0.005  [S118 p.118]
+PASS      hole_d                                                           spec         9  got     9.0000  +-0.005  [S118 p.118]
+PASS      T                                                                spec         7  got     7.0000  +-0.005  [S118 p.118] Left side seen from the grease nipple end (-X).
+PASS      T1                                                               spec        10  got    10.0000  +-0.005  [S118 p.118]
+GAP       block_kg                                                         spec      0.61  got          -           [S118 p.118] DECLARED GAP: no cited material density.
+PASS      side step depth, left side seen from the grease nipple end (-X)  spec       0.5  got     0.5000  +-0.005  [G99TE24-2410 pp.116-118, drawn-only]
+PASS      steps on the right side seen from the nipple end (+X)            spec         0  got          0           [G99TE24-2410 pp.116-118]
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

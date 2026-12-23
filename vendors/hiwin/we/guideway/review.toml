@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
-sources_hash = "sha256:651065d25430b9d9f4ee2d72dd090da7984419b8dddee8e56e66ae6c0e0ec619"
-method = "Rendered printed pp.68, 69 and 72-75 of the pinned PDF and read every table cell on the page images. Typed the values from the images into a separate list first, then compared that list by script with every sources.toml row (value, page, source) and every data/*.csv cell. Judged from the drawings which feature each letter ends at. Measured the end views of WEH17, WEH21, WEH27, WEW17, WEW27 and WER-T on the vector drawing, and the side views of size 17 and 27. The rail base and head are both drawn at WR, so the model's box has the right width; the waist (37.0 of 42 mm at size 27) and the raceways are not modeled, as declared. Sizes 35 and 50 (and WEW21) share a drawing made to size 27, so their values rest on the printed cells and on WR + 2N = W, B + 2 B1 = W and the p.69 length sums. No model was built in this review."
+commit = "11d2c03e735819019eb6d48052e6b84c317edae3"
+sources_hash = "sha256:7b351930ef2e2794e0aa60788f6d8da10550b2d4f72ea503766a8b593e435a4e"
+method = "Rendered printed pp.68, 69 and 72-75 of the pinned PDF and read every table cell on the page images. Typed the values from the images into a separate list first, then compared that list by script with every sources.toml row (value, page, source) and every data/*.csv cell. Judged from the drawings which feature each letter ends at. Measured the end views of WEH17, WEH21, WEH27, WEW17, WEW27 and WER-T on the vector drawing, and the side views of size 17 and 27. The rail base and head are both drawn at WR, so the model's box has the right width; the waist (37.0 of 42 mm at size 27) and the raceways are not modeled, as declared. Sizes 35 and 50 (and WEW21) share a drawing made to size 27, so their values rest on the printed cells and on WR + 2N = W, B + 2 B1 = W and the p.69 length sums. No model was built in this review. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.73 and 74 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took rows 449 to 451 and followed the values to the faces by calculation. No model was built."
 
 [[row]]
 id = 1
@@ -2245,3 +2245,23 @@ note = "p.73 table (1) WEH-CA, row WEH50CA: 3.16. Block weight, kg."
 id = 448
 verdict = "agree"
 note = "p.73 table (1) WEH-CA, row WEH50CA: 15.5. Rail weight, kg/m."
+
+[[row]]
+id = 449
+verdict = "agree"
+note = "p.74 upper front view (1.460 pt/mm): hidden lines give the thread to 3.5 mm, then a 6 mm pocket to 6.0 mm. center-holes.csv, the recipe (two overlapping cylinders, WEW17 only by W 60) and the checker agree."
+
+[[row]]
+id = 450
+verdict = "agree"
+note = "p.74 lower front view (1.419 pt/mm, size 27): hidden lines give the thread to 5.6 mm, then a 9.5 mm pocket to 9.5 mm. center-holes.csv, the recipe and the checker agree; WEW21, 35 and 50 have their own scaled depths (id 452)."
+
+[[row]]
+id = 451
+verdict = "agree"
+note = "pp.73 and 74 front views seen from the grease nipple end: the left outline steps in below T on every drawn size, the right one is straight. The nipple of the model is at -Y, so left is -X; the recipe cuts SideStepLeft there and suppresses SideStepRight at shape revision 2, and the checker measures both with their sign."
+
+[[row]]
+id = 452
+verdict = "corrected"
+note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. WEW21 4.1, WEW35 5.6 (by H1), WEW50 9.7 (by T)."

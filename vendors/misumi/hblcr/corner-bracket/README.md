@@ -9,8 +9,14 @@ count). The product table (mass 25 g, screw BCB5-15, 3 screws, allowable load 67
 2 mm wall) are recorded in `data/` and not modeled. The product table is checked against the
 catalog text by `tools/table-check`; the drawing labels are not table cells.
 
-Appearance, approximate (never dimension-checked): hole positions (face centers) and depths, and the solid block itself,
-which stands in for the hollow casting. The catalog prints no inside view.
+Scaled from the drawing, not printed: the wall, 2.3 mm, which is how long each of the five holes is (`data/scaled.csv`).
+The drawing shows 2.35 to 2.9 mm: on the Back Side view at both 10 mm holes and at the edges of the open side, on the Front
+Side view at its top hole. The smallest is taken, rounded down. The wall behind the screw hole facing the open side is not
+drawn and is taken to be the same. Measure the bracket before choosing a screw length: the model is solid behind each hole,
+where the real casting is hollow.
+
+Appearance, approximate (never dimension-checked): hole positions (face centers), and the solid block itself, which stands
+in for the hollow casting.
 
 Left out, with the reason:
 
@@ -23,5 +29,7 @@ Left out, with the reason:
 
 Version 0.1.1 lists every catalog item as a row of `sources.toml` and records the cap's 30 as what the drawing dimensions, an edge,
 not a distance across the corners. No part or accepted code changed.
+
+Version 0.1.2 makes the screw holes and the access holes one wall long (2.3 mm, scaled); they ran to the block center and 4 mm.
 
 Not made, endorsed or checked by MISUMI.

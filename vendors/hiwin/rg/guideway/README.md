@@ -1,11 +1,11 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.2.0 builds catalog envelope models of RGR rails
+`hiwin.rg.guideway` 0.2.2 builds catalog envelope models of RGR rails
 (mounted from the top, R, or from the bottom, T),
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-171.
-Status: independent AI re-read of the rows of version 0.1.3, not reviewed by a person;
-the end caps and the bottom-mounted rail are new in 0.2.0 and need their own re-read. Not made, endorsed or checked by HIWIN.
+Status: independent AI re-read of the rows, including the end caps and the bottom-mounted rail of 0.2.0; not reviewed
+by a person. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 
@@ -40,10 +40,13 @@ incorrect dimensions. `checks/` holds the spec check of every code in
 ## Gaps
 
 Block mass, rail mass, rail mounting bolts and drawing overlays remain
-declared GAPs. No density is assumed. The two center nominal M bores of RGW
-open into the rail channel (p.168 end view). Center thread depth and the wider
-lower bore diameter are not printed and remain GAPs; the wider lower bore is
-omitted. RGH p.166 labels all six blind holes 6-M×l; all six have the printed
+declared GAPs. No density is assumed. Under each of the two center
+threads of RGW a wider bore runs down into the rail channel (p.168 front view).
+Its diameter, 1.4 times the thread diameter, and the thread depth are not
+printed: the depth is measured on the view drawn as size 35 (5.8 mm) and scaled
+to every other size by the printed height that gives the smallest result,
+rounded down to 0.1 mm (data/center-holes.csv): 2.3, 1.9, 2.7, 3.3, 5.8, 6.4,
+7.7 and 6.9 mm for sizes 15 to 65. RGH p.166 labels all six blind holes 6-M×l; all six have the printed
 depth l.
 
 End cap details, grease fitting shapes, port diameters and
@@ -75,8 +78,10 @@ everywhere. The end seal hides the channel in the drawing, so this clearance is
 a modeling choice. The checker measures the base width, the clearance, the
 slope and every pocket.
 
-The side step at the printed T is modeled on both sides, 0.01 W deep. The
-drawings show it on one side only, about 0.005 W deep.
+Seen from the grease nipple end, only the left side wall of a block steps in
+below the printed T (+Y of the model); the right one (-Y) is flush with W/2, as
+drawn on pp.166 and 168. The step is 0.007 W deep (drawn about 0.5 mm at size
+35; appearance, approximate).
 
 ## Out of scope
 
@@ -87,8 +92,9 @@ The special block or rail E has no printed dimensions and is refused. E2 and RC
 special geometry is not modeled. No additional part types are claimed by the
 design templates.
 
-T is checked at the side step on both sides. W is the full width above the
-step.
+The edge of the step is square; the pages draw a slope of 0.3 to 0.5 mm there.
+T is checked at the side step of the left wall, and the right wall is checked at
+W/2 from the center plane. W is the full width above the step.
 
 ### Saved replies
 

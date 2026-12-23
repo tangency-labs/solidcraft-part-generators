@@ -223,15 +223,15 @@ fn block_values(values, item) {
     values = put(values, "corner_y", num(table("corners", model.sub_string(0, 4), "y_ratio")) * width);
     values = put(values, "corner_z", num(table("corners", model.sub_string(0, 4), "z_ratio")) * num(table("blocks", model, "H")));
     let inset = num(table("corners", model.sub_string(0, 4), "side_inset_ratio")) * width;
-    let wing = inset;
-    let wing_z = inset;
+    let wing = num(table("corners", model.sub_string(0, 4), "wing_y_ratio")) * width;
+    let wing_z = num(table("corners", model.sub_string(0, 4), "wing_z_ratio")) * height;
+    // The left chamfer lies on the drawn chamfer line and ends at the inset wall.
+    let foot_z = wing_z * (1.0 - inset / wing);
     let outer_depth = 0.0;
     let mid_depth = 0.0;
     let mid_pitch = pitch;
     let flange_t = side;
     if flange {
-        wing = num(table("corners", "CRGW", "wing_y_ratio")) * width;
-        wing_z = num(table("corners", "CRGW", "wing_z_ratio")) * num(table("blocks", model, "H"));
         flange_t = parse_float(table("blocks", model, "T1").to_string());
         mid_pitch = parse_float(table("blocks", model, "C1").to_string());
         outer_depth = flange_t + 0.5;
@@ -262,12 +262,16 @@ fn block_values(values, item) {
     let step_height = num(table("blocks", model, "H"));
     let step_t = num(table("blocks", model, "T"));
     values = put(values, "ls", if model.sub_string(0, 4) == "CRGL" { step_height*0.104167 } else { step_t });
-    values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else { step_t });
+    // the left step is a small slope, 0.5 x 0.5 at size 35: CRGL at its own height (p.184), CRGH and CRGW just below T (pp.183, 185)
+    values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else if model.sub_string(0, 4) == "CRGH" { step_t + step_height*0.009091 } else { step_t + step_height*0.010416667 });
     values = put(values, "tu0", if flange_of(model) { 0.3 } else { 0.25 });
     values = put(values, "tu3", if flange_of(model) { 0.1 } else { 0.098571 });
     values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { step_height*0.010416667 });
     values = put(values, "wing", wing);
     values = put(values, "wing_z", wing_z);
+    values = put(values, "foot_z", foot_z);
+    // docs/designs.md, "Shape revisions": a new part gets the newest shape.
+    values = put(values, "shape_revision", 2);
     values = put(values, "tap_dia", tap);
     values = put(values, "outer_depth", outer_depth);
     values = put(values, "mid_depth", mid_depth);
@@ -279,10 +283,20 @@ fn block_values(values, item) {
     values = put(values, "nip_len", num(table("blocks", model, "G")));
     values = put(values, "nip_h", num(table("blocks", model, "H2")));
     values = put(values, "port_h", num(table("blocks", model, "H3")));
-    values = put(values, "relief_dia", 1.6 * tap);
-    values = put(values, "nip_dia", 0.12 * cap_wide);
-    values = put(values, "port_dia", 0.09 * cap_wide);
+    values = put(values, "relief_dia", 1.6 * num(table("blocks", model, "nominal_M")));
+    // nip_dia and port_dia are formulas in the recipe: SolidCraft takes at most 64 parameters from a reader. Only a parameter without
+    // a value in the configuration rows can be a formula; the row's value would win.
     values
+}
+fn center_hole_note(model) {
+    if !flange_of(model) { return ""; }
+    let depth = table("center_holes", model, "thread_depth");
+    if type_of(depth) == "()" { return " Depth of the two center-row holes: approximate, not in the catalog."; }
+    let text = " The two center-row threads are " + depth.to_string() + " mm deep: ";
+    if table("center_holes", model, "status").to_string() == "derived" {
+        return text + "scaled from the drawing of another size, may differ from the real block.";
+    }
+    text + "measured from the drawing; not a printed dimension."
 }
 fn placement(values, item) {
     let size = item.size;
@@ -326,6 +340,7 @@ fn resolve(fields) {
     }
     if item.kind != "rail" { row += item.protection; }
     let description = "CRG " + item.kind + ", size " + item.size + ". Simplified from catalog G99TE24-2410; not made or endorsed by HIWIN.";
+    if item.kind != "rail" { description += center_hole_note(item.model); }
     #{ configuration: row, parameters: values, properties: #{ part_number: code, description: description, preload: item.preload, accuracy: item.accuracy, protection: item.protection } }
 }
 fn fields(configuration, parameters) {

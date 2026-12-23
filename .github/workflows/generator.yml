@@ -116,7 +116,12 @@ jobs:
     # HG 0.1.1 refuses rails under 100 mm, MG 0.1.7 refuses ZF with accuracy H or P; parts saved with such a code must stay the same.
     # STH 0.1.1 refuses new codes with a hyphen between type and size; a support inserted as STHR-20 with 0.1.0 must still rebuild the same.
     # HFS 0.20.0, HNT 0.6.0, HBLFS 0.2.0 and EG 0.2.0 draw their corrections as shape revision 2; a part inserted before must keep its shape, a new one gets the new one.
+    # CRG 0.2.0 draws the block section with each side as drawn (right wall flush, step and short chamfer on the left) as shape revision 2 in the
+    # same way. The center holes of CRGW35CC and CRGW35HC are the exception: a saved block gets the measured depth when its links are updated,
+    # and keeps its old walls.
+    # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
+    # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
     name: held part rebuild (SC 0.69.1)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
@@ -156,7 +161,7 @@ jobs:
       - name: QH 0.1.7 QHR rail rebuilds unchanged
         env: { QH_017: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: tools/rebuild-check vendors/hiwin/qh/guideway/parametric/qh-guideway --old-ref "$QH_017" --code QHR25R640C
-      - name: HIWIN QH blocks saved before the side port correction keep their shape and new input gets the corrected one
+      - name: HIWIN QH blocks saved before the side port and side step corrections keep their shape and new input gets the corrected one
         env:
           QH_0110: 4e6828e03f23b7ada323c9793be916f921979766   # hiwin.qh.guideway/v0.1.10
           QH_017: 6c07785354bccd76f9edc79b6619668642376d9c    # v0.5.6, the last release that takes a new QHR rail
@@ -209,9 +214,95 @@ jobs:
           for code in EGW25CA EGW35SA EGW20SA1R220ZAC EGW25CA2R640ZAP EGR20R1000; do
             tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
           done
+          # EGH blocks: the right side is not stepped from revision 2 on
+          for code in EGH20CA EGH25SA2R460ZBP EGH30CA1R640Z0C; do
+            tools/rebuild-check vendors/hiwin/eg/guideway/parametric/eg-guideway --old-ref "$EG_011" --code "$code" --new-shape
+          done
+      - name: MISUMI SCS through collar saved with v0.5.7 gets the corrected mounting holes
+        env: { SCS_057: 1a37f500c41b8b4a23612e5371c4fd0bbf0d03fd }   # v0.5.7
+        run: tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-through --old-ref "$SCS_057" --code PSCSM13-15 --corrected-now
+      - name: CRG blocks keep their side walls, new input gets the drawn ones, and the CRGW sizes get the corrected center holes on a link update
+        env: { CRG_010: 90c58c3fbefadcf0f6e6b1fc897cc5007c4eb87a }   # hiwin.crg.guideway/v0.1.0 (this design is the same on main)
+        run: |
+          crg=vendors/hiwin/crg/guideway/parametric
+          for code in CRGH15CAZAP+CS CRGH65HAZAP+CS CRGL15CAZAP+CS CRGL35CAZAP+CS CRGL55HAZAP+CS; do
+            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --new-shape
+          done
+          for code in CRGH35CA2R440ZAPII+CS; do
+            tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code "$code" --new-shape
+          done
+          # per center hole: a 14 mm pocket from the channel roof (31.1) to 40.2 around the old 10 mm hole, which ends at 36
+          for code in CRGW35CCZAP+CS CRGW35HCZAP+KK+CS; do
+            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change -2141.938
+          done
+          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW35CC2R440ZAPII+CS --corrected-now --saved-change -4283.876
+          # the other sizes: the hole now ends at the scaled depth, no pocket
+          while read -r code mm3; do
+            tools/rebuild-check "$crg/crg-block" --old-ref "$CRG_010" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          CRGW15CCZAP+CS 113.883
+          CRGW20HCZAP+CS 305.363
+          CRGW25CCZAP+CS 583.080
+          CRGW30CCZAP+CS 785.398
+          CRGW45CCZAP+CS 1221.451
+          CRGW55CCZAP+CS 1785.681
+          CRGW65HCZAP+CS 5147.185
+          CODES
+          tools/rebuild-check "$crg/crg-set" --old-ref "$CRG_010" --code CRGW30CC2R440ZAPII+CS --corrected-now --saved-change 1570.796
+      - name: QW blocks keep their end caps and side walls, new input gets the drawn ones, and the QWW and WEW sizes get the corrected center holes on a link update
+        env:
+          QW_013: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.qw.guideway/v0.1.3
+          WE_016: 005a1eab39d2d9f3613f10f4ecf815a7961462d1   # hiwin.we.guideway/v0.1.6
+        run: |
+          qw=vendors/hiwin/qw/guideway/parametric we=vendors/hiwin/we/guideway/parametric/we-carriage
+          for code in QWW17CCZAC QWH17CAZAC QWH27CAZAC QWH35CAZAC; do
+            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --new-shape
+          done
+          for code in QWH27CA2R460Z0P; do
+            tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code "$code" --new-shape
+          done
+          # two holes: 8 mm wide to 14 and 6.8 to 15 mm deep before; 8 mm wide to 8 and 11 to 12 mm deep now
+          tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code QWW35CCZAC --corrected-now --saved-change -84.446
+          # the other sizes: the hole now ends at the scaled depth, no pocket
+          while read -r code mm3; do
+            tools/rebuild-check "$qw/qw-block" --old-ref "$QW_013" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          QWW21CCZAC 137.445
+          QWW27CCZAC 243.159
+          CODES
+          tools/rebuild-check "$qw/qw-assembly" --old-ref "$QW_013" --code QWW21CC2R380ZAUP --corrected-now --saved-change 274.889
+          # WE shape revision 2 (no step on the right wall) is for new input; a saved WEW17 or WEW27 gets the center holes alone
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CCZ0H+ZZ --corrected-now --saved-change -68.889
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW27CCZ0H+ZZ --corrected-now --saved-change -271.495
+          tools/rebuild-check "$we" --old-ref "$WE_016" --code WEW17CC2R1000ZBUPII+KK+RC --corrected-now --saved-change -137.778
+          while read -r code mm3; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --corrected-now --saved-change "$mm3" < /dev/null
+          done <<'CODES'
+          WEW21CCZ0H+ZZ 153.153
+          WEW35CCZ0H+ZZ 844.460
+          WEW50CCZ0H+ZZ 1303.761
+          CODES
+          for code in WEH17CAZAP WEH27CAZAP WEH35CA2R1000ZAP; do
+            tools/rebuild-check "$we" --old-ref "$WE_016" --code "$code" --new-shape
+          done
+          tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-rail --old-ref "$WE_016" --code WER17R110C
       - name: STH 0.1.0 support inserted as STHR-20 stays the same and new input is refused
         env: { STH_010: 0b360ee54fc6e00659683bfedb774dc25ac9284f }   # misumi.sth.flanged-shaft-support 0.1.0
         run: tools/rebuild-check vendors/misumi/sth/flanged-shaft-support/parametric/sth-round --old-ref "$STH_010" --code STHR-20 --refused-now
+      - name: HIWIN HG blocks saved with both side steps keep them and new input has the left one only
+        env: { HG_012: e98eb657df811532a26b02e26c7453dee1d9d18d }   # hiwin.hg.guideway/v0.1.2
+        run: |
+          for code in HGH25CAZ0C HGW25CCZ0C HGW25HA2R640Z0C HGR25R1000; do
+            flag=--new-shape; case "$code" in HGR*) flag= ;; esac
+            tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_012" --code "$code" $flag
+          done
+      - name: HIWIN QE blocks saved with both side steps keep them and new input has the left one only
+        env: { QE_011: 005a1eab39d2d9f3613f10f4ecf815a7961462d1 }   # hiwin.qe.guideway/v0.1.1
+        run: |
+          for code in QEH25CAZAC QEW25CAZAC; do
+            tools/rebuild-check vendors/hiwin/qe/guideway/parametric/qe-guideway --old-ref "$QE_011" --code "$code" --new-shape
+          done
+          tools/rebuild-check vendors/hiwin/qe/guideway/parametric/qe-assembly --old-ref "$QE_011" --code QEH25CA2R400ZAC --new-shape
       - name: HIWIN blocks saved at the old spacing stay in place and new input has the new spacing
         env:
           HG_010: 2f3fa0bfe366efb63077d3fb39b3e1a266737d62   # hiwin.hg.guideway/v0.1.0

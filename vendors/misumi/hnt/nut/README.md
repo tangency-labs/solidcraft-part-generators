@@ -1,8 +1,8 @@
 # MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers (6 and 8 series)
 
 Version 0.1.0 supplies a named, parameterized SolidCraft recipe and code reader
-for the 2019 US catalog pp.2756 and 2796. Both rows need review. No SolidCraft
-insertion, geometry check, preview or public proof has been run in this lane.
+for the 2019 US catalog pp.2756 and 2796. CI builds and checks every code;
+see [PROVENANCE.md](PROVENANCE.md) for the level and the public proofs.
 
 HNTT6 accepts M3, M4, M5 and M6; HNTT8 accepts M4, M5, M6 and M8.
 PACK-HNTT6 and PACK-HNTT8 accept the same explicit thread sizes and insert one
@@ -36,8 +36,7 @@ design's tables. `src/proof.py` defines an outer side-section overlay for each
 size at X=1, away from the hole: the .567 pt solid outline excludes the .283 pt
 hidden lines. The diagnostic overlay retains the drawing's isotropic scale,
 so distortion remains visible. No drawing-match guarantee is claimed.
-Run `tools/proof HNTT6-6 --public` and `tools/proof HNTT8-8 --public` on a
-permitted CI worker after building and checking every code in `codes.txt`.
+The public proofs are `PROOF-HNTT6-6.md` and `PROOF-HNTT8-8.md`.
 
 Not made, endorsed or checked by MISUMI.
 
@@ -57,9 +56,7 @@ labels win over schematic artwork; side outline is a declared GAP. Two-axis
 scales and half-stroke uncertainty are in `data/hnta-outline.csv`. HNTA8 has
 one derived tip round (0.19 from measured 0.296566 ±0.118109) to fit adjacent
 rounds. All other measured values are unchanged. Slot geometry is read only
-from the HFS series table. Both configurations need review; CI must build,
-check and generate public proofs with `tools/proof HNTA6-6 --public` and
-`tools/proof HNTA8-8 --public`. No built-part verification is claimed.
+from the HFS series table. The public proofs are `PROOF-HNTA6-6.md` and `PROOF-HNTA8-8.md`.
 
 HNTASN6 and PACK-HNTASN6 also share the printed HNTA6 geometry and accept
 M3/M4/M5/M6; their material is 316 stainless steel (sintering), untreated.
@@ -94,7 +91,7 @@ side are drawn but not dimensioned and are not modeled. No mass is printed for a
 **Not modeled.** SHNST6 and SHNST8 (metal stoppers) are one isometric sheet clip with three overall sizes (14 x 7 x 6.3 and
 17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8
 (carbon steel body, same drawing as SHNTE) and the other siblings (HNTAT, HNTBT, HNTF, HNKK, HNAST, HNBST, HNTJ, HNTC, HNTHSN,
-HNTU) are not claimed. All rows need review: CI must build, check and prove each new code.
+HNTU) are not claimed.
 
 Version 0.4.0 adds HNTE6 (M3/M4/M5/M6) and HNTE8 (M4/M5/M6/M8)
 to the existing `shnte-nut` design, from the same 2019 US pp.2757/2797
@@ -111,8 +108,7 @@ dimensions, vector scales and gaps are recorded in the root LANE-NOTES.md.
 Ball, spring, internal recess and small shoulder detents are not modeled;
 the diagnostic outline is a GAP. SHNTU8 has a material CONFLICT (316 in the
 ordering table versus 304 in the material table). No material grade guarantee
-is made for it. No mass or density is printed. CI builds and public proofs
-remain required; version 0.4.0 remains unreleased.
+is made for it. No mass or density is printed.
 
 Version 0.5.0 adds the 5 series (slot 6, for HFS5 20, 25 and 40 mm extrusion) of two existing designs: the pre-assembly
 insertion nut HNTT (2019 US p.2710) in `hnt-nut` and the post-assembly insertion nut HNTA (2019 US p.2714) in `hnta-nut`.

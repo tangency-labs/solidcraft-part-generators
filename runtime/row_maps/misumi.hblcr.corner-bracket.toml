@@ -1,0 +1,8 @@
+[[rows]]
+designs = ["hblcr-bracket"]
+data = "drawing.csv"
+same = true
+[rows.values]
+access_d = "access_hole_d"
+screw_d = "screw_hole_d"
+wall = 'cell("scaled.csv", "value", "name", "wall")'

@@ -527,7 +527,7 @@ Shape corrections (0.20.0): new 6 series parts have the slot-floor groove the 20
 Checker (0.20.1): every wall, chamber, core and web the catalog prints a number for has its own row in the spec check, measured between the two faces its
 dimension ends at (`PRINTED_WALLS` in `src/check.py`). No part changes.
 
-Labels (0.20.2): 145 boundary elements of `data/shape.csv` that stand at a printed number were called measured and are cited as printed now: walls,
+Labels (0.20.3): 145 boundary elements of `data/shape.csv` that stand at a printed number were called measured and are cited as printed now: walls,
 the 12 / 18 chains, the 12 bore cores, the 6 series web 2 beside a slot flank, and the bore arcs (half the printed Ø6.8 or Ø3.3). No value and no part changes.
 
 ## Shape revisions
@@ -538,5 +538,8 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 - 1: as first released.
 - 2 (0.20.0): slot-floor groove 0.3 mm deep on every 6 series size (the 30300 with the EFS form, one groove more either side); 60120 bosses 6 thick and 10 long;
   50100 central chamber 18 across; 606030 end walls 2; 5050 bore notches as drawn (0.987 half width, was 1.051); 30300 chamber walls 12.4 and 9.0 from the center (0.001 mm).
+
+Revision 2 of the 5050 has its own sketch and extrusion with plain numbers (`Profile5050R2`), under the body name `Extrusion5050`; revision 1 keeps the released
+sketch. Points written as a choice between two numbers changed the body of a saved part, and SolidCraft 0.55.0 and 0.57.0 refused the 4000 mm bar.
 
 `hfs-extrusion` has no correction and no revision.

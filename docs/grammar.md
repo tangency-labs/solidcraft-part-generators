@@ -106,6 +106,32 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
+## misumi.clbu.bearing-spacer
+
+`{type}{d}-{D}-{L}[-{alteration}]`, for example `CLBU10-17-33.5` or `CLBU10-17-26.3-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | negative L tolerance: CLBU (aluminum alloy), CLBUB (carbon steel, black oxide), CLBUM (carbon steel, nickel plated), CLBUS (stainless steel); positive L tolerance: CLBP, CLBPB, CLBPM, CLBPS in the same order | p.1064 |
+| d, D | the 49 printed pairs, d 3 to 50; 34 of them in aluminum alloy and in stainless steel | p.1064 size table |
+| L | 0.1 mm steps, inside the range printed for the pair: from 1, 2 or 3 to 50 or 100 mm; CLBUS and CLBPS 25-31 only to 25 mm | p.1064 size table |
+| alteration | LKC with the negative tolerance types, UKC with the positive ones | p.1065 |
+
+Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
+material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
+
+## misumi.jln.lock-nut
+
+`{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JLN (steel), JLNS (stainless steel) | p.1060 type table |
+| No. | 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50: the thread size in mm | p.1060 size table |
+
+Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
+modeled; the refusal names the nut alone).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

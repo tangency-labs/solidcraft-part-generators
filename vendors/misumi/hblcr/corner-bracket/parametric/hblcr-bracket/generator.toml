@@ -14,4 +14,4 @@ pattern = '{part_type}'
 source = "S1"
 page = "2019 US p.2703"
 status = "needs_review"
-note = "Printed outline and hole labels; hole positions, depths, hollow inside, cap and screws are appearance or separate items"
+note = "Printed outline and hole labels; the 2.3 mm wall is scaled from the drawing; hole positions, hollow inside, cap and screws are appearance or separate items"

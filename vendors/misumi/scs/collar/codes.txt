@@ -1,7 +1,8 @@
 # Deterministic greedy cover: seed each type at its minimum/maximum body width;
 # then maximize new recipe rows (weight 100) and type/bore pairs (weight 1),
 # breaking ties lexically, until 200 codes. All printed codes are tested offline.
-# 271 recipe rows cannot fit the 200-code cap.
+# 271 recipe rows cannot fit that cover, so it stops at 200 codes. Every row of
+# the through mounting design is listed besides (19 more codes).
 PSCS10-8
 PSCS12-10
 PSCS13-10
@@ -81,6 +82,7 @@ PSCSM40-18
 PSCSM50-22
 PSCSM6-10
 PSCSM8-10
+PSCSM13-15
 PSCSP10-8
 PSCSP100-36
 PSCSP12-10
@@ -178,6 +180,24 @@ SCSM35-20
 SCSM40-30
 SCSM50-30
 SCSM8-12
+SCSM8-8
+SCSM8-15
+SCSM10-12
+SCSM10-15
+SCSM12-12
+SCSM12-15
+SCSM15-15
+SCSM16-15
+SCSM20-12
+SCSM20-15
+SCSM20-20
+SCSM20-25
+SCSM25-15
+SCSM25-20
+SCSM25-25
+SCSM30-25
+SCSM30-30
+SCSM35-25
 SCSP10-12
 SCSP100-36
 SCSP12-8

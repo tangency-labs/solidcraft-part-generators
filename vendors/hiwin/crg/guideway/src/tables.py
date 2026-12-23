@@ -33,4 +33,5 @@ def lengths():
 
 def tables(design):
     return {'blocks.csv': _rows('blocks.csv'), 'rails.csv': _rows('rails.csv'),
-            'corners.csv': _rows('corners.csv'), 'sizes.csv': sizes(), 'lengths.csv': lengths()}
+            'corners.csv': _rows('corners.csv'), 'center_holes.csv': _rows('center-holes.csv'),
+            'sizes.csv': sizes(), 'lengths.csv': lengths()}

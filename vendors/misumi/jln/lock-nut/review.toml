@@ -1,0 +1,43 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "1f376d0b53e008992c2cbac5e9e6255f85d2fe51"
+# Hash renewed after one note in sources.toml (a file name, British spelling) was reworded for the lint; no value, side or verdict changed.
+sources_hash = "sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304"
+method = "Read p.1060 (cited PDF, pinned sha256 matches; _001 and _002 answer 404) as an enlarged image and as vector coordinates, and wrote down the feature of every letter, the chamfer side and the values before opening data, recipe, reader or checker; the notes in sources.toml had been seen. Then compared 110 cells of data/sizes.csv with the PDF text inside the painted cell lines, followed the values through the recipe to the faces, and ran the checker on computed shapes with letters swapped (163 cases), mirrored, turned 45 degrees or chamfered at both ends: none passed. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 11 rows match, with the merged B (8 cells), S (4) and T (2) assigned by their painted lines. Extension lines: D1 outer circle; D2 corners of the chamfered end face; M outer of the two bore lines; B the two end faces, chamfer included; d floors of the left and right slot; S side walls of the top slot; T crown of the outer circle to the slot floor. The recipe drives the same faces. d = D1 - 2 T in every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Side view: the chamfer is on the right end face only, the left outer edge is square, and the front view shows no D2 circle, so it looks at the plain face. The 30 degrees lie between the end face and the chamfer; drawn legs 3.36 axial and 5.81 radial give 30.0. The recipe has it at x = B with axial leg (D1 - D2)/(2 sqrt 3)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Four slots on the two center lines with flat floors; in the side view the floor runs from the plain face to the chamfer. The drawing is No. 30 to scale (d 41, D2 38), so its floor clears the D2 rim by 1.5 mm and no touch is drawn. In No. 15 and 17 the printed d equals D2 (21, 24): the flat floor is tangent to the rim at one point in the middle of each slot. The recipe follows the printed numbers; in the other nine sizes d is larger than D2."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Type table: JLN 1018 Carbon Steel or Equivalent; JLNS No. 10-20 303, No. 25-50 304 Stainless Steel. JLNK and JLNSK are the sets with the washer. All as in data/types.csv and data/not_modeled.csv."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All 22 weights match and all 22 codes are offered. The weight is not the proof: on the facing p.1061 a shared column prints a weight for M10 although the type cell limits HLBM and HLBS to M12-50. On p.1060 the offer is the single type cell beside No. 10 to 50, with no range, dash or footnote, and the type table names JLNS grades for No. 10-20 and 25-50; the weight column of each type agrees with it."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Part Number Example prints JLN25 for the nut alone and JLNK10 for the set; the note below the drawings prints Screw Precision JIS B 0211 6H (Class 2)."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Appearance. M ends at the outer of the two bore lines, the nominal diameter; the inner line (core) and the chamfer at both ends of the bore have no printed size. Rightly marked approximate and left out."

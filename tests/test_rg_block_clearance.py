@@ -61,7 +61,7 @@ class FlangeOutline(unittest.TestCase):
                 env = dict(defaults)
                 env.update({k[6:]: float(v) for k, v in overrides.items()
                             if k.startswith('param:')})
-                env['side_in'] = env['block_width']*.01
+                env['side_in'] = env['block_width']*.007
                 if not env['flange_in']:
                     continue
                 label = (path.name, name)

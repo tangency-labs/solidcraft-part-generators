@@ -5,7 +5,7 @@ size, so the overlay has its own scale per axis, each taken from a printed
 dimension. A block code leaves the rail out of the drawing and a rail code
 keeps only the rail, so like is compared with like.
 """
-from .guideway import parse, BLOCKS, RAILS, PROTECTION_LENGTHS
+from .guideway import parse, BLOCKS, CENTER_HOLES, RAILS, PROTECTION_LENGTHS
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 SIZES = ('15', '20', '25', '30', '35', '45', '55', '65')
@@ -100,7 +100,9 @@ def frame(paths, kind, spec):
     sx, sy = (x1 - x0)/width, (y1 - y0)/height
     cx, cy = (x0 + x1)/2, (y0 + y1)/2
     ox, oy = spec['origin_mm']
-    return sx, sy, (cx, cy), lambda q: ((q[0] - cx)/sx + ox, -(q[1] - cy)/sy + oy)
+    # The catalog looks from the grease nipple end (-X), a section on an X plane
+    # from +X: the drawing's left is +Y, so it is mirrored into the section's frame.
+    return sx, sy, (cx, cy), lambda q: (-(q[0] - cx)/sx + ox, -(q[1] - cy)/sy + oy)
 
 
 def outline(code, pdf, spec):
@@ -113,7 +115,7 @@ def outline(code, pdf, spec):
     def segments(items):
         return [[item[0], [to_mm(q) for q in item[1:]]] for item in items]
     clip = spec['clip']
-    mapped = [to_mm((clip[0], clip[3])), to_mm((clip[2], clip[1]))]
+    mapped = [to_mm((clip[2], clip[3])), to_mm((clip[0], clip[1]))]
     # The page raster sits in the frame of a single mean scale; the matrix
     # stretches it to the two printed scales (SVG coordinates are x, -y).
     ax, ay = mean/sx, mean/sy
@@ -127,7 +129,7 @@ def outline(code, pdf, spec):
             'all_paths_mm': [[p['op'], p['width']/mean, segments(p['items'])]
                              for p in paths if inside(p, clip)],
             'clip_mm': mapped, 'raster_clip_mm': raster,
-            'raster_transform': [ax, 0, 0, ay, ox*(1 - ax), -oy*(1 - ay)],
+            'raster_transform': [-ax, 0, 0, ay, ox*(1 + ax), -oy*(1 - ay)],
             'uncertainty_x': spec['stroke_pt']/2/sx, 'uncertainty_y': spec['stroke_pt']/2/sy}
 
 
@@ -232,6 +234,15 @@ def notes(code, props, drw):
         lines.append('Below T, the size-35 drawing shows a 0.500 mm left side inset and a flush right wall. '
                      'The model uses the drawn left inset (0.005 W) and a flush right wall. '
                      'Printed W and T remain exact.')
+    elif part.kind == 'block':
+        lines.append('Only the left side wall steps in; the right wall is drawn flush with W/2 down to the bottom chamfer, '
+                     'and the model follows the drawing.')
+    if part.kind != 'rail' and CENTER_HOLES.get(part.model, {}).get('pocket_diameter'):
+        lines.append('The center-row thread depth (7.8 mm) and the pocket below it (diameter 14 mm) are measured from the '
+                     'hidden lines on p.185; they are not printed dimensions.')
+    elif part.kind != 'rail' and part.model in CENTER_HOLES:
+        lines.append(f"The center-row thread depth ({CENTER_HOLES[part.model]['thread_depth']} mm) is scaled from the p.185 view, "
+                     'which is drawn for size 35; it may differ from the real block.')
     if part.size == '35':
         if part.kind != 'block':
             lines.append('The drawn rail base has local 0.497 mm steps above Z=0; printed HR remains exact. '
