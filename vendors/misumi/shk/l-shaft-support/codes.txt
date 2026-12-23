@@ -82,14 +82,14 @@ SHKPST16
 SHKPST20
 SHKPST25
 SHKPST30
-!SHKLB8
-!SHKLS30
-!SHKSM10
-!SHKWAT8
-!SHKPKT12
-!SHKLBT15
-!SHKSBT13
-!SHKWBT40
-!SHKPBT6
-!SHKLBT08
-!SHKPMT
+!SHKLB8  # the type is printed with a T, SHKLBT; order SHKLBT8
+!SHKLS30  # the type is printed with a T, SHKLST; order SHKLST30
+!SHKSM10  # the type is printed with a T, SHKSMT; order SHKSMT10
+!SHKWAT8  # SHKWAT is not a printed type; printed: SHKWBT, SHKWMT, SHKWST
+!SHKPKT12  # SHKPKT is not a printed type; printed: SHKPBT, SHKPMT, SHKPST
+!SHKLBT15  # D 15 is not listed for SHKLBT; listed: 8, 10, 12, 16, 20, 25, 30
+!SHKSBT13  # D 13 is not listed for SHKSBT; listed: 8, 10, 12, 16, 20, 25, 30
+!SHKWBT40  # D 40 is not listed for SHKWBT; listed: 8, 10, 12, 16, 20, 25, 30
+!SHKPBT6  # D 6 is not listed for SHKPBT; listed: 8, 10, 12, 16, 20, 25, 30
+!SHKLBT08  # D 08 is not listed for SHKLBT; listed: 8, 10, 12, 16, 20, 25, 30; order SHKLBT8
+!SHKPMT  # SHKPM: the type is printed with a T, SHKPMT
