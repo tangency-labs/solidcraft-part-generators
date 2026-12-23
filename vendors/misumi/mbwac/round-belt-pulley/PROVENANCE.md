@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -31,7 +31,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Rims 1 mm outside the grooves (pulley), 1.8 mm between the grooves, arc centers 0.1 mm outside the pitch line |  | S1 | 1330 and 1331 drawings | labelled |
 | 5 | Outside after the DC alteration: P.D. + 0.8, 1.2, 1.6, 1.8 for R 1.1, 1.6, 2.1, 2.6 |  | S1 | 1330 and 1331, Alterations | published |
 | 6 | Part number form <type><P.D.>-<R>-P<bore> (MBWS30-1.6-P5) and <type><P.D.>-<R> (MBXS30-1.6), with -DC at the end for the alteration |  | S1 | 1330 and 1331, Part Number Example and Alterations | published |
-| 7 | Sides: pulley hub, set screw holes at the end opposite the grooves, one hole up and one toward the viewer; idler retaining ring left of the bearing, shoulder with dh right of it |  | S1 | 1330 and 1331 side views | labelled |
+| 7 | Sides: pulley hub, set screw holes at the end opposite the grooves, one hole up and one away from the viewer (in the far wall of the sectioned side view); idler retaining ring left of the bearing, shoulder with dh right of it |  | S1 | 1330 and 1331 side views | labelled |
 | 8 | Groove pair in the middle of T (idler) |  | S1 | 1331 drawing | approximate |
 | 9 | Tap drill M3 2.5, M4 3.3, M5 4.2 |  | S1 | 1330 table, M | approximate |
 
@@ -45,7 +45,7 @@ Data tables (every row cites a source id and page):
 - `data/tap.csv`: 3 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:b83ccfd6bb0aeaf1a3f835df4bcf98abbf005ab6d3e7e534326599850d430a51` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:ba4237239b33e982f6130ee74366da5495d95c1db8523a0ff46ac9bff6f025a6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -54,7 +54,7 @@ Sources hash: `sha256:b83ccfd6bb0aeaf1a3f835df4bcf98abbf005ab6d3e7e534326599850d
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 29.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -65,7 +65,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Idlers: the bearing is one plain ring with the printed d, P and B (appearance, approximate). Balls, cage, shields and edge radii are not modeled.
 - Idlers: the retaining ring left of the bearing and its groove are left out: the page draws them without a size.
 - Pulleys: the chamfer at the end of the hub is drawn without a size and is left out.
-- Pulleys: the two set screw holes point up and toward the viewer, as the side view draws them on the center lines; no angle is printed.
+- Pulleys: the two set screw holes point up and away from the viewer of the side view (+Z and +Y): it is a section, so the hole seen end-on is in the far wall. No angle is printed; 90 degrees as drawn.
 - Pulleys: the tap drills under the threads (M3 2.5, M4 3.3, M5 4.2) are not printed (appearance, approximate). The set screws are accessories and are not drawn.
 - The types MBWA and MBXA stand only in the alteration examples of the page and in no table; they are refused and the answer names MBWAC and MBXAC.
 - Bore tolerance H7, bearing class, surface roughness, material and surface treatment are not geometry and are never checked: the part has the nominal sizes.
@@ -77,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mbwac.round-belt-pulley",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b83ccfd6bb0aeaf1a3f835df4bcf98abbf005ab6d3e7e534326599850d430a51"
+  "sources_hash": "sha256:ba4237239b33e982f6130ee74366da5495d95c1db8523a0ff46ac9bff6f025a6"
 }
 ```
 
