@@ -356,6 +356,18 @@ flange or differs from the other tables of the same flange) and -SET on a suppor
 Refused: any other d or D (with the printed list), CFUC and CFRC (the low dust form is printed with a seal only), and d 12 and above,
 which p.1071 changed to new part types (named in the refusal, not modeled).
 
+## misumi.umbbr.mold-bearing
+
+`{type}{d}-{D}`, for example `UMBBR25-65`. Source: MISUMI FA catalog 2019 US, pp.1170 and 1171.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UMBBR, UMBWR (steel bearing, black or white urethane), SUMBBR (steel bearing, silicone rubber), UMSBR, UMSWR (stainless steel bearing, black or white urethane) | p.1170 type table |
+| d-D | 3-12, 4-13, 4-16, 5-16, 5-20, 6-20, 6-28, 8-28, 8-30, 10-30, 10-40, 15-40, 15-45, 20-45, 20-55, 25-65; UMSBR and UMSWR only 4-13 to 8-30 | p.1170 size tables, p.1171 table of available types |
+
+Refused: any other d or D (with the printed list), and a stainless steel type in a size with a dash (with the steel bearing code named).
+`UMBBR2565` and `UMBBR25X65` are answered with `UMBBR25-65`.
+
 ## misumi.hinge.leaf-hinge
 
 `{type}{No.}`, for example `SHPSNA6`, `HHPNL6`, `HHPNRK-B8-45` or `HHPNDLK845-5`. Source: MISUMI FA catalog 2019 US, pp.2940 and 2941.

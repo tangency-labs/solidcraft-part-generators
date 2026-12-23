@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "umbbr-mold-bearing"
+name = "MISUMI crowned urethane and silicone rubber mold bearings (UMBBR, UMBWR, UMSBR, UMSWR, SUMBBR)"
+license = "CC0-1.0"
+model = "umbbr-mold-bearing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UMBBR", "UMBWR", "UMSBR", "UMSWR", "SUMBBR"] }
+size_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."3-12"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."4-13"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."4-16"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."5-16"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."5-20"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."6-20"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."6-28"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."8-28"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape A: printed d, D, D1, B, r (min.) and R"
+
+[rows."8-30"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."10-30"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."10-40"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."15-40"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."15-45"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."20-45"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."20-55"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
+
+[rows."25-65"]
+source = "S1"
+page = "2019 US p.1170"
+status = "needs_review"
+note = "Shape B: printed d, D, D1, B, B1, r (min.) and R; the lip of the tire beside the bearing is scaled from the drawing"
