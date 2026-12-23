@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "143ba24cbaa98f00c491245a9845655dc7653688"
-sources_hash = "sha256:ecdac120c0f1cba57198ccdf0b92c153ebb48cb9cdbeada078e56c8e57130f12"
-method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension."
+date = "2026-12-23"
+commit = "fda51b339de7abfa1d80d213a9493c10c502e504"
+sources_hash = "sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af629a010"
+method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension. Rows 11-13 (the oval grip handles, added later by another agent) were read the same way, from the page before that writer's notes."
 
 [[row]]
 id = 1
@@ -55,3 +55,18 @@ note = "appearance: about 3.25 pt at the top view's smallest scale"
 id = 10
 verdict = "agree"
 note = "not printed; appearance"
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "USAST and USASTS: L, L1, L2 of six sizes (L the tab hole pitch, L2 over the outer faces of the legs); 12L13 chrome plated and 304 buffed"
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "12 wide, 8 thick, R11 outside (inner 3 drawn), 32 and 40 from the tab top, tab 4 by 17, 2-5.5 plain through holes (external fastening, from the grip side). The page draws the tabs about twice their printed 4 and the end view's leg narrower than 12; the printed values and the top view govern."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "section corners 2.9 and tab corners 5 are appearance, inside 12 by 8; the printed mass per length (0.70 g/mm) agrees with that section in steel"

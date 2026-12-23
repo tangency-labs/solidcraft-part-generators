@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -60,7 +60,7 @@ Sources hash: `sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af6
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (10 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 11, 12, 13.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (13 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
