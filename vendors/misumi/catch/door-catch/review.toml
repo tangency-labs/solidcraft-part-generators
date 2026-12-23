@@ -50,3 +50,24 @@ note = "No. 1 is printed in white only; No. 2 in black and in white."
 id = 9
 verdict = "corrected"
 note = "The corners of radius 5 at the inner end of the MGCCU screw recess have no printed radius and were a formula of two printed sizes without a mention in not_guaranteed. Now their own row in data/appearance.csv (5.10 pt at 1.0205 pt per mm on the drawn curves) and named as not guaranteed. The MGCCU end set of 2.0 agrees with the drawn arc."
+
+[[holes]]
+codes = "MGCC[1-4]"
+holes = 2
+source = "S1"
+page = "3270"
+note = "one round hole in each ear; the two plate through holes are modeled as one cone each from 3.5 to 6.7, which the part count does not see"
+
+[[holes]]
+codes = "MGCCU1"
+holes = 0
+source = "S1"
+page = "3270"
+note = "body and catch plate have only elongated openings, which are slots"
+
+[[holes]]
+codes = "JMCG(1W|2B|2W)"
+holes = 2
+source = "S1"
+page = "3270"
+note = "two round holes in the male piece; the two elongated holes of the female piece are slots"

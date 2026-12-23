@@ -170,3 +170,31 @@ note = "Measured again on p.2777: the dashed inner heel fillet has a tangent len
 id = 40
 verdict = "agree"
 note = "Measured again on p.2735: the diagonal extended to the outer legs meets them at 3.65 and 3.66. It is a different feature from the 4.5 plate face."
+
+[[holes]]
+codes = "HBLFSB?6(-(SET|SEC|SST|SSU|SSP|SEU|SEP))?"
+holes = 2
+source = "S1"
+page = "2735"
+note = "one screw hole in each leg"
+
+[[holes]]
+codes = "HBLFSB?6-C(-(SET|SEC|SST|SSU|SSP|SEU|SEP))?"
+holes = 2
+source = "S1"
+page = "2735"
+note = "one screw hole in each leg; the two M5 cover taps of option C in the side walls are not modeled"
+
+[[holes]]
+codes = "HBLFSB?8(-(SET|SEC|SST|SSU|SSP|SEU|SEP))?"
+holes = 2
+source = "S3"
+page = "2777"
+note = "one screw hole in each leg"
+
+[[holes]]
+codes = "HBLFSB?8-C(-(SET|SEC|SST|SSU|SSP|SEU|SEP))?"
+holes = 2
+source = "S3"
+page = "2777"
+note = "one screw hole in each leg; the two M5 cover taps of option C in the side walls are not modeled"

@@ -40,3 +40,17 @@ note = "p.3141 lower table has no b or t column although both drawings dimension
 id = 7
 verdict = "corrected"
 note = "Added in this reading: the appearance lengths were factors of other printed dimensions; they are now measured on each figure and scaled at its smallest printed scale. The wheel edge is the drawn corner, or the smallest chamfer the printed r forces."
+
+[[holes]]
+codes = '(?:CKZ[JK]|CGZJ)\d+-[A-Z]'
+holes = 4
+source = "S1"
+page = "3140"
+note = "four mounting holes in the top plate; axle and swivel pin fill their bores"
+
+[[holes]]
+codes = 'CSTUNS?\d+[AB]-R'
+holes = 0
+source = "S1"
+page = "3141"
+note = "threaded stem mount, no plate holes; the wheel axle fills its bore"

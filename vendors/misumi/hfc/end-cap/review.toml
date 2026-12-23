@@ -45,3 +45,59 @@ note = "p.2721: on 2020 the extension lines of 5.3 end on the pin tip and the ou
 id = 8
 verdict = "agree"
 note = "p.2721: the twelve part numbers, B (black) and S (light gray), the applicable extrusions, polyamide, the 2080 note. The note that some products need no color names none, so a code without color stays refused."
+
+[[holes]]
+codes = "HFC5-(2020|2040)-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "pins show no dashed hidden bore; inner circles and solid lines read as pin tip and rib detail"
+
+[[holes]]
+codes = "HFC5-2060-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "the page draws three hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+
+[[holes]]
+codes = "HFC5-4060-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "the page draws four hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+
+[[holes]]
+codes = "HFC5-404020-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "the page draws three hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+
+[[holes]]
+codes = "HFC5-2550-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "the page draws two hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+
+[[holes]]
+codes = "HFC5-(4040|2525)-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "four solid pins"
+
+[[holes]]
+codes = "HFC(30|45|60)A5-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "three solid pins with center lines only"
+
+[[holes]]
+codes = "HFCR5-2020-[BS]"
+holes = 0
+source = "S1"
+page = "2721"
+note = "the page draws the middle pin has a hidden core bore; the two small pins are solid; these bores are not modeled (not_guaranteed)"

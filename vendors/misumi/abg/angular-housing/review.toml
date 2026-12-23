@@ -35,3 +35,31 @@ note = "Both types, materials, treatments and screw materials match."
 id = 6
 verdict = "corrected"
 note = "The S recess and the R groove wall follow from the smallest scale of every printed axial length of their figures. The screw hole depth is removed: its scaled value is less than the supplied screws reach."
+
+[[holes]]
+codes = "ABGCB?70(0[2-9]|10)-[NS]-[0-9]+"
+holes = 21
+source = "S1"
+page = "1014"
+note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, N or S cover (4 counterbored screw holes and its stepped bore) 5, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled"
+
+[[holes]]
+codes = "ABGCB?700[23]-R-[0-9]+"
+holes = 22
+source = "S1"
+page = "1014"
+note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, R cover (4 counterbored screw holes, and its bore that the O-ring groove splits into 2) 6, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled"
+
+[[holes]]
+codes = "ABGCB?70(0[45]|10)-R-[0-9]+"
+holes = 23
+source = "S1"
+page = "1014"
+note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, R cover (4 counterbored screw holes, and the bore before the O-ring groove, the groove and the bore after it) 7, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled"
+
+[[holes]]
+codes = "ABGCB?700[6-9]-R-[0-9]+"
+holes = 22
+source = "S1"
+page = "1014"
+note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, R cover (4 counterbored screw holes, and the bore before the O-ring groove, the groove and the bore after it) 7, spacer 1, deep groove end collar 1, three bearings 3; the angular end collar is left out because it does not pass the cover bore; the 8 blind cover screw taps in the housing faces are not modeled"

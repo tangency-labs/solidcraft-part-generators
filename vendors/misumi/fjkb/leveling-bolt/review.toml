@@ -45,3 +45,10 @@ note = "No position is printed for the loose nut on any of the three drawings; a
 id = 8
 verdict = "agree"
 note = "FJKB, FJKBF and FJKBB are hardened and chromated; FJKC and FJKCF print a dash for hardness; FJKBS and FJKCS are 304 with dashes; FJKF is hardened and chromated. FJKBB and FJKBS have no selectable L."
+
+[[holes]]
+codes = '.*'
+holes = 1
+source = "S1"
+page = "3181"
+note = "the bore of the loose nut, its own body, filled by the thread; the bolt is solid"

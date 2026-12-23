@@ -60,3 +60,17 @@ note = "Listed as appearance; the page prints no sizes for these."
 id = 11
 verdict = "agree"
 note = "Shape K at 12 and 13 teeth with keyway and tap: rows 12 and 13 print keyway 8N, shapes A and K, H = D, L 30, l1 15, l2 4, M4; the K drawing shows the tapped hole in the hub; the US list and European p.1505 (box and list) print Keyway + Tap for shape K, only the US box prints (Shape B). The tapped hole is over the keyway as drawn in the box, l2 from the hub end; the keyway corner stays inside the root diameter."
+
+[[holes]]
+codes = 'GEAHB1\.5-12-15-A-12|GEAHBB1\.5-13-15-A-6|GEAHBG1\.5-14-15-A-8|GEAHB1\.5-15-15-B-6|GEAKB1\.5-20-15-A-8N|GEAKBB1\.5-21-15-A-12N|GEAHB1\.5-24-15-A-20|GEAHBB1\.5-25-15-A-6|GEAHBG1\.5-26-15-A-22|GEAHS1\.5-27-15-B-6|GEAKB1\.5-34-15-A-8N|GEAKBB1\.5-35-15-A-24N|GEAHB1\.5-40-15-A-33|GEAHBB1\.5-42-15-A-8|GEAHBG1\.5-44-15-A-33|GEAHS1\.5-45-15-B-8|GEAKB1\.5-54-15-A-12N|GEAKBB1\.5-55-15-A-33N|GEAHB1\.5-60-15-A-43|GEAHBB1\.5-62-15-A-12|GEAHBG1\.5-64-15-A-43|GEAHS1\.5-65-15-B-12|GEAKB1\.5-75-15-A-12N|GEAKBB1\.5-80-15-A-44N|GEAHB1\.5-90-15-A-50|GEAHBB1\.5-95-15-A-12|GEAHBG1\.5-100-15-A-50|GEAHS1\.5-120-15-B-12|GEAKBG1\.5-30-15-A-10N|GEAHB1\.5-12-15-6|GEAHB1\.5-20-15-B-6\.35|GEAHBG1\.5-120-15-A-54'
+holes = 1
+source = "S1"
+page = "1480"
+note = "shaft bore only, no tapped hole in this type and shape"
+
+[[holes]]
+codes = 'GEAB1\.5-16-15-B-6|GEABB1\.5-17-15-B-12|GEABG1\.5-18-15-B-6|GEAS1\.5-19-15-B-15|GEAKBG1\.5-22-15-B-8N|GEAKS1\.5-23-15-B-13N|GEAB1\.5-28-15-B-6|GEABB1\.5-29-15-B-24|GEABG1\.5-30-15-B-6|GEAB1\.5-32-15-B-28|GEAKBG1\.5-36-15-B-8N|GEAKS1\.5-38-15-B-30N|GEAB1\.5-46-15-B-8|GEABB1\.5-48-15-B-38|GEABG1\.5-50-15-B-8|GEAS1\.5-52-15-B-38|GEAKBG1\.5-56-15-B-12N|GEAKS1\.5-58-15-B-33N|GEAB1\.5-66-15-B-12|GEABB1\.5-68-15-B-43|GEABG1\.5-70-15-B-12|GEAS1\.5-72-15-B-50|GEAKBG1\.5-84-15-B-12N|GEAKS1\.5-85-15-B-44N|GEAB1\.5-20-15-B-8|GEAS1\.5-12-15-K-8|GEAB1\.5-20-15-8|GEAKB1\.5-20-15-B-10K|GEAKBB1\.5-40-15-30N|GEAKS1\.5-120-15-B-47N|GEAB1\.5-14-15-B-6|GEAKB1\.5-14-15-B-8N|GEAKB1\.5-12-15-8N|GEAKBG1\.5-13-15-K-8N'
+holes = 2
+source = "S1"
+page = "1480"
+note = "shaft bore plus one tapped set screw hole"

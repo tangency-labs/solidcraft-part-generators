@@ -90,3 +90,17 @@ note = "M24 tap drill: nominal less the coarse pitch from the cited page. The sh
 id = 17
 verdict = "agree"
 note = "M30 tap drill: nominal less the coarse pitch from the cited page. The shaft page prints no drill: appearance only, never a passing check."
+
+[[holes]]
+codes = '[A-Z]*SPJ\d+-.+'
+holes = 1
+source = "S1"
+page = "276"
+note = "the through bore of the hollow shaft"
+
+[[holes]]
+codes = '[A-Z]*SP(?:JT|TR)\d+-.+'
+holes = 1
+source = "S1"
+page = "276"
+note = "the through bore with its tapped end is one stepped hole; wrench flats are not holes"

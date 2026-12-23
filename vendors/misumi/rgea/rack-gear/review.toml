@@ -45,3 +45,115 @@ note = "p.2409: coarse pitches 0.5, 0.7, 0.8, 1.0, 1.25 and 1.5 for M3 to M10; t
 id = 8
 verdict = "corrected"
 note = "No depth is printed and the drawings are schematic. 1.25 x module is accepted because the pages print 20 degrees and the module; it is now labeled a standard tooth form, not printed, and not tied to the spur gears."
+
+[[holes]]
+codes = 'RGEA1\.0-100-N|RGEAR1\.0-100-N|RGEAR1\.0-300-N|RGEA1\.0-500-N|RGEAR1\.0-500-N|RGEA1\.5-100-N|RGEAR1\.5-100-N|RGEA1\.5-300-N|RGEAR1\.5-300-N|RGEAR1\.5-500-N|RGEA2\.0-100-N|RGEAR2\.0-100-N|RGEAR2\.0-300-N|RGEA2\.0-500-N|RGEAR2\.0-500-N|RGEA2\.5-100-N|RGEAR2\.5-100-N|RGEA2\.5-300-N|RGEAR2\.5-300-N|RGEAR2\.5-500-N|RGEA3\.0-100-N|RGEAR3\.0-100-N|RGEAR3\.0-300-N|RGEA3\.0-500-N|RGEAR3\.0-500-N|RGEAB0\.5-300-N|RGEAB0\.8-300-N|RGEAS0\.5-300-N|RGEAS0\.8-300-N|RGEAM0\.5-300-N|RGEAM0\.8-300-N|RGEAS1\.0-300-N|RGEAS2\.0-500-N|RGEAS3\.0-500-N|RGEAMR1\.0-500-N|RGEAMR1\.5-500-N|RGEAMR2\.0-500-N|RGEAMR2\.5-500-N|RGEAMR3\.0-500-N'
+holes = 0
+source = "S1504"
+page = "1505"
+note = "no hole machining, solid rack"
+
+[[holes]]
+codes = 'RGEA1\.0-300-ST|RGEA2\.0-300-ST|RGEA3\.0-300-ST|RGEAS1\.5-300-ST|RGEAM1\.0-300-ST|RGEAS1\.0-300-Z'
+holes = 2
+source = "S1504"
+page = "1505"
+note = "2 mounting holes"
+
+[[holes]]
+codes = 'RGEA1\.5-500-ST|RGEA2\.5-500-ST|RGEAS1\.0-500-A|RGEAS1\.5-500-Z|RGEAS2\.5-500-ST|RGEAM1\.0-500-Z|RGEA3\.0-500-A'
+holes = 3
+source = "S1504"
+page = "1505"
+note = "3 mounting holes"
+
+[[holes]]
+codes = 'RGEAS2\.0-1000-A|RGEAS2\.5-1000-Z|RGEAS3\.0-1000-A|RGEAS3\.0-1000-ST'
+holes = 6
+source = "S1504"
+page = "1505"
+note = "6 mounting holes"
+
+[[holes]]
+codes = 'RGEAL1\.0N-480|RGEAL3\.0N-480|RGEABL0\.5N-20|RGEABL0\.8N-280|RGEASL0\.5N-20|RGEASL0\.8N-280|RGEAML0\.5N-20|RGEAML0\.8N-280|RGEASL1\.5N-480|RGEAML1\.0N-480|LRGEA2\.5N-980|LRGEAS2\.5N-980'
+holes = 0
+source = "S1506"
+page = "1506"
+note = "no hole machining, solid rack"
+
+[[holes]]
+codes = 'RGEAL1\.5HT-100-A35|RGEASL2\.0HT-100-A35'
+holes = 1
+source = "S1506"
+page = "1506"
+note = "1 mounting holes"
+
+[[holes]]
+codes = 'RGEAL2\.0ST-300-A50-B100-C100|RGEASL1\.0ST-300-A50-B100-C100|RGEASL2\.5ST-300-A50-B100-C100|RGEAML1\.0Z-450-A50-B150-C150'
+holes = 3
+source = "S1506"
+page = "1506"
+note = "3 mounting holes"
+
+[[holes]]
+codes = 'RGEAL2\.5Z-200-A40-B90|RGEASL3\.0Z-200-A40-B90|LRGEA1\.5ST-980-K2-B150|LRGEAS1\.5ST-980-K2-B150'
+holes = 2
+source = "S1506"
+page = "1506"
+note = "2 mounting holes"
+
+[[holes]]
+codes = 'LRGEA1\.0HT-980-K6-B150|LRGEA2\.0Z-980-K6-B150|LRGEA3\.0HT-980-K6-B150|LRGEAS2\.0Z-980-K6-B150|LRGEAS3\.0HT-980-K6-B150'
+holes = 6
+source = "S1506"
+page = "1506"
+note = "6 mounting holes"
+
+[[holes]]
+codes = 'RGEAS1\.5-500-N-MC4'
+holes = 1
+source = "S1504"
+page = "1505"
+note = "0 mounting holes plus 1 tapped end face hole(s)"
+
+[[holes]]
+codes = 'RGEA2\.0-300-Z-WMC6'
+holes = 4
+source = "S1504"
+page = "1505"
+note = "2 mounting holes plus 2 tapped end face hole(s)"
+
+[[holes]]
+codes = 'RGEAM1\.0-500-ST-MC3'
+holes = 4
+source = "S1504"
+page = "1505"
+note = "3 mounting holes plus 1 tapped end face hole(s)"
+
+[[holes]]
+codes = 'RGEAL2\.0Z-300-A50-B100-C100-MC4'
+holes = 4
+source = "S1506"
+page = "1506"
+note = "3 mounting holes plus 1 tapped end face hole(s)"
+
+[[holes]]
+codes = 'LRGEA1\.0HT-600-K3-B200-WMC3'
+holes = 5
+source = "S1506"
+page = "1506"
+note = "3 mounting holes plus 2 tapped end face hole(s)"
+
+[[holes]]
+codes = 'LRGEA3\.0Z-980-K12-B80'
+holes = 12
+source = "S1506"
+page = "1506"
+note = "12 mounting holes"
+
+[[holes]]
+codes = 'RGEAL2\.5N-300-WMC5'
+holes = 2
+source = "S1506"
+page = "1506"
+note = "0 mounting holes plus 2 tapped end face hole(s)"
