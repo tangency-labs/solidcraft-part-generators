@@ -1,0 +1,36 @@
+id = "misumi.tbn.timing-belt"
+name = "MISUMI TBN and TUN timing belts, MXL, XL, L and H"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TBN100XL-037"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt", "Endless belt", "MXL belt", "XL belt", "L belt", "H belt", "TBN", "TUN"]
+keywords = ["timing belt", "endless belt", "MXL", "XL", "polyurethane belt", "MISUMI TBN", "MISUMI TUN"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tbn-tun-belt"
+generator  = "tbn-tun"
+pattern    = '^(?P<maker>TBN|TUN)(?P<rest>\d{2,4}(?:MXL|XL|L|H)-\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { maker = "{maker}", rest = "{rest}" }
+examples          = ["TBN210MXL-025", "TUN210L-050"]
+negative_examples = ["TBN210MXL", "GBN188-2GT-60", "TBN210T5-100"]
+
+[inputs]
+
+[guarantee]
+not_guaranteed = [
+  "The belt is one solid straight strip of the printed belt circumference length (the core wire length), the printed total thickness H and the printed nominal width.",
+  "The teeth, tooth height h, flank angle, tip width Lr, radii Rr and Ra, the core wire and the loop around pulleys are not modeled.",
+  "Materials, unit mass and operating temperature are not modeled.",
+  "The metric width of the XL TBN code 019 (4.8 mm) is printed only beside the MXL table of the same page.",
+]

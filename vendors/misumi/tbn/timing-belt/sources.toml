@@ -1,0 +1,58 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "19956bb9cc922361c7702df374d413ef95e3b35f010aac3a5ffd067b26b4d2af"
+catalogue = "MISUMI FA catalog 2019 US: Timing Belts, MXL, XL, L, H Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1434.pdf"
+pages = "1434 (left page of the PDF: drawing, profile table, MXL lengths) and 1435 (XL, L and H lengths, part number example)"
+
+[[dimension]]
+id = 1
+item = "Teeth, belt circumference length and the widths with a dot, TBN and TUN, of every belt number"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1434 Type MXL; 1435 Type XL, L and H"
+status = "published"
+note = "data/belts.csv. A dot or a dash stands in a ruled cell that spans several belt numbers and counts for all of them; an empty cell has no dot."
+
+[[dimension]]
+id = 2
+item = "Pitch, total thickness H and tooth height h of MXL rubber, MXL polyurethane, XL, L and H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1434 profile table"
+status = "published"
+note = "data/types.csv. h is not drawn."
+
+[[dimension]]
+id = 3
+item = "Width code in mm: 019 4.8, 025 6.4, 031 7.9, 037 9.5, 050 12.7, 075 19.1, 100 25.4, 150 38.1, 200 50.8"
+value = ""
+source = ["S1"]
+source_text = "printed column"
+page = "1434 and 1435 Belt Nom. Width columns"
+status = "labelled"
+note = "data/widths.csv"
+
+[[dimension]]
+id = 4
+item = "Codes left out: a cell with both a dot and a dash, and two rows whose teeth x pitch is not the printed length"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1434 (487MXL); 1435 (194XL to 200XL TBN 050, 240H)"
+status = "published"
+note = "data/unclear.csv"
+
+[[dimension]]
+id = 5
+item = "The belt shape: a straight solid strip of the printed length, H and width; teeth and the loop are not drawn"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "Appearance, approximate, never checked."

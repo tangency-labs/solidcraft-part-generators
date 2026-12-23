@@ -166,3 +166,15 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.tbn.timing-belt
+
+`{TBN|TUN}{number}{type}-{width}`, for example `TBN210MXL-025` or `TUN210L-050`. Source: MISUMI FA catalog 2019 US, pp.1434 and 1435.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `MXL`, `XL`, `L`, `H`; `H` as `TBN` only | pp.1434, 1435 |
+| number | the belt numbers listed for the type | pp.1434, 1435 |
+| width | a width code whose column has a dot for that belt | pp.1434, 1435 |
+
+Refused: a cell with a dot and a dash (`TBN194XL` to `TBN200XL` in `050`), and `487MXL` and `240H`, whose teeth and length do not agree.
