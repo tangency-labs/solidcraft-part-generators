@@ -79,6 +79,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS3-60.5', 'CIMRS3-6-0.5'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
+                ('misumi.azf.counterbored-bumper', 'AZFSD22-V5-H10-G10-L38-N', 'AZFS-D22-V5-H10-G10-L38-N'),
+                ('misumi.azf.counterbored-bumper', 'AZFS-D22-V5-H10-G10-L38N', 'AZFS-D22-V5-H10-G10-L38-N'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

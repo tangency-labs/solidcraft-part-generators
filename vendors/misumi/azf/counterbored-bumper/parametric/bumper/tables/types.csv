@@ -1,0 +1,17 @@
+key,material,hardness,color,color_field,d_max,l_max,page
+AZFS,ether polyurethane,Shore A95,natural color or black,yes,100,200,2580
+AZFH,ether polyurethane,Shore A90,natural color or black,yes,100,200,2580
+AZFM,ester polyurethane,Shore A70,natural color or black,yes,100,200,2580
+AZFL,ester polyurethane,Shore A50,natural color or black,yes,100,200,2580
+AZFY,ester polyurethane,Shore A30,natural color or black,yes,100,200,2580
+AZFHE,antistatic polyurethane,Shore A90,gray,no,100,200,2580
+AZFME,antistatic polyurethane,Shore A70,gray,no,100,200,2580
+AZFLE,antistatic polyurethane,Shore A50,gray,no,100,200,2580
+AZFAN,low rebound urethane,Shore A70,gray,no,100,200,2580
+AZAH,ether polyurethane,Shore A90,natural color or black,yes,100,200,2580
+AZAM,ester polyurethane,Shore A70,natural color or black,yes,100,200,2580
+ZVULFH,super abrasion resistant Vulkollan,Shore A92,beige,no,80,50,2581
+ZVULFM,super abrasion resistant Vulkollan,Shore A68,beige,no,80,50,2581
+AZEFH,abrasion resistant urethane,Shore A90,dark brown,no,100,200,2581
+AZEFM,abrasion resistant urethane,Shore A70,dark brown,no,100,200,2581
+AZFHH,heat resistant urethane,Shore A90,brown,no,100,200,2581

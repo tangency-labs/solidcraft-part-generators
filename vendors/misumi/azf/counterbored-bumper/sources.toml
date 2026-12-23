@@ -1,0 +1,139 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "bbdaf7152a51462c70a567400a7947ffc4e73a7500a81936e594ec7af400cd4f"
+catalogue = "MISUMI FA catalog 2019 US: Counterbored Urethane Bumpers / Counterbored Urethane & Rubber Collars; Abrasion Resistant / Heat Resistant Counterbored Urethane Bumpers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2580.pdf"
+pages = "2580 (left page of the PDF) and 2581 (right page); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "Bumper types with material, Shore A hardness and color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2580 and 2581, table beside the drawings"
+status = "published"
+note = "data/types.csv; hardness is part of the type and does not change the shape. grade names the tolerance tables of the type: standard and precision (p.2580), resistant (p.2581)."
+
+[[dimension]]
+id = 2
+item = "Bumper ranges: D 8 to 80 (1 mm steps) and 85 to 100 (5 mm steps); V, H and L ranges for each D range, in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2580 Configurable Type, and 2581 size table: the same numbers on both pages"
+status = "published"
+note = "data/bands.csv. The L column is split into adjoining length brackets (6-40, 40-60, 61-80 and so on); the first and the last number of the brackets of a D range are its l_min and l_max."
+
+[[dimension]]
+id = 3
+item = "Counterbore G 3 to 90 mm: at most D - 4 when L - H is 30 or less, at most D - 6 when L - H is more than 30"
+value = ""
+source = ["S1"]
+source_text = "printed table with two small sections"
+page = "2580 and 2581, G column"
+status = "published"
+note = "data/limits.csv. The small sections show the wall (2 min, 3 min) and L - H as the depth of the counterbore, measured from its open end."
+
+[[dimension]]
+id = 4
+item = "H at most 50 mm for V 2"
+value = "50"
+source = ["S1"]
+source_text = "note beside the drawings"
+page = "2580 (both grades) and 2581"
+status = "labelled"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 5
+item = "Vulkollan types only with D up to 80 mm and L up to 50 mm"
+value = ""
+source = ["S1"]
+source_text = "note below the table"
+page = "2581"
+status = "published"
+note = "data/types.csv, d_max and l_max; for the other types these are the ends of the size table."
+
+[[dimension]]
+id = 6
+item = "Features of the bumper section: D outside, G wide bore open at one end, V narrow bore open at the other end, H from the V end to the floor of the counterbore, L end face to end face"
+value = ""
+source = ["S1"]
+source_text = "extension lines of the drawings"
+page = "2580 Standard Grade and Precision Grade, 2581"
+status = "labelled"
+note = "H is the material under the counterbore, not its depth. All edges are drawn sharp."
+
+[[dimension]]
+id = 7
+item = "Bumper tolerances by grade, letter and size"
+value = ""
+source = ["S1"]
+source_text = "printed tables; L of the standard grade and D of the precision grade on the drawings"
+page = "2580 and 2581"
+status = "published"
+note = "data/tolerances.csv; stated by the check, not modeled. Rows printed as '30 or less' or '91-' run to the end of the offered sizes."
+
+[[dimension]]
+id = 8
+item = "Colors: N natural color or B black for ether and ester polyurethane; no color letter for the other types"
+value = ""
+source = ["S1"]
+source_text = "printed table and the note beside it"
+page = "2580 Configurable Type, C column; the part number example of p.2581 has no color"
+status = "published"
+note = "data/colors.csv and the color_field column of data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Collar sizes d, D, H, T, L and h for No. 3, 4, 4A, 5, 6, 8, 8A and 10; No. 10 for AZC only"
+value = ""
+source = ["S1"]
+source_text = "printed table; merged cells read by the painted cell lines"
+page = "2580 collar table and the note below it"
+status = "published"
+note = "data/collars.csv. T + H equals L in every row."
+
+[[dimension]]
+id = 10
+item = "Features of the collar section: h flange diameter, T flange thickness, H sleeve without the flange, L total, d bore, D sleeve"
+value = ""
+source = ["S1"]
+source_text = "extension lines of the drawing"
+page = "2580 collar drawing"
+status = "labelled"
+note = "The flange is at one end only. All edges are drawn sharp."
+
+[[dimension]]
+id = 11
+item = "Collar tolerances: D 0/-0.2, H +0.2/0"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2580 collar drawing"
+status = "labelled"
+note = "data/collar_tolerances.csv; the nominal values lie inside the limits and are drawn."
+
+[[dimension]]
+id = 12
+item = "Collar types with material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2580 table above the collar drawing"
+status = "published"
+note = "data/collar_types.csv"
+
+[[dimension]]
+id = 13
+item = "Part number forms <type>-D-V-H-G-L-<color> and <type><No.>"
+value = ""
+source = ["S1"]
+source_text = "Part Number Example"
+page = "2580 (AZFS-D22-V5-H10-G10-L38-N, AZC4A) and 2581 (ZVULFH-D22-V5-H10-G10-L38)"
+status = "published"
+note = "Each of D, V, H, G and L is written with its letter."
