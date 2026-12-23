@@ -9,7 +9,6 @@ fn cell(tbl, key, column) {
     }
     value.to_string()
 }
-fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn listed(items, wanted) {
     let found = false;
     for item in items.to_string().split("|") {

@@ -76,6 +76,80 @@ def state(code):
     return design, numbers, off
 
 
+def threaded_states(design):
+    """(thread, its row's sizes, the parameters in force, its pick points) at every solid.thread of the recipe."""
+    commands = recipe(design)
+    rows = {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
+    values, out = {}, []
+    for c in commands:
+        p = c['params']
+        if c['command'] in ('parameters.add', 'parameters.change'):
+            values[p['name']] = p['expression']
+        elif c['command'] == 'solid.thread':
+            name = p['name']
+            row = next((r for r in rows.values() if r.get(f'suppress:{name}') is False), None)
+            if row is None:                              # a front hole of the two-hole block: the first No. that offers its size
+                column = 'MA_list' if name.startswith('Second') else 'MS_list' if 'x' in p['designation'] else 'M_list'
+                size = p['designation'][1:].split('x')[0]
+                row = rows[next(str(no) for no, r in cat.TWO.items() if size in str(r[column]).split('|'))]
+            sizes = {k[6:]: float(v) for k, v in row.items() if k.startswith('param:') and k not in ('param:tap_d', 'param:first_d')}
+            if design == 'ajltt-side-counterbored':      # the reader sets L (stainless is wider), so it is not a row value
+                m = name.removeprefix('Thread').split('x')[0].removeprefix('M')
+                sizes['foot_l'] = float(cat.SIZES['side-counterbored'][m]['L'])
+            out.append((p, sizes, dict(values), values))
+    return out
+
+
+def sound(design, v):
+    """What must hold for the profile and the cuts while the parameters are changed one at a time."""
+    v = {k: float(x) for k, x in v.items() if str(x).replace('.', '', 1).isdigit()}
+    half = v['thick']
+    if design in ('ajltt-parallel', 'ajltt-perpendicular'):
+        return [v['leg_w'] + v['fil_r'] < v['off_g'] - v['cb_d'] / 2 + .5, v['off_g'] + v['pitch_p'] + v['cb_d'] / 2 < v['foot_l'],
+                v['pitch_p'] > v['cb_d'], v['cb_d'] < half, v['hole_d'] < v['cb_d'], v['base_s'] + v['fil_r'] < v['h_face'],
+                design == 'ajltt-parallel' or 2 * v['cham'] < v['leg_w']]
+    if design == 'ajltt-t-shaped':
+        return [v['leg_w'] < v['pitch_p'] - v['hole_d'], v['pitch_p'] + v['hole_d'] < v['foot_l'], v['hole_d'] < half]
+    if design == 'ajltt-side-counterbored':
+        return [v['pitch_p'] > v['cb_d'], v['pitch_p'] + v['cb_d'] < v['foot_l'], v['hole_d'] < v['cb_d']]
+    return [v['pitch_p'] + v['cb_d'] < v['foot_l'], v['cb_d'] < half, v['hole_d'] < v['cb_d'],
+            v['pitch_h'] + v['first_d'] < v['pitch_p'] - v['hole_d'], v['pitch_h'] + v['second_d'] < v['pitch_p'] - v['hole_d'],
+            v['first_d'] + v['second_d'] < 2 * v['pitch_h']]
+
+
+class ThreadStates(unittest.TestCase):
+    def test_no_parameter_change_passes_through_a_broken_shape(self):
+        for design in (f'ajltt-{d}' for d in cat.DESIGNS):
+            values = {}
+            for i, c in enumerate(recipe(design)):
+                if c['command'] in ('parameters.add', 'parameters.change'):
+                    values[c['params']['name']] = c['params']['expression']
+                if c['command'] == 'parameters.change':
+                    with self.subTest(design=design, command=i, parameter=c['params']['name']):
+                        self.assertNotIn(False, sound(design, values))
+    def test_each_thread_is_added_with_the_sizes_of_its_own_row(self):
+        for design in (f'ajltt-{d}' for d in cat.DESIGNS):
+            defaults = {c['params']['name']: c['params']['expression'] for c in recipe(design) if c['command'] == 'parameters.add'}
+            states = threaded_states(design)
+            self.assertTrue(states, design)
+            for p, sizes, values, final in states:
+                with self.subTest(design=design, thread=p['name']):
+                    self.assertEqual(sizes, {k: float(values[k]) for k in sizes})
+                    x, y, z = p['faces'][0]['point']
+                    if p['name'].startswith('Base'):
+                        side = -1 if 'Left' in p['name'] else 1
+                        self.assertAlmostEqual(x, side * sizes['pitch_p'] / 2 + float(values['n_tap']) / 2)
+                    else:
+                        tap = float(values['first_d' if p['name'].startswith('First') else
+                                           'second_d' if p['name'].startswith('Second') else 'tap_d'])
+                        axis = {'ajltt-parallel': sizes.get('leg_w', 0) / 2, 'ajltt-perpendicular': sizes.get('leg_w', 0) / 2,
+                                'ajltt-two-hole': (-1 if p['name'].startswith('First') else 1) * sizes.get('pitch_h', 0) / 2}
+                        self.assertAlmostEqual(x, axis.get(design, 0))
+                        self.assertAlmostEqual(z, float(values['h_face']) + tap / 2)
+            self.assertEqual({k: str(v) for k, v in defaults.items()}, {k: str(final[k]) for k in defaults},
+                             f'{design}: a parameter changed for threading is not set back')
+
+
 def model(code, mirror=False):
     design, numbers, off = state(code)
     at = lambda v: float(v) if not isinstance(v, str) else float(eval(v, {'__builtins__': {}}, numbers))

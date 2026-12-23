@@ -110,9 +110,8 @@ fn reply(typ, parts) {
     let row = m;
     if fine { row += "F"; }
     let params = #{ part_type: typ, m_code: m, h_code: h, h_face: parse_float(h) };
-    let column = "L";
-    if cell("types", typ, "material") == "304 stainless steel" { column = "L_stainless"; }
-    params.foot_l = num("sizes", m, column);
+    params.foot_l = num("sizes", m, "L");
+    if cell("types", typ, "material") == "304 stainless steel" { params.foot_l = num("sizes", m, "L_stainless"); }
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface: cell("types", typ, "surface") };
     props.description = description(number, typ);
     #{ configuration: row, parameters: params, properties: props }
