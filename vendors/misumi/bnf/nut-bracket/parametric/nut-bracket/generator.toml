@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "nut-bracket"
+id = "bnf-nut-bracket"
 name = "MISUMI ball screw nut brackets, block type"
 license = "CC0-1.0"
 model = "nut-bracket.sc"
