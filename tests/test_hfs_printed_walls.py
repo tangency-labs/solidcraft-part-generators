@@ -206,6 +206,12 @@ class PrintedWalls(unittest.TestCase):
         self.assertIn(("5", "5.0000", "S36 p.579 '5'"), got["50100"])
         self.assertIn(("5", "5.0000", "S36 p.579 '5'"), got["100100"])
 
+    def test_the_web_is_cited_as_printed_only_where_its_drawing_prints_it(self):
+        """2014 p.2-573 to 2-579 and 2019 US p.2724 to 2731: the inclined 2 stands on the 3090 and the 6090 drawings only."""
+        web = [r for r in read_csv(pr.DATA / "shape.csv") if r["kind"] == "F" and r["b"] == "web" and pr.P[r["profile"]].series == 6]
+        self.assertEqual({r["profile"] for r in web if r["status"] == "labelled"}, {"3090", "6090"})
+        self.assertEqual(sum(r["status"] == "measured" for r in web), 54)
+
     def test_every_row_names_its_page_and_its_number(self):
         for k, ws in [*check.PRINTED_WALLS.items(), *((k, [w]) for k, w in check.PRINTED_ARC_WALLS.items())]:
             for w in ws:
@@ -231,7 +237,7 @@ class PrintedWalls(unittest.TestCase):
             self.assertTrue(any(at_a_printed_face(r["profile"], im) for im in images), (r["profile"], r["loop"], r["seq"]))
 
     def test_no_boundary_at_a_printed_number_is_called_measured(self):
-        """The other way round: a line at an end of a wall row, the 6 series web, and an arc of a printed bore are cited as printed."""
+        """The other way round: a line at an end of a wall row, the web of the 3090 and 6090, and an arc of a printed bore are cited as printed."""
         bores = {k: {b[2] / 2 for b in p.loop_bores} for k, p in pr.P.items()}
         bores["5050"] = {3.4}; bores["R2020"] = {1.65}                             # the printed O6.8 and O3.3, drawn as part of a loop
         seen = {"L": 0, "F": 0, "C": 0}
@@ -240,11 +246,11 @@ class PrintedWalls(unittest.TestCase):
             if r["loop"] == "outer":
                 continue
             printed = (r["kind"] == "L" and k in check.PRINTED_WALLS and at_a_printed_face(k, line(r))) or \
-                (r["kind"] == "F" and pr.P[k].series == 6) or (r["kind"] == "C" and float(r["c"]) in bores[k])
+                (r["kind"] == "F" and k in ("3090", "6090")) or (r["kind"] == "C" and float(r["c"]) in bores[k])
             if printed:
                 seen[r["kind"]] += 1
                 self.assertEqual(r["status"], "labelled", (k, r["loop"], r["seq"], r["note"]))
-        self.assertEqual((seen["F"], seen["C"]), (74, 29))
+        self.assertEqual((seen["F"], seen["C"]), (20, 29))
         self.assertGreater(seen["L"], 40)
 
 
