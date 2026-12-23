@@ -1,0 +1,460 @@
+# The seven size tables of pp.1720 (left half of the PDF page) and 1721 (right half), read by the printed text positions. The key of a row
+# is the thread size M or the width A. Lengths, thicknesses and masses are pinned as typed from the page in tests/test_misumi_pcwn.py.
+
+[[table]]
+csv = "data/ball.csv"
+source = "S1"
+page = 1720
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [350, 598, 560, 686]
+header_y = [674, 677]
+body_y = [598, 668]
+key_x = [386, 396]
+body_x = [420, 520]
+shared_distance = 2
+[table.columns]
+e = "e"
+D = "D"
+h = "h"
+H = "H"
+d = "d"
+B = "B"
+B1 = "B1"
+
+[[table]]
+csv = "data/thrust.csv"
+source = "S1"
+page = 1720
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "(Coarse)"
+row_filter = {key = ["6", "20"]}
+region = [40, 285, 385, 352]
+header_y = [339, 341]
+body_y = [285, 335]
+key_x = [50, 62]
+body_x = [70, 380]
+shared_distance = 5
+merged_columns = ["B", "b", "Z2"]
+anchors = ["h2", "H2", "e2", "D1"]
+[table.columns]
+B = "B"
+b = "b"
+Z1 = "Z1"
+Z2 = "Z2"
+B1 = "B1"
+D = "D"
+h1 = "h1"
+H1 = "H1"
+t = "t"
+d = "d"
+C = "C"
+e1 = "e1"
+
+[[table]]
+csv = "data/thrust.csv"
+source = "S1"
+page = 1720
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "(Coarse)"
+row_filter = {key = ["8", "10", "12", "16"]}
+region = [40, 285, 385, 352]
+header_y = [339, 341]
+body_y = [285, 335]
+key_x = [50, 62]
+body_x = [70, 380]
+shared_distance = 5
+merged_columns = ["B", "b", "Z2"]
+[table.value_templates]
+d = "{d}({d_wide})"
+C = "{C}({C_wide})"
+[table.columns]
+B = "B"
+b = "b"
+Z1 = "Z1"
+Z2 = "Z2"
+B1 = "B1"
+D = "D"
+h1 = "h1"
+H1 = "H1"
+t = "t"
+d = "d"
+C = "C"
+e1 = "e1"
+h2 = "h2"
+H2 = "H2"
+e2 = "e2"
+D1 = "D1"
+
+[[table]]
+csv = "data/stainless.csv"
+source = "S1"
+page = 1720
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "(Coarse)"
+region = [250, 96, 485, 160]
+header_y = [139, 149]
+body_y = [96, 134]
+key_x = [280, 295]
+body_x = [345, 485]
+shared_distance = 16
+merged_columns = ["D", "L1", "L2", "l"]
+[table.columns]
+D = "D"
+D1 = "D1"
+d = "d"
+L1 = "L1"
+L2 = "L2"
+l = "˜"
+B = "B"
+
+[[table]]
+csv = "data/rubber.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [615, 512, 975, 575]
+header_y = [558, 566]
+body_y = [512, 557]
+key_x = [650, 666]
+body_x = [815, 920]
+shared_distance = 16
+merged_columns = ["t", "L1", "L2"]
+[table.columns]
+D = "D"
+t = "t"
+L1 = "L1"
+L2 = "L2"
+B = "B"
+
+[[table]]
+csv = "data/flanged.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [615, 325, 985, 380]
+header_y = [372, 379]
+body_y = [325, 369]
+key_x = [648, 662]
+body_x = [765, 925]
+shared_distance = 16
+merged_columns = ["L1", "L2", "L3", "d1"]
+[table.columns]
+D = "D"
+P = "P"
+D1 = "D1"
+D2 = "D2"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+d1 = "d1"
+B = "B"
+
+# Hidden drawing labels of the PDF lie under the clamp plate table, so its columns are read one by one, each inside its own x range.
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+row_filter = {key = ["12"]}
+region = [615, 150, 925, 240]
+header_y = [234, 239]
+body_y = [219, 226]
+key_x = [655, 670]
+body_x = [765, 920]
+shared_distance = 2
+[table.header_bands]
+A = [230, 231]
+[table.columns]
+X = "X"
+Y = "Y"
+d = "d"
+d1 = "d1"
+h = "h"
+
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+row_filter = {key = ["15", "16", "19", "25", "30", "40", "50"]}
+region = [615, 150, 925, 240]
+header_y = [234, 239]
+body_y = [150, 219]
+key_x = [655, 670]
+body_x = [765, 812]
+shared_distance = 15
+merged_columns = ["X"]
+[table.header_bands]
+A = [230, 231]
+[table.columns]
+X = "X"
+Y = "Y"
+
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+row_filter = {key = ["15", "16", "19", "25", "30", "40", "50"]}
+region = [615, 150, 925, 240]
+header_y = [234, 239]
+body_y = [150, 219]
+key_x = [655, 670]
+body_x = [840, 850]
+shared_distance = 15
+merged_columns = ["d"]
+[table.header_bands]
+A = [230, 231]
+[table.columns]
+d = "d"
+
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+row_filter = {key = ["15", "16", "19", "25", "30", "40", "50"]}
+region = [615, 150, 925, 240]
+header_y = [234, 239]
+body_y = [150, 219]
+key_x = [655, 670]
+body_x = [879.5, 880.2]
+shared_distance = 15
+merged_columns = ["d1"]
+[table.header_bands]
+A = [230, 231]
+[table.columns]
+d1 = "d1"
+
+[[table]]
+csv = "data/plates.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+row_filter = {key = ["15", "16", "19", "25", "30", "40", "50"]}
+region = [615, 150, 925, 240]
+header_y = [234, 239]
+body_y = [150, 219]
+key_x = [655, 670]
+body_x = [915, 918.5]
+shared_distance = 15
+merged_columns = ["h"]
+[table.header_bands]
+A = [230, 231]
+[table.columns]
+h = "h"
+
+[[table]]
+csv = "data/shims.csv"
+source = "S1"
+page = 1721
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+region = [945, 65, 1125, 145]
+header_y = [133, 140]
+body_y = [65, 130]
+key_x = [970, 980]
+body_x = [1060, 1110]
+shared_distance = 40
+merged_columns = ["D", "b", "e"]
+[table.columns]
+D = "D"
+b = "b"
+e = "e"
+
+[[unchecked]]
+csv = "data/ball.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/rubber.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "A"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/shims.csv"
+column = "A"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ball.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/rubber.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/flanged.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/plates.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/shims.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "d_wide"
+reason = "the second value of the same cell, compared together with the first one"
+
+[[unchecked]]
+csv = "data/thrust.csv"
+column = "C_wide"
+reason = "the second value of the same cell, compared together with the first one"
+
+[[unchecked]]
+csv = "data/thickness.csv"
+column = "T"
+reason = "a row of cells beside the lengths; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "mass_g"
+reason = "one cell per length and type; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "labels on the drawings and the thickness cells; pinned in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "lengths measured on the drawings, not a printed table"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "neck_d"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "slot_w"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "slot_h"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "socket_h"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "neck_x"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "thread_x"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "collar_x"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cone_l"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cone_d"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "boss_d"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "boss_l"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "dome_h"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "floor_x"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"

@@ -1,0 +1,172 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing or computed from printed values; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "05e7f320354247daa7f33b29d08aa9240cc1eb47e276501378ed93d6196f1301"
+catalogue = "MISUMI FA catalog 2019 US: Grub Screw Sets / Clamp Plates / Shims for Clamp Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1720_002.pdf"
+pages = "1720 (left half of the PDF page) and 1721 (right half)"
+
+[[dimension]]
+id = 1
+item = "Clamp plates PCWN, PCW, PCWJ: A, X, Y, d, d1, h, the lengths L of each A and the thicknesses T"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1721, Clamp Plates"
+status = "published"
+note = "data/plates.csv and plate_T in data/drawing.csv; X, d, d1 and h are merged over several rows."
+
+[[dimension]]
+id = 2
+item = "Clamp plates: A and L -0.1/-0.3, T +-0.05, 4-R1 or less on the work face, no R1 for PCWJ"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1721, Clamp Plates"
+status = "labelled"
+note = "data/drawing.csv. A and L are drawn at the middle of their limits, R1 at its largest value."
+
+[[dimension]]
+id = 3
+item = "Shims CPWC: A, D, b, e, the lengths L of each A, the thicknesses T and their material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1721, Shims for Clamp Plates"
+status = "published"
+note = "data/shims.csv, data/thickness.csv"
+
+[[dimension]]
+id = 4
+item = "SGBS, SGBSN: L, e, D, h, H, d, B, B1 of M8, M10 and M12"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1720, with Ball Point"
+status = "published"
+note = "data/ball.csv"
+
+[[dimension]]
+id = 5
+item = "SGTS, SGTP, SGTPP: B, b, Z1, Z2, B1 of the screw; D, h1, H1, t, d, C, e1, h2, H2, e2, D1 of the pad; L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1720, with Thrust Point"
+status = "published"
+note = "data/thrust.csv. d and C carry a second value in parentheses, for SGTP and SGTPP. M6 and M20 have dashes there: SGTS only."
+
+[[dimension]]
+id = 6
+item = "SGTPP: 1.5 mm floor of the cap"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1720, Pad Part of SGTPP"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "SGKS: L, D, D1, d, L1, L2, (l), B of M4 to M10, and the 3 mm pad flange"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1720, Stainless Steel Type"
+status = "published"
+note = "data/stainless.csv, data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "SGKG: L, D, t, L1, L2, B of M4 to M16, and the (2) mm neck"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1721, Rubber Pads Type"
+status = "published"
+note = "data/rubber.csv, data/drawing.csv. The part number example beside this table prints SGKA12-100, the code of the flanged type."
+
+[[dimension]]
+id = 9
+item = "SGKA: L, D, P, D1, D2, L1, L2, L3, d1, B of M4 to M16, and the (2) mm neck"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1721, Flanged Type"
+status = "published"
+note = "data/flanged.csv, data/drawing.csv"
+
+[[dimension]]
+id = 10
+item = "Mass of every SGBS, SGBSN, SGTS, SGTP and SGTPP code"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1720, with Ball Point and with Thrust Point"
+status = "published"
+note = "data/masses.csv; shown in the part properties, never checked"
+
+[[dimension]]
+id = 11
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1720 and 1721, the table beside each drawing"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 12
+item = "Neck, slot, socket depths, collar foot, cone and boss sizes without a printed dimension"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1720 and 1721, the five screw set drawings"
+status = "derived"
+note = "data/figure.csv holds the measured lengths of each view, data/scaled.csv the result: the smallest scaling against every printed length of the same view and direction, rounded down to 0.1 mm. Never checked."
+
+[[dimension]]
+id = 13
+item = "SGKA16: small end of the pad cone 11 mm"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1721, Flanged Type"
+status = "derived"
+note = "The scaling gives 10.7 mm, less than the printed neck D2 = 11 mm, so D2 is drawn. Never checked."
+
+[[dimension]]
+id = 14
+item = "SGTS, SGTP, SGTPP: height of the domed end H1 - t - e1, and depth of the SGTP bore e2 plus that height"
+value = ""
+source = ["S1"]
+source_text = "computed from printed values"
+page = "1720, with Thrust Point"
+status = "derived"
+note = "The drawing shows the end flange level with the end of the bore wall. Never checked."
+
+[[dimension]]
+id = 15
+item = "120 degree cone at the bottom of the pad bores; SGBS ball resting on it"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "1720, the pad views"
+status = "approximate"
+note = "119 to 122 degrees in five of the six views, about 143 degrees in the SGTS pad view. Never checked."
+
+[[dimension]]
+id = 16
+item = "SGTPP: cap wall up to the pad wall height h2"
+value = ""
+source = ["S1"]
+source_text = "not dimensioned"
+page = "1720, Pad Part of SGTPP"
+status = "approximate"
+note = "The lip of the cap over the pad is left out. Never checked."

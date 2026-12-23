@@ -1,0 +1,169 @@
+# One configuration row per printed A or thread size M. Scaled values: data/scaled.csv, computed from data/figure.csv (tests/test_misumi_pcwn.py).
+[[rows]]
+designs = ["pcwn-clamp-plate"]
+data = "plates.csv"
+key = "{key}"
+[rows.values]
+plate_a = 'A'
+hole_x = 'X'
+hole_y = 'Y'
+hole_d = 'd'
+cbore_d = 'd1'
+cbore_h = 'h'
+
+[[rows]]
+designs = ["pcwn-shim"]
+data = "shims.csv"
+key = "{key}"
+[rows.values]
+shim_a = 'A'
+slot_d = 'D'
+slot_b = 'b'
+slot_e = 'e'
+
+[[rows]]
+designs = ["pcwn-ball-screw"]
+data = "ball.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "ball-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+ball_d = 'B'
+seat_e = 'e'
+foot_d = 'D'
+foot_h = 'h'
+pad_h = 'H'
+collar_d = 'd'
+socket_af = 'B1'
+neck_d = 'scaled.neck_d'
+neck_x = 'scaled.neck_x'
+thread_x = 'scaled.thread_x'
+slot_w = 'scaled.slot_w'
+slot_h = 'scaled.slot_h'
+socket_h = 'scaled.socket_h'
+collar_x = 'scaled.collar_x'
+
+[[rows]]
+designs = ["pcwn-thrust-screw"]
+data = "thrust.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "thrust-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+end_d = 'B'
+neck_d = 'b'
+z1 = 'Z1'
+z2 = 'Z2'
+socket_af = 'B1'
+dome_h = 'H1 - t - e1'
+foot_d = 'D'
+cone_l = 'scaled.cone_l'
+socket_h = 'scaled.socket_h'
+foot_h = 'h1'
+pad_h = 'H1'
+bore_t = 't'
+collar_d = 'd'
+bore_d = 'C'
+seat_e = 'e1'
+
+[[rows]]
+designs = ["pcwn-wide-thrust-screw"]
+data = "thrust.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "thrust-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+end_d = 'B'
+neck_d = 'b'
+z1 = 'Z1'
+z2 = 'Z2'
+socket_af = 'B1'
+dome_h = 'H1 - t - e1'
+foot_d = 'D'
+cone_l = 'scaled.cone_l'
+socket_h = 'scaled.socket_h'
+wall_h = 'h2'
+pad_h = 'H2'
+face_d = 'd_wide'
+bore_d = 'C_wide'
+seat_e = 'e2'
+bore_x = 'e2 + H1 - t - e1'
+cap_d = 'D1'
+
+[[rows]]
+designs = ["pcwn-stainless-screw"]
+data = "stainless.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "stainless-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+socket_af = 'B'
+flange_d = 'D'
+boss_d = 'D1'
+neck_d = 'd'
+pad_l = 'L1'
+boss_l = 'L2'
+neck_l = 'l'
+socket_h = 'scaled.socket_h'
+cone_d = 'scaled.cone_d'
+
+[[rows]]
+designs = ["pcwn-rubber-screw"]
+data = "rubber.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "rubber-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+socket_af = 'B'
+flange_d = 'D'
+pad_x = 't'
+flange_t = 'L1'
+cone_l = 'L2'
+socket_h = 'scaled.socket_h'
+cone_d = 'scaled.cone_d'
+boss_d = 'scaled.boss_d'
+boss_l = 'scaled.boss_l'
+neck_d = 'scaled.neck_d'
+
+[[rows]]
+designs = ["pcwn-flanged-screw"]
+data = "flanged.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "flanged-{row}"
+[rows.values]
+thread_d = 'M'
+thread_size = 'join("", "M", text(M))'
+socket_af = 'B'
+flange_d = 'D'
+pcd = 'P'
+boss_d = 'D1'
+neck_d = 'D2'
+flange_t = 'L1'
+cone_l = 'L2'
+boss_l = 'L3'
+hole_d = 'd1'
+socket_h = 'scaled.socket_h'
+cone_d = 'scaled.cone_d'

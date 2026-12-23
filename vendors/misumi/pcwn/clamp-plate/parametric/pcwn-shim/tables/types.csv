@@ -1,0 +1,2 @@
+key,name,material,surface,pad_material,sizes,thicknesses
+CPWC,shim for clamp plates,by thickness,none printed,none,12|15|16|19|25|30|40|50,0.1|0.2|0.5|1|2|4
