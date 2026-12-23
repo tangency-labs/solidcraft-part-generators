@@ -41,7 +41,7 @@ note = "data/blind.csv row long"
 
 [[dimension]]
 id = 4
-item = "Blind brackets: tongue depth 1.7 of each tongue, inner radius 2.2 and 0.7, side flange length 15.3 and 25.3 from the leg end. Smallest value over the printed lengths of the same figure, rounded down to 0.1"
+item = "Blind brackets: tongue depth 1.6 (1.7 on the long type) of each tongue, inner radius 2.1 and 0.7, side flange length 15.3 and 25.3 from the leg end. Smallest value over the printed leg lengths (23, or 33, 15 and 10) of the same figure, which run along the measured axes, rounded down to 0.1"
 value = ""
 source = ["S1"]
 source_text = "measured from the drawing; not a printed dimension"
@@ -71,7 +71,7 @@ note = "data/sheet.csv"
 
 [[dimension]]
 id = 7
-item = "HBLPBS5: bend radii 1.0 outside and 0.4 inside"
+item = "HBLPBS5: bend radii 0.9 outside and 0.5 inside"
 value = ""
 source = ["S1"]
 source_text = "measured from the drawing; not a printed dimension"

@@ -4,8 +4,8 @@
 {"command": "parameters.add", "params": {"name": "width", "expression": "10", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "tongue_w", "expression": "5.9", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "thick", "expression": "5.5", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
-{"command": "parameters.add", "params": {"name": "tongue", "expression": "1.7", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
-{"command": "parameters.add", "params": {"name": "fillet", "expression": "2.2", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
+{"command": "parameters.add", "params": {"name": "tongue", "expression": "1.6", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
+{"command": "parameters.add", "params": {"name": "fillet", "expression": "2.1", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "flange_len", "expression": "15.3", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "hole1", "expression": "15", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "pitch", "expression": "10", "unit": "mm", "comment": "Catalog value; see data and sources.toml"}},
@@ -34,6 +34,6 @@
 {"command": "timeline.suppress", "params": {"feature": "DrillBase2", "suppressed": true}},
 {"command": "timeline.suppress", "params": {"feature": "TapBase2", "suppressed": true}},
 {"command": "config.configure", "params": {"params": ["leg", "width", "tongue_w", "thick", "tongue", "fillet", "flange_len", "hole1", "pitch", "tap_drill"], "features": ["DrillUpright2", "TapUpright2", "DrillBase2", "TapBase2"]}},
-{"command": "config.row", "params": {"name": "short", "values": {"param:leg": "23", "param:width": "10", "param:tongue_w": "5.9", "param:thick": "5.5", "param:tongue": "1.7", "param:fillet": "2.2", "param:flange_len": "15.3", "param:hole1": "15", "param:pitch": "10", "param:tap_drill": "3.3", "suppress:DrillUpright2": true, "suppress:TapUpright2": true, "suppress:DrillBase2": true, "suppress:TapBase2": true}}},
+{"command": "config.row", "params": {"name": "short", "values": {"param:leg": "23", "param:width": "10", "param:tongue_w": "5.9", "param:thick": "5.5", "param:tongue": "1.6", "param:fillet": "2.1", "param:flange_len": "15.3", "param:hole1": "15", "param:pitch": "10", "param:tap_drill": "3.3", "suppress:DrillUpright2": true, "suppress:TapUpright2": true, "suppress:DrillBase2": true, "suppress:TapBase2": true}}},
 {"command": "config.row", "params": {"name": "long", "values": {"param:leg": "33", "param:width": "10", "param:tongue_w": "5.9", "param:thick": "4.9", "param:tongue": "1.7", "param:fillet": "0.7", "param:flange_len": "25.3", "param:hole1": "15", "param:pitch": "10", "param:tap_drill": "3.3", "suppress:DrillUpright2": false, "suppress:TapUpright2": false, "suppress:DrillBase2": false, "suppress:TapBase2": false}}}
 ]}

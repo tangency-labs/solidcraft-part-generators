@@ -61,10 +61,10 @@ alt = { choices = ["SET1", "SET2"] }
 
 [guarantee]
 not_guaranteed = [
-  "Blind brackets: the depth of the tongues (1.7 mm), the inner radius (2.2 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.",
+  "Blind brackets: the depth of the tongues (1.6 mm, 1.7 mm on the long type), the inner radius (2.1 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.",
   "HBLPBS5: the two bend radii are scaled from the drawing.",
   "HABLBS5: the slants of the steps, the lower width and chamfer of the nuts are scaled. The two nuts are laid out beside the body; their seat in the slot is not shown.",
-  "HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread are chosen. The small unprinted edge rounds of the casting are left out.",
+  "HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread (appearance, approximate) are chosen. The small unprinted edge rounds of the casting are left out.",
   "Threads are cosmetic on a 3.3 mm drill. Set screws, the included screw and the screws and nuts of the SET1 and SET2 sets are not modeled; only the ordering code carries the set.",
   "HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.",
   "Material, surface treatment, mass and allowable load are stated as printed or left out and are never checked."

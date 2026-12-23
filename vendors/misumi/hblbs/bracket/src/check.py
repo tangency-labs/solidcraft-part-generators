@@ -120,35 +120,59 @@ SCALED = {"hblbs-blind": ("tongue", "fillet", "flange_len"), "hblbs-sheet": ("be
           "hblbs-post": ("slant", "nut_low_w", "nut_chamfer"), "hblbs-pivot": ("sink_d", "pivot_hole_d", "wall", "channel_w")}
 
 
+def _nudged(part):
+    """The values with every scaled or chosen one moved a little, so the expected items that rest on them can be told apart."""
+    v = dict(part.values)
+    keys = SCALED[part.design] + ("tap_drill",) + (("thick",) if part.config == "long" else ())
+    for key in keys:
+        if key in v:
+            v[key] = v[key] * 1.013 + .0071
+    return v
+
+
+def _unprinted(rows):
+    """A match that rests on a scaled or chosen value is a gap, never a pass; a mismatch stays a failure."""
+    ok, name, spec, got, tol, src, _ = rows.rows[-1]
+    if ok:
+        rows.rows[-1] = (GAP, name, spec, got, tol, src, "rests on a scaled or chosen value; never checked against a printed value")
+
+
 def evaluate(part, measurement, faces, threads, edges=()):
     """faces: body name -> its model.faces; threads: model.threads; edges: model.edges of the body Main."""
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
     v = part.values
     expected = EXPECTED[part.design](v)
+    nudged = EXPECTED[part.design](_nudged(part))
     bodies = {b.get("name"): b for b in measurement.get("bodies", [])}
     rows.eq("closed bodies", sorted(expected), sorted(n for n, b in bodies.items() if b.get("closed")), src)
     used = 0
     for body, (planes, rounds, wanted, box) in expected.items():
         have = _planes(faces.get(body, []))
-        for axis, at, name in planes:
+        for i, (axis, at, name) in enumerate(planes):
             rows.true(f"{body}: {name} at {AXES[axis]} = {at:g}", any(a == axis and abs(p - at) <= TOL for a, p in have), src)
+            if nudged[body][0][i][1] != at:
+                _unprinted(rows)
         extra = sorted(f"{AXES[a]}={p:g}" for a, p in have if not any(a == axis and abs(p - at) <= TOL for axis, at, _ in planes))
         rows.eq(f"{body}: no other flat face across an axis", "", ", ".join(extra), src)
         found = _rounds(faces.get(body, []))
-        for axis, first, second, radius, name in rounds:
+        for i, (axis, first, second, radius, name) in enumerate(rounds):
             rows.true(f"{body}: {name}, radius {radius:g} along {AXES[axis]} at {first:g}, {second:g}",
                       any(f[0] == axis and _near(f[1:], (first, second, radius)) for f in found), src)
+            if nudged[body][1][i][1:4] != (first, second, radius):
+                _unprinted(rows)
         rows.eq(f"{body}: number of round faces", len(rounds), len(found), src)
-        for name, point, axis, start, stop in wanted:
+        for i, (name, point, axis, start, stop) in enumerate(wanted):
             used += 1
             mine = [t for t in threads if abs(t["axis"][axis]) > .99999
                     and all(p is None or abs(t["axis_point"][i] - p) <= TOL for i, p in enumerate(point))
                     and start - TOL <= t["axis_point"][axis] + t["axis"][axis] * (t["start"] + t["end"]) / 2 <= stop + TOL]
             rows.eq(f"{body}: thread {name}", "M4", ", ".join(t.get("designation", "") for t in mine), src)
             reach = sorted(t["axis_point"][axis] + t["axis"][axis] * t[k] for t in mine[:1] for k in ("start", "end"))
-            rows.num(f"{body}: thread {name}, from", start, reach[0] if reach else None, .01, src)
-            rows.num(f"{body}: thread {name}, to", stop, reach[1] if reach else None, .01, src)
+            for end, want, label in ((0, start, "from"), (1, stop, "to")):
+                rows.num(f"{body}: thread {name}, {label}", want, reach[end] if reach else None, .01, src)
+                if nudged[body][2][i][3 + end] != want:
+                    _unprinted(rows)
         got = bodies.get(body, {}).get("bbox", {})
         for label, key, want in (("lowest", "min", box[0]), ("highest", "max", box[1])):
             for axis in range(3):
@@ -174,7 +198,8 @@ def evaluate(part, measurement, faces, threads, edges=()):
             points = [edge.get(k) for k in ("start", "mid", "end")]
             if all(points) and all(abs(p[2] - v["plate_h"]) <= TOL for p in points):
                 circles.append(all(abs(math.hypot(p[0] - v["pivot"], p[1]) - v["sink_d"] / 2) <= TOL for p in points))
-        rows.true("Main: countersink mouth on the top face at the pivot", any(circles), src, "diameter scaled from the drawing")
+        rows.true("Main: countersink mouth on the top face at the pivot", any(circles), src)
+        _unprinted(rows)
     for key in SCALED[part.design]:
         note = "chosen, not on the page" if key == "channel_w" else "scaled from the drawing"
         rows.rows.append((GAP, key, f"{v[key]:g}", "-", "", src, note + "; never checked against a printed value"))

@@ -34,10 +34,10 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1 | Types, materials, surface treatments, masses, allowable loads and included screws |  | S1 | 2019 US p.2704 and 2705 tables | published |
 | 2 | HBLBS5/SHBLBS5: legs 23, hole 15 from the heel on each leg, width 10, tongue 5.9 (2.95 each side of the center), thickness 5.5, 2-M4 |  | S1 | 2019 US p.2704 Blind Brackets drawing | labelled |
 | 3 | HBLBSL5/SHBLBSL5: legs 33, holes 15 and 15+10 from the heel on each leg, width 10, tongue 5.9, 4-M4 |  | S1 | 2019 US p.2704 Long Type drawing | labelled |
-| 4 | Blind brackets: tongue depth 1.7 of each tongue, inner radius 2.2 and 0.7, side flange length 15.3 and 25.3 from the leg end. Smallest value over the printed lengths of the same figure, rounded down to 0.1 |  | S1 | 2019 US p.2704 both blind bracket drawings | measured |
+| 4 | Blind brackets: tongue depth 1.6 (1.7 on the long type) of each tongue, inner radius 2.1 and 0.7, side flange length 15.3 and 25.3 from the leg end. Smallest value over the printed leg lengths (23, or 33, 15 and 10) of the same figure, which run along the measured axes, rounded down to 0.1 |  | S1 | 2019 US p.2704 both blind bracket drawings | measured |
 | 5 | HBLBSL5: thickness 4.9, not printed on the long type drawing; scaled against its 33, 15 and 10 |  | S1 | 2019 US p.2704 Long Type drawing | measured |
 | 6 | HBLPBS5: legs 23, holes 15, width 9 (4.5 to the hole), neck 5.5 wide up to 6 from the heel, sheet 2.3, 2-M4 |  | S1 | 2019 US p.2704 Sheet Metal drawing | labelled |
-| 7 | HBLPBS5: bend radii 1.0 outside and 0.4 inside |  | S1 | 2019 US p.2704 Sheet Metal drawing | measured |
+| 7 | HBLPBS5: bend radii 0.9 outside and 0.5 inside |  | S1 | 2019 US p.2704 Sheet Metal drawing | measured |
 | 8 | HABLBS5 body: legs 27, width 6, end thickness 2, step block 5.8 high and 5.8 from the heel, 15 from each leg end, R1 inside and outside |  | S1 | 2019 US p.2704 HABLBS5 drawing | labelled |
 | 9 | HABLBS5 nuts: 7.8 wide, 5.8 top width, 15 long, 3 high, shoulder at 1.6, M4 |  | S1 | 2019 US p.2704 HABLBS5 nut views | labelled |
 | 10 | HABLBS5: step slants 0.9, nut lower width 5.7 and nut chamfer 0.9 |  | S1 | 2019 US p.2704 HABLBS5 drawing | measured |
@@ -59,7 +59,7 @@ Data tables (every row cites a source id and page):
 - `data/sheet.csv`: 1 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:000e9b7b8de3e540756f95b43164a40bb0d5de4d43d85b59179cc798426ad68e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -75,10 +75,10 @@ Sources hash: `sha256:000e9b7b8de3e540756f95b43164a40bb0d5de4d43d85b59179cc79842
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Blind brackets: the depth of the tongues (1.7 mm), the inner radius (2.2 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.
+- Blind brackets: the depth of the tongues (1.6 mm, 1.7 mm on the long type), the inner radius (2.1 mm, 0.7 mm on the long type), the length of the side flanges and the thickness of the long type (4.9 mm) are scaled from the drawings, not printed.
 - HBLPBS5: the two bend radii are scaled from the drawing.
 - HABLBS5: the slants of the steps, the lower width and chamfer of the nuts are scaled. The two nuts are laid out beside the body; their seat in the slot is not shown.
-- HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread are chosen. The small unprinted edge rounds of the casting are left out.
+- HBLTBA20: the countersink and pivot hole diameters and the depth of the M4 thread are scaled; the 90 degree countersink and the width of the opening above the thread (appearance, approximate) are chosen. The small unprinted edge rounds of the casting are left out.
 - Threads are cosmetic on a 3.3 mm drill. Set screws, the included screw and the screws and nuts of the SET1 and SET2 sets are not modeled; only the ordering code carries the set.
 - HBLTBBN20 is refused: the two views of the page put its anti-spin boss on opposite sides.
 - Material, surface treatment, mass and allowable load are stated as printed or left out and are never checked.
@@ -90,7 +90,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblbs.bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:000e9b7b8de3e540756f95b43164a40bb0d5de4d43d85b59179cc798426ad68e"
+  "sources_hash": "sha256:f956914523e62b7b46aa2576cc4589820d2d85324273f62ce3b44b04b064ab1c"
 }
 ```
 

@@ -282,6 +282,14 @@ class Printed(unittest.TestCase):
         self.assertEqual([pivot[k] for k in ('gap_r', 'end_low_r', 'bore_d', 'cbore_d', 'cbore_from', 'rib_h', 'rib_len', 'rib_span',
                                              'rib_gap')], [4, 3, 5.5, 8.7, 2.2, 0.8, 3, 5.8, 2])
 
+    def test_scaled_tongue_takes_the_smallest_scale_of_its_drawing(self):
+        # HBLBS5 draws the tongue 2.70 pt and the printed 23 37.8 pt: 1.64 mm. HBLBSL5 draws 2.14 pt and 10 as 12.34 pt: 1.73 mm.
+        self.assertEqual([cat.parse(c).values['tongue'] for c in ('HBLBS5', 'HBLBSL5')], [1.6, 1.7])
+        # The inner radius of HBLBS5 sets back 3.60 pt at 37.8 pt for 23: 2.19 mm.
+        self.assertEqual(cat.parse('HBLBS5').values['fillet'], 2.1)
+        # HBLPBS5, 31.94 pt for 23: the bend sets back 1.33 to 1.39 pt outside and 0.70 pt inside.
+        self.assertEqual([cat.parse('HBLPBS5').values[k] for k in ('bend_out', 'bend_in')], [0.9, 0.5])
+
     def test_mass_and_load(self):
         rows = {r['key']: r for r in csv.DictReader((GEN.dir / 'data/types.csv').open())}
         self.assertEqual({k: (r['mass_g'], r['load_n']) for k, r in rows.items()},
@@ -331,6 +339,17 @@ class Check(unittest.TestCase):
         self.assertTrue(failures('HBLBS5', (measurement, faces, threads[1:], edges)))
         faces['Main'].append({'plane_normal': [1, 0, 0], 'centroid': [1.0, 0, 0]})
         self.assertIn('Main: no other flat face across an axis', failures('HBLBS5', (measurement, faces, threads, edges)))
+
+    def test_nothing_that_rests_on_a_scaled_value_passes(self):
+        for code, part_of_name in (('HBLBS5', 'back face of the side flanges'), ('HBLBSL5', 'inner face (Y)'), ('HBLPBS5', 'inner bend radius'),
+                                   ('HBLTBA20', 'top of the threaded wall'), ('HBLTBA20', 'opening side'), ('HBLTBA20', 'countersink mouth'),
+                                   ('HBLTBA20', 'pivot hole'), ('HBLTBA20', 'thread pivot M4, to')):
+            with self.subTest(code=code, row=part_of_name):
+                found = [r[0] for r in checker.evaluate(cat.parse(code), *built(code)).rows if part_of_name in r[1]]
+                self.assertTrue(found)
+                self.assertEqual(set(found), {'GAP'})
+        printed = {r[1]: r[0] for r in checker.evaluate(cat.parse('HBLBS5'), *built('HBLBS5')).rows}
+        self.assertIs(printed['Main: inner face (Y) at Y = 5.5'], True)
 
     def test_scaled_values_are_gaps(self):
         for code in CODES:
