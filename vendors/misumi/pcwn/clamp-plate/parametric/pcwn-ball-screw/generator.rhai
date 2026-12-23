@@ -102,7 +102,7 @@ fn suggest(read, tail) {                // not written as printed: names the rea
 }
 fn description(number, typ) {
     let text = "MISUMI " + number + " " + cell("types", typ, "name");
-    text += ", 2019 US catalog p.1720. Screw and pad are two bodies, drawn in the assembled position; they ship unassembled. Neck, slot, socket depth and the collar foot are measured from the drawing; not printed dimensions.";
+    text += ", 2019 US catalog p.1720. Screw and pad are two bodies, drawn in the assembled position; they ship unassembled. Neck, slot, socket depth, pad bore depth and the collar foot are measured from the drawing; not printed dimensions.";
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn resolve(fields) {

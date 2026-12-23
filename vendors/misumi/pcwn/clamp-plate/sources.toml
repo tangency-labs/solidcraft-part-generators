@@ -127,7 +127,7 @@ item = "Neck, slot, socket depths, collar foot, cone and boss sizes without a pr
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing"
-page = "1720 and 1721, the five screw set drawings"
+page = "1720 and 1721, the five screw set drawings and the pad views of SGBS and SGTP"
 status = "derived"
 note = "data/figure.csv holds the measured lengths of each view, data/scaled.csv the result: the smallest scaling against every printed length of the same view and direction, rounded down to 0.1 mm. Never checked."
 
@@ -139,21 +139,21 @@ source = ["S1"]
 source_text = "scaled from the drawing"
 page = "1721, Flanged Type"
 status = "derived"
-note = "The scaling gives 10.7 mm, less than the printed neck D2 = 11 mm, so D2 is drawn. Never checked."
+note = "The scaling gives 10.7 mm, less than the printed neck D2 = 11 mm. The scaled value is drawn: no size is taken from another letter. Never checked."
 
 [[dimension]]
 id = 14
-item = "SGTS, SGTP, SGTPP: height of the domed end H1 - t - e1, and depth of the SGTP bore e2 plus that height"
+item = "SGTS, SGTP, SGTPP: height of the domed end; depth of the pad bore of SGBS, SGBSN, SGTP and SGTPP"
 value = ""
 source = ["S1"]
-source_text = "computed from printed values"
-page = "1720, with Thrust Point"
+source_text = "scaled from the drawing"
+page = "1720, the screw part and the pad views"
 status = "derived"
-note = "The drawing shows the end flange level with the end of the bore wall. Never checked."
+note = "Scaled on their own, as item 12: neither depth is taken from a printed letter of another feature. Never checked."
 
 [[dimension]]
 id = 15
-item = "120 degree cone at the bottom of the pad bores; SGBS ball resting on it"
+item = "120 degree cone at the bottom of the pad bores"
 value = ""
 source = ["S1"]
 source_text = "measured on the drawing"
@@ -163,10 +163,10 @@ note = "119 to 122 degrees in five of the six views, about 143 degrees in the SG
 
 [[dimension]]
 id = 16
-item = "SGTPP: cap wall up to the pad wall height h2"
+item = "SGTPP: height of the cap wall; cap wall against the pad's D"
 value = ""
 source = ["S1"]
-source_text = "not dimensioned"
+source_text = "scaled from the drawing"
 page = "1720, Pad Part of SGTPP"
-status = "approximate"
-note = "The lip of the cap over the pad is left out. Never checked."
+status = "derived"
+note = "The only printed height of that view is the 1.5 floor, so the wall is 6.9 mm in every size. The lip of the cap over the pad is left out. Never checked."

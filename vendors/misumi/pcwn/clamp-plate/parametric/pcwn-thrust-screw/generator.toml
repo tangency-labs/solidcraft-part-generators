@@ -20,34 +20,34 @@ pattern = '{part_type}{joined}'
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"
 
 [rows."8"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"
 
 [rows."10"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"
 
 [rows."12"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"
 
 [rows."16"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"
 
 [rows."20"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; socket depth and the cone to the thread are scaled from the drawing"
+note = "Printed letters; dome height, socket depth and the cone to the thread are scaled from the drawing"

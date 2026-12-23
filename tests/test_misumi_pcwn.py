@@ -21,7 +21,7 @@ DESIGNS = tuple(cat.FAMILIES)
 VALID = [line.code for line in GEN.codes() if line.valid]
 ONE = {'pcwn-clamp-plate': 'PCWN25-20-75', 'pcwn-shim': 'CPWC19-2-75', 'pcwn-ball-screw': 'SGBSN10-63', 'pcwn-thrust-screw': 'SGTS10-60',
        'pcwn-wide-thrust-screw': 'SGTPP10-60', 'pcwn-stainless-screw': 'SGKS8-50', 'pcwn-rubber-screw': 'SGKG12-100', 'pcwn-flanged-screw': 'SGKA12-100'}
-SCALED = {'neck_d', 'neck_x', 'thread_x', 'slot_w', 'slot_h', 'socket_h', 'collar_x', 'cone_l', 'cone_d', 'boss_d', 'boss_l', 'dome_h', 'bore_x'}
+SCALED = {'neck_d', 'neck_x', 'thread_x', 'slot_w', 'slot_h', 'socket_h', 'collar_x', 'cone_l', 'cone_d', 'boss_d', 'boss_l', 'dome_h', 'bore_h', 'cap_h'}
 NOT_PRINTED = {'pcwn-stainless-screw': {'socket_h', 'cone_d'}, 'pcwn-flanged-screw': {'socket_h', 'cone_d'}}     # there neck, boss and L3 are printed
 
 
@@ -368,21 +368,15 @@ class Scaled(unittest.TestCase):
 
     def test_every_scaled_value_follows_from_the_drawing(self):
         seen = 0
-        for prefix, design, figures in (('ball', 'pcwn-ball-screw', ('ball-screw', 'ball-pad')), ('thrust', 'pcwn-thrust-screw', ('thrust-screw',)),
+        for prefix, design, figures in (('ball', 'pcwn-ball-screw', ('ball-screw', 'ball-pad')), ('thrust', 'pcwn-thrust-screw', ('thrust-screw', 'wide-pad', 'cap-pad')),
                                         ('stainless', 'pcwn-stainless-screw', ('stainless',)), ('rubber', 'pcwn-rubber-screw', ('rubber',)),
                                         ('flanged', 'pcwn-flanged-screw', ('flanged',))):
             for size, row in cat.SIZES[design].items():
                 sizes = {k: float(v) for k, v in row.items() if k not in cat.CITATION and v}
-                sizes.update(L=float(row['lengths'].split('|')[0]), flange_t=3, neck_l=2)
+                sizes.update(L=float(row['lengths'].split('|')[0]), flange_t=3, neck_l=2, cap_floor=1.5)
                 scaled = {k: float(v) for k, v in cat.SCALED[f'{prefix}-{size}'].items() if k not in cat.CITATION and v}
-                want = {r['letter']: self.scaling(r['figure'], r['letter'], sizes) for r in self.figure if r['figure'] in figures and r['kind'] == 'feature'}
-                if prefix == 'thrust':
-                    want['dome_h'] = round(sizes['H1'] - sizes['t'] - sizes['e1'], 6)
-                    if 'e2' in sizes:
-                        want['floor_x'] = round(sizes['e2'] + want['dome_h'], 6)
-                if (prefix, size) == ('flanged', '16'):
-                    self.assertEqual(want['cone_d'], 10.7)                 # less than the neck D2 that leaves it
-                    want['cone_d'] = sizes['D2']
+                views = [f for f in figures if f not in ('wide-pad', 'cap-pad') or 'H2' in sizes]     # M6 and M20 have no wide-angle pad
+                want = {r['letter']: self.scaling(r['figure'], r['letter'], sizes) for r in self.figure if r['figure'] in views and r['kind'] == 'feature'}
                 self.assertEqual(scaled, want, f'{prefix}-{size}')
                 seen += len(scaled)
         self.assertGreater(seen, 80)
@@ -434,6 +428,15 @@ class Shape(unittest.TestCase):
                 self.assertNotEqual(failed(code, built), set(), f'{code}: {a} and {b}')
         self.assertGreater(tried, 300)
 
+    def test_no_unprinted_depth_is_taken_from_a_printed_letter(self):
+        """The dome height is not H1 - t - e1 and the pad bore does not follow from the dome or from the ball."""
+        rows = {d: {c['params']['name']: c['params']['expression'] for c in RECIPES[d] if c['command'] == 'parameters.add'} for d in DESIGNS}
+        self.assertEqual(rows['pcwn-ball-screw']['floor_x'], 'pad_h-bore_h')
+        self.assertEqual(rows['pcwn-wide-thrust-screw']['floor_x'], 'pad_x+pad_h-bore_h')
+        self.assertEqual({float(cat.SCALED[f'thrust-{m}']['cap_h']) for m in (8, 10, 12, 16)}, {6.9})
+        self.assertEqual([float(cat.SCALED[f'thrust-{m}']['dome_h']) for m in (6, 8, 10, 12, 16, 20)], [.6, .8, 1, 1.2, 1.4, 1.9])
+        self.assertEqual(float(cat.SCALED['flanged-16']['cone_d']), 10.7)
+
     def test_each_wrong_dimension_fails(self):
         for design, code in ONE.items():
             unprinted = NOT_PRINTED.get(design, SCALED)
@@ -472,28 +475,38 @@ class Shape(unittest.TestCase):
             bodies['Pad'].ring([1.234, 0, 0], 3, 0)
             self.assertIn('pad: circles with no printed size', failed(code, (bodies, threads)))
 
-    def test_screw_and_pad_do_not_overlap(self):
+    def overlap(self, code):
+        """How far the screw reaches into the pad's bore wall or cone, mm of radius."""
+        bodies, _ = made(code)
+        screw, others = bodies['Screw'].profile, [b.profile for n, b in bodies.items() if n != 'Screw']
+        low, high = bodies['Screw'].low[0], max(b.high[0] for n, b in bodies.items() if n != 'Screw')
+        worst = 0
+        if high <= low:                                # SGKS, SGKG, SGKA: the two only meet at the pad's end face
+            return worst
+        for outline in others:
+            bore = [s for s in outline if min(s[0][0], s[1][0]) != max(s[0][0], s[1][0])]
+            for i in range(1, 400):
+                x = low + (high - low) * i / 400
+                if any(min(a[0], b[0]) <= x <= max(a[0], b[0]) for a, b, _ in bore):
+                    worst = max(worst, radius_at(screw, x) - radius_at(bore, x, inside=True))
+        return worst
+
+    def test_screw_and_pad_overlap_only_where_it_is_declared(self):
+        """SGT: the scaled dome height and bore depth are each rounded down on their own, so the end flange cuts into the pad's cone."""
+        declared = ' '.join(GEN.manifest['guarantee']['not_guaranteed'])
+        self.assertIn('by up to 1.4 mm of radius', declared)
         for code in VALID:
             if GEN.parse(code).T:
                 continue
-            bodies, _ = made(code)
-            screw, others = bodies['Screw'].profile, [b.profile for n, b in bodies.items() if n != 'Screw']
-            low, high = bodies['Screw'].low[0], max(b.high[0] for n, b in bodies.items() if n != 'Screw')
-            if high <= low:                                # SGKS, SGKG, SGKA: the two only meet at the pad's end face
-                continue
-            for outline in others:
-                bore = [s for s in outline if min(s[0][0], s[1][0]) != max(s[0][0], s[1][0])]
-                for i in range(1, 400):
-                    x = low + (high - low) * i / 400
-                    if any(min(a[0], b[0]) <= x <= max(a[0], b[0]) for a, b, _ in bore):
-                        self.assertLessEqual(radius_at(screw, x), radius_at(bore, x, inside=True) + 1e-9, f'{code} x {x}')
+            self.assertLessEqual(self.overlap(code), 1.4 if code.startswith('SGT') else 1e-9, code)
 
-    def test_the_ball_touches_the_cone(self):
-        for code in ('SGBS8-40', 'SGBSN12-100'):
+    def test_the_ball_does_not_cut_into_the_cone(self):
+        """The bore depth is scaled and rounded down, so the ball stands a little clear of the 120 degree cone."""
+        for code in ('SGBS8-40', 'SGBSN10-50', 'SGBSN12-100'):
             bodies, _ = made(code)
             low = bodies['Screw'].low[0]
             gaps = [radius_at(bodies['Pad'].profile, low + i / 1000, True) - radius_at(bodies['Screw'].profile, low + i / 1000) for i in range(1, 4000)]
-            self.assertLess(abs(min(gaps)), 1e-4)
+            self.assertTrue(-1e-9 <= min(gaps) < .5, f'{code} {min(gaps)}')
 
 
 class Codes(unittest.TestCase):

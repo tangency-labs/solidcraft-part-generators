@@ -456,5 +456,10 @@ reason = "not printed: recomputed from data/figure.csv and the printed letters i
 
 [[unchecked]]
 csv = "data/scaled.csv"
-column = "floor_x"
+column = "bore_h"
+reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cap_h"
 reason = "not printed: recomputed from data/figure.csv and the printed letters in tests/test_misumi_pcwn.py"

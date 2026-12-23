@@ -20,16 +20,16 @@ pattern = '{part_type}{joined}'
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; neck, slot, socket depth and the foot of the collar are scaled from the drawing"
+note = "Printed letters; neck, slot, socket depth, pad bore depth and the foot of the collar are scaled from the drawing"
 
 [rows."10"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; neck, slot, socket depth and the foot of the collar are scaled from the drawing"
+note = "Printed letters; neck, slot, socket depth, pad bore depth and the foot of the collar are scaled from the drawing"
 
 [rows."12"]
 source = "S1"
 page = "2019 US p.1720"
 status = "needs_review"
-note = "Printed letters; neck, slot, socket depth and the foot of the collar are scaled from the drawing"
+note = "Printed letters; neck, slot, socket depth, pad bore depth and the foot of the collar are scaled from the drawing"

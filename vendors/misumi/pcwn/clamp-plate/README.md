@@ -33,6 +33,8 @@ hyphen is answered with the code it stands for. SGTP and SGTPP have no M6 and M2
 
 ## What is not checked
 
-Sizes the page does not print are measured on its drawing and rounded down to 0.1 mm: socket and slot depths, some necks, bosses and
-cones. The full list is under `not_guaranteed` in `generator.toml`; the check shows each as a declared gap. Retaining rings, small rounds
+Sizes the page does not print are measured on its drawing and rounded down to 0.1 mm: socket, slot and pad bore depths, the dome height, some necks,
+bosses and cones. The full list is under `not_guaranteed` in `generator.toml`; the check shows each as a declared gap. Retaining rings, small rounds
 and chamfers without a size, and the hidden joint of SGKS, SGKG and SGKA are left out.
+Because those values are scaled one by one, the screw and the pad of SGTS, SGTP and SGTPP overlap at the bottom of the pad bore, by up
+to 1.4 mm of radius.

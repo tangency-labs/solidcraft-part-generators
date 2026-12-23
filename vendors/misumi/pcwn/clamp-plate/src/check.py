@@ -216,7 +216,7 @@ def expected(part):
                            ("start of the thread", e + s["thread_x"], m, "M")]),
                 "pad": ([("D, work face", 0, r["D"]), ("D, top of the wall h", r["h"], r["D"]), ("d, top of the collar H", r["H"], r["d"]),
                          ("B, bore at the top of the collar H", r["H"], ball)],
-                        [("foot of the collar", s["collar_x"], r["d"], "d"), ("end of the bore", center - ball / (2 * ROOT3), ball, "B")])}, e, end
+                        [("foot of the collar", s["collar_x"], r["d"], "d"), ("end of the bore", r["H"] - s["bore_h"], ball, "B")])}, e, end
     if design in ("pcwn-thrust-screw", "pcwn-wide-thrust-screw"):
         wide = design == "pcwn-wide-thrust-screw"
         base = DRAWING["cap_floor"] if part.part_type == "SGTPP" else 0
@@ -232,10 +232,10 @@ def expected(part):
                               ("C, end of the bore wall t below the top", r["H1"] - r["t"], r["C"])], [])
             return bodies, seat, end
         bodies["pad"] = ([("D, lower face", base, r["D"]), ("D, top of the wall h2", base + r["h2"], r["D"]), ("d (in parentheses), top face H2", base + r["H2"], r["d_wide"]),
-                          ("C (in parentheses), bore at the top H2", base + r["H2"], r["C_wide"])], [("end of the bore", base + s["floor_x"], r["C_wide"], "C")])
+                          ("C (in parentheses), bore at the top H2", base + r["H2"], r["C_wide"])], [("end of the bore", base + r["H2"] - s["bore_h"], r["C_wide"], "C")])
         if base:
             bodies["cap"] = ([("D1, lower face", 0, r["D1"]), ("1.5 floor, under the pad", base, r["D"])],
-                             [("top edge, inside", base + r["h2"], r["D"], "D"), ("top edge, outside", base + r["h2"], r["D1"], "D1")])
+                             [("top edge, inside", s["cap_h"], r["D"], "D"), ("top edge, outside", s["cap_h"], r["D1"], "D1")])
         return bodies, seat, end
     joint = "cone end of the pad"
     if design == "pcwn-stainless-screw":
