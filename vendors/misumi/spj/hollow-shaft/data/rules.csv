@@ -1,0 +1,5 @@
+key,value,source,page,status
+tap_factor,2,S1,276,published
+black_chrome_d_max,30,S1,276,published
+black_chrome_l_max,500,S1,276,published
+sc_thread_d_max,25,S1,276,published

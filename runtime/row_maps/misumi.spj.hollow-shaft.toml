@@ -1,0 +1,35 @@
+[[rows]]
+designs = ["hollow-shaft"]
+match = "(?P<size>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+diameter = "key"
+bore = "d"
+chamfer = "c_max"
+flat_width = "w"
+flat_length = "l1"
+[rows.unchecked]
+length = "construction default; the reader sets L from the code"
+flats = "off by default; the reader switches it on"
+flat_at = "construction default; the reader sets SC from the code"
+tap_sel = "off by default; the reader sets the tap from the code"
+
+[[rows]]
+designs = ["hollow-shaft"]
+match = "(?P<size>\\d+)-ss"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+diameter = "key"
+bore = "d_ss"
+chamfer = "c_max"
+flat_width = "w"
+flat_length = "l1"
+[rows.unchecked]
+length = "construction default; the reader sets L from the code"
+flats = "off by default; the reader switches it on"
+flat_at = "construction default; the reader sets SC from the code"
+tap_sel = "off by default; the reader sets the tap from the code"

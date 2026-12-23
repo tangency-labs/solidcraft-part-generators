@@ -1,0 +1,12 @@
+key,pitch,drill,source,page,status
+3,0.5,2.5,S2409,2409,derived
+4,0.7,3.3,S2409,2409,derived
+5,0.8,4.2,S2409,2409,derived
+6,1,5,S2409,2409,derived
+8,1.25,6.8,S2409,2409,derived
+10,1.5,8.5,S2409,2409,derived
+12,1.75,10.2,S2409,2409,derived
+16,2,14,S2431,2431,derived
+20,2.5,17.5,S2431,2431,derived
+24,3,21,S2431,2431,derived
+30,3.5,26.5,S2431,2431,derived
