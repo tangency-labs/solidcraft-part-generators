@@ -6,7 +6,7 @@ see [PROVENANCE.md](PROVENANCE.md) for the level and the public proofs.
 
 HNTT6 accepts M3, M4, M5 and M6; HNTT8 accepts M4, M5, M6 and M8.
 PACK-HNTT6 and PACK-HNTT8 accept the same explicit thread sizes and insert one
-nut with package quantity 100 in metadata. Omitted threads on plain HNTT6 and
+nut; the package quantity is not stored on the part. Omitted threads on plain HNTT6 and
 HNTT8 default to M6 and M8 respectively, as printed. Other thread sizes are
 refused as not sold on MISUMI US (2019 US catalog). HNTTSS6-6 and HNTTSS8-8 are the printed 303 stainless steel equivalents;
 HNTTZ6-6 and HNTTZ8-8 add the printed thread-locking resin coating. They
