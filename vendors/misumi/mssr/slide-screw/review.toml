@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "99e1549c7ac19f94a69ff1ad5cd3114692e4e62e"
+sources_hash = "sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44"
+method = "Second reading of 2019 US pp.850-851 from the page render and vectors before the writer's notes."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 16 sizes: d, lead, starts, L range, step factor and V/Q choices match pp.850-851. 1218 and 1236 go to L 550 in both tables; the availability grid has no column above 500, so 550 kept."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D1, H, A, T, B, P and d match for D 4 to 12."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Flange on the +X end of the nut with S and Q; F and V on the left; L includes F and S; holes 30 degrees from the H direction. Matches."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "R0.3 at journal roots and R0.2 at the flange. Matches."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "The words are less than 3 times Q, so 12 is not offered at 4; the asterisk is on the F line, so read for F as for S. The writer's thread-at-least-A refusal is not on the page: removed, only F + S leaving no thread is refused."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "All four bracket rows match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Bore limits, 0.5 recess and M holes 30 degrees from the width direction match the figure."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Front view vectors: the bore center lies exactly midway between top and bottom faces, so half of T holds."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Tap drills as recorded; drill depth is not printed."

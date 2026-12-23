@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -49,7 +49,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 3 rows
 - `data/types.csv`: 5 rows
 
-Sources hash: `sha256:cd6338754cc0cc7529fb9692c2fc1f6e54d43602fac9d435edb0a71be45a765b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,7 +58,7 @@ Sources hash: `sha256:cd6338754cc0cc7529fb9692c2fc1f6e54d43602fac9d435edb0a71be4
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 23.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (8 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - MSSRH: the height of the bore axis is not printed; it is scaled from the drawing (half of T). The bore is drawn at D + 0.35, the middle of D +0.2 to +0.5.
 - MSSRH: the tap drills are drawn exactly to the printed thread depths, without a drill point; their real depth is not printed. Drill diameters are nominal less the coarse pitch.
 - Alterations (retaining ring groove, flats, tapping, threaded ends, square chamfering, keyway) are refused as not modeled.
-- Not offered here although the page does not refuse them: F or S of 12 mm and more with V or Q 4 on leads 12 and 24 (the footnote says less than 3 times), and steps that leave less thread than the nut length A.
+- Not offered here although the page does not refuse them: F or S of 12 mm and more with V or Q 4 on leads 12 and 24 (the footnote says less than 3 times), On a thread shorter than the nut length A the nut reaches over the journals and can pass the screw's end.
 - Surface roughness, material, surface treatment, loads, speeds, torques, accuracy and mass are never checked.
 
 ## Stamp stored on a placed part
@@ -82,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.mssr.slide-screw",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:cd6338754cc0cc7529fb9692c2fc1f6e54d43602fac9d435edb0a71be45a765b"
+  "sources_hash": "sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44"
 }
 ```
 
