@@ -1,0 +1,39 @@
+[[rows]]
+designs = ["fxca-shaft"]
+data = "standard.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+thread_m = "M"
+collar = "H"
+flats_w = "W"
+
+[[rows]]
+designs = ["fxda-shaft"]
+data = "stepped.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+thread_m = "M"
+collar = "H"
+flats_w = "W"
+boss = "V"
+
+[[rows]]
+designs = ["lxca-shaft"]
+data = "hex.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+thread_m = "M"
+af = "B"
+

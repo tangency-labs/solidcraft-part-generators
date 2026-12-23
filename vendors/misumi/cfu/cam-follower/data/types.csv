@@ -1,0 +1,11 @@
+key,shape,seal,use,material,nut,replacement,source,page,status
+CFUR,crowned,yes,general,52100 bearing steel,"1045 carbon steel or equivalent, black oxide",CFUH,S1,1070,published
+CFURS,crowned,yes,general,440C stainless steel equivalent,304 stainless steel,CFUSH,S1,1070,published
+CFURC,crowned,yes,low dust generation,440C stainless steel equivalent,304 stainless steel,CFUCH,S1,1070,published
+CFU,crowned,no,general,52100 bearing steel,"1045 carbon steel or equivalent, black oxide",CUH,S1,1070,published
+CFUS,crowned,no,general,440C stainless steel equivalent,304 stainless steel,CUSH,S1,1070,published
+CFFR,flat,yes,general,52100 bearing steel,"1045 carbon steel or equivalent, black oxide",CFFH,S1,1070,published
+CFFRS,flat,yes,general,440C stainless steel equivalent,304 stainless steel,CFFSH,S1,1070,published
+CFFRC,flat,yes,low dust generation,440C stainless steel equivalent,304 stainless steel,CFFCH,S1,1070,published
+CFR,flat,no,general,52100 bearing steel,"1045 carbon steel or equivalent, black oxide",CFAH,S1,1070,published
+CFRS,flat,no,general,440C stainless steel equivalent,304 stainless steel,CFASH,S1,1070,published

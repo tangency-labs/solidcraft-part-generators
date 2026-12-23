@@ -1,0 +1,8 @@
+key,series,material,surface,listed
+C-BRW,brw,EN 1.1191 equivalent steel,black oxide,6|8S|8|10S|10|12|15S|15|20
+C-BUR,cbur,EN 1.1191 equivalent steel,black oxide,6|10|12|15|20
+BUR,bur,1045 carbon steel,black oxide,6|10|12|15|20|25
+BURM,bur,1045 carbon steel,electroless nickel plating,6|10|12|15|20|25
+BURR,bur,1045 carbon steel,low temperature black chrome plating,6|10|12|15|20|25
+BTR,btr,1045 carbon steel,black oxide,6|10|12|15|20
+BTRM,btr,1045 carbon steel,electroless nickel plating,6|10|12|15|20

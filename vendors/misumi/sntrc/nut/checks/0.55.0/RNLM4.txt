@@ -1,0 +1,23 @@
+== RNLM4
+PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2431]
+PASS      box X from                         spec     -4.25  got    -4.2500  +-0.002  [S1 2019 US p.2431]
+PASS      box X to                           spec      4.25  got     4.2500  +-0.002  [S1 2019 US p.2431]
+PASS      box Y from                         spec     -4.25  got    -4.2500  +-0.002  [S1 2019 US p.2431]
+PASS      box Y to                           spec      4.25  got     4.2500  +-0.002  [S1 2019 US p.2431]
+PASS      box Z from                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z to                           spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      six socket flats                   spec [30, 90, 150, 210, 270, 330]  got [30, 90, 150, 210, 270, 330]           [S1 2019 US p.2431]
+PASS      B socket across flats at 30 deg    spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      B socket across flats at 90 deg    spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      B socket across flats at 150 deg   spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      B socket across flats at 210 deg   spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      B socket across flats at 270 deg   spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      B socket across flats at 330 deg   spec        -2  got    -2.0000  +-0.002  [S1 2019 US p.2431]
+PASS      socket end at z = 0                spec     35.16  got    35.1603  +-0.01   [S1 2019 US p.2431]
+PASS      far end at z = L                   spec     40.46  got    40.4637  +-0.01   [S1 2019 US p.2431]
+PASS      b: socket floor at z = L - b       spec     5.303  got     5.3034  +-0.01   [S1 2019 US p.2431]
+PASS      bore under the thread (tap drill)  spec       3.3  got     3.3000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
+PASS      one M4 thread                      spec         1  got          1           [S1 2019 US p.2431]
+PASS      thread from                        spec         2  got     2.0000  +-0.01   [S1 2019 US p.2431]
+PASS      thread to                          spec        10  got    10.0000  +-0.01   [S1 2019 US p.2431]
+21/21 passed

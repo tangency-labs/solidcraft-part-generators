@@ -1,8 +1,8 @@
 # HIWIN QE quiet low-profile guideway
 
-`hiwin.qe.guideway` 0.2.0 models blocks and assemblies of one through
+`hiwin.qe.guideway` 0.2.2 models blocks and assemblies of one through
 four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
-printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
+printed pages 108-118. The guarantee level is in `PROVENANCE.md`. Not made, endorsed or checked by HIWIN.
 
 ## Coverage
 
@@ -12,7 +12,7 @@ R mounting and lengths 100-4000 mm. Standalone EGR rails belong to
 `hiwin.eg.guideway`; p.108 prints EGR, with no QER ordering code. Stainless M applies
 only to size 15, with rails up to 2000 mm (p.56 note 4). Block preload is Z0/ZA and assembly preload also permits ZB;
 accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes (II, III,
-IV and up, p.108 note 1) are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
+IV and up, p.108 note 1) do not change the shape and are not stored on the part. ZZ/DD/KK protection selects the printed envelope; RC changes nothing on the model.
 
 All five recipes use the same split-block construction: steel body, two end caps,
 two seals and a grease nipple. The steel retains nominal mounting bores and the side step on the left face

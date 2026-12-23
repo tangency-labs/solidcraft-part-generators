@@ -1,0 +1,23 @@
+key,kind,flats,material,surface,large,source,page,status
+NETH,H,no,1018 carbon steel,none,no,S1,2220,published
+NETHS,H,yes,1018 carbon steel,none,yes,S1,2220,published
+ETKH,H,no,1018 carbon steel,black oxide,no,S1,2220,published
+ETKHS,H,yes,1018 carbon steel,black oxide,yes,S1,2220,published
+PETH,H,no,1018 carbon steel,electroless nickel plating,no,S1,2220,published
+PETHS,H,yes,1018 carbon steel,electroless nickel plating,yes,S1,2220,published
+SETH,H,no,304 stainless steel,none,no,S1,2220,published
+SETHS,H,yes,304 stainless steel,none,no,S1,2220,published
+NETL,L,no,1018 carbon steel,none,no,S1,2220,published
+NETLS,L,yes,1018 carbon steel,none,yes,S1,2220,published
+ETKL,L,no,1018 carbon steel,black oxide,no,S1,2220,published
+ETKLS,L,yes,1018 carbon steel,black oxide,yes,S1,2220,published
+PETL,L,no,1018 carbon steel,electroless nickel plating,no,S1,2220,published
+PETLS,L,yes,1018 carbon steel,electroless nickel plating,yes,S1,2220,published
+SETL,L,no,304 stainless steel,none,no,S1,2220,published
+SETLS,L,yes,304 stainless steel,none,no,S1,2220,published
+NETPS,P,yes,1018 carbon steel,none,yes,S1,2221,published
+ETKPS,P,yes,1018 carbon steel,black oxide,yes,S1,2221,published
+PETP,P,no,1018 carbon steel,electroless nickel plating,no,S1,2221,published
+PETPS,P,yes,1018 carbon steel,electroless nickel plating,yes,S1,2221,published
+SETP,P,no,304 stainless steel,none,no,S1,2221,published
+SETPS,P,yes,304 stainless steel,none,no,S1,2221,published

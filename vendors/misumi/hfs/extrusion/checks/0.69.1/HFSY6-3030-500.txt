@@ -32,5 +32,7 @@ PASS      outer corners R2 (count): the printed 4-R2                            
 PASS      lip-tip and other rounds R0.3 (count; 8 are the slots' lip tips)                                       spec       >=8  got          8           [S34 p.571 drawing] measured; R0.3 printed on the page's slot detail
 PASS      rounds R2 of the outline and cavities (count, as built)                                                spec       >=4  got          4           [S34 p.571 drawing] measured from the drawing; the printed count is the row above
 PASS      volume = area x L                                                                                      spec 1.659e+05  got 165862.0449  +-1      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSY6-3030-500  got HFSY6-3030-500           [-]
-33/33 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+35/35 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

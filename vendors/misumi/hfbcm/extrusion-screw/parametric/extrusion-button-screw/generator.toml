@@ -1,0 +1,69 @@
+format = "solidcraft-generator/2"
+id = "extrusion-button-screw"
+name = "MISUMI HBCBM and SBCB hexagon socket button head screws"
+license = "CC0-1.0"
+model = "extrusion-button-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBCBM", "SBCB"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 999 }
+joined = { type = "text", min = 2, max = 5, escape = "[0-9]" }
+pack = { type = "choice", values = ["SET1"] }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length}[\-{pack}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}[\-{pack}]'
+
+[[template]]    # the hyphen before SET1 is missing: refused, with the code it stands for
+pattern = '{part_type}{size_code}\-{length}[SET1:nohyphen]'
+
+[rows."HBCBM5"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."HBCBM6"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."HBCBM8"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."SBCB4"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."SBCB6"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."SBCB8"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."SBCB10"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"
+
+[rows."SBCB12"]
+source = "S1"
+page = "2019 US p.2860"
+status = "needs_review"
+note = "Printed A, E, B, C; dome is appearance"

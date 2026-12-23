@@ -1,0 +1,567 @@
+# The blocks of pp.2450-2451. Columns are bands of x (the headers are subscripted glyphs); merged cells are bounded by the painted lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2450
+pdf_page = 1
+row_filter = { type = "MSV" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [150, 165]
+header_y = [598, 608]
+body_y = [530, 598]
+region = [44, 530, 165, 608]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2"]
+[table.header_bands]
+"@D" = [598, 608]
+[table.header_x]
+l1 = [56, 60]
+l2 = [75, 80]
+D = [150, 165]
+[table.columns]
+l1 = "1"
+l2 = "2"
+D = "D"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2450
+pdf_page = 1
+row_filter = { type = "MSVC" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [150, 165]
+header_y = [598, 608]
+body_y = [444, 530]
+region = [44, 444, 165, 608]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2"]
+[table.header_bands]
+"@D" = [598, 608]
+[table.header_x]
+l1 = [56, 60]
+l2 = [75, 80]
+D = [150, 165]
+[table.columns]
+l1 = "1"
+l2 = "2"
+D = "D"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2450
+pdf_page = 1
+row_filter = { type = "MSTP" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [210, 218]
+header_y = [278, 289]
+body_y = [212, 278]
+region = [46, 212, 218, 289]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "m", "l_cell"]
+[table.header_bands]
+"@D" = [278, 289]
+[table.header_x]
+l1 = [58, 62]
+m = [84, 90]
+l_cell = [126, 132]
+D = [210, 218]
+[table.columns]
+l1 = "1"
+m = "M  x  P"
+l_cell = "˜"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2450
+pdf_page = 1
+row_filter = { type = "MSTPC" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [210, 218]
+header_y = [187, 197]
+body_y = [130, 187]
+region = [46, 130, 218, 197]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "m", "l_cell"]
+[table.header_bands]
+"@D" = [187, 197]
+[table.header_x]
+l1 = [58, 62]
+m = [84, 90]
+l_cell = [126, 132]
+D = [210, 218]
+[table.columns]
+l1 = "1"
+m = "M  x  P"
+l_cell = "˜"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2450
+pdf_page = 1
+row_filter = { type = "MSTPCS" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [210, 218]
+header_y = [108, 116]
+body_y = [79, 108]
+region = [46, 79, 218, 116]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "m", "l_cell"]
+[table.header_bands]
+"@D" = [108, 116]
+[table.header_x]
+l1 = [58, 62]
+m = [84, 90]
+l_cell = [126, 132]
+D = [210, 218]
+[table.columns]
+l1 = "1"
+m = "M x P"
+l_cell = "˜"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "MST" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [582, 592]
+body_y = [508, 581]
+region = [610, 508, 778, 592]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2", "m", "l_cell", "tol_upper"]
+[table.header_bands]
+"@D" = [582, 592]
+[table.header_x]
+l1 = [622, 627]
+l2 = [645, 650]
+m = [660, 668]
+l_cell = [683, 690]
+tol_upper = [709, 715]
+D = [768, 778]
+[table.columns]
+l1 = "1"
+l2 = "2"
+m = "M x P"
+l_cell = "˜"
+tol_upper = "p6"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+tol_upper = "{tol_upper} {tol_lower}"
+[table.rules.tol_upper]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "MSTM" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [582, 592]
+body_y = [434, 508]
+region = [610, 434, 778, 592]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2", "m", "l_cell", "tol_upper"]
+[table.header_bands]
+"@D" = [582, 592]
+[table.header_x]
+l1 = [622, 627]
+l2 = [645, 650]
+m = [660, 668]
+l_cell = [683, 690]
+tol_upper = [709, 715]
+D = [768, 778]
+[table.columns]
+l1 = "1"
+l2 = "2"
+m = "M x P"
+l_cell = "˜"
+tol_upper = "p6"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+tol_upper = "{tol_upper} {tol_lower}"
+[table.rules.tol_upper]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "MSTMS" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [582, 592]
+body_y = [399, 434]
+region = [610, 399, 778, 592]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2", "m", "l_cell", "tol_upper"]
+[table.header_bands]
+"@D" = [582, 592]
+[table.header_x]
+l1 = [622, 627]
+l2 = [645, 650]
+m = [660, 668]
+l_cell = [683, 690]
+tol_upper = [709, 715]
+D = [768, 778]
+[table.columns]
+l1 = "1"
+l2 = "2"
+m = "M x P"
+l_cell = "˜"
+tol_upper = "p6"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+tol_upper = "{tol_upper} {tol_lower}"
+[table.rules.tol_upper]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "THS" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [298, 310]
+body_y = [258, 298]
+region = [610, 258, 778, 310]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2", "l_cell", "m", "tol_upper"]
+[table.header_bands]
+"@D" = [298, 310]
+[table.header_x]
+l1 = [622, 627]
+l2 = [645, 650]
+l_cell = [662, 667]
+m = [674, 682]
+tol_upper = [709, 715]
+D = [768, 778]
+[table.columns]
+l1 = "1"
+l2 = "2"
+l_cell = "˜"
+m = "M x P"
+tol_upper = "p6"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+tol_upper = "{tol_upper} {tol_lower}"
+[table.rules.tol_upper]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "THSS" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [298, 310]
+body_y = [217, 258]
+region = [610, 217, 778, 310]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["l1", "l2", "l_cell", "m", "tol_upper"]
+[table.header_bands]
+"@D" = [298, 310]
+[table.header_x]
+l1 = [622, 627]
+l2 = [645, 650]
+l_cell = [662, 667]
+m = [674, 682]
+tol_upper = [709, 715]
+D = [768, 778]
+[table.columns]
+l1 = "1"
+l2 = "2"
+l_cell = "˜"
+m = "M x P"
+tol_upper = "p6"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+tol_upper = "{tol_upper} {tol_lower}"
+[table.rules.tol_upper]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2451
+pdf_page = 1
+row_filter = { type = "MTT" }
+key_template = "{D}"
+row_pattern = '[0-9]+(\.5)?'
+key_header = "@D"
+key_x = [768, 778]
+header_y = [112, 126]
+body_y = [74, 114]
+region = [618, 74, 778, 126]
+shared_distance = 200
+anchors = ["Type"]
+merged_columns = ["m", "l_cell"]
+[table.header_bands]
+"@D" = [112, 126]
+[table.header_x]
+m = [630, 640]
+l_cell = [696, 702]
+D = [768, 778]
+[table.columns]
+m = "M x P"
+l_cell = "˜"
+D = "D"
+[table.value_templates]
+m = "{m}x{pitch}"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from type and D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "type"
+reason = "the block heading, not a table cell"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "l_at_10"
+reason = "the footnote *l=6, not a table cell"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "lengths"
+reason = "one printed number per column; pinned in tests/test_misumi_dowel_pin.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "tol_lower"
+reason = "compared together with tol_upper where printed as a column"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "key"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "design"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "l2"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "radial"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "source"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "page"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/l2_chamfer.csv"
+column = "status"
+reason = "scaled from the drawing"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "not printed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "tol_class"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "air_vent"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the boxes above the drawings, pinned in the tests"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "key"
+reason = "a footnote and a cell, told in words"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "reason"
+reason = "a footnote and a cell, told in words"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "source"
+reason = "a footnote and a cell, told in words"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "page"
+reason = "a footnote and a cell, told in words"
+
+[[unchecked]]
+csv = "data/unclear.csv"
+column = "status"
+reason = "a footnote and a cell, told in words"

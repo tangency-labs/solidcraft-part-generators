@@ -1,0 +1,5 @@
+key,name,material,surface,pad,paren,sizes,package_qty,page
+CBPP,socket head cap set screw with a polyacetal tip,4137 alloy steel,black oxide,polyacetal (white),no,3|4|5|6|8,1,2410
+CBCP,socket head cap set screw with a brass tip,4137 alloy steel,black oxide,C36000 free-cutting brass,no,3|4|5|6|8,1,2410
+CBPPS,stainless socket head cap set screw with a polyacetal tip,304 stainless steel,none printed,polyacetal (white),no,3|4|5|6|8,1,2410
+CBCPS,stainless socket head cap set screw with a brass tip,304 stainless steel,none printed,C36000 free-cutting brass,no,3|4|5|6|8,1,2410

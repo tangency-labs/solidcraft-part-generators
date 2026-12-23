@@ -1,0 +1,13 @@
+key,family,hand,material,finish,bushings,sets,source,page,status
+SHPSNA,slotted,none,304 stainless steel,none printed,none printed,yes,S1,2940,published
+SHHPSZ,heavy,none,"316 stainless steel, cast leaves and shaft",buffed finish on the leaves,none printed,yes,S1,2940,published
+HHPNL,aluminum,left,6063-T5 aluminum alloy,anodized,polyacetal,yes,S1,2941,published
+HHPNR,aluminum,right,6063-T5 aluminum alloy,anodized,polyacetal,yes,S1,2941,published
+HHPNLK,cast,left,ADC12 aluminum alloy casting,shot blasted,polyacetal,no,S1,2941,published
+HHPNLK-B,cast,left,ADC12 aluminum alloy casting,baked finish (black),polyacetal,no,S1,2941,published
+HHPNLK-S,cast,left,ADC12 aluminum alloy casting,baked finish (silver metallic),polyacetal,no,S1,2941,published
+HHPNRK,cast,right,ADC12 aluminum alloy casting,shot blasted,polyacetal,no,S1,2941,published
+HHPNRK-B,cast,right,ADC12 aluminum alloy casting,baked finish (black),polyacetal,no,S1,2941,published
+HHPNRK-S,cast,right,ADC12 aluminum alloy casting,baked finish (silver metallic),polyacetal,no,S1,2941,published
+HHPNDLK,mixed,left,ADC12 aluminum alloy casting,shot blasted,polyacetal,no,S1,2941,published
+HHPNDRK,mixed,right,ADC12 aluminum alloy casting,shot blasted,polyacetal,no,S1,2941,published

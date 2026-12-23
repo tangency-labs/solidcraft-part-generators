@@ -1,0 +1,137 @@
+# Recipe rows against data/: a row name is the M, with S (thin or FRSNUT), L (long) or F (fine thread).
+[[rows]]
+designs = ["hex-nut"]
+data = "compact.csv"
+match = '(?P<M>\d+)'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+thick = 'T'
+
+[[rows]]
+designs = ["hex-nut"]
+data = "compact.csv"
+match = '(?P<M>\d+)S'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+thick = 'T1'
+
+[[rows]]
+designs = ["acorn-nut"]
+data = "acorn.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+af = 'B'
+hex_h = 'h'
+total_h = 'H'
+dome_d = 'A'
+wall = 'wall'
+
+[[rows]]
+designs = ["tall-nut"]
+data = "tall.csv"
+match = '(?P<M>\d+)'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+d1 = 'D1'
+
+[[rows]]
+designs = ["tall-nut"]
+data = "long.csv"
+match = '(?P<M>\d+)L'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+d1 = 'D1'
+
+[[rows]]
+designs = ["knurled-nut"]
+data = "knurled.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+outer_d = 'D'
+boss_d = 'B'
+boss_e = 'E'
+
+[[rows]]
+designs = ["flange-nut"]
+data = "flanged.csv"
+match = '(?P<M>\d+)'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+flange_d = 'D'
+total_h = 'T'
+flange_t = 'T1'
+
+[[rows]]
+designs = ["flange-nut"]
+data = "flanged.csv"
+match = '(?P<M>\d+)S'
+key = "{key}"
+find = "{M}"
+[rows.values]
+af = 'B'
+flange_d = 'D'
+total_h = 'T_s'
+flange_t = 'T1_s'
+
+[[rows]]
+designs = ["cylindrical-nut"]
+data = "cylindrical.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+outer_d = 'D'
+length = 'L'
+slot = 'W'
+chamfer = 'C'
+
+[[rows]]
+designs = ["socket-nut"]
+data = "socket.csv"
+match = '(?P<M>\d+)'
+key = "{key}"
+find = "{M}"
+[rows.values]
+outer_d = 'D'
+length = 'L'
+af = 'B'
+thread_len = 'b'
+chamfer = 'C'
+
+[[rows]]
+designs = ["socket-nut"]
+data = "socket.csv"
+match = '(?P<M>\d+)L'
+key = "{key}"
+find = "{M}"
+[rows.values]
+outer_d = 'D'
+length = 'L1'
+af = 'B'
+thread_len = 'b1'
+chamfer = 'C'
+
+[[rows]]
+designs = ["side-hole-nut"]
+data = "sidehole.csv"
+match = '(?P<M>\d+)F?'
+key = "{key}"
+find = "{M}"
+[rows.values]
+outer_d = 'D'
+thick = 'T'
+hole_d = 'd'
+hole_depth = 'b'
+chamfer = 'C'
+

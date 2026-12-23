@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "30943268835ee5941b3a6797e4bb756a88782d40"
+sources_hash = "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
+method = "Rendered p.810 (_001, sha256 equal to sources.toml), enlarged the drawings and the table, and followed every extension line, leader and merged cell before reading data/, the generator or its README. Then compared all modeled rows with data/sizes.csv, computed walls between holes, bore, slot and faces, and read the recipe and src/check.py. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Every cell of the 43 size rows read with its merged span: the 42 modeled rows agree with data/sizes.csv, listed H included. 2505C has empty L and l3 cells and stays refused."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "H from the top face to the bore axis, B from the top face to the bottom face, A/2 from the side face to the bore axis; the finish mark and the perpendicularity to A are on the top face."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D on the bore axis; the slot F is centered and opens to the bottom face."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "M1 on P.C.D. at K above and below the horizontal through the bore axis. The end view is datum face A (the left face of the right-hand side view, third angle), so ell is measured from A. 802R: K 0, two holes."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "M2 from the top face, l1 across and centered on A/2; l2 from datum face A to the first row, l3 on to the second. Rows are often off center on L. On the five M10 rows L - l2 - l3 is 5 mm, the thread radius: no wall at the far face, as printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "BNFB black oxide, BNFM electroless nickel, BNFR low temperature black chrome, on 1045; BNFA clear anodized 5052."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The example prints BNFB802S with no H; the hyphen and H are this library's form and are said to be."

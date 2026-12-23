@@ -1,0 +1,27 @@
+== CGR25R280P+CS
+PASS      body count                          spec         2  got          2           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every expected body is present      spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every body is closed                spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail length                         spec       280  got   280.0000  +-0.005  [ordering code]
+PASS      WR                                  spec        23  got    23.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      HR                                  spec     24.25  got    24.2500  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail base datum                     spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      HC                                  spec     24.45  got    24.4500  +-0.005  [S149, G99TE24-2410 (2024), printed p.149, Hc with cover strip]
+PASS      rail cylindrical surface count      spec        10  got         10           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail D hole count                   spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      D                                   spec        11  got    11.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E first (D)                         spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E last (D)                          spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      P (D, worst step)                   spec        60  got    60.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail holes on the center line (D)   spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail d hole count                   spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      d                                   spec         7  got     7.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E first (d)                         spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E last (d)                          spec        20  got    20.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      P (d, worst step)                   spec        60  got    60.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail holes on the center line (d)   spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      counterbore floors                  spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      h                                   spec         9  got     9.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+GAP       base grooves of a top-mounted rail  spec not printed  got          -           [S145, G99TE24-2410 (2024), printed p.145] appearance, approximate; never checked
+GAP       rail mass kg/m                      spec      3.38  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

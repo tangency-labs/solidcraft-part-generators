@@ -1,6 +1,6 @@
 """Reader tables of the design, written from data/ (tools/tables): the types, the sizes with the longest L offered per material, the D
 values of each d, the alterations and the chamfers."""
-from .catalogue import ALTERATIONS, DRAWING, NOT_MODELED, SIZES, TYPES, longest
+from .catalogue import ALTERATIONS, DRAWING, SIZES, TYPES, longest
 
 
 def _text(value):
@@ -19,7 +19,6 @@ def tables(design):
         "types.csv": [type_columns + ["l_tolerance"]] + [
             [str(t[c]) for c in type_columns] + [f"{t['l_upper']:+g}/{t['l_lower']:+g} mm".replace("+0/", "0/").replace("/+0 ", "/0 ")]
             for t in TYPES.values()],
-        "outer_types.csv": [["key", "page"]] + [[k, str(t["page"])] for k, t in NOT_MODELED.items()],
         "sizes.csv": [["key", "l_min", "l_max", *columns, "bearings"]] + [
             [k, str(int(r["l_min"])), str(int(r["l_max"])), *(str(longest(r, c)) for c in columns), r["bearings"]]
             for k, r in SIZES.items()],

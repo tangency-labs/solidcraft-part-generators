@@ -1,0 +1,65 @@
+== BNFB1520S-23
+PASS      closed bodies                                                      spec   Bracket  got    Bracket           [S1 2019 US p.810]
+PASS      L length along the bore                                            spec        50  got    50.0000  +-0.002  [S1 2019 US p.810]
+PASS      L centered on x = 0                                                spec       -25  got   -25.0000  +-0.002  [S1 2019 US p.810]
+PASS      A width                                                            spec        62  got    62.0000  +-0.002  [S1 2019 US p.810]
+PASS      A/2 bore axis from the side face                                   spec       -31  got   -31.0000  +-0.002  [S1 2019 US p.810]
+PASS      H mounting face above the bore axis                                spec        23  got    23.0000  +-0.002  [S1 2019 US p.810] printed H ±0.1
+PASS      B mounting face to the bottom face                                 spec        40  got    40.0000  +-0.002  [S1 2019 US p.810]
+PASS      D bore diameter, on the bore axis                                  spec      34.4  got    34.4000  +-0.002  [S1 2019 US p.810]
+PASS      F slot wall, -Y side, datum face A                                 spec        14  got    14.0000  +-0.002  [S1 2019 US p.810]
+PASS      slot wall from the bottom face to the bore, -Y side, datum face A  spec    -9.992  got    -9.9920  +-0.002  [S1 2019 US p.810] where D and F meet
+PASS      F slot wall, +Y side, datum face A                                 spec        14  got    14.0000  +-0.002  [S1 2019 US p.810]
+PASS      slot wall from the bottom face to the bore, +Y side, datum face A  spec    -9.992  got    -9.9920  +-0.002  [S1 2019 US p.810] where D and F meet
+PASS      F slot wall, -Y side, far end                                      spec        14  got    14.0000  +-0.002  [S1 2019 US p.810]
+PASS      slot wall from the bottom face to the bore, -Y side, far end       spec    -9.992  got    -9.9920  +-0.002  [S1 2019 US p.810] where D and F meet
+PASS      F slot wall, +Y side, far end                                      spec        14  got    14.0000  +-0.002  [S1 2019 US p.810]
+PASS      slot wall from the bottom face to the bore, +Y side, far end       spec    -9.992  got    -9.9920  +-0.002  [S1 2019 US p.810] where D and F meet
+PASS      4-M1 holes (2 when K is 0): M5 tap drills along the bore           spec         4  got          4           [S1 2019 US p.810]
+PASS      4-M2 holes: M6 tap drills from the mounting face                   spec         4  got          4           [S1 2019 US p.810]
+PASS      M1 hole +Y upper: P.C.D. and K place, tap drill                    spec       4.2  got     4.2000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M1 hole +Y upper: ell deep from datum face A                       spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M1 hole +Y upper: thread                                           spec        M5  got         M5           [S1 2019 US p.810]
+PASS      M1 hole +Y upper: thread from datum face A                         spec       -25  got   -25.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole +Y upper: thread ell deep                                  spec         7  got     7.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole -Y upper: P.C.D. and K place, tap drill                    spec       4.2  got     4.2000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M1 hole -Y upper: ell deep from datum face A                       spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M1 hole -Y upper: thread                                           spec        M5  got         M5           [S1 2019 US p.810]
+PASS      M1 hole -Y upper: thread from datum face A                         spec       -25  got   -25.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole -Y upper: thread ell deep                                  spec         7  got     7.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole +Y lower: P.C.D. and K place, tap drill                    spec       4.2  got     4.2000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M1 hole +Y lower: ell deep from datum face A                       spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M1 hole +Y lower: thread                                           spec        M5  got         M5           [S1 2019 US p.810]
+PASS      M1 hole +Y lower: thread from datum face A                         spec       -25  got   -25.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole +Y lower: thread ell deep                                  spec         7  got     7.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole -Y lower: P.C.D. and K place, tap drill                    spec       4.2  got     4.2000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M1 hole -Y lower: ell deep from datum face A                       spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M1 hole -Y lower: thread                                           spec        M5  got         M5           [S1 2019 US p.810]
+PASS      M1 hole -Y lower: thread from datum face A                         spec       -25  got   -25.0000  +-0.01   [S1 2019 US p.810]
+PASS      M1 hole -Y lower: thread ell deep                                  spec         7  got     7.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole +Y, first row: l2, l3 and l1 place, tap drill              spec         5  got     5.0000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M2 hole +Y, first row: ell deep from the mounting face             spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M2 hole +Y, first row: thread                                      spec        M6  got         M6           [S1 2019 US p.810]
+PASS      M2 hole +Y, first row: thread from the mounting face               spec        23  got    23.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole +Y, first row: thread ell deep                             spec        12  got    12.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole -Y, first row: l2, l3 and l1 place, tap drill              spec         5  got     5.0000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M2 hole -Y, first row: ell deep from the mounting face             spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M2 hole -Y, first row: thread                                      spec        M6  got         M6           [S1 2019 US p.810]
+PASS      M2 hole -Y, first row: thread from the mounting face               spec        23  got    23.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole -Y, first row: thread ell deep                             spec        12  got    12.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole +Y, second row: l2, l3 and l1 place, tap drill             spec         5  got     5.0000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M2 hole +Y, second row: ell deep from the mounting face            spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M2 hole +Y, second row: thread                                     spec        M6  got         M6           [S1 2019 US p.810]
+PASS      M2 hole +Y, second row: thread from the mounting face              spec        23  got    23.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole +Y, second row: thread ell deep                            spec        12  got    12.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole -Y, second row: l2, l3 and l1 place, tap drill             spec         5  got     5.0000  +-0.002  [S1 2019 US p.810] tap drill not printed
+PASS      M2 hole -Y, second row: ell deep from the mounting face            spec       yes  got        yes           [S1 2019 US p.810]
+PASS      M2 hole -Y, second row: thread                                     spec        M6  got         M6           [S1 2019 US p.810]
+PASS      M2 hole -Y, second row: thread from the mounting face              spec        23  got    23.0000  +-0.01   [S1 2019 US p.810]
+PASS      M2 hole -Y, second row: thread ell deep                            spec        12  got    12.0000  +-0.01   [S1 2019 US p.810]
+PASS      threads in the part                                                spec         8  got          8           [S1 2019 US p.810]
+PASS      volume of the nominal shape                                        spec 7.346e+04  got 73459.6472  +-7.34596 [S1 2019 US p.810] derived from the values above; mm3
+GAP       thread helix and drill points                                      spec        M6  got          -           [S1 2019 US p.810] cosmetic thread on a tap drill that ends flat at ell; never checked
+GAP       edge chamfers and countersinks                                     spec   no size  got          -           [S1 2019 US p.810] not drawn; never checked
+GAP       material and surface                                               spec 1045 carbon steel equivalent; black oxide  got          -           [S1 2019 US p.810] stated as printed; never checked
+60/60 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -4,12 +4,13 @@ from runtime.sc import slug, run_script
 from pathlib import Path
 
 DESIGN = Path(__file__).resolve().parents[1]/'parametric/mg-set'
+DESIGNS = {'MGN': DESIGN, 'MGW': DESIGN.with_name('mgw-set')}
 
 def insert_with_caps(part, out):
     """Insert the code again with the caps order option: tools/check's own
     insert passes the ordering code only."""
     command = {'command': 'generator.insert', 'params': {
-        'generator': str(DESIGN), 'code': part.code, 'options': {'caps': True}}}
+        'generator': str(DESIGNS[part.series]), 'code': part.code, 'options': {'caps': True}}}
     return run_script([command], str(out), slug(part.code)+'-caps')[0]
 
 def declared_gap(rows, name, spec, diagnostic, source, reason):
@@ -42,6 +43,9 @@ def check(part, design, out):
     from .catalogue import LOOK, CAP_SIZES
     if part.caps:
         design = insert_with_caps(part, out)
+    if part.series == 'MGW':
+        from .check_mgw import check_mgw
+        return check_mgw(part, design, out, run_measure, floor_depth, declared_gap)
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':'Rail'}}]
     commands += [{'command':'model.faces','params':{'body':name}}

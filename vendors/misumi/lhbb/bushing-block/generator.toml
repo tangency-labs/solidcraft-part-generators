@@ -1,0 +1,53 @@
+id = "misumi.lhbb.bushing-block"
+name = "MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LHBBL16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear bushing block", "Pillow block", "Linear bearing block", "LHBBW", "LHBBS", "LHBBL"]
+keywords = ["linear bushing", "linear bearing", "pillow block", "bushing block", "wide block", "double bushing", "long block", "LMU", "rod carriage"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bushing-block"
+generator  = "bushing-block"
+pattern    = '^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["LHBBW12", "SLHBBWF20", "LHBBL16"]
+negative_examples = ["LHBBW", "LHBB12", "LHSSC16"]
+
+[[declares.matches]]
+id         = "bushing-block-greased"
+generator  = "bushing-block"
+pattern    = '^(?P<type>LHBBWF|LHBBW|SLHBBWF|SLHBBW|LHBBS|LHBBL)(?P<size>\d{1,2})(?P<grease>[LGH])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", grease = "{grease}" }
+examples          = ["LHBBW12L", "LHBBL20H"]
+negative_examples = ["LHBBW12X", "LHBBW12"]
+
+[inputs]
+part_type = { choices = ["LHBBW", "LHBBWF", "SLHBBW", "SLHBBWF", "LHBBS", "LHBBL"] }
+grease = { choices = ["L", "G", "H"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bushings are plain sleeves with the printed dr, outside diameter D and length L of p.375, one flush with each end face (appearance, approximate): balls, retainers, seals and the retaining rings are not drawn, and the page prints no size for where the bushings sit.",
+  "The width of the lower boss (0.54 W) is measured from the drawing; not a printed dimension. Its 45 degree sides, the 45 degree sides of the top recess and the chamfer C read as the side step are as the one drawing shows them.",
+  "The grease fitting is a plain cylinder of diameter 6, the nominal size of its thread M6 (appearance, approximate); it reaches N beyond the side face at the height of the bore axis. The hole it screws into is not drawn.",
+  "The mounting threads are drawn with the ISO coarse pitch on a tap drill that the page does not print. The countersinks at the hole ends are not drawn.",
+  "The chamfers at the two end faces are not drawn.",
+  "The tolerances h ±0.02, W/2 ±0.02, W1 ±0.2 and L1 ±0.2 (double type) and the printed shaft bore tolerance are not geometry: the nominal values are drawn and checked.",
+  "Material, surface treatment, operating temperature, load ratings, moments and mass are stated as printed or left out and are never checked. The grease letter does not change the shape.",
+  "Not offered: LHBBWF, SLHBBW and SLHBBWF at dr 35, 40 and 50, because p.375 lists their bushings only up to dr 30.",
+  "Not modeled: dr 5 (the page prints no thread depth) and the clamp-lever blocks LHSS and LHSL of p.401 (no printed size for their shaft clamp collar)."
+]

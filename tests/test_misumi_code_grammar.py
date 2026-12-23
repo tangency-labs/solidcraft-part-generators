@@ -11,7 +11,8 @@ from runtime import fieldtemplate, model, registry
 from tests import rhai_reader
 
 GENERATORS = {g.id: g for g in registry.generators()}
-REST = tuple('misumi.' + name for name in ('sfj.shaft',
+REST = tuple('misumi.' + name for name in ('hfbcm.extrusion-screw',
+                                           'sfj.shaft',
                                            'sfa.stepped-shaft',
                                            'lbnr.nut-washer-shim',
                                            'ofb.oil-free-bushing',
@@ -19,7 +20,8 @@ REST = tuple('misumi.' + name for name in ('sfj.shaft',
                                            'cb.cap-screw',
                                            'cbbt.cover-screw',
                                            'gbn.belt-2gt',
-                                           'gpa.timing-pulley'))
+                                           'gpa.timing-pulley',
+                                           'shsp.bottom-mount-support'))
 
 
 def designs(generator, code):
@@ -53,7 +55,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.scs.collar', 'SCSG10-12', 'SCSG1012'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800', 'HFS52020-800'),
                 ('misumi.hfs.extrusion', 'HFS5-2020-800-LTP', 'HFS5-2020-800LTP'),
-                ('misumi.hfs.extrusion', 'HFS6-3030-500', 'HFS63030-500')):
+                ('misumi.hfs.extrusion', 'HFS6-3030-500', 'HFS63030-500'),
+                ('misumi.fxhc.cantilever-shaft', 'FXHC12-20-F30-MA8', 'FXHC12-20F30-MA8')):
             with self.subTest(code=loose):
                 self.assertTrue(designs(generator, printed))
                 GENERATORS[generator].parse(printed)
@@ -78,8 +81,47 @@ class Grammar(unittest.TestCase):
                 ('misumi.sfa.stepped-shaft', 'SFAR20300-NWC', 'SFAR20-300-NWC'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS36-0.5', 'CIMRS3-6-0.5'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS3-60.5', 'CIMRS3-6-0.5'),
+                ('misumi.clbs.bearing-spacer', 'CLBS1925.4', 'CLBS19-25.4'),
+                ('misumi.clbs.bearing-spacer', 'CLBS19-25.4LKC', 'CLBS19-25.4-LKC'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
+                ('misumi.sntrc.nut', 'NTFL610', 'NTFL6-10'),
+                ('misumi.sntrc.nut', 'FRNT8-3010', 'FRNT8-30-10'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
+                ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
+                ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
+                ('misumi.afbd.idler', 'AFDF2640W', 'AFDF26-40W'),
+
+                ('misumi.fxca.cantilever-shaft', 'FXCA1212-F15-G6', 'FXCA12-12-F15-G6'),
+
+                ('misumi.tbc.belt-clamp', 'TBCSXL025', 'TBCS-XL025'),
+
+                ('misumi.agtf.toothed-idler', 'AGTFW30-GT20605', 'AGTFW30-GT2060-5'),
+                ('misumi.agtf.toothed-idler', 'AGTFW30GT2060-5', 'AGTFW30-GT2060-5'),
+
+                ('misumi.se.cable-carrier', 'SE14F-3048-20', 'SE14F-3-048-20'),
+
+                ('misumi.hfbcm.extrusion-screw', 'HFBCM410', 'HFBCM4-10'),
+                ('misumi.hfbcm.extrusion-screw', 'HCBM512-SET1', 'HCBM5-12-SET1'),
+                ('misumi.hfbcm.extrusion-screw', 'HBCBM620', 'HBCBM6-20'),
+                ('misumi.hfbcm.extrusion-screw', 'HFBCM4-10SET1', 'HFBCM4-10-SET1'),
+
+                ('misumi.azf.counterbored-bumper', 'AZFSD22-V5-H10-G10-L38-N', 'AZFS-D22-V5-H10-G10-L38-N'),
+                ('misumi.azf.counterbored-bumper', 'AZFS-D22-V5-H10-G10-L38N', 'AZFS-D22-V5-H10-G10-L38-N'),
+
+                ('misumi.shsp.bottom-mount-support', 'SHSPB1025', 'SHSPB10-25'),
+                ('misumi.shsp.bottom-mount-support', 'SHSWB20HC41.5', 'SHSWB20-HC41.5'),
+
+                ('misumi.hinge.leaf-hinge', 'HHPNLK845', 'HHPNLK8-45'),
+                ('misumi.hinge.leaf-hinge', 'HHPNRK8-S', 'HHPNRK-S8'),
+
+                ('misumi.nhxc.countersunk-magnet', 'NHXCC83', 'NHXCC8-3'),
+
+                ('misumi.mts.lead-screw', 'MTSRK16456-F37-R10-T20-Q12-S10-E9', 'MTSRK16-456-F37-R10-T20-Q12-S10-E9'),
+                ('misumi.mts.lead-screw', 'MTSWKA16-456-F37-R10-T20-Q12-S10E9-X150', 'MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150'),
+
+                ('misumi.sselb.miniature-guide', 'SSELB10275', 'SSELB10-275'),
+                ('misumi.sselb.miniature-guide', 'SSELBMX10-275', 'SSELB-MX10-275'),
+                ('misumi.sselb.miniature-guide', 'SSEL2BL16-450MC', 'SSEL2BL16-450-MC'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),
@@ -104,6 +146,16 @@ class Grammar(unittest.TestCase):
                 (hfs, 'HFS5-40402050', 'HFS5-4040-2050 or HFS5-404020-50')):      # a size of each design
             with self.subTest(code=loose):
                 self.answers(generator, loose, f'{loose}: did you mean {meant}?')
+
+    def test_a_fine_u_nut_code_spelled_with_its_thread_is_answered(self):
+        for loose, meant in (('FUNTM10', 'FUNT10'), ('FUNT08', 'FUNT8'), ('FUNTS20X1.0', 'FUNTS20')):
+            with self.subTest(code=loose):
+                self.answers('misumi.funt.fine-u-nut', loose, f'{loose}: did you mean {meant}?')
+
+    def test_a_precision_lock_nut_code_spelled_with_its_thread_is_answered(self):
+        for loose, meant in (('PLNM20', 'PLN20'), ('PLNY08', 'PLNY8'), ('PLN-Y8', 'PLNY8'), ('PLNY20X1.0', 'PLNY20')):
+            with self.subTest(code=loose):
+                self.answers('misumi.pln.precision-lock-nut', loose, f'{loose}: did you mean {meant}?')
 
     def test_no_code_is_suggested_when_none_is_one_hyphen_away(self):
         for generator, code in (('misumi.hnt.nut', 'HNTT69'), ('misumi.hblfs.bracket', 'HBLFS6X'), ('misumi.scs.collar', 'SCS999'),

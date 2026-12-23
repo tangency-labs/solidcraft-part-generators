@@ -1,0 +1,5 @@
+SDSJ11-8	SDSJ11-8: D 11 mm is not listed (2019 US catalog p.360); listed: 10, 12, 15, 16, 20, 25, 30
+SDNJ25-8	SDNJ25-8: B 8 mm is not listed for D 25 (2019 US catalog p.360); listed: 10
+SDSJ16	SDSJ16: did you mean SDSJ16-8?
+SSCDNJ3012	SSCDNJ3012: did you mean SSCDNJ30-12?
+PSDSJ10-10	PSDSJ10-10: B 10 mm is not listed for D 10 (2019 US catalog p.360); listed: 8

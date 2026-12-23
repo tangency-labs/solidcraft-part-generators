@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fd5b446a10ffd0386c5f9a90a05c097d93f77822404b639ca86fab91934a0629"
+catalogue = "MISUMI FA catalog 2019 US: Hinges, Torque Hinges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3260_001.pdf"
+pages = "3260 (left page of the PDF) and 3261 (right page); the _001 edition of the file, no _002 or _003 is published"
+
+[[dimension]]
+id = 1
+item = "HHSOY: L, L1, L2, L3, W, W1, P1, P2, P3, N, t, (E), allowable load and weight of 40, 50 and 75"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3260 table HHSOY"
+status = "published"
+note = "data/offset.csv"
+
+[[dimension]]
+id = 2
+item = "HHPSSD: L, W, K, P, J, S, N, allowable load and weight of No. 5 and 6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3260 table HHPSSD"
+status = "published"
+note = "data/stepped.csv"
+
+[[dimension]]
+id = 3
+item = "HHSD: T, T1, allowable load and weight of 1.2, 2.3, 3.2 and 5"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3260 table HHSD"
+status = "published"
+note = "data/double.csv"
+
+[[dimension]]
+id = 4
+item = "HHSP: W, W1, L1, C, C1, t, spring load and weight of 20, 25, 38 and 51; L is the number of the code"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3260 table HHSP"
+status = "published"
+note = "data/spring.csv"
+
+[[dimension]]
+id = 5
+item = "HHPT: L, W, P, J, S, T, E, R, rated torque and mass of No. 3, 7 and 15"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3261 table HHPT"
+status = "published"
+note = "data/torque.csv"
+
+[[dimension]]
+id = 6
+item = "HHPTF, HHPTFB: S, P1, P2, J, allowable load, rated torque and mass of No. 6, 8-6 and 8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3261 table HHPTF"
+status = "published"
+note = "data/adjustable.csv"
+
+[[dimension]]
+id = 7
+item = "Sizes printed on the drawings, the same for every size of a type"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3260 and 3261 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "Materials, finishes and offered alterations"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "3260 and 3261"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Knuckle lengths and gaps, pin diameter of HHSOY, corner radii, barrel length and upright of HHPT"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "3260 and 3261 drawings"
+status = "measured"
+note = "data/readings.csv: vertex coordinates of the vector drawing; not printed dimensions"
+
+[[dimension]]
+id = 10
+item = "Which leaf has which knuckle, the side of the step and of the counterbores"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "3260 and 3261 drawings"
+status = "labelled"
+note = "README, Left and right"

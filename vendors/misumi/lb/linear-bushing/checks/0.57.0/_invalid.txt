@@ -266,12 +266,6 @@ LHBBD12	valid type, not modeled
 LHBBF12	valid type, not modeled
 SLHBB12	valid type, not modeled
 SLHBBF12	valid type, not modeled
-LHBBL12	valid type, not modeled
-LHBBS12	valid type, not modeled
-LHBBW12	valid type, not modeled
-LHBBWF12	valid type, not modeled
-SLHBBW12	valid type, not modeled
-SLHBBWF12	valid type, not modeled
 LHSLC12	valid type, not modeled
 LHSLWC12	valid type, not modeled
 LHSSC12	valid type, not modeled

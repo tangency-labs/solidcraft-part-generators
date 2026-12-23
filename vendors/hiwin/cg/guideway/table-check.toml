@@ -1,0 +1,193 @@
+# Positioned text bands use PDF page coordinates (points). The p.149 rail thread and cover strip tables are not compared here.
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S145"
+page = 145
+row_page = 145
+pdf_page = 148
+key_template = "{model}"
+row_pattern = 'CGH\d+(?:CA|HA)'
+key_header = "No."
+header_y = [252, 254]
+body_y = [0, 245]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"No." = [263, 270]
+"Rail" = [263, 267]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "M x l"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S146"
+page = 146
+row_page = 146
+pdf_page = 149
+key_template = "{model}"
+row_pattern = 'CGL\d+(?:CA|HA)'
+key_header = "No."
+header_y = [252, 254]
+body_y = [0, 245]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"No." = [263, 270]
+"Rail" = [263, 267]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "Mxl"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}x{tap_depth}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S147"
+page = 147
+row_page = 147
+pdf_page = 150
+key_template = "{model}"
+row_pattern = 'CGW\d+(?:CA|HA)'
+key_header = "No."
+header_y = [249, 251]
+body_y = [0, 240]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"No." = [263, 270]
+"Rail" = [263, 267]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"T1" = "T1"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "M"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S148"
+page = 148
+row_page = 148
+pdf_page = 151
+key_template = "{model}"
+row_pattern = 'CGW\d+(?:CC|HC)'
+key_header = "No."
+header_y = [249, 251]
+body_y = [0, 240]
+anchors = ["WR", "HR", "D", "h", "d", "P", "E", "C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)"]
+[table.header_bands]
+"No." = [263, 270]
+"Rail" = [263, 267]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"C1" = "C1"
+"T1" = "T1"
+"L1" = "L1"
+"L" = "L"
+"G" = "G"
+"K1" = "K1"
+"K2" = "K2"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"nominal_M" = "M"
+"block_kg" = "Block"
+[table.value_templates]
+"nominal_M" = "M{nominal_M}"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S145"
+page = 145
+row_page = 145
+pdf_page = 148
+key_template = "CGH{size}CA"
+row_pattern = 'CGH\d+CA'
+key_header = "No."
+header_y = [252, 254]
+body_y = [0, 245]
+anchors = ["C(kN)", "C0", "MR", "MP", "MY", "Rail", "(mm)", "H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "G", "K1", "K2", "T", "H2", "H3", "M x l", "Block"]
+[table.header_bands]
+"No." = [263, 270]
+"Rail" = [263, 267]
+"MR" = [263, 267]
+"MP" = [263, 267]
+"MY" = [263, 267]
+"Block" = [263, 267]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"rail_kg_m" = "Rail"

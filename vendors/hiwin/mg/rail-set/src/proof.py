@@ -21,6 +21,10 @@ DRAWINGS = {
 
 def drawing(code):
     p = parse(code)
+    if p.series == 'MGW':
+        from .proof_mgw import view
+        return dict(view(p.size), url=URL, plane='x', at=0, pad=.3,
+                    source_html='HIWIN G99TE24-2410 printed p.89 table (2), end view')
     return dict(DRAWINGS[p.size], plane='x', at=0, pad=.3,
                 source_html='HIWIN G99TE24-2410 printed p.88 table (1), end view')
 
@@ -32,7 +36,10 @@ def rail_paths(paths, box):
 
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
-    paths = rail_paths(dr.page_paths(str(pdf), spec['page']), spec['rail'])
+    paths = dr.page_paths(str(pdf), spec['page'])
+    if spec.get('split'):       # p.89 joins rail and block lines in one path: judge each line on its own
+        paths = [dict(p, items=[item]) for p in paths for item in p['items']]
+    paths = rail_paths(paths, spec['rail'])
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'], paths=paths)
     # The picture keeps the whole end view; only the rail strokes are compared.
@@ -90,15 +97,19 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     part = parse(code)
-    block_mass = LOOK[(part.size, part.block_type)]['block_kg']
     rail_mass = part.rail['rail_kgm']
     ratio = drw.get('scale_x_vs_y')
     stroke = drw.get('stroke_mm')
     scale_note = 'GAP: drawing scale and half-stroke uncertainty have not been measured.'
     if ratio is not None and stroke is not None:
-        scale_note = (f"Rail strokes of the p.88 end view: horizontal scale from printed WR = {part.rail['WR']:g} mm, "
+        page = 89 if part.series == 'MGW' else 88
+        scale_note = (f"Rail strokes of the p.{page} end view: horizontal scale from printed WR = {part.rail['WR']:g} mm, "
                       f"vertical scale from printed HR = {part.rail['HR']:g} mm; x/y scale ratio {ratio:.3f}; "
                       f"half-stroke uncertainty {stroke/2:.4f} mm. The overlay calibrates x and y separately from WR and HR; the reported ratio is the original artwork distortion.")
+    if part.series == 'MGW':
+        from .proof_mgw import notes as notes_mgw
+        return notes_mgw(part, scale_note)
+    block_mass = LOOK[(part.size, part.block_type)]['block_kg']
     return [scale_note,
             'One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.',
             'GAP: envelope-only comparison. The catalog draws the rail raceway grooves, chamfers and the bottom end notch but does not dimension them, so they are not modeled; they account for the 0.58 to 1.08 mm ours-to-drawing (reverse) maximum across MGN7 to MGN15 (this page\'s figure is given above). Every source segment outside the half-stroke bands of the four envelope lines is excluded with a circle bounding its control polygon plus half-stroke uncertainty. These details remain visible; the unmasked and reverse distances still include them. No full-profile match is claimed.',

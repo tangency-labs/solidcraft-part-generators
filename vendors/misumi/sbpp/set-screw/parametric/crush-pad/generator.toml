@@ -1,0 +1,78 @@
+format = "solidcraft-generator/2"
+id = "crush-pad"
+name = "MISUMI crush pads for set screws"
+license = "CC0-1.0"
+model = "crush-pad.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SEPN", "SEPNS", "PACK-SEPN", "PACK-SEPNS"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."SEPN3"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN4"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN5"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN6"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN8"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN10"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPN12"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPNS3"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPNS4"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPNS5"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"
+
+[rows."SEPNS6"]
+source = "S1"
+page = "2019 US p.2410"
+status = "needs_review"
+note = "Printed d, t and C (SEPNS: C<0.1, drawn 0.05)"

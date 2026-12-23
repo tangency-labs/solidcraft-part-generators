@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "se14f"
+name = "MISUMI cable carrier with slit, 14F"
+license = "CC0-1.0"
+model = "se14f.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SE14F", "SZ14F"] }
+rest = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[rows."2"]
+source = "S1"
+page = "2019 US pp.740-741"
+status = "needs_review"
+note = "Printed pitch, link sections, bracket length, width, holes and comb count; link and bracket shapes are appearance"
+
+[rows."3"]
+source = "S1"
+page = "2019 US pp.740-741"
+status = "needs_review"
+note = "Printed pitch, link sections, bracket length, width, holes and comb count; link and bracket shapes are appearance"
+
+[rows."4"]
+source = "S1"
+page = "2019 US pp.740-741"
+status = "needs_review"
+note = "Printed pitch, link sections, bracket length, width, holes and comb count; link and bracket shapes are appearance"

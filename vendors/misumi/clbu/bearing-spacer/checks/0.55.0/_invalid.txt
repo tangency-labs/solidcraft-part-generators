@@ -14,6 +14,4 @@ CLBU1017-33.5	CLBU1017-33.5: did you mean CLBU10-17-33.5?
 CLBU10-1733.5	CLBU10-1733.5: did you mean CLBU10-17-33.5?
 CLBU10-17-26.3LKC	CLBU10-17-26.3LKC: did you mean CLBU10-17-26.3-LKC?
 CLBUS-10-175	CLBUS10-175: did you mean CLBUS10-17-5?
-CLBS19-25.4	CLBS: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
-CLBTM42A-10	CLBTM: spacers for the outer ring are not modeled, only the inner ring types CLBU, CLBUB, CLBUM, CLBUS, CLBP, CLBPB, CLBPM, CLBPS (2019 US catalog p.1064)
 CLBU10-17	`CLBU10-17` is not a MISUMI CLBU and CLBP bearing spacers for the inner ring ordering code

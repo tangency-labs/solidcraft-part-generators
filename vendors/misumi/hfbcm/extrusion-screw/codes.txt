@@ -1,0 +1,128 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every type and size has its shortest, a middle and its longest catalog length; tests/test_misumi_extrusion_screw.py reads every length.
+
+# HFBCM
+HFBCM3-6
+HFBCM3-10
+HFBCM3-12
+HFBCM4-6
+HFBCM4-10
+HFBCM4-12
+HFBCM5-6
+HFBCM5-15
+HFBCM5-40
+HFBCM6-8
+HFBCM6-12
+HFBCM6-20
+HFBCM8-12
+HFBCM8-16
+HFBCM8-20
+HFBCM10-16
+HFBCM10-18
+
+# SHFBS
+SHFBS3-8
+SHFBS3-10
+SHFBS3-12
+SHFBS4-6
+SHFBS4-10
+SHFBS4-12
+SHFBS5-6
+SHFBS5-15
+SHFBS5-45
+SHFBS6-8
+SHFBS6-12
+SHFBS6-20
+SHFBS8-12
+SHFBS8-16
+SHFBS8-20
+SHFBS10-16
+SHFBS12-20
+
+# HFBMB
+HFBMB3-12
+HFBMB4-10
+HFBMB4-12
+HFBMB5-8
+HFBMB5-12
+HFBMB5-20
+HFBMB6-8
+HFBMB6-12
+HFBMB6-20
+HFBMB8-12
+HFBMB8-16
+HFBMB8-20
+
+# HBCBM
+HBCBM5-10
+HBCBM5-15
+HBCBM6-20
+HBCBM6-25
+HBCBM8-20
+HBCBM8-25
+HBCBM8-35
+
+# SBCB
+SBCB4-12
+SBCB6-25
+SBCB8-25
+SBCB8-35
+SBCB10-30
+SBCB12-35
+
+# HCBM
+HCBM3-6
+HCBM4-5
+HCBM4-10
+HCBM4-12
+HCBM5-8
+HCBM5-15
+HCBM5-35
+HCBM6-10
+HCBM6-12
+HCBM6-15
+
+# SHCBM
+SHCBM3-6
+SHCBM4-5
+SHCBM4-10
+SHCBM4-12
+SHCBM5-8
+SHCBM5-12
+SHCBM5-15
+SHCBM6-10
+SHCBM6-12
+
+# HCBMB
+HCBMB4-8
+HCBMB4-10
+HCBMB4-12
+HCBMB5-8
+HCBMB5-12
+HCBMB5-15
+HCBMB6-10
+HCBMB6-12
+
+# 500-piece packs
+HFBCM5-10-SET1
+SHFBS5-45-SET1
+HFBMB4-12-SET1
+HCBM5-35-SET1
+HCBMB4-8-SET1
+SHCBM3-6-SET1
+
+!HFBCM5-45        # the page says it is not available
+!HFBMB10-16       # not available
+!HFBMB4-6         # a dash in the HFBMB column
+!SHFBS3-6         # a dash in the SHFBS column
+!SHFBS10-18       # a dash in the SHFBS column
+!HFBCM12-20       # only SHFBS is listed in M12
+!HBCBM5-20        # not a listed length
+!SBCB5-12         # no M5 in SBCB
+!HCBMB3-6         # a dash in the HCBMB column
+!SHCBM5-30        # only HCBM is listed at 30 and 35
+!SHCBM6-10-SET1   # the pack table cell is blank
+!HFBMB4-10-SET1   # a dash in the pack table
+!HBCBM6-20-SET1   # button heads have no pack
+!HFBCM410         # a hyphen is missing
+!HFBCM4-10SET1    # a hyphen is missing

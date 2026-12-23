@@ -6,7 +6,7 @@ def tables(design):
     if design != "hblfs-bracket":
         raise ValueError(design)
     out = {}
-    for name in ("sizes", "types", "accessories", "compatibility", "casting", "materials"):
+    for name in ("sizes", "types", "accessories", "compatibility", "casting"):
         rows = read(DATA / (name + ".csv"))
         cols = list(rows[0])
         out[name + ".csv"] = [cols] + [[r[c] for c in cols] for r in rows]

@@ -18,8 +18,35 @@ G99TE24-2410 (2024), printed page numbers.
 | precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
 | material | none, M, HC, NC | p.78 |
 
-Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none), `+` accessories and MGW. Bolt
+Refused: special block or rail (`E`), any rails-per-axis symbol (a single rail has none) and `+` accessories. Bolt
 caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
+
+`MGW{size}{block}{blocks}R{length}[{preload}][{precision}][{material}]`, for example `MGW12H2R310Z0C`, is the wide guideway:
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| size | 2, 3, 7, 9, 12, 14, 15 | p.89 table 2-4-19 (2) |
+| block | C (standard), H (long); size 2 has C only | p.78, p.89 |
+| blocks | 1 to 4, and they must fit on the rail with 10 mm between them (both are limits of this design) | p.78 |
+| length | whole mm; minimum 40; maximum 250, 250, 600 (stainless) or 2000 (carbon), 2000, 2000, 1800, 2000 for sizes 2, 3, 7, 9, 12, 14, 15 | p.79 table 2-4-1, p.85 table 2-4-15 and note 8 |
+| preload | none, ZF, Z0, Z1; no Z1 for sizes 2 and 3 | p.78 and its note 7 |
+| precision | none, C, H, P; H and P not with ZF | p.78, p.81 table 2-4-6 |
+| material | none, M, HC, NC; sizes 2 and 3 only M, size 14 never M | p.78, p.85 notes 5 and 6 |
+
+A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
+
+## misumi.tbc.belt-clamp
+
+`{type}-{belt}{width}`, for example `TBCS-XL025` or `TBCR-S8M300`. Source: MISUMI FA catalog 2019 US, pp.1450-1451.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TBCS (rack and support plate), TBCR (short toothed plate) | pp.1450, 1451 |
+| belt | TBCS MXL, XL, L, H, S2M, S3M, S5M, S8M, T5, T10; TBCR the same without MXL and S2M | the dimension tables |
+| width | the three digits listed for that type and belt, for example XL 025, 031, 037, 050 | the dimension tables |
+
+Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
+S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
 ## misumi.gbn.belt-2gt
 
@@ -47,6 +74,21 @@ pp.2378 (CB), 2388 (BCB), 2389 (FB) and 2390 (SFB, PACK-SFB).
 L is the length under the head for CB and BCB and the overall length for the flat heads. Refused: any size or length the
 catalog does not print (the refusal names the printed list), the stainless SCB and SBCB, the flanged BCBFB and BCBFS and
 sizes above M8 (M10 and up). Numbers are written as printed, without leading zeros.
+
+## misumi.hfbcm.extrusion-screw
+
+`{type}{M}-{L}[-SET1]`, for example `HFBCM4-6`, `HBCBM6-20`, `HCBM5-12` or `HFBCM5-10-SET1`. Source: MISUMI FA catalog 2019 US,
+pp.2860-2861.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFBCM, SHFBS, HFBMB (flat head), HBCBM, SBCB (button head), HCBM, SHCBM, HCBMB (truss head) | pp.2860-2861 |
+| M | HFBCM 3 to 10, SHFBS 3 to 12, HFBMB 3 to 8; HBCBM 5, 6, 8; SBCB 4, 6, 8, 10, 12; HCBM and SHCBM 3 to 6; HCBMB 4, 5, 6 (metric coarse sizes) | the dimension tables |
+| L | only the lengths marked as available for that type and size | the availability tables |
+| SET1 | the 500-piece pack, only where the pack table has a dot | p.2861 |
+
+L is the overall length for the flat heads and the length under the head for the others. Refused: any type, size, length or pack
+the page does not mark as available, including HFBCM5-45 and HFBMB10-16. Numbers are written as printed, without leading zeros.
 
 ## misumi.brg.ball-bearing
 
@@ -79,6 +121,19 @@ and 991 (BGLK, BGLF).
 Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
 printed, without leading zeros.
 
+## misumi.bnf.nut-bracket
+
+`{type}{No.}-{H}`, for example `BNFB802S-20`. Source: MISUMI FA catalog 2019 US, p.810.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BNFB, BNFM, BNFR (steel, three finishes), BNFA (aluminum) | p.810 type table |
+| No. | 801X to 3210R, as the table lists them | p.810 size table |
+| H | one of the numbers the H selection prints for the No. | p.810 size table |
+
+The part number example shows no H; it is written after a hyphen. Refused: a missing H, an H the No. does not list (the refusal names the
+list), another No., and No. 2505C (no printed L and l3).
+
 ## misumi.lmu.linear-bushing
 
 `{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).
@@ -106,6 +161,39 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
+## misumi.clbs.bearing-spacer
+
+`{type}{D}-{L}[-{alteration}]`, for example `CLBS19-25.4` or `CLBS19-25.4-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | negative L tolerance: CLBS (aluminum alloy), CLBSB (carbon steel, black oxide), CLBSM (carbon steel, nickel plated), CLBSS (stainless steel); positive L tolerance: CLBT, CLBTB, CLBTM, CLBTS in the same order | p.1064 |
+| D | 33 of the 34 printed sizes, 6 to 70; the letter A (19A, 24A, 26A, 32A, 37A, 42A, 47A, 52A) is part of the size and names the larger bore; D 70 not in stainless steel | p.1065 size table |
+| L | 0.1 mm steps, inside the range printed for the size: from 1 or 3 to 50 or 100 mm; CLBSS and CLBTS 42A only to 25 mm | p.1065 size table |
+| alteration | LKC with the negative tolerance types, UKC with the positive ones | p.1065 |
+
+Refused: any D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
+material, and D 37, whose printed d 34 and Dh 32 contradict each other (not modeled).
+
+## misumi.azf.counterbored-bumper
+
+`{type}-D{D}-V{V}-H{H}-G{G}-L{L}[-{color}]`, for example `AZFS-D22-V5-H10-G10-L38-N`, and `{type}{No.}` for a collar, for example `AZC4A`. Source: MISUMI
+FA catalog 2019 US, pp.2580 and 2581.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type (bumper) | AZFS, AZFH, AZFM, AZFL, AZFY, AZFHE, AZFME, AZFLE, AZFAN, AZAH, AZAM | p.2580 |
+| type (bumper) | ZVULFH, ZVULFM (D up to 80, L up to 50 mm), AZEFH, AZEFM, AZFHH | p.2581 |
+| D | whole mm: 8 to 80, and 85, 90, 95, 100 | pp.2580, 2581 size tables |
+| V, L | whole mm inside the range printed for D: V from 2 or 5 to 10, 16, 25, 30 or 70; L from 6, 10 or 25 to 80, 150 or 200 | pp.2580, 2581 size tables |
+| H | whole mm from 3 (D up to 30) or 5, less than L; at most 50 with V 2. The material under the counterbore, not its depth | pp.2580, 2581 |
+| G | whole mm, 3 to 90, wider than V; at most D - 4 when L - H is 30 or less, else at most D - 6 | pp.2580, 2581 |
+| color | N or B, required for AZFS, AZFH, AZFM, AZFL, AZFY, AZAH and AZAM; no other type takes one | p.2580 |
+| type and No. (collar) | AZC, AZM, AZS with 3, 4, 4A, 5, 6, 8, 8A; AZC10 | p.2580 |
+
+Refused: any size outside these ranges (the refusal names the printed range), a missing or an unneeded color letter (the refusal names the right code), AZM10
+and AZS10.
+
 ## misumi.clbu.bearing-spacer
 
 `{type}{d}-{D}-{L}[-{alteration}]`, for example `CLBU10-17-33.5` or `CLBU10-17-26.3-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
@@ -117,8 +205,144 @@ bore specification (P, N, C, V, F, Y). Numbers are written as printed, without l
 | L | 0.1 mm steps, inside the range printed for the pair: from 1, 2 or 3 to 50 or 100 mm; CLBUS and CLBPS 25-31 only to 25 mm | p.1064 size table |
 | alteration | LKC with the negative tolerance types, UKC with the positive ones | p.1065 |
 
-Refused: any d, D or L the page does not print (the refusal names the printed list or range), a size with a dash or an empty cell for the
-material, and the spacers for the outer ring (CLBS and CLBT types, not modeled).
+Refused: any d, D or L the page does not print (the refusal names the printed list or range), and a size with a dash or an empty
+cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-spacer`.
+
+## misumi.funt.fine-u-nut
+
+`{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FUNT (1018 carbon steel), FUNTC (1045 carbon steel, thermal refined), FUNTS (304 stainless steel) | p.1061 material table |
+| M | 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, each in all three types; the pitch follows from M and is not part of the code | p.1061 size table |
+
+Refused: any other M (the refusal names the printed list). `FUNTM10`, `FUNT08`, `FUNT-C-10` and `FUNT10X0.75` are answered with the code they stand for.
+
+## misumi.pln.precision-lock-nut
+
+`{type}{M}`, for example `PLNY8`. Source: MISUMI FA catalog 2019 US, p.1062.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PLN (high-grade, end face perpendicularity 0.002 max), PLNY (standard, 0.005 max) | p.1062 type table |
+| M | 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60, each in both types; the pitch follows from M and is not part of the code | p.1062 size table |
+
+Refused: any other M (the refusal names the printed list). `PLNM20`, `PLNY08`, `PLN-Y8` and `PLN8X0.75` are answered with the code they stand for.
+
+## misumi.afbd.idler
+
+`{type}{W}-{D}` (one bearing in the middle), for example `AFBD9-20`, or `{type}{W}-{Nominal}` (a bearing on both sides), for example `AFBD11-15`.
+Source: MISUMI FA catalog 2019 US, p.1428.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | no flange: AFBD (aluminum alloy), BFBD (carbon steel, black oxide), MFBD (carbon steel, nickel plated), SFBD (stainless steel); flanged: AFDF, BFDF, MFDF, SFDF in the same order | p.1428 type table |
+| W | 9, 10, 11, 11.5, 14, 15, 16, 19, 22, 26, 27, 32, 37, 45, 49, 58, 59 | p.1428 size tables |
+| D or Nominal | the 16 printed pairs with one bearing and the 24 with a bearing on both sides; 20W, 30W, 35W, 40W and 45W mark the second kind where W and D are the same in both | p.1428 size tables |
+
+Refused: any W, D or Nominal the page does not print (the refusal names the printed list, and the right code when only the W at the end is too
+much), a size with a dash for the type, a bearing on both sides in another type than AFBD and AFDF, and the resin idlers TPBSN and TPCFN (not
+modeled). The B, M and S types come in nine sizes with one bearing: 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50.
+
+## misumi.bng.bearing-nut
+
+`{type}{M}`, for example `BNR12`. Source: MISUMI FA catalog 2019 US, p.1063.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | square nuts: BNG, BNGC, BNGS (coarse thread), BNR, BNRC, BNRS (fine thread); hexagon nuts: BNCM, BNCMS (coarse thread), BNSC, BNSCC, BNSCS (fine thread). The last letter C is 1045 steel, S stainless steel | p.1063 |
+| M | BNG types 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30; BNR types 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; BNCM types 5, 6, 8, 10, 12, 16, 20, 24, 30; BNSC types 5 (not BNSCC), 6, 8, 10, 12, 15, 20, 25, 30 | p.1063 M x Pitch and Available Types columns |
+
+Refused: a size with a dash for the type (the refusal names the code with the other thread), any other size (with the printed list), and the
+clamping screw nuts of the page (BNB types, not modeled).
+
+## misumi.lhbb.bushing-block
+
+`{type}{dr}[L|G|H]`, for example `LHBBW12`, `LHBBL20H`. Source: MISUMI FA catalog 2019 US, p.400.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LHBBW, LHBBWF, SLHBBW, SLHBBWF (double), LHBBS (medium long), LHBBL (long) | p.400 type table |
+| dr | the shaft diameter in mm: double LHBBW 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50 and the other three 6 to 30; medium long 16, 20, 25, 30; long 10, 12, 13, 16, 20, 25, 30 | p.400 size table |
+| grease | none, L, G or H | p.400 part number example |
+
+Refused: dr 35, 40 and 50 of LHBBWF, SLHBBW and SLHBBWF (p.375 lists their bushings only up to dr 30), dr 5 (printed without a thread depth), any dr the page does not print for the type (the refusal names the printed list), and the
+clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes are written without leading zeros.
+
+## misumi.brw.support-unit
+
+`{type}{No.}[-SET]`, for example `C-BRW10`, `C-BRW10-SET`, `C-BUR15` or `BURM25`. Source: MISUMI FA catalog 2019 US, p.802 and pp.808-809.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | C-BRW (fixed side), C-BUR (support side), BUR, BURM, BURR (support side), BTR, BTRM (support side with a retaining ring inside) | pp.808-809, p.802 |
+| No. | C-BRW: 6, 8S, 8, 10S, 10, 12; C-BUR: 6, 10, 12, 15, 20; BUR, BURM, BURR: 6, 10, 12, 15, 20, 25; BTR, BTRM: 6, 10, 12, 15, 20 | size tables |
+| -SET | C-BRW only: the fixed unit and the support unit of the SET table | p.809 |
+
+Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15S, 15 and 20 (the printed pilot D is wider than the
+flange or differs from the other tables of the same flange) and -SET on a support-side type.
+
+## misumi.cfu.cam-follower
+
+`{type}{d}-{D}`, for example `CFUR10-22`. Source: MISUMI FA catalog 2019 US, pp.1070 and 1071.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | crowned outer ring: CFUR, CFURS, CFURC (with seal), CFU, CFUS (without); flat: CFFR, CFFRS, CFFRC (with seal), CFR, CFRS (without) | p.1070 type tables |
+| d-D | 5-13, 6-16, 8-19, 10-22, 10-26 | p.1070 size tables |
+
+Refused: any other d or D (with the printed list), CFUC and CFRC (the low dust form is printed with a seal only), and d 12 and above,
+which p.1071 changed to new part types (named in the refusal, not modeled).
+
+## misumi.hinge.leaf-hinge
+
+`{type}{No.}`, for example `SHPSNA6`, `HHPNL6`, `HHPNRK-B8-45` or `HHPNDLK845-5`. Source: MISUMI FA catalog 2019 US, pp.2940 and 2941.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SHPSNA, SHHPSZ (no hand); left-hand HHPNL, HHPNLK, HHPNLK-B, HHPNLK-S, HHPNDLK; right-hand HHPNR, HHPNRK, HHPNRK-B, HHPNRK-S, HHPNDRK | the type tables |
+| No. | SHPSNA, HHPNL, HHPNR: 5, 6, 8; SHHPSZ: 6, 8, 8-45; HHPNLK, HHPNRK with -B and -S: 5-25, 6, 8, 8-45; HHPNDLK, HHPNDRK: 6-5, 8-5, 845-5, 8-6, 845-6 | the size tables |
+
+Left-hand: seen from the front with the pin pointing up, the left half carries the pin. Refused: any No. the page does not print for the type
+(the refusal names the printed list, the type that has the size, or the code with the hyphen in its place), and the alterations -SET and -SST
+(screws and nuts are not modeled; the refusal names the hinge alone).
+
+## misumi.mts.lead-screw
+
+`{type}{D}-{L}-F{F}-R{R}-T{T}-Q{Q}-S{S}-E{E}`, with `-X{X}` on the A types, for example `MTSRK16-456-F37-R10-T20-Q12-S10-E9`; on the B types
+`{type}{D}-{L}-F{F}-E{E}-G{G}-V{V}-S{S}-R{R}-X{X}`, for example `MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200`. Source: MISUMI FA catalog 2019 US,
+pp.826 and 827.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | right-hand MTSRK, MTSBRK, RMTSRK, MTSTRK; left-hand MTSLK, MTSBLK, RMTSLK, MTSTLK; both hands MTSWKA/B, MTSBWKA/B, RMTSWKA/B, precision MTSYKA/B, MTSBYKA/B | p.826 type table |
+| D | 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50; fewer for the RMTS, MTST and Y types | p.826 size tables and notes |
+| L | whole mm, overall; 80 to 1000 (D 12, 14), 100 to 1200 (16), 150 to 1200 (18 to 28), 200 to 1200 (32 to 50); RMTS types to 1000 | p.826 size tables |
+| R, Q, V | the step diameters printed for D | p.826 size tables |
+| E | whole mm, Q/2 to Q - 1 (V on the B types) | p.826 size tables |
+| F, G, T, S | whole mm, 2 to 5 x the diameter of the same step; one-thread types 7 x below 10 mm | p.826 size tables |
+| X | whole mm, 50 to 460 (D 12, 14) or 560 less F and G; precision types 485 or 585 | p.826 size table |
+
+Refused: values the page does not print (the refusal names the list or the range), a code that leaves no thread, the types without A or B, and
+every alteration of p.827 (printed, not modeled).
+
+## misumi.sselb.miniature-guide
+
+`{type}[-MX]{H}[{grease}]-{L}[-{alteration}]`, for example `SSELB10-275`, `SSEL2BL16-450-MC` or `SSELB10L-75`. Source: MISUMI FA catalog 2019 US,
+pp.620 and 621 (newest file, January 2020), 608 and 609.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SSELB (1 block), SSEL2B (2 blocks), SSELBL and SSEL2BL (the same, rail cut to length); each also with V (precision grade) or Z (standard grade, slight clearance) | p.620 |
+| MX | lubrication unit, H 10 to 20 | p.620 |
+| H | 6 (high grade only), 8, 10, 13, 16, 20 | p.620 |
+| grease | L or G, not with MX | pp.608, 621 |
+| L | whole mm inside the range printed for H and the number of blocks; SSELB and SSEL2B types in steps of the hole pitch F, SSELBL and SSEL2BL types in 1 mm steps as listed on p.608 | pp.608, 620, 621 |
+| alteration | MC (tapped rail holes); LLC, RLC (rail end cut: H 10, 13, 16, not for the types cut to length); B3, B4 (3 or 4 blocks on a 1-block type, B4 from H 10) | p.621 |
+
+Refused: more than one alteration, WC (two matched rails), the plated RSELB types, and the carbon steel SELB types, which the newest file of p.620
+no longer prints. The refusal names the stainless steel code with the same dimensions.
 
 ## misumi.cbbt.cover-screw
 
@@ -147,6 +371,47 @@ not print, with the printed list or range and the near code (`GUTBG5-16-3`: did 
 Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
 modeled; the refusal names the nut alone).
 
+## misumi.mts.lead-screw-nut
+
+`{type}{d}`, for example `MTSPFR20` or `MTSQR32`. Source: MISUMI FA catalog 2019 US, pp.836 and 837.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTSPFR, MTSPFL, MTSPNR, MTSQR, MTRFR, MTXFR; the hand is the last letter | pp.836, 837 headings |
+| d | the screw size in mm, per type: the sizes of its dimension table (MTSPFL and MTSPNR from 14) | the dimension tables |
+
+Refused: MTSER (S is labeled and has no printed value), MTBLR (anti-backlash, not modeled), MTSFR (the page lists MTRFR), left-hand
+spellings the page does not list, and any d without a row (the refusal names the printed list).
+
+## misumi.sntrc.nut
+
+`{type}{M}`, `{type}{M}-{L}` (NTFL, NTFLS) or `{type}{M}-{D}-{T}` (FRNT, FRNTS), for example `SNTRC5`, `NTFL6-10` or `FRNT8-30-10`. Source:
+MISUMI FA catalog 2019 US, pp.2430 and 2431.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SNTRC, SNTRCS, PACK-SNTRC, PACK-SNTRCS, FNT, NT, SNT, NTFL, NTFLS, FRNT, FRNTS (p.2430); FRNUT, FRSNUT, RBNT, RNSB, RNSM, RNLB, RNLM, CRNT, CRNTS, SCRNT, SCRNTS (p.2431) | type tables |
+| M | the sizes printed for the type; CRNTS, SCRNT and SCRNTS only 10, 12 and 16 | size tables |
+| L | NTFL and NTFLS: 1 mm steps inside the range printed for M | configurable length table |
+| D, T | FRNT and FRNTS: the one D and the two T printed for M | knurled table |
+
+Refused: any size, length, D or T the pages do not print (the refusal names the printed values). A missing hyphen is answered with the code.
+
+## misumi.shsp.bottom-mount-support
+
+`{type}{D}-{H}` or, with the altered mounting height, `{type}{D}-HC{height}`, for example `SHSPB10-25`, `SHSPBN16-30`, `SHSWB8-30` or
+`SHSPB25-HC31.5`. Source: MISUMI FA catalog 2019 US, pp.320 (split) and 321 (side slit).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | split: SHSPB, SHSPM, SHSPS, SHSPA, SHSPK; split, wide: SHSPBN, SHSPMN, SHSPSN; side slit: SHSWB, SHSWM, SHSWS, SHSWA | pp.320, 321 |
+| D | 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40; the wide type without 8, 13 and 18 | the size tables |
+| H | the heights printed for D: 25, 30 up to D 13; 25, 30, 40 for D 15 and 16; 30, 40, 50 for D 18 to 25; 40, 50, 60 from D 30 | the size tables |
+| HC | 0.1 mm steps, more than the lowest and less than the highest H of D; not for the wide type | Part Number Alterations |
+
+Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
+of its range, HC on the wide type, and types the page does not print, such as SHSPAN or SHSWK (the refusal names the nearest type).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
@@ -162,6 +427,36 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
+
+## misumi.sbpp.set-screw
+
+`{type}{M}-{L}` for a screw, `{type}{M}` for a crush pad, for example `SBPP10-50`, `CBPP3-10` or `SEPN5`. Source: MISUMI FA catalog
+2019 US, p.2410.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | set screws SBPP, SBCP, SBCT and stainless SBPPS, SBCPS, SBCTS; cap set screws CBPP, CBCP, CBPPS, CBCPS; pads SEPN, SEPNS, PACK-SEPN, PACK-SEPNS | p.2410 |
+| M | set screws 3 to 12 (SBCT and SBCTS from 5); cap set screws 3 to 8; pads 3 to 12 (SEPNS 3 to 6) | p.2410 |
+| L | the listed lengths of the size; those in parentheses for SBPP and SBCP only | p.2410 |
+
+Refused: any M or L the page does not list for the type (the refusal names the printed list). A missing hyphen is answered with the code.
+
+## misumi.mssr.slide-screw
+
+`MSSRA{D}{lead}-{L}-S{S}-Q{Q}`, `MSSRW{D}{lead}-{L}-F{F}-V{V}-S{S}-Q{Q}`, `MSSR{D}{lead}-{L}`, `MSSRN{D}{lead}` and `MSSRH{No}`, for
+example `MSSRA812-300-S10-Q5`, `MSSRW1202-250-F20-V6-S8-Q6`, `MSSR812-300`, `MSSRN812` and `MSSRH8`. Source: MISUMI FA catalog 2019 US,
+pp.850 and 851.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D and lead | 401, 402, 601, 602, 609, 618, 801, 802, 812, 824, 1002, 1015, 1030, 1202, 1218, 1236 | tables, pp.850 and 851 |
+| L | whole mm in the range of the size, from 30, 40 or 50 to 150 ... 550 mm | tables, pp.850 and 851 |
+| V, Q | the printed journal diameters of the size, 2.5 to 9 | p.850 table |
+| F, S | whole mm, 2 to 3, 4 or 5 times V or Q as printed for the size; with leads 12 and 24 and V or Q 4, at most 11 | p.850 table and footnote |
+| No. | bracket 6, 8, 10, 12 | p.851 bracket table |
+
+Refused: anything the page does not print (the refusal names the printed list or range), steps that leave less thread than the nut
+length A, and the alterations of p.850 (AC, AQ, SC, SQ, SW, SY, MC, MQ, BV, BC, ZC, ZQ, KV, KC and their extra letters), not modeled.
 
 ## misumi.sfa.stepped-shaft
 
@@ -181,3 +476,147 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.fxca.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>][-YKC][-WSC]`, for example `FXCA12-12-F15-G6` or `LXNCA20-25-F30-G10-N40`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCA, PFXCA, SFXCA, HFXCA (D from 6), FXNCA, PFXNCA, SFXNCA; stepped FXDA, PFXDA, SFXDA; hex LXCA, PLXCA, SLXCA, LXNCA, PLXNCA (No. 3 to 15), SLXNCA | pp.920-921 |
+| No. | 3 to 30; `A` sizes of the printed list (hex only 20A to 30A) | tables |
+| Y, F, G | whole mm in the range of the No. and collar | tables |
+| N | whole mm; required by the thread length configurable types and refused by the others | tables |
+| YKC | Y tolerance only, same shape | p.921 |
+| WSC | four wrench flats, standard and stepped | p.921 |
+
+Refused: SET (the ring has no printed dimensions), every other alteration, SLXNC and HFXNCA.
+
+## MISUMI toothed idlers (`misumi.agtf.toothed-idler`)
+
+`{type}{teeth}{belt}` with a center bearing and `{type}{teeth}-{belt}-{d}` with a bearing on both sides, for example `AGTF40GT2060` and
+`AGTFW30-GT2060-5`. Source: MISUMI FA catalog 2019 US, p.1425.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | AGTF, BGTF (center bearing), AGTFW, BGTFW (both sides) | p.1424 |
+| teeth, belt | the printed pairs of each type; GT2, GT3 and GT5 belts (the generator's README) | p.1425 |
+| d | both sides only: the one shaft diameter printed for the size | p.1425 |
+
+Refused as not modeled: the alterations FC, NFC, LFC and RFC, and the 8YU belts of the same tables.
+
+## misumi.se.cable-carrier
+
+`<type>-<No.>-<bending radius>-<links>`, for example `SE14F-3-048-20`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SE (slit on the outer circumference) or SZ (inner) with 045F, 08F, 14F or 16F | p.740 |
+| No. | 045F: 16; 08F: 16, 20, 30, 40, 50; 14F: 2, 3, 4; 16F: 2, 3, 4 | p.741 |
+| bending radius | three digits, the list of the series; it does not change the straight solid | p.741 |
+| links | 1 to the printed number for the series and radius, no leading zero | p.741 |
+
+Refused: SE200F, SZ200F, SE300F and SZ300F (two bracket holes have no printed places), and SE14F-1 and SZ14F-1 (no F is printed).
+
+## misumi.bsq.support-unit
+
+`<type><No.>` for a square support unit, fixed side, for example `BSQM8`, `BSV10S` or `BSWD1022`. Source: MISUMI FA catalog 2019 US, pp.796-797.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `BSQ`, `BSQM`, `BSV`, `BSVM`, `BSA`, `BSAM`, `BSWG`, `BSWGN`, `BSWD` | type tables |
+| No. | the numbers each type's size table lists (see the generator's README); no other size and no option | pp.796-797 size tables |
+
+Refused: an unlisted No. (with the near listed one where there is one, such as `BSV8` for `BSV8S`) and any suffix.
+
+## misumi.fxhc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-MA<size>[-YKC][-WSC][-APC]`, `MSC<size>` in place of `MA<size>` for fine thread, for example `FXHC15-20-F22-MSC15-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | FXHC, PFXHC, SFXHC (standard), FXJC, PFXJC, SFXJC (stepped), LXHC, PLXHC, SLXHC (hex) | pp.930-931 |
+| No. | the rows of the type's table; a dash in a type's column is refused | pp.930-931 |
+| Y, F | 1 mm steps within the range of the row, and Y + F at least the Table 1 value of the tapped hole | pp.930-931 |
+| size | the sizes of the row; 15 and 25 are fine thread only (MSC); no fine thread 16 or 24 | pp.930-931 |
+| options | YKC, WSC (not hex), APC, each once | p.931 |
+
+## misumi.mtwz.support-unit
+
+`MTWZ[-{plate}]{Q}[-SET]` or `MTUZ{Q}`, for example `MTWZ15`, `MTWZ-CP15-SET` or `MTUZ10`. Source: MISUMI FA catalog 2019 US, pp.822
+and 823.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTWZ (fixed side unit with collar and bearing nut), MTUZ (support side unit) | pp.822, 823 |
+| plate | none, S (stop plate), CP (with a compact indicator mount), LP (with a large indicator mount, Q 12 and 15) | pp.822, 823 |
+| Q | 8, 10, 12, 15 | size tables |
+| SET | on MTWZ: with the support side unit | p.823 |
+
+Refused: other Q values, `MTWZ-LP8` and `MTWZ-LP10` (the printed large plate does not fit them), `-SET` on MTUZ (the set is ordered from
+the fixed side), and a code with a missing or extra hyphen (the refusal names the right code).
+
+## misumi.msv.dowel-pin
+
+`{type}{D}-{L}`, for example `MSV2-6` or `MSTM8-30`. Source: MISUMI FA catalog 2019 US, pp.2450 and 2451.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MSV, MSVC (solid); MSTP, MSTPC, MSTPCS (tapped, rounded end); MST, MSTM, MSTMS (tapped, chamfered); THS, THSS (hollow); MTT (taper) | drawings and type tables |
+| D | the sizes printed for the type, from 1 to 20 | size tables |
+| L | a length printed in the row of the type and D, from 5 to 80 | size tables |
+
+Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
+
+## misumi.sdsj.d-cut-collar
+
+`{type}{D}-{B}`, for example `SDSJ16-8` or `SSCDNJ30-12`. Source: MISUMI FA catalog 2019 US, p.360.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SDSJ, PSDSJ, SSCDSJ (slit); SDNJ, PSDNJ, SSCDNJ (split) | type tables |
+| D | 10, 12, 15, 16, 20, 25, 30 | size table |
+| B | 8 (D 10 to 20), 10 (D 25), 12 (D 30) | size table |
+
+Refused: any other D or B. A code without B or without a hyphen is answered with the real code.
+
+## misumi.cpdw.disc-coupling
+
+`<type><D>-<d1>-<d2>` for a clamping disc coupling, for example `CPDW40-12-14` or `CPDD40-LDC8.5-14`. Source: MISUMI FA catalog 2019 US, p.1096.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `CPDW`, `CPDT` (hubs of one diameter), `CPDD`, `CPDS` (flanged hubs) | p.1096 |
+| D | 19, 25, 32, 40, 50 (`CPDW`, `CPDT`); 32, 40, 50, 63 (`CPDD`, `CPDS`) | p.1096 size tables |
+| d1, d2 | a bore the size table lists for D, written as printed, or `LDC<size>` / `RDC<size>` in 0.1 mm steps inside the printed range; d1 ≤ d2 | p.1096 |
+
+Refused: an unlisted D or bore (naming the printed list and, inside the range, the `LDC` or `RDC` spelling), d1 larger than d2 (with the
+swapped code), `LDC` in the second place or `RDC` in the first, and the keyways `LK` and `RK` as not modeled.
+
+## misumi.nhxc.countersunk-magnet
+
+`<type><A>-<T>`, for example `NHXCC8-3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | NHXCC, NHXCCH (round; H heat-resistant), NHXCS, NHXCSH (square) | p.2477 |
+| A-T | 8-2, 8-3, 10-3, 10-4, 12-3, 12-4.5, 15-3, 15-5, 20-4, 20-5.5, 25-4, 25-6 | p.2477 |
+
+A missing hyphen or a padded number (`8.0`) is refused with the code it stands for.
+
+## misumi.neth.circular-post
+
+`{type}{D}-{L}-F{F}[-G{G}][-SC{SC}]-M{M}-N{N}`, for example `ETKH15-210.5-F40-M6-N8` or `NETPS12-300-F40-G20-SC150-M8-N8`. Source: MISUMI FA
+catalog 2019 US, pp.2220 (one end threaded and one tapped, both ends threaded) and 2221 (both thread lengths configurable). L is the body
+only; SC runs from the body face at the M end.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | `NETH`, `ETKH`, `PETH`, `SETH`, `NETL`, `ETKL`, `PETL`, `SETL`, `PETP`, `SETP`, each with `S` for wrench flats, and `NETPS`, `ETKPS` | pp.2220, 2221 |
+| D | 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50; 35 and up only for types starting with N, E or P | pp.2220, 2221 |
+| L | the range of D; 0.1 mm steps, 0.5 mm for D 5, 35, 40, 50; on the pp.2220 types at least N x 3 + 2 | pp.2220, 2221 |
+| F, G | the range of D in 0.5 mm steps; G only on the pp.2221 types | pp.2220, 2221 |
+| SC | wrench flat types only, 0.5 mm steps, up to the printed maximum and L - l1; on the pp.2220 types W - N at least 2 when L - SC is N x 3 or less | pp.2220, 2221 |
+| M, N | the threads listed for D | pp.2220, 2221 |
+
+Refused as not modeled: the alterations FC, HL, LKC, ND and MD.

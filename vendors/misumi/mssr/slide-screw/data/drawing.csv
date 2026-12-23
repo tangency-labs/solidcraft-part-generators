@@ -1,0 +1,10 @@
+key,value,meaning,source,page,status
+fillet_step,0.3,R0.3 at the root of a journal,S850,850,labelled
+fillet_nut,0.2,R0.2 between nut body and flange,S850,850,labelled
+short_min,2,smallest F and S,S850,850,published
+strict_factor,3,"footnote: below 3 x Q when V and Q = 4, leads 12 and 24",S850,850,published
+hole_angle,30,nut holes: degrees from the flange height direction,S850,850,labelled
+bracket_angle,30,bracket M holes: degrees from the width direction,S850,851,labelled
+recess,0.5,depth of the recess in the bracket top face,S850,851,labelled
+bore_upper,0.5,upper deviation of the bracket bore D,S850,851,labelled
+bore_lower,0.2,lower deviation of the bracket bore D,S850,851,labelled

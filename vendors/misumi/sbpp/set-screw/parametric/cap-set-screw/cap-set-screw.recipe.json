@@ -1,0 +1,316 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "CBPP",
+    "unit": "text",
+    "comment": "Ordering type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "3",
+    "unit": "text",
+    "comment": "Thread size M as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length_code",
+    "expression": "10",
+    "unit": "text",
+    "comment": "Printed L as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "Printed L: the threaded body, without the soft tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Head diameter A"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Head height E"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_d",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_d",
+    "expression": "1.5",
+    "unit": "mm",
+    "comment": "Tip diameter d"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_s",
+    "expression": "0.5",
+    "unit": "mm",
+    "comment": "Tip protrusion S beyond L"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_af",
+    "expression": "2.5",
+    "unit": "mm",
+    "comment": "Hex socket B across flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "socket_depth",
+    "expression": "1.2",
+    "unit": "mm",
+    "comment": "Not printed: scaled from the drawing (appearance, approximate)"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Cap set screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-head_h",
+      0
+     ],
+     [
+      "-head_h",
+      "head_d/2"
+     ],
+     [
+      0,
+      "head_d/2"
+     ],
+     [
+      0,
+      "thread_d/2"
+     ],
+     [
+      "length",
+      "thread_d/2"
+     ],
+     [
+      "length",
+      "tip_d/2"
+     ],
+     [
+      "length+tip_s",
+      "tip_d/2"
+     ],
+     [
+      "length+tip_s",
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Profile",
+    "axis": "X",
+    "angle": "360 deg",
+    "name": "Revolve",
+    "body_name": "Cap set screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SocketSection",
+    "offset": "-head_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "socket_af/2"
+     ],
+     [
+      "-socket_af/sqrt(3)",
+      0
+     ],
+     [
+      "-socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ],
+     [
+      "socket_af/(2*sqrt(3))",
+      "-socket_af/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "socket_depth",
+    "operation": "cut",
+    "name": "HexSocket"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "part_type",
+     "size_code",
+     "length_code",
+     "length",
+     "head_d",
+     "head_h",
+     "thread_d",
+     "tip_d",
+     "tip_s",
+     "socket_af",
+     "socket_depth"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M3",
+    "values": {
+     "param:head_d": "5.5",
+     "param:head_h": "3",
+     "param:thread_d": "3",
+     "param:tip_d": "1.5",
+     "param:tip_s": "0.5",
+     "param:socket_af": "2.5",
+     "param:socket_depth": "1.2"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M4",
+    "values": {
+     "param:head_d": "7",
+     "param:head_h": "4",
+     "param:thread_d": "4",
+     "param:tip_d": "2",
+     "param:tip_s": "1",
+     "param:socket_af": "3",
+     "param:socket_depth": "1.8"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M5",
+    "values": {
+     "param:head_d": "8.5",
+     "param:head_h": "5",
+     "param:thread_d": "5",
+     "param:tip_d": "3",
+     "param:tip_s": "1",
+     "param:socket_af": "4",
+     "param:socket_depth": "1.8"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M6",
+    "values": {
+     "param:head_d": "10",
+     "param:head_h": "6",
+     "param:thread_d": "6",
+     "param:tip_d": "4",
+     "param:tip_s": "1",
+     "param:socket_af": "5",
+     "param:socket_depth": "2.1"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "M8",
+    "values": {
+     "param:head_d": "13",
+     "param:head_h": "8",
+     "param:thread_d": "8",
+     "param:tip_d": "6",
+     "param:tip_s": "2",
+     "param:socket_af": "6",
+     "param:socket_depth": "3"
+    }
+   }
+  }
+ ]
+}

@@ -20,12 +20,12 @@ pattern = '{bulk: PACKHNTU6|PACKSHNTU6|PACKHNTU8}\-{m}'
 
 [rows."6"]
 source = "S5"
-page = "2019 US catalog"
+page = "2019 US p.2757"
 status = "needs_review"
 note = "Printed dimensions; outline and omitted ball mechanism require review"
 
 [rows."8"]
-source = "S5"
-page = "2019 US catalog"
+source = "S6"
+page = "2019 US p.2797"
 status = "needs_review"
 note = "Printed dimensions; outline and omitted ball mechanism require review"

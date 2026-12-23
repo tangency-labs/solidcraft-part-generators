@@ -1,0 +1,4 @@
+key,mass_grams,rating
+HHPT 3,15,"rated torque 0.35 N m (3.4 kgf cm) for one hinge, +40 to -20 percent"
+HHPT 7,28,"rated torque 0.7 N m (6.9 kgf cm) for one hinge, +40 to -20 percent"
+HHPT 15,64,"rated torque 1.5 N m (14.7 kgf cm) for one hinge, +40 to -20 percent"

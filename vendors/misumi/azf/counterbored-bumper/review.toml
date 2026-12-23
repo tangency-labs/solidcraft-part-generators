@@ -1,0 +1,72 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "c969a84daccd977f4fa34cacc24770c7ee18ab7b"
+sources_hash = "sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a40c3681"
+method = "Second reading of 2019 US pp.2580-2581 from the page renders before the writer's notes."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "16 types with material, hardness and color match the two type tables; AZFAN is gray."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Six D ranges with V, H and L ends match on p.2580 and p.2581."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "G 3 to 90, D - 4 up to L - H 30, D - 6 above; the small figures show L - H as the counterbore depth. G wider than V rests on the name, the drawings and H ending on the counterbore floor."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "For V2, H 50 at most, on all three figures."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Vulkollan D 80 and L 50 at most."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Extension lines: H runs from the bottom end face to the step, so it is the material under the counterbore."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Tolerance tables of the three figures match data/tolerances.csv."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "N or B for ether and ester types only."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "All eight collar rows and the No. 10 note match, merged cells included."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Flange at one end; T, H and L as recorded. The page prints no pairing of collar and bumper beyond matching the counterbored hole."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "D 0/-0.2 and H +0.2/0."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Three materials and surfaces match."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Both part number examples match."

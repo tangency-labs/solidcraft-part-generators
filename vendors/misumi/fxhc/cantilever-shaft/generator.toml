@@ -1,0 +1,58 @@
+id = "misumi.fxhc.cantilever-shaft"
+name = "MISUMI cantilever shafts, bolt mount with threaded end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXHC12-20-F30-MA8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXHC", "FXJC", "LXHC"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "bolt mount shaft", "tapped mount", "threaded end"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxhc-shaft"
+generator  = "fxhc-shaft"
+pattern    = '^(?P<type>FXHC|PFXHC|SFXHC)(?P<rest>\d+A?-\d+-F\d+-(?:MA|MSC)\d+(?:-YKC|-WSC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXHC12-5-F15-MA8", "FXHC15-20-F22-MSC15-APC", "SFXHC10-20-F30-MA6-YKC-WSC"]
+negative_examples = ["FXHC12-5-F15", "FXJC12-20-F15-MA8", "FXHC12-5-F15-MA8-SET"]
+
+[[declares.matches]]
+id         = "fxjc-shaft"
+generator  = "fxjc-shaft"
+pattern    = '^(?P<type>FXJC|PFXJC|SFXJC)(?P<rest>\d+A?-\d+-F\d+-(?:MA|MSC)\d+(?:-YKC|-WSC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXJC12-20-F30-MA8", "PFXJC8-20-F30-MA6-APC"]
+negative_examples = ["FXJC12-20-F30", "FXHC12-20-F30-MA8"]
+
+[[declares.matches]]
+id         = "lxhc-shaft"
+generator  = "lxhc-shaft"
+pattern    = '^(?P<type>LXHC|PLXHC|SLXHC)(?P<rest>\d+A?-\d+-F\d+-(?:MA|MSC)\d+(?:-YKC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["LXHC10-20-F35-MA6", "SLXHC25A-20-F30-MSC25-APC"]
+negative_examples = ["LXHC10-20-F35-MA6-WSC", "LXHC10-20-F35"]
+
+[inputs]
+part_type = { choices = ["FXHC", "PFXHC", "SFXHC", "FXJC", "PFXJC", "SFXJC", "LXHC", "PLXHC", "SLXHC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic: no helix is cut. The bore of the tapped hole has a tap drill size that the page does not print, and a flat bottom: the drawn drill point has no size.",
+  "The thread undercut has the middle of the printed g and f ranges; its radius r, the chamfer at the thread end and the R1max at the boss of the stepped type are left out.",
+  "With APC the depth of the tapped hole, M x 1.5, is taken from the face of the added pilot, as the alteration figure draws it; the figure dimensions no depth.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, material and mass are stated or left out and never checked."
+]

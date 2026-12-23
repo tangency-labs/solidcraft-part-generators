@@ -1,0 +1,47 @@
+format = "solidcraft-generator/2"
+id = "taper-pin"
+name = "MISUMI MTT taper pins, one end tapped"
+license = "CC0-1.0"
+model = "taper-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MTT"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."MTT8"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MTT10"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MTT12"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MTT13"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"
+
+[rows."MTT16"]
+source = "S1"
+page = "2019 US p.2451"
+status = "needs_review"
+note = "Printed D, chamfer lengths and lengths, thread and its depth; tap drill not printed"

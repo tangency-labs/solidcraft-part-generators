@@ -1,0 +1,13 @@
+[[rows]]
+designs = ["fine-u-nut"]
+data = "sizes.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+thread_d = "M"
+outer_d = "D"
+face_d = "D1"
+slot_d = "d"
+slot_w = "S"
+height = "H"
+body_h = "h"

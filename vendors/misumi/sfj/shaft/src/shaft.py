@@ -1,4 +1,5 @@
 """Independent US catalog reader. Dimensions are read from data, never design tables."""
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from decimal import Decimal
@@ -273,12 +274,16 @@ def parse_straight(code, typ, size, length, alt):
                 raise ValueError('A and E must be 0 or >=2; machined areas require >2 mm separation (US p.203)')
     return Shaft(code, typ, size, float(value), precision, flat_at, cut, start, end)
 
+# The C- (Economy) names of this series' own types, listed once in the design that reads them.
+_C_FIELDS = tomllib.loads((Path(__file__).resolve().parent.parent / 'parametric/straight-shaft/generator.toml').read_text())['parameters']
+C_TYPES = tuple(v for key in ('c_type',) for v in _C_FIELDS[key]['values'])
+
 def parse(code, **opts):
     return hyphen.parse(code, read_code, NotPrinted)
 
 def read_code(code):
     code = code.strip().upper()
-    if code.startswith(('E-', 'C-')):
+    if code.startswith('E-') or code.startswith(C_TYPES):
         row = REFUSALS.get(code, {})
         message = 'not sold on MISUMI US (2019 US catalog)'
         if row.get('standard', 'NONE') != 'NONE':

@@ -1,0 +1,26 @@
+== SCRNT16
+PASS      one closed body                                         spec         1  got          1           [S1 2019 US p.2431]
+PASS      box X from                                              spec       -19  got   -19.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box X to                                                spec        19  got    19.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y from                                              spec       -19  got   -19.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y to                                                spec        19  got    19.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z from                                              spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z to                                                spec        12  got    12.0000  +-0.002  [S1 2019 US p.2431]
+PASS      first face (chamfer C)                                  spec     863.9  got   863.9380  +-0.01   [S1 2019 US p.2431]
+PASS      far face (chamfer C)                                    spec     863.9  got   863.9380  +-0.01   [S1 2019 US p.2431]
+PASS      wrench hole +X: flat bottom at b from the rim           spec     37.39  got    37.3928  +-0.01   [S1 2019 US p.2431]
+PASS      wrench hole +Y: flat bottom at b from the rim           spec     37.39  got    37.3928  +-0.01   [S1 2019 US p.2431]
+PASS      wrench hole -X: flat bottom at b from the rim           spec     37.39  got    37.3928  +-0.01   [S1 2019 US p.2431]
+PASS      wrench hole -Y: flat bottom at b from the rim           spec     37.39  got    37.3928  +-0.01   [S1 2019 US p.2431]
+PASS      d wrench holes on the X axis                            spec       6.9  got     6.9000  +-0.002  [S1 2019 US p.2431]
+PASS      d wrench holes on the Y axis                            spec       6.9  got     6.9000  +-0.002  [S1 2019 US p.2431]
+PASS      four M6 side threads at 45 degrees to the wrench holes  spec [45, 45, 135, 135]  got [45, 45, 135, 135]           [S1 2019 US p.2431]
+PASS      M1 tap drill, diagonal 1                                spec         5  got     5.0000  +-0.002  [S1 2019 US p.2431]
+PASS      M1 tap drill, diagonal 2                                spec         5  got     5.0000  +-0.002  [S1 2019 US p.2431]
+PASS      bore under the thread (tap drill)                       spec        14  got    14.0000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
+PASS      one M16 thread                                          spec         1  got          1           [S1 2019 US p.2431]
+PASS      thread from                                             spec         0  got    -0.0000  +-0.01   [S1 2019 US p.2431]
+PASS      thread to                                               spec        12  got    12.0000  +-0.01   [S1 2019 US p.2431]
+GAP       knurl                                                   spec     drawn  got          -           [S1 2019 US p.2431] no printed size; not modeled
+GAP       drill point of the wrench holes                         spec     drawn  got          -           [S1 2019 US p.2431] no printed size; not modeled
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

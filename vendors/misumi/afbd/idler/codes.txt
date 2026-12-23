@@ -1,0 +1,111 @@
+# Every one of the 40 sizes once without flanges and once with them.
+AFBD9-20
+AFDF9-20
+AFBD9-25
+AFDF9-25
+AFBD10-25
+AFDF10-25
+AFBD11-25
+AFDF11-25
+AFBD11.5-25
+AFDF11.5-25
+AFBD14-30
+AFDF14-30
+AFBD15-30
+AFDF15-30
+AFBD16-40
+AFDF16-40
+AFBD19-30
+AFDF19-30
+AFBD19-35
+AFDF19-35
+AFBD19-45
+AFDF19-45
+AFBD22-35
+AFDF22-35
+AFBD22-45
+AFDF22-45
+AFBD26-40
+AFDF26-40
+AFBD26-45
+AFDF26-45
+AFBD26-50
+AFDF26-50
+AFBD9-15
+AFDF9-15
+AFBD9-20W
+AFDF9-20W
+AFBD11-15
+AFDF11-15
+AFBD11-20
+AFDF11-20
+AFBD11.5-15
+AFDF11.5-15
+AFBD11.5-20
+AFDF11.5-20
+AFBD15-20
+AFDF15-20
+AFBD15-25
+AFDF15-25
+AFBD19-25
+AFDF19-25
+AFBD19-30W
+AFDF19-30W
+AFBD22-25
+AFDF22-25
+AFBD22-35W
+AFDF22-35W
+AFBD26-40W
+AFDF26-40W
+AFBD26-45W
+AFDF26-45W
+AFBD27-60
+AFDF27-60
+AFBD32-45
+AFDF32-45
+AFBD32-65
+AFDF32-65
+AFBD37-55
+AFDF37-55
+AFBD37-65
+AFDF37-65
+AFBD45-70
+AFDF45-70
+AFBD49-60
+AFDF49-60
+AFBD49-70
+AFDF49-70
+AFBD58-60
+AFDF58-60
+AFBD59-70
+AFDF59-70
+# Every other type at the smallest and the largest size it is offered in.
+BFBD9-25
+BFBD26-50
+MFBD9-25
+MFBD26-50
+SFBD9-25
+SFBD26-50
+BFDF9-25
+BFDF26-50
+MFDF9-25
+MFDF26-50
+SFDF9-25
+SFDF26-50
+# Refused, with the reason both readers give.
+!AFBD12-25  # AFBD12-25: W 12 mm is not listed (2019 US catalog p.1428); listed: 9, 10, 11, 11.5, 14, 15, 16, 19, 22, 26, 27, 32, 37, 45, 49, 58, 59
+!AFBD9-30  # AFBD9-30: 30 is not listed for W 9 mm (2019 US catalog p.1428); listed: 15, 20, 20W, 25
+!AFDF26-55  # AFDF26-55: 55 is not listed for W 26 mm (2019 US catalog p.1428); listed: 40, 40W, 45, 45W, 50
+!AFBD11-20W  # AFBD11-20W: 20W is not listed for W 11 mm (2019 US catalog p.1428); listed: 15, 20, 25; did you mean AFBD11-20?
+!AFBD11-25W  # AFBD11-25W: 25W is not listed for W 11 mm (2019 US catalog p.1428); listed: 15, 20, 25; did you mean AFBD11-25?
+!AFBD27-60W  # AFBD27-60W: 60W is not listed for W 27 mm (2019 US catalog p.1428); listed: 60; did you mean AFBD27-60?
+!BFBD9-20  # BFBD9-20: this size is not offered as BFBD, only as AFBD (2019 US catalog p.1428); did you mean AFBD9-20?
+!SFDF26-45  # SFDF26-45: this size is not offered as SFDF, only as AFDF (2019 US catalog p.1428); did you mean AFDF26-45?
+!MFBD11-15  # MFBD11-15: this size is not offered as MFBD, only as AFBD (2019 US catalog p.1428); did you mean AFBD11-15?
+!BFDF9-20W  # BFDF9-20W: this size is not offered as BFDF, only as AFDF (2019 US catalog p.1428); did you mean AFDF9-20W?
+!AFBD920  # AFBD920: did you mean AFBD9-20?
+!AFDF11.525  # AFDF11.525: did you mean AFDF11.5-25?
+!AFBD9-020  # AFBD9-020: 020 is not listed for W 9 mm (2019 US catalog p.1428); listed: 15, 20, 20W, 25
+!TPBSN38-15  # TPBSN: resin idlers are not modeled, only the metal types AFBD, BFBD, MFBD, SFBD, AFDF, BFDF, MFDF, SFDF (2019 US catalog p.1429)
+!TPCFN50-31  # TPCFN: resin idlers are not modeled, only the metal types AFBD, BFBD, MFBD, SFBD, AFDF, BFDF, MFDF, SFDF (2019 US catalog p.1429)
+!AFBD9  # `AFBD9` is not a MISUMI AFBD and AFDF smooth idlers with bearings ordering code

@@ -49,6 +49,12 @@ PASS      tapped bore (10, -30): diameter of the M5 thread's hole = printed pilo
 PASS      tapped bore (-10, 30): diameter of the M5 thread's hole = printed pilot bore                           spec       4.2  got     4.2000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tapped bore (-10, -30): diameter of the M5 thread's hole = printed pilot bore                          spec       4.2  got     4.2000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tap L: M5 threads present                                                                              spec         4  got          4           [S2 p.757] 4 tapped hole(s) per end
+PASS      tap L: M5 on the bore at (10, 30)                                                                      spec         1  got          1           [S2 p.757]
+PASS      tap L: M5 on the bore at (10, -30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap L: M5 on the bore at (-10, 30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap L: M5 on the bore at (-10, -30)                                                                    spec         1  got          1           [S2 p.757]
 PASS      tap L: depth                                                                                           spec        15  got    15.0000  +-0.01   [S2 p.757 'M5 Depth 15']
+PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSP5-8040-800-LTP  got HFSP5-8040-800-LTP           [-]
-52/52 passed
+58/58 passed

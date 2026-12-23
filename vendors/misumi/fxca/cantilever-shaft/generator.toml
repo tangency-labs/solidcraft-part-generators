@@ -1,0 +1,58 @@
+id = "misumi.fxca.cantilever-shaft"
+name = "MISUMI cantilever shafts with pilot and retaining ring groove"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXCA12-12-F15-G6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXCA", "FXDA", "LXCA"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "threaded pilot", "retaining ring groove"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxca-shaft"
+generator  = "fxca-shaft"
+pattern    = '^(?P<type>FXCA|PFXCA|SFXCA|HFXCA|FXNCA|PFXNCA|SFXNCA)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-N\d+)?(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXCA12-12-F15-G6", "FXNCA20A-25-F30-G10-N40-WSC", "HFXCA6-12-F15-G5-YKC"]
+negative_examples = ["FXCA12-12-F15", "FXDA12-12-F15-G6", "FXCA12-12-F15-G6-SET"]
+
+[[declares.matches]]
+id         = "fxda-shaft"
+generator  = "fxda-shaft"
+pattern    = '^(?P<type>FXDA|PFXDA|SFXDA)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXDA12-12-F15-G6", "SFXDA10A-20-F30-G5-WSC"]
+negative_examples = ["FXDA12-12-F15-G6-N20", "FXCA12-12-F15-G6"]
+
+[[declares.matches]]
+id         = "lxca-shaft"
+generator  = "lxca-shaft"
+pattern    = '^(?P<type>LXCA|PLXCA|SLXCA|LXNCA|PLXNCA|SLXNCA)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-N\d+)?(?:-YKC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["LXCA12-12-F15-G6", "LXNCA20-25-F30-G10-N40"]
+negative_examples = ["LXCA12-12-F15-G6-WSC", "SLXNC12-12-F15-G6-N20"]
+
+[inputs]
+part_type = { choices = ["FXCA", "PFXCA", "SFXCA", "HFXCA", "FXNCA", "PFXNCA", "SFXNCA", "FXDA", "PFXDA", "SFXDA", "LXCA", "PLXCA", "SLXCA", "LXNCA", "PLXNCA", "SLXNCA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a cosmetic thread on a plain cylinder of the thread size: no helix is cut. The chamfer drawn at the thread end has no printed size and is left out.",
+  "The reliefs drawn where the pilot and the shaft meet the collar have no printed size: both shoulders are sharp. The stepped type prints a corner radius of R1 at most at the boss; it is left out.",
+  "The page says the standard and stepped types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The retaining ring is not included or drawn, and the SET alteration is refused. YKC changes only the Y tolerance.",
+  "Tolerances (g6 and the printed limits of d, Y, F, V and W), concentricity, perpendicularity, surface finish, heat treatment, material and mass are stated or left out and never checked."
+]

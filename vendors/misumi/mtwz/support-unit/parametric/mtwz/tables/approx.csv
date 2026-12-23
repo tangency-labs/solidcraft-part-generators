@@ -1,0 +1,7 @@
+name,value,source,page,status
+far_bore_ratio,0.76,S1,822,measured
+recess_add,3,S1,822,measured
+clamp_x,4.5,S1,822,measured
+pin_d,6,S1,822,measured
+clear_d,6.5,S1,822,measured
+support_gap,40,S1,822,approximate

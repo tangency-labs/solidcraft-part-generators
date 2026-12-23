@@ -67,3 +67,139 @@ anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "HR", "
 "P" = "P"
 "Es" = "E"
 "rail_kgm" = "Rail"
+
+[[table]]
+csv = "data/mgw_blocks.csv"
+source = "S4"
+page = 89
+pdf_page = 92
+key_template = "MGW{size}{block}"
+row_pattern = "MGW(?:2|3|7|9|12|14|15)[CH]"
+key_header = "Model"
+header_y = [217, 223]
+body_y = [0, 216]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(", "C0", "G", "Gn", "LMax", "Block", "Rail", "MR", "MP", "MY"]
+[table.rules.Gn]
+strip_prefix = ["Ø"]
+[table.rules.Gn.by_key.MGW14C]
+thread = "M"
+[table.rules.Gn.by_key.MGW14H]
+thread = "M"
+[table.rules.Gn.by_key.MGW15C]
+thread = "M"
+[table.rules.Gn.by_key.MGW15H]
+thread = "M"
+[table.rules.B]
+empty_dash = true
+[table.rules.H2]
+empty_dash = true
+[table.rules.G]
+empty_dash = true
+[table.header_bands]
+"Block" = [226, 228]
+"Rail" = [226, 228]
+"MR" = [226, 228]
+"MP" = [226, 228]
+"MY" = [226, 228]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"Lmax" = "LMax"
+"Mxl" = "Mxl"
+"H2" = "H2"
+"Gn" = "Gn"
+"G" = "G"
+"block_kg" = "Block"
+
+[[table]]
+csv = "data/mgw_rails.csv"
+source = "S4"
+page = 89
+pdf_page = 92
+key_template = "MGW{size}C"
+row_pattern = "MGW(?:2|3|7|9|12|14|15)[CH]"
+key_header = "Model"
+header_y = [217, 223]
+body_y = [0, 216]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(", "C0", "G", "Gn", "LMax", "Block", "Rail", "MR", "MP", "MY"]
+[table.rules.WB]
+empty_dash = true
+[table.header_bands]
+"Block" = [226, 228]
+"Rail" = [226, 228]
+"MR" = [226, 228]
+"MP" = [226, 228]
+"MY" = [226, 228]
+[table.columns]
+"WR" = "WR"
+"WB" = "WB"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+"rail_kgm" = "Rail"
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "cap_side"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "cap_top"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "cap_bottom"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "groove_r"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "groove_depth"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "groove_z"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_drawn.csv"
+column = "nipple_d"
+reason = "Measured from the p.89 end views, not a printed number."
+
+[[unchecked]]
+csv = "data/mgw_rails.csv"
+column = "max_std"
+reason = "p.85 Table 2-4-15 prints rails as columns with note marks on the numbers; read by hand."
+
+[[unchecked]]
+csv = "data/mgw_rails.csv"
+column = "max_len"
+reason = "p.85 Table 2-4-15 prints rails as columns with note marks on the numbers; read by hand."
+
+[[unchecked]]
+csv = "data/mgw_rails.csv"
+column = "max_len_carbon"
+reason = "p.85 Table 2-4-15 prints rails as columns with note marks on the numbers; read by hand."
+
+[[unchecked]]
+csv = "data/mgw_rails.csv"
+column = "steel"
+reason = "p.85 Table 2-4-15 prints rails as columns with note marks on the numbers; read by hand."

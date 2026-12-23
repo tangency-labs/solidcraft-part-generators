@@ -1,0 +1,482 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "d2284b2fdb00c15936691f99f5b067eb82541736"
+sources_hash = "sha256:4937220ccfa601d6406869a7376dcb43c60283114b9cf72beb1cb9973576dcea"
+method = "Rendered printed pp.133-135 and 137-149 of the pinned PDF and read the drawings and tables before opening the writer's notes. Compared all 1019 cells of the 42 block rows and their rail columns, and every value row of sources.toml, with the page text by script; weights, block lengths, T-rail holes and strip heights against the page images. Judged datums, sides and letters from the drawings: from the grease nipple end the step at T is on the left, CGH and CGL have a lower one on the right, CGW none. No model was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.133 fields and offered values agree; ZB, SP and UP on matched sets only (p.137). p.140 also labels the standard seals SS; p.133 says no symbol, so no +SS suffix."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.145 CGH H: agrees with the printed table."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.145 CGH H1: agrees with the printed table."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.145 CGH N: agrees with the printed table."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.145 CGH W: agrees with the printed table."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.145 CGH B: agrees with the printed table."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.145 CGH B1: agrees with the printed table."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.145 CGH C: agrees with the printed table."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.145 CGH L1: agrees with the printed table."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.145 CGH L: agrees with the printed table."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.145 CGH G: agrees with the printed table."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "K1 ends at the round port in the top of the end cap; used for the top port only."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "K2 is from the body end to the side port; used there."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "p.145 CGH T: agrees with the printed table."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "p.145 CGH H2: agrees with the printed table."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "p.145 CGH H3: agrees with the printed table."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "p.145 CGH nominal_M: agrees with the printed table."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "p.145 CGH tap_depth: agrees with the printed table."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "p.145 CGH block_kg: agrees with the printed table."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "p.146 CGL H: agrees with the printed table."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "p.146 CGL H1: agrees with the printed table."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "p.146 CGL N: agrees with the printed table."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "p.146 CGL W: agrees with the printed table."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "p.146 CGL B: agrees with the printed table."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "p.146 CGL B1: agrees with the printed table."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "p.146 CGL C: agrees with the printed table."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "p.146 CGL L1: agrees with the printed table."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "p.146 CGL L: agrees with the printed table."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "p.146 CGL G: agrees with the printed table."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "p.146 CGL K1: agrees with the printed table."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "p.146 CGL K2: agrees with the printed table."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "p.146 CGL T: agrees with the printed table."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "p.146 CGL H2: agrees with the printed table."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "p.146 CGL H3: agrees with the printed table."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "p.146 CGL nominal_M: agrees with the printed table."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "p.146 CGL tap_depth: agrees with the printed table."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "p.146 CGL block_kg: agrees with the printed table."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "p.147 CGW CA/HA H: agrees with the printed table."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "p.147 CGW CA/HA H1: agrees with the printed table."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "p.147 CGW CA/HA N: agrees with the printed table."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "p.147 CGW CA/HA W: agrees with the printed table."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "p.147 CGW CA/HA B: agrees with the printed table."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "p.147 CGW CA/HA B1: agrees with the printed table."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "p.147 CGW CA/HA C: agrees with the printed table."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "p.147 CGW CA/HA L1: agrees with the printed table."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "p.147 CGW CA/HA L: agrees with the printed table."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "p.147 CGW CA/HA G: agrees with the printed table."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "p.147 CGW CA/HA K1: agrees with the printed table."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "p.147 CGW CA/HA K2: agrees with the printed table."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "p.147 CGW CA/HA T: agrees with the printed table."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "p.147 CGW CA/HA T1: agrees with the printed table."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "p.147 CGW CA/HA H2: agrees with the printed table."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "p.147 CGW CA/HA H3: agrees with the printed table."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "p.147 CGW CA/HA nominal_M: agrees with the printed table."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "p.147 CGW CA/HA block_kg: agrees with the printed table."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "p.148 CGW CC/HC H: agrees with the printed table."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "p.148 CGW CC/HC H1: agrees with the printed table."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "p.148 CGW CC/HC N: agrees with the printed table."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "p.148 CGW CC/HC W: agrees with the printed table."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "p.148 CGW CC/HC B: agrees with the printed table."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "p.148 CGW CC/HC B1: agrees with the printed table."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "p.148 CGW CC/HC C: agrees with the printed table."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "p.148 CGW CC/HC C1: agrees with the printed table."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "p.148 CGW CC/HC L1: agrees with the printed table."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "p.148 CGW CC/HC L: agrees with the printed table."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "p.148 CGW CC/HC G: agrees with the printed table."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "p.148 CGW CC/HC K1: agrees with the printed table."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "p.148 CGW CC/HC K2: agrees with the printed table."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "p.148 CGW CC/HC T: agrees with the printed table."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "p.148 CGW CC/HC T1: agrees with the printed table."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "p.148 CGW CC/HC H2: agrees with the printed table."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "p.148 CGW CC/HC H3: agrees with the printed table."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "p.148 CGW CC/HC nominal_M: agrees with the printed table."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "p.148 CGW CC/HC block_kg: agrees with the printed table."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "p.145 Rail WR: agrees with the printed table."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "p.145 Rail HR: agrees with the printed table."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "p.145 Rail D: agrees with the printed table."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "p.145 Rail h: agrees with the printed table."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "p.145 Rail d: agrees with the printed table."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "p.145 Rail P: agrees with the printed table."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "p.145 Rail E: agrees with the printed table."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "p.145 Rail rail_kg_m: agrees with the printed table."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "p.149 T rail thread S (M size): agrees with the printed table."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "p.149 T rail thread depth h: agrees with the printed table."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "p.149 Rail height with cover strip Hc: agrees with the printed table."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "p.141 Overall block length, SS: agrees with the printed table."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "p.141 DD column agrees. p.140 t1 does not give the same sum at 30, 35 and 45; see the note on the row."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "p.141 Overall block length, DD+CS: agrees with the printed table."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "p.144 Rail length formula L = (n - 1) P + 2 E, maximum length 4000 mm: agrees with the printed table."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "Left step at T, right step lower (0.418 H), seen from the nipple end: agrees with the p.145 front view."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "Left step at T, right step lower (0.333 H): agrees with the p.146 front view."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "Step at T on the left only: agrees with the p.147 front view."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "Top half width 0.46 and waist 0.295 WR, waist from 0.44 to 0.73 HR: agrees with the p.149 end view."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "Two shallow grooves in the rail base on the p.145 front view; appearance size."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "The depth is not printed. It is the thread depth drawn in the p.148 views (top face to the start of the pocket, 8.32 pt) scaled by each printed dimension of that web: by H 0.1344 H, T 0.639 T, T1 0.493 T1, H2 0.717 H2, H3 0.778 H3, H less HR 0.398 (H - HR). Smallest per size, rounded down to 0.1 mm: 2.7 (H2), 2.6 (H2), 3.9 (H3), 4.8 (H2), 6.4 (all agree; the views are to scale for size 35), 6.0 (H2). This replaces 0.1345 H (3.23, 4.04, 4.84, 5.65, 6.46, 8.07). Pocket measures 1.32 to 1.40 M by the axis used; 1.34 kept. Second reading (2026-12-22, another agent): the six values recomputed from the p.148 vector lines (thread 8.32 pt, H2 11.6 pt) agree, and the data, design tables, recipes, reader and checker carry them."

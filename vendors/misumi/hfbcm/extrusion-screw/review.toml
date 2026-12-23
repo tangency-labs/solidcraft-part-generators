@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "0c5b3981c78628dc7a6062e842bebfa9195dc2a6"
+sources_hash = "sha256:5a5a220a5e78064c573be19be6ff5ae51aef57c75844f8c5e6027a450d677eb1"
+method = "Second reading. Rendered 2019_US_2860.pdf (pp.2860-2861, sha256 equal to sources.toml) and read the four drawings and all tables, single item and 500-piece pack, before opening the generator's data, checker or description. Typed every offered type, size and length from the images and compared by script: 118 single codes and 99 pack codes, the same set from the checker and the code reader, and every code up to M14 and 60 mm outside it refused with the same words; 145 recipe row values without a difference. Head diameter, height, socket, cone angle, thread length and the length datum were followed along their extension lines. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Types, materials, treatments and the HBCBM hardness as printed in the four type tables."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "45 degrees is marked at the outer corner of the head; either reading gives a 90 degree countersink. L starts at the head's end face, so it includes the head; E runs from that face to where the cone meets the thread diameter. A, E, B and pitch of M3 to M12 as printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All cells as printed; the thread length is 16 only for M5 at 35 to 45; HFBCM5-45 has a dash, no HFBMB of M10 is offered. HFBMB4-10 is offered singly."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All values and lengths as printed. L runs from the seat face, E from the head end to the seat, C from the head end to the socket floor."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "D, H and lengths as printed; D is the diameter at the seat, H from the top of the dome to the seat, L from the seat to the tip. The single item columns are headed with the flat head type names."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "As printed: HFBMB4-10 has no pack, SHFBS12-20 is not in the pack table, the SHCBM6 and HCBMB6 cells at 10 and 12 carry neither dot nor dash, and there is no button head pack."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page draws these features and gives no size; marked appearance and not checked against a printed value."

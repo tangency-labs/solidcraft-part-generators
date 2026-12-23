@@ -1,0 +1,23 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "AZC", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "size_code", "expression": "4A", "unit": "text", "comment": "Printed No."}},
+{"command": "parameters.add", "params": {"name": "bore_d", "expression": "4.5", "unit": "mm", "comment": "d, bore over the whole length; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "sleeve_d", "expression": "6.5", "unit": "mm", "comment": "D, outside of the sleeve; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "sleeve_l", "expression": "7", "unit": "mm", "comment": "H, sleeve without the flange; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "flange_t", "expression": "2", "unit": "mm", "comment": "T, flange thickness, from x = 0; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "flange_d", "expression": "8.5", "unit": "mm", "comment": "h, flange diameter; see sources.toml"}},
+{"command": "component.create", "params": {"name": "Bumper collar"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "CollarProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, "bore_d/2"], [0, "flange_d/2"], ["flange_t", "flange_d/2"], ["flange_t", "sleeve_d/2"], ["flange_t+sleeve_l", "sleeve_d/2"], ["flange_t+sleeve_l", "bore_d/2"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "CollarProfile", "axis": "X", "angle": "360 deg", "name": "CollarRevolve", "body_name": "Collar"}},
+{"command": "config.configure", "params": {"params": ["part_type", "size_code", "bore_d", "sleeve_d", "sleeve_l", "flange_t", "flange_d"], "features": []}},
+{"command": "config.row", "params": {"name": "3", "values": {"param:bore_d": "3.5", "param:sleeve_d": "5.5", "param:sleeve_l": "5", "param:flange_t": "2", "param:flange_d": "7.5"}}},
+{"command": "config.row", "params": {"name": "4", "values": {"param:bore_d": "4.5", "param:sleeve_d": "6.5", "param:sleeve_l": "5", "param:flange_t": "2", "param:flange_d": "8.5"}}},
+{"command": "config.row", "params": {"name": "4A", "values": {"param:bore_d": "4.5", "param:sleeve_d": "6.5", "param:sleeve_l": "7", "param:flange_t": "2", "param:flange_d": "8.5"}}},
+{"command": "config.row", "params": {"name": "5", "values": {"param:bore_d": "5.5", "param:sleeve_d": "8", "param:sleeve_l": "7", "param:flange_t": "2", "param:flange_d": "10"}}},
+{"command": "config.row", "params": {"name": "6", "values": {"param:bore_d": "6.6", "param:sleeve_d": "9", "param:sleeve_l": "8", "param:flange_t": "2", "param:flange_d": "12"}}},
+{"command": "config.row", "params": {"name": "8", "values": {"param:bore_d": "9", "param:sleeve_d": "11.5", "param:sleeve_l": "8", "param:flange_t": "2", "param:flange_d": "14.5"}}},
+{"command": "config.row", "params": {"name": "8A", "values": {"param:bore_d": "9", "param:sleeve_d": "11.5", "param:sleeve_l": "6", "param:flange_t": "2", "param:flange_d": "14.5"}}},
+{"command": "config.row", "params": {"name": "10", "values": {"param:bore_d": "11", "param:sleeve_d": "14", "param:sleeve_l": "10", "param:flange_t": "3", "param:flange_d": "17"}}}
+]}

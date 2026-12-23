@@ -1,0 +1,519 @@
+# The bracket table on the left page (p.810). Merged cells are read by their painted lines. The H selection has no header per column,
+# so the rows are checked in groups that list the same H, each group naming the columns by the numbers of one of its rows. No. 2505C, whose
+# L and l3 cells are empty, is outside the first table; its other values are pinned in tests/test_misumi_bnf.py.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(801X|802S|802C|802R|804R|1002R|1002X|1002S|1004S|1004C|1004R|1010R|1010S|1202S|1204S|1204C|1204R|1205S|1210S|1405R|1505C|1505R|1505S|1510S|1510C|1510R|1520S|2005C|2010C|2005S|2005R)'
+key_header = "No."
+region = [60, 150, 450, 515]
+header_y = [500, 512]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+body_x = [207, 450]
+merged_columns = ["A", "B", "pcd", "K", "M1", "D", "l1", "F", "L", "l2", "l3", "M2"]
+[table.header_x]
+A = [214, 222]
+B = [233, 240]
+pcd = [247, 256]
+K = [272, 281]
+M1 = [287, 293]
+D = [312, 320]
+l1 = [333, 336]
+F = [352, 359]
+L = [372, 379]
+l2 = [393, 396]
+l3 = [413, 416]
+M2 = [427, 434]
+[table.columns]
+A = "A"
+B = "B"
+pcd = "pcd"
+K = "K"
+M1 = "M1"
+D = "D"
+l1 = "l1"
+F = "F"
+L = "L"
+l2 = "l2"
+l3 = "l3"
+M2 = "M2"
+[table.row_filter]
+key = ["801X", "802S", "802C", "802R", "804R", "1002R", "1002X", "1002S", "1004S", "1004C", "1004R", "1010R", "1010S", "1202S", "1204S", "1204C", "1204R", "1205S", "1210S", "1405R", "1505C", "1505R", "1505S", "1510S", "1510C", "1510R", "1520S", "2005C", "2010C", "2005S", "2005R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(2020R|2505R|2010S|2525R|2505S|2010R|2510S|2510R|2806R|3232R|3210R)'
+key_header = "No."
+region = [60, 150, 450, 515]
+header_y = [500, 512]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+body_x = [207, 450]
+merged_columns = ["A", "B", "pcd", "K", "M1", "D", "l1", "F", "L", "l3", "M2"]
+[table.header_x]
+A = [214, 222]
+B = [233, 240]
+pcd = [247, 256]
+K = [272, 281]
+M1 = [287, 293]
+D = [312, 320]
+l1 = [333, 336]
+F = [352, 359]
+L = [372, 379]
+l2 = [393, 396]
+l3 = [413, 416]
+M2 = [427, 434]
+[table.columns]
+A = "A"
+B = "B"
+pcd = "pcd"
+K = "K"
+M1 = "M1"
+D = "D"
+l1 = "l1"
+F = "F"
+L = "L"
+l2 = "l2"
+l3 = "l3"
+M2 = "M2"
+[table.row_filter]
+key = ["2020R", "2505R", "2010S", "2525R", "2505S", "2010R", "2510S", "2510R", "2806R", "3232R", "3210R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(801X)'
+key_header = "801X"
+region = [60, 150, 207, 515]
+header_y = [488.9, 491.9]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h_first = [94, 101]
+h20 = [105, 112]
+[table.columns]
+h_first = "h_first"
+h20 = "h20"
+[table.row_filter]
+key = ["801X"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(802S|802C)'
+key_header = "802S"
+region = [60, 150, 207, 515]
+header_y = [481.3, 484.3]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h_first = [94, 101]
+h20 = [105, 112]
+h23 = [117, 124]
+h25 = [128, 135]
+[table.columns]
+h_first = "h_first"
+h20 = "h20"
+h23 = "h23"
+h25 = "h25"
+[table.row_filter]
+key = ["802S", "802C"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(802R|804R|1002R|1002X)'
+key_header = "802R"
+region = [60, 150, 207, 515]
+header_y = [466.0, 469.0]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h_first = [94, 101]
+h20 = [105, 112]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+[table.columns]
+h_first = "h_first"
+h20 = "h20"
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+[table.row_filter]
+key = ["802R", "804R", "1002R", "1002X"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1002S|1004C|1004R|1010R|1010S)'
+key_header = "1002S"
+region = [60, 150, 207, 515]
+header_y = [435.3, 438.3]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h_first = [94, 101]
+h20 = [105, 112]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+[table.columns]
+h_first = "h_first"
+h20 = "h20"
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+[table.row_filter]
+key = ["1002S", "1004C", "1004R", "1010R", "1010S"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1004S|1202S|1204C|1204R|1205S|1210S|1405R)'
+key_header = "1004S"
+region = [60, 150, 207, 515]
+header_y = [427.6, 430.6]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h20 = [105, 112]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+[table.columns]
+h20 = "h20"
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+[table.row_filter]
+key = ["1004S", "1202S", "1204C", "1204R", "1205S", "1210S", "1405R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1204S)'
+key_header = "1204S"
+region = [60, 150, 207, 515]
+header_y = [381.6, 384.6]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+[table.columns]
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+[table.row_filter]
+key = ["1204S"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1505C|1505R|1505S|1510S|1510C|1510R)'
+key_header = "1505C"
+region = [60, 150, 207, 515]
+header_y = [335.5, 338.5]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h20 = [105, 112]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+[table.columns]
+h20 = "h20"
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+[table.row_filter]
+key = ["1505C", "1505R", "1505S", "1510S", "1510C", "1510R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1520S)'
+key_header = "1520S"
+region = [60, 150, 207, 515]
+header_y = [289.5, 292.5]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h23 = [117, 124]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+[table.columns]
+h23 = "h23"
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+[table.row_filter]
+key = ["1520S"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(2005C|2010C|2005S|2005R|2020R)'
+key_header = "2005C"
+region = [60, 150, 207, 515]
+header_y = [281.9, 284.9]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h25 = [128, 135]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+[table.columns]
+h25 = "h25"
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+[table.row_filter]
+key = ["2005C", "2010C", "2005S", "2005R", "2020R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(2505C|2505R|2010S|2525R)'
+key_header = "2505C"
+region = [60, 150, 207, 515]
+header_y = [243.5, 246.5]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h28 = [139, 146]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+h55 = [196, 203]
+[table.columns]
+h28 = "h28"
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+h55 = "h55"
+[table.row_filter]
+key = ["2505C", "2505R", "2010S", "2525R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(2505S)'
+key_header = "2505S"
+region = [60, 150, 207, 515]
+header_y = [212.8, 215.8]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h30 = [151, 158]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+h55 = [196, 203]
+[table.columns]
+h30 = "h30"
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+h55 = "h55"
+[table.row_filter]
+key = ["2505S"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(2010R|2510S|2510R|2806R|3232R)'
+key_header = "2010R"
+region = [60, 150, 207, 515]
+header_y = [205.1, 208.1]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h35 = [162, 169]
+h40 = [173, 180]
+h45 = [185, 192]
+h55 = [196, 203]
+[table.columns]
+h35 = "h35"
+h40 = "h40"
+h45 = "h45"
+h55 = "h55"
+[table.row_filter]
+key = ["2010R", "2510S", "2510R", "2806R", "3232R"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 810
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(3210R)'
+key_header = "3210R"
+region = [60, 150, 207, 515]
+header_y = [166.9, 169.9]
+body_y = [160, 495]
+key_x = [70, 95]
+shared_distance = 200
+[table.header_x]
+h40 = [173, 180]
+h45 = [185, 192]
+h55 = [196, 203]
+[table.columns]
+h40 = "h40"
+h45 = "h45"
+h55 = "h55"
+[table.row_filter]
+key = ["3210R"]
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key itself"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_bnf.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_bnf.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table above the drawings, not in the size table; pinned in tests/test_misumi_bnf.py"

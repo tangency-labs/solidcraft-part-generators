@@ -19,13 +19,13 @@ pattern = '{part_type}{tail}'
 pattern = '{bulk: PACKHNTA6|PACKHNTA8|PACKHNTASN6|PACKHNTA5|PACKHNTASN5}\-{m}'
 
 [rows."6"]
-source = "S1"
+source = "S3"
 page = "2019 US p.2759"
 status = "needs_review"
 note = "Printed labels win over schematic side artwork"
 
 [rows."8"]
-source = "S2"
+source = "S4"
 page = "2019 US p.2799"
 status = "needs_review"
 note = "Printed labels win over conflicting side artwork"

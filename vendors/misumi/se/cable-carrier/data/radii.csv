@@ -1,0 +1,15 @@
+key,series,radius,links_max,source,page,status
+045F-018,045F,018,27,S1,741,labelled
+045F-028,045F,028,29,S1,741,labelled
+045F-038,045F,038,31,S1,741,labelled
+08F-028,08F,028,37,S1,741,labelled
+08F-038,08F,038,38,S1,741,labelled
+08F-048,08F,048,40,S1,741,labelled
+14F-028,14F,028,30,S1,741,labelled
+14F-038,14F,038,30,S1,741,labelled
+14F-048,14F,048,30,S1,741,labelled
+14F-075,14F,075,30,S1,741,labelled
+14F-100,14F,100,33,S1,741,labelled
+16F-060,16F,060,30,S1,741,labelled
+16F-075,16F,075,30,S1,741,labelled
+16F-100,16F,100,33,S1,741,labelled

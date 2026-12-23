@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "sntrc-flange-nut"
+name = "MISUMI flanged nuts (FRNUT, FRSNUT)"
+license = "CC0-1.0"
+model = "flange-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FRNUT", "FRSNUT"] }
+rest = { type = "text", min = 1, max = 20, escape = "[0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M3 on a tap drill bore"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M4 on a tap drill bore"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M5 on a tap drill bore"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M6 on a tap drill bore"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M8 on a tap drill bore"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M10 on a tap drill bore"
+
+[rows."3S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M3 on a tap drill bore"
+
+[rows."4S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M4 on a tap drill bore"
+
+[rows."5S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M5 on a tap drill bore"
+
+[rows."6S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M6 on a tap drill bore"
+
+[rows."8S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M8 on a tap drill bore"
+
+[rows."10S"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M10 on a tap drill bore"

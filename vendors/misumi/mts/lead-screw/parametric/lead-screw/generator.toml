@@ -1,0 +1,89 @@
+format = "solidcraft-generator/2"
+id = "lead-screw"
+name = "MISUMI MTS lead screws with stepped ends"
+license = "CC0-1.0"
+model = "lead-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MTSRK", "MTSBRK", "RMTSRK", "MTSTRK", "MTSLK", "MTSBLK", "RMTSLK", "MTSTLK", "MTSWKA", "MTSBWKA", "RMTSWKA", "MTSYKA", "MTSBYKA", "MTSWKB", "MTSBWKB", "RMTSWKB", "MTSYKB", "MTSBYKB"] }
+joined = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+other_type = { type = "choice", values = ["MTSWK", "MTSBWK", "RMTSWK", "MTSYK", "MTSBYK", "MTSWYKB", "RMTSYKA", "RMTSYKB", "MTSTWKA", "MTSTWKB", "MTSTYKA", "MTSTYKB", "MTSRW"] }
+
+[[template]]    # <D>-<L> and the letters of the steps: read, and refused with the reason, by the code reader
+pattern = '{part_type}{joined}'
+
+[[template]]    # types the page prints or suggests but does not offer: refused, with the right type
+pattern = '{other_type}{joined}'
+
+[rows."D12"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D14"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D16"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D18"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D20"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D22"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D25"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D28"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D32"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D36"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D40"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+
+[rows."D50"]
+source = "S1"
+page = "2019 US p.826"
+status = "needs_review"
+note = "Printed D; the thread is a plain cylinder of diameter D"
+

@@ -1,0 +1,82 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "d520c91de8dd817e0dfab68fc7769be750be7d2c3507597e0af50b598dd3b61d"
+catalogue = "MISUMI FA catalog 2019 US: Screws for Aluminum Extrusions"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2860.pdf"
+pages = "2860 (left page of the PDF) and 2861 (right page)"
+
+[[dimension]]
+id = 1
+item = "Types, materials, surface treatments and hardness of HFBCM, SHFBS, HFBMB, HBCBM, SBCB, HCBM, SHCBM and HCBMB"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2860 and 2861 type tables"
+status = "labelled"
+note = "data/types.csv. The pack table calls SHFBS 304 stainless steel or equivalent; the single item table calls it 304 stainless steel."
+
+[[dimension]]
+id = 2
+item = "Flat heads: thread pitch, head diameter A, head height E, hex socket across flats B for M3 to M12, and 45 degrees; L is the overall length including the head, E ends where the thread meets the head"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2860 flat head table and drawing"
+status = "labelled"
+note = "data/screws.csv P, A, E, B; data/types.csv cone_half_deg"
+
+[[dimension]]
+id = 3
+item = "Flat heads: the lengths offered per type and size, and ℓ = 16 for M5 at 35, 40 and 45 mm (fully threaded otherwise); HFBCM5-45 and HFBMB10-16 are not available"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2860 Available Types table and notes"
+status = "published"
+note = "data/screws.csv lengths and l16_lengths"
+
+[[dimension]]
+id = 4
+item = "Button heads: A, E, B, minimum socket depth C, d, (e) and the lengths L under the head of HBCBM and SBCB"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2860 button head table and drawing (JIS B 1174)"
+status = "labelled"
+note = "data/screws.csv; d_ref and e_max are recorded and not modeled"
+
+[[dimension]]
+id = 5
+item = "Truss heads: head diameter D, head height H and the lengths L under the head of HCBM, SHCBM and HCBMB"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2861 Cross Recessed Truss Machine Screws table and drawing"
+status = "labelled"
+note = "data/screws.csv D, H, lengths. The availability columns of this table are headed HFBCM, SHFBS and HFBMB, a misprint; the pack table below heads the same pattern HCBM, SHCBM and HCBMB."
+
+[[dimension]]
+id = 6
+item = "500-piece packs (-SET1): which screws are offered as a pack"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2861 bulk package tables"
+status = "published"
+note = "data/screws.csv set_lengths. The cells of SHCBM6 and HCBMB6 at 10 and 12 mm have neither a dot nor a dash, so those packs are refused."
+
+[[dimension]]
+id = 7
+item = "Socket depth of the flat heads, the rim above the countersink, the button head dome and the truss head dome"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2860 and 2861 drawings"
+status = "approximate"
+note = "data/appearance.csv: drawn without a size; appearance only, never checked"

@@ -1,0 +1,39 @@
+id = "misumi.cpdw.disc-coupling"
+name = "MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CPDD40-10-12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Disc coupling", "Shaft coupling", "Servo coupling", "CPDW", "CPDT", "CPDD", "CPDS"]
+keywords = ["coupling", "disc coupling", "disc clamping", "shaft coupling", "servo motor coupling", "double disc", "single disc", "clamp coupling"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "disc-coupling"
+generator  = "disc-coupling"
+pattern    = '^(?P<type>CPD[WTDS])(?P<rest>\d{2}-(?:LDC)?\d{1,2}(?:\.\d{1,2})?-(?:RDC)?\d{1,2}(?:\.\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["CPDW40-12-14", "CPDT25-6.35-8", "CPDD40-LDC8.5-14", "CPDS63-20-25"]
+negative_examples = ["CPDW40", "CPDW40-12", "CPSWSK16-8-8"]
+
+[inputs]
+part_type = { choices = ["CPDW", "CPDT", "CPDD", "CPDS"] }
+
+[guarantee]
+not_guaranteed = [
+  "The slits are approximate: one straight slit across the bore from each hub's outer end, its width and depth chosen. The page's transverse relief cuts are not drawn, so the jaws do not flex.",
+  "Screw head bores, clearance holes, head seats and thread lengths are appearance, approximate; the screws themselves are not drawn. Threads use the ISO coarse pitch on a tap drill the page does not print.",
+  "Disc pack and spacer thickness are appearance, approximate, and each disc is one plain ring. The disc and spacer bores of CPDT, CPDD and CPDS are appearance; CPDW has the printed d3. Pins, pin holes, washers and edge chamfers are not drawn.",
+  "Which side a screw head is on and how the two hubs are turned to each other follow the drawings; the catalog gives no dimension for it.",
+  "Keyways (LK, RK) are not modeled and their codes are refused.",
+  "Tolerances (H8 bores), torque, mass, misalignment and speed values are not geometry and are never checked. Material and surface are stated as printed."
+]

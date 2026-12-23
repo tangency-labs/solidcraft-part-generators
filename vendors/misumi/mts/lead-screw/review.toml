@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "2b15a9eb792f9b6356d1630f7f6f55ac1186e58b"
+sources_hash = "sha256:5cd955fd73916e5077bc70e84a3867bcb823c93ca98778a5778a0d4d9fefdb56"
+method = "Second reading of 2019 US pp.826-827 from the page renders before the writer's notes."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Pitch, L ranges and R/Q/V lists match both tables for all twelve D."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Types, materials, finishes, D lists and the RMTS and stainless limits match."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "F, G, T, S 2 mm to 5 x their step, 7 x below 10 mm on one-thread types; E Q/2 to Q - 1; all 1 mm steps."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "X and Y formulas match for D 12-14 and 16-50, including the precision values. No smallest Y or thread length is printed; 1 mm stands."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "R0.3 on every drawing."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "A: R left, Q and E right. B: E and V left, R right. Left-hand thread on the left in both."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "(80) and (30) lie between the threads."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "No diameter printed for the center; changed from D less the pitch to the printed D."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Part number examples and lengths match."

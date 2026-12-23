@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+corner_r,0.3,R0.3 at the inner corner of each step,S1,826,labelled
+step_min,2,smallest F G T and S,S1,826,published
+factor,5,largest F G T and S as a multiple of the diameter of the same step,S1,826,published
+factor_small,7,the same on the right-hand and left-hand types for a step below small_below,S1,826,published
+small_below,10,from this step diameter on the right-hand and left-hand types take factor too,S1,826,published
+x_min,50,smallest X,S1,826,published

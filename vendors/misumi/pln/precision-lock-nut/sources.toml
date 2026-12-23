@@ -1,0 +1,119 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "87957babe0f2175c858a87c56fd201a26ce973ac813bcf37ff56fc9a1b311828"
+catalogue = "MISUMI FA catalog 2019 US: Precision Lock Nuts / Hook Spanners for Bearing Lock Nuts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1062.pdf"
+pages = "1062 (left page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Thread M x pitch, D, d, B, S and T of the 14 sizes, M8 to M60"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1062 table, Precision Lock Nuts"
+status = "published"
+note = "data/sizes.csv; B, S and T are merged over several rows, read by the painted cell lines. Extension lines: D ends at the outside wall; d at the raised end face; B at the raised end face and the far end face; M at the outer of the two bore lines; S at the two walls of a slot."
+
+[[dimension]]
+id = 2
+item = "Set screws: number and thread size m, and the maximum tightening torque"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1062 table, m and Max. Tightening Torque, Set Screw"
+status = "published"
+note = "data/sizes.csv; two M4 for M8 to M15, two M5 for M17, three M5 for M20, three M6 for M25 to M45, three M8 for M50 to M60. The lines of m end at the outer pair of the four dashed lines, the nominal diameter."
+
+[[dimension]]
+id = 3
+item = "Raised end face: 0.5 mm from the end face to the shoulder, on the bearing side only"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "1062 drawing, side view"
+status = "labelled"
+note = "data/drawing.csv. The left line of 0.5 is the left line of B, so B includes it. The perpendicularity symbol points at this face, and the application view beside it shows this face against the bearing. Drawn 0.62 mm high at the scale of the view; the printed 0.5 is used."
+
+[[dimension]]
+id = 4
+item = "Slot depth T counted from the line between the two corners of a slot: the floor is sqrt(D^2 - S^2)/2 - T from the axis"
+value = ""
+source = ["S1"]
+source_text = "a reading of the drawing"
+page = "1062 drawing, front view, and the table"
+status = "derived"
+note = "The extension lines of T end at the slot floor and at the line between the two corners of the slot, which lie on D (page vectors at M20 scale: corners 27.078 pt and floor 23.986 pt from the axis along the slot, D radius 27.29 pt). The drawn depth is 1.81 mm for the printed 2. With the printed numbers the floors of M12 and M15 are 0.11 and 0.09 mm inside the edge of the raised face (d/2), so those slots run through it."
+
+[[dimension]]
+id = 5
+item = "Four slots, 90 degrees apart, at 45 degrees to the first set screw, from the shoulder to the far end; in M12 and M15 also through the raised face"
+value = "4"
+source = ["S1"]
+source_text = "drawing"
+page = "1062 drawing, front view"
+status = "measured"
+note = "data/drawing.csv; measured from the drawing; not a printed dimension. The raised end face is drawn whole, inside the slot floors."
+
+[[dimension]]
+id = 6
+item = "Set-screw holes: axis in the middle of the outside wall, between the shoulder and the far end face"
+value = ""
+source = ["S1"]
+source_text = "vector drawing"
+page = "1062 drawing, side view"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. Axis at 357.666 pt, shoulder at 349.675 pt and far end at 365.656 pt: the middle is 357.666 pt. The scale, 1.7055 pt per mm, comes from D 32 (M20); d, M, B, S and m then measure 27.05, 19.89, 9.99, 3.97 and 5.04 for the printed 27, 20, 10, 4 and 5."
+
+[[dimension]]
+id = 7
+item = "Three set screws: 110 degrees from the first to each of the others"
+value = "110"
+source = ["S1"]
+source_text = "vector drawing"
+page = "1062 drawing, front view"
+status = "measured"
+note = "Measured from the drawing; not a printed dimension. The center lines of the two lower holes fall 20.0 degrees below the horizontal center line. data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "Two set screws (M8 to M17): opposite each other"
+value = "180"
+source = ["S1"]
+source_text = "a choice"
+page = "1062 table, m"
+status = "approximate"
+note = "data/drawing.csv; the page prints the number and draws no such nut. At 110 degrees the hole of M8 would touch a slot."
+
+[[dimension]]
+id = 9
+item = "Types, material, hardness, surface treatment, perpendicularity (PLNY 0.005, PLN 0.002) and thread accuracy ISO class 4H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1062 tables below the drawing, and the note beside them"
+status = "published"
+note = "data/types.csv; the thread accuracy is a constant in the checker source"
+
+[[dimension]]
+id = 10
+item = "Part number form <type><M>, for example PLNY8, and the offered sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1062 Part Number Example and table"
+status = "published"
+note = "The page has no availability dots. The one type cell beside all 14 sizes names both PLNY and PLN, without a dash, a range or a footnote, so every size is offered in both."
+
+[[dimension]]
+id = 11
+item = "Thread drawn as a plain bore of diameter M"
+value = ""
+source = ["S1"]
+source_text = "appearance"
+page = "1062 table, M x Pitch (Fine)"
+status = "approximate"
+note = "The core diameter is drawn but not printed. The chamfer on the outer edge of the far end, also drawn without a size, is left out. No chamfer is drawn on the bore."

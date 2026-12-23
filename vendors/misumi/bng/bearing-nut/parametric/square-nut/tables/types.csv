@@ -1,0 +1,7 @@
+key,thread,pair,material,hardness,surface,set_screw,sizes
+BNG,coarse,BNR,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,3|4|5|6|8|10|12|16|20|24|30
+BNGC,coarse,BNRC,"1045 carbon steel or equivalent, thermal refined",22-28 HRC,black oxide,4137 alloy steel or equivalent,3|4|5|6|8|10|12|16|20|24|30
+BNGS,coarse,BNRS,304 stainless steel,none printed,none printed,304 stainless steel,3|4|5|6|8|10|12|16|20|24|30
+BNR,fine,BNG,1018 carbon steel or equivalent,none printed,black oxide,4137 alloy steel or equivalent,3|4|5|6|8|10|12|15|17|20|25|30|35|40|50
+BNRC,fine,BNGC,"1045 carbon steel or equivalent, thermal refined",22-28 HRC,black oxide,4137 alloy steel or equivalent,3|4|5|6|8|10|12|15|17|20|25|30|35|40|50
+BNRS,fine,BNGS,304 stainless steel,none printed,none printed,304 stainless steel,3|4|5|6|8|10|12|15|17|20|25|30|35|40|50

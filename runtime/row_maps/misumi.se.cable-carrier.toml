@@ -1,0 +1,65 @@
+[[rows]]
+designs = ["se045f"]
+data = "sizes.csv"
+key = "{series}-{no}"
+find = "045F-{row}"
+[rows.values]
+pitch = "P"
+end_len = "end_len"
+outer_h = "B"
+inner_h = "A"
+outer_w = "W"
+inner_w = "C"
+end_w = "G"
+
+[[rows]]
+designs = ["se08f"]
+data = "sizes.csv"
+key = "{series}-{no}"
+find = "08F-{row}"
+[rows.values]
+pitch = "P"
+end_len = "end_len"
+outer_h = "B"
+inner_h = "A"
+outer_w = "W"
+inner_w = "C"
+end_w = "G"
+teeth = "teeth"
+side = "1 if F != '' else 0"
+side_y = "F"
+[rows.blank]
+side_y = "No. 16 and 20 have no holes at F: the table prints none and the features are off"
+
+[[rows]]
+designs = ["se14f"]
+data = "sizes.csv"
+key = "{series}-{no}"
+find = "14F-{row}"
+[rows.values]
+pitch = "P"
+end_len = "end_len"
+outer_h = "B"
+inner_h = "A"
+outer_w = "W"
+inner_w = "C"
+end_w = "G"
+teeth = "teeth"
+side_y = "F"
+
+[[rows]]
+designs = ["se16f"]
+data = "sizes.csv"
+key = "{series}-{no}"
+find = "16F-{row}"
+[rows.values]
+pitch = "P"
+end_len = "end_len"
+outer_h = "B"
+inner_h = "A"
+outer_w = "W"
+inner_w = "C"
+end_w = "G"
+teeth = "teeth"
+side_y = "F"
+

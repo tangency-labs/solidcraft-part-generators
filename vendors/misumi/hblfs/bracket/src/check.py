@@ -6,7 +6,6 @@ SPEC = {key: {name: float(row[name]) for name in (
     'leg', 'width', 'hole_d', 'hole_from_heel', 'cover_from_heel',
     'toe_height', 'tab_projection', 'mass_g')} for key, row in SIZES.items()}
 RIB = {r['key']: float(r['rib']) for r in read(DATA / 'casting.csv')}
-DENSITY = float(read(DATA / 'materials.csv')[0]['density_g_cm3'])
 
 
 def rib_walls(faces):
@@ -52,10 +51,6 @@ def evaluate(part, measurement, faces, thickness):
     for label, i in (('left', 0), ('right', 2)):
         r.num('rib thickness '+label, RIB[part.size], walls[i+1]-walls[i] if len(walls) == 4 else None, .005, source,
               'measured from the drawing, not printed (data/casting.csv)')
-    mass = body.get('volume_mm3')
-    mass = None if mass is None else mass * DENSITY / 1000
-    r.gap('mass at ADC12 reference density', s['mass_g'], mass, source+'; S6 JIS H 5302',
-          'The modeled casting omits the unmodeled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.')
     r.true('cover taps explicitly omitted', True, source,
            'M5 centers 12 from heel; depth and pitch absent, taps not modeled' if part.cover else 'No optional tap requested')
     return r

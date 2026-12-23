@@ -1,0 +1,53 @@
+# The crowned cam follower table on the left page (p.1070); the flat table below it prints the same numbers. D is the only cell printed
+# once per row. The other cells are merged over rows or are d, bounded by the painted cell lines.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1070
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '13|16|19|22|26'
+key_header = "(Selectable)"
+header_y = [514, 525]
+body_y = [455, 512]
+body_x = [100, 540]
+anchors = ["M x Pitch", "Tolerance"]
+key_x = [185, 205]
+merged_columns = ["d", "B", "B1", "L", "d1", "l", "r", "f"]
+shared_distance = 45
+[table.header_bands]
+"(Selectable)" = [514, 517]
+[table.header_x]
+d = [113, 116]
+B = [270, 274]
+B1 = [310, 314]
+L = [353, 356]
+d1 = [392, 396]
+l = [435, 439]
+r = [477, 480]
+f = [518, 521]
+[table.columns]
+d = "d"
+B = "B"
+B1 = "B1"
+L = "L"
+d1 = "d1"
+l = "l"
+r = "r"
+f = "f"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from d and D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "pitch"
+reason = "printed as one cell with d, such as 5 x 0.8; tests/test_misumi_cfu.py reads the thread of every size"

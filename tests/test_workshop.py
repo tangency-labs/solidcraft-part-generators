@@ -1,5 +1,6 @@
 """Workshop source validation via --check never builds models or writes assets."""
 import tempfile
+import tomllib
 import unittest
 import zipfile
 from pathlib import Path
@@ -90,6 +91,13 @@ class Workshop(unittest.TestCase):
                 self.refused(message)
         write(self.pkg, 'tables/parts.csv', 'id,value\nA,"a,b"\n')
         self.assertEqual(self.run_().returncode, 0)
+
+    def test_design_ids_are_unique_in_the_library(self):
+        """Two families once shared "support-unit"; the clash showed only when both were in one tree. New ids start with the series."""
+        where = {}
+        for path in sorted(Path(__file__).resolve().parents[1].glob('vendors/*/*/*/parametric/*/generator.toml')):
+            where.setdefault(tomllib.loads(path.read_text())['id'], []).append(path.parts[-5])
+        self.assertEqual({k: v for k, v in where.items() if len(v) > 1}, {})
 
     def test_duplicate_package_id(self):
         other = self.pkg.parent / 'other'

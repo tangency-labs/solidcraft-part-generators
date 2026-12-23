@@ -1,0 +1,65 @@
+# MISUMI round support units, 2019 US p.802 and pp.808-809: every made code, and what is refused.
+C-BRW6
+C-BRW8S
+C-BRW8
+C-BRW10S
+C-BRW10
+C-BRW12
+C-BRW6-SET
+C-BRW8S-SET
+C-BRW8-SET
+C-BRW10S-SET
+C-BRW10-SET
+C-BRW12-SET
+C-BUR6
+C-BUR10
+C-BUR12
+C-BUR15
+C-BUR20
+BUR6
+BUR10
+BUR12
+BUR15
+BUR20
+BUR25
+BURM6
+BURM10
+BURM12
+BURM15
+BURM20
+BURM25
+BURR6
+BURR10
+BURR12
+BURR15
+BURR20
+BURR25
+BTR6
+BTR10
+BTR12
+BTR15
+BTR20
+BTRM6
+BTRM10
+BTRM12
+BTRM15
+BTRM20
+!C-BRW15  # C-BRW15: not made here: p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it; ask MISUMI for the diameter
+!C-BRW15S  # C-BRW15S: not made here: p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it; ask MISUMI for the diameter
+!C-BRW15-SET  # C-BRW15-SET: not made here: p.808 prints the pilot D 57 for No. 15S and 15, wider than the flange width B 52 that the drawing shows around it; ask MISUMI for the diameter
+!C-BRW20  # C-BRW20: not made here: p.808 prints the pilot D 50 for No. 20, but C-BUR20 (p.809) and BRW20 (p.800) print 57 on the same flange; ask MISUMI for the diameter
+!C-BRW20-SET  # C-BRW20-SET: not made here: p.808 prints the pilot D 50 for No. 20, but C-BUR20 (p.809) and BRW20 (p.800) print 57 on the same flange; ask MISUMI for the diameter
+!C-BRW8S8  # `C-BRW8S8` is not a MISUMI round support units ordering code
+!C-BRW010  # C-BRW010: did you mean C-BRW10?
+!C-BRW10S-SET-X  # `C-BRW10S-SET-X` is not a MISUMI round support units ordering code
+!C-BRW10SET  # C-BRW10SET: did you mean C-BRW10-SET?
+!C-BRW25  # C-BRW25: No. 25 is not listed for C-BRW; listed: 6, 8S, 8, 10S, 10, 12, 15S, 15, 20 (2019 US catalog p.808)
+!C-BUR25  # C-BUR25: No. 25 is not listed for C-BUR; listed: 6, 10, 12, 15, 20 (2019 US catalog p.809)
+!C-BUR8  # C-BUR8: No. 8 is not listed for C-BUR; listed: 6, 10, 12, 15, 20 (2019 US catalog p.809)
+!C-BUR10-SET  # C-BUR10-SET: only C-BRW is sold as a -SET (2019 US catalog p.809)
+!BTR25  # BTR25: No. 25 is not listed for BTR; listed: 6, 10, 12, 15, 20 (2019 US catalog p.802)
+!BTRM25  # BTRM25: No. 25 is not listed for BTRM; listed: 6, 10, 12, 15, 20 (2019 US catalog p.802)
+!BTR10-SET  # BTR10-SET: only C-BRW is sold as a -SET (2019 US catalog p.809)
+!CBRW10  # CBRW10: did you mean C-BRW10?
+!CBUR6  # CBUR6: did you mean C-BUR6?
+!BUR8  # BUR8: No. 8 is not listed for BUR; listed: 6, 10, 12, 15, 20, 25 (2019 US catalog p.802)

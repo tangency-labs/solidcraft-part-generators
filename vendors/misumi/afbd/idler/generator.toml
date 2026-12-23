@@ -1,0 +1,41 @@
+id = "misumi.afbd.idler"
+name = "MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AFDF16-40"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Smooth idler", "Idler pulley with bearing", "Backside idler", "Belt tension roller", "AFBD", "AFDF"]
+keywords = ["idler", "smooth idler", "flat idler", "flanged idler", "backside tension", "belt idler", "idler with bearing", "timing belt"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "smooth-idler"
+generator  = "smooth-idler"
+pattern    = '^(?P<type>[ABMS]F(?:BD|DF))(?P<width>\d{1,2}(?:\.5)?)-(?P<nominal>\d{2}W?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", width_code = "{width}", nominal = "{nominal}" }
+examples          = ["AFBD9-20", "AFBD11-15", "AFDF26-40W", "SFDF11.5-25"]
+negative_examples = ["AFBD9", "AFBD920", "TPBSN38-15"]
+
+[inputs]
+part_type = { choices = ["AFBD", "BFBD", "MFBD", "SFBD", "AFDF", "BFDF", "MFDF", "SFDF"] }
+width_code = { choices = ["9", "10", "11", "11.5", "14", "15", "16", "19", "22", "26", "27", "32", "37", "45", "49", "58", "59"] }
+
+[guarantee]
+not_guaranteed = [
+  "Each bearing is one plain ring (appearance, approximate): balls, cage, shields and edge radii are not modeled. Its d and B are printed on the idler page; its outer diameter is the one the catalog prints for that bearing number on p.1028 or p.1025.",
+  "The opening beside the bearing (left of a center bearing, between two bearings) has no printed size. It is drawn at dh max., the largest housing shoulder the catalog prints for that bearing (appearance, approximate); the drawings of AFDF16-40 and AFDF26-40W show 23.2 and 24.8 mm where 24 mm is drawn here.",
+  "The flanges have a printed rim diameter F and clear width A only. Their thickness (1.0 mm), the gap from the rim to the end face (0.3 mm) with the lean that follows from it, and the shoulder that carries them (D - 5 mm) are measured from the drawing of AFDF16-40, not printed dimensions, and are used for every size (appearance, approximate).",
+  "The retaining ring beside a center bearing and its groove are left out: the idler page prints no size for them. The ring is not named on the part. It belongs on the open side, at x = S + B.",
+  "Edge breaks, surface roughness, material, surface treatment, bearing accuracy and all tolerances are not modeled: the part has the nominal sizes. The page prints no weight, so there is no mass check.",
+  "The column of flanged aluminum idlers in the Center Bearing table is headed AFBD on the page. It is read as AFDF, the flanged type in the type table, in the list beside the table and in the drawing titles.",
+  "The resin idlers TPBSN and TPCFN of p.1429 are refused as not modeled."
+]

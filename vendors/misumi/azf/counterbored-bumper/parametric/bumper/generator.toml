@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "bumper"
+name = "MISUMI counterbored urethane bumpers"
+license = "CC0-1.0"
+model = "bumper.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AZFS", "AZFH", "AZFM", "AZFL", "AZFY", "AZFHE", "AZFME", "AZFLE", "AZFAN", "AZAH", "AZAM", "ZVULFH", "ZVULFM", "AZEFH", "AZEFM", "AZFHH"] }
+d_code = { type = "text", min = 2, max = 6, escape = "[0-9A-Za-z.]" }
+v_code = { type = "text", min = 2, max = 6, escape = "[0-9A-Za-z.]" }
+h_code = { type = "text", min = 2, max = 6, escape = "[0-9A-Za-z.]" }
+bore_code = { type = "text", min = 2, max = 6, escape = "[0-9A-Za-z.]" }
+l_code = { type = "text", min = 2, max = 6, escape = "[0-9A-Za-z.]" }
+color_code = { type = "text", min = 1, max = 3, escape = "[A-Za-z0-9]" }
+tail = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+run_on = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # each field is written with its letter: D22, V5, H10, G10, L38
+pattern = '{part_type}\-{d_code}\-{v_code}\-{h_code}\-{bore_code}\-{l_code}[\-{color_code}]'
+
+[[template]]    # a hyphen is missing further on: refused, with the code it stands for
+pattern = '{part_type}\-{tail}'
+
+[[template]]    # the hyphen after the type is missing: refused, with the code it stands for
+pattern = '{part_type}{run_on}'
+
+[rows."D8-15"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"
+
+[rows."D16-30"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"
+
+[rows."D31-45"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"
+
+[rows."D46-60"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"
+
+[rows."D61-80"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"
+
+[rows."D85-100"]
+source = "S1"
+page = "2019 US pp.2580-2581"
+status = "needs_review"
+note = "One printed D range; D, V, H, G and L come from the code, the row holds the smallest part of the range"

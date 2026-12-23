@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "sntrc-socket-nut"
+name = "MISUMI round nuts with hex sockets (RNSB, RNSM, RNLB, RNLM)"
+license = "CC0-1.0"
+model = "socket-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RNSB", "RNSM", "RNLB", "RNLM"] }
+rest = { type = "text", min = 1, max = 20, escape = "[0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M4 on a tap drill bore"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M5 on a tap drill bore"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M6 on a tap drill bore"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M8 on a tap drill bore"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M10 on a tap drill bore"
+
+[rows."4L"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M4 on a tap drill bore"
+
+[rows."5L"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M5 on a tap drill bore"
+
+[rows."6L"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M6 on a tap drill bore"
+
+[rows."8L"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M8 on a tap drill bore"
+
+[rows."10L"]
+source = "S1"
+page = "2019 US p.2431"
+status = "needs_review"
+note = "Printed sizes of the row; thread M10 on a tap drill bore"

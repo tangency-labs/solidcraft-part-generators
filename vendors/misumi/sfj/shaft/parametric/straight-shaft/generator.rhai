@@ -368,7 +368,11 @@ fn refuse_economy(prefix, rest) {
 fn resolve(fields) {
     // Economy codes and the catalog's other shaft types reach a refusal that says why.
     if fields.economy != () { refuse_economy("E-", fields.economy); }
-    if fields.economy_c != () { refuse_economy("C-", fields.economy_c); }
+    if fields.c_type != () {
+        let rest = "";
+        if fields.c_rest != () { rest = fields.c_rest; }
+        refuse_economy(fields.c_type, rest);
+    }
     let undrawn = fields.other_type != ();
     if undrawn {
         let kind = fields.other_type.to_upper();

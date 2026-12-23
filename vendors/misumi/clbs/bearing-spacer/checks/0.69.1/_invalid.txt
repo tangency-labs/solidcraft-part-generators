@@ -1,0 +1,20 @@
+CLBS9-10	CLBS9-10: D 9 is not listed (2019 US catalog p.1065); listed: 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 19, 19A, 21, 22, 24, 24A, 26, 26A, 28, 30, 32, 32A, 35, 37A, 42, 42A, 47, 47A, 52, 52A, 55, 62, 70
+CLBS35A-10	CLBS35A-10: D 35A is not listed (2019 US catalog p.1065); listed: 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 19, 19A, 21, 22, 24, 24A, 26, 26A, 28, 30, 32, 32A, 35, 37A, 42, 42A, 47, 47A, 52, 52A, 55, 62, 70
+CLBS37-20	CLBS37-20: D 37 is not modeled: the page prints d 34 with Dh 32, but Dh is the wide end of the bore chamfer and cannot be smaller than d (2019 US catalog p.1065); the nearest printed size is CLBS37A
+CLBS19-25.45	CLBS19-25.45: L 25.45 is not a length in 0.1 mm steps, such as 25 or 25.4 (2019 US catalog p.1065)
+CLBS19-2.9	CLBS19-2.9: L 2.9 mm is outside the printed range 3 to 50 mm (2019 US catalog p.1065)
+CLBSB6-50.1	CLBSB6-50.1: L 50.1 mm is outside the printed range 1 to 50 mm (2019 US catalog p.1065)
+CLBT6-0.9	CLBT6-0.9: L 0.9 mm is outside the printed range 1 to 50 mm (2019 US catalog p.1065)
+CLBSS70-10	CLBSS70-10: D 70 is not offered in 304 stainless steel (2019 US catalog p.1065)
+CLBTS42A-25.1	CLBTS42A-25.1: L 25.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1065)
+CLBSS42A-50.1	CLBSS42A-50.1: L 50.1 mm is not offered in 304 stainless steel, only up to 25 mm (2019 US catalog p.1065)
+CLBS19-25.4-UKC	CLBS19-25.4-UKC: UKC is printed for the positive tolerance types only (2019 US catalog p.1065); CLBS takes LKC
+CLBT19-25.4-LKC	CLBT19-25.4-LKC: LKC is printed for the negative tolerance types only (2019 US catalog p.1065); CLBT takes UKC
+CLBS19-25.4-NC	CLBS19-25.4-NC: alteration NC is not printed; printed: LKC, UKC (2019 US catalog p.1065)
+CLBS1925.4	CLBS1925.4: did you mean CLBS19-25.4?
+CLBS19A25.4	CLBS19A25.4: did you mean CLBS19A-25.4?
+CLBS625.5	CLBS625.5: did you mean CLBS6-25.5 or CLBS62-5.5?
+CLBS19-25.4LKC	CLBS19-25.4LKC: did you mean CLBS19-25.4-LKC?
+CLBSS-1925	CLBSS1925: did you mean CLBSS19-25?
+CLBS19	`CLBS19` is not a MISUMI CLBS and CLBT bearing spacers for the outer ring ordering code
+CLBS10-17-33.5	`CLBS10-17-33.5` is not a MISUMI CLBS and CLBT bearing spacers for the outer ring ordering code
