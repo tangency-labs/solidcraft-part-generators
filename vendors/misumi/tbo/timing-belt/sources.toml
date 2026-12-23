@@ -1,0 +1,68 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "48bc3c20502756b561577ad7f4e13d9b43f26600e5455a2a99dd75eeb202dfcf"
+catalogue = "MISUMI FA catalog 2019 US: Long Timing Belts / Open End Belts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1444.pdf"
+pages = "1444 (left page of the PDF: long joint-machined belts) and 1445 (right page: open end belts)"
+
+[[dimension]]
+id = 1
+item = "Pitch, total thickness H, h and i of each belt type; H, h and i in parentheses are the polyurethane S3M, S5M and S8M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1444 and 1445 profile tables"
+status = "published"
+note = "data/profiles.csv. h and i are not drawn."
+
+[[dimension]]
+id = 2
+item = "Number of teeth per belt type, open end and long"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1444 and 1445 ordering tables"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 3
+item = "Width code and width in mm; which widths carry a rubber or a polyurethane tension (open end) and which are listed as long belts"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1444 and 1445 ordering tables"
+status = "published"
+note = "data/widths.csv. A dash in the tension cell of a material is read as not offered."
+
+[[dimension]]
+id = 4
+item = "Types, materials, belt types per type and the dots for LTBJ, LTBN and LTBR"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1444 and 1445 type tables and ordering tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Overall length = number of teeth x pitch; part number form <type>-<belt type><width>-<teeth>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1444 and 1445 notes and Part Number examples"
+status = "published"
+note = "The catalog reader."
+
+[[dimension]]
+id = 6
+item = "The belt shape: a straight solid strip; teeth, core wire, cloth, joint and end faces are not drawn"
+value = ""
+source = []
+page = "not printed"
+status = "approximate"
+note = "Appearance, approximate, never checked."

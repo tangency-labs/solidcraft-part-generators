@@ -1,0 +1,10 @@
+key,series,column,belts,material,siblings,source,page,status
+TBOG,open,rubber,XL|L|H,chloroprene rubber with glass cord,TBOG|HTBOG|PTBOG,S1,1445,published
+TBO,open,polyurethane,XL|L|H,polyurethane with steel cord,TBO|HTBO|TTBO,S1,1445,published
+HTBOG,open,rubber,S3M|S5M|S8M,chloroprene rubber with glass cord,TBOG|HTBOG|PTBOG,S1,1445,published
+HTBO,open,polyurethane,S3M|S5M|S8M,polyurethane with steel cord,TBO|HTBO|TTBO,S1,1445,published
+PTBOG,open,rubber,P5M|P8M,chloroprene rubber with glass cord,TBOG|HTBOG|PTBOG,S1,1445,published
+TTBO,open,polyurethane,T5|T10|AT5|AT10,polyurethane with steel cord,TBO|HTBO|TTBO,S1,1445,published
+LTBJ,long,long,L|H|S5M|S8M|T5|T10|AT5|AT10,polyurethane,,S1,1444,published
+LTBN,long,long,L|H|T10,polyurethane with nylon cloth on the back,,S1,1444,published
+LTBR,long,long,T5|T10,polyurethane with nylon cloth on both sides,,S1,1444,published

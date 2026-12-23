@@ -1,0 +1,36 @@
+id = "misumi.tbo.timing-belt"
+name = "MISUMI open end and long timing belts TBO, HTBO, PTBOG, TTBO, LTBJ"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TBO-H100-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt", "Open end belt", "Long timing belt", "TBO", "TBOG", "HTBO", "PTBOG", "TTBO", "LTBJ", "LTBN", "LTBR"]
+keywords = ["timing belt", "open end belt", "long belt", "joint machining", "XL", "S3M", "S5M", "S8M", "T5", "T10", "AT5", "AT10", "MISUMI"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "open-and-long-belt"
+generator  = "tbo"
+pattern    = '^(?P<maker>TBOG|TBO|HTBOG|HTBO|PTBOG|TTBO|LTBJ|LTBN|LTBR)-(?P<rest>(?:XL|L|H|S3M|S5M|S8M|P5M|P8M|T5|T10|AT5|AT10)\d{3}-\d{2,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { maker = "{maker}", rest = "{rest}" }
+examples          = ["TBO-H100-1100", "HTBOG-S5M100-500", "TTBO-AT5150-1200", "LTBJ-AT5150-800", "LTBR-T10200-300"]
+negative_examples = ["TBN210MXL-025", "GBN188-2GT-60", "TBO-H100"]
+
+[inputs]
+
+[guarantee]
+not_guaranteed = [
+  "The belt is one solid straight strip of the overall length (teeth x pitch), the printed total thickness H and the printed width; a long belt is not drawn as a loop.",
+  "The teeth, tooth height h, flank angle, widths L, Lr and l, radii, pitch line, core wire, cloth lining, joint and the half pitch at the end faces are not modeled.",
+  "Materials, allowable tension, unit mass, friction and operating temperature are not modeled.",
+  "A width whose tension cell shows a dash for the material is refused: the page prints no other availability mark for open end belts.",
+]
