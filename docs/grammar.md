@@ -35,6 +35,19 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## misumi.tbc.belt-clamp
+
+`{type}-{belt}{width}`, for example `TBCS-XL025` or `TBCR-S8M300`. Source: MISUMI FA catalog 2019 US, pp.1450-1451.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TBCS (rack and support plate), TBCR (short toothed plate) | pp.1450, 1451 |
+| belt | TBCS MXL, XL, L, H, S2M, S3M, S5M, S8M, T5, T10; TBCR the same without MXL and S2M | the dimension tables |
+| width | the three digits listed for that type and belt, for example XL 025, 031, 037, 050 | the dimension tables |
+
+Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
+S_M fittings can be used with P_M belts) and any belt type or width not listed.
+
 ## misumi.gbn.belt-2gt
 
 `GBN{L}-2GT-{W}`, for example `GBN188-2GT-60`. Source: MISUMI FA catalog 2019 US, p.1430 (High Torque Timing Belts, 2GT type).

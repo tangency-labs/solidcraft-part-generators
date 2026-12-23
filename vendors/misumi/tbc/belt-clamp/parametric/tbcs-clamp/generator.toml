@@ -1,0 +1,226 @@
+format = "solidcraft-generator/2"
+id = "tbcs-clamp"
+name = "MISUMI TBCS timing belt fitting"
+license = "CC0-1.0"
+model = "tbcs-clamp.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["TBCS"] }
+rest = { type = "text", min = 2, max = 12, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 2, max = 12, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[[template]]    # the hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."TBCSMXL025"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSMXL037"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSMXL050"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSXL025"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSXL031"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSXL037"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSXL050"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSL050"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSL075"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSL100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSH075"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSH100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSH150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSH200"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS2M040"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS2M060"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS2M100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS3M060"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS3M100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS3M150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS5M100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS5M150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS5M250"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS8M150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS8M250"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS8M300"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCSS8M400"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST5100"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST5150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST5200"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST5250"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST10150"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST10200"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST10250"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"
+
+[rows."TBCST10300"]
+source = "S1"
+page = "2019 US p.1450"
+status = "needs_review"
+note = "Printed A, B, thickness, L, P, d and hole count; the teeth are not modeled"

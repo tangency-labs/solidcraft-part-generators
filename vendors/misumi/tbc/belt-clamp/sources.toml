@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "6fd279d074009a6ae90162872d7bcccb3f7721d58bf5f64550e9a61e80866ab2"
+catalogue = "MISUMI FA catalog 2019 US: Metal Fittings for Timing Belts (Nut Fitting Type, Bottom Metal Short Type)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1450.pdf"
+pages = "1450 (left page of the PDF) and 1451 (right page)"
+
+[[dimension]]
+id = 1
+item = "TBCS sizes: W, A, B, T1, T2, h, L, P, included screw, d and number of holes by belt type and width"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1450 table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their painted lines."
+
+[[dimension]]
+id = 2
+item = "TBCR sizes: W, A, B, T, h, L, P, d and number of holes by belt type and width"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1451 table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 3
+item = "Where the letters end: A along the belt, B across, L over the hole columns with L/2 or L/3 between them, P between the two hole rows, T from the back face to the tooth tips, h the tooth depth; W is the belt, not a feature of the metal"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1450 and 1451 drawings"
+status = "labelled"
+note = "src/check.py"
+
+[[dimension]]
+id = 4
+item = "Holes go through; no thread and no counterbore is drawn. TBCS is a rack and a support plate with the same holes, held by the included screws and nuts"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1450 and 1451 drawings"
+status = "labelled"
+note = "Dashed through lines in both TBCS plates; open sections in TBCR."
+
+[[dimension]]
+id = 5
+item = "Materials, surface treatment, included accessories, MXL025 for belt MXL019, S_M fittings with P_M belts"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1450 and 1451 notes"
+status = "published"
+note = "data/types.csv and the reader"
+
+[[dimension]]
+id = 6
+item = "The toothed face is drawn flat at the tooth tips and the TBCS support plate on it without a gap"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1450 and 1451 drawings"
+status = "approximate"
+note = "data/appearance.csv: no tooth form and no assembled position is printed; never checked"
