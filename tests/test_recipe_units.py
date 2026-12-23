@@ -42,7 +42,7 @@ class RecipeUnits(unittest.TestCase):
             if isinstance(expression, (int, float)):
                 return expression
             source = re.sub(r'\bif\(', 'IF(', re.sub(r'(?<=\d)\s+mm\b', '', expression))
-            return eval(source, {'__builtins__': {}, 'IF': lambda test, a, b: a if test else b, 'ge': lambda a, b: a >= b}, env)
+            return eval(source, {'__builtins__': {}, 'IF': lambda test, a, b: a if test else b, 'ge': lambda a, b: a >= b, 'eq': lambda a, b: a == b}, env)
 
         for path in (ROOT / 'vendors/hiwin/crg').rglob('*.recipe.json'):
             commands = json.loads(path.read_text())['commands']
