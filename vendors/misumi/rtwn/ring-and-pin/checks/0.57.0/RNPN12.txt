@@ -1,0 +1,15 @@
+== RNPN12
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2460]
+PASS      d wire diameter (every bend and straight)           spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      d thickness (Z)                                     spec         2  got     2.0000  +-0.005  [S1 2019 US p.2460]
+PASS      L overall (X)                                       spec        46  got    46.0000  +-0.005  [S1 2019 US p.2460]
+PASS      one straight leg along X                            spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      the straight leg runs to the right end              spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      R bump inside radius                                spec         6  got     6.0000  +-0.005  [S1 2019 US p.2460]
+PASS      L1 loop center to bump center                       spec      17.5  got    17.5000  +-0.005  [S1 2019 US p.2460]
+PASS      h straight leg to the underside of the bump (+Y)    spec         4  got     4.0000  +-0.005  [S1 2019 US p.2460]
+PASS      tail leaving at 40 degrees up to the right          spec         1  got          1           [S1 2019 US p.2460]
+PASS      L2 tail end to the straight leg end                 spec         6  got     6.0000  +-0.005  [S1 2019 US p.2460]
+GAP       loop diameter and the gap under the valleys         spec not printed  got          -           [S1 2019 US p.2460] scaled from the drawing (data/scaled.csv); never checked
+GAP       bend radii of the valleys and jog, square cut ends  spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
+11/11 passed, 2 declared gaps (GAP rows: shown, not counted)
