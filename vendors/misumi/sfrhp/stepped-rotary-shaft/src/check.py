@@ -139,7 +139,8 @@ def flats(rows, part, across, other, edges, shoulder, src):
     rows.eq("two parallel wrench flats, none across them", [2, 0], [len(heights), len(other)], src)
     rows.num("W distance across the wrench flats", width, heights[-1] - heights[0] if len(heights) == 2 else None, BAND, src)
     for name, y in zip(("lower", "upper"), heights if len(heights) == 2 else (None, None)):
-        xs = [q[0] for points in edge_points(edges) for q in points if y is not None and all(abs(v[1] - y) < TOL for v in points)]
+        xs = [q[0] for points in edge_points(edges) for q in points if y is not None and all(abs(v[1] - y) < TOL for v in points)
+              and any(abs(v[2]) > TOL for v in points)]     # not the seam line of a step whose diameter is W
         rows.num(f"half of W, {name} flat to the axis", width / 2, abs(y) if y is not None else None, BAND, src)
         rows.num(f"SC distance, shoulder to the {name} flat", at, less(smallest(xs), shoulder), BAND, src)
         rows.num(f"l2 length of the {name} flat", length, less(largest(xs), smallest(xs)), BAND, src)

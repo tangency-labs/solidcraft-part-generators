@@ -236,6 +236,13 @@ class Shape(unittest.TestCase):
         self.assertEqual(len(failed(wrench, flats_l=9)), 2)
         self.assertEqual(len(failed(wrench, flats_w=11)), 3)
 
+    def test_the_seam_line_of_a_step_at_the_height_of_a_flat_is_no_flat(self):
+        code = 'NSFRP8-25-F6-P7-SC3'            # P 7 = W 7: the outer line of the step lies in the plane of the upper flat
+        measurement, faces, edges = measured(values(code))
+        edges.append({'start': [.5, 3.5, 0.0], 'mid': [3.0, 3.5, 0.0], 'end': [5.8, 3.5, 0.0]})
+        rows = checker.evaluate(GEN.parse(code), measurement, faces, edges).rows
+        self.assertEqual([r[1] for r in rows if not r[0]], [])
+
     def test_a_cut_that_is_missing_or_not_ordered_fails(self):
         self.assertTrue(failed('SFRHP12-60-F20-P10-UC10', groove_on=0))
         self.assertTrue(failed('SFRHP12-60-F20-P10-SC10', flats_on=0))
