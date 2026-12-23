@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "048dfbf0c4eaa6737659a9a93371a949a3187ae4"
+sources_hash = "sha256:e3d3c39403b11125b1416438663d1e6c0b8c9ff0593a006a67f82bc398f0d608"
+method = "Second agent read the rendered 2019 US pp.2320-2321 sheet, with every view and table enlarged, before the writer's data and notes, then compared every table, shape limit, drawing label, recipe and the check. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2321: all eight SMKB rows, D, d and every printed L, blank cells included. Corrected outside the data: the search pattern missed the No. 10 codes"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2321: TASC D for every V and t, L 3.0 to 20.0, D 0/-0.2, V +0.3/+0.1, t the wall. 2-C0.2 or less ends on the outer rim; sharp is inside 'or less', as for the collars of pp.2322-2323"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2321: all eight rows, three bore columns, merged L ranges, C0.5 outside and in the bore, L +/-0.2, LKC +/-0.05. The check and not_guaranteed texts now name the 0.5 to 1 mm seam rise of SGP and SGPBB"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2320: both tables cell by cell. K between the slot end centers, W across, pilot 3 beyond T. 2-C0.5 ends on the outer rim of D (the flange on the pilot type); no chamfer is printed for the pilot or slot edges"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2320: ranges, five shape limits, HH (shape A, KWSB and KWSC). A has no X; B: X from the left flat to the center; C: X across both flats, no D tolerance; D: X between the holes; E: center to the left hole; A's slot opens down"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "types, materials, finishes and part number forms; the alteration example writes shape A without X"
