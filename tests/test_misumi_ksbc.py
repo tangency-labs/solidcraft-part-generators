@@ -124,6 +124,15 @@ def circle(axis, center, radius, station):
     return {'start': point(0), 'mid': point(2), 'end': point(4)}
 
 
+def break_in(holes, center, radius):
+    """The curved edge where a clamp drill along x enters the second bore, as SolidCraft measures it: two opposite points of a closed edge."""
+    bore = next(h for k, h in holes.items() if k.startswith('SecondBore'))
+    def point(angle):
+        y, z = center[0] + radius * math.cos(angle), center[1] + radius * math.sin(angle)
+        return [bore[2][0] - math.sqrt(bore[3] ** 2 - (z - bore[2][1]) ** 2), y, z]
+    return {'start': point(.6), 'mid': point(.6 + math.pi), 'end': point(.6)}
+
+
 def measured(part, shape, taps=None):
     bodies, faces, edges = [], {b: [] for b in shape['boxes']}, {b: [] for b in shape['boxes']}
     volume = checker.volumes(part, taps)
@@ -139,6 +148,7 @@ def measured(part, shape, taps=None):
         ends = [a, b]
         if key.startswith('ClampDrill'):
             ends = [a]                                     # the far end runs into the second bore
+            edges[body].append(break_in(shape['holes'], center, radius))
         if not key.startswith(('Bore', 'SecondBore', 'ThroughBore', 'EndBore')):
             edges[body] += [circle(axis, center, radius, s) for s in ends]
     for body, low, high in shape['slits']:

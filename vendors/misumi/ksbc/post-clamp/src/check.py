@@ -20,6 +20,13 @@ def near(a, b, tol=TOL):
     return a is not None and b is not None and abs(a - b) <= tol
 
 
+def on_cylinder(edge, axis, at, radius):
+    """Whether every measured point of the edge lies on this cylinder along `axis`."""
+    u, v = [i for i in range(3) if i != axis]
+    points = [edge.get(k) for k in ("start", "mid", "end")]
+    return all(isinstance(p, (list, tuple)) and len(p) == 3 and near(math.hypot(p[u] - at[0], p[v] - at[1]), radius) for p in points)
+
+
 def circles(edges, axis, at, radius):
     """The stations along `axis` (0, 1, 2) of the circular edges of this radius about the line through `at` (the other two coordinates)."""
     u, v = [i for i in range(3) if i != axis]
@@ -187,7 +194,9 @@ def _perpendicular(rows, part, box, faces, edges, threads, src):
         rows.eq(f"{name}: S place, d through the cap", [-part.e, -half], circles(cap_edges, 0, at, part.hole / 2), src)
         tap = line_radius(main, 0, at)
         rows.true(f"{name}: a hole narrower than {part.thread} in the body", tap and tap < float(part.thread[1:]) / 2, src)
-        rows.eq(f"{name}: tap drill from the slit face", [half], circles(body_edges, 0, at, tap), src)
+        # The drill ends in the second bore on a curved edge. A closed edge is measured at two opposite points, which share one x there.
+        flat = [e for e in body_edges if not (x is not None and on_cylinder(e, 1, (x, 0), part.d2 / 2))]
+        rows.eq(f"{name}: tap drill from the slit face", [half], circles(flat, 0, at, tap), src)
         rows.eq(f"{name}: tap drill reaches the second bore", 1, len(along(main, 0, at, tap)), src)
         thread_rows(rows, threads, f"{name} (M, Mx2 deep)", part.thread, 0, at, half, half + 2 * float(part.thread[1:]), src)
 
