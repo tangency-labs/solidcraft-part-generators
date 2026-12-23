@@ -1,0 +1,122 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; measured = read from the vector drawing; approximate = chosen, not printed.
+
+[meta]
+clean_room = "Public 2019 US catalog page only (text, tables and drawings); no MISUMI CAD, no other region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "66e01767f48fc734ac357fbbec16f75f652374555ba7ccc4b12495a72a362e8e"
+catalogue = "MISUMI FA catalog 2019 US: Indexing Plungers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1770.pdf"
+pages = "1770 (left page of the PDF) and 1771 (right page)"
+
+[[dimension]]
+id = 1
+item = "PMXRB and PMXRM sizes, loads and mass by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1770 Coarse Threaded Plunger"
+status = "published"
+note = "data/lever.csv"
+
+[[dimension]]
+id = 2
+item = "PXVB, PXVBK, SPXVB and SPXVBK sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1770 Fine Threaded Plunger"
+status = "published"
+note = "data/fine.csv"
+
+[[dimension]]
+id = 3
+item = "Pin diameters B offered for each M of the PXVB types, and the mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1770 Fine Threaded Plunger, Mass and Load"
+status = "published"
+note = "data/fine_pins.csv; M16: 6, 8, 10; M20: 8, 10, 12. Both tables of the page list the same pairs."
+
+[[dimension]]
+id = 4
+item = "PMXSR and PXSR sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1771 Indexing Plungers, Switch Lever Type"
+status = "published"
+note = "data/switch.csv; the table heads the column (d) that the drawing letters (D). L = S + L1 + L3 + A holds in all three rows."
+
+[[dimension]]
+id = 5
+item = "PMXPB and PMXPM sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1771 Push Plunger"
+status = "published"
+note = "data/push.csv; (L) = L1 + (L3) + (S1) holds in all three rows."
+
+[[dimension]]
+id = 6
+item = "PXSP and PXSPL pin diameter and loads; the side of the mounting plate"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "1771 Plate Mounted Plunger"
+status = "published"
+note = "data/plate.csv; plate_side 1: plate on the left (PXSPL), -1: on the right (PXSP), pin down and seen from the knob."
+
+[[dimension]]
+id = 7
+item = "PXSP and PXSPL dimensions"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1771 Plate Mounted Plunger drawings"
+status = "labelled"
+note = "data/plate_drawing.csv"
+
+[[dimension]]
+id = 8
+item = "Types, threads, materials and surfaces"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1770 and 1771, the tables above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Limits of the pin diameter B and of the pin length S"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1770 and 1771 drawings"
+status = "labelled"
+note = "data/limits.csv; PXVB types print no limits for S."
+
+[[dimension]]
+id = 10
+item = "Drawing measurements for the sizes that are drawn but not printed"
+value = ""
+source = ["S1"]
+source_text = "drawing, scaled"
+page = "1770 and 1771 drawings"
+status = "measured"
+note = "data/figure.csv, in PDF points; each size is scaled against every printed length of the same direction in its figure and the smallest result is rounded down to 0.1 mm; never checked."
+
+[[dimension]]
+id = 11
+item = "Width of the lever of the PMXRB and PXVB types"
+value = ""
+source = ["S1"]
+source_text = "a choice; not printed and drawn in no view"
+page = "1770 (not printed)"
+status = "approximate"
+note = "data/chosen.csv; never checked"
