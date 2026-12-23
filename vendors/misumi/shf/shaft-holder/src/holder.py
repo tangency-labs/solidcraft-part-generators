@@ -20,6 +20,8 @@ SIDE_SIZES = {r['key']: r for r in read('side_sizes')}
 SIDE_TYPES = {r['key']: r for r in read('side_types')}
 NOT_MODELED = {r['key']: r['page'] for r in read('not_modeled_types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
+# The pages whose types, not modeled here, another generator makes.
+MADE_BY = {'306': 'misumi.shtb.set-screw-support'}
 @dataclass(frozen=True)
 class Holder:
     code: str
@@ -59,7 +61,9 @@ def parse(code, **opts):
         raise ValueError('not sold on MISUMI US (2019 US catalog)'+extra)
     typ = re.match(r'[^0-9-]*', code).group()
     if typ in NOT_MODELED:
-        raise ValueError(f'{code}: valid type, not modeled (2019 US p.{NOT_MODELED[typ]})')
+        page = NOT_MODELED[typ]
+        here = f' here; {MADE_BY[page]} makes it' if page in MADE_BY else ''
+        raise ValueError(f'{code}: valid type, not modeled{here} (2019 US p.{page})')
     if not code.startswith(('SHST', 'SHWT')):
         raise ValueError(USAGE)
     table = '2019 US p.308 table' if code.startswith('SHWT') else '2019 US p.307 table'

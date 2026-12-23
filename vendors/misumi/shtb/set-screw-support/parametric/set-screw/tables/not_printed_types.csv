@@ -1,0 +1,15 @@
+key,reason,nearest,page
+SHTAK,the dowel hole type is not printed in aluminum,SHTA,306
+SHTAN,the wide type is not printed in aluminum,SHTA,306
+SHTBKH,the dowel hole type has no configurable height,SHTBK,306
+SHTBHK,the dowel hole type has no configurable height,SHTBK,306
+SHTBNH,the wide type has no configurable height,SHTBN,306
+SHTBNK,the wide type has no dowel hole version,SHTBN,306
+SHTMKH,the dowel hole type has no configurable height,SHTMK,306
+SHTMHK,the dowel hole type has no configurable height,SHTMK,306
+SHTMNH,the wide type has no configurable height,SHTMN,306
+SHTMNK,the wide type has no dowel hole version,SHTMN,306
+SHTSKH,the dowel hole type has no configurable height,SHTSK,306
+SHTSHK,the dowel hole type has no configurable height,SHTSK,306
+SHTSNH,the wide type has no configurable height,SHTSN,306
+SHTSNK,the wide type has no dowel hole version,SHTSN,306
