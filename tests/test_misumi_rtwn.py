@@ -196,6 +196,19 @@ class Recipes(unittest.TestCase):
                 self.assertLess(math.dist(one[2], two[1]), 1e-6, (code, one[0], two[0]))
                 self.assertGreater(one[4][0] * two[3][0] + one[4][1] * two[3][1], 1 - 1e-6, (code, one[0], two[0]))
 
+    def test_the_first_valley_nearly_touches_the_leg(self):
+        # p.2460: the underside of the first valley is 32 px above the leg where h is 416 px (S, under the second valley, is 72 px).
+        for part in [cat.parse(c) for c in valid_codes() if c.startswith('JNPN')]:
+            names, commands = row_names(part)
+            gap = max(0.1, math.floor(32 / 416 * part.dims['h'] * 10 + 1e-9) / 10)
+            self.assertEqual(part.scaled['valley1_gap'], gap, part.code)
+            self.assertLess(gap, part.dims['S'], part.code)
+            valley = [c['params'] for c in commands if c['command'] == 'sketch.arc.center_point' and c['params']['id'] == 'valley1'][0]
+            centre = [value(x, names) for x in valley['center']]
+            radius = math.dist(centre, [value(x, names) for x in valley['start']])
+            wire = names['wire_d']
+            self.assertAlmostEqual(centre[1] - radius - wire / 2 - wire / 2, gap, 6, part.code)
+
     def test_ring_ears_and_holes_stay_clear(self):
         for part in [cat.parse(c) for c in valid_codes() if c.startswith('RTWN')]:
             names, _ = row_names(part)

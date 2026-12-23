@@ -39,14 +39,14 @@ RNPN10,valley_gap,0.4,clear gap under both valleys: 13 px against h 79 px,S1,246
 RNPN12,loop_id,4.1,loop inner diameter: 82 px against h 79 px,S1,2460,derived
 RNPN12,valley_gap,0.6,clear gap under both valleys: 13 px against h 79 px,S1,2460,derived
 JN4,loop_y,0.1,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN4,valley1_gap,0.2,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN4,valley1_gap,0.1,clear gap under the first valley: 32 px against h 416 px; held at 0.1 so the wire does not touch itself,S1,2460,derived
 JN5,loop_y,0.1,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN5,valley1_gap,0.3,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN5,valley1_gap,0.1,clear gap under the first valley: 32 px against h 416 px,S1,2460,derived
 JN6,loop_y,0.2,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN6,valley1_gap,0.3,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN6,valley1_gap,0.1,clear gap under the first valley: 32 px against h 416 px,S1,2460,derived
 JN8,loop_y,0.2,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN8,valley1_gap,0.5,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN8,valley1_gap,0.1,clear gap under the first valley: 32 px against h 416 px,S1,2460,derived
 JN10,loop_y,0.3,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN10,valley1_gap,0.7,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN10,valley1_gap,0.2,clear gap under the first valley: 32 px against h 416 px,S1,2460,derived
 JN12,loop_y,0.4,loop center above the straight leg center line: 8.5 px against h 73 px,S1,2460,derived
-JN12,valley1_gap,0.9,clear gap under the first valley: 16 px against h 73 px,S1,2460,derived
+JN12,valley1_gap,0.3,clear gap under the first valley: 32 px against h 416 px,S1,2460,derived

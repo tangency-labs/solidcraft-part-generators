@@ -9,13 +9,32 @@ fn numeric(text) {
     text != "."
 }
 
+fn tnum(tbl, row, col) {
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
+    // Numeric table cells already carry a number; preserve its runtime type.
+    if type_of(value) == "string" { return parse_float(value); }
+    value.to_float()
+}
+
+// The number of a listed No. or length.
+fn listed_number(kind, item) {
+    if kind == "sizes" { return tnum("sizes", item, "value"); }
+    tnum("lengths", item, "value")
+}
+
 // The listed spellings next to a number: the same number written differently, or the closest below and above.
-fn nearest(listed, wanted) {
+fn nearest(kind, listed, wanted) {
     let value = parse_float(wanted);
     let below = "";
     let above = "";
     for item in listed {
-        let n = parse_float(item);
+        let n = listed_number(kind, item);
         if n == value { return [item]; }
         if n < value { below = item; }
         if n > value && above == "" { above = item; }
@@ -40,7 +59,7 @@ fn unlisted(typ, size) {
     let text = typ + size + ": No. " + size + " is not listed for " + typ;
     text += " (" + page() + "); listed: " + list;
     if numeric(size) {
-        text += "; did you mean " + either(typ, nearest(list.split(", "), size)) + "?";
+        text += "; did you mean " + either(typ, nearest("sizes", list.split(", "), size)) + "?";
     }
     refuse("invalid", text);
 }
@@ -91,7 +110,7 @@ fn check_length(typ, size, length) {
     }
     let text = typ + size + "-" + length + ": L " + length + " mm is not listed for No. " + size;
     text += " (" + page() + "); listed: " + shown + "; did you mean ";
-    refuse("invalid", text + either(typ + size + "-", nearest(listed, length)) + "?");
+    refuse("invalid", text + either(typ + size + "-", nearest("lengths", listed, length)) + "?");
 }
 
 fn resolve(fields) {
@@ -101,7 +120,7 @@ fn resolve(fields) {
     let length = fields.length_code.to_string();
     if table("sizes", size, "key") == () { unlisted(typ, size); }
     check_length(typ, size, length);
-    let params = #{ part_type: typ, size_code: size, L: parse_float(length) };
+    let params = #{ part_type: typ, size_code: size, L: tnum("lengths", length, "value") };
     #{ configuration: size, parameters: params, properties: properties(typ, typ + size + "-" + length) }
 }
 

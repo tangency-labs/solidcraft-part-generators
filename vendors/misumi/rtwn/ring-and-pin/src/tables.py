@@ -2,8 +2,8 @@
 import csv
 from .catalogue import DATA
 
-DESIGNS = {"internal-ring": ("rings", ["key"]), "hair-pin-rn": ("rnpn", ["key"]), "hair-pin-jn": ("jn", ["key"]),
-           "cotter-pin": ("cotter", ["key", "L_list"])}
+DESIGNS = {"internal-ring": ("rings", ["key", "value"]), "hair-pin-rn": ("rnpn", ["key", "value"]), "hair-pin-jn": ("jn", ["key", "value"]),
+           "cotter-pin": ("cotter", ["key", "value", "L_list"])}
 TYPE_COLUMNS = ["key", "name", "material", "finish", "sizes_text", "page"]
 
 
@@ -17,4 +17,10 @@ def tables(design):
         raise ValueError(design)
     name, columns = DESIGNS[design]
     types = [TYPE_COLUMNS] + [[r[c] for c in TYPE_COLUMNS] for r in _rows("types") if r["design"] == design]
-    return {"types.csv": types, "sizes.csv": [columns] + [[r[c] for c in columns] for r in _rows(name)]}
+    rows = _rows(name)
+    # value: the No. as a number, so that a reader can name the listed neighbors of a wrong one
+    out = {"types.csv": types, "sizes.csv": [columns] + [[r["key" if c == "value" else c] for c in columns] for r in rows]}
+    if design == "cotter-pin":
+        lengths = sorted({n for r in rows for n in r["L_list"].split("|")}, key=float)
+        out["lengths.csv"] = [["key", "value"]] + [[n, n] for n in lengths]
+    return out

@@ -48,7 +48,7 @@ Data tables (every row cites a source id and page):
 - `data/scaled.csv`: 51 rows
 - `data/types.csv`: 7 rows
 
-Sources hash: `sha256:b4eab2bbd158f39671c326f815d38d3829431955141a723d96ee8ad808d590de` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:026910edc1079b6361591faee869eda212bfa20164773edb57372f4ddaeeef13` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -76,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.rtwn.ring-and-pin",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b4eab2bbd158f39671c326f815d38d3829431955141a723d96ee8ad808d590de"
+  "sources_hash": "sha256:026910edc1079b6361591faee869eda212bfa20164773edb57372f4ddaeeef13"
 }
 ```
 

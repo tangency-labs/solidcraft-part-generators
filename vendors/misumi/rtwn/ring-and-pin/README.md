@@ -26,7 +26,8 @@ Anything else is refused with the reason and, where there is one, the near code.
 ## Scaled and appearance
 
 `data/scaled.csv` lists the values scaled from the drawings; `data/appearance.csv` the outlines the page does not size. Neither is
-dimension-checked.
+dimension-checked. The first valley of JNPN and JNSPN is drawn 32 px above the straight leg where h is 416 px, so it nearly touches it;
+JN4 is held at 0.1 mm so that the wire does not touch itself.
 
 ## Left out
 

@@ -9,13 +9,26 @@ fn numeric(text) {
     text != "."
 }
 
+fn tnum(tbl, row, col) {
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
+    // Numeric table cells already carry a number; preserve its runtime type.
+    if type_of(value) == "string" { return parse_float(value); }
+    value.to_float()
+}
+
 // The listed spellings next to a number: the same number written differently, or the closest below and above.
 fn nearest(listed, wanted) {
     let value = parse_float(wanted);
     let below = "";
     let above = "";
     for item in listed {
-        let n = parse_float(item);
+        let n = tnum("sizes", item, "value");
         if n == value { return [item]; }
         if n < value { below = item; }
         if n > value && above == "" { above = item; }
