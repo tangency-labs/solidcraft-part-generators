@@ -163,7 +163,7 @@ for no data value. It also lists the rows no code of `codes.txt` builds, each wi
 `tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.69.1.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.70.0.
 A hand run checks every generator unless its `generators` input names folders
 (`gh workflow run generator.yml --ref <branch> -f generators="vendors/hiwin/crg/guideway"`); then
 import its records with `tools/take-records --only <id>`.
