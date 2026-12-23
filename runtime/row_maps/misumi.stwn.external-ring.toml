@@ -1,42 +1,63 @@
 # External ring and E-ring recipe rows against data/*.csv.
+
 [[rows]]
 designs = ["stwn-c-ring"]
 data = "large.csv"
 codes = ["STWN{key}"]
-[rows.join.scaled]
+[rows.join.gap]
 data = "scaled.csv"
-key = "{key}"
-find = "{row}"
+key = "{key}-{name}"
+find = "{row}-gap"
+[rows.join.hole_pitch]
+data = "scaled.csv"
+key = "{key}-{name}"
+find = "{row}-hole_pitch"
+[rows.join.ear_w]
+data = "scaled.csv"
+key = "{key}-{name}"
+find = "{row}-ear_w"
 [rows.values]
 d3 = "d3"
 t = "t"
 b = "b"
 a = "a"
 d0 = "d0"
-gap = "scaled.value"
+gap = "gap.value"
+hole_pitch = "hole_pitch.value"
+ear_w = "ear_w.value"
 
 [[rows]]
 designs = ["stwn-c-ring-slot"]
 data = "small.csv"
 codes = ["{key}"]
-[rows.join.scaled]
+[rows.join.ear_w]
 data = "scaled.csv"
-key = "{key}"
-find = "{row}"
+key = "{key}-{name}"
+find = "{row}-ear_w"
+[rows.join.slot_w]
+data = "scaled.csv"
+key = "{key}-{name}"
+find = "{row}-slot_w"
 [rows.values]
 d3 = "d3"
 t = "t"
 b = "b"
 a = "a"
 d0 = "d0"
-gap = "scaled.value"
+ear_w = "ear_w.value"
+slot_w = "slot_w.value"
 
 [[rows]]
 designs = ["stwn-e-ring"]
 data = "ering.csv"
 codes = ["NETW{key}"]
+[rows.join.pocket_d]
+data = "scaled.csv"
+key = "{key}-{name}"
+find = "NETW{row}-pocket_d"
 [rows.values]
 ring_d = "d"
 ring_od = "D"
 open_h = "H"
 t = "t"
+pocket_d = "pocket_d.value"

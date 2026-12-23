@@ -1,0 +1,7 @@
+name,applies_to,value,note,source,page,status
+jaw_slit,STWN and STWS No. 8 or less,0.1,the page draws the jaws as one line; a 0.1 mm slit stands for it so that the ring is open,S1,2459 (appearance only),approximate
+hole_height,STWN and STWS,a/2,ear holes and slot are drawn at half of a (4.33 pt of 8.66 pt); by b or d3 the slot of the smallest rings would run into the inner circle,S1,2459 (appearance only),approximate
+ring_band,STWN and STWS,"outer circle of diameter d3 + 1.5 b, center 0.25 b toward +Y","drawn 45.3 pt across, center 1.5 pt above the ring center; b holds opposite the opening only",S1,2459 (appearance only),approximate
+ear_corners,STWN and STWS,"two straight flats from 0.6 of the half ear width at the end, over 0.886 at 0.8 a, to the full width at 0.42 a",stands for the drawn round corner,S1,2459 (appearance only),approximate
+land_angles,NETW and NETWS,side lands end on the center line; top land 17 degrees to each side,as drawn,S1,2459 (appearance only),approximate
+jaw_faces,NETW and NETWS,from the corners of H on circle d to circle D at 45 degrees below the center line,as drawn,S1,2459 (appearance only),approximate

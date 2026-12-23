@@ -16,13 +16,17 @@ Anything else is refused with the reason and, where there is one, the near code.
 
 ## What is modeled
 
-- C-rings: free state, axis Z, lower face at z = 0, opening at -Y. Printed d3, t, b, a and d0. No. 8 and less have one slot across
-  both ears, No. 10 and up a round hole in each ear, as the page draws them. STWN and STWS differ in d3, t, b, a and d0 up to No. 8.
+- C-rings: free state, axis Z, lower face at z = 0, opening at -Y. Printed d3, t, b, a and d0. No. 8 or less has one slot across
+  both ears, No. 10 and up a round hole in each ear, as the page draws them. STWN and STWS have different d3, t, b, a and d0 up to
+  No. 8 and share one table from No. 10.
 - E-rings: opening at -Y, printed d, D, H and t.
+
+d1, d2, m and n are the shaft and its groove and d4 is the clearance circle: they are in `data/` and are not part of the ring.
 
 ## Scaled and appearance
 
-The gap between the jaws of a C-ring (`data/scaled.csv`) is scaled from the drawing. The outer outline, the ears, the position of the
-holes and the slot, and the pockets, lands and jaw faces of the E-ring are not printed. None of these is dimension-checked.
+`data/scaled.csv` holds the widths scaled from the drawings: opening, hole spacing and ear width from No. 10; ear width and slot
+length up to No. 8; the relief pockets of the E-ring. `data/appearance.csv` holds the outlines the page does not size. The jaws of
+No. 8 or less are drawn as one line, so a 0.1 mm slit stands for the opening. None of these is dimension-checked.
 
-The printed a of STWN No. 23 (4.5) is larger than that of No. 24 (4.2); it is used as printed.
+The printed a of No. 23 (4.5) is larger than that of No. 24 (4.2); it is used as printed.

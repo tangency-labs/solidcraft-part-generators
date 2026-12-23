@@ -51,8 +51,8 @@ size_code = { choices = ["1.2", "1.5", "2", "2.5", "3", "4", "5", "6", "7", "8",
 
 [guarantee]
 not_guaranteed = [
-  "C-rings: modeled free (not stretched over the shaft) with the printed d3, t, b, a and d0. b and a are printed as approximate and d0 as a minimum. The gap between the jaws is scaled from the drawing and narrower than on many real rings; the outer outline, the ear outline and the hole or slot position are appearance.",
-  "E-rings: modeled free with the printed d, D, H and t. The relief pockets, the width of the three contact lands and the angle of the jaw faces are appearance.",
+  "C-rings: modeled free (not stretched over the shaft) with the printed d3, t, b, a and d0. b and a are printed as approximate and d0 as a minimum. The width across both ears, the length of the slot (No. 8 or less) and, from No. 10, the opening between the jaws and the spacing of the ear holes are scaled from the drawing. The opening of No. 8 or less is drawn as one line; a chosen 0.1 mm slit stands for it. The height of the holes and the slot, the taper of the band and the ear corners are appearance.",
+  "E-rings: modeled free with the printed d, D, H and t. The diameter of the relief pockets is scaled from the drawing. The angles of the three contact lands and of the jaw faces are appearance.",
   "The shaft and groove values d1, d2, m, n and the clearance d4 are data, not modeled, and printed tolerances are not modeled.",
   "Only the sizes printed on 2019 US p.2459 are accepted."
 ]

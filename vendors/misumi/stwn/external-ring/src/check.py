@@ -1,7 +1,7 @@
 """Spec check of an inserted external retaining ring or E-ring against the 2019 US p.2459 values, read from data/ on its own (never
 the design's tables or recipe).
 
-Frame: axis Z, lower face z = 0, the opening at -Y. The gap between the jaws of a C-ring (data/scaled.csv) and every unsized outline
+Frame: axis Z, lower face z = 0, the opening at -Y. Scaled values (data/scaled.csv) and every unsized outline (data/appearance.csv)
 are GAP rows and are never checked. The shaft and groove values d1, d2, m, n and the clearance d4 are not part features.
 """
 import math
@@ -42,7 +42,8 @@ def _c_ring(rows, part, box, faces, src):
     centered = [c for c in cylinders if math.hypot(c[1], c[2]) <= TOL]
     rows.true("d3 free inner diameter on the ring axis", any(_near(c[0], inner) for c in centered), src,
               "the free ring, not the groove d2")
-    rows.true("free diameter d3 is under the groove diameter d2", d["d3"] < d["d2"], src)
+    bore = min((c[0] for c in centered), default=None)
+    rows.true("free inner diameter is under the groove diameter d2", bore is not None and 2 * bore < d["d2"], src, "the ring grips the groove")
     rows.num("t thickness (Z)", d["t"], hi[2] - lo[2] if hi else None, TOL, src)
     rows.num("b radial width opposite the opening (+Y)", d["b"], None if not hi else hi[1] - inner, TOL, src, "printed as approximate")
     rows.num("a ears below the inner circle (-Y)", d["a"], None if not lo else -lo[1] - inner, TOL, src, "printed as approximate")
@@ -51,6 +52,10 @@ def _c_ring(rows, part, box, faces, src):
     xs = sorted(c[1] for c in ears)
     rows.true("ears at the opening (-Y), one left and one right", len(ears) == 2 and xs[0] < 0 < xs[1] and _near(xs[0], -xs[1])
               and _near(ears[0][2], ears[1][2]), src)
+    # the jaw faces look at each other across the opening, between the inner circle and the ear ends
+    jaws = [(n[0], c[0]) for n, c in _flats(faces) if abs(n[0]) > .999 and -inner - d["a"] < c[1] < -inner + TOL]
+    rows.true("ring open at -Y: a jaw face left and one right of the opening, facing each other",
+              any(n > 0 and x < 0 for n, x in jaws) and any(n < 0 and x > 0 for n, x in jaws), src)
     # flat faces of a slot: facing +Y or -Y between the inner circle and the ear ends
     slot = sorted({round(c[1], 3) + 0.0 for n, c in _flats(faces)
                    if abs(n[1]) > .999 and -inner - d["a"] + TOL < c[1] < -inner - TOL})
@@ -59,8 +64,13 @@ def _c_ring(rows, part, box, faces, src):
                  "No. 8 or less")
     else:
         rows.eq("two round holes, no slot", 0, len(slot), src, "No. 10 and up")
-    _never(rows, "width of the gap between the jaws", src, "scaled from the drawing (data/scaled.csv); never checked")
-    _never(rows, "outer outline, ear outline and hole position", src)
+    if part.design == "stwn-c-ring-slot":
+        _never(rows, "width across both ears, length of the slot", src, "scaled from the drawing (data/scaled.csv); never checked")
+        _never(rows, "opening between the jaws", src, "drawn as one line; a chosen 0.1 mm slit stands for it; never checked")
+    else:
+        _never(rows, "opening between the jaws, spacing of the ear holes, width across both ears", src,
+               "scaled from the drawing (data/scaled.csv); never checked")
+    _never(rows, "height of the ear holes or slot, taper of the band, ear corners", src)
 
 
 def _jaw_corner(normal, centroid, radius):
@@ -94,7 +104,8 @@ def _e_ring(rows, part, box, faces, src):
             width = right[0] - left[0]
     rows.num("H opening between the jaw corners (-Y)", d["H"], width, TOL, src)
     rows.true("opening at -Y (the ring does not reach -D/2)", bool(lo) and lo[1] > -outer + TOL, src)
-    _never(rows, "relief pockets, land widths and jaw face angle", src)
+    _never(rows, "diameter of the relief pockets", src, "scaled from the drawing (data/scaled.csv); never checked")
+    _never(rows, "land angles and jaw face angle", src)
 
 
 def evaluate(part, measurement, faces):

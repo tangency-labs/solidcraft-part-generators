@@ -104,3 +104,4 @@ NETWS9
 !NETW2.0     # No. 2 is written 2
 !STWN20-1    # ring codes take no suffix
 !STW10       # not a type on the page
+!NETWX5      # a size is a number

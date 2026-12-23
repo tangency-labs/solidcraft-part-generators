@@ -1,7 +1,7 @@
 """MISUMI external retaining rings (STWN, STWS) and E-rings (NETW, NETWS): ordering-code parser and catalog values.
 
 Source S1: MISUMI FA catalog 2019 US, p.2459 (right half of the spread 2019_US_2458.pdf), "Retaining Rings: External C-Rings /
-E-Rings". Every number is in data/*.csv. The gap between the jaws of a C-ring is scaled from the drawing (data/scaled.csv) and is
+E-Rings". Every number is in data/*.csv. Values scaled from the drawings (data/scaled.csv) and appearance (data/appearance.csv) are
 never dimension-checked.
 """
 from __future__ import annotations
@@ -13,8 +13,8 @@ from runtime.table import read_csv, num
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 PAGE = "2019 US catalog p.2459"
-CODE = re.compile(r"^(STWN|STWS|NETWS|NETW)[ _/-]?([0-9.]+)$", re.I)
-NUMBER = re.compile(r"^(?:\d+(?:\.\d*)?|\.\d+)$")
+CODE = re.compile(r"^(STWN|STWS|NETWS|NETW)[ ._/-]?([0-9A-Z][0-9A-Z.]{0,3})$", re.I)
+NUMBER = re.compile(r"^\d+(?:\.\d*)?$")
 C_TYPES = ("STWN", "STWS")
 
 
@@ -30,7 +30,6 @@ TYPES = _text("types.csv")
 SMALL = _numbers("small.csv", ["d3", "t", "b", "a", "d0", "d2"])
 LARGE = _numbers("large.csv", ["d3", "t", "b", "a", "d0", "d2"])
 ERING = _numbers("ering.csv", ["d", "D", "H", "t", "d2"])
-GAP = {r["key"]: float(r["value"]) for r in read_csv(DATA / "scaled.csv")}
 
 
 @dataclass
@@ -41,7 +40,6 @@ class Part:
     size: str
     row: str
     dims: dict
-    gap: float
     name: str
     material: str
     finish: str
@@ -91,5 +89,5 @@ def parse(code: str, **opts) -> Part:
     else:
         design, row, dims = "stwn-c-ring", size, LARGE[size]
     kind = TYPES[typ]
-    return Part(code=typ + size, design=design, part_type=typ, size=size, row=row, dims=dims, gap=GAP.get(row, 0.0),
+    return Part(code=typ + size, design=design, part_type=typ, size=size, row=row, dims=dims,
                 name=kind["name"], material=kind["material"], finish=kind["finish"])

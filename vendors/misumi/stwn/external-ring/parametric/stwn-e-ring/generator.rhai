@@ -3,10 +3,30 @@ fn page() {
     "2019 US catalog p.2459"
 }
 
+fn digits(text) {
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
+
+// Digits with at most one dot. The size field also takes letters, which parse_float() cannot read.
 fn numeric(text) {
     let parts = text.split(".");
-    if parts.len() > 2 { return false; }
-    text != "."
+    if parts.len() > 2 || parts[0] == "" { return false; }
+    for part in parts { if !digits(part) { return false; } }
+    true
+}
+
+fn tnum(tbl, row, col) {
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
+    // Numeric table cells already carry a number; preserve its runtime type.
+    if type_of(value) == "string" { return parse_float(value); }
+    value.to_float()
 }
 
 // The listed spellings next to a number: the same number written differently, or the closest below and above.
@@ -15,7 +35,7 @@ fn nearest(listed, wanted) {
     let below = "";
     let above = "";
     for item in listed {
-        let n = parse_float(item);
+        let n = tnum("listed", item, "value");
         if n == value { return [item]; }
         if n < value { below = item; }
         if n > value && above == "" { above = item; }
@@ -46,13 +66,17 @@ fn has(items, wanted) {
     false
 }
 
+fn hint(typ, size) {
+    if !numeric(size) { return ""; }
+    let near = either(typ, nearest(sizes(typ), size));
+    "; did you mean " + near + "?"
+}
+
 fn unlisted(typ, size) {
     let list = table("types", typ, "sizes_text").to_string();
     let text = typ + size + ": No. " + size + " is not listed for " + typ;
     text += " (" + page() + "); listed: " + list;
-    if numeric(size) {
-        text += "; did you mean " + either(typ, nearest(sizes(typ), size)) + "?";
-    }
+    text += hint(typ, size);
     refuse("invalid", text);
 }
 

@@ -1008,3 +1008,17 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.stwn.external-ring
+
+`{type}{No.}`, for example `STWS6` or `NETW2.5`. Source: MISUMI FA catalog 2019 US, p.2459.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | external retaining ring: STWN (spring steel), STWS (stainless steel); E-ring: NETW (spring steel), NETWS (stainless steel) | p.2459 type tables |
+| No., STWN | 3 to 8, 10 to 26, 28, 29, 30, 32, 35, 40, 45, 50, 52, 60, 80 | p.2459 ring table |
+| No., STWS | as STWN, without 3 | p.2459 ring table |
+| No., NETW and NETWS | 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9 | p.2459 E-ring table |
+
+Refused: any other No. (the refusal names the printed list and the nearest codes). `STWN08` is answered with `STWN8`, `NETW2.0` with
+`NETW2`, `STWS3` also with `STWN3`. The internal rings RTWN and RTWS are `misumi.rtwn.ring-and-pin`.

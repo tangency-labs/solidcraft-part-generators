@@ -73,20 +73,20 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 7
-item = "Gap between the jaw faces of each C-ring"
+item = "Scaled values: C-ring No. 10 and up: opening between the jaws, spacing of the ear holes, width across both ears; No. 8 or less: width across both ears, length of the slot; E-ring: diameter of the relief pockets"
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing"
-page = "2459 C-ring drawing"
+page = "2459 C-ring and E-ring drawings"
 status = "derived"
-note = "data/scaled.csv: 40 px drawn against d3 520.7 px, b 85 px, a 123.5 px and d0 60 px; the smallest result, rounded down to 0.1 mm. The figure for No. 8 and less shows the jaws touching, so the same rule is used there"
+note = "data/scaled.csv: each against every printed length of the same figure across the opening (C-ring d3 and d0, E-ring d, D and H), the smallest result, rounded down to 0.1 mm. b and a are heights and do not count. Never dimension-checked"
 
 [[dimension]]
 id = 8
-item = "Outer outline of the C-ring, ear outline, hole and slot position, E-ring relief pockets, land widths and jaw face angle"
+item = "Slit between the jaws of No. 8 or less, height of the ear holes and slot, taper of the C-ring band, ear corners, E-ring land angles and jaw face angle"
 value = ""
 source = ["S1"]
 source_text = "drawing, unsized"
 page = "2459 drawings"
 status = "approximate"
-note = "appearance: not printed, chosen after the drawings"
+note = "data/appearance.csv: not printed, chosen after the drawings; never checked"
