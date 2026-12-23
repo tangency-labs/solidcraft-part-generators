@@ -1,0 +1,10 @@
+key,value,meaning,source,page,status
+N6,0.2,depth of the slot,S1,1749,derived
+N8,0.3,depth of the slot,S1,1749,derived
+N10,0.3,depth of the slot,S1,1749,derived
+R5,0.5,length of the h hole from the socket floor,S1,1748,derived
+R6,0.5,length of the h hole from the socket floor,S1,1748,derived
+R8,0.9,length of the h hole from the socket floor,S1,1748,derived
+R10,1.1,length of the h hole from the socket floor,S1,1748,derived
+R12,1.7,length of the h hole from the socket floor,S1,1748,derived
+R16,1.8,length of the h hole from the socket floor,S1,1748,derived

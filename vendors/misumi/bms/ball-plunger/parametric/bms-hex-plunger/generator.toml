@@ -1,0 +1,204 @@
+format = "solidcraft-generator/2"
+id = "bms-hex-plunger"
+name = "MISUMI ball plungers with a hex socket (stainless, roller, fine thread, short)"
+license = "CC0-1.0"
+model = "bms-hex-plunger.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BMS", "BSM", "BSZF", "BSX", "NBSS", "NBSM", "NBSZ", "NBSX", "BPRM", "BPRJ", "BMPJ", "BMSJ", "BPK"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."M2"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M2, stainless steel, metal ball"
+
+[rows."M3"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M3, stainless steel, metal ball"
+
+[rows."M4"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M4, stainless steel, metal ball"
+
+[rows."M5"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M5, stainless steel, metal ball"
+
+[rows."M6"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M6, stainless steel, metal ball"
+
+[rows."M8"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M8, stainless steel, metal ball"
+
+[rows."M10"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M10, stainless steel, metal ball"
+
+[rows."M12"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M12, stainless steel, metal ball"
+
+[rows."M16"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M16, stainless steel, metal ball"
+
+[rows."P4"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M4, stainless steel, plastic ball"
+
+[rows."P5"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M5, stainless steel, plastic ball"
+
+[rows."P6"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M6, stainless steel, plastic ball"
+
+[rows."P8"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M8, stainless steel, plastic ball"
+
+[rows."P10"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M10, stainless steel, plastic ball"
+
+[rows."P12"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M12, stainless steel, plastic ball"
+
+[rows."P16"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M16, stainless steel, plastic ball"
+
+[rows."R5"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M5, roller type; the length of the h hole is scaled"
+
+[rows."R6"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M6, roller type; the length of the h hole is scaled"
+
+[rows."R8"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M8, roller type; the length of the h hole is scaled"
+
+[rows."R10"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M10, roller type; the length of the h hole is scaled"
+
+[rows."R12"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M12, roller type; the length of the h hole is scaled"
+
+[rows."R16"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M16, roller type; the length of the h hole is scaled"
+
+[rows."F3"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M3, fine thread"
+
+[rows."F4"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M4, fine thread"
+
+[rows."F5"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M5, fine thread"
+
+[rows."F6"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M6, fine thread"
+
+[rows."F8"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M8, fine thread"
+
+[rows."K3"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M3, short type"
+
+[rows."K4"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M4, short type"
+
+[rows."K5"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M5, short type"
+
+[rows."K6"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M6, short type"
+
+[rows."K8"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M8, short type"

@@ -1,0 +1,670 @@
+# The six size tables of pp.1748-1749 (one PDF page), read by the printed text positions. Headers such as min. and max. repeat, so every
+# column is found by its x band. In the stainless table the asterisks are part of some keys: three entries, by asterisk.
+
+[[table]]
+csv = "data/stainless.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+row_filter = { M = ["2", "10", "12", "16"] }
+region = [45, 490, 545, 595]
+header_y = [573, 583]
+body_y = [495, 570]
+key_x = [108, 125]
+shared_distance = 3
+header_x = { d = [133.8, 137.8], S = [148.8, 152.8], plastic_d = [163.9, 167.9], plastic_S = [178.3, 182.3], L = [191, 195], l = [202.9, 206.9], B = [215.3, 219.3], ultra_min = [231.9, 235.9], ultra_max = [269.1, 273.1], light_min = [307.6, 311.6], light_max = [329.8, 333.8], plastic_light_min = [353.2, 357.2], plastic_light_max = [377.9, 381.9], heavy_min = [403.9, 407.9], heavy_max = [435.3, 439.3], extra_min = [467.9, 471.9], extra_max = [506.5, 510.5] }
+[table.columns]
+d = "d"
+S = "S"
+plastic_d = "plastic_d"
+plastic_S = "plastic_S"
+L = "L"
+l = "l"
+B = "B"
+ultra_min = "ultra_min"
+ultra_max = "ultra_max"
+light_min = "light_min"
+light_max = "light_max"
+plastic_light_min = "plastic_light_min"
+plastic_light_max = "plastic_light_max"
+heavy_min = "heavy_min"
+heavy_max = "heavy_max"
+extra_min = "extra_min"
+extra_max = "extra_max"
+[table.rules.plastic_d]
+empty_dash = "Š"
+[table.rules.plastic_S]
+empty_dash = "Š"
+[table.rules.ultra_min]
+empty_dash = "Š"
+[table.rules.ultra_max]
+empty_dash = "Š"
+[table.rules.plastic_light_min]
+empty_dash = "Š"
+[table.rules.plastic_light_max]
+empty_dash = "Š"
+[table.rules.extra_min]
+empty_dash = "Š"
+[table.rules.extra_max]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/stainless.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\*3'
+key_header = "M"
+key_strip_prefix = "*"
+row_filter = { M = ["3"] }
+region = [45, 490, 545, 595]
+header_y = [573, 583]
+body_y = [495, 570]
+key_x = [108, 125]
+shared_distance = 3
+header_x = { d = [133.8, 137.8], S = [148.8, 152.8], plastic_d = [163.9, 167.9], plastic_S = [178.3, 182.3], L = [191, 195], l = [202.9, 206.9], B = [215.3, 219.3], ultra_min = [231.9, 235.9], ultra_max = [269.1, 273.1], light_min = [307.6, 311.6], light_max = [329.8, 333.8], plastic_light_min = [353.2, 357.2], plastic_light_max = [377.9, 381.9], heavy_min = [403.9, 407.9], heavy_max = [435.3, 439.3], extra_min = [467.9, 471.9], extra_max = [506.5, 510.5] }
+[table.columns]
+d = "d"
+S = "S"
+plastic_d = "plastic_d"
+plastic_S = "plastic_S"
+L = "L"
+l = "l"
+B = "B"
+ultra_min = "ultra_min"
+ultra_max = "ultra_max"
+light_min = "light_min"
+light_max = "light_max"
+plastic_light_min = "plastic_light_min"
+plastic_light_max = "plastic_light_max"
+heavy_min = "heavy_min"
+heavy_max = "heavy_max"
+extra_min = "extra_min"
+extra_max = "extra_max"
+[table.rules.plastic_d]
+empty_dash = "Š"
+[table.rules.plastic_S]
+empty_dash = "Š"
+[table.rules.ultra_min]
+empty_dash = "Š"
+[table.rules.ultra_max]
+empty_dash = "Š"
+[table.rules.plastic_light_min]
+empty_dash = "Š"
+[table.rules.plastic_light_max]
+empty_dash = "Š"
+[table.rules.extra_min]
+empty_dash = "Š"
+[table.rules.extra_max]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/stainless.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\*\*\d'
+key_header = "M"
+key_strip_prefix = "**"
+row_filter = { M = ["4", "5", "6", "8"] }
+region = [45, 490, 545, 595]
+header_y = [573, 583]
+body_y = [495, 570]
+key_x = [108, 125]
+shared_distance = 12
+merged_columns = ["S", "plastic_S"]
+header_x = { d = [133.8, 137.8], S = [148.8, 152.8], plastic_d = [163.9, 167.9], plastic_S = [178.3, 182.3], L = [191, 195], l = [202.9, 206.9], B = [215.3, 219.3], ultra_min = [231.9, 235.9], ultra_max = [269.1, 273.1], light_min = [307.6, 311.6], light_max = [329.8, 333.8], plastic_light_min = [353.2, 357.2], plastic_light_max = [377.9, 381.9], heavy_min = [403.9, 407.9], heavy_max = [435.3, 439.3], extra_min = [467.9, 471.9], extra_max = [506.5, 510.5] }
+[table.columns]
+d = "d"
+S = "S"
+plastic_d = "plastic_d"
+plastic_S = "plastic_S"
+L = "L"
+l = "l"
+B = "B"
+ultra_min = "ultra_min"
+ultra_max = "ultra_max"
+light_min = "light_min"
+light_max = "light_max"
+plastic_light_min = "plastic_light_min"
+plastic_light_max = "plastic_light_max"
+heavy_min = "heavy_min"
+heavy_max = "heavy_max"
+extra_min = "extra_min"
+extra_max = "extra_max"
+[table.rules.plastic_d]
+empty_dash = "Š"
+[table.rules.plastic_S]
+empty_dash = "Š"
+[table.rules.ultra_min]
+empty_dash = "Š"
+[table.rules.ultra_max]
+empty_dash = "Š"
+[table.rules.plastic_light_min]
+empty_dash = "Š"
+[table.rules.plastic_light_max]
+empty_dash = "Š"
+[table.rules.extra_min]
+empty_dash = "Š"
+[table.rules.extra_max]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/roller.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [45, 308, 545, 372]
+header_y = [353, 364]
+body_y = [310, 351]
+key_x = [118, 140]
+shared_distance = 12
+merged_columns = ["l"]
+header_x = { d = [176.1, 180.1], S = [224, 228], L = [272.2, 276.2], l = [320.3, 324.3], B = [368, 372], h = [416.1, 420.1], load_min = [460.4, 464.4], load_max = [507.8, 511.8] }
+[table.columns]
+d = "d"
+S = "S"
+L = "L"
+l = "l"
+B = "B"
+h = "h"
+load_min = "load_min"
+load_max = "load_max"
+
+[[table]]
+csv = "data/adjustable.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M1}"
+row_pattern = '\d+'
+key_header = "M1"
+region = [45, 122, 545, 170]
+header_y = [147, 161]
+body_y = [124, 144]
+key_x = [118, 135]
+shared_distance = 3
+header_x = { d = [153.6, 157.6], S = [179.6, 183.6], plastic_d = [205.8, 209.8], plastic_S = [231.9, 235.9], L = [258.2, 262.2], l = [284.4, 288.4], M2 = [308.7, 312.7], C = [336.3, 340.3], x_min = [368.1, 372.1], loose_min = [401.8, 405.8], loose_max = [438.5, 442.5], tight_min = [476.4, 480.4], tight_max = [513.2, 517.2] }
+[table.columns]
+d = "d"
+S = "S"
+plastic_d = "plastic_d"
+plastic_S = "plastic_S"
+L = "L"
+l = "l"
+M2 = "M2"
+C = "C"
+x_min = "x_min"
+loose_min = "loose_min"
+loose_max = "loose_max"
+tight_min = "tight_min"
+tight_max = "tight_max"
+[table.rules.x_min]
+range_part = "min"
+
+[[table]]
+csv = "data/adjustable.csv"
+source = "S1"
+page = 1748
+pdf_page = 1
+key_template = "{M1}"
+row_pattern = '\d+'
+key_header = "M1"
+region = [45, 122, 545, 170]
+header_y = [147, 161]
+body_y = [124, 144]
+key_x = [118, 135]
+shared_distance = 3
+header_x = { d = [153.6, 157.6], S = [179.6, 183.6], plastic_d = [205.8, 209.8], plastic_S = [231.9, 235.9], L = [258.2, 262.2], l = [284.4, 288.4], M2 = [308.7, 312.7], C = [336.3, 340.3], x_max = [368.1, 372.1], loose_min = [401.8, 405.8], loose_max = [438.5, 442.5], tight_min = [476.4, 480.4], tight_max = [513.2, 517.2] }
+[table.columns]
+d = "d"
+S = "S"
+plastic_d = "plastic_d"
+plastic_S = "plastic_S"
+L = "L"
+l = "l"
+M2 = "M2"
+C = "C"
+x_max = "x_max"
+loose_min = "loose_min"
+loose_max = "loose_max"
+tight_min = "tight_min"
+tight_max = "tight_max"
+[table.rules.x_max]
+range_part = "max"
+
+[[table]]
+csv = "data/resin.csv"
+source = "S1"
+page = 1749
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [610, 508, 1108, 566]
+header_y = [538, 550]
+body_y = [510, 535]
+key_x = [720, 735]
+shared_distance = 3
+header_x = { d = [771.3, 775.3], S = [815.1, 819.1], L = [859.3, 863.3], a = [903.2, 907.2], light_min = [943.5, 947.5], light_max = [986.7, 990.7], heavy_min = [1031.4, 1035.4], heavy_max = [1074.7, 1078.7] }
+[table.columns]
+d = "d"
+S = "S"
+L = "L"
+a = "a"
+light_min = "light_min"
+light_max = "light_max"
+heavy_min = "heavy_min"
+heavy_max = "heavy_max"
+
+[[table]]
+csv = "data/fine.csv"
+source = "S1"
+page = 1749
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M (Fine Thread)"
+region = [610, 298, 1108, 352]
+header_y = [334, 345]
+body_y = [299, 332]
+key_x = [700, 715]
+shared_distance = 12
+merged_columns = ["S"]
+header_x = { d = [787.2, 791.2], S = [824.1, 828.1], L = [861.2, 865.2], l = [898.1, 902.1], B = [934.7, 938.7], light_min = [968.1, 972.1], light_max = [1004.4, 1008.4], heavy_min = [1042, 1046], heavy_max = [1078.3, 1082.3] }
+[table.columns]
+pitch = "Pitch"
+d = "d"
+S = "S"
+L = "L"
+l = "l"
+B = "B"
+light_min = "light_min"
+light_max = "light_max"
+heavy_min = "heavy_min"
+heavy_max = "heavy_max"
+
+[[table]]
+csv = "data/short.csv"
+source = "S1"
+page = 1749
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [610, 75, 1000, 140]
+header_y = [114, 124]
+body_y = [76, 110]
+key_x = [695, 712]
+shared_distance = 12
+merged_columns = ["S"]
+header_x = { d = [748, 752], S = [802.3, 806.3], L = [856.8, 860.8], l = [911.1, 915.1], B = [965.1, 969.1] }
+[table.columns]
+d = "d"
+S = "S"
+L = "L"
+l = "l"
+B = "B"
+
+[[unchecked]]
+csv = "data/adjustable.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/adjustable.csv"
+column = "M1"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/adjustable.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/adjustable.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/adjustable.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "measured in the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "meaning"
+reason = "measured in the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "reason"
+reason = "our reading of the dashes and asterisks at M2 and M3, pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "instead"
+reason = "our reading of the dashes and asterisks at M2 and M3, pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/resin.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/resin.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/resin.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/resin.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/resin.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/roller.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/roller.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/roller.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/roller.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/roller.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "not printed: scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "meaning"
+reason = "not printed: scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "load_min"
+reason = "printed in parentheses, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "load_max"
+reason = "printed in parentheses, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/short.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stainless.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the name of the row, made from M or the ordering code"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "row"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "table"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "ball"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "spring"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "temperature"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "load"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "type tables and asterisks, read by eye and pinned in tests/test_misumi_bms.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

@@ -1,0 +1,7 @@
+key,load
+BPCF8,"10 to 20 N at X = 0, 32 to 41 N at X = 2.6 mm; reference values"
+BPCF10,"7 to 21 N at X = 0, 38 to 52 N at X = 2.7 mm; reference values"
+BPCF12,"3 to 29 N at X = 0, 42 to 62 N at X = 2.8 mm; reference values"
+NPCF8,"10 to 20 N at X = 0, 32 to 41 N at X = 2.6 mm; reference values"
+NPCF10,"7 to 21 N at X = 0, 38 to 52 N at X = 2.7 mm; reference values"
+NPCF12,"3 to 29 N at X = 0, 42 to 62 N at X = 2.8 mm; reference values"

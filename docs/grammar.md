@@ -1438,3 +1438,20 @@ Listed L: `{type}{D}-{L}`, for example `GMSB10-50`, `LSMSB6.5-30`, `MSBY6-20`. C
 L + F is at most 46 (D4, 4.5), 47 (D5, 5.5), 59 (D6, 6.5), 70 (D8) or 72 (D10) mm for the GDMSB types, and 45, 46, 46, 47, 47, 59, 70, 72 mm
 for the FMSB types in D order. Refused: everything else, with the nearest offered code where there is one (`SGMSB4-25` with `GMSB4-25`,
 `LMSBG4.5-25` with `FMSBG4.5-25-6`). `GMSB1050` and `HDSMSB6.5-30-12-5` are answered with the code they stand for.
+
+## misumi.bms.ball-plunger
+
+`<type><M>`, for example `BSX8`, `BPRM10`, `BPCF8`, `BSZN6`, `BMPJ5` or `BPK4`. Source: MISUMI FA catalog 2019 US, pp.1748 and 1749.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, stainless | BMS, BSM, BSZF, BSX (metal ball, ultra light to extra heavy load); NBSS, NBSM, NBSZ, NBSX (plastic ball) | p.1748 type table |
+| M, stainless | BSM, BSZF: 2, 3, 4, 5, 6, 8, 10, 12, 16; BMS, BSX: from 3; NBSS, NBSM, NBSZ, NBSX: from 4 | p.1748 size table and its asterisks |
+| BPRM, BPRJ (roller) | M 5, 6, 8, 10, 12, 16 | p.1748 |
+| BPCF, NPCF (load adjustable) | M 8, 10, 12 | p.1748 |
+| BSMN, BSZN, BNMN, BNZN (plastic resin) | M 6, 8, 10 | p.1749 |
+| BMPJ, BMSJ (fine thread) | M 3, 4, 5, 6, 8 | p.1749 |
+| BPK (short) | M 3, 4, 5, 6, 8 | p.1749 |
+
+Refused: any other M, with the printed list and the near code. NBSS3 carries the asterisk of the type, but its plastic ball has no printed
+d and S. A leading zero is answered with the code without it. Nothing follows M: the page prints no lengths or alterations.
