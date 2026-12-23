@@ -1,0 +1,93 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "45e1d2db112b2d44a9516937b0d2dc5401254a49ae9e10630e0a0c94ad92a0e6"
+catalogue = "MISUMI FA catalog 2019 US: Extrusion End Caps, HFS5 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2720_001.pdf"
+pages = "2721 (the right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Outline widths and heights of HFC5-2020 to HFC5-2550 and HFCR5-2020, and the 20 mm leg widths of HFC5-404020"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2721"
+status = "labelled"
+note = "data/sizes.csv; data/outline.csv holds the vertices worked out from them"
+
+[[dimension]]
+id = 2
+item = "Corner rounds: 4-R1 (2020, 2040, 4040, 4060, 2525, 2550, the angled caps), 4-R1.5 (2060), 6-R1 (404020), R15 and 3-R1 (HFCR5-2020)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2721"
+status = "labelled"
+note = "data/sizes.csv; the extrusion HFS5-2060 has R1, the cap page prints R1.5 and the cap follows the cap page"
+
+[[dimension]]
+id = 3
+item = "Plate thickness: 2.5 (2020, 2525), 3 (all others)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2721"
+status = "labelled"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 4
+item = "Angled caps: 30, 45 and 60 degrees, both arms 20 wide, heights (23.29), (23.73), (23.29)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2721"
+status = "labelled"
+note = "data/sizes.csv; the heights are reference dimensions"
+
+[[dimension]]
+id = 5
+item = "Angled caps: the arms meet on the bisector, 10 mm above the lower edge at the middle of the width"
+value = "10"
+source = ["S1"]
+source_text = "worked out from the reference heights"
+page = "2721"
+status = "derived"
+note = "data/sizes.csv mitre_mid: with R1 and both arms 20 wide it gives 23.29, 23.73 and 23.29 for the three printed heights"
+
+[[dimension]]
+id = 6
+item = "Pin lengths above the plate: 5.3 (2020 corner pins), 8 (2040), 7 (2060, 4040), 6 (4060, 404020), 5.5 (2525), 7 (2550, HFCR5-2020), 8 and 7 (angled caps)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2721"
+status = "labelled"
+note = "data/sizes.csv and data/pins.csv; on 2020 the extension lines of 5.3 end at the pin tip and the outer face, but the figure draws a 5.3 pin above the plate"
+
+[[dimension]]
+id = 7
+item = "Pin diameters, pin places and the length of the 2020 center pin"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2721"
+status = "approximate"
+note = "data/pins.csv: measured on the vector drawing against the printed lengths of the same figure, smallest result, rounded down to 0.1 mm"
+
+[[dimension]]
+id = 8
+item = "Part numbers, colors B (black) and S (light gray), applicable extrusions, material polyamide"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2721"
+status = "published"
+note = "data/sizes.csv, data/colors.csv"
+
