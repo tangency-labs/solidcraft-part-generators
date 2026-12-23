@@ -1,0 +1,54 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every code the page offers. The catalog's examples are among them.
+JJPPN2-1.5
+JJPPN3-2.5
+JJPPN4-3.5
+JJPPN5-4.5
+PJLTP12-15
+PJLTP12-20
+PJLTP16-15
+PJLTP16-20
+PJLTP16-30
+PJLTP20-15
+PJLTP20-20
+PJLTP20-30
+PJHTP12-15
+PJHTP12-20
+PJHTP16-15
+PJHTP16-20
+PJHTP16-30
+PJHTP20-15
+PJHTP20-20
+PJHTP20-30
+PJLH8-3
+PJLH8-5
+PJLH10-5
+PJLH10-10
+PJLH12-5
+PJLH12-10
+PJLR10-5
+PJLR10-10
+PJLR12-5
+PJLR12-10
+PJLR12-15
+PJLR16-10
+PJLR16-15
+PJLR16-20
+PJHR10-5
+PJHR10-10
+PJHR12-5
+PJHR12-10
+PJHR12-15
+PJHR16-10
+PJHR16-15
+PJHR16-20
+
+# Refused
+!JJPPN4-4.5  # D is 3.5 for M4
+!JJPPN6-5.5  # M6 is not offered
+!JJPPN2-1.5-NT1  # the nuts alteration is not modeled
+!PJLTP10-15  # no M10 tapped plunger
+!PJLTP12-30  # stroke not offered for M12
+!PJLH8-10  # stroke not offered for M8
+!PJLR12-20  # stroke not offered for M12
+!PJHR20-10  # no M20 hex nose
