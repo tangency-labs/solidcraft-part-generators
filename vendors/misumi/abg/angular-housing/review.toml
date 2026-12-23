@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "d8e4a34533e58a904bc657054031c1b3257bcd82"
+sources_hash = "sha256:9bdefa14f73911cc986dfd8adf3fdc212c72f0688217f4d3ba0257a8bc31ee9f"
+method = "Independent AI re-read. Rendered the cited p.1014-1015 PDF large and wrote down the tables, the order of the parts, the faces of every letter and the side of every counterbore before opening data, recipe, reader or checker. Then compared every cell of data/ with that reading, followed the values through the recipe and the check by reading them, and compared the two scaled positions with the drawn lengths. Corrected: cover R of 7006 to 7009 is offered without the angular end collar, the unprinted blind screw holes are left out, and the two scaled positions are not checked. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All nine rows of the main table match, tolerances included. b1 = B + 4 and b2 = 2 B + 2 on every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All nine rows of the cover table match. The counterbores of both covers open on the outer face, those of the flange on the face x = L."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Collar and spacer tables match; 7007 is 10.5 as printed. No quantity is printed. The angular end collar is left out where it does not pass the R cover bore, which is listed for every size."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1 mm on each side of the deep groove bearing, 3 on the N cover, 1 and C0.5 on the R cover."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Both types, materials, treatments and screw materials match."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "The S recess and the R groove wall follow from the smallest scale of every printed axial length of their figures. The screw hole depth is removed: its scaled value is less than the supplied screws reach."
