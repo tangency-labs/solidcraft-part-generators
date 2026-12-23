@@ -60,7 +60,7 @@ part_type = { choices = ["HDH", "HDF", "HDHCP", "HDMC", "HDTKP"] }
 
 [guarantee]
 not_guaranteed = [
-  "The cast contour between the printed sizes (appearance, approximate): the housing is built from plain cylinders, boxes and straight flange sides. Ribs, fillets, chamfers, draft, recesses, the seal seats and the grease nipple are left out.",
+  "The cast contour between the printed sizes (appearance, approximate): the housing is built from plain cylinders, boxes and straight flange sides. Ribs, fillets, chamfers, draft, recesses, the seal seats and the grease nipple with its hole are left out.",
   "The bearing (appearance, approximate): one solid of an inner ring of width B and an outer ring without balls, cage, seals or a spherical seat. Its outside diameter (also the housing bore), the outer ring width and the inner ring outside diameter are scaled from the drawing (smallest scaling over the printed lengths of the same figure, rounded down to 0.1 mm); the outer ring width is also kept 0.2 mm inside 2 x S.",
   "Scaled, not printed: the set screw distance from the collar end, the round housing diameter of HDF and HDMC, and the cutout around the holes of HDHCP. Their angles around the shaft are placed as drawn, approximately.",
   "The set screw holes are tap drill holes with a cosmetic thread of the printed M1; the screws themselves are not modeled.",

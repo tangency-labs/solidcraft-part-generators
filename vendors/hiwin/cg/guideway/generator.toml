@@ -53,6 +53,7 @@ block_count = { min = 1, max = 4 }
 
 [guarantee]
 not_guaranteed = [
+  "The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.",
   "The rail section and the block channel are measured from the p.149 end view, not printed; balls, retainers and return paths are not modeled",
   "The side steps of the blocks (left side at T; CGH and CGL also on the right, lower), the chamfers, the top grooves, the flange chamfers of CGW and the two grooves in the base of a top-mounted rail are measured from the size 15 end views and scaled with W and H",
   "The depth and pocket diameter of the two center-row holes of CGW CC and HC blocks are not printed: depth 2.7, 2.6, 3.9, 4.8, 6.4 and 6.0 mm (sizes 15 to 45), the smallest of the scalings of the p.148 views by the printed dimensions of the web, and pocket 1.34 M; check the screw length on the real block. Thread helices and drill points are not modeled",
