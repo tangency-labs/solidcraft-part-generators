@@ -1,0 +1,365 @@
+# The standard type table of p.330: D1 and d1 of every printed D. The B cells (with their * marks), the merged C and set screw cells,
+# the dots, the wide table (merged D cells and no column that is printed once per line) and the compact table (B and d1 merged over
+# several D) are not compared by the tool; tests/test_misumi_sccn.py pins cells of them.
+
+[[table]]
+csv = "data/standard.csv"
+source = "S1"
+page = 330
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '[0-9]+'
+key_header = "D"
+key_x = [112, 137]
+header_y = [560, 580]
+body_y = [445, 558]
+region = [110, 445, 312, 580]
+body_x = [255, 312]
+shared_distance = 6
+[table.header_bands]
+"D" = [560, 566]
+"D1" = [560, 580]
+"d1" = [560, 580]
+[table.columns]
+"D1" = "D1"
+"d1" = "d1"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "key"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "D"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "star_B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "C"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "M"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "screw_length"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "small_B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "small_M"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "small_length"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "SCCN"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "PSCCN"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "SSCCN"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "SCCA"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "SCCAW"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "SCCAB"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/standard.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "key"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "D"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "star_B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "D1"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "d1"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "C"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "M"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "screw_length"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "bore_upper"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "SCC"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "PSCC"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "SSCC"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "key"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "D"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "B"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "D1"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "d1"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "C"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "M"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "screw_length"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "SCCJ"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "PSCCJ"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "SSCCJ"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "series"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessory"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed; appearance, approximate"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed; appearance, approximate"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "typed from the page; pinned in tests/test_misumi_sccn.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

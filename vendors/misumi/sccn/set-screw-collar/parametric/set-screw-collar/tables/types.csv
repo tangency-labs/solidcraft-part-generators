@@ -1,0 +1,13 @@
+key,series,prefix,material,surface,accessory,page
+SCCN,standard,S,1045 carbon steel or equivalent,black oxide coating,two 4137 alloy steel set screws,330
+PSCCN,standard,S,1045 carbon steel or equivalent,electroless nickel plating,two stainless steel set screws,330
+SSCCN,standard,S,304 stainless steel or equivalent,none printed,two stainless steel set screws,330
+SCCA,standard,S,2000 series aluminum alloy,none printed,two stainless steel set screws,330
+SCCAW,standard,S,2000 series aluminum alloy,clear anodize,two stainless steel set screws,330
+SCCAB,standard,S,2000 series aluminum alloy,black anodize,two stainless steel set screws,330
+SCC,wide,W,1045 carbon steel or equivalent,black oxide coating,two 4137 alloy steel set screws,330
+PSCC,wide,W,1045 carbon steel or equivalent,electroless nickel plating,two stainless steel set screws,330
+SSCC,wide,W,304 stainless steel or equivalent,none printed,two stainless steel set screws,330
+SCCJ,compact,J,1045 carbon steel or equivalent,black oxide coating,two 4137 alloy steel set screws,331
+PSCCJ,compact,J,1045 carbon steel or equivalent,electroless nickel plating,two 304 stainless steel set screws,331
+SSCCJ,compact,J,304 stainless steel or equivalent,none printed,two 304 stainless steel set screws,331
