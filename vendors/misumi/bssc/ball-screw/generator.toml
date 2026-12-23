@@ -1,0 +1,56 @@
+id = "misumi.bssc.ball-screw"
+name = "MISUMI compact-nut rolled ball screws (BSSC and BSSCK, shaft 8 lead 2 and shaft 10 lead 4)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BSSC1004-200"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "Rolled ball screw", "Compact nut ball screw", "BSSC", "BSSCK"]
+keywords = ["ball screw", "rolled ball screw", "compact nut", "ball nut", "linear motion", "BSSC0802", "BSSC1004"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "standard-ends"
+generator  = "bssc-ball-screw"
+pattern    = '^BSSC(?P<rest>(?:0802|1004)-\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "BSSC", joined = "{rest}" }
+examples          = ["BSSC1004-200", "BSSC0802-400"]
+negative_examples = ["BSSC1004", "BSSC1004-200-SC5", "BSSCK0802-200-F10-P4.5"]
+
+[[declares.matches]]
+id         = "configured-ends"
+generator  = "bssc-ball-screw"
+pattern    = '^BSSCK(?P<rest>0802-\d{3}-F\d{1,2}-P4(?:\.5)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "BSSCK", joined = "{rest}" }
+examples          = ["BSSCK0802-200-F10-P4.5", "BSSCK0802-100-F12-P4"]
+negative_examples = ["BSSCK0802-200", "BSSCK1004-200-F15-P6"]
+
+[inputs]
+part_type = { choices = ["BSSC", "BSSCK"] }
+length = { min = 100, max = 600 }
+
+[guarantee]
+not_guaranteed = [
+  "The nut stands in the middle of its motion range Y. That place is chosen: the catalog prints the range only. Screw, nut and collar are separate bodies.",
+  "The ball thread is a plain cylinder at the printed outer diameter 8 or 10 mm (appearance, approximate). The catalog prints the root diameter in parentheses, (7) and (8.4), and no groove form; ball groove, balls and return path are left out. Lead and right hand are stated in the part description only.",
+  "The bore of the nut is drawn at the screw's outer diameter (appearance, approximate). The catalog prints no bore. The larger recess that view X-X shows in the flange face has no size and is left out.",
+  "The place of the oil inlet along the flange, 3 mm on 0802 and 5.5 mm on 1004 from the barrel side, is scaled from the drawing; not a printed dimension. The drawing has it in the middle of the flange.",
+  "The oil inlet's tap drill is the thread diameter less the printed pitch, 2.5 or 3.3 mm, and ends flat at the printed thread depth of 6 mm. The drawing continues it deeper, toward the balls, without a size.",
+  "Every size is nominal: the printed limits are not modeled. Those of the journals, the bearing seats and the nut barrel leave out the nominal value by 0.002 to 0.007 mm, so a drawn part is that much larger than the largest real one.",
+  "The inner corners at both shoulders are drawn sharp; the catalog prints R0.2 or less. The neck between nut barrel and flange and the rounded edges of the nut are drawn without a size and are left out.",
+  "Threads are cosmetic. The fine thread's incomplete start behind its printed length is not marked.",
+  "The included collar is drawn where the catalog draws it dashed, against the fixed side shoulder. MISUMI packs it loose with the screw. Its own figure prints diameter 9.5 for 0802, while the side view draws it as high as the 8 mm shaft; the printed value is used.",
+  "BSSCK1004 is not made: the catalog prints F 150 to 600 mm for it and also F at most 3 x P, 18 mm, so no F meets both.",
+  "Every alteration of p.771 (NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS) is refused as not modeled.",
+  "Accuracy grade, load ratings, axial play, hardness, material, grease and mass are stated or left out and never checked."
+]

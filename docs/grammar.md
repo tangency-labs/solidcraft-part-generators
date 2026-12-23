@@ -327,6 +327,21 @@ pp.826 and 827.
 Refused: values the page does not print (the refusal names the list or the range), a code that leaves no thread, the types without A or B, and
 every alteration of p.827 (printed, not modeled).
 
+## misumi.bssc.ball-screw
+
+`BSSC{No}-{L}` or `BSSCK{No}-{L}-F{F}-P{P}`, for example `BSSC1004-200` or `BSSCK0802-200-F10-P4.5`. Source: MISUMI FA catalog 2019 US, pp.770
+and 771.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | shaft diameter and lead, two digits each: BSSC 0802, 1004; BSSCK 0802 | p.770 size table |
+| L | whole mm, overall; 100 to 400 (0802), 150 to 600 (1004) | p.770 size table |
+| F | BSSCK only: whole mm, 8 to 13, at most 3 x P; fixed for BSSC at 7.5 (0802) and 10 (1004) | p.770 size table and note |
+| P | BSSCK only: 4, 4.5; fixed for BSSC at 4.5 (0802) and 6 (1004) | p.770 size table |
+
+Refused: every BSSCK1004 code (the page prints F 150 to 600 and F at most 3 x P for it; the refusal names the BSSC1004 code), F and P on a BSSC
+code, any other size, and the alterations of p.771 (NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS), printed but not modeled.
+
 ## misumi.sselb.miniature-guide
 
 `{type}[-MX]{H}[{grease}]-{L}[-{alteration}]`, for example `SSELB10-275`, `SSEL2BL16-450-MC` or `SSELB10L-75`. Source: MISUMI FA catalog 2019 US,

@@ -118,6 +118,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.mts.lead-screw', 'MTSRK16456-F37-R10-T20-Q12-S10-E9', 'MTSRK16-456-F37-R10-T20-Q12-S10-E9'),
                 ('misumi.mts.lead-screw', 'MTSWKA16-456-F37-R10-T20-Q12-S10E9-X150', 'MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150'),
 
+                ('misumi.bssc.ball-screw', 'BSSC1004200', 'BSSC1004-200'),
+                ('misumi.bssc.ball-screw', 'BSSCK0802-200-F10P4.5', 'BSSCK0802-200-F10-P4.5'),
                 ('misumi.sselb.miniature-guide', 'SSELB10275', 'SSELB10-275'),
                 ('misumi.sselb.miniature-guide', 'SSELBMX10-275', 'SSELB-MX10-275'),
                 ('misumi.sselb.miniature-guide', 'SSEL2BL16-450MC', 'SSEL2BL16-450-MC'),
