@@ -1,0 +1,78 @@
+format = "solidcraft-generator/2"
+id = "stwn-e-ring"
+name = "MISUMI NETW and NETWS E-rings"
+license = "CC0-1.0"
+model = "stwn-e-ring.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NETW", "NETWS"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."1.2"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."1.5"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."2"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."2.5"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."7"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."9"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
