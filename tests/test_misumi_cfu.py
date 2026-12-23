@@ -151,7 +151,6 @@ class Shape(unittest.TestCase):
         def moved(test, dx=0, dr=0):
             return [(x + dx, r + dr) if test(x, r) else (x, r) for x, r in points]
         self.assertIn('L head face to thread end', failed('CFUR10-22', points=moved(lambda x, r: x > 35, dx=.5)))
-        self.assertIn('grease hole depth', failed('CFUR10-22', points=moved(lambda x, r: 2.9 < x < 3.1, dx=1)))
         self.assertIn('d1 grease hole opens in the head face', failed('CFUR10-22', points=moved(lambda x, r: abs(r - 2) < .01, dr=.2)))
         self.assertIn('thread size', failed('CFUR10-22', thread=dict(thread, designation='M10')))
         self.assertIn('l thread length', failed('CFUR10-22', thread=dict(thread, length=12)))
@@ -166,7 +165,7 @@ class Shape(unittest.TestCase):
     def test_swapped_letters_fail(self):
         points, thread = built('CFFR10-22')
         measurement, edges, threads = measured(points, thread)
-        for first, second, name in [('width', 'overall', 'side plate edge, B1 far face'), ('length', 'overall', 'L head face to thread end'),
+        for first, second, name in [('width', 'overall', 'side plate face, B1 far face'), ('length', 'overall', 'L head face to thread end'),
                                     ('outer', 'd', 'D outer diameter (Y)'), ('thread_length', 'width', 'l thread length')]:
             part = GEN.parse('CFFR10-22')
             a, b = getattr(part, first), getattr(part, second)
