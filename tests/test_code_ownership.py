@@ -15,6 +15,10 @@ EXPECTED_CLASHES = {
     **{("misumi.nmm.plastic-knob", code, "vendors/misumi/sntrc/nut/parametric/tall-nut"):
        "NT is a tall nut type and a text field also takes letters, so the template reads this knob code; its reader always refuses it."
        for code in ("NTM5-10", "NTM6-20", "NTM8-30", "NTM10-20", "NTLF5", "NTLF6", "NTLF8", "NTLF10")},
+
+    **{("misumi.cbd.fulcrum-pin", code, "vendors/misumi/cb/cap-screw/parametric/cb-screw"):
+       "CB is a cap screw type and its size field also takes letters, so the template reads size D4 to D8; its reader refuses those sizes."
+       for code in ("CBD4-1", "CBD6-10")},
 }
 
 

@@ -1,0 +1,5 @@
+key,form,grade,material,hardness,surface,sizes
+CBDBL,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12
+FCBDBL,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|13|15
+CBDL,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12
+FCBDL,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12|13|15

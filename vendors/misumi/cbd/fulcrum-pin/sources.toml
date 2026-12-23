@@ -1,0 +1,82 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "9c668b154237ea227286cf1471c7b3d1e42e72945d4ae67fe84414d1c5e2964d"
+catalogue = "MISUMI FA catalog 2019 US: Fulcrum Pins, standard and configurable"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0954.pdf"
+pages = "954 (left page of the PDF) and 955 (right page)"
+
+[[dimension]]
+id = 1
+item = "Standard types: D, listed L, A, E, F by head style; thread, run-out, slot, socket, flats, hex head and chamfer sizes"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "954 three tables"
+status = "published"
+note = "data/standard.csv and data/sizes.csv; merged cells read by their borders."
+
+[[dimension]]
+id = 2
+item = "Configurable types: D, the A choices, the E and F ranges, M, run-out, W, B, h, h1, C, W1, G"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "955 table"
+status = "published"
+note = "data/sizes.csv. L is 1.0 to 20.0 in 0.1 steps, 5.0 to 20.0 with a hex socket."
+
+[[dimension]]
+id = 3
+item = "Types: head style, grade, material, hardness, surface treatment and the D of each"
+value = ""
+source = ["S1"]
+source_text = "printed type tables and Available Types"
+page = "954 and 955"
+status = "published"
+note = "data/types.csv. D13 and D15 have no slot type; D13 has no precision socket type."
+
+[[dimension]]
+id = 4
+item = "Lengths: E from the head end face to the seat, L from the seat to the shoulder end face, F from there to the thread tip; the run-out from the shoulder end face; h and h1 from the head end face"
+value = ""
+source = ["S1"]
+source_text = "printed drawings"
+page = "954 and 955 drawings"
+status = "published"
+note = "The drill point below the socket and the chamfer at the thread tip are drawn and have no size."
+
+[[dimension]]
+id = 5
+item = "Thread relief PC: width g and diameter f by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "955 alteration table"
+status = "published"
+note = "data/sizes.csv relief_g, relief_d. f is printed +0/-0.2; the model has the nominal."
+
+[[dimension]]
+id = 6
+item = "D limits: -0.01/-0.05, or g6 for the precision types; L tolerance"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "954 and 955"
+status = "published"
+note = "The model has the nominal D; tolerances are never checked."
+
+[[dimension]]
+id = 7
+item = "FCBDBR, FCBDBRH and FCBDR: E + L must be 2 x h1 + 2 or more"
+value = ""
+source = ["S1"]
+source_text = "printed machining condition"
+page = "955 below the table"
+status = "published"
+note = "The page names these three types. The precision types FCBDGBR and FCBDGR are not named and have no such condition."

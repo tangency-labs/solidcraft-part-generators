@@ -1,0 +1,28 @@
+key,style,form,grade,material,hardness,surface,sizes,source,page,status
+CBBD,slot,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,954,published
+FCBBD,slot,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,955,published
+CBBDH,slot,standard,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12,S1,954,published
+FCBBDH,slot,config,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12,S1,955,published
+CBD,slot,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+FCBD,slot,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,955,published
+CBDG,slot,standard,precision,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+CBDBR,socket,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDBR,socket,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|13|15,S1,955,published
+CBDBRH,socket,standard,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDBRH,socket,config,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12|13|15,S1,955,published
+CBDR,socket,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+FCBDR,socket,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12|13|15,S1,955,published
+CBDGBR,socket,standard,precision,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDGBR,socket,config,precision,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|15,S1,955,published
+CBDGR,socket,standard,precision,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+FCBDGR,socket,config,precision,303 stainless steel or equivalent,,none,4|5|6|8|10|12|15,S1,955,published
+CBDBW,flats,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDBW,flats,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|13|15,S1,955,published
+CBDBWH,flats,standard,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDBWH,flats,config,standard,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide,4|5|6|8|10|12|13|15,S1,955,published
+CBDW,flats,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+FCBDW,flats,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12|13|15,S1,955,published
+CBDBL,hex,standard,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12,S1,954,published
+FCBDBL,hex,config,standard,1045 carbon steel or equivalent,,black oxide,4|5|6|8|10|12|13|15,S1,955,published
+CBDL,hex,standard,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12,S1,954,published
+FCBDL,hex,config,standard,303 stainless steel or equivalent,,none,4|5|6|8|10|12|13|15,S1,955,published
