@@ -1,0 +1,36 @@
+key,design,thread,socket,group,sizes,material,hardness,surface,nut,base,m3,source,page,status
+STRCB,strcb-stopper-bolt,F,no,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,black oxide,,,STRB,S1,1697,published
+STRCN,strcb-stopper-bolt,F,no,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,electroless nickel plating,,,STRN,S1,1697,published
+SSTRCB,strcb-stopper-bolt,F,no,ST,4|5|6|8|10|12,410 stainless steel,45 to 50 HRC,,,,other,S1,1697,published
+STRB,strcb-stopper-bolt,C,no,ST,3|4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,black oxide,,,,S1,1697,published
+STRN,strcb-stopper-bolt,C,no,ST,3|4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,electroless nickel plating,,,,S1,1697,published
+SSTRB,strcb-stopper-bolt,C,no,ST,4|5|6|8|10|12,410 stainless steel,45 to 50 HRC,,,,other,S1,1697,published
+STRCC,strcb-stopper-bolt,F,yes,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,black oxide,,,other,S1,1697,published
+STRNCC,strcb-stopper-bolt,F,yes,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,electroless nickel plating,,,other,S1,1697,published
+SSTRCC,strcb-stopper-bolt,F,yes,ST,4|5|6|8|10|12,410 stainless steel,45 to 50 HRC,,,,other,S1,1697,published
+STRC,strcb-stopper-bolt,C,yes,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,black oxide,,,other,S1,1697,published
+STRNC,strcb-stopper-bolt,C,yes,ST,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,electroless nickel plating,,,other,S1,1697,published
+SSTRC,strcb-stopper-bolt,C,yes,ST,4|5|6|8|10|12,410 stainless steel,45 to 50 HRC,,,,other,S1,1697,published
+STSCC,strcb-stopper-screw,F,yes,SS,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,black oxide,,,,S1,1697,published
+STSNCC,strcb-stopper-screw,F,yes,SS,4|5|6|8|10|12,4137 alloy steel,45 to 50 HRC,electroless nickel plating,,,,S1,1697,published
+SSTSCC,strcb-stopper-screw,F,yes,SS,4|5|6|8|10|12,420 stainless steel,45 to 50 HRC,,,,,S1,1697,published
+STCB,strcb-round-head,F,no,RA,4|5|6|8|10|12|16,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",black oxide,"1018 carbon steel, bright chromate plating",,,S1,1696,published
+STCBM,strcb-round-head,F,no,RB,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",STCB,,S1,1696,published
+SSTCB,strcb-round-head,F,no,RB,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,STCB,,S1,1696,published
+STBB,strcb-round-head,C,no,RA,4|5|6|8|10|12|16,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",black oxide,"1018 carbon steel, bright chromate plating",,,S1,1696,published
+STBBM,strcb-round-head,C,no,RB,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",STBB,,S1,1696,published
+STBBS,strcb-round-head,C,no,RB,4|5|6|8|10|12,304 stainless steel,,,304 stainless steel or equivalent,STBB,,S1,1696,published
+SSTBB,strcb-round-head,C,no,RB,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,STBB,,S1,1696,published
+STCCM,strcb-round-head,F,yes,RS,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",,,S1,1696,published
+SSTCC,strcb-round-head,F,yes,RS,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,,,S1,1696,published
+STBC,strcb-round-head,C,yes,RS,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",black oxide,"1018 carbon steel, trivalent chromate",,,S1,1696,published
+STBCM,strcb-round-head,C,yes,RS,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",,,S1,1696,published
+SSTBC,strcb-round-head,C,yes,RS,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,,,S1,1696,published
+STCA,strcb-round-tip,F,no,TA,4|5|6|8|10|12|16,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",black oxide,"1018 carbon steel, bright chromate plating",,,S1,1696,published
+STCAM,strcb-round-tip,F,no,TB,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",STCA,,S1,1696,published
+SSTCA,strcb-round-tip,F,no,TB,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,STCA,,S1,1696,published
+STBA,strcb-round-tip,C,no,TA,4|5|6|8|10|12|16,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",black oxide,"1018 carbon steel, bright chromate plating",,,S1,1696,published
+STBAM,strcb-round-tip,C,no,TB,4|5|6|8|10|12,1045 carbon steel or equivalent,"hardened tip, 45 HRC min.",electroless nickel plating,"1018 carbon steel, trivalent chromate",STBA,,S1,1696,published
+STBAS,strcb-round-tip,C,no,TB,4|5|6|8|10|12,304 stainless steel,,,304 stainless steel or equivalent,STBA,,S1,1696,published
+SSTBA,strcb-round-tip,C,no,TB,4|5|6|8|10|12,440C or 420 stainless steel,"hardened tip, 45 HRC min.",,304 stainless steel or equivalent,STBA,,S1,1696,published
+STCC,strcb-round-head,F,yes,none,,,,,,STCCM,,S1,1696,published

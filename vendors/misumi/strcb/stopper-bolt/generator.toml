@@ -1,0 +1,73 @@
+id = "misumi.strcb.stopper-bolt"
+name = "MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STRB6-20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Stopper bolt", "Stopper screw", "Locating bolt", "STRCB", "STRB", "STRC", "STSCC", "STCB", "STBB", "STCA", "STBA"]
+keywords = ["stopper bolt", "stopper screw", "locating bolt", "hardened tip", "adjusting screw", "stop screw", "round head bolt"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stopper-bolt"
+generator  = "strcb-stopper-bolt"
+pattern    = '^(?P<type>STRCB|STRCN|SSTRCB|STRB|STRN|SSTRB|STRCC|STRNCC|SSTRCC|STRC|STRNC|SSTRC)(?P<size>\d{1,2})-(?P<length>(?:LC)?\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["STRB6-20", "STRCC8-40", "STRB10-LC41"]
+negative_examples = ["STRB6", "STRB620", "STSCC6-30"]
+
+[[declares.matches]]
+id         = "stopper-screw"
+generator  = "strcb-stopper-screw"
+pattern    = '^(?P<type>STSCC|STSNCC|SSTSCC)(?P<size>\d{1,2})-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["STSCC10-60", "SSTSCC4-20"]
+negative_examples = ["STSCC10", "STRB10-40"]
+
+[[declares.matches]]
+id         = "round-head"
+generator  = "strcb-round-head"
+pattern    = '^(?P<type>STCB|STCBM|SSTCB|STBB|STBBM|STBBS|SSTBB|STCCM|SSTCC|STBC|STBCM|SSTBC)(?P<size>\d{1,2})-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["STCB6-20", "STBC8-30"]
+negative_examples = ["STCB6", "STCA6-20"]
+
+[[declares.matches]]
+id         = "round-tip"
+generator  = "strcb-round-tip"
+pattern    = '^(?P<type>STCA|STCAM|SSTCA|STBA|STBAM|STBAS|SSTBA)(?P<size>\d{1,2})-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["STBA10-50", "STCA6-20"]
+negative_examples = ["STBA10", "STBB10-50"]
+
+[inputs]
+part_type = { choices = ["STRCB", "STRCN", "SSTRCB", "STRB", "STRN", "SSTRB", "STRCC", "STRNCC", "SSTRCC", "STRC", "STRNC", "SSTRC", "STSCC", "STSNCC", "SSTSCC", "STCB", "STCBM", "SSTCB", "STBB", "STBBM", "STBBS", "SSTBB", "STCCM", "SSTCC", "STBC", "STBCM", "SSTBC", "STCA", "STCAM", "SSTCA", "STBA", "STBAM", "STBAS", "SSTBA"] }
+size_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "16"] }
+length_code = { choices = ["10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "LC41"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is cosmetic on a plain cylinder at the major diameter M: no helix and no thread run-out, which is not printed.",
+  "Chamfers without a printed size are scaled from the drawing at the smallest scale of the printed lengths of the figure, rounded down to 0.1 mm, and are never dimension-checked: the tip end chamfer of the stopper bolts and of the round head locating bolts, and the socket end chamfer of the stopper screws. No angle is printed for them: the tip end chamfer of the stopper bolts takes both legs from the drawing, which shows a face steeper than 45 degrees; the others are built at 45 degrees, as drawn.",
+  "The cone under each hexagon socket and the turn of the socket and of the head hexagon about the axis are not dimensioned: the sockets are flat bottomed at the printed depth.",
+  "The head hexagon is built from the printed B; the printed (C) is a rounded reference and is not checked.",
+  "The nut of a locating bolt has a plain bore at M (no internal thread) and its place on the bolt is appearance, approximate. Its (30 degree) chamfer is on the face away from the head, starting at diameter B, as drawn.",
+  "The 30 degree head chamfer starts on the circle of diameter B, as the end views draw it; that diameter is not printed.",
+  "Only the sizes and lengths the 2019 US catalog prints are accepted; LC is accepted for the stopper bolts only, in whole mm strictly inside the printed range.",
+  "Mass, hardness, material and surface treatment are stated and not modeled.",
+]

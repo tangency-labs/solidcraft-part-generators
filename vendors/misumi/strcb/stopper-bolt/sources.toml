@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a04f617250a1846ce9cd6ac7d219a83198c242cff821889470866b919bd72a3e"
+catalogue = "MISUMI FA catalog 2019 US: Locating Bolts Round Head / Round Tip R Type, Stopper Bolts / Stopper Screws"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1696_001.pdf"
+pages = "1696 and 1697 (one spread)"
+
+[[dimension]]
+id = 1
+item = "Stopper bolts: M, L range in 5 mm steps, coarse and fine pitch, B, (C), H, (l), (r), l1, B1 and the available types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1697, Stopper Bolts"
+status = "published"
+note = "data/stopper.csv; (r) is merged over M4 and M5 and over M10 and M12; M3 is coarse only, without socket, for STRB and STRN."
+
+[[dimension]]
+id = 2
+item = "Stopper screws: lengths, fine pitch, B1, socket depth l and (d)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1697, Stopper Screws"
+status = "published"
+note = "data/screw.csv and the SS rows of data/lengths.csv."
+
+[[dimension]]
+id = 3
+item = "Round head locating bolts: pitches, H, SR2, (r), (l1), (l2), B1, B, (C)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1696, Locating Bolts Round Head"
+status = "published"
+note = "data/round-head.csv; SR2 is merged over M4 and M5, (r) over M4 and M5 and over M10 and M12."
+
+[[dimension]]
+id = 4
+item = "Round tip locating bolts: pitches, B, (C), H, (l1), (r), Z, d, SR1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1696, Locating Bolts Round Tip R Type"
+status = "published"
+note = "data/round-tip.csv; (r), Z and SR1 have merged cells."
+
+[[dimension]]
+id = 5
+item = "Nut thickness T (coarse) and T1 (fine)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1696, Nut T Dimension"
+status = "published"
+note = "data/nut.csv; T1 is merged over M4 to M6 and over M10 and M12. The two nut tables of the page are the same."
+
+[[dimension]]
+id = 6
+item = "Lengths of the locating bolts and stopper screws"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1696 and 1697, the L tables"
+status = "published"
+note = "data/lengths.csv, read by the position of each value."
+
+[[dimension]]
+id = 7
+item = "Types: sizes offered, material, hardness, surface, included nut"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1696 and 1697, the type tables and Available Types"
+status = "published"
+note = "data/types.csv; the footnote gives the STBC nut a trivalent chromate finish, against the bright chromate of its row."
+
+[[dimension]]
+id = 8
+item = "Unprinted chamfers"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1696 and 1697, the side views"
+status = "derived"
+note = "data/chamfers.csv (stopper bolt tip ends have both legs, their face is drawn steeper than 45 degrees): drawn chamfer leg times the smallest of printed over drawn length of H, (l) and the socket depth of the same figure, rounded down to 0.1 mm."
