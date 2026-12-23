@@ -1,0 +1,229 @@
+# Every number of the configuration rows against p.2921 (data/sizes.csv). A row is named by its No.; the design says which type it belongs to.
+
+[[rows]]
+designs = ["hajp-foot"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJP-{row}"
+codes = ["HAJP{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.values]
+plate_a = "A"
+thick = "T"
+hole_d = "D"
+corner_d = "corner"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l5 = "L5"
+tap1 = "drill1.pilot"
+"suppress:ThreadM1x12" = "M1 != 12"
+"suppress:ThreadM1x16" = "M1 != 16"
+
+[[rows]]
+designs = ["hajp-foot-caster"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPC-{row}"
+codes = ["HAJPC{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+thick = "T"
+hole_d = "D"
+corner_d = "corner"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l4 = "L4"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+tap1 = "drill1.pilot"
+
+[[rows]]
+designs = ["hajp-foot-caster-8"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPC-{row}"
+codes = ["HAJPC{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.join.drill2]
+data = "threads.csv"
+key = "{key}"
+find = "{M2}"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+thick = "T"
+hole_d = "D"
+corner_d = "corner"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l4 = "L4"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+l8 = "L8"
+l9 = "L9"
+tap1 = "drill1.pilot"
+tap2 = "drill2.pilot"
+
+[[rows]]
+designs = ["hajp-corner-groups"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPC-{row}"
+codes = ["HAJPC{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.join.drill2]
+data = "threads.csv"
+key = "{key}"
+find = "{M2}"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+thick = "T"
+hole_d = "D"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l4 = "L4"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+l8 = "L8"
+l9 = "L9"
+tap1 = "drill1.pilot"
+tap2 = "drill2.pilot"
+
+[[rows]]
+designs = ["hajp-counterbored"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPC-{row}"
+codes = ["HAJPC{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.join.drill2]
+data = "threads.csv"
+key = "{key}"
+find = "{M2}"
+[rows.join.hole_label]
+data = "drawing.csv"
+key = "{key}"
+find = "cb_hole"
+[rows.join.d_label]
+data = "drawing.csv"
+key = "{key}"
+find = "cb_d"
+[rows.join.depth_label]
+data = "drawing.csv"
+key = "{key}"
+find = "cb_depth"
+[rows.join.edge_label]
+data = "drawing.csv"
+key = "{key}"
+find = "cb_edge"
+[rows.values]
+plate_a = "A"
+thick = "T"
+hole_d = "D"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+l8 = "L8"
+l9 = "L9"
+tap1 = "drill1.pilot"
+tap2 = "drill2.pilot"
+cb_hole = "hole_label.value"
+cb_d = "d_label.value"
+cb_depth = "depth_label.value"
+cb_edge = "edge_label.value"
+
+[[rows]]
+designs = ["hajp-ten-hole"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPC-{row}"
+codes = ["HAJPC{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.join.drill2]
+data = "threads.csv"
+key = "{key}"
+find = "{M2}"
+[rows.values]
+plate_a = "A"
+thick = "T"
+hole_d = "D"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+l8 = "L8"
+l9 = "L9"
+tap1 = "drill1.pilot"
+tap2 = "drill2.pilot"
+
+[[rows]]
+designs = ["hajp-diagonal"]
+data = "sizes.csv"
+key = "{key}"
+find = "HAJPD-{row}"
+codes = ["HAJPD{no}"]
+[rows.join.drill1]
+data = "threads.csv"
+key = "{key}"
+find = "{M1}"
+[rows.join.drill3]
+data = "threads.csv"
+key = "{key}"
+find = "12"
+[rows.values]
+plate_a = "A"
+plate_b = "B"
+thick = "T"
+hole_d = "D"
+l1 = "L1"
+l2 = "L2"
+l3 = "L3"
+l4 = "L4"
+l5 = "L5"
+l6 = "L6"
+l7 = "L7"
+l8 = "L8"
+l9 = "L9"
+tap1 = "drill1.pilot"
+tap_c = "drill3.pilot"
+"suppress:ThreadM1LowerLeftx6" = "M1 != 6"
+"suppress:ThreadM1LowerRightx6" = "M1 != 6"
+"suppress:ThreadM1UpperLeftx6" = "M1 != 6"
+"suppress:ThreadM1UpperRightx6" = "M1 != 6"
+"suppress:ThreadM1LowerLeftx8" = "M1 != 8"
+"suppress:ThreadM1LowerRightx8" = "M1 != 8"
+"suppress:ThreadM1UpperLeftx8" = "M1 != 8"
+"suppress:ThreadM1UpperRightx8" = "M1 != 8"

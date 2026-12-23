@@ -1,0 +1,7 @@
+key,family,material,surface,sizes,wider,source,page,status
+HAJP,HAJP,1018 carbon steel or equivalent (hot rolled),trivalent chromate,5|6|8,HAJPC,S1,2921,published
+HAJPSS,HAJP,304 stainless steel,none printed,5|6|8,HAJPCS,S1,2921,published
+HAJPC,HAJPC,1018 carbon steel or equivalent (hot rolled),trivalent chromate,5|6|8|2525|54040|5050|6060|8080|9090,,S1,2921,published
+HAJPCS,HAJPC,304 stainless steel,none printed,5|6|8|2525|54040|5050|6060|8080|9090,,S1,2921,published
+HAJPD,HAJPD,1018 carbon steel or equivalent (hot rolled),trivalent chromate,5|6|8,HAJPC,S1,2921,published
+HAJPDS,HAJPD,304 stainless steel,none printed,5|6|8,HAJPCS,S1,2921,published

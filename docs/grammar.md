@@ -221,6 +221,18 @@ and AZS10.
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), and a size with a dash or an empty
 cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-spacer`.
 
+## misumi.hajp.base-plate
+
+`{type}{No.}`, for example `HAJP5` or `HAJPCS6060`. Source: MISUMI FA catalog 2019 US, pp.2920 and 2921.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | carbon steel: HAJP, HAJPC, HAJPD; 304 stainless steel: HAJPSS, HAJPCS, HAJPDS in the same order | p.2921 material table |
+| No. | HAJP, HAJPSS, HAJPD and HAJPDS: 5, 6, 8; HAJPC and HAJPCS: also 2525, 54040, 5050, 6060, 8080, 9090 | p.2921 size table |
+
+Refused: any other No. (the refusal names the printed list and, where there is one, the type that has it) and the complete leveling mount units `HAJPS` and
+`HAJPSSS` of p.2920 (the refusal names the plate inside). `HAJP05`, `HAJP-SS5`, `HAJP8-45` and `HAJPC5040` are answered with the code they stand for.
+
 ## misumi.funt.fine-u-nut
 
 `{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.

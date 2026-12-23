@@ -1,0 +1,16 @@
+key,family,design,M1,M2,mass
+HAJP-5,HAJP,hajp-foot,12,,0.24
+HAJP-6,HAJP,hajp-foot,12,,0.24
+HAJP-8,HAJP,hajp-foot,16,,0.65
+HAJPC-5,HAJPC,hajp-foot-caster,12,,0.45
+HAJPC-2525,HAJPC,hajp-foot-caster,12,,0.45
+HAJPC-54040,HAJPC,hajp-corner-groups,16,6,0.82
+HAJPC-6,HAJPC,hajp-foot-caster,12,,0.44
+HAJPC-8,HAJPC,hajp-foot-caster-8,16,6,1.03
+HAJPC-5050,HAJPC,hajp-corner-groups,16,6,1.03
+HAJPC-6060,HAJPC,hajp-counterbored,16,6,1.03
+HAJPC-8080,HAJPC,hajp-ten-hole,20,8,2
+HAJPC-9090,HAJPC,hajp-ten-hole,20,8,2.5
+HAJPD-5,HAJPD,hajp-diagonal,6,,0.53
+HAJPD-6,HAJPD,hajp-diagonal,8,,0.9
+HAJPD-8,HAJPD,hajp-diagonal,8,,2.1
