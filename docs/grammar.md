@@ -166,3 +166,17 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.jpqs.locating-pin
+
+`<type><shape><D>-<P>` or `<type><shape><D>-P<P>-L<L>-B<B>`, for example `JPQSTA6-4.00` and `FPQSTA6-P4.00-L10-B5.5`, then `-RC` or
+`-LAC`. Source: MISUMI FA catalog 2019 US, pp.1580 and 1581.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPQS, SJPQS (all forms); GJPQS, CJPQS (P configurable); FPQS, GFPQS, SFPQS, CFPQS (P, L, B configurable) | p.1580 material table |
+| shape | TB round with P from the list (JPQS, SJPQS); TA round, TD diamond | pp.1580, 1581 |
+| D | the table's rows; 6T, 8T, 10T, 12T, 13T, 16T, 20T carry the smaller thread | pp.1580, 1581 |
+| P, L, B | the listed values or ranges of the D row; the diamond has a higher least L and, on some D, a lower most B | pp.1580, 1581 |
+| alteration | RC with D-P 2 or more; LAC inside its table; not both; none on TB | p.1581 |
+
