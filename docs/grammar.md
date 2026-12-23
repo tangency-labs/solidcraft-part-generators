@@ -990,6 +990,22 @@ number key, defined nowhere on the page), two alterations in one code, an L or D
 Refused: a code without its hand or without `-45` (the refusal gives the code meant), HBLDSWT8-45-C, any other alteration, and
 HBLTDW8-45 and HBLUDW8-45, which this generator does not make.
 
+## misumi.hblss6.bracket
+
+`{type}[-{alteration}]`, for example `HBLSS6`, `HBLSD6-P` or `HBLTT6-C`. Source: MISUMI FA catalog 2019 US, pp.2742, 2743, 2746 and 2747.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLSS6, HBLSSB6, HBLSD6, HBLSDB6, HBLSD6-50, HBLST6, HBLSP6 | p.2747 |
+| type | HBLTH6, HBLTF6, HBLTSW6, HBLDSW6, HBLDSWT6 | pp.2742 and 2743 |
+| type | NBLTT6, HBLTT6, HBLUT6, HBLUF6, HBLTTW6, HBLTFW6 | p.2746 |
+| alteration | P (moved holes) on HBLSD6 only | p.2747 |
+| alteration | C (M5 cover taps) on HBLTH6, HBLTF6, HBLTT6, HBLUF6, HBLTTW6 and HBLTFW6 | pp.2742 and 2746 |
+| alteration | SET, SST, SEU, SSU, SEP, SSP on the thin brackets, SET, SEU, SEP on the black ones; those six and SEC on HBLTF6, HBLTT6, HBLUT6, HBLUF6, HBLTTW6 and HBLTFW6 | pp.2742, 2746 and 2747 |
+
+One alteration per code. Refused: every other combination, HBLTH6 with a screw set (the page prints that row as HBLH6), HBLST6-P,
+HBLSTB6, and a code without its hyphen (the refusal gives the code meant).
+
 ## misumi.bch.ball-roller
 
 `{type}{No.}` for a ball roller, for example `BCHG24`, and `{type}{length}` for a ball roller unit, for example `BUHL400`. Source:

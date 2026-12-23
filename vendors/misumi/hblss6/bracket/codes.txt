@@ -1,0 +1,62 @@
+# Every bracket once.
+HBLSS6
+HBLSSB6
+HBLSD6-50
+HBLSD6
+HBLSDB6
+HBLST6
+HBLTH6
+HBLTF6
+HBLTSW6
+HBLDSW6
+HBLDSWT6
+NBLTT6
+HBLTT6
+HBLUT6
+HBLUF6
+HBLTTW6
+HBLTFW6
+# Alterations that change the solid.
+HBLSD6-P
+HBLTT6-C
+HBLUF6-C
+HBLTTW6-C
+HBLTFW6-C
+# Cover taps stated in the text only: p.2742 prints no depth.
+HBLTH6-C
+HBLTF6-C
+# Screw and nut sets, each code once.
+HBLSS6-SET
+HBLSD6-SST
+HBLSSB6-SEU
+HBLSD6-50-SSU
+HBLSDB6-SEP
+HBLST6-SSP
+HBLTF6-SEC
+HBLTT6-SEC
+HBLUT6-SET
+HBLUF6-SST
+HBLTTW6-SEU
+HBLTFW6-SEP
+# Refused, with the reason both readers give.
+!HBLTH6-SET  # HBLTH6-SET: the screw set table of p.2742 does not list HBLTH6; it prints HBLH6, a name no drawing has. Order HBLTH6 and the screws and nuts on their own
+!HBLH6  # HBLH6: p.2742 prints this name in its screw set table only and draws no such bracket; did you mean HBLTH6?
+!HBLH6-SET  # HBLH6-SET: p.2742 prints this name in its screw set table only and draws no such bracket; did you mean HBLTH6?
+!HBLST6-P  # HBLST6-P: the table and the drawing of p.2747 print P for HBLSD6 only; did you mean HBLSD6-P?
+!HBLSTB6  # HBLSTB6: p.2747 prints black anodize for HBLSSB6 and HBLSDB6 only; did you mean HBLST6?
+!HBLSSB6-SST  # HBLSSB6-SST: SST is not one printed alteration code of HBLSSB6 (2019 US catalog p.2747); printed, one per part number: SET, SEU, SEP
+!HBLSDB6-P  # HBLSDB6-P: P is not one printed alteration code of HBLSDB6 (2019 US catalog p.2747); printed, one per part number: SET, SEU, SEP
+!HBLSD6-50-P  # HBLSD6-50-P: P is not one printed alteration code of HBLSD6-50 (2019 US catalog p.2747); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP
+!HBLSS6-SEC  # HBLSS6-SEC: SEC is not one printed alteration code of HBLSS6 (2019 US catalog p.2747); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP
+!HBLUT6-C  # HBLUT6-C: C is not one printed alteration code of HBLUT6 (2019 US catalog p.2746); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP, SEC
+!NBLTT6-C  # NBLTT6-C: no alteration is printed for NBLTT6 (2019 US catalog p.2746)
+!HBLTSW6-SET  # HBLTSW6-SET: no alteration is printed for HBLTSW6 (2019 US catalog p.2743)
+!HBLDSW6-SET  # HBLDSW6-SET: no alteration is printed for HBLDSW6 (2019 US catalog p.2743)
+!HBLDSWT6-C  # HBLDSWT6-C: no alteration is printed for HBLDSWT6 (2019 US catalog p.2743)
+!HBLTT6-C-SET  # HBLTT6-C-SET: C-SET is not one printed alteration code of HBLTT6 (2019 US catalog p.2746); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP, SEC
+!HBLSD650  # HBLSD650: did you mean HBLSD6-50?
+!HBLSD6P  # HBLSD6P: did you mean HBLSD6-P?
+!HBLTT6C  # HBLTT6C: did you mean HBLTT6-C?
+!HBLTT66  # `HBLTT66` is not an ordering code of these MISUMI 6 series brackets
+!HBLSP6  # HBLSP6: printed, but not made: only the 0.9 mm height of its slot tabs is printed, not their width, length or position (2019 US catalog p.2747)
+!HBLSP6-SET  # HBLSP6-SET: printed, but not made: only the 0.9 mm height of its slot tabs is printed, not their width, length or position (2019 US catalog p.2747)

@@ -1,0 +1,766 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HBLDSWT6",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg",
+    "expression": "60",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_t",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "26",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "k_out",
+    "expression": "64.7",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "k_in",
+    "expression": "57.8",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_out",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_in",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "6.2",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "10.9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_floor",
+    "expression": "3.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_1",
+    "expression": "15",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_2",
+    "expression": "45",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_w",
+    "expression": "8",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_h",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_in",
+    "expression": "3.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_end",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Triangle bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ProfileSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      "leg"
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      "leg",
+      0
+     ],
+     [
+      "leg",
+      "(k_out-leg-r_out*0.41421356)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "leg",
+     "(k_out-leg-r_out*0.41421356)"
+    ],
+    "through": [
+     "leg-r_out*(1-0.92387953)",
+     "(k_out-leg-r_out*0.41421356)+r_out*0.38268343"
+    ],
+    "end": [
+     "leg-r_out*0.41421356*0.70710678",
+     "k_out-leg+r_out*0.41421356*0.70710678"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "leg-r_out*0.41421356*0.70710678",
+      "k_out-leg+r_out*0.41421356*0.70710678"
+     ],
+     [
+      "k_out-leg+r_out*0.41421356*0.70710678",
+      "leg-r_out*0.41421356*0.70710678"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "k_out-leg+r_out*0.41421356*0.70710678",
+     "leg-r_out*0.41421356*0.70710678"
+    ],
+    "through": [
+     "(k_out-leg-r_out*0.41421356)+r_out*0.38268343",
+     "leg-r_out*(1-0.92387953)"
+    ],
+    "end": [
+     "(k_out-leg-r_out*0.41421356)",
+     "leg"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(k_out-leg-r_out*0.41421356)",
+      "leg"
+     ],
+     [
+      0,
+      "leg"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "name": "Profile",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "CavitySection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "leg_t+r_in",
+      "leg_t"
+     ],
+     [
+      "(k_in-leg_t)-r_in*2.41421356",
+      "leg_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(k_in-leg_t)-r_in*2.41421356",
+     "leg_t"
+    ],
+    "through": [
+     "(k_in-leg_t)-r_in*2.41421356+r_in*0.92387953",
+     "leg_t+r_in*(1-0.38268343)"
+    ],
+    "end": [
+     "(k_in-leg_t)-r_in*1.70710678",
+     "leg_t+r_in*1.70710678"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(k_in-leg_t)-r_in*1.70710678",
+      "leg_t+r_in*1.70710678"
+     ],
+     [
+      "leg_t+r_in*1.70710678",
+      "(k_in-leg_t)-r_in*1.70710678"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "leg_t+r_in*1.70710678",
+     "(k_in-leg_t)-r_in*1.70710678"
+    ],
+    "through": [
+     "leg_t+r_in*(1-0.38268343)",
+     "(k_in-leg_t)-r_in*2.41421356+r_in*0.92387953"
+    ],
+    "end": [
+     "leg_t",
+     "(k_in-leg_t)-r_in*2.41421356"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "leg_t",
+      "(k_in-leg_t)-r_in*2.41421356"
+     ],
+     [
+      "leg_t",
+      "leg_t+r_in"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "leg_t",
+     "leg_t+r_in"
+    ],
+    "through": [
+     "leg_t+r_in*(1-0.70710678)",
+     "leg_t+r_in*(1-0.70710678)"
+    ],
+    "end": [
+     "leg_t+r_in",
+     "leg_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ],
+    "name": "Cavity"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootAccess1",
+    "diameter": "cb_d",
+    "height": "leg",
+    "base": [
+     0,
+     "at_1",
+     "leg_t"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightAccess1",
+    "diameter": "cb_d",
+    "height": "leg",
+    "base": [
+     0,
+     "leg_t",
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootCounterbore1",
+    "diameter": "cb_d",
+    "height": "leg_t-cb_floor+0.5",
+    "base": [
+     0,
+     "at_1",
+     "cb_floor"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightCounterbore1",
+    "diameter": "cb_d",
+    "height": "leg_t-cb_floor+0.5",
+    "base": [
+     0,
+     "cb_floor",
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootHole1",
+    "diameter": "hole_d",
+    "height": "leg_t+1",
+    "base": [
+     0,
+     "at_1",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightHole1",
+    "diameter": "hole_d",
+    "height": "leg_t+1",
+    "base": [
+     0,
+     -1,
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootAccess2",
+    "diameter": "cb_d",
+    "height": "leg",
+    "base": [
+     0,
+     "at_2",
+     "leg_t"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightAccess2",
+    "diameter": "cb_d",
+    "height": "leg",
+    "base": [
+     0,
+     "leg_t",
+     "at_2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootCounterbore2",
+    "diameter": "cb_d",
+    "height": "leg_t-cb_floor+0.5",
+    "base": [
+     0,
+     "at_2",
+     "cb_floor"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightCounterbore2",
+    "diameter": "cb_d",
+    "height": "leg_t-cb_floor+0.5",
+    "base": [
+     0,
+     "cb_floor",
+     "at_2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "FootHole2",
+    "diameter": "hole_d",
+    "height": "leg_t+1",
+    "base": [
+     0,
+     "at_2",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "UprightHole2",
+    "diameter": "hole_d",
+    "height": "leg_t+1",
+    "base": [
+     0,
+     -1,
+     "at_2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "FootCornerTab",
+    "length": "tab_w",
+    "width": "tab_in+tab_h",
+    "height": "tab_h",
+    "corner": [
+     "-(tab_w/2)",
+     "-(tab_h)",
+     "-(tab_h)"
+    ],
+    "operation": "add"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "UprightCornerTab",
+    "length": "tab_w",
+    "width": "tab_h",
+    "height": "tab_in+tab_h",
+    "corner": [
+     "-(tab_w/2)",
+     "-(tab_h)",
+     "-(tab_h)"
+    ],
+    "operation": "add"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "FootEndTab",
+    "length": "tab_w",
+    "width": "tab_end",
+    "height": "tab_h",
+    "corner": [
+     "-(tab_w/2)",
+     "leg-tab_end",
+     "-(tab_h)"
+    ],
+    "operation": "add"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "UprightEndTab",
+    "length": "tab_w",
+    "width": "tab_h",
+    "height": "tab_end",
+    "corner": [
+     "-(tab_w/2)",
+     "-(tab_h)",
+     "leg-tab_end"
+    ],
+    "operation": "add"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "leg",
+     "leg_t",
+     "width",
+     "k_out",
+     "k_in",
+     "r_out",
+     "r_in",
+     "hole_d",
+     "cb_d",
+     "cb_floor",
+     "at_1",
+     "at_2",
+     "tab_w",
+     "tab_h",
+     "tab_in",
+     "tab_end"
+    ],
+    "features": [
+     "FootCounterbore1",
+     "UprightCounterbore1",
+     "FootCounterbore2",
+     "UprightCounterbore2",
+     "FootCornerTab",
+     "UprightCornerTab",
+     "FootEndTab",
+     "UprightEndTab"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLDSW6",
+    "values": {
+     "param:leg": "60",
+     "param:leg_t": "5",
+     "param:width": "26",
+     "param:k_out": "65.9",
+     "param:k_in": "58.9",
+     "param:r_out": "6",
+     "param:r_in": "1",
+     "param:hole_d": "6.9",
+     "param:cb_d": "10.9",
+     "param:at_1": "15",
+     "param:at_2": "45",
+     "suppress:FootCounterbore1": true,
+     "suppress:UprightCounterbore1": true,
+     "suppress:FootCounterbore2": true,
+     "suppress:UprightCounterbore2": true,
+     "suppress:FootCornerTab": true,
+     "suppress:UprightCornerTab": true,
+     "suppress:FootEndTab": true,
+     "suppress:UprightEndTab": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLDSWT6",
+    "values": {
+     "param:leg": "60",
+     "param:leg_t": "5",
+     "param:width": "26",
+     "param:k_out": "64.7",
+     "param:k_in": "57.8",
+     "param:r_out": "6",
+     "param:r_in": "1",
+     "param:hole_d": "6.2",
+     "param:cb_d": "10.9",
+     "param:cb_floor": "3.5",
+     "param:at_1": "15",
+     "param:at_2": "45",
+     "param:tab_w": "8",
+     "param:tab_h": "1",
+     "param:tab_in": "3.5",
+     "param:tab_end": "3",
+     "suppress:FootCounterbore1": false,
+     "suppress:UprightCounterbore1": false,
+     "suppress:FootCounterbore2": false,
+     "suppress:UprightCounterbore2": false,
+     "suppress:FootCornerTab": false,
+     "suppress:UprightCornerTab": false,
+     "suppress:FootEndTab": false,
+     "suppress:UprightEndTab": false
+    }
+   }
+  }
+ ]
+}

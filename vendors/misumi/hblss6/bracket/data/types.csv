@@ -1,0 +1,18 @@
+key,design,stem,material,surface,mass_g,screw,screw_qty,nut,nut_qty,load_n,alts,shapes,source,page,status
+HBLSS6,hblss6-thin-bracket,HBLSS6,A6N01SS-T5 aluminum alloy,Anodize,14,CBM6-12,2,HNTT6-6,2,980,SET|SST|SEU|SSU|SEP|SSP,,S2,2747,published
+HBLSSB6,hblss6-thin-bracket,HBLSSB6,A6N01SS-T5 aluminum alloy,Black anodize,14,CBM6-12,2,HNTT6-6,2,980,SET|SEU|SEP,,S2,2747,published
+HBLSD6-50,hblss6-thin-bracket,HBLSD6,A6N01SS-T5 aluminum alloy,Anodize,28,CBM6-12,4,HNTT6-6,4,1568,SET|SST|SEU|SSU|SEP|SSP,,S2,2747,published
+HBLSD6,hblss6-thin-bracket,HBLSD6,A6N01SS-T5 aluminum alloy,Anodize,35,CBM6-12,4,HNTT6-6,4,1568,P|SET|SST|SEU|SSU|SEP|SSP,P,S2,2747,published
+HBLSDB6,hblss6-thin-bracket,HBLSDB6,A6N01SS-T5 aluminum alloy,Black anodize,35,CBM6-12,4,HNTT6-6,4,1568,SET|SEU|SEP,,S2,2747,published
+HBLST6,hblss6-thin-bracket,HBLST6,A6N01SS-T5 aluminum alloy,Anodize,56,CBM6-12,6,HNTT6-6,6,2352,SET|SST|SEU|SSU|SEP|SSP,,S2,2747,published
+HBLTH6,hblss6-flange-bracket,HBLTH6,A6N01SS-T5 aluminum alloy,Anodize,44,CBM6-15,2,HNTT6-6,2,1176,C,,S1,2742,published
+HBLTF6,hblss6-flange-bracket,HBLTF6,A6N01SS-T5 aluminum alloy,Anodize,62,CBM6-15,3,HNTT6-6,3,1470,C|SET|SST|SEU|SSU|SEP|SSP|SEC,,S1,2742,published
+HBLTSW6,hblss6-flange-bracket,HBLTSW6,A6N01SS-T5 aluminum alloy,Anodize,76,CBM6-15,4,HNTT6-6,4,1764,,,S1,2743,published
+HBLDSW6,hblss6-triangle-bracket,HBLDSW6,A6N01SS-T5 aluminum alloy,Anodize,100,CBM6-12,4,HNTT6-6,4,1764,,,S1,2743,published
+HBLDSWT6,hblss6-triangle-bracket,HBLDSWT6,A6N01SS-T5 aluminum alloy,Anodize,110,CBM6-12,4,HNTT6-6,4,1764,,,S1,2743,published
+NBLTT6,hblss6-flange-bracket,NBLTT6,6063-T5 aluminum alloy,Anodize except both sides and the screw holes,180,CBM6-15,6,HNTT6-6,6,2744,,,S2,2746,published
+HBLTT6,hblss6-flange-bracket,HBLTT6,A6N01SS-T5 aluminum alloy,Anodize,180,CBM6-15,6,HNTT6-6,6,2744,C|SET|SST|SEU|SSU|SEP|SSP|SEC,C,S2,2746,published
+HBLUT6,hblss6-flange-bracket,HBLUT6,A6N01SS-T5 aluminum alloy,Anodize,409,CBM6-20,6,HNTT6-6,6,2744,SET|SST|SEU|SSU|SEP|SSP|SEC,,S2,2746,published
+HBLUF6,hblss6-flange-bracket,HBLUF6,A6N01SS-T5 aluminum alloy,Anodize,512,CBM6-20,8,HNTT6-6,8,2940,C|SET|SST|SEU|SSU|SEP|SSP|SEC,C,S2,2746,published
+HBLTTW6,hblss6-flange-bracket,HBLTTW6,A6N01SS-T5 aluminum alloy,Anodize,308,CBM6-15,12,HNTT6-6,12,4116,C|SET|SST|SEU|SSU|SEP|SSP|SEC,C,S2,2746,published
+HBLTFW6,hblss6-flange-bracket,HBLTFW6,A6N01SS-T5 aluminum alloy,Anodize,384,CBM6-15,16,HNTT6-6,16,4410,C|SET|SST|SEU|SSU|SEP|SSP|SEC,C,S2,2746,published
