@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Flat heads: a 90 degree countersink from the shank (the catalog prints 45 degrees) with a cylindrical rim at diameter A above it, E - (A - M)/2 high (appearance, approximate). The drawing shows no rim; the printed values require it.
 - Button heads: the dome is a straight chamfer between a flat top (60 percent of the head radius) and a straight rim of half the head height (appearance, approximate).
 - Truss heads: the dome is the spherical cap through the printed D and H (appearance, approximate). The cross recess has no printed size and is not modeled, so the head has no drive.
-- Mass, hardness and surface treatment are stated in the part properties where the page prints them and are not modeled. A -SET1 code draws one screw of the pack.
+- Mass, hardness and surface treatment are not modeled and are not stored on the part. A -SET1 code draws one screw of the pack.
 
 ## Stamp stored on a placed part
 

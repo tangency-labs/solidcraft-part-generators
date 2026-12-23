@@ -427,4 +427,9 @@ csv = "data/drawing.csv"
 column = "page"
 reason = "citation metadata, not a printed dimension"
 
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
 # The rows No.15 and 1528 of data/bswg.csv are outside the table above; they are pinned in tests/test_misumi_bsq.py.

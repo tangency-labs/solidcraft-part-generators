@@ -47,7 +47,7 @@ Data tables (every row cites a source id and page):
 - `data/drawing.csv`: 6 rows
 - `data/types.csv`: 9 rows
 
-Sources hash: `sha256:ef0761769f9ac068c0c02f2efc8edc8caaacf080a46370a49ee1a288fe5ea8f6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa0c1080` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -79,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bsq.support-unit",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ef0761769f9ac068c0c02f2efc8edc8caaacf080a46370a49ee1a288fe5ea8f6"
+  "sources_hash": "sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa0c1080"
 }
 ```
 

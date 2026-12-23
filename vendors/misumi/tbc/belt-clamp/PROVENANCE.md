@@ -56,9 +56,9 @@ Sources hash: `sha256:0275ef42d36343e63169aa56e71b6b1e1d09e428ee5992c1823fb4e983
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The teeth are not modeled: the page prints no tooth form, pitch position or flank. The toothed face is flat at the tooth tips (T1 or T) (appearance, approximate), so the clamping face of the model is flat and h is a part property only.
+- The teeth are not modeled: the page prints no tooth form, pitch position or flank. The toothed face is flat at the tooth tips (T1 or T) (appearance, approximate), so the clamping face of the model is flat and h is neither modeled nor stored on the part.
 - TBCS: the support plate is drawn on the rack's tooth face with no gap (appearance, approximate): no belt thickness or assembled position is printed. The included screws and nuts are not drawn.
-- Edge breaks, tolerances, material, surface treatment and mass are stated as printed or left out and are never checked. The belt width W is a part property; the belt is not drawn.
+- Edge breaks, tolerances, material, surface treatment and mass are stated as printed or left out and are never checked. The belt width W is not stored on the part; the belt is not drawn.
 - No 2GT or 3GT fitting is listed. S2M and S3M have the same pitch and another tooth form: they are not interchangeable.
 
 ## Stamp stored on a placed part

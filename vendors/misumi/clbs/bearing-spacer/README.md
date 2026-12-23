@@ -38,7 +38,7 @@ A sleeve along the X axis, the first end face at x = 0.
   inner and the outer ring drawings; it is read as valid for both.
 - **Not checked:** (Dh), a reference dimension on the drawing; surface roughness, material and surface treatment.
 
-The catalog lists the bearings each size fits; the part properties repeat them.
+The catalog lists the bearings each size fits; they are not stored on the part.
 
 ## Left out
 

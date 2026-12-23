@@ -304,6 +304,65 @@ class Shapes(unittest.TestCase):
             gone[name] = [f for f in gone[name] if f not in slopes(model.faces)]
         self.assertEqual([r[0] for r in rows(gone)], [False, False])                            # no chamfer still fails
 
+    def test_scaled_values_are_shown_and_never_counted(self):
+        """A value scaled from a drawing may differ without failing; the feature it belongs to must still be there."""
+        model = Model('QRW45CCZ0H')
+        shape = CHECK.SHAPES['QRW']
+        names = ('base grooves', 'set-in wall', 'two grooves in the top face', 'center thread depth', 'center pocket diameter',
+                 'bottom chamfer')
+
+        def rows(faces=model.faces):
+            return {r[1]: r for r in CHECK.evaluate(model.part, model.measurement(), faces).rows}
+
+        for name, row in rows().items():
+            if any(n in name for n in names):
+                self.assertEqual(row[0], GAP, name)
+        for key in ('inset_w', 'groove_u1', 'groove_h'):
+            old = shape[key]
+            try:
+                shape[key] = str(float(old)*1.3)
+                self.assertEqual(failures(model.part, model.measurement(), model.faces), [], key)
+            finally:
+                shape[key] = old
+        drawn = CHECK.CENTER['QRW45']
+        for key in ('depth', 'pocket_m'):
+            old = drawn[key]
+            try:
+                drawn[key] = str(float(old)*1.1)
+                self.assertEqual(failures(model.part, model.measurement(), model.faces), [], key)
+            finally:
+                drawn[key] = old
+
+    def test_a_missing_scaled_feature_still_fails(self):
+        def without(code, body, gone):
+            model = Model(code)
+            faces = {n: [f for f in listed if not (n == body and gone(f))] for n, listed in model.faces.items()}
+            self.assertLess(len(faces[body]), len(model.faces[body]))
+            return failures(model.part, model.measurement(), faces)
+
+        def shallow(code, body, way):
+            """The faces within a tenth of the height of the face they are cut into (`way` +1 the top, -1 the base)."""
+            model = Model(code)
+            box = next(b['bbox'] for b in model.measurement()['bodies'] if b['name'] == body)
+            end, tall = box['max' if way > 0 else 'min'][2], box['max'][2] - box['min'][2]
+            return lambda f: ('plane_normal' in f and f['plane_normal'][2]*way > .999999
+                              and .005 < abs(f['centroid'][2] - end) < .1*tall)
+
+        rail = 'QRH25CA1R640Z0P'
+        self.assertIn('base grooves of the rail section, distance from the drawn depth',
+                      without(rail, 'Rail', shallow(rail, 'Rail', -1)))
+        flange = 'QRW45CCZ0H'
+        self.assertIn('two grooves in the top face, distance from the drawn positions',
+                      without(flange, 'Block 1', shallow(flange, 'Block 1', 1)))
+        nominal = float(CAT.parse(flange).spec['nominal_M'])
+        self.assertIn('center pocket diameter', without(flange, 'Block 1', lambda f: 'cylinder' in f
+                      and f['cylinder']['radius'] > nominal/2 + .1 and abs(f['cylinder']['axis'][2]) > .9))
+        model = Model(flange)
+        half = float(model.part.spec['W'])/2
+        set_in = half - float(CHECK.SHAPES['QRW']['inset_w'])*2*half
+        self.assertTrue(any('set-in wall' in n for n in without(flange, 'Block 1', lambda f: 'plane_normal' in f
+                            and f['plane_normal'][1] > .999999 and abs(f['centroid'][1] - set_in) < .005)))
+
     def test_center_thread_depth(self):
         depths = {s: LAYOUT.center_depth(CAT.parse(f'QRW{s}CCZ0H')) for s in CAT.SIZES}
         self.assertEqual(depths, {'20': 2.7, '25': 3.9, '30': 4.1, '35': 5.7, '45': 6.4})
