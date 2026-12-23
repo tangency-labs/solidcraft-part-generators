@@ -1,0 +1,67 @@
+key,value,unit,meaning,source,page,status
+lever_nut_at,14.23,pt,body face to the lock nut,S1,2019 US p.1770 drawings,measured
+lever_l,61.65,pt,L,S1,2019 US p.1770 drawings,measured
+lever_l1,39.52,pt,(L1),S1,2019 US p.1770 drawings,measured
+lever_h,17.39,pt,H,S1,2019 US p.1770 drawings,measured
+lever_l2,11.06,pt,L2,S1,2019 US p.1770 drawings,measured
+lever_s,12.65,pt,S,S1,2019 US p.1770 drawings,measured
+fine_nut_at,12.60,pt,body face to the lock nut,S1,2019 US p.1770 drawings,measured
+fine_l,57.20,pt,L,S1,2019 US p.1770 drawings,measured
+fine_l1,35.39,pt,L1,S1,2019 US p.1770 drawings,measured
+fine_h,17.45,pt,H,S1,2019 US p.1770 drawings,measured
+fine_l2,9.70,pt,L2,S1,2019 US p.1770 drawings,measured
+fine_s,11.63,pt,S,S1,2019 US p.1770 drawings,measured
+switch_thread_l,17.74,pt,length of the threaded wall,S1,2019 US p.1771 drawings,measured
+switch_nut_at,4.17,pt,body face to the lock nut,S1,2019 US p.1771 drawings,measured
+switch_stem_l,3.13,pt,upper hexagon to the lower shoulder of the fork,S1,2019 US p.1771 drawings,measured
+switch_yoke_top,6.27,pt,pivot to the top of the fork,S1,2019 US p.1771 drawings,measured
+switch_l,77.22,pt,L,S1,2019 US p.1771 drawings,measured
+switch_l1,20.87,pt,L1,S1,2019 US p.1771 drawings,measured
+switch_l2,6.27,pt,L2,S1,2019 US p.1771 drawings,measured
+switch_l3,18.79,pt,L3,S1,2019 US p.1771 drawings,measured
+switch_l4,6.26,pt,L4,S1,2019 US p.1771 drawings,measured
+switch_s,6.27,pt,S,S1,2019 US p.1771 drawings,measured
+switch_neck_d,10.54,pt,neck between thread and upper hexagon,S1,2019 US p.1771 drawings,measured
+switch_stem_d,10.49,pt,stem above the upper hexagon,S1,2019 US p.1771 drawings,measured
+switch_yoke_d,8.35,pt,width of the fork,S1,2019 US p.1771 drawings,measured
+switch_m,12.53,pt,M,S1,2019 US p.1771 drawings,measured
+switch_d1,16.88,pt,D1,S1,2019 US p.1771 drawings,measured
+switch_b,6.26,pt,B,S1,2019 US p.1771 drawings,measured
+switch_d,30.82,pt,(D),S1,2019 US p.1771 drawings,measured
+push_thread_l,10.70,pt,length of the threaded wall,S1,2019 US p.1771 drawings,measured
+push_nut_at,2.01,pt,body face to the lock nut,S1,2019 US p.1771 drawings,measured
+push_body_l,8.36,pt,upper hexagon to the top of the plastic body,S1,2019 US p.1771 drawings,measured
+push_button_h,2.01,pt,height of the button with its cone,S1,2019 US p.1771 drawings,measured
+push_rim_h,0.70,pt,height of the button rim,S1,2019 US p.1771 drawings,measured
+push_l,32.40,pt,(L),S1,2019 US p.1771 drawings,measured
+push_l1,12.04,pt,L1,S1,2019 US p.1771 drawings,measured
+push_l2,4.68,pt,L2,S1,2019 US p.1771 drawings,measured
+push_l3,16.72,pt,(L3),S1,2019 US p.1771 drawings,measured
+push_l4,4.00,pt,L4,S1,2019 US p.1771 drawings,measured
+push_s,3.34,pt,S,S1,2019 US p.1771 drawings,measured
+push_s1,3.68,pt,(S1),S1,2019 US p.1771 drawings,measured
+push_neck_d,5.60,pt,neck between thread and upper hexagon,S1,2019 US p.1771 drawings,measured
+push_shaft_d,3.34,pt,shaft under the button,S1,2019 US p.1771 drawings,measured
+push_m,6.69,pt,M,S1,2019 US p.1771 drawings,measured
+push_d,6.02,pt,D,S1,2019 US p.1771 drawings,measured
+push_d1,10.63,pt,(D1),S1,2019 US p.1771 drawings,measured
+push_d2,13.13,pt,(D2),S1,2019 US p.1771 drawings,measured
+push_d3,6.69,pt,D3,S1,2019 US p.1771 drawings,measured
+push_b,3.34,pt,B,S1,2019 US p.1771 drawings,measured
+plate_collar_d,17.15,pt,round of the collar,S1,2019 US p.1771 drawings,measured
+plate_catch_h,10.29,pt,height of the catch piece,S1,2019 US p.1771 drawings,measured
+plate_shaft_d,5.14,pt,shaft under the knob,S1,2019 US p.1771 drawings,measured
+plate_hub_d,8.58,pt,hub of the knob,S1,2019 US p.1771 drawings,measured
+plate_block_h,36.01,pt,42,S1,2019 US p.1771 drawings,measured
+plate_hole_pitch,25.73,pt,30,S1,2019 US p.1771 drawings,measured
+plate_knob_x,24.01,pt,28,S1,2019 US p.1771 drawings,measured
+plate_hole_low,5.14,pt,6,S1,2019 US p.1771 drawings,measured
+plate_knob_d,15.44,pt,18,S1,2019 US p.1771 drawings,measured
+plate_stroke,5.14,pt,6 pin,S1,2019 US p.1771 drawings,measured
+plate_knob_t,2.57,pt,thickness of the knob rim,S1,2019 US p.1771 drawings,measured
+plate_hub_end,8.57,pt,knob front to the end of its hub,S1,2019 US p.1771 drawings,measured
+plate_catch_l,8.57,pt,length of the catch piece from the block front,S1,2019 US p.1771 drawings,measured
+plate_total_t,29.58,pt,34.5,S1,2019 US p.1771 drawings,measured
+plate_block_t,10.29,pt,12 side view,S1,2019 US p.1771 drawings,measured
+plate_collar_t,5.14,pt,6 collar,S1,2019 US p.1771 drawings,measured
+plate_plate_t,3.43,pt,4,S1,2019 US p.1771 drawings,measured

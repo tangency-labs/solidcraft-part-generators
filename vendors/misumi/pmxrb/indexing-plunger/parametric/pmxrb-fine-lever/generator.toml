@@ -1,0 +1,89 @@
+format = "solidcraft-generator/2"
+id = "pmxrb-fine-lever"
+name = "MISUMI PXVB and SPXVB indexing plungers with lever, fine thread"
+license = "CC0-1.0"
+model = "pmxrb-fine-lever.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PXVB", "PXVBK", "SPXVB", "SPXVBK"] }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+pin = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 6, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{pin}'
+
+[[template]]    # no hyphen: refused, with the codes it can stand for
+pattern = '{part_type}{joined}'
+
+[rows."16-6"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."16-6-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."16-8"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."16-8-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."16-10"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."16-10-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-8"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-8-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-10"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-10-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-12"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."20-12-K"]
+source = "S1"
+page = "2019 US p.1770"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"

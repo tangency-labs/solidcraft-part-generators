@@ -1,0 +1,19 @@
+key,value,meaning,source,page,status
+stroke,6,lower face to pin tip,S1,2019 US p.1771,labelled
+block_h,42,height of block and plate,S1,2019 US p.1771,labelled
+block_w,12,width of the block across; view from above,S1,2019 US p.1771,labelled
+block_t,12,depth of the block; side view,S1,2019 US p.1771,labelled
+total_w,20,block and plate across,S1,2019 US p.1771,labelled
+plate_t,4,plate thickness,S1,2019 US p.1771,labelled
+hole_d,4.5,two holes in the plate,S1,2019 US p.1771,labelled
+hole_low,6,lower face to the lower hole,S1,2019 US p.1771,labelled
+hole_pitch,30,hole to hole,S1,2019 US p.1771,labelled
+hole_off,10,pin axis to hole axis,S1,2019 US p.1771,labelled
+pin_side,6,pin axis to the free side of the block,S1,2019 US p.1771,labelled
+pin_back,6,pin axis to the back face,S1,2019 US p.1771,labelled
+knob_x,28,lower face to knob axis,S1,2019 US p.1771,labelled
+collar_t,6,collar in front of the block,S1,2019 US p.1771,labelled
+total_t,34.5,back face to knob front,S1,2019 US p.1771,labelled
+knob_d,18,knob rim,S1,2019 US p.1771,labelled
+catch_out,4,catch piece beyond the free side of the block,S1,2019 US p.1771,labelled
+travel,6.5,travel of the pushed knob,S1,2019 US p.1771,labelled
