@@ -1,0 +1,14 @@
+[[rows]]
+designs = ["round-magnet"]
+data = "python:catalogue.DRAWN"
+key = "{D}-{L}"
+[rows.values]
+dia = "D"
+length = "L"
+
+[[tables]]
+designs = ["round-magnet"]
+table = "sizes.csv"
+data = "python:catalogue.DRAWN"
+key = "{key}"
+same = true
