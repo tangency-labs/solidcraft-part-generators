@@ -44,7 +44,7 @@ not_guaranteed = [
   "Idlers: the bearing is one plain ring with the printed d, P and B (appearance, approximate). Balls, cage, shields and edge radii are not modeled.",
   "Idlers: the retaining ring left of the bearing and its groove are left out: the page draws them without a size.",
   "Pulleys: the chamfer at the end of the hub is drawn without a size and is left out.",
-  "Pulleys: the two set screw holes point up and toward the viewer, as the side view draws them on the center lines; no angle is printed.",
+  "Pulleys: the two set screw holes point up and away from the viewer of the side view (+Z and +Y): it is a section, so the hole seen end-on is in the far wall. No angle is printed; 90 degrees as drawn.",
   "Pulleys: the tap drills under the threads (M3 2.5, M4 3.3, M5 4.2) are not printed (appearance, approximate). The set screws are accessories and are not drawn.",
   "The types MBWA and MBXA stand only in the alteration examples of the page and in no table; they are refused and the answer names MBWAC and MBXAC.",
   "Bore tolerance H7, bearing class, surface roughness, material and surface treatment are not geometry and are never checked: the part has the nominal sizes."

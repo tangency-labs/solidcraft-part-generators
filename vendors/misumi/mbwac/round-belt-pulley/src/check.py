@@ -1,7 +1,7 @@
 """Spec check of an inserted round belt pulley or idler against MISUMI 2019 US p.1330 and p.1331, read from data/ (never the design's tables).
 
 The axis is X. Pulley: x = 0 is the free end of the grooved disk, the hub is toward +X; as the side view draws them, +Z is up and -Y is
-toward the viewer, and the hub has one set screw hole up and one toward the viewer. Idler: x = 0 is the end the bearing goes in from
+toward the viewer. The side view is a section: the hub has one set screw hole up and one, seen end-on, in the far wall (+Y). Idler: x = 0 is the end the bearing goes in from
 (retaining ring side), the shoulder with the opening dh is right of the bearing. Sides are measured with signs, so a mirrored part fails.
 
 The grooves are measured from three different things: the wall stations give the widths, the inner edge of the walls gives the height of the
@@ -111,7 +111,7 @@ def set_screws(rows, part, faces, threads, end, src):
     x = end - part.l
     radial = {axis: cylinders(faces, axis) for axis in (1, 2)}
     rows.eq("2-M: two threads", 2, len(threads), src)
-    for axis, sense, label in ((2, 1, "+Z, up"), (1, -1, "-Y, toward the viewer")):
+    for axis, sense, label in ((2, 1, "+Z, up"), (1, 1, "+Y, away from the viewer")):
         holes = [dia for dia, o, c in radial[axis] if near(o[0], x) and near(o[3 - axis], 0) and sense * c[axis] > 0]
         rows.true(f"l set screw hole toward {label}", bool(holes), src, f"{part.l:g} from the hub end, x = {x:g}")
         found = [t for t in threads if abs(abs(t["axis"][axis]) - 1) < 1e-6 and near(t["axis_point"][0], x)
@@ -124,7 +124,7 @@ def set_screws(rows, part, faces, threads, end, src):
         low = math.sqrt(max((part.P / 2) ** 2 - r * r, 0))
         rows.true(f"thread toward {label} runs into the bore", ends[0] is not None and low - .5 <= ends[0] <= part.P / 2 + .5, src,
                   f"between {low:g} and {part.P / 2:g}: {ends[0]}")
-    stray = [o for axis, sense in ((2, 1), (1, -1)) for dia, o, c in radial[axis]
+    stray = [o for axis, sense in ((2, 1), (1, 1)) for dia, o, c in radial[axis]
              if not (near(o[0], x) and near(o[3 - axis], 0) and sense * c[axis] > 0)]
     rows.true("no other radial hole", not stray, src, f"{stray}")
     pilots = [dia for axis in (1, 2) for dia, o, c in radial[axis]]

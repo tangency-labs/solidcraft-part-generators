@@ -355,10 +355,20 @@ class Check(unittest.TestCase):
                     face['area'] *= factor
             self.assertIn('D2 bottom of the left groove', failed('MBWAC40-2.6-P8', (measurement, faces, edges, threads)))
 
+    def test_the_second_screw_hole_is_in_the_far_wall(self):
+        # The side view is a section: the hole seen end-on stands in the far half, so it points away from the viewer (+Y).
+        for code in ('MBWAC40-2.6-P8', 'MBWS15-1.1-P3', 'MBWS100-5.1-P20'):
+            reply = built(code)
+            holes = [f['centroid'] for f in reply[1]['Main'] if 'cylinder' in f and abs(f['cylinder']['axis'][1]) > .5]
+            self.assertTrue(len(holes) == 1 and holes[0][1] > 0, holes)
+            self.assertEqual([t for t in reply[3] if t['axis'][1] and t['axis'][1] * t['start'] < 0], [])
+            self.assertEqual(failed(code, reply), [])
+            self.assertIn('l set screw hole toward +Y, away from the viewer', failed(code, mirrored(reply, 1)))
+
     def test_mirror_images_fail(self):
         for code in ('MBWAC40-2.6-P8', 'MBWS15-1.1-P3', 'MBXAC40-2.6', 'MBXS15-1.1-DC'):
             self.assertNotEqual(failed(code, mirrored(built(code), 0)), [], code)
-        for axis in (1, 2):                    # the screw holes point up and toward the viewer
+        for axis in (1, 2):                    # the screw holes point up and away from the viewer
             self.assertNotEqual(failed('MBWAC40-2.6-P8', mirrored(built('MBWAC40-2.6-P8'), axis)), [])
 
     def test_the_idler_grooves_are_centered_and_never_checked(self):
@@ -404,9 +414,9 @@ class Recipe(unittest.TestCase):
                 self.assertAlmostEqual(math.hypot(point[0] - at, point[3 - axis]), names['pilot'] / 2, 6)
                 self.assertTrue(names['bore'] / 2 < abs(point[axis]) < names['hub_d'] / 2)
                 self.assertGreater(abs(p['from'][axis]), 142)
-                self.assertEqual(math.copysign(1, p['from'][axis]), 1 if axis == 2 else -1)
+                self.assertEqual(math.copysign(1, p['from'][axis]), 1)
                 seen.append(p['name'])
-        self.assertEqual(sorted(seen), sorted(f'Tap{m}{s}' for m in ('M3', 'M4', 'M5') for s in ('Up', 'Front')))
+        self.assertEqual(sorted(seen), sorted(f'Tap{m}{s}' for m in ('M3', 'M4', 'M5') for s in ('Up', 'Back')))
         first = {c['params']['name']: c['params']['expression'] for c in RECIPES['pulley'] if c['command'] == 'parameters.add'}
         self.assertEqual({k: float(first[k]) for k in names}, names)          # back at the defaults
 

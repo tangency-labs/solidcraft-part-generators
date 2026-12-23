@@ -46,7 +46,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "1330 and 1331 drawings"
 status = "labelled"
-note = "data/drawing.csv. The side of the 0.1 follows from the table: D2/2 + R = P.D./2 + 0.1 in all 29 pulley rows, and D1/2 + R in all 29 idler rows."
+note = "data/drawing.csv. The side of the 0.1 follows from the table: D2/2 + R = P.D./2 + 0.1 in all 29 pulley rows, and D1/2 + R in all 29 idler rows. The drawing's two lines are schematic: its P.D. arrow reaches the line the arcs are drawn centered on; the table is followed."
 
 [[dimension]]
 id = 5
@@ -70,7 +70,7 @@ note = "Read by the checker in src/ and by the two generator.rhai."
 
 [[dimension]]
 id = 7
-item = "Sides: pulley hub, set screw holes at the end opposite the grooves, one hole up and one toward the viewer; idler retaining ring left of the bearing, shoulder with dh right of it"
+item = "Sides: pulley hub, set screw holes at the end opposite the grooves, one hole up and one away from the viewer (in the far wall of the sectioned side view); idler retaining ring left of the bearing, shoulder with dh right of it"
 value = ""
 source = ["S1"]
 source_text = "drawing label"

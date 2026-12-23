@@ -35,7 +35,7 @@ answer names `MBWAC` and `MBXAC`.
 Both parts lie along the X axis with the left end face of the catalog drawing at x = 0.
 
 - **Pulley** (body `Main`): the grooved disk at x = 0, the hub toward +X, the bore through, and two tapped holes in the hub, one up (+Z)
-  and one toward the viewer (-Y).
+  and one in the far wall, away from the viewer (+Y).
 - **Idler** (bodies `Main` and `Bearing`): the bearing goes in from x = 0 up to a shoulder; the smaller opening dh is at the other end.
 - **Printed and checked:** every size in the tables, the groove shape (R, 1.8 between the grooves, 1 beside them on the pulley, arc centers
   0.1 outside the pitch line), the DC diameter and the sides.
