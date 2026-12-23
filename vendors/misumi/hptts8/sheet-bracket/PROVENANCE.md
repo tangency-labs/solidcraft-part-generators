@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -49,7 +49,7 @@ Data tables (every row cites a source id and page):
 - `data/tee.csv`: 3 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:396375dce75bd80eba487e5e702e8537aae22fd72e22d601330b6d3418a28024` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0d67b2b5b46397220b3e791bcbfee7dfc449e4be1c540412d3b4b763c22cc7b6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,7 +58,7 @@ Sources hash: `sha256:396375dce75bd80eba487e5e702e8537aae22fd72e22d601330b6d3418
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (5 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -66,7 +66,8 @@ Sources hash: `sha256:396375dce75bd80eba487e5e702e8537aae22fd72e22d601330b6d3418
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Bend radii of HPTBS8, SHPTBS8 and SHPTBD8-45 are not printed: scaled from the side views, outside 2.4 mm and inside 1.2 mm (appearance, approximate). HPTGS8 is drawn and modeled with sharp bends.
-- Drawn in the middle without a printed number, so modeled there and never checked: the stem of HPTTD8-45 along its bar, both arms of HPTPS8 along each other and its bar holes across the bar, the upright slots of the bent angles across the width, and the two foot holes of SHPTBD8-45 across the width.
+- Drawn in the middle without a printed number, so modeled there and never checked: the stem of HPTTD8-45 along its bar, both arms of HPTPS8 along each other and its holes across the bar and across the upright arm, the upright slots of the bent angles across the width, and the two foot holes of SHPTBD8-45 across the width.
+- The foot tab holes of HPTGS8 across the width are in no view (19 is drawn for the top tab): modeled in the middle like the top tab, never checked.
 - The screws and nuts of -SET are named in the properties and are not modeled.
 - Mass is not checked: the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added.
 
@@ -77,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hptts8.sheet-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:396375dce75bd80eba487e5e702e8537aae22fd72e22d601330b6d3418a28024"
+  "sources_hash": "sha256:0d67b2b5b46397220b3e791bcbfee7dfc449e4be1c540412d3b4b763c22cc7b6"
 }
 ```
 
