@@ -1,0 +1,74 @@
+id = "misumi.shqb.side-mount-support"
+name = "MISUMI side mount shaft supports: standard (SHQ), with slit (SHY), side slit (SHU) and split (SHZ)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHYB20-40"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "Side mount shaft support", "Slit shaft support", "Split shaft support", "SHQB", "SHYB", "SHUB", "SHZB"]
+keywords = ["shaft support", "shaft holder", "side mount", "slit", "side slit", "split", "linear shaft", "shaft clamp", "SHQB", "SHYB", "SHUB", "SHZB"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "standard"
+generator  = "standard"
+pattern    = '^(?P<type>SHQ[BM])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHQM16-25", "SHQB40-HC50.5"]
+negative_examples = ["SHQM16", "SHQS16-25", "SHYB16-25"]
+
+[[declares.matches]]
+id         = "slit"
+generator  = "slit"
+pattern    = '^(?P<type>SHY[BMSA])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHYS12-30", "SHYA40-HC50.5"]
+negative_examples = ["SHYS12", "SHYK12-30", "SHQB12-30"]
+
+[[declares.matches]]
+id         = "side-slit"
+generator  = "side-slit"
+pattern    = '^(?P<type>SHU[BMSA])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHUA10-25", "SHUS25-HC31.5"]
+negative_examples = ["SHUA10", "SHUK10-25", "SHZM10-25"]
+
+[[declares.matches]]
+id         = "split"
+generator  = "split"
+pattern    = '^(?P<type>SHZ[BMSA])(?P<d>\d{1,2})-(?P<height>\d{2}|HC\d{2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHZM16-30", "SHZM16-HC35.6"]
+negative_examples = ["SHZM16", "SHZK16-30", "SHUA16-30"]
+
+[inputs]
+part_type = { choices = ["SHQB", "SHQM", "SHYB", "SHYM", "SHYS", "SHYA", "SHUB", "SHUM", "SHUS", "SHUA", "SHZB", "SHZM", "SHZS", "SHZA"] }
+d_code = { choices = ["8", "10", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40"] }
+height = { min = 20, max = 60 }
+
+[guarantee]
+not_guaranteed = [
+  "Threads M are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only and no pitch.",
+  "The tap drill past the thread of the clamp screws is drawn and has no printed depth: each bore ends flat 0.6 to 2.0 mm past the printed thread depth, scaled from the drawing, without the drill point (appearance, approximate).",
+  "With the alteration HC the top moves with the bore: H1 is HC plus the printed number. The page says to change H to HC and prints H1 as H plus a number; it shows no H1 for an altered part.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7 (standard, with slit and side slit; with a slit it may become H8) or D +0.1/0 (split), and HC +-0.02.",
+  "The page prints no edge chamfers or rounds; the edges are sharp.",
+  "The screws that come with the part are not modeled and are not named on the part. The slit or gap is drawn open at its printed width C.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."

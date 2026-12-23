@@ -1,0 +1,15 @@
+key,design,thickness_column,material,surface,accessories,source,page,status
+SHQB,standard,T,1045 carbon steel or equivalent,black oxide,1 hex socket set screw,S1,322,published
+SHQM,standard,T,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket set screw (stainless steel),S1,322,published
+SHYB,slit,T,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,S1,322,published
+SHYM,slit,T,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),S1,322,published
+SHYS,slit,T,304 stainless steel,none printed,1 hex socket head cap screw (stainless steel),S1,322,published
+SHYA,slit,T_aluminum,6063 aluminum alloy or equivalent,clear anodize,1 hex socket head cap screw (stainless steel),S1,322,published
+SHUB,side-slit,T,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,S1,323,published
+SHUM,side-slit,T,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),S1,323,published
+SHUS,side-slit,T,304 stainless steel,none printed,1 hex socket head cap screw (stainless steel),S1,323,published
+SHUA,side-slit,T_aluminum,aluminum alloy 6000 series,clear anodize,1 hex socket head cap screw (stainless steel),S1,323,published
+SHZB,split,T,1045 carbon steel or equivalent,black oxide,2 hex socket head cap screws,S1,323,published
+SHZM,split,T,1045 carbon steel or equivalent,electroless nickel plating,2 hex socket head cap screws (stainless steel),S1,323,published
+SHZS,split,T,304 stainless steel,none printed,2 hex socket head cap screws (stainless steel),S1,323,published
+SHZA,split,T_aluminum,aluminum alloy 6000 series,clear anodize,2 hex socket head cap screws (stainless steel),S1,323,published
