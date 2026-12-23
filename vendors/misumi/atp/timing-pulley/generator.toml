@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Timing pulley", "H timing pulley", "ATP", "ATPA", "ATPT"]
-keywords = ["timing pulley", "H type", "12.7 mm pitch", "belt pulley", "flanged pulley", "hub pulley", "ATP", "ATPA", "ATPB", "ATPK", "ATPN", "ATPT", "ATPP"]
+keywords = ["timing pulley", "H type", "12.7 mm pitch", "belt pulley", "flanged pulley", "hub pulley"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
