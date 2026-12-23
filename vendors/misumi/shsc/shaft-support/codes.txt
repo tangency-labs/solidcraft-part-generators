@@ -1,0 +1,112 @@
+# MISUMI bottom mount shaft supports (2019 US pp.318-319): every printed size row, the HC alteration and the printed examples, then refused codes.
+SHSC8-15
+SHBM10-25
+SHSB12-30
+SHSC13-20
+SHBM15-30
+SHSB16-40
+SHSC18-40
+SHBM20-50
+SHSB25-50
+SHSC30-40
+SHBM35-50
+SHSB40-60
+SHSA18-25
+SHSA20-30
+SHSA25-50
+SHSA30-60
+SHSA35-50
+SHSA40-60
+SHSCN10-20
+SHBMN12-25
+SHSCN16-40
+SHBMN20-50
+SHSCN25-40
+SHBMN30-40
+SHSCN35-40
+SHBMN40-50
+SHSBB8-15
+SHSBM10-25
+SHSBS12-30
+SHSBB13-20
+SHSBM15-30
+SHSBS16-40
+SHSBB18-40
+SHSBM20-50
+SHSBS25-50
+SHSBB30-40
+SHSBM35-50
+SHSBS40-60
+SHSBA18-25
+SHSBK20-30
+SHSBA25-50
+SHSBK30-60
+SHSBA35-50
+SHSBK40-60
+SHSBBN10-20
+SHSBMN12-25
+SHSBSN16-40
+SHSBBN20-50
+SHSBMN25-40
+SHSBSN30-40
+SHSBBN35-40
+SHSBMN40-50
+SHSA8-15
+SHSBK10-20
+SHBM16-25
+SHSCN20-30
+SHBM16-HC35.6
+SHSB20-HC41.5
+SHSBS20-30
+SHSBMN30-30
+SHSBS20-HC41.5
+SHSC8-HC15.1
+SHSA40-HC59.9
+SHSC30-HC40
+SHSBB8-HC20.5
+!SHSC9-20  # SHSC9-20: D 9 mm is not listed for SHSC (2019 US catalog p.318); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+!SHSC14-20  # SHSC14-20: D 14 mm is not listed for SHSC (2019 US catalog p.318); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+!SHSC8-10  # SHSC8-10: H 10 mm is not listed for SHSC8 (2019 US catalog p.318); listed: 15, 20, 25, 30
+!SHSC8-35  # SHSC8-35: H 35 mm is not listed for SHSC8 (2019 US catalog p.318); listed: 15, 20, 25, 30
+!SHSC8-22  # SHSC8-22: H 22 mm is not listed for SHSC8 (2019 US catalog p.318); listed: 15, 20, 25, 30; another height is ordered as HC: SHSC8-HC22
+!SHSC40-30  # SHSC40-30: H 30 mm is not listed for SHSC40 (2019 US catalog p.318); listed: 40, 50, 60
+!SHSC10-15  # SHSC10-15: H 15 mm is not listed for SHSC10 (2019 US catalog p.318); listed: 20, 25, 30
+!SHSC8-15.0  # SHSC8-15.0: H 15.0 mm is not listed for SHSC8 (2019 US catalog p.318); listed: 15, 20, 25, 30; order SHSC8-15
+!SHSC8-015  # SHSC8-015: H 015 mm is not listed for SHSC8 (2019 US catalog p.318); listed: 15, 20, 25, 30; order SHSC8-15
+!SHSCN8-20  # SHSCN8-20: D 8 mm is not listed for SHSCN (2019 US catalog p.318); listed: 10, 12, 16, 20, 25, 30, 35, 40
+!SHSCN13-20  # SHSCN13-20: D 13 mm is not listed for SHSCN (2019 US catalog p.318); listed: 10, 12, 16, 20, 25, 30, 35, 40
+!SHSCN10-15  # SHSCN10-15: H 15 mm is not listed for SHSCN10 (2019 US catalog p.318); listed: 20, 25, 30
+!SHSCN10-25.0  # SHSCN10-25.0: H 25.0 mm is not listed for SHSCN10 (2019 US catalog p.318); listed: 20, 25, 30; order SHSCN10-25
+!SHSBB11-20  # SHSBB11-20: D 11 mm is not listed for SHSBB (2019 US catalog p.319); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+!SHSBB25-60  # SHSBB25-60: H 60 mm is not listed for SHSBB25 (2019 US catalog p.319); listed: 30, 40, 50
+!SHSBBN15-30  # SHSBBN15-30: D 15 mm is not listed for SHSBBN (2019 US catalog p.319); listed: 10, 12, 16, 20, 25, 30, 35, 40
+!SHSBBN10-22  # SHSBBN10-22: H 22 mm is not listed for SHSBBN10 (2019 US catalog p.319); listed: 20, 25, 30
+!SHSC8-HC15  # SHSC8-HC15: HC 15 mm is not inside the range of SHSC8 (2019 US catalog p.318): 15 < HC < 30; order SHSC8-15
+!SHSC8-HC30  # SHSC8-HC30: HC 30 mm is not inside the range of SHSC8 (2019 US catalog p.318): 15 < HC < 30; order SHSC8-30
+!SHSC8-HC14.9  # SHSC8-HC14.9: HC 14.9 mm is not inside the range of SHSC8 (2019 US catalog p.318): 15 < HC < 30
+!SHSC8-HC30.1  # SHSC8-HC30.1: HC 30.1 mm is not inside the range of SHSC8 (2019 US catalog p.318): 15 < HC < 30
+!SHSC8-HC22.55  # SHSC8-HC22.55: HC is written as HC and the height in 0.1 mm steps, as in HC35.6 (2019 US catalog p.318)
+!SHSC8-HC22.0  # SHSC8-HC22.0: HC 22.0 mm is written 22; order SHSC8-HC22
+!SHSC8-HC022  # SHSC8-HC022: HC 022 mm is written 22; order SHSC8-HC22
+!SHSC8-HC  # SHSC8-HC: expected a code like SHSC8-15: type, D, then - and H as printed (2019 US catalog p.318)
+!SHSC8-HC2..5  # SHSC8-HC2..5: HC is written as HC and the height in 0.1 mm steps, as in HC35.6 (2019 US catalog p.318)
+!SHSCN20-HC35  # SHSCN20-HC35: HC, the mounting height alteration, is not available for the wide types (2019 US catalog p.318)
+!SHSCN20-HC30  # SHSCN20-HC30: HC, the mounting height alteration, is not available for the wide types (2019 US catalog p.318); order SHSCN20-30
+!SHBMN10-HC22  # SHBMN10-HC22: HC, the mounting height alteration, is not available for the wide types (2019 US catalog p.318)
+!SHSBBN20-HC35  # SHSBBN20-HC35: HC, the mounting height alteration, is not available for the wide types (2019 US catalog p.319)
+!SHSBSN10-HC25  # SHSBSN10-HC25: HC, the mounting height alteration, is not available for the wide types (2019 US catalog p.319); order SHSBSN10-25
+!SHSBB8-HC15  # SHSBB8-HC15: HC 15 mm is not inside the range of SHSBB8 (2019 US catalog p.319): 15 < HC < 30; order SHSBB8-15
+!SHSBB8-HC31  # SHSBB8-HC31: HC 31 mm is not inside the range of SHSBB8 (2019 US catalog p.319): 15 < HC < 30
+!SHSBS20-30-HC41.5  # SHSBS20-30-HC41.5: HC replaces H, the code takes one of them (2019 US catalog p.319); order SHSBS20-HC41.5
+!SHSCN20-30-HC35  # SHSCN20-30-HC35: HC replaces H, the code takes one of them (2019 US catalog p.318)
+!SHSBN20-30  # SHSBN is not a printed type: the wide set screw type has no stainless version; nearest: SHSB (2019 US catalog p.318)
+!SHSAN20-30  # SHSAN is not a printed type: the wide set screw type has no aluminum version; nearest: SHSA (2019 US catalog p.318)
+!SHSBAN20-30  # SHSBAN is not a printed type: the wide slit type has no aluminum version; nearest: SHSBA (2019 US catalog p.319)
+!SHSBKN10-20  # SHSBKN is not a printed type: the wide slit type has no aluminum version; nearest: SHSBK (2019 US catalog p.319)
+!SHSC820  # SHSC820: did you mean SHSC8-20?
+!SHSBB1020  # SHSBB1020: did you mean SHSBB10-20?
+!SHSC8  # SHSC8: expected a code like SHSC8-15: type, D, then - and H as printed (2019 US catalog p.318)
+!SHSBB-20  # SHSBB20: expected a code like SHSBB8-15: type, D, then - and H as printed (2019 US catalog p.319)
+!SHSCK8-20  # `SHSCK8-20` is not a MISUMI bottom mount shaft supports ordering code
+!SHSBX8-20  # `SHSBX8-20` is not a MISUMI bottom mount shaft supports ordering code
+!SHSBBK10-20  # `SHSBBK10-20` is not a MISUMI bottom mount shaft supports ordering code

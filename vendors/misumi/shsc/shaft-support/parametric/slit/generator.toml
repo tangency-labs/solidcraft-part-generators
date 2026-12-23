@@ -1,0 +1,173 @@
+format = "solidcraft-generator/2"
+id = "slit"
+name = "MISUMI bottom mount shaft support, slit"
+license = "CC0-1.0"
+model = "slit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHSBB", "SHSBM", "SHSBS", "SHSBA", "SHSBK", "SHSBBN", "SHSBMN", "SHSBSN"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+h_code = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing.
+pattern = '{part_type}{joined}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."A18"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."A20"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."A25"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."A30"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."A35"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."A40"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l (T in parentheses, aluminum)"
+
+[rows."W10"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W12"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W16"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W20"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W25"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W30"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W35"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"
+
+[rows."W40"]
+source = "S1"
+page = "2019 US p.319"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, M, M1, E, C, d, d1, l"

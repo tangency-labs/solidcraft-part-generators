@@ -1,0 +1,51 @@
+id = "misumi.shsc.shaft-support"
+name = "MISUMI bottom mount shaft supports (SHSC, SHSB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SHSBB20-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft support", "Bottom mount shaft support", "Set screw shaft support", "Slit shaft support", "SHSC", "SHBM", "SHSB", "SHSA", "SHSBB"]
+keywords = ["shaft support", "shaft holder", "bottom mount", "set screw", "slit", "clamp", "linear shaft", "SHS"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw"
+generator  = "set-screw"
+pattern    = '^(?P<type>SHSCN|SHBMN|SHSC|SHBM|SHSB|SHSA)(?P<d>\d{1,2})-(?P<height>(HC)?\d{1,2}(\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHBM16-25", "SHSCN20-30", "SHBM16-HC35.6", "SHSB20-HC41.5"]
+negative_examples = ["SHBM16", "SHSBB20-30", "SHSTB8-25"]
+
+[[declares.matches]]
+id         = "slit"
+generator  = "slit"
+pattern    = '^(?P<type>SHSB[BMSAK]N?)(?P<d>\d{1,2})-(?P<height>(HC)?\d{1,2}(\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", h_code = "{height}" }
+examples          = ["SHSBS20-30", "SHSBMN30-30", "SHSBS20-HC41.5"]
+negative_examples = ["SHSBS20", "SHSB20-30", "SHPTB8-10"]
+
+[inputs]
+part_type = { choices = ["SHSC", "SHBM", "SHSB", "SHSA", "SHSCN", "SHBMN", "SHSBB", "SHSBM", "SHSBS", "SHSBA", "SHSBK", "SHSBBN", "SHSBMN", "SHSBSN"] }
+d_code = { choices = ["8", "10", "12", "13", "15", "16", "18", "20", "25", "30", "35", "40"] }
+height = { min = 15, max = 60 }
+
+[guarantee]
+not_guaranteed = [
+  "Threads (M and M1) are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409), which is never checked.",
+  "The drill drawn deeper than each blind thread has no number on the page: the bores end flat at the printed thread depth.",
+  "Tolerances are not modeled; the part has the nominal sizes: D H7 (the slit types may become H8), H +-0.02, bore parallel to the mounting face 0.02, face perpendicular 0.05/100.",
+  "The page prints no edge chamfers or rounds; the edges are sharp.",
+  "The screws that come with the parts are named in the part properties and not modeled.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]

@@ -1,0 +1,122 @@
+# Rows are the printed D; A and D for the aluminum thickness in parentheses, W and D wide. Features made per row are compared with M and M1 by
+# tests/test_misumi_shsc.py.
+
+[[rows]]
+designs = ["set-screw"]
+match = '(?P<size>\d+)'
+data = "set-screw-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSC{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+
+[[rows]]
+designs = ["set-screw"]
+match = 'A(?P<size>\d+)'
+data = "set-screw-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSA{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T_al"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+
+[[rows]]
+designs = ["set-screw"]
+match = 'W(?P<size>\d+)'
+data = "set-screw-wide-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSCN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+
+[[rows]]
+designs = ["slit"]
+match = '(?P<size>\d+)'
+data = "slit-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSBB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+screw_e = "E"
+slit_c = "C"
+clear_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+tap_len = "M depth, or L / 2 when the page prints Through: compared by tests/test_misumi_shsc.py"
+
+[[rows]]
+designs = ["slit"]
+match = 'A(?P<size>\d+)'
+data = "slit-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSBA{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T_al"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+screw_e = "E"
+slit_c = "C"
+clear_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+tap_len = "M depth, or L / 2 when the page prints Through: compared by tests/test_misumi_shsc.py"
+
+[[rows]]
+designs = ["slit"]
+match = 'W(?P<size>\d+)'
+data = "slit-wide-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHSBBN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+screw_e = "E"
+slit_c = "C"
+clear_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+[rows.unchecked]
+"bot_*" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+"screw_?" = "T / 2, or T / 4 and 3 T / 4: compared by tests/test_misumi_shsc.py"
+tap_len = "M depth, or L / 2 when the page prints Through: compared by tests/test_misumi_shsc.py"

@@ -166,3 +166,17 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.shsc.shaft-support
+
+`{type}{D}-{H}` or `{type}{D}-HC{height}`, for example `SHBM16-25` or `SHSBS20-HC41.5`. Source: MISUMI FA catalog 2019 US, pp.318 and 319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | set screw: SHSC, SHBM, SHSB, SHSA, wide SHSCN, SHBMN; slit: SHSBB, SHSBM, SHSBS, SHSBA, SHSBK, wide SHSBBN, SHSBMN, SHSBSN | pp.318, 319 type tables |
+| D | 8 to 40 as printed; wide 10, 12, 16, 20, 25, 30, 35, 40 | pp.318, 319 size tables |
+| H | the listed values of the D | pp.318, 319 size tables |
+| HC | standard types: 0.1 mm steps, H min < HC < H max | pp.318, 319 alterations |
+
+Refused: any D or H the page does not print (the refusal names the list, and the HC code when the height lies inside the range), HC with a wide
+type, H and HC together, and wide types the page does not print (SHSBN, SHSAN, SHSBAN, SHSBKN).

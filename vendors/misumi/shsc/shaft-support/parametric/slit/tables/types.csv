@@ -1,0 +1,9 @@
+key,series,material,surface,accessories,aluminum,page
+SHSBB,standard,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,no,319
+SHSBM,standard,1045 carbon steel or equivalent,electroless nickel plating,1 stainless hex socket head cap screw,no,319
+SHSBS,standard,304 stainless steel,none printed,1 stainless hex socket head cap screw,no,319
+SHSBA,standard,aluminum alloy 6000 series,clear anodize,1 stainless hex socket head cap screw,yes,319
+SHSBK,standard,aluminum alloy 6000 series,black anodize,1 hex socket head cap screw,yes,319
+SHSBBN,wide,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,no,319
+SHSBMN,wide,1045 carbon steel or equivalent,electroless nickel plating,1 stainless hex socket head cap screw,no,319
+SHSBSN,wide,304 stainless steel,none printed,1 stainless hex socket head cap screw,no,319

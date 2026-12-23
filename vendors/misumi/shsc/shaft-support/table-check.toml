@@ -1,0 +1,264 @@
+# pp.318-319 (one spread, one PDF page). Most cells are merged over several rows and are read inside the painted cell lines.
+# "˜" is the script l (as this PDF encodes it) of the counterbore depth. T cells with two lines print the aluminum value in parentheses.
+
+[[table]]
+csv = "data/set-screw-sizes.csv"
+source = "S1"
+page = 318
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 445, 545, 556]
+header_y = [540, 552]
+body_y = [445, 540]
+key_x = [125, 142]
+body_x = [322, 545]
+header_bands = { D = [540, 544], M = [541, 545] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1", "T_al"]
+anchors = ["H"]
+row_filter = { D = ["8", "10", "12", "13", "15", "16"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+T_al = "T"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}"
+M1 = "M{M1}"
+
+[[table]]
+csv = "data/set-screw-sizes.csv"
+source = "S1"
+page = 318
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 445, 545, 556]
+header_y = [540, 552]
+body_y = [445, 540]
+key_x = [125, 142]
+body_x = [322, 545]
+header_bands = { D = [540, 544], M = [541, 545] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "L1", "M", "M1"]
+anchors = ["H"]
+row_filter = { D = ["18", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}"
+M1 = "M{M1}"
+T = "{T}/{T_al}"
+[table.rules.T]
+multiline = true
+printed_alternative = "()"
+list_separator = "/"
+
+[[table]]
+csv = "data/set-screw-wide-sizes.csv"
+source = "S1"
+page = 318
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [40, 172, 545, 258]
+header_y = [243, 252]
+body_y = [172, 242]
+key_x = [122, 142]
+body_x = [322, 545]
+header_bands = { D = [243, 247], M = [244, 248] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "M", "M1"]
+anchors = ["H"]
+row_filter = { D = ["10", "12", "16", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M}"
+M1 = "M{M1}"
+
+[[table]]
+csv = "data/slit-sizes.csv"
+source = "S1"
+page = 319
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [610, 450, 1105, 558]
+header_y = [540, 553]
+body_y = [450, 540]
+key_x = [660, 680]
+body_x = [850, 1105]
+header_bands = { D = [540, 546], M = [542, 546] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "M1", "T_al", "E", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["8", "10", "12", "13", "15", "16"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+T_al = "T"
+E = "E"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+M_depth = "M"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M} Depth {M_depth}"
+M1 = "{M1}"
+M_depth = "M{M} Depth {M_depth}"
+[table.rules.M]
+multiline = true
+[table.rules.M_depth]
+multiline = true
+
+[[table]]
+csv = "data/slit-sizes.csv"
+source = "S1"
+page = 319
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [610, 450, 1105, 558]
+header_y = [540, 553]
+body_y = [450, 540]
+key_x = [660, 680]
+body_x = [850, 1105]
+header_bands = { D = [540, 546], M = [542, 546] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "L1", "M1", "E", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["18", "20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+E = "E"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+M_depth = "M"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M} Depth {M_depth}"
+M1 = "{M1}"
+T = "{T}/{T_al}"
+M_depth = "M{M} Depth {M_depth}"
+[table.rules.T]
+multiline = true
+printed_alternative = "()"
+list_separator = "/"
+[table.rules.M]
+multiline = true
+[table.rules.M_depth]
+multiline = true
+
+[[table]]
+csv = "data/slit-wide-sizes.csv"
+source = "S1"
+page = 319
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [610, 183, 1105, 262]
+header_y = [246, 258]
+body_y = [183, 245]
+key_x = [678, 697]
+body_x = [825, 1105]
+header_bands = { D = [248, 252], M = [248, 252] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "M1", "E", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["10", "12", "16"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+E = "E"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M} Through"
+M1 = "M{M1}"
+[table.rules.M]
+multiline = true
+
+[[table]]
+csv = "data/slit-wide-sizes.csv"
+source = "S1"
+page = 319
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [610, 183, 1105, 262]
+header_y = [246, 258]
+body_y = [183, 245]
+key_x = [678, 697]
+body_x = [825, 1105]
+header_bands = { D = [248, 252], M = [248, 252] }
+shared_distance = 250
+merged_columns = ["L", "H1_less_H", "T", "L1", "M1", "E", "d", "d1", "l", "C"]
+anchors = ["H"]
+row_filter = { D = ["20", "25", "30", "35", "40"] }
+[table.columns]
+L = "L"
+H1_less_H = "H1"
+T = "T"
+L1 = "L1"
+M = "M"
+M1 = "M1"
+E = "E"
+d = "d"
+d1 = "d1"
+l = "˜"
+C = "C"
+M_depth = "M"
+[table.value_templates]
+H1_less_H = "H+{H1_less_H}"
+M = "M{M} Depth {M_depth}"
+M1 = "M{M1}"
+M_depth = "M{M} Depth {M_depth}"
+[table.rules.M]
+multiline = true
+[table.rules.M_depth]
+multiline = true
