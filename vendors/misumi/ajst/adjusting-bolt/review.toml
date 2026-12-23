@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "7b46f3b9df77e001e0ab81aa9099287ccec034b2"
+sources_hash = "sha256:e81a370690163001c05b454417d917680eac2fd64c1723bc06ca2abcafdf9500"
+method = "Rendered the spread of pp.1710 and 1711 (pinned sha256, no _001 or _002 edition on the server) and enlarged the drawings and tables. Wrote down every letter, side and table cell from the images before opening data/, recipes, readers or checker. Then by script: 316 cells of data/ against that reading, and every code from M1 to M20 and L1 to L200 of all 23 types through the parser against the printed ranges and dots (1636 accepted, the same set). Compared the collar and shoulder paths of both knob figures. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1710 upper table and drawing: L range, d, T, both pitches, B, D, C, E and the dots of all 8 sizes, merged cells followed to their ruled edges. L runs from the tip end face to the thread side of the collar, B is the collar, T the neck up to the head, C the hexagon; E is across the flats, a corner up."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1710 lower table and drawing: the 4 sizes; T is 3 at M4 and 5 at M5, M6 and M8. No dots, so all six types are offered in every size."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1711 upper table and drawing: the 4 sizes with E1 and its depth. The depth runs from the head end to the bottom of the full hexagon; the cone below it has no size."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1711 middle table and drawing: the 8 sizes and every dot and dash. A is the knob without the 1 mm shoulder, E2 the socket across the flats, the depth from the head end. M8 x 0.75 is printed here and in both tables of p.1710."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1711 lower table and drawing: the 5 sizes. The drawing says coarse thread and prints no pitch; the thread is named M3 to M8. A is the knob, after the 5 mm shoulder."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.1710 and 1711: the 23 types with thread, material and surface treatment."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The five drawings: D +0.2/0, d -0.1/-0.2, T +0.2/+0.1; C1 at the thread tip on all, and at the head-end rim of both knobs; the shoulders of 1 and 5 mm. The inner rim of the knobs has no chamfer."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "The diameter had been scaled from the drawing. Both knob figures draw the shoulder with the same lines as the collar (same y on the vector paths), so the printed D of the size is used. Still not a printed dimension and never checked."
