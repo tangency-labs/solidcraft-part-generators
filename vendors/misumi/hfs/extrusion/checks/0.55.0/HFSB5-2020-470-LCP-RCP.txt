@@ -24,6 +24,16 @@ PASS      bore O4.2 at (0, 0)                                                   
 PASS      bores O4.2 (count)                                                                                     spec         1  got          1           [S1 p.529]
 PASS      outer corners R1 (count)                                                                               spec         4  got          4           [S1 p.529] '4-R1'
 PASS      lip-tip rounds R0.3 (count)                                                                            spec       >=8  got         24           [S1 p.529 drawing] measured
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      wrench L horizontal: distance off the center line                                                      spec         0  got     0.0000  +-0.005  [S3 p.759 drawings]
+PASS      wrench L horizontal: holes through both walls                                                          spec         1  got          1           [S3 p.759 drawings]
+PASS      wrench L vertical: distance off the center line                                                        spec         0  got     0.0000  +-0.005  [S3 p.759 drawings]
+PASS      wrench L vertical: holes through both walls                                                            spec         1  got          1           [S3 p.759 drawings]
+PASS      wrench R horizontal: distance off the center line                                                      spec         0  got     0.0000  +-0.005  [S3 p.759 drawings]
+PASS      wrench R horizontal: holes through both walls                                                          spec         1  got          1           [S3 p.759 drawings]
+PASS      wrench R vertical: distance off the center line                                                        spec         0  got     0.0000  +-0.005  [S3 p.759 drawings]
+PASS      wrench R vertical: holes through both walls                                                            spec         1  got          1           [S3 p.759 drawings]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      wrench L horizontal: diameter                                                                          spec      7.35  got     7.3500  +-0.001  [S3 p.759 'd']
 PASS      wrench L horizontal: hole count                                                                        spec         1  got          1           [S3 p.759 rows]
 PASS      wrench L horizontal: hole 1 position                                                                   spec        10  got    10.0000  +-0.005  [S3 p.759 H/J/K from the end]
@@ -37,4 +47,4 @@ PASS      wrench R vertical: diameter                                           
 PASS      wrench R vertical: hole count                                                                          spec         1  got          1           [S3 p.759 rows]
 PASS      wrench R vertical: hole 1 position                                                                     spec       460  got   460.0000  +-0.005  [S3 p.759 H/J/K from the end]
 PASS      part number metadata                                                                                   spec HFSB5-2020-470-LCP-RCP  got HFSB5-2020-470-LCP-RCP           [-]
-37/37 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+47/47 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

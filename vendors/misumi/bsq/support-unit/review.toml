@@ -3,8 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "eae399388e18ae9f3cd5ceec9a1c311dfcf61649"
-sources_hash = "sha256:ef0761769f9ac068c0c02f2efc8edc8caaacf080a46370a49ee1a288fe5ea8f6"
-method = "pp.796-797 (pinned sha256 matches, no _001 to _003 edition) rendered and read; every table cell and the feature at the end of each letter read from the drawings before the data, reader and checker were opened. No geometry was built."
+sources_hash = "sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa0c1080"
+method = "pp.796-797 (pinned sha256 matches, no _001 to _003 edition) rendered and read; every table cell and the feature at the end of each letter read from the drawings before the data, reader and checker were opened. No geometry was built. 2026-12-23, by a reader who did not write the generator: data/drawing.csv got a status column only (all values, sources and pages compared with the reviewed file: unchanged), and L1 = 29 to the cover face was read again on p.796."
 
 [[row]]
 id = 1

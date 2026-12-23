@@ -1,0 +1,28 @@
+SHSPB9-25	SHSPB9-25: D 9 mm is not listed for SHSPB (2019 US catalog p.320); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+SHSPB10-27	SHSPB10-27: H 27 mm is not listed for SHSPB10 (2019 US catalog p.320); listed: 25, 30; order SHSPB10-HC27
+SHSPB10-40	SHSPB10-40: H 40 mm is not listed for SHSPB10 (2019 US catalog p.320); listed: 25, 30
+SHSPB10-25.0	SHSPB10-25.0: H 25.0 mm is not listed for SHSPB10 (2019 US catalog p.320); listed: 25, 30; order SHSPB10-25
+SHSPB10-HC25	SHSPB10-HC25: HC must be more than 25 and less than 30 mm for D 10 (2019 US catalog p.320); order SHSPB10-25
+SHSPB10-HC30	SHSPB10-HC30: HC must be more than 25 and less than 30 mm for D 10 (2019 US catalog p.320); order SHSPB10-30
+SHSPB10-HC40	SHSPB10-HC40: HC must be more than 25 and less than 30 mm for D 10 (2019 US catalog p.320)
+SHSPB10-HC27.55	SHSPB10-HC27.55: HC 27.55 is not a height in 0.1 mm steps, such as 35 or 35.6 (2019 US catalog p.320)
+SHSPB18-25	SHSPB18-25: H 25 mm is not listed for SHSPB18 (2019 US catalog p.320); listed: 30, 40, 50
+SHSPBN18-30	SHSPBN18-30: D 18 mm is not listed for SHSPBN (2019 US catalog p.320); listed: 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHSPBN13-25	SHSPBN13-25: D 13 mm is not listed for SHSPBN (2019 US catalog p.320); listed: 10, 12, 15, 16, 20, 25, 30, 35, 40
+SHSPBN16-HC35	SHSPBN16-HC35: the HC alteration is not available for the wide type (2019 US catalog p.320); listed H for D 16: 25, 30, 40
+SHSPBN10-27	SHSPBN10-27: H 27 mm is not listed for SHSPBN10 (2019 US catalog p.320); listed: 25, 30
+SHSWB8-40	SHSWB8-40: H 40 mm is not listed for SHSWB8 (2019 US catalog p.321); listed: 25, 30
+SHSWB20-HC50	SHSWB20-HC50: HC must be more than 30 and less than 50 mm for D 20 (2019 US catalog p.321); order SHSWB20-50
+SHSWB50-60	SHSWB50-60: D 50 mm is not listed for SHSWB (2019 US catalog p.321); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+SHSPAN10-25	SHSPAN is not a printed type: the wide split type is not printed in aluminum; nearest: SHSPA (2019 US catalog p.320)
+SHSPKN10-25	SHSPKN is not a printed type: the wide split type is not printed in aluminum; nearest: SHSPK (2019 US catalog p.320)
+SHSWK10-25	SHSWK is not a printed type: the side slit type is not printed in black anodize; nearest: SHSWA (2019 US catalog p.321)
+SHSWBN10-25	SHSWBN is not a printed type: the side slit type has no wide version; nearest: SHSWB (2019 US catalog p.321)
+SHSPB10	SHSPB10: expected a code like SHSPB8-25: type, D, then - and H as printed (2019 US catalog p.320)
+SHSPB10-25-HC27	SHSPB10-25-HC27: expected a code like SHSPB8-25: type, D, then - and H as printed (2019 US catalog p.320)
+SHSPB010-25	SHSPB010-25: D 010 mm is not listed for SHSPB (2019 US catalog p.320); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+SHSPB10-025	SHSPB10-025: H 025 mm is not listed for SHSPB10 (2019 US catalog p.320); listed: 25, 30
+SHSPB1025	SHSPB1025: did you mean SHSPB10-25?
+SHSPBN1630	SHSPBN1630: did you mean SHSPBN16-30?
+SHSWB830	SHSWB830: did you mean SHSWB8-30?
+SHSPB25HC31.5	SHSPB25HC31.5: did you mean SHSPB25-HC31.5?

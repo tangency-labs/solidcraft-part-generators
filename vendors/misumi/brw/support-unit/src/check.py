@@ -7,8 +7,6 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
-from .catalogue import TAP, thread
-
 TOL = 2e-3
 
 
@@ -111,9 +109,6 @@ def evaluate(part, measurement, faces, edges, threads):
         rows.num("L1, far face of the flange to the nut end", unit.L1, None if end is None else end - unit.L, TOL, src)
         for axis, way in ((1, "y"), (2, "z")):
             rows.num(f"T nut across the flats, {way}", unit.T, extent("Nut", axis), TOL, src)
-        tap = TAP[{thread(k): k for k in TAP}[unit.M]]
-        rows.true(f"nut bore is the tap drill of {unit.M}", any(near(v, tap) for v in along_x(faces.get("Nut", []))), src,
-                  "tap drill not printed")
         nut = [t for t in threads if near(t["axis_point"][1], 0) and near(t["axis_point"][2], 0) and abs(t["axis"][0]) > .999999]
         rows.eq("nut thread", unit.M, ", ".join(t.get("designation", "") for t in nut), src)
     rows.eq("threads in the part", 1 if unit else 0, len(threads), src)
@@ -127,18 +122,20 @@ def evaluate(part, measurement, faces, edges, threads):
             y0 = 0 if None in ends else (ends[0] + ends[1]) / 2
             rows.true("support unit: beside the fixed unit, clear of it", y0 - unit.B / 2 > part.fixed.B / 2, src, "place not printed")
         outline(rows, bodies, faces, edges, ("Support housing",), unit, y0, label, src)
-        rows.true(f"{label}V bore through the whole length",
-                  levels(edges.get("Support housing", []), y0, 0, unit.V / 2) == level(0, unit.L), src)
+        found = levels(edges.get("Support housing", []), y0, 0, unit.V / 2)
+        rows.true(f"{label}V bore through the whole length", bool(found) and [found[0], found[-1]] == level(0, unit.L), src)
+        rows.eq(f"{label}groove walls in the V bore", 2 if unit.C else 0, max(0, len(found) - 2), src, "a ring groove only where C is listed")
         if unit.C:
-            r = unit.V / 2 + unit.groove_depth
-            found = levels(edges.get("Support housing", []), y0, 0, r)
-            rows.num(f"{label}C, face at L to the deeper wall of the ring groove", unit.C, unit.L - found[0] if found else None, TOL, src)
-            rows.true(f"{label}ring groove in the V bore, width and depth", found == level(unit.L - unit.C, unit.L - unit.C + unit.groove_width),
-                      src, "width and depth scaled from the drawing")
+            walls = found[1:-1]      # where the groove opens in the bore; its own width and depth are not printed
+            rows.num(f"{label}C, face at L to the deeper wall of the ring groove", unit.C, unit.L - walls[0] if walls else None, TOL, src)
         found = along_x(faces.get("Support bearing", []), y0, 0)
         rows.num(f"{label}d bore of the bearing", unit.d, found[0] if found else None, TOL, src)
         rows.num(f"{label}V, outer diameter of the bearing", unit.V, found[-1] if found else None, TOL, src)
 
+    if part.fixed:
+        rows.rows.append((GAP, f"nut bore, the tap drill of {part.fixed.M}", "not printed", "-", "", src, "appearance, approximate; never checked"))
+    if part.support and part.support.C:
+        rows.rows.append((GAP, "width and depth of the ring groove", "not printed", "-", "", src, "appearance, approximate; never checked"))
     for name, spec, why in (("bearing width, seal, cover, collar and nut sizes", "not printed", "appearance, approximate"),
                             ("tolerances and finishes", "g6, H7", "nominal values only"),
                             ("material and surface", f"{part.material}; {part.surface}", "stated as printed")):

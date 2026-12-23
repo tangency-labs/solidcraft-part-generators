@@ -260,9 +260,9 @@ fn span_text(hand, from_x, to_x) {
     text += from_x.to_string() + " to ";
     text + to_x.to_string() + " mm"
 }
-fn describe(number, center, page) {
+fn describe(number, center, page, thread_note) {
     let desc = "MISUMI " + number + " lead screw with stepped ends, 2019 US catalog p." + page.to_string();
-    desc += ". L is the overall length, steps included. The thread is drawn as a plain cylinder of diameter D (appearance, approximate); its hand and pitch are in the part properties.";
+    desc += ". Thread: " + thread_note + ". L is the overall length, steps included. The thread is drawn as a plain cylinder of diameter D (appearance, approximate): right-hand and left-hand threads have the same solid.";
     if center == 80 { desc += " The 80 mm between the two threads is an incomplete thread that is not usable: its diameter is not printed, so it is drawn at D like the threads."; }
     if center == 30 { desc += " The two threads are 30 mm apart; that part has diameter D and holds about 1.5 pitches of incomplete thread at each end."; }
     desc += " The end chamfers have no printed size and are left out.";
@@ -312,8 +312,10 @@ fn resolve(fields) {
     let number = typ + rest;
     let made = shape(typ, length, v);
     let params = #{ part_type: typ, dimensions: rest, length: made.length, start: made.start, side: made.side, single_d: made.single_d, single_l: made.single_l, inner_d: made.inner_d, inner_l: made.inner_l, outer_d: made.outer_d, outer_l: made.outer_l };
-    let props = #{ part_number: number, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"), screw_thread: thread_text(typ, d, length, v), description: describe(number, center, cell("types", typ, "page")) };
-    #{ configuration: row, parameters: params, properties: props }
+    let description = describe(number, center, cell("types", typ, "page"), thread_text(typ, d, length, v));
+    let props = #{ part_number: number, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"), screw_thread: thread_text(typ, d, length, v), description: description };
+    // SolidCraft stores the top-level description on the part; it does not read `properties`.
+    #{ configuration: row, parameters: params, properties: props, description: description }
 }
 
 fn fields(configuration, parameters) {

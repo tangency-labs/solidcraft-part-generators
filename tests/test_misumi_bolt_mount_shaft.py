@@ -1,6 +1,7 @@
 import csv
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from math import acos, pi, sqrt
@@ -9,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
 import rhai_reader  # noqa: E402
+import thread_picks  # noqa: E402
+from runtime import rhai_static  # noqa: E402
 
 GEN = ROOT / 'vendors/misumi/fxhc/cantilever-shaft'
 spec = importlib.util.spec_from_file_location('fxhc_src', GEN / 'src/__init__.py', submodule_search_locations=[str(GEN / 'src')])
@@ -153,6 +156,15 @@ def failed(part, faces, measurement, threads):
     return [r[1] for r in check.evaluate(part, measurement, faces, threads).rows if r[0] is False]
 
 
+class CurvedPieces(unittest.TestCase):
+    def test_a_cylinder_left_between_two_flats_is_no_flat(self):
+        left = {'surface_type': 'cylinder', 'plane_normal': [0, .845, .535], 'centroid': [5, 9.7, 6.1], 'area': 11.1}
+        across, along = check.flat_faces([left])
+        self.assertEqual((across, along), ({}, {}))
+        _, along = check.flat_faces([dict(left, surface_type='plane')])
+        self.assertEqual(list(along), [(.845, .535)])
+
+
 class Data(unittest.TestCase):
     def test_rows_by_the_page(self):
         std, stp, hexed = rows('standard'), rows('stepped'), rows('hex')
@@ -209,6 +221,20 @@ class Checker(unittest.TestCase):
         for code in offered():
             self.assertEqual(failed(catalogue.parse(code), *built(code)), [], code)
 
+    def test_a_missing_extra_or_turned_flat_fails_beside_a_curved_piece(self):
+        row = 'wrench flats: sides'
+        code = 'FXHC12-20-F30-MA8'
+        part = catalogue.parse(code)
+        faces, measurement, threads = built(code)
+        flat = next(f for f in faces if f['plane_normal'] == [0, 0, 1])
+        rest = [f for f in faces if f is not flat]
+        left = {'surface_type': 'cylinder', 'plane_normal': [0, .845, .535], 'centroid': [5, 9.7, 6.1], 'area': 11.1}
+        self.assertEqual(failed(part, faces + [left], measurement, threads), [])
+        self.assertIn(row, failed(part, rest + [left], measurement, threads))
+        self.assertIn(row, failed(part, faces + [dict(left, surface_type='plane')], measurement, threads))
+        turned = dict(flat, plane_normal=[0, .174, .985])
+        self.assertIn(row, failed(part, rest + [turned, left], measurement, threads))
+
     def test_the_mirror_image_fails(self):
         for code in ('FXHC12-20-F30-MA8', 'LXHC10-20-F35-MA6-APC'):
             faces, measurement, threads = built(code)
@@ -229,6 +255,20 @@ class Checker(unittest.TestCase):
                 self.assertTrue(failed(part, *made), (code, a, b))
 
 
+    def test_an_undercut_outside_the_printed_range_fails(self):
+        code = 'FXHC6-20-F40-MSC4'
+        made = built(code)
+        for key, limit, name in (('g_max', 1.3, 'width g'), ('g_min', 1.4, 'width g'),
+                                 ('f_max', 3.0, 'diameter f'), ('f_min', 3.1, 'diameter f')):
+            part = catalogue.parse(code)
+            printed = part.thread
+
+            class Narrowed(type(part)):
+                thread = property(lambda self, narrowed={**printed, key: str(limit)}: narrowed)
+            part.__class__ = Narrowed
+            self.assertTrue(any(row.startswith(f'undercut {name} within') for row in failed(part, *made)), key)
+
+
 class Recipe(unittest.TestCase):
     def test_studs_and_bores_match_the_data(self):
         for design in catalogue.DESIGNS:
@@ -246,6 +286,32 @@ class Recipe(unittest.TestCase):
             for m, drill in catalogue.TAP_DRILL.items():
                 self.assertEqual((made[f'Bore{m}']['diameter'], made[f'Tap{m}']['designation']), (drill, f'M{m}'), design)
 
+
+class ReaderDepth(unittest.TestCase):
+    def test_readers_stay_under_solidcrafts_expression_depth(self):
+        # SolidCraft 0.55.0 refused a function this estimate puts at its limit of 16.
+        for path in GEN.glob('parametric/*/generator.rhai'):
+            self.assertEqual([x for x in rhai_static.nesting(path.read_text()) if x[1] >= x[2]], [], path.parent.name)
+
+
+class ThreadPicks(unittest.TestCase):
+    def test_a_stud_without_undercut_is_picked_with_the_shaft_at_its_size(self):
+        # D = MA: stud and shaft are one face. Picked while they differ, the face is gone in the configuration that merges them.
+        for design in READERS:
+            commands = json.loads((GEN / f'parametric/{design}/{design}.recipe.json').read_text())['commands']
+            self.assertGreater(thread_picks.check_picks(self, commands, design), 39)
+            merged = 0
+            for thread, params, live in thread_picks.picks(commands):
+                if not thread['name'].startswith('Thread'):
+                    continue
+                on = {c['name']: 2 * c['radius'] for c in thread_picks.walls(thread_picks.pick_of(thread), live)}
+                size = float(re.match(r'M(\d+)', thread['designation'])[1])
+                if thread['name'].endswith('P'):
+                    merged += 1
+                    self.assertEqual((params['shaft_d'], on.get('Stud' + thread['name'][6:])), (size, size), thread['name'])
+                else:
+                    self.assertNotEqual(params['shaft_d'], size, thread['name'])
+            self.assertTrue(merged)
 
 if __name__ == '__main__':
     unittest.main()

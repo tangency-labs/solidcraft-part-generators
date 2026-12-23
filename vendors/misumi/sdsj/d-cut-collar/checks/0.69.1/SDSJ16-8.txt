@@ -1,0 +1,35 @@
+== SDSJ16-8
+PASS      closed bodies                                      spec         1  got          1           [S1 2019 US p.360]
+PASS      outside circle, left, at the slit                  spec    -14.98  got   -14.9812  +-0.001  [S1 2019 US p.360]
+PASS      outside circle, right                              spec        15  got    15.0000  +-0.001  [S1 2019 US p.360] whole: the relief is blind
+PASS      outside circle, bottom (-D1/2)                     spec       -15  got   -15.0000  +-0.001  [S1 2019 US p.360]
+PASS      flat on top at H                                   spec        12  got    12.0000  +-0.001  [S1 2019 US p.360] the D cut
+PASS      face at z = 0                                      spec         0  got    -0.0000  +-0.001  [S1 2019 US p.360]
+PASS      B width                                            spec         8  got     8.0000  +-0.001  [S1 2019 US p.360]
+PASS      bore on the axis, D + 0.03                         spec       yes  got        yes           [S1 2019 US p.360] middle of +0.01 to +0.05
+PASS      slit W, upper wall, on the left                    spec       yes  got        yes           [S1 2019 US p.360]
+PASS      slit W, upper wall, on the right                   spec       yes  got        yes           [S1 2019 US p.360]
+PASS      slit W, lower wall, on the left                    spec       yes  got        yes           [S1 2019 US p.360]
+PASS      slit W, lower wall, on the right                   spec       yes  got        yes           [S1 2019 US p.360]
+PASS      Z, blind end of the slit, on the right             spec        11  got    11.0000  +-0.001  [S1 2019 US p.360] lower bound of the printed Z
+PASS      d clearance below the slit: clamp screw axes at x  spec     -11.5  got      -11.5           [S1 2019 US p.360]
+PASS      d clearance below the slit: at B/2                 spec       yes  got        yes           [S1 2019 US p.360]
+PASS      R screw head seat round                            spec       yes  got        yes           [S1 2019 US p.360]
+PASS      R screw head seat: clamp screw axes at x           spec     -11.5  got      -11.5           [S1 2019 US p.360]
+PASS      R screw head seat: at B/2                          spec       yes  got        yes           [S1 2019 US p.360]
+PASS      screw head seat floors at y = -Y, their sides      spec         -  got          -           [S1 2019 US p.360]
+PASS      threads and their x                                spec M3@-11.5 M3@-5 M3@5  got M3@-11.5 M3@-5 M3@5           [S1 2019 US p.360]
+PASS      thread at x = -11.5: at B/2                        spec         4  got     4.0000  +-0.002  [S1 2019 US p.360]
+PASS      clamp thread at x = -11.5 is above the slit        spec       yes  got        yes           [S1 2019 US p.360]
+PASS      thread at x = -5: at B/2                           spec         4  got     4.0000  +-0.002  [S1 2019 US p.360]
+PASS      M1 thread at x = -5 starts at the flat             spec        12  got    12.0000  +-0.01   [S1 2019 US p.360]
+PASS      M1 thread at x = -5, depth h                       spec       4.8  got     4.8000  +-0.01   [S1 2019 US p.360]
+PASS      thread at x = 5: at B/2                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.360]
+PASS      M1 thread at x = 5 starts at the flat              spec        12  got    12.0000  +-0.01   [S1 2019 US p.360]
+PASS      M1 thread at x = 5, depth h                        spec       4.8  got     4.8000  +-0.01   [S1 2019 US p.360]
+GAP       tap drill bores for M3 and M3                      spec not printed  got          -           [S1 2019 US p.360] appearance, approximate; never checked
+PASS      C 0.5 chamfer, outside, face z = 0                 spec       yes  got        yes           [S1 2019 US p.360]
+PASS      C 0.5 chamfer, bore, face z = 0                    spec       yes  got        yes           [S1 2019 US p.360]
+PASS      C 0.5 chamfer, outside, face z = 8                 spec       yes  got        yes           [S1 2019 US p.360]
+PASS      C 0.5 chamfer, bore, face z = 8                    spec       yes  got        yes           [S1 2019 US p.360]
+32/32 passed, 1 declared gap (GAP rows: shown, not counted)

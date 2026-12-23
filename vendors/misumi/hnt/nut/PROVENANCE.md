@@ -355,7 +355,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - SHNST6/SHNST8 are not modeled: the pages draw one isometric sheet clip with three overall sizes and no section. HNTE6/HNTE8 share the SHNTE geometry; the other siblings are not claimed.
 - HNST: outer corner rounds are drawn-only; clip tabs, notches and the bow of the side view are not modeled. SHNTE: the stopper thickness is not printed (drawn-only, from crest_z to the shoulder), flank and rounds are drawn-only, and the printed nut width is fused into the stopper so it has a declared gap. HNTASN8 prints T 6.0 on the shared HNTA8 artwork: the printed T wins.
 - Thread is a nominal cylindrical hole; helices, lead-in and coating thickness are not modeled. No lead-in drawing or coating thickness is supplied.
-- No mass or material density is printed; neither is invented. PACK codes insert one nut, with package quantity metadata.
+- No mass or material density is printed; neither is invented. PACK codes insert one nut; the package quantity is not stored on the part.
 
 ## Stamp stored on a placed part
 

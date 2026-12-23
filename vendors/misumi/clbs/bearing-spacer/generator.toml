@@ -46,6 +46,6 @@ not_guaranteed = [
   "Bore chamfer for L less than 3 mm (approximate): the catalog prints C0.2 or less, once under the inner and outer ring drawings and without naming one of them; it is read as valid for both. The largest value, 0.2 mm, is drawn. The check accepts any chamfer above 0 and up to 0.2 mm there, and C0.5 for every other length.",
   "(Dh), the bore diameter at the end face, is a printed reference dimension; it is shown in the check as a declared gap because it leaves out the tolerance of d.",
   "D 37 is refused: the page prints d 34 with Dh 32 for it, and Dh, the wide end of the bore chamfer, cannot be smaller than d.",
-  "The LKC and UKC alterations change the printed length tolerance only; they are stated in the part properties and do not change the shape.",
+  "The LKC and UKC alterations change the printed length tolerance only; they do not change the shape; only the ordering code carries them.",
   "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
 ]

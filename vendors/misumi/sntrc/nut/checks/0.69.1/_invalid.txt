@@ -1,0 +1,23 @@
+SNTRC3	SNTRC3: SNTRC is offered with M 4, 5, 6, 8, 10, 12 (2019 US catalog p.2430)
+SNTRC05	SNTRC05: the catalog writes this size 5; did you mean SNTRC5?
+FNT7	FNT7: FNT is offered with M 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 (2019 US catalog p.2430)
+NT5	NT5: NT is offered with M 6, 8, 10, 12, 16, 20, 24 (2019 US catalog p.2430)
+NT6-9	NT is ordered as NT<M> (2019 US catalog p.2430)
+NTFL6	NTFL is ordered as NTFL<M>-<L> (2019 US catalog p.2430)
+NTFL610	NTFL610: did you mean NTFL6-10?
+NTFL6-26	NTFL6-26: M 6 is offered with L 6 to 25 mm in 1 mm steps (2019 US catalog p.2430)
+NTFL6-5	NTFL6-5: M 6 is offered with L 6 to 25 mm in 1 mm steps (2019 US catalog p.2430)
+NTFL6-10.5	NTFL6-10.5: M 6 is offered with L 6 to 25 mm in 1 mm steps (2019 US catalog p.2430)
+NTFL6-010	NTFL6-010: the catalog writes this size 6-10; did you mean NTFL6-10?
+FRNT8	FRNT is ordered as FRNT<M>-<D>-<T> (2019 US catalog p.2430)
+FRNT8-3010	FRNT8-3010: did you mean FRNT8-30-10?
+FRNT8-24-10	FRNT8-24-10: M 8 is offered with D 30 (2019 US catalog p.2430)
+FRNT8-30-6	FRNT8-30-6: M 8 is offered with T 8, 10 (2019 US catalog p.2430)
+FRNUT12	FRNUT12: FRNUT is offered with M 3, 4, 5, 6, 8, 10 (2019 US catalog p.2431)
+RBNT16	RBNT16: RBNT is offered with M 3, 4, 5, 6, 8, 10, 12 (2019 US catalog p.2431)
+RNSB3	RNSB3: RNSB is offered with M 4, 5, 6, 8, 10 (2019 US catalog p.2431)
+RNLB12	RNLB12: RNLB is offered with M 4, 5, 6, 8, 10 (2019 US catalog p.2431)
+CRNTS20	CRNTS20: CRNTS is offered with M 10, 12, 16 (2019 US catalog p.2431)
+SCRNT24	SCRNT24: SCRNT is offered with M 10, 12, 16 (2019 US catalog p.2431)
+CRNT14	CRNT14: CRNT is offered with M 10, 12, 16, 20, 24, 30 (2019 US catalog p.2431)
+CRNT10.0	CRNT10.0: the catalog writes this size 10; did you mean CRNT10?

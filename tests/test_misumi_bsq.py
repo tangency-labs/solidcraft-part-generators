@@ -203,6 +203,11 @@ class Printed(unittest.TestCase):
         self.assertEqual((bsq.face, bsq.reach, bsq.boss), (6, 29.5, 0))
         self.assertEqual((bsv.face, bsv.reach, bsv.boss), (6, 29.5, 6))
 
+    def test_every_drawing_row_has_a_page_and_a_status(self):
+        with (GEN.dir / 'data' / 'drawing.csv').open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                self.assertTrue(row['source'] and row['page'] and row.get('status') == 'published', row['key'])
+
     def test_drawing_values(self):
         self.assertEqual(cat.DRAWING, {'dowel_d': 6, 'dowel_depth': 6, 'slot_length': 7, 'rows_20': 22, 'rows_25': 30, 'screw_head': 2})
 
@@ -281,6 +286,19 @@ class Shape(unittest.TestCase):
         self.assertIn('damper r about the axis', failed('BSWD15', edit('DamperRelief', lambda i: i.update(radius=14))))
         self.assertIn('T nut across the flats', failed('BSQ8', edit([n for n in built('BSQ8')[1] if n.endswith('FlatUpper')][0],
                                                                   move('low', 2, .5))))
+
+    def test_a_screw_head_seam_is_not_the_cover(self):
+        """A screw head's cylinder has a straight seam 2 mm out of the cover; L1 ends at the cover, not there."""
+        def seam(x):
+            def add(measurement, faces, edges, threads):
+                edges['Cover'].append({'start': [x, 16, 13], 'mid': [x + 1, 16, 13], 'end': [x + 2, 16, 13]})
+            return add
+        part = GEN.parse('BSA10')
+        self.assertNotIn('L1 cover beyond the housing', failed('BSA10', after=seam(part.L + part.boss)))
+
+        def longer(numbers, solids, threads):                    # a cover 2 mm too long still fails
+            solids['CoverFlange']['high'][0] += 2
+        self.assertIn('L1 cover beyond the housing', failed('BSA10', longer, seam(part.L + part.boss + 2)))
 
     def test_bsq_letters_swapped_fail(self):
         def swapped(numbers, solids, threads):

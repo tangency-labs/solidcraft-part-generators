@@ -42,7 +42,7 @@ def solidcraft(code):
     return READER.parse(code)[0]['properties']['part_number'], None
 
 
-def outline(code, **changed):
+def outline(code, signed=False, **changed):
     """Corner points and R0.3 arcs of the recipe's own profile, with the row and parameters the reader gives for `code`: [(x, r)], arcs."""
     reply = READER.parse(code)[0]
     values = {c['params']['name']: c['params']['expression'] for c in RECIPE if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
@@ -62,7 +62,8 @@ def outline(code, **changed):
     for one, other in zip(pieces, pieces[1:] + pieces[:1]):
         assert math.dist(one[2], other[1]) < 1e-9, 'the profile is not closed'
         assert math.dist(one[1], one[2]) > 1e-6, 'zero-length piece'
-    return pieces
+    # The B types draw the profile below the axis (turned half a turn); the revolved solid is the same.
+    return pieces if signed else [(kind, *((x, abs(y)) for x, y in points)) for kind, *points in pieces]
 
 
 def measured(pieces, thread, number, mirror=None):
@@ -87,7 +88,7 @@ def measured(pieces, thread, number, mirror=None):
     edges = [{'start': [flip(x), r, 0], 'mid': [flip(x), -r, 0], 'end': [flip(x), r, 0]} for x, r in corners if r > 0]
     xs, big = [flip(x) for x, _ in corners], max(r for _, r in corners)
     body = {'closed': True, 'volume_mm3': abs(volume), 'bbox': {'min': [min(xs), -big, -big], 'max': [max(xs), big, big]}}
-    return {'bodies': [body]}, faces, edges, {'metadata': {'part_number': number, 'screw_thread': thread}}
+    return {'bodies': [body]}, faces, edges, {'metadata': {'part_number': number, 'description': f'A screw. Thread: {thread}. More words.'}}
 
 
 def failed(code, made_from=None, mirror=False, **changed):
@@ -188,6 +189,19 @@ class Shape(unittest.TestCase):
         for side in ('R, left', 'Q, right', 'E, right'):
             self.assertIn(f'R0.3 at the foot of {side}', failed(K, corner_r=.31))
 
+    def test_the_profile_stays_on_one_side_of_the_axis(self):
+        for code in (A, B, K):
+            radii = [r for _, *points in outline(code, signed=True) for _, r in points]
+            self.assertTrue(min(radii) >= 0 or max(radii) <= 0, code)
+
+    def test_every_arc_turns_the_same_way_on_every_type(self):
+        """A sketch arc keeps the way it turns when its points move, so a mirrored profile draws the other three quarters."""
+        def turns(code):
+            arcs = [piece[1:] for piece in outline(code, signed=True) if piece[0] == 'arc']
+            return [(t[0] - a[0]) * (b[1] - a[1]) - (t[1] - a[1]) * (b[0] - a[0]) > 0 for a, b, t in arcs]
+        for code in (A, B):
+            self.assertEqual(turns(code), turns(K), code)
+
     def test_flats_bores_and_wrong_properties_fail(self):
         part = GEN.parse(K)
 
@@ -202,7 +216,7 @@ class Shape(unittest.TestCase):
         self.assertEqual(verdict(lambda s: s[1].append({'cylinder': {'radius': 2, 'origin': [450, 0, 0], 'axis': [0, 0, 1]}})),
                          {'every cylinder is on the axis'})
         left = GEN.parse(K.replace('MTSRK', 'MTSLK')).thread_text
-        self.assertEqual(verdict(lambda s: s[3]['metadata'].update(screw_thread=left)), {'hand, pitch and extent of the thread'})
+        self.assertEqual(verdict(lambda s: s[3]['metadata'].update(description=f'Thread: {left}. ')), {'hand, pitch and extent of the thread'})
 
     def test_the_thread_property_names_the_side_of_each_hand(self):
         for code, text in ((K, 'D 16 mm, pitch 3 mm, right-hand from x = 37 to 426 mm'),
@@ -211,7 +225,8 @@ class Shape(unittest.TestCase):
                            (A.replace('MTSWKA', 'MTSYKA'), 'D 16 mm, pitch 3 mm, left-hand from x = 37 to 187 mm, right-hand from x = 217 to 426 mm'),
                            (B, 'D 20 mm, pitch 4 mm, left-hand from x = 25 to 225 mm, right-hand from x = 305 to 557 mm')):
             self.assertEqual(GEN.parse(code).thread_text, text)
-            self.assertEqual(READER.parse(code)[0]['properties']['screw_thread'], text)
+            # SolidCraft keeps the top-level `description` of resolve() on the part and drops `properties`.
+            self.assertEqual(checker.stated_thread(READER.parse(code)[0]['description']), text)
 
 
 class Codes(unittest.TestCase):

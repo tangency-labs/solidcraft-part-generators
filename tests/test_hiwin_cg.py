@@ -199,6 +199,11 @@ class CenterThreads(unittest.TestCase):
 
 
 class Readers(unittest.TestCase):
+    def test_the_three_designs_carry_one_reader(self):
+        readers = {design: (GEN.dir / f'parametric/{design}/generator.rhai').read_text().rsplit('fn design_name()', 1)[0]
+                   for design in ('cg-block', 'cg-rail', 'cg-set')}
+        self.assertEqual(len(set(readers.values())), 1)
+
     def test_python_and_rhai_agree(self):
         codes = every_block() + [m + 'ZAH+DD+CS' for m in CAT.BLOCKS]
         codes += [f'CGR{s}{m}{int(2*float(r["E"]) + 3*float(r["P"]))}P' for s, r in CAT.RAILS.items() for m in 'RT'
@@ -249,6 +254,18 @@ class Shapes(unittest.TestCase):
                 for name, points in model.polygons:
                     self.assertIsNone(crosses(points), name)
                 self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
+
+    def test_a_dimension_that_is_not_printed_is_never_counted(self):
+        for code, table, key, name in (('CGH25CAZAP', CAT.SHAPES, 'CGH', 'inset_w'), ('CGH25CAZAP', CAT.SHAPES, 'CGH', 'chamfer_w'),
+                                       ('CGH25CAZAP', CAT.SHAPES, 'CGH', 'groove_h'), ('CGW25CCZAP', CAT.CENTER, 'CGW25', 'depth')):
+            with self.subTest(code=code, name=name):
+                model = Model(code)                          # built with the drawn value, checked against another one
+                row = dict(table[key])
+                try:
+                    table[key] = {**row, name: str(float(row[name]) * 1.3)}
+                    self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
+                finally:
+                    table[key] = row
 
     def test_the_mirror_image_fails(self):
         for code in ('CGH25CAZAP', 'CGL30CAZAP', 'CGW35CCZAP', 'CGW20CAZAP'):

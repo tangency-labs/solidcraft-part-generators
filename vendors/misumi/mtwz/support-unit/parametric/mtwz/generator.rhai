@@ -42,7 +42,11 @@ fn meant(code, rest, plates) {
     let plate = "";
     let tail = drop_hyphen(rest);
     for name in plates {
-        if plate == "" && tail.starts_with(name) { plate = "-" + name; tail = drop_hyphen(after(tail, name.len())); }
+        if plate == "" && tail.starts_with(name) {
+            plate = "-" + name;
+            let beyond = after(tail, name.len());      // apart: nested it passes SolidCraft's expression depth
+            tail = drop_hyphen(beyond);
+        }
     }
     let set = "";
     if tail.ends_with("SET") {

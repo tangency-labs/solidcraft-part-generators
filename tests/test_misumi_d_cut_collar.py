@@ -201,6 +201,19 @@ class Shape(unittest.TestCase):
             setattr(part, two, getattr(GEN.parse(code), one))
             self.assertNotEqual(failures(code, built(code), part), [], (code, one, two))
 
+    def test_thread_positions_count_and_the_unprinted_drill_does_not(self):
+        bodies, faces, edges, threads = built("SDNJ16-8")
+        moved = copy.deepcopy(threads)
+        moved[0]["axis_point"][2] += .5
+        self.assertTrue(any(n.endswith("at B/2") for n in failures("SDNJ16-8", (bodies, faces, edges, moved))))
+        self.assertTrue(failures("SDNJ16-8", (bodies, faces, edges, threads[1:])))
+        other = copy.deepcopy(faces)                         # another tap drill: not printed, so never counted
+        for face in other:
+            if "cylinder" in face and abs(face["cylinder"]["radius"] - 1.25) < 1e-9:
+                face["cylinder"]["radius"] = 1.3
+        self.assertNotEqual(other, faces)
+        self.assertEqual(failures("SDNJ16-8", (bodies, other, edges, threads)), [])
+
     def test_a_wrong_design_value_fails(self):
         for code, name, value in (("SDSJ16-8", "seat_y", 5), ("SDSJ16-8", "pitch_p", 8), ("SDNJ20-8", "flat_h", 12),
                                   ("SDSJ10-8", "relief_z", 10), ("SDNJ30-12", "edge_c", .5)):

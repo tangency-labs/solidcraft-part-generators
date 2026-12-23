@@ -1,0 +1,42 @@
+== QRL20CAZ0H+ZZ
+PASS      body count                                                      spec         6  got          6           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      every expected body is present                                  spec       yes  got        yes           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      every body is closed                                            spec       yes  got        yes           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      L                                                               spec        88  got    88.0000  +-0.005  [S195, G99TE24-2410 (2024), printed p.195, table 2-11-18]
+PASS      front cap meets the body                                        spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      rear cap meets the body                                         spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      L1                                                              spec      57.5  got    57.5000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      W                                                               spec        44  got    44.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      H                                                               spec        30  got    30.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      H1                                                              spec         5  got     5.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      block on the rail center plane                                  spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting holes                                                  spec         6  got          6           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting nominal M                                              spec         5  got     5.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      B                                                               spec        32  got    32.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      C                                                               spec        36  got    36.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      C, center row                                                   spec        36  got    36.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      B1                                                              spec         6  got     6.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 1 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 2 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 3 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 4 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 5 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      mounting hole 6 axis position                                   spec         0  got     0.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      blind hole floors                                               spec         6  got          6           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      thread depth l                                                  spec         6  got     6.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      left (+Y) side wall at W/2                                      spec        22  got    22.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension]
+PASS      left (+Y) T, top of the step below the top face                 spec         8  got     8.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+GAP       left (+Y) set-in wall                                           spec     21.69  got    21.6876           [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension] DECLARED GAP: scaled from the drawing; never checked (only that there is a set-in)
+PASS      right (-Y) side wall at W/2                                     spec        22  got    22.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension]
+PASS      right (-Y) side wall without a step                             spec         0  got          0           [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension]
+GAP       left (+Y) bottom chamfer, distance from the drawn position      spec         0  got     0.0000           [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension] DECLARED GAP: scaled from the drawing; never checked (only that a 45 degree face is there)
+GAP       right (-Y) bottom chamfer, distance from the drawn position     spec         0  got     0.0000           [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension] DECLARED GAP: scaled from the drawing; never checked (only that a 45 degree face is there)
+GAP       two grooves in the top face, distance from the drawn positions  spec         0  got     0.0000           [S200, G99TE24-2410 (2024), printed p.200, end view; measured from the drawing, not a printed dimension] DECLARED GAP: scaled from the drawing; never checked (only that there is a groove each side)
+PASS      K1                                                              spec      15.8  got    15.8000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      side port axes on the front cap                                 spec         1  got          1           [S200, G99TE24-2410 (2024), printed p.200]
+PASS      K2                                                              spec         6  got     6.0000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      H3                                                              spec       4.3  got     4.3000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      G                                                               spec       5.3  got     5.3000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+PASS      H2                                                              spec       4.3  got     4.3000  +-0.005  [S200, G99TE24-2410 (2024), printed p.200]
+GAP       block mass kg                                                   spec      0.32  got          -           [S200, G99TE24-2410 (2024), printed p.200] DECLARED GAP: the catalog states no density
+35/35 passed, 5 declared gaps (GAP rows: shown, not counted)

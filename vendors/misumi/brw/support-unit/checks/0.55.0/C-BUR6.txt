@@ -1,0 +1,29 @@
+== C-BUR6
+PASS      closed bodies                                                                           spec Support bearing, Support housing  got Support bearing, Support housing           [S1 2019 US p.809]
+PASS      threads in the part                                                                     spec         0  got          0           [S1 2019 US p.809]
+PASS      pilot end at x = 0                                                                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.809]
+PASS      L, pilot end to the far face of the flange                                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.809]
+PASS      D pilot from x = 0 to F                                                                 spec       yes  got        yes           [S1 2019 US p.809]
+PASS      F, mounting face of the flange                                                          spec         4  got     4.0000  +-0.002  [S1 2019 US p.809]
+PASS      H flange                                                                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.809]
+PASS      B width                                                                                 spec        28  got    28.0000  +-0.002  [S1 2019 US p.809]
+PASS      B/2 about the axis, width                                                               spec       -14  got   -14.0000  +-0.002  [S1 2019 US p.809]
+PASS      B height                                                                                spec        28  got    28.0000  +-0.002  [S1 2019 US p.809]
+PASS      B/2 about the axis, height                                                              spec       -14  got   -14.0000  +-0.002  [S1 2019 US p.809]
+PASS      A corners                                                                               spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y +, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y +, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y -, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y -, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y +, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y +, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y -, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.809]
+PASS      hole at y -, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.809]
+PASS      V bore through the whole length                                                         spec       yes  got        yes           [S1 2019 US p.809]
+PASS      groove walls in the V bore                                                              spec         0  got          0           [S1 2019 US p.809] a ring groove only where C is listed
+PASS      d bore of the bearing                                                                   spec         6  got     6.0000  +-0.002  [S1 2019 US p.809]
+PASS      V, outer diameter of the bearing                                                        spec        17  got    17.0000  +-0.002  [S1 2019 US p.809]
+GAP       bearing width, seal, cover, collar and nut sizes                                        spec not printed  got          -           [S1 2019 US p.809] appearance, approximate; never checked
+GAP       tolerances and finishes                                                                 spec    g6, H7  got          -           [S1 2019 US p.809] nominal values only; never checked
+GAP       material and surface                                                                    spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.809] stated as printed; never checked
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

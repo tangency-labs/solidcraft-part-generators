@@ -1,0 +1,22 @@
+== MTSPFR12
+PASS      one closed nut body                                        spec         1  got          1           [S1 2019 US p.836]
+PASS      flange end face at x = 0                                   spec         0  got    -0.0000  +-0.002  [S1 2019 US p.836] the boss points toward +X
+PASS      L1 length, flange included                                 spec        24  got    24.0000  +-0.002  [S1 2019 US p.836] end face to end face
+PASS      D1 flange diameter (Z)                                     spec        36  got    36.0000  +-0.002  [S1 2019 US p.836]
+PASS      width across the flange (Y)                                spec        36  got    36.0000  +-0.002  [S1 2019 US p.836] no flats: D1
+PASS      D1 flange rim (cylinder)                                   spec       yes  got        yes           [S1 2019 US p.836] radius 18 on the axis
+PASS      D boss (cylinder)                                          spec       yes  got        yes           [S1 2019 US p.836] radius 9 on the axis; fit h8, the nominal is drawn
+PASS      one threaded hole, smaller than d, through both end faces  spec       yes  got        yes           [S1 2019 US p.836] diameter not printed, not checked
+PASS      T: faces across the axis at x = 0, T and L1 only           spec       yes  got        yes           [S1 2019 US p.836] x = 0, 5 and 24
+PASS      no flats                                                   spec       yes  got        yes           [S1 2019 US p.836]
+PASS      C0.5 at the flange end face                                spec       yes  got        yes           [S1 2019 US p.836] flange rim at x = 0
+PASS      C0.5 at the boss side of the flange                        spec       yes  got        yes           [S1 2019 US p.836] flange rim at x = T
+PASS      C0.5 at the boss end                                       spec       yes  got        yes           [S1 2019 US p.836] boss rim at x = L1
+PASS      R0.4 where the boss meets the flange                       spec       yes  got        yes           [S1 2019 US p.836]
+PASS      K and P.C.D.: 4 holes at 0, 90, 180, 270 degrees           spec       yes  got        yes           [S1 2019 US p.836] K 4.3 on P.C.D. 27
+PASS      volume of the nominal shape                                spec      7716  got  7715.9061  +-0.771591 [S1 2019 US p.836] derived from the printed values; mm3
+PASS      part number                                                spec  MTSPFR12  got   MTSPFR12           [-]
+PASS      screw size, pitch and hand of the thread                   spec d 12, pitch 2, right-hand  got d 12, pitch 2, right-hand           [S1 2019 US p.836] the solid is the same for either hand
+GAP       threaded hole diameter and thread form                     spec d - pitch = 10  got          -           [S1 2019 US p.836] a plain bore; appearance, approximate; never checked
+GAP       printed mass                                               spec      59 g  got          -           [S1 2019 US p.836] no density is printed and the thread is a plain bore; never checked
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

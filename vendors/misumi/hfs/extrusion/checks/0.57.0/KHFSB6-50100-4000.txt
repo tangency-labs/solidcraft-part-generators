@@ -22,6 +22,11 @@ PASS      slot-floor center groove: two flank planes in the first slot          
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S42 p.2731 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S42 p.2731 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      central chamber, wall to wall                                                                          spec        18  got    18.0000  +-0.005  [S42 p.2731 '18']
+PASS      central chamber, wall to wall on the left                                                              spec        18  got    18.0000  +-0.005  [S42 p.2731 '18']
+PASS      central chamber, narrow middle                                                                         spec        14  got    14.0000  +-0.005  [S36 p.579 '14']
+PASS      central chamber to the right outer face                                                                spec         5  got     5.0000  +-0.005  [S36 p.579 '5']
+PASS      central chamber to the left outer face                                                                 spec         5  got     5.0000  +-0.005  [S36 p.579 '5' (printed on the right, drawn the same here)]
+PASS      web between a slot flank and the chamber flank                                                         spec         2  got     2.0000  +-0.005  [S36 p.576 and p.577 '2' (printed on the 3090 and 6090; the series web here)]
 PASS      cross-section area vs drawing                                                                          spec      1612  got  1611.8832  +-1.61188 [S36 p.579 drawing] area from the dimensions
 PASS      cross-section area vs published 1614                                                                   spec      1614  got  1611.8832  +-4.842  [S36 p.579] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
 PASS      mass per meter vs published 4.36 kg/m (consistency)                                                    spec      4.36  got     4.3569  +-0.005  [S36 p.579] area x 2.703 g/cm3 for A6N01SS-T5, back-solved from this material's printed mass and printed area (2040, 3060, 3090, 30120, 6060, 60120, 5050, 50100, 606030: 2.702 to 2.704; the midpoint rounded to the fewest decimals that keep it inside the range); left out: 2020, 4040, 3030, 6090, 100100, 84040, 84080, 88080, 840160, 880160, 8808040, E30300 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
@@ -54,5 +59,7 @@ PASS      arcs R2.3 of the outline and cavities (count)                         
 PASS      arcs R3.4 of the outline and cavities (count)                                                          spec       >=8  got          8           [S36 p.579 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      arcs R16.8 of the outline and cavities (count)                                                         spec       >=2  got          2           [S36 p.579 drawing] R15 / R20 printed on the page, the others measured from the drawing
 PASS      volume = area x L                                                                                      spec 6.448e+06  got 6447532.9287  +-8      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec KHFSB6-50100-4000  got KHFSB6-50100-4000           [-]
-56/56 passed
+63/63 passed

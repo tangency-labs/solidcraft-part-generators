@@ -133,6 +133,12 @@ fn bad_thread(text, typ, no, letters, size, page) {
     }
     ()
 }
+fn already(seen, option) {        // apart: nested in bad_option's loop it passes SolidCraft's expression depth
+    for had in seen {
+        if had == option { return true; }
+    }
+    false
+}
 fn bad_option(text, typ, options, page) {
     let seen = [];
     for option in options {
@@ -141,9 +147,8 @@ fn bad_option(text, typ, options, page) {
             return unread(message + "; the page lists YKC, WSC, APC and MSC" + page);
         }
         if option == "WSC" && true { return bad(text + ": WSC applies to the standard and stepped types only" + page); }
-        for had in seen {
-            if had == option { return bad(text + ": duplicate " + option); }
-        }
+        let twice = already(seen, option);
+        if twice { return bad(text + ": duplicate " + option); }
         seen.push(option);
     }
     ()
@@ -184,6 +189,7 @@ fn reading(text) {
     let m = cell("sizes", no, "M");
     let long = count_of(y) + count_of(f);
     if long.to_float() < parse_float(cell("holes", m, "yf_min")) {
+        let least = cell("holes", m, "yf_min");
         let message = text + ": Y + F must be " + least + " or more for the M" + m;
         return bad(message + " tapped hole, Table 1" + page);
     }

@@ -326,6 +326,12 @@ fn block_values(values, item) {
     values = put(values, "blk_step", overall + gap);
     values
 }
+// the block's mounting letter in the configuration name: H (CGH, CGL), or A or C on a flanged CGW
+fn block_row(model) {
+    if model.sub_string(0, 3) != "CGW" { return "H"; }
+    if model.ends_with("C") { return "C"; }
+    "A"
+}
 fn resolve(fields) {
     let code = (fields.series + fields.ordering_code).to_upper();
     let item = read_code(code);
@@ -342,10 +348,9 @@ fn resolve(fields) {
     if item.kind != wanted { bad("`" + code + "` is not a CG " + wanted + " ordering code"); }
     let row = "R";
     if item.kind != "rail" {
-        row = "H";
-        if item.model.sub_string(0, 3) == "CGW" { row = if item.model.ends_with("C") { "C" } else { "A" }; }
+        row = block_row(item.model);
         if item.kind == "assembly" { row += item.count.to_string(); }
-        row += if item.seals { "DD" } else { "SS" };
+        if item.seals { row += "DD"; } else { row += "SS"; }
     }
     let description = "CG " + item.kind + ", size " + item.size + ". Simplified from catalog G99TE24-2410; not made or endorsed by HIWIN.";
     if item.kind != "rail" && item.model.ends_with("C") {

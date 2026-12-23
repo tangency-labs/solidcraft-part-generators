@@ -1,0 +1,12 @@
+== SEPN8
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.2410]
+PASS      circles at the first end face: d - 2C 6    spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.0] at x = 0
+PASS      circles at the first chamfer foot: d 6.4   spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.4] at x = 0.2
+PASS      circles at the second chamfer foot: d 6.4  spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.4] at x = 4.3
+PASS      circles at the second end face: d - 2C 6   spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.0] at x = 4.5
+PASS      no circle at any other station             spec       yes  got        yes           [S1 2019 US p.2410] (radius, x) []
+PASS      widest diameter (Y)                        spec       6.4  got     6.4000  +-0.005  [S1 2019 US p.2410]
+PASS      widest diameter (Z)                        spec       6.4  got     6.4000  +-0.005  [S1 2019 US p.2410]
+PASS      t thickness                                spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2410]
+PASS      first end face at x = 0                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2410]
+10/10 passed

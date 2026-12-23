@@ -1,0 +1,27 @@
+== NETHS30-820-F90-SC805-M24-N20
+PASS      one closed post body                                 spec         1  got          1           [S1 2019 US p.2220]
+PASS      F, tip of the M stud (left end, x = -F)              spec       -90  got   -90.0000  +-0.001  [S1 2019 US p.2220]
+PASS      right end at x = L                                   spec       820  got   820.0000  +-0.001  [S1 2019 US p.2220]
+PASS      D across the body (Y)                                spec        30  got    30.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      D across the body (Z)                                spec        30  got    30.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      body cylinder of diameter D                          spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      M stud diameter 24                                   spec       yes  got        yes           [S1 2019 US p.2220] at the left tip
+PASS      R0.5 where the M stud meets the body                 spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      tapped bore for M20 opens on x = L                   spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      tapped bore reaches the printed thread depth, N x 2  spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      no bore in the M end                                 spec       yes  got        yes           [S1 2019 US p.2220]
+GAP       tap drill bore, its diameter and floor               spec not printed  got          -           [S1 2019 US p.2220] appearance, approximate; never checked
+PASS      threads                                              spec         2  got          2           [S1 2019 US p.2220]
+PASS      M thread, left: size                                 spec       M24  got        M24           [S1 2019 US p.2220]
+PASS      M thread, left: starts                               spec       -90  got   -90.0000  +-0.01   [S1 2019 US p.2220]
+PASS      M thread, left: ends                                 spec        -5  got    -5.0000  +-0.01   [S1 2019 US p.2220] A stays plain
+PASS      N thread, right: size                                spec       M20  got        M20           [S1 2019 US p.2220]
+PASS      N thread, right: starts                              spec       780  got   780.0000  +-0.01   [S1 2019 US p.2220]
+PASS      N thread, right: ends                                spec       820  got   820.0000  +-0.01   [S1 2019 US p.2220]
+PASS      wrench flat at y = -W/2                              spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      flat at y = -W/2: SC from the left face              spec       805  got   805.0000  +-0.001  [S1 2019 US p.2220]
+PASS      flat at y = -W/2: l1 long                            spec        15  got    15.0000  +-0.001  [S1 2019 US p.2220]
+PASS      wrench flat at y = +W/2                              spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      flat at y = +W/2: SC from the left face              spec       805  got   805.0000  +-0.001  [S1 2019 US p.2220]
+PASS      flat at y = +W/2: l1 long                            spec        15  got    15.0000  +-0.001  [S1 2019 US p.2220]
+24/24 passed, 1 declared gap (GAP rows: shown, not counted)

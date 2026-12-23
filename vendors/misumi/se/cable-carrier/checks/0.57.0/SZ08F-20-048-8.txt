@@ -1,0 +1,24 @@
+== SZ08F-20-048-8
+PASS      one closed body                                                  spec         1  got          1           [S1 2019 US pp.741]
+PASS      fixed end of the solid (l, and the comb)                         spec       -45  got   -45.0000  +-0.002  [S1 2019 US pp.741] x = 0 is the fixed-end pivot
+PASS      moving end of the solid (links x P, l, comb)                     spec       205  got   205.0000  +-0.002  [S1 2019 US pp.741]
+PASS      overall width (the larger of W and G)                            spec      28.2  got    28.2000  +-0.002  [S1 2019 US pp.741]
+PASS      centered on the carrier axis                                     spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      outer circumference face                                         spec         0  got     0.0000  +-0.002  [S1 2019 US pp.741]
+PASS      B: inner circumference face                                      spec      19.3  got    19.3000  +-0.002  [S1 2019 US pp.741]
+PASS      A, B, plate: levels of the faces that look up                    spec [2.35, 3.0, 19.3]  got [2.35, 3.0, 19.3]           [S1 2019 US pp.741]
+PASS      A, B, plate: levels of the faces that look down                  spec [0.0, 16.3, 16.95]  got [0.0, 16.3, 16.95]           [S1 2019 US pp.741]
+PASS      W: link side faces                                               spec      True  got       True           [S1 2019 US pp.741]
+PASS      G: bracket side faces                                            spec      True  got       True           [S1 2019 US pp.741]
+PASS      C: cavity side faces                                             spec      True  got       True           [S1 2019 US pp.741]
+PASS      l: fixed bracket end                                             spec      True  got       True           [S1 2019 US pp.741]
+PASS      l: moving bracket end                                            spec      True  got       True           [S1 2019 US pp.741]
+PASS      slit in the inner circumference wall                             spec     18.12  got    18.1250  +-0.002  [S1 2019 US pp.741]
+PASS      fixed comb: 2 teeth at 10 pitch, 17 long, in the plate           spec [(-5.0, 1.5), (5.0, 1.5)]  got [(-5.0, 1.5), (5.0, 1.5)]           [S1 2019 US pp.741]
+PASS      moving comb: 2 teeth at 10 pitch, 17 long, in the plate          spec [(-5.0, 17.8), (5.0, 17.8)]  got [(-5.0, 17.8), (5.0, 17.8)]           [S1 2019 US pp.741]
+PASS      P: 8 links, pivot marks at every pitch                           spec [0.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0]  got [0.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0]           [S1 2019 US pp.741]
+PASS      bracket holes and slots: place, side, diameter, countersink      spec [(-23.0, 0.0, 0.0, 1.6), (-23.0, 0.0, 1.7, 1.6), (-23.0, 0.0, 3.0, 2.9), (-15.0, 0.0, 0.0, 1.6), (-15.0, 0.0, 1.7, 1.6), (-15.0, 0.0, 3.0, 2.9), (175.0, 0.0, 16.3, 2.9), (175.0, 0.0, 17.6, 1.6), (175.0, 0.0, 19.3, 1.6), (183.0, 0.0, 16.3, 2.9), (183.0, 0.0, 17.6, 1.6), (183.0, 0.0, 19.3, 1.6)]  got [(-23.0, 0.0, 0.0, 1.6), (-23.0, 0.0, 1.7, 1.6), (-23.0, 0.0, 3.0, 2.9), (-15.0, 0.0, 0.0, 1.6), (-15.0, 0.0, 1.7, 1.6), (-15.0, 0.0, 3.0, 2.9), (175.0, 0.0, 16.3, 2.9), (175.0, 0.0, 17.6, 1.6), (175.0, 0.0, 19.3, 1.6), (183.0, 0.0, 16.3, 2.9), (183.0, 0.0, 17.6, 1.6), (183.0, 0.0, 19.3, 1.6)]           [S1 2019 US pp.741]
+PASS      countersinks                                                     spec         4  got          4           [S1 2019 US pp.741]
+GAP       bending radius R                                                 spec        48  got          -           [S1 2019 US pp.741] the carrier is drawn straight
+GAP       link and bracket outlines, slit width, pivot marks, tooth width  spec not printed  got          -           [S1 2019 US pp.741] appearance
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

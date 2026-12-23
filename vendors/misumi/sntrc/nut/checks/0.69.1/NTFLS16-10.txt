@@ -1,0 +1,23 @@
+== NTFLS16-10
+PASS      one closed body                               spec         1  got          1           [S1 2019 US p.2430]
+PASS      box X from                                    spec    -13.86  got   -13.8564  +-0.002  [S1 2019 US p.2430]
+PASS      box X to                                      spec     13.86  got    13.8564  +-0.002  [S1 2019 US p.2430]
+PASS      box Y from                                    spec       -12  got   -12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Y to                                      spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Z from                                    spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Z to                                      spec        10  got    10.0000  +-0.002  [S1 2019 US p.2430]
+PASS      six flats, corners on the X axis              spec [30, 90, 150, 210, 270, 330]  got [30, 90, 150, 210, 270, 330]           [S1 2019 US p.2430]
+PASS      B across flats at 30 deg                      spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      B across flats at 90 deg                      spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      B across flats at 150 deg                     spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      B across flats at 210 deg                     spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      B across flats at 270 deg                     spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      B across flats at 330 deg                     spec        12  got    12.0000  +-0.002  [S1 2019 US p.2430]
+PASS      D1 on the first face: its area less the bore  spec     261.5  got   261.5376  +-0.01   [S1 2019 US p.2430]
+PASS      D1 on the far face: its area less the bore    spec     261.5  got   261.5376  +-0.01   [S1 2019 US p.2430]
+PASS      two chamfer cones                             spec      True  got       True           [S1 2019 US p.2430]
+PASS      bore under the thread (tap drill)             spec        14  got    14.0000  +-0.002  [S1 2019 US p.2430] major diameter less pitch; not printed
+PASS      one M16 thread                                spec         1  got          1           [S1 2019 US p.2430]
+PASS      thread from                                   spec         0  got     0.0000  +-0.01   [S1 2019 US p.2430]
+PASS      thread to                                     spec        10  got    10.0000  +-0.01   [S1 2019 US p.2430]
+21/21 passed

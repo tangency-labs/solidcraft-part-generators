@@ -42,7 +42,7 @@ spring hinge is drawn open flat, not in its free state. HHPT is a single body.
   knuckle width, printed pin diameters, the corner radius of HHPT.
 - **Read from the drawing** (`data/readings.csv`), each the smallest result against the printed lengths of its figure, rounded down to 0.1 mm:
   pin diameter and knuckle gap of HHSOY, corner radius of HHSOY75 and HHSD, knuckle lengths, the bushing gap of HHPTF, barrel length and
-  upright position of HHPT. HHSOY knuckles are the drawn quarters or fifths of L.
+  upright position of HHPT. HHSOY knuckles are the drawn quarters or fifths of L. The check lists these as gaps and does not compare them, nor the body volumes, which depend on them.
 - **Appearance, approximate:** the barrel, upright and vane outline of HHPT (`R` is read as the barrel diameter), the round knuckle housing of
   HHPTF, including the flat side of its right leaf's knuckle, which no view shows.
 - **Left out:** springs, friction parts, bushings, adjusting screw, bend radii, seams, the gap around the pin, screws and nuts.
