@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import recipe_static, registry
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 ID = 'misumi.cfu.cam-follower'
 GEN = next(g for g in registry.generators() if g.id == ID)
@@ -116,7 +116,7 @@ class Printed(unittest.TestCase):
         self.assertEqual(rows, {f'{d}-{D}': '250' if d == 5 else '500' for d, D in PRINTED})
 
     def test_scaled_values_stay_the_smallest_scaling(self):
-        drawn = dict(L=62.91, B1=23.79, B=21.07, l=22.4, D=53.49, d=19.29, d1=6.43)
+        drawn = dict(L=63.02, B1=23.79, B=21.07, l=22.51)     # along the axis only (sources.toml)
         for key, row in cat.SIZES.items():
             depth = min(7.46 / drawn[k] * row[k] for k in drawn)
             self.assertEqual(cat.SCALED[key]['hole_h'], math.floor(depth * 10) / 10, key)
@@ -238,6 +238,15 @@ class Package(unittest.TestCase):
                 if c['command'] == 'solid.thread':
                     self.assertGreater(c['params']['from'][0], 100)
 
+
+class ThreadPicks(unittest.TestCase):
+    def test_each_thread_is_picked_on_a_stud_of_its_own_size(self):
+        for design in DESIGNS:
+            self.assertEqual(thread_picks.check_picks(self, recipe(design), design), 4)
+            for thread, _, live in thread_picks.picks(recipe(design)):
+                size = float(re.match(r'M(\d+)', thread['designation'])[1])
+                on = thread_picks.walls(thread_picks.pick_of(thread), live)
+                self.assertEqual([2 * c['radius'] for c in on], [size], (design, thread['name']))
 
 if __name__ == '__main__':
     unittest.main()
