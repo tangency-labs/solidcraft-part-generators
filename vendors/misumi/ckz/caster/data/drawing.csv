@@ -1,0 +1,9 @@
+key,value,meaning,source,page,status
+CSTUN_thread,14.62,"drawn thread length from the stud tip to the end of the straight thread lines, page points",S1,3141,measured
+CSTUN_H,43.26,"drawn H in the same view, page points",S1,3141,measured
+CSTUN_l,15.62,"drawn l in the same view, page points",S1,3141,measured
+CSTUN_t,1.78,"drawn t in the same view, page points",S1,3141,measured
+CSTUNS_thread,13.89,"drawn thread length from the stud tip to the end of the straight thread lines, page points",S1,3141,measured
+CSTUNS_H,41.14,"drawn H in the same view, page points",S1,3141,measured
+CSTUNS_l,14.85,"drawn l in the same view, page points",S1,3141,measured
+CSTUNS_t,1.70,"drawn t in the same view, page points",S1,3141,measured

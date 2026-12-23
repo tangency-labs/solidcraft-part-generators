@@ -1,0 +1,34 @@
+# C and G are dashes on the page where the plate and the holes are square; E is a dash for the fixed CKZK.
+[[rows]]
+designs = ["plate-caster"]
+data = "plate.csv"
+key = "{key}"
+[rows.values]
+wheel_d = 'D'
+wheel_b = 'B'
+height = 'H'
+plate_a = 'A'
+plate_c = "C if C != '' else A"
+pitch_f = 'F'
+pitch_g = "G if G != '' else F"
+hole_d = 'd'
+plate_t = 't'
+offset_e = "E if E != '' else 0"
+[rows.unchecked]
+race_d = "appearance: the swivel race has no printed size"
+
+[[rows]]
+designs = ["screw-caster"]
+data = "screw.csv"
+key = "{key}"
+[rows.values]
+wheel_d = 'D'
+wheel_b = 'B'
+height = 'H'
+offset_e = 'E'
+stud_m = 'M'
+stud_l = 'l'
+nut_b = 'b'
+nut_t = 't'
+[rows.unchecked]
+race_d = "appearance: the swivel race has no printed size"

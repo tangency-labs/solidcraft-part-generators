@@ -166,3 +166,16 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.ckz.caster
+
+`{type}{D}-{wheel}`, for example `CKZJ65-P` or `CSTUN75B-R`. Source: MISUMI FA catalog 2019 US, pp.3140 and 3141.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CKZJ (swivel), CKZK (fixed), CGZJ (low profile swivel), CSTUN (screw-in), CSTUNS (screw-in with brake) | pp.3140, 3141 |
+| D | CKZJ: 50, 65, 75, 80, 100; CKZK and CGZJ: 50, 65, 75; screw-in types: 50A, 50B, 65A, 65B, 75A, 75B (A is M12, B is M16) | size tables |
+| wheel | CKZJ and CKZK: H, P, N, D (CKZJ80 and CKZJ100: N only); CGZJ: P, N, D; screw-in types: R | size tables and the footnote on p.3140 |
+
+Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
+no b or t).
