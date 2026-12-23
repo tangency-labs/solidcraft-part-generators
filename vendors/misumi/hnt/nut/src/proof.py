@@ -2,10 +2,10 @@
 from .nut import parse
 
 DRAWINGS = {
-    '6': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf',
+    '6': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf',
               page=0, clip=[322, 158, 342, 201], stroke_pt=.567,
               size_mm=(6.3, 15), origin_mm=(-3.15, 7.5)),
-    '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf',
+    '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf',
               page=0, clip=[334, 154, 354, 197], stroke_pt=.567,
               size_mm=(9, 17), origin_mm=(-4.5, 8.5)),
     '5': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2710.pdf',

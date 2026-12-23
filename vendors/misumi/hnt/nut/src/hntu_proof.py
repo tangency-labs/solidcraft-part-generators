@@ -2,10 +2,10 @@
 from .hntu import parse
 
 DRAWINGS = {
-    '6': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf',
+    '6': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf',
               page=0, clip=[870, 444, 901, 490], stroke_pt=.57,
               size_mm=(6.8, 15), origin_mm=(-3.4, 7.5)),
-    '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf',
+    '8': dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf',
               page=0, clip=[820, 358, 851, 403], stroke_pt=.57,
               size_mm=(9, 17), origin_mm=(-4.5, 8.5)),
 }
