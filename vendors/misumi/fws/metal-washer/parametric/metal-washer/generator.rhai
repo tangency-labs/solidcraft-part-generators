@@ -54,12 +54,15 @@ fn key_entry(v) {
     for entry in entries("keyway") { if v <= field(entry, 0) { return entry; } }
     ""
 }
+fn split_after(token, kind) {
+    let rest = "";
+    if token.len() > kind.len() { rest = token.sub_string(kind.len()); }
+    [kind, rest]
+}
 fn split_token(token) {                 // [kind, value text]; kind "" when it is not printed
     for kind in ["WSC", "WCC", "WCV", "WVE", "VKC", "DKC", "HKC", "KC", "SC", "CC", "CV"] {
         if token.starts_with(kind) {
-            let rest = "";
-            if token.len() > kind.len() { rest = token.sub_string(kind.len()); }
-            return [kind, rest];
+            return split_after(token, kind);
         }
     }
     ["", token]
