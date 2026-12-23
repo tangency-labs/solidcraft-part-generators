@@ -116,16 +116,6 @@ def flat_faces(faces):
     return across, along
 
 
-def other_faces(faces, want):
-    """Where each flat face along the axis that is no wrench flat lies, for the row that names it."""
-    out = []
-    for f in faces:
-        n, c = f.get('plane_normal'), f.get('centroid')
-        if n and c and abs(n[0]) < 1e-6 and (round(n[1], 3) + 0.0, round(n[2], 3) + 0.0) not in want:
-            out.append(f"{f.get('surface_type')} n=({n[1]:.3f},{n[2]:.3f}) at x={c[0]:.3f} y={c[1]:.3f} z={c[2]:.3f} area {f['area']:.4f}")
-    return '; '.join(out)
-
-
 def thread_span(thread):
     return sorted(thread['axis_point'][0] + thread['axis'][0] * thread[k] for k in ('start', 'end'))
 
@@ -189,7 +179,7 @@ def evaluate(part, measurement, faces, threads=()):
                           'printed in parentheses as a reference; the collar is a regular hexagon of the printed B'))
     else:
         want = [(0.0, 1.0), (0.0, -1.0)] + ([(1.0, 0.0), (-1.0, 0.0)] if part.four else [])
-        rows.eq('wrench flats: sides', sorted(want), sorted(along), src, other_faces(faces, want))
+        rows.eq('wrench flats: sides', sorted(want), sorted(along), src)
         if part.shape == 'standard':
             area = chord(part.H, part.W) * part.flats
         else:
