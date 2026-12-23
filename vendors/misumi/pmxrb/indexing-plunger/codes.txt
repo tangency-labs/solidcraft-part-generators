@@ -1,0 +1,62 @@
+# Every code the page offers: twelve types, all sizes. `CODE` = built and checked; `!CODE  # why` = must be refused with a message.
+PMXRB10
+PMXRB12
+PMXRM10
+PMXRM12
+PXVB16-6
+PXVB16-8
+PXVB16-10
+PXVB20-8
+PXVB20-10
+PXVB20-12
+PXVBK16-6
+PXVBK16-8
+PXVBK16-10
+PXVBK20-8
+PXVBK20-10
+PXVBK20-12
+SPXVB16-6
+SPXVB16-8
+SPXVB16-10
+SPXVB20-8
+SPXVB20-10
+SPXVB20-12
+SPXVBK16-6
+SPXVBK16-8
+SPXVBK16-10
+SPXVBK20-8
+SPXVBK20-10
+SPXVBK20-12
+PMXSR12
+PMXSR16
+PMXSR20
+PXSR12
+PXSR16
+PXSR20
+PMXPB10
+PMXPB12
+PMXPB16
+PMXPM10
+PMXPM12
+PMXPM16
+PXSP6
+PXSPL6
+# Refused, with the reason both readers give.
+!PMXRB16  # PMXRB16: M16 is not offered for PMXRB (2019 US catalog p.1770); offered: M10, M12
+!PMXRM8  # PMXRM8: M8 is not offered for PMXRM (2019 US catalog p.1770); offered: M10, M12
+!PMXSR10  # PMXSR10: M10 is not offered for PMXSR (2019 US catalog p.1771); offered: M12, M16, M20
+!PXSR24  # PXSR24: M24 is not offered for PXSR (2019 US catalog p.1771); offered: M12, M16, M20
+!PMXPB20  # PMXPB20: M20 is not offered for PMXPB (2019 US catalog p.1771); offered: M10, M12, M16
+!PMXPM8  # PMXPM8: M8 is not offered for PMXPM (2019 US catalog p.1771); offered: M10, M12, M16
+!PXSP8  # PXSP8: B 8 is not offered for PXSP (2019 US catalog p.1771); offered: 6; did you mean PXSP6?
+!PXSPL10  # PXSPL10: B 10 is not offered for PXSPL (2019 US catalog p.1771); offered: 6; did you mean PXSPL6?
+!PXVB16  # PXVB16: the pin diameter B is missing (2019 US catalog p.1770); did you mean PXVB16-6, PXVB16-8 or PXVB16-10?
+!SPXVBK20  # SPXVBK20: the pin diameter B is missing (2019 US catalog p.1770); did you mean SPXVBK20-8, SPXVBK20-10 or SPXVBK20-12?
+!PXVB168  # PXVB168: did you mean PXVB16-8?
+!SPXVBK2012  # SPXVBK2012: did you mean SPXVBK20-12?
+!PXVB16-12  # PXVB16-12: B 12 is not offered for PXVB16 (2019 US catalog p.1770); offered: 6, 8, 10; did you mean PXVB20-12?
+!PXVBK20-6  # PXVBK20-6: B 6 is not offered for PXVBK20 (2019 US catalog p.1770); offered: 8, 10, 12; did you mean PXVBK16-6?
+!PXVB16-7  # PXVB16-7: B 7 is not offered for PXVB16 (2019 US catalog p.1770); offered: 6, 8, 10
+!PXVB12-8  # PXVB12-8: M12 is not offered for PXVB (2019 US catalog p.1770); offered: M16, M20
+!PXVB8-16  # PXVB8-16: M8 is not offered for PXVB (2019 US catalog p.1770); offered: M16, M20; did you mean PXVB16-8?
+!SPXVB10-6  # SPXVB10-6: M10 is not offered for SPXVB (2019 US catalog p.1770); offered: M16, M20

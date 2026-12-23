@@ -1110,3 +1110,17 @@ pp.870 and 871.
 
 Refused: any D, L, F or P the page does not print (the refusal names the range, and for a D the types that have it), the other printed
 alterations as not modeled, and more than one alteration.
+
+## misumi.pmxrb.indexing-plunger
+
+`{type}{M}` for the lever, switch lever and push button types, for example `PMXRB10`; `{type}{M}-{B}` for the fine threaded lever types, for
+example `PXVBK16-8`; `{type}{B}` for the plate mounted types, for example `PXSPL6`. Source: MISUMI FA catalog 2019 US, pp.1770 and 1771.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PMXRB, PMXRM (lever); PXVB, PXVBK, SPXVB, SPXVBK (lever, fine thread; K with lock nut); PMXSR, PXSR (switch lever); PMXPB, PMXPM (push button); PXSP, PXSPL (plate mounted, plate on the right or left) | pp.1770, 1771 |
+| M | PMXRB, PMXRM: 10, 12; PXVB types: 16, 20; PMXSR, PXSR: 12, 16, 20; PMXPB, PMXPM: 10, 12, 16 | size tables |
+| B | PXVB types: 6, 8, 10 for M16 and 8, 10, 12 for M20; PXSP, PXSPL: 6 | size tables |
+
+Refused: any size the page does not print, with the printed list. A PXVB code without B or without its hyphen, with B of the other M, or with M
+and B swapped is answered with the codes it can stand for.

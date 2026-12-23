@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "6c2f4bc254ea02897ec754a157d810d3f07a3519"
+sources_hash = "sha256:65d68126c7fda91e4c302ebdfa7a1e721d10293e793eb0d9122d5edf5495178b"
+method = "Rendered the spread p.1770-1771 (cited PDF, pinned sha256 matches) and enlarged every view and table. Wrote down every table row, what each letter measures, the sides of the plate mounted types and the offered codes before opening the generator; then compared data/, the check, the recipe tests and the README with that reading. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "PMXRB and PMXRM, M10 and M12: every cell, loads and mass."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "M16 and M20 rows: S, L, L1, D, H, L2, Sw, fine pitch 1.5 and loads."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "M16: B 6, 8, 10 (79, 80, 82 g); M20: B 8, 10, 12 (112, 115, 118 g)."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "M12, M16, M20, every cell. Fine pitch 1.5 is printed in all three rows. L = S + L1 + L3 + A holds."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "M10, M12, M16, every cell. (L) = L1 + (L3) + (S1) holds; D3 ends at the plastic body wall and D at the button rim."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "B 6, 0.1 to 1.9 N. Pin down, seen from the knob: PXSPL plate left and catch piece right, PXSP mirrored."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Every drawing number of the front, top and side views. 'Claw for Rest Position' ends on the small finger under the knob hub."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The type tables above the five drawings."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "B 0/-0.02 on PMXRB, -0.02/-0.04 on the others; S +0.5/0 on switch lever, push and plate; L1 +1.5/0 on PXVB."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Spot-checked against the vector drawing (lever figure). Each scaled size is the smallest result over the printed lengths of its direction, rounded down to 0.1 mm, and is a GAP row or listed appearance."
+
+[[row]]
+id = 11
+verdict = "corrected"
+note = "No view shows the lever width; approximate and never checked. The list of what is not guaranteed named only PXVB and SPXVB; it now names PXVBK and SPXVBK too."
