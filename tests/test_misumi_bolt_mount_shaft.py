@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
 import rhai_reader  # noqa: E402
 import thread_picks  # noqa: E402
+from runtime import rhai_static  # noqa: E402
 
 GEN = ROOT / 'vendors/misumi/fxhc/cantilever-shaft'
 spec = importlib.util.spec_from_file_location('fxhc_src', GEN / 'src/__init__.py', submodule_search_locations=[str(GEN / 'src')])
@@ -247,6 +248,13 @@ class Recipe(unittest.TestCase):
                         self.assertEqual(made[name]['designation'], thread['designation'], (design, key))
             for m, drill in catalogue.TAP_DRILL.items():
                 self.assertEqual((made[f'Bore{m}']['diameter'], made[f'Tap{m}']['designation']), (drill, f'M{m}'), design)
+
+
+class ReaderDepth(unittest.TestCase):
+    def test_readers_stay_under_solidcrafts_expression_depth(self):
+        # SolidCraft 0.55.0 refused a function this estimate puts at its limit of 16.
+        for path in GEN.glob('parametric/*/generator.rhai'):
+            self.assertEqual([x for x in rhai_static.nesting(path.read_text()) if x[1] >= x[2]], [], path.parent.name)
 
 
 class ThreadPicks(unittest.TestCase):
