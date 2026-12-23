@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "aadada0a2e50868e8d9738f0cf777e2dc3ff110fb9c915640334397fa3a15182"
+catalogue = "MISUMI FA catalog 2019 US: Gas Springs, Configurable Gas Reaction Force / Stainless Steel"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2560.pdf"
+pages = "2560 (left page of the PDF); 2561 holds brackets for other springs"
+
+[[dimension]]
+id = 1
+item = "HFGSS: Lmax, force change rate and weight by stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2560 HFGSS table"
+status = "published"
+note = "data/hfgss.csv"
+
+[[dimension]]
+id = 2
+item = "HFGSS: force 20 to 400 N in 10 N steps; code order type, tip, stroke, N force"
+value = ""
+source = ["S1"]
+source_text = "printed table and part number example"
+page = "2560 HFGSS table"
+status = "published"
+note = "the code reader"
+
+[[dimension]]
+id = 3
+item = "HFGSS: rod 6, cylinder 15, L between the tip base faces, cylinder L minus stroke"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2560 HFGSS drawing"
+status = "labelled"
+note = "data/spring.csv"
+
+[[dimension]]
+id = 4
+item = "HFGSS tips A, B and C"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2560 Tips"
+status = "labelled"
+note = "data/tip-hfgss-*.csv"
+
+[[dimension]]
+id = 5
+item = "FRGSS: Lmax, M, A, B, forces and weight by stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2560 FRGSS table"
+status = "published"
+note = "data/frgss.csv, data/spring.csv"
+
+[[dimension]]
+id = 6
+item = "FRGSS tips A and B"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2560 FRGSS Tips"
+status = "labelled"
+note = "data/tip-frgss-*.csv"
+
+[[dimension]]
+id = 7
+item = "HFBRA sizes and mass"
+value = ""
+source = ["S1"]
+source_text = "drawing label and printed table"
+page = "2560 Brackets for HFGSS"
+status = "labelled"
+note = "data/hfbra.csv"
+
+[[dimension]]
+id = 8
+item = "HFBRB sizes and mass"
+value = ""
+source = ["S1"]
+source_text = "drawing label and printed table"
+page = "2560 Brackets for HFGSS"
+status = "labelled"
+note = "data/hfbrb.csv"
+
+[[dimension]]
+id = 9
+item = "Contours and positions without a printed size, and tap drill sizes"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "2560 drawings"
+status = "approximate"
+note = "data/appearance.csv; appearance only"

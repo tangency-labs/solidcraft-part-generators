@@ -1,0 +1,55 @@
+format = "solidcraft-generator/2"
+id = "hfgss-b"
+name = "MISUMI HFGSS gas spring, tip B"
+license = "CC0-1.0"
+model = "hfgss-b.sc"
+
+[parameters]
+stroke = { type = "int", min = 1, max = 9999 }
+has_n = { type = "bool" }
+force = { type = "int", min = 0, max = 99999 }
+
+[[template]]
+pattern = 'HFGSS\-B\-{stroke}\-[N:has_n]{force}'
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."80"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."100"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."120"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"
+
+[rows."150"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFGSS table and tip B drawing; unprinted contours in data/appearance.csv"

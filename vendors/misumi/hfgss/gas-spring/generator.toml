@@ -1,0 +1,103 @@
+id = "misumi.hfgss.gas-spring"
+name = "MISUMI gas springs HFGSS and FRGSS, and HFGSS brackets"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFGSS-A-60-N300"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Gas spring", "Gas strut", "HFGSS", "FRGSS", "HFBRA", "HFBRB"]
+keywords = ["gas spring", "gas strut", "lid stay", "door damper", "stainless gas spring", "bracket", "enclosure", "lid"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hfgss-a"
+generator  = "hfgss-a"
+pattern    = '^HFGSS-A-(?P<stroke>\d{1,4})-(?P<n>N?)(?P<force>\d{1,5})$'
+flags      = "i"
+confidence = "exact"
+params     = { stroke = "{stroke}", has_n = "{n}", force = "{force}" }
+examples          = ["HFGSS-A-60-N100"]
+negative_examples = ["HFGSS-A-60", "HFGSS-D-60-N100"]
+
+[[declares.matches]]
+id         = "hfgss-b"
+generator  = "hfgss-b"
+pattern    = '^HFGSS-B-(?P<stroke>\d{1,4})-(?P<n>N?)(?P<force>\d{1,5})$'
+flags      = "i"
+confidence = "exact"
+params     = { stroke = "{stroke}", has_n = "{n}", force = "{force}" }
+examples          = ["HFGSS-B-60-N100"]
+negative_examples = ["HFGSS-B-60", "HFGSS-D-60-N100"]
+
+[[declares.matches]]
+id         = "hfgss-c"
+generator  = "hfgss-c"
+pattern    = '^HFGSS-C-(?P<stroke>\d{1,4})-(?P<n>N?)(?P<force>\d{1,5})$'
+flags      = "i"
+confidence = "exact"
+params     = { stroke = "{stroke}", has_n = "{n}", force = "{force}" }
+examples          = ["HFGSS-C-60-N100"]
+negative_examples = ["HFGSS-C-60", "HFGSS-D-60-N100"]
+
+[[declares.matches]]
+id         = "frgss-a"
+generator  = "frgss-a"
+pattern    = '^FRGSS-A-(?P<stroke>\d{1,4})-(?P<n>N?)(?P<force>\d{1,5})$'
+flags      = "i"
+confidence = "exact"
+params     = { stroke = "{stroke}", has_n = "{n}", force = "{force}" }
+examples          = ["FRGSS-A-60-100"]
+negative_examples = ["FRGSS-A-60", "FRGSS-D-60-100"]
+
+[[declares.matches]]
+id         = "frgss-b"
+generator  = "frgss-b"
+pattern    = '^FRGSS-B-(?P<stroke>\d{1,4})-(?P<n>N?)(?P<force>\d{1,5})$'
+flags      = "i"
+confidence = "exact"
+params     = { stroke = "{stroke}", has_n = "{n}", force = "{force}" }
+examples          = ["FRGSS-B-60-100"]
+negative_examples = ["FRGSS-B-60", "FRGSS-D-60-100"]
+
+[[declares.matches]]
+id         = "hfbra"
+generator  = "hfbra"
+pattern    = '^(?P<type>HFBRA)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HFBRA"]
+negative_examples = ["HFBRAC"]
+
+[[declares.matches]]
+id         = "hfbrb"
+generator  = "hfbrb"
+pattern    = '^(?P<type>HFBRB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HFBRB"]
+negative_examples = ["HFBRBC"]
+
+[inputs]
+series = { choices = ["HFGSS", "FRGSS", "HFBRA", "HFBRB"] }
+tip = { choices = ["A", "B", "C"] }
+
+[guarantee]
+not_guaranteed = [
+  "Gas springs are shown fully extended, at the printed Lmax between the base faces of the two tips. Travel equals the stroke; the compressed state is not modeled.",
+  "Gas force, force change rate, temperature range, operating angle, materials and mass are stated as printed and are never checked.",
+  "Both tips point the same way. Ball joints and universal joints are fused and straight; their swivel is not modeled.",
+  "Female threads are bores of tap drill size at the printed depth, without thread marks; male studs are plain cylinders. The studs that hold the tips on the spring, and the nut of tip B, are not modeled.",
+  "Tip eyes are drawn with a rectangular cross section of the printed height and flat width, where the catalog shows a round bar with two flats.",
+  "Cylinder end bosses, flanges, necks, the hex of tip C and every contour without a printed size are approximate (data/appearance.csv). Rounded corners and grooves are left out.",
+  "HFBRA: the boss diameter is the printed 8, although the drawing draws it as large as the 10 wide top of the plate. The bend between the two plate levels is a sharp step.",
+  "HFBRB: the printed (30) over the pin is a reference size. The notches at the foot of the walls and the rounded plate corners are left out.",
+  "The GSBR brackets on p.2561 are for FGS springs and are not offered here. Mounting screws are not included."
+]
