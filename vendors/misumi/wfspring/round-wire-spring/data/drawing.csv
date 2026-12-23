@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+od_minus_small,0.5,outer diameter D tolerance 0/-0.5 for D 10 or less,S1,2530,labelled
+od_minus_large,0.8,outer diameter D tolerance 0/-0.8 for D 12 or more,S1,2530,labelled
+od_small_max,10,largest D with the smaller tolerance,S1,2530,labelled
+l_tol_short,1.5,free length tolerance for L 50 or less; for L 55 or more see types.csv,S1,2530,labelled
+l_short_max,50,longest L with the smaller tolerance,S1,2530,labelled

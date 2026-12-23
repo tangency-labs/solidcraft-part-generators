@@ -1,0 +1,153 @@
+# The first and the last L of every D of the four types, and a middle one of WT and WM; then the refusals.
+WF3-5
+WF3-40
+WF4-5
+WF4-65
+WF4-70
+WF5-5
+WF5-40
+WF5-70
+WF6-5
+WF6-80
+WF8-10
+WF8-80
+WF10-10
+WF10-80
+WF12-10
+WF12-80
+WF13-10
+WF13-90
+WF14-15
+WF14-90
+WF16-15
+WF16-90
+WF18-20
+WF18-80
+WF20-20
+WF20-80
+WF22-20
+WF22-80
+WF27-30
+WF27-80
+WL2-5
+WL2-30
+WL3-5
+WL3-40
+WL4-5
+WL4-60
+WL5-5
+WL5-70
+WL6-5
+WL6-80
+WL8-10
+WL8-80
+WL10-10
+WL10-80
+WL12-10
+WL12-80
+WL13-10
+WL13-90
+WL14-15
+WL14-90
+WL16-15
+WL16-90
+WL18-20
+WL18-100
+WL20-20
+WL20-100
+WL22-20
+WL22-100
+WL27-30
+WL27-100
+WT3-5
+WT3-15
+WT3-25
+WT4-5
+WT4-25
+WT4-40
+WT5-5
+WT5-40
+WT5-70
+WT6-5
+WT6-40
+WT6-80
+WT8-10
+WT8-45
+WT8-80
+WT10-10
+WT10-45
+WT10-80
+WT13-15
+WT13-45
+WT13-80
+WT16-15
+WT16-45
+WT16-80
+WT18-20
+WT18-50
+WT18-80
+WT22-20
+WT22-50
+WT22-80
+WT27-30
+WT27-55
+WT27-80
+WM3-5
+WM3-20
+WM3-30
+WM4-5
+WM4-25
+WM4-40
+WM5-5
+WM5-40
+WM5-50
+WM5-70
+WM6-5
+WM6-40
+WM6-80
+WM8-10
+WM8-45
+WM8-80
+WM10-10
+WM10-45
+WM10-80
+WM12-10
+WM12-45
+WM12-80
+WM13-10
+WM13-45
+WM13-90
+WM14-15
+WM14-50
+WM14-90
+WM16-15
+WM16-50
+WM16-90
+WM18-20
+WM18-55
+WM18-100
+WM20-20
+WM20-55
+WM20-100
+WM22-20
+WM22-55
+WM22-100
+WM27-30
+WM27-60
+WM27-100
+!WT12-40  # WT12-40: D 12 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF12-40, WL12-40, WM12-40
+!WT14-40  # WT14-40: D 14 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF14-40, WL14-40, WM14-40
+!WT20-40  # WT20-40: D 20 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF20-40, WL20-40, WM20-40
+!WF2-10  # WF2-10: D 2 mm is not offered as WF (2019 US catalog p.2531); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27; this size in other types: WL2-10
+!WM2-10  # WM2-10: D 2 mm is not offered as WM (2019 US catalog p.2532); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27; this size in other types: WL2-10
+!WF11-40  # WF11-40: D 11 mm is not offered as WF (2019 US catalog p.2531); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27
+!WL16-100  # WL16-100: L 100 mm is not listed for D 16 mm (2019 US catalog p.2530); listed: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90
+!WF13-75  # WF13-75: L 75 mm is not listed for D 13 mm (2019 US catalog p.2531); listed: 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90
+!WT13-90  # WT13-90: L 90 mm is not listed for D 13 mm (2019 US catalog p.2533); listed: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80; this size in other types: WF13-90, WL13-90, WM13-90
+!WM27-25  # WM27-25: L 25 mm is not listed for D 27 mm (2019 US catalog p.2532); listed: 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
+!WL27-25  # WL27-25: L 25 mm is not listed for D 27 mm (2019 US catalog p.2530); listed: 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
+!WF13-60-LKC  # WF13-60-LKC: LKC is not a printed option (2019 US catalog pp.2530 to 2533); without it: WF13-60
+!WF1360  # WF1360: did you mean WF13-60?
+!WL210  # WL210: did you mean WL2-10?
+!WF13  # `WF13` is not a MISUMI WF, WL, WT and WM round wire spring ordering code
+!WT13-060  # `WT13-060` is not a MISUMI WF, WL, WT and WM round wire spring ordering code

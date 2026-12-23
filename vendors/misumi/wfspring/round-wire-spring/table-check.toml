@@ -1,0 +1,1605 @@
+# One map for each block of one type and D: the lengths repeat from block to block. The key is the L cell as printed, with its asterisk or
+# parentheses. S1 is the spread of pp.2530 and 2531, S2 the spread of pp.2532 and 2533.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "2" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [517, 518.5]
+body_y = [463.8, 507.0]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [512.9, 513.9]
+[table.header_x]
+d = [55, 72]
+solid = [72, 105]
+deflection = [105, 130]
+load = [130, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "3" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [517, 518.5]
+body_y = [406.2, 463.8]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [512.9, 513.9]
+[table.header_x]
+d = [55, 72]
+solid = [72, 105]
+deflection = [105, 130]
+load = [130, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "4" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [517, 518.5]
+body_y = [319.8, 406.2]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [512.9, 513.9]
+[table.header_x]
+d = [55, 72]
+solid = [72, 105]
+deflection = [105, 130]
+load = [130, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "5" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [517, 518.5]
+body_y = [218.9, 319.8]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [512.9, 513.9]
+[table.header_x]
+d = [55, 72]
+solid = [72, 105]
+deflection = [105, 130]
+load = [130, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "6" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [517, 518.5]
+body_y = [113.5, 218.9]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [512.9, 513.9]
+[table.header_x]
+d = [55, 72]
+solid = [72, 105]
+deflection = [105, 130]
+load = [130, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "8" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [507, 508]
+body_y = [406.1, 496.9]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.6, 503.6]
+[table.header_x]
+d = [222, 241]
+solid = [241, 272]
+deflection = [272, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "10" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [507, 508]
+body_y = [315.4, 406.1]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.6, 503.6]
+[table.header_x]
+d = [222, 241]
+solid = [241, 272]
+deflection = [272, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "12" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [507, 508]
+body_y = [224.7, 315.4]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.6, 503.6]
+[table.header_x]
+d = [222, 241]
+solid = [241, 272]
+deflection = [272, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "13" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [507, 508]
+body_y = [127.5, 224.7]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.6, 503.6]
+[table.header_x]
+d = [222, 241]
+solid = [241, 272]
+deflection = [272, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "14" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [507, 508]
+body_y = [38.6, 127.5]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.6, 503.6]
+[table.header_x]
+d = [222, 241]
+solid = [241, 272]
+deflection = [272, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "16" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [507, 508]
+body_y = [407.0, 497.7]
+body_x = [382, 500]
+shared_distance = 1
+[table.header_bands]
+"L" = [503.0, 504.0]
+[table.header_x]
+d = [390, 409]
+solid = [409, 441]
+deflection = [441, 470]
+load = [470, 500]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "18" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [507, 508]
+body_y = [316.3, 407.0]
+body_x = [382, 500]
+shared_distance = 1
+[table.header_bands]
+"L" = [503.0, 504.0]
+[table.header_x]
+d = [390, 409]
+solid = [409, 441]
+deflection = [441, 470]
+load = [470, 500]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "20" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [507, 508]
+body_y = [225.5, 316.3]
+body_x = [382, 500]
+shared_distance = 1
+[table.header_bands]
+"L" = [503.0, 504.0]
+[table.header_x]
+d = [390, 409]
+solid = [409, 441]
+deflection = [441, 470]
+load = [470, 500]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "22" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [507, 508]
+body_y = [134.8, 225.5]
+body_x = [382, 500]
+shared_distance = 1
+[table.header_bands]
+"L" = [503.0, 504.0]
+[table.header_x]
+d = [390, 409]
+solid = [409, 441]
+deflection = [441, 470]
+load = [470, 500]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2530
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WL", D = "27" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [507, 508]
+body_y = [58.9, 134.8]
+body_x = [382, 500]
+shared_distance = 1
+[table.header_bands]
+"L" = [503.0, 504.0]
+[table.header_x]
+d = [390, 409]
+solid = [409, 441]
+deflection = [441, 470]
+load = [470, 500]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "3" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [587.2, 650.7]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "4" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [476.1, 587.2]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "5" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [365.0, 476.1]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "6" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [245.9, 365.0]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "8" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [138.1, 245.9]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "10" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [539.6, 650.7]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "12" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [428.5, 539.6]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "13" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [309.4, 428.5]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "14" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [201.6, 309.4]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "16" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [539.6, 650.7]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "18" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [444.3, 539.6]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "20" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [349.1, 444.3]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "22" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [253.8, 349.1]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2531
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WF", D = "27" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [177.8, 253.8]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.5, 658.5]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "3" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [507, 510]
+body_y = [453.7, 496.9]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.5, 503.5]
+[table.header_x]
+d = [55, 72]
+solid = [72, 113]
+deflection = [113, 135]
+load = [135, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "4" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [507, 510]
+body_y = [396.1, 453.7]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.5, 503.5]
+[table.header_x]
+d = [55, 72]
+solid = [72, 113]
+deflection = [113, 135]
+load = [135, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "5" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [507, 510]
+body_y = [295.3, 396.1]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.5, 503.5]
+[table.header_x]
+d = [55, 72]
+solid = [72, 113]
+deflection = [113, 135]
+load = [135, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "6" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [507, 510]
+body_y = [187.3, 295.3]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.5, 503.5]
+[table.header_x]
+d = [55, 72]
+solid = [72, 113]
+deflection = [113, 135]
+load = [135, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "8" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [46, 20, 208, 680]
+key_x = [190, 208]
+header_y = [507, 510]
+body_y = [89.0, 187.3]
+body_x = [46, 160]
+shared_distance = 1
+[table.header_bands]
+"L" = [502.5, 503.5]
+[table.header_x]
+d = [55, 72]
+solid = [72, 113]
+deflection = [113, 135]
+load = [135, 160]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "10" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [531, 534]
+body_y = [420.1, 520.9]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [222, 241]
+solid = [241, 278]
+deflection = [278, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "12" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [531, 534]
+body_y = [319.3, 420.1]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [222, 241]
+solid = [241, 278]
+deflection = [278, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "13" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [531, 534]
+body_y = [211.3, 319.3]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [222, 241]
+solid = [241, 278]
+deflection = [278, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "14" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [214, 20, 376, 680]
+key_x = [358, 376]
+header_y = [531, 534]
+body_y = [113.0, 211.3]
+body_x = [214, 330]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [222, 241]
+solid = [241, 278]
+deflection = [278, 300]
+load = [300, 330]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "16" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [531, 534]
+body_y = [420.1, 520.9]
+body_x = [382, 498]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [390, 409]
+solid = [409, 446]
+deflection = [446, 470]
+load = [470, 498]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "18" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [531, 534]
+body_y = [319.3, 420.1]
+body_x = [382, 498]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [390, 409]
+solid = [409, 446]
+deflection = [446, 470]
+load = [470, 498]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "20" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [531, 534]
+body_y = [218.5, 319.3]
+body_x = [382, 498]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [390, 409]
+solid = [409, 446]
+deflection = [446, 470]
+load = [470, 498]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "22" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [531, 534]
+body_y = [117.7, 218.5]
+body_x = [382, 498]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [390, 409]
+solid = [409, 446]
+deflection = [446, 470]
+load = [470, 498]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2532
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WM", D = "27" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [382, 20, 546, 680]
+key_x = [528, 546]
+header_y = [531, 534]
+body_y = [33.8, 117.7]
+body_x = [382, 498]
+shared_distance = 1
+[table.header_bands]
+"L" = [526.5, 527.5]
+[table.header_x]
+d = [390, 409]
+solid = [409, 446]
+deflection = [446, 470]
+load = [470, 498]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "3" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [608.1, 650.6]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "4" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [540.0, 608.1]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "5" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [421.0, 540.0]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "6" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [610, 20, 773, 680]
+key_x = [753, 773]
+header_y = [661, 666]
+body_y = [297.4, 421.0]
+body_x = [610, 727]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [617, 640]
+solid = [640, 674]
+deflection = [674, 692]
+load = [692, 727]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "8" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [531.6, 650.7]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "10" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [412.6, 531.6]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "13" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [302.0, 412.6]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "16" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [778, 20, 942, 680]
+key_x = [924, 942]
+header_y = [661, 666]
+body_y = [195.3, 302.0]
+body_x = [778, 895]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [786, 808]
+solid = [808, 843]
+deflection = [843, 860]
+load = [860, 895]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "18" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [548.5, 650.6]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "22" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [446.5, 548.5]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 2533
+pdf_page = 1
+key_template = "{L_printed}"
+row_filter = { type = "WT", D = "27" }
+row_pattern = '\(?\d+\)?\*?'
+key_header = "L"
+region = [947, 20, 1112, 680]
+key_x = [1092, 1112]
+header_y = [661, 666]
+body_y = [365.4, 446.5]
+body_x = [947, 1063]
+shared_distance = 1
+[table.header_bands]
+"L" = [657.8, 658.8]
+[table.header_x]
+d = [955, 977]
+solid = [977, 1012]
+deflection = [1012, 1030]
+load = [1030, 1063]
+[table.columns]
+"d" = "d"
+"solid" = "solid"
+"deflection" = "deflection"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from type, D and L"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "type"
+reason = "selects the block; the text layer prints it once per block"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "selects the block; pinned against the spring constants in tests/test_misumi_wfspring.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L"
+reason = "L_printed without its asterisk or parentheses (tests/test_misumi_wfspring.py)"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L_printed"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "mark"
+reason = "the asterisk or the parentheses of L_printed (tests/test_misumi_wfspring.py)"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "load"
+reason = "two units in one cell; compared with spring constant x F in tests/test_misumi_wfspring.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "a drawing label or footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "a drawing label or footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "star"
+reason = "a drawing label or footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_tol_long"
+reason = "a drawing label or footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "size_page"
+reason = "a drawing label or footnote, not a table cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "key"
+reason = "a rule for the appearance, not printed"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "solid_wires_over_turns"
+reason = "a rule for the appearance, not printed"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ends.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
