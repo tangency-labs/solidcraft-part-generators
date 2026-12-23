@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "side-slit"
+id = "shqb-side-slit"
 name = "MISUMI side mount shaft support, side slit type"
 license = "CC0-1.0"
 model = "side-slit.sc"

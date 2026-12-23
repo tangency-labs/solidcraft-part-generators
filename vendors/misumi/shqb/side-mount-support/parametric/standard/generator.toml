@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "standard"
+id = "shqb-standard"
 name = "MISUMI side mount shaft support, standard type"
 license = "CC0-1.0"
 model = "standard.sc"
