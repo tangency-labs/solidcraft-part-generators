@@ -1,4 +1,14 @@
 // MISUMI motor joint units for AC servo motors: 2019 US catalog p.811. The checker gives the same words (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn digit(c) { c != "" && "0123456789".contains(c) }
 fn chars(text) {
     let all = [];
@@ -70,14 +80,31 @@ fn describe(code) {
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     desc
 }
-fn value(no, column) { parse_float(table("sizes", no, column).to_string()) }
 fn answer(typ, no) {
     let code = typ + no;
     let params = #{ part_type: typ, size_no: no };
-    for column in ["d", "B1", "B2", "D1", "D2", "D3", "E", "F", "H1", "H2", "J", "K", "L", "N", "T1", "T2", "W1", "W2", "X1",
-                   "X2", "PCD", "d1"] {
-        params[column] = value(no, column);
-    }
+    params["d"] = parse_float(cell("sizes", no, "d"));
+    params["B1"] = parse_float(cell("sizes", no, "B1"));
+    params["B2"] = parse_float(cell("sizes", no, "B2"));
+    params["D1"] = parse_float(cell("sizes", no, "D1"));
+    params["D2"] = parse_float(cell("sizes", no, "D2"));
+    params["D3"] = parse_float(cell("sizes", no, "D3"));
+    params["E"] = parse_float(cell("sizes", no, "E"));
+    params["F"] = parse_float(cell("sizes", no, "F"));
+    params["H1"] = parse_float(cell("sizes", no, "H1"));
+    params["H2"] = parse_float(cell("sizes", no, "H2"));
+    params["J"] = parse_float(cell("sizes", no, "J"));
+    params["K"] = parse_float(cell("sizes", no, "K"));
+    params["L"] = parse_float(cell("sizes", no, "L"));
+    params["N"] = parse_float(cell("sizes", no, "N"));
+    params["T1"] = parse_float(cell("sizes", no, "T1"));
+    params["T2"] = parse_float(cell("sizes", no, "T2"));
+    params["W1"] = parse_float(cell("sizes", no, "W1"));
+    params["W2"] = parse_float(cell("sizes", no, "W2"));
+    params["X1"] = parse_float(cell("sizes", no, "X1"));
+    params["X2"] = parse_float(cell("sizes", no, "X2"));
+    params["PCD"] = parse_float(cell("sizes", no, "PCD"));
+    params["d1"] = parse_float(cell("sizes", no, "d1"));
     let surface = table("types", typ, "surface").to_string() + " frame; " + table("types", typ, "unit_surface").to_string();
     let props = #{ part_number: code, material: table("types", typ, "material"), surface: surface + " support unit",
         motor_thread: table("sizes", no, "M2"), description: describe(code) };
