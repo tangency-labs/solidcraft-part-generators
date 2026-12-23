@@ -24,3 +24,12 @@ key = "{L}"
 grip_l = 'L'
 overall_l = 'L1'
 pitch_p = 'P'
+
+[[rows]]
+designs = ["oval-handle"]
+data = "usast.csv"
+key = "{L}"
+[rows.values]
+grip_l = 'L'
+overall_l = 'L1'
+span_l = 'L2'
