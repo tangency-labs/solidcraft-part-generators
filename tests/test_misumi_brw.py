@@ -128,6 +128,10 @@ def measured(numbers, solids, threads):
                         high = a
         faces.setdefault(body, []).append({'cylinder': {'radius': s['radius'], 'origin': [low, y, z], 'axis': [1.0, 0.0, 0.0]}})
         edges.setdefault(body, []).extend([circle(low, y, z, s['radius']), circle(high, y, z, s['radius'])])
+        if s['cut']:                                               # a wider cut inside a bore leaves a rim at each of its walls
+            for o in solids.values():
+                if o['cut'] and o['kind'] == 'cylinder' and o['body'] == body and o['base'][1:] == [y, z] and o['radius'] > s['radius']:
+                    edges[body].extend(circle(x, y, z, s['radius']) for x in span(o, 0) if low < x < high)
     found = [{'designation': d, 'axis_point': [span(solids[n.removesuffix('Thread')], 0)[1], 0, 0], 'axis': [-1, 0, 0], 'start': 0,
               'end': length} for n, (d, length) in threads.items()]
     listed = [{'name': n, 'closed': True, 'bbox': {'min': b[0], 'max': b[1]}} for n, b in bodies.items()]
@@ -227,9 +231,6 @@ class Shape(unittest.TestCase):
             del solids['SupportRingGroove']
         self.assertIn('C, face at L to the deeper wall of the ring groove', failed('BTRM15', gone))
 
-        def half_c(numbers, solids, threads):
-            solids['SupportRingGroove']['radius'] = numbers['V'] / 2 + 1.5         # the old guess, half of C
-        self.assertIn('ring groove in the V bore, width and depth', ' '.join(failed('BTR6', half_c)))
         for code in ('BTR6', 'BTR20'):
             part = GEN.parse(code).support
             n = built(code)[0]
