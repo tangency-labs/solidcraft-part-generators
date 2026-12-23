@@ -1,0 +1,76 @@
+# Row names are the printed D. `suppress:` cells switch the bores and threads of M; tests/test_misumi_shqb.py compares them with M.
+[[rows]]
+designs = ["standard"]
+data = "standard-sizes.csv"
+key = "{D}"
+codes = ["SHQB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+low_h = "H2"
+hole_pitch = "L1"
+mount_d = "d"
+
+[[rows]]
+designs = ["slit"]
+data = "slit-sizes.csv"
+key = "{D}"
+codes = ["SHYB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+low_h = "H2"
+hole_pitch = "L1"
+mount_d = "d"
+screw_e = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+tap_over = "tap_over"
+
+[[rows]]
+designs = ["side-slit"]
+data = "side-slit-sizes.csv"
+key = "{D}"
+codes = ["SHUB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+low_h = "H2"
+hole_pitch = "L1"
+mount_d = "d"
+screw_e = "E"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+tap_over = "tap_over"
+
+[[rows]]
+designs = ["split"]
+data = "split-sizes.csv"
+key = "{D}"
+codes = ["SHZB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+low_h = "H2"
+hole_pitch = "L1"
+mount_d = "d"
+clearance_d = "d2"
+counterbore_d = "d1"
+counterbore_h = "l"
+slit_c = "C"
+screw_depth = "M_depth"
+tap_over = "tap_over"

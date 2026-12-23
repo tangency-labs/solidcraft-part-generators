@@ -397,6 +397,21 @@ Refused: any size, length, D or T the pages do not print (the refusal names the 
 Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
 of its range, HC on the wide type, and types the page does not print, such as SHSPAN or SHSWK (the refusal names the nearest type).
 
+## misumi.shqb.side-mount-support
+
+`{type}{D}-{H}` or, with the altered mounting height, `{type}{D}-HC{height}`, for example `SHQM16-25`, `SHYS12-30`, `SHUA10-25` or
+`SHZM16-HC35.6`. Source: MISUMI FA catalog 2019 US, pp.322 (standard, with slit) and 323 (side slit, split).
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard: SHQB, SHQM; with slit: SHYB, SHYM, SHYS, SHYA; side slit: SHUB, SHUM, SHUS, SHUA; split: SHZB, SHZM, SHZS, SHZA | pp.322, 323 |
+| D | 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40 | the size tables |
+| H | the heights printed for that D in the table of that shape; the lists differ between the four tables | the size tables |
+| HC | 0.1 mm steps, more than the lowest and less than the highest H of D | Part Number Alterations |
+
+Refused: any D or H the page does not print (the refusal names the printed list and, inside the HC range, the HC code), HC at or outside the ends
+of its range, and types the page does not print, such as SHQS or SHUK (the refusal names the nearest type).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF

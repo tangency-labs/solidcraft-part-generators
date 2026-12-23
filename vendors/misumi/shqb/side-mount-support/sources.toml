@@ -1,0 +1,103 @@
+[[source]]
+id = "S1"
+sha256 = "338cf936f221e7def511da1698ae81f46e02b70194663116b07f2c6d13c3468f"
+catalogue = "MISUMI FA catalog 2019 US: Shaft Supports (Side Mount Type, Machined)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0322.pdf"
+pages = "322 (left page of the PDF: standard type and with slit) and 323 (right page: side slit and split type)"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Standard type, D 8 to 40: listed H, L, H1 as H + a number, H2, T, L1, d and set screw M"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "322 upper table and drawing"
+status = "labelled"
+note = "data/standard-sizes.csv. H and H2 start at the bottom face; H ends at the bore axis, H2 at the mounting hole axes. The set screw thread runs from the top face into the bore, on the middle of L and T."
+
+[[dimension]]
+id = 2
+item = "With slit, D 8 to 40: listed H, L, H1 as H + a number, H2, T, L1, E, d, M and its depth, d2, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "322 lower table and drawing"
+status = "labelled"
+note = "data/slit-sizes.csv. The slit runs from the bore to the top face. In the printed front view the clamp thread is left of the slit and the counterbore opens at the right side face; E is from the bore axis up to the screw axis."
+
+[[dimension]]
+id = 3
+item = "Side slit type, D 8 to 40: listed H, L, H1 as H + a number, H2, T, L1, E, d, M and its depth, d2, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "323 upper table and drawing"
+status = "labelled"
+note = "data/side-slit-sizes.csv. The slit is open to the right in the printed front view, centered on the bore axis; the screw is right of the bore axis at E, counterbored from the top face."
+
+[[dimension]]
+id = 4
+item = "Split type, D 8 to 40: listed H, L, H1 as H + a number, H2, T, L1, d, M and its depth, d2, d1, l and C"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "323 lower table and drawing"
+status = "labelled"
+note = "data/split-sizes.csv. The two screw axes and the two mounting hole axes are one center line each in the front view, and L1 is dimensioned on those lines."
+
+[[dimension]]
+id = 5
+item = "T of the aluminum types, printed in parentheses: 15 for D 18 to 25, 20 for D 30 to 40"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "322 and 323, note below the tables"
+status = "published"
+note = "data/*-sizes.csv T_aluminum; for D 8 to 16 one value, 12, is printed for all materials."
+
+[[dimension]]
+id = 6
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "322 and 323 type tables"
+status = "published"
+note = "data/types.csv. data/not-printed-types.csv names types that are not in these tables and are refused with the nearest one."
+
+[[dimension]]
+id = 7
+item = "Part number form <type><D>-<H> and the alteration <type><D>-HC<height>: 0.1 mm steps, more than the lowest and less than the highest H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "322 and 323 Part Number Example and Part Number Alterations"
+status = "published"
+note = "The alteration boxes show codes of all four types."
+
+[[dimension]]
+id = 8
+item = "Coarse pitch of M4, M6 and M8, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv. The set screw's M is printed as 4 or 6 and read as M4 or M6."
+
+[[dimension]]
+id = 9
+item = "Tap drill past the clamp thread"
+value = "data/*-sizes.csv tap_over"
+source = ["S1"]
+source_text = "drawing, vector strokes"
+page = "322 and 323 drawings"
+status = "approximate"
+note = "Drawn and not dimensioned. PDF points past the thread end: 2.12 (with slit view, data/drawing.csv), 1.84 (side slit and split views). Scaled against every printed length of the same view in that direction (with slit: C, L1, L; side slit and split: H, H1, H2, C, with the lowest H of the row), the smallest result, rounded down to 0.1 mm. The drill point is left out."

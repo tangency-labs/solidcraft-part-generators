@@ -1,0 +1,5 @@
+key,thickness_column,material,surface,accessories,page
+SHUB,T,1045 carbon steel or equivalent,black oxide,1 hex socket head cap screw,323
+SHUM,T,1045 carbon steel or equivalent,electroless nickel plating,1 hex socket head cap screw (stainless steel),323
+SHUS,T,304 stainless steel,none printed,1 hex socket head cap screw (stainless steel),323
+SHUA,T_aluminum,aluminum alloy 6000 series,clear anodize,1 hex socket head cap screw (stainless steel),323
