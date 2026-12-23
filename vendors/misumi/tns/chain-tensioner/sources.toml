@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e487cb1199c2efff1a74cd745584973a11696cc1b198cb67fa20b4e0fdf4d86f"
+catalogue = "MISUMI FA catalog 2019 US: Tensioners / Slide Plates for Tension"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1530.pdf"
+pages = "1530 (left page of the PDF); 1531 is read only to refuse THBS"
+
+[[dimension]]
+id = 1
+item = "Tension pin: V, d, H, W, P and M for D 6, 8, 10, 12, 15, 17 and 20"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1530 Tension Pin Dimension Details"
+status = "published"
+note = "data/link_sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Link bar: B, T, E, G, N, overall length L plus a printed number, the F range per D, and the included screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1530 Part Number table"
+status = "published"
+note = "data/link_sizes.csv; ell_add is the number printed after L in the overall length column, and it equals H/2 + end_add + G on every row."
+
+[[dimension]]
+id = 3
+item = "First hole H/2+3 from the end of the bar, H/2+5 for D 20; Y 7 to 50 and L 30 to 200 in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1530 bar drawing with its footnote, and the Part Number table"
+status = "labelled"
+note = "data/link_sizes.csv (end_add), data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Pin: collar 5 thick, P spigot 3 long, thread end M x 2 behind the collar face; clamp slit 1.5"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1530 Tension Pins drawing and bar drawing"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Width of the retaining ring groove and length of the pin end beyond it"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1530 Tension Pins drawing"
+status = "derived"
+note = "data/link_scaled.csv. Drawn 0.91 and 1.80 PDF points. Scale: the smallest mm per point of the printed lengths along the pin, 3 over 3.39, 5 over 3.39 and M x 2 over 24.0 points; rounded down to 0.1 mm."
+
+[[dimension]]
+id = 6
+item = "Which half of the clamp screw hole is tapped, and the screw axis at the middle of T"
+value = ""
+source = ["S1"]
+source_text = "drawn, without a dimension"
+page = "1530 bar drawing: thread lines on one side of the slit, the N circle in the view from the other side"
+status = "approximate"
+note = "The nominal diameter of the included screw is printed (data/link_sizes.csv, screw)."
+
+[[dimension]]
+id = 7
+item = "Slide plate: A, B, H, F, E, G, T, C and J for D 8, 10 and 12"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1530 SDPT table"
+status = "published"
+note = "data/slide_sizes.csv"
+
+[[dimension]]
+id = 8
+item = "Slide plate hole at A/2 from the tab face, 25.5 for D 10; R0.5 on the far top edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1530 SDPT drawing and its footnote"
+status = "labelled"
+note = "data/slide_sizes.csv (hole_x), data/drawing.csv (slide_edge_r)"
+
+[[dimension]]
+id = 9
+item = "Inner radius at the tab of the slide plate, marked R without a value"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1530 SDPT drawing"
+status = "derived"
+note = "data/slide_scaled.csv. Drawn 2.81 PDF points. Per D, the smallest mm per point over the printed A, B, H, T, D, E, J, G, C and F of that row against their drawn lengths, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 10
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1530 type and accessory tables"
+status = "published"
+note = "data/types.csv"
