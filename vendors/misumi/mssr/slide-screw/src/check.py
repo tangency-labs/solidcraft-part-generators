@@ -121,9 +121,25 @@ def threads_at(threads, designation, axis, center):
             and math.dist([t["axis_point"][i] for i in others], center) < 1e-3]
 
 
-def tapped(rows, label, centers, axis, faces, threads, size, span_wanted, src):
+def reaches(edge, center, axis, under, floor, deeper):
+    """The edge is a circle of less than `under` across around `center`, at `floor` along the axis or past it (`deeper` is +1 or -1)."""
+    points = [edge.get(k) for k in ("start", "mid", "end")]
+    if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points):
+        return False
+    if max(math.dist(p, points[0]) for p in points) < TOL:
+        return False
+    others = [i for i in range(3) if i != axis]
+    radii = [math.dist([p[i] for i in others], center) for p in points]
+    level = points[0][axis]
+    return (max(radii) - min(radii) < TOL and TOL < radii[0] < under / 2 and all(abs(p[axis] - level) < TOL for p in points)
+            and (level - floor) * deeper >= -TOL)
+
+
+def tapped(rows, label, centers, axis, faces, edges, threads, size, span_wanted, floor, deeper, src):
     pattern(rows, f"{label} pattern", centers, bores(faces, axis, size), src)
     for n, center in enumerate(centers):
+        rows.true(f"{label} hole {n + 1} bore reaches the printed thread depth",
+                  any(reaches(e, center, axis, size, floor, deeper) for e in edges), src)
         found = threads_at(threads, f"M{size}", axis, center)
         rows.eq(f"{label} hole {n + 1} M{size} thread", 1, len(found), src)
         got = along(found[0], axis) if len(found) == 1 else [None, None]
@@ -152,12 +168,13 @@ def bracket_rows(rows, part, box, faces, edges, threads):
     half = b["PCD"] / 2
     c, s = half * math.cos(math.radians(30)), half * math.sin(math.radians(30))
     m, m1 = int(b["M"]), int(b["M1"])
-    tapped(rows, "M (face A)", [(i * c, j * s) for i in (1, -1) for j in (1, -1)], 0, faces, threads, m, (0, b["M_depth"]), src)
+    tapped(rows, "M (face A)", [(i * c, j * s) for i in (1, -1) for j in (1, -1)], 0, faces, edges, threads, m, (0, b["M_depth"]),
+           b["M_depth"], 1, src)
     xs = (b["L"] / 2 - b["L1"] / 2, b["L"] / 2 + b["L1"] / 2)
-    tapped(rows, "M1 (top face)", [(x, j * b["W"] / 2) for x in xs for j in (1, -1)], 2, faces, threads, m1,
-           (top - b["M1_depth"], top), src)
+    tapped(rows, "M1 (top face)", [(x, j * b["W"] / 2) for x in xs for j in (1, -1)], 2, faces, edges, threads, m1,
+           (top - b["M1_depth"], top), top - b["M1_depth"], -1, src)
     rows.eq("tapped holes in all", 8, len(threads), src)
-    rows.rows.append((GAP, "tap drill bores, their depth and bottom", "not printed", "-", "", src, "appearance, approximate; never checked"))
+    rows.rows.append((GAP, "tap drill bores, their diameter and floor below the thread", "not printed", "-", "", src, "appearance, approximate; never checked"))
 
 
 def names(part):

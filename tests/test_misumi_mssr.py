@@ -230,6 +230,19 @@ class Shape(unittest.TestCase):
         self.assertTrue(any(name.startswith('M (face A)') for name in failures('MSSRH8', (measurement, faces, edges, far))))
 
 
+    def test_a_bracket_bore_shallower_than_its_thread_fails(self):
+        measurement, faces, edges, threads = build('MSSRH8')
+        for label, axis, floor, way in (('M (face A)', 0, 6.0, -1), ('M1 (top face)', 2, None, 1)):
+            level = floor
+            if level is None:                               # the top face holes: their floor is M1 depth below the top
+                level = measurement['bodies'][0]['bbox']['max'][2] - float(cat.BRACKETS['8']['M1_depth'])
+            moved = [{k: [x + way if i == axis else x for i, x in enumerate(v)] for k, v in e.items()}
+                     if all(abs(v[axis] - level) < 1e-9 for v in e.values()) else e for e in edges['Bracket']]
+            self.assertNotEqual(moved, edges['Bracket'], label)
+            found = failures('MSSRH8', (measurement, faces, {'Bracket': moved}, threads))
+            self.assertIn(f'{label} hole 1 bore reaches the printed thread depth', found)
+
+
 class Codes(unittest.TestCase):
     def same(self, code):
         got = python(code)

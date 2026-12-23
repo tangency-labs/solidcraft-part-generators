@@ -232,6 +232,20 @@ class Checker(unittest.TestCase):
                 self.assertTrue(failed(part, *made), (code, a, b))
 
 
+    def test_an_undercut_outside_the_printed_range_fails(self):
+        code = 'FXHC6-20-F40-MSC4'
+        made = built(code)
+        for key, limit, name in (('g_max', 1.3, 'width g'), ('g_min', 1.4, 'width g'),
+                                 ('f_max', 3.0, 'diameter f'), ('f_min', 3.1, 'diameter f')):
+            part = catalogue.parse(code)
+            printed = part.thread
+
+            class Narrowed(type(part)):
+                thread = property(lambda self, narrowed={**printed, key: str(limit)}: narrowed)
+            part.__class__ = Narrowed
+            self.assertTrue(any(row.startswith(f'undercut {name} within') for row in failed(part, *made)), key)
+
+
 class Recipe(unittest.TestCase):
     def test_studs_and_bores_match_the_data(self):
         for design in catalogue.DESIGNS:

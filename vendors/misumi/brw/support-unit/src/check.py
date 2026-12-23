@@ -124,6 +124,7 @@ def evaluate(part, measurement, faces, edges, threads):
         outline(rows, bodies, faces, edges, ("Support housing",), unit, y0, label, src)
         found = levels(edges.get("Support housing", []), y0, 0, unit.V / 2)
         rows.true(f"{label}V bore through the whole length", bool(found) and [found[0], found[-1]] == level(0, unit.L), src)
+        rows.eq(f"{label}groove walls in the V bore", 2 if unit.C else 0, max(0, len(found) - 2), src, "a ring groove only where C is listed")
         if unit.C:
             walls = found[1:-1]      # where the groove opens in the bore; its own width and depth are not printed
             rows.num(f"{label}C, face at L to the deeper wall of the ring groove", unit.C, unit.L - walls[0] if walls else None, TOL, src)
