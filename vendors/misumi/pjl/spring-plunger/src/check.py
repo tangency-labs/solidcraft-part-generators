@@ -40,7 +40,7 @@ def expected(part):
         planes += [("end of the flats at T", v["t"], -1), ("floor of the tapped hole at L2", v["l2"], -1)]
         flats = [("W pin flats", v["w"] / 2, True, 2, v["t"] / 2)]
     if part.family == "pjr":
-        flats = [("H hex nose pin", v["h"] / 2, True, 6, None), ("B hex socket", v["b"] / 2, False, 6, end - v["socket_h"] / 2)]
+        flats = [("H hex nose pin", v["h"] / 2, True, 6, None), ("B hex socket (scaled depth)", v["b"] / 2, False, 6, end - v["socket_h"] / 2)]
         planes.append(("floor of the hex socket (scaled depth)", end - v["socket_h"], 1))
     return cylinders, planes, flats
 
