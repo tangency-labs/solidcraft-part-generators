@@ -66,7 +66,7 @@
 {"command": "solid.thread", "params": {"faces": [{"body": "Pin", "point": [0.5, 0.8, 0]}], "single_face_selection": true, "designation": "M2", "extent": "length", "length": 3.0, "name": "ThreadM2x3", "from": [-100, 0.8, 0]}},
 {"command": "timeline.suppress", "params": {"feature": "ThreadM2x3", "suppressed": true}},
 {"command": "parameters.change", "params": {"changes": {"pilot_d": "2.15", "tap_depth": "4"}}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Pin", "point": [0.5, 1.075, 0]}], "single_face_selection": true, "designation": "M2.6", "extent": "length", "length": 4.0, "name": "ThreadM26x4", "from": [-100, 1.075, 0]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Pin", "point": [0.5, 1.075, 0]}], "single_face_selection": true, "designation": "M2.6x0.45", "extent": "length", "length": 4.0, "name": "ThreadM26x4", "from": [-100, 1.075, 0]}},
 {"command": "timeline.suppress", "params": {"feature": "ThreadM26x4", "suppressed": true}},
 {"command": "parameters.change", "params": {"changes": {"pilot_d": "2.5", "tap_depth": "5"}}},
 {"command": "solid.thread", "params": {"faces": [{"body": "Pin", "point": [0.5, 1.25, 0]}], "single_face_selection": true, "designation": "M3", "extent": "length", "length": 5.0, "name": "ThreadM3x5", "from": [-100, 1.25, 0]}},

@@ -161,7 +161,8 @@ def evaluate(part, measurement, edges, threads=()):
     rows.eq("threads", 1, len(threads), src)
     one = threads[0] if len(threads) == 1 else {}
     axis, point = one.get("axis"), one.get("axis_point")
-    rows.eq("thread size", part.m, one.get("designation"), src)
+    # M2.6 is in no thread series SolidCraft reads by its size alone, so the recipe gives its pitch.
+    rows.eq("thread size", "M2.6x0.45" if part.m == "M2.6" else part.m, one.get("designation"), src)
     on_axis = bool(axis and point) and abs(abs(axis[0]) - 1) < 1e-9 and math.hypot(point[1], point[2]) < TOL
     rows.true("thread on the pin axis", on_axis, src)
     ends = sorted(point[0] + axis[0] * one[k] for k in ("start", "end")) if on_axis else (None, None)
