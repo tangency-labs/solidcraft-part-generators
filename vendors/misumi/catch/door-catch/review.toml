@@ -3,8 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
 commit = "14ae509d62a23935469725bd17468eedd3bf225d"
-sources_hash = "sha256:6adbeed3007bf6d2e9d8ffc5a611d647ce2218b8a78c6949bd3121370a2b324a"
-method = "Page 3270 rendered and read before the generator's data or notes were opened, then every cell of data/ compared with that reading. The MGCCU drawing was also measured from its vector paths: recess corners, end height and recess floor, end arc. No geometry was built in SolidCraft."
+sources_hash = "sha256:d345e47aa97cbae7840992e6f7659f76e5712ccc97237ce82d9619145aa2e228"
+method = "Page 3270 rendered and read before the generator's data or notes were opened, then every cell of data/ compared with that reading. The MGCCU drawing was also measured from its vector paths: recess corners, end height and recess floor, end arc. No geometry was built in SolidCraft. Afterwards only the note of row 9 in sources.toml changed, to say what the check compares; data/ is unchanged and the hash was updated for that note."
 
 [[row]]
 id = 1

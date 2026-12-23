@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/mgccu.csv`: 1 rows
 - `data/near.csv`: 3 rows
 
-Sources hash: `sha256:6adbeed3007bf6d2e9d8ffc5a611d647ce2218b8a78c6949bd3121370a2b324a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d345e47aa97cbae7840992e6f7659f76e5712ccc97237ce82d9619145aa2e228` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.catch.door-catch",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6adbeed3007bf6d2e9d8ffc5a611d647ce2218b8a78c6949bd3121370a2b324a"
+  "sources_hash": "sha256:d345e47aa97cbae7840992e6f7659f76e5712ccc97237ce82d9619145aa2e228"
 }
 ```
 
