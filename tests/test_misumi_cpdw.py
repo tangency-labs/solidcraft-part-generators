@@ -88,7 +88,8 @@ def built(code):
                 item.update(radius=at(p['diameter']) / 2, base=[at(v) for v in p['base']], axis='XYZ'.index(p['axis']), height=at(p['height']))
             solids[p['name']] = item
         elif kind == 'solid.thread':
-            threads[p['name']] = [p['designation'], p['length']]
+            size, _, pitch = p['designation'].partition('x')      # SolidCraft reports a coarse thread as its size alone
+            threads[p['name']] = [size if float(pitch) == cat.PITCH[size] else p['designation'], p['length']]
     return numbers, solids, threads
 
 
@@ -173,7 +174,7 @@ class Shape(unittest.TestCase):
         self.assertEqual((solids['DiscSingle']['base'][0], solids['DiscSingle']['height']), (10, 4))
         taps = sorted((s['axis'], tuple(s['base'])) for n, s in solids.items() if n.startswith('Tap'))
         self.assertEqual([(a, b[0], abs(b[1 if a == 2 else 2])) for a, b in taps], [(1, 20.5, 9)] * 2 + [(2, 3.5, 9)] * 2)
-        self.assertEqual([t[0] for t in threads.values()], ['M2.5x0.45'] * 4)
+        self.assertEqual([t[0] for t in threads.values()], ['M2.5'] * 4)
 
     def test_cpdd63_followed_by_hand(self):
         numbers, solids, threads = built('CPDD63-15-25')
@@ -216,6 +217,17 @@ class Shape(unittest.TestCase):
         name = [n for n in built('CPDD40-8-14')[1] if n.startswith('Tap') and 'Hub1' in n][0]
         self.assertTrue(any(n.endswith('A from the shaft axis') for n in failed('CPDD40-8-14', move(name, 'base', 1, .5))))
         self.assertTrue(any(n.endswith('A from the shaft axis') for n in failed('CPDD40-8-14', move(name, 'base', 0, 1))))
+
+    def test_a_thread_of_the_wrong_size_or_pitch_fails(self):
+        for wrong in ('M4', 'M3x0.35', 'M3x0.5'):
+            def change(numbers, solids, threads):
+                threads[next(iter(threads))][0] = wrong
+            self.assertTrue(any(n.endswith(': M thread') for n in failed('CPDW32-8-15', change)), wrong)
+
+    def test_the_committed_bores_let_every_configuration_rebuild(self):
+        values = {c['params']['name']: c['params']['expression'] for c in RECIPE if c['command'] == 'parameters.add'}
+        smallest = min(float(cat.bores(typ, size)[0]) for typ in TYPES for size in cat.sizes(typ))
+        self.assertEqual((float(values['d1']), float(values['d2'])), (smallest, smallest))
 
     def test_single_disc_hubs_must_be_turned(self):
         def not_turned(numbers, solids, threads):

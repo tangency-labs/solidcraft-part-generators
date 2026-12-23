@@ -287,13 +287,15 @@ class Shape(unittest.TestCase):
     def test_a_small_change_of_each_dimension_names_its_row(self):
         rows = dict(shaft_d='D shaft bore', height='H mounting face', block_l='L left side', top_h='H1 mounting', thickness='T front face', slit_c='C height', hole_pitch='L1 / 2',
                     base_pitch='L1 / 2', base_pitch_x='T1 / 2', screw_e='E from', clearance_d='d clearance', counterbore_d='d1 counterbore',
-                    counterbore_h='l counterbore', screw_depth='M: floor', base_depth='M1: floor')
+                    counterbore_h='l counterbore', screw_depth='M: bore reaches', base_depth='M1: bore reaches')
         for design, codes in SAMPLES.items():
             for code in codes:
                 _, values, off = parameters(code)
                 for name in values:
                     with self.subTest(code=code, parameter=name):
-                        self.assertIn(rows[name], ' '.join(failed(code, built(design, values | {name: values[name] + .1}, off))))
+                        # a bore may be deeper than its printed thread (the floor is not printed), never shallower: .2 x M below it as drawn
+                        by = -(.2 * GEN.parse(code).spec['M' if name == 'screw_depth' else 'M1'] + .1) if name in ('screw_depth', 'base_depth') else .1
+                        self.assertIn(rows[name], ' '.join(failed(code, built(design, values | {name: values[name] + by}, off))))
 
     def test_mirror_images_fail(self):
         for code in SAMPLES[SIDE]:

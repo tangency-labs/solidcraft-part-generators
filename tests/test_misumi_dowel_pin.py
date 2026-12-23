@@ -237,10 +237,13 @@ class Shape(unittest.TestCase):
     def test_wrong_depth_flat_and_thread_fail(self):
         shape = built("MSTP8-30")
         part = GEN.parse("MSTP8-30")
-        for name, value in (("depth", part.depth + 2), ("thread", "M4x0.7"), ("drill", 3.3), ("d", 9.0)):
+        for name, value in (("depth", part.depth + 2), ("thread", "M4x0.7"), ("d", 9.0)):
             wrong = copy.copy(part)
             setattr(wrong, name, value)
             self.assertTrue(any(r[0] is False for r in checker.evaluate(wrong, *shape).rows), name)
+        wrong = copy.copy(part)
+        wrong.drill = 3.3                          # the tap drill is not printed: a GAP row, never counted
+        self.assertEqual([r[1] for r in checker.evaluate(wrong, *shape).rows if r[0] is False], [])
         no_flat = copy.deepcopy(shape)
         no_flat[0]["bodies"][0]["bbox"]["max"][2] = part.d / 2
         self.assertIn("D less the air vent flat (Z)", failures("MSTP8-30", no_flat))

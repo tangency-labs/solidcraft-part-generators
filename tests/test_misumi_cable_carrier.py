@@ -214,6 +214,26 @@ class Checker(unittest.TestCase):
                 setattr(wrong, other, a)
                 self.assertTrue(failed(part, *model(wrong)), f'{code}: {one} and {other}')
 
+    def test_an_unprinted_plate_or_slit_width_is_never_counted(self):
+        for code in ('SE045F-16-018-10', 'SE14F-2-028-3'):
+            part = catalogue.parse(code)
+            other = copy.copy(part)
+            other.plate += .4
+            self.assertEqual(failed(part, *model(other)), [], code)
+        part = catalogue.parse('SE08F-16-028-4')                 # here the plate is printed
+        other = copy.copy(part)
+        other.plate += .4
+        self.assertTrue(failed(part, *model(other)))
+
+    def test_a_slit_level_on_a_half_hundredth(self):
+        part = catalogue.parse('SZ045F-16-038-6')                # B 12.5, A 9.4: the wall's middle is 11.725
+        for by, wrong in ((1e-12, False), (-1e-12, False), (.006, True)):
+            measurement, faces, edges = model(part)
+            for face in faces:
+                if face.get('plane_normal', [0, 0, 0])[1] and abs(face['centroid'][1]) == 1:
+                    face['centroid'][2] += by
+            self.assertEqual('slit in the inner circumference wall' in failed(part, measurement, faces, edges), wrong, by)
+
     def test_a_wrong_slit_side_or_link_count_fails(self):
         part = catalogue.parse('SE14F-3-048-8')
         for name, value in (('slit', 'inner'), ('links', 9), ('teeth', 3)):

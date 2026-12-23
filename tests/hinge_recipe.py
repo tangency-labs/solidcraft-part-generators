@@ -331,6 +331,7 @@ def volume(body, step=.3):
 def mirrored(faces, edges, box):
     """The same replies for the mirror image in x."""
     turn = lambda p: [-p[0], *p[1:]]
-    return ([{'cylinder': dict(f['cylinder'], origin=turn(f['cylinder']['origin']))} for f in faces],
+    return ([{'cylinder': dict(f['cylinder'], origin=turn(f['cylinder']['origin']))} if 'cylinder' in f else
+             {'plane_normal': turn(f['plane_normal']), 'centroid': turn(f['centroid'])} for f in faces],
             [{k: turn(p) for k, p in e.items()} for e in edges],
             {'min': [-box['max'][0], *box['min'][1:]], 'max': [-box['min'][0], *box['max'][1:]]})

@@ -38,7 +38,8 @@ def tap(thread):
 
 
 def designation(thread):
-    return f"{thread}x{PITCH[thread]:g}"
+    """How SolidCraft names the thread it reports: the size alone for the coarse pitch, a pitch only for a finer one."""
+    return thread
 
 
 def sizes(typ):
