@@ -407,7 +407,8 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             # have a smaller approximate tap drill below the thread.
             radius = radii[-1] if len(radii) == (1 if flange and column_name != 'center' else 2) else None
             drawn = CENTER.get((spec['model'], 'center_thread')) if column_name == 'center' else None
-            if drawn:
+            pocket = drawn and (spec['model'], 'center_pocket_d') in CENTER
+            if pocket:
                 radius = radii[0] if len(radii) == 2 else None      # here the wider wall is the pocket below the thread
             num(name + thread_label, thread, None if radius is None else 2 * radius)
             # The outer flange holes pass through; the middle holes and
@@ -416,10 +417,12 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             expected_floors = 0 if flange and column_name != 'center' else 2
             rows.eq(prefix + name + 'internal floor count', expected_floors, len(depths), source)
             if drawn:
-                want = {k: float(CENTER[spec['model'], k]['value']) for k in ('center_thread', 'center_pocket_d', 'center_pocket_end')}
                 drawn_source = f"{drawn['source']} G99TE24-2410 printed p.{drawn['page']}"
-                note = f"measured from the drawing, +/- {drawn['uncertainty']} mm; not a printed dimension"
-                num(name + 'thread depth', want['center_thread'], z1 - max(depths) if len(depths) == 2 else None, drawn_source, note)
+                how = 'measured from the drawing' if pocket else 'scaled from the view drawn for another size'
+                note = f"{how}, +/- {drawn['uncertainty']} mm; not a printed dimension"
+                num(name + 'thread depth', float(drawn['value']), z1 - max(depths) if len(depths) == 2 else None, drawn_source, note)
+            if pocket:
+                want = {k: float(CENTER[spec['model'], k]['value']) for k in ('center_pocket_d', 'center_pocket_end')}
                 num(name + 'pocket diameter', want['center_pocket_d'], 2 * radii[-1] if len(radii) == 2 else None, drawn_source, note)
                 num(name + 'pocket floor depth', want['center_pocket_end'], z1 - min(depths) if len(depths) == 2 else None, drawn_source, note)
             if flange:
@@ -488,9 +491,6 @@ def block_gaps(part, rows):
     declared_gap(rows, 'block kg', spec['block_kg'], source, 'no cited material density; mass not checked')
     declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
                  'screw head projection not modeled')
-    if part.fields['shape'] == 'W' and (spec['model'], 'center_thread') not in CENTER:
-        declared_gap(rows, 'center hole thread depth', '-', source,
-                     'not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes')
     declared_gap(rows, 'bottom seals', '-', 'S1 G99TE24-2410 printed p.68',
                  'standard protection includes bottom seals; bottom seals are not modeled')
     declared_gap(rows, 'sculpted outline and lower body width', '-', source,

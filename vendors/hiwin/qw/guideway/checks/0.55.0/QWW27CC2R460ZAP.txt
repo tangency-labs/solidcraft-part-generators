@@ -200,7 +200,10 @@ PASS      block 1: mounting column alignment 2                               spe
 PASS      block 1: C column 3                                                spec        40  got    40.0000  +-0.005  [S130 p.130]
 PASS      block 1: mounting column alignment 3                               spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      block 1: mounting pattern centered on block                        spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
-GAP       block 1: center hole thread depth                                  spec         -  got          -           [S130 p.130] DECLARED GAP: not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes
+PASS      block 1: center hole 1 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      block 1: center hole 1 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
+PASS      block 1: center hole 2 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      block 1: center hole 2 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
 PASS      block 1: middle mounting column X                                  spec         0  got    -0.0000  +-0.005  [S130 p.130] Drawn-only: the plan view centers the middle column
 PASS      block 1: side screw axis count                                     spec         2  got          2           [S130 p.130]
 PASS      block 1: side screw hole 1 in the end cap                          spec       yes  got        yes           [S129 p.129]
@@ -267,7 +270,10 @@ PASS      block 2: mounting column alignment 2                               spe
 PASS      block 2: C column 3                                                spec        40  got    40.0000  +-0.005  [S130 p.130]
 PASS      block 2: mounting column alignment 3                               spec         0  got     0.0000  +-0.005  [S130 p.130]
 PASS      block 2: mounting pattern centered on block                        spec         0  got     0.0000  +-0.005  [S130 p.130] Drawn-only: the side view centers C on L
-GAP       block 2: center hole thread depth                                  spec         -  got          -           [S130 p.130] DECLARED GAP: not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes
+PASS      block 2: center hole 1 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      block 2: center hole 1 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
+PASS      block 2: center hole 2 floor count                                 spec         2  got          2           [S130 p.130] Thread end and the floor below it
+PASS      block 2: center hole 2 thread depth                                spec       5.7  got     5.7000  +-0.005  [S130 p.130] scaled from the view drawn for another size, +/- 0.1 mm; not a printed dimension
 PASS      block 2: middle mounting column X                                  spec         0  got    -0.0000  +-0.005  [S130 p.130] Drawn-only: the plan view centers the middle column
 PASS      block 2: side screw axis count                                     spec         2  got          2           [S130 p.130]
 PASS      block 2: side screw hole 1 in the end cap                          spec       yes  got        yes           [S129 p.129]
@@ -299,4 +305,4 @@ PASS      block 2: H1 above rail base                                        spe
 PASS      block 2: N left                                                    spec        19  got    19.0000  +-0.005  [S130 p.130]
 PASS      block 2: N right                                                   spec        19  got    19.0000  +-0.005  [S130 p.130]
 PASS      block 2: within the rail length                                    spec       yes  got        yes           [S120 p.120]
-277/277 passed, 23 declared gaps (GAP rows: shown, not counted)
+285/285 passed, 21 declared gaps (GAP rows: shown, not counted)

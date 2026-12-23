@@ -31,10 +31,14 @@ PASS      Block 1 hole 1 nominal bore depth                                     
 PASS      Block 1 hole 2 nominal bore depth                                             spec        13  got    13.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC; T1 (nominal bore depth)]
 PASS      Block 1 hole 3 nominal bore depth                                             spec        13  got    13.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC; T1 (nominal bore depth)]
 PASS      Block 1 hole 4 nominal bore depth                                             spec        13  got    13.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC; T1 (nominal bore depth)]
-PASS      Block 1 hole 5 opens into the rail channel                                    spec      17.5  got    17.5000  +-0.005  [S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth]
-PASS      Block 1 hole 6 opens into the rail channel                                    spec      17.5  got    17.5000  +-0.005  [S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed; diagnostic opening depth]
-GAP       Block 1 center hole thread depth (body volume mm3 shown)                      spec         0  got 327133.2454           [S17 p.168 end view] DECLARED GAP: The catalog prints no center hole thread depth. Shown value is body volume, not this dimension.
-GAP       Block 1 center hole wider lower bore (body volume mm3 shown)                  spec         0  got 327133.2454           [S17 p.168 end view] DECLARED GAP: Wider lower bore diameter is not printed; omitted. Shown value is body volume, not this dimension.
+PASS      Block 1 hole 5 center thread depth, not printed, scaled                       spec       5.8  got     5.8000  +-0.005  [S17 p.168 front view (data/center-holes.csv)]
+PASS      Block 1 hole 6 center thread depth, not printed, scaled                       spec       5.8  got     5.8000  +-0.005  [S17 p.168 front view (data/center-holes.csv)]
+PASS      Block 1 center bore 1 wider diameter                                          spec        14  got    14.0000  +-0.27   [S17 p.168 front view] Measured from the drawing; not a printed dimension.
+PASS      Block 1 center bore 1 wider bore starts at the thread end                     spec       5.8  got     5.8000  +-0.005  [S17 p.168 front view] Measured from the drawing; not a printed dimension.
+PASS      Block 1 center bore 1 wider bore ends in the rail channel                     spec      17.5  got    17.5000  +-0.005  [S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed]
+PASS      Block 1 center bore 2 wider diameter                                          spec        14  got    14.0000  +-0.27   [S17 p.168 front view] Measured from the drawing; not a printed dimension.
+PASS      Block 1 center bore 2 wider bore starts at the thread end                     spec       5.8  got     5.8000  +-0.005  [S17 p.168 front view] Measured from the drawing; not a printed dimension.
+PASS      Block 1 center bore 2 wider bore ends in the rail channel                     spec      17.5  got    17.5000  +-0.005  [S17 p.168 printed H and HR; drawn clearance 0.3 mm, not printed]
 PASS      Block 1 hole 1 M nominal diameter                                             spec        10  got    10.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC]
 PASS      Block 1 hole 1 center X                                                       spec       -31  got   -31.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC]
 PASS      Block 1 hole 1 center Y                                                       spec       -41  got   -41.0000  +-0.005  [S17 p.168 table (3) RGW-CC/HC]
@@ -77,7 +81,7 @@ PASS      Block 1 pocket 4 width along the rail                                 
 PASS      Block 1 pocket 4 reach past the bore axis                                     spec         7  got     7.0000  +-0.135  [S17 p.168 end and side views] Measured from the drawing; not a printed dimension.
 PASS      Block 1 pocket 4 opens through the side face                                  spec       yes  got        yes           [S17 p.168 end and side views]
 PASS      Block 1 pocket 4 opens through the underside                                  spec       yes  got        yes           [S17 p.168 end and side views]
-GAP       Block 1 block_kg (body volume mm3 shown)                                      spec       2.4  got 327133.2454           [S17 p.168 table (3)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+GAP       Block 1 block_kg (body volume mm3 shown)                                      spec       2.4  got 325368.9269           [S17 p.168 table (3)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
 PASS      Block 1 K1 front axis count                                                   spec         1  got          1           [S17 p.168 table (3)]
 PASS      Block 1 K1 front                                                              spec     30.25  got    30.2500  +-0.005  [S17 p.168 table (3)]
 PASS      Block 1 K2 front axis count                                                   spec         1  got          1           [S17 p.168 table (3)]
@@ -91,4 +95,4 @@ PASS      Block 1 H3 rear                                                       
 PASS      Block 1 G                                                                     spec        12  got    12.0000  +-0.005  [S17 p.168 table (3)]
 PASS      Block 1 G front projection                                                    spec        12  got    12.0000  +-0.005  [S17 p.168 table (3)]
 PASS      Block 1 H2                                                                    spec         9  got     9.0000  +-0.005  [S17 p.168 table (3)]
-89/89 passed, 3 declared gaps (GAP rows: shown, not counted)
+95/95 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -175,19 +175,19 @@ def cap_width(faces, middle, length1, sign, rail_width):
 
 
 def center_hole_rows(rows, part, faces, points, top, bottom):
-    """The middle column of a flange block: a short blind thread, then a wider pocket. T1 is the outer holes' depth."""
-    if (part.model, 'center_thread') not in DETAILS:
-        gap(rows, 'center hole thread depth', '-', 'S130 p.130',
-            'not printed, and the shared view is not drawn at this size; modeled as deep as the outer holes')
-        return
+    """The middle column of a flange block: a short blind thread. Where the size is drawn, a wider pocket follows it."""
+    row = DETAILS[part.model, 'center_thread']
+    drawn = (part.model, 'center_pocket_d') in DETAILS
+    source = f"{row['source']} p.{row['page']}"
+    how = 'measured from the drawing' if drawn else 'scaled from the view drawn for another size'
+    note = f"{how}, +/- {row['uncertainty']} mm; not a printed dimension"
     for index, point in enumerate(points):
-        want = {k: float(DETAILS[part.model, k]['value']) for k in ('center_thread', 'center_pocket_d', 'center_pocket_end')}
-        row = DETAILS[part.model, 'center_thread']
-        source = f"{row['source']} p.{row['page']}"
-        note = f"measured from the drawing, +/- {row['uncertainty']} mm; not a printed dimension"
         depths = floor_depths(faces, point[0], point[1], 1, top, bottom) if point else []
-        rows.eq(f'center hole {index+1} floor count', 2, len(depths), source, 'Thread end and pocket floor')
-        rows.num(f'center hole {index+1} thread depth', want['center_thread'], depths[0] if len(depths) == 2 else None, TOL, source, note)
+        rows.eq(f'center hole {index+1} floor count', 2, len(depths), source, 'Thread end and the floor below it')
+        rows.num(f'center hole {index+1} thread depth', float(row['value']), depths[0] if len(depths) == 2 else None, TOL, source, note)
+        if not drawn:
+            continue
+        want = {k: float(DETAILS[part.model, k]['value']) for k in ('center_pocket_d', 'center_pocket_end')}
         rows.num(f'center hole {index+1} pocket floor depth', want['center_pocket_end'], depths[1] if len(depths) == 2 else None, TOL, source, note)
         wide = sorted(2 * c['radius'] for c in hole_cylinders(faces)
                       if point and abs(c['axis'][2]) > .999 and abs(c['origin'][0] - point[0]) < TOL

@@ -54,6 +54,8 @@ PASS      block 1 left side wall inset below T, seen from the nipple end (+Y)   
 PASS      block 1 left step slope, distance from the drawn line (+Y)                    spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 1 left (+Y) bottom chamfer, distance from the drawn line                spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 1 right (-Y) bottom chamfer, distance from the drawn line               spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
+PASS      block 1 center holes with a floor                                             spec         2  got          2           [S185, G99TE24-2410 (2024), printed p.185, end view drawn for size 35; scaled, not a printed dimension]
+PASS      block 1 center thread depth                                                   spec      10.2  got    10.2000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view drawn for size 35; scaled, not a printed dimension]
 PASS      block 1 T1                                                                    spec        17  got    17.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 K1                                                                    spec     27.75  got    27.7500  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 1 K2                                                                    spec      12.5  got    12.5000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
@@ -95,6 +97,8 @@ PASS      block 2 left side wall inset below T, seen from the nipple end (+Y)   
 PASS      block 2 left step slope, distance from the drawn line (+Y)                    spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 2 left (+Y) bottom chamfer, distance from the drawn line                spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
 PASS      block 2 right (-Y) bottom chamfer, distance from the drawn line               spec         0  got     0.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view; measured from the drawing, not a printed dimension]
+PASS      block 2 center holes with a floor                                             spec         2  got          2           [S185, G99TE24-2410 (2024), printed p.185, end view drawn for size 35; scaled, not a printed dimension]
+PASS      block 2 center thread depth                                                   spec      10.2  got    10.2000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185, end view drawn for size 35; scaled, not a printed dimension]
 PASS      block 2 T1                                                                    spec        17  got    17.0000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 K1                                                                    spec     27.75  got    27.7500  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
 PASS      block 2 K2                                                                    spec      12.5  got    12.5000  +-0.005  [S185, G99TE24-2410 (2024), printed p.185]
@@ -105,4 +109,4 @@ PASS      block 2 maximum L with screw heads and seal lips                      
 PASS      block 2 front end seal t1                                                     spec       3.6  got     3.6000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 PASS      block 2 rear end seal t1                                                      spec       3.6  got     3.6000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 GAP       block 2 block mass kg                                                         spec      5.43  got          -           [S185, G99TE24-2410 (2024), printed p.185] DECLARED GAP: the catalog states no density; rollers and internal passages are omitted
-103/103 passed, 3 declared gaps (GAP rows: shown, not counted)
+107/107 passed, 3 declared gaps (GAP rows: shown, not counted)

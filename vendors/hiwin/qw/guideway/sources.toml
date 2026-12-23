@@ -4662,7 +4662,7 @@ value = "8; 11; 12"
 status = "measured"
 source = ["S130"]
 page = "130, front view (QWW21CC, QWW27CC, QWW35CC), drawn at size 35"
-note = "Hidden lines at the center plane, scaled with W = 120 and H = 35; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (14) is the depth of the outer holes only. QWW21CC and QWW27CC share the drawing and have no center depth of their own."
+note = "Hidden lines at the center plane, scaled with W = 120 and H = 35; uncertainty 0.1 mm. Measured from the drawing; not a printed dimension. T1 (14) is the depth of the outer holes only. QWW21CC and QWW27CC share the drawing; theirs are scaled (id 525)."
 
 [[dimension]]
 id = 522
@@ -4690,3 +4690,12 @@ status = "measured"
 source = ["S129", "S130"]
 page = "129 and 130, front views"
 note = "Vector outline of the front views: the left side line jogs in below T (0.3 mm on the drawn QWH sizes, rounded at the flange edge of QWW blocks), the right side line runs straight from the top chamfer to the bottom chamfer. The corner chamfers of the side walls (top corners and, on the right, the lower flange edge) are 0.66 pt on the QWW17CC view (1.33 pt/mm: 0.5 mm) and on the size-35 view 0.94 pt (0.9345 pt/mm, W = 120: from x 277.27 to 276.33 pt, y 508.43 to 509.36 at the top and 520.58 to 521.51 at the flange edge: 1.0 mm). The size-35 view is also labeled QWW21CC and QWW27CC but is not drawn at their size; they take 0.5 mm, as drawn on the square blocks of their size (p.129) and on QWW17CC. Uncertainty 0.25 mm on the size-35 view (half a stroke). The step depth itself is the drawn section (data/sections.csv s_e2x). Drawn, not printed dimensions."
+
+[[dimension]]
+id = 525
+item = "QWW21CC and QWW27CC center-row thread depth, mm (data/flange-details.csv)"
+value = "4.5; 5.7"
+source = ["S130"]
+page = "130, front view drawn at size 35"
+status = "derived"
+note = "No depth is printed and the view is drawn for another size. The drawn depth is scaled by every printed height of the same figure (side view included where it is drawn at the same scale; widths do not count), the smallest result is taken and rounded down to 0.1 mm."

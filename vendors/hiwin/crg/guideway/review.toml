@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "11d2c03e735819019eb6d48052e6b84c317edae3"
-sources_hash = "sha256:807d151e7f540635a04fe4469dd4856719e418b2cf20f369af14f62c6f2e91ac"
+sources_hash = "sha256:eaf852051558598fb54798b90b670e72f3080873d5d83212ccde4691eedcb93a"
 method = "Rendered the cited pages 173, 174, 179, 182, 183, 184 and 185 of the cited PDF and read the page images; compared every data cell with the printed tables by eye, and again with tools/table-check (text layer). Measured the size 35 end views on pp.183-185 from the PDF line coordinates (1.0353, 1.0084 and 1.0024 pt per mm) and laid every rail and channel vertex and edge on the drawn lines. Recomputed the channel offset for all sizes. The catalog draws the end view at one size only, so the shape at other sizes is scaled, not read. No model was built. A later reading, by an AI reviewer who made neither the generator nor the 0.2.0 change, took rows 79, 80, 81 and 84: the end views of pp.183-185 were read and measured on the page vectors, with left and right as seen looking at the grease nipple end, before the data, recipe or checker were opened; the placement in the crg-block recipe and checker was then followed by reading them. Also read: the changed note of row 35. No model was built. A later reading of pp.183-185 by the same later reviewer took rows 80, 81 and 85, with the values written down from the page before the data was opened, and evaluated the crg-block body section for CRGH35, CRGL35 and CRGW35. No model was built."
 
 [[row]]
@@ -430,3 +430,8 @@ note = "p.185 end view at 1.0024 pt/mm: M10 thread drawn to 7.8 mm below the top
 id = 85
 verdict = "agree"
 note = "pp.183-185: the left line runs 0.5 mm in over 0.5 mm down, Z 43 to 42.5 on p.183 and p.184, 36 to 35.5 on p.185. left-step.csv gives those heights at size 35, and the readers send ls and ld that put the body section on them for CRGH35, CRGL35 and CRGW35."
+
+[[row]]
+id = 86
+verdict = "corrected"
+note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. CRGW15 3.1 (H2), 20 2.6, 25 3.7, 30 4.5, 45 8.6, 65 9.2 (H3), 55 10.2 (T1). The smallest dimension comes from the side view of the same figure (H3), drawn at the same scale from the same top face, not from the end view that draws the hole."

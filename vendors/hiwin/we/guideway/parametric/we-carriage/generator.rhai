@@ -177,6 +177,14 @@ fn rail_parameters(part, total_l, total_max, params) {
     #{ params: params, variant: part.mounting + blocks }
 }
 
+fn center_note(model) {
+    if model == "WEW17CC" { return " The two center-row threads are 3.5 mm deep: measured from the drawing; not a printed dimension."; }
+    if model == "WEW27CC" { return " The two center-row threads are 5.6 mm deep: measured from the drawing; not a printed dimension."; }
+    if model == "WEW21CC" { return " The two center-row threads are 4.1 mm deep: scaled from the drawing of another size, may differ from the real block."; }
+    if model == "WEW35CC" { return " The two center-row threads are 5.6 mm deep: scaled from the drawing of another size, may differ from the real block."; }
+    if model == "WEW50CC" { return " The two center-row threads are 9.7 mm deep: scaled from the drawing of another size, may differ from the real block."; }
+    ""
+}
 fn resolve(fields) {
     let shape = fields.shape.to_upper();
     let tail = fields.code_tail.to_upper();
@@ -205,6 +213,7 @@ fn resolve(fields) {
         params.block_y = "0";
     }
     description += " Sculpted outline, raceways not modeled; seal and scraper profiles are appearance, approximate; nipple, ports and screw recesses are appearance, approximate. Not made, endorsed or checked by HIWIN.";
+    description += center_note(part.model);
     let configuration = part.model + "_" + variant;
     if options.protection == "ZZ" || options.protection == "KK" {
         configuration += "_scraper";
