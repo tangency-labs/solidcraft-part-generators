@@ -6,18 +6,16 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `hblfsn5-cast-bracket`: `{stem}[\-{tail}]`; prefixes: `HBLFSNF5`, `HBLFSN5`, `HBLFSNB5`, `HBLFSNM5`, `CHBLFSN5`, `HBLFSNK5`, `HBLFSNE5`, `HBLFSSW5`, `HBLFSSWB5`, `HBLFSDK5`, `HBLFSDW5`, `HBLFSD5`, `HBLFSL5`, `HBLFSLB5`, `HBLFSLM5`, `HBLFSNT5`, `HABL5`.
-- `hblfsn5-cast-bracket`: `{stem}{joined}`; prefixes: `HBLFSNF5`, `HBLFSN5`, `HBLFSNB5`, `HBLFSNM5`, `CHBLFSN5`, `HBLFSNK5`, `HBLFSNE5`, `HBLFSSW5`, `HBLFSSWB5`, `HBLFSDK5`, `HBLFSDW5`, `HBLFSD5`, `HBLFSL5`, `HBLFSLB5`, `HBLFSLM5`, `HBLFSNT5`, `HABL5`.
+- `hblfsn5-cast-bracket`: `{stem}[\-{tail}]`; prefixes: `HBLFSNF5`, `HBLFSN5`, `HBLFSNB5`, `HBLFSNM5`, `CHBLFSN5`, `HBLFSNK5`, `HBLFSNE5`, `HBLFSSW5`, `HBLFSSWB5`, `HBLFSDK5`, `HBLFSDW5`, `HBLFSD5`, `HBLFSL5`, `HBLFSLB5`, `HBLFSLM5`, `HBLFSNT5`, `HABL5`, `HBLFUD5`.
+- `hblfsn5-cast-bracket`: `{stem}{joined}`; prefixes: `HBLFSNF5`, `HBLFSN5`, `HBLFSNB5`, `HBLFSNM5`, `CHBLFSN5`, `HBLFSNK5`, `HBLFSNE5`, `HBLFSSW5`, `HBLFSSWB5`, `HBLFSDK5`, `HBLFSDW5`, `HBLFSD5`, `HBLFSL5`, `HBLFSLB5`, `HBLFSLM5`, `HBLFSNT5`, `HABL5`, `HBLFUD5`.
 - `hblfsn5-nut-fixing-bracket`: `{stem}[\-{tail}]`; prefixes: `HBLFSR5`.
 - `hblfsn5-nut-fixing-bracket`: `{stem}{joined}`; prefixes: `HBLFSR5`.
-- `hblfsn5-thick-bracket`: `{stem}[\-{tail}]`; prefixes: `HBLFUD5`.
-- `hblfsn5-thick-bracket`: `{stem}{joined}`; prefixes: `HBLFUD5`.
 
 ## Based on
 
@@ -38,7 +36,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 5 | HBLFSSW5, HBLFSSWB5 and HBLFSDW5 legs, width, foot thickness, holes, tab heights | 45, 38, 20 (40), 5, dia 5.2, 22, 37, 10, 30, 12, 12, 0.8, 0.8 | S2 | 2694 and 2695 isometrics and side views | labelled |
 | 6 | HBLFSD5 and HBLFSDK5 legs, width, foot thickness, holes, tab height | 30, 30, 40 (10 + 20 + 10), 4.5, dia 5.2, 10, 18, 18, 12, 12, 1 | S2 | 2694 isometric and side views | labelled |
 | 7 | HBLFSDK5: tabs behind the upright only |  | S3 | 2-541 HBLFSDK5 Side View (Without Tab on the lower side) | labelled |
-| 8 | HBLFUD5 legs, width, foot thickness, holes, tab height | 56, 56, 34 (7 + 20 + 7), 9, dia 5.5, 41, 0.8 | S2 | 2695 isometric and side view | labelled |
+| 8 | HBLFUD5 not made: hollow back of unshown width, M5 threads without a depth |  | S2 | 2695 isometric and side view | labelled |
 | 9 | Mass, applicable screws and nuts, allowable load, material, surface treatment |  | S1;S2 | 2692 and 2693 tables (S2: 2694 and 2695) | published |
 | 10 | Alteration codes and the brackets they apply to | C, SET, SST, SEU, SSU, SEP, SSP, SEC | S1;S2 | 2693 alteration tables (S2: 2695) | published |
 | 11 | Unprinted walls, ribs, free edges, tab places and lengths |  | S1;S2 | 2692 and 2693 figures (S2: 2694 and 2695) | measured |
@@ -49,24 +47,22 @@ Data tables (every row cites a source id and page):
 - `data/cast.csv`: 9 rows
 - `data/cast_scaled.csv`: 9 rows
 - `data/near.csv`: 10 rows
-- `data/not_made.csv`: 5 rows
+- `data/not_made.csv`: 6 rows
 - `data/nut_fixing.csv`: 1 rows
 - `data/nut_fixing_scaled.csv`: 1 rows
 - `data/tabs.csv`: 9 rows
-- `data/thick.csv`: 1 rows
-- `data/thick_scaled.csv`: 1 rows
-- `data/types.csv`: 15 rows
+- `data/types.csv`: 14 rows
 
-Sources hash: `sha256:1574a4ac689a84ea24d0d29f6cb95bbf4effdeaf15adc16b592298eb54192613` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e3c90a6c4f484b5f4be084efadd26e8aab2e757ce41878d2f2af25032a399439` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (8 rows agree, 3 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -76,9 +72,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Side wall thickness, the middle rib of HBLFSDW5, the free edge between the two tips and the tip heights are not printed: scaled from the figure, rounded down to 0.1 mm (approximate).
 - Upright thickness is printed on HBLFSNF5 only; on the others it is scaled from the figure (approximate).
 - The place and length of the tabs along the legs are scaled from the figure. The tab width is printed on HBLFSR5 only (6); 6 is chosen for the other brackets (approximate). Tab height is printed.
-- HBLFSR5: the slot, the long tab and the end tabs of the upright, and the end tabs of the foot, are scaled from the figure (approximate). Its foot slot is printed.
-- HBLFUD5: the hollow in the back of the bracket is left out, because its width is not shown; the diagonal and the tip cuts are scaled from the figure (approximate).
-- The C alteration is one M5 thread through each outer side wall. Coarse pitch and the 4.2 tap drill are chosen, they are not printed. On HBLFUD5 the threads are stated in the part properties only: no depth is printed.
+- HBLFSR5: the slot, the long tab and the end tabs of the upright, and the end tabs of the foot, are scaled from the figure (approximate). Its foot slot is printed; the upright slot ends at a scaled 23.0, not at the foot's 22.3.
+- The C alteration is one M5 thread through each outer side wall. Coarse pitch and the 4.2 tap drill are chosen, they are not printed.
 - HBLFSDK5: that the foot has no tabs comes from the 2014 catalog, p.2-541; the 2019 US page does not show its side view.
 - Casting draft, rounds and reliefs without a printed size are left out. Screw and nut sets are accessories and are not part of the solid.
 - Mass is a declared gap; material and surface treatment are stated as printed and never checked.
@@ -90,7 +85,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblfsn5.tabbed-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1574a4ac689a84ea24d0d29f6cb95bbf4effdeaf15adc16b592298eb54192613"
+  "sources_hash": "sha256:e3c90a6c4f484b5f4be084efadd26e8aab2e757ce41878d2f2af25032a399439"
 }
 ```
 
