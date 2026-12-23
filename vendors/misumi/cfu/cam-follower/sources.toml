@@ -63,10 +63,10 @@ note = "data/scaled.csv plate_d. 34.73 pt over 53.49 pt."
 
 [[dimension]]
 id = 6
-item = "Grease hole depth, scaled: drawn depth 7.46 pt against every printed dimension of the same figure, smallest result per size, rounded down to 0.1 mm"
+item = "Grease hole depth, scaled: drawn depth 7.46 pt against every printed length of the same figure along the axis (L, B1, B, l), smallest result per size, rounded down to 0.1 mm"
 value = ""
 source = ["S1"]
 source_text = "drawing, scaled"
 page = "1070 crown drawing, no seal (flat drawing gives the same depth)"
 status = "derived"
-note = "data/scaled.csv hole_h. Drawn L 62.91, B1 23.79, B 21.07, l 22.4, D 53.49, d 19.29 and d1 6.43 pt."
+note = "data/scaled.csv hole_h. Drawn L 63.02, B1 23.79, B 21.07 and l 22.51 pt. Diameters are not compared: they run across the axis, and the stud of one d has one hole depth."
