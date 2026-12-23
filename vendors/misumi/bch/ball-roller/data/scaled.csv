@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+T_body,30.4,BCHT: length of the D body from the stud face (not printed; scaled from the BCHT drawing),S1,1201,approximate
+Y_flange_t,1.7,BCHY: thickness of the flange (not printed; scaled),S1,1201,approximate
+Y_hole,5.2,BCHY: diameter of the two holes 2-a (a is not printed; scaled),S1,1201,approximate
+Y_width,50.2,BCHY: width of the flange across the holes axis (not printed; scaled),S1,1201,approximate
+H_flange_t,5.5,BCHH: thickness of the flange (not printed; scaled),S1,1201,approximate

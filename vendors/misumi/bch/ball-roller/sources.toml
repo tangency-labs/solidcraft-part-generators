@@ -1,0 +1,96 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c08248e5b33008c5fa24867b2b852c29e44d3563b7106ba0217dcf21610af7b5"
+catalogue = "MISUMI FA catalog 2019 US: Ball Roller Units; Ball Rollers / Press Formed Ball Rollers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1200.pdf"
+pages = "1200-1201 (one spread); _001 and _002 do not exist"
+
+[[source]]
+id = "S2"
+sha256 = "42437f1afa89cccf387f3bbec5c33657b8cf2c42215e325cb64f8073d525dde5"
+catalogue = "MISUMI FA catalog 2019 US: Ball Rollers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1198.pdf"
+pages = "1198 (left page of the spread): the BCHL16 and BCHA24 rows"
+
+[[dimension]]
+id = 1
+item = "Stud type table: D, D1, d, h1, h2, F1, thread"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1201"
+status = "published"
+note = "data/studs.csv; h1 is ball top to stud face, F1 ball top to front face"
+
+[[dimension]]
+id = 2
+item = "Press formed table: D, D1, D2, d, H, h, h1, P, spring movement"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1201"
+status = "published"
+note = "data/press.csv; a of 2-a is not printed"
+
+[[dimension]]
+id = 3
+item = "Screw mounted and threaded stud table: D, D1, d, G, B, h1, h2, F1, F2"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1201"
+status = "published"
+note = "data/screw.csv"
+
+[[dimension]]
+id = 4
+item = "Units: lengths, number of rollers, frame 40 x 25, 50 pitch, 26 hole span, 6 and 9.5 x 15 mounting holes, hole positions, bore 24, overall 45.3 and 31.8"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1200"
+status = "labelled"
+note = "data/units.csv, unit_frames.csv, hole_positions.csv; 25 + 15 + 5.3 = 45.3 and 25 + 1.5 + 5.3 = 31.8"
+
+[[dimension]]
+id = 5
+item = "Rollers of the units: BCHL16 and BCHA24 rows"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1198"
+status = "published"
+note = "data/hex_roller.csv, press_roller.csv; p.1200 names them"
+
+[[dimension]]
+id = 6
+item = "Drawing labels: slot 1.5 x 1.5, holes 3.5 and 4.5, stud M8 of BCHH"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1201"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Lengths and widths without a printed size"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1201"
+status = "approximate"
+note = "data/scaled.csv: the smallest result against every printed length of the figure, rounded down to 0.1"
+
+[[dimension]]
+id = 8
+item = "Lip height of BCHW and BCHY"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1201"
+status = "approximate"
+note = "H - h - h1: the h1 arrows are on the lip, but the drawings are to scale and show the ball standing h1 out (BCHW drawn at No. 20: lip 1.0, ball 2.8)"

@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+slot_w,1.5,width of the slot in the stud end of BCHG BCHO BCHH,S1,1201,labelled
+slot_depth,1.5,depth of that slot,S1,1201,labelled
+hole_c,3.5,diameter of the two holes of BCHC,S1,1201,labelled
+hole_e,4.5,diameter of the two holes of BCHE,S1,1201,labelled
+stud_h,8,thread size M8 of the BCHH stud,S1,1201,labelled

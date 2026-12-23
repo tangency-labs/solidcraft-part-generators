@@ -1,0 +1,82 @@
+id = "misumi.bch.ball-roller"
+name = "MISUMI ball rollers and ball roller units (BCHG to BCHH, BUHL, BUHA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BCHH50"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball roller", "Ball transfer unit", "Ball caster", "Ball roller unit", "BCHG", "BCHY", "BUHL", "BUHA"]
+keywords = ["ball roller", "ball transfer", "conveyor", "roller", "ball caster"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stud-roller"
+generator  = "stud-roller"
+pattern    = '^(?P<type>BCH[GOTH])(?P<no>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BCHG24", "BCHO32", "BCHT42", "BCHH50"]
+negative_examples = ["BCHG", "BCHL16", "BCHA24"]
+
+[[declares.matches]]
+id         = "press-roller"
+generator  = "press-roller"
+pattern    = '^(?P<type>BCH[WY])(?P<no>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BCHW20", "BCHW26", "BCHY69"]
+negative_examples = ["BCHW", "BCHM10", "BCHP18"]
+
+[[declares.matches]]
+id         = "flange-roller"
+generator  = "flange-roller"
+pattern    = '^(?P<type>BCH[CE])(?P<no>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BCHC40", "BCHE55"]
+negative_examples = ["BCHC", "BCHF27", "BCSB8"]
+
+[[declares.matches]]
+id         = "unit-hex"
+generator  = "unit-hex"
+pattern    = '^(?P<type>BUHL)(?P<no>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BUHL200", "BUHL400", "BUHL600"]
+negative_examples = ["BUHL", "BUHA200"]
+
+[[declares.matches]]
+id         = "unit-press"
+generator  = "unit-press"
+pattern    = '^(?P<type>BUHA)(?P<no>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["BUHA200", "BUHA400", "BUHA600"]
+negative_examples = ["BUHA", "BUHL200"]
+
+[inputs]
+part_type = { choices = ["BCHG", "BCHO", "BCHT", "BCHW", "BCHY", "BCHC", "BCHE", "BCHH", "BUHL", "BUHA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The sub balls, spacers, springs and inner parts are not modeled: the body is solid with a seat the size of the main ball. Rounded and chamfered edges, seams, grooves and the hex chamfer of the BCHL rollers are not drawn (appearance, approximate).",
+  "BCHW and BCHY: p.1201 puts the h1 arrows on the lip below the ball, but its drawings, which are to scale, show the lip H - h - h1 high and the ball standing h1 out of it. The lip is drawn as scaled and the ball stands h1 out (our reading).",
+  "BCHT: the length of the D body (30.4) is not printed and is scaled from the drawing. The lip is a plain cylinder of D1.",
+  "BCHY: the flange thickness (1.7), the flange width across the hole axis (50.2), the hole diameter 2-a (5.2; a is not printed) are scaled from the drawings, and the outline of the flange is appearance.",
+  "BCHH: the flange thickness (5.5) is not printed and is scaled from the drawing.",
+  "BCHC and BCHE: the lip is a plain cylinder of D1 (the drawing tapers it, no angle printed) and the dome behind the flange is a spherical cap with the printed base B and height h2.",
+  "Stud ends are square; the turned relief at the root of a stud is not drawn. The BCHG, BCHO and BCHH slot is drawn in one orientation.",
+  "BUHL: the studs carry the M16 coarse thread of BCHL16 (p.1198). The holes they screw into are not labeled on p.1200 and are drawn as plain bores of the stud diameter; how far each roller is screwed in is taken from the printed 45.3. BUHA: the frame bores are through at the printed 24.",
+  "Press-fit limits, tolerances, allowable loads, spring travel, materials and surface treatment are not geometry: nominal values are drawn."
+]

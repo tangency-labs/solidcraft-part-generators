@@ -166,3 +166,17 @@ stepped), 254 (one end stepped, the plain end tapped) and 272 (ring grooves). Th
 | NWC | no groove at the right end | p.272 |
 
 Refused as not modeled: the precision types (`V` prefix), every other alteration, and threads whose bores would meet or run into the step.
+
+## misumi.bch.ball-roller
+
+`{type}{No.}` for a ball roller, for example `BCHG24`, and `{type}{length}` for a ball roller unit, for example `BUHL400`. Source:
+MISUMI FA catalog 2019 US, pp.1200 and 1201.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BCHG, BCHO, BCHT, BCHW, BCHY, BCHC, BCHE, BCHH, BUHL, BUHA | pp.1200, 1201 |
+| No. | BCHG 24; BCHO 32; BCHT 42; BCHW 20, 26; BCHY 69; BCHC 40; BCHE 55; BCHH 50 | p.1201 tables |
+| length | 200, 400, 600 (BUHL and BUHA) | p.1200 table |
+
+Refused: any No. or length the page does not print for that type; the refusal names the printed list. A leading zero is refused with
+the code without it.

@@ -1,0 +1,117 @@
+# Which data cell each configuration value of the ball roller designs stands for (tools/row-check).
+[[rows]]
+designs = ["stud-roller"]
+match = "BCH[GO]\\d+"
+data = "studs.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "h1"
+F1 = "F1"
+core_len = "h1 - F1"
+core_d = "D"
+nose_len = "0"
+nose_d = "0"
+flange_x = "0"
+flange_t = "0"
+flange_d = "0"
+stud_len = "h2"
+
+[[rows]]
+designs = ["stud-roller"]
+match = "BCHT\\d+"
+data = "studs.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "h1"
+F1 = "F1"
+core_len = 'cell("scaled.csv", "value", "key", "T_body")'
+core_d = "D"
+nose_len = 'h1 - F1 - cell("scaled.csv", "value", "key", "T_body")'
+nose_d = "D1"
+flange_x = "0"
+flange_t = "0"
+flange_d = "0"
+stud_len = "h2"
+
+[[rows]]
+designs = ["stud-roller"]
+match = "BCHH\\d+"
+data = "screw.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "h1"
+F1 = "F1"
+core_len = 'F2 - cell("scaled.csv", "value", "key", "H_flange_t")'
+core_d = "B"
+nose_len = "h1 - F1 - F2"
+nose_d = "D1"
+flange_x = 'F2 - cell("scaled.csv", "value", "key", "H_flange_t")'
+flange_t = 'cell("scaled.csv", "value", "key", "H_flange_t")'
+flange_d = "D"
+stud_len = "h2"
+
+[[rows]]
+designs = ["press-roller"]
+match = "BCHW\\d+"
+data = "press.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "H"
+core_len = "h"
+core_d = "D"
+nose_len = "H - h - h1"
+nose_d = "D1"
+
+[[rows]]
+designs = ["press-roller"]
+match = "BCHY\\d+"
+data = "press.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "H"
+core_len = "h"
+core_d = "D1"
+nose_len = "H - h - h1"
+nose_d = "D2"
+
+[[rows]]
+designs = ["flange-roller"]
+data = "screw.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+d = "d"
+top = "h1"
+F1 = "F1"
+F2 = "F2"
+flange_d = "D"
+nose_d = "D1"
+nose_len = "h1 - F1 - F2"
+B = "B"
+dome_h = "h2"
+hole_pitch = "G"
+hole_d = 'cell("drawing.csv", "value", "key", "hole_c" if type == "BCHC" else "hole_e")'
+
+[[rows]]
+designs = ["unit-hex", "unit-press"]
+data = "units.csv"
+[rows.values]
+part_type = "type"
+size_no = "no"
+L = "no"
+
+[[tables]]
+designs = ["stud-roller"]
+table = "loads.csv"
+data = ["studs.csv", "screw.csv"]
+same = true

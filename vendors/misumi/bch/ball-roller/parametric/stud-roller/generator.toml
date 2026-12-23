@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "stud-roller"
+name = "MISUMI ball rollers with a threaded stud (BCHG, BCHO, BCHT, BCHH)"
+license = "CC0-1.0"
+model = "stud-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BCHG", "BCHO", "BCHT", "BCHH"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BCHG24"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHG24"
+
+[rows."BCHO32"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHO32"
+
+[rows."BCHT42"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHT42"
+
+[rows."BCHH50"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHH50"
