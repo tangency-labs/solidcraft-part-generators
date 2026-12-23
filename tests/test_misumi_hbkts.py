@@ -105,6 +105,15 @@ class Printed(unittest.TestCase):
         self.assertEqual(cat.THICK['HBLTH5']['width'] / 2 - cat.THICK['HBLTH5']['hole_x'], 5)
         self.assertEqual((cat.THICK['HBLTSW5']['at_2'], cat.THICK['HBLTF5']['foot_n'], cat.THICK['HBLTF5']['up_n']), (50, 1, 2))
 
+    def test_hblus5_cavity_is_scaled_on_its_own_figure(self):
+        """The p.2696 section view is of HBKUS5 only; HBLUS5's cavity and web come from the HBLUS5 isometric."""
+        keys = ('cav_off', 'cav_k', 'web_k')
+        recipe = json.loads((GEN.dir / 'parametric/hbkts-ultra/hbkts-ultra.recipe.json').read_text())['commands']
+        rows = {c['params']['name']: c['params']['values'] for c in recipe if c['command'] == 'config.row'}
+        for code, want in {'HBLUS5': (4.8, 34.4, 39.4), 'HBKUS5': (5, 35, 40), 'HBKUSB5': (5, 35, 40)}.items():
+            self.assertEqual(tuple(cat.ULTRA[code][k] for k in keys), want, code)
+            self.assertEqual(tuple(float(rows[code][f'param:{k}']) for k in keys), want, code)
+
 
 class Check(unittest.TestCase):
     def test_every_type_passes(self):

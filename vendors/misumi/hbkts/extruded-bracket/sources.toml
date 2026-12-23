@@ -26,7 +26,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2697 Eccentric Brackets isometric"
 status = "labelled"
-note = "The 5 is on the side away from the drawn end face: +X in the frame of src/check.py. Both legs: the foot hole is drawn at the same place as the upright hole."
+note = "The 5 is on the side away from the drawn end face: +X in the frame of src/check.py. Both legs: the application view beside it shows the upright hole and the hidden foot hole on one center line, 5 from the face at the 5 mm cover plate and 7 from the face at the 3 mm plate."
 
 [[dimension]]
 id = 3
@@ -71,12 +71,12 @@ note = "Each figure: the profile face unprojected from the vector drawing with i
 [[dimension]]
 id = 7
 item = "Web, cavity and boss of HBKUS5 and HBLUS5"
-value = "diagonal 40, cavity 5 and 35, boss 9"
+value = "HBKUS5: diagonal 40, cavity 5 and 35; HBLUS5: diagonal 39.4, cavity 4.8 and 34.4; boss 9"
 source = ["S1"]
 source_text = "measured from the figure"
-page = "2696 section view of HBKUS5 and the HBLUS5 isometric"
+page = "2696 section view of HBKUS5; the HBLUS5 isometric"
 status = "measured"
-note = "The diagonal is read on both figures; the cavity and boss of HBLUS5 are read from the HBKUS5 section, which the HBLUS5 isometric draws alike."
+note = "The section view is of HBKUS5 and serves HBKUS5 and HBKUSB5. Nothing on the page says it covers HBLUS5, so HBLUS5 is scaled on its own isometric from the printed lengths: the smallest reading of each, rounded down. Its boss lips read 4.35 to 5.1 in radius, and 9 diameter lies within that."
 
 [[dimension]]
 id = 8
@@ -96,4 +96,4 @@ source = ["S1"]
 source_text = "printed table"
 page = "2697 alteration tables"
 status = "published"
-note = "NBLTS5 is in neither table. HBLTSB5, HBKTST5, HBKTSB5 and HBKUSB5 are not listed for C."
+note = "NBLTS5 is in neither table. HBLTSB5, HBKTST5, HBKTSB5 and HBKUSB5 are not listed for C; the C list prints HBLUS5 twice, and no second printed value says another type was meant."

@@ -41,7 +41,7 @@ type = { choices = ["HBKTST5", "HBKTS5", "HBKTSB5", "NBLTS5", "HBLTS5", "HBLTS5-
 [guarantee]
 not_guaranteed = [
   "The ramps to the screw boss, the boss outside diameter and the opening of its slot are not printed: scaled from the figures (appearance, approximate). The lips of the boss are simplified.",
-  "HBKUS5, HBKUSB5 and HBLUS5: the diagonal web, the cavity walls and the boss are not printed: scaled from the section view of HBKUS5 (appearance, approximate).",
+  "HBKUS5, HBKUSB5 and HBLUS5: the diagonal web, the cavity walls and the boss are not printed: scaled from the section view of HBKUS5, and for HBLUS5 from its own isometric (appearance, approximate).",
   "Tab lengths and chamfers of the tabbed types are not printed: scaled from the section views (appearance, approximate).",
   "Small rounds that the figures show without a printed radius are left sharp.",
   "The C alteration (M5 cover taps) is stated in the part properties; no thread depth is printed and no taps are drawn. Screw and nut sets are accessories and are not part of the solid.",
