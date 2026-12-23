@@ -1,0 +1,498 @@
+# The size table on the right page (p.2921). A No. such as 5 occurs once for each type, so the table is read type by type. Merged cells are read by
+# their painted lines. The header letters are found by their place, since the page sets them as one run of text.
+# The PDF font returns Š for a printed dash.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2921
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(5|6)'
+key_header = "No."
+region = [650, 125, 1110, 280]
+header_y = [265.5, 271]
+body_y = [230, 256]
+key_x = [654, 672]
+shared_distance = 200
+merged_columns = ["A", "B", "T", "M1", "M2", "D", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "mass"]
+[table.header_x]
+A = [688, 700]
+B = [712, 724]
+T = [738.5, 750.5]
+M1 = [765.5, 777.5]
+M2 = [792.5, 804.5]
+D = [819, 831]
+L1 = [845.5, 857.5]
+L2 = [872.5, 884.5]
+L3 = [899, 911]
+L4 = [925.5, 937.5]
+L5 = [952, 964]
+L6 = [978.5, 990.5]
+L7 = [1005.5, 1017.5]
+L8 = [1032, 1044]
+L9 = [1058.5, 1070.5]
+mass = [1085, 1097]
+[table.columns]
+A = "A"
+B = "B"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+D = "D"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+L4 = "L4"
+L5 = "L5"
+L6 = "L6"
+L7 = "L7"
+L8 = "L8"
+L9 = "L9"
+mass = "mass"
+[table.rules.B]
+empty_dash = "Š"
+[table.rules.M2]
+empty_dash = "Š"
+[table.rules.L4]
+empty_dash = "Š"
+[table.rules.L6]
+empty_dash = "Š"
+[table.rules.L7]
+empty_dash = "Š"
+[table.rules.L8]
+empty_dash = "Š"
+[table.rules.L9]
+empty_dash = "Š"
+[table.row_filter]
+key = ["HAJP-5", "HAJP-6"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2921
+pdf_page = 1
+key_template = "{no}*"
+row_pattern = '(8)\*'
+key_header = "No."
+region = [650, 125, 1110, 280]
+header_y = [265.5, 271]
+body_y = [230, 256]
+key_x = [654, 672]
+shared_distance = 200
+merged_columns = ["A", "B", "T", "M1", "M2", "D", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "mass"]
+[table.header_x]
+A = [688, 700]
+B = [712, 724]
+T = [738.5, 750.5]
+M1 = [765.5, 777.5]
+M2 = [792.5, 804.5]
+D = [819, 831]
+L1 = [845.5, 857.5]
+L2 = [872.5, 884.5]
+L3 = [899, 911]
+L4 = [925.5, 937.5]
+L5 = [952, 964]
+L6 = [978.5, 990.5]
+L7 = [1005.5, 1017.5]
+L8 = [1032, 1044]
+L9 = [1058.5, 1070.5]
+mass = [1085, 1097]
+[table.columns]
+A = "A"
+B = "B"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+D = "D"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+L4 = "L4"
+L5 = "L5"
+L6 = "L6"
+L7 = "L7"
+L8 = "L8"
+L9 = "L9"
+mass = "mass"
+[table.rules.B]
+empty_dash = "Š"
+[table.rules.M2]
+empty_dash = "Š"
+[table.rules.L4]
+empty_dash = "Š"
+[table.rules.L6]
+empty_dash = "Š"
+[table.rules.L7]
+empty_dash = "Š"
+[table.rules.L8]
+empty_dash = "Š"
+[table.rules.L9]
+empty_dash = "Š"
+[table.row_filter]
+key = ["HAJP-8"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2921
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(5|2525|54040|6|5050|6060|8080|9090)'
+key_header = "No."
+region = [650, 125, 1110, 280]
+header_y = [265.5, 271]
+body_y = [158, 237]
+key_x = [654, 672]
+shared_distance = 200
+merged_columns = ["A", "B", "T", "M1", "M2", "D", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "mass"]
+[table.header_x]
+A = [688, 700]
+B = [712, 724]
+T = [738.5, 750.5]
+M1 = [765.5, 777.5]
+M2 = [792.5, 804.5]
+D = [819, 831]
+L1 = [845.5, 857.5]
+L2 = [872.5, 884.5]
+L3 = [899, 911]
+L4 = [925.5, 937.5]
+L5 = [952, 964]
+L6 = [978.5, 990.5]
+L7 = [1005.5, 1017.5]
+L8 = [1032, 1044]
+L9 = [1058.5, 1070.5]
+mass = [1085, 1097]
+[table.columns]
+A = "A"
+B = "B"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+D = "D"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+L4 = "L4"
+L5 = "L5"
+L6 = "L6"
+L7 = "L7"
+L8 = "L8"
+L9 = "L9"
+mass = "mass"
+[table.rules.B]
+empty_dash = "Š"
+[table.rules.M2]
+empty_dash = "Š"
+[table.rules.L4]
+empty_dash = "Š"
+[table.rules.L6]
+empty_dash = "Š"
+[table.rules.L7]
+empty_dash = "Š"
+[table.rules.L8]
+empty_dash = "Š"
+[table.rules.L9]
+empty_dash = "Š"
+[table.row_filter]
+key = ["HAJPC-5", "HAJPC-2525", "HAJPC-54040", "HAJPC-6", "HAJPC-5050", "HAJPC-6060", "HAJPC-8080", "HAJPC-9090"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2921
+pdf_page = 1
+key_template = "{no}*"
+row_pattern = '(8)\*'
+key_header = "No."
+region = [650, 125, 1110, 280]
+header_y = [265.5, 271]
+body_y = [158, 229]
+key_x = [654, 672]
+shared_distance = 200
+merged_columns = ["A", "B", "T", "M1", "M2", "D", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "mass"]
+[table.header_x]
+A = [688, 700]
+B = [712, 724]
+T = [738.5, 750.5]
+M1 = [765.5, 777.5]
+M2 = [792.5, 804.5]
+D = [819, 831]
+L1 = [845.5, 857.5]
+L2 = [872.5, 884.5]
+L3 = [899, 911]
+L4 = [925.5, 937.5]
+L5 = [952, 964]
+L6 = [978.5, 990.5]
+L7 = [1005.5, 1017.5]
+L8 = [1032, 1044]
+L9 = [1058.5, 1070.5]
+mass = [1085, 1097]
+[table.columns]
+A = "A"
+B = "B"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+D = "D"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+L4 = "L4"
+L5 = "L5"
+L6 = "L6"
+L7 = "L7"
+L8 = "L8"
+L9 = "L9"
+mass = "mass"
+[table.rules.B]
+empty_dash = "Š"
+[table.rules.M2]
+empty_dash = "Š"
+[table.rules.L4]
+empty_dash = "Š"
+[table.rules.L6]
+empty_dash = "Š"
+[table.rules.L7]
+empty_dash = "Š"
+[table.rules.L8]
+empty_dash = "Š"
+[table.rules.L9]
+empty_dash = "Š"
+[table.row_filter]
+key = ["HAJPC-8"]
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2921
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(5|6|8)'
+key_header = "No."
+region = [650, 125, 1110, 280]
+header_y = [265.5, 271]
+body_y = [130, 157]
+key_x = [654, 672]
+shared_distance = 200
+merged_columns = ["A", "B", "T", "M1", "M2", "D", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "mass"]
+[table.header_x]
+A = [688, 700]
+B = [712, 724]
+T = [738.5, 750.5]
+M1 = [765.5, 777.5]
+M2 = [792.5, 804.5]
+D = [819, 831]
+L1 = [845.5, 857.5]
+L2 = [872.5, 884.5]
+L3 = [899, 911]
+L4 = [925.5, 937.5]
+L5 = [952, 964]
+L6 = [978.5, 990.5]
+L7 = [1005.5, 1017.5]
+L8 = [1032, 1044]
+L9 = [1058.5, 1070.5]
+mass = [1085, 1097]
+[table.columns]
+A = "A"
+B = "B"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+D = "D"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+L4 = "L4"
+L5 = "L5"
+L6 = "L6"
+L7 = "L7"
+L8 = "L8"
+L9 = "L9"
+mass = "mass"
+[table.rules.B]
+empty_dash = "Š"
+[table.rules.M2]
+empty_dash = "Š"
+[table.rules.L4]
+empty_dash = "Š"
+[table.rules.L6]
+empty_dash = "Š"
+[table.rules.L7]
+empty_dash = "Š"
+[table.rules.L8]
+empty_dash = "Š"
+[table.rules.L9]
+empty_dash = "Š"
+[table.row_filter]
+key = ["HAJPD-5", "HAJPD-6", "HAJPD-8"]
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from the type and the No."
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "family"
+reason = "the type column of the printed table, given by the part of the table each comparison reads"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "no"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "design"
+reason = "the name of our design"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "corner"
+reason = "printed as drawing labels, not in the table; pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "wider"
+reason = "the material table and the No. of each type, pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "key"
+reason = "the unit table of p.2920, used for refusals only; pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "plate"
+reason = "the unit table of p.2920, used for refusals only; pinned in tests/test_misumi_hajp.py"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "p.2409 and p.2431, the same values as in other generators; not a table of p.2921"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "p.2409 and p.2431, the same values as in other generators; not a table of p.2921"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "p.2409 and p.2431, the same values as in other generators; not a table of p.2921"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed as drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed as drawing labels, not table cells"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

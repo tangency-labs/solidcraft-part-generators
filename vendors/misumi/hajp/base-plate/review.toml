@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "69d63251147686f1ac68990f7e4bd42a6719d4e5"
+sources_hash = "sha256:845fe83e5b7593c024ec98100eb9a4d64b69c45c31b949c9b5684b7c6131e098"
+method = "Second agent read the rendered 2019 US pp.2920-2921 spread, its drawing paths and the thread tables of pp.2409 and 2431 before the writer's data and notes, then compared every table and drawing dimension, each of the seven hole layouts on its own."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "all 15 rows of 16 columns typed from the page before the data was opened; 1.03 is one mass cell for HAJPC 8, 5050 and 6060"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "14 labelled for No. 8 only on HAJP and as 14 Through on HAJPC 8; 9 for No. 6 only on HAJPC"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "both circles solid and heavy, unlike the thread symbols: the counterbore is on the drawn face; 42 from the right edge and from the top edge"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "M12, L9 from the bottom edge, on the center line as drawn; the drawing heading prints HAJPC for HAJPD"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "six types, materials and finishes; the No. of each type"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "the adjuster pad units of p.2920 and their plates, steel and stainless"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "tip heights 13.2, 20.4, 28.1; short edge 41.4 to 44.6 degrees, long edge 44.8 to 45.6; drawn at 45"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "the drawing paths show the end extension line, the line of the holes and the top edge meeting in one point; the inset 8.7, 13.8, 19.7 follows and is sensitive to the rounding of L2, L6 and B by about 1 mm; drawn 10.1 on No. 5"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "M6 x 1.0, M8 x 1.25, M12 x 1.75"
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "M16 x 2, M20 x 2.5"
