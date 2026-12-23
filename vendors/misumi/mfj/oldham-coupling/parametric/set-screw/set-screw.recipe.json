@@ -1,0 +1,891 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "MFJ",
+    "unit": "text",
+    "comment": "Ordering type"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "size_code",
+    "expression": "44",
+    "unit": "text",
+    "comment": "D as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1_code",
+    "expression": "15",
+    "unit": "text",
+    "comment": "d1 as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2_code",
+    "expression": "20",
+    "unit": "text",
+    "comment": "d2 as written"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alts_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Alterations, or NONE"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1",
+    "expression": "15",
+    "unit": "mm",
+    "comment": "Bore d1"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2",
+    "expression": "20",
+    "unit": "mm",
+    "comment": "Bore d2"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b1",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "d1 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t1",
+    "expression": "2.3",
+    "unit": "mm",
+    "comment": "d1 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b2",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "d2 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t2",
+    "expression": "2.8",
+    "unit": "mm",
+    "comment": "d2 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D",
+    "expression": "44",
+    "unit": "mm",
+    "comment": "Coupling outer diameter D"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "46",
+    "unit": "mm",
+    "comment": "Overall length L"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "l",
+    "expression": "15",
+    "unit": "mm",
+    "comment": "Hub length without the tongue"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "F",
+    "expression": "7.5",
+    "unit": "mm",
+    "comment": "Screw axis from the outer end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "M",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "Screw thread size M"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d3",
+    "expression": "22.5",
+    "unit": "mm",
+    "comment": "Printed spacer bore d3"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw",
+    "expression": "10.1",
+    "unit": "mm",
+    "comment": "Hub tongue width, scaled from the drawing (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th",
+    "expression": "8.1",
+    "unit": "mm",
+    "comment": "Hub tongue length, scaled from the drawing (approximate)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Hub face to spacer face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "T",
+    "expression": "14",
+    "unit": "mm",
+    "comment": "Spacer thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D1",
+    "expression": "44.3",
+    "unit": "mm",
+    "comment": "Spacer diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "10.4",
+    "unit": "mm",
+    "comment": "Spacer slot width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_g",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Spacer slot depth"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Oldham coupling"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Body",
+    "diameter": "D",
+    "height": "l+th",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Hub1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1SidePlus",
+    "length": "th+1",
+    "width": "2*D",
+    "height": "D",
+    "corner": [
+     "l",
+     "-D",
+     "tw/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1SideMinus",
+    "length": "th+1",
+    "width": "2*D",
+    "height": "D",
+    "corner": [
+     "l",
+     "-D",
+     "-tw/2-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Relief",
+    "diameter": "d3",
+    "height": "th+1",
+    "base": [
+     "l",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1Bore",
+    "diameter": "d1",
+    "height": "l+1",
+    "base": [
+     -1,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Body",
+    "diameter": "D",
+    "height": "l+th",
+    "base": [
+     "L-l-th",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Hub2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2SidePlus",
+    "length": "th+1",
+    "width": "D",
+    "height": "2*D",
+    "corner": [
+     "L-l-th-1",
+     "tw/2",
+     "-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2SideMinus",
+    "length": "th+1",
+    "width": "D",
+    "height": "2*D",
+    "corner": [
+     "L-l-th-1",
+     "-tw/2-D",
+     "-D"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Relief",
+    "diameter": "d3",
+    "height": "th+1",
+    "base": [
+     "L-l-th-1",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2Bore",
+    "diameter": "d2",
+    "height": "l+1",
+    "base": [
+     "L-l",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpacerBody",
+    "diameter": "D1",
+    "height": "T",
+    "base": [
+     "l+gap",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Spacer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpacerBore",
+    "diameter": "d3",
+    "height": "T+2",
+    "base": [
+     "l+gap-1",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpacerSlot1",
+    "length": "slot_g+1",
+    "width": "2*D1",
+    "height": "W",
+    "corner": [
+     "l+gap-1",
+     "-D1",
+     "-W/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpacerSlot2",
+    "length": "slot_g+1",
+    "width": "W",
+    "height": "2*D1",
+    "corner": [
+     "l+gap+T-slot_g",
+     "-W/2",
+     "-D1"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1ScrewY",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "F",
+     0,
+     0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub1ScrewZ",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "F",
+     0,
+     0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2ScrewY",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "L-F",
+     0,
+     0
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Hub2ScrewZ",
+    "diameter": "M",
+    "height": "D",
+    "base": [
+     "L-F",
+     0,
+     0
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1Keyway",
+    "length": "l+1",
+    "width": "b1",
+    "height": "d1/2+t1",
+    "corner": [
+     -1,
+     "-b1/2",
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2Keyway",
+    "length": "l+1",
+    "width": "d2/2+t2",
+    "height": "b2",
+    "corner": [
+     "L-l",
+     0,
+     "-b2/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "part_type",
+     "size_code",
+     "d1_code",
+     "d2_code",
+     "alts_code",
+     "d1",
+     "d2",
+     "b1",
+     "t1",
+     "b2",
+     "t2",
+     "D",
+     "L",
+     "l",
+     "F",
+     "M",
+     "d3",
+     "tw",
+     "th",
+     "gap",
+     "T",
+     "D1",
+     "W",
+     "slot_g"
+    ],
+    "features": [
+     "Hub1Keyway",
+     "Hub2Keyway"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "6",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "8.1",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K1",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "6",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "8.1",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K2",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "6",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "8.1",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K12",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "6",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "8.1",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "8",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "10.3",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K1",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "8",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "10.3",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K2",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "8",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "10.3",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K12",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "8",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "10.3",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "10",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13.6",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K1",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "10",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13.6",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K2",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "10",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13.6",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K12",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "10",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13.6",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  }
+ ]
+}

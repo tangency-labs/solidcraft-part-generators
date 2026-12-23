@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "a5d4a63a26fa808810ee704d2f4e5571fe56eb9f"
+sources_hash = "sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012"
+method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the notes and data: hub sides, tongue directions, set screws, keyways, slits, groove and screw sides. Compared the size tables by eye and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by test. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1110 set screw and clamping tables: bores, D, d3, L, l, F, M and A of all six rows, and the LDC and RDC ranges, match."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1111 set screw table and Alterations: all three MFJGWK rows and their 1 mm ranges match."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1110 Spacers: D1, T, d3, W and G of 44, 55 and 70 match. The page draws no clearance between the spacer and the hubs; the 1 mm each side that follows from L - 2l - T is an assumption and is now stated as one."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1111 Keyway Dimension: the four bore ranges with b and t match; t is drawn from the bore surface."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1110 Alterations: b 8 at 22 and b 10 at 30, t 3.3."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1110 and 1111 type tables and examples: types, materials, screws and the code form match. MFJCLK, MFJCRK, MFJCWK and MFJCGWK are drawn and tabled and are now modeled; only the MFJS spacer on its own is refused."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The set screw, clamp and end views were measured again from the vectors for 0.1.0. The MFJCGWK side and end views of 0.2.0 were read by eye, enlarged, and agree with data/figure.csv in proportion."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "data/scaled.csv follows from the figure and size tables. MFJCGWK ring groove: the diameter left had been scaled smallest, which made the groove deepest; now the depth is scaled smallest (groove_d 35 and 42.6). The end views draw no groove circle, so the full ring rests on the side view."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.1110 Keyway: LK5 RK8, LK is Left Shaft (d1) and RK Right Shaft (d2), widths per bore as data/keyways.csv. The 45 degree leader on the MFJ figure ends on the set screw hole over the keyway and gives no angle between two drawn things."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.1111 clamping table: both MFJCGWK rows and their ranges match; the keyway is at 45 degrees, away toward the front of the side view and downward on both end views."

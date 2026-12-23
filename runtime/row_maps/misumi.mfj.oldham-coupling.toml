@@ -1,0 +1,139 @@
+[[rows]]
+designs = ["set-screw"]
+match = '(?P<size>\d+)(-K\d+)?'
+data = "sizes.csv"
+find = "set{size}"
+[rows.join.spacer]
+data = "spacers.csv"
+find = "{D}"
+[rows.join.scaled]
+data = "scaled.csv"
+find = "{key}"
+[rows.values]
+D = 'D'
+L = 'L'
+l = 'l'
+F = 'F'
+M = 'M'
+d3 = 'd3'
+tw = 'scaled.tongue_w'
+th = 'scaled.tongue_l'
+gap = '(L-2*l-spacer.T)/2'
+T = 'spacer.T'
+D1 = 'spacer.D1'
+W = 'spacer.W'
+slot_g = 'spacer.G'
+
+[[rows]]
+designs = ["set-screw-keyed"]
+match = 'MFJWK(?P<size>\d+)'
+data = "sizes.csv"
+find = "set{size}"
+[rows.join.spacer]
+data = "spacers.csv"
+find = "{D}"
+[rows.join.scaled]
+data = "scaled.csv"
+find = "{key}"
+[rows.values]
+D = 'D'
+L = 'L'
+l = 'l'
+F = 'F'
+M = 'M'
+d3 = 'd3'
+tw = 'scaled.tongue_w'
+th = 'scaled.tongue_l'
+gap = '(L-2*l-spacer.T)/2'
+T = 'spacer.T'
+D1 = 'spacer.D1'
+W = 'spacer.W'
+slot_g = 'spacer.G'
+
+[[rows]]
+designs = ["set-screw-keyed"]
+match = 'MFJGWK(?P<size>\d+)'
+data = "sizes.csv"
+find = "rigid{size}"
+[rows.join.scaled]
+data = "scaled.csv"
+find = "{key}"
+[rows.values]
+D = 'D'
+L = 'L'
+l = 'l'
+F = 'F'
+M = 'M'
+d3 = 'd3'
+tw = 'scaled.tongue_w'
+th = 'scaled.tongue_l'
+gap = '0'
+T = 'L-2*l'
+D1 = 'D'
+W = 'scaled.tongue_w'
+slot_g = 'scaled.tongue_l'
+
+[[rows]]
+designs = ["clamp"]
+match = '(?P<size>\d+)(-K\d+)?'
+data = "sizes.csv"
+find = "clamp{size}"
+[rows.join.spacer]
+data = "spacers.csv"
+find = "{D}"
+[rows.join.scaled]
+data = "scaled.csv"
+find = "{key}"
+[rows.values]
+D = 'D'
+L = 'L'
+l = 'l'
+F = 'F'
+M = 'M'
+d3 = 'd3'
+tw = 'scaled.tongue_w'
+th = 'scaled.tongue_l'
+gap = '(L-2*l-spacer.T)/2'
+T = 'spacer.T'
+D1 = 'spacer.D1'
+W = 'spacer.W'
+slot_g = 'spacer.G'
+A = 'A'
+slit = 'scaled.slit_w'
+clear_d = 'scaled.clear_d'
+cbore_d = 'scaled.cbore_d'
+seat = 'scaled.cbore_seat'
+
+
+[[rows]]
+designs = ["clamp-rigid"]
+match = '(?P<size>\d+)'
+data = "sizes.csv"
+find = "rigidclamp{size}"
+[rows.join.scaled]
+data = "scaled.csv"
+find = "{key}"
+[rows.values]
+D = 'D'
+L = 'L'
+l = 'l'
+F = 'F'
+M = 'M'
+d3 = 'd3'
+A = 'A'
+tw = 'scaled.tongue_w'
+th = 'scaled.tongue_l'
+gap = '0'
+T = 'L-2*l'
+D1 = 'D'
+W = 'scaled.tongue_w'
+slot_g = 'scaled.tongue_l'
+slit = 'scaled.slit_w'
+clear_d = 'scaled.clear_d'
+cbore_d = 'scaled.cbore_d'
+seat = 'scaled.cbore_seat'
+relief_d = 'scaled.relief_d'
+relief_x = 'scaled.relief_x'
+groove_x = 'scaled.groove_x'
+groove_w = 'scaled.groove_w'
+groove_d = 'scaled.groove_d'
