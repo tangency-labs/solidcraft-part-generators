@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import sys
 import unittest
 from unittest import mock
@@ -370,6 +371,18 @@ class Printed(unittest.TestCase):
             want = [d for d in (ARM if typ.endswith('KA') else BAR)
                     if not (typ == 'SLKA' and d == '35') and not (typ == 'BCLA' and d in ('6', '15', '16'))]
             self.assertEqual(cat.offered(typ), want, typ)
+
+    def test_the_size_the_figures_show(self):
+        """Each figure is to scale for one size, and sources.toml names it: every drawn letter over the drawn B fits that row."""
+        note = re.search(r'D8-25 shows D (\d+) with P (\d+), D30, 35 shows D (\d+) with P (\d+)', (GEN.dir / 'sources.toml').read_text())
+        with (GEN.dir / 'data/arm-drawn.csv').open(newline='') as f:
+            drawn = {(r['figure'], r['letter']): float(r['drawn_pt']) for r in csv.DictReader(f) if not r['letter'].startswith('groove')}
+        for figure, d, p in (('D8-25', *note.groups()[:2]), ('D30-35', *note.groups()[2:])):
+            printed = ARM[d] | {'D': float(d), 'P': float(p)}
+            self.assertIn(p, P[d].split())
+            for (name, letter), length in drawn.items():
+                if name == figure:
+                    self.assertAlmostEqual(length / drawn[figure, 'B'] * printed['B'] / printed[letter], 1, delta=.01, msg=(figure, letter))
 
     def test_the_groove_is_the_smallest_scaled_result(self):
         drawn = {}

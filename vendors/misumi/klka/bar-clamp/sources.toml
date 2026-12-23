@@ -63,7 +63,7 @@ source = ["S1"]
 source_text = "drawing, vector strokes"
 page = "2274 drawings D8-25 and D30, 35"
 status = "measured"
-note = "data/arm-drawn.csv. The figures are to scale: D8-25 shows D 20 with P 25, D30, 35 shows D 30 with P 35."
+note = "data/arm-drawn.csv. The figures are to scale: D8-25 shows D 25 with P 30, D30, 35 shows D 30 with P 35."
 
 [[dimension]]
 id = 6
