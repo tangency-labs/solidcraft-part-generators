@@ -1,0 +1,113 @@
+id = "misumi.hhsoy.hinge"
+name = "MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HHSD3.2"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Hinge", "Stepped hinge", "Spring hinge", "Torque hinge", "HHSOY", "HHPSSD", "HHSD", "HHSP", "HHPT", "HHPTF"]
+keywords = ["hinge", "stepped hinge", "offset hinge", "spring loaded hinge", "torque hinge", "friction hinge", "door", "lid", "enclosure", "stainless"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "offset-hinge"
+generator  = "offset-hinge"
+pattern    = '^(?P<type>HHSOY)(?P<size>40|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHSOY40", "HHSOY50"]
+negative_examples = ["HHSOY75", "HHSOY45"]
+
+[[declares.matches]]
+id         = "long-offset-hinge"
+generator  = "long-offset-hinge"
+pattern    = '^(?P<type>HHSOY)(?P<size>75)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHSOY75"]
+negative_examples = ["HHSOY40", "HHSOY7"]
+
+[[declares.matches]]
+id         = "stepped-hinge"
+generator  = "stepped-hinge"
+pattern    = '^(?P<type>HHPSSD)(?P<size>5|6)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHPSSD5", "HHPSSD6"]
+negative_examples = ["HHPSSD8", "HHSD5"]
+
+[[declares.matches]]
+id         = "double-stepped-hinge"
+generator  = "double-stepped-hinge"
+pattern    = '^(?P<type>HHSD)(?P<size>1\.2|2\.3|3\.2|5)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHSD1.2", "HHSD3.2", "HHSD5"]
+negative_examples = ["HHSD2", "HHPSSD5"]
+
+[[declares.matches]]
+id         = "spring-hinge"
+generator  = "spring-hinge"
+pattern    = '^(?P<type>HHSP)(?P<size>25|38|51)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHSP38", "HHSP51"]
+negative_examples = ["HHSP20", "HHSP50"]
+
+[[declares.matches]]
+id         = "small-spring-hinge"
+generator  = "small-spring-hinge"
+pattern    = '^(?P<type>HHSP)(?P<size>20)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHSP20"]
+negative_examples = ["HHSP25", "HHSP2"]
+
+[[declares.matches]]
+id         = "torque-hinge"
+generator  = "torque-hinge"
+pattern    = '^(?P<type>HHPT)(?P<size>3|7|15)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHPT7", "HHPT15"]
+negative_examples = ["HHPTF8", "HHPT8"]
+
+[[declares.matches]]
+id         = "adjustable-torque-hinge"
+generator  = "adjustable-torque-hinge"
+pattern    = '^(?P<type>HHPTFB|HHPTF)(?P<size>8-6|6|8)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["HHPTF8", "HHPTFB8-6"]
+negative_examples = ["HHPT7", "HHPTF86"]
+
+[inputs]
+part_type = { choices = ["HHSOY", "HHPSSD", "HHSD", "HHSP", "HHPT", "HHPTF", "HHPTFB"] }
+size_code = { choices = ["1.2", "2.3", "3", "3.2", "5", "6", "7", "8", "8-6", "15", "20", "25", "38", "40", "50", "51", "75"] }
+
+[guarantee]
+not_guaranteed = [
+  "Springs, spring arms, resin barrel internals, friction parts, bushings, washers and the adjusting screw with its hex socket: not modeled.",
+  "Scaled from the drawing, not printed (data/readings.csv, each the smallest result against the printed lengths of the same figure, rounded down to 0.1 mm): pin diameter and knuckle gap of HHSOY, corner radius of HHSOY75 and HHSD, knuckle lengths of HHPSSD, HHSD, HHSP and HHPTF, bushing gap of HHPTF, barrel length and upright position of HHPT.",
+  "The knuckles of HHSOY divide L into four parts (40, 50; the middle one twice as long) or five equal parts (75), as drawn.",
+  "Bend radii of HHPSSD and HHSD, the seam of the rolled knuckles and the edge rounds of HHPTF are left out.",
+  "HHPT is one body of appearance around the printed holes, thickness, width, length, axis height and corner radius: two flat vanes, the barrel as a plain cylinder of the diameter R (the page labels it R and draws it as the diameter), and the upright of the right vane as a flat block. The plate, the swage pin and the notches of the vanes are left out.",
+  "HHPTF: the knuckle housing is drawn as many flats and is modeled round with the printed height and width. The flat side below the axis of the right leaf's knuckle is taken from the left leaf's, the only one the page shows.",
+  "The gap between pin and bore: none is printed, the bore is drawn at the pin diameter.",
+  "Screws and nuts are not included. The -SET and -SST alterations are refused.",
+  "Mass, allowable load, spring load and rated torque are stated as printed and are never checked.",
+]

@@ -1,0 +1,60 @@
+key,figure,name,kind,points,against,meaning,source,page,status
+offset_a W,offset_a,W,printed,110.4,,printed length as drawn,S1,3260,measured
+offset_a W1,offset_a,W1,printed,72.43,,printed length as drawn,S1,3260,measured
+offset_a edge,offset_a,edge,printed,18.98,,printed length as drawn,S1,3260,measured
+offset_a L,offset_a,L,printed,125.73,,printed length as drawn,S1,3260,measured
+offset_a L1,offset_a,L1,printed,15.31,,printed length as drawn,S1,3260,measured
+offset_a L2,offset_a,L2,printed,63.82,,printed length as drawn,S1,3260,measured
+offset_a L3,offset_a,L3,printed,46.6,,printed length as drawn,S1,3260,measured
+offset_a P1,offset_a,P1,printed,46.6,,printed length as drawn,S1,3260,measured
+offset_a P2,offset_a,P2,printed,63.82,,printed length as drawn,S1,3260,measured
+offset_a P3,offset_a,P3,printed,15.31,,printed length as drawn,S1,3260,measured
+offset_a t,offset_a,t,printed,4.77,,printed length as drawn,S1,3260,measured
+offset_a E,offset_a,E,printed,19.06,,printed length as drawn,S1,3260,measured
+offset_a N,offset_a,N,printed,12.66,,printed length as drawn,S1,3260,measured
+offset_a pin_d,offset_a,pin_d,feature,9.52,W W1 edge L L1 L2 L3 P1 P2 P3 t E N,pin diameter,S1,3260,measured
+offset_a clearance,offset_a,clearance,feature,1.7,W W1 edge,"gap between a leaf and the knuckle of the other leaf, across",S1,3260,measured
+offset_b W,offset_b,W,printed,96.7,,printed length as drawn,S1,3260,measured
+offset_b W1,offset_b,W1,printed,58.02,,printed length as drawn,S1,3260,measured
+offset_b edge,offset_b,edge,printed,19.39,,printed length as drawn,S1,3260,measured
+offset_b L,offset_b,L,printed,145.1,,printed length as drawn,S1,3260,measured
+offset_b L1,offset_b,L1,printed,44.85,,printed length as drawn,S1,3260,measured
+offset_b L2,offset_b,L2,printed,76.99,,printed length as drawn,S1,3260,measured
+offset_b L3,offset_b,L3,printed,23.26,,printed length as drawn,S1,3260,measured
+offset_b P1,offset_b,P1,printed,23.32,,printed length as drawn,S1,3260,measured
+offset_b P2,offset_b,P2,printed,76.99,,printed length as drawn,S1,3260,measured
+offset_b P3,offset_b,P3,printed,44.79,,printed length as drawn,S1,3260,measured
+offset_b t,offset_b,t,printed,4.0,,printed length as drawn,S1,3260,measured
+offset_b E,offset_b,E,printed,16.0,,printed length as drawn,S1,3260,measured
+offset_b N,offset_b,N,printed,9.63,,printed length as drawn,S1,3260,measured
+offset_b pin_d,offset_b,pin_d,feature,8.0,W W1 edge L L1 L2 L3 P1 P2 P3 t E N,pin diameter,S1,3260,measured
+offset_b clearance,offset_b,clearance,feature,1.5,W W1 edge,"gap between a leaf and the knuckle of the other leaf, across",S1,3260,measured
+offset_b corner_r,offset_b,corner_r,feature,5.2,W W1 edge L L1 L2 L3 P1 P2 P3 N,radius of the outer corners,S1,3260,measured
+stepped L,stepped,L,printed,94.0,,printed length as drawn,S1,3260,measured
+stepped P,stepped,P,printed,58.77,,printed length as drawn,S1,3260,measured
+stepped K,stepped,K,printed,17.62,,printed length as drawn,S1,3260,measured
+stepped end,stepped,end,feature,24.5,L P K,length of an end knuckle (right leaf),S1,3260,measured
+double L,double,L,printed,126.3,,printed length as drawn,S1,3260,measured
+double pitch,double,pitch,printed,46.32,,printed length as drawn,S1,3260,measured
+double W,double,W,printed,84.2,,printed length as drawn,S1,3260,measured
+double span,double,span,printed,50.53,,printed length as drawn,S1,3260,measured
+double knuckle,double,knuckle,printed,16.8,,printed length as drawn,S1,3260,measured
+double end,double,end,feature,22.1,L pitch,length of an end knuckle (right leaf); the three between are equal,S1,3260,measured
+double corner_r,double,corner_r,feature,6.3,L pitch W span knuckle,radius of the outer corners,S1,3260,measured
+spring L,spring,L,printed,123.0,,printed length as drawn,S1,3260,measured
+spring L1,spring,L1,printed,77.19,,printed length as drawn,S1,3260,measured
+spring end,spring,end,feature,22.9,L L1,length of an end knuckle (left leaf),S1,3260,measured
+spring inner,spring,inner,feature,26.5,L L1,length of each knuckle of the right leaf beside the spring,S1,3260,measured
+torque L,torque,L,printed,141.16,,printed length as drawn,S1,3261,measured
+torque P,torque,P,printed,79.42,,printed length as drawn,S1,3261,measured
+torque low,torque,low,printed,30.86,,printed length as drawn,S1,3261,measured
+torque W,torque,W,printed,158.83,,printed length as drawn,S1,3261,measured
+torque S,torque,S,printed,92.0,,printed length as drawn,S1,3261,measured
+torque J,torque,J,printed,33.08,,printed length as drawn,S1,3261,measured
+torque barrel,torque,barrel,feature,116.9,L P low,"length of the barrel with the ears of the right vane, centered on the leaf",S1,3261,measured
+torque web,torque,web,feature,24.04,W S J,hinge axis to the outer face of the upright of the right vane,S1,3261,measured
+adjustable L,adjustable,L,printed,130.0,,printed length as drawn,S1,3261,measured
+adjustable pitch,adjustable,pitch,printed,86.7,,printed length as drawn,S1,3261,measured
+adjustable low,adjustable,low,printed,21.65,,printed length as drawn,S1,3261,measured
+adjustable end,adjustable,end,feature,36.8,L pitch low,length of an end knuckle (left leaf),S1,3261,measured
+adjustable gap,adjustable,gap,feature,2.2,L pitch low,gap between two knuckles (the bushing),S1,3261,measured

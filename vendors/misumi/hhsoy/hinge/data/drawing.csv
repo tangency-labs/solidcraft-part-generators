@@ -1,0 +1,29 @@
+key,value,meaning,source,page,status
+offset_a_edge,6,HHSOY shape A: side edge to the holes,S1,3260,labelled
+offset_b_edge,10,HHSOY shape B: side edge to the holes,S1,3260,labelled
+stepped_t,2,HHPSSD: leaf thickness,S1,3260,labelled
+stepped_bore,4,HHPSSD: pin diameter,S1,3260,labelled
+stepped_drop,5,HHPSSD: lower face of the left leaf above the lower face of the right leaf,S1,3260,labelled
+stepped_axis,9,HHPSSD: hinge axis above the lower face of the right leaf,S1,3260,labelled
+double_w,40,HHSD: overall width,S1,3260,labelled
+double_l,60,HHSD: leaf length,S1,3260,labelled
+double_span,24,HHSD: distance between the two rows of holes,S1,3260,labelled
+double_pitch,22,HHSD: distance between holes of a row,S1,3260,labelled
+double_hole,4.3,HHSD: hole diameter,S1,3260,labelled
+double_knuckle,8,HHSD: width over the knuckle,S1,3260,labelled
+double_bore,4.5,HHSD: pin diameter,S1,3260,labelled
+double_t,1.5,HHSD: leaf thickness,S1,3260,labelled
+spring_hole,3.2,HHSP: hole diameter,S1,3260,labelled
+torque_low,7,HHPT: lower end to the lower holes,S1,3261,labelled
+torque_hole,4.3,HHPT: hole diameter,S1,3261,labelled
+torque_corner,3,HHPT: outer corner radius,S1,3261,labelled
+adj_w,59,HHPTF: overall width,S1,3261,labelled
+adj_l,60,HHPTF: leaf length,S1,3261,labelled
+adj_pitch,40,HHPTF: distance between holes of a leaf,S1,3261,labelled
+adj_low,10,HHPTF: lower end to the lower holes,S1,3261,labelled
+adj_hole,6.5,HHPTF: hole diameter,S1,3261,labelled
+adj_cb,11,HHPTF: counterbore diameter,S1,3261,labelled
+adj_t,3.5,HHPTF: leaf thickness,S1,3261,labelled
+adj_floor,2,HHPTF: lower face to the counterbore floor,S1,3261,labelled
+adj_height,18.5,HHPTF: lower face to the top of the knuckle housing,S1,3261,labelled
+adj_housing,18,HHPTF: width of the knuckle housing,S1,3261,labelled
