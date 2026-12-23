@@ -88,7 +88,15 @@ fn picked(code, typ, d_code, text) {
             if listed != "" { listed += ", "; }
             listed += one;
         }
-        refused(code, "P " + text + " is not listed for " + typ + "TB" + d_code + "; listed: " + listed, "1580");
+        let msg1 = "P ";
+        msg1 += text;
+        msg1 += " is not listed for ";
+        msg1 += typ;
+        msg1 += "TB";
+        msg1 += d_code;
+        msg1 += "; listed: ";
+        msg1 += listed;
+        refused(code, msg1, "1580");
     }
     value
 }
@@ -99,7 +107,16 @@ fn ranged(code, name, d_code, text) {
     if value < low || value > high {
         let page = "1580";
         if name == "free" { page = "1581"; }
-        refused(code, "P " + text + " is not offered for D " + d_code + ": " + two(low) + " to " + two(high) + " in 0.01 steps", page);
+        let msg1 = "P ";
+        msg1 += text;
+        msg1 += " is not offered for D ";
+        msg1 += d_code;
+        msg1 += ": ";
+        msg1 += two(low);
+        msg1 += " to ";
+        msg1 += two(high);
+        msg1 += " in 0.01 steps";
+        refused(code, msg1, page);
     }
     value
 }
@@ -189,14 +206,23 @@ fn led(text, letter) {                  // a number, with or without its printed
 }
 fn read_texts(fields) {                 // the fields of the code, checked for their characters
     if fields.joined != () { not_a_code(); }
-    let out = #{ typ: fields.part_type.to_string(), shape: fields.shape_code.to_string().to_upper(), d: text_or(fields.d_code),
-        p: text_or(fields.p_code), l: text_or(fields.l_code), b: text_or(fields.b_code), alt: text_or(fields.alt) };
+    let out = #{};
+    out.typ = fields.part_type.to_string();
+    let shape = fields.shape_code.to_string();
+    out.shape = shape.to_upper();
+    out.d = text_or(fields.d_code);
+    out.p = text_or(fields.p_code);
+    out.l = text_or(fields.l_code);
+    out.b = text_or(fields.b_code);
+    out.alt = text_or(fields.alt);
     if !d_shaped(out.d) || !shaped(out.p, "P0123456789.") { not_a_code(); }
     if out.l != "" && !shaped(out.l, "L0123456789.") { not_a_code(); }
     if out.b != "" && !shaped(out.b, "0123456789.") { not_a_code(); }
     if (out.l == "") != (out.b == "") { not_a_code(); }
     if out.alt != "" && !shaped(out.alt, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { not_a_code(); }
-    if !led(out.p, "P") || (out.l != "" && (!led(out.l, "L") || !led(out.b, ""))) { not_a_code(); }
+    if !led(out.p, "P") { not_a_code(); }
+    if out.l != "" && !led(out.l, "L") { not_a_code(); }
+    if out.l != "" && !led(out.b, "") { not_a_code(); }
     out
 }
 fn thread_key(m, depth) {
