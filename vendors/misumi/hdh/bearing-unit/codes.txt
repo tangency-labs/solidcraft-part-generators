@@ -46,9 +46,9 @@ HDTKP40
 HDTKP45
 HDTKP50
 # Refused: sizes and suffixes the page does not print.
-!HDH22
-!HDF60
-!HDHCP35
-!HDMC10
-!HDTKP55
-!HDH20-LTP
+!HDH22  # HDH22: D 22 is not a listed size of HDH (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDH20 or HDH25?
+!HDF60  # HDF60: D 60 is not a listed size of HDF (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDF50?
+!HDHCP35  # HDHCP35: D 35 is not a listed size of HDHCP (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30; did you mean HDHCP30?
+!HDMC10  # HDMC10: D 10 is not a listed size of HDMC (2019 US catalog p.1053); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDMC12?
+!HDTKP55  # HDTKP55: D 55 is not a listed size of HDTKP (2019 US catalog p.1053); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDTKP50?
+!HDH20-LTP  # HDH20-LTP: no alteration or suffix is printed for HDH (2019 US catalog p.1052); did you mean HDH20?

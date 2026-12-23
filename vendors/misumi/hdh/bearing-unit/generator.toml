@@ -66,5 +66,3 @@ not_guaranteed = [
   "The set screw holes are tap drill holes with a cosmetic thread of the printed M1; the screws themselves are not modeled.",
   "Tolerances (bore H7, JIS B 1558, B 1514, B 1559), load ratings, tightening torque, mass, materials and temperature range are not geometry; there is no mass check.",
 ]
-[meta]
-clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
