@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (spec check not passing / missing on 0.69.1 for: HNTP5-3, HNTP5-4, HNTP5-5, HNTPV5-5, HNTPZ5-5, SHNTP5-3, SHNTP5-4, SHNTP5-5, PACK-HNTP5-3, PACK-HNTP5-4, PACK-HNTP5-5, PACK-SHNTP5-3, PACK-SHNTP5-4, PACK-SHNTP5-5, HNTP6-3, HNTP6-4, HNTP6-5, HNTP6-6, HNTPV6-6, HNTPZ6-6, SHNTP6-3, SHNTP6-4, SHNTP6-5, SHNTP6-6, PACK-HNTP6-3, PACK-HNTP6-4, PACK-HNTP6-5, PACK-HNTP6-6, PACK-SHNTP6-3, PACK-SHNTP6-4, PACK-SHNTP6-5, PACK-SHNTP6-6, HNTP8-3, HNTP8-4, HNTP8-5, HNTP8-6, HNTP8-8, HNTPV8-8, HNTPZ8-8, SHNTP8-4, SHNTP8-5, SHNTP8-6, SHNTP8-8, PACK-HNTP8-4, PACK-HNTP8-5, PACK-HNTP8-6, PACK-HNTP8-8, PACK-SHNTP8-4, PACK-SHNTP8-5, PACK-SHNTP8-6, PACK-SHNTP8-8)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -427,7 +427,7 @@ Sources hash: `sha256:9ef3cb45daa7262164e91a87097f9c7a9649b666cf33fed730d9bc49a8
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 72.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (121 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (148 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
