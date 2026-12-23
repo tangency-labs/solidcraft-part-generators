@@ -1,0 +1,24 @@
+== HBKNW80-HC24
+PASS      closed bodies                                        spec ['Handwheel']  got ['Handwheel']           [S1 2019 US p.3210]
+PASS      front face of the rim at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.3210]
+PASS      H front face to hub end                              spec        40  got    40.0000  +-0.002  [S1 2019 US p.3210]
+PASS      D rim diameter (Y)                                   spec        80  got    80.0000  +-0.002  [S1 2019 US p.3210] knurl not modeled
+PASS      D rim diameter (Z)                                   spec        80  got    80.0000  +-0.002  [S1 2019 US p.3210] knurl not modeled
+PASS      rim starts at the front face                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.3210]
+PASS      A rim width                                          spec        15  got    15.0000  +-0.002  [S1 2019 US p.3210]
+PASS      D1 hub starts at the back of the rim                 spec        15  got    15.0000  +-0.002  [S1 2019 US p.3210]
+PASS      S hub length behind the rim                          spec        25  got    25.0000  +-0.002  [S1 2019 US p.3210]
+PASS      bore opens in the hub end                            spec        40  got    40.0000  +-0.002  [S1 2019 US p.3210] diameter 24 mm, H8 drawn at its nominal value
+PASS      bore depth: through to the front face                spec        40  got    40.0000  +-0.002  [S1 2019 US p.3210]
+PASS      bores on the axis                                    spec         1  got          1           [S1 2019 US p.3210]
+PASS      set screw, top: hole at its printed place            spec       yes  got        yes           [S1 2019 US p.3210] under M; the drill size is not printed
+PASS      set screw, top: thread                               spec        M8  got         M8           [S1 2019 US p.3210]
+PASS      set screw, top: on its side, inside the boss wall    spec       yes  got        yes           [S1 2019 US p.3210] the page names the side
+PASS      set screw, right: hole at its printed place          spec       yes  got        yes           [S1 2019 US p.3210] under M; the drill size is not printed
+PASS      set screw, right: thread                             spec        M8  got         M8           [S1 2019 US p.3210]
+PASS      set screw, right: on its side, inside the boss wall  spec       yes  got        yes           [S1 2019 US p.3210] the page names the side
+PASS      threads in all                                       spec         2  got          2           [S1 2019 US p.3210]
+GAP       knurl                                                spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       edge chamfers and rounds                             spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+GAP       tap drill diameter                                   spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
+19/19 passed, 3 declared gaps (GAP rows: shown, not counted)

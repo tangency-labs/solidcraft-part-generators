@@ -1,0 +1,9 @@
+SHTBT16	SHTBT16: No. 16 is not listed for SHTBT (2019 US catalog p.304); listed: 815, 1020, 1220, 1320, 1625, 2025, 2030, 2530, 3030; order SHTBT1625
+SHTBT1520	SHTBT1520: No. 1520 is not listed for SHTBT (2019 US catalog p.304); listed: 815, 1020, 1220, 1320, 1625, 2025, 2030, 2530, 3030
+SHTBT814	SHTBT814: No. 814 is not listed for SHTBT (2019 US catalog p.304); listed: 815, 1020, 1220, 1320, 1625, 2025, 2030, 2530, 3030; order SHTBT815
+SHTBX1625	`SHTBX1625` is not a MISUMI T-shaped cast shaft support with set screw ordering code
+SHTCT16	SHTCT16: the page prints no clearance hole and no counterbore for the clamp screw of the narrow side slit types, so they are not made (2019 US catalog p.304)
+SHTDT16	SHTDT16: the page prints no clearance hole and no counterbore for the clamp screw of the narrow split types, so they are not made (2019 US catalog p.305)
+SHTDSN16	SHTDSN16: the wide split type is not printed in stainless steel; nearest: SHTDTN or SHTDMN (2019 US catalog p.305)
+SHTCAN16	SHTCAN16: the wide slit type is not printed in aluminum; nearest: SHTCTN or SHTCMN (2019 US catalog p.304)
+SHTCTN35	SHTCTN35: D 35 is not listed for SHTCTN (2019 US catalog p.304); listed: 10, 12, 16, 20, 25, 30

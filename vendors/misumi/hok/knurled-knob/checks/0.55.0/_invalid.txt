@@ -1,0 +1,40 @@
+HOK45-8	HOK45-8: D 45 mm is not listed for HOK (2019 US catalog p.3210); listed: 40, 50, 63, 80
+HOK40-7	HOK40-7: d 7 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 6, 8
+HBK40-6	HBK40-6: d 6 mm is printed for HOK and HOKN only (2019 US catalog p.3210); HBK40-8 is offered
+HOKW80-12	HOKW80-12: d 12 mm is printed for HOK and HOKN only (2019 US catalog p.3210); HOKW80-16 is offered
+HOK408	HOK408: did you mean HOK40-8?
+HOK40HC10	HOK40HC10: did you mean HOK40-HC10?
+HBKS40-8	HBKS40-8: a stainless steel handwheel with handle and without tap is not offered (2019 US catalog p.3210); HBKNS40-8 is offered
+HBK50-HC9	HBK50-HC9: HC 9 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
+HBK50-HC16	HBK50-HC16: HC 16 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
+HBK50-10-HC12	HBK50-10-HC12: an alteration takes the place of d (2019 US catalog p.3210); HBK50-HC12 is offered
+HBK40-KC12	HBK40-KC12: KC 12 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 10, 11
+HOKP50-KC10	HOKP50-KC10: HC, KC and SC are not applicable to the types with slit (2019 US catalog p.3210)
+HBK40-SC13	HBK40-SC13: SC 13 mm is outside the printed range 10 to 12 mm for D 40 mm (2019 US catalog p.3210)
+HBK80-SC24	HBK80-SC24: SC 24 mm is outside the printed range 10 to 23 mm for D 80 mm (2019 US catalog p.3210)
+HOKP80-16	HOKP80-16: D 80 mm is not listed for HOKP (2019 US catalog p.3210); listed: 40, 50, 63
+HOKP40-6	HOKP40-6: d 6 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 8
+HOKP50-HC10	HOKP50-HC10: HC, KC and SC are not applicable to the types with slit (2019 US catalog p.3210)
+HOKP408	HOKP408: did you mean HOKP40-8?
+NOB7-10	NOB7-10: M7 is not listed (2019 US catalog p.3211); listed: 3, 4, 5, 6, 8, 10
+NOB3	NOB3: the stud length L is missing (2019 US catalog p.3211); printed for M3: 6, 10, 16
+NOB310	NOB310: did you mean NOB3-10?
+NOB3-12	NOB3-12: L 12 mm is not a stock length for M3 (2019 US catalog p.3211); listed: 6, 10, 16
+NOOS3-12	NOOS3-12: L 12 mm is not a stock length for M3 (2019 US catalog p.3211); listed: 6, 10, 16; NOOSF3-12 is offered
+NOOSF3-17	NOOSF3-17: L 17 mm is outside the printed range 6 to 16 mm for M3 (2019 US catalog p.3211)
+NOB3-10-5	NOB3-10-5: a thin knob takes no A, M3 has A 2.5 mm (2019 US catalog p.3211); NOBA3-10-5 is offered
+NOBA4-6	NOBA4-6: the head thickness A is missing (2019 US catalog p.3211); printed for M4: 7, 9, 11, 17
+NOBA4-6-8	NOBA4-6-8: A 8 mm is not listed for M4 (2019 US catalog p.3211); listed: 7, 9, 11, 17
+NOBA4-20-7	NOBA4-20-7: L 20 mm is not a stock length for M4 (2019 US catalog p.3211); listed: 6, 10, 16
+NOOSAF3-11-5	NOOSAF3-11-5: L 11 mm is outside the printed range 6 to 10 mm for M3 (2019 US catalog p.3211)
+NOM7	NOM7: M7 is not listed (2019 US catalog p.3211); listed: 3, 4, 5, 6, 8, 10
+NOM3-10	NOM3-10: a tapped knob takes no length L (2019 US catalog p.3211); NOM3 is offered
+NOMA4	NOMA4: the head thickness A is missing (2019 US catalog p.3211); printed for M4: 7, 9, 11, 17
+NOMA4-6-7	NOMA4-6-7: a tapped knob takes no length L (2019 US catalog p.3211); NOMA4-7 is offered
+NOMA4-8	NOMA4-8: A 8 mm is not listed for M4 (2019 US catalog p.3211); listed: 7, 9, 11, 17
+NKM6-MC	NKM6-MC: MC is printed for NKMS only (2019 US catalog p.3211); NKMS6-MC is offered
+NKMS5-MC	NKMS5-MC: MC is printed for M6, M8, M10 only (2019 US catalog p.3211)
+NKMSA6-10-MC	NKMSA6-10-MC: MC is printed for NKMS only (2019 US catalog p.3211); NKMS6-MC is offered
+NKMS6MC	NKMS6MC: did you mean NKMS6-MC?
+NOB3-10X	`NOB3-10X` is not a MISUMI knurled handwheels (HOK, HBK and their types) ordering code
+NOB03-10	`NOB03-10` is not a MISUMI knurled handwheels (HOK, HBK and their types) ordering code

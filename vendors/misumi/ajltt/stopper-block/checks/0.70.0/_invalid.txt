@@ -1,0 +1,18 @@
+AJLTT7-15	AJLTT7-15: M7 is not listed (2019 US catalog p.1700); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20
+AJLTT5-25	AJLTT5-25: H 25 mm is not offered for M5 (2019 US catalog p.1700); printed: 15, 20
+AJLSTTS5-15	AJLSTTS5-15: the page prints no stainless steel type with a fine thread (2019 US catalog p.1700); printed stainless: AJLTTS (coarse)
+AJLCTYS5-15	AJLCTYS5-15: the page prints no stainless steel type of the perpendicular block (2019 US catalog p.1700); printed: AJLCTY, AJLCTYM
+AJLN5-20	AJLN5-20: the page prints a table for the Bottom Mounting Type but no drawing of it, so its letters cannot be tied to features and it is not made (2019 US catalog p.1700)
+AJLNS8-25	AJLNS8-25: the page prints a table for the Bottom Mounting Type but no drawing of it, so its letters cannot be tied to features and it is not made (2019 US catalog p.1700)
+AJLCTY3-20	AJLCTY3-20: H 20 mm is not offered for M3 (2019 US catalog p.1700); printed: 10, 15
+AJTN6-15	AJTN6-15: H 15 mm is not offered for M6 (2019 US catalog p.1701); printed: 20, 25, 30
+AJFN6-40	AJFN6-40: H 40 mm is not offered for M6 (2019 US catalog p.1701); printed: 20, 25, 35
+AJTN825	AJTN825: did you mean AJTN8-25?
+AJWM2-M14-MA8-H20	AJWM2-M14-MA8-H20: M14 is not offered: (14) is for MS, the fine thread, only (2019 US catalog p.1701)
+AJWM2-D14-MA8-H20	AJWM2-D14-MA8-H20: D14 is not offered: (14) is for MS, the fine thread, only (2019 US catalog p.1701)
+AJWB1-M8-MA8-H15	AJWB1-M8-MA8-H15: M8 is not listed for No. 1 (2019 US catalog p.1701); listed: 3, 4, 5, 6
+AJWB1-M5-MA16-H15	AJWB1-M5-MA16-H15: MA16 is not listed for No. 1 (2019 US catalog p.1701); listed: 3, 4, 5, 6, 8, 10, 12
+AJWB1-MA5-MA8-H15	AJWB1-MA5-MA8-H15: the first hole is written M, MS or D and its size (2019 US catalog p.1701)
+AJWB1-M5-MA8-H30	AJWB1-M5-MA8-H30: H 30 mm is not offered for No. 1 (2019 US catalog p.1701); printed: 15, 20, 25
+AJWB1-M5-MA8-15	AJWB1-M5-MA8-15: H is written H15 (2019 US catalog p.1701)
+AJWB4-M5-MA8-H15	AJWB4-M5-MA8-H15: No. 4 is not listed (2019 US catalog p.1701); listed: 1, 2, 3

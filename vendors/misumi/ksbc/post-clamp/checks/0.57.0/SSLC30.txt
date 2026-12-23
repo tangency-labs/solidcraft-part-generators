@@ -1,0 +1,55 @@
+== SSLC30
+PASS      closed bodies                                                  spec Cap, Main  got  Cap, Main           [S1 2019 US p.2260]
+PASS      E left face to the first bore axis                             spec        23  got    23.0000  +-0.002  [S1 2019 US p.2260]
+PASS      A1 overall length                                              spec        79  got    79.0000  +-0.002  [S1 2019 US p.2260]
+PASS      slit 2 through the first bore: cap face                        spec        -1  got    -1.0000  +-0.002  [S1 2019 US p.2260]
+PASS      slit 2 through the first bore: body face                       spec         1  got     1.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Cap: B width                                                   spec        60  got    60.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Cap: B centered on the first bore                              spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Cap: C1 thickness                                              spec        30  got    30.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Cap: C1 centered                                               spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Cap: D bore along C                                            spec        30  got    30.0000  +-0.002  [S1 2019 US p.2260] H7, nominal
+PASS      Main: B width                                                  spec        60  got    60.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Main: B centered on the first bore                             spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Main: C1 thickness                                             spec        30  got    30.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Main: C1 centered                                              spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2260]
+PASS      Main: D bore along C                                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.2260] H7, nominal
+PASS      one second bore along B                                        spec         1  got          1           [S1 2019 US p.2260]
+PASS      F1 bore axis to second bore axis                               spec        32  got    32.0000  +-0.002  [S1 2019 US p.2260] printed ±0.2; toward the right end
+PASS      G1 second bore axis to the right face                          spec        24  got    24.0000  +-0.002  [S1 2019 US p.2260]
+PASS      D1 second bore                                                 spec        20  got    20.0000  +-0.002  [S1 2019 US p.2260] H7, nominal
+PASS      side slit 2: its two faces                                     spec [-1.0, 1.0]  got [-1.0, 1.0]           [S1 2019 US p.2260]
+PASS      side slit opens from D1 toward the right face                  spec       yes  got        yes           [S1 2019 US p.2260]
+PASS      clamp screw, -B side: S place, d through the cap               spec [-23.0, -1.0]  got [-23.0, -1.0]           [S1 2019 US p.2260]
+PASS      clamp screw, -B side: a hole narrower than M8 in the body      spec       yes  got        yes           [S1 2019 US p.2260]
+PASS      clamp screw, -B side: tap drill from the slit face             spec     [1.0]  got      [1.0]           [S1 2019 US p.2260]
+PASS      clamp screw, -B side: tap drill reaches the second bore        spec         1  got          1           [S1 2019 US p.2260]
+PASS      clamp screw, -B side (M, Mx2 deep): thread                     spec        M8  got         M8           [S1 2019 US p.2260]
+PASS      clamp screw, -B side (M, Mx2 deep): thread from                spec         1  got     1.0000  +-0.01   [S1 2019 US p.2260]
+PASS      clamp screw, -B side (M, Mx2 deep): thread to                  spec        17  got    17.0000  +-0.01   [S1 2019 US p.2260]
+PASS      slit screw, -B side: K and S1 place, d1 in the front half      spec [1.0, 15.0]  got [1.0, 15.0]           [S1 2019 US p.2260]
+PASS      slit screw, -B side: a hole narrower than M8 in the back half  spec       yes  got        yes           [S1 2019 US p.2260]
+PASS      slit screw, -B side: tap drill in the back half                spec [-15.0, -1.0]  got [-15.0, -1.0]           [S1 2019 US p.2260]
+PASS      slit screw, -B side (M1, back half): thread                    spec        M8  got         M8           [S1 2019 US p.2260]
+PASS      slit screw, -B side (M1, back half): thread from               spec       -15  got   -15.0000  +-0.01   [S1 2019 US p.2260]
+PASS      slit screw, -B side (M1, back half): thread to                 spec        -1  got    -1.0000  +-0.01   [S1 2019 US p.2260]
+PASS      clamp screw, +B side: S place, d through the cap               spec [-23.0, -1.0]  got [-23.0, -1.0]           [S1 2019 US p.2260]
+PASS      clamp screw, +B side: a hole narrower than M8 in the body      spec       yes  got        yes           [S1 2019 US p.2260]
+PASS      clamp screw, +B side: tap drill from the slit face             spec     [1.0]  got      [1.0]           [S1 2019 US p.2260]
+PASS      clamp screw, +B side: tap drill reaches the second bore        spec         1  got          1           [S1 2019 US p.2260]
+PASS      clamp screw, +B side (M, Mx2 deep): thread                     spec        M8  got         M8           [S1 2019 US p.2260]
+PASS      clamp screw, +B side (M, Mx2 deep): thread from                spec         1  got     1.0000  +-0.01   [S1 2019 US p.2260]
+PASS      clamp screw, +B side (M, Mx2 deep): thread to                  spec        17  got    17.0000  +-0.01   [S1 2019 US p.2260]
+PASS      slit screw, +B side: K and S1 place, d1 in the front half      spec [1.0, 15.0]  got [1.0, 15.0]           [S1 2019 US p.2260]
+PASS      slit screw, +B side: a hole narrower than M8 in the back half  spec       yes  got        yes           [S1 2019 US p.2260]
+PASS      slit screw, +B side: tap drill in the back half                spec [-15.0, -1.0]  got [-15.0, -1.0]           [S1 2019 US p.2260]
+PASS      slit screw, +B side (M1, back half): thread                    spec        M8  got         M8           [S1 2019 US p.2260]
+PASS      slit screw, +B side (M1, back half): thread from               spec       -15  got   -15.0000  +-0.01   [S1 2019 US p.2260]
+PASS      slit screw, +B side (M1, back half): thread to                 spec        -1  got    -1.0000  +-0.01   [S1 2019 US p.2260]
+PASS      threads in the part                                            spec         4  got          4           [S1 2019 US p.2260]
+PASS      Cap volume of the nominal shape                                spec  2.71e+04  got 27097.2986  +-5.41946 [S1 2019 US p.2260] derived from the values above; mm3
+PASS      Main volume of the nominal shape                               spec 6.443e+04  got 64430.7859  +-12.8862 [S1 2019 US p.2260] derived from the values above; mm3
+GAP       tap drill diameter                                             spec not printed  got          -           [S1 2019 US p.2260] appearance, approximate; taken from the model; never checked
+GAP       thread helix                                                   spec        M8  got          -           [S1 2019 US p.2260] cosmetic thread on a tap drill the page does not print; never checked
+GAP       included screws                                                spec SCB (stainless) M8-35, 2 pcs.; M8, 2 pcs. on the D1 side, shorter than listed, length not printed  got          -           [S1 2019 US p.2260] not modeled; never checked
+50/50 passed, 3 declared gaps (GAP rows: shown, not counted)
