@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "afb15dbc65e6f7152072b8d43f898a42085c2d13"
+sources_hash = "sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f38be43d"
+method = "Rendered p.2410 (sha256 equal to sources.toml) and wrote down every row, length and letter before reading data/, the generator or the writer's text. Then compared data/ by reading, all offered codes and their values with a script typed from that reading (362, none beyond), the recipes' profiles and the checker, and ran the tests and row-check. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Set screws: socket at one end, tip at the other; L runs from the socket end face to the end face of the thread and leaves out the tip S. S, d, B and C (Min.) agree for M3 to M12; the model sits at C."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All lengths agree. The page's note names only SBPP and SBCP for the lengths in parentheses, so SBPPS, SBCPS, SBCT and SBCTS are refused there. SBCT and SBCTS start at M5. The heading L Configurable has no range or increment, so only listed lengths are read."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Cap form: E is the head, L runs from the seat to the thread end, S is the tip beyond it. A, E, S, d, B, (e) and the lengths agree for M3 to M8."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Pads: d, t and C agree; SEPNS and its pack M3 to M6 only, C<0.1."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Types, materials, surface treatments, pad materials and the pack of 50 agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Part number forms agree with the four examples."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Depth agrees. Figure lengths read again on the page image: full socket 8.5 pt, E 17.2, (e) 2.75, L 41.1, S 3.4. The smallest scaling is S for M3 (1.24) and (e) for M4, M5, M6, M8 (1.84, 1.84, 2.14, 3.06); E and the shortest L give more for every size."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "0.05 mm lies inside the printed C<0.1; marked approximate."
