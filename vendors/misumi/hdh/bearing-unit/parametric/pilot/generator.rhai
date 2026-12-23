@@ -51,7 +51,10 @@ fn refuse_size(typ, d) {
     if number_like(d) {
         let text = name + ": D " + d + " is not a listed size of " + typ;
         text += " " + page + "; listed: " + spelled(items);
-        refuse("invalid", text + "; did you mean " + near(typ, items, parse_float(d)) + "?");
+        let size = parse_float(d);
+        let hint = near(typ, items, size);
+        text += "; did you mean " + hint;
+        refuse("invalid", text + "?");
     }
     let start = leading(d);
     if listed(items, start) {

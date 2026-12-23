@@ -102,7 +102,7 @@ class ReaderColumns(unittest.TestCase):
         for rhai in glob.glob(os.path.join(ROOT, "vendors", "**", "parametric", "*", "generator.rhai"), recursive=True):
             with open(rhai) as f:
                 s = f.read()
-            if not reader_cells(s) and "to_float" not in s and "parse_float" not in s:
+            if not reader_cells(s) and not table_numbers(s):
                 continue                          # lookup-only reader: it reads no number, so it has no number to miss
             self.assertIn("a table value the reader needs is missing", s)
             self.assertIn("has no value", s)
