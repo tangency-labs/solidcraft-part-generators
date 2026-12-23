@@ -1,0 +1,10 @@
+key,value,meaning,source,page,status
+bore_lower,0.01,"lower deviation of the bore D, standard and compact",S1,330,labelled
+bore_upper,0.05,"upper deviation of the bore D, standard and compact",S1,330,labelled
+outer_tolerance,0.1,D1 +-0.1,S1,330,labelled
+width_tolerance,0.1,B +-0.1,S1,330,labelled
+face_angle,30,angle between the end face and the chamfer from d1 to D1,S1,330,labelled
+knob_d_min,3,smallest D of the KB and WKB alterations,S1,330,labelled
+knob_d_max,25,largest D of the KB and WKB alterations,S1,330,labelled
+knob_b_min,8,smallest B of the KB and WKB alterations,S1,330,labelled
+knob_b_max,18,largest B of the KB and WKB alterations,S1,330,labelled

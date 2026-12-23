@@ -1,0 +1,39 @@
+id = "misumi.sccn.set-screw-collar"
+name = "MISUMI set screw shaft collars (standard, wide and compact)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SCCN12-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft collar", "Set screw collar", "Set collar", "SCCN", "SCC", "SCCJ", "SCCA"]
+keywords = ["shaft collar", "set screw collar", "set collar", "stopper", "compact collar", "wide collar"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "set-screw-collar"
+generator  = "set-screw-collar"
+pattern    = '^(?P<type>(?:PS|SS|S)CC(?:N|J)?|SCCA[WB]?)(?P<size>\d{1,2})-(?P<width>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", width_code = "{width}" }
+examples          = ["SCCN12-10", "SSCC8-8", "SCCAB20-10", "PSCCJ25-10"]
+negative_examples = ["SCCN12", "PSCS10-10", "SDSJ16-8"]
+
+[inputs]
+part_type = { choices = ["SCCN", "PSCCN", "SSCCN", "SCCA", "SCCAW", "SCCAB", "SCC", "PSCC", "SSCC", "SCCJ", "PSCCJ", "SSCCJ"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore of the standard and compact types is drawn at D + 0.03, the middle of the printed limits +0.01 to +0.05; the bore of the wide type at D, the lower limit of its printed H7 range. D1 and B are drawn at their nominal values; their tolerances are not modeled.",
+  "The two set screw holes are placed 90 degrees apart, as the front view draws them; no angle is printed and it is never checked.",
+  "Appearance, approximate: the threads M are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5), which is not printed.",
+  "The set screws are accessories and are not modeled. The KB and WKB knurled knobs are separate parts and are refused.",
+  "A starred B of the standard type is refused for SSCCN (except D 50 with B 20), because the footnote names SCCN, PSCCN and SCCN only. A starred B of the wide type is refused for PSCC and SSCC, also where the line has a dot for them.",
+  "Surface roughness, perpendicularity, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.",
+]
