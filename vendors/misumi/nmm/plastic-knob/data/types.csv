@@ -1,0 +1,17 @@
+key,family,design,form,tapped,lobes,knob_material,screw_material,surface,color,rohs,source,page,status
+NMM,mushroom,mushroom-knob,D,0,0,phenol resin (black),12L13 carbon steel,trivalent chromate,black,RoHS 10,S1,3220,published
+NMF,mushroom,mushroom-knob,D,1,0,phenol resin (black),brass (insert),none printed,black,RoHS 10,S1,3220,published
+NWGMC,butterfly,butterfly-knob,L,0,0,phenol,1018 carbon steel or equivalent,trivalent chromate,none printed,RoHS 10,S1,3220,published
+NWGM,wing,wing-knob,D,0,0,ABS resin (matt black),12L14 carbon steel,bright chromate plating,matt black,RoHS 10,S1,3220,published
+NWGF,wing,wing-knob,D,1,0,ABS resin (matt black),brass,bright chromate plating,matt black,RoHS 10,S1,3220,published
+NTM,three,lobed-knob,L,0,3,phenol,12L14 carbon steel,bright chromate plating (matte black),none printed,RoHS 10,S1,3220,published
+NTLF,three,lobed-knob,plain,1,3,phenol,brass,none printed,none printed,RoHS 10,S1,3220,published
+NKPM,star,lobed-knob,color,0,4,nylon 6 (gloss),1018 carbon steel or equivalent,trivalent chromate,,RoHS 10,S1,3221,published
+NKPF,star,lobed-knob,color,1,4,nylon 6 (gloss),gunmetal (insert),none printed,,RoHS 10,S1,3221,published
+NCRM,cross,lobed-knob,L,0,4,nylon 6 (mat black),12L13 carbon steel,trivalent chromate,mat black,RoHS 10,S1,3221,published
+NCRF,cross,lobed-knob,plain,1,4,nylon 6 (mat black),12L13 carbon steel,trivalent chromate,mat black,RoHS 10,S1,3221,published
+NPEM,five,lobed-knob,L,0,5,ABS resin,1018 carbon steel or equivalent,chromate,none printed,RoHS 10,S1,3221,published
+NPEF,five,lobed-knob,plain,1,5,ABS resin,brass (insert),none printed,none printed,RoHS 10,S1,3221,published
+NHM,six,lobed-knob,L,0,6,ABS resin,1018 carbon steel or equivalent,chromate,none printed,not RoHS compliant,S1,3221,published
+NHMS,six,lobed-knob,L,0,6,ABS resin,304 stainless steel,none printed,none printed,RoHS 10,S1,3221,published
+NHF,six,lobed-knob,plain,1,6,ABS resin,brass (insert),none printed,none printed,RoHS 10,S1,3221,published
