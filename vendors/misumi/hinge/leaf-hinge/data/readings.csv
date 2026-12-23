@@ -1,0 +1,39 @@
+key,figure,name,kind,points,scaled_by,meaning,source,page,status
+slotted L,slotted,L,height,59.29,,printed height as drawn,S1,2940,measured
+slotted P,slotted,P,height,37.18,,printed height as drawn,S1,2940,measured
+slotted K,slotted,K,height,11.05,,printed height as drawn,S1,2940,measured
+slotted T,slotted,T,height,3.01,,printed height as drawn,S1,2940,measured
+slotted E,slotted,E,height,5.63,,printed height as drawn,S1,2940,measured
+slotted clearance,slotted,clearance,feature,0.805,heights,"gap between a leaf and the knuckle of the other leaf, across",S1,2940,measured
+heavy L,heavy,L,height,55.967,,printed height as drawn,S1,2940,measured
+heavy P,heavy,P,height,30.139,,printed height as drawn,S1,2940,measured
+heavy T,heavy,T,height,4.307,,printed height as drawn,S1,2940,measured
+heavy C1,heavy,C1,height,12.055,,printed height as drawn,S1,2940,measured
+heavy end_knuckle,heavy,end_knuckle,feature,12.313,L,length of an outer knuckle,S1,2940,measured
+heavy joint_gap,heavy,joint_gap,feature,0.6015,L,gap between two knuckles along the axis,S1,2940,measured
+heavy clearance,heavy,clearance,feature,0.6893,heights,"gap between a leaf and the knuckle of the other leaf, across",S1,2940,measured
+heavy corner_r,heavy,corner_r,feature,1.723,heights,radius of the leaf corners and of the front edge along the outer side,S1,2940,measured
+aluminum L,aluminum,L,height,37.402,,printed height as drawn,S1,2941,measured
+aluminum P,aluminum,P,height,21.9654,,printed height as drawn,S1,2941,measured
+aluminum K,aluminum,K,height,7.7178,,printed height as drawn,S1,2941,measured
+aluminum T,aluminum,T,height,2.0784,,printed height as drawn,S1,2941,measured
+aluminum E,aluminum,E,height,3.2651,,printed height as drawn,S1,2941,measured
+aluminum R,aluminum,R,radius,3.265,,printed knuckle radius as drawn,S1,2941,measured
+aluminum knuckle,aluminum,knuckle,feature,18.4042,L,length of a knuckle,S1,2941,measured
+aluminum pin_reach,aluminum,pin_reach,feature,17.6523,heights,pin above the lower knuckle,S1,2941,measured
+aluminum pin_out,aluminum,pin_out,feature,2.0811,heights,pin end below the lower knuckle,S1,2941,measured
+aluminum washer_t,aluminum,washer_t,feature,0.5978,heights,washer below the lower knuckle: its lower face,S1,2941,measured
+aluminum ring_end,aluminum,ring_end,feature,1.0117,heights,retaining ring below the washer: its lower face,S1,2941,measured
+aluminum clearance,aluminum,clearance,feature,0.3146,heights,"gap between a leaf and the knuckle of the other half, across",S1,2941,measured
+aluminum pin_d,aluminum,pin_d,feature,2.9685,R,pin diameter,S1,2941,measured
+aluminum washer_d,aluminum,washer_d,feature,5.937,R,diameter of the washer,S1,2941,measured
+aluminum ring_d,aluminum,ring_d,feature,5.345,R,diameter of the retaining ring,S1,2941,measured
+cast L,cast,L,height,48.7207,,printed height as drawn,S1,2941,measured
+cast P,cast,P,height,26.19,,printed height as drawn,S1,2941,measured
+cast K,cast,K,height,11.267,,printed height as drawn,S1,2941,measured
+cast T,cast,T,height,4.934,,printed height as drawn,S1,2941,measured
+cast knuckle,cast,knuckle,feature,24.056,L,length of a knuckle,S1,2941,measured
+cast clear_edge,cast,clear_edge,feature,5.4211,heights,hinge axis to the edge of the leaf beside the knuckle of the other half,S1,2941,measured
+cast recess,cast,recess,feature,2.4375,heights,half width of the step in the back face under the hinge axis,S1,2941,measured
+cast corner_r,cast,corner_r,feature,1.827,heights,radius of the leaf corners and of the front edge along the outer side,S1,2941,measured
+cast wide_h,cast,wide_h,feature,2.68,heights,counterbore depth in the J1 leaf of HHPNDLK (its figure has the same scale),S1,2941,measured

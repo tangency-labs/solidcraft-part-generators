@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e2d8fddeccc9bd15e3c615169b78e9feecd28b88f54d57b7d5023aa68793d78b"
+catalogue = "MISUMI FA catalog 2019 US: Hinges, Detachable Hinges"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2940.pdf"
+pages = "2940 (left page of the PDF) and 2941 (right page); no later edition of this file (_001 to _004) is published"
+
+[[dimension]]
+id = 1
+item = "SHPSNA: L, W, K, P, J, S, N, Z, T, (E), (R), CR, D of No. 5, 6 and 8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2940 table SHPSNA"
+status = "published"
+note = "data/slotted.csv. Z is printed as a pair of numbers; it is read as width x overall length (README)."
+
+[[dimension]]
+id = 2
+item = "SHHPSZ: L, W, P, S, C, C1, T, N of No. 6, 8 and 8-45"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2940 table SHHPSZ"
+status = "published"
+note = "data/heavy.csv"
+
+[[dimension]]
+id = 3
+item = "HHPNL, HHPNR: L, W, K, P, J, S, N, E, R of No. 5, 6 and 8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2941 table HHPNL, HHPNR"
+status = "published"
+note = "data/aluminum.csv"
+
+[[dimension]]
+id = 4
+item = "HHPNLK, HHPNRK with -B and -S: W, J, S, D, d, h of No. 5-25, 6, 8 and 8-45"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2941 table HHPNLK, HHPNRK"
+status = "published"
+note = "data/cast.csv"
+
+[[dimension]]
+id = 5
+item = "HHPNDLK, HHPNDRK: W, J1, F1, D, d, h, J2, F2 of No. 6-5, 8-5, 845-5, 8-6 and 845-6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2941 table HHPNDLK, HHPNDRK"
+status = "published"
+note = "data/mixed.csv"
+
+[[dimension]]
+id = 6
+item = "HHPNL, HHPNR: leaf thickness 3.5, front edge R1. Cast types: 80, 43, 18.5, (1.5), 8.1, R7.5, diameter 8; 6.5 and 11 in the J1 leaf of HHPNDLK"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2941 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Which half has which knuckle, and which half of HHPNL carries the pin"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2940 and 2941 drawings; HHPNL figure is for left-hand use type"
+status = "labelled"
+note = "README, Left and right. The pin half of the cast types and the leaf that holds the pin of SHPSNA and SHHPSZ are not stated."
+
+[[dimension]]
+id = 8
+item = "Knuckle lengths, gaps, corner radii of SHHPSZ and of the cast types, step in the back face, counterbore depth in the J1 leaf"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "2940 and 2941 drawings"
+status = "measured"
+note = "data/readings.csv. Each size gets the smallest result against all printed heights of the same figure, rounded down to 0.1 mm; lengths along the axis scale with L. These are not printed dimensions."
+
+[[dimension]]
+id = 9
+item = "HHPNL, HHPNR: pin diameter and length, washer, retaining ring"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "2941 drawing HHPNL"
+status = "approximate"
+note = "data/readings.csv; appearance only, the page prints no size of these parts"
+
+[[dimension]]
+id = 10
+item = "Material, surface treatment, bushings, allowable load and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2940 and 2941 type tables and size tables"
+status = "published"
+note = "Stated in the part properties, never checked. The allowable load is for two hinges."

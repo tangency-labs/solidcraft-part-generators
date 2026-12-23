@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+aluminum_t,3.5,leaf thickness of HHPNL and HHPNR,S1,2941,labelled
+aluminum_edge_r,1,R1: radius of the front edge along the outer side of each leaf of HHPNL and HHPNR,S1,2941,labelled
+cast_L,80,height of both leaves of the cast hinges,S1,2941,labelled
+cast_P,43,distance between the two holes of a leaf of the cast hinges,S1,2941,labelled
+cast_K,18.5,lower end to the lower hole of the cast hinges,S1,2941,labelled
+cast_cap,1.5,(1.5): height of the cap above the leaves of the cast hinges; a reference dimension,S1,2941,labelled
+cast_T,8.1,leaf thickness and height of the hinge axis of the cast hinges,S1,2941,labelled
+cast_R,7.5,outside radius of the knuckle of the cast hinges,S1,2941,labelled
+cast_pin_d,8,pin diameter of the cast hinges,S1,2941,labelled
+mixed_wide_d,6.5,through holes in the J1 leaf of HHPNDLK and HHPNDRK,S1,2941,labelled
+mixed_wide_D,11,counterbores in the J1 leaf of HHPNDLK and HHPNDRK,S1,2941,labelled

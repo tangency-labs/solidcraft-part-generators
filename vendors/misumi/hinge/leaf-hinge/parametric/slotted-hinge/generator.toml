@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "slotted-hinge"
+name = "MISUMI SHPSNA hinge with slotted holes"
+license = "CC0-1.0"
+model = "slotted-hinge.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHPSNA"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, K, P, J, S, N, Z, T, E, R, CR and D; gaps read from the drawing"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, K, P, J, S, N, Z, T, E, R, CR and D; gaps read from the drawing"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, K, P, J, S, N, Z, T, E, R, CR and D; gaps read from the drawing"
