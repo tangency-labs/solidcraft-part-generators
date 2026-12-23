@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "7ea8cb3e0cd17b86332a980601c917aebb197285"
+sources_hash = "sha256:3cade80e62d41de916b9fcabcf5cb9bb8bc6ff55f6bbf4295d8493980e6aaba4"
+method = "Read the public 2019 US PDF of p.1170 and p.1171 (sha256 as sources.toml) before the writer's notes: tables, drawings and availability table rendered, crown and lip read from the page vectors; every data row compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All eight sizes of shape A with their merged cells: d, D, B, D1, r, R and the bearing."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All eight sizes of shape B with their merged cells: d, D, B, D1, B1, r, R and the bearing."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D +-0.1 and B +-0.2 in shape A, D +-0.3 and B +-0.5 in shape B."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Five types: bearing steel, tire material, hardness and color."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Dots and dashes read cell by cell with the merged cells: the steel types in all 16 sizes, the stainless types in the 8 sizes from 4-13 to 8-30, as the d 4 to 8 note says."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "UMBBR25-65: type and d, a hyphen, D."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no size. The vectors give an opening of 59.97 pt against D1 65.60 pt; the smallest of the D, D1 and d scales, rounded down, matches all eight values. The two sides of the drawing differ, so the value stays a scaled appearance and is never a pass."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "The tighter shoulders are in both section drawings, not only in shape B; the wording now says so. One arc R is the only radius printed."
