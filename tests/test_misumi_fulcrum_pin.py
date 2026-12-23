@@ -242,7 +242,7 @@ class Recipes(unittest.TestCase):
 class ThreadSteps(unittest.TestCase):
     def test_each_thread_is_added_at_its_own_size_row(self):
         """With m_d alone set, the M6 end was as thick as the default 6 mm shoulder: one face, and SolidCraft 0.57 threaded the shoulder."""
-        for path in sorted(GEN.dir.glob('parametric/*/*.recipe.json')):
+        for path in sorted(GEN.glob('parametric/*/*.recipe.json')):
             now, rows, threads = {}, [], []
             for step in json.loads(path.read_text())['commands']:
                 name, values = step['command'], step['params']
