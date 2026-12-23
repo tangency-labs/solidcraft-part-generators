@@ -56,13 +56,12 @@ def built(code):
 
 
 def measured(D, L, z0=0.0):
-    """inspect.measure, model.faces and model.edges of a plain cylinder along Z."""
+    """inspect.measure and model.faces of a plain cylinder along Z."""
     body = {'closed': True, 'volume': pi * D * D / 4 * L,
             'bbox': {'min': [-D / 2, -D / 2, z0], 'max': [D / 2, D / 2, z0 + L]}}
     faces = [{'cylinder': {'radius': D / 2, 'origin': [0, 0, z0], 'axis': [0, 0, 1]}}]
     faces += [{'plane_normal': [0, 0, sign], 'centroid': [0, 0, z]} for sign, z in ((-1, z0), (1, z0 + L))]
-    edges = [{'start': [D / 2, 0, z], 'mid': [-D / 2, 0, z], 'end': [0, D / 2, z]} for z in (z0, z0 + L)]
-    return {'bodies': [body]}, faces, edges
+    return {'bodies': [body]}, faces
 
 
 def failed(code, *shape):
@@ -115,13 +114,15 @@ class Shape(unittest.TestCase):
     def test_a_mirrored_magnet_and_a_wrong_length_fail(self):
         self.assertIn('one end face at z = 0', failed('HXN6-3', 6, 3, -3))
         self.assertEqual(failed('HXN6-3', 6, 2.85), {'L length', 'two flat end faces at z = 0 and z = L',
-                                                     'sharp edge circles of D at both ends', 'volume of the plain cylinder'})
+                                                     'volume of the plain cylinder'})
         self.assertIn('D outer diameter (X)', failed('HXN6-3', 6.2, 3))
 
     def test_nothing_unmodeled_is_counted_as_verified(self):
         rows = checker.evaluate(GEN.parse('RHXN5-10'), *measured(5, 10)).rows
         gaps = {r[1] for r in rows if r[0] == checker.GAP}
-        self.assertEqual(gaps, {'magnetization direction and pole marking',
+        # The page sizes no chamfer: the sharp edges are appearance, so no row may count them as verified.
+        self.assertEqual([r[1] for r in rows if r[0] != checker.GAP and any(w in r[1] for w in ('sharp', 'chamfer', 'edge'))], [])
+        self.assertEqual(gaps, {'magnetization direction and pole marking', 'edge chamfer or plating radius',
                                 'material, surface treatment and heat resistant temperature',
                                 'attraction force and surface flux density'})
 
