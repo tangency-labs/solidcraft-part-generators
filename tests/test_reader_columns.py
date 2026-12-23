@@ -16,7 +16,8 @@ OPTIONAL = {"void_r", "max_len_carbon", "below"}
 NUT_COLUMNS = {"L_min", "L_max", "H"}
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
-       re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)')]
+       re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
+       re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)')]
 
 def reader_cells(src):
     return {m.groups() for p in PAT for m in p.finditer(src)}
