@@ -267,7 +267,25 @@ class Check(unittest.TestCase):
     def test_mirror_images_fail(self):
         for code in ('CPJ14-RD-5-6', 'CPJ30-WH-8-10', 'CPJ40-BL-10-16', 'CPJK30-BL-10-12', 'CPJK40-WH-12-15'):
             for axis in (1, 2):
+                if axis == 2 and code.startswith(('CPJ14', 'CPJ30')):
+                    continue        # bottom or top: the page's two views disagree
                 self.assertTrue(failures(code, self.mirrored(code, axis)), (code, axis))
+
+    def rows(self, code, built=None):
+        return checker.evaluate(GEN.parse(code), *(built or model(code))).rows
+
+    def test_c_is_verified_only_where_the_view_draws_it_on_the_gap(self):
+        for code, drawn in (('CPJ14-RD-5-6', False), ('CPJ20-WH-5-8', False), ('CPJ30-WH-8-10', False), ('CPJK30-BL-10-12', False),
+                            ('CPJ40-BL-10-16', True), ('CPJK40-WH-12-15', True)):
+            found = [r for r in self.rows(code) if r[1].startswith('C ')]
+            self.assertEqual([r[0] is checker.GAP for r in found], [False, False] if drawn else [True], code)
+
+    def test_screw_senses_the_page_does_not_fix_are_not_verified(self):
+        self.assertEqual(failures('CPJ30-WH-8-10', self.mirrored('CPJ30-WH-8-10', 2)), [])
+        self.assertIn('second screw of each hub, bottom or top', [r[1] for r in self.rows('CPJ30-WH-8-10') if r[0] is checker.GAP])
+        self.assertEqual(failures('CPJ14-WH-3-4', self.mirrored('CPJ14-WH-3-4', 1)), [])
+        self.assertIn('which way the one screw of each hub points', [r[1] for r in self.rows('CPJ14-WH-3-4') if r[0] is checker.GAP])
+        self.assertTrue(failures('CPJ14-WH-3-4', model('CPJ14-WH-4-5')))
 
     def test_swapped_bores_and_keyways_fail(self):
         for code, other in (('CPJ30-WH-8-10', 'CPJ30-WH-10-10'), ('CPJ30-WH-8-10', 'CPJ30-WH-8-8'),

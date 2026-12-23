@@ -41,7 +41,7 @@ Data tables (every row cites a source id and page):
 - `data/spacers.csv`: 3 rows
 - `data/views.csv`: 6 rows
 
-Sources hash: `sha256:863393759c8b12cb3cbe25b9ab41bf906382ac3b37d7ce4c090dea491563acd6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e2835a9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -60,6 +60,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The jaws and the spider are appearance, approximate: three jaws per hub and six spider legs, with radii and angles chosen. The catalog prints none of them.
 - The set screws are not drawn. Their threads use the ISO coarse pitch on a tap drill the page does not print, and run through the hub wall.
 - Which way the screws of each hub point, and how the two hubs are turned to each other, follow the views; the catalog prints no angle.
+- C, the gap between a hub face and the spider, is not verified on D 14 to 30: those views draw the letter C from the screw axis to the hub face, while the printed numbers fit only the gap (L = 2 l + B + 2 C on every row, and F + C is not l). The D 40 views draw it on the gap, and the part has that gap on every size.
+- On CPJ D 14 to 30 the side view draws the second screw of each hub at the bottom and the end view shows it at the top. The side view is followed and that sense is not verified.
+- With one screw in each hub, which of the two positions is kept is chosen.
 - When one bore is 4 mm or less and the other is larger, four set screws are drawn: the page prints two only when d1 and d2 are both 4 mm or less.
 - The keyway depth t is drawn from the bore diameter, as in JIS B 1301; the keyway view's lower extension line meets the bore at the keyway's corner.
 - Edge chamfers are not drawn. Tolerances (H8 bores, keyway), torque, mass, misalignment and speed values are not geometry and are never checked. Material, surface and spacer color and hardness are stated as printed.
@@ -71,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cpj.jaw-coupling",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:863393759c8b12cb3cbe25b9ab41bf906382ac3b37d7ce4c090dea491563acd6"
+  "sources_hash": "sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e2835a9"
 }
 ```
 

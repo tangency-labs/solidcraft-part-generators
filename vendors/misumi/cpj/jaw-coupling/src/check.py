@@ -10,6 +10,9 @@ from runtime.check import GAP, Rows, run_measure
 
 TOL = 2e-3
 AXES = "XYZ"
+# The D 40 views put the letter C on the gap between a hub face and the spider. The D 14, 20 and 30 views draw it from the screw
+# axis to the hub face, which no printed row fits, so their C is modeled as the gap and not verified.
+C_ON_THE_GAP = (40,)
 
 
 def near(a, b, tol=TOL):
@@ -66,6 +69,16 @@ def screw_side(thread):
     return None
 
 
+def screw_words(sides, part):
+    """The screw directions as far as the page fixes them. With one screw per hub, which of the two positions is kept is chosen.
+    On CPJ D 14 to 30 the side view and the end view disagree on whether the second screw is at the bottom or the top."""
+    if len(part.screws[0]) == 1:
+        return ["radial" if s != "None" else s for s in sides]
+    if part.part_type == "CPJ" and part.D not in C_ON_THE_GAP:
+        return ["+Z or -Z" if s in ("+Z", "-Z") else s for s in sides]
+    return sides
+
+
 def said(levels):
     return ", ".join(f"{a} {v:g}" for a, v in levels) or "none"
 
@@ -89,8 +102,12 @@ def evaluate(part, measurement, faces, threads):
     rows.num("B spider", part.B, extent("Spider", 0), TOL, src)
     inner = (part.l, part.L - part.l)
     low, high = box("Spider", "min", 0), box("Spider", "max", 0)
-    rows.num("C from the d1 hub face to the spider", part.C, None if low is None else low - inner[0], TOL, src)
-    rows.num("C from the spider to the d2 hub face", part.C, None if high is None else inner[1] - high, TOL, src)
+    if part.D in C_ON_THE_GAP:
+        rows.num("C from the d1 hub face to the spider", part.C, None if low is None else low - inner[0], TOL, src)
+        rows.num("C from the spider to the d2 hub face", part.C, None if high is None else inner[1] - high, TOL, src)
+    else:
+        rows.rows.append((GAP, "C gap between hub and spider", f"{part.C:g} mm", "-", "", src,
+                          "the view draws the letter C from the screw axis to the hub face; never checked"))
     for n, (name, bore, letter) in enumerate((("Hub1", part.d1, "d1"), ("Hub2", part.d2, "d2"))):
         own = faces.get(name, [])
         rows.num(f"{name}: D outer diameter (Y)", part.D, extent(name, 1), TOL, src)
@@ -108,12 +125,17 @@ def evaluate(part, measurement, faces, threads):
     for n, name in enumerate(("Hub1", "Hub2")):
         x = part.F if n == 0 else part.L - part.F
         here = [t for t in threads if near(t["axis_point"][0], x)]
-        found = sorted(str(screw_side(t)) for t in here)
+        found = sorted(screw_words([str(screw_side(t)) for t in here], part))
         wanted += len(part.screws[n])
-        rows.eq(f"{name}: F from the outer end, set screws toward", ", ".join(sorted(part.screws[n])), ", ".join(found), src)
+        rows.eq(f"{name}: F from the outer end, set screws toward", ", ".join(sorted(screw_words(part.screws[n], part))), ", ".join(found), src)
         rows.eq(f"{name}: M thread", ", ".join([part.M] * len(part.screws[n])),
                 ", ".join(str(t.get("designation", "")) for t in here), src)
     rows.eq("threads in the part", wanted, len(threads), src)
+    if len(part.screws[0]) == 1:
+        rows.rows.append((GAP, "which way the one screw of each hub points", "not printed", "-", "", src, "chosen; never checked"))
+    elif part.part_type == "CPJ" and part.D not in C_ON_THE_GAP:
+        rows.rows.append((GAP, "second screw of each hub, bottom or top", "the views disagree", "-", "", src,
+                          "the side view is followed; never checked"))
 
     for name, spec, why in (("jaws and spider shape", "not printed", "appearance, approximate"),
                             ("tap drill of the set screws", "not printed", "appearance, approximate"),
