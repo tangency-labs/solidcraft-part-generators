@@ -1,0 +1,51 @@
+id = "misumi.mbwac.round-belt-pulley"
+name = "MISUMI round belt pulleys and idlers, double groove (MBWAC, MBWS, MBXAC, MBXS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MBWAC40-2.6-P8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Round belt pulley", "Round belt idler", "Double groove pulley", "MBWAC", "MBXAC"]
+keywords = ["pulley", "round belt", "round belt pulley", "idler", "round belt idler", "double groove", "conveyor"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "round-belt-pulley"
+generator  = "pulley"
+pattern    = '^(?P<type>MBWAC|MBWS)(?P<rest>\d{2,3}-\d\.\d-P\d{1,2}(?:-DC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["MBWS30-1.6-P5", "MBWAC40-2.6-P8-DC", "MBWAC140-5.1-P20"]
+negative_examples = ["MBWS30-1.6", "MBWA40-2.6-P8-DC", "MBXS30-1.6"]
+
+[[declares.matches]]
+id         = "round-belt-idler"
+generator  = "idler"
+pattern    = '^(?P<type>MBXAC|MBXS)(?P<rest>\d{2,3}-\d\.\d(?:-DC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["MBXS30-1.6", "MBXAC40-2.6-DC", "MBXAC140-5.1"]
+negative_examples = ["MBXS30", "MBXA40-2.6-DC", "MBWS30-1.6-P5"]
+
+[inputs]
+part_type = { choices = ["MBWAC", "MBWS", "MBXAC", "MBXS"] }
+
+[guarantee]
+not_guaranteed = [
+  "Idlers: the place of the groove pair along T has no printed number. The page draws it centered, and so does the model; it is never checked.",
+  "Idlers: the bearing is one plain ring with the printed d, P and B (appearance, approximate). Balls, cage, shields and edge radii are not modeled.",
+  "Idlers: the retaining ring left of the bearing and its groove are left out: the page draws them without a size.",
+  "Pulleys: the chamfer at the end of the hub is drawn without a size and is left out.",
+  "Pulleys: the two set screw holes point up and toward the viewer, as the side view draws them on the center lines; no angle is printed.",
+  "Pulleys: the tap drills under the threads (M3 2.5, M4 3.3, M5 4.2) are not printed (appearance, approximate). The set screws are accessories and are not drawn.",
+  "The types MBWA and MBXA stand only in the alteration examples of the page and in no table; they are refused and the answer names MBWAC and MBXAC.",
+  "Bore tolerance H7, bearing class, surface roughness, material and surface treatment are not geometry and are never checked: the part has the nominal sizes."
+]

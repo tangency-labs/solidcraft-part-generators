@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+rim,1,pulley: width of the rim outside each groove,S1,1330,labelled
+land,1.8,width of the rim between the two grooves; the idler drawing prints the same 1.8,S1,1330,labelled
+above,0.1,radial distance of the groove arc centers outside the pitch circle; the idler drawing prints the same 0.1,S1,1330,labelled
