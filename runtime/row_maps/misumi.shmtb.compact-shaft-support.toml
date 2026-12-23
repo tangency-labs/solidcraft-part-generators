@@ -1,0 +1,113 @@
+# Rows are the printed D; K and D with dowel holes, W and D wide. The set screw suppress: cells are compared with M by tests/test_misumi_shmtb.py.
+[[rows]]
+designs = ["set-screw"]
+match = '(?P<size>\d+)'
+data = "set-screw-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMTB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+
+[[rows]]
+designs = ["set-screw"]
+match = 'W(?P<size>\d+)'
+data = "set-screw-wide-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMTBN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+
+[[rows]]
+designs = ["side-slit"]
+match = '(?P<size>\d+)'
+data = "slit-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMWB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+slit_c = "C"
+
+[[rows]]
+designs = ["split"]
+match = '(?P<size>\d+)'
+data = "split-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMPB{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+slit_c = "C"
+[rows.unchecked]
+"dowel_*" = "no dowel hole in this row: the holes are suppressed"
+
+[[rows]]
+designs = ["split"]
+match = 'K(?P<size>\d+)'
+data = "split-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMPBK{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+slit_c = "C"
+dowel_pitch = "P"
+dowel_d = "Q"
+dowel_depth = "l1"
+
+[[rows]]
+designs = ["split"]
+match = 'W(?P<size>\d+)'
+data = "split-wide-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["SHMPBN{D}-{heights*}"]
+[rows.values]
+shaft_d = "D"
+thickness = "T"
+block_l = "L"
+top_h = "H1_less_H"
+hole_pitch = "L1"
+mount_d = "d"
+cbore_d = "d1"
+cbore_depth = "l"
+slit_c = "C"
+[rows.unchecked]
+"dowel_*" = "no dowel hole in this row: the holes are suppressed"

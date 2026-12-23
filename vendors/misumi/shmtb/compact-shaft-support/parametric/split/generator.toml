@@ -1,0 +1,203 @@
+format = "solidcraft-generator/2"
+id = "split"
+name = "MISUMI compact split shaft support"
+license = "CC0-1.0"
+model = "split.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHMPB", "SHMPBK", "SHMPBN", "SHMPM", "SHMPMK", "SHMPMN", "SHMPS", "SHMPSK", "SHMPSN"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+h_code = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing.
+pattern = '{part_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K8"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K10"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K12"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K15"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K16"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K20"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K25"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K30"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K35"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."K40"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W8"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W10"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W12"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W15"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W16"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W20"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W25"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W30"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W35"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"
+
+[rows."W40"]
+source = "S1"
+page = "2019 US p.311"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l, C and for dowel holes Q, P, l1"

@@ -1,0 +1,16 @@
+key,shape,reason,nearest,source,page,status
+SHMTBK,set-screw,the set screw type has no dowel hole version,SHMTB,S1,310,published
+SHMTMK,set-screw,the set screw type has no dowel hole version,SHMTM,S1,310,published
+SHMTSK,set-screw,the set screw type has no dowel hole version,SHMTS,S1,310,published
+SHMTBH,set-screw,no configurable height is printed,SHMTB,S1,310,published
+SHMWBK,slit,the side slit type has no dowel hole version,SHMWB,S1,310,published
+SHMWBN,slit,no wide side slit type is printed,SHMWB,S1,310,published
+SHMWMN,slit,no wide side slit type is printed,SHMWM,S1,310,published
+SHMWSN,slit,no wide side slit type is printed,SHMWS,S1,310,published
+SHMPBNK,split,the wide type has no dowel hole version,SHMPBN,S1,310,published
+SHMPMNK,split,the wide type has no dowel hole version,SHMPMN,S1,310,published
+SHMPSNK,split,the wide type has no dowel hole version,SHMPSN,S1,310,published
+SHMTMH,set-screw,no configurable height is printed,SHMTM,S1,310,published
+SHMTSH,set-screw,no configurable height is printed,SHMTS,S1,310,published
+SHMWMK,slit,the side slit type has no dowel hole version,SHMWM,S1,310,published
+SHMWSK,slit,the side slit type has no dowel hole version,SHMWS,S1,310,published
