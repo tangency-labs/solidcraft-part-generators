@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-23"
 commit = "df354c7fd5d3e9519b3b1c7bd403f1aa262cf2d6"
 sources_hash = "sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42"
-method = "Rendered the pinned PDF of pp.1434-1435 and read the drawing, profile table, width columns and availability cells before opening data/. Dots and dashes by script from the ruled lines and glyph positions of the page, compared with data/ afterwards. No geometry was built in SolidCraft."
+method = "Rendered the pinned PDF of pp.1434-1435 and read the drawing, profile table, width columns and availability cells before opening data/. Dots and dashes by script from the ruled lines and glyph positions of the page, compared with data/ afterwards. No geometry was built in SolidCraft. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the offered numbers are split into two cells; joined they are the same 24 lists as before. No row changed; the page was not re-read for this."
 
 [[row]]
 id = 1
