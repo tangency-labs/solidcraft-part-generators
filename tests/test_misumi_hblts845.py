@@ -169,13 +169,12 @@ class Check(unittest.TestCase):
                     f['cylinder']['origin'][1] = 85 - f['cylinder']['origin'][1]
         self.assertTrue(any(n.startswith('foot hole') for n in failed('HBLTSW8', corner_side)))
 
-    def test_keyholes_toward_the_corner_fail(self):
-        def turned(measurement, faces):
-            for f in faces:
-                c = f.get('cylinder')
-                if c and c['axis'] == [0, 1, 0] and abs(c['radius'] - 6.95) < 0.01 and c['origin'][2] not in (22.5, 67.5):
-                    c['origin'][2] -= 2 * 8.9
-        self.assertTrue(any(n.startswith('upright keyhole') for n in failed('HBLDSWT8-45', turned)))
+    def test_a_bore_the_page_does_not_draw_fails(self):
+        """One screw hole, counterbore and access bore a screw: the second circle of the front view is the other leg's bore."""
+        for name, origin, axis in (('foot', [0, 31.4, 9], [0, 0, 1]), ('upright', [0, 9, 76.4], [0, 1, 0])):
+            def extra(measurement, faces):
+                faces.append({'cylinder': {'radius': 6.95, 'origin': origin, 'axis': axis}})
+            self.assertEqual(failed('HBLDSWT8-45', extra), [f'{name}: no other bore'])
 
     def test_a_scaled_size_is_never_compared(self):
         for code in MADE:

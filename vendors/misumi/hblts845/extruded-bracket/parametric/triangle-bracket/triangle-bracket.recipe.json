@@ -129,15 +129,6 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "key_off",
-    "expression": "8.9",
-    "unit": "mm",
-    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
     "name": "tab_w",
     "expression": "10",
     "unit": "mm",
@@ -419,48 +410,12 @@
     "height": "leg",
     "base": [
      0,
-     "at_1+key_off",
-     "leg_t"
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "name": "FootKeyhole1",
-    "targets": [
-     "Bracket"
-    ]
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cb_d",
-    "height": "leg",
-    "base": [
-     0,
      "leg_t",
      "at_1"
     ],
     "axis": "Y",
     "operation": "cut",
     "name": "UprightAccess1",
-    "targets": [
-     "Bracket"
-    ]
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cb_d",
-    "height": "leg",
-    "base": [
-     0,
-     "leg_t",
-     "at_1+key_off"
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "name": "UprightKeyhole1",
     "targets": [
      "Bracket"
     ]
@@ -563,48 +518,12 @@
     "height": "leg",
     "base": [
      0,
-     "at_2+key_off",
-     "leg_t"
-    ],
-    "axis": "Z",
-    "operation": "cut",
-    "name": "FootKeyhole2",
-    "targets": [
-     "Bracket"
-    ]
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cb_d",
-    "height": "leg",
-    "base": [
-     0,
      "leg_t",
      "at_2"
     ],
     "axis": "Y",
     "operation": "cut",
     "name": "UprightAccess2",
-    "targets": [
-     "Bracket"
-    ]
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cb_d",
-    "height": "leg",
-    "base": [
-     0,
-     "leg_t",
-     "at_2+key_off"
-    ],
-    "axis": "Y",
-    "operation": "cut",
-    "name": "UprightKeyhole2",
     "targets": [
      "Bracket"
     ]
@@ -758,7 +677,6 @@
      "cb_floor",
      "at_1",
      "at_2",
-     "key_off",
      "tab_w",
      "tab_h",
      "tab_len"
@@ -782,7 +700,6 @@
      "param:cb_floor": "5",
      "param:at_1": "22.5",
      "param:at_2": "67.5",
-     "param:key_off": "8.9",
      "param:tab_w": "10",
      "param:tab_h": "2",
      "param:tab_len": "5.5"

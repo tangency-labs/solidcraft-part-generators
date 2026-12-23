@@ -100,7 +100,6 @@ def triangle_rows(rows, part, faces, source):
     rows.true("end tab of the foot starts tab_len from the foot tip", plane(faces, (0, 1, 0), leg - s["tab_len"], lambda c: c[2] < 0), source)
     rows.true("end tab of the upright starts tab_len from the upright tip", plane(faces, (0, 0, 1), leg - s["tab_len"], lambda c: c[1] < 0), source)
     holes = [(0, s["at_1"]), (0, s["at_2"])]
-    reach = (s["at_2"] - s["at_1"]) / 2
     for name, axis in (("foot", 2), ("upright", 1)):
         keep = [i for i in range(3) if i != axis]
         found = [(h["origin"][keep[0]], h["origin"][keep[1]], h["radius"]) for h in cylinders(faces, axis)]
@@ -109,11 +108,10 @@ def triangle_rows(rows, part, faces, source):
             match(rows, f"{name} screw hole {i} (x, distance from the corner)", (x, at), [p[:2] for p in found], source)
             rows.true(f"{name} counterbore on screw hole {i}", len({round(p[2], 3) for p in found if here(p, at)}) >= 2, source,
                       "a second round face on the same axis")
-            rows.true(f"{name} keyhole of screw hole {i} toward the tip",
-                      any(abs(p[0]) < TOL and at + TOL < p[1] < at + reach for p in found), source)
+        rows.eq(f"{name}: no other bore", 0, len([p for p in found if not any(here(p, at) for _, at in holes)]), source)
     rows.true("foot counterbore floor", plane(faces, (0, 0, 1), s["cb_floor"]), source)
     rows.true("upright counterbore floor", plane(faces, (0, 1, 0), s["cb_floor"]), source)
-    gap(rows, ["screw hole diameter", "counterbore and keyhole diameters", "keyhole offset", "diagonal wall"], source)
+    gap(rows, ["screw hole diameter", "counterbore and access bore diameter", "diagonal wall"], source)
 
 
 def evaluate(part, measurement, faces):
