@@ -1,0 +1,334 @@
+# The two size tables of p.1125 (the right page of the PDF). A bore column has no header text of its own: a printed cell places it.
+
+[[table]]
+csv = "data/set_screw_sizes.csv"
+source = "S1"
+page = 1125
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '(16|20|25|32|40)'
+key_header = "D"
+key_x = [640, 650]
+header_y = [531, 534]
+body_y = [430, 520]
+body_x = [640, 860]
+region = [640, 430, 860, 535]
+shared_distance = 200
+[table.header_bands]
+"@b3" = [514, 519]
+"@b4" = [514, 519]
+"@b5" = [514, 519]
+"@b6" = [514, 519]
+"@L" = [514, 519]
+"@M" = [504, 509]
+"@F" = [514, 519]
+"@b8" = [494, 499]
+"@b10" = [494, 499]
+"@b11" = [474, 479]
+"@b12" = [474, 479]
+"@b14" = [454, 459]
+"@b15" = [454, 459]
+"@b16" = [454, 459]
+"@b18" = [435, 440]
+"@b20" = [435, 440]
+[table.header_x]
+b3 = [656, 663]
+b4 = [667, 674]
+b5 = [678, 686]
+b6 = [689, 697]
+b8 = [700, 708]
+b10 = [710, 718]
+b11 = [721, 729]
+b12 = [732, 741]
+b14 = [744, 752]
+b15 = [755, 763]
+b16 = [766, 775]
+b18 = [778, 786]
+b20 = [789, 797]
+L = [803, 812]
+M = [820, 831]
+F = [838, 852]
+[table.columns]
+b3 = "b3"
+b4 = "b4"
+b5 = "b5"
+b6 = "b6"
+b8 = "b8"
+b10 = "b10"
+b11 = "b11"
+b12 = "b12"
+b14 = "b14"
+b15 = "b15"
+b16 = "b16"
+b18 = "b18"
+b20 = "b20"
+L = "L"
+M = "M"
+F = "F"
+
+[[table]]
+csv = "data/clamp_sizes.csv"
+source = "S1"
+page = 1125
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '(16|20|25|32|40|50)'
+key_header = "D"
+key_x = [650, 657]
+header_y = [249, 252]
+body_y = [145, 240]
+body_x = [640, 860]
+region = [640, 145, 860, 253]
+merged_columns = ["t", "M"]
+shared_distance = 200
+[table.header_bands]
+"@b5" = [233, 238]
+"@b6" = [233, 238]
+"@b8" = [216, 221]
+"@b10" = [199, 204]
+"@b12" = [182, 187]
+"@b14" = [182, 187]
+"@b15" = [165, 170]
+"@b16" = [165, 170]
+"@b18" = [165, 170]
+"@b20" = [148, 153]
+"@b24" = [148, 153]
+"@L" = [233, 238]
+"@M" = [226, 231]
+"@A" = [233, 238]
+"@t" = [209, 214]
+"@F" = [233, 238]
+[table.header_x]
+b5 = [664, 673]
+b6 = [675, 683]
+b8 = [685, 694]
+b10 = [694, 703]
+b12 = [704, 713]
+b14 = [715, 724]
+b15 = [726, 734]
+b16 = [736, 745]
+b18 = [747, 755]
+b20 = [757, 766]
+b24 = [768, 777]
+L = [780, 789]
+M = [795, 810]
+A = [815, 827]
+t = [828, 836]
+F = [838, 852]
+[table.columns]
+b5 = "b5"
+b6 = "b6"
+b8 = "b8"
+b10 = "b10"
+b12 = "b12"
+b14 = "b14"
+b15 = "b15"
+b16 = "b16"
+b18 = "b18"
+b20 = "b20"
+b24 = "b24"
+L = "L"
+M = "M"
+A = "A"
+t = "t"
+F = "F"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "D"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "chamfer"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "slit"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/clamp_scaled.csv"
+column = "relief"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/clamp_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/clamp_sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "key"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "meaning"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/set_screw_scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_scaled.csv"
+column = "D"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/set_screw_scaled.csv"
+column = "chamfer"
+reason = "scaled from the drawing, not a table cell; recomputed in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/set_screw_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/set_screw_sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/tapdrill.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tapdrill.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tapdrill.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tapdrill.csv"
+column = "M"
+reason = "coarse tap drill, not printed on the page; pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/tapdrill.csv"
+column = "pilot"
+reason = "coarse tap drill, not printed on the page; pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "finish"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screws"
+reason = "type notes and the material table, pinned in tests/test_misumi_cpr.py"

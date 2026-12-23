@@ -1,0 +1,12 @@
+key,feature,points,source,page,status
+r_wall-wanted,r_wall,2.369,S1,1014,derived
+r_wall-T1,r_wall,8.3,S1,1014,derived
+r_wall-T2,r_wall,10.67,S1,1014,derived
+r_wall-t2,r_wall,5.215,S1,1014,derived
+r_wall-Rt,r_wall,5.572,S1,1014,derived
+r_wall-one,r_wall,1.185,S1,1014,derived
+s_recess-wanted,s_recess,1.174,S1,1014,derived
+s_recess-T1,s_recess,8.216,S1,1014,derived
+s_recess-T2,s_recess,10.563,S1,1014,derived
+s_recess-t2,s_recess,5.164,S1,1014,derived
+s_recess-St,s_recess,7.63,S1,1014,derived

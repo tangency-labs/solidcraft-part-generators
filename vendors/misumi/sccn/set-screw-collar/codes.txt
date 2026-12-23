@@ -1,0 +1,136 @@
+# MISUMI set screw shaft collars, 2019 US p.330 and p.331: one code for every D and B of the three types, the types in turn.
+# Lines with ! must be refused.
+SCCN3-6
+PSCCN3-8
+SSCCN3-8
+SSCCN4-6
+SCCN4-8
+SCCA5-6
+PSCCN5-8
+SCCN5-10
+SCCAW6-6
+SCCAB6-8
+SSCCN6-10
+SCCA8-6
+SCCAW8-8
+SCCAB8-10
+PSCCN10-6
+SSCCN10-8
+SCCA10-10
+SCCN12-6
+SCCAW12-8
+SCCAB12-10
+PSCCN12-12
+SSCCN13-8
+SCCN13-10
+PSCCN13-12
+SCCA15-8
+SCCAW15-10
+SCCAB15-12
+SCCN16-8
+SSCCN16-10
+PSCCN16-12
+SCCN16-15
+SSCCN18-10
+PSCCN18-12
+SSCCN18-15
+SCCA20-10
+SCCAW20-12
+SCCAB20-15
+SCCA25-12
+SCCN25-15
+PSCCN25-18
+SCCAW30-15
+SCCN30-18
+PSCCN30-20
+SCCA35-15
+SCCN35-18
+PSCCN35-20
+SCCAW40-20
+SCCN40-22
+SSCCN50-20
+SCCAB50-22
+PSCCN50-25
+SCC5-6
+PSCC5-8
+SCC6-6
+SCC6-8
+SCC6-10
+SCC8-8
+SCC8-10
+SCC10-8
+SCC10-10
+SCC12-8
+SCC12-10
+SCC12-12
+SCC13-8
+SCC13-10
+SCC15-8
+SCC15-10
+SCC15-12
+SCC20-10
+SCC20-12
+SCC20-15
+SCC25-12
+SCC25-15
+SSCC25-18
+SCC30-16
+SCC30-20
+SCC35-20
+SCC40-20
+SCC40-22
+SCC50-25
+SCCJ3-5
+SSCCJ4-5
+PSCCJ5-5
+SCCJ6-5
+PSCCJ8-5
+SSCCJ10-5
+SCCJ12-5
+SSCCJ13-5
+PSCCJ15-5
+SCCJ20-6
+PSCCJ20-8
+SSCCJ25-8
+SCCJ25-10
+PSCCJ30-10
+SSCCJ30-12
+SCCJ35-10
+PSCCJ35-12
+SSCCJ40-15
+SCCJ40-18
+!SCCN12-9  # B 9 mm is not listed for D 12; listed: 6, 8, 10, 12
+!SCCN11-8  # D 11 mm is not listed for the standard type; listed: 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30 ...
+!SCCA3-8  # B 8 is marked * for D 3, which the note leaves out for SCCA; offered as SCCN3-8, PSCCN3-8, SSCCN3-8
+!SCCAW12-6  # B 6 is marked * for D 12, which the note leaves out for SCCAW; offered as SCCN12-6, PSCCN12-6, SSCCN12-6
+!SCCAB18-10  # D 18 is not available for SCCA, SCCAW and SCCAB; offered as SCCN18-10, PSCCN18-10, SSCCN18-10
+!SCCA18-10  # D 18 is not available for SCCA, SCCAW and SCCAB; offered as SCCN18-10, PSCCN18-10, SSCCN18-10
+!PSCCN50-20  # D 50 with B 20 is available for SCCN and SSCCN only; offered as SCCN50-20, SSCCN50-20
+!SCCA50-20  # D 50 with B 20 is available for SCCN and SSCCN only; offered as SCCN50-20, SSCCN50-20
+!SCCAW13-8  # the table prints a dash for SCCAW at D 13 with B 8; offered as SCCN13-8, PSCCN13-8, SSCCN13-8, SCCA13-8
+!SCCAB13-8  # the table prints a dash for SCCAB at D 13 with B 8; offered as SCCN13-8, PSCCN13-8, SSCCN13-8, SCCA13-8
+!SCCAB16-10  # the table prints a dash for SCCAB at D 16 with B 10; offered as SCCN16-10, PSCCN16-10, SSCCN16-10 ...
+!SCCAW35-15  # the table prints a dash for SCCAW at D 35 with B 15; offered as SCCN35-15, PSCCN35-15, SSCCN35-15, SCCA35-15
+!PSCC5-6  # B 6 is marked * for D 5, which the note leaves out for PSCC; offered as SCC5-6
+!SSCC8-8  # the line has a dot for SSCC, but the notes say a * marked B is not available for it; the page disagrees ...
+!PSCC10-10  # the line has a dot for PSCC, but the notes say a * marked B is not available for it; the page disagrees ...
+!PSCC6-10  # the table prints a dash for PSCC at D 6 with B 10; offered as SCC6-10
+!SSCC35-20  # the table prints a dash for SSCC at D 35 with B 20; offered as SCC35-20
+!SCC5-10  # B 10 mm is not listed for D 5; listed: 6, 8
+!SCC4-8  # D 4 mm is not listed for the wide type; listed: 5, 6, 8, 10, 12, 13, 15, 20, 25, 30, 35, 40, 50
+!PSCCJ3-5  # the table prints a dash for PSCCJ at D 3 with B 5; offered as SCCJ3-5
+!SSCCJ3-5  # the table prints a dash for SSCCJ at D 3 with B 5; offered as SCCJ3-5
+!PSCCJ4-5  # the table prints a dash for PSCCJ at D 4 with B 5; offered as SCCJ4-5, SSCCJ4-5
+!PSCCJ13-5  # the table prints a dash for PSCCJ at D 13 with B 5; offered as SCCJ13-5, SSCCJ13-5
+!SCCJ20-5  # B 5 mm is not listed for D 20; listed: 6, 8
+!SCCJ12-6  # B 6 mm is not listed for D 12; listed: 5
+!SCCJ50-15  # D 50 mm is not listed for the compact type; listed: 3, 4, 5, 6, 8, 10, 12, 13, 15, 20, 25, 30, 35, 40
+!SCCN12-10-KB  # the KB knurled knob is a separate part and is not modeled; the collar itself is SCCN12-10
+!SCCN30-15-KB  # KB is printed for D 3 to 25 with B 8 to 18 and not for the compact type
+!SCCN10-6-WKB  # WKB is printed for D 3 to 25 with B 8 to 18 and not for the compact type
+!SCCJ20-8-KB  # KB is printed for D 3 to 25 with B 8 to 18 and not for the compact type
+!SCCN12-10-LKC  # alteration LKC is not printed; printed: KB, WKB
+!SCCN12  # B is missing; did you mean SCCN12-6 or SCCN12-8 or SCCN12-10 or SCCN12-12?
+!SCCN1210  # did you mean SCCN12-10?
+!SCCJ15  # B is missing; did you mean SCCJ15-5?
+!SCCN012-10  # is not a MISUMI set screw shaft collars ordering code

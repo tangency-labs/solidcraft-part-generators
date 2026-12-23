@@ -1,0 +1,122 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text, printed tables and drawings). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD. No later edition of this file (_001, _002) is published."
+
+[[source]]
+id = "S1"
+sha256 = "a412493aa06f2a1c8afe6665b454a5867bdb31cdef873d3876f2d57ac888f37d"
+catalogue = "MISUMI FA catalog 2019 US: Bearings with Housings - Thrust Bearings, and Short Double Bearings, Retained"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0970.pdf"
+pages = "970 (the left page of the PDF: thrust types) and 971 (the right page: short double bearing types)"
+
+[[dimension]]
+id = 1
+item = "Thrust types: d, D H7 and its upper limit, B, H, W, T, dz, D1, D2, D3 g7 and its limits, T1, B1, A, F, M, d2, d1, H1 and the bearing used, for d 7 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "970 table"
+status = "labelled"
+note = "data/thrust.csv, key = d. Merged cells were followed to their ruled edges. F is a dash for d 7 to 14."
+
+[[dimension]]
+id = 2
+item = "Thrust types, drawing: B and T from the end face away from the pocket, T1 from that face to the pocket floor, B1 from the far end of the bearing to the set screw axis, D2 and D1 on the pocket side"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "970 section views Standard and With Pilot"
+status = "labelled"
+note = "The counterbores are on the pocket face. Two set screws M5 on the flats W."
+
+[[dimension]]
+id = 3
+item = "Pilot length 2 of the pilot types; T and T1 are measured from the pilot end face"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "970 section view With Pilot"
+status = "labelled"
+note = "data/drawing.csv pilot-thrust."
+
+[[dimension]]
+id = 4
+item = "Short double types: d, D H7 and its upper limit, B, H, W, T, T1, dh, D1 g7 and its limits, P.C.D., K, A, F, M, d2, d1, H1 for the 14 bearings 606 to 6006"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "971 table"
+status = "labelled"
+note = "data/short-double.csv, key = bearing number. F is printed for 6904 to 6006 only."
+
+[[dimension]]
+id = 5
+item = "Short double types, drawing: the 2 mm lip with the bore dh at the spigot end, the two bearings behind it, the retaining ring groove beginning (B x 2) behind the lip, T1 the flange thickness from the counterbore face"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "971 section view and note"
+status = "labelled"
+note = "data/drawing.csv lip-short."
+
+[[dimension]]
+id = 6
+item = "Flange shapes: Round (four holes on P.C.D.), Square (side K, corners on the hole axes, clipped by H), Compact (flats W; two holes A for d 6 to 17, four holes F x A for d 20 to 30)"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "971 front views"
+status = "labelled"
+note = "data/types.csv shape."
+
+[[dimension]]
+id = 7
+item = "Available Types: which size is sold in which type"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "970 and 971 Available Types tables"
+status = "published"
+note = "data/types.csv sizes: one entry per printed dot."
+
+[[dimension]]
+id = 8
+item = "Seals ZZ, VV and DD; VV is not available for 606; bearings with VV or DD are all made of steel"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "971 table and notes"
+status = "published"
+note = "data/seals.csv."
+
+[[dimension]]
+id = 9
+item = "Materials, surface treatments and set screw material by type"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "970 and 971 type tables"
+status = "published"
+note = "data/types.csv. Stated in the part properties; not modeled."
+
+[[dimension]]
+id = 10
+item = "Alteration NA of the short double types: bearings and retaining rings not assembled. The thrust types print no alteration"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "971 Part Number Alterations"
+status = "published"
+note = "The parts are the same; they lie beside the housing (appearance, approximate)."
+
+[[dimension]]
+id = 11
+item = "Retaining ring thickness, opening and groove size, the set screw bore 4.2, the plain bearing bodies, the place of loose parts"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "not printed"
+status = "approximate"
+note = "data/appearance.csv. Never dimension-checked."

@@ -1,0 +1,139 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "27f28314b485964fcf7a28cb3f66ae4aecc5ef2ace38703e4634b143d70cfaf6"
+catalogue = "MISUMI FA catalog 2019 US: Plastic Knobs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3220.pdf"
+pages = "3220 (left page of the PDF) and 3221 (right page)"
+
+[[dimension]]
+id = 1
+item = "Mushroom knobs NMM and NMF: M, D, L, Lf, H, d and mass of the four sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3220 mushroom table"
+status = "published"
+note = "data/mushroom.csv. H runs from the crown of the face to the mounting face, d is the neck diameter at the mounting face, L the stud beyond the mounting face, Lf the depth of the tapped hole from the mounting face."
+
+[[dimension]]
+id = 2
+item = "Butterfly knob NWGMC: the lengths L and mass per thread size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3220 butterfly table"
+status = "published"
+note = "data/butterfly.csv"
+
+[[dimension]]
+id = 3
+item = "Butterfly knob NWGMC: face to boss end 17, boss length 5, boss diameter 10, wing span 18, wing thickness 7"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3220 butterfly drawing"
+status = "labelled"
+note = "data/butterfly_drawing.csv; the same for M3, M4 and M5."
+
+[[dimension]]
+id = 4
+item = "Wing knobs NWGM and NWGF: M, D, L, Lf, B, H, S, d, R = B/2 and mass of the five sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3220 wing table"
+status = "published"
+note = "data/wing.csv"
+
+[[dimension]]
+id = 5
+item = "Three-lobed knobs NTM and NTLF: L, Lf, D, d, H, S and mass per thread size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3220 three-lobed table"
+status = "published"
+note = "data/three.csv"
+
+[[dimension]]
+id = 6
+item = "Star knobs NKPM and NKPF: L, Lf, D, H, S, d, mass and the colors B and R"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3221 star table"
+status = "published"
+note = "data/star.csv"
+
+[[dimension]]
+id = 7
+item = "Cross knobs NCRM and NCRF: offered L, Lf, D, H, S, d and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3221 cross table"
+status = "published"
+note = "data/cross.csv; the mass of NCRM is printed as a range."
+
+[[dimension]]
+id = 8
+item = "Five-lobed knobs NPEM and NPEF: offered L, Lf, D, d, H, H1, S (NPEM only) and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3221 five-lobed table"
+status = "published"
+note = "data/five.csv; H is the threaded knob, H1 the tapped knob, face to boss end."
+
+[[dimension]]
+id = 9
+item = "Six-lobed knobs NHM, NHMS and NHF: offered L, Lf, D, D1, d, H, S and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3221 six-lobed table"
+status = "published"
+note = "data/six.csv; NHMS M5 prints a dash and is refused."
+
+[[dimension]]
+id = 10
+item = "Five-lobed NPEF: boss length, which the table prints for NPEM only"
+value = ""
+source = ["S1"]
+source_text = "scaled from the figure"
+page = "3221 five-lobed Tapped figure"
+status = "derived"
+note = "data/five_tapped_boss.csv: the boss length of the Tapped figure against its two printed axial lengths H1 and Lf (the smaller result), rounded down to 0.1 mm."
+
+[[dimension]]
+id = 11
+item = "Types, materials, surface treatments, knob colors and the RoHS mark"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3220 and 3221 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 12
+item = "Coarse pitch and tap drill of M3 to M12"
+value = ""
+source = ["S1"]
+source_text = "ISO 261 coarse pitch; thread size less pitch"
+page = "3220 and 3221 tables name a coarse thread M"
+status = "derived"
+note = "data/threads.csv: the page prints M (Coarse) only; the tapped hole is drawn at the tap drill."
+
+[[dimension]]
+id = 13
+item = "Outlines without a printed size: mushroom face, rim and neck curve, lobe notches, wing hub, butterfly profile"
+value = ""
+source = ["S1"]
+source_text = "proportions read from the drawings"
+page = "3220 and 3221 drawings"
+status = "approximate"
+note = "data/appearance.csv; looks only, never checked. The butterfly outline is a plain plate with a V notch, not a tracing."

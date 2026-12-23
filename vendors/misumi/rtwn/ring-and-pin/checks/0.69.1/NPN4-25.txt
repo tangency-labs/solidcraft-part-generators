@@ -1,0 +1,11 @@
+== NPN4-25
+PASS      one closed body                                         spec         1  got          1           [S1 2019 US p.2460]
+PASS      d diameter across both legs                             spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      d thickness (Z)                                         spec       3.7  got     3.7000  +-0.005  [S1 2019 US p.2460]
+PASS      c eye diameter (Y)                                      spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.2460]
+PASS      b eye, from its end to where the legs close             spec         8  got     8.0000  +-0.005  [S1 2019 US p.2460]
+PASS      L from where the legs close to the short leg end (+Y)   spec        25  got    25.0000  +-0.005  [S1 2019 US p.2460]
+PASS      a long leg (-Y) past the short leg                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2460] printed as approximate
+PASS      overall b + L + a (X)                                   spec        37  got    37.0000  +-0.005  [S1 2019 US p.2460]
+GAP       eye outline, neck, wall and the split between the legs  spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
+8/8 passed, 1 declared gap (GAP rows: shown, not counted)

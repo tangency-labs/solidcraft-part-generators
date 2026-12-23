@@ -1,0 +1,53 @@
+== BGSR6205ZZ
+PASS      closed bodies                                                                               spec Bearing, Housing, Retaining ring  got Bearing, Housing, Retaining ring           [S1 2019 US p.967]
+PASS      T: end of the pilot at x = 0                                                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.967]
+PASS      T: counterbore face at x = T                                                                spec        22  got    22.0000  +-0.002  [S1 2019 US p.967]
+PASS      lowest Y                                                                                    spec       -47  got   -47.0000  +-0.002  [S1 2019 US p.967]
+PASS      highest Y                                                                                   spec        47  got    47.0000  +-0.002  [S1 2019 US p.967]
+PASS      H: lowest Z                                                                                 spec       -47  got   -47.0000  +-0.002  [S1 2019 US p.967]
+PASS      H: highest Z                                                                                spec        47  got    47.0000  +-0.002  [S1 2019 US p.967]
+PASS      K: four sides at 45 degrees to the hole axes, count                                         spec         4  got          4           [S1 2019 US p.967]
+PASS      K: four sides at 45 degrees to the hole axes, side 1                                        spec        36  got    36.0000  +-0.002  [S1 2019 US p.967] from the shaft axis
+PASS      K: four sides at 45 degrees to the hole axes, side 2                                        spec        36  got    36.0000  +-0.002  [S1 2019 US p.967] from the shaft axis
+PASS      K: four sides at 45 degrees to the hole axes, side 3                                        spec        36  got    36.0000  +-0.002  [S1 2019 US p.967] from the shaft axis
+PASS      K: four sides at 45 degrees to the hole axes, side 4                                        spec        36  got    36.0000  +-0.002  [S1 2019 US p.967] from the shaft axis
+PASS      retaining ring groove begins at l1 + B from x = 0                                           spec        17  got    17.0000  +-0.002  [S1 2019 US p.967]
+GAP       width and diameter of the retaining ring groove                                             spec not printed  got          -           [S1 2019 US p.967] scaled from the drawing; never checked
+PASS      D H7 bearing seat from l1 to x = T: diameter 52, ends at x                                  spec 2, 17, 22  got  2, 17, 22           [S1 2019 US p.967]
+PASS      dh bore, l1 deep: diameter 45, ends at x                                                    spec      0, 2  got       0, 2           [S1 2019 US p.967]
+PASS      D1 pilot at x = 0, S long: diameter 60, ends at x                                           spec      0, 2  got       0, 2           [S1 2019 US p.967]
+PASS      H flange, T1 thick: diameter 94, ends at x                                                  spec     2, 22  got      2, 22           [S1 2019 US p.967]
+PASS      no other diameter on this line                                                              spec      none  got       none           [S1 2019 US p.967]
+PASS      hole 1 at y 0, z 39: tapped hole from the flange face to the counterbore floor, ends at x   spec   2, 13.4  got    2, 13.4           [S1 2019 US p.967]
+PASS      hole 1 at y 0, z 39: tapped hole has one diameter                                           spec         1  got          1           [S1 2019 US p.967]
+PASS      hole 1 at y 0, z 39: d1 counterbore: diameter 14, ends at x                                 spec  13.4, 22  got   13.4, 22           [S1 2019 US p.967]
+PASS      hole 1 at y 0, z 39: no other diameter on this line                                         spec      none  got       none           [S1 2019 US p.967]
+PASS      hole 1: M thread                                                                            spec       M10  got        M10           [S1 2019 US p.967]
+PASS      hole 2 at y 0, z -39: tapped hole from the flange face to the counterbore floor, ends at x  spec   2, 13.4  got    2, 13.4           [S1 2019 US p.967]
+PASS      hole 2 at y 0, z -39: tapped hole has one diameter                                          spec         1  got          1           [S1 2019 US p.967]
+PASS      hole 2 at y 0, z -39: d1 counterbore: diameter 14, ends at x                                spec  13.4, 22  got   13.4, 22           [S1 2019 US p.967]
+PASS      hole 2 at y 0, z -39: no other diameter on this line                                        spec      none  got       none           [S1 2019 US p.967]
+PASS      hole 2: M thread                                                                            spec       M10  got        M10           [S1 2019 US p.967]
+PASS      hole 3 at y 39, z 0: tapped hole from the flange face to the counterbore floor, ends at x   spec   2, 13.4  got    2, 13.4           [S1 2019 US p.967]
+PASS      hole 3 at y 39, z 0: tapped hole has one diameter                                           spec         1  got          1           [S1 2019 US p.967]
+PASS      hole 3 at y 39, z 0: d1 counterbore: diameter 14, ends at x                                 spec  13.4, 22  got   13.4, 22           [S1 2019 US p.967]
+PASS      hole 3 at y 39, z 0: no other diameter on this line                                         spec      none  got       none           [S1 2019 US p.967]
+PASS      hole 3: M thread                                                                            spec       M10  got        M10           [S1 2019 US p.967]
+PASS      hole 4 at y -39, z 0: tapped hole from the flange face to the counterbore floor, ends at x  spec   2, 13.4  got    2, 13.4           [S1 2019 US p.967]
+PASS      hole 4 at y -39, z 0: tapped hole has one diameter                                          spec         1  got          1           [S1 2019 US p.967]
+PASS      hole 4 at y -39, z 0: d1 counterbore: diameter 14, ends at x                                spec  13.4, 22  got   13.4, 22           [S1 2019 US p.967]
+PASS      hole 4 at y -39, z 0: no other diameter on this line                                        spec      none  got       none           [S1 2019 US p.967]
+PASS      hole 4: M thread                                                                            spec       M10  got        M10           [S1 2019 US p.967]
+PASS      no further mounting hole                                                                    spec         0  got          0           [S1 2019 US p.967]
+GAP       diameter of the tapped mounting holes (tap drill d2)                                        spec not checked  got          -           [S1 2019 US p.967] tap drill of the thread; never checked
+PASS      Bearing: B                                                                                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.967]
+PASS      Bearing: l1 from the end of the pilot                                                       spec         2  got     2.0000  +-0.002  [S1 2019 US p.967]
+PASS      Bearing: D: diameter 52, ends at x                                                          spec     2, 17  got      2, 17           [S1 2019 US p.967]
+PASS      Bearing: d bore: diameter 25, ends at x                                                     spec     2, 17  got      2, 17           [S1 2019 US p.967]
+PASS      Bearing: no other diameter on this line                                                     spec      none  got       none           [S1 2019 US p.967]
+PASS      Bearing: outside diameter at x = 2                                                          spec        52  got    52.0000  +-0.002  [S1 2019 US p.967]
+PASS      Bearing: bore at x = 2                                                                      spec        25  got    25.0000  +-0.002  [S1 2019 US p.967]
+PASS      retaining ring in the groove at l1 + B                                                      spec        17  got    17.0000  +-0.002  [S1 2019 US p.967]
+GAP       retaining ring: width, diameters and opening                                                spec not printed  got          -           [S1 2019 US p.967] scaled or appearance; never checked
+GAP       balls, cage, shields, seals and edge radii of the bearing                                   spec not printed  got          -           [S1 2019 US p.967] appearance; never checked
+47/47 passed, 4 declared gaps (GAP rows: shown, not counted)

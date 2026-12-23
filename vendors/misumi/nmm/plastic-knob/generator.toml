@@ -1,0 +1,88 @@
+id = "misumi.nmm.plastic-knob"
+name = "MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NHM8-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Plastic knob", "Knob with stud", "Knob with tapped insert", "Wing knob", "Star knob", "NMM", "NWGM", "NTM", "NKPM", "NCRM", "NPEM", "NHM"]
+keywords = ["knob", "plastic knob", "thumb screw", "hand knob", "wing knob", "lobed knob", "star knob", "mushroom knob"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "mushroom-knob"
+generator  = "mushroom-knob"
+pattern    = '^(?P<type>NM[MF])(?P<rest>\d{1,2}-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NMM5-17", "NMF8-33"]
+negative_examples = ["NMM5", "NMM517"]
+
+[[declares.matches]]
+id         = "butterfly-knob"
+generator  = "butterfly-knob"
+pattern    = '^(?P<type>NWGMC)(?P<rest>\d-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NWGMC3-10", "NWGMC5-15"]
+negative_examples = ["NWGMC3", "NWGMC310"]
+
+[[declares.matches]]
+id         = "wing-knob"
+generator  = "wing-knob"
+pattern    = '^(?P<type>NWG[MF])(?P<rest>\d-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NWGM5-30", "NWGF8-65"]
+negative_examples = ["NWGM5", "NWGMC3-10"]
+
+[[declares.matches]]
+id         = "threaded-lobed-knob"
+generator  = "lobed-knob"
+pattern    = '^(?P<type>NTM|NCRM|NPEM|NHMS|NHM)(?P<rest>\d{1,2}-\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NTM8-30", "NHMS12-50"]
+negative_examples = ["NTM8", "NTLF8"]
+
+[[declares.matches]]
+id         = "star-knob"
+generator  = "lobed-knob"
+pattern    = '^(?P<type>NKP[MF])(?P<rest>\d{1,2}-[BR])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NKPM5-B", "NKPF8-R"]
+negative_examples = ["NKPM5", "NKPM5-W"]
+
+[[declares.matches]]
+id         = "tapped-lobed-knob"
+generator  = "lobed-knob"
+pattern    = '^(?P<type>NTLF|NCRF|NPEF|NHF)(?P<rest>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["NTLF5", "NHF12"]
+negative_examples = ["NTLF5-10", "NHF"]
+
+[inputs]
+part_type = { choices = ["NMM", "NMF", "NWGMC", "NWGM", "NWGF", "NTM", "NTLF", "NKPM", "NKPF", "NCRM", "NCRF", "NPEM", "NPEF", "NHM", "NHMS", "NHF"] }
+
+[guarantee]
+not_guaranteed = [
+  "The outline of every head is appearance, approximate: the curve of the face, rim and neck of the mushroom knobs, the butterfly knob (drawn as a flat plate from the printed 18 span, 7 thickness, 17 and 5, with one V notch 1.8 deep scaled from the drawing at the front; its rounded ears, curved back and elliptical section are not drawn), the diameter of the wing knob's hub (drawn equal to d), and the lobe notches. Only D, and D1 of the six-lobed knobs, say how far the lobes reach.",
+  "The faces of the lobed, star and cross heads are drawn flat at the printed height; their slight dome, the raised cap of the wing knob, the recess rings on the face of the five and six lobed knobs, edge rounding, stud end chamfers and the drill point of the tapped holes are not modeled.",
+  "The boss length of the tapped five-lobed knobs NPEF is not printed (S is printed for NPEM only). It is scaled from the Tapped figure against H1 and Lf, the smaller result rounded down to 0.1 mm: 6.6 mm (M5, M6), 7.8 mm (M8), 8.7 mm (M10).",
+  "Threads are cosmetic, coarse pitch. A stud is drawn at the nominal diameter M and threaded over its whole length; a tapped hole is drawn at the tap drill size (M less the pitch) with a flat bottom at Lf, threaded over its whole depth. The brass, gunmetal or steel insert is one body with the knob.",
+  "Material, screw material, surface treatment, color, the RoHS mark and mass are stated as printed in the part properties and never checked."
+]

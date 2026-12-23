@@ -1,0 +1,48 @@
+id = "misumi.jpqs.locating-pin"
+name = "MISUMI locating pins, spherical small head, tapped shank (JPQS, FPQS and their material forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FPQSTD12-P10.00-L18-B15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pin", "Locating pin", "Diamond pin", "JPQS", "FPQS"]
+keywords = ["locating pin", "location pin", "diamond pin", "dowel", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "locating-pin"
+generator  = "locating-pin"
+pattern    = '^(?P<type>SJPQS|GJPQS|CJPQS|GFPQS|SFPQS|CFPQS|JPQS|FPQS)(?P<shape>T[ABD])(?P<d>[0-9]{1,2}T?)-(?P<p>[P0-9.]+)(?:-(?P<alt>[A-Z]{1,5}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", shape_code = "{shape}", d_code = "{d}", p_code = "{p}", alt = "{alt}" }
+examples          = ["JPQSTA6-4.00", "JPQSTB6-4", "JPQSTA5-3.00-RC"]
+negative_examples = ["JPQSTA6", "LBNR10"]
+
+[[declares.matches]]
+id         = "locating-pin-free"
+generator  = "locating-pin"
+pattern    = '^(?P<type>SJPQS|GJPQS|CJPQS|GFPQS|SFPQS|CFPQS|JPQS|FPQS)(?P<shape>T[AD])(?P<d>[0-9]{1,2}T?)-(?P<p>[P0-9.]+)-(?P<l>[L0-9.]+)-B(?P<b>[0-9.]+)(?:-(?P<alt>[A-Z]{1,5}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", shape_code = "{shape}", d_code = "{d}", p_code = "{p}", l_code = "{l}", b_code = "{b}", alt = "{alt}" }
+examples          = ["FPQSTA6-P4.00-L10-B5.5", "FPQSTA13-P8.00-L26-B10-LAC"]
+negative_examples = ["FPQSTA6-4.00-10"]
+
+[inputs]
+part_type = { choices = ["JPQS", "SJPQS", "GJPQS", "CJPQS", "FPQS", "GFPQS", "SFPQS", "CFPQS"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tap hole diameter is the usual tap drill of the printed coarse thread (appearance, approximate): the page prints the thread and its depth only. The hole ends flat at the thread depth; the drill point is not drawn.",
+  "The R0.2 corners of the relief, the center hole at the tip, the identification groove of the 440C/420 pins and the soft edge at the start of the sphere are not drawn.",
+  "D, P, L, B and W are drawn at their nominal values. Tolerances (D g6, P 0/-0.01, L and B +0.3/0), concentricity and surface roughness are text and do not change the shape.",
+  "The diamond lands face +Z and -Z, and the LAC hole goes along Y: the page calls the orientation arbitrary. The diamond flats use the printed 60 degrees, which is a reference value on the page.",
+  "Material, surface treatment, hardness and mass are not checked."
+]

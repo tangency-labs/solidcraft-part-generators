@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "2569ee598e2e36784d8f356faa2a2d142e05e030"
+sources_hash = "sha256:57ac78ba85032904c2b72fc935590d9f9903b6061ff2f81304e6f4da79da3179"
+method = "Rendered the spread of pp.966-967 (cited PDF, pinned sha256 matches) and enlarged the drawing, front views, type table, size tables, dot table and notes. Read the two faces of every letter, the side of every one-sided feature and each table from the images before opening data/, recipe, reader or checker. Then by script: 1596 cells of data/sizes.csv and the reader table against that reading (no difference; M, d2, d1, H1 included), 882 configuration-row values against data/, clearances of every cut for all 42 bearings in each shape, and the type codes against the patterns of the other generators. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "pp.966-967: all 42 rows, merged cells followed to their ruled edges; M, d2, d1, H1 checked cell by cell. The checker counted the tap drill d2 as verified; it is now a gap, never checked."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.966 section: pilot at one end; l1 runs from the pilot end to the bearing face, S to the face the pilot stands on (l1 3, S 2 at 6008 is printed so: the seat floor lies 1 into the flange); B ends at the ring; counterbores open on the face away from the pilot."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.966 front views: round and square four holes on the P.C.D., square side K with clipped corners, compact flats W with two holes for d 3 to 17 and four F x A for d 20 to 50."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.967 Available Types: dots and dashes of the 15 types; square has dashes at 6010 and 6210, BA and SBA/SBG stop at 6204, SBA/SBG start at 606."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The footnote on both pages refuses VV for 623, 624, 605, 606. 6010 and 6210 have their own seal cell, ZZ only, in the size table; the merged seal cell of the dot table also lists VV for 623, so it does not speak row by row."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.966 type table and notes: housing, finish, bearing and ring materials; rubber sealed bearings steel; D 68 to 90 plated spring steel ring on the types marked with the asterisk."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.967 Part Number Alterations: NA, bearings and retaining rings not assembled."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The drawn lengths are in one proportion with the rendered section (about 11.2 px per PDF point at the review's scale)."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Smallest scaling of the same figure in the same direction, rounded down to 0.1; marked scaled, declared and never checked."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Not printed; marked approximate and never checked."

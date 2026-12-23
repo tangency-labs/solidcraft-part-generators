@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "rubber-handle"
+name = "MISUMI rubber handles, tapped (UGFN)"
+license = "CC0-1.0"
+model = "rubber-handle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UGFN"] }
+l_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{l_code}'
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.3240"
+status = "needs_review"
+note = "Printed L, L1 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."53"]
+source = "S1"
+page = "2019 US p.3240"
+status = "needs_review"
+note = "Printed L, L1 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."70"]
+source = "S1"
+page = "2019 US p.3240"
+status = "needs_review"
+note = "Printed L, L1 and the drawing dimensions; bend radius scaled from the drawing"

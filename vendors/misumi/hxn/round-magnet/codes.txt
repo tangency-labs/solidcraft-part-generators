@@ -1,0 +1,86 @@
+# MISUMI round magnets, 2019 US p.2474: every size once (the types in turn), and what is refused.
+HXN6-3
+HXNN1-2
+HXN1-3
+HXNH1-5
+HXMS2-2
+HXNN2-3
+HXNH2-4
+HXNH2-5
+HXN3-1
+HXNN3-2
+HXN3-3
+HXNH3-4
+HXMS3-5
+HXNN3-6
+HXN4-1
+HXNH4-2
+HXMS4-3
+HXNN4-4
+HXN4-5
+HXNN4-8
+HXN4-10
+HXNH5-1
+HXN5-2
+HXNH5-3
+HXMS5-4
+HXNN5-5
+HXN5-6
+HXNH5-8
+HXNN5-10
+HXNN6-2
+HXMS6-3
+HXNH6-4
+HXMS6-5
+HXNN6-6
+HXNN6-8
+HXN6-10
+HXMS8-2
+HXNN8-3
+HXN8-5
+HXNH8-6
+HXMS8-8
+HXN8-10
+HXN10-2
+HXNH10-3
+HXMS10-5
+HXNN10-8
+HXN10-10
+HXNH12-2
+HXMS12-3
+HXNN12-5
+HXN12-8
+HXNH12-10
+HXMS15-2
+HXNN15-3
+HXN15-5
+HXNH15-8
+HXMS15-10
+HXNH20-3
+HXNN20-10
+HXNJ3
+HXNJ4
+HXNJ5
+HXNJ6
+HXNJ8
+HXNJ10
+RHXN5-5
+RHXN5-10
+RHXN5-15
+RHXN10-15
+RHXN10-20
+!HXN6  # HXN is ordered as HXN<D>-<L> (2019 US catalog p.2474)
+!HXMS3-1  # HXMS3-1: HXMS with D 3 is offered with L 2, 3, 4, 5 (2019 US catalog p.2474)
+!HXMS2-4  # HXMS2-4: HXMS with D 2 is offered with L 2, 3, 5 (2019 US catalog p.2474)
+!HXMS6-8  # HXMS6-8: HXMS with D 6 is offered with L 2, 3, 4, 5, 6 (2019 US catalog p.2474)
+!HXMS20-3  # HXMS20-3: HXMS is offered with D 1, 2, 3, 4, 5, 6, 8, 10, 12, 15 (2019 US catalog p.2474)
+!HXN6-7  # HXN6-7: HXN with D 6 is offered with L 2, 3, 4, 5, 6, 8, 10 (2019 US catalog p.2474)
+!HXNN7-3  # HXNN7-3: HXNN is offered with D 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 (2019 US catalog p.2474)
+!HXNJ3-5  # HXNJ3-5: the catalog writes this code without L and leading zeros; did you mean HXNJ3?
+!HXNJ3-6  # HXNJ3-6: HXNJ with D 3 comes only with L 5 and is ordered as HXNJ3 (2019 US catalog p.2474)
+!HXNJ12  # HXNJ12: HXNJ is offered with D 3, 4, 5, 6, 8, 10 (2019 US catalog p.2474)
+!RHXN6-3  # RHXN6-3: RHXN is offered with D 5, 10 (2019 US catalog p.2474)
+!RHXN5-20  # RHXN5-20: RHXN with D 5 is offered with L 5, 10, 15 (2019 US catalog p.2474)
+!HXN63  # HXN63: did you mean HXN6-3?
+!HXN06-3  # HXN06-3: the catalog writes this size 6-3; did you mean HXN6-3?
+!HXNH6-3.0  # HXNH6-3.0: the catalog writes this size 6-3; did you mean HXNH6-3?

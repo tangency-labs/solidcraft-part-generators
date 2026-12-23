@@ -1,0 +1,42 @@
+== SHTB3-10
+PASS      closed bodies                                        spec Shaft support  got Shaft support           [S1 2019 US p.306]
+PASS      T back face at x = 0                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.306]
+PASS      T front face                                         spec         8  got     8.0000  +-0.005  [S1 2019 US p.306]
+PASS      L left end of the flange                             spec       -13  got   -13.0000  +-0.005  [S1 2019 US p.306]
+PASS      L right end of the flange                            spec        13  got    13.0000  +-0.005  [S1 2019 US p.306]
+PASS      mounting face A at z = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.306]
+PASS      H1 mounting face to the top face                     spec        15  got    15.0000  +-0.005  [S1 2019 US p.306] H + 5
+PASS      D shaft bore                                         spec         3  got     3.0000  +-0.005  [S1 2019 US p.306]
+PASS      H mounting face to the bore axis                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.306]
+PASS      bore axis on the middle of L                         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.306]
+PASS      W left side face of the upright part                 spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.306]
+PASS      W right side face of the upright part                spec         5  got     5.0000  +-0.005  [S1 2019 US p.306]
+PASS      mounting holes in the flange                         spec         2  got          2           [S1 2019 US p.306]
+PASS      S left flange: its top face                          spec         4  got     4.0000  +-0.005  [S1 2019 US p.306]
+PASS      left flange: top face area                           spec     54.38  got    54.3789  +-0.05   [S1 2019 US p.306] derived from L, W, T and the holes d
+PASS      left mounting hole: L1 / 2 from the bore axis        spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.306]
+PASS      left mounting hole: T / 2                            spec         4  got     4.0000  +-0.005  [S1 2019 US p.306]
+PASS      left mounting hole: d                                spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.306]
+PASS      S right flange: its top face                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.306]
+PASS      right flange: top face area                          spec     54.38  got    54.3789  +-0.05   [S1 2019 US p.306] derived from L, W, T and the holes d
+PASS      right mounting hole: L1 / 2 from the bore axis       spec         9  got     9.0000  +-0.005  [S1 2019 US p.306]
+PASS      right mounting hole: T / 2                           spec         4  got     4.0000  +-0.005  [S1 2019 US p.306]
+PASS      right mounting hole: d                               spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.306]
+PASS      top face area (W x T less the set screw holes)       spec     75.09  got    75.0913  +-0.02   [S1 2019 US p.306] S2 2019 US p.2409: tap drill 2.5, M less the coarse pitch
+PASS      set screw: tap drill hole on the middle of W, T / 2  spec       yes  got        yes           [S1 2019 US p.306]
+PASS      set screw: M                                         spec        M3  got         M3           [S1 2019 US p.306]
+PASS      set screw: thread starts at the top face             spec        15  got    15.0000  +-0.01   [S1 2019 US p.306]
+PASS      set screw: thread runs down into the shaft bore      spec       yes  got        yes           [S1 2019 US p.306]
+PASS      threads in all                                       spec         1  got          1           [S1 2019 US p.306]
+PASS      mounting face area                                   spec     188.8  got   188.7577  +-0.02   [S1 2019 US p.306] derived from T, L, d and Q
+PASS      dowel holes                                          spec         0  got          0           [S1 2019 US p.306]
+PASS      volume                                               spec      1561  got  1560.5890  +-0.0156059 [S1 2019 US p.306] derived from the printed letters: no other material or cut
+GAP       D tolerance                                          spec        H7  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       H tolerance                                          spec +-0.02 mm  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       bore parallel to A                                   spec   0.02 mm  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       face perpendicular to A                              spec 0.05/100 mm  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       surface roughness                                    spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       material                                             spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       surface treatment                                    spec black oxide  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+GAP       accessories                                          spec 1 hex socket set screw  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
+32/32 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+clearance,1,axial clearance on each side of the deep groove bearing,S1,1014,labelled
+lip,3,N cover: depth of the d5 bore from the outer face,S1,1014,labelled
+recess_r,1,R cover: depth of the dh recess,S1,1014,labelled
+chamfer,0.5,R cover: C0.5 on the spigot tip and on Rb at the outer face,S1,1014,labelled

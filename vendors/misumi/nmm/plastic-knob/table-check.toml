@@ -1,0 +1,624 @@
+# The printed cells of the eight tables of pp.3220-3221 (one PDF page). The offered lengths are blue numbers in one cell each; they are
+# pinned in tests/test_misumi_nmm.py, as are the text columns.
+
+[[table]]
+csv = "data/mushroom.csv"
+source = "S1"
+page = 3220
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d-\d\d'
+key_header = "M (Coarse)"
+region = [40, 540, 545, 590]
+header_y = [574, 590]
+body_y = [543, 573]
+key_x = [120, 170]
+shared_distance = 30
+merged_columns = ["L", "Lf"]
+[table.header_x]
+"L" = [193.5, 196.5]
+"Lf" = [255.5, 258.5]
+"H" = [321.5, 324.5]
+"d" = [382.5, 385.5]
+"mass_NMM" = [439.5, 442.5]
+"mass_NMF" = [502.5, 505.5]
+[table.columns]
+"L" = "L"
+"Lf" = "Lf"
+"H" = "H"
+"d" = "d"
+"mass_NMM" = "mass_NMM"
+"mass_NMF" = "mass_NMF"
+
+[[table]]
+csv = "data/butterfly.csv"
+source = "S1"
+page = 3220
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d'
+key_header = "M (Coarse Thread)"
+region = [40, 395, 300, 432]
+header_y = [419, 432]
+body_y = [395, 418]
+key_x = [120, 150]
+shared_distance = 30
+body_x = [255, 300]
+[table.header_x]
+"mass" = [249.5, 252.5]
+[table.columns]
+"mass" = "mass"
+
+[[table]]
+csv = "data/wing.csv"
+source = "S1"
+page = 3220
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d-\d\d'
+key_header = "M (Coarse)"
+region = [40, 236, 545, 290]
+header_y = [278, 290]
+body_y = [236, 276]
+key_x = [95, 135]
+shared_distance = 30
+merged_columns = ["L", "Lf", "B", "H", "S", "d", "mass_NWGF"]
+anchors = ["R"]
+[table.header_x]
+"L" = [149.5, 152.5]
+"Lf" = [195.5, 198.5]
+"B" = [245.5, 248.5]
+"H" = [290.5, 293.5]
+"S" = [335.5, 338.5]
+"d" = [380.5, 383.5]
+"mass_NWGM" = [463.5, 466.5]
+"mass_NWGF" = [509.5, 512.5]
+[table.columns]
+"L" = "L"
+"Lf" = "Lf"
+"B" = "B"
+"H" = "H"
+"S" = "S"
+"d" = "d"
+"mass_NWGM" = "mass_NWGM"
+"mass_NWGF" = "mass_NWGF"
+
+[[table]]
+csv = "data/three.csv"
+source = "S1"
+page = 3220
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M (Coarse Thread)"
+region = [40, 74, 545, 120]
+header_y = [105, 120]
+body_y = [74, 104]
+key_x = [125, 142]
+shared_distance = 30
+body_x = [195, 545]
+[table.header_x]
+"Lf" = [203.5, 206.5]
+"D" = [258.5, 261.5]
+"d" = [309.5, 312.5]
+"H" = [359.5, 362.5]
+"S" = [410.5, 413.5]
+"mass_NTM" = [457.5, 460.5]
+"mass_NTLF" = [507.5, 510.5]
+[table.columns]
+"Lf" = "Lf"
+"D" = "D"
+"d" = "d"
+"H" = "H"
+"S" = "S"
+"mass_NTM" = "mass_NTM"
+"mass_NTLF" = "mass_NTLF"
+
+[[table]]
+csv = "data/star.csv"
+source = "S1"
+page = 3221
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M (Coarse)"
+region = [620, 548, 1110, 597]
+header_y = [584, 597]
+body_y = [548, 584]
+key_x = [672, 700]
+shared_distance = 30
+merged_columns = ["L", "Lf", "H", "S"]
+anchors = ["Knob Color"]
+[table.header_x]
+"L" = [764.5, 767.5]
+"Lf" = [809.5, 812.5]
+"D" = [858.5, 861.5]
+"H" = [902.5, 905.5]
+"S" = [946.5, 949.5]
+"d" = [991.5, 994.5]
+"mass_NKPM" = [1029.5, 1032.5]
+"mass_NKPF" = [1075.5, 1078.5]
+[table.columns]
+"L" = "L"
+"Lf" = "Lf"
+"D" = "D"
+"H" = "H"
+"S" = "S"
+"d" = "d"
+"mass_NKPM" = "mass_NKPM"
+"mass_NKPF" = "mass_NKPF"
+
+[[table]]
+csv = "data/cross.csv"
+source = "S1"
+page = 3221
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M (Coarse)"
+region = [620, 398, 1110, 440]
+header_y = [428, 440]
+body_y = [398, 427]
+key_x = [672, 695]
+shared_distance = 30
+body_x = [815, 1110]
+[table.header_x]
+"Lf" = [820.5, 823.5]
+"D" = [867.5, 870.5]
+"H" = [910.5, 913.5]
+"S" = [952.5, 955.5]
+"d" = [995.5, 998.5]
+"mass_NCRM" = [1032.5, 1035.5]
+"mass_NCRF" = [1075.5, 1078.5]
+[table.columns]
+"Lf" = "Lf"
+"D" = "D"
+"H" = "H"
+"S" = "S"
+"d" = "d"
+"mass_NCRM" = "mass_NCRM"
+"mass_NCRF" = "mass_NCRF"
+[table.rules.mass_NCRM]
+csv_range = "-"
+
+[[table]]
+csv = "data/five.csv"
+source = "S1"
+page = 3221
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M (Coarse)"
+region = [620, 218, 1110, 260]
+header_y = [247, 260]
+body_y = [218, 246]
+key_x = [685, 705]
+shared_distance = 30
+merged_columns = ["Lf", "D", "d", "H", "H1", "S"]
+body_x = [800, 1110]
+[table.header_x]
+"Lf" = [802.5, 805.5]
+"D" = [845.5, 848.5]
+"d" = [885.5, 888.5]
+"H" = [924.5, 927.5]
+"H1" = [963.5, 966.5]
+"S" = [998.5, 1001.5]
+"mass_NPEM" = [1037.5, 1040.5]
+"mass_NPEF" = [1077.5, 1080.5]
+[table.columns]
+"Lf" = "Lf"
+"D" = "D"
+"d" = "d"
+"H" = "H"
+"H1" = "H1"
+"S" = "S"
+"mass_NPEM" = "mass_NPEM"
+"mass_NPEF" = "mass_NPEF"
+
+[[table]]
+csv = "data/six.csv"
+source = "S1"
+page = 3221
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{1,2}'
+key_header = "M (Coarse)"
+region = [618, 60, 1110, 110]
+header_y = [97, 110]
+body_y = [60, 96]
+key_x = [660, 680]
+shared_distance = 30
+merged_columns = ["Lf", "D", "D1", "d", "H", "S"]
+body_x = [815, 1110]
+[table.header_x]
+"Lf" = [821.5, 824.5]
+"D" = [856.5, 859.5]
+"D1" = [888.5, 891.5]
+"d" = [922.5, 925.5]
+"H" = [954.5, 957.5]
+"S" = [987.5, 990.5]
+"mass_NHM" = [1016.5, 1019.5]
+"mass_NHF" = [1049.5, 1052.5]
+"mass_NHMS" = [1079.5, 1082.5]
+[table.columns]
+"Lf" = "Lf"
+"D" = "D"
+"D1" = "D1"
+"d" = "d"
+"H" = "H"
+"S" = "S"
+"mass_NHM" = "mass_NHM"
+"mass_NHF" = "mass_NHF"
+"mass_NHMS" = "mass_NHMS"
+[table.rules.mass_NHMS]
+empty_dash = "Š"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "key"
+reason = "proportions of the outline, appearance, approximate; not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "proportions of the outline, appearance, approximate; not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "meaning"
+reason = "proportions of the outline, appearance, approximate; not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/butterfly.csv"
+column = "L"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/butterfly.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly_drawing.csv"
+column = "key"
+reason = "printed as drawing labels, not a table cell"
+
+[[unchecked]]
+csv = "data/butterfly_drawing.csv"
+column = "value"
+reason = "printed as drawing labels, not a table cell"
+
+[[unchecked]]
+csv = "data/butterfly_drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly_drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/butterfly_drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "L"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/five.csv"
+column = "L"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/five.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five_tapped_boss.csv"
+column = "key"
+reason = "scaled from the figure; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/five_tapped_boss.csv"
+column = "S"
+reason = "scaled from the figure; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/five_tapped_boss.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five_tapped_boss.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/five_tapped_boss.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mushroom.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/mushroom.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mushroom.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/mushroom.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "L"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "L_NHMS"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/six.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/star.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/star.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/star.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/star.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "ISO coarse pitch and tap drill, not printed on the page"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "ISO coarse pitch and tap drill, not printed on the page"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "tap_drill"
+reason = "ISO coarse pitch and tap drill, not printed on the page"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/three.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/three.csv"
+column = "L"
+reason = "offered lengths, several printed numbers in one cell; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/three.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/three.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/three.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "form"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "tapped"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "lobes"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "knob_material"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw_material"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "color"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "rohs"
+reason = "printed in the type tables, text; pinned in tests/test_misumi_nmm.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wing.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/wing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

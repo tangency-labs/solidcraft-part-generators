@@ -1,0 +1,4 @@
+key,name,not_for,bearing_material,source,page,status
+ZZ,double shielded,,,S1,971,labelled
+VV,non-contact sealed (rubber),606,steel,S1,971,labelled
+DD,contact sealed (rubber),,steel,S1,971,labelled

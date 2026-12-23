@@ -1,0 +1,37 @@
+== BGCSB9
+PASS      closed bodies                                                                                      spec Bearing, Housing  got Bearing, Housing           [S1 2019 US p.970]
+PASS      T: end face without counterbores at x = 0                                                          spec         0  got     0.0000  +-0.002  [S1 2019 US p.970]
+PASS      T: counterbore face at x = T                                                                       spec        22  got    22.0000  +-0.002  [S1 2019 US p.970]
+PASS      lowest Y                                                                                           spec       -20  got   -20.0000  +-0.002  [S1 2019 US p.970]
+PASS      highest Y                                                                                          spec        20  got    20.0000  +-0.002  [S1 2019 US p.970]
+PASS      H: lowest Z                                                                                        spec       -28  got   -28.0000  +-0.002  [S1 2019 US p.970]
+PASS      H: highest Z                                                                                       spec        28  got    28.0000  +-0.002  [S1 2019 US p.970]
+PASS      W: flats facing -Y and +Y, count                                                                   spec         2  got          2           [S1 2019 US p.970]
+PASS      W: flats facing -Y and +Y, side 1                                                                  spec        20  got    20.0000  +-0.002  [S1 2019 US p.970] from the shaft axis
+PASS      W: flats facing -Y and +Y, side 2                                                                  spec        20  got    20.0000  +-0.002  [S1 2019 US p.970] from the shaft axis
+PASS      D H7 bore from x = 0 to the pocket floor at T1: diameter 21, ends at x                             spec     0, 14  got      0, 14           [S1 2019 US p.970]
+PASS      D2 pocket in the far end: diameter 29, ends at x                                                   spec    14, 22  got     14, 22           [S1 2019 US p.970]
+PASS      H outside: diameter 56, ends at x                                                                  spec     0, 22  got      0, 22           [S1 2019 US p.970]
+PASS      no other diameter on this line                                                                     spec      none  got       none           [S1 2019 US p.970]
+PASS      hole 1 at y 0, z 21.5: d2 tap drill: diameter 6.8, ends at x                                       spec   0, 15.5  got    0, 15.5           [S1 2019 US p.970]
+PASS      hole 1 at y 0, z 21.5: d1 counterbore: diameter 11, ends at x                                      spec  15.5, 22  got   15.5, 22           [S1 2019 US p.970]
+PASS      hole 1 at y 0, z 21.5: no other diameter on this line                                              spec      none  got       none           [S1 2019 US p.970]
+PASS      hole 1: M thread                                                                                   spec        M8  got         M8           [S1 2019 US p.970]
+PASS      hole 2 at y 0, z -21.5: d2 tap drill: diameter 6.8, ends at x                                      spec   0, 15.5  got    0, 15.5           [S1 2019 US p.970]
+PASS      hole 2 at y 0, z -21.5: d1 counterbore: diameter 11, ends at x                                     spec  15.5, 22  got   15.5, 22           [S1 2019 US p.970]
+PASS      hole 2 at y 0, z -21.5: no other diameter on this line                                             spec      none  got       none           [S1 2019 US p.970]
+PASS      hole 2: M thread                                                                                   spec        M8  got         M8           [S1 2019 US p.970]
+PASS      no further mounting hole                                                                           spec         0  got          0           [S1 2019 US p.970]
+PASS      set screw on the +Y flat: B1 from the far end of the bearing                                       spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.970]
+PASS      set screw on the -Y flat: B1 from the far end of the bearing                                       spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.970]
+PASS      set screw threads on the axis at B1                                                                spec    M5, M5  got     M5, M5           [S1 2019 US p.970]
+GAP       bore of the set screw holes                                                                        spec not printed  got          -           [S1 2019 US p.970] appearance, 4.2 mm; never checked
+PASS      bearing: D needle part: diameter 21, ends at x                                                     spec     0, 14  got      0, 14           [S1 2019 US p.970]
+PASS      bearing: D1 thrust part: diameter 27, ends at x                                                    spec    14, 23  got     14, 23           [S1 2019 US p.970]
+PASS      bearing: no other diameter on this line                                                            spec      none  got       none           [S1 2019 US p.970]
+PASS      needle part: outside diameter at x = 0                                                             spec        21  got    21.0000  +-0.002  [S1 2019 US p.970]
+PASS      needle part: bore at x = 0                                                                         spec         9  got     9.0000  +-0.002  [S1 2019 US p.970]
+PASS      thrust part: outside diameter at x = 23                                                            spec        27  got    27.0000  +-0.002  [S1 2019 US p.970]
+PASS      thrust part: bore at x = 23                                                                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.970]
+GAP       inside of the bearing: inner ring, needles, balls, washers, and where the bore steps from d to dz  spec not printed  got          -           [S1 2019 US p.970] appearance; never checked
+33/33 passed, 2 declared gaps (GAP rows: shown, not counted)

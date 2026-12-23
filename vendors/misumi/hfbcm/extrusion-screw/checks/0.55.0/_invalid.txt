@@ -1,0 +1,15 @@
+HFBCM5-45	HFBCM5-45: 45 mm is not a listed length (2019 US catalog p.2860); listed: 6, 8, 10, 12, 15, 20, 35, 40
+HFBMB10-16	HFBMB10: not offered here; the catalog lists HFBMB in M3, M4, M5, M6, M8 (2019 US catalog p.2860)
+HFBMB4-6	HFBMB4-6: 6 mm is not a listed length (2019 US catalog p.2860); listed: 10, 12
+SHFBS3-6	SHFBS3-6: 6 mm is not a listed length (2019 US catalog p.2860); listed: 8, 10, 12
+SHFBS10-18	SHFBS10-18: 18 mm is not a listed length (2019 US catalog p.2860); listed: 16
+HFBCM12-20	HFBCM12: not offered here; the catalog lists HFBCM in M3, M4, M5, M6, M8, M10 (2019 US catalog p.2860)
+HBCBM5-20	HBCBM5-20: 20 mm is not a listed length (2019 US catalog p.2860); listed: 10, 15
+SBCB5-12	SBCB5: not offered here; the catalog lists SBCB in M4, M6, M8, M10, M12 (2019 US catalog p.2860)
+HCBMB3-6	HCBMB3: not offered here; the catalog lists HCBMB in M4, M5, M6 (2019 US catalog p.2861)
+SHCBM5-30	SHCBM5-30: 30 mm is not a listed length (2019 US catalog p.2861); listed: 8, 10, 12, 15
+SHCBM6-10-SET1	SHCBM6-10-SET1: no 500-piece pack is printed for this screw (2019 US catalog p.2861); order SHCBM6-10
+HFBMB4-10-SET1	HFBMB4-10-SET1: no 500-piece pack is printed for this screw (2019 US catalog p.2861); order HFBMB4-10
+HBCBM6-20-SET1	HBCBM6-20-SET1: no 500-piece pack is printed for this screw (2019 US catalog p.2861); order HBCBM6-20
+HFBCM410	HFBCM410: did you mean HFBCM4-10?
+HFBCM4-10SET1	HFBCM4-10SET1: did you mean HFBCM4-10-SET1?

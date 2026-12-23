@@ -1,0 +1,50 @@
+# The bore of the standard and compact types is the middle of D +0.01 to +0.05, of the wide type D. The length of the chamfer at z = B
+# follows from d1 and the 30 degree angle; a dash for d1 is C on both ends, d1 = D1 is no chamfer.
+[[rows]]
+designs = ["set-screw-collar"]
+match = 'S(?P<row_size>.*)'
+data = "python:catalogue.STANDARD_SIZES"
+key = "{size}-{w}"
+find = "{row_size}"
+[rows.values]
+size_code = 'D'
+width = 'w'
+bore_d = 'D + 0.03'
+outer_d = 'D1'
+edge_c = 'C'
+top_h = '(D1 - d1) / 2 * tan(30)'
+top_d = 'd1'
+blank_h = 'w - C - (D1 - d1) / 2 * tan(30)'
+"suppress:EndChamferTop" = 'd1 == D1'
+[[rows]]
+designs = ["set-screw-collar"]
+match = 'W(?P<row_size>.*)'
+data = "python:catalogue.WIDE_SIZES"
+key = "{size}-{w}"
+find = "{row_size}"
+[rows.values]
+size_code = 'D'
+width = 'w'
+bore_d = 'D'
+outer_d = 'D1'
+edge_c = 'C'
+top_h = 'C if d1 == D1 else (D1 - d1) / 2 * tan(30)'
+top_d = 'D1 - 2 * C if d1 == D1 else d1'
+blank_h = 'w - C if d1 == D1 else w - C - (D1 - d1) / 2 * tan(30)'
+"suppress:EndChamferTop" = 'd1 == D1'
+[[rows]]
+designs = ["set-screw-collar"]
+match = 'J(?P<row_size>.*)'
+data = "compact.csv"
+key = "{D}-{B}"
+find = "{row_size}"
+[rows.values]
+size_code = 'D'
+width = 'B'
+bore_d = 'D + 0.03'
+outer_d = 'D1'
+edge_c = 'C'
+top_h = 'C if d1 == "" else (D1 - d1) / 2 * tan(30)'
+top_d = 'D1 - 2 * C if d1 == "" else d1'
+blank_h = 'B - 2 * C if d1 == "" else B - C - (D1 - d1) / 2 * tan(30)'
+"suppress:EndChamferTop" = 'False'

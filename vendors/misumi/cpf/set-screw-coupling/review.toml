@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "a5e28241442f0b32bbbe382963aa360eb797e9b0"
+sources_hash = "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
+method = "Independent AI re-read. Rendered the cited p.1120 PDF large and wrote down the tables, the faces of every letter, the screw directions, the note and the sleeve views before opening data, recipe, reader or checker. Then compared every cell of data/ with that reading, followed the values through the recipe and the check by reading them, and measured the D 32 step from the vector paths. Corrected in the check and the texts: the step position and end of the D 32 sleeve bore and the choice of screw on a small bore are no longer checked. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All four rows: the listed bores, L, B, l, t, F, C, K, H and M match. L = 2 B + t and C = L - 2 l on every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "l runs from the outer end face to the sleeve end, F from the outer end face to the screw axis on the left casing."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "The end view shows one hole up and one toward the viewer, third angle. 90 degrees is drawn without a number: the status is approximate now."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "The sentence names d1 and d2; for a mixed pair it is a reading. Per casing is kept because the limit concerns that casing's own hole; the note says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "LDC and RDC 3-8, 5-10, 6-12 and 8-14 in 0.1 mm steps; the cross on CPJLW excludes only that type."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Eight teeth as the end view draws them. The diameter between them is appearance, not a size, and is never checked."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The step is drawn at 0.507 of C with the larger bore on the left; C is the only axial length of that view. Which end has the 14 is not stated and is not checked."

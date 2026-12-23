@@ -1,0 +1,24 @@
+== FPQSTD8T-P8.00-L12-B15
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.1581]
+PASS      from X                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to X                                       spec        31  got    31.0000  +-0.005  [S1 2019 US p.1581]
+PASS      from Y                                     spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to Y                                       spec         4  got     4.0000  +-0.005  [S1 2019 US p.1581]
+PASS      from Z                                     spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to Z                                       spec         4  got     4.0000  +-0.005  [S1 2019 US p.1581]
+PASS      volume of the nominal shape                spec      1126  got  1126.3724  +-0.0245274 [S1 2019 US p.1581] derived from the code's sizes; mm3
+GAP       bore of the tapped hole (tap drill)        spec not printed  got          -           [S1 2019 US p.1581] appearance, approximate; never checked
+PASS      end chamfer on the tapped end              spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge +Z +Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge +Z -Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge -Z +Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge -Z -Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      side ridge toward +Y runs into the sphere  spec       yes  got        yes           [S1 2019 US p.1581] 60 degrees is a reference value
+PASS      side ridge toward -Y runs into the sphere  spec       yes  got        yes           [S1 2019 US p.1581] 60 degrees is a reference value
+PASS      threads                                    spec         1  got          1           [S1 2019 US p.1581]
+PASS      thread size                                spec        M4  got         M4           [S1 2019 US p.1581]
+PASS      thread on the pin axis                     spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      thread opens in the tapped end             spec         0  got     0.0000  +-0.01   [S1 2019 US p.1581]
+PASS      thread depth                               spec         6  got     6.0000  +-0.01   [S1 2019 US p.1581]
+21/21 passed, 1 declared gap (GAP rows: shown, not counted)

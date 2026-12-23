@@ -1,0 +1,14 @@
+== FWSSAB-D31-V25-T3
+PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2310]
+PASS      from X                             spec     -15.5  got   -15.5000  +-0.005  [S1 2019 US p.2310]
+PASS      to X                               spec      15.5  got    15.5000  +-0.005  [S1 2019 US p.2310]
+PASS      from Y                             spec     -15.5  got   -15.5000  +-0.005  [S1 2019 US p.2310]
+PASS      to Y                               spec      15.5  got    15.5000  +-0.005  [S1 2019 US p.2310]
+PASS      from Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Z                               spec         3  got     3.0000  +-0.005  [S1 2019 US p.2310]
+PASS      volume of the nominal shape        spec     791.7  got   791.6813  +-0.00791681 [S1 2019 US p.2310] derived from the code's sizes; mm3
+PASS      outer diameter on the top face     spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the top face               spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      outer diameter on the bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the bottom face            spec       yes  got        yes           [S1 2019 US p.2310]
+12/12 passed

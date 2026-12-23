@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "9a810a90324a4ec6062a502aec301ecdbe564d0844ff43ff5fe847a9b1e8634c"
+catalogue = "MISUMI FA catalog 2019 US: Universal Joints, Keywayed / Tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1130_001.pdf"
+pages = "1130 (left page of the PDF); newest file, _002 does not exist"
+
+[[dimension]]
+id = 1
+item = "Table row of every d: D, L, LD, A, l, C, E, b, t, M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1130"
+status = "published"
+note = "data/sizes.csv; L = 2 l and LD = L + A hold on every row"
+
+[[dimension]]
+id = 2
+item = "Sides of keyways and set screws"
+value = ""
+source = ["S1"]
+source_text = "front view and both end views"
+page = "1130"
+status = "labelled"
+note = "left hub: keyway +Z, screws +Z and +Y; right hub single: keyway -Y, screws -Y and -Z; right hub double: keyway +Z, screws +Z and -Y"
+
+[[dimension]]
+id = 3
+item = "Keyway floor: t from the corner of keyway wall and bore"
+value = ""
+source = ["S1"]
+source_text = "extension lines of t"
+page = "1130"
+status = "labelled"
+note = "shallower than the JIS B1301 reading by 0.23 to 0.46 mm"
+
+[[dimension]]
+id = 4
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "SCM415 Alloy Steel (JIS) (Carburized)"
+page = "1130"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Yokes, cross pins, middle body"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "1130"
+status = "approximate"
+note = "appearance inside D"
+
+[[dimension]]
+id = 6
+item = "Tap drill of the set screw holes"
+value = ""
+source = ["S1"]
+source_text = "not printed; ISO coarse"
+page = "1130"
+status = "approximate"
+note = "data/tap.csv"
+
+[[dimension]]
+id = 7
+item = "Rubber cover CSC"
+value = ""
+source = ["S1"]
+source_text = "outside diameter KC only"
+page = "1130"
+status = "published"
+note = "data/cover.csv; refused, no length or openings printed"

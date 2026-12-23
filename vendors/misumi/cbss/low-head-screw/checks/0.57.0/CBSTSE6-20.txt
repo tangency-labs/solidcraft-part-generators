@@ -1,0 +1,17 @@
+== CBSTSE6-20
+PASS      one closed screw body                                 spec         1  got          1           [S1 2019 US p.2395]
+PASS      A head diameter (Y)                                   spec        12  got    12.0000  +-0.005  [S1 2019 US p.2395]
+PASS      A head diameter (Z)                                   spec        12  got    12.0000  +-0.005  [S1 2019 US p.2395]
+PASS      head height, top face to underside                    spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.2395] the head is toward -X
+PASS      L underside to tip                                    spec        20  got    20.0000  +-0.005  [S1 2019 US p.2395] the thread is toward +X
+PASS      M thread size (plain cylinder at the major diameter)  spec         6  got     6.0000  +-0.005  [S1 2019 US p.2395]
+PASS      the thread cylinder ends at the tip                   spec       yes  got        yes           [S1 2019 US p.2395]
+PASS      r underside fillet, along the shank                   spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2395] built at the printed maximum
+PASS      r underside fillet, on the seat                       spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2395] built at the printed maximum
+PASS      socket opens at the head top face and has a floor     spec       yes  got        yes           [S1 2019 US p.2395] the socket is in the head, not at the tip
+PASS      t socket depth                                        spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.2395] built at the printed minimum
+PASS      top face edge angle within 20 to 42 degrees           spec       yes  got        yes           [S1 2019 US p.2395] measured 30.000011567576138; from the face plane, on the outer edge of the top face
+GAP       dome height and width                                 spec scaled from the drawing  got          -           [S1 2019 US p.2395] never checked
+GAP       hexalobular recess diameter and outline               spec not printed  got          -           [S1 2019 US p.2395] diameter scaled, outline appearance; never checked
+GAP       thread helix and tip chamfer                          spec not sized  got          -           [S1 2019 US p.2395] not modeled; never checked
+12/12 passed, 3 declared gaps (GAP rows: shown, not counted)

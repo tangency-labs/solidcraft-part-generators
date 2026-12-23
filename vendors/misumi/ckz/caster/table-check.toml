@@ -1,0 +1,159 @@
+# Printed cells of the two plate caster tables (p.3140) and the screw-in table (p.3141). A dash cell is an empty CSV cell.
+
+[[table]]
+csv = "data/plate.csv"
+source = "S1"
+page = 3140
+pdf_page = 1
+key_template = "{D}"
+row_filter = { type = "CKZJ" }
+row_pattern = '\*?\d+'
+key_header = "D"
+region = [40, 372, 560, 450]
+header_y = [420, 440]
+body_y = [373, 415]
+key_x = [135, 160]
+shared_distance = 200
+body_x = [0, 475]
+merged_columns = ["B", "H", "A", "C", "F", "G", "d", "t", "E", "r"]
+[table.header_bands]
+"D" = [420, 440]
+[table.columns]
+"B" = "B"
+"H" = "H"
+"A" = "A"
+"C" = "C"
+"F" = "F"
+"G" = "G"
+"d" = "d"
+"t" = "t"
+"E" = "E"
+"r" = "r"
+
+[[table]]
+csv = "data/plate.csv"
+source = "S1"
+page = 3140
+pdf_page = 1
+key_template = "{D}"
+row_filter = { type = "CKZK" }
+row_pattern = '\*?\d+'
+key_header = "D"
+region = [40, 345, 560, 450]
+header_y = [420, 440]
+body_y = [346, 372]
+key_x = [135, 160]
+shared_distance = 200
+body_x = [0, 475]
+merged_columns = ["B", "H", "A", "C", "F", "G", "d", "t", "E", "r"]
+[table.header_bands]
+"D" = [420, 440]
+[table.columns]
+"B" = "B"
+"H" = "H"
+"A" = "A"
+"C" = "C"
+"F" = "F"
+"G" = "G"
+"d" = "d"
+"t" = "t"
+"E" = "E"
+"r" = "r"
+
+[[table]]
+csv = "data/plate.csv"
+source = "S1"
+page = 3140
+pdf_page = 1
+key_template = "{D}"
+row_filter = { type = "CGZJ" }
+row_pattern = '\d+'
+key_header = "Part Number"
+region = [40, 105, 400, 200]
+header_y = [150, 165]
+body_y = [105, 145]
+key_x = [95, 110]
+shared_distance = 200
+body_x = [0, 318]
+merged_columns = ["B", "H", "A", "C", "F", "G", "d", "t", "E", "r"]
+[table.columns]
+"B" = "B"
+"H" = "H"
+"A" = "A"
+"C" = "C"
+"F" = "F"
+"G" = "G"
+"d" = "d"
+"t" = "t"
+"E" = "E"
+"r" = "r"
+
+[[table]]
+csv = "data/screw.csv"
+source = "S1"
+page = 3141
+pdf_page = 1
+key_template = "{code}"
+row_filter = { type = "CSTUN" }
+row_pattern = '\d+[AB]'
+key_header = "D"
+region = [600, 450, 1110, 525]
+header_y = [500, 520]
+body_y = [450, 500]
+key_x = [690, 715]
+shared_distance = 200
+body_x = [0, 1030]
+merged_columns = ["H", "M", "b", "t", "l", "r", "B", "E"]
+[table.header_bands]
+"D" = [500, 520]
+[table.columns]
+"H" = "H"
+"M" = "M"
+"b" = "b"
+"t" = "t"
+"l" = "l"
+"r" = "r"
+"B" = "B"
+"E" = "E"
+[table.header_x]
+l = [895, 930]
+
+[[table]]
+csv = "data/screw.csv"
+source = "S1"
+page = 3141
+pdf_page = 1
+key_template = "{code}"
+row_filter = { type = "CSTUNS" }
+row_pattern = '\d+[AB]'
+key_header = "D"
+region = [600, 400, 1110, 525]
+header_y = [500, 520]
+body_y = [400, 448]
+key_x = [690, 715]
+shared_distance = 200
+body_x = [0, 1030]
+merged_columns = ["H", "M", "b", "t", "l", "r", "B", "E"]
+[table.header_bands]
+"D" = [500, 520]
+[table.columns]
+"H" = "H"
+"M" = "M"
+"b" = "b"
+"t" = "t"
+"l" = "l"
+"r" = "r"
+"B" = "B"
+"E" = "E"
+[table.header_x]
+l = [895, 930]
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "load"
+reason = "text only; read from the page, its header spans two lines"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "load"
+reason = "text only; read from the page, its header spans two lines"

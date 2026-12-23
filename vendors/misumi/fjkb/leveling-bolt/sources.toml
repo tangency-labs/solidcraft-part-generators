@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "3e177b7c354632b812b7a4ef604a0195b97ef89c352b20a7c1fa8ddc4374f3e7"
+catalogue = "MISUMI FA catalog 2019 US: Leveling Bolts, Squared Chamfered / Hex Chamfered / Flanged Tip"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3180.pdf"
+pages = "3181 (right page of the PDF; the left page 3180 is the wedge leveling mounts)"
+
+[[dimension]]
+id = 1
+item = "Square end types: M, pitch, l, d, E, F, H, SR, J, K, r, B, (e), T, load capacity and mass of the six rows M12 to M30, and the fixed L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3181, Tip SR Square Chamfered Type and L Dimension Fixed Type"
+status = "published"
+note = "data/squared.csv; E is merged over M12 and M16, r over M16 and M20."
+
+[[dimension]]
+id = 2
+item = "Selectable lengths of FJKBF, FJKCF and FJKF by thread size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3181, L Dimension Selectable Type, L Selectable Type, Flanged Tip SR Type"
+status = "published"
+note = "data/lengths.csv; the columns are read by the position of each value."
+
+[[dimension]]
+id = 3
+item = "Hexagon end types: A, B, d, SR, (e), T, load capacity, mass and the fixed L 136 of M12 to M20"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3181, Tip SR Hex Chamfered Type and L Fixed Type"
+status = "published"
+note = "data/hex.csv"
+
+[[dimension]]
+id = 4
+item = "Flanged tip type: L1, d, E, (e), SR, r, B, T, load capacity and mass of M12 to M20"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3181, Flanged Tip SR Type"
+status = "published"
+note = "data/flanged.csv"
+
+[[dimension]]
+id = 5
+item = "Angles and fixed lengths on the drawings: 30 degrees on the square end, 60 degrees from the thread to the pilot, 10 (hexagon) and 6 (tip) on the hexagon end"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3181, the three drawings"
+status = "labelled"
+note = "data/drawing.csv. J equals H on M12 to M24, where the 30 degree chamfer would only touch the flats of the square: it is built on M30 only, and J and the angle are not checked on the others."
+
+[[dimension]]
+id = 6
+item = "Hexagon end: cone from the hexagon to the thread 2.4 mm long, thread end chamfer 1.7 mm long"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "3181, hexagon end drawing"
+status = "derived"
+note = "No printed dimension. Scaled against the printed 10 and 6 of the same view in the same direction, the smaller result, rounded down to 0.1 mm. Never checked."
+
+[[dimension]]
+id = 7
+item = "Place of the loose nut on the thread"
+value = ""
+source = ["S1"]
+source_text = "not dimensioned"
+page = "3181, the three drawings"
+status = "approximate"
+note = "Appearance: 0.25 (flanged type 0.2) of the free thread, about where the drawings show it. Never checked."
+
+[[dimension]]
+id = 8
+item = "Types, materials, hardness and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3181, the table beside each drawing"
+status = "published"
+note = "data/types.csv"

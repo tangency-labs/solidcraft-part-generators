@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "95dacf381fd9c7f68bcb86f03c1b2d06635c1221"
+sources_hash = "sha256:026910edc1079b6361591faee869eda212bfa20164773edb57372f4ddaeeef13"
+method = "Rendered p.2460 (cited PDF, pinned sha256 matches, no later edition on the server) and enlarged the drawings and tables. Wrote down the ends of every letter, the side of every one-sided feature, all rows and lengths before opening the generator. Then compared data, readers, recipes and checker, and by calculation checked every hair pin path for tangency, bend radius against wire radius and clearance to itself. Scaled distances were measured again on the enlarged drawing. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "d3 is the free outer diameter, not the groove; t the thickness; b the band opposite the opening; a the radial width of an ear; d0 the ear hole. All 31 rows with merged cells; every No. in both materials."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "d4 is the clearance circle inside the fitted ring, d1 the bore, d2 the groove diameter, m its width, n the edge margin. 31 rows."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Tolerances of d3, t, d2 and m, each merged cell followed to its ruled edges."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "L outer side of the loop to the end of the straight leg; L1 loop center to bend center; L2 tail corner to leg end; R inside of the large bend; h top of the straight leg to the underside of the crest. Four rows."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "As RNPN, with d1 the inside of the loop and S from the top of the straight leg to the underside of the valley next to the tail. Six rows."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "b from the eye end to where the legs close, L from there to the short leg end, (a) on to the long leg end, c across the eye, d across both legs. All 20 No. and length pairs. The table has b above c, the drawing below; the table is followed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Materials, hardness and finish of all seven types."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "Ring opening, RNPN loop and valley gap and JNPN loop center height agree. The JNPN first valley gap had been taken to the upper face of the wire: the underside is 32 px above the leg where h is 416 px, so 0.1, 0.1, 0.1, 0.1, 0.2, 0.3 mm for No. 4 to 12; No. 4 is held at 0.1 so the wire does not touch itself."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Ear outline, band taper, bend radii, end forms and the cotter eye wall and neck have no printed dimension and are marked approximate."

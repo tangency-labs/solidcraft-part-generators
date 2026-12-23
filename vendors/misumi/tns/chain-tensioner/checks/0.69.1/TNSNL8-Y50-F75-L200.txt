@@ -1,0 +1,38 @@
+== TNSNL8-Y50-F75-L200
+PASS      closed bodies                                                           spec Link bar, Tension pin  got Link bar, Tension pin           [S1 2019 US p.1530]
+PASS      end before the pin hole: H/2+3                                          spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.1530]
+PASS      far end: G beyond the second hole                                       spec       214  got   214.0000  +-0.005  [S1 2019 US p.1530]
+PASS      B, -Y side                                                              spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.1530]
+PASS      B, +Y side                                                              spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1530]
+PASS      T behind the pin face                                                   spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1530]
+PASS      pin face of the bar                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      overall length of the bar, as the table prints it                       spec       223  got   223.0000  +-0.005  [S1 2019 US p.1530]
+PASS      P holes                                                                 spec         2  got          2           [S1 2019 US p.1530]
+PASS      pin hole: x                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      pin hole: on the middle of B                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      clamp hole, L from the pin hole: x                                      spec       200  got   200.0000  +-0.005  [S1 2019 US p.1530]
+PASS      clamp hole, L from the pin hole: on the middle of B                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      clamp slit wall at -Y                                                   spec     -0.75  got    -0.7500  +-0.005  [S1 2019 US p.1530]
+PASS      clamp slit wall at +Y                                                   spec      0.75  got     0.7500  +-0.005  [S1 2019 US p.1530]
+PASS      N clearance hole, -Y half: there, and only on that side                 spec       yes  got        yes           [S1 2019 US p.1530] diameter 6.6
+PASS      N clearance hole, -Y half: E beyond the second hole                     spec       208  got   208.0000  +-0.005  [S1 2019 US p.1530]
+PASS      tapped half for the M6 screw, +Y half: there, and only on that side     spec       yes  got        yes           [S1 2019 US p.1530] diameter 6
+PASS      tapped half for the M6 screw, +Y half: E beyond the second hole         spec       208  got   208.0000  +-0.005  [S1 2019 US p.1530]
+PASS      pin tip: M x 2 behind the bar face                                      spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.1530]
+PASS      H collar across X, from the pin axis                                    spec         6  got     6.0000  +-0.005  [S1 2019 US p.1530]
+PASS      P spigot and M thread diameter: tip to the bar face, z 1 at diameter 8  spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.1530]
+PASS      P spigot and M thread diameter: tip to the bar face, z 2 at diameter 8  spec         0  got     0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      H collar: 5 thick on the bar face, z 1 at diameter 12                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1530]
+PASS      H collar: 5 thick on the bar face, z 2 at diameter 12                   spec         5  got     5.0000  +-0.005  [S1 2019 US p.1530]
+PASS      V boss: from the collar to Y, z 1 at diameter 10                        spec         5  got     5.0000  +-0.005  [S1 2019 US p.1530]
+PASS      V boss: from the collar to Y, z 2 at diameter 10                        spec        50  got    50.0000  +-0.005  [S1 2019 US p.1530]
+PASS      D idler seat from Y to Y+F, z 1 at diameter 8                           spec        50  got    50.0000  +-0.005  [S1 2019 US p.1530]
+PASS      D idler seat from Y to Y+F, z 2 at diameter 8                           spec       125  got   125.0000  +-0.005  [S1 2019 US p.1530]
+PASS      d ring groove from Y+F, z 1 at diameter 7                               spec       125  got   125.0000  +-0.005  [S1 2019 US p.1530]
+PASS      W collar flat at -Y                                                     spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.1530]
+PASS      W collar flat at +Y                                                     spec         5  got     5.0000  +-0.005  [S1 2019 US p.1530]
+PASS      pin diameters                                                           spec 7, 8, 10, 12  got 7, 8, 10, 12           [S1 2019 US p.1530]
+GAP       width of the ring groove and length of the pin end beyond it            spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
+GAP       height of the clamp screw axis in T                                     spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
+GAP       idler, retaining ring, clamp screw, nuts, washers, chamfers             spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
+33/33 passed, 3 declared gaps (GAP rows: shown, not counted)

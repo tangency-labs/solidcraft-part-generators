@@ -1,0 +1,19 @@
+== NHF8
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.3221]
+PASS      H face of the head (-X) to the mounting face              spec        17  got    17.0000  +-0.002  [S1 2019 US p.3221]
+PASS      L stud beyond the mounting face (+X)                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
+PASS      d boss diameter at the mounting face                      spec        26  got    26.0000  +-0.002  [S1 2019 US p.3221]
+PASS      D head diameter (the lobes)                               spec        42  got    42.0000  +-0.002  [S1 2019 US p.3221]
+PASS      S boss, mounting face to the back of the head (-X)        spec         7  got     7.0000  +-0.002  [S1 2019 US p.3221]
+PASS      lobe notches                                              spec         6  got          6           [S1 2019 US p.3221]
+GAP       notch radius (appearance, approximate)                    spec     18.06  got    18.0600           [S1 2019 US p.3221] DECLARED GAP: the page prints no size for the lobe outline
+PASS      notch directions from +Y (drawing up) toward +Z, degrees  spec [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]  got [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]           [the front view]
+PASS      D1 across the notch bottoms                               spec      37.5  got    37.5000  +-0.002  [S1 2019 US p.3221]
+PASS      one thread                                                spec         1  got          1           [S1 2019 US p.3221]
+PASS      M8 tapped hole on the axis                                spec       yes  got        yes           [S1 2019 US p.3221]
+GAP       bore of the tapped hole (tap drill)                       spec not printed  got          -           [S1 2019 US p.3221] appearance, approximate; never checked
+PASS      Lf hole bottom, depth from the mounting face (-X)         spec       yes  got        yes           [S1 2019 US p.3221]
+PASS      hole opens on the mounting face                           spec       yes  got        yes           [S1 2019 US p.3221]
+PASS      M8 thread from x                                          spec        -9  got    -9.0000  +-0.002  [S1 2019 US p.3221]
+PASS      M8 thread to x                                            spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

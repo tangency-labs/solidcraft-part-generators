@@ -1,0 +1,72 @@
+# MISUMI T-shaped set screw shaft supports (2019 US p.306): one code of every printed size row, then refused codes with the reason.
+SHTB3-10
+SHTM4-15
+SHTS5-25
+SHTA6-15
+SHTB8-30
+SHTM10-40
+SHTS12-10
+SHTA13-40
+SHTB15-30
+SHTM16-40
+SHTS18-25
+SHTA20-40
+SHTB25-20
+SHTM30-25
+SHTS35-50
+SHTA40-25
+SHTBH50-40
+SHTBK8-15
+SHTMK10-15
+SHTSK12-15
+SHTBK13-20
+SHTMK15-20
+SHTSK16-20
+SHTBK18-25
+SHTMK20-20
+SHTSK25-25
+SHTBK30-25
+SHTMK35-30
+SHTSK40-30
+SHTBN8-10
+SHTMN10-10
+SHTSN12-10
+SHTBN13-15
+SHTMN15-15
+SHTSN16-15
+SHTBN20-20
+SHTMN25-20
+SHTSN30-25
+SHTBN35-25
+SHTMN40-30
+SHTSN50-40
+SHTMH15-25.6
+SHTSH3-10.1
+SHTAH50-80
+SHTBH40-30
+SHTB8-25
+SHTBN35-50
+SHTB12-25
+SHTB8-10
+!SHTB7-20  # SHTB7-20: D 7 mm is not listed for SHTB (2019 US catalog p.306); listed: 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40, 50
+!SHTB3-25  # SHTB3-25: H 25 mm is not listed for SHTB3 (2019 US catalog p.306); listed: 10, 15, 20
+!SHTB35-40  # SHTB35-40: H 40 mm is not listed for SHTB35 (2019 US catalog p.306); listed: 25, 30, 50, 60; order SHTBH35-40
+!SHTB50-40  # SHTB50-40: no selectable H is printed for D 50; SHTBH50 takes 40 to 80 mm (2019 US catalog p.306); order SHTBH50-40
+!SHTB12-27  # SHTB12-27: H 27 mm is not listed for SHTB12 (2019 US catalog p.306); listed: 10, 15, 20, 25, 30, 40; order SHTBH12-27
+!SHTB12-25.0  # SHTB12-25.0: H 25.0 mm is not listed for SHTB12 (2019 US catalog p.306); listed: 10, 15, 20, 25, 30, 40; order SHTB12-25
+!SHTBH12-14.9  # SHTBH12-14.9: H must be from 15 to 40 mm for SHTBH12 (2019 US catalog p.306)
+!SHTBH12-40.1  # SHTBH12-40.1: H must be from 15 to 40 mm for SHTBH12 (2019 US catalog p.306)
+!SHTBH10-10  # SHTBH10-10: H must be from 15 to 40 mm for SHTBH10 (2019 US catalog p.306); order SHTB10-10
+!SHTBH12-27.55  # SHTBH12-27.55: H 27.55 is not a height in 0.1 mm steps, such as 25 or 25.6 (2019 US catalog p.306)
+!SHTBK6-15  # SHTBK6-15: D 6 mm is not listed for SHTBK (2019 US catalog p.306); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40; without dowel hole order SHTB6-15
+!SHTBK50-40  # SHTBK50-40: D 50 mm is not listed for SHTBK (2019 US catalog p.306); listed: 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40
+!SHTBK8-10  # SHTBK8-10: H 10 mm is printed in parentheses, for the types without dowel hole only (2019 US catalog p.306); order SHTB8-10
+!SHTBK35-40  # SHTBK35-40: H 40 mm is not listed for SHTBK35 (2019 US catalog p.306); listed: 30, 50, 60
+!SHTBN18-20  # SHTBN18-20: D 18 mm is not listed for SHTBN (2019 US catalog p.306); listed: 8, 10, 12, 13, 15, 16, 20, 25, 30, 35, 40, 50
+!SHTBN8-50  # SHTBN8-50: H 50 mm is not listed for SHTBN8 (2019 US catalog p.306); listed: 10, 15, 20, 25, 30, 40
+!SHTAK8-20  # SHTAK is not a printed type: the dowel hole type is not printed in aluminum; nearest: SHTA (2019 US catalog p.306)
+!SHTAN8-20  # SHTAN is not a printed type: the wide type is not printed in aluminum; nearest: SHTA (2019 US catalog p.306)
+!SHTBKH8-20  # SHTBKH is not a printed type: the dowel hole type has no configurable height; nearest: SHTBK (2019 US catalog p.306)
+!SHTBNH8-20  # SHTBNH is not a printed type: the wide type has no configurable height; nearest: SHTBN (2019 US catalog p.306)
+!SHTMNK8-20  # SHTMNK is not a printed type: the wide type has no dowel hole version; nearest: SHTMN (2019 US catalog p.306)
+!SHTB825  # SHTB825: did you mean SHTB8-25?

@@ -1,0 +1,14 @@
+TNSRL9-Y12-F10-L50	TNSRL9-Y12-F10-L50: D 9 mm is not listed (2019 US catalog p.1530); listed: 6, 8, 10, 12, 15, 17, 20
+TNSRL15-Y6-F10-L50	TNSRL15-Y6-F10-L50: Y 6 mm is outside the printed range 7 to 50 mm (2019 US catalog p.1530)
+TNSRL15-Y51-F10-L50	TNSRL15-Y51-F10-L50: Y 51 mm is outside the printed range 7 to 50 mm (2019 US catalog p.1530)
+TNSRL15-Y12-F9-L50	TNSRL15-Y12-F9-L50: F 9 mm is outside the printed range 10 to 75 mm for D 15 mm (2019 US catalog p.1530)
+TNSRL15-Y12-F76-L50	TNSRL15-Y12-F76-L50: F 76 mm is outside the printed range 10 to 75 mm for D 15 mm (2019 US catalog p.1530)
+TNSRL6-Y12-F5-L50	TNSRL6-Y12-F5-L50: F 5 mm is outside the printed range 6 to 75 mm for D 6 mm (2019 US catalog p.1530)
+TNSRL15-Y12-F10-L29	TNSRL15-Y12-F10-L29: L 29 mm is outside the printed range 30 to 200 mm (2019 US catalog p.1530)
+TNSRL15-Y12-F10-L201	TNSRL15-Y12-F10-L201: L 201 mm is outside the printed range 30 to 200 mm (2019 US catalog p.1530)
+TNSRL15-Y12-F10-L50.5	TNSRL15-Y12-F10-L50.5: L 50.5 is not a whole number of mm (2019 US catalog p.1530)
+TNSRL15Y12-F10-L50	TNSRL15Y12-F10-L50: did you mean TNSRL15-Y12-F10-L50?
+TNSNL15-12-10-50	TNSNL15-12-10-50: did you mean TNSNL15-Y12-F10-L50?
+SDPT9	SDPT9: D 9 mm is not listed (2019 US catalog p.1530); listed: 8, 10, 12
+SDPT15	SDPT15: D 15 mm is not listed (2019 US catalog p.1530); listed: 8, 10, 12
+THBS35	THBS35: the chain tensioner idler set THBS (2019 US catalog p.1531) is not modeled: the page does not size the diameters or thread of its eccentric pin

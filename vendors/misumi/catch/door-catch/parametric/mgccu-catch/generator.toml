@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "mgccu-catch"
+name = "MISUMI MGCCU thin magnetic catch with catch plate"
+license = "CC0-1.0"
+model = "mgccu-catch.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MGCCU"] }
+no_code = { type = "text", min = 1, max = 20, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{no_code}'
+
+[rows."MGCCU1"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the MGCCU drawing and table; unprinted contours in data/appearance.csv"

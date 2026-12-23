@@ -1,0 +1,324 @@
+# The tables of the left page (p.2460). Merged cells are bounded by the painted cell lines.
+
+[[table]]
+csv = "data/rings.csv"
+source = "S1"
+page = 2460
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [60, 393, 545, 592]
+header_y = [574, 590]
+body_y = [394, 575]
+key_x = [95, 118]
+shared_distance = 200
+merged_columns = ["t", "b", "a", "d0", "d4", "m", "n", "d3_tol", "t_tol"]
+# the two-line tolerances of d2 and m are not compared; one of their texts bounds the columns beside them
+anchors = ["+0.35", "+0.14"]
+[table.header_bands]
+"+0.35" = [401, 403]
+"+0.14" = [486, 488]
+[table.header_x]
+d3_tol = [145, 150]
+t_tol = [205, 211]
+[table.rules.d3_tol]
+strip_prefix = ["±"]
+[table.rules.t_tol]
+strip_prefix = ["±"]
+[table.columns]
+"d3" = "d3"
+"d3_tol" = "Tolerance"
+"t_tol" = "Tolerance"
+"t" = "t"
+"b" = "b"
+"a" = "a"
+"d0" = "d0"
+"d4" = "d4"
+"d1" = "d1"
+"d2" = "d2"
+"m" = "m"
+"n" = "n"
+
+[[table]]
+csv = "data/rnpn.csv"
+source = "S1"
+page = 2460
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [90, 252, 560, 294]
+header_y = [280, 292]
+body_y = [253, 280]
+key_x = [105, 125]
+shared_distance = 200
+[table.columns]
+"d" = "d"
+"L" = "L"
+"L1" = "L1"
+"L2" = "L2"
+"R" = "R"
+"h" = "h"
+"D1" = "D1"
+"D2" = "D2"
+
+[[table]]
+csv = "data/jn.csv"
+source = "S1"
+page = 2460
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [90, 193, 560, 242]
+header_y = [232, 242]
+body_y = [194, 231]
+key_x = [95, 118]
+shared_distance = 200
+merged_columns = ["d", "d1", "L2", "S", "D2"]
+[table.columns]
+"d" = "d"
+"d1" = "d1"
+"L" = "L"
+"L1" = "L1"
+"L2" = "L2"
+"R" = "R"
+"h" = "h"
+"S" = "S"
+"D1" = "D1"
+"D2" = "D2"
+
+[[table]]
+csv = "data/cotter.csv"
+source = "S1"
+page = 2460
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [60, 36, 385, 118]
+header_y = [104, 117]
+body_y = [36, 100]
+key_x = [100, 120]
+# the rightmost offered length stands in for the L column, so its dots are not read as d
+anchors = ["35"]
+shared_distance = 200
+merged_columns = ["a"]
+[table.header_bands]
+"35" = [38, 41]
+[table.columns]
+"d" = "d"
+"a" = "a"
+"b" = "b"
+"c" = "c"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/rnpn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rnpn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rnpn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rnpn.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/jn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/jn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/jn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/jn.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/cotter.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cotter.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cotter.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cotter.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "d2_tol"
+reason = "tolerance cells; not modeled, pinned by the second reading"
+
+[[unchecked]]
+csv = "data/rings.csv"
+column = "m_tol"
+reason = "tolerance cells; not modeled, pinned by the second reading"
+
+[[unchecked]]
+csv = "data/cotter.csv"
+column = "L_list"
+reason = "offered lengths printed as a row of dots; pinned in tests/test_misumi_rtwn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "finish"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes_text"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "rule"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "name"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "applies_to"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "note"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "source"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "page"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "status"
+reason = "appearance, not printed"

@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "tbn-tun"
+name = "MISUMI TBN and TUN MXL, XL, L, H endless timing belts"
+license = "CC0-1.0"
+model = "tbn-tun.sc"
+
+[parameters]
+maker = { type = "choice", values = ["TBN", "TUN"] }
+rest = { type = "text", min = 1, max = 30, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{maker}{rest}'
+
+[rows."W019"]
+source = "S1"
+page = "2019 US p.1434"
+status = "needs_review"
+note = "Printed width code 019 = 4.8 mm; length and H are sent by the reader"
+
+[rows."W025"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 025 = 6.4 mm; length and H are sent by the reader"
+
+[rows."W031"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 031 = 7.9 mm; length and H are sent by the reader"
+
+[rows."W037"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 037 = 9.5 mm; length and H are sent by the reader"
+
+[rows."W050"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 050 = 12.7 mm; length and H are sent by the reader"
+
+[rows."W075"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 075 = 19.1 mm; length and H are sent by the reader"
+
+[rows."W100"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 100 = 25.4 mm; length and H are sent by the reader"
+
+[rows."W150"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 150 = 38.1 mm; length and H are sent by the reader"
+
+[rows."W200"]
+source = "S1"
+page = "2019 US p.1435"
+status = "needs_review"
+note = "Printed width code 200 = 50.8 mm; length and H are sent by the reader"

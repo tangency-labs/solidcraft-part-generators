@@ -48,5 +48,7 @@ PASS      lip-tip rounds R0.3 (count)                                           
 PASS      cavity rounds R0.5 (count)                                                                             spec      >=16  got         16           [S31 p.2688 drawing] measured from the drawing, not printed
 PASS      cavity rounds R2 (count)                                                                               spec       >=4  got          4           [S31 p.2688 drawing] measured from the drawing, not printed
 PASS      volume = area x L                                                                                      spec 6.985e+05  got 698453.0745  +-1.4    [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-4080-700  got HFS5-4080-700           [-]
-46/46 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+48/48 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

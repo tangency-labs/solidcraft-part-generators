@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "91244b1927d43dbd0fe9a17d5d436d12971bd593"
+sources_hash = "sha256:f8527a22c91282fccb366b099ab04e07d04124bc3c04a1202ac01df13d14d6b2"
+method = "Rendered p.306 and the facing p.307 (cited PDF, pinned sha256 matches, no _001 or _002 file) large and wrote down the faces of every letter, the side of every one-sided feature and both tables before opening the generator. Then by script: 805 cells of data/ and of the configuration rows against that reading, the printed H of every size against the PDF text, and the 187 availability positions against it (dots and dashes). Read the readers, recipe and checker; ran the family's tests. No correction. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Standard table, D 3 to 50, merged cells followed. H and H1 run from the mounting face A, S is the flange, W the upright, T the thickness, L1 the axes of the two holes d (plain through holes, no counterbore). M enters the top face into the bore. One dowel hole Q x l1 enters face A on the middle of L. D35 lists no H 40 and D40 no H 50."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Ranges in 0.1 mm steps as printed; D 10 and 12 share 15.0 to 40.0 with D 13, so (10) is a listed H only. D 50 has a dash for listed H and 40.0 to 80.0."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Wide table, all 12 D. d 9 stands in the D 20 to 25 rows (two holes) and 6.6 in the D 30 to 35 rows (four holes); p.307 prints the same run of d for the wide slit type, so it is no column slip."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "D8-25 draws M and 2-d on T/2; D30-50 draws 2-M and 4-d, T/2 apart and symmetric in T. The note gives 2 screws for D 30 to 50."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Types, materials, surface treatments, accessories (SHTBN is printed with a hex socket head cap screw) and marks: no K type for D 3 to 6 or 50, no aluminum K or wide type, parentheses for types without dowel hole. The dowel place along T is dimensioned on neither p.306 nor p.307 (side views show only the hole d on T/2): appearance, a GAP row. The set screw thread keeps extent full: the whole wall down to the curved bore, which a computed length could only repeat."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "SHTB8-25, SHTMH15-25.6 and SHTBN35-50 are printed as the examples."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Tap drill bore is M less the coarse pitch: 2.5, 3.3, 5.0, 6.8 for M3, M4, M6, M8. p.306 prints the thread size only; the bore is named in not_guaranteed. p.2409 re-read: 3x0.5, 4x0.7, 6x1.0, 8x1.25."

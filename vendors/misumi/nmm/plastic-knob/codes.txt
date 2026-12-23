@@ -1,0 +1,85 @@
+# Every printed type and size once; the lengths in turn, the shortest, the longest and one between.
+NMM5-17
+NMM6-21
+NMM6-25
+NMM8-33
+NMF5-17
+NMF6-21
+NMF6-25
+NMF8-33
+NWGMC3-10
+NWGMC4-15
+NWGMC5-10
+NWGM4-30
+NWGM5-30
+NWGM6-40
+NWGM8-50
+NWGM8-65
+NWGF4-30
+NWGF5-30
+NWGF6-40
+NWGF8-50
+NWGF8-65
+NTM5-10
+NTM6-20
+NTM8-30
+NTM10-20
+NTLF5
+NTLF6
+NTLF8
+NTLF10
+NKPM5-B
+NKPM6-R
+NKPM8-B
+NKPM10-R
+NKPM12-B
+NKPF5-R
+NKPF6-B
+NKPF8-R
+NKPF10-B
+NKPF12-R
+NCRM6-10
+NCRM8-30
+NCRM10-35
+NCRM12-40
+NCRF6
+NCRF8
+NCRF10
+NCRF12
+NPEM5-10
+NPEM6-30
+NPEM8-40
+NPEM10-30
+NPEF5
+NPEF6
+NPEF8
+NPEF10
+NHM5-10
+NHM6-15
+NHM8-50
+NHM10-40
+NHM12-30
+NHMS6-20
+NHMS8-40
+NHMS10-30
+NHMS12-50
+NHF5
+NHF6
+NHF8
+NHF10
+NHF12
+
+!NHMS5-20     # the table prints a dash for NHMS M5
+!NHM8-10      # not a printed length for M8
+!NTM6-15      # not a printed length
+!NCRM12-35    # not a printed length for M12
+!NKPM5        # no knob color
+!NKPF8-W      # not a printed color
+!NMM5-19      # not a printed D
+!NMM5         # no D
+!NWGM4-30-15  # nothing after D
+!NCRF6-10     # tapped, no length
+!NPEM12-30    # M12 is not offered
+!NWGMC6-10    # M6 is not offered
+!NMM517       # a hyphen is missing
+!NTM610       # a hyphen is missing

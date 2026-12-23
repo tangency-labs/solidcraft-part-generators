@@ -1,0 +1,11 @@
+CPR16-6-5	CPR16-6-5: the smaller bore comes first (d1 ≤ d2): did you mean CPR16-5-6?
+CPR16-3-8	CPR16-3-8: bore d2 8 mm is not listed for CPR16; listed: 3, 4, 5, 6 (2019 US catalog p.1125)
+CPR18-5-6	CPR18-5-6: D 18 is not listed for CPR; listed: 16, 20, 25, 32, 40 (2019 US catalog p.1125)
+CPR201010	`CPR201010` is not a clamping coupling ordering code
+CPR25-8-10.0	CPR25-8-10.0: write d2 as 10, as printed (2019 US catalog p.1125)
+CPRS40-15-16	CPRS40-15-16: CPRS is not available for D 40 (2019 US catalog p.1125); listed: 16, 20, 25, 32; CPR40-15-16 is offered in aluminum alloy
+CPRC16-3-5	CPRC16-3-5: bore d1 3 mm is not listed for CPRC16; listed: 5, 6 (2019 US catalog p.1125)
+CPRC50-24-20	CPRC50-24-20: the smaller bore comes first (d1 ≤ d2): did you mean CPRC50-20-24?
+CPRSC40-14-18	CPRSC40-14-18: CPRSC is not available for D 40 (2019 US catalog p.1125); listed: 16, 20, 25, 32; CPRC40-14-18 is offered in aluminum alloy
+CPRSC50-18-24	CPRSC50-18-24: CPRSC is not available for D 50 (2019 US catalog p.1125); listed: 16, 20, 25, 32; CPRC50-18-24 is offered in aluminum alloy
+CPRC25-8-10-LKC	`CPRC25-8-10-LKC` is not a MISUMI rigid coupling ordering code; write CPRC<D>-<d1>-<d2>, such as CPRC25-8-10

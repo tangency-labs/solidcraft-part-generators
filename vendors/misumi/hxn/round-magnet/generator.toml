@@ -1,0 +1,47 @@
+id = "misumi.hxn.round-magnet"
+name = "MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HXN6-3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Magnet", "Round magnet", "Disc magnet", "Neodymium magnet", "Samarium-cobalt magnet", "HXNN", "HXN", "HXNH", "HXMS", "HXNJ", "RHXN"]
+keywords = ["magnet", "round magnet", "disc magnet", "cylinder magnet", "neodymium", "samarium cobalt", "diametral magnet", "6x3 magnet", "Voron"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "round-magnet"
+generator  = "round-magnet"
+pattern    = '^(?P<type>HXNN|HXNH|HXMS|HXN|RHXN)(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXN6-3", "HXNN3-3", "RHXN5-10"]
+negative_examples = ["HXN6", "HXCW25-6-1", "NHXCC8-3"]
+
+[[declares.matches]]
+id         = "epoxy-round-magnet"
+generator  = "round-magnet"
+pattern    = '^(?P<type>HXNJ)(?P<rest>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HXNJ3", "HXNJ10"]
+negative_examples = ["HXNJ3-5", "HXN3"]
+
+[inputs]
+part_type = { choices = ["HXNN", "HXN", "HXNH", "HXMS", "HXNJ", "RHXN"] }
+
+[guarantee]
+not_guaranteed = [
+  "No magnetism: the poles are not marked. HXNN, HXN, HXNH, HXMS and HXNJ are magnetized along the axis, RHXN across the diameter; check the pole of the real magnet before fitting.",
+  "D and L are drawn at their nominal values. D is 0/-0.2; L is 0/-0.1 (HXNN, HXN, HXNH, HXMS), +/-0.1 (HXNJ) or 0/-0.2 (RHXN). A real magnet may lie anywhere inside the limits.",
+  "Sharp edges (appearance, approximate): the drawings show plain rectangles and size no chamfer or plating radius.",
+  "Material, plating or epoxy coating, its color, heat resistant temperature, attraction force and flux density are stated or left out and never checked. The page prints no weight, so there is no mass check."
+]

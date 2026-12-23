@@ -1,0 +1,6 @@
+key,shape,housing_material,surface,bearing_material,screw_material,sizes
+BGCSB,standard,1045 carbon steel or equivalent,black oxide,,4137 alloy steel or equivalent,7|9|12|14|17|20|25|30
+BGCS,standard,1045 carbon steel or equivalent,electroless nickel plating,,304 stainless steel or equivalent,7|9|12|14|17|20|25|30
+SBGCS,standard,304 stainless steel or equivalent,none,,304 stainless steel or equivalent,7|9|12|14
+BGCTB,pilot,1045 carbon steel or equivalent,black oxide,,4137 alloy steel or equivalent,7|9|12|14|17|20|25|30
+BGCT,pilot,1045 carbon steel or equivalent,electroless nickel plating,,304 stainless steel or equivalent,7|9|12|14|17|20|25|30

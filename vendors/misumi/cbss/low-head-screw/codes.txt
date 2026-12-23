@@ -1,0 +1,103 @@
+# CI builds and checks these. `CODE` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# One code for every type and size row: the shortest, a middle or the longest listed length in turn.
+# CBSS
+CBSS2-4
+CBSS2.5-8
+CBSS3-10
+CBSS4-6
+CBSS5-12
+CBSS6-25
+CBSS8-8
+CBSS10-20
+# CBSM
+CBSM3-12
+CBSM4-6
+CBSM5-12
+CBSM6-25
+CBSM8-6
+# CBSA
+CBSA2-8
+CBSA2.5-12
+CBSA3-4
+CBSA4-10
+CBSA5-20
+CBSA6-6
+CBSA8-16
+CBSA10-30
+# CBSR
+CBSR3-6
+CBSR4-10
+CBSR5-20
+CBSR6-6
+CBSR8-16
+# CBSTS
+CBSTS2-12
+CBSTS2.5-3
+CBSTS3-10
+CBSTS4-20
+CBSTS5-6
+CBSTS6-16
+CBSTS8-30
+CBSTS10-10
+# CBSTSR
+CBSTSR2-6
+CBSTSR2.5-10
+CBSTSR3-4
+CBSTSR4-14
+CBSTSR5-25
+CBSTSR6-6
+# CBSTNR
+CBSTNR2-6
+CBSTNR2.5-10
+CBSTNR3-4
+CBSTNR4-14
+CBSTNR5-25
+CBSTNR6-6
+# CBSTBR
+CBSTBR2-6
+CBSTBR2.5-10
+CBSTBR3-4
+CBSTBR4-14
+CBSTBR5-25
+CBSTBR6-6
+# CBSSE
+CBSSE2-5
+CBSSE2.6-6
+CBSSE3-4
+CBSSE4-10
+CBSSE5-20
+# CBSKE
+CBSKE2-3
+CBSKE2.6-5
+CBSKE3-12
+CBSKE4-5
+CBSKE5-12
+# CBSTSE
+CBSTSE2-12
+CBSTSE2.6-3
+CBSTSE3-8
+CBSTSE4-25
+CBSTSE5-8
+CBSTSE6-20
+CBSA6-12
+CBSTSR3-8
+CBSKE5-16
+
+# Refusals.
+!CBSS2-3  # CBSS2-3: 3 mm is not a listed length (2019 US catalog p.2394); listed: 4, 5, 6, 8, 10, 12
+!CBSA2.5-4  # CBSA2.5-4: 4 mm is not a listed length (2019 US catalog p.2394); listed: 5, 6, 8, 10, 12
+!CBSM2-6  # CBSM2: not offered; CBSM is listed in M3, M4, M5, M6, M8 (2019 US catalog p.2394)
+!CBSR10-10  # CBSR10: not offered; CBSR is listed in M3, M4, M5, M6, M8 (2019 US catalog p.2394)
+!CBSTS2.5-12  # CBSTS2.5-12: 12 mm is not a listed length (2019 US catalog p.2394); listed: 3, 4, 5, 6, 8, 10
+!CBSA4-14  # CBSA4-14: 14 mm is not a listed length (2019 US catalog p.2394); listed: 5, 6, 8, 10, 12, 16
+!CBSS6-30  # CBSS6-30: 30 mm is not a listed length (2019 US catalog p.2394); listed: 8, 10, 12, 16, 20, 25
+!CBSS2.6-6  # CBSS2.6: not offered; CBSS is listed in M2, M2.5, M3, M4, M5, M6, M8, M10 (2019 US catalog p.2394); did you mean CBSS2.5-6?
+!CBSSE2.5-6  # CBSSE2.5: not offered; CBSSE is listed in M2, M2.6, M3, M4, M5 (2019 US catalog p.2395); did you mean CBSSE2.6-6?
+!CBSTSR2.6-6  # CBSTSR2.6: not offered; CBSTSR is listed in M2, M2.5, M3, M4, M5, M6 (2019 US catalog p.2395); did you mean CBSTSR2.5-6?
+!CBSSE6-8  # CBSSE6: not offered; CBSSE is listed in M2, M2.6, M3, M4, M5 (2019 US catalog p.2395)
+!CBSKE2-8  # CBSKE2-8: 8 mm is not a listed length (2019 US catalog p.2395); listed: 3, 4, 5, 6
+!CBSSE3-16  # CBSSE3-16: 16 mm is not a listed length (2019 US catalog p.2395); listed: 4, 5, 6, 8, 10, 12
+!CBSTSE4-4  # CBSTSE4-4: 4 mm is not a listed length (2019 US catalog p.2395); listed: 5, 6, 8, 10, 12, 16, 20, 25
+!CBSTNR2.5-12  # CBSTNR2.5-12: 12 mm is not a listed length (2019 US catalog p.2395); listed: 3, 4, 5, 6, 8, 10
+!CBSA612  # CBSA612: did you mean CBSA6-12?
+!CBSTBR325  # `CBSTBR325` is not a MISUMI low head screw ordering code

@@ -1,0 +1,30 @@
+== SFXJC16-20-F40-MA8-YKC
+PASS      one closed body                                                              spec         1  got          1           [S1 2019 US p.930]
+PASS      mount end (0, or -5 with the APC pilot)                                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.930] x = 0 is the mount face of the collar
+PASS      stud end face (Y + F + MA x 1.5)                                             spec        72  got    72.0000  +-0.002  [S1 2019 US p.930]
+PASS      axis Y                                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      undercut width g within the printed 1.5 to 2.5                               spec       yes  got        yes           [S1 2019 US p.930] read 2.000
+PASS      undercut diameter f within the printed 6.3 to 6.6                            spec       yes  got        yes           [S1 2019 US p.930] read 6.450
+PASS      face at x = 0 looking -X                                                     spec     267.7  got   267.6530  +-0.01   [S1 2019 US p.930] mm2
+PASS      face at x = 5 looking +X                                                     spec     44.95  got    44.9463  +-0.01   [S1 2019 US p.930] mm2
+PASS      tapped hole ends M x 1.5 = 15 deep                                           spec       yes  got        yes           [S1 2019 US p.930]
+PASS      face at x = 20 looking +X                                                    spec     82.47  got    82.4668  +-0.01   [S1 2019 US p.930] mm2
+PASS      face at x = 62 looking -X                                                    spec     17.59  got    17.5910  +-0.01   [S1 2019 US p.930] mm2
+PASS      face at x = 72 looking +X                                                    spec     50.27  got    50.2655  +-0.01   [S1 2019 US p.930] mm2
+PASS      no other faces across the axis                                               spec         7  got          7           [S1 2019 US p.930]
+PASS      wrench flats: sides                                                          spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.930]
+PASS      W/2 flat (0.0, 1.0)                                                          spec         9  got     9.0000  +-0.002  [S1 2019 US p.930]
+PASS      flat (0.0, 1.0) length x chord                                               spec     114.9  got   114.9109  +-0.01   [S1 2019 US p.930] mm2
+PASS      W/2 flat (0.0, -1.0)                                                         spec         9  got     9.0000  +-0.002  [S1 2019 US p.930]
+PASS      flat (0.0, -1.0) length x chord                                              spec     114.9  got   114.9109  +-0.01   [S1 2019 US p.930] mm2
+PASS      volume                                                                       spec 1.359e+04  got 13593.4569  +-0.0135935 [derived from the printed values] with the bore and undercut as read; cosmetic threads
+PASS      two threads and no other                                                     spec         2  got          2           [S1 2019 US p.930]
+PASS      stud thread M8                                                               spec         1  got          1           [S1 2019 US p.930]
+PASS      stud thread M8: length                                                       spec        10  got    10.0000  +-0.01   [S1 2019 US p.930]
+PASS      tapped hole M10                                                              spec         1  got          1           [S1 2019 US p.930]
+PASS      tapped hole M10: length                                                      spec        15  got    15.0000  +-0.01   [S1 2019 US p.930]
+GAP       D g6 limits                                                                  spec -0.006 / -0.017  got          -           [S1 2019 US p.930] the model has the nominal diameter
+GAP       tap drill bore and its flat bottom                                           spec not printed  got          -           [S1 2019 US p.930] appearance, approximate; never checked
+GAP       thread helix, drill point, chamfers, reliefs, undercut radius, center holes  spec not printed  got          -           [S1 2019 US p.930] not modeled
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -27,5 +27,7 @@ PASS      cavity rounds R0.5 (count)                                            
 PASS      cavity rounds R1.3 (count)                                                                             spec       >=4  got          4           [S35 p.2690 drawing] measured from the drawing, not printed
 PASS      cavity rounds R1.5 (count)                                                                             spec       >=4  got          4           [S35 p.2690 drawing] measured from the drawing, not printed
 PASS      volume = area x L                                                                                      spec 1.442e+05  got 144223.5470  +-1      [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSP5-2525-500  got HFSP5-2525-500           [-]
-29/29 passed
+31/31 passed

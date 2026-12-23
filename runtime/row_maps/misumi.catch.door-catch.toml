@@ -1,0 +1,23 @@
+[[rows]]
+designs = ["mgcc-catch"]
+data = "mgcc.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"
+
+[[rows]]
+designs = ["mgccu-catch"]
+data = "mgccu.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"
+
+[[rows]]
+designs = ["jmcg-catch"]
+data = "jmcg.csv"
+key = "{key}"
+same = true
+[rows.values]
+part_number = "key"

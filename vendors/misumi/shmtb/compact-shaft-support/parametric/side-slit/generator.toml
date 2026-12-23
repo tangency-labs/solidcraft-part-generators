@@ -1,0 +1,83 @@
+format = "solidcraft-generator/2"
+id = "shmtb-side-slit"
+name = "MISUMI compact shaft support with side slit"
+license = "CC0-1.0"
+model = "side-slit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHMWB", "SHMWM", "SHMWS"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+h_code = { type = "text", min = 1, max = 10, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{h_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when one hyphen is missing.
+pattern = '{part_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.310"
+status = "needs_review"
+note = "Printed D, H1, L, T, L1, d, d1, l and C"

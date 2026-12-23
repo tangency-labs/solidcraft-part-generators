@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "tab-handle"
+name = "MISUMI round bar grip handles with mounting tabs"
+license = "CC0-1.0"
+model = "tab-handle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UWASN", "UWASNB", "UWANSS"] }
+l_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{l_code}'
+
+[rows."110"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."120"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."125"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."160"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."200"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"
+
+[rows."250"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions; bend radius scaled from the drawing"

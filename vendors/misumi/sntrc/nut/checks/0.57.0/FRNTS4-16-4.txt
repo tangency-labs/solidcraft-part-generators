@@ -1,0 +1,19 @@
+== FRNTS4-16-4
+PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2430]
+PASS      box X from                         spec        -8  got    -8.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box X to                           spec         8  got     8.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Y from                         spec        -8  got    -8.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Y to                           spec         8  got     8.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Z from                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.2430]
+PASS      box Z to                           spec         5  got     5.0000  +-0.002  [S1 2019 US p.2430]
+PASS      first boss face                    spec     41.71  got    41.7125  +-0.01   [S1 2019 US p.2430]
+PASS      first disc face                    spec     150.8  got   150.7964  +-0.01   [S1 2019 US p.2430]
+PASS      far disc face                      spec     150.8  got   150.7964  +-0.01   [S1 2019 US p.2430]
+PASS      far boss face                      spec     41.71  got    41.7125  +-0.01   [S1 2019 US p.2430]
+PASS      bore under the thread (tap drill)  spec       3.3  got     3.3000  +-0.002  [S1 2019 US p.2430] major diameter less pitch; not printed
+PASS      one M4 thread                      spec         1  got          1           [S1 2019 US p.2430]
+PASS      thread from                        spec         0  got     0.0000  +-0.01   [S1 2019 US p.2430]
+PASS      thread to                          spec         5  got     5.0000  +-0.01   [S1 2019 US p.2430]
+GAP       knurl                              spec     drawn  got          -           [S1 2019 US p.2430] no printed size; not modeled
+GAP       edge chamfers                      spec     drawn  got          -           [S1 2019 US p.2430] no printed size; not modeled
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

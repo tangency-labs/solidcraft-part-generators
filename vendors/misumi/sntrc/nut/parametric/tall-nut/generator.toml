@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "tall-nut"
+id = "sntrc-tall-nut"
 name = "MISUMI tall nuts (NT, SNT, NTFL, NTFLS)"
 license = "CC0-1.0"
 model = "tall-nut.sc"

@@ -1,0 +1,32 @@
+== CPRSC25-10-10
+PASS      one closed body                                            spec ['Coupling']  got ['Coupling']           [S1 2019 US p.1125]
+PASS      left end face at x = 0                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1125]
+PASS      L overall length                                           spec        25  got    25.0000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the top (+Z)                                          spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the bottom (-Z)                                       spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.1125]
+PASS      D to the back (+Y)                                         spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1125]
+PASS      D outside                                                  spec       yes  got        yes           [S1 2019 US p.1125] diameter 25: [(25.000000000000004, 18.690882181332004), (9.999999999999996, 19.0), (25.000000000000004, 12.499999999443114), (9.999999999999996, 19.0), (9.999999999999996, 12.5), (25.000000000000004, 6.309117813511395), (9.999999999999996, 6.000000000000001), (9.999999999999996, 6.0)]
+PASS      d1 = d2 bore                                               spec       yes  got        yes           [S1 2019 US p.1125] diameter 10: [(9.999999999999996, 19.0), (9.999999999999996, 19.0), (9.999999999999996, 12.5), (9.999999999999996, 6.000000000000001), (9.999999999999996, 6.0)]
+PASS      lengthwise slit opens toward -Y                            spec       yes  got        yes           [S1 2019 US p.1125] min y -12.474373731775078
+PASS      groove opposite the slit ends toward +Y                    spec       yes  got        yes           [S1 2019 US p.1125] [[12.500000000000002, 6.100000000000001, -0.008163265306122424]]
+PASS      t width of the middle cut, in the upper half (+Z)          spec         1  got     1.0000  +-0.005  [S1 2019 US p.1125]
+PASS      left end: clamp screw hole at F and A above (+Z)           spec       yes  got        yes           [S1 2019 US p.1125] x = 6, y = -9: [2.999999999999997]
+PASS      left end: tapped hole at F and A below (-Z)                spec       yes  got        yes           [S1 2019 US p.1125] x = 6, y = -9: [2.5]
+PASS      right end: clamp screw hole at F and A above (+Z)          spec       yes  got        yes           [S1 2019 US p.1125] x = 19, y = -9: [3.0]
+PASS      right end: tapped hole at F and A below (-Z)               spec       yes  got        yes           [S1 2019 US p.1125] x = 19, y = -9: [2.5000000000000067]
+PASS      no other hole across the slit                              spec       yes  got        yes           [S1 2019 US p.1125] []
+PASS      2 threads                                                  spec         2  got          2           [S1 2019 US p.1125]
+PASS      left end clamp thread: one M3 thread                       spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      left end clamp thread: thread reaches the outer surface    spec       yes  got        yes           [S1 2019 US p.1125] near 8.67468: 8.674675786448738
+PASS      left end clamp thread: thread runs through to the inside   spec       yes  got        yes           [S1 2019 US p.1125] between 0 and 1.75: 0.8000000000000007
+PASS      right end clamp thread: one M3 thread                      spec    ['M3']  got     ['M3']           [S1 2019 US p.1125]
+PASS      right end clamp thread: thread reaches the outer surface   spec       yes  got        yes           [S1 2019 US p.1125] near 8.67468: 8.674675786448738
+PASS      right end clamp thread: thread runs through to the inside  spec       yes  got        yes           [S1 2019 US p.1125] between 0 and 1.75: 0.8000000000000007
+GAP       end chamfers                                               spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       where along L the two bores meet                           spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       thread helix and pitch                                     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       where along L the middle cut sits and how deep it goes     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       lengthwise slit width and groove depth                     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       counterbores for the screw heads (not modeled)             spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+GAP       hole above the slit                                        spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
+23/23 passed, 7 declared gaps (GAP rows: shown, not counted)

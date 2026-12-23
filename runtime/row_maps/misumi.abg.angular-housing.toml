@@ -1,0 +1,49 @@
+[[rows]]
+designs = ["angular-housing"]
+data = "sizes.csv"
+find = '{replace(row, "N", "")}'
+[rows.join.cover]
+data = "covers.csv"
+key = "{key}"
+find = '{replace(row, "N", "")}'
+[rows.join.inner]
+data = "inner.csv"
+key = "{key}"
+find = '{replace(row, "N", "")}'
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = '{replace(row, "N", "")}'
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+bearing_b = "B"
+b1 = "b1"
+b2 = "b2"
+flange_d = "H"
+flange_t = "T"
+recess_d = "D2"
+bore_dh = "dh"
+body_d = "D1"
+pcd = "PCD"
+cbore_d = "d1"
+hole_d = "d2"
+cbore_h = "H1"
+cover_t1 = "cover.T1"
+cover_t2 = "cover.T2"
+screw_pcd = "cover.PCD"
+d3 = "cover.d3"
+d4 = "cover.d4"
+t2 = "cover.t2"
+d5 = "cover.d5"
+s1 = "cover.S1"
+s2 = "cover.S2"
+st = "cover.St"
+ra = "cover.Ra"
+rb = "cover.Rb"
+rt = "cover.Rt"
+groove_r = "cover.r"
+collar_od = "inner.collar_od"
+collar_t = "inner.collar_t"
+s_recess = "scaled.s_recess"
+r_wall = "scaled.r_wall"

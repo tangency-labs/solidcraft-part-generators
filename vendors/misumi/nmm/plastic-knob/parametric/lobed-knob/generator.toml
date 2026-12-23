@@ -1,0 +1,301 @@
+format = "solidcraft-generator/2"
+id = "lobed-knob"
+name = "MISUMI three, four, five and six lobed knobs"
+license = "CC0-1.0"
+model = "lobed-knob.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NTM", "NTLF", "NKPM", "NKPF", "NCRM", "NCRF", "NPEM", "NPEF", "NHM", "NHMS", "NHF"] }
+# The rest of the code; generator.rhai reads it and names what is wrong.
+rest = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."NTM5"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTM6"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTM8"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTM10"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTLF5"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTLF6"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTLF8"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NTLF10"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPM5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPM6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPM8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPM10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPM12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPF5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPF6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPF8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPF10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NKPF12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRM6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRM8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRM10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRM12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRF6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRF8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRF10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NCRF12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEM5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEM6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEM8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEM10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEF5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEF6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEF8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NPEF10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHM5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHM6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHM8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHM10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHM12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHMS6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHMS8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHMS10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHMS12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHF5"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHF6"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHF8"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHF10"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NHF12"]
+source = "S1"
+page = "2019 US p.3221"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"

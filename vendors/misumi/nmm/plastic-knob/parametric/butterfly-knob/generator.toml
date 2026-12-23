@@ -1,0 +1,31 @@
+format = "solidcraft-generator/2"
+id = "butterfly-knob"
+name = "MISUMI butterfly knobs NWGMC"
+license = "CC0-1.0"
+model = "butterfly-knob.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NWGMC"] }
+# The rest of the code; generator.rhai reads it and names what is wrong.
+rest = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."NWGMC3"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NWGMC4"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NWGMC5"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"

@@ -1,0 +1,262 @@
+format = "solidcraft-generator/2"
+id = "tbo"
+name = "MISUMI open end and long timing belts"
+license = "CC0-1.0"
+model = "tbo.sc"
+
+[parameters]
+maker = { type = "choice", values = ["TBOG", "TBO", "HTBOG", "HTBO", "PTBOG", "TTBO", "LTBJ", "LTBN", "LTBR"] }
+rest = { type = "text", min = 1, max = 30, escape = "[A-Za-z0-9 ._/-]" }
+joined = { type = "text", min = 1, max = 30, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{maker}\-{rest}'
+
+[[template]]    # the hyphen after the type is missing: refused, with the code it stands for
+pattern = '{maker}{joined}'
+
+[rows."XL025"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "XL width code 025 = 6.4 mm; length and H are sent by the reader"
+
+[rows."XL037"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "XL width code 037 = 9.5 mm; length and H are sent by the reader"
+
+[rows."XL050"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "XL width code 050 = 12.7 mm; length and H are sent by the reader"
+
+[rows."L050"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "L width code 050 = 12.7 mm; length and H are sent by the reader"
+
+[rows."L075"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "L width code 075 = 19.1 mm; length and H are sent by the reader"
+
+[rows."L100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "L width code 100 = 25.4 mm; length and H are sent by the reader"
+
+[rows."L150"]
+source = "S1"
+page = "2019 US p.1444"
+status = "needs_review"
+note = "L width code 150 = 38.1 mm; length and H are sent by the reader"
+
+[rows."H075"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "H width code 075 = 19.1 mm; length and H are sent by the reader"
+
+[rows."H100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "H width code 100 = 25.4 mm; length and H are sent by the reader"
+
+[rows."H150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "H width code 150 = 38.1 mm; length and H are sent by the reader"
+
+[rows."H200"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "H width code 200 = 50.8 mm; length and H are sent by the reader"
+
+[rows."S3M060"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S3M width code 060 = 6 mm; length and H are sent by the reader"
+
+[rows."S3M100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S3M width code 100 = 10 mm; length and H are sent by the reader"
+
+[rows."S3M150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S3M width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."S5M100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S5M width code 100 = 10 mm; length and H are sent by the reader"
+
+[rows."S5M150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S5M width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."S5M250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S5M width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."S8M150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S8M width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."S8M250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S8M width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."S8M300"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S8M width code 300 = 30 mm; length and H are sent by the reader"
+
+[rows."S8M400"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "S8M width code 400 = 40 mm; length and H are sent by the reader"
+
+[rows."P5M100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "P5M width code 100 = 10 mm; length and H are sent by the reader"
+
+[rows."P5M150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "P5M width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."P5M250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "P5M width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."P8M150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "P8M width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."P8M250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "P8M width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."T5100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T5 width code 100 = 10 mm; length and H are sent by the reader"
+
+[rows."T5150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T5 width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."T5200"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T5 width code 200 = 20 mm; length and H are sent by the reader"
+
+[rows."T5250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T5 width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."T10150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."T10200"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 200 = 20 mm; length and H are sent by the reader"
+
+[rows."T10250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 250 = 25 mm; length and H are sent by the reader"
+
+[rows."T10300"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 300 = 30 mm; length and H are sent by the reader"
+
+[rows."T10400"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 400 = 40 mm; length and H are sent by the reader"
+
+[rows."T10500"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "T10 width code 500 = 50 mm; length and H are sent by the reader"
+
+[rows."AT5100"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "AT5 width code 100 = 10 mm; length and H are sent by the reader"
+
+[rows."AT5150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "AT5 width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."AT10150"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "AT10 width code 150 = 15 mm; length and H are sent by the reader"
+
+[rows."AT10200"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "AT10 width code 200 = 20 mm; length and H are sent by the reader"
+
+[rows."AT10250"]
+source = "S1"
+page = "2019 US p.1445"
+status = "needs_review"
+note = "AT10 width code 250 = 25 mm; length and H are sent by the reader"

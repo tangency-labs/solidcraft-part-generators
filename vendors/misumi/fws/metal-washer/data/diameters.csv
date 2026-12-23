@@ -1,0 +1,4 @@
+key,from,to,step,t_min,t_max,source,page,status
+small,4,20,0.5,1,10,S1,2310,published
+middle,21,60,1,1,10,S1,2310,published
+large,61,100,1,5,10,S1,2310,published

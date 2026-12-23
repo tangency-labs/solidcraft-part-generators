@@ -1,0 +1,136 @@
+"""Spec check of an inserted 8-45 extruded bracket against MISUMI 2019 US p.2820 and p.2821, read from data/ (never the design's tables).
+
+The bracket stands in the corner of its two mounting faces: the foot runs along +Y with its mounting face at z = 0, the upright along +Z
+with its mounting face at y = 0, the width along X about x = 0. Every one-sided position is a signed distance from a named face, so a
+part with swapped hole letters, or a mirrored HBLTS845, fails. A size measured from the figure, not printed, is never compared: a hole
+that has one is found by its printed place, and the size is a GAP row.
+"""
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
+
+from .catalogue import FLANGE, TRIANGLE
+
+TOL = 0.005
+AXES = {0: "X", 1: "Y", 2: "Z"}
+
+
+def cylinders(faces, axis, radius=None):
+    return [h for h in hole_cylinders(faces) if abs(h["axis"][axis]) > 0.999 and (radius is None or abs(h["radius"] - radius) < TOL)]
+
+
+def centers(faces, axis, radius):
+    """Centers in the two other coordinates, sorted."""
+    keep = [i for i in range(3) if i != axis]
+    return sorted(tuple(round(h["origin"][i], 4) for i in keep) for h in cylinders(faces, axis, radius))
+
+
+def plane(faces, normal, offset, where=lambda c: True):
+    """Whether a flat face with this normal line lies at dot(normal, centroid) = offset."""
+    for f in faces:
+        n, c = f.get("plane_normal"), f.get("centroid")
+        if n and c and abs(abs(sum(a * b for a, b in zip(n, normal))) - 1) < 1e-4 and abs(sum(a * b for a, b in zip(c, normal)) - offset) < TOL and where(c):
+            return True
+    return False
+
+
+def match(rows, name, want, have, source, note=""):
+    """One row per expected hole: the found center nearest to it."""
+    near = min(have, key=lambda p: abs(p[0] - want[0]) + abs(p[1] - want[1]), default=None)
+    ok = near is not None and abs(near[0] - want[0]) < TOL and abs(near[1] - want[1]) < TOL
+    rows.true(f"{name} at ({want[0]:g}, {want[1]:g})", ok, source, note or f"nearest found {near}")
+
+
+def gap(rows, names, source):
+    for name in names:
+        rows.rows.append((GAP, name, "not printed", "-", "", source, "scaled from the drawing; never checked"))
+
+
+def outline(rows, measurement, s, low, source):
+    bodies = measurement.get("bodies", [])
+    rows.eq("one closed bracket body", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, source)
+    box = bodies[0].get("bbox", {}) if len(bodies) == 1 else {}
+    lo, hi = box.get("min", [None] * 3), box.get("max", [None] * 3)
+    half = s["width"] / 2
+    for name, want, got in (("-X side face", -half, lo[0]), ("+X side face", half, hi[0]), ("foot tip face, +Y", s["leg"], hi[1]),
+                            ("upright tip face, +Z", s["leg"], hi[2]), ("foot underside, -Z", low, lo[2]),
+                            ("upright back, -Y", low, lo[1])):
+        rows.num(name, want, got, TOL, source)
+    return bodies[0] if bodies else {}
+
+
+def legs(rows, faces, s, source):
+    t = s["leg_t"]
+    rows.true("foot thickness: inner face at z", plane(faces, (0, 0, 1), t, lambda c: c[1] > t), source)
+    rows.true("upright thickness: inner face at y", plane(faces, (0, 1, 0), t, lambda c: c[2] > t), source)
+
+
+def flange_rows(rows, part, faces, source):
+    s = FLANGE[part.key]
+    legs(rows, faces, s, source)
+    r = s["hole_d"] / 2
+    pairs = [(s["foot_x1"], s["up_x1"], s["at_1"])]
+    if part.key not in ("HBLTS845-6L", "HBLTS845-6R"):
+        pairs.append((s["foot_x2"], s["up_x2"], s["at_2"]))
+    foot, up = centers(faces, 2, r), centers(faces, 1, r)
+    rows.eq("foot hole count", len(pairs), len(foot), source)
+    rows.eq("upright hole count", len(pairs), len(up), source)
+    half = s["width"] / 2
+    for i, (fx, ux, at) in enumerate(pairs, 1):
+        match(rows, f"foot hole {i} (x, distance from the upright back)", (fx, at), foot, source)
+        match(rows, f"upright hole {i} (x, height over the foot underside)", (ux, at), up, source)
+    if len(pairs) == 1:
+        x = up[0][0] if len(up) == 1 else None
+        for side, want, got in (("+X", half - s["up_x1"], None if x is None else half - x),
+                                ("-X", half + s["up_x1"], None if x is None else half + x)):
+            rows.num(f"upright hole from the {side} side face", want, got, TOL, source)
+    at = s["boss_at"]
+    match(rows, "screw boss hole (y, z)", (at, at), centers(faces, 0, s["core_d"] / 2), source)
+    gap(rows, ["screw boss outside diameter", "diagonal web", "cavity face under the diagonal web", "cavity walls"], source)
+    if part.key == "HBLUD8-45":
+        gap(rows, ["slots of the foot and the upright, with their round ends"], source)
+
+
+def triangle_rows(rows, part, faces, source):
+    s = TRIANGLE[part.key]
+    legs(rows, faces, s, source)
+    half_tab, h, leg = s["tab_w"] / 2, s["tab_h"], s["leg"]
+    for side, x in (("-X", -half_tab), ("+X", half_tab)):
+        rows.true(f"tab side face toward {side}", plane(faces, (1, 0, 0), x, lambda c: min(c[1], c[2]) < 0), source)
+    rows.true("corner tab of the foot ends tab_len past the upright back", plane(faces, (0, 1, 0), s["tab_len"], lambda c: c[2] < 0), source)
+    rows.true("corner tab of the upright ends tab_len over the foot underside", plane(faces, (0, 0, 1), s["tab_len"], lambda c: c[1] < 0), source)
+    rows.true("end tab of the foot starts tab_len from the foot tip", plane(faces, (0, 1, 0), leg - s["tab_len"], lambda c: c[2] < 0), source)
+    rows.true("end tab of the upright starts tab_len from the upright tip", plane(faces, (0, 0, 1), leg - s["tab_len"], lambda c: c[1] < 0), source)
+    holes = [(0, s["at_1"]), (0, s["at_2"])]
+    reach = (s["at_2"] - s["at_1"]) / 2
+    for name, axis in (("foot", 2), ("upright", 1)):
+        keep = [i for i in range(3) if i != axis]
+        found = [(h["origin"][keep[0]], h["origin"][keep[1]], h["radius"]) for h in cylinders(faces, axis)]
+        here = lambda p, at: abs(p[0]) < TOL and abs(p[1] - at) < TOL
+        for i, (x, at) in enumerate(holes, 1):
+            match(rows, f"{name} screw hole {i} (x, distance from the corner)", (x, at), [p[:2] for p in found], source)
+            rows.true(f"{name} counterbore on screw hole {i}", len({round(p[2], 3) for p in found if here(p, at)}) >= 2, source,
+                      "a second round face on the same axis")
+            rows.true(f"{name} keyhole of screw hole {i} toward the tip",
+                      any(abs(p[0]) < TOL and at + TOL < p[1] < at + reach for p in found), source)
+    rows.true("foot counterbore floor", plane(faces, (0, 0, 1), s["cb_floor"]), source)
+    rows.true("upright counterbore floor", plane(faces, (0, 1, 0), s["cb_floor"]), source)
+    gap(rows, ["screw hole diameter", "counterbore and keyhole diameters", "keyhole offset", "diagonal wall"], source)
+
+
+def evaluate(part, measurement, faces):
+    rows = Rows()
+    source = f"{part.source} 2019 US p.{part.page}"
+    triangle = part.key in TRIANGLE
+    s = TRIANGLE[part.key] if triangle else FLANGE[part.key]
+    body = outline(rows, measurement, s, -s["tab_h"] if triangle else 0, source)
+    (triangle_rows if triangle else flange_rows)(rows, part, faces, source)
+    volume = body.get("volume_mm3")
+    rows.gap("mass at 2.70 g/cm3", part.mass_g, None if volume is None else volume * 2.70 / 1000, source,
+             "walls, webs and rounds that are not printed are scaled from the figure, so the mass is not expected to match")
+    return rows
+
+
+def check(part, design, out):
+    result = run_measure(design, [{"command": "inspect.measure", "params": {}},
+                                  {"command": "model.faces", "params": {"body": part.code}}], out, "bracket-8-45")
+    faces = result[1]["faces"] if isinstance(result[1], dict) else result[1][0]["faces"]
+    return evaluate(part, result[0], faces)

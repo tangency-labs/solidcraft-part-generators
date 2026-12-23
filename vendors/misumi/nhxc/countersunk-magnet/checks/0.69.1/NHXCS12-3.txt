@@ -1,0 +1,18 @@
+== NHXCS12-3
+PASS      one closed body                                                         spec         1  got          1           [S1 2019 US p.2477]
+PASS      A along X                                                               spec        12  got    12.0000  +-0.002  [S1 2019 US p.2477]
+PASS      A along X: centered on the hole                                         spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      A along Y                                                               spec        12  got    12.0000  +-0.002  [S1 2019 US p.2477]
+PASS      A along Y: centered on the hole                                         spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      S face at z = 0                                                         spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      T thickness                                                             spec         3  got     3.0000  +-0.002  [S1 2019 US p.2477]
+PASS      S face: outline less the d2 hole                                        spec     134.4  got   134.3789  +-0.01   [S1 2019 US p.2477]
+PASS      N face: outline less the d1 countersink                                 spec     110.8  got   110.8169  +-0.01   [S1 2019 US p.2477]
+PASS      four flat sides at A / 2                                                spec [-6.0, -6.0, 6.0, 6.0]  got [-6.0, -6.0, 6.0, 6.0]           [S1 2019 US p.2477]
+PASS      circle edges: d2 on the S face, 90 degree countersink d1 on the N face  spec [(0.0, 3.5), (1.5, 3.5), (3.0, 6.5)]  got [(0.0, 3.5), (1.5, 3.5), (3.0, 6.5)]           [S1 2019 US p.2477]
+PASS      one countersink cone                                                    spec         1  got          1           [S1 2019 US p.2477]
+PASS      volume                                                                  spec     387.2  got   387.2323  +-0.05   [S1 2019 US p.2477]
+GAP       magnetization, N and S marking                                          spec   printed  got          -           [S1 2019 US p.2477] not modeled
+GAP       accessory flat head screw M3-8                                          spec   printed  got          -           [S1 2019 US p.2477] not modeled
+GAP       tolerances and nickel plating                                           spec   printed  got          -           [S1 2019 US p.2477] nominal values only
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

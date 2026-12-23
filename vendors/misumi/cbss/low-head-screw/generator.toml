@@ -1,0 +1,61 @@
+id = "misumi.cbss.low-head-screw"
+name = "MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CBSS6-16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Low head cap screw", "Ultra low head screw", "CBSS", "CBSM", "CBSA", "CBSR", "CBSTS", "CBSSE", "CBSKE", "CBSTSE", "CBSTSR", "CBSTNR", "CBSTBR"]
+keywords = ["cap screw", "low head", "extra low head", "ultra low head", "thin head", "hex socket", "hexalobular", "SHCS", "M3"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "extra-low-screw"
+generator  = "extra-low-screw"
+pattern    = '^(?P<type>CBSS|CBSM|CBSA|CBSR|CBSTS)(?P<size>\d{1,2}(?:\.\d)?)-(?P<length>\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["CBSA6-12", "CBSS2.5-8", "CBSTS10-10"]
+negative_examples = ["CBSA6", "CBSSE2-3", "CBSTSR3-8"]
+
+[[declares.matches]]
+id         = "ultra-low-hex-screw"
+generator  = "ultra-low-hex-screw"
+pattern    = '^(?P<type>CBSTSR|CBSTNR|CBSTBR)(?P<size>\d{1,2}(?:\.\d)?)-(?P<length>\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["CBSTSR3-8", "CBSTNR2.5-6", "CBSTBR6-25"]
+negative_examples = ["CBSTSR3", "CBSTS3-8", "CBSTSE3-8"]
+
+[[declares.matches]]
+id         = "ultra-low-lobe-screw"
+generator  = "ultra-low-lobe-screw"
+pattern    = '^(?P<type>CBSSE|CBSKE|CBSTSE)(?P<size>\d{1,2}(?:\.\d)?)-(?P<length>\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length = "{length}" }
+examples          = ["CBSKE5-16", "CBSSE2.6-3", "CBSTSE6-40"]
+negative_examples = ["CBSKE5", "CBSS5-16", "CBSTS5-16"]
+
+[inputs]
+part_type = { choices = ["CBSS", "CBSM", "CBSA", "CBSR", "CBSTS", "CBSTSR", "CBSTNR", "CBSTBR", "CBSSE", "CBSKE", "CBSTSE"] }
+size_code = { choices = ["2", "2.5", "2.6", "3", "4", "5", "6", "8", "10"] }
+length = { min = 3, max = 40 }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder at the major diameter M: no helix, pitch, thread run-out (e) or tip chamfer. The catalog prints C1.0 as a maximum for some hexalobular sizes; the tip is left sharp.",
+  "Printed limits are built at the limit: the socket depth t at its maximum (hexagon sockets) or its minimum (hexalobular), the underside fillet r at its minimum (hexagon sockets) or maximum (hexalobular).",
+  "Ultra low heads: the edge of the top face is a chamfer at 30 degrees (printed: 20 to 42). Its width on the hexagon socket types and the dome height on the hexalobular types are scaled from the drawing and never verified. The hexalobular types are drawn domed in the catalog; the model is a straight cone.",
+  "Hexalobular recess: the catalog names a socket number only. The diameter is scaled from the drawing and the outline is a six point star (appearance, approximate); do not use the model to judge the fit of a driver.",
+  "Only the M and L cells the 2019 US catalog marks as offered are accepted. The CMM and CME wrenches on p.2395 are not modeled.",
+  "Material, surface treatment, hardness, strength class and tightening torque are not modeled."
+]

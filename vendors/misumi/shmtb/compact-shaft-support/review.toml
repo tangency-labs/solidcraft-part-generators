@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "2c741550c6b319f6dd550df801f9acb39a114617"
+sources_hash = "sha256:bf257af6e2ee4fbbd9a0d9da27f63d038ab25bf3e136d7d2edd36e23170023ba"
+method = "Rendered the spread pp.310-311 (no _001 or _002 file is on the server) and enlarged the five drawings and five tables. Wrote down the two ends of every letter, the side of every one-sided feature and the whole of each table from the images before opening the generator. Then by script: 574 cells of the five size tables against that reading and 576 recipe row values against data/, both without a difference, and the clearances between bore, holes, counterbores and slit for every row. Types, materials, accessories, footnotes and codes by eye. p.2409 was not re-read. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.310 upper and middle tables: D, listed H, L, H1 as H + a number, T, L1, d, d1, l and M, merged cells followed to their ruled edges. H and H1 both start at datum A, H1 ending on the top face. L1 is 58 for D 40 in both tables. Wide D 40 leaves 0.25 mm between counterbore and bore: L 80, L1 58, d1 17.5 and D 40 are clearly printed, and L - L1 is 22 as for D 30 and 35."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.310 lower table and drawing: H1 - H (7 to 30, with 11.5 and 19.5), L1 58 for D 40, C 2 for D 6 to 16 and 3 for D 20 to 40. d holes counterbored from the top on both sides, no thread on the slit side."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Every value agrees: H1 - H, L1 56 for D 40, C 2 to D 25 and 3 from D 30, Q, P (5 covers D 6 and 8), l1, H in parentheses without dowel hole only, no dowel hole at D 6. Corrected: the data rows cited p.310, the table is on p.311."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "Every value agrees (D 40: L 80, L1 58, H1 H + 25, T 40, d1 17.5). Corrected: the data rows cited p.310, the table is on p.311."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Side slit: from the bore to the right face of the front view, the side view beside it showing the slit edges as solid lines. The part is the same front and back, so turning it half round puts the slit left; no handed variant exists. Split: one slit each side. Both centered on the axis line."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Counterbores open at the top face, opposite datum A. The set screw is on the middle of L from the top into the bore. Dowel holes open at datum A in the lower half, P symmetric about the bore; their place along T is not drawn."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "Types, materials, treatments, accessories and dot and dash availability agree. No aluminum type is printed, so SHMTA, SHMWA and SHMPA are not codes of this page. Corrected: split types and refused split types cited p.310."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.311 Part Number Example SHMPB8-10 and SHMPSN40-30. The readers gave H through parse_float, which the shared reader column test takes for a table number; they now use parse_int, every listed H being whole."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "The page prints M only, no depth and no tap drill. The check counted the tap drill bore as verified; it is now a never checked GAP row. p.2409 itself not re-read."

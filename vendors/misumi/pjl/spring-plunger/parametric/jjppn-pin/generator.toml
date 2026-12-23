@@ -1,0 +1,16 @@
+format = "solidcraft-generator/2"
+id = "jjppn-pin"
+name = "MISUMI JJPPN micro spring pins"
+license = "CC0-1.0"
+model = "jjppn-pin.sc"
+
+[parameters]
+size = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+tip = { type = "text", min = 3, max = 3, escape = "[0-9.]" }
+nut = { type = "text", min = 1, max = 1, escape = "[0-9]" }
+
+[[template]]
+pattern = 'JJPPN{size}\-{tip}'
+
+[[template]]
+pattern = 'JJPPN{size}\-{tip}\-NT{nut}'

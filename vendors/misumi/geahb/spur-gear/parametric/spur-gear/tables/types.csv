@@ -1,0 +1,13 @@
+key,family,material,surface,is_stainless,carbon_type,set_screw
+GEAHB,straight,1045 carbon steel or equivalent,none printed,no,GEAHB,"4137 alloy steel, black oxide"
+GEAHBB,straight,1045 carbon steel or equivalent,black oxide,no,GEAHB,"4137 alloy steel, black oxide"
+GEAHBG,straight,1045 carbon steel or equivalent,electroless nickel plating,no,GEAHB,"4137 alloy steel, black oxide"
+GEAHS,straight,304 stainless steel,none printed,yes,GEAHB,304 stainless steel
+GEAB,tap,1045 carbon steel or equivalent,none printed,no,GEAB,"4137 alloy steel, black oxide"
+GEABB,tap,1045 carbon steel or equivalent,black oxide,no,GEAB,"4137 alloy steel, black oxide"
+GEABG,tap,1045 carbon steel or equivalent,electroless nickel plating,no,GEAB,"4137 alloy steel, black oxide"
+GEAS,tap,304 stainless steel,none printed,yes,GEAB,304 stainless steel
+GEAKB,keyway,1045 carbon steel or equivalent,none printed,no,GEAKB,"4137 alloy steel, black oxide"
+GEAKBB,keyway,1045 carbon steel or equivalent,black oxide,no,GEAKB,"4137 alloy steel, black oxide"
+GEAKBG,keyway,1045 carbon steel or equivalent,electroless nickel plating,no,GEAKB,"4137 alloy steel, black oxide"
+GEAKS,keyway,304 stainless steel,none printed,yes,GEAKB,304 stainless steel

@@ -1,0 +1,6 @@
+key,material,surface,hardness,l_tolerance,page
+DWSSB,1045 carbon steel or equivalent,black oxide,none printed,L +0.05/-0.05,2322
+DWSSM,1045 carbon steel or equivalent,electroless nickel plating,none printed,L +0.05/-0.05,2322
+DWSSS,304 stainless steel,none printed,none printed,L +0.05/-0.05,2322
+DWSSKB,O1 tool steel,black oxide,55 HRC min,L +0.05/-0.05,2322
+DWSSKM,O1 tool steel,electroless nickel plating,55 HRC min,L +0.05/-0.05,2322

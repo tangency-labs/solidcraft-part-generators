@@ -1,0 +1,54 @@
+# Every printed size of every type.
+HDH12
+HDH15
+HDH17
+HDH20
+HDH25
+HDH30
+HDH35
+HDH40
+HDH45
+HDH50
+HDF12
+HDF15
+HDF17
+HDF20
+HDF25
+HDF30
+HDF35
+HDF40
+HDF45
+HDF50
+HDHCP12
+HDHCP15
+HDHCP17
+HDHCP20
+HDHCP25
+HDHCP30
+HDMC12
+HDMC15
+HDMC17
+HDMC20
+HDMC25
+HDMC30
+HDMC35
+HDMC40
+HDMC45
+HDMC50
+HDTKP12
+HDTKP15
+HDTKP17
+HDTKP20
+HDTKP25
+HDTKP30
+HDTKP35
+HDTKP40
+HDTKP45
+HDTKP50
+# Refused: sizes and suffixes the page does not print.
+!HDH22  # HDH22: D 22 is not a listed size of HDH (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDH20 or HDH25?
+!HDF60  # HDF60: D 60 is not a listed size of HDF (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDF50?
+!HDHCP35  # HDHCP35: D 35 is not a listed size of HDHCP (2019 US catalog p.1052); listed: 12, 15, 17, 20, 25, 30; did you mean HDHCP30?
+!HDMC10  # HDMC10: D 10 is not a listed size of HDMC (2019 US catalog p.1053); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDMC12?
+!HDTKP55  # HDTKP55: D 55 is not a listed size of HDTKP (2019 US catalog p.1053); listed: 12, 15, 17, 20, 25, 30, 35, 40, 45, 50; did you mean HDTKP50?
+!HDH20-LTP  # HDH20-LTP: no alteration or suffix is printed for HDH (2019 US catalog p.1052); did you mean HDH20?

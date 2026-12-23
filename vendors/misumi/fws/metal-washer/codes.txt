@@ -1,0 +1,95 @@
+# The printed examples, then every alteration shape, with and without a hole.
+FWSSC-D71-V50-T10
+# The next code is the same part as FWSSC-D71-V50-T10, typed another way.
+FWSSC-D71-V50.0-T10.0
+FWASB-D15.5-V5.5-T2.6
+FWASS-D20-V10-T5-VKC
+FWS-D4-V0-T1
+FWS-D20-V0-T6-SC5
+FWS-D20-V0-T6-WSC10
+FWS-D20-V0-T6-CC1
+FWS-D20-V0-T7-WCC1
+FWS-D30-V10-T5-SC9
+FWS-D30-V10-T5-WSC20
+FWS-D30-V10-T5-KC
+FWS-D14-V5-T6-CC1
+FWS-D14-V5-T7-WCC1
+FWS-D16-V6-T6-CV1
+FWS-D18-V7-T7-WCV1
+FWS-D60-V44-T5-KC
+FWSSR-D40-V16-T5-WVE15.2
+FWSSB-D45-V20-T2-VKC-DKC
+FWASC-D10-V8-T1-HKC
+# A tolerance change with a shape alteration or WVE; thin walls and WVE up to under D, where the page prints no limit.
+FWS-D30-V10-T5-KC-DKC
+FWS-D30-V10-T5-SC9-VKC
+FWS-D30-V15-T5-WVE15.2-HKC
+FWAS-D20-V19-T3
+FWS-D20-V5-T5-WVE19.5
+# One code of every other type.
+FWSSM-D100-V90-T5
+FWSA-D12-V8-T2
+FWSSA-D81-V71-T10
+FWSSAB-D31-V25-T3
+FWSBB-D6-V2-T2
+FWSSS-D7.5-V2.6-T1
+FWSSSR-D21-V3-T1.5
+FWSUS-D30-V28-T2
+FWAS-D61-V57-T5
+FWASM-D25-V0-T3
+FWASR-D50-V3.5-T9.9
+FWSAA-D60-V54-T2
+FWASA-D10.5-V6.5-T2
+FWASSR-D33-V12-T4
+FWASU-D30-V10-T2
+
+# Refusals: one per rule.
+!FWS-D20.5-V5-T2  # FWS-D20.5-V5-T2: D 20.5 is not offered: 4 to 20 in 0.5 steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2310)
+!FWS-D3.5-V0-T2  # FWS-D3.5-V0-T2: D 3.5 is not offered: 4 to 20 in 0.5 steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2310)
+!FWS-D101-V5-T5  # FWS-D101-V5-T5: D 101 is not offered: 4 to 20 in 0.5 steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2310)
+!FWSUS-D31-V5-T2  # FWSUS-D31-V5-T2: FWSUS is offered only up to D 30 (2019 US catalog p.2310-2311)
+!FWASU-D40-V5-T2  # FWASU-D40-V5-T2: FWASU is offered only up to D 30 (2019 US catalog p.2310-2311)
+!FWSAA-D61-V5-T5  # FWSAA-D61-V5-T5: FWSAA is offered only up to D 60 (the footnote prints it as FWASSA) (2019 US catalog p.2311)
+!FWASA-D61-V5-T5  # FWASA-D61-V5-T5: FWASA is offered only up to D 60 (2019 US catalog p.2310-2311)
+!FWS-D20-V2.5-T2  # FWS-D20-V2.5-T2: V 2.5 is not offered: 0 (no hole), 2, 2.6, or 3 to 90 in 0.5 steps (2019 US catalog p.2310)
+!FWS-D20-V18.5-T2  # FWS-D20-V18.5-T2: V 18.5 leaves too little wall: D 20 takes V up to 18 (2019 US catalog p.2310)
+!FWS-D61-V58-T5  # FWS-D61-V58-T5: V 58 leaves too little wall: D 61 takes V up to 57 (2019 US catalog p.2310)
+!FWSA-D12-V9-T2  # FWSA-D12-V9-T2: V 9 leaves too little wall: D 12 in 2017 aluminum takes V up to 8 (2019 US catalog p.2310)
+!FWS-D70-V10-T4.9  # FWS-D70-V10-T4.9: T 4.9 is not offered: D 70 takes T 5 to 10 in 0.1 steps (2019 US catalog p.2310)
+!FWS-D20-V5-T10.1  # FWS-D20-V5-T10.1: T 10.1 is not offered: D 20 takes T 1 to 10 in 0.1 steps (2019 US catalog p.2310)
+!FWS-D20-V5-T0.9  # FWS-D20-V5-T0.9: T 0.9 is not offered: D 20 takes T 1 to 10 in 0.1 steps (2019 US catalog p.2310)
+!FWSUS-D20-V5-T1.5  # FWSUS-D20-V5-T1.5: T 1.5 is below 2, the least printed for 316 stainless steel (2019 US catalog p.2310)
+!FWS-D20-V5-T2-XC  # FWS-D20-V5-T2-XC: alteration XC is not printed; printed: KC, SC, WSC, VKC, DKC, HKC, CC, WCC, CV, WCV, WVE (2019 US catalog p.2311)
+!FWS-D20-V5-T2-SC  # FWS-D20-V5-T2-SC: SC needs a value, such as SC10 (2019 US catalog p.2311)
+!FWS-D20-V5-T2-KC2  # FWS-D20-V5-T2-KC2: KC takes no value (2019 US catalog p.2311)
+!FWS-D8-V2-T2-SC3  # FWS-D8-V2-T2-SC3: SC is not available for D 4 to 8 (2019 US catalog p.2311)
+!FWS-D20-V10-T2-SC6  # FWS-D20-V10-T2-SC6: SC must be V/2+2 or more (2019 US catalog p.2311)
+!FWS-D20-V5-T2-SC10  # FWS-D20-V5-T2-SC10: SC 10 does not cut the outer diameter: it must be under D/2 (2019 US catalog p.2311)
+!FWS-D20-V10-T2-WSC13  # FWS-D20-V10-T2-WSC13: WSC must be V+4 or more (2019 US catalog p.2311)
+!FWS-D20-V10-T2-WSC20  # FWS-D20-V10-T2-WSC20: WSC 20 does not cut the outer diameter: it must be under D (2019 US catalog p.2311)
+!FWS-D30-V10-T2-SC9.5  # FWS-D30-V10-T2-SC9.5: SC goes in 1 mm steps (2019 US catalog p.2311)
+!FWS-D70-V10-T5-KC  # FWS-D70-V10-T5-KC: KC is not available for D 61 to 100 (2019 US catalog p.2311)
+!FWS-D20-V7.5-T2-KC  # FWS-D20-V7.5-T2-KC: KC needs V 8 or more (2019 US catalog p.2311)
+!FWS-D90-V0-T5-KC  # FWS-D90-V0-T5-KC: KC is not available for D 61 to 100 (2019 US catalog p.2311)
+!FWS-D16-V10-T2-KC  # FWS-D16-V10-T2-KC: KC needs D-V 7 or more for V 10 (2019 US catalog p.2311)
+!FWS-D60-V44.5-T2-KC  # FWS-D60-V44.5-T2-KC: KC is printed up to V 44 (2019 US catalog p.2311)
+!FWSSAB-D20-V5-T2-VKC  # FWSSAB-D20-V5-T2-VKC: VKC is not applicable for FWSSAB (2019 US catalog p.2311)
+!FWS-D20-V2-T2-VKC  # FWS-D20-V2-T2-VKC: VKC needs D 6 or more and V 3 or more (2019 US catalog p.2311)
+!FWS-D20-V18-T2-VKC  # FWS-D20-V18-T2-VKC: VKC needs D-V 3 or more for D 20 (2019 US catalog p.2311)
+!FWS-D5-V0-T2-DKC  # FWS-D5-V0-T2-DKC: DKC needs D 6 or more (2019 US catalog p.2311)
+!FWS-D45-V10-T1.4-HKC  # FWS-D45-V10-T1.4-HKC: HKC needs T 1.5 or more when D is 43 or more (2019 US catalog p.2311)
+!FWS-D21-V5-T6-CC1  # FWS-D21-V5-T6-CC1: CC is printed for D 20 or less (2019 US catalog p.2311)
+!FWS-D20-V5-T6-CC1.2  # FWS-D20-V5-T6-CC1.2: CC goes in 0.5 mm steps (2019 US catalog p.2311)
+!FWS-D20-V0-T7-CV1  # FWS-D20-V0-T7-CV1: CV chamfers the hole, and V is 0 (2019 US catalog p.2311)
+!FWS-D20-V5-T5.5-CC1  # FWS-D20-V5-T5.5-CC1: CC1 leaves T-1 under 5 (2019 US catalog p.2311)
+!FWS-D20-V5-T6.5-WCC1  # FWS-D20-V5-T6.5-WCC1: WCC1 leaves T-2 under 5 (2019 US catalog p.2311)
+!FWS-D14-V11-T7-CC1  # FWS-D14-V11-T7-CC1: CC1 is too large: it must be under (D-V)/2-0.7 (2019 US catalog p.2311)
+!FWS-D20-V0-T5-WVE15  # FWS-D20-V0-T5-WVE15: WVE changes the hole, and V is 0 (2019 US catalog p.2311)
+!FWS-D30-V10-T5-WVE13  # FWS-D30-V10-T5-WVE13: WVE must be over 13 (2019 US catalog p.2311)
+!FWS-D20-V5-T5-WVE20  # FWS-D20-V5-T5-WVE20: WVE 20 is not smaller than D 20 (2019 US catalog p.2311)
+!FWS-D20-V5-T8-CC1-CV1  # FWS-D20-V5-T8-CC1-CV1: CC/WCC and CV/WCV cannot be used together (2019 US catalog p.2311)
+!FWS-D30-V15-T5-WVE15.2-VKC  # FWS-D30-V15-T5-WVE15.2-VKC: WVE cannot be used with VKC (2019 US catalog p.2311)
+!FWS-D30-V10-T5-SC9-KC  # FWS-D30-V10-T5-SC9-KC: the combination of SC9 and KC is not modeled (2019 US catalog p.2311)
+!FWS-D30-V10-T5-DKC-HKC  # FWS-D30-V10-T5-DKC-HKC: DKC and HKC both set the O.D. tolerance (2019 US catalog p.2311)
+!FWAS-D20-V20-T2  # FWAS-D20-V20-T2: V 20 is not smaller than D 20 (2019 US catalog p.2311)
+!FWS-D30-V10  # not a MISUMI metal washer ordering code; write it as FWS-D10-V5-T2: the type, then D, V and T (2019 US catalog p.2310)

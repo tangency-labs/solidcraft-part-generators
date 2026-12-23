@@ -1,4 +1,5 @@
 """Offline reader budgets and unit-returning method misuse."""
+import csv
 import unittest
 from pathlib import Path
 from runtime import rhai_static as r
@@ -32,6 +33,13 @@ class RhaiStaticTests(unittest.TestCase):
         self.assertEqual(r.nesting(refused), [('split_code', 17, 16)])
         self.assertIn('nesting 17', r.check(refused)[0])
         self.assertEqual(r.check('fn split_code(typ) { ' + inner + ' }'), [])
+
+    def test_return_array_and_method_arguments_count_as_the_parser_counts_them(self):
+        """misumi.atp.timing-pulley line 49: SolidCraft 0.55.0 to 0.69.1 refused it with 17 levels."""
+        refused = 'fn f(t) { for s in ["H"] { if t.starts_with(s) { return [s, t.sub_string(s.len())]; } } }'
+        self.assertEqual(r.nesting(refused), [('f', 17, 16)])
+        read = 'fn f(t) { for s in ["H"] { if t.starts_with(s) { let v = t.sub_string(s.len()); return [s, v]; } } }'
+        self.assertEqual(r.check(read), [])
 
     def test_collections_methods_and_blocks(self):
         for source in ('f(g(x))', 's.method(g(x))', '[[x]]', '#{x: #{y: x}}',
@@ -91,6 +99,13 @@ class RhaiStaticTests(unittest.TestCase):
             found = re.search(r'^id = "([^"]*)"', path.read_text(), re.M)
             with self.subTest(path=str(path.relative_to(root))):
                 self.assertTrue(found and re.fullmatch(r'[a-z0-9-]{3,64}', found[1]), found and found[1])
+
+    def test_design_table_cells(self):
+        """SolidCraft refuses the whole package: "table `offered`: a cell has more than 512 characters"."""
+        root = Path(__file__).resolve().parents[1]
+        long = [f'{path.relative_to(root)} row {row[0]}' for path in sorted(root.glob('vendors/**/parametric/*/tables/*.csv'))
+                for row in csv.reader(path.open(newline='')) if any(len(cell) > 512 for cell in row)]
+        self.assertEqual(long, [])
 
     def test_all_packages(self):
         root = Path(__file__).resolve().parents[1]
