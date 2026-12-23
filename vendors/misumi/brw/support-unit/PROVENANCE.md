@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,10 +47,11 @@ Data tables (every row cites a source id and page):
 - `data/brw.csv`: 9 rows
 - `data/bur.csv`: 6 rows
 - `data/cbur.csv`: 5 rows
+- `data/groove.csv`: 5 rows
 - `data/sets.csv`: 9 rows
 - `data/types.csv`: 7 rows
 
-Sources hash: `sha256:11197c670e8d14d94ef9d4c2f0e9e7f1be423acfb9263dd7edcccd23bf66fe0c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:505f11c7f31f499e83faebd6c44865f6dd488eb80d8b18123be8e03a4eeb3579` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +60,7 @@ Sources hash: `sha256:11197c670e8d14d94ef9d4c2f0e9e7f1be423acfb9263dd7edcccd23bf
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (14 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -68,7 +69,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Fixed side: the bearing pair is one plain ring with bore d from T1; its outer diameter and width are appearance, approximate, as are the oil seal section, the collar, the cover bore, the cover's split from the housing flange (No. 10 to 20, at half of H), and the nut's length and outline. The nut thickness is scaled from the drawing, not printed.
 - Support side: the bearing is one plain ring with bore d and outer diameter V; its width and place along V are appearance, approximate.
-- BTR and BTRM: the groove of the inside retaining ring is where C puts its deeper wall; its width and depth are scaled from the drawing (half of C, rounded down to 0.1 mm), not printed. The ring itself is not drawn.
+- BTR and BTRM: the groove of the inside retaining ring is where C puts its deeper wall; its width and depth are approximate, scaled from the drawing and not printed (the smallest scale any printed length of that drawing gives in that direction, rounded down to 0.1 mm). The ring itself is not drawn.
 - The cover screws and their holes, the spanner holes of the flush covers (No. 6 and 8), the second collar and second oil seal, the nut's set screw and set piece, the retaining rings and the R0.3 corner are not drawn.
 - In a SET the support unit stands beside the fixed unit, 10 mm clear of it; that place is not a catalog dimension.
 - Nut threads are cosmetic on a tap drill the page does not print.
@@ -82,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.brw.support-unit",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:11197c670e8d14d94ef9d4c2f0e9e7f1be423acfb9263dd7edcccd23bf66fe0c"
+  "sources_hash": "sha256:505f11c7f31f499e83faebd6c44865f6dd488eb80d8b18123be8e03a4eeb3579"
 }
 ```
 
