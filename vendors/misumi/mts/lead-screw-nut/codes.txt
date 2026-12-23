@@ -1,0 +1,60 @@
+# Every offered code.
+MTSPFR10
+MTSPFR12
+MTSPFR14
+MTSPFR16
+MTSPFR20
+MTSPFR22
+MTSPFR25
+MTSPFR28
+MTSPFR32
+MTSPFL14
+MTSPFL16
+MTSPFL20
+MTSPFL22
+MTSPFL25
+MTSPFL28
+MTSPFL32
+MTSPNR14
+MTSPNR16
+MTSPNR20
+MTSPNR22
+MTSPNR25
+MTSPNR28
+MTSPNR32
+MTSQR14
+MTSQR16
+MTSQR20
+MTSQR22
+MTSQR25
+MTSQR28
+MTSQR32
+MTRFR10
+MTRFR12
+MTRFR14
+MTRFR16
+MTRFR20
+MTRFR25
+MTRFR28
+MTRFR32
+MTXFR16
+MTXFR20
+# Refused, with the reason both readers give.
+!MTSPFL10  # MTSPFL10: d 10 and 12 come as MTSPFR only (2019 US catalog p.836); did you mean MTSPFR10?
+!MTSPFL12  # MTSPFL12: d 10 and 12 come as MTSPFR only (2019 US catalog p.836); did you mean MTSPFR12?
+!MTSPNR10  # MTSPNR10: d 10 and 12 come as MTSPFR only (2019 US catalog p.836); did you mean MTSPFR10?
+!MTSPNR12  # MTSPNR12: d 10 and 12 come as MTSPFR only (2019 US catalog p.836); did you mean MTSPFR12?
+!MTSPFR8  # MTSPFR8: d 8 is not listed (2019 US catalog p.836); listed: 10, 12, 14, 16, 20, 22, 25, 28, 32
+!MTSPFR18  # MTSPFR18: d 18 is not listed (2019 US catalog p.836); listed: 10, 12, 14, 16, 20, 22, 25, 28, 32
+!MTSQR12  # MTSQR12: d 12 is not listed (2019 US catalog p.836); listed: 14, 16, 20, 22, 25, 28, 32
+!MTRFR18  # MTRFR18: d 18 is not listed (2019 US catalog p.837); listed: 10, 12, 14, 16, 20, 25, 28, 32
+!MTXFR25  # MTXFR25: d 25 is not listed (2019 US catalog p.837); listed: 16, 20
+!MTSPFR020  # MTSPFR020: d 020 is not listed (2019 US catalog p.836); listed: 10, 12, 14, 16, 20, 22, 25, 28, 32
+!MTSER28  # MTSER28: MTSER is not modeled: the page labels S, where the flange sits on the pilot, and prints no value (2019 US catalog p.836)
+!MTBLR20  # MTBLR20: the anti-backlash nut MTBLR is not modeled: the page sizes neither the joint between its two nuts nor the set screw positions (2019 US catalog p.837)
+!MTSFR16  # MTSFR16 is not listed (2019 US catalog p.837); the page lists MTRFR, its RoHS compliant version: did you mean MTRFR16?
+!MTSFR18  # MTSFR18: d 18 is not listed (2019 US catalog p.837); listed: 10, 12, 14, 16, 20, 25, 28, 32
+!MTSPNL14  # MTSPNL14 is not listed: MTSPNR comes with right-hand thread only (2019 US catalog p.836); did you mean MTSPNR14?
+!MTSQL16  # MTSQL16 is not listed: MTSQR comes with right-hand thread only (2019 US catalog p.836); did you mean MTSQR16?
+!MTRFL20  # MTRFL20 is not listed: MTRFR comes with right-hand thread only (2019 US catalog p.837); did you mean MTRFR20?
+!MTXFL16  # MTXFL16 is not listed: MTXFR comes with right-hand thread only (2019 US catalog p.837); did you mean MTXFR16?

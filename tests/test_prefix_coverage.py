@@ -56,6 +56,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.lhbb.bushing-block':
         # The clamp-lever blocks are read only to be refused.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.mts.lead-screw-nut':
+        # The tapped, anti-backlash, renamed and unlisted left-hand types are read only so that they reach their refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}

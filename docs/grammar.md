@@ -248,6 +248,18 @@ clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes a
 Refused: any No. the page does not print (the refusal names the printed list), and the sets with the tooth lock washer, JLNK and JLNSK (not
 modeled; the refusal names the nut alone).
 
+## misumi.mts.lead-screw-nut
+
+`{type}{d}`, for example `MTSPFR20` or `MTSQR32`. Source: MISUMI FA catalog 2019 US, pp.836 and 837.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MTSPFR, MTSPFL, MTSPNR, MTSQR, MTRFR, MTXFR; the hand is the last letter | pp.836, 837 headings |
+| d | the screw size in mm, per type: the sizes of its dimension table (MTSPFL and MTSPNR from 14) | the dimension tables |
+
+Refused: MTSER (S is labeled and has no printed value), MTBLR (anti-backlash, not modeled), MTSFR (the page lists MTRFR), left-hand
+spellings the page does not list, and any d without a row (the refusal names the printed list).
+
 ## skf.ge.radial-bearing
 
 `GE{d}{suffix}`, for example `GE5E`, `GE15ES`, `GE6C` or `GE35CJ2`: SKF's designation with the spaces dropped (`GE 5 E` is read too). Source: SKF
