@@ -1,0 +1,68 @@
+[[rows]]
+designs = ["jjppn-pin"]
+match = "J(?P<k>\\d+)"
+data = "python:catalogue.JJPPN_ROWS"
+find = "{k}"
+[rows.values]
+msize = "size"
+tip_d = "tip_d"
+tip_m = "m"
+head_b = "b"
+rod_l1 = "l1"
+collar_t = "t"
+sleeve_l = "l"
+boss_t = "st"
+boss_d = "boss_d"
+rod_d = "rod_d"
+pin_d = "pin_d"
+tail_l2 = "l2"
+collar_h = "h"
+collar_af = "collar_af"
+
+[[rows]]
+designs = ["pjtp-plunger"]
+match = "T(?P<k>\\d+-\\d+)"
+data = "python:catalogue.PJTP_ROWS"
+find = "{k}"
+[rows.values]
+msize = "size"
+stroke = "stroke"
+pin_d = "pin_d"
+body_l = "l"
+thread_l = "l1"
+tap_l = "l2"
+flat_w = "w"
+flat_t = "t"
+end_d = "end_d"
+reduced = "reduced"
+
+[[rows]]
+designs = ["pjlh-plunger"]
+match = "H(?P<k>\\d+-\\d+)"
+data = "python:catalogue.PJLH_ROWS"
+find = "{k}"
+[rows.values]
+msize = "size"
+stroke = "stroke"
+pin_d = "pin_d"
+body_l = "l"
+thread_l = "l1"
+end_d = "end_d"
+reduced = "reduced"
+
+[[rows]]
+designs = ["pjr-plunger"]
+match = "R(?P<k>\\d+-\\d+)"
+data = "python:catalogue.PJR_ROWS"
+find = "{k}"
+[rows.values]
+msize = "size"
+stroke = "stroke"
+hex_h = "h"
+nose_r = "r"
+body_l = "l"
+thread_l = "l1"
+hex_b = "b"
+end_d = "end_d"
+reduced = "reduced"
+socket_h = "socket_h"

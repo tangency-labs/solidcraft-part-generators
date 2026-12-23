@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "8198ccc779fc51b380a64ca8fb8330223d1e374d"
+sources_hash = "sha256:d99c3920faecf6a9ccfbcb169dfc0f11a1201e4f44d4729e699f530c89848514"
+method = "Rendered the cited spread (pinned sha256 matches) and read the four drawings and the wrench example before the lane's notes: lengths with the pin out, diameters, stroke, thread ends, sockets, collar and flats. Compared the size tables by eye and the loads against the page text by script, and measured the JJPPN drawing for the rod. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1760 Micro Spring Pins table: all four sizes, D, S, H, m, B, L1, T, L, t, d, d1, L2 and loads match. The drawing fixes m and B at the polyacetal tip end, L1 to the collar, T the collar, L the sleeve, t the boss and (L2) the tail."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1760 Tapped Spring Plunger table: all eight rows match. S and L meet at the body face, L1 is the threaded length from it, L2 and T are measured from the pin end, B is the socket at the far end."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1761 Hex Socket table: all six rows match. B2 is drawn in the view from the pin end, around the pin, and the wrench example enters there; B1 is at the far end. Neither socket has a drawn depth and both are left out. M has no Coarse note: a plain cylinder, no thread."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1761 Hex Nose table: all eight rows match, with l = 30 on M10 and M12-5 and 35 from M12-10. H and R are the pin, B the socket at the far end."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1760-1761 material tables: types, loads and pin surfaces match; the hex socket body is offered with light load only."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The rod under the spring is drawn as wide as d1 but carries no letter; it was taken from d1 and is now scaled (1, 1.7, 2.4, 2.9 mm). The other scaled sizes are appearance only."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no tap drill; M1 and M are Coarse and the drill sizes are appearance, never checked."
