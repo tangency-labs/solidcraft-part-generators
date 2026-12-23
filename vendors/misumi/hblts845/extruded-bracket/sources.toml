@@ -80,10 +80,10 @@ note = "Each figure: line positions from the vector drawing, divided by the larg
 
 [[dimension]]
 id = 8
-item = "Unprinted HBLDSWT8-45 diagonal wall, hole, counterbore and keyhole"
+item = "Unprinted HBLDSWT8-45 diagonal wall, hole, counterbore and access bore"
 value = ""
 source = ["S1"]
 source_text = "measured from the figure"
 page = "2820 section and front views"
 status = "measured"
-note = "These views are to scale: largest 0.4564 points per mm."
+note = "These views are to scale: largest 0.4564 points per mm. One access bore a screw, as wide as the counterbore. The second circle over each counterbore in the front view is where the other leg's bore leaves the diagonal (k_out less 67.5 and less 22.5), and the keyhole outline on the slant is the two bores crossing it: neither is a further feature."
