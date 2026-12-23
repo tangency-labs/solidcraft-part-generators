@@ -91,21 +91,21 @@ ASLC20-ALW
 ASLC25-ALW
 ASLC30-ALW
 ASLC35-ALW
-!KSLC8
-!MSLC10
-!ASBC35
-!SSBC35
-!ALTTS30
-!SLTTS25
-!SLTTS30
-!KSBC14
-!KLTTS8
-!KSBC15-ALW
-!ALTTS15-ALW
-!SSLC20-ALW
-!KSBC015
-!KSBC15.0
-!ASBC15ALWX
-!KSLC15-10
-!KSBC
-!KSBC15A
+!KSLC8  # D 8 is not offered as KSLC; offered: 10, 12, 15, 20, 25, 30, 35
+!MSLC10  # D 10 is not offered as MSLC; offered: 12, 15, 20, 25, 30, 35
+!ASBC35  # D 35 is not offered as ASBC; offered: 8, 10, 12, 15, 20, 25, 30
+!SSBC35  # D 35 is not offered as SSBC; offered: 8, 10, 12, 15, 20, 25, 30
+!ALTTS30  # D 30 is not offered as ALTTS; offered: 10, 12, 15, 20, 25
+!SLTTS25  # D 25 is not offered as SLTTS; offered: 10, 12, 15, 20
+!SLTTS30  # D 30 is not offered as SLTTS; offered: 10, 12, 15, 20
+!KSBC14  # D 14 is not listed; offered: 8, 10, 12, 15, 20, 25, 30, 35
+!KLTTS8  # D 8 is not listed; offered: 10, 12, 15, 20, 25, 30
+!KSBC15-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order KSBC15
+!ALTTS15-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order ALTTS15
+!SSLC20-ALW  # ALW (clear anodize) applies to ASBC and ASLC only; order SSLC20
+!KSBC015  # did you mean KSBC15?
+!KSBC15.0  # did you mean KSBC15?
+!ASBC15ALWX  # is not a MISUMI perpendicular post clamp ordering code
+!KSLC15-10  # the code names D only, D1 of D 15 is 10; did you mean KSLC15?
+!KSBC  # is not a MISUMI perpendicular post clamp ordering code
+!KSBC15A  # is not a MISUMI perpendicular post clamp ordering code
