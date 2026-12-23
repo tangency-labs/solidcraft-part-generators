@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -33,20 +33,20 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | PJLH sizes and loads by M and stroke |  | S1 | 1761 Spring Plungers with Hex Socket | labelled |
 | 4 | PJLR and PJHR sizes and loads by M and stroke |  | S1 | 1761 Spring Plungers, Hex Nose | labelled |
 | 5 | Types, loads and pin surface |  | S1 | 1760-1761 material tables | published |
-| 6 | Drawing measurements for the reduced far ends and the hex socket depth |  | S1 | 1760-1761 drawings | approximate |
+| 6 | Drawing measurements for the JJPPN rod under the spring, the reduced far ends and the hex socket depth |  | S1 | 1760-1761 drawings | approximate |
 | 7 | Tap drill of the tapped pin ends |  | S1 | 1760 (not printed) | approximate |
 
 Data tables (every row cites a source id and page):
 
 - `data/appearance.csv`: 3 rows
-- `data/figure.csv`: 12 rows
+- `data/figure.csv`: 17 rows
 - `data/jjppn.csv`: 4 rows
 - `data/pjlh.csv`: 6 rows
 - `data/pjr.csv`: 8 rows
 - `data/pjtp.csv`: 8 rows
 - `data/types.csv`: 6 rows
 
-Sources hash: `sha256:748f5a04180a7f6a69d44222d3e8b9113ab83ccc0d9e3a53e7c4983a83be0fa4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d99c3920faecf6a9ccfbcb169dfc0f11a1201e4f44d4729e699f530c89848514` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -55,7 +55,7 @@ Sources hash: `sha256:748f5a04180a7f6a69d44222d3e8b9113ab83ccc0d9e3a53e7c4983a83
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (7 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -63,10 +63,10 @@ Sources hash: `sha256:748f5a04180a7f6a69d44222d3e8b9113ab83ccc0d9e3a53e7c4983a83
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Every part is drawn with the pin fully out and no spring; the loads are text in the part description only and are not modeled.
-- Appearance, scaled from the page's drawings and never dimension-checked: the diameter of the reduced far end of the PJ plungers, and the depth of the hex socket of PJLR and PJHR.
-- Left out because the page prints no size: the hex sockets of PJLTP, PJHTP and PJLH (no depth is drawn), the round pin nose of PJLH (the pin ends flat), all chamfers, and the drill point and drill depth beyond the thread in the pin end.
+- Appearance, scaled from the page's drawings and never dimension-checked: the rod of JJPPN under the spring (no letter; 1, 1.7, 2.4 and 2.9 mm for M2 to M5, so on M5 it is narrower than d1 although drawn alike), the diameter of the reduced far end of the PJ plungers, and the depth of the hex socket of PJLR and PJHR.
+- Left out because the page prints no size: the hex socket B of PJLTP and PJHTP at the far end, and both hex sockets of PJLH, B2 at the pin end around the pin and B1 at the far end (no depth is drawn), the round pin nose of PJLH (the pin ends flat), all chamfers, and the drill point and drill depth beyond the thread in the pin end.
 - PJLH bodies and the M2 sleeve of JJPPN are plain cylinders at M: the page prints no coarse pitch for them. The drill of the tapped pin end is the usual tap drill, which is not printed.
-- JJPPN is one body; the clearance between pin and sleeve is not printed and is filled, the thin rod under the spring is taken at the pin diameter d1, and the collar flats are turned as we chose. Nuts (NT1, NT2) are not offered.
+- JJPPN is one body; the clearance between pin and sleeve is not printed and is filled, and the collar flats are turned as we chose. Nuts (NT1, NT2) are not offered.
 
 ## Stamp stored on a placed part
 
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.pjl.spring-plunger",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:748f5a04180a7f6a69d44222d3e8b9113ab83ccc0d9e3a53e7c4983a83be0fa4"
+  "sources_hash": "sha256:d99c3920faecf6a9ccfbcb169dfc0f11a1201e4f44d4729e699f530c89848514"
 }
 ```
 
