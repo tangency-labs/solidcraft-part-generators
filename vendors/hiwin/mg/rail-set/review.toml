@@ -120,3 +120,122 @@ note = "MGW14 and MGW15 hexagons are 3.98 and 4.05 mm across flats; on MGW15 the
 id = 57
 verdict = "agree"
 note = "p.88 vector paths: left wall only, depth 0.497 pt and height 1.603 pt on the shared view, 0.483 by 1.83 pt on MGN15."
+
+[[holes]]
+codes = 'MGN12H2R300Z0C'
+holes = 24
+source = "S4"
+page = "88"
+note = "one rail with 12 mounting holes (L 300, P 25, E 12.5, equal ends, E<=P/2) plus 2 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = '(?:MGN15H1R200Z0C|MGN15C1R200Z0C)'
+holes = 9
+source = "S4"
+page = "88"
+note = "one rail with 5 mounting holes (L 200, P 40, E 20, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 0): nipple and plug fill the ports"
+
+[[holes]]
+codes = '(?:MGN9C1R195ZFC|MGN9H1R195ZFC)'
+holes = 16
+source = "S4"
+page = "88"
+note = "one rail with 10 mounting holes (L 195, P 20, E 7.5, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = '(?:MGN7C1R100Z0C|MGN7H1R100Z0C)'
+holes = 13
+source = "S4"
+page = "88"
+note = "one rail with 7 mounting holes (L 100, P 15, E 5, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGN12C1R300Z0C'
+holes = 18
+source = "S4"
+page = "88"
+note = "one rail with 12 mounting holes (L 300, P 25, E 12.5, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW2C1R100Z0CM'
+holes = 12
+source = "S4"
+page = "89"
+note = "one rail with 10 mounting holes (L 100, P 10, E 5, standard E) plus 1 block(s) x (2 mounting + 0): no lube hole drawn"
+
+[[holes]]
+codes = 'MGW3C1R100Z0CM'
+holes = 11
+source = "S4"
+page = "89"
+note = "one rail with 7 mounting holes (L 100, P 15, E 5, standard E) plus 1 block(s) x (2 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW3H2R100Z0CM'
+holes = 15
+source = "S4"
+page = "89"
+note = "one rail with 7 mounting holes (L 100, P 15, E 5, standard E) plus 2 block(s) x (2 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = '(?:MGW7C1R110Z0C|MGW7H1R110Z0C)'
+holes = 10
+source = "S4"
+page = "89"
+note = "one rail with 4 mounting holes (L 110, P 30, E 10, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW9C1R170ZFC'
+holes = 12
+source = "S4"
+page = "89"
+note = "one rail with 6 mounting holes (L 170, P 30, E 10, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW9H1R140Z0C'
+holes = 11
+source = "S4"
+page = "89"
+note = "one rail with 5 mounting holes (L 140, P 30, E 10, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW12C1R190Z0C'
+holes = 11
+source = "S4"
+page = "89"
+note = "one rail with 5 mounting holes (L 190, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = 'MGW12H2R310Z0C'
+holes = 20
+source = "S4"
+page = "89"
+note = "one rail with 8 mounting holes (L 310, P 40, E 15, standard E) plus 2 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"
+
+[[holes]]
+codes = '(?:MGW14C1R150Z0C|MGW14H1R150Z1P)'
+holes = 8
+source = "S4"
+page = "89"
+note = "one rail with 4 mounting holes (L 150, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 0): nipple and plug fill the ports"
+
+[[holes]]
+codes = 'MGW15C2R270Z0C'
+holes = 22
+source = "S4"
+page = "89"
+note = "one rail with 7 mounting holes in 2 rows (L 270, P 40, E 15, standard E) plus 2 block(s) x (4 mounting + 0): nipple and plug fill the ports"
+
+[[holes]]
+codes = 'MGW15H1R230Z1HM'
+holes = 16
+source = "S4"
+page = "89"
+note = "one rail with 6 mounting holes in 2 rows (L 230, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 0): nipple and plug fill the ports"
+
+[[holes]]
+codes = 'MGW7C1R40Z0C'
+holes = 7
+source = "S4"
+page = "89"
+note = "one rail with 1 mounting hole (L 40, P 30, E 20, one hole, because two would put E below the standard minimum) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)"

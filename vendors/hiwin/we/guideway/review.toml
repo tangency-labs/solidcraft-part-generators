@@ -2265,3 +2265,185 @@ note = "pp.73 and 74 front views seen from the grease nipple end: the left outli
 id = 452
 verdict = "corrected"
 note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. WEW21 4.1, WEW35 5.6 (by H1), WEW50 9.7 (by T)."
+
+[[holes]]
+codes = '(?:WEH17CAZAP|WEH21CAZAP|WEH17CAZ0C\+ZZ|WEH21CAZ0H\+KK)'
+holes = 4
+source = "S1"
+page = "73"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:WEW17CCZ0H\+ZZ|WEW21CCZ0H\+ZZ|WEW27CCZ0H\+ZZ|WEW35CCZ0H\+ZZ|WEW50CCZ0H\+ZZ|WEW35CCZ0C\+KK)'
+holes = 6
+source = "S1"
+page = "74"
+note = "block only: 6 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:WER17R1000P|WER17T1000C\+RC)'
+holes = 50
+source = "S1"
+page = "72"
+note = "rail only: 25 mounting holes in 2 rows (L 1000, P 40, E 20, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WEW17CC2R1000ZBUPII\+KK\+RC'
+holes = 62
+source = "S1"
+page = "74"
+note = "one rail with 25 mounting holes in 2 rows (L 1000, P 40, E 20, equal ends, E<=P/2) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:WER21R1000P|WER21T1000C\+RC)'
+holes = 40
+source = "S1"
+page = "72"
+note = "rail only: 20 mounting holes in 2 rows (L 1000, P 50, E 25, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WEW21CC2R1000ZBUPII\+KK\+RC'
+holes = 52
+source = "S1"
+page = "74"
+note = "one rail with 20 mounting holes in 2 rows (L 1000, P 50, E 25, equal ends, E<=P/2) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:WEH27CAZAP|WEH35CAZAP|WEH50CAZAP|WEH27CAZAP\+DD)'
+holes = 6
+source = "S1"
+page = "73"
+note = "block only: 6 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:WER27R1000P|WER27T1000C\+RC)'
+holes = 34
+source = "S1"
+page = "72"
+note = "rail only: 17 mounting holes in 2 rows (L 1000, P 60, E 20, standard E)"
+
+[[holes]]
+codes = 'WEW27CC2R1000ZBUPII\+KK\+RC'
+holes = 46
+source = "S1"
+page = "74"
+note = "one rail with 17 mounting holes in 2 rows (L 1000, P 60, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:WER35R1000P|WER35T1000C\+RC|WER50R1000P|WER50T1000C\+RC)'
+holes = 26
+source = "S1"
+page = "72"
+note = "rail only: 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E)"
+
+[[holes]]
+codes = '(?:WEW35CC2R1000ZBUPII\+KK\+RC|WEW50CC2R1000ZBUPII\+KK\+RC)'
+holes = 38
+source = "S1"
+page = "74"
+note = "one rail with 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = 'WEW27CC2R1600ZAPXI'
+holes = 66
+source = "S1"
+page = "74"
+note = "one rail with 27 mounting holes in 2 rows (L 1600, P 60, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = 'WER17R150C'
+holes = 8
+source = "S1"
+page = "72"
+note = "rail only: 4 mounting holes in 2 rows (L 150, P 40, E 15, standard E)"
+
+[[holes]]
+codes = 'WER21T180H'
+holes = 8
+source = "S1"
+page = "72"
+note = "rail only: 4 mounting holes in 2 rows (L 180, P 50, E 15, standard E)"
+
+[[holes]]
+codes = 'WER27R160P'
+holes = 6
+source = "S1"
+page = "72"
+note = "rail only: 3 mounting holes in 2 rows (L 160, P 60, E 20, standard E)"
+
+[[holes]]
+codes = '(?:WER35T120C|WER50R120H)'
+holes = 4
+source = "S1"
+page = "72"
+note = "rail only: 2 mounting holes in 2 rows (L 120, P 80, E 20, standard E)"
+
+[[holes]]
+codes = 'WER17R100P'
+holes = 6
+source = "S1"
+page = "72"
+note = "rail only: 3 mounting holes in 2 rows (L 100, P 40, E 10, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WER21T100H'
+holes = 4
+source = "S1"
+page = "72"
+note = "rail only: 2 mounting holes in 2 rows (L 100, P 50, E 25, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WER27R101C'
+holes = 4
+source = "S1"
+page = "72"
+note = "rail only: 2 mounting holes in 2 rows (L 101, P 60, E 20.5, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WER35T101P'
+holes = 4
+source = "S1"
+page = "72"
+note = "rail only: 2 mounting holes in 2 rows (L 101, P 80, E 10.5, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WER50R4000H'
+holes = 100
+source = "S1"
+page = "72"
+note = "rail only: 50 mounting holes in 2 rows (L 4000, P 80, E 40, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'WEH17CA1R110ZAH'
+holes = 10
+source = "S1"
+page = "73"
+note = "one rail with 3 mounting holes in 2 rows (L 110, P 40, E 15, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'WEH35CA2T1000ZAP\+RC'
+holes = 38
+source = "S1"
+page = "73"
+note = "one rail with 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = 'WEW50CC3R1960Z0UP\+ZZ'
+holes = 68
+source = "S1"
+page = "74"
+note = "one rail with 25 mounting holes in 2 rows (L 1960, P 80, E 20, standard E) plus 3 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = 'WEW21CC2T780ZBSPII'
+holes = 44
+source = "S1"
+page = "74"
+note = "one rail with 16 mounting holes in 2 rows (L 780, P 50, E 15, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+
+[[holes]]
+codes = 'WEH17CA2R103ZAC'
+holes = 14
+source = "S1"
+page = "73"
+note = "one rail with 3 mounting holes in 2 rows (L 103, P 40, E 11.5, equal ends, E<=P/2) plus 2 block(s) x 4; filled lube ports not counted"

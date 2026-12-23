@@ -145,3 +145,150 @@ note = "p.46 free rail, mounting from top: head 78.05 pt = 20 mm, waist lines 58
 id = 1227
 verdict = "agree"
 note = "p.58 side view: the pocket is 14.03 pt wide at the flange underside, 10.98 mm at 1.2773 pt/mm on the M8 hole, 11/8 M; the recipe cuts a cylinder of that diameter from T1 through the bottom. Appearance only."
+
+[[holes]]
+codes = 'EGH15SA1R280ZAC'
+holes = 7
+source = "S15"
+page = "57"
+note = "one rail with 5 mounting holes (L 280, P 60, E 20, standard E) plus 1 block(s) x 2; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGH15CA1R280ZBP'
+holes = 9
+source = "S15"
+page = "57"
+note = "one rail with 5 mounting holes (L 280, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGH20CA2R1000ZAH'
+holes = 25
+source = "S15"
+page = "57"
+note = "one rail with 17 mounting holes (L 1000, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGH25SA2R460ZBP'
+holes = 12
+source = "S15"
+page = "57"
+note = "one rail with 8 mounting holes (L 460, P 60, E 20, standard E) plus 2 block(s) x 2; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGH30CA1R640Z0C'
+holes = 12
+source = "S15"
+page = "57"
+note = "one rail with 8 mounting holes (L 640, P 80, E 40, equal ends, E<=P/2) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGH35CA1R840ZAP'
+holes = 15
+source = "S15"
+page = "57"
+note = "one rail with 11 mounting holes (L 840, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW15CB1R160'
+holes = 7
+source = "S15"
+page = "59"
+note = "one rail with 3 mounting holes (L 160, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW20SA1R220ZAC'
+holes = 6
+source = "S15"
+page = "58"
+note = "one rail with 4 mounting holes (L 220, P 60, E 20, standard E) plus 1 block(s) x 2; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW25CA2R640ZAP'
+holes = 19
+source = "S15"
+page = "58"
+note = "one rail with 11 mounting holes (L 640, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW25SB1R340'
+holes = 8
+source = "S15"
+page = "59"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 2; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW30CA1R760ZAH'
+holes = 14
+source = "S15"
+page = "58"
+note = "one rail with 10 mounting holes (L 760, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW35CB2R1000ZBH'
+holes = 21
+source = "S15"
+page = "59"
+note = "one rail with 13 mounting holes (L 1000, P 80, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'EGW35SA'
+holes = 2
+source = "S15"
+page = "58"
+note = "block only: 2 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = 'EGW15CBZAP'
+holes = 4
+source = "S15"
+page = "59"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = 'EGH20CA'
+holes = 4
+source = "S15"
+page = "57"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:EGR15R160|EGR15R160M)'
+holes = 3
+source = "S15"
+page = "56"
+note = "rail only: 3 mounting holes (L 160, P 60, E 20, standard E)"
+
+[[holes]]
+codes = 'EGR20R1000'
+holes = 17
+source = "S15"
+page = "56"
+note = "rail only: 17 mounting holes (L 1000, P 60, E 20, standard E)"
+
+[[holes]]
+codes = 'EGR25R640'
+holes = 11
+source = "S15"
+page = "56"
+note = "rail only: 11 mounting holes (L 640, P 60, E 20, standard E)"
+
+[[holes]]
+codes = 'EGR30R1000'
+holes = 13
+source = "S15"
+page = "56"
+note = "rail only: 13 mounting holes (L 1000, P 80, E 20, standard E)"
+
+[[holes]]
+codes = 'EGR35R840'
+holes = 11
+source = "S15"
+page = "56"
+note = "rail only: 11 mounting holes (L 840, P 80, E 20, standard E)"
+
+[[holes]]
+codes = 'EGW20SA1R500'
+holes = 11
+source = "S15"
+page = "58"
+note = "one rail with 9 mounting holes (L 500, P 60, E 10, equal ends, E<=P/2) plus 1 block(s) x 2; filled lube ports not counted"

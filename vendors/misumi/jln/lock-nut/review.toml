@@ -41,3 +41,10 @@ note = "Part Number Example prints JLN25 for the nut alone and JLNK10 for the se
 id = 7
 verdict = "agree"
 note = "Appearance. M ends at the outer of the two bore lines, the nominal diameter; the inner line (core) and the chamfer at both ends of the bore have no printed size. Rightly marked approximate and left out."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1060"
+note = "threaded bore; rim notches are grooves"

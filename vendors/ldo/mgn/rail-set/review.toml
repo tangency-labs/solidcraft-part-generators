@@ -50,3 +50,87 @@ note = "Looked for each item on both sheets: no H1, seal lip, lubrication port o
 id = 9
 verdict = "agree"
 note = "No maximum length is printed on either sheet. limits.csv max_len is marked as a limit of the generator, not an LDO value."
+
+[[holes]]
+codes = 'SLR9H\-1R\-450'
+holes = 27
+source = "S1"
+page = "1"
+note = "one rail with 23 mounting holes (L 450, P 20, n=ceil(L/P), equal ends E 5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'SLR9H\-1R\-240Z0'
+holes = 16
+source = "S1"
+page = "1"
+note = "one rail with 12 mounting holes (L 240, P 20, n=ceil(L/P), equal ends E 10) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'SLR9C\-1R\-227Z1'
+holes = 16
+source = "S1"
+page = "1"
+note = "one rail with 12 mounting holes (L 227, P 20, n=ceil(L/P), equal ends E 3.5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'SLR12C\-1R\-235Z1'
+holes = 14
+source = "S2"
+page = "1"
+note = "one rail with 10 mounting holes (L 235, P 25, n=ceil(L/P), equal ends E 5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = '(?:LDO\-SLR9H\-1R\-300Z0|LDO\-MGN9H\-1R\-300)'
+holes = 19
+source = "S1"
+page = "1"
+note = "one rail with 15 mounting holes (L 300, P 20, n=ceil(L/P), equal ends E 10) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'LDO\-SLR9H\-1R\-350Z0'
+holes = 22
+source = "S1"
+page = "1"
+note = "one rail with 18 mounting holes (L 350, P 20, n=ceil(L/P), equal ends E 5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'LDO\-SLR9H\-1R\-400Z0'
+holes = 24
+source = "S1"
+page = "1"
+note = "one rail with 20 mounting holes (L 400, P 20, n=ceil(L/P), equal ends E 10) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = '(?:LDO\-SLR12H\-1R\-300Z1|LDO\-SLR12H\-300)'
+holes = 16
+source = "S2"
+page = "1"
+note = "one rail with 12 mounting holes (L 300, P 25, n=ceil(L/P), equal ends E 12.5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = '(?:LDO\-SLR12H\-1R\-350Z1|LDO\-SLR12H\-350Z0)'
+holes = 18
+source = "S2"
+page = "1"
+note = "one rail with 14 mounting holes (L 350, P 25, n=ceil(L/P), equal ends E 12.5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = '(?:LDO\-SLR12H\-1R\-400Z1|LDO\-MGN12H\-1R\-400)'
+holes = 20
+source = "S2"
+page = "1"
+note = "one rail with 16 mounting holes (L 400, P 25, n=ceil(L/P), equal ends E 12.5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'LDO\-MGN9C\-1R\-200'
+holes = 14
+source = "S1"
+page = "1"
+note = "one rail with 10 mounting holes (L 200, P 20, n=ceil(L/P), equal ends E 10) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"
+
+[[holes]]
+codes = 'LDO\-MGN12C\-1R\-150'
+holes = 10
+source = "S2"
+page = "1"
+note = "one rail with 6 mounting holes (L 150, P 25, n=ceil(L/P), equal ends E 12.5) plus 1 carriage x 4 M3 holes; only end cap screws on the end faces"

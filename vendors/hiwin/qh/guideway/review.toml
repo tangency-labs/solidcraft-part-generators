@@ -5295,3 +5295,164 @@ note = "Vertex (10.35, 22.04) lies within 0.01 mm of the drawn line in the end v
 id = 1058
 verdict = "agree"
 note = "Vertex (8.99, 23.4) lies within 0.01 mm of the drawn line in the end views of p.103, p.104 and p.105."
+
+[[holes]]
+codes = '(?:QHH15CAZAC|QHH20CAZAC|QHH20HAZAC|QHH25CAZAC|QHH25HAZAC|QHH30CAZAC|QHH30HAZAC|QHH35CAZAC|QHH35HAZAC|QHH45CAZAC|QHH45HAZAC|QHH25CAZAC\+ZZ|QHH25CAZAC\+KK)'
+holes = 4
+source = "S103"
+page = "103"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:QHW15CAZAC|QHW20CAZAC|QHW20HAZAC|QHW25CAZAC|QHW25HAZAC|QHW30CAZAC|QHW30HAZAC|QHW35CAZAC|QHW35HAZAC|QHW45CAZAC|QHW45HAZAC)'
+holes = 4
+source = "S104"
+page = "104"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:QHW15CBZAC|QHW20CBZAC|QHW20HBZAC|QHW25CBZAC|QHW25HBZAC|QHW30CBZAC|QHW30HBZAC|QHW35CBZAC|QHW35HBZAC|QHW45CBZAC|QHW45HBZAC|QHW15CBZACM)'
+holes = 4
+source = "S105"
+page = "105"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:QHW15CCZAC|QHW20CCZAC|QHW20HCZAC|QHW25CCZAC|QHW25HCZAC|QHW30CCZAC|QHW30HCZAC|QHW35CCZAC|QHW35HCZAC|QHW45CCZAC|QHW45HCZAC|QHW25HCZAC\+DD)'
+holes = 4
+source = "S106"
+page = "106"
+note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+
+[[holes]]
+codes = '(?:QHH15CA1R340ZAC|QHH20CA1R340ZAC|QHH20HA1R340ZAC|QHH25CA1R340ZAC|QHH25HA1R340ZAC|QHH20CA1R340ZACM)'
+holes = 10
+source = "S103"
+page = "103"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHH30CA1R360ZAC|QHH30HA1R360ZAC|QHH35CA1R360ZAC|QHH35HA1R360ZAC)'
+holes = 9
+source = "S103"
+page = "103"
+note = "one rail with 5 mounting holes (L 360, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHH45CA1R465ZAC|QHH45HA1R465ZAC)'
+holes = 9
+source = "S103"
+page = "103"
+note = "one rail with 5 mounting holes (L 465, P 105, E 22.5, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW15CA1R340ZAC|QHW20CA1R340ZAC|QHW20HA1R340ZAC|QHW25CA1R340ZAC|QHW25HA1R340ZAC)'
+holes = 10
+source = "S104"
+page = "104"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW15CB1R340ZAC|QHW20CB1R340ZAC|QHW20HB1R340ZAC|QHW25CB1R340ZAC|QHW25HB1R340ZAC)'
+holes = 10
+source = "S105"
+page = "105"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW15CC1R340ZAC|QHW20CC1R340ZAC|QHW20HC1R340ZAC|QHW25CC1R340ZAC|QHW25HC1R340ZAC)'
+holes = 10
+source = "S106"
+page = "106"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW30CA1R360ZAC|QHW30HA1R360ZAC|QHW35CA1R360ZAC|QHW35HA1R360ZAC)'
+holes = 9
+source = "S104"
+page = "104"
+note = "one rail with 5 mounting holes (L 360, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW30CB1R360ZAC|QHW30HB1R360ZAC|QHW35CB1R360ZAC|QHW35HB1R360ZAC)'
+holes = 9
+source = "S105"
+page = "105"
+note = "one rail with 5 mounting holes (L 360, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW30CC1R360ZAC|QHW30HC1R360ZAC|QHW35CC1R360ZAC|QHW35HC1R360ZAC)'
+holes = 9
+source = "S106"
+page = "106"
+note = "one rail with 5 mounting holes (L 360, P 80, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW45CA1R465ZAC|QHW45HA1R465ZAC)'
+holes = 9
+source = "S104"
+page = "104"
+note = "one rail with 5 mounting holes (L 465, P 105, E 22.5, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW45CB1R465ZAC|QHW45HB1R465ZAC)'
+holes = 9
+source = "S105"
+page = "105"
+note = "one rail with 5 mounting holes (L 465, P 105, E 22.5, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHW45CC1R465ZAC|QHW45HC1R465ZAC)'
+holes = 9
+source = "S106"
+page = "106"
+note = "one rail with 5 mounting holes (L 465, P 105, E 22.5, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = '(?:QHH15CA2R640Z0C|QHH25CA2R640ZBSP)'
+holes = 19
+source = "S103"
+page = "103"
+note = "one rail with 11 mounting holes (L 640, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHW30CC3R1000ZAUP'
+holes = 25
+source = "S106"
+page = "106"
+note = "one rail with 13 mounting holes (L 1000, P 80, E 20, standard E) plus 3 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHW35HB2R1000ZAH'
+holes = 21
+source = "S105"
+page = "105"
+note = "one rail with 13 mounting holes (L 1000, P 80, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHH45HA4R1620ZAP'
+holes = 32
+source = "S103"
+page = "103"
+note = "one rail with 16 mounting holes (L 1620, P 105, E 22.5, standard E) plus 4 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHW20CB4R700Z0P'
+holes = 28
+source = "S105"
+page = "105"
+note = "one rail with 12 mounting holes (L 700, P 60, E 20, standard E) plus 4 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHW15CC2R340ZAC'
+holes = 14
+source = "S106"
+page = "106"
+note = "one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+
+[[holes]]
+codes = 'QHH45HA2R1620ZAC\+KK'
+holes = 24
+source = "S103"
+page = "103"
+note = "one rail with 16 mounting holes (L 1620, P 105, E 22.5, standard E) plus 2 block(s) x 4; filled lube ports not counted"

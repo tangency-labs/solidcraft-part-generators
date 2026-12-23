@@ -720,3 +720,325 @@ note = "2014 p.2-757: EFS6 30300, M8 Depth 24, 10 holes; US p.2728 marks all ten
 id = 9104
 verdict = "corrected"
 note = "The sizes are right, the pages were not: 3030 is on US p.2723, 3060 on 2725, 3090 and 30120 on 2728, 606030 on 2730. not_sold.csv and this row now cite them."
+
+[[holes]]
+codes = '(?!(?:HFS5\-2020\-120\-LTP\-RTP\-LCH|HFSB5\-2020\-750\-LCH\-RCH|HFSB5\-2020\-470\-LCP\-RCP|HFS5\-2020\-300\-TPW\-RWV|HFS5\-2020\-497\.5\-TPW\-LEV\-REH|HFS5\-2020\-300\-LCV\-FL\-RCV\-FR|HFS5\-2020\-300\-LEP\-RCV\-FR)$)(?:HFS5\-2020|HFSB5\-2020|CAF5\-2020|HFSY5\-2020|KHFS5\-2020|KHFSB5\-2020|KCAF5\-2020|KHFSY5\-2020)-.+'
+holes = 1
+source = "S32"
+page = "2686"
+note = "one closed center bore"
+
+[[holes]]
+codes = '(?:HFSP5\-2020)-.+'
+holes = 1
+source = "S35"
+page = "2690"
+note = "one closed center bore, same section as HFS5-2020"
+
+[[holes]]
+codes = '(?:HFSR5\-2020|KHFSR5\-2020)-.+'
+holes = 0
+source = "S33"
+page = "2689"
+note = "the rounded section has its center bore open into the corner chamber"
+
+[[holes]]
+codes = '(?:HFS5\-2040|HFSB5\-2040|CAF5\-2040|KHFS5\-2040|KHFSB5\-2040|KCAF5\-2040)-.+'
+holes = 2
+source = "S32"
+page = "2687"
+note = "two closed core bores along the length"
+
+[[holes]]
+codes = '(?:HFS5\-4040|HFSB5\-4040|CAF5\-4040|KHFS5\-4040|KHFSB5\-4040|KCAF5\-4040)-.+'
+holes = 0
+source = "S32"
+page = "2687"
+note = "all four core bores have a slit into the middle chamber, so none is closed"
+
+[[holes]]
+codes = '(?:HFS5\-2060|KHFS5\-2060)-.+'
+holes = 3
+source = "S31"
+page = "2688"
+note = "three closed core bores along the length"
+
+[[holes]]
+codes = '(?:HFS5\-4060|HFS5\-2080|KHFS5\-4060|KHFS5\-2080)-.+'
+holes = 4
+source = "S31"
+page = "2688"
+note = "four closed core bores along the length"
+
+[[holes]]
+codes = '(?:HFS5\-4080|KHFS5\-4080)-.+'
+holes = 4
+source = "S31"
+page = "2688"
+note = "four closed core bores; the four middle ones are slit open and not counted"
+
+[[holes]]
+codes = '(?:HFS5\-2525|HFSB5\-2525|KHFS5\-2525|KHFSB5\-2525)-.+'
+holes = 1
+source = "S31"
+page = "2688"
+note = "one center bore with four small lobes, closed outline; corner chambers are not round"
+
+[[holes]]
+codes = '(?:HFS5\-2550|HFSB5\-2550|KHFS5\-2550|KHFSB5\-2550)-.+'
+holes = 2
+source = "S31"
+page = "2688"
+note = "two center bores with four small lobes, closed outline"
+
+[[holes]]
+codes = '(?:HFS5\-404020|KHFS5\-404020|HFSR5\-404020)-.+'
+holes = 2
+source = "S33"
+page = "2689"
+note = "two closed core bores along the length"
+
+[[holes]]
+codes = '(?:HFS30A5\-20|HFS45A5\-20|KHFS30A5\-20|KHFS45A5\-20)-.+'
+holes = 2
+source = "S33"
+page = "2689"
+note = "center bore and a second round bore near the angled face"
+
+[[holes]]
+codes = '(?:HFS60A5\-20|KHFS60A5\-20)-.+'
+holes = 1
+source = "S33"
+page = "2689"
+note = "one closed center bore"
+
+[[holes]]
+codes = '(?:HFSP5\-2040|HFSP5\-4020)-.+'
+holes = 2
+source = "S35"
+page = "2690"
+note = "two closed core bores (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-2525)-.+'
+holes = 1
+source = "S35"
+page = "2690"
+note = "one closed lobed center bore (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-2550|HFSP5\-5025)-.+'
+holes = 2
+source = "S35"
+page = "2690"
+note = "two closed lobed bores (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-2060|HFSP5\-6020)-.+'
+holes = 3
+source = "S35"
+page = "2690"
+note = "three closed core bores (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-2080|HFSP5\-8020|HFSP5\-4060|HFSP5\-6040)-.+'
+holes = 4
+source = "S35"
+page = "2690"
+note = "four closed core bores (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-4080|HFSP5\-8040)-.+'
+holes = 4
+source = "S35"
+page = "2690"
+note = "four closed core bores; four more are slit open (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-4040)-.+'
+holes = 0
+source = "S35"
+page = "2690"
+note = "all four core bores are slit open, same section as HFS5-4040 (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFSP5\-404020)-.+'
+holes = 2
+source = "S35"
+page = "2690"
+note = "two closed core bores (milled version of the matching HFS5 section)"
+
+[[holes]]
+codes = '(?:HFS6\-3030|HFSB6\-3030|CAF6\-3030|HFSY6\-3030|KHFS6\-3030|KHFSB6\-3030|KCAF6\-3030|KHFSY6\-3030)-.+'
+holes = 5
+source = "S38"
+page = "2723"
+note = "center bore and four round corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-3060|HFSB6\-3060|CAF6\-3060|KHFS6\-3060|KHFSB6\-3060|KCAF6\-3060|KHFSY6\-3060)-.+'
+holes = 6
+source = "S39"
+page = "2725"
+note = "two core bores and four round corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-6060|HFSB6\-6060|CAF6\-6060|KHFS6\-6060|KHFSB6\-6060|KCAF6\-6060)-.+'
+holes = 0
+source = "S40"
+page = "2727"
+note = "all four core bores are slit into the middle chamber and there are no corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-3090|KHFS6\-3090)-.+'
+holes = 7
+source = "S41"
+page = "2728"
+note = "three core bores and four corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-30120|KHFS6\-30120)-.+'
+holes = 8
+source = "S41"
+page = "2728"
+note = "four core bores and four corner bores"
+
+[[holes]]
+codes = '(?:EFS6\-30300|KEFS6\-30300)-.+'
+holes = 10
+source = "S41"
+page = "2728"
+note = "ten lobed core bores with closed outlines"
+
+[[holes]]
+codes = '(?:HFS6\-6090|KHFS6\-6090)-.+'
+holes = 4
+source = "S41"
+page = "2729"
+note = "four round corner bores; the four core bores are slit open"
+
+[[holes]]
+codes = '(?:HFS6\-60120|KHFS6\-60120)-.+'
+holes = 8
+source = "S41"
+page = "2729"
+note = "four core bores and four corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-606030|KHFS6\-606030)-.+'
+holes = 8
+source = "S42"
+page = "2730"
+note = "three core bores and five round corner bores"
+
+[[holes]]
+codes = '(?:HFS6\-5050|HFSB6\-5050|KHFS6\-5050|KHFSB6\-5050)-.+'
+holes = 4
+source = "S42"
+page = "2731"
+note = "four lobed core bores with closed outlines"
+
+[[holes]]
+codes = '(?:HFS6\-50100|HFSB6\-50100|KHFS6\-50100|KHFSB6\-50100)-.+'
+holes = 0
+source = "S42"
+page = "2731"
+note = "all eight round bores are slit into the chambers"
+
+[[holes]]
+codes = '(?:HFS6\-100100|HFSB6\-100100|KHFS6\-100100|KHFSB6\-100100)-.+'
+holes = 4
+source = "S42"
+page = "2731"
+note = "four closed core bores"
+
+[[holes]]
+codes = '(?:HFS8\-4040|HFSB8\-4040|CAF8\-4040|HFSY8\-4040|KHFS8\-4040|KHFSB8\-4040|KCAF8\-4040|KHFSY8\-4040)-.+'
+holes = 1
+source = "S37"
+page = "2-631"
+note = "one lobed center bore with closed outline; corner chambers are square"
+
+[[holes]]
+codes = '(?:HFS8\-4080|HFSB8\-4080|CAF8\-4080|KHFS8\-4080|KHFSB8\-4080|KCAF8\-4080)-.+'
+holes = 2
+source = "S37"
+page = "2-633"
+note = "two lobed core bores with closed outlines"
+
+[[holes]]
+codes = '(?:HFS8\-8080|HFSB8\-8080|CAF8\-8080|KHFS8\-8080|KHFSB8\-8080|KCAF8\-8080)-.+'
+holes = 0
+source = "S37"
+page = "2-635"
+note = "all four core bores are slit into the middle chamber; corner chambers are square"
+
+[[holes]]
+codes = '(?:HFS8\-40160|KHFS8\-40160)-.+'
+holes = 4
+source = "S37"
+page = "2-636"
+note = "four lobed core bores with closed outlines"
+
+[[holes]]
+codes = '(?:HFS8\-80160|HFSB8\-80160|KHFS8\-80160|KHFSB8\-80160)-.+'
+holes = 4
+source = "S37"
+page = "2-636"
+note = "four closed core bores; the four middle ones are slit open and not counted"
+
+[[holes]]
+codes = '(?:HFS8\-808040|KHFS8\-808040)-.+'
+holes = 3
+source = "S37"
+page = "2-637"
+note = "three lobed core bores with closed outlines"
+
+[[holes]]
+codes = 'HFS5\-2020\-120\-LTP\-RTP\-LCH'
+holes = 3
+source = "S3"
+page = "2-759"
+note = "core bore plus 2 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFSB5\-2020\-750\-LCH\-RCH'
+holes = 5
+source = "S3"
+page = "2-759"
+note = "core bore plus 4 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFSB5\-2020\-470\-LCP\-RCP'
+holes = 9
+source = "S3"
+page = "2-759"
+note = "core bore plus 8 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFS5\-2020\-300\-TPW\-RWV'
+holes = 5
+source = "S3"
+page = "2-759"
+note = "core bore plus 4 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFS5\-2020\-497\.5\-TPW\-LEV\-REH'
+holes = 13
+source = "S3"
+page = "2-759"
+note = "core bore plus 12 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFS5\-2020\-300\-LCV\-FL\-RCV\-FR'
+holes = 5
+source = "S3"
+page = "2-759"
+note = "core bore plus 4 wrench drill walls, two per drill position (both sides of the core)"
+
+[[holes]]
+codes = 'HFS5\-2020\-300\-LEP\-RCV\-FR'
+holes = 15
+source = "S3"
+page = "2-759"
+note = "core bore plus 14 wrench drill walls, two per drill position (both sides of the core)"
