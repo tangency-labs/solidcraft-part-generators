@@ -224,6 +224,13 @@ class Shape(unittest.TestCase):
                     s['axis'] = 2
         self.assertTrue(any(n.startswith('Hub2 screw') for n in failed('CPDS50-12-20', not_turned)))
 
+    def test_the_screw_of_the_second_cpds_hub_is_the_one_the_side_view_shows(self):
+        # p.1096 CPDS: seen from +Z, the right hub shows a screw head at the top and the thread end at the bottom.
+        for size in ('32', '40', '50', '63'):
+            part = cat.parse(f'CPDS{size}-' + {'32': '6-10', '40': '8-14', '50': '12-20', '63': '15-25'}[size])
+            found = [s for s in cat.screws(part) if s[0] == 'Hub2']
+            self.assertEqual(found, [('Hub2', part.L - part.F, 'Y', part.off, 1)], size)
+
     def test_a_mirror_image_fails(self):
         def mirror(axis):
             def after(measurement, faces, edges, threads):

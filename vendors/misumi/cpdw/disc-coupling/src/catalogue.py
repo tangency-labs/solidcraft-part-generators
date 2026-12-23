@@ -128,7 +128,7 @@ def parse(code: str, **opts) -> Coupling:
     parts = rest.split("-")
     tags = [p[:2] for p in parts[3:]]
     if tags in (["LK"], ["RK"], ["LK", "RK"]):
-        raise ValueError(f"{number}: keyways (LK, RK) are not modeled; order codes with plain bores, LDC and RDC are {PAGE}")
+        raise ValueError(f"{number}: keyways (LK, RK) are not modeled; codes with plain, LDC and RDC bores are {PAGE}")
     shape = all(re.fullmatch(r"(?:LDC|RDC)?[0-9]{1,2}(?:\.[0-9]{1,2})?", p) for p in parts[1:])
     if len(parts) != 3 or not re.fullmatch(r"[0-9]{2}", parts[0]) or not shape:
         raise ValueError(f"`{number}` is not a {NAME} ordering code; write <type><D>-<d1>-<d2>, such as CPDW40-12-14")
@@ -157,11 +157,12 @@ def screws(part):
     if part.screws == 2:
         found.append(("Hub1", part.F, "Z", -part.off, -1))
     for _, _, _, offset, head in list(found):
-        # the right hub is the left one turned half a turn about Z; with a single disc it is then turned a quarter turn about X
+        # the right hub is the left one turned half a turn about Z; with a single disc it is then turned a quarter turn about X, so that
+        # the screw of CPDS stays on the +Z side, where the p.1096 side view shows its head (top) and thread end (bottom)
         if part.discs == 2:
             found.append(("Hub2", part.L - part.F, "Z", -offset, head))
         else:
-            found.append(("Hub2", part.L - part.F, "Y", -offset, -head))
+            found.append(("Hub2", part.L - part.F, "Y", offset, head))
     return found
 
 

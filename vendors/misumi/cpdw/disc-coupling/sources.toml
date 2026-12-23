@@ -46,7 +46,7 @@ source = ["S1"]
 source_text = "drawing"
 page = "1096 side and end views"
 status = "labelled"
-note = "Which side of the slit a head is on is taken from the side and end views; no dimension fixes it."
+note = "Which side of the slit a head is on is taken from the side and end views; no dimension fixes it. The CPDS side view shows the screw of the right hub from the viewer side, head at the top and thread end at the bottom, as the end view beside it does."
 
 [[dimension]]
 id = 5

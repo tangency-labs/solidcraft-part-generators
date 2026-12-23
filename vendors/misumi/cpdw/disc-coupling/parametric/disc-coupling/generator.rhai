@@ -134,8 +134,8 @@ fn bore(typ, size, side, field, number) {
 fn split_code(number, rest) {
     let parts = rest.split("-");
     if keyway(parts) {
-        let text = number + ": keyways (LK, RK) are not modeled; order codes with ";
-        refuse("not_modelled", text + "plain bores, LDC and RDC are " + page());
+        let text = number + ": keyways (LK, RK) are not modeled; codes with ";
+        refuse("not_modelled", text + "plain, LDC and RDC bores are " + page());
     }
     if parts.len() != 3 { bad_shape(number); }
     if parts[0].len() != 2 || !all_digits(chars(parts[0]), 0, 2) { bad_shape(number); }
