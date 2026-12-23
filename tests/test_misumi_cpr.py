@@ -269,6 +269,8 @@ class Recipe(unittest.TestCase):
                     self.assertGreater(math.hypot(point[1], point[2]), max(names['d1'], names['d2']) / 2, p['name'])
                     if design == 'clamp':
                         self.assertLess(point[2], -names['slit'] / 2, p['name'])
+                        # from the slit end: the far end lands on the surface at the axis, not at the lip of the opening
+                        self.assertGreater(p['from'][2], 0, p['name'])
 
     def test_every_row_builds_on_its_own_values(self):
         # config.rule rebuilds each row before a code's values arrive: a bore left from another size removes the body
