@@ -47,8 +47,15 @@ verdict = "corrected"
 note = "The stopper bolt tip face is drawn steeper than 45 degrees: both legs are now scaled. The hex socket M12 axial leg is 1.1, not 1.0."
 
 [[holes]]
-codes = '(STR|SSTR|STS|SSTS|STB|SSTB|STC|SSTC)[A-Z]*\d+-(LC)?\d+'
+codes = '(STR|SSTR|STS|SSTS)[A-Z]*\d+-(LC)?\d+'
 holes = 0
 source = "S1"
-page = "1696-1697"
-note = "solid bolt or screw; hex sockets are not holes and the loose nut is an accessory"
+page = "1697"
+note = "solid stopper bolt or screw; hex sockets are not holes"
+
+[[holes]]
+codes = '(STB|SSTB|STC|SSTC)[A-Z]*\d+-\d+'
+holes = 1
+source = "S1"
+page = "1696"
+note = "the bore of the included nut, drawn on the page and modeled as a second body; hex sockets are not holes"
