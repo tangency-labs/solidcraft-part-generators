@@ -1,0 +1,113 @@
+format = "solidcraft-generator/2"
+id = "sseb-miniature-guide"
+name = "MISUMI SSEB miniature linear guides with standard, short and wide blocks"
+license = "CC0-1.0"
+model = "sseb-miniature-guide.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SSEB", "SSEBV", "SSEBZ", "SSEBL", "SSEBLV", "SSEBLZ", "SSE2B", "SSE2BV", "SSE2BZ", "SSE2BL", "SSE2BLV", "SSE2BLZ", "SSEBS", "SSEBSZ", "SSEBSL", "SSEBSLZ", "SSE2BS", "SSE2BSZ", "SSE2BSL", "SSE2BSLZ", "SSEBM", "SSEBMZ", "SSEBML", "SSEBMLZ", "SSE2BM", "SSE2BMZ", "SSE2BML", "SSE2BMLZ"] }
+mx = { type = "choice", values = ["MX"] }
+height_code = { type = "text", min = 1, max = 3, escape = "[A-Za-z0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+other_type = { type = "choice", values = ["SEB", "SEBV", "SEBZ", "SEBL", "SEBLV", "SEBLZ", "SE2B", "SE2BV", "SE2BZ", "SE2BL", "SE2BLV", "SE2BLZ", "SEBS", "SEBSZ", "SEBSL", "SEBSLZ", "SE2BS", "SE2BSZ", "SE2BSL", "SE2BSLZ", "SEBM", "SEBMZ", "SEBML", "SEBMLZ", "SE2BM", "SE2BMZ", "SE2BML", "SE2BMLZ", "RSEB", "RSE2B", "RSEBL", "RSE2BL"] }
+
+[[template]]    # -MX is read only to be refused with its reason
+pattern = '{part_type}[\-{mx}]{height_code}\-{length_code}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}[\-{mx}]{joined}'
+
+[[template]]    # carbon steel and plated types: refused, with the stainless steel code
+pattern = '{other_type}[\-{mx}]{joined}'
+
+[rows."SSEB6"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEB8"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEB10"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEB13"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEB16"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEB20"]
+source = "S1"
+page = "2019 US pp.614, 615"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBS8"]
+source = "S2"
+page = "2019 US pp.610, 611"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBS10"]
+source = "S2"
+page = "2019 US pp.610, 611"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBS13"]
+source = "S2"
+page = "2019 US pp.610, 611"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBS16"]
+source = "S2"
+page = "2019 US pp.610, 611"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBM8"]
+source = "S3"
+page = "2019 US pp.618, 619"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBM10"]
+source = "S3"
+page = "2019 US pp.618, 619"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBM13"]
+source = "S3"
+page = "2019 US pp.618, 619"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBM16"]
+source = "S3"
+page = "2019 US pp.618, 619"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"
+
+[rows."SSEBM20"]
+source = "S3"
+page = "2019 US pp.618, 619"
+status = "needs_review"
+note = "Printed block, rail and hole dimensions; end cap width and height scaled from the drawing, channel clearance is appearance"

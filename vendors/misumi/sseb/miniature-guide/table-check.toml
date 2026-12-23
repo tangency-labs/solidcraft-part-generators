@@ -1,0 +1,531 @@
+# The dimension tables of the three left pages. The key is the printed H; L is one cell with the shortest and longest length and the 2-block one.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 614
+row_page = 614
+pdf_page = 1
+key_template = "{H}"
+row_pattern = '(?:6|8|10|13|16|20)'
+key_header = "MX"          # one column left of H, so that the widest L cell, 100-700, falls into the L column
+region = [150, 212, 545, 352]
+header_y = [319, 335]
+body_y = [214, 316]
+key_x = [170, 188]
+shared_distance = 8
+body_x = [185, 545]
+[table.columns]
+"L_min" = "L"
+"W" = "W"
+"L1" = "L1"
+"B" = "B"
+"C" = "C"
+"S" = "S x"
+"L2" = "L2"
+"K" = "K"
+"Cb" = "Cb"
+"W1" = "W1"
+"W2" = "W2"
+"H1" = "H1"
+"Ca" = "Ca"
+"d1" = "d1"
+"F" = "F"
+"G" = "G"
+[table.value_templates]
+"L_min" = "{L_min}\u0152{L_max}({L_min2})"
+"S" = "{S} x {S_depth}"
+"d1" = "{d1} x {d2} x {h}"
+[table.rules.L_min]
+multiline = true
+[table.rules.C]
+empty_dash = "\u0160"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S2"
+page = 610
+row_page = 610
+pdf_page = 1
+key_template = "{H}"
+row_pattern = '(?:6|8|10|13|16|20)'
+key_header = "H"
+region = [190, 215, 545, 358]
+header_y = [330, 343]
+body_y = [218, 326]
+key_x = [192, 206]
+shared_distance = 8
+[table.columns]
+"L_min" = "L"
+"W" = "W"
+"L1" = "L1"
+"B" = "B"
+"S" = "S x"
+"L2" = "L2"
+"K" = "K"
+"Cb" = "Cb"
+"W1" = "W1"
+"W2" = "W2"
+"H1" = "H1"
+"Ca" = "Ca"
+"d1" = "d1"
+"F" = "F"
+"G" = "G"
+[table.value_templates]
+"L_min" = "{L_min}\u0152{L_max}({L_min2})"
+"S" = "{S} x {S_depth}"
+"d1" = "{d1} x {d2} x {h}"
+[table.rules.L_min]
+multiline = true
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S3"
+page = 618
+row_page = 618
+pdf_page = 1
+key_template = "{H}"
+row_pattern = '(?:6|8|10|13|16|20)'
+key_header = "H"
+region = [128, 196, 545, 318]
+header_y = [287, 302]
+body_y = [200, 284]
+key_x = [130, 146]
+shared_distance = 8
+[table.columns]
+"L_min" = "L"
+"W" = "W"
+"L1" = "L1"
+"B" = "B"
+"C" = "C"
+"S" = "S"
+"L2" = "L2"
+"K" = "K"
+"Cb" = "Cb"
+"W1" = "W1"
+"W2" = "W2"
+"H1" = "H1"
+"Ca" = "Ca"
+"d1" = "d1"
+"F" = "F"
+"G" = "G"
+[table.value_templates]
+"L_min" = "{L_min}\u0152{L_max}({L_min2})"
+"d1" = "{d1} x {d2} x {h}"
+[table.rules.L_min]
+multiline = true
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the block and H, made from two columns"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "block"
+reason = "the page of the row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L_max_high"
+reason = "printed in a note below the table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "mx"
+reason = "one cell shared by several rows, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "block_kg"
+reason = "printed in the mass table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "rail_kgm"
+reason = "printed in the mass table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "words of the alteration tables, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "modeled"
+reason = "words of the alteration tables, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "meaning"
+reason = "words of the alteration tables, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "blocks"
+reason = "words of the alteration tables, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "key"
+reason = "the page headings, not a table"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "name"
+reason = "the page headings, not a table"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "page2"
+reason = "the page headings, not a table"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/blocks.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "block"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "letter"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "points"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/greases.csv"
+column = "key"
+reason = "words of the p.608 table"
+
+[[unchecked]]
+csv = "data/greases.csv"
+column = "name"
+reason = "words of the p.608 table"
+
+[[unchecked]]
+csv = "data/greases.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/greases.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/greases.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "key"
+reason = "the p.608 table, checked for gaps and pitch in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "H"
+reason = "the p.608 table, checked for gaps and pitch in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "M"
+reason = "the p.608 table, checked for gaps and pitch in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "l_min"
+reason = "the p.608 table, checked for gaps and pitch in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "l_max"
+reason = "the p.608 table, checked for gaps and pitch in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/holes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "types that are refused, not dimensions"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "near"
+reason = "types that are refused, not dimensions"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "reason"
+reason = "types that are refused, not dimensions"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "offer"
+reason = "types that are refused, not dimensions"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "key"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "block"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "H"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "MC"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "cut"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "N"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "no_cut_L"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "L_min3"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "L_min4"
+reason = "printed in the alteration tables of the facing page, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/options.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "calculated from data/drawing.csv, checked in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "block"
+reason = "calculated from data/drawing.csv, checked in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "H"
+reason = "calculated from data/drawing.csv, checked in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cap_width"
+reason = "calculated from data/drawing.csv, checked in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cap_step"
+reason = "calculated from data/drawing.csv, checked in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "block"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "blocks"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "length"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "grade"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "preload"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "high_grade"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "selectable"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "configurable"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table, pinned in tests/test_misumi_sseb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
