@@ -201,7 +201,7 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "W",
+    "name": "dim_W",
     "expression": "8.4",
     "unit": "mm",
     "comment": "Spacer slot width"
@@ -600,11 +600,11 @@
     "name": "SpacerSlot1",
     "length": "slot_g+1",
     "width": "2*D1",
-    "height": "W",
+    "height": "dim_W",
     "corner": [
      "l+gap-1",
      "-D1",
-     "-W/2"
+     "-dim_W/2"
     ],
     "operation": "cut",
     "targets": [
@@ -617,11 +617,11 @@
    "params": {
     "name": "SpacerSlot2",
     "length": "slot_g+1",
-    "width": "W",
+    "width": "dim_W",
     "height": "2*D1",
     "corner": [
      "l+gap+T-slot_g",
-     "-W/2",
+     "-dim_W/2",
      "-D1"
     ],
     "operation": "cut",
@@ -1038,7 +1038,7 @@
      "gap",
      "T",
      "D1",
-     "W",
+     "dim_W",
      "slot_g",
      "A",
      "slit",
@@ -1070,7 +1070,7 @@
      "param:gap": "0",
      "param:T": "13.6",
      "param:D1": "45",
-     "param:W": "8.4",
+     "param:dim_W": "8.4",
      "param:slot_g": "7.3",
      "param:A": "14.5",
      "param:slit": "1.5",
@@ -1101,7 +1101,7 @@
      "param:gap": "0",
      "param:T": "15.4",
      "param:D1": "55",
-     "param:W": "10.4",
+     "param:dim_W": "10.4",
      "param:slot_g": "8.6",
      "param:A": "18.5",
      "param:slit": "1.8",

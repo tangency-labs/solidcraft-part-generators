@@ -201,7 +201,7 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "W",
+    "name": "dim_W",
     "expression": "10.4",
     "unit": "mm",
     "comment": "Spacer slot width"
@@ -438,11 +438,11 @@
     "name": "SpacerSlot1",
     "length": "slot_g+1",
     "width": "2*D1",
-    "height": "W",
+    "height": "dim_W",
     "corner": [
      "l+gap-1",
      "-D1",
-     "-W/2"
+     "-dim_W/2"
     ],
     "operation": "cut",
     "targets": [
@@ -455,11 +455,11 @@
    "params": {
     "name": "SpacerSlot2",
     "length": "slot_g+1",
-    "width": "W",
+    "width": "dim_W",
     "height": "2*D1",
     "corner": [
      "l+gap+T-slot_g",
-     "-W/2",
+     "-dim_W/2",
      "-D1"
     ],
     "operation": "cut",
@@ -602,7 +602,7 @@
      "gap",
      "T",
      "D1",
-     "W",
+     "dim_W",
      "slot_g"
     ],
     "features": []
@@ -624,7 +624,7 @@
      "param:gap": "1",
      "param:T": "14",
      "param:D1": "44.3",
-     "param:W": "10.4",
+     "param:dim_W": "10.4",
      "param:slot_g": "9"
     }
    }
@@ -645,7 +645,7 @@
      "param:gap": "1",
      "param:T": "17",
      "param:D1": "55",
-     "param:W": "13",
+     "param:dim_W": "13",
      "param:slot_g": "11"
     }
    }
@@ -666,7 +666,7 @@
      "param:gap": "1",
      "param:T": "25",
      "param:D1": "69",
-     "param:W": "15",
+     "param:dim_W": "15",
      "param:slot_g": "16.5"
     }
    }
@@ -687,7 +687,7 @@
      "param:gap": "0",
      "param:T": "13.6",
      "param:D1": "45",
-     "param:W": "10.1",
+     "param:dim_W": "10.1",
      "param:slot_g": "8.1"
     }
    }
@@ -708,7 +708,7 @@
      "param:gap": "0",
      "param:T": "15.4",
      "param:D1": "55",
-     "param:W": "12.8",
+     "param:dim_W": "12.8",
      "param:slot_g": "9.2"
     }
    }
@@ -729,7 +729,7 @@
      "param:gap": "0",
      "param:T": "17",
      "param:D1": "70",
-     "param:W": "16.2",
+     "param:dim_W": "16.2",
      "param:slot_g": "10.9"
     }
    }
