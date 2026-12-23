@@ -91,6 +91,20 @@ class SpecCheck(unittest.TestCase):
             self.assertTrue([r for r in check.evaluate(part, *measurement(bad)).rows if r[0] is False], field)
 
 
+    def test_the_old_hole_lengths_are_caught(self):
+        """Screw holes to the block center (9.5, 9, 9.5) and 4 mm pockets, as before 0.1.2."""
+        check = load_check()
+        part = cat.parse('HBLCR5-B')
+        old = {(2.3, 9, 9.5): (9.5, 9, 9.5), (9.5, 2.3, 9.5): (9.5, 9, 9.5), (9.5, 9, 2.3): (9.5, 9, 9.5),
+               (16.7, 9, 9.5): (15, 9, 9.5), (9.5, 9, 16.7): (9.5, 9, 15)}
+        for now, before in old.items():
+            with self.subTest(hole=now):
+                measured, faces = measurement(part)
+                moved = [f for f in faces if f.get('centroid') == list(now)]
+                self.assertEqual(len(moved), 1)
+                moved[0]['centroid'] = list(before)
+                self.assertEqual(len([r for r in check.evaluate(part, measured, faces).rows if r[0] is False]), 1)
+
     def test_a_hole_of_another_length_is_caught(self):
         check = load_check()
         part = cat.parse('HBLCR5-B')

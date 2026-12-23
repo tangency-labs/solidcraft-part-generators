@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "49f7c03087a5194384be47538300bd10fbab3cc1"
-sources_hash = "sha256:0ebab32bd23baf5983b0e86d8bb16bf0c086c84da44df5e418ceb7d755848531"
-method = "Rendered page 2703 (cited PDF, pinned sha256 matches) and enlarged the HBLCR5 bracket and cap views. Read every cell of data/ against the images. sources.toml had no dimension rows; this review added rows 1 to 7 for the data already committed, so a second reader has not checked their wording. No geometry was built. A second reader checked rows 1 to 7 against page 2703 before the first release, including which side faces carry the 10 mm access holes."
+commit = "98f568a9"
+sources_hash = "sha256:99a5cd556e4fcbf72506b66fae3ad6cef67c574f8b355623d57579949ba91bfc"
+method = "Rendered page 2703 (cited PDF, pinned sha256 matches) and enlarged the HBLCR5 bracket and cap views. Read every cell of data/ against the images. sources.toml had no dimension rows; this review added rows 1 to 7 for the data already committed, so a second reader has not checked their wording. No geometry was built. A second reader checked rows 1 to 7 against page 2703 before the first release, including which side faces carry the 10 mm access holes. Version 0.1.2: row 7 and the new row 8 read again from the page."
 
 [[row]]
 id = 1
@@ -39,9 +39,9 @@ note = "p.2703 material table: HBLCR5 (1) AG40A Zinc Alloy, (2) Polyamide; the h
 [[row]]
 id = 7
 verdict = "agree"
-note = "Appearance: the views show pocket, holes, hollow and feet without positions or depths; data/appearance.csv marks its three rows approximate."
+note = "Read again for 0.1.2: hole positions and the solid block in place of the hollow casting are not printed; data/appearance.csv keeps the positions only and marks them approximate."
 
 [[row]]
 id = 8
-verdict = "pending"
-note = "Added with version 0.1.2 by the writer of the fix. Rows 7 and 8 and data/scaled.csv have not had a second reading; sources_hash is left as it was until they have."
+verdict = "agree"
+note = "Second reading of 0.1.2, measured from the page vectors before reading the writer's numbers, each scaled by the printed dimension in its direction: top face, rim of the 10 mm hole, 2.39 to 2.45; edges of the open side 2.40 to 2.51; the other 10 mm hole 2.90; Front Side top hole 2.50 (view scale 1.05, taken from its 10 mm hole). Smallest, rounded down: 2.3. The holes are blind in the solid block; the hollow is declared not modeled. A test moves each hole floor back to its old place and the check fails."

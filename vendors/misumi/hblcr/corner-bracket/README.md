@@ -10,8 +10,10 @@ count). The product table (mass 25 g, screw BCB5-15, 3 screws, allowable load 67
 catalog text by `tools/table-check`; the drawing labels are not table cells.
 
 Scaled from the drawing, not printed: the wall, 2.3 mm, which is how long each of the five holes is (`data/scaled.csv`).
-The Back Side view shows 2.35 to 2.9 mm at the top face, the edges of the open side and the other 10 mm hole; the smallest
-is taken, rounded down. The wall behind the screw hole facing the open side is not drawn and is taken to be the same.
+The drawing shows 2.35 to 2.9 mm: on the Back Side view at both 10 mm holes and at the edges of the open side, on the Front
+Side view at its top hole. The smallest is taken, rounded down. The wall behind the screw hole facing the open side is not
+drawn and is taken to be the same. Measure the bracket before choosing a screw length: the model is solid behind each hole,
+where the real casting is hollow.
 
 Appearance, approximate (never dimension-checked): hole positions (face centers), and the solid block itself, which stands
 in for the hollow casting.
