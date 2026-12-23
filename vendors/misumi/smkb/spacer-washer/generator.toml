@@ -1,0 +1,120 @@
+id = "misumi.smkb.spacer-washer"
+name = "MISUMI spacers, thin and hollow collars, slotted and shaped washers (SMKB, TASC, SGP, STPG, WL, KWS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WLHS10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Spacer", "Collar", "Hollow collar", "Slotted washer", "Shaped washer", "SMKB", "TASC", "SGP", "STPG", "WL", "KWS"]
+keywords = ["spacer", "collar", "sleeve", "washer", "slotted hole washer", "pipe spacer", "thin-walled collar"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "smkb-tube"
+generator  = "smkb-tube"
+pattern    = '^(?P<type>SMKB|TASC)(?P<rest>\d(?:\.\d)?(?:-\d(?:\.\d)?)?-\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SMKB2.6-10", "TASC1-0.5-3.0"]
+negative_examples = ["SMKB3", "TASC1"]
+
+[[declares.matches]]
+id         = "smkb-hollow-collar"
+generator  = "smkb-hollow-collar"
+pattern    = '^(?P<type>SGPBB|SGP|STPGHB|STPGH|STPGB|STPG)(?P<rest>\d{1,2}A-\d{1,3}(?:\.\d)?(?:-LKC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SGP6A-45.0", "STPGHB40A-200-LKC"]
+negative_examples = ["SGP6-45", "SGP6A"]
+
+[[declares.matches]]
+id         = "smkb-slot-washer"
+generator  = "smkb-slot-washer"
+pattern    = '^(?P<type>WL[MS])(?P<rest>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["WLM5", "WLS12"]
+negative_examples = ["WLM", "WL5"]
+
+[[declares.matches]]
+id         = "smkb-pilot-washer"
+generator  = "smkb-pilot-washer"
+pattern    = '^(?P<type>WLH[MS])(?P<rest>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["WLHS4", "WLHM12"]
+negative_examples = ["WLHS", "WLH4"]
+
+[[declares.matches]]
+id         = "smkb-kws-a"
+generator  = "smkb-kws-a"
+pattern    = '^(?P<type>KWS[CBMS])(?P<rest>-A-D\d{2}(?:\.\d)?-V\d{1,2}(?:\.0)?-T\d{1,2}(?:\.\d)?(?:-HH)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["KWSB-A-D29-V10-T3-HH", "KWSS-A-D12.5-V4-T3.0"]
+negative_examples = ["KWSB-A-D20", "KWS-A-D20-V5-T3"]
+
+[[declares.matches]]
+id         = "smkb-kws-b"
+generator  = "smkb-kws-b"
+pattern    = '^(?P<type>KWS[CBMS])(?P<rest>-B-D\d{2}(?:\.\d)?-V\d{1,2}(?:\.0)?-X\d{1,2}(?:\.\d)?-T\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["KWSB-B-D12.0-V5-X5.0-T3.0"]
+negative_examples = ["KWSB-B-D20", "KWS-B-D20-V5-T3"]
+
+[[declares.matches]]
+id         = "smkb-kws-c"
+generator  = "smkb-kws-c"
+pattern    = '^(?P<type>KWS[CBMS])(?P<rest>-C-D\d{2}(?:\.\d)?-V\d{1,2}(?:\.0)?-X\d{1,2}(?:\.\d)?-T\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["KWSM-C-D20-V5-X12-T3"]
+negative_examples = ["KWSB-C-D20", "KWS-C-D20-V5-T3"]
+
+[[declares.matches]]
+id         = "smkb-kws-d"
+generator  = "smkb-kws-d"
+pattern    = '^(?P<type>KWS[CBMS])(?P<rest>-D-D\d{2}(?:\.\d)?-V\d{1,2}(?:\.0)?-X\d{1,2}(?:\.\d)?-T\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["KWSC-D-D30-V5-X12-T5"]
+negative_examples = ["KWSB-D-D20", "KWS-D-D20-V5-T3"]
+
+[[declares.matches]]
+id         = "smkb-kws-e"
+generator  = "smkb-kws-e"
+pattern    = '^(?P<type>KWS[CBMS])(?P<rest>-E-D\d{2}(?:\.\d)?-V\d{1,2}(?:\.0)?-X\d{1,2}(?:\.\d)?-T\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["KWSS-E-D30-V5-X8-T3"]
+negative_examples = ["KWSB-E-D20", "KWS-E-D20-V5-T3"]
+
+[inputs]
+part_type = { choices = ["SMKB", "TASC", "SGP", "SGPBB", "STPG", "STPGB", "STPGH", "STPGHB", "WLM", "WLS", "WLHM", "WLHS", "KWSC", "KWSB", "KWSM", "KWSS"] }
+
+[guarantee]
+not_guaranteed = [
+  "Toleranced diameters are drawn at the middle of their printed limits (D, V and D1 of TASC, WL and KWS as sources.toml says); every other size at its nominal value. A real part may lie anywhere inside the limits.",
+  "Chamfers printed as 'or less' (TASC C0.2, KWS C0.5) are not drawn: the edges are sharp.",
+  "The weld seam inside SGP and STPG collars (and TASC, where the bead is removed) is not drawn: no place or size of it is dimensioned.",
+  "SMKB has no printed chamfer and none is drawn; the page warns that its roundness may be slightly deformed.",
+  "2-C0.5 of the slotted washers is drawn on the two edges of D; the edges of the slot and of the pilot D1 are sharp.",
+  "The direction of a slot, flat or offset hole in space is a convention of this model; a washer can be turned over.",
+  "Tolerances, the LKC and HH alterations (length tolerance, hardness), surface roughness, material and surface treatment do not change the shape and are never checked. The pages print no weight, so there is no mass check."
+]

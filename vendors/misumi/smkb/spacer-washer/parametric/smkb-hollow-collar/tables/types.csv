@@ -1,0 +1,7 @@
+key,family,material,surface,column,page
+SGP,hollow,SGP,none printed,sgp,2321
+SGPBB,hollow,SGP,black oxide,sgp,2321
+STPG,hollow,STPG370 (Sch40),none printed,stpg,2321
+STPGB,hollow,STPG370 (Sch40),black oxide,stpg,2321
+STPGH,hollow,STPG370 (Sch80),none printed,stpgh,2321
+STPGHB,hollow,STPG370 (Sch80),black oxide,stpgh,2321

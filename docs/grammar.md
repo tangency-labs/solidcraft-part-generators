@@ -829,3 +829,22 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.smkb.spacer-washer
+
+Spacers, collars and washers. Source: MISUMI FA catalog 2019 US, pp.2320 and 2321.
+
+| Code | Fields | Source |
+| --- | --- | --- |
+| `SMKB{No}-{L}` | No 2, 2.6, 3, 4, 5, 6, 8, 10; L from the lengths printed for the No | p.2321 |
+| `TASC{V}-{t}-{L}` | V 1, 1.5, 2, 2.5, 3, 3.5, 4, 5; t 0.5 or 1; L 3.0 to 20.0 in 0.5 steps | p.2321 |
+| `{type}{No}-{L}[-LKC]` | SGP, SGPBB, STPG, STPGB, STPGH, STPGHB; No 6A to 40A; L in 0.5 steps in the range printed for the No | p.2321 |
+| `WLM{No}`, `WLS{No}` | 3, 4, 5, 6, 8, 10, 12 | p.2320 |
+| `WLHM{No}`, `WLHS{No}` (with pilot) | 4, 5, 6, 8, 10, 12 | p.2320 |
+| `{type}-{shape}-D{D}-V{V}[-X{X}]-T{T}[-HH]` | KWSC, KWSB, KWSM, KWSS; shape A to E (A has no X); D 10.0 to 20.5 in 0.5 steps or 21 to 50; V 3 to 30; X 4.0 to 48.0; T 3.0 to 10.0; HH for KWSB and KWSC in shape A | p.2320 |
+
+Shape limits (p.2320): A (D-V)/2 at least 3. B V/2+2 to D/2-1 for X. C V+4 to D-2. D X at least V+2 and at most D-V-3, V at most D/2-4. E V at most D/2-4,
+X at most (D-V)/2-1.5.
+
+Refused: every value the pages do not print (the refusal names the printed list or range, and the near code where there is one). A missing
+hyphen is answered with the code.
