@@ -1,0 +1,186 @@
+format = "solidcraft-generator/2"
+id = "mbwac-idler"
+name = "MISUMI round belt idlers, double groove (MBXAC, MBXS)"
+license = "CC0-1.0"
+model = "idler.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MBXAC", "MBXS", "MBXA"] }    # the last one is refused: no table lists it
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."15-1.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."20-1.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."30-1.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."20-1.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."30-1.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."40-1.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."45-1.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."23-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."28-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."30-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."40-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."45-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."48-2.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."28-2.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."40-2.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."50-2.6"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."28-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."38-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."48-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."50-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."60-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."75-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."100-3.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."50-4.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."60-4.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."100-4.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."60-5.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."100-5.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"
+
+[rows."140-5.1"]
+source = "S1"
+page = "2019 US p.1331"
+status = "needs_review"
+note = "Printed row; groove pair centered in T as drawn"

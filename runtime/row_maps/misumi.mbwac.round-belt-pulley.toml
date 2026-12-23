@@ -1,0 +1,43 @@
+# Row names are <P.D.>-<R>. The outside is D1 on the pulley and D on the idler; the groove bottom D2 on the pulley and D1 on the idler.
+# A row holds the smallest printed bore; the code reader sends the ordered one.
+[[rows]]
+designs = ["pulley"]
+data = "pulleys.csv"
+key = "{PD}-{R}"
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+pd_code = 'PD'
+r_code = 'R'
+bore_code = 'bore_min'
+bore = 'bore_min'
+rim_d = 'D1'
+root_d = 'D2'
+groove_r = 'R'
+groove_s = 'S'
+hub_d = 'D'
+total_l = 'L'
+hub_b = 'B'
+screw_l = 'l'
+screw_m = 'thread(M)'
+pilot = 'tap.pilot'
+
+[[rows]]
+designs = ["idler"]
+data = "idlers.csv"
+key = "{PD}-{R}"
+[rows.values]
+pd_code = 'PD'
+r_code = 'R'
+rim_d = 'D'
+root_d = 'D1'
+groove_r = 'R'
+groove_s = 'S'
+total_t = 'T'
+seat_d = 'P'
+opening_d = 'dh'
+bore_d = 'd'
+bearing_b = 'B'
+side_c = 'C'

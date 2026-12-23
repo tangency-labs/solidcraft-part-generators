@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fa352e022ccbf42ba9ee3ade480c43cad094f941e0e02d60e46a529b44f8b825"
+catalogue = "MISUMI FA catalog 2019 US: Pulleys for Round Belts, Double; Idlers for Round Belts, Double"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1330.pdf"
+pages = "1330 (left page of the PDF, pulleys) and 1331 (right page, idlers); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Pulleys: R, bore range, S, D, D1, D2, L, l, B, M, set screw length and round belt diameter of the 29 sizes P.D. 15 to 140"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1330 table"
+status = "published"
+note = "data/pulleys.csv. Merged cells are read by the painted cell lines. L = 3.8 + 4 R + B, S = 2 R + 1.8, D1 = P.D. + 2 and D2 = P.D. + 0.2 - 2 R hold in every row."
+
+[[dimension]]
+id = 2
+item = "Idlers: R, S, d, P, dh, D, D1, T, B, C, bearing number and round belt diameter of the 29 sizes P.D. 15 to 140"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1331 table"
+status = "published"
+note = "data/idlers.csv. Two columns are headed D: the first is the bearing bore, d in the drawing, the second the outside. T = B + 2 C, D = P.D. + 2 and D1 = P.D. + 0.2 - 2 R hold in every row."
+
+[[dimension]]
+id = 3
+item = "Types, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1330 and 1331, tables beside the drawings"
+status = "published"
+note = "data/types.csv. The alteration examples print MBWA40 and MBXA40, types that no table lists (data/not_offered.csv)."
+
+[[dimension]]
+id = 4
+item = "Rims 1 mm outside the grooves (pulley), 1.8 mm between the grooves, arc centers 0.1 mm outside the pitch line"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1330 and 1331 drawings"
+status = "labelled"
+note = "data/drawing.csv. The side of the 0.1 follows from the table: D2/2 + R = P.D./2 + 0.1 in all 29 pulley rows, and D1/2 + R in all 29 idler rows. The drawing's two lines are schematic: its P.D. arrow reaches the line the arcs are drawn centered on; the table is followed."
+
+[[dimension]]
+id = 5
+item = "Outside after the DC alteration: P.D. + 0.8, 1.2, 1.6, 1.8 for R 1.1, 1.6, 2.1, 2.6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1330 and 1331, Alterations"
+status = "published"
+note = "data/dc.csv. It replaces D1 of the pulley and D of the idler; the larger radii are not offered with it."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><P.D.>-<R>-P<bore> (MBWS30-1.6-P5) and <type><P.D.>-<R> (MBXS30-1.6), with -DC at the end for the alteration"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1330 and 1331, Part Number Example and Alterations"
+status = "published"
+note = "Read by the checker in src/ and by the two generator.rhai."
+
+[[dimension]]
+id = 7
+item = "Sides: pulley hub, set screw holes at the end opposite the grooves, one hole up and one away from the viewer (in the far wall of the sectioned side view); idler retaining ring left of the bearing, shoulder with dh right of it"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1330 and 1331 side views"
+status = "labelled"
+note = "The left end face of each drawing is x = 0 in the model, up is +Z and the viewer is at -Y."
+
+[[dimension]]
+id = 8
+item = "Groove pair in the middle of T (idler)"
+value = ""
+source = ["S1"]
+source_text = "drawn centered; not a printed dimension"
+page = "1331 drawing"
+status = "approximate"
+note = "Never checked."
+
+[[dimension]]
+id = 9
+item = "Tap drill M3 2.5, M4 3.3, M5 4.2"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "1330 table, M"
+status = "approximate"
+note = "data/tap.csv; appearance, never checked."

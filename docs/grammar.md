@@ -80,6 +80,22 @@ drawing on the page), and a hole written for the other side.
 Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
 S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
+## misumi.mbwac.round-belt-pulley
+
+`<type><P.D.>-<R>-P<bore>[-DC]` for a double groove round belt pulley, for example `MBWS30-1.6-P5`, and `<type><P.D.>-<R>[-DC]` for the idler, for
+example `MBXS30-1.6`. Source: MISUMI FA catalog 2019 US, pp.1330-1331.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MBWAC, MBWS (pulley); MBXAC, MBXS (idler) | type tables |
+| R | 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 | size tables |
+| P.D. | the pitch diameters listed for that R, for example 20, 30, 40, 45 for 1.6 | size tables |
+| bore | pulley only: whole mm inside the range printed for the size | p.1330 size table |
+| DC | outside cut to P.D. + 0.8, 1.2, 1.6 or 1.8; R 1.1, 1.6, 2.1 and 2.6 only | Alterations |
+
+Refused: a size or bore that is not listed (with the printed list or range), DC on the larger radii, any other suffix, a bore on an idler, and the types
+MBWA and MBXA, which only the alteration examples print (the answer names the MBWAC or MBXAC code).
+
 ## misumi.cpf.set-screw-coupling
 
 `CPF<D>-<d1>-<d2>` for a sleeved set screw coupling, for example `CPF20-10-10` or `CPF25-LDC7.6-RDC9.1`. Source: MISUMI FA catalog 2019 US, p.1120.

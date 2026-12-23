@@ -121,8 +121,7 @@ def failed(code, **kw):
 
 
 def codes():
-    lines = (GEN.dir / 'codes.txt').read_text().splitlines()
-    return [c for c in lines if c and c[0] not in '#!'], [c[1:] for c in lines if c.startswith('!')]
+    return [c.code for c in GEN.codes() if c.valid], [c.code for c in GEN.codes() if not c.valid]
 
 
 class Printed(unittest.TestCase):

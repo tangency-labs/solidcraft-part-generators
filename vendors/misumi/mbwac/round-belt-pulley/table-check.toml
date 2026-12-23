@@ -1,0 +1,714 @@
+# The two size tables of the spread: pulleys on the left page (p.1330), idlers on the right page (p.1331). A pitch diameter stands under
+# several radii, so every radius is a table of its own between the ruled lines of its cell in column R. Nearly all columns have merged cells.
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "1.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [484.3, 512.4]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "1.6" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [446.9, 484.3]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "2.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [390.7, 446.9]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "2.6" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [362.7, 390.7]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "3.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [297.1, 362.7]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "4.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [269.1, 297.1]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/pulleys.csv"
+source = "S1"
+page = 1330
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "5.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [95, 115]
+header_y = [515, 526]
+body_y = [241.0, 269.1]
+region = [50, 238, 600, 540]
+body_x = [95, 540]
+merged_columns = ["R", "bore_min", "bore_max", "S", "D", "D1", "D2", "L", "l", "B", "M", "screw_length", "belt"]
+shared_distance = 200
+[table.header_x]
+l = [399, 403]
+[table.columns]
+R = "R"
+bore_min = "P (H7) 1 mm Increment"
+bore_max = "P (H7) 1 mm Increment"
+S = "S"
+D = "D"
+D1 = "D1"
+D2 = "D2"
+L = "L"
+l = "l"
+B = "B"
+M = "M"
+screw_length = "Set Screws"
+belt = "Dia."
+[table.value_templates]
+screw_length = "{M} x {screw_length}"
+[table.rules]
+bore_min = { range_part = "min" }
+bore_max = { range_part = "max" }
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "1.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [486.5, 514.6]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "1.6" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [449.1, 486.5]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "2.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [392.9, 449.1]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "2.6" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [364.8, 392.9]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "3.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [299.3, 364.8]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "4.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [271.2, 299.3]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[table]]
+csv = "data/idlers.csv"
+source = "S1"
+page = 1331
+pdf_page = 1
+key_template = "{PD}"
+row_filter = { R = "5.1" }
+row_pattern = '[0-9]+'
+key_header = "P. D ."
+key_x = [695, 715]
+header_y = [516, 526]
+body_y = [243.2, 271.2]
+region = [640, 238, 1110, 540]
+body_x = [695, 1110]
+merged_columns = ["R", "S", "d", "P", "dh", "D", "D1", "T", "B", "C", "bearing", "belt"]
+shared_distance = 200
+[table.header_x]
+d = [798, 801]
+D = [894, 897]
+[table.columns]
+R = "R"
+S = "S"
+d = "d"
+P = "P"
+dh = "dh"
+D = "D"
+D1 = "D1"
+T = "T"
+B = "B"
+C = "C"
+bearing = "Bearing"
+belt = "Dia."
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "key"
+reason = "the text of the Alterations box, not a ruled size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "design"
+reason = "the text of the Alterations box, not a ruled size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "R"
+reason = "the text of the Alterations box, not a ruled size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "above_pd"
+reason = "the text of the Alterations box, not a ruled size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dc.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "labels of the drawing, not a table cell; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "labels of the drawing, not a table cell; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "labels of the drawing, not a table cell; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/idlers.csv"
+column = "key"
+reason = "P.D. and R of the row joined; the row map and tests/test_misumi_mbwac.py use it"
+
+[[unchecked]]
+csv = "data/idlers.csv"
+column = "PD"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/idlers.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/idlers.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/idlers.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "key"
+reason = "the alteration examples, not a size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "type"
+reason = "the alteration examples, not a size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "meaning"
+reason = "the alteration examples, not a size table; pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_offered.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pulleys.csv"
+column = "key"
+reason = "P.D. and R of the row joined; the row map and tests/test_misumi_mbwac.py use it"
+
+[[unchecked]]
+csv = "data/pulleys.csv"
+column = "PD"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/pulleys.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pulleys.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/pulleys.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "usual tap drill, not printed on the page; never checked"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pilot"
+reason = "usual tap drill, not printed on the page; never checked"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "meaning"
+reason = "usual tap drill, not printed on the page; never checked"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type, material and accessory notes, read by eye; the types are pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "type, material and accessory notes, read by eye; the types are pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type, material and accessory notes, read by eye; the types are pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type, material and accessory notes, read by eye; the types are pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessory"
+reason = "type, material and accessory notes, read by eye; the types are pinned in tests/test_misumi_mbwac.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
