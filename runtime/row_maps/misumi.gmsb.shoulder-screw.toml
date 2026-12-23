@@ -1,0 +1,48 @@
+[[rows]]
+designs = ["gmsb-socket-head"]
+match = "(?:GMSB|LMSB|FMSB)-.+"
+data = "sizes.csv"
+key = "{family}-{D}"
+[rows.values]
+shaft_d = "D"
+head_a = "A"
+e_len = "E"
+sock_b = "B"
+sock_c = "C"
+m_d = "M"
+full = "1 if D == M else 0"
+stud_thread = "0 if D == M else M"
+shank_thread = "M if D == M else 0"
+
+[[rows]]
+designs = ["gmsb-socket-head"]
+match = "GDMSB-.+"
+data = "config-threads.csv"
+key = "{size}-{M}"
+[rows.join.head]
+data = "sizes.csv"
+key = "{family}-{D}"
+find = "{size}"
+[rows.values]
+shaft_d = "head.D"
+head_a = "head.A"
+e_len = "head.E"
+sock_b = "head.B"
+sock_c = "head.C"
+m_d = "M"
+full = "1 if D == M else 0"
+stud_thread = "0 if D == M else M"
+shank_thread = "M if D == M else 0"
+
+# collar_d: the page prints D + 4 for the collar (data/drawing.csv collar_add).
+[[rows]]
+designs = ["gmsb-knurled-head"]
+data = "sizes.csv"
+key = "{family}-{D}"
+[rows.values]
+shaft_d = "D"
+head_a = "A"
+e_len = "E"
+collar_d = "D + 4"
+m_d = "M"
+stud_thread = "M"
