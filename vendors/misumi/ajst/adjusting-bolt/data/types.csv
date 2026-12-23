@@ -1,0 +1,24 @@
+key,family,head,thread,material,surface,source,page,status
+AJST,AJST,hexagon head,coarse,1045 carbon steel or equivalent,black oxide,S1,1710,published
+AJSTM,AJST,hexagon head,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1710,published
+AJSTS,AJST,hexagon head,coarse,304 stainless steel,none printed,S1,1710,published
+AJSTF,AJST,hexagon head,fine,1045 carbon steel or equivalent,black oxide,S1,1710,published
+AJSTMF,AJST,hexagon head,fine,1045 carbon steel or equivalent,electroless nickel plating,S1,1710,published
+AJSTFS,AJST,hexagon head,fine,304 stainless steel,none printed,S1,1710,published
+AJSTC,AJSTC,hexagon head and a short neck,coarse,1045 carbon steel or equivalent,black oxide,S1,1710,published
+AJSTCM,AJSTC,hexagon head and a short neck,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1710,published
+AJSTCS,AJSTC,hexagon head and a short neck,coarse,304 stainless steel,none printed,S1,1710,published
+AJSTCF,AJSTC,hexagon head and a short neck,fine,1045 carbon steel or equivalent,black oxide,S1,1710,published
+AJSTCMF,AJSTC,hexagon head and a short neck,fine,1045 carbon steel or equivalent,electroless nickel plating,S1,1710,published
+AJSTCFS,AJSTC,hexagon head and a short neck,fine,304 stainless steel,none printed,S1,1710,published
+AJSTR,AJSTR,hexagon head with a hex socket,coarse,1045 carbon steel or equivalent,black oxide,S1,1711,published
+AJSTMR,AJSTR,hexagon head with a hex socket,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1711,published
+AJSTSR,AJSTR,hexagon head with a hex socket,coarse,304 stainless steel,none printed,S1,1711,published
+AJKTN,AJKTN,knurled knob with a hex socket,coarse,1045 carbon steel or equivalent,black oxide,S1,1711,published
+AJKTNM,AJKTN,knurled knob with a hex socket,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1711,published
+AJKTNS,AJKTN,knurled knob with a hex socket,coarse,304 stainless steel,none printed,S1,1711,published
+AJKTNF,AJKTN,knurled knob with a hex socket,fine,1045 carbon steel or equivalent,black oxide,S1,1711,published
+AJKTNMF,AJKTN,knurled knob with a hex socket,fine,1045 carbon steel or equivalent,electroless nickel plating,S1,1711,published
+AJSTK,AJSTK,thin knurled knob,coarse,1045 carbon steel or equivalent,black oxide,S1,1711,published
+AJSTKM,AJSTK,thin knurled knob,coarse,1045 carbon steel or equivalent,electroless nickel plating,S1,1711,published
+AJSTKS,AJSTK,thin knurled knob,coarse,304 stainless steel,none printed,S1,1711,published
