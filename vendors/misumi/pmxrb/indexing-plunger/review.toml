@@ -63,17 +63,24 @@ note = "No view shows the lever width; approximate and never checked. The list o
 
 [[holes]]
 codes = '(PMXRB|PMXRM|PMXPB|PMXPM|PMXSR|PXSR)\d+'
-holes = 0
+holes = 1
 source = "S1"
 page = "1770-1771"
-note = "no hole shows: pins fill their bores and the lock nut sits on the thread"
+note = "the bore of the lock nut on the thread; the pin in the body is not an open bore"
 
 [[holes]]
-codes = 'S?PXVBK?\d+-\d+'
+codes = 'S?PXVB\d+-\d+'
 holes = 0
 source = "S1"
 page = "1770"
-note = "no hole shows: the pin fills the body bore and any lock nut sits on the thread"
+note = "no lock nut; the pin fills the body and no hole shows"
+
+[[holes]]
+codes = 'S?PXVBK\d+-\d+'
+holes = 1
+source = "S1"
+page = "1770"
+note = "the bore of the lock nut on the thread; the pin in the body is not an open bore"
 
 [[holes]]
 codes = 'PXSPL?6'
