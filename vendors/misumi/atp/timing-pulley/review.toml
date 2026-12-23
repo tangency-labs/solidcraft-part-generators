@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "c4addd872f610fab061608bfc13d05b090c3576b"
+sources_hash = "sha256:25a1868d59d881f4434ae332f6ceaddd1e42d6b6c97f09c42cff0ed960eef572"
+method = "Second agent read the 2019 US pp.1360-1361 spread (rendered page and positioned text) before the writer's notes, then compared every table. The recorded file hash did not match the cited URL and was replaced after comparing the two files' text."
+
+[[row]]
+id = 0
+verdict = "agree"
+note = "PD, OD, D, F, E for 25 tooth counts read on the page; PD = 12.7z/pi and OD = PD - 1.372 hold except PD at 24 teeth, printed 97.01 where the formula gives 97.02 (kept as printed; not used by the model)"
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "A, W, L per width and H 11/14 as printed"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "bore, Z, Q/R ranges compared with the page text: no differences; P at 19 teeth B-D prints 12-38"
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "Z - d >= 2 is printed for V only; F now asks only Z > d. Other limits as printed"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "t1.6 and note *1 2.0 for 38-50 teeth"
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "table is headed P / N / C: not applied to PU, which is now refused"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "inch letters as on p.1361"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "seven types, materials and finishes"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "not printed; appearance"
