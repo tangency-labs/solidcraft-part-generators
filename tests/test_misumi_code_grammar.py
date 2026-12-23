@@ -77,6 +77,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.sfa.stepped-shaft', 'SFAR20300-NWC', 'SFAR20-300-NWC'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS36-0.5', 'CIMRS3-6-0.5'),
                 ('misumi.lbnr.nut-washer-shim', 'CIMRS3-60.5', 'CIMRS3-6-0.5'),
+                ('misumi.abg.angular-housing', 'ABGC7005R-100', 'ABGC7005-R-100'),
+                ('misumi.abg.angular-housing', 'ABGC7005-R100', 'ABGC7005-R-100'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),

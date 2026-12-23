@@ -1,0 +1,383 @@
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1014
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '70[0-1][0-9]'
+key_header = "Bearing No."
+region = [50, 45, 540, 156]
+header_y = [145.5, 150]
+body_y = [45, 135]
+key_x = [100, 135]
+shared_distance = 60
+merged_columns = ["H", "D2", "T", "E", "PCD", "d1", "d2", "H1", "b1", "b2"]
+anchors = ["L", "B", "Ball Bearing", "1g6"]
+[table.columns]
+"d" = "d"
+"D" = "D"
+"b1" = "b1"
+"b2" = "b2"
+"H" = "H"
+"D2" = "D2"
+"T" = "T"
+"dh" = "dh"
+"E" = "E"
+"PCD" = "PCD"
+"d1" = "d1"
+"d2" = "d2"
+"H1" = "H1"
+[table.header_x]
+"d" = [197, 209]
+"D" = [212, 217]
+"b1" = [267, 279]
+"b2" = [282, 294]
+"H" = [336, 348]
+"D2" = [350, 362]
+"T" = [365, 377]
+"dh" = [378, 390]
+"E" = [393, 405]
+"PCD" = [461, 473]
+"d1" = [482, 494]
+"d2" = [502, 514]
+"H1" = [522, 534]
+
+[[table]]
+csv = "data/covers.csv"
+source = "S1"
+page = 1015
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '70[0-1][0-9]'
+key_header = "No."
+region = [605, 550, 1110, 670]
+header_y = [650, 663]
+body_y = [552, 646]
+key_x = [605, 635]
+shared_distance = 60
+merged_columns = ["D2", "T1", "T2", "PCD", "d3", "d4", "t2", "d5", "S1", "S2", "St", "Ra", "Rb", "Rt", "r"]
+anchors = ["Oil Seal", "O-Ring"]
+[table.columns]
+"D" = "D"
+"D2" = "D2"
+"dh" = "dh"
+"T1" = "T1"
+"T2" = "T2"
+"PCD" = "PCD"
+"d3" = "d3"
+"d4" = "d4"
+"t2" = "t2"
+"d5" = "d5"
+"S1" = "S1"
+"S2" = "S2"
+"St" = "St"
+"Ra" = "Ra"
+"Rb" = "Rb"
+"Rt" = "Rt"
+"r" = "r"
+[table.header_x]
+"D" = [633, 647]
+"D2" = [650, 664]
+"dh" = [666, 680]
+"T1" = [683, 697]
+"T2" = [700, 714]
+"PCD" = [721, 735]
+"d3" = [743, 757]
+"d4" = [760, 774]
+"t2" = [778, 792]
+"d5" = [814, 828]
+"S1" = [852, 866]
+"S2" = [869, 883]
+"St" = [887, 901]
+"Ra" = [942, 956]
+"Rb" = [965, 979]
+"Rt" = [988, 1002]
+"r" = [1011, 1025]
+
+[[table]]
+csv = "data/inner.csv"
+source = "S1"
+page = 1015
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '70[0-1][0-9]'
+key_header = "No."
+region = [605, 410, 855, 520]
+header_y = [509, 514]
+body_y = [412, 505]
+key_x = [605, 635]
+shared_distance = 60
+merged_columns = ["collar_od", "collar_t", "spacer_od"]
+anchors = ["Thickness (l)"]
+[table.columns]
+"collar_od" = "collar_od"
+"collar_id" = "collar_id"
+"collar_t" = "collar_t"
+"spacer_od" = "spacer_od"
+"spacer_id" = "spacer_id"
+[table.header_x]
+"collar_od" = [639, 665]
+"collar_id" = [674, 700]
+"collar_t" = [705, 731]
+"spacer_od" = [742, 768]
+"spacer_id" = [779, 805]
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L_short"
+reason = "two values under one header L; typed from the page in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "L_long"
+reason = "two values under one header L; typed from the page in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D_upper"
+reason = "merged tolerance cell printed over two lines"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D1"
+reason = "its tolerance is printed in the neighboring column without a header of its own; typed from the page in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "B"
+reason = "the zero of the D H7 tolerance cell lies in the span of this column; typed from the page in tests/test_misumi_abg.py, and b1 and b2 follow from it"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "dg"
+reason = "bearing number of the deep groove bearing; text, stated only"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D1_upper"
+reason = "tolerance printed over two lines"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D1_lower"
+reason = "tolerance printed over two lines"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "seal"
+reason = "accessory part number, stated only"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "oring"
+reason = "accessory part number, stated only"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "screw"
+reason = "screw size text"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "screw_d"
+reason = "the diameter in the screw size text"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/covers.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/inner.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/inner.csv"
+column = "spacer_less"
+reason = "printed as L-38 to L-64; checked against the other columns in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/inner.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/inner.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/inner.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table above the drawings"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table above the drawings"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table above the drawings"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screws"
+reason = "printed in the type table above the drawings"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels, not a table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, not a table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels, not a table"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "key"
+reason = "vector line positions of the figures, not printed"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "feature"
+reason = "vector line positions of the figures, not printed"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "points"
+reason = "vector line positions of the figures, not printed"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/figures.csv"
+column = "status"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "tap_short"
+reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "tap_long"
+reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "s_recess"
+reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "r_wall"
+reason = "scaled from the drawing; recomputed in tests/test_misumi_abg.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation"

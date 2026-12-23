@@ -1,0 +1,43 @@
+id = "misumi.abg.angular-housing"
+name = "MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ABGC7005-R-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Angular contact bearings with housing", "Bearing housing", "Spindle bearing unit", "ABGC", "ABGCB"]
+keywords = ["angular contact bearing", "bearing with housing", "back-to-back", "spindle housing", "bearing holder", "flanged bearing housing", "7005"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "angular-housing"
+generator  = "angular-housing"
+pattern    = '^(?P<type>ABGCB|ABGC)(?P<number>\d{4})-(?P<cover>[NSR])-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", number = "{number}", cover = "{cover}", length = "{length}" }
+examples          = ["ABGC7005-R-100", "ABGCB7010-S-250"]
+negative_examples = ["ABGC7005-R", "ABGC7005-100", "BGBK7005-N-100"]
+
+[inputs]
+part_type = { choices = ["ABGC", "ABGCB"] }
+cover = { choices = ["N", "S", "R"] }
+length = { min = 60, max = 250 }
+
+[guarantee]
+not_guaranteed = [
+  "Each bearing is one plain ring with the d, D H7 and B of the table (appearance, approximate): balls, cage, shields, contact angle and edge radii are not modeled. The two angular contact bearings are two such rings side by side.",
+  "The depth of the cover screw holes in both housing faces is scaled from the section drawing, not printed: the smallest scale of all printed axial lengths of that figure, 1.9 to 4.4 mm. The supplied screws reach 5.1 to 10.1 mm into the housing, so a real housing is tapped deeper than the model. The holes are plain holes at the nominal thread size with a flat end, without a helix or a drill point.",
+  "The depth of the shallow dh recess in the inner face of the S cover is scaled from the drawing (0.7 to 1.3 mm), not printed.",
+  "The place of the O-ring groove along the axis of the R cover is scaled from the drawing (the wall beside it at the outer face, 1.3 to 1.9 mm), not printed. The groove diameter Ra, width Rt and corner radius r are printed.",
+  "The cover screws, the oil seal and the O-ring are delivered with the part and are not modeled. The R0.3 or less at the root of the cover spigot and the small undimensioned edge chamfers of the drawings are drawn sharp.",
+  "Printed tolerances (D H7, D1 g6, Rb +0.2/+0.15), the effective length E of D1 g6, perpendicularity, concentricity and the bearing accuracy classes are not modeled: the part has the nominal sizes.",
+  "The R cover is refused for the bearing numbers 7006 to 7009: page 1015 prints a cover bore Rb smaller than the collar that passes through it.",
+  "Material and surface treatment are stated in the part properties as printed and are not modeled."
+]

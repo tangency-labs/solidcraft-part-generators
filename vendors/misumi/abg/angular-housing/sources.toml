@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ef3a4032f51e3b857ddfc4e6a7c064fdfa08bad644ff5b8767cc4b66d09726ed"
+catalogue = "MISUMI FA catalog 2019 US: Angular Contact Bearings with Housings, Back-to-Back Combination + Deep Groove Ball Bearing"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1014_002.pdf"
+pages = "1014 (left page of the PDF) and 1015 (right page)"
+
+[[dimension]]
+id = 1
+item = "Main table: L (two values per bearing number), d, D H7, B, b1, b2, deep groove bearing number, H, D2, T, dh, E, D1 g6, P.C.D., d1, d2, H1 and the tolerances of D and D1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1014 part number table"
+status = "labelled"
+note = "data/sizes.csv; merged cells read from the ruled table. On the section drawing: L runs from the housing face at the deep groove end to the flange face, T is the flange, b1 the deep groove seat from the housing face, b2 the angular seat from the bottom of the D2 recess."
+
+[[dimension]]
+id = 2
+item = "Covers: D, D2, dh, T1, T2, P.C.D., d3, d4, t2 (all covers), d5 (N), S1, S2, St and oil seal (S), Ra, Rb, Rt, r and O-ring (R), cover screws"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1015 cover details table; letters drawn in the (5) and (6) views on p.1014"
+status = "labelled"
+note = "data/covers.csv. t2 is the depth of the cover counterbore from the outer face; T2 - T1 is the spigot; St is measured from the outer face."
+
+[[dimension]]
+id = 3
+item = "Inner ring collar and inner ring spacer: outer diameter, inner diameter, thickness; spacer thickness L-38 to L-64"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1015 collar and inner ring spacer tables"
+status = "labelled"
+note = "data/inner.csv. The section on p.1014 draws a collar at both ends, one outside each end bearing. The spacer length equals L - b2 - T1 - B - (T2 - T1) - 1 in every row."
+
+[[dimension]]
+id = 4
+item = "1 mm clearance on each side of the deep groove bearing; N cover: 3 mm; R cover: recess 1 mm, C0.5"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1014 section and cover views"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Types ABGCB and ABGC: material, surface treatment and screw material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1014 type table"
+status = "labelled"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Depth of the cover screw holes, depth of the S cover recess, outer wall beside the R cover groove"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing; not printed"
+page = "1014 section and cover views"
+status = "derived"
+note = "data/scaled.csv, from the vector line positions in data/figures.csv (PDF points). For each figure every printed axial length of the size gives a scale (mm per point); the smallest is used and the result is rounded down to 0.1 mm. The screw hole depth ends where the drawn full thread ends."
