@@ -24,13 +24,67 @@ page = "2019 US pp.1110-1111"
 status = "needs_review"
 note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
 
+[rows."44-K1"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."44-K2"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."44-K12"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
 [rows."55"]
 source = "S1"
 page = "2019 US pp.1110-1111"
 status = "needs_review"
 note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
 
+[rows."55-K1"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."55-K2"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."55-K12"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
 [rows."70"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."70-K1"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."70-K2"]
+source = "S1"
+page = "2019 US pp.1110-1111"
+status = "needs_review"
+note = "Printed D, L, l, F, M, d3; tongues and clamp details scaled from the drawing"
+
+[rows."70-K12"]
 source = "S1"
 page = "2019 US pp.1110-1111"
 status = "needs_review"

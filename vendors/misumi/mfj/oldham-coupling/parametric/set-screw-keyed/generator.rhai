@@ -1,4 +1,4 @@
-// MISUMI large bore Oldham couplings MFJ, MFJWK, MFJC and MFJGWK: 2019 US catalog pp.1110 and 1111. The checker reads the codes the
+// MISUMI large bore Oldham couplings: 2019 US catalog pp.1110 and 1111. The checker reads the codes the
 // same way (src/catalogue.py).
 fn listed(items, wanted) {
     let found = false;
@@ -106,40 +106,74 @@ fn alt_kind(token) {                    // KLH, KRH, LK or RK with a width of on
     ""
 }
 // Why an alteration token cannot be ordered here, or ""
-fn alt_reason(name, typ, page, token, prefixed, left, right) {
+fn alt_reason(name, typ, page, token, prefixed, have) {
     let kind = alt_kind(token);
     let wrong = name + ": " + token;
     if kind == "" {
-        wrong += " is not a printed alteration; printed here: KLH and KRH ";
+        wrong += " is not a printed alteration; printed here: KLH, KRH, LK and RK ";
         return wrong + page;
     }
     if kind == "LK" || kind == "RK" {
-        wrong += ", a keyway added or moved, is not modeled ";
-        return wrong + page;
+        if typ != "MFJ" && typ != "MFJC" {
+            wrong += " adds a keyway to a standard bore, for MFJ and MFJC only ";
+            return wrong + page_text("1110");
+        }
+        if have[kind] != "" || (kind == "LK" && have["RK"] != "") {
+            wrong = name + ": write each of LK and RK once, LK first ";
+            return wrong + page;
+        }
+        return "";
     }
-    if table("types", typ, "keyed").to_string() != "yes" {
+    let keyed = table("types", typ, "keyed").to_string();
+    let side = "d2";
+    if kind == "KLH" { side = "d1"; }
+    if keyed == "no" {
         wrong += " changes the width of an existing keyway, for keyed bores only ";
         return wrong + page;
+    }
+    if keyed != "yes" && keyed != side {
+        wrong += " changes the width of the " + side;
+        wrong += " keyway; " + typ;
+        wrong += " has none on " + side;
+        return wrong + " " + page;
     }
     if prefixed {
         wrong += " cannot be combined with LDC or RDC ";
         return wrong + page;
     }
-    let again = right != "" || (kind == "KLH" && left != "");
-    if again {
+    if have[kind] != "" || (kind == "KLH" && have["KRH"] != "") {
         wrong = name + ": write each of KLH and KRH once, KLH first ";
         return wrong + page;
     }
     ""
 }
-fn width_reason(name, token, kind, value, side, page) {
-    let printed = table("klh", value, "b");
-    if printed == () {
-        let wrong = name + ": " + token;
-        wrong += " is printed for a 22 or 30 mm bore only; ";
-        wrong += side + " is " + value;
-        wrong += " mm " + page;
-        return wrong;
+fn band_row(text) {                     // the keyway row of a bore
+    let value = parse_float(text);
+    for band in ["17", "22", "30", "38"] {
+        if value <= num(table("keyways", band, "d_max")) { return band; }
+    }
+    refuse("invalid", "no keyway row for a bore of " + value.to_string() + " mm");
+}
+fn short_number(value) {                // 5.0 -> 5
+    let text = value.to_string();
+    if text.ends_with(".0") { return text.sub_string(0, text.len() - 2); }
+    text
+}
+fn width_reason(name, token, kind, value, page) {
+    let printed = ();
+    let side = "d2";
+    if kind == "KLH" || kind == "LK" { side = "d1"; }
+    if kind == "LK" || kind == "RK" {
+        printed = short_number(table("keyways", band_row(value), "b"));
+    } else {
+        printed = table("klh", value, "b");
+        if printed == () {
+            let wrong = name + ": " + token;
+            wrong += " is printed for a 22 or 30 mm bore only; ";
+            wrong += side + " is " + value;
+            wrong += " mm " + page;
+            return wrong;
+        }
     }
     let width = token.sub_string(kind.len());
     if width == printed.to_string() { return ""; }
@@ -149,26 +183,23 @@ fn width_reason(name, token, kind, value, side, page) {
     wrong += printed.to_string() + "?";
     wrong
 }
-// [message, KLH width or "", KRH width or ""]
+// [message, widths by kind: KLH, KRH, LK, RK ("" when not ordered)]
 fn alterations(name, typ, page, alts, v1, v2, prefixed) {
-    let left = "";
-    let right = "";
-    if alts == "" { return ["", left, right]; }
+    let have = #{ KLH: "", KRH: "", LK: "", RK: "" };
+    if alts == "" { return ["", have]; }
     for token in alts.split("-") {
-        let wrong = alt_reason(name, typ, page, token, prefixed, left, right);
-        if wrong != "" { return [wrong, "", ""]; }
+        let wrong = alt_reason(name, typ, page, token, prefixed, have);
+        if wrong != "" { return [wrong, have]; }
         let kind = alt_kind(token);
-        let side = "d1";
-        let value = v1;
-        if kind == "KRH" { side = "d2"; value = v2; }
-        wrong = width_reason(name, token, kind, value, side, page);
-        if wrong != "" { return [wrong, "", ""]; }
-        let width = token.sub_string(kind.len());
-        if kind == "KLH" { left = width; } else { right = width; }
+        let value = v2;
+        if kind == "KLH" || kind == "LK" { value = v1; }
+        wrong = width_reason(name, token, kind, value, page);
+        if wrong != "" { return [wrong, have]; }
+        have[kind] = token.sub_string(kind.len());
     }
-    ["", left, right]
+    ["", have]
 }
-fn nothing(message) { [message, 0.0, "", 0.0, "", "", ""] }
+fn nothing(message) { [message, 0.0, "", 0.0, "", ()] }
 fn no_size(name, typ, size, family, offered) {
     let page = page_text(table("families", family, "page"));
     let wrong = name + ": D " + size;
@@ -192,7 +223,7 @@ fn after(written, prefix) {             // LDC19.5 -> 19.5
     if written.starts_with(prefix) { return written.sub_string(3); }
     written
 }
-// Why the page does not offer the code, or what it stands for: [message, d1, written d1, d2, written d2, KLH, KRH]
+// Why the page does not offer the code, or what it stands for: [message, d1, written d1, d2, written d2, keyway widths]
 fn read_parts(typ, size, first, second, alts) {
     let name = typ + size + "-" + first + "-" + second;
     if alts != "" { name += "-" + alts; }
@@ -212,7 +243,7 @@ fn read_parts(typ, size, first, second, alts) {
     let low = after(one[2], "LDC");
     let high = after(two[2], "RDC");
     let wider = alterations(name, typ, page, alts, low, high, prefixed);
-    [wider[0], one[1], one[2], two[1], two[2], wider[1], wider[2]]
+    [wider[0], one[1], one[2], two[1], two[2], wider[1]]
 }
 fn shaped(size, first, second) {
     if !digits(size) || size.len() > 3 { return false; }
@@ -247,7 +278,7 @@ fn empty_part(alts) {                   // KLH8--KRH10 or a trailing hyphen
     false
 }
 fn tidy(whole) {                        // the type and the rest without the one separator between them
-    for typ in ["MFJGWK", "MFJWK", "MFJC", "MFJ"] {
+    for typ in ["MFJCGWK", "MFJGWK", "MFJCLK", "MFJCRK", "MFJCWK", "MFJWK", "MFJC", "MFJ"] {
         if !whole.starts_with(typ) { continue; }
         return typ + after_separator(whole.sub_string(typ.len()));
     }
@@ -255,12 +286,12 @@ fn tidy(whole) {                        // the type and the rest without the one
 }
 fn not_modeled(other) {                 // always refuses
     let page = page_text(table("other_types", other, "page"));
-    let text = other + ": not modeled; this generator reads MFJ, MFJWK, MFJC and MFJGWK ";
+    let text = other + ": not modeled; this generator reads couplings, not the spacer on its own ";
     refuse("not_modelled", text + page);
 }
 fn suggest(typ, rest) {                 // the code lacks a hyphen: names every real code with one more; always refuses
     let whole = typ + rest;
-    for other in ["MFJCGWK", "MFJCLK", "MFJCRK", "MFJCWK", "MFJS"] {
+    for other in ["MFJS"] {
         if whole.starts_with(other) { not_modeled(other); }
     }
     let names = "";
@@ -310,20 +341,28 @@ fn resolve(fields) {
     let shown = "NONE";
     if alts != "" { number += "-" + alts; shown = alts; }
     let params = #{ part_type: typ, size_code: size, d1_code: got[2], d2_code: got[4], alts_code: shown, d1: got[1], d2: got[3] };
-    if table("types", typ, "keyed").to_string() == "yes" {
-        let one = keyway(after(got[2], "LDC"), got[5]);
-        let two = keyway(after(got[4], "RDC"), got[6]);
-        params.b1 = one[0];
-        params.t1 = one[1];
-        params.b2 = two[0];
-        params.t2 = two[1];
-    }
-    let row = size;
-    if typ == "MFJWK" || typ == "MFJGWK" { row = typ + size; }
     let desc = "MISUMI " + number + " Oldham coupling, 2019 US catalog pp.1110-1111. Hubs: " + table("types", typ, "hub").to_string();
     desc += ", spacer: " + table("types", typ, "spacer").to_string() + ". Sizes the page does not print (hub tongues, clamp slit and screw bores) are scaled from the drawing (approximate);";
     desc += " threads are plain cylinders at M. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let props = #{ part_number: number, hub_material: table("types", typ, "hub"), spacer_material: table("types", typ, "spacer"), description: desc };
+    let keyed = table("types", typ, "keyed").to_string();
+    let widths = got[5];
+    let sides = "";
+    if keyed == "yes" || keyed == "d1" || widths.LK != "" {
+        let one = keyway(after(got[2], "LDC"), widths.KLH);
+        params.b1 = one[0];
+        params.t1 = one[1];
+        sides += "1";
+    }
+    if keyed == "yes" || keyed == "d2" || widths.RK != "" {
+        let two = keyway(after(got[4], "RDC"), widths.KRH);
+        params.b2 = two[0];
+        params.t2 = two[1];
+        sides += "2";
+    }
+    let row = size;                     // MFJ and MFJC..K: one row per D and keyed sides; MFJWK and MFJGWK per type
+    if typ == "MFJWK" || typ == "MFJGWK" { row = typ + size; }
+    else if typ != "MFJCGWK" && sides != "" { row += "-K" + sides; }
     #{ configuration: row, parameters: params, properties: props }
 }
 

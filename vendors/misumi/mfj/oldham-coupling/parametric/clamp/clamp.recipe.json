@@ -66,6 +66,42 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "b1",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "d1 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t1",
+    "expression": "2.3",
+    "unit": "mm",
+    "comment": "d1 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b2",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "d2 keyway width b"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t2",
+    "expression": "2.8",
+    "unit": "mm",
+    "comment": "d2 keyway depth t"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "D",
     "expression": "44",
     "unit": "mm",
@@ -622,6 +658,42 @@
    }
   },
   {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub1Keyway",
+    "length": "l+1",
+    "width": "b1",
+    "height": "d1/2+t1",
+    "corner": [
+     -1,
+     "-b1/2",
+     "-(d1/2+t1)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Hub2Keyway",
+    "length": "l+1",
+    "width": "d2/2+t2",
+    "height": "b2",
+    "corner": [
+     "L-l",
+     0,
+     "-b2/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hub2"
+    ]
+   }
+  },
+  {
    "command": "config.configure",
    "params": {
     "params": [
@@ -632,6 +704,10 @@
      "alts_code",
      "d1",
      "d2",
+     "b1",
+     "t1",
+     "b2",
+     "t2",
      "D",
      "L",
      "l",
@@ -651,7 +727,10 @@
      "cbore_d",
      "seat"
     ],
-    "features": []
+    "features": [
+     "Hub1Keyway",
+     "Hub2Keyway"
+    ]
    }
   },
   {
@@ -676,7 +755,93 @@
      "param:slit": "2.1",
      "param:clear_d": "5.6",
      "param:cbore_d": "9.3",
-     "param:seat": "6.1"
+     "param:seat": "6.1",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K1",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "5",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "7.8",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "param:A": "14.5",
+     "param:slit": "2.1",
+     "param:clear_d": "5.6",
+     "param:cbore_d": "9.3",
+     "param:seat": "6.1",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K2",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "5",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "7.8",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "param:A": "14.5",
+     "param:slit": "2.1",
+     "param:clear_d": "5.6",
+     "param:cbore_d": "9.3",
+     "param:seat": "6.1",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "44-K12",
+    "values": {
+     "param:D": "44",
+     "param:L": "46",
+     "param:l": "15",
+     "param:F": "7.5",
+     "param:M": "5",
+     "param:d3": "22.5",
+     "param:tw": "10.1",
+     "param:th": "7.8",
+     "param:gap": "1",
+     "param:T": "14",
+     "param:D1": "44.3",
+     "param:W": "10.4",
+     "param:slot_g": "9",
+     "param:A": "14.5",
+     "param:slit": "2.1",
+     "param:clear_d": "5.6",
+     "param:cbore_d": "9.3",
+     "param:seat": "6.1",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
     }
    }
   },
@@ -702,7 +867,93 @@
      "param:slit": "2.7",
      "param:clear_d": "6.7",
      "param:cbore_d": "11.1",
-     "param:seat": "7.4"
+     "param:seat": "7.4",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K1",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "6",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "9.9",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "param:A": "17",
+     "param:slit": "2.7",
+     "param:clear_d": "6.7",
+     "param:cbore_d": "11.1",
+     "param:seat": "7.4",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K2",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "6",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "9.9",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "param:A": "17",
+     "param:slit": "2.7",
+     "param:clear_d": "6.7",
+     "param:cbore_d": "11.1",
+     "param:seat": "7.4",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "55-K12",
+    "values": {
+     "param:D": "55",
+     "param:L": "57",
+     "param:l": "19",
+     "param:F": "9.5",
+     "param:M": "6",
+     "param:d3": "28",
+     "param:tw": "12.6",
+     "param:th": "9.9",
+     "param:gap": "1",
+     "param:T": "17",
+     "param:D1": "55",
+     "param:W": "13",
+     "param:slot_g": "11",
+     "param:A": "17",
+     "param:slit": "2.7",
+     "param:clear_d": "6.7",
+     "param:cbore_d": "11.1",
+     "param:seat": "7.4",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
     }
    }
   },
@@ -728,7 +979,93 @@
      "param:slit": "3.4",
      "param:clear_d": "9",
      "param:cbore_d": "14.8",
-     "param:seat": "9.8"
+     "param:seat": "9.8",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K1",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "8",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "param:A": "24",
+     "param:slit": "3.4",
+     "param:clear_d": "9",
+     "param:cbore_d": "14.8",
+     "param:seat": "9.8",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K2",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "8",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "param:A": "24",
+     "param:slit": "3.4",
+     "param:clear_d": "9",
+     "param:cbore_d": "14.8",
+     "param:seat": "9.8",
+     "suppress:Hub1Keyway": true,
+     "suppress:Hub2Keyway": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "70-K12",
+    "values": {
+     "param:D": "70",
+     "param:L": "77",
+     "param:l": "25",
+     "param:F": "12.5",
+     "param:M": "8",
+     "param:d3": "39",
+     "param:tw": "15",
+     "param:th": "13",
+     "param:gap": "1",
+     "param:T": "25",
+     "param:D1": "69",
+     "param:W": "15",
+     "param:slot_g": "16.5",
+     "param:A": "24",
+     "param:slit": "3.4",
+     "param:clear_d": "9",
+     "param:cbore_d": "14.8",
+     "param:seat": "9.8",
+     "suppress:Hub1Keyway": false,
+     "suppress:Hub2Keyway": false
     }
    }
   }

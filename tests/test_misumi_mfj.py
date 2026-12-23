@@ -15,7 +15,7 @@ from tests import rhai_reader
 
 ID = 'misumi.mfj.oldham-coupling'
 GEN = next(g for g in registry.generators() if g.id == ID)
-DESIGNS = ('set-screw', 'set-screw-keyed', 'clamp')
+DESIGNS = ('set-screw', 'set-screw-keyed', 'clamp', 'clamp-rigid')
 cat, checker = GEN.module('catalogue'), GEN.module('check')
 READERS = rhai_reader.readers(GEN.dir)
 
@@ -30,6 +30,8 @@ SIZES = {
     'rigid45': ([15, 16, 18, 20], 22.5, 43.6, 15, 7.5, 5, None, (15, 20)),
     'rigid55': ([20, 22, 24, 25], 29, 49.4, 17, 8.5, 6, None, (20, 25)),
     'rigid70': ([25, 28, 30, 35], 36, 57.0, 20, 10, 8, None, (25, 35)),
+    'rigidclamp45': ([15, 16, 18, 20], 22.5, 46, 16.2, 6, 5, 14.5, (15, 20)),
+    'rigidclamp55': ([20, 22, 24, 25], 29, 57, 20.8, 7, 6, 18.5, (20, 25)),
 }
 
 
@@ -48,7 +50,11 @@ def solidcraft(code):
 
 
 def design_of(part):
-    return 'clamp' if part.family == 'clamp' else 'set-screw-keyed' if part.keyed else 'set-screw'
+    if part.family == 'rigidclamp':
+        return 'clamp-rigid'
+    if part.family == 'clamp':
+        return 'clamp'
+    return 'set-screw-keyed' if part.part_type in ('MFJWK', 'MFJGWK') else 'set-screw'
 
 
 def recipe(design):
@@ -56,24 +62,32 @@ def recipe(design):
 
 
 def values(code):
-    """The recipe's parameter values for `code`: its configuration row and what the reader sends."""
+    """The recipe's parameter values for `code` (its configuration row and what the reader sends) and the features the row suppresses."""
     design = design_of(GEN.parse(code))
     reply = READERS[design].parse(code)[0]
     row = next(c['params'] for c in recipe(design) if c['command'] == 'config.row' and c['params']['name'] == reply['configuration'])
-    out = {k.removeprefix('param:'): float(v) for k, v in row['values'].items()}
+    out = {k.removeprefix('param:'): float(v) for k, v in row['values'].items() if k.startswith('param:')}
     out.update({k: float(v) for k, v in reply['parameters'].items() if k in ('d1', 'd2', 'b1', 't1', 'b2', 't2')})
-    return design, out
+    off = {k.removeprefix('suppress:') for k, v in row['values'].items() if k.startswith('suppress:') and v}
+    return design, out, off
 
 
 def solids(code):
-    """The recipe's cylinders and boxes with every expression worked out."""
-    design, numbers = values(code)
+    """The recipe's cylinders, boxes and extruded sketches with every expression worked out."""
+    design, numbers, off = values(code)
     at = lambda v: float(eval(v, {'__builtins__': {}}, numbers)) if isinstance(v, str) else float(v)
-    out = []
+    out, sketch = [], {}
     for command in recipe(design):
-        if command['command'] not in ('solid.cylinder', 'solid.box'):
+        kind, p = command['command'], dict(command['params'])
+        if kind == 'sketch.create':
+            sketch = {'offset': at(p['offset'])}
+        elif kind == 'sketch.line':
+            sketch['points'] = [[at(v) for v in q] for q in p['points']]
+        if kind not in ('solid.cylinder', 'solid.box', 'solid.extrude') or p['name'] in off:
             continue
-        p = dict(command['params'], kind=command['command'].split('.')[1])
+        p['kind'] = kind.split('.')[1]
+        if kind == 'solid.extrude':
+            p.update(offset=sketch['offset'], points=sketch['points'], distance=at(p['distance']))
         for key in ('diameter', 'height', 'length', 'width'):
             if key in p:
                 p[key] = at(p[key])
@@ -92,6 +106,12 @@ def measured(shapes, part):
     boxes = {}
     for s in shapes:
         body = faces[s['body']]
+        if s['kind'] == 'extrude':                          # the walls of a profile in (Y, Z) pushed along X
+            middle = s['offset'] + s['distance'] / 2
+            for (y0, z0), (y1, z1) in zip(s['points'], s['points'][1:] + s['points'][:1]):
+                length = math.hypot(y1 - y0, z1 - z0)
+                body.append({'plane_normal': [0, (z1 - z0) / length, (y0 - y1) / length], 'centroid': [middle, (y0 + y1) / 2, (z0 + z1) / 2]})
+            continue
         if s['kind'] == 'box':
             low = s['corner']
             high = [low[0] + s['length'], low[1] + s['width'], low[2] + s['height']]
@@ -101,6 +121,8 @@ def measured(shapes, part):
                     # A face of a cutting box as it is left in the part: a point inside the part, off the axis on each side.
                     for pj in (low[j], high[j], (low[j] + high[j]) / 2):
                         for pk in (low[k], high[k], (low[k] + high[k]) / 2):
+                            if s['name'].endswith(('Keyway', 'Slit')) and i and j == 0:
+                                pj = (low[j] + high[j]) / 2
                             centroid = [0, 0, 0]
                             centroid[i], centroid[j], centroid[k] = value, (pj + (low[j] + high[j]) / 2) / 2, (pk + (low[k] + high[k]) / 2) / 2
                             body.append({'plane_normal': [int(n == i) for n in range(3)], 'centroid': centroid})
@@ -122,8 +144,11 @@ def measured(shapes, part):
             centroid = list(s['base'])
             centroid[i] = value
             body.append({'plane_normal': axis, 'centroid': centroid})
-        if s['name'].endswith('Body'):
-            boxes[s['body']] = {'min': [start, -s['diameter'] / 2, -s['diameter'] / 2], 'max': [end, s['diameter'] / 2, s['diameter'] / 2]}
+        if s['name'].endswith(('Body', 'Flange')):
+            box = boxes.setdefault(s['body'], {'min': [start, 0, 0], 'max': [end, 0, 0]})
+            for n in (1, 2):
+                box['min'][n], box['max'][n] = -s['diameter'] / 2, s['diameter'] / 2
+            box['min'][0], box['max'][0] = min(box['min'][0], start), max(box['max'][0], end)
     if part.family == 'clamp':
         r = part.D / 2
         low = math.sqrt(r * r - (part.slit / 2) ** 2)
@@ -147,7 +172,13 @@ def mirror(axis):
         i = 'XYZ'.index(axis)
         total = part.L if axis == 'X' else 0
         for s in shapes:
-            if s['kind'] == 'box':
+            if s['kind'] == 'extrude':
+                if i:
+                    for q in s['points']:
+                        q[i - 1] = -q[i - 1]
+                else:
+                    s['offset'] = total - s['offset'] - s['distance']
+            elif s['kind'] == 'box':
                 s['corner'][i] = total - s['corner'][i] - [s['length'], s['width'], s['height']][i]
             else:
                 along = s['height'] if 'XYZ'.index(s['axis']) == i else 0
@@ -181,6 +212,9 @@ class Printed(unittest.TestCase):
             group = row['family']
             D, d3, L, l, F = (float(row[c]) for c in ('D', 'd3', 'L', 'l', 'F'))
             have = cat.SCALED[key]
+            if group == 'rigidclamp':
+                self.check_rigid_clamp(key, row, have, scaled)
+                continue
             width = scaled(group, 'tongue_w', {'D': D, 'd3': d3})
             if group != 'rigid':
                 width = min(width, float(cat.SPACERS[row['D']]['W']))
@@ -191,10 +225,22 @@ class Printed(unittest.TestCase):
                 for name in ('clear_d', 'cbore_d', 'cbore_seat'):
                     self.assertEqual(float(have[name]), scaled('end', name, {'D': D, 'A': float(row['A'])}), f'{key} {name}')
 
+    def check_rigid_clamp(self, key, row, have, scaled):
+        """MFJCGWK: its own drawing (cg the side view, cgend the d1 end view)."""
+        D, d3, L, l, F, A = (float(row[c]) for c in ('D', 'd3', 'L', 'l', 'F', 'A'))
+        across, along = {'D': D, 'd3': d3}, {'L': L, 'l': l, 'F': F}
+        for name, printed in (('tongue_w', across), ('slit_w', across), ('groove_d', across), ('tongue_l', along),
+                              ('relief_x', along), ('groove_x', along), ('groove_w', along), ('relief_d', {**across, **along})):
+            self.assertEqual(float(have[name]), scaled('cg', name, printed), f'{key} {name}')
+        for name in ('clear_d', 'cbore_d', 'cbore_seat'):
+            self.assertEqual(float(have[name]), scaled('cgend', name, {'D': D, 'A': A}), f'{key} {name}')
+
 
 class Codes(unittest.TestCase):
     GOOD = ['MFJ44-15-20', 'mfj-44-15-20', 'MFJ55-LDC19.5-RDC21', 'MFJWK55-22-26-KLH8', 'MFJWK70-22-30-KLH8-KRH10',
-            'MFJC70-22-35', 'MFJC44-LDC14.5-20', 'MFJGWK45-LDC17-RDC19', 'MFJGWK55-22-25-KLH8']
+            'MFJC70-22-35', 'MFJC44-LDC14.5-20', 'MFJGWK45-LDC17-RDC19', 'MFJGWK55-22-25-KLH8', 'MFJ44-15-20-LK5', 'MFJ44-15-20-RK6',
+            'MFJ44-15-20-LK5-RK6', 'MFJ55-LDC19.5-25-LK6-RK8', 'MFJC70-22-35-LK6-RK10', 'MFJCLK44-15-20', 'MFJCRK55-20-22',
+            'MFJCWK70-22-30-KLH8-KRH10', 'MFJCLK55-22-25-KLH8', 'MFJCRK55-20-22-KRH8', 'MFJCGWK45-15-20', 'MFJCGWK55-22-25-KLH8']
     REFUSED = {
         'MFJ50-15-20': 'D 50 is not offered for MFJ',
         'MFJGWK44-15-20': 'D 44 is not offered for MFJGWK',
@@ -210,11 +256,18 @@ class Codes(unittest.TestCase):
         'MFJWK55-20-26-KLH8': 'printed for a 22 or 30 mm bore only',
         'MFJWK55-22-22-KRH10': 'did you mean KRH8?',
         'MFJWK55-22-26-KLH8-KLH8': 'write each of KLH and KRH once',
-        'MFJ44-15-20-LK5': 'is not modeled',
+        'MFJ44-15-20-LK6': 'mm bore is 5; did you mean LK5?',
+        'MFJ44-15-20-RK5': 'mm bore is 6; did you mean RK6?',
+        'MFJ44-15-20-RK6-LK5': 'write each of LK and RK once',
+        'MFJ44-15-20-LK5-LK5': 'write each of LK and RK once',
+        'MFJ44-15-20-LK5-KLH8': 'for keyed bores only',
+        'MFJWK44-15-20-LK5': 'for MFJ and MFJC only',
+        'MFJCLK44-15-20-RK6': 'for MFJ and MFJC only',
+        'MFJCGWK45-15-20-LK5': 'for MFJ and MFJC only',
+        'MFJCLK55-20-22-KRH8': 'MFJCLK has none on d2',
+        'MFJCRK55-22-25-KLH8': 'MFJCRK has none on d1',
+        'MFJCGWK70-25-28': 'D 70 is not offered for MFJCGWK',
         'MFJ44-15-20-XYZ': 'is not a printed alteration',
-        'MFJCWK70-22-35': 'MFJCWK: not modeled',
-        'MFJCGWK55-22-25': 'MFJCGWK: not modeled',
-        'MFJCLK44-15-20': 'MFJCLK: not modeled',
         'MFJS70': 'MFJS: not modeled',
         'MFJ44-1520': 'did you mean MFJ44-15-20?',
     }
@@ -233,9 +286,9 @@ class Codes(unittest.TestCase):
 
     def test_the_two_readers_agree_on_mangled_codes(self):
         rng = random.Random(1110)
-        types = ['MFJ', 'MFJWK', 'MFJC', 'MFJGWK', 'MFJS', 'MFJCWK']
+        types = ['MFJ', 'MFJWK', 'MFJC', 'MFJGWK', 'MFJS', 'MFJCWK', 'MFJCLK', 'MFJCRK', 'MFJCGWK']
         bores = ['14', '15', '18', '20', '22', '25', '30', '35', '38', '39', '19.5', 'LDC19.5', 'RDC21', 'LDC22', 'RDC30', '22.0', '015', '', 'K']
-        alts = ['', '', '', 'KLH8', 'KRH8', 'KLH10', 'KRH10', 'LK5', 'KLH', 'KLH8-KRH10', 'KRH8-KLH8', 'S']
+        alts = ['', '', '', 'KLH8', 'KRH8', 'KLH10', 'KRH10', 'LK5', 'RK6', 'LK6-RK8', 'RK8-LK6', 'KLH', 'KLH8-KRH10', 'KRH8-KLH8', 'S']
         for _ in range(1500):
             code = rng.choice(types) + rng.choice(['44', '45', '55', '70', '7', '440']) + '-' + rng.choice(bores)
             code += rng.choice(['-', '-', '-', '', '--']) + rng.choice(bores)
@@ -264,7 +317,7 @@ class Recipes(unittest.TestCase):
 
 
 class Check(unittest.TestCase):
-    CODES = ['MFJ55-20-22', 'MFJWK70-22-35', 'MFJGWK45-15-20', 'MFJC55-20-25']
+    CODES = ['MFJ55-20-22', 'MFJWK70-22-35', 'MFJGWK45-15-20', 'MFJC55-20-25', 'MFJ55-20-22-LK6', 'MFJC55-20-25-RK8', 'MFJCGWK55-22-25']
 
     def test_the_recipe_passes(self):
         for code in (GEN.dir / 'codes.txt').read_text().split():
@@ -287,11 +340,34 @@ class Check(unittest.TestCase):
         self.assertTrue(failed('MFJC55-20-25', swap('Hub1Clearance', 'Hub1HeadBore', 'diameter')))
 
 
+class Sides(unittest.TestCase):
+    """LK and MFJCLK are the d1 (Left Shaft) side, RK and MFJCRK the d2 (Right Shaft) side."""
+    PAIRS = (('MFJ55-20-22-LK6', 'MFJ55-20-22-RK6'), ('MFJC55-20-22-LK6', 'MFJC55-20-22-RK6'), ('MFJCLK55-20-22', 'MFJCRK55-20-22'))
+
+    def test_each_letter_keys_its_own_bore(self):
+        for left, right in self.PAIRS:
+            self.assertEqual((GEN.parse(left).k1, GEN.parse(left).k2), (True, False), left)
+            self.assertEqual((GEN.parse(right).k1, GEN.parse(right).k2), (False, True), right)
+
+    def test_the_part_built_for_the_other_letter_fails(self):
+        for left, right in self.PAIRS:
+            for code, other in ((left, right), (right, left)):
+                self.assertEqual(failed(code), set(), code)
+                bad = {r[1] for r in checker.evaluate(GEN.parse(code), *measured(solids(other), GEN.parse(other))).rows if r[0] is False}
+                self.assertTrue(any('keyway depth' in n for n in bad), f'{code} built as {other}: {bad}')
+                self.assertTrue(any('no keyway' in n for n in bad), f'{code} built as {other}: {bad}')
+
+    def test_swapped_alteration_widths_are_refused(self):
+        self.assertIsNone(python('MFJ44-15-20-LK5-RK6')[1])
+        for reader in (python, solidcraft):
+            self.assertIn('did you mean LK5?', reader('MFJ44-15-20-LK6-RK5')[1])
+
+
 class Clearances(unittest.TestCase):
     def test_no_clamp_screw_bore_breaks_into_a_shaft_bore(self):
         """The nearest point of each screw bore to the shaft axis, for the largest bore of every clamping size."""
-        for size in ('44', '55', '70'):
-            row, scaled = cat.SIZES['clamp' + size], cat.SCALED['clamp' + size]
+        for key in ('clamp44', 'clamp55', 'clamp70', 'rigidclamp45', 'rigidclamp55'):
+            row, scaled, size = cat.SIZES[key], cat.SCALED[key], key
             radius, offset = float(row['ldc_max']) / 2, float(row['A'])
             head = math.hypot(float(scaled['cbore_seat']), offset - float(scaled['cbore_d']) / 2)
             self.assertGreater(head, radius, size)

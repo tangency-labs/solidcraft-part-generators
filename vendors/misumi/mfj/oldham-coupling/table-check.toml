@@ -78,6 +78,32 @@ M = "M"
 strip_prefix = ["M"]
 
 [[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1111
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d+'
+key_header = "D"
+header_x = {l = [925, 955]}
+row_filter = {key = ["rigidclamp45", "rigidclamp55"]}
+region = [610, 303, 1070, 355]
+header_y = [341, 354]
+body_y = [303, 336]
+key_x = [670, 686]
+body_x = [865, 1045]
+shared_distance = 2
+[table.columns]
+d3 = "d3"
+L = "L"
+l = "@l"
+F = "F"
+M = "M"
+A = "A"
+[table.rules.M]
+strip_prefix = ["M"]
+
+[[table]]
 csv = "data/spacers.csv"
 source = "S1"
 page = 1110
@@ -216,4 +242,29 @@ reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_
 [[unchecked]]
 csv = "data/scaled.csv"
 column = "cbore_seat"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "relief_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "relief_x"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_x"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_w"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "groove_d"
 reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_mfj.py"

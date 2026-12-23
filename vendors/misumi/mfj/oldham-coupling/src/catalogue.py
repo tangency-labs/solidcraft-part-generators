@@ -1,7 +1,8 @@
-"""MISUMI large bore Oldham couplings MFJ, MFJWK, MFJC and MFJGWK: ordering-code parser and catalog dimensions.
+"""MISUMI large bore Oldham couplings MFJ, MFJC and their keyed and high rigidity types: ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, pp.1110 and 1111.
-Code: <type><D>-<d1>-<d2>, with LDC or RDC before a bore taken in steps, and -KLH<b> or -KRH<b> for a wider keyway.
+Code: <type><D>-<d1>-<d2>, with LDC or RDC before a bore taken in steps, -KLH<b> or -KRH<b> for a wider keyway, and on
+MFJ and MFJC -LK<b> or -RK<b> for an added one. L is the d1 (Left Shaft) side, R the d2 (Right Shaft) side.
 Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ CODE = re.compile(rf"^({_ALL})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9.\-]*)$", re.I)
 REST = re.compile(r"^([0-9]{1,3})-([A-Z0-9.]{1,8})-([A-Z0-9.]{1,8})(?:-((?=[A-Z0-9.\-]{1,16}$)[A-Z0-9.]+(?:-[A-Z0-9.]+)*))?$")
 BORE = re.compile(r"^(LDC|RDC)?([1-9][0-9]?)(?:\.([0-9]))?$")
 ALT = re.compile(r"^(KLH|KRH|LK|RK)([0-9]{1,2})$")
+ADDS = ("MFJ", "MFJC")     # the standard-bore types LK and RK are drawn for (p.1110)
 
 
 class NotPrinted(ValueError):
@@ -45,8 +47,10 @@ class NotPrinted(ValueError):
 class Coupling:
     code: str
     part_type: str
-    family: str          # set, clamp or rigid
-    keyed: bool
+    family: str          # set, clamp, rigid or rigidclamp
+    keyed: bool          # either bore has a keyway
+    k1: bool             # d1 has a keyway
+    k2: bool             # d2 has a keyway
     D: int
     d1: float
     d2: float
@@ -71,6 +75,11 @@ class Coupling:
     t1: float = 0.0
     b2: float = 0.0
     t2: float = 0.0
+    relief_d: float = 0.0    # rigidclamp: the hole at the end of the slit
+    relief_x: float = 0.0    # and its axis from the outer end
+    groove_x: float = 0.0    # rigidclamp: the ring groove from the outer end
+    groove_w: float = 0.0
+    groove_d: float = 0.0
     hub_material: str = ""
     spacer_material: str = ""
     page: str = "1110"
@@ -120,27 +129,35 @@ def bore(name, typ, size, token, prefix):
 
 
 def alterations(name, typ, size, alts, values, prefixed):
-    """{"KLH": b, "KRH": b} of the alteration field, or the refusal."""
+    """{"KLH": b, "KRH": b, "LK": b, "RK": b} of the alteration field, or the refusal."""
     page = PAGE.format(size_row(typ, size)["page"])
+    keyed = TYPES[typ]["keyed"]
     out = {}
     for token in alts.split("-") if alts else []:
         m = ALT.match(token)
         if not m:
-            raise ValueError(f"{name}: {token} is not a printed alteration; printed here: KLH and KRH {page}")
+            raise ValueError(f"{name}: {token} is not a printed alteration; printed here: KLH, KRH, LK and RK {page}")
         kind, width = m[1], m[2]
-        if kind in ("LK", "RK"):
-            raise ValueError(f"{name}: {token}, a keyway added or moved, is not modeled {page}")
-        if TYPES[typ]["keyed"] != "yes":
-            raise ValueError(f"{name}: {token} changes the width of an existing keyway, for keyed bores only {page}")
-        if prefixed:
-            raise ValueError(f"{name}: {token} cannot be combined with LDC or RDC {page}")
-        if kind in out or (kind == "KLH" and "KRH" in out):
-            raise ValueError(f"{name}: write each of KLH and KRH once, KLH first {page}")
-        side = "d1" if kind == "KLH" else "d2"
+        side = "d1" if kind in ("KLH", "LK") else "d2"
         value = values[side]
-        if number(value) not in KLH:
-            raise ValueError(f"{name}: {token} is printed for a 22 or 30 mm bore only; {side} is {number(value)} mm {page}")
-        printed = KLH[number(value)]["b"]
+        if kind in ("LK", "RK"):
+            if typ not in ADDS:
+                raise ValueError(f"{name}: {token} adds a keyway to a standard bore, for MFJ and MFJC only {PAGE.format(1110)}")
+            if kind in out or (kind == "LK" and "RK" in out):
+                raise ValueError(f"{name}: write each of LK and RK once, LK first {page}")
+            printed = number(keyway(value)[0])
+        else:
+            if keyed == "no":
+                raise ValueError(f"{name}: {token} changes the width of an existing keyway, for keyed bores only {page}")
+            if keyed not in ("yes", side):
+                raise ValueError(f"{name}: {token} changes the width of the {side} keyway; {typ} has none on {side} {page}")
+            if prefixed:
+                raise ValueError(f"{name}: {token} cannot be combined with LDC or RDC {page}")
+            if kind in out or (kind == "KLH" and "KRH" in out):
+                raise ValueError(f"{name}: write each of KLH and KRH once, KLH first {page}")
+            if number(value) not in KLH:
+                raise ValueError(f"{name}: {token} is printed for a 22 or 30 mm bore only; {side} is {number(value)} mm {page}")
+            printed = KLH[number(value)]["b"]
         if width != printed:
             raise ValueError(f"{name}: the printed keyway width for a {number(value)} mm bore is {printed}; did you mean {kind}{printed}?")
         out[kind] = float(printed)
@@ -168,24 +185,30 @@ def coupling(typ, size, first, second, alts):
     D, L, l = int(row["D"]), float(row["L"]), float(row["l"])
     scaled = SCALED[family + size]
     tw, th = float(scaled["tongue_w"]), float(scaled["tongue_l"])
-    if family == "rigid":
+    if family.startswith("rigid"):
         gap, T, D1, W, G = 0.0, round(L - 2 * l, 3), float(D), tw, th
     else:
         spacer = SPACERS[size]
         T, D1, W, G = (float(spacer[k]) for k in ("T", "D1", "W", "G"))
         gap = round((L - 2 * l - T) / 2, 3)
+    k1 = kind["keyed"] in ("yes", "d1") or "LK" in wider
+    k2 = kind["keyed"] in ("yes", "d2") or "RK" in wider
     part = Coupling(code=f"{typ}{size}-{text1}-{text2}" + (f"-{alts}" if alts else ""), part_type=typ, family=family,
-                    keyed=kind["keyed"] == "yes", D=D, d1=d1, d2=d2, d3=float(row["d3"]), L=L, l=l, F=float(row["F"]),
+                    keyed=k1 or k2, k1=k1, k2=k2, D=D, d1=d1, d2=d2, d3=float(row["d3"]), L=L, l=l, F=float(row["F"]),
                     M=int(row["M"]), A=float(row["A"] or 0), gap=gap, T=T, D1=D1, W=W, G=G, tw=tw, th=th,
                     hub_material=kind["hub"], spacer_material=kind["spacer"], page=row["page"], source=row["source"])
-    if family == "clamp":
+    if family in ("clamp", "rigidclamp"):
         part.slit, part.clear_d = float(scaled["slit_w"]), float(scaled["clear_d"])
         part.cbore_d, part.seat = float(scaled["cbore_d"]), float(scaled["cbore_seat"])
-    if part.keyed:
+    if family == "rigidclamp":
+        for key in ("relief_d", "relief_x", "groove_x", "groove_w", "groove_d"):
+            setattr(part, key, float(scaled[key]))
+    if part.k1:
         part.b1, part.t1 = keyway(d1)
-        part.b2, part.t2 = keyway(d2)
         if "KLH" in wider:
             part.b1, part.t1 = wider["KLH"], float(KLH[number(d1)]["t"])
+    if part.k2:
+        part.b2, part.t2 = keyway(d2)
         if "KRH" in wider:
             part.b2, part.t2 = wider["KRH"], float(KLH[number(d2)]["t"])
     return part
@@ -197,7 +220,7 @@ def read_code(code: str) -> Coupling:
         raise NotPrinted(f"`{code.strip().upper()}` is not a {NAME} ordering code")
     typ, rest = m[1].upper(), m[2].upper()
     if typ in NOT_MODELED:
-        raise ValueError(f"{typ}: not modeled; this generator reads MFJ, MFJWK, MFJC and MFJGWK "
+        raise ValueError(f"{typ}: not modeled; this generator reads couplings, not the spacer on its own "
                          f"{PAGE.format(NOT_MODELED[typ]['page'])}")
     parts = REST.match(rest)
     if not parts:
@@ -214,5 +237,5 @@ def parse(code: str, **opts) -> Coupling:
 
 if __name__ == "__main__":
     import sys
-    for c in sys.argv[1:] or ["MFJ44-15-20", "MFJC70-22-35", "MFJGWK45-15-20"]:
+    for c in sys.argv[1:] or ["MFJ44-15-20", "MFJC70-22-35", "MFJGWK45-15-20", "MFJCGWK55-22-25"]:
         print(parse(c))

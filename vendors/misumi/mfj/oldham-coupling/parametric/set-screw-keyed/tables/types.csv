@@ -2,4 +2,8 @@ key,family,keyed,hub,spacer
 MFJ,set,no,aluminum alloy,polyacetal
 MFJWK,set,yes,aluminum alloy,polyacetal
 MFJC,clamp,no,aluminum alloy,polyacetal
+MFJCLK,clamp,d1,aluminum alloy,polyacetal
+MFJCRK,clamp,d2,aluminum alloy,polyacetal
+MFJCWK,clamp,yes,aluminum alloy,polyacetal
+MFJCGWK,rigidclamp,yes,stainless steel,aluminum bronze
 MFJGWK,rigid,yes,stainless steel,aluminum bronze

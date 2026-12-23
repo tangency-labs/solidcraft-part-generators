@@ -1,8 +1,8 @@
 """Reader tables of the designs, written from data/ (tools/tables): the types, the bores and steps per size, the keyways and the
-alterations. The three designs read the same tables."""
+alterations. The four designs read the same tables."""
 from .catalogue import KEYWAYS, KLH, NOT_MODELED, SIZES, TYPES
 
-DESIGNS = ("set-screw", "set-screw-keyed", "clamp")
+DESIGNS = ("set-screw", "set-screw-keyed", "clamp", "clamp-rigid")
 
 
 def tables(design):

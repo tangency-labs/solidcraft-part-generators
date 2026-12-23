@@ -73,7 +73,7 @@ note = "data/types.csv. data/not_modeled.csv lists the types of the same pages t
 
 [[dimension]]
 id = 7
-item = "Drawn lengths of the four figures (PDF points)"
+item = "Drawn lengths of the figures (PDF points), including the MFJCGWK side view and d1 end view"
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing"
@@ -83,10 +83,30 @@ note = "data/figure.csv, measured on the drawings; used only through data/scaled
 
 [[dimension]]
 id = 8
-item = "Hub tongue width and length, MFJC slit width, screw clearance bore, head bore and head seat"
+item = "Hub tongue width and length; clamp slit width, screw clearance bore, head bore and head seat; MFJCGWK ring groove and slit end hole"
 value = ""
 source = ["S1"]
 source_text = "scaled from the drawing"
 page = "1110 and 1111 drawings"
 status = "derived"
 note = "data/scaled.csv. Not printed. The drawn size is scaled against every printed length of the same figure in that direction, the smallest result rounded down to 0.1 mm; the tongue width of MFJ and MFJC is held to the printed spacer slot W. Appearance, approximate."
+
+[[dimension]]
+id = 9
+item = "Keyway alterations LK (Left Shaft, d1) and RK (Right Shaft, d2) on MFJ and MFJC: width b per bore range"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1110 Alterations table, Keyway: figures labelled MFJ and MFJC, ordering code LK5 RK8, Code row"
+status = "published"
+note = "b is the same per bore as data/keyways.csv, which also gives t (the cell refers to p.1111 for keyway dimensions)."
+
+[[dimension]]
+id = 10
+item = "MFJCGWK: bores, D, d3, L, l, F, A and M per D; LDC and RDC ranges; keyway at 45 degrees"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1111 clamping table, drawing and Alterations"
+status = "published"
+note = "data/sizes.csv"
