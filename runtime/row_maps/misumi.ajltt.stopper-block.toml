@@ -1,0 +1,178 @@
+# Row names are the printed M, with F for the fine thread; the two-hole rows are the printed No. `suppress:` cells switch the threads.
+
+[[rows]]
+designs = ["ajltt-parallel"]
+match = "(?P<m>\\d+)"
+data = "parallel.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJLTT{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+h_top = "H1"
+thick = "T1"
+leg_w = "W1"
+foot_l = "L1"
+base_s = "S"
+pitch_p = "P"
+off_g = "G1"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-parallel"]
+match = "(?P<m>\\d+)F"
+data = "parallel.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJLSTT{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}F"
+[rows.values]
+h_top = "H1"
+thick = "T1"
+leg_w = "W1"
+foot_l = "L1"
+base_s = "S"
+pitch_p = "P"
+off_g = "G1"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-perpendicular"]
+match = "(?P<m>\\d+)"
+data = "perpendicular.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJLCTY{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+h_top = "H1"
+thick = "T"
+foot_l = "L"
+leg_w = "W"
+base_s = "S"
+cham = "C"
+pitch_p = "P"
+off_g = "G"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-t-shaped"]
+match = "(?P<m>\\d+)"
+data = "t-shaped.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJTN{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+h_top = "H1"
+thick = "T"
+foot_l = "L"
+leg_w = "W"
+base_s = "S"
+pitch_p = "P1"
+hole_d = "d1"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-t-shaped"]
+match = "(?P<m>\\d+)F"
+data = "t-shaped.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJTS{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}F"
+[rows.values]
+h_top = "H1"
+thick = "T"
+foot_l = "L"
+leg_w = "W"
+base_s = "S"
+pitch_p = "P1"
+hole_d = "d1"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-side-counterbored"]
+match = "(?P<m>\\d+)"
+data = "side-counterbored.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJFN{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+h_top = "H1"
+thick = "T"
+pitch_p = "P"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+off_g = "G"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-side-counterbored"]
+match = "(?P<m>\\d+)F"
+data = "side-counterbored.csv"
+key = "{M}"
+find = "{m}"
+codes = ["AJFS{M}-{heights*}"]
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{m}F"
+[rows.values]
+h_top = "H1"
+thick = "T"
+pitch_p = "P"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+off_g = "G"
+tap_d = "tap.tap"
+
+[[rows]]
+designs = ["ajltt-two-hole"]
+data = "two-hole.csv"
+key = "{No}"
+codes = ["AJWB{No}-M{M_list*}-MA{MA_list*}-H{heights*}"]
+[rows.values]
+h_top = "H1"
+thick = "T"
+foot_l = "L"
+pitch_p = "P"
+pitch_h = "P1"
+cb_d = "d1"
+hole_d = "d2"
+cb_l = "l"
+[rows.unchecked]
+n_tap = "tap drill of the printed N, not printed (appearance, approximate)"
+n_depth = "Nx2; tests/test_misumi_ajltt.py compares it with N"
+n_top = "where the two bores of a vertical hole overlap; tests/test_misumi_ajltt.py"
+clear_z = "where the two bores of a vertical hole overlap; tests/test_misumi_ajltt.py"

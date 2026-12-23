@@ -97,6 +97,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.shk.shaft-support':
         # The type without its T and the materials the page has no type for are read only to be refused.
         return prefixes - set(generator.module('catalogue').NOT_PRINTED)
+
+    if generator.id == 'misumi.ajltt.stopper-block':
+        # The bottom mounting types (no drawing) and the stainless types the page does not print are read only to be refused.
+        return prefixes - set(generator.module('catalogue').UNLISTED)
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}
