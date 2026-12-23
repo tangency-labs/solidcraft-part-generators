@@ -38,13 +38,13 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 Data tables (every row cites a source id and page):
 
-- `data/appearance.csv`: 11 rows
+- `data/appearance.csv`: 12 rows
 - `data/jmcg.csv`: 3 rows
 - `data/mgcc.csv`: 4 rows
 - `data/mgccu.csv`: 1 rows
 - `data/near.csv`: 3 rows
 
-Sources hash: `sha256:1b6df3261b8cae5ee24127587292c1a3542805e534af2403b94d82dc867c4558` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6adbeed3007bf6d2e9d8ffc5a611d647ce2218b8a78c6949bd3121370a2b324a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -63,7 +63,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Every catch is shown closed, as two separate bodies. MGCCU: the closed state is printed. MGCC: the page does not print where the catch plate sits; it is drawn flat on the magnet face, centered on the body. JMCG: the heights of the male piece and its tongue above the cabinet face are read from the drawing.
 - MGCC: the countersink angle is not printed, and 90 degrees from the printed 6.7 would not fit the 1.5 plate. The countersink is drawn as one cone through the plate, from 6.7 on the outer face to 3.5 on the magnet face.
 - MGCC: the rounded ear corners, the chamfered plate corners and the magnet inside the body are not modeled (appearance, approximate).
-- MGCCU: the rounded ends (scaled from the drawing), the corner rounds, the magnet and the plastic coat are appearance, approximate.
+- MGCCU: the rounded ends (scaled from the drawing), the inner end of each screw recess (corners of radius 5, read from the drawn curves, not printed), the corner rounds, the magnet and the plastic coat are appearance, approximate.
 - JMCG: the spring jaws and the tongue are plain blocks and a flat arrow inside the printed envelope (appearance, approximate). Only the tongue tip at the printed 12.5 from the door is kept. The flexing of the jaws and the rounded corners are not modeled.
 - Not offered here: BCWS (door switch), MGST (catch with switch) and HMGR-T (catch with three wires) on p.3271: their contours, countersinks and switch parts are not sized.
 - Screws are not included. Retention and latching force, mass, material and color are stated as printed and are never checked.
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.catch.door-catch",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1b6df3261b8cae5ee24127587292c1a3542805e534af2403b94d82dc867c4558"
+  "sources_hash": "sha256:6adbeed3007bf6d2e9d8ffc5a611d647ce2218b8a78c6949bd3121370a2b324a"
 }
 ```
 

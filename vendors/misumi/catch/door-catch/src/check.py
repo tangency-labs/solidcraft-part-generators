@@ -31,7 +31,7 @@ def holes(part):
                 over, back = s["wid"] / 2, APPEARANCE["end_set"]
                 r = (back * back + over * over) / (2 * back)
                 out[body][f"{side} rounded end"] = (2, (sign * (tip - r), 0), r)
-                corner = (s["pitch"] - s["flat_l"]) / 2
+                corner = APPEARANCE["recess_r"]          # read from the drawn curves, not printed
                 for end, way in (("upper", 1), ("lower", -1)):
                     out[body][f"{side} screw recess, {end} corner"] = (2, (sign * s["pitch"] / 2, way * (s["rec_w"] / 2 - corner)), corner)
                 out[body][f"{side} screw hole"] = (2, (sign * s["pitch"] / 2, 0), s["slot_l"] / 2)

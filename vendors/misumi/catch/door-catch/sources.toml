@@ -99,4 +99,4 @@ source = ["S1"]
 source_text = "not printed"
 page = "3270 drawings"
 status = "approximate"
-note = "data/appearance.csv; appearance only, never checked"
+note = "data/appearance.csv; not printed sizes. Where the check compares a face with one of them, it shows that the model holds the drawn shape, not a catalog value."

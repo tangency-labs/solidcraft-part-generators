@@ -1,5 +1,6 @@
 key,design,value,meaning,source,page,status
 end_set,mgccu,2.0,how far the rounded ends fall back at the corners; scaled from the drawing,S1,3270,approximate
+recess_r,mgccu,5.0,"radius of the two corners at the inner end of the screw recess, centers on the screw hole axis; read from the drawn curves, not printed",S1,3270,approximate
 jaw_x0,jmcg,5.8,back of the female jaws from the rear edge,S1,3270,approximate
 jaw_x1,jmcg,16.8,front of the female jaws,S1,3270,approximate
 jaw_in,jmcg,2.6,half gap between the jaws,S1,3270,approximate

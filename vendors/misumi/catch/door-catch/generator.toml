@@ -54,7 +54,7 @@ not_guaranteed = [
   "Every catch is shown closed, as two separate bodies. MGCCU: the closed state is printed. MGCC: the page does not print where the catch plate sits; it is drawn flat on the magnet face, centered on the body. JMCG: the heights of the male piece and its tongue above the cabinet face are read from the drawing.",
   "MGCC: the countersink angle is not printed, and 90 degrees from the printed 6.7 would not fit the 1.5 plate. The countersink is drawn as one cone through the plate, from 6.7 on the outer face to 3.5 on the magnet face.",
   "MGCC: the rounded ear corners, the chamfered plate corners and the magnet inside the body are not modeled (appearance, approximate).",
-  "MGCCU: the rounded ends (scaled from the drawing), the corner rounds, the magnet and the plastic coat are appearance, approximate.",
+  "MGCCU: the rounded ends (scaled from the drawing), the inner end of each screw recess (corners of radius 5, read from the drawn curves, not printed), the corner rounds, the magnet and the plastic coat are appearance, approximate.",
   "JMCG: the spring jaws and the tongue are plain blocks and a flat arrow inside the printed envelope (appearance, approximate). Only the tongue tip at the printed 12.5 from the door is kept. The flexing of the jaws and the rounded corners are not modeled.",
   "Not offered here: BCWS (door switch), MGST (catch with switch) and HMGR-T (catch with three wires) on p.3271: their contours, countersinks and switch parts are not sized.",
   "Screws are not included. Retention and latching force, mass, material and color are stated as printed and are never checked."

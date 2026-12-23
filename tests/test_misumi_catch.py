@@ -57,6 +57,14 @@ class Printed(unittest.TestCase):
         self.assertEqual([cat.TABLES['mgcc'][f'MGCC{n}']['mass_g'] for n in range(1, 5)], [21, 22, 24, 25])
         self.assertEqual(cat.TABLES['mgccu']['MGCCU1']['closed'], 2 * cat.TABLES['mgccu']['MGCCU1']['high'])
 
+    def test_unprinted_recess_radius_is_declared(self):
+        """The corners at the inner end of the MGCCU screw recess have no printed radius: a table value of its own, named as not guaranteed."""
+        self.assertEqual(cat.APPEARANCE['recess_r'], 5.0)
+        self.assertIn('inner end of each screw recess', (GEN.dir / 'generator.toml').read_text())
+        names = [c['params']['name'] for c in STEPS['mgccu-catch'] if c['command'] == 'parameters.add']
+        self.assertIn('recess_r', names)
+        self.assertNotIn('(pitch-flat_l)/2', json.dumps(STEPS['mgccu-catch']))
+
 
 class Codes(unittest.TestCase):
     def test_accepted(self):

@@ -17,7 +17,7 @@ Magnet catches and a resin catch from the 2019 US catalog p.3270, each as two bo
 
 ## Appearance and limits
 
-See `not_guaranteed` in generator.toml and data/appearance.csv: the JMCG jaws and tongue, the MGCCU ends, the MGCC countersink angle and
+See `not_guaranteed` in generator.toml and data/appearance.csv: the JMCG jaws and tongue, the MGCCU ends and the inner end of its screw recesses, the MGCC countersink angle and
 the MGCC plate position are not printed.
 
 ## Left out
