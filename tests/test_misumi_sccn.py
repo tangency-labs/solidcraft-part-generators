@@ -121,9 +121,23 @@ class Refusals(unittest.TestCase):
     def test_starred_widths(self):
         for code in ('SCCA3-8', 'SCCAW12-6', 'SCCA16-8', 'PSCC5-6', 'PSCC25-12'):
             self.refused(code, 'is marked *')
-        self.refused('SSCCN3-8', 'SSCCN is not printed for it')
         for code in ('PSCC8-8', 'SSCC20-10', 'SSCC30-16'):
             self.refused(code, 'disagrees with itself')
+
+    def test_starred_widths_of_sscn_are_offered(self):
+        # "SCCN, PSCCN and SCCN" names one type twice: the third column, SSCCN, is meant, and its dots are printed.
+        starred = [f"{r['D']}-{b}" for r in cat.LINES['standard'].values() for b in r['star_B'].split('|') if b]
+        self.assertEqual(len(starred), 20)
+        for size in starred:
+            self.assertEqual(python('SSCCN' + size), ('SSCCN' + size, None))
+            self.assertEqual(solidcraft('SSCCN' + size), ('SSCCN' + size, None))
+        self.assertIn('offered as SCCN3-8, PSCCN3-8, SSCCN3-8', python('SCCA3-8')[1])
+
+    def test_compact_stainless_screws_of_pscc_and_sscc(self):
+        # One accessory cell spans PSCCJ and SSCCJ: "2 Set Screws (304 Stainless Steel or Equivalent)".
+        for code in ('PSCCJ10-5', 'SSCCJ10-5'):
+            self.assertEqual(GEN.parse(code).accessory, 'two 304 stainless steel set screws')
+            self.assertEqual(READER.parse(code)[0]['properties']['accessory'], 'two 304 stainless steel set screws')
 
     def test_notes(self):
         for code in ('SCCA18-10', 'SCCAW18-12', 'SCCAB18-15'):

@@ -6,11 +6,11 @@ endorsed or checked by MISUMI.
 
 ## Codes
 
-`<type><D>-<B>`, for example `SCCN12-10`: bore 12, width 10 mm. 290 codes.
+`<type><D>-<B>`, for example `SCCN12-10`: bore 12, width 10 mm. 309 codes.
 
 | Types | Type of collar | Material | Codes |
 | --- | --- | --- | --- |
-| `SCCN`, `PSCCN`, `SSCCN` | standard | 1045 carbon steel black oxide, electroless nickel plated, 304 stainless steel | 50, 49, 31 |
+| `SCCN`, `PSCCN`, `SSCCN` | standard | 1045 carbon steel black oxide, electroless nickel plated, 304 stainless steel | 50, 49, 50 |
 | `SCCA`, `SCCAW`, `SCCAB` | standard | 2000 series aluminum alloy, clear and black anodize | 27, 25, 22 |
 | `SCC`, `PSCC`, `SSCC` | wide, bore H7 | 1045 carbon steel black oxide, electroless nickel plated, 304 stainless steel | 29, 2, 2 |
 | `SCCJ`, `PSCCJ`, `SSCCJ` | compact | 1045 carbon steel black oxide, electroless nickel plated, 304 stainless steel | 19, 16, 18 |
@@ -33,7 +33,8 @@ A ring about the Z axis with its faces at z = 0 and z = B. The set screw holes a
 
 The page's footnotes and its dots do not agree everywhere. These are refused:
 
-- `SSCCN` with a starred B (except D 50 with B 20): the footnote names "SCCN, PSCCN and SCCN" only, apparently a misprint of SSCCN.
+- `SCCA`, `SCCAW` and `SCCAB` with a starred B. The standard note prints "SCCN, PSCCN and SCCN": read as SCCN, PSCCN and SSCCN, so
+  `SSCCN` is offered with a starred B.
 - `PSCC` and `SSCC` with a starred B, also on the lines that have a dot for them and no other B (D 6 to D 30). Two notes say a starred B is
   not available for them. This leaves D 5 with B 8 and D 25 with B 18.
 - The `KB` and `WKB` knurled knobs: separate parts.

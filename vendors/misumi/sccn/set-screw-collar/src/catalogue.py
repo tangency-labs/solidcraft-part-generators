@@ -100,7 +100,9 @@ def starred(row, b):
 
 
 def reason(typ, d, b):
-    """Why a listed D and B is not offered in `typ`: "" when it is, else one of dash, d18, d50, star, unnamed, conflict."""
+    """Why a listed D and B is not offered in `typ`: "" when it is, else one of dash, d18, d50, star, conflict.
+
+    The standard note prints "SCCN, PSCCN and SCCN": one type twice, read as the third column SSCCN, which has the dots."""
     series = TYPES[typ]["series"]
     row = line_of(series, d, b)
     if row[typ] != "yes":
@@ -113,8 +115,6 @@ def reason(typ, d, b):
         if starred(row, b):
             if typ.startswith("SCCA"):
                 return "star"
-            if typ == "SSCCN":
-                return "unnamed"
     if series == "wide" and starred(row, b) and typ != "SCC":
         return "conflict" if all(starred(row, x) for x in row["B"].split("|")) else "star"
     return ""
@@ -142,7 +142,6 @@ def problem(typ, d, b):
         "d18": f"{name}: D 18 is not available for SCCA, SCCAW and SCCAB {page}",
         "d50": f"{name}: D 50 with B 20 is available for SCCN and SSCCN only {page}",
         "star": f"{name}: B {b} is marked * for D {d}, which the note leaves out for {typ} {page}",
-        "unnamed": f"{name}: B {b} is marked * for D {d}; the note names SCCN, PSCCN and SCCN only, so SSCCN is not printed for it {page}",
         "conflict": (f"{name}: the line has a dot for {typ}, but the notes say a * marked B is not available for it; "
                      f"the page disagrees with itself, so it is refused {page}"),
     }[why]

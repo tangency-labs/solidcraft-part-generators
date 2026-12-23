@@ -41,14 +41,14 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 12 rows
 - `data/wide.csv`: 20 rows
 
-Sources hash: `sha256:9386cf8d65bff39913d2f3a4613ac1046e5a566b3e71e57c56c5638a26d84058` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:074a0acf9ee64093d841e6c71054321819c5f5172ce7314a3b81e9b526430937` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 36.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -61,7 +61,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The two set screw holes are placed 90 degrees apart, as the front view draws them; no angle is printed and it is never checked.
 - Appearance, approximate: the threads M are cosmetic on a bore at the usual tap drill (M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5), which is not printed.
 - The set screws are accessories and are not modeled. The KB and WKB knurled knobs are separate parts and are refused.
-- A starred B of the standard type is refused for SSCCN (except D 50 with B 20), because the footnote names SCCN, PSCCN and SCCN only. A starred B of the wide type is refused for PSCC and SSCC, also where the line has a dot for them.
+- The footnote of the standard type names "SCCN, PSCCN and SCCN" for a starred B; the second SCCN is read as a misprint of SSCCN. A starred B of the wide type is refused for PSCC and SSCC, also where the line has a dot for them.
 - Surface roughness, perpendicularity, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.
 
 ## Stamp stored on a placed part
@@ -71,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sccn.set-screw-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:9386cf8d65bff39913d2f3a4613ac1046e5a566b3e71e57c56c5638a26d84058"
+  "sources_hash": "sha256:074a0acf9ee64093d841e6c71054321819c5f5172ce7314a3b81e9b526430937"
 }
 ```
 

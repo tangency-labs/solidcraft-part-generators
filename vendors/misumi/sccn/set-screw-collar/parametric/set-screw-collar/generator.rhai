@@ -37,7 +37,7 @@ fn suffix(text) {
     for c in text.split("") { if c != "" && !("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".contains(c)) { return false; } }
     true
 }
-// "" when the listed D and B is offered in the type, else why not: dash, d18, d50, star, unnamed or conflict.
+// "" when the listed D and B is offered in the type, else why not: dash, d18, d50, star or conflict.
 fn reason(typ, d, b) {
     let key = cell("types", typ, "prefix") + d;
     key += "-" + b;
@@ -59,7 +59,6 @@ fn standard_reason(typ, d, b, star) {
         return "d50";
     }
     if star && aluminum { return "star"; }
-    if star && typ == "SSCCN" { return "unnamed"; }
     ""
 }
 fn offered_as(series, d, b) {
@@ -85,11 +84,6 @@ fn refusal_text(why, typ, d, b) {
         let text = name + ": B " + b;
         text += " is marked * for D " + d;
         return text + ", which the note leaves out for " + typ;
-    }
-    if why == "unnamed" {
-        let text = name + ": B " + b;
-        text += " is marked * for D " + d;
-        return text + "; the note names SCCN, PSCCN and SCCN only, so SSCCN is not printed for it";
     }
     let text = name + ": the line has a dot for " + typ;
     text += ", but the notes say a * marked B is not available for it; ";

@@ -16,7 +16,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "330 upper table and the three notes beside it"
 status = "published"
-note = "data/standard.csv; D 18 and D 20 share one printed line."
+note = "data/standard.csv; D 18 and D 20 share one printed line. The star note prints SCCN, PSCCN and SCCN: the repeated name is read as SSCCN, the third column."
 
 [[dimension]]
 id = 2
