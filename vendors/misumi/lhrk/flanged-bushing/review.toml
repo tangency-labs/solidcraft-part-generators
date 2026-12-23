@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "5c5d32757bec898adef2017680d7f53fd9cfd15b"
+sources_hash = "sha256:31b59f8df9f18c48a69fe92c07c82ca1f3e2c5a68b3e9ccac21a832f3e570c3f"
+method = "Rendered the cited pages 380-381 (one PDF spread) and 374, enlarged the drawings and tables, and wrote down the letters, the recess shapes, the counterbore faces, the hole counts and the tables before opening data/, recipes, readers or checker. Then compared data/ cell by cell with the image and the PDF text, read the recipe commands of the designs, both code readers and the checker, and computed the clearances of holes, counterbores, flats, rim and sleeve for every size. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "p.380 table read from the enlarged image before opening data/: dr 6, 8, 10, 12, 16; D, L, H, T, d, d1, t, r, P.C.D., W, F (a value only at 16, dashes below), A, tolerances, ratings and masses, merged cells followed to their ruled edges. Every cell agrees. Shapes from the end views: LHRK and the two hole LHCK have slots d1 wide, open to the rim, round end toward the bore; LHSK takes the whole corner beyond the line through the hole plus a half circle of radius r; LHCK16 has a corner notch open to rim and flat with an arc of radius r about the hole. All are drawn as hidden lines, none is guessed. The type table prints 52100 Bearing Steel Equivalent for these types; the word was missing and is added."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.381 table: 15 sizes, dr 3 to 50; D, L, H, T, d, d1, t, P.C.D., W, F (from 16), A, tolerances, ratings, moment and masses. Every cell agrees, checked against the image and the PDF text layer."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "p.380 and p.381 type tables: 6 and 27 types, materials, surface, retainer, seal and temperature. p.381 agrees. p.380 outer cylinder and balls corrected to 52100 Bearing Steel Equivalent. The footnote 'No seal for dr=3 and 4' is now noted; seals are not modeled. p.380 prints its L, G, H examples one line off (LHRK12 L, LHRK12L G, LHRK12G H); pp.374 and 381 print L, G, H against L, G, H. No page limits grease to a type or size."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.374: flanged black chrome LHF_WR, inner diameter 6 to 30, p.381. So dr 3, 4, 5, 35, 40 and 50 are refused."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "pp.380 and 381 end views: D+6 is across the two flats; the arcs are concentric with the bore (H)."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.380 section: single types, d1 and depth t open to the free end face, d runs on to the flange face toward the sleeve. p.381: LHF?W open to the free end face, the detail view of LHZ?W to the flange face toward the sleeve. p.381 end views: closed round counterbores; 2 holes on the long axis at dr 3 to 13, 4 (F by A) at 16 to 50. p.380: 2 holes at 6 to 12, 4 at 16. Round and square have 4 holes on P.C.D., the square ones toward the corners."
