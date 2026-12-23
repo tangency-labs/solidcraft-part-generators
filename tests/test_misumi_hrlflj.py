@@ -172,6 +172,23 @@ class Shape(unittest.TestCase):
             for name in names:
                 self.assertIn(name, got, code)
 
+    def test_the_left_end_is_the_one_the_drawing_is_seen_from(self):
+        """Third angle: looking +X from x = 0 the right of the drawing is -Y. A 2 mm rib nose lies left of its wall, so at +Y of it."""
+        def upright(key, run):
+            return {a[0] for a, b in section(key)[0] if a[0] == b[0] and abs(abs(a[1] - b[1]) - run) < 1e-6}
+        for key, noses in (('HFHRF5', {-7, 2}), ('HFHRF6', {-7, 2}), ('HFHRT6', {-11.5, -2.5, 6.5}), ('HRLFL', {-2, 7})):
+            self.assertLessEqual(noses, upright(key, 2), key)
+            self.assertFalse({-y for y in noses} & upright(key, 2), key)
+        self.assertEqual(min(p[0] for a, b in section('HRLFL')[0] if a[1] == b[1] == 19.25 for p in (a, b)), -13)     # the side slot is toward -Y
+
+    def test_scaled_sizes_are_shown_and_never_pass(self):
+        for key in cat.PROFILES:
+            part = GEN.parse(next(l.code for l in GEN.codes() if l.valid and GEN.parse(l.code).key == key))
+            rows = checker.evaluate(part, *measured(key, part.length), threads(part)).rows
+            for name in cat.SCALED[key]:
+                found = [r[0] for r in rows if r[1].endswith(name)]
+                self.assertTrue(found and all(state == GAP for state in found), (key, name, found))
+
     def test_one_part_does_not_pass_for_another(self):
         for a, b in (('HRLFLJ2-100', 'HRLFLJ3'), ('HRLCN5-100', 'HRLCS5'), ('HRLCS6-100', 'HRLCN6'), ('HRLCN6-100', 'HRLCN8'),
                      ('HFHRF6-3030-300', 'HFHRT6'), ('HFHRT6-3030-300', 'HFHRF6')):
@@ -180,15 +197,15 @@ class Shape(unittest.TestCase):
     def test_wrong_dimensions_fail(self):
         for code, edit, name in (
                 ('HRLFLJ2-100', moved(1, 7, .1), 'panel groove 1 floor above the bottom face'),
-                ('HRLFLJ2-100', moved(0, -7, .1), 'wall 1 from the left, thickness'),
+                ('HRLFLJ2-100', moved(0, 7, -.1), 'wall 1 from the left, thickness'),
                 ('HRLFLJ2-100', moved(1, 5, .1), 'connector cavity height'),
                 ('HRLFLJ2-100', moved(0, 1.5, .1), 'bottom slot width'),
                 ('HRLCN6-100', moved(1, 10, -.1), 'head thickness at its end'),
                 ('HRLCN6-100', moved(0, 1, .1), 'stem thickness'),
                 ('HRLCN6-100', moved(0, 3.5, .1), 'width across the legs at the bottom'),
                 ('HRLCS8-100', moved(1, 11.2, -.1), 'head thickness at its end'),
-                ('HRLSP', moved(0, 2, .1), 'right wall thickness'),
-                ('HRLFL-300', moved(0, 6, .1), 'from panel groove 2 to the slot floor face'),
+                ('HRLSP', moved(0, -2, -.1), 'right wall thickness'),
+                ('HRLFL-300', moved(0, -6, -.1), 'from panel groove 2 to the slot floor face'),
                 ('HRLFL-300', moved(1, 7, .1), 'slot mouth'),
                 ('HRLFL-300', moved(1, 19.25, .1), 'slot cavity height'),
                 ('HFHRF5-2020-300', moved(1, -3, .1), 'right slot mouth'),

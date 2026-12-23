@@ -23,6 +23,9 @@ def _value(column, cell):
 
 
 PROFILES = {r["key"]: {k: _value(k, v) for k, v in r.items()} for r in read_csv(DATA / "profiles.csv")}
+SCALED: dict = {}                       # key -> {name: value}: unprinted sizes scaled from the drawings, never checked
+for _r in read_csv(DATA / "scaled.csv"):
+    SCALED.setdefault(_r["key"], {})[_r["name"]] = float(_r["value"])
 ALTERATIONS = ("LTP", "RTP", "TPW")
 SEP = r"[ \-_/.]"
 SEPARATORS = " -_/."

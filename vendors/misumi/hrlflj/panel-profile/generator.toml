@@ -54,7 +54,7 @@ alt = { choices = ["LTP", "RTP", "TPW"] }
 not_guaranteed = [
   "Corner and edge rounds that the pages do not dimension are drawn sharp; only R1 on HFHRF5, R2 on HFHRF6 and HFHRT6 and R0.5 and R1 on HRLFL are drawn, and the slide spacer's rounds (1 and 0.5 mm) are read from its drawing.",
   "HRLFLJ: the lower lip and the web over the connector slot (2 mm each), the slot width (14 mm) and the two small hollows of HRLFLJ3 are read from the drawing.",
-  "HRLCN and HRLCS: the snap legs, barbs and their angles, the floor between the legs and the underside recess of the HRLCS head are read from the drawing. HRLCS8's drawing shows the legs 9.0 mm apart where 8.8 is printed; 8.8 is drawn and its legs are scaled by 8.8/9.0.",
+  "HRLCN and HRLCS: the snap legs, barbs and their angles, the floor between the legs and the underside recess of the HRLCS head are read from the drawing. HRLCS8's drawing shows the legs 9.0 mm apart where 8.8 is printed; 8.8 is drawn and its legs and head recess are scaled by 8.8/9.0.",
   "HFHRF5, HFHRF6 and HFHRT6: lip thicknesses, core faces, diagonals, the small notches, the bottom slot's width and depth, the rib height and, for HFHRT6, the depth of the side slot cavity are read from the drawing. The page prints 4-R2 for HFHRT6 and draws two R2 corners; those two are drawn.",
   "HRLFL: the end of the diagonals in the side slot and the rib's rounds are read from the drawing.",
   "The tapped holes of LTP, RTP and TPW are the printed bore with a cosmetic M5 or M8 thread of the printed depth.",

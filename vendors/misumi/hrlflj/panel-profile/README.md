@@ -15,7 +15,8 @@ Not made, endorsed or checked by MISUMI.
 | `HFHRF5-2020-<L>`, `HFHRF6-3030-<L>`, `HFHRT6-3030-<L>` | sliding door extrusion for two, two and three panels | 50 to 4000 in 0.5 |
 
 The three door extrusions take `-LTP`, `-RTP` or `-TPW`: tapped on the left, right or both ends (M5 depth 15, or M8 depth 24).
-"Left" is the end at x = 0; seen from the other end the section looks as the catalog draws it.
+"Left" is the end at x = 0. The page is third angle, so seen from that left end the section looks as the catalog draws it: the right
+of the drawing is -Y. The ribs of the door extrusions are toward +Y of their walls, the side slot of HRLFL toward -Y.
 
 Refused, with the reason: `HRLSP-SET` (30 pieces), a length for HRLSP, a length outside the range or step, an alteration that is not
 printed, and a door extrusion without its 2020 or 3030. `HRLPL` mounting plates, the door units `HRUA`/`HRUB` and the PVC sheets on the
@@ -24,6 +25,6 @@ same pages are other products and are not made here.
 ## What is modeled
 
 One solid bar along X from x = 0 to x = L. The printed dimensions are exact; `data/outline.csv` holds every vertex. What the pages do
-not print is read from the drawing and listed under "not guaranteed" in `generator.toml`. The printed masses and sectional areas are
+not print is scaled from the drawing (`data/scaled.csv`, shown by the check, never counted) and listed under "not guaranteed" in `generator.toml`. The printed masses and sectional areas are
 not checked. The section areas come out close to the printed ones: HRLFL 265.3 (265), HFHRF5 307 (308), HFHRF6 522 (528),
 HFHRT6 526 (529) mm2.

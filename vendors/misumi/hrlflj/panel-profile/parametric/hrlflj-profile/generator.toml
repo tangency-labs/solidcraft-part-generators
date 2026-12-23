@@ -47,19 +47,19 @@ note = "printed section dimensions; corners, barbs and unprinted lips read from 
 
 [rows.HRLCS5]
 source = "S1"
-page = "2019 US p.2910"
+page = "2019 US p.2911"
 status = "needs_review"
 note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
 
 [rows.HRLCS6]
 source = "S1"
-page = "2019 US p.2910"
+page = "2019 US p.2911"
 status = "needs_review"
 note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
 
 [rows.HRLCS8]
 source = "S1"
-page = "2019 US p.2910"
+page = "2019 US p.2911"
 status = "needs_review"
 note = "printed section dimensions; corners, barbs and unprinted lips read from the drawing at its scale"
 

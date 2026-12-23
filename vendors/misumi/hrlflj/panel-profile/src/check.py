@@ -1,11 +1,14 @@
-"""Spec check of an inserted panel rail, connector, holder, spacer or door extrusion against data/profiles.csv (MISUMI 2019 US p.2910, p.2981).
+"""Spec check of an inserted panel rail, connector, holder, spacer or door extrusion against data/profiles.csv (MISUMI 2019 US p.2910-2911, p.2981).
 
-The bar lies along X from x = 0 to x = L; seen from the +X end, +Y is to the right of the catalog drawing and +Z is up. The door extrusions
-have their bore on the X axis; every other section stands on z = 0, centered on y = 0. The section is measured from the flat faces
+The bar lies along X from x = 0 to x = L. The page is third angle (the side view right of HRLFL shows its slot face), so the section as
+drawn is the view from the left end, x = 0: the right of the drawing is -Y, +Z is up. Below, y counts to the right of the drawing. The door
+extrusions have their bore on the X axis; every other section stands on z = 0, centered on y = 0. The section is measured from the flat faces
 (normal across X: a straight line of the section; its length is area / L), the cylinder faces and the threads of the inserted body; the
-recipe and its outline table are never read. Unprinted values are GAP rows: shown, never counted.
+recipe and its outline table are never read. Unprinted values (data/scaled.csv, scaled from the drawings) are GAP rows: shown, never counted.
 """
 from runtime.check import GAP, Rows, run_measure, uniq
+
+from .catalogue import SCALED
 
 TOL = 0.005
 
@@ -19,7 +22,7 @@ class Section:
             cylinder, c, area = face.get("cylinder"), face.get("centroid"), face.get("area")
             if cylinder:
                 if abs(cylinder["axis"][0]) > .999999:
-                    self.rounds.append((cylinder["radius"], c[1], c[2]))
+                    self.rounds.append((cylinder["radius"], -c[1], c[2]))
                 continue
             n = face.get("plane_normal")
             if not n or face.get("surface_type", "plane") != "plane":
@@ -29,9 +32,9 @@ class Section:
                 continue
             run = area / length
             if abs(n[2]) < 1e-6:
-                self.walls.append((c[1], c[2] - run / 2, c[2] + run / 2))
+                self.walls.append((-c[1], c[2] - run / 2, c[2] + run / 2))
             elif abs(n[1]) < 1e-6:
-                self.floors.append((c[2], c[1] - run / 2, c[1] + run / 2))
+                self.floors.append((c[2], -c[1] - run / 2, -c[1] + run / 2))
 
     def floor_at(self, y, low, high):
         """Heights of the floors that lie over the point y, between low and high."""
@@ -44,6 +47,10 @@ def diff(values, i, j):
 
 def one(values):
     return values[0] if len(values) == 1 else None
+
+
+def scaled_gap(rows, part, name, got, src):
+    rows.gap(name, SCALED[part.key][name], got, src, "not printed; scaled from the drawing")
 
 
 def rail(rows, part, s, top, src):
@@ -62,9 +69,9 @@ def rail(rows, part, s, top, src):
     rows.num("bottom slot width", d["mouth"], diff(mouth, 0, 1) if len(mouth) == 2 else None, TOL, src)
     cavity = s.floor_at(d["mouth"] / 2 + 1, TOL, base - TOL)
     rows.num("connector cavity height", d["cavity"], diff(cavity, 0, 1) if len(cavity) == 2 else None, TOL, src)
-    rows.gap("lip under the connector cavity", 2, cavity[0] if cavity else None, src, "not printed; read from the drawing")
+    scaled_gap(rows, part, "lip under the connector cavity", cavity[0] if cavity else None, src)
     inner = [abs(y) for y, z0, z1 in s.walls if z1 < base and abs(y) > d["mouth"] / 2 + TOL]
-    rows.gap("connector cavity width", 14, 2 * min(inner) if inner else None, src, "not printed; read from the drawing")
+    scaled_gap(rows, part, "connector cavity width", 2 * min(inner) if inner else None, src)
 
 
 def clip(rows, part, s, top, src):
@@ -77,9 +84,6 @@ def clip(rows, part, s, top, src):
     rows.num("stem thickness", d["stem"], diff(stem, 0, 1) if len(stem) == 2 else None, TOL, src)
     feet = [abs(y) for y, z0, z1 in s.walls if abs(z0) < TOL]
     rows.num("width across the legs at the bottom", d["bottom"], 2 * max(feet) if feet else None, TOL, src)
-    tips = [abs(y) for y, z0, z1 in s.walls if z1 < top - head - TOL]
-    rows.gap("width across the barbs", 2 * max(tips) if tips else 0, 2 * max(tips) if tips else None, src,
-             "the snap legs and barbs are not dimensioned; read from the drawing")
 
 
 def spacer(rows, part, s, top, src):
@@ -170,7 +174,8 @@ def door(rows, part, s, low, top, src):
         cavity = uniq([z for z, a, b in here if len(lips) == 1 and abs(b - lips[0]) < TOL and d["mouth"] / 2 + TOL < abs(z) < floor_z - TOL], tol=TOL)
         got = diff(cavity, 0, 1) if len(cavity) == 2 else None
         if d["cavity"] is None:
-            rows.gap(f"{side} slot cavity height", got if got is not None else 0, got, src, "not printed for this size; read from the drawing")
+            rows.gap(f"{side} slot cavity height", SCALED[part.key]["side slot cavity height"], got, src,
+                     "not printed for this size; scaled from the drawing")
         else:
             rows.num(f"{side} slot cavity height", d["cavity"], got, TOL, src)
     if d["shoulder"] is not None:
@@ -228,6 +233,9 @@ def evaluate(part, measurement, faces, threads):
         door(rows, part, s, low, top, src)
     if part.family == "door":
         threads_of(rows, part, threads, part.length, src)
+    for name, value in SCALED[part.key].items():       # those no row above measures
+        if not any(r[1].endswith(name) for r in rows.rows):
+            rows.rows.append((GAP, name, f"{value:g}", "-", "", src, "not printed; scaled from the drawing, never checked"))
     area = s.end_areas[0] if s.end_areas else None
     if d["area_mm2"] is not None:
         rows.gap("sectional area, mm2", d["area_mm2"], area, src, "printed; the section here has unprinted details and sharp corners")

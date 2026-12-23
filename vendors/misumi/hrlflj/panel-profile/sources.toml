@@ -91,4 +91,14 @@ source = ["S1", "S2"]
 source_text = "drawing"
 page = "2910, 2911 and 2981"
 status = "approximate"
-note = "data/outline.csv. HRLCS8 draws 9.0 where 8.8 is printed, so its widths are scaled by 8.8/9.0."
+note = "data/outline.csv, the sizes listed in data/scaled.csv. HRLCS8 draws 9.0 where 8.8 is printed, so its widths are scaled by 8.8/9.0."
+
+[[dimension]]
+id = 9
+item = "Which end is left: the pages are third angle, so the section as drawn is the view from the left end of the side view; drawing right is -Y"
+value = ""
+source = ["S2"]
+source_text = "drawing, third angle: the side view right of the HRLFL section shows the slot face, with the 8 mouth about its axis"
+page = "2981, Slide Rails"
+status = "derived"
+note = "data/outline.csv; decides which end LTP and RTP tap"

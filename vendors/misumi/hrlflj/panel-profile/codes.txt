@@ -33,7 +33,7 @@ HFHRT6-3030-50-TPW
 !HRLFLJ2-49  # HRLFLJ2-49: L 49 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2910)
 !HRLFLJ3-2001  # HRLFLJ3-2001: L 2001 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2910)
 !HRLCN6-100.5  # HRLCN6-100.5: L 100.5 is not a length in 1 mm steps (2019 US catalog p.2910)
-!HRLCS8-2001  # HRLCS8-2001: L 2001 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2910)
+!HRLCS8-2001  # HRLCS8-2001: L 2001 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2911)
 !HRLFL-3001  # HRLFL-3001: L 3001 mm is outside the printed range 50 to 3000 mm (2019 US catalog p.2981)
 !HRLFLJ21000  # HRLFLJ21000: did you mean HRLFLJ2-1000?
 !HRLFL-300-TPW  # HRLFL-300-TPW: TPW is not offered; end tapping is printed for HFHRF and HFHRT only (2019 US catalog p.2981)

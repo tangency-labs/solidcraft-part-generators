@@ -22,7 +22,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S1 | MISUMI FA catalog 2019 US: Slide Rails for Aluminum Extrusions / Slide Rail Connectors / Slide Spacers; PVC Sheets / Sheet Holders | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2910.pdf | 2910 (left page of the PDF) and 2911 (right page, the sheet holders HRLCS) |
 | S2 | MISUMI FA catalog 2019 US: Sliding Door Units; Sliding Door Extrusions / Slide Rails & Spacers / Mounting Plates | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2980.pdf | 2980 (left page of the PDF) and 2981 (right page, the extrusions and the aluminum slide rail) |
 
-8 cited rows (1 approximate, 7 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+9 cited rows (1 approximate, 1 derived, 7 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -34,13 +34,15 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 6 | HRLFL: section, radii R0.5 and R1; length 50 to 3000 mm in 1 mm, mass, sectional area, material |  | S2 | 2981, Slide Rails | published |
 | 7 | End tapping LTP, RTP, TPW for HFHRF and HFHRT: M5 depth 15 (HFHRF5), M8 depth 24 (HFHRF6, HFHRT6) |  | S2 | 2981, Part Number Alterations | published |
 | 8 | Every vertex of the sections: printed dimensions as printed; the rest (lips, webs, slot cavities, barbs, notches, diagonals, rib heights, spacer rounds) read from the vector outline of the same figure at its own scale against its printed lengths, the smallest result, rounded down to 0.1 mm |  | S1;S2 | 2910, 2911 and 2981 | approximate |
+| 9 | Which end is left: the pages are third angle, so the section as drawn is the view from the left end of the side view; drawing right is -Y |  | S2 | 2981, Slide Rails | derived |
 
 Data tables (every row cites a source id and page):
 
 - `data/outline.csv`: 504 rows
 - `data/profiles.csv`: 13 rows
+- `data/scaled.csv`: 61 rows
 
-Sources hash: `sha256:fb9eecb573b7461fa2ada4e68a02261b88f9c1fb237365dce1df663df78fd64c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:02d1aa27ff2837f79752e28fcadb0c35ca732b236c40e02dcdf4713265c8a243` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,7 +60,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Corner and edge rounds that the pages do not dimension are drawn sharp; only R1 on HFHRF5, R2 on HFHRF6 and HFHRT6 and R0.5 and R1 on HRLFL are drawn, and the slide spacer's rounds (1 and 0.5 mm) are read from its drawing.
 - HRLFLJ: the lower lip and the web over the connector slot (2 mm each), the slot width (14 mm) and the two small hollows of HRLFLJ3 are read from the drawing.
-- HRLCN and HRLCS: the snap legs, barbs and their angles, the floor between the legs and the underside recess of the HRLCS head are read from the drawing. HRLCS8's drawing shows the legs 9.0 mm apart where 8.8 is printed; 8.8 is drawn and its legs are scaled by 8.8/9.0.
+- HRLCN and HRLCS: the snap legs, barbs and their angles, the floor between the legs and the underside recess of the HRLCS head are read from the drawing. HRLCS8's drawing shows the legs 9.0 mm apart where 8.8 is printed; 8.8 is drawn and its legs and head recess are scaled by 8.8/9.0.
 - HFHRF5, HFHRF6 and HFHRT6: lip thicknesses, core faces, diagonals, the small notches, the bottom slot's width and depth, the rib height and, for HFHRT6, the depth of the side slot cavity are read from the drawing. The page prints 4-R2 for HFHRT6 and draws two R2 corners; those two are drawn.
 - HRLFL: the end of the diagonals in the side slot and the rib's rounds are read from the drawing.
 - The tapped holes of LTP, RTP and TPW are the printed bore with a cosmetic M5 or M8 thread of the printed depth.
@@ -71,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hrlflj.panel-profile",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fb9eecb573b7461fa2ada4e68a02261b88f9c1fb237365dce1df663df78fd64c"
+  "sources_hash": "sha256:02d1aa27ff2837f79752e28fcadb0c35ca732b236c40e02dcdf4713265c8a243"
 }
 ```
 
