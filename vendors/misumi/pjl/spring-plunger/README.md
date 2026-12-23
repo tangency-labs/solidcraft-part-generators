@@ -18,11 +18,12 @@ The part lies along X with the pin fully out, as the page draws it: the pin nose
 the stroke and body lengths, the printed diameters, the collar and pin flats, the tapped pin end, the hexagon nose with its radius R and
 the hex socket across flats.
 
-Appearance, approximate (never checked): the diameter of the reduced far end, the hex socket depth of PJLR and PJHR and the tap drill.
+Appearance, approximate (never checked): the JJPPN rod under the spring, the diameter of the reduced far end, the hex socket depth of PJLR and PJHR and the tap drill.
 
 ## Left out
 
-The spring, chamfers, the hex sockets of PJLTP, PJHTP and PJLH (no depth is drawn), the round nose of PJLH (no radius printed), the
+The spring, chamfers, the hex socket of PJLTP and PJHTP, and of PJLH both B2 (at the pin end, around the pin) and B1 (at the far
+end), for which no depth is drawn, the round nose of PJLH (no radius printed), the
 JJPPN nuts alteration. The page offers the hex socket body with light load only.
 
 Not made, endorsed or checked by MISUMI.

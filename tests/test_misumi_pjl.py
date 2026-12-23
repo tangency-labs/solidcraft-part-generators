@@ -204,6 +204,12 @@ class Printed(unittest.TestCase):
                          {'10-5': (4, 2.2, 30, 30, 3), '10-10': (4, 2.2, 30, 43, 3), '12-5': (5, 2.9, 30, 30, 4), '12-10': (5, 2.9, 35, 43, 4),
                           '12-15': (5, 2.9, 35, 51, 4), '16-10': (7, 4.1, 35, 60, 5), '16-15': (7, 4.1, 35, 60, 5), '16-20': (7, 4.1, 35, 85, 5)})
 
+    def test_the_rod_under_the_spring_is_scaled_not_taken_from_d1(self):
+        self.assertEqual([cat.TABLES['jjppn'][k]['rod_d'] for k in ('2', '3', '4', '5')], [1.0, 1.7, 2.4, 2.9])
+        part = python('JJPPN5-4.5')[0]
+        rod = [data for _, kind, data in built('JJPPN5-4.5').steps if kind == 'cylinder' and math.isclose(2 * data[2], 2.9)]
+        self.assertEqual([(a, b) for a, b, _ in rod], [(0, part.overall - 7)])
+
     def test_scaled_sizes_are_the_smallest_result_rounded_down(self):
         self.assertEqual([cat.TABLES['pjtp'][k]['end_d'] for k in ('12-15', '16-15', '20-15')], [9.0, 13.1, 16.4])
         self.assertEqual([cat.TABLES['pjlh'][k]['end_d'] for k in ('8-3', '10-5', '12-5')], [6.4, 8.4, 10.1])

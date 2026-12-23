@@ -61,8 +61,8 @@ size = { min = 2, max = 20 }
 [guarantee]
 not_guaranteed = [
   "Every part is drawn with the pin fully out and no spring; the loads are text in the part description only and are not modeled.",
-  "Appearance, scaled from the page's drawings and never dimension-checked: the diameter of the reduced far end of the PJ plungers, and the depth of the hex socket of PJLR and PJHR.",
-  "Left out because the page prints no size: the hex sockets of PJLTP, PJHTP and PJLH (no depth is drawn), the round pin nose of PJLH (the pin ends flat), all chamfers, and the drill point and drill depth beyond the thread in the pin end.",
+  "Appearance, scaled from the page's drawings and never dimension-checked: the rod of JJPPN under the spring (no letter; 1, 1.7, 2.4 and 2.9 mm for M2 to M5, so on M5 it is narrower than d1 although drawn alike), the diameter of the reduced far end of the PJ plungers, and the depth of the hex socket of PJLR and PJHR.",
+  "Left out because the page prints no size: the hex socket B of PJLTP and PJHTP at the far end, and both hex sockets of PJLH, B2 at the pin end around the pin and B1 at the far end (no depth is drawn), the round pin nose of PJLH (the pin ends flat), all chamfers, and the drill point and drill depth beyond the thread in the pin end.",
   "PJLH bodies and the M2 sleeve of JJPPN are plain cylinders at M: the page prints no coarse pitch for them. The drill of the tapped pin end is the usual tap drill, which is not printed.",
-  "JJPPN is one body; the clearance between pin and sleeve is not printed and is filled, the thin rod under the spring is taken at the pin diameter d1, and the collar flats are turned as we chose. Nuts (NT1, NT2) are not offered."
+  "JJPPN is one body; the clearance between pin and sleeve is not printed and is filled, and the collar flats are turned as we chose. Nuts (NT1, NT2) are not offered."
 ]

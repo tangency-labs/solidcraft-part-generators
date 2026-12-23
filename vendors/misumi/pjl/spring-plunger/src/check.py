@@ -20,7 +20,7 @@ def expected(part):
         head, collar = v["m"] + v["b"], v["m"] + v["b"] + v["l1"]
         sleeve = collar + v["t"]
         boss = sleeve + v["l"]
-        cylinders = [("D tip and pin head", v["tip_d"], 0, head), ("d1 pin rod", v["pin_d"], head, collar),
+        cylinders = [("D tip and pin head", v["tip_d"], 0, head), ("pin rod under the spring (scaled, position only)", v["rod_d"], head, collar),
                      ("H collar", v["h"], collar, sleeve), ("M sleeve", v["size"], sleeve, boss),
                      ("d boss", v["boss_d"], boss, boss + v["st"]), ("d1 pin tail (L2)", v["pin_d"], boss + v["st"], end)]
         planes += [("end of the pin head at m + B", head, 1), ("near face of the collar at L1", collar, -1),

@@ -63,7 +63,7 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 6
-item = "Drawing measurements for the reduced far ends and the hex socket depth"
+item = "Drawing measurements for the JJPPN rod under the spring, the reduced far ends and the hex socket depth"
 value = ""
 source = ["S1"]
 source_text = "drawing, scaled"

@@ -45,6 +45,9 @@ def with_scaled(family, row):
     if family == "jjppn":
         row["size"] = float(row["key"])
         row["collar_af"] = row["h"] - .5
+        # The rod under the spring carries no letter: scaled against every printed diameter of its drawing.
+        row["rod_d"] = down(min(f["jj_rod"] / f[drawn] * row[key] for drawn, key in
+                                (("jj_tip", "tip_d"), ("jj_h", "h"), ("jj_boss", "boss_d"), ("jj_d1", "pin_d"))))
     else:
         key = {"pjtp": "tp", "pjlh": "lh", "pjr": "hr"}[family]
         against = [f[key + "_end"] / f[key + "_m"] * row["size"]]
