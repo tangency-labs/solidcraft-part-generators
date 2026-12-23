@@ -205,9 +205,9 @@ class EgCatalogue(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}]):
             rows = checker.check(eg.parse('EGH20CA2R1000ZAH'), None, None).rows
         gaps = {row[1]: row for row in rows if row[0] == 'GAP'}
-        for dimension in ('T',):
-            self.assertIn('Block '+dimension, gaps)
-            self.assertIn('Block 2 '+dimension, gaps)
+        measured = {row[1]: row[0] for row in rows if row[0] != 'GAP'}
+        for block in (1, 2):                       # no step face in the reply: the row fails, it is not a gap
+            self.assertIs(measured[f'Block {block} T, left side seen from the nipple end (+Y)'], False)
         masses = [row for row in gaps.values() if 'mass kg (' in row[1]]
         self.assertEqual(len(masses), 2)
         self.assertNotEqual(masses[0][3], masses[1][3])
@@ -542,16 +542,15 @@ class EgIndependentPositions(unittest.TestCase):
                             self.assertTrue(all(r[0] is (shift == 0 and not missing)
                                                 for r in datums))
 
-    def test_unmodeled_printed_features_are_declared_gaps(self):
+    def test_printed_features_without_geometry_fail(self):
         from unittest.mock import patch
-        from runtime.check import GAP
         for code in ('EGH20CA', 'EGW35SA', 'EGW15CBZAP'):
             with patch.object(self.checker, 'run_measure', return_value=[{'bodies': []}]):
                 rows = self.checker.check(eg.parse(code), None, None).rows
             features = [r for r in rows if r[1] in {
-                'Block '+label for label in ('K1', 'K2', 'T', 'T1', 'H3')}]
-            self.assertTrue(features)
-            self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in features))
+                'Block 1 T, left side seen from the nipple end (+Y)', 'Block 1 side step depth, left side seen from the nipple end (+Y)'}]
+            self.assertEqual(len(features), 2)
+            self.assertTrue(all(r[0] is False for r in features), features)
 
     def test_rail_pitch_and_end_distances_measure_each_interval(self):
         from unittest.mock import patch
@@ -716,6 +715,8 @@ class EgBlockOverlay(unittest.TestCase):
             calls.append(args)
             return copy.deepcopy(original)
         drawing.outline = outline
+        from runtime.proof.drawing import mirrored          # the page's left goes to +Y
+        drawing.mirrored = mirrored
         # Stub the complete PDF-dependent module for the whole operation.
         with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
             with patch('runtime.proof.drawing', drawing, create=True):
@@ -728,10 +729,10 @@ class EgBlockOverlay(unittest.TestCase):
                             self.assertEqual(calls[-1][4], (part.block['W'], part.block['H']-part.block['H1']))
                             sx, sy = 11/12, 1.1
                             self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
-                            for actual, expected in zip(result['raster_transform'], [sx, 0, 0, sy, 0, (part.block['H']+part.block['H1'])/2*(sy-1)]):
+                            for actual, expected in zip(result['raster_transform'], [-sx, 0, 0, sy, 0, (part.block['H']+part.block['H1'])/2*(sy-1)]):
                                 self.assertAlmostEqual(actual, expected)
                             for actual, expected in zip(result['segments'][0][1], path[0][1]):
-                                self.assertAlmostEqual(actual[0], expected[0]*sx)
+                                self.assertAlmostEqual(actual[0], -expected[0]*sx)
                                 self.assertAlmostEqual(actual[1], (expected[1]-(part.block['H']+part.block['H1'])/2)*sy+(part.block['H']+part.block['H1'])/2)
                             self.assertAlmostEqual(result['stroke_mm'], .22)
                             self.assertAlmostEqual(result['all_paths_mm'][0][1], .22)
@@ -876,13 +877,9 @@ class EgPrintedDimensionCoverage(unittest.TestCase):
                                            or r[1].startswith(prefix+dimension+' side')]
                                 self.assertTrue(matches, (code, block, dimension))
                                 self.assertTrue(all(r[0] is False for r in matches), matches)
-                            # T/T1 currently have explicit omissions. Never allow
-                            # those declarations to turn into successful rows.
-                            gap_prefix = 'Block ' if block == 1 else prefix
-                            for dimension in ('T',):
-                                matches = [r for r in rows if r[1] == gap_prefix+dimension]
-                                self.assertEqual(len(matches), 1)
-                                self.assertEqual(matches[0][0], GAP)
+                            matches = [r for r in rows if r[1] == prefix+'T, left side seen from the nipple end (+Y)']
+                            self.assertEqual(len(matches), 1)
+                            self.assertIs(matches[0][0], False)
                             bores = [r for r in rows if r[1].startswith(prefix+'mounting diameter')]
                             self.assertTrue(bores, code)
                             self.assertTrue(all(r[0] is False for r in bores))

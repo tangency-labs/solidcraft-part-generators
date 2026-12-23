@@ -75,6 +75,9 @@ class MovedHgrRailTests(unittest.TestCase):
                                and '"name": "shape_revision"' not in line)
         # 0.2.0: a held rail keeps shape revision 1 (it has no block ports either way).
         at_default = at_default.replace('if(ge(shape_revision, 2), -cap_half-2 mm, cap_half-2)', 'cap_half-2')
+        # 0.2.1: at revision 1 the right side of a block steps in as before.
+        at_default = at_default.replace('if(ge(shape_revision, 2), -block_w/2, -block_w/2+notch_in)', '-block_w/2+notch_in').replace(
+            'if(ge(shape_revision, 2), (h1+block_h-t_step)/2, block_h-t_step)', 'block_h-t_step')
         at_default = at_default.replace('h1-relief_extension', 'h1-1').replace(
             '(body_top-body_bot)*relief_extension/', '(body_top-body_bot)/')
         self.assertEqual(hashlib.sha256(at_default.encode()).hexdigest(), QH_016_RECIPE_SHA256)

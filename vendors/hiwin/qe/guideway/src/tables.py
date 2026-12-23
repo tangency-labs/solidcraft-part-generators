@@ -7,7 +7,7 @@ def tables(design):
                       'qe-3-assembly', 'qe-4-assembly'):
         raise ValueError(design)
     result = {}
-    for name in ('blocks.csv', 'protection.csv'):
+    for name in ('blocks.csv', 'protection.csv', 'side_step.csv'):
         with (Path(__file__).resolve().parents[1]/'data'/name).open(newline='') as f:
             rows = list(csv.reader(f))
         # SolidCraft uses the first column as the lookup key, regardless of

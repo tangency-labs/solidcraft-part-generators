@@ -137,7 +137,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.1",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -236,13 +236,13 @@
     }
    ],
    "path": "vendors/hiwin/eg/guideway",
-   "level": "Checked",
-   "sources_hash": "sha256:1bcadf99ac5345e200491650108acba5625dca4d5d30c3dae9ec6422b3a2f36b"
+   "level": "Reviewed",
+   "sources_hash": "sha256:1045e32ffff9c997dfe4658bf645b5e691a9f43ab33f9987ce20db2a6553d231"
   },
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.2",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -343,7 +343,7 @@
    ],
    "path": "vendors/hiwin/hg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:30c1aa2e21e02634f84eb76dfc71dd83b5821f3d9ba147346ff134669aa369cf"
+   "sources_hash": "sha256:35d53187d64e90cc6bc4239107f19148b81e6332cc0d27ece3e51e656ecc65eb"
   },
   {
    "id": "hiwin.mg.rail-set",
@@ -406,7 +406,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.1.1",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -444,12 +444,12 @@
    ],
    "path": "vendors/hiwin/qe/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:f965057a4df9cd8a089f6b8ae0aa2b80580b7f5ea99bbde1ed614ad423a4e49c"
+   "sources_hash": "sha256:0bd7a08162566e9998c898ceae1e3ba88608e091125d30164fa4f4803c675ee0"
   },
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.2.0",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -491,7 +491,7 @@
    ],
    "path": "vendors/hiwin/qh/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:ffdf96c14a7a6779b9e09a30d5ce3317d008a3ab7157007cfbe46a03ed939916"
+   "sources_hash": "sha256:7123f73aff723ea8f88576362c1fcde8976d6ee2afa21c4052ea71c1226cdb30"
   },
   {
    "id": "hiwin.qw.guideway",

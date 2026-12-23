@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
-commit = "005a1eab39d2d9f3613f10f4ecf815a7961462d1"
-sources_hash = "sha256:ffdf96c14a7a6779b9e09a30d5ce3317d008a3ab7157007cfbe46a03ed939916"
-method = "Rendered printed pages 94, 95, 99, 100 and 102-106 of the cited PDF and read the page images; compared every data cell with the printed cell by eye, and the block and rail tables again with tools/table-check (text layer). A script then tied each ledger row to its data cell, page and source id. Followed each letter to its extension lines and measured the size 25 drawings of pp.103-106 from the PDF line coordinates; no other size is drawn. Laid every rail and channel vertex and edge on the drawn outline of three pages. No model was built."
+commit = "7933c34071503116088626cdffa7b0e90412167f"
+sources_hash = "sha256:7123f73aff723ea8f88576362c1fcde8976d6ee2afa21c4052ea71c1226cdb30"
+method = "Rendered printed pages 94, 95, 99, 100 and 102-106 of the cited PDF and read the page images; compared every data cell with the printed cell by eye, and the block and rail tables again with tools/table-check (text layer). A script then tied each ledger row to its data cell, page and source id. Followed each letter to its extension lines and measured the size 25 drawings of pp.103-106 from the PDF line coordinates; no other size is drawn. Laid every rail and channel vertex and edge on the drawn outline of three pages. No model was built. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. pp.103-106: the side step is on the left only and starts at T, drawn as a 45 degree slope; the recipe cuts it on +Y with a square shoulder. The side view draws one side port in each end cap, on the right side; the recipe puts them on -Y. Block cells of pp.103-106 compared with the data by script, no difference. The p.103 end view (size 25) draws T and the side view H3 near 13 mm where the table prints 8 and 9; the model follows the table."
 
 [[row]]
 id = 1
@@ -5114,12 +5114,12 @@ note = "p.104, size 25 view: 59.83 pt of 90.26 pt = 0.663. Data value 0.663."
 [[row]]
 id = 1022
 verdict = "agree"
-note = "p.103, size 25 view: 0.68 pt = 0.50 mm of 48 mm = 0.0104, against 0.0096 in the data: 0.04 mm apart, inside the 0.18 mm half stroke. Data value 0.0096."
+note = "p.103, size 25 view: 0.68 pt = 0.50 mm of 48 mm = 0.0104, against 0.0096 in the data: 0.04 mm apart, inside the 0.18 mm half stroke. Data value 0.0096. Re-read: the step is on the left side only, seen from the grease nipple end."
 
 [[row]]
 id = 1023
 verdict = "agree"
-note = "p.104, size 25 view: 0.65 pt of 90.26 pt = 0.0072. Data value 0.0072."
+note = "p.104, size 25 view: 0.65 pt of 90.26 pt = 0.0072. Data value 0.0072. Re-read: the step is on the left side only, seen from the grease nipple end."
 
 [[row]]
 id = 1024
