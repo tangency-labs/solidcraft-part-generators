@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "6f9674ba826b6118028fc0e7845646ad0270755bb5dafa491a7520ab7d0aaf54"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (Pilot - Threaded with Retaining Ring Groove), standard, stepped and hex"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0920.pdf"
+pages = "920 (left page of the PDF) and 921 (right page)"
+
+[[dimension]]
+id = 1
+item = "Standard: D with its g6 limits, P, thread M, H, W, d with its limits, m, n and the Y, F, G, N ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "920 upper table"
+status = "published"
+note = "data/standard.csv; merged cells read by their borders. n is 5 for No. 20 and 20A here."
+
+[[dimension]]
+id = 2
+item = "Stepped: D, P, thread M, V, H, W, d, m, n and the Y, F, G ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "920 lower table"
+status = "published"
+note = "data/stepped.csv. n is 4 for No. 20 and 20A here, unlike the standard table."
+
+[[dimension]]
+id = 3
+item = "Hex: D, P, thread M, B, (C), d, m, n and the Y, F, G, N ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "921 table"
+status = "published"
+note = "data/hex.csv. n is 4 for No. 20 and 20A. (C) is a reference value. The painted tolerance cell of p.921 puts No. 18 (d 17) with 0/-0.21; p.920 prints 0/-0.11 for No. 18 of the round and stepped types."
+
+[[dimension]]
+id = 4
+item = "Types: material, surface treatment, fixed or configurable thread length, HFXCA from D 6, PLXNCA No. 3 to 15"
+value = ""
+source = ["S1"]
+source_text = "printed type tables and footnotes"
+page = "920 and 921"
+status = "published"
+note = "data/types.csv. The hex type column prints SLXNC where the type table prints SLXNCA."
+
+[[dimension]]
+id = 5
+item = "Lengths: thread M x 1.5 or N, then G to the collar face, Y, F from the collar face to the near groove wall, n from that wall to the end; the groove is inside n"
+value = ""
+source = ["S1"]
+source_text = "dimension lines of the three drawings"
+page = "920 and 921 drawings"
+status = "published"
+note = "data/rules.csv thread_factor."
+
+[[dimension]]
+id = 6
+item = "Wrench flats: over the collar, 15 long from the thread-side face when Y is 17 or more; stepped: 5 long diameter-H collar, flats cut the boss when W is less than V"
+value = ""
+source = ["S1"]
+source_text = "drawings and the small drawings of the wrench flats; footnote on W < V"
+page = "920"
+status = "published"
+note = "data/rules.csv flats_from, flats_length, step_collar. WSC makes four flats of the same width (p.921, alterations)."

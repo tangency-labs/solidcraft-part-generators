@@ -84,6 +84,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
                 ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
                 ('misumi.afbd.idler', 'AFDF2640W', 'AFDF26-40W'),
+
+                ('misumi.fxca.cantilever-shaft', 'FXCA1212-F15-G6', 'FXCA12-12-F15-G6'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),

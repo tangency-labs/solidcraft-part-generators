@@ -59,6 +59,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}
+    if generator.id == 'misumi.fxca.cantilever-shaft':
+        # HFXNCA and SLXNC are read only so that they reach their refusal, which names the type that is offered.
+        return prefixes - set(generator.module('catalogue').NOT_TYPES)
     if generator.id == 'misumi.sfj.shaft':
         # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.
         return prefixes - {'C', 'E'} - set(generator.module('shaft').UNMODELLED)
