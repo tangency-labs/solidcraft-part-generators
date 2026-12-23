@@ -1,0 +1,5 @@
+key,size,name,value,uncertainty,scale_x,scale_y,status,source,page
+tap_bottom_half,tap,bottom_half,3.6,0.095343,2.973478,2.973333,derived,S10,2760
+tap_crest_z,tap,crest_z,3.9,0.095348,2.973478,2.973333,derived,S10,2760
+aj_bottom_half,aj,bottom_half,3.1,0.070367,4.028889,4.028889,derived,S10,2760
+aj_crest_z,aj,crest_z,4.4,0.070367,4.028889,4.028889,derived,S10,2760

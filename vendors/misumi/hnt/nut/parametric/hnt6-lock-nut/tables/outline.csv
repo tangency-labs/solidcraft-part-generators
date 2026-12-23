@@ -1,0 +1,5 @@
+key,size,name,value,uncertainty,scale_x,scale_y,status,source,page
+tr_bottom_half,tr,bottom_half,3.5,0.071885,3.943826,3.227143,derived,S10,2760
+tr_crest_z,tr,crest_z,3.8,0.087849,3.943826,3.227143,derived,S10,2760
+trp_bottom_half,trp,bottom_half,3.6,0.077374,3.664000,3.663810,derived,S10,2760
+trp_crest_z,trp,crest_z,3.9,0.077378,3.664000,3.663810,derived,S10,2760

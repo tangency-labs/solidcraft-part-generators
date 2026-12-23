@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "hnt6-lock-nut"
+name = "MISUMI post-assembly lock nuts"
+license = "CC0-1.0"
+model = "hnt6-lock-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTR6", "HNTRSN6", "HNTRZ6", "HNTRP6"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+tail = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[\-{m}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[rows."tr"]
+source = "S10"
+page = "2019 US p.2760"
+status = "needs_review"
+note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"
+
+[rows."trp"]
+source = "S10"
+page = "2019 US p.2760"
+status = "needs_review"
+note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"
