@@ -1,0 +1,78 @@
+format = "solidcraft-generator/2"
+id = "cbbt-button-cover-screw"
+name = "MISUMI CBBT and FCBBS button head cover screws"
+license = "CC0-1.0"
+model = "button-cover-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CBBT", "FCBBS"] }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+first_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+second_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{first_code}[\-{second_code}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."CBBT3"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."CBBT4"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."CBBT5"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."CBBT6"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."CBBT8"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."FCBBS3"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."FCBBS4"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."FCBBS5"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."FCBBS6"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"
+
+[rows."FCBBS8"]
+source = "S1"
+page = "2019 US p.2400"
+status = "needs_review"
+note = "Printed A, E (maximum), B, C (minimum) and d; the top of the button head is scaled from the drawing"

@@ -1,0 +1,5 @@
+key,name,family,style,material,surface,strength_class,page,sizes
+FGUTM,hexagon socket head cover screw with configurable lengths,FGUT,range,4137 alloy steel,electroless nickel plating,8.8 equivalent,2400,M3|M4|M5|M6|M8
+FGUTS,hexagon socket head cover screw with configurable lengths,FGUT,range,304 stainless steel or equivalent,none printed,A2-70 equivalent,2400,M3|M4|M5|M6|M8
+GUTBG,extra low head cover screw,GUTBG,list,304 stainless steel,none printed,none printed,2401,M3|M4|M5|M6|M8
+GUTBT,low head cover screw,GUTBT,list,304 stainless steel,none printed,none printed,2401,M3|M4|M5|M6|M8
