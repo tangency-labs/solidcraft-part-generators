@@ -1,0 +1,76 @@
+# p.1130. The size table and the cover table; the material column of the type table is read by eye.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1130
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10|12|14|16|20)'
+key_header = "d"
+header_y = [418, 434]
+body_y = [368, 418]
+key_x = [105, 135]
+region = [40, 370, 555, 445]
+body_x = [140, 540]
+shared_distance = 20
+[table.header_x]
+ell = [313, 316]
+[table.columns]
+D = "D"
+L = "L"
+LD = "LD"
+A = "A"
+ell = "ell"
+C = "C"
+E = "E"
+b = "b"
+t = "t"
+M = "M"
+
+[[table]]
+csv = "data/cover.csv"
+source = "S1"
+page = 1130
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10|12|14|16|20)'
+key_header = "d"
+header_y = [225, 237]
+body_y = [178, 225]
+key_x = [112, 135]
+region = [44, 180, 215, 250]
+body_x = [160, 200]
+shared_distance = 20
+[table.columns]
+KC = "KC"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "d"
+reason = "the row key itself"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "joints"
+reason = "the type table of p.1130 and the Single and Double labels, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type table of p.1130 and the Single and Double labels, read by eye"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed: ISO coarse"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pitch"
+reason = "not printed: ISO coarse"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed: ISO coarse"
