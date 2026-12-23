@@ -1320,3 +1320,19 @@ Refused: MK and RTC (no position printed), two alterations together, MC sizes ot
 | L | only with a post: D 10: 100, 150, 200; D 12, 15, 20: 100, 150, 200, 250, 300; D 25: 200, 250, 300 | p.2270 Available Types |
 
 Refused: any other D or L (the refusal names the printed list), a set without its length, and a clamp alone with a length (the refusal names the set).
+
+## misumi.pcwn.clamp-plate
+
+`{type}{A}-{T}-{L}` for a clamp plate or a shim, for example `PCWN50-20-100` or `CPWC50-2-75`, and `{type}{M}-{L}` for a grub screw set
+with a swivel pad, for example `SGBS10-50`. Source: MISUMI FA catalog 2019 US, pp.1720 and 1721.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | plates PCWN, PCW, PCWJ; shim CPWC; ball point SGBS, SGBSN; thrust point SGTS, SGTP, SGTPP; stainless SGKS; rubber pad SGKG; flanged pad SGKA | pp.1720 and 1721 |
+| A | 12, 15, 16, 19, 25, 30, 40, 50 | p.1721 tables |
+| T | plates 12, 15, 20; shims 0.1, 0.2, 0.5, 1, 2, 4 | p.1721 tables |
+| M | SGBS and SGBSN 8, 10, 12; SGTS 6 to 20; SGTP and SGTPP 8 to 16; SGKS 4 to 10; SGKG and SGKA 4 to 16 | tables |
+| L | plates and shims 50, 75, 100, and 30 up to A 16; sets the listed lengths of the size | tables |
+
+Refused: any A, T, M or L the page does not list for the type (the refusal names the printed list, and the SGTS code for an SGTP or SGTPP
+size that exists only there). A missing hyphen is answered with the code.

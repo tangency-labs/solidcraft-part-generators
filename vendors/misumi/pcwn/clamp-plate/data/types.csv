@@ -1,0 +1,13 @@
+key,design,name,material,surface,pad_material,sizes,source,page,status
+PCWN,pcwn-clamp-plate,clamp plate,1045 carbon steel or equivalent,none printed,none,12|15|16|19|25|30|40|50,S1,1721,published
+PCW,pcwn-clamp-plate,"clamp plate, work face induction hardened to 45-50 HRC",1045 carbon steel or equivalent,none printed,none,12|15|16|19|25|30|40|50,S1,1721,published
+PCWJ,pcwn-clamp-plate,"clamp plate, polyacetal",polyacetal,none printed,none,12|15|16|19|25|30|40|50,S1,1721,published
+CPWC,pcwn-shim,shim for clamp plates,by thickness,none printed,none,12|15|16|19|25|30|40|50,S1,1721,published
+SGBS,pcwn-ball-screw,"grub screw set with ball point, straight slot",12L13 carbon steel,black oxide,polyacetal (matte black),8|10|12,S1,1720,published
+SGBSN,pcwn-ball-screw,"grub screw set with ball point, hexagon socket",12L13 carbon steel,black oxide,polyacetal (matte black),8|10|12,S1,1720,published
+SGTS,pcwn-thrust-screw,"grub screw set with thrust point, standard",1045 carbon steel or equivalent,black oxide,"12L13 carbon steel, black oxide",6|8|10|12|16|20,S1,1720,published
+SGTP,pcwn-wide-thrust-screw,"grub screw set with thrust point, wide angle",1045 carbon steel or equivalent,black oxide,"12L13 carbon steel, black oxide",8|10|12|16,S1,1720,published
+SGTPP,pcwn-wide-thrust-screw,"grub screw set with thrust point, wide angle, with cap",1045 carbon steel or equivalent,black oxide,"12L13 carbon steel, black oxide, with a polyacetal cap",8|10|12|16,S1,1720,published
+SGKS,pcwn-stainless-screw,"grub screw set, stainless steel, pad caulked on",304 stainless steel,none printed,304 stainless steel,4|6|8|10,S1,1720,published
+SGKG,pcwn-rubber-screw,grub screw set with rubber pad,4137 alloy steel,black oxide,"1018 carbon steel or equivalent, black oxide, with an NBR nitrile rubber face",4|6|8|10|12|16,S1,1721,published
+SGKA,pcwn-flanged-screw,grub screw set with flanged pad,4137 alloy steel,black oxide,"1018 carbon steel or equivalent, black oxide",4|6|8|10|12|16,S1,1721,published

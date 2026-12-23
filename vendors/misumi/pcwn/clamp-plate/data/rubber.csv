@@ -1,0 +1,7 @@
+key,M,D,t,L1,L2,B,lengths,source,page,status
+4,4,12,2,3,5,2,30,S1,1721,published
+6,6,12,2,3,5,3,30|40|50,S1,1721,published
+8,8,16,2,3,5,4,40|50|60,S1,1721,published
+10,10,20,2,4,6,5,50|80,S1,1721,published
+12,12,24,3,4,8,6,100,S1,1721,published
+16,16,30,3,4,11,8,125,S1,1721,published
