@@ -1,0 +1,21 @@
+# MISUMI ball rollers (2019 US p.1201) and ball roller units (p.1200): every made code, and what is refused.
+BCHG24
+BCHO32
+BCHT42
+BCHW20
+BCHW26
+BCHY69
+BCHC40
+BCHE55
+BCHH50
+BUHL200
+BUHL400
+BUHL600
+BUHA200
+BUHA400
+BUHA600
+!BCHG32  # No. not listed for BCHG
+!BCHW21  # No. not listed
+!BUHL300  # length not listed
+!BCHO032  # leading zero
+!BUHA1200  # length not listed

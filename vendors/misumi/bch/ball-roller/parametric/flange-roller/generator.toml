@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "flange-roller"
+name = "MISUMI press formed screw mounted ball rollers (BCHC, BCHE)"
+license = "CC0-1.0"
+model = "flange-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BCHC", "BCHE"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BCHC40"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHC40"
+
+[rows."BCHE55"]
+source = "S1"
+page = "2019 US p.1201"
+status = "needs_review"
+note = "Printed row BCHE55"

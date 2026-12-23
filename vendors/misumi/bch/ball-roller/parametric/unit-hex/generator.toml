@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "unit-hex"
+name = "MISUMI ball roller unit with hex head stud rollers (BUHL)"
+license = "CC0-1.0"
+model = "unit-hex.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BUHL"] }
+code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."BUHL200"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHL200"
+
+[rows."BUHL400"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHL400"
+
+[rows."BUHL600"]
+source = "S1"
+page = "2019 US p.1200"
+status = "needs_review"
+note = "Printed row BUHL600"
