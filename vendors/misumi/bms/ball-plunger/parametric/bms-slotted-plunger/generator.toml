@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "bms-slotted-plunger"
+name = "MISUMI plastic resin ball plungers with a slot (BSMN, BSZN, BNMN, BNZN)"
+license = "CC0-1.0"
+model = "bms-slotted-plunger.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BSMN", "BSZN", "BNMN", "BNZN"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."N6"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M6, plastic resin; the slot depth is scaled"
+
+[rows."N8"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M8, plastic resin; the slot depth is scaled"
+
+[rows."N10"]
+source = "S1"
+page = "2019 US p.1749"
+status = "needs_review"
+note = "Printed row M10, plastic resin; the slot depth is scaled"

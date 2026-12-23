@@ -1,0 +1,63 @@
+id = "misumi.bms.ball-plunger"
+name = "MISUMI ball plungers (stainless, roller, load adjustable, plastic resin, fine thread, short)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BPRM10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball plunger", "Spring loaded ball", "BMS", "BSM", "BSZF", "BSX", "BPRM", "BPCF", "BSMN", "BMPJ", "BPK"]
+keywords = ["ball plunger", "plunger", "spring plunger", "detent", "indexing", "ball catch", "hex socket"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bms-hex-plunger"
+generator  = "bms-hex-plunger"
+pattern    = '^(?P<type>BMS|BSM|BSZF|BSX|NBSS|NBSM|NBSZ|NBSX|BPRM|BPRJ|BMPJ|BMSJ|BPK)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["BSX8", "BPRM10", "BMPJ5", "BPK4"]
+negative_examples = ["BSX", "BSMN6", "BPCF8", "BSX8-15"]
+
+[[declares.matches]]
+id         = "bms-slotted-plunger"
+generator  = "bms-slotted-plunger"
+pattern    = '^(?P<type>BSMN|BSZN|BNMN|BNZN)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["BSZN6", "BNMN10"]
+negative_examples = ["BSZN", "BSM6"]
+
+[[declares.matches]]
+id         = "bms-adjustable-plunger"
+generator  = "bms-adjustable-plunger"
+pattern    = '^(?P<type>BPCF|NPCF)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["BPCF8", "NPCF12"]
+negative_examples = ["BPCF", "BPRM10"]
+
+[inputs]
+part_type = { choices = ["BMS", "BSM", "BSZF", "BSX", "NBSS", "NBSM", "NBSZ", "NBSX", "BPRM", "BPRJ", "BPCF", "NPCF", "BSMN", "BSZN", "BNMN", "BNZN", "BMPJ", "BMSJ", "BPK"] }
+size_code = { choices = ["2", "3", "4", "5", "6", "8", "10", "12", "16"] }
+
+[guarantee]
+not_guaranteed = [
+  "The spring, the spacer, the sub balls of the roller types and the bore that holds ball and spring have no printed size and are not drawn: the body is solid with a seat the size of the ball. The crimped mouth is not drawn; the ball stands S out of a flat end face.",
+  "The end chamfers of the body and the cone or dome below the hex socket are drawn on the page without a size and are left out.",
+  "BPRM and BPRJ: the length of the h hole between socket and spring space (0.5 to 1.8 mm) is not printed. It is scaled from the drawing against S, L and l, the smallest result rounded down to 0.1 mm (appearance, approximate); it ends in the solid body.",
+  "BSMN, BSZN, BNMN, BNZN: the slot depth (0.2 mm for M6, 0.3 mm for M8 and M10) is not printed. It is scaled from the drawing against S and L, the smallest result rounded down to 0.1 mm (appearance, approximate); a real slot may be deeper.",
+  "BPCF and NPCF: the screwdriver slits are not drawn. The page prints no width or depth, its end view shows them on the nut side and its photo on the ball side.",
+  "BPCF and NPCF: the nuts sit at the printed C, the position at shipping, printed with a tolerance of +1/0 mm; the user moves them. The bore ends at the end of the M2 thread. The drill of that thread and the outside of the nuts are M2 less the pitch, not printed (appearance, approximate).",
+  "BMS, BSM, BSZF, BSX, NBSS, NBSM, NBSZ and NBSX from M5: a note on the page implies a screwdriver groove on the body tip; no drawing or size is given, so it is not drawn.",
+  "L is drawn at its nominal value, the upper end of the printed 0/-0.5 mm (no tolerance is printed for BPRM, BPRJ and BPK). The ball is drawn at the minimum load, S out.",
+  "Loads, materials, hardness, surface treatment and temperature range are stated as printed or left out and are never checked."
+]

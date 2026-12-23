@@ -1008,3 +1008,20 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.bms.ball-plunger
+
+`<type><M>`, for example `BSX8`, `BPRM10`, `BPCF8`, `BSZN6`, `BMPJ5` or `BPK4`. Source: MISUMI FA catalog 2019 US, pp.1748 and 1749.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, stainless | BMS, BSM, BSZF, BSX (metal ball, ultra light to extra heavy load); NBSS, NBSM, NBSZ, NBSX (plastic ball) | p.1748 type table |
+| M, stainless | BSM, BSZF: 2, 3, 4, 5, 6, 8, 10, 12, 16; BMS, BSX: from 3; NBSS, NBSM, NBSZ, NBSX: from 4 | p.1748 size table and its asterisks |
+| BPRM, BPRJ (roller) | M 5, 6, 8, 10, 12, 16 | p.1748 |
+| BPCF, NPCF (load adjustable) | M 8, 10, 12 | p.1748 |
+| BSMN, BSZN, BNMN, BNZN (plastic resin) | M 6, 8, 10 | p.1749 |
+| BMPJ, BMSJ (fine thread) | M 3, 4, 5, 6, 8 | p.1749 |
+| BPK (short) | M 3, 4, 5, 6, 8 | p.1749 |
+
+Refused: any other M, with the printed list and the near code. NBSS3 carries the asterisk of the type, but its plastic ball has no printed
+d and S. A leading zero is answered with the code without it. Nothing follows M: the page prints no lengths or alterations.

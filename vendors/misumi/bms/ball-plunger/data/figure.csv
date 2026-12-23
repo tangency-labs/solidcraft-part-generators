@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+slot,2.220,resin figure in PDF points: slot floor to the end face,S1,1749,measured
+slot_S,6.745,"resin figure in PDF points: dimension S, extension line to extension line",S1,1749,measured
+slot_L,50.050,resin figure in PDF points: dimension L,S1,1749,measured
+pilot,4.630,roller figure in PDF points: socket floor to the end of the spring space along the h hole,S1,1748,measured
+pilot_S,6.240,roller figure in PDF points: dimension S,S1,1748,measured
+pilot_L,52.435,roller figure in PDF points: dimension L,S1,1748,measured
+pilot_l,7.575,roller figure in PDF points: dimension l,S1,1748,measured

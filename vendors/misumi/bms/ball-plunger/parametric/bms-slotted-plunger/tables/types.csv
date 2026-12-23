@@ -1,0 +1,5 @@
+key,row,name,material,ball,spring,surface,sizes,page,drawn
+BSMN,N,"plastic resin ball plunger, light load, metal ball",polyacetal (black),440C stainless steel,304 stainless steel,none printed,6|8|10,1749,The body with its slot (depth scaled from the drawing) and the ball.
+BSZN,N,"plastic resin ball plunger, heavy load, metal ball",nylon 66 (white),440C stainless steel,631J1 stainless steel,none printed,6|8|10,1749,The body with its slot (depth scaled from the drawing) and the ball.
+BNMN,N,"plastic resin ball plunger, light load, plastic ball",polyacetal (black),polyacetal (white),304 stainless steel,none printed,6|8|10,1749,The body with its slot (depth scaled from the drawing) and the ball.
+BNZN,N,"plastic resin ball plunger, heavy load, plastic ball",nylon 66 (white),polyacetal (white),631J1 stainless steel,none printed,6|8|10,1749,The body with its slot (depth scaled from the drawing) and the ball.
