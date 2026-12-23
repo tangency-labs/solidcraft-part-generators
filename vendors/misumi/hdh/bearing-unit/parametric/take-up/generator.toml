@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "take-up"
+name = "MISUMI HDTKP cast take-up bearing units"
+license = "CC0-1.0"
+model = "take-up.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HDTKP"] }
+d_code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._\\-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."HDTKP12"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP15"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP17"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP20"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP25"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP30"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP35"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP40"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP45"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HDTKP50"]
+source = "S1"
+page = "2019 US p.1053"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
