@@ -1,0 +1,13 @@
+key,value,meaning,source,page,status
+mushroom_crown,0.15,crown depth as a part of H,S1,3220,approximate
+mushroom_band,0.11,rim band length as a part of H,S1,3220,approximate
+mushroom_neck,0.26,start of the straight neck from the mounting face as a part of H,S1,3220,approximate
+three_bottom,0.66,diameter at the notch bottoms as a part of D,S1,3220,approximate
+three_notch,0.77,notch radius as a part of D,S1,3220,approximate
+star_bottom,0.76,diameter at the notch bottoms as a part of D,S1,3221,approximate
+star_notch,0.425,notch radius as a part of D,S1,3221,approximate
+cross_bottom,0.40,diameter at the notch bottoms as a part of D,S1,3221,approximate
+cross_notch,0.34,notch radius as a part of D,S1,3221,approximate
+five_bottom,0.81,diameter at the notch bottoms as a part of D,S1,3221,approximate
+five_notch,0.225,notch radius as a part of D,S1,3221,approximate
+six_notch,0.43,notch radius as a part of D; the notch bottoms are the printed D1,S1,3221,approximate

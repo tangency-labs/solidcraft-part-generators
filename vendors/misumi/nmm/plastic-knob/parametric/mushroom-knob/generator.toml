@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "mushroom-knob"
+name = "MISUMI mushroom knobs NMM and NMF"
+license = "CC0-1.0"
+model = "mushroom-knob.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NMM", "NMF"] }
+# The rest of the code; generator.rhai reads it and names what is wrong.
+rest = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."NMM5-17"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMM6-21"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMM6-25"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMM8-33"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMF5-17"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMF6-21"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMF6-25"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
+
+[rows."NMF8-33"]
+source = "S1"
+page = "2019 US p.3220"
+status = "needs_review"
+note = "Printed table row; the outline of the head is appearance, approximate"
