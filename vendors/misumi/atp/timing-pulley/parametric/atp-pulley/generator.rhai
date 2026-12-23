@@ -53,22 +53,51 @@ fn split_spec(text) {
 
 fn check_family(name, kind, teeth, width) {
     if width == "H300" {
-        bad(name + ": H300 is not offered as a pulley (" + page() + " lists H075, H100, H150 and H200; H300 is only in the dimension table)");
+        let msg = name;
+        msg += ": H300 is not offered as a pulley (";
+        msg += page();
+        msg += " lists H075, H100, H150 and H200; H300 is only in the dimension table)";
+        bad(msg);
     }
     if table("widths", width, "part_w") == () {
-        bad(name + ": " + width + " is not a belt width on " + page() + "; offered: H075, H100, H150, H200");
+        let msg = name;
+        msg += ": ";
+        msg += width;
+        msg += " is not a belt width on ";
+        msg += page();
+        msg += "; offered: H075, H100, H150, H200";
+        bad(msg);
     }
     if table("teeth", "T" + teeth, "od") == () {
-        let text = name + ": " + teeth + " teeth is not offered (" + page() + "); offered: ";
+        let text = name;
+        text += ": ";
+        text += teeth;
+        text += " teeth is not offered (";
+        text += page();
+        text += "); offered: ";
         text += "14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 48, 50, 60, 72";
         bad(text);
     }
     let count = teeth.parse_int();
     if count > table("types", kind, "max_teeth") {
-        bad(name + ": " + kind + " is an aluminum type, offered with 14 to 36 teeth; only the steel types ATPT, ATP and ATPP have " + teeth + " teeth (" + page() + ")");
+        let msg = name;
+        msg += ": ";
+        msg += kind;
+        msg += " is an aluminum type, offered with 14 to 36 teeth; only the steel types ATPT, ATP and ATPP have ";
+        msg += teeth;
+        msg += " teeth (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
     if count > 36 && (width == "H075" || width == "H200") {
-        bad(name + ": H075 and H200 are offered up to 36 teeth; " + teeth + " teeth has H100 and H150 (" + page() + ")");
+        let msg = name;
+        msg += ": H075 and H200 are offered up to 36 teeth; ";
+        msg += teeth;
+        msg += " teeth has H100 and H150 (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
 }
 
@@ -80,15 +109,36 @@ fn shapes_of(count) {
 }
 fn check_shape(name, count, shape) {
     if shape != "A" && shape != "B" && shape != "D" {
-        bad(name + ": " + shape + " is not a pulley shape on " + page() + "; the page has A, B and D");
+        let msg = name;
+        msg += ": ";
+        msg += shape;
+        msg += " is not a pulley shape on ";
+        msg += page();
+        msg += "; the page has A, B and D";
+        bad(msg);
     }
     if shape == "D" && count == 50 {
-        let text = name + ": the D shape at 50 teeth is not offered: the table prints E (175) under 50 teeth and its note gives ";
-        text += "the values in parentheses to 38-48 teeth (" + page() + ")";
+        let text = name;
+        text += ": the D shape at 50 teeth is not offered: the table prints E (175) under 50 teeth and its note gives ";
+        text += "the values in parentheses to 38-48 teeth (";
+        text += page();
+        text += ")";
         bad(text);
     }
-    if shape == "B" && count > 36 || shape == "D" && count < 38 || shape == "A" && count >= 60 {
-        bad(name + ": shape " + shape + " is not offered for " + count + " teeth (" + page() + "); offered: " + shapes_of(count));
+    let not_offered = shape == "B" && count > 36;
+    not_offered = not_offered || shape == "D" && count < 38;
+    not_offered = not_offered || shape == "A" && count >= 60;
+    if not_offered {
+        let msg = name;
+        msg += ": shape ";
+        msg += shape;
+        msg += " is not offered for ";
+        msg += count;
+        msg += " teeth (";
+        msg += page();
+        msg += "); offered: ";
+        msg += shapes_of(count);
+        bad(msg);
     }
 }
 
@@ -182,8 +232,23 @@ fn check_bore(name, head, teeth, shape, spec, value) {
         value.parse_int() >= low.parse_int() && value.parse_int() <= high.parse_int()
     };
     if !inside {
-        let text = name + ": bore " + value + " is outside " + low + " to " + high + " for " + teeth + " teeth, ";
-        text += shape + " shape, " + spec + " (" + page() + ")" + near_bore(spec, value, low, high, head);
+        let text = name;
+        text += ": bore ";
+        text += value;
+        text += " is outside ";
+        text += low;
+        text += " to ";
+        text += high;
+        text += " for ";
+        text += teeth;
+        text += " teeth, ";
+        text += shape;
+        text += " shape, ";
+        text += spec;
+        text += " (";
+        text += page();
+        text += ")";
+        text += near_bore(spec, value, low, high, head);
         bad(text);
     }
 }
@@ -221,38 +286,111 @@ fn check_stepped(name, teeth, spec, shape, bore, found, w, overall) {
     let z = found["Z"];
     let j = found["J"];
     if z < ends[0].parse_float() || z > ends[1].parse_float() {
-        bad(name + ": Z" + shown(z) + " is outside " + ends[0] + " to " + ends[1] + " for " + teeth + " teeth, " + shape + " shape (" + page() + ")");
+        let msg = name;
+        msg += ": Z";
+        msg += shown(z);
+        msg += " is outside ";
+        msg += ends[0];
+        msg += " to ";
+        msg += ends[1];
+        msg += " for ";
+        msg += teeth;
+        msg += " teeth, ";
+        msg += shape;
+        msg += " shape (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
     if spec == "F" && z <= bore {
-        bad(name + ": Z" + shown(z) + " is not larger than d" + shown(bore) + ", so there is no step (" + page() + ")");
+        let msg = name;
+        msg += ": Z";
+        msg += shown(z);
+        msg += " is not larger than d";
+        msg += shown(bore);
+        msg += ", so there is no step (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
-    if spec == "V" && z - bore < 2.0 { bad(name + ": Z - d must be at least 2 (" + page() + ")"); }
+    if spec == "V" && z - bore < 2.0 {
+        let msg = name;
+        msg += ": Z - d must be at least 2 (";
+        msg += page();
+        msg += ")";
+        bad(msg);
+    }
     let limit = if shape == "A" { w - 3.0 } else { overall - 3.0 };
     if j < 3.0 || j > limit {
         let letter = if shape == "A" { "W" } else { "L" };
-        bad(name + ": J must be from 3.0 to " + shown(limit) + " mm, " + letter + " - 3.0 (" + page() + ")");
+        let msg = name;
+        msg += ": J must be from 3.0 to ";
+        msg += shown(limit);
+        msg += " mm, ";
+        msg += letter;
+        msg += " - 3.0 (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
 }
 
 fn check_step(name, large, a, small, b) {
-    if a - b < 2.0 { bad(name + ": " + large + " - " + small + " must be at least 2 (" + page() + ")"); }
+    if a - b < 2.0 {
+        let msg = name;
+        msg += ": ";
+        msg += large;
+        msg += " - ";
+        msg += small;
+        msg += " must be at least 2 (";
+        msg += page();
+        msg += ")";
+        bad(msg);
+    }
 }
 fn check_both(name, teeth, spec, bore, found, w) {
     let ends = cell("teeth", "T" + teeth, "y_qr").split(":");
     for letter in ["Q", "R"] {
         let v = found[letter];
         if v < ends[0].parse_float() || v > ends[1].parse_float() {
-            bad(name + ": " + letter + shown(v) + " is outside " + ends[0] + " to " + ends[1] + " for " + teeth + " teeth (" + page() + ")");
+            let msg = name;
+            msg += ": ";
+            msg += letter;
+            msg += shown(v);
+            msg += " is outside ";
+            msg += ends[0];
+            msg += " to ";
+            msg += ends[1];
+            msg += " for ";
+            msg += teeth;
+            msg += " teeth (";
+            msg += page();
+            msg += ")";
+            bad(msg);
         }
     }
     if spec == "Y" { check_step(name, "Q", found["Q"], "d", bore); }
     if spec == "WB" { check_step(name, "Q", found["Q"], "R", found["R"]); }
     check_step(name, "R", found["R"], "d", bore);
     for letter in ["S", "T"] {
-        if found[letter] < 3.0 || found[letter] > 28.0 { bad(name + ": " + letter + " must be from 3 to 28 mm (" + page() + ")"); }
+        if found[letter] < 3.0 || found[letter] > 28.0 {
+            let msg = name;
+            msg += ": ";
+            msg += letter;
+            msg += " must be from 3 to 28 mm (";
+            msg += page();
+            msg += ")";
+            bad(msg);
+        }
     }
     if found["S"] + found["T"] > w - 3.0 {
-        bad(name + ": S + T must be at most " + shown(w - 3.0) + " mm, W - 3 (" + page() + ")");
+        let msg = name;
+        msg += ": S + T must be at most ";
+        msg += shown(w - 3.0);
+        msg += " mm, W - 3 (";
+        msg += page();
+        msg += ")";
+        bad(msg);
     }
 }
 
