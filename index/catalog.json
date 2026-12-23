@@ -2258,7 +2258,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2285,13 +2285,9 @@
     "LHBBC",
     "LHBBD",
     "LHBBF",
-    "LHBBL",
     "LHBBLN",
     "LHBBN",
-    "LHBBS",
-    "LHBBW",
     "LHBBWC",
-    "LHBBWF",
     "LHBBWN",
     "LHBLC",
     "LHBLWC",
@@ -2344,6 +2340,10 @@
     "LHICW",
     "LHICWF",
     "LHICWM",
+    "LHICWMF",
+    "LHIFC",
+    "LHIFCF",
+    "LHIFCM",
     "LMU",
     "LMUW",
     "E",
@@ -2437,7 +2437,7 @@
    ],
    "path": "vendors/misumi/lb/linear-bushing",
    "level": "Reviewed",
-   "sources_hash": "sha256:692d846348a7da58f298dae80d0dae54c5ff153a81f374038acb57adda0c8e2c"
+   "sources_hash": "sha256:5437b5dc50b4d19a9227048619470be1d30fb9bc3375b292a1b08ebbfc97d097"
   },
   {
    "id": "misumi.lbnr.nut-washer-shim",
