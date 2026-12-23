@@ -203,6 +203,11 @@ class Printed(unittest.TestCase):
         self.assertEqual((bsq.face, bsq.reach, bsq.boss), (6, 29.5, 0))
         self.assertEqual((bsv.face, bsv.reach, bsv.boss), (6, 29.5, 6))
 
+    def test_every_drawing_row_has_a_page_and_a_status(self):
+        with (GEN.dir / 'data' / 'drawing.csv').open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                self.assertTrue(row['source'] and row['page'] and row.get('status') == 'published', row['key'])
+
     def test_drawing_values(self):
         self.assertEqual(cat.DRAWING, {'dowel_d': 6, 'dowel_depth': 6, 'slot_length': 7, 'rows_20': 22, 'rows_25': 30, 'screw_head': 2})
 
