@@ -135,6 +135,33 @@ class Printed(unittest.TestCase):
                                            'pitch_d', 'square_w', 'compact_f', 'compact_a')],
                          ['80', '192', '116', '13', '9', '14', '8.1', '98', '92', '56', '80'])
 
+    def test_the_limits_table_check_leaves_out(self):
+        for table, column, printed in (
+                (cat.SINGLE, 'shaft_d_minus', {'0.009': '6 8 10 12 16'}),
+                (cat.SINGLE, 'outer_d_minus', {'0.011': '6', '0.013': '8 10', '0.016': '12 16'}),
+                (cat.SINGLE, 'outer_d_minus_treated', {'0.015': '6', '0.018': '8 10', '0.021': '12 16'}),
+                (cat.DOUBLE, 'shaft_d_minus', {'0.010': '3 4 5 6 8 10 12 13 16', '0.012': '20 25 30', '0.015': '35 40 50'}),
+                (cat.DOUBLE, 'outer_d_minus', {'0.011': '3 4 5', '0.013': '6 8', '0.016': '10 12 13 16', '0.019': '20 25 30',
+                                               '0.022': '35 40 50'}),
+                (cat.DOUBLE, 'outer_d_minus_treated', {'0.015': '3 4 5', '0.018': '6 8', '0.021': '10 12 13 16', '0.025': '20 25 30',
+                                                       '0.030': '35 40 50'})):
+            expected = {size: float(value) for value, sizes in printed.items() for size in sizes.split()}
+            with self.subTest(column=column):
+                self.assertEqual({k: float(r[column]) for k, r in table.items()}, expected)
+        for table in (cat.SINGLE, cat.DOUBLE):
+            self.assertEqual({r['length_tolerance'] for r in table.values()}, {'0.3'})
+
+    def test_type_table(self):
+        for key, expected in (('LHRK', ('52100 Bearing Steel', 'None', 'Nitrile Rubber', '80')),
+                              ('LHRKM', ('52100 Bearing Steel', 'Electroless Nickel Plating', 'Nitrile Rubber', '80')),
+                              ('LHFSW-N', ('52100 Bearing Steel', 'None', 'None', '80')),
+                              ('LHFCWF', ('52100 Bearing Steel', 'None', 'Nitrile Rubber', '110')),
+                              ('LHFRWMF', ('52100 Bearing Steel', 'Electroless Nickel Plating', 'Nitrile Rubber', '110')),
+                              ('SLHFSWS', ('440C Stainless Steel Equivalent', 'None', 'Nitrile Rubber', '120'))):
+            row = cat.TYPES[key]
+            with self.subTest(key=key):
+                self.assertEqual((row['material'], row['surface'], row['seal'], row['ambient_max_c']), expected)
+
     def test_recess_radius_is_half_of_d1(self):
         for row in cat.SINGLE.values():
             self.assertEqual(2 * float(row['counterbore_r']), float(row['counterbore_d']))
