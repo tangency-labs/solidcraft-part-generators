@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import recipe_static, registry
+from runtime import fieldtemplate, recipe_static, registry
 from tests import rhai_reader
 
 ID = 'misumi.lhbb.bushing-block'
@@ -340,6 +340,25 @@ class Codes(unittest.TestCase):
                 self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code$', code)
             else:
                 self.assertEqual(theirs, ours, code)
+
+
+class Ownership(unittest.TestCase):
+    """The six types were on misumi.lb.linear-bushing's "valid type, not modeled" list, so it never built one and no saved part holds one."""
+    def test_every_code_of_the_six_types_has_one_owner(self):
+        designs = [(g.id, fieldtemplate.load(m.parent)) for g in registry.generators() for m in sorted(g.dir.glob('parametric/*/generator.toml'))]
+        codes = [e.code for e in GEN.codes() if e.valid]
+        self.assertEqual({c.rstrip('LGH').rstrip('0123456789') for c in codes} - set(STYLES), set())
+        for code in codes + [t + '16' for t in STYLES]:
+            with self.subTest(code=code):
+                self.assertEqual([owner for owner, template in designs if template.match(code) is not None], [ID])
+
+    def test_the_other_wide_types_stay_with_the_linear_bushing(self):
+        lb = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        bushing = lb.module('bushing')
+        self.assertFalse(set(STYLES) & bushing.UNMODELLED)
+        for code in ('LHBB12', 'LHBBN12', 'LHBBC12', 'SLHBB12'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, '^valid type, not modeled$'):
+                bushing.parse(code)
 
 
 class Package(unittest.TestCase):
