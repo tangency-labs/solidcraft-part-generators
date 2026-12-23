@@ -430,6 +430,17 @@ class Recipes(unittest.TestCase):
                 self.assertTrue(v['thick_t'] - v['flange_t'] + .5 < x < v['thick_t'] - v['cbore_h'])
                 self.assertLess(p['from'][0], -50)
 
+    def test_the_default_part_gets_its_own_sizes_back(self):
+        """The drill size is changed for every thread size; SolidCraft rebuilds the default part from the last values."""
+        first, last = {}, {}
+        for command in RECIPE:
+            params = command.get('params', {})
+            if command['command'] == 'parameters.add':
+                first[params['name']] = last[params['name']] = params['expression']
+            elif command['command'] == 'parameters.change':
+                last[params['name']] = params['expression']
+        self.assertEqual(first, last)
+
     def test_each_hole_has_one_thread_of_its_size(self):
         for code in every_code():
             part = GEN.parse(code)

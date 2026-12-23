@@ -119,6 +119,7 @@
 {"command": "timeline.suppress", "params": {"feature": "TapM12_3", "suppressed": true}},
 {"command": "solid.thread", "params": {"faces": [{"body": "Housing", "point": [9, -22, 5.25]}], "single_face_selection": true, "designation": "M12", "from": [-100, -22, 5.25], "name": "TapM12_4"}},
 {"command": "timeline.suppress", "params": {"feature": "TapM12_4", "suppressed": true}},
+{"command": "parameters.change", "params": {"name": "tap_d2", "expression": "4.3"}},
 {"command": "solid.cylinder", "params": {"diameter": "outer_d", "height": "bearing_b", "base": ["lip+loose*(thick_t+na_gap-lip)", 0, 0], "axis": "X", "operation": "new", "name": "BearingRing", "body_name": "Bearing"}},
 {"command": "solid.cylinder", "params": {"diameter": "bore_d", "height": "bearing_b+2", "base": ["lip+loose*(thick_t+na_gap-lip)-1", 0, 0], "axis": "X", "operation": "cut", "name": "BearingBore", "targets": ["Bearing"]}},
 {"command": "solid.cylinder", "params": {"diameter": "outer_d+2*ring_g", "height": "ring_t", "base": ["lip+bearing_b+loose*(thick_t+na_gap-lip)+loose*na_gap", 0, 0], "axis": "X", "operation": "new", "name": "RetainingRing (scaled, approximate)", "body_name": "Retaining ring"}},
