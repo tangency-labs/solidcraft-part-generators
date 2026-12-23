@@ -375,7 +375,7 @@ class Recipe(unittest.TestCase):
             return change
 
         def move_second_bore(shape):                        # E and G swapped
-            low, high = shape['boxes']['Body']
+            low, high = shape['boxes']['Main']
             shape['boxes']['Cap'][0][0] = -23.0 + 0
             high[0] -= 6
 
@@ -442,7 +442,7 @@ class Recipe(unittest.TestCase):
                 holes[second][3] = d
             wrong = failed(code, swap)
             self.assertIn('D1 second bore', wrong)
-            self.assertIn('Body: D bore along C', wrong)
+            self.assertIn('Main: D bore along C', wrong)
 
     def test_a_thread_beside_a_clearance_hole_has_a_length(self):
         for design, recipe in RECIPES.items():
