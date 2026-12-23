@@ -1,0 +1,42 @@
+== MFJGWK45-16-18
+PASS      closed bodies                                        spec Hub1, Hub2, Spacer  got Hub1, Hub2, Spacer           [S1 2019 US p.1111]
+PASS      outer end of the d1 hub at x = 0                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1111]
+PASS      L overall length                                     spec      43.6  got    43.6000  +-0.005  [S1 2019 US p.1111]
+GAP       length of the hub tongues                            spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
+GAP       width of the hub tongues                             spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
+PASS      Hub1: D outer diameter (Y)                           spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      Hub1: D outer diameter (Z)                           spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      Hub1: D, d1 bore and d3 about the shaft axis         spec       yes  got        yes           [S1 2019 US p.1111] measured [16.0, 22.5, 45.0], wanted [16.0, 22.5, 45]
+PASS      Hub1: l hub face                                     spec       yes  got        yes           [S1 2019 US p.1111] a face at x = 15
+PASS      Hub1: tongue side toward Z+                          spec       yes  got        yes           [S1 2019 US p.1111] a flat face past the hub face
+PASS      Hub1: tongue side toward Z-                          spec       yes  got        yes           [S1 2019 US p.1111] a flat face past the hub face
+PASS      Hub1: M set screw hole at F, toward +Y               spec       yes  got        yes           [S1 2019 US p.1111] a plain cylinder at the thread's major diameter
+PASS      Hub1: M set screw hole at F, toward +Z               spec       yes  got        yes           [S1 2019 US p.1111] a plain cylinder at the thread's major diameter
+PASS      Hub1: keyway depth t, floor toward +Z                spec       yes  got        yes           [S1 2019 US p.1111] a face at z = 10.3
+PASS      Hub1: keyway width b, wall Y+                        spec       yes  got        yes           [S1 2019 US p.1111] a face at y = 2.5
+PASS      Hub1: keyway width b, wall Y-                        spec       yes  got        yes           [S1 2019 US p.1111] a face at y = -2.5
+PASS      Hub2: D outer diameter (Y)                           spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      Hub2: D outer diameter (Z)                           spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      Hub2: D, d2 bore and d3 about the shaft axis         spec       yes  got        yes           [S1 2019 US p.1111] measured [18.0, 22.5, 45.0], wanted [18.0, 22.5, 45]
+PASS      Hub2: l hub face                                     spec       yes  got        yes           [S1 2019 US p.1111] a face at x = 28.6
+PASS      Hub2: tongue side toward Y+                          spec       yes  got        yes           [S1 2019 US p.1111] a flat face past the hub face
+PASS      Hub2: tongue side toward Y-                          spec       yes  got        yes           [S1 2019 US p.1111] a flat face past the hub face
+PASS      Hub2: M set screw hole at F, toward +Y               spec       yes  got        yes           [S1 2019 US p.1111] a plain cylinder at the thread's major diameter
+PASS      Hub2: M set screw hole at F, toward +Z               spec       yes  got        yes           [S1 2019 US p.1111] a plain cylinder at the thread's major diameter
+PASS      Hub2: keyway depth t, floor toward +Y                spec       yes  got        yes           [S1 2019 US p.1111] a face at y = 11.8
+PASS      Hub2: keyway width b, wall Z+                        spec       yes  got        yes           [S1 2019 US p.1111] a face at z = 3
+PASS      Hub2: keyway width b, wall Z-                        spec       yes  got        yes           [S1 2019 US p.1111] a face at z = -3
+PASS      spacer: first face                                   spec        15  got    15.0000  +-0.005  [S1 2019 US p.1111]
+PASS      spacer: T thickness                                  spec      13.6  got    13.6000  +-0.005  [S1 2019 US p.1111]
+PASS      spacer: D1 (Y)                                       spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      spacer: D1 (Z)                                       spec        45  got    45.0000  +-0.005  [S1 2019 US p.1111]
+PASS      spacer: d3 bore                                      spec       yes  got        yes           [S1 2019 US p.1111]
+PASS      spacer: floors of the two slots, one from each face  spec       yes  got        yes           [S1 2019 US p.1111]
+PASS      spacer: d1 slot wall Z+                              spec       yes  got        yes           [S1 2019 US p.1111]
+PASS      spacer: d1 slot wall Z-                              spec       yes  got        yes           [S1 2019 US p.1111]
+PASS      spacer: d2 slot wall Y+                              spec       yes  got        yes           [S1 2019 US p.1111]
+PASS      spacer: d2 slot wall Y-                              spec       yes  got        yes           [S1 2019 US p.1111]
+GAP       width W of the spacer slots                          spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
+GAP       depth G of the spacer slots                          spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
+GAP       hub end chamfers, thread helix and pitch             spec not printed  got          -           [S1 2019 US p.1111] not modeled; never checked
+35/35 passed, 5 declared gaps (GAP rows: shown, not counted)

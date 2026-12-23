@@ -1,0 +1,15 @@
+== UL20-80
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.2540]
+PASS      lower end at z = 0                               spec         0  got     0.0000  +-0.05   [S1 2019 US p.2540]
+PASS      L free length                                    spec        80  got    80.0000  +-0.05   [S1 2019 US p.2540] nominal; the tolerance is not modeled
+PASS      D outside diameter (X)                           spec        20  got    20.0000  +-0.05   [S1 2019 US p.2540] over the outside of the coil
+PASS      D outside diameter (Y)                           spec        20  got    20.0000  +-0.05   [S1 2019 US p.2540] over the outside of the coil
+PASS      flat end faces                                   spec         2  got          2           [S1 2019 US p.2540]
+PASS      lower end in its place                           spec       yes  got        yes           [S1 2019 US p.2540] on the mean diameter D - d, turned by the derived turns
+PASS      lower end faces along the wire (right-hand)      spec       yes  got        yes           [S1 2019 US p.2540] hand is not printed; right-hand is drawn
+PASS      upper end in its place                           spec       yes  got        yes           [S1 2019 US p.2540] on the mean diameter D - d, turned by the derived turns
+PASS      upper end faces along the wire (right-hand)      spec       yes  got        yes           [S1 2019 US p.2540] hand is not printed; right-hand is drawn
+PASS      volume of the wire (d and the derived turns)     spec       yes  got        yes           [S1 2019 US p.2540] mm3, from 3401 to 3414; measured 3401.1446334506118
+GAP       closed and ground ends                           spec drawn on the page  got          -           [S1 2019 US p.2540] no dimension is printed for them; an open helix is drawn
+GAP       spring constant, load, deflection, solid length  spec   printed  got          -           [S1 2019 US p.2540] not geometry; never checked
+11/11 passed, 2 declared gaps (GAP rows: shown, not counted)

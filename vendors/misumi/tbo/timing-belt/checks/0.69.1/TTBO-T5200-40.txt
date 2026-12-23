@@ -1,0 +1,10 @@
+== TTBO-T5200-40
+PASS      one closed belt body                              spec         1  got          1           [S1 2019 US p.1445]
+PASS      length starts at x = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      thickness starts at y = 0                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      width starts at z = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      overall length, teeth x pitch (X)                 spec       200  got   200.0000  +-0.005  [S1 2019 US p.1445] 40 teeth x 5; straight strip
+PASS      H total thickness (Y)                             spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.1445]
+PASS      belt width (Z)                                    spec        20  got    20.0000  +-0.005  [S1 2019 US p.1445]
+GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1445] appearance, approximate; never checked
+7/7 passed, 1 declared gap (GAP rows: shown, not counted)

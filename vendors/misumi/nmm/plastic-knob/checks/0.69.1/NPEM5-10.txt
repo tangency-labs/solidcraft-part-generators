@@ -1,0 +1,16 @@
+== NPEM5-10
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.3221]
+PASS      H face of the head (-X) to the mounting face              spec        14  got    14.0000  +-0.002  [S1 2019 US p.3221]
+PASS      L stud beyond the mounting face (+X)                      spec        10  got    10.0000  +-0.002  [S1 2019 US p.3221]
+PASS      d boss diameter at the mounting face                      spec        22  got    22.0000  +-0.002  [S1 2019 US p.3221]
+PASS      D head diameter (the lobes)                               spec        35  got    35.0000  +-0.002  [S1 2019 US p.3221]
+PASS      S boss, mounting face to the back of the head (-X)        spec         5  got     5.0000  +-0.002  [S1 2019 US p.3221]
+PASS      lobe notches                                              spec         5  got          5           [S1 2019 US p.3221]
+GAP       notch radius (appearance, approximate)                    spec     7.875  got     7.8750           [S1 2019 US p.3221] DECLARED GAP: the page prints no size for the lobe outline
+PASS      notch directions from +Y (drawing up) toward +Z, degrees  spec [36.0, 108.0, 180.0, 252.0, 324.0]  got [36.0, 108.0, 180.0, 252.0, 324.0]           [the front view]
+GAP       diameter at the notch bottoms (appearance, approximate)   spec     28.35  got    28.3500           [S1 2019 US p.3221] DECLARED GAP: the page prints no size for the lobe outline
+PASS      one thread                                                spec         1  got          1           [S1 2019 US p.3221]
+PASS      M5 stud on the +X side                                    spec       yes  got        yes           [S1 2019 US p.3221]
+PASS      M5 thread from x                                          spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
+PASS      M5 thread to x                                            spec        10  got    10.0000  +-0.002  [S1 2019 US p.3221]
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

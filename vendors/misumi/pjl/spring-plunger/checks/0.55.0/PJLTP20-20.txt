@@ -1,0 +1,20 @@
+== PJLTP20-20
+PASS      one closed body                                               spec         1  got          1           [S1 2019 US p.1760-1761]
+PASS      x of the pin nose                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      overall length, pin fully out                                 spec        92  got    92.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      d pin, out by S diameter                                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      area of the round wall of: d pin, out by S                    spec     551.1  got   551.0984  +-0.005  [S1 2019 US p.1760-1761]
+PASS      M body to the end of the threaded length diameter             spec        20  got    20.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: M body to the end of the threaded length  spec      42.5  got    42.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: reduced far end                           spec      78.5  got    78.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the pin nose at the near end                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the far end                                              spec        92  got    92.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the near face of the body at S                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the end of the threaded length, L1 from the body face    spec        65  got    65.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the end of the flats at T                                spec         6  got     6.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the floor of the tapped hole at L2                       spec        10  got    10.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      W pin flats faces                                             spec         2  got          2           [S1 2019 US p.1760-1761]
+PASS      x of the middle of: W pin flats                               spec         3  got     3.0000  +-0.005  [S1 2019 US p.1760-1761]
+GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
+GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)
