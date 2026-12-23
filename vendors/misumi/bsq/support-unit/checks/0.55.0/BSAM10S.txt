@@ -1,0 +1,32 @@
+== BSAM10S
+PASS      closed bodies                                            spec Bearing, Collar, Cover, Housing, Nut, Seal  got Bearing, Collar, Cover, Housing, Nut, Seal           [S1 2019 US p.796]
+PASS      screw-side housing face at x = 0                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.796]
+PASS      L housing along the axis                                 spec        25  got    25.0000  +-0.002  [S1 2019 US p.796]
+PASS      B width                                                  spec        60  got    60.0000  +-0.002  [S1 2019 US p.796]
+PASS      B/2 axis from the side face                              spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.796]
+PASS      h axis above the mounting face                           spec       -22  got   -22.0000  +-0.002  [S1 2019 US p.796]
+PASS      H height                                                 spec        39  got    39.0000  +-0.002  [S1 2019 US p.796]
+PASS      B1 width of the top face                                 spec        34  got    34.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, -Y side                spec        21  got    21.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, +Y side                spec        21  got    21.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face from the screw-side face                    spec         5  got     5.0000  +-0.002  [S1 2019 US p.796] L3; BSQ L2
+PASS      d bore of the bearing                                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.796]
+PASS      d bore of the collar                                     spec        10  got    10.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face to the nut end                              spec      29.5  got    29.5000  +-0.002  [S1 2019 US p.796] L2; BSQ L1
+PASS      L1 cover beyond the housing                              spec        29  got    29.0000  +-0.002  [S1 2019 US p.796]
+PASS      outer end of the cover with its screw heads              spec        31  got    31.0000  +-0.002  [S1 2019 US p.796]
+PASS      oil seal shaft diameter                                  spec        12  got    12.0000  +-0.002  [S1 2019 US p.796]
+PASS      seal at the screw-side face                              spec         0  got     0.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut bore is the tap drill of M10x1                       spec       yes  got        yes           [S1 2019 US p.796] tap drill not printed
+PASS      T nut across the flats                                   spec        17  got    17.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut thread                                               spec     M10x1  got      M10x1           [S1 2019 US p.796]
+PASS      mounting hole x 6, y +23: d1 through, not counterbored   spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 6, y -23: d1 through, not counterbored   spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 19, y +23: d1 through, not counterbored  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 19, y -23: d1 through, not counterbored  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      holes square to the mounting face                        spec         4  got          4           [S1 2019 US p.796]
+PASS      threads in the part                                      spec         1  got          1           [S1 2019 US p.796]
+GAP       bearing, cover, collar and nut sizes                     spec not printed  got          -           [S1 2019 US p.796] appearance, approximate; never checked
+GAP       tolerances and finishes                                  spec h, B/2, dowel holes  got          -           [S1 2019 US p.796] nominal values only; never checked
+GAP       material and surface                                     spec 1045 carbon steel; electroless nickel plating  got          -           [S1 2019 US p.796] stated as printed; never checked
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
