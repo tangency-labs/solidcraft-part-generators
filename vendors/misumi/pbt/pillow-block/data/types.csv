@@ -1,0 +1,12 @@
+key,design,d_list,elsewhere,material,source,page,status
+PBT,pbt-pillow,10|12|15|17|20|25|30,-,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals",S1,1050,published
+PBR,pbt-pillow,10|12|15|17|20|25|30,-,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals",S1,1050,published
+PBRS,pbt-pillow,10|12|15|17|20|25|30,-,"Zinc alloy die cast housing with nickel chrome plating, 440C bearing, NBR seals",S1,1050,published
+PBRSX,pbt-pillow,10|12|15|17|20|25,30:PBRS30,"Stainless steel cast housing (JIS SCS13), 440C bearing, NBR seals",S1,1050,published
+HBT,pbt-diamond,10|12|15|17|20|25|30,8:HBR8,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals",S1,1050,published
+HBR,pbt-diamond,8|10|12|15|17|20|25|30,-,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals",S1,1050,published
+HBRS,pbt-diamond,10|12|15|17|20|25|30,8:HBR8,"Zinc alloy die cast housing with nickel chrome plating, 440C bearing, NBR seals",S1,1050,published
+HBRSX,pbt-diamond,10|12|15|17|20|25,8:HBR8|30:HBRS30,"Stainless steel cast housing (JIS SCS13), 440C bearing, NBR seals",S1,1050,published
+PDR,pbt-slotted,12|15|17|20|25|30|35|40|45|50,-,"Cast iron housing (class No.30), 52100 bearing steel, NBR seals",S1,1051,published
+PDRCP,pbt-slotted,12|15|17|20|25|30,35:PDR35|40:PDR40|45:PDR45|50:PDR50,"Cast iron housing (class No.30), 52100 bearing steel, NBR seals",S1,1051,published
+PDB,pbt-tapped,12|15|17|20|25|30|35|40|45|50,-,"Cast iron housing (class No.30), 52100 bearing steel, NBR seals",S1,1051,published

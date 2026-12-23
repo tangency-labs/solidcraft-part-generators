@@ -1,0 +1,62 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "0b78b195ca938cd23acff83d41e006572b6bb55a"
+sources_hash = "sha256:6572cf68c666131e0390bc7c92a376c8f6976d8d9c7fcf1d83a331a98ed6bb40"
+method = "Second agent read the rendered 2019 US pp.1050-1051 spread before the writer's notes, then compared every table, the letters and the sides. No data cell changed. Corrected outside the data rows: the check did not test which way the set screws point or that the PDB holes are closed at the top, and the round slot ends were described as drawn although no view shows them."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "all cells of the pillow block table typed from the enlarged page and compared; merged cells by their ruled lines; PBRSX D 30 dashed"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "all cells of the flange table compared; D 8 for HBR only; A = A2 + B - S in every row, so the A line of the eccentric figure means the ring end"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "M of both columns compared; no M for the set screw types at D 8"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "all cells of the PDR and PDB table compared"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "all cells of the PDRCP table compared"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "sizes, dashes and materials of both pages compared"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "letters read from the enlarged views before the writer's notes; S on the side away from the collar; l ends at the full thread, the drill goes deeper without a size"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "first screw straight up, second to the lower left seen from the collar; 120 degrees printed for p.1050 only, 135 degrees drawn on p.1051"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "the printed lengths compared with positions on the enlarged views; the drawn features spot-checked"
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "appearance; the rule is held by a test, never checked against the page"
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Part Number Examples; no alteration printed"
