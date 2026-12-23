@@ -17,6 +17,8 @@ class RecipeUnits(unittest.TestCase):
         self.assertEqual(dimension('a*b/a', params), 1)
         self.assertEqual(dimension('ratio*b', params), 1)
         self.assertEqual(dimension('2', params), 1)
+        self.assertEqual(dimension('-5*ratio', params), 1)     # a switch times a number is a length in design units
+        self.assertEqual(dimension('a/b', params), 0)          # two lengths over each other stay a ratio
         with self.assertRaises(Mismatch):
             dimension('a+a*b', params)
         with self.assertRaises(Unknown):
