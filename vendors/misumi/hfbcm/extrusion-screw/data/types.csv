@@ -1,0 +1,9 @@
+key,head,name,material,surface,hardness,cone_half_deg,source,page,status
+HFBCM,flat,Hexagon socket flat head screw,4137 alloy steel,trivalent chromate,,45,S1,2860,labelled
+SHFBS,flat,"Hexagon socket flat head screw, stainless steel",304 stainless steel,none printed,,45,S1,2860,labelled
+HFBMB,flat,"Hexagon socket flat head screw, black",4137 alloy steel,trivalent chromate (black),,45,S1,2860,labelled
+HBCBM,button,Hexagon socket button head cap screw,4137 alloy steel,trivalent chromate,31 HRC min.,,S1,2860,labelled
+SBCB,button,"Hexagon socket button head cap screw, stainless steel",302 HQ stainless steel,none printed,,,S1,2860,labelled
+HCBM,truss,Cross recessed truss head machine screw,carbon steel for mechanical structure,bright chromate plating,,,S1,2861,labelled
+SHCBM,truss,"Cross recessed truss head machine screw, stainless steel",304 stainless steel equivalent,none printed,,,S1,2861,labelled
+HCBMB,truss,"Cross recessed truss head machine screw, black",carbon steel for mechanical structure,trivalent chromate (black),,,S1,2861,labelled

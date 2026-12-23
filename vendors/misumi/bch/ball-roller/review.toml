@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "e739201ac6c95b82645b1e3da8c7358c9af8ff9b"
+sources_hash = "sha256:1477ecfa7799868dd69a4d6c92c1a0c4c74fc9a22d7cf945e0a91d59944bcb9d"
+method = "Independent AI reading of 2019 US pp.1198, 1200 and 1201, written down before opening the entry; scaled lengths from the vector drawing"
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "BCHG, BCHO, BCHT rows and h1/F1/h2 edges agree"
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "BCHW, BCHY rows agree; a of 2-a is not printed"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "BCHC, BCHE, BCHH rows agree; F2 and h1 edges as drawn"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "lengths, roller and hole positions, counterbore on top, bore 24 and both overall heights agree"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "BCHL16 and BCHA24 rows agree (p.1198)"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "slot, 3.5, 4.5 and M8 agree"
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "rescaled from the vectors: BCHT body 30.5 (was 30.4), BCHY width 50.0 (was 50.2), hole 5.3 (was 5.2); flange thicknesses 1.7 and 5.5 agree"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "agree: the figures to scale show the ball h1 out of the lip"

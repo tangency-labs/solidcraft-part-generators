@@ -1,0 +1,373 @@
+# Regions of the four size tables on p.2474 (PDF points). The key is the first attraction force cell of a row: D is a merged cell and
+# L repeats. D 6 and D 8 to 20 are separate regions, so that equal forces do not collide.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "D1-D5" }
+key_template = "{hxnn_N}"
+row_pattern = '(?!1\.86\{0\.190|12\.48\{|10\.57\{|15\.29\{|15\.34\{|15\.39\{|112\.78)\d+\.\d+\{\d+\.\d+\}'
+key_header = "HXNN"
+region = [80, 345, 195, 600]
+header_y = [586, 600]
+body_y = [345, 585]
+key_x = [100, 132]
+shared_distance = 60
+anchors = ["HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [132, 154]
+hxms_N = [162, 186]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"L" = "L"
+"hxn_N" = "@hxn_N"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "D6" }
+key_template = "{hxnn_N}"
+row_pattern = '(?!1\.86\{0\.190|12\.48\{|10\.57\{|15\.29\{|15\.34\{|15\.39\{|112\.78)\d+\.\d+\{\d+\.\d+\}'
+key_header = "HXNN"
+region = [80, 286, 195, 600]
+header_y = [586, 600]
+body_y = [286, 345]
+key_x = [100, 132]
+shared_distance = 60
+anchors = ["HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [132, 154]
+hxms_N = [162, 186]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"L" = "L"
+"hxn_N" = "@hxn_N"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "D8-D20" }
+key_template = "{hxnn_N}"
+row_pattern = '(?!1\.86\{0\.190|12\.48\{|10\.57\{|15\.29\{|15\.34\{|15\.39\{|112\.78)\d+\.\d+\{\d+\.\d+\}'
+key_header = "HXNN"
+region = [329, 386, 446, 600]
+header_y = [586, 600]
+body_y = [386, 585]
+key_x = [349, 381]
+shared_distance = 60
+anchors = ["HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [381, 403]
+hxms_N = [411, 435]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"L" = "L"
+"hxn_N" = "@hxn_N"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "wide-D4" }
+key_template = "{hxn_N}"
+row_pattern = '1\.47\{0\.15\}|8\.13\{0\.83\}'
+key_header = "@hxn_N"
+region = [80, 345, 195, 600]
+header_y = [586, 600]
+body_y = [345, 585]
+key_x = [132, 160]
+shared_distance = 60
+anchors = ["L", "HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [132, 154]
+hxms_N = [162, 186]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "wide-D6" }
+key_template = "{hxn_N}"
+row_pattern = '9\.60\{0\.98\}|11\.76\{1\.20\}|11\.80\{1\.28\}|11\.84\{1\.30\}'
+key_header = "@hxn_N"
+region = [80, 286, 195, 600]
+header_y = [586, 600]
+body_y = [286, 345]
+key_x = [132, 160]
+shared_distance = 60
+anchors = ["L", "HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [132, 154]
+hxms_N = [162, 186]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+row_filter = { block = "wide-D20" }
+key_template = "{hxn_N}"
+row_pattern = '98\.06\{10\.00\}'
+key_header = "@hxn_N"
+region = [329, 386, 446, 600]
+header_y = [586, 600]
+body_y = [386, 585]
+key_x = [381, 409]
+shared_distance = 60
+anchors = ["L", "HXNN"]
+merged_columns = ["D", "hxms_N"]
+[table.header_x]
+hxn_N = [381, 403]
+hxms_N = [411, 435]
+[table.header_bands]
+"HXNN" = [589, 592]
+"@hxn_N" = [592, 595]
+"@hxms_N" = [589, 592]
+[table.columns]
+"D" = "D"
+"hxms_N" = "@hxms_N"
+[table.rules.hxms_N]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/epoxy.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+key_template = "{force_N}"
+row_pattern = '\d+\.\d+\{\d+\.\d+\}'
+key_header = "Attraction Force N{kgf}"
+region = [355, 204, 460, 270]
+header_y = [261, 269]
+body_y = [204, 258]
+key_x = [415, 460]
+shared_distance = 40
+merged_columns = ["L"]
+[table.header_bands]
+"Attraction Force N{kgf}" = [261, 269]
+[table.columns]
+"D" = "D"
+"L" = "L"
+"force_N" = "Attraction Force N{kgf}"
+
+[[table]]
+csv = "data/diametral.csv"
+source = "S1"
+page = 2474
+pdf_page = 1
+key_template = "{force_N}"
+row_pattern = '\d+\.\d+\{\d+\.\d+\}'
+key_header = "Attraction Force N {kgf}"
+region = [355, 108, 460, 270]
+header_y = [156, 165]
+body_y = [108, 152]
+key_x = [415, 460]
+shared_distance = 40
+anchors = ["D"]
+[table.header_bands]
+"Attraction Force N {kgf}" = [156, 165]
+[table.columns]
+"L" = "L"
+"force_N" = "Attraction Force N {kgf}"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "hxnn_N"
+reason = "the row key of this comparison: a wrong value is reported as a missing row; the rows with wide HXNN cells are keyed by HXN instead, and their HXNN and L are pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "made from D and L, which are both compared"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "block"
+reason = "names the region of the page the row is read from"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/epoxy.csv"
+column = "key"
+reason = "made from D and L, which are both compared"
+
+[[unchecked]]
+csv = "data/epoxy.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/epoxy.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/epoxy.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/diametral.csv"
+column = "key"
+reason = "made from D and L, which are both compared"
+
+[[unchecked]]
+csv = "data/diametral.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/diametral.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/diametral.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "table"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "column"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "heat_c"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "magnetized"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "pole_color"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "d_upper"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "d_lower"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_upper"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_lower"
+reason = "printed in the type tables and drawing labels, not in a size table; pinned in tests/test_misumi_hxn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/diametral.csv"
+column = "D"
+reason = "leftover drawing text of the page's text layer overlaps these merged cells; pinned in tests/test_misumi_hxn.py"

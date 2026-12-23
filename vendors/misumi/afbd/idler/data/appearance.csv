@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+flange_t,1,thickness of a flange along the axis; 1.0 mm on the AFDF16-40 drawing,S1,1428 drawing Center Bearing Flanged,approximate
+rim_gap,0.3,end face of the roller to the outer side of the flange rim; 0.29 mm on the AFDF16-40 drawing,S1,1428 drawing Center Bearing Flanged,approximate
+flange_step,2.5,radial step from the belt surface down to the shoulder that carries the flange; 2.5 mm on the AFDF16-40 drawing,S1,1428 drawing Center Bearing Flanged,approximate

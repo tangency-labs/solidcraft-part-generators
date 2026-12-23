@@ -1,0 +1,49 @@
+== HHPT7
+PASS      closed bodies                                                     spec     Hinge  got      Hinge           [S1 2019 US p.3261]
+PASS      W overall width, open flat                                        spec        48  got    48.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: left x                                                     spec       -24  got   -24.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: right x                                                    spec        24  got    24.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: lower y                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: upper y                                                    spec        40  got    40.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: lowest z                                                   spec         0  got    -0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: highest z                                                  spec         9  got     9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: upright face at x = -4.25 (leaf cut back, web or upright)  spec     -4.25  got    -4.2500  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: upright face at x = 4.25 (leaf cut back, web or upright)   spec      4.25  got     4.2500  +-0.005  [S1 2019 US p.3261]
+GAP       Hinge: upright face at a scaled x = 4.6                           spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+GAP       Hinge: upright face at a scaled x = 5.8                           spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      Hinge: face of the leaf at z = 0                                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: face of the leaf at z = 1.2                                spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: knuckle radius around the axis                             spec      4.25  got     4.2500  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: ends of its knuckles along the axis                        spec         2  got          2           [S1 2019 US p.3261] which leaf has which knuckle
+GAP       Hinge: knuckle end 1 inside the length                            spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+GAP       Hinge: knuckle end 2 inside the length                            spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      Hinge: corner radius 1                                            spec         3  got     3.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: corner radius 2                                            spec         3  got     3.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: corner radius 3                                            spec         3  got     3.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: corner radius 4                                            spec         3  got     3.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole walls                                                 spec         4  got          4           [S1 2019 US p.3261]
+PASS      Hinge: hole 1, across from the hinge axis                         spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Hinge: hole 1, height                                             spec         7  got     7.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 1, through diameter                                   spec       4.3  got     4.3000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 1, lower face of the leaf                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 1, upper face of the leaf                             spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 2, across from the hinge axis                         spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Hinge: hole 2, height                                             spec        33  got    33.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 2, through diameter                                   spec       4.3  got     4.3000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 2, lower face of the leaf                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 2, upper face of the leaf                             spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 3, across from the hinge axis                         spec        16  got    16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Hinge: hole 3, height                                             spec         7  got     7.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 3, through diameter                                   spec       4.3  got     4.3000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 3, lower face of the leaf                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 3, upper face of the leaf                             spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 4, across from the hinge axis                         spec        16  got    16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Hinge: hole 4, height                                             spec        33  got    33.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 4, through diameter                                   spec       4.3  got     4.3000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 4, lower face of the leaf                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Hinge: hole 4, upper face of the leaf                             spec       1.2  got     1.2000  +-0.005  [S1 2019 US p.3261]
+GAP       Hinge: volume (it depends on the scaled lengths)                  spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      upright of the right vane to the right of the axis only           spec       yes  got        yes           [S1 2019 US p.3261]
+GAP       springs, friction parts, bushings, screw heads                    spec         -  got          -           [S1 2019 US p.3261] not modeled
+GAP       mass, load and torque values                                      spec         -  got          -           [S1 2019 US p.3261] no density is printed; stated as printed, never checked
+40/40 passed, 7 declared gaps (GAP rows: shown, not counted)

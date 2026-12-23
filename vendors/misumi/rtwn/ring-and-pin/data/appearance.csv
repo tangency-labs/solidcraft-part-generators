@@ -1,0 +1,6 @@
+name,applies_to,value,note,source,page,status
+ear_form,retaining rings,"round ear of diameter 0.9 a, hole d0 at its center",ear outline and hole position are not printed; d0 is a printed minimum and is modeled at that minimum,S1,2460 (appearance only),approximate
+ring_band,retaining rings,concentric band of the printed b,the drawn taper of the band toward the ears is not printed,S1,2460 (appearance only),approximate
+bend_radius,hair pins,one wire diameter,valley and jog bends print no radius (center line radius = d),S1,2460 (appearance only),approximate
+pin_ends,hair pins and cotter pins,square cut ends,no end form is dimensioned,S1,2460 (appearance only),approximate
+eye_form,cotter pins,"teardrop eye, wall d/2, neck of 0.42 d half width, 0.8 d thick","only b, c and d are printed",S1,2460 (appearance only),approximate

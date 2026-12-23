@@ -1,0 +1,60 @@
+id = "misumi.mts.lead-screw"
+name = "MISUMI lead screws with stepped ends (MTSRK, MTSLK, MTSWK and MTSYK, with their finishes)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Lead screw", "Right and left-hand lead screw", "Stepped lead screw", "MTSRK", "MTSLK", "MTSWKA", "MTSWKB", "MTSYKA", "MTSYKB"]
+keywords = ["lead screw", "slide screw", "screw shaft", "left-hand", "right and left-hand", "stepped", "linear motion"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "one-thread"
+generator  = "lead-screw"
+pattern    = '^(?P<type>MTS[BT]?[RL]K|RMTS[RL]K)(?P<rest>\d{2}-\d{2,4}-F\d{1,3}-R\d{1,2}-T\d{1,3}-Q\d{1,2}-S\d{1,3}-E\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["MTSRK16-456-F37-R10-T20-Q12-S10-E9", "MTSTLK12-80-F2-R9-T2-Q7-S2-E4"]
+negative_examples = ["MTSRK16-456", "MTSRK16-456-F37-R10-T20-Q12-S10-E9-X150"]
+
+[[declares.matches]]
+id         = "right-and-left-a"
+generator  = "lead-screw"
+pattern    = '^(?P<type>MTSB?[WY]KA|RMTSWKA)(?P<rest>\d{2}-\d{2,4}-F\d{1,3}-R\d{1,2}-T\d{1,3}-Q\d{1,2}-S\d{1,3}-E\d{1,2}-X\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150"]
+negative_examples = ["MTSWKA16-456-F37-R10-T20-Q12-S10-E9"]
+
+[[declares.matches]]
+id         = "right-and-left-b"
+generator  = "lead-screw"
+pattern    = '^(?P<type>MTSB?[WY]KB|RMTSWKB)(?P<rest>\d{2}-\d{2,4}-F\d{1,3}-E\d{1,2}-G\d{1,3}-V\d{1,2}-S\d{1,3}-R\d{1,2}-X\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200"]
+negative_examples = ["MTSBWKB20-582-F10-R10-T15-Q12-S25-E9-X200"]
+
+[inputs]
+part_type = { choices = ["MTSRK", "MTSBRK", "RMTSRK", "MTSTRK", "MTSLK", "MTSBLK", "RMTSLK", "MTSTLK", "MTSWKA", "MTSBWKA", "RMTSWKA", "MTSYKA", "MTSBYKA", "MTSWKB", "MTSBWKB", "RMTSWKB", "MTSYKB", "MTSBYKB"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thread is a plain cylinder of diameter D (appearance, approximate): the catalog prints D and the pitch, no root diameter and no flank angle. The hand, the pitch and the extent of each thread are stated in the part description. A right-hand and a left-hand screw of one size have the same solid.",
+  "The 80 mm between the two threads of the MTSWK, MTSBWK and RMTSWK types is an incomplete thread, not usable. The page draws it narrower than the threads but prints no diameter, so it is drawn at the printed D (appearance, approximate) and the solid does not show where it starts. The 80 mm themselves are printed as about 80 mm.",
+  "The 30 mm between the two threads of the MTSYK and MTSBYK types has the printed diameter D, the same as the threads, so the solid does not show where it starts. It holds about 1.5 pitches of incomplete thread at each end.",
+  "The bevels at the two ends and at the inner ends of the threads are drawn without a size and are left out.",
+  "The catalog prints no smallest length for the thread of the one-thread types and for the right-hand thread Y; any length from 1 mm is accepted.",
+  "Every diameter is nominal: h7 of R, Q, V, E and of the 30 mm center is not modeled. The pitch errors, the surface roughness, the material and the finish are stated or left out and never checked. The catalog prints no weight.",
+  "Every alteration of p.827 (flats, ring grooves, wrench flats, tapped holes, bearing nut threads, squares, keyways) is refused as not modeled: their machining conditions are on p.819, which is not published."
+]

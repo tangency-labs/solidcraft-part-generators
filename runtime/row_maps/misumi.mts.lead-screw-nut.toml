@@ -1,0 +1,79 @@
+[[rows]]
+designs = ["lead-screw-nut"]
+match = 'SPF(?P<size>\d+)'
+data = "compact.csv"
+find = "{size}"
+codes = ["MTSPFR{key}"]
+[rows.values]
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+d = "key"
+
+[[rows]]
+designs = ["lead-screw-nut"]
+match = 'SPN(?P<size>\d+)'
+data = "compact.csv"
+find = "{size}"
+codes = ["MTSPNR{key}"]
+[rows.values]
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+d = "key"
+
+[[rows]]
+designs = ["lead-screw-nut"]
+match = 'SQ(?P<size>\d+)'
+data = "slotted.csv"
+find = "{size}"
+codes = ["MTSQR{key}"]
+[rows.values]
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+d = "key"
+
+[[rows]]
+designs = ["lead-screw-nut"]
+match = 'RF(?P<size>\d+)'
+data = "flanged.csv"
+find = "{size}"
+codes = ["MTRFR{key}"]
+[rows.values]
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+d = "key"
+
+[[rows]]
+designs = ["lead-screw-nut"]
+match = 'XF(?P<size>\d+)'
+data = "fine.csv"
+find = "{size}"
+codes = ["MTXFR{key}"]
+[rows.values]
+pitch = "P"
+pilot_d = "D"
+length = "L1"
+flange_d = "D1"
+flange_t = "T"
+pcd = "PCD"
+hole_d = "K"
+d = "key"

@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "flange-bracket"
+name = "MISUMI extruded brackets for 8-45 extrusions"
+license = "CC0-1.0"
+model = "flange-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLTSW8", "HBLTS845", "NBLTD8", "HBLUD8", "HBLTD8", "HBLTDW8", "HBLUDW8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLTSW8"]
+source = "S1"
+page = "2019 US p.2820"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
+[rows."HBLTS845-6L"]
+source = "S1"
+page = "2019 US p.2820"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
+[rows."HBLTS845-6R"]
+source = "S1"
+page = "2019 US p.2820"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
+[rows."NBLTD8-45"]
+source = "S1"
+page = "2019 US p.2821"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
+[rows."HBLTD8-45"]
+source = "S1"
+page = "2019 US p.2821"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"
+
+[rows."HBLUD8-45"]
+source = "S1"
+page = "2019 US p.2821"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, webs and rounds scaled from the figure"

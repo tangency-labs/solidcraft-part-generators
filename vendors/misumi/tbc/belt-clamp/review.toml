@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-22"
+commit = "e3950e141fd6e10d64043918c613a260336df21a"
+sources_hash = "sha256:0275ef42d36343e63169aa56e71b6b1e1d09e428ee5992c1823fb4e9831219d8"
+method = "Read pp.1450 and 1451 (cited PDF, pinned sha256 matches; _001 to _003 answer 404) as enlarged images and wrote down the values and the feature of every letter before opening data, recipe, reader or checker. Then compared 715 cells of data/sizes.csv with that transcription by script, and every recipe row's holes (count, columns, rows, diameter, through) with it. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 35 TBCS rows agree (W, A, B, T1, T2, h, L, P, screw, d, holes), merged cells assigned by their painted lines: T2 5 spans XL, L, H, then S5M and S8M, then T5 and T10; 6 holes spans MXL and XL, then S2M, S3M, S5M."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 30 TBCR rows agree (W, A, B, T, h, L, P, d, holes): 6 holes for H and T10, 4 for the other six belt types."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Extension lines: A the two end faces along the belt; B the two side faces; L the outer hole columns, L/2 (3 columns) or L/3 (4 columns); P the two hole rows; T1 and T from the back face to the tooth crests; T2 the two faces of the support plate; h crest to root; W two phantom lines of the belt. The teeth run across the width. Recipe and checker drive the same: 2, 3 or 4 columns about the middle, rows at -P/2 and +P/2."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Both TBCS plates show dashed hole lines from face to face and TBCR shows open sections; no counterbore, countersink or thread is drawn. Both TBCS plates have the same hole pattern. All 65 rows cut every hole through every plate, and no hole breaks an edge."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "A6N01-T5 and clear anodize on both pages; accessories hex socket head cap screws and nuts (no quantity printed); MXL025 is for belt MXL019; S_M fittings take P_M belts. Also printed and not modeled: A is set for 6 teeth of engagement, and mounting holes must not be machined in the belt."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Appearance, declared: the page draws the teeth but prints only h, no flank, land or position, and no assembled position of the support plate."

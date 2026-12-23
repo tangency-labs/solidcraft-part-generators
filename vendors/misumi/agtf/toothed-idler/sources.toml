@@ -1,0 +1,73 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+edition_note = "The newest US edition of the file is 2019_US_1424_001.pdf (2021). It differs from 2019_US_1424.pdf only in the headings of the NFC and LFC / RFC alterations; no _002 or _003 is published."
+
+[[source]]
+id = "S1"
+sha256 = "3532438f018cc324d844cbb7d169a7e48a481d88d6dba30546066201b1ba6562"
+catalogue = "MISUMI FA catalog 2019 US: Flanged Idlers with Teeth"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1424_001.pdf"
+pages = "1424 (left page of the PDF) and 1425 (right page)"
+
+[[dimension]]
+id = 1
+item = "Types: AGTF and BGTF with a center bearing, AGTFW and BGTFW with a bearing on both sides; materials, surface treatment, press-fitted bearings"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1424 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "Center bearing, 2GT, 3GT and 5GT: d, P.D., O.D., F, E, A, W, S, bearing number and count, D, B and the offered types of 12 sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1425 table 2GT / 3GT / 5GT / 8YU (Center Bearing Type)"
+status = "published"
+note = "data/sizes.csv, table = center. W = n B + 2 S holds in every row. The 8YU rows are not transcribed."
+
+[[dimension]]
+id = 3
+item = "Bearing on both sides, 2GT, 3GT and 5GT: d, P.D., O.D., F, E, A, W, Dh, bearing number, D, B and the offered types of 17 sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1425 table 2GT / 3GT / 5GT / 8YU (Both Sides Bearing Type)"
+status = "published"
+note = "data/sizes.csv, table = both. The 8YU rows are not transcribed."
+
+[[dimension]]
+id = 4
+item = "Where each letter ends: O.D. at the tooth zone, F at the flange rim, E at the shoulder outside a flange, A between the flanges at the tooth zone, W at the end faces, D at the bearing seat, d at the bearing bore, B across one bearing, S from an end face to the bearing, Dh between the two seats; the retaining ring is on the right of the drawn center bearing"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1424 drawings Center Bearing Type (1 Pc., 2 Pcs.) and Both Sides Bearing Type"
+status = "published"
+note = "src/check.py"
+
+[[dimension]]
+id = 5
+item = "Ordering code: type, teeth, applicable belt; a both sides code ends in -d; the alterations follow"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "1425 Part Number Example and Alteration table"
+status = "published"
+note = "The page's example AGTFW20-GT3090-4 does not agree with its own table, which prints d = 5 for that size. The table is followed and the example is refused with the code it stands for."
+
+[[dimension]]
+id = 6
+item = "Flange thickness 1.0 mm and the opening beside a center bearing (D - 1 mm)"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "1424 drawings"
+status = "approximate"
+note = "data/appearance.csv: drawn without a size; appearance only, never checked"

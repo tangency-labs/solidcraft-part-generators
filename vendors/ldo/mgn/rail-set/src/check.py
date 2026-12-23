@@ -24,7 +24,8 @@ def floor_depth(faces, top, centres):
 def check(part, design, out):
     """Check what the LDO drawing prints, and values derived from printed ones only.
 
-    E, H1, the lubrication ports, the seal lips and the end-region lengths are appearance and are never checked.
+    H1, the lubrication ports, the seal lips and the end-region lengths are appearance and are never checked. E is
+    appearance too (LDO prints no value): like the hole count, it is checked against this generator's own rule, equal ends.
     """
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':'Rail'}}]
@@ -87,6 +88,10 @@ def check(part, design, out):
             for j in range(max(1, len(xs)-1)):
                 pitch = xs[j+1]-xs[j] if j+1 < len(xs) else None
                 rows.num('rail '+key+' P '+str(j),part.rail['P'],pitch,.005,src)
+        # Count and pitch alone pass a hole pattern shifted along the rail. Signed, from each rail end inward.
+        for end, got in (('start', xs[0]-rail_box['min'][0] if xs and rail_box else None),
+                         ('end', rail_box['max'][0]-xs[-1] if xs and rail_box else None)):
+            rows.num('rail '+key+' E '+end+' (appearance E rule)',part.end_distance,got,.005,src)
     rail_axes = hole_cylinders(rail_faces)
     cb_axes = [h['origin'][:2] for h in rail_axes
                if abs(h['axis'][2]) > .999 and abs(2*h['radius']-part.rail['D']) < .005]

@@ -1,0 +1,9 @@
+key,name,tolerance_side,l_upper,l_lower,column,material,surface,source,page,status
+CLBS,"outer ring spacer, negative L tolerance, aluminum alloy",negative,0,-0.1,aluminum,5000 series aluminum alloy,none printed,S1,1064,published
+CLBSB,"outer ring spacer, negative L tolerance, carbon steel, black oxide",negative,0,-0.1,black_oxide,1018 carbon steel or equivalent,black oxide,S1,1064,published
+CLBSM,"outer ring spacer, negative L tolerance, carbon steel, nickel plated",negative,0,-0.1,nickel,1018 carbon steel or equivalent,electroless nickel plating,S1,1064,published
+CLBSS,"outer ring spacer, negative L tolerance, stainless steel",negative,0,-0.1,stainless,304 stainless steel,none printed,S1,1064,published
+CLBT,"outer ring spacer, positive L tolerance, aluminum alloy",positive,0.1,0,aluminum,5000 series aluminum alloy,none printed,S1,1064,published
+CLBTB,"outer ring spacer, positive L tolerance, carbon steel, black oxide",positive,0.1,0,black_oxide,1018 carbon steel or equivalent,black oxide,S1,1064,published
+CLBTM,"outer ring spacer, positive L tolerance, carbon steel, nickel plated",positive,0.1,0,nickel,1018 carbon steel or equivalent,electroless nickel plating,S1,1064,published
+CLBTS,"outer ring spacer, positive L tolerance, stainless steel",positive,0.1,0,stainless,304 stainless steel,none printed,S1,1064,published

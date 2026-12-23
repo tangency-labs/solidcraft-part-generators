@@ -1,0 +1,9 @@
+key,value,meaning,source,page,status
+D_lower,-0.5,lower deviation of the outer diameter D (upper deviation 0),S1,1061,labelled
+D1_lower,-0.5,lower deviation of the seat face diameter D1 (upper deviation 0),S1,1061,labelled
+d_lower,-0.5,lower deviation of the diameter d across the slot bottoms (upper deviation 0),S1,1061,labelled
+S_tol,0.2,tolerance of the slot width S (plus and minus),S1,1061,labelled
+chamfer_angle,30,angle between the seat face and the chamfer from D1 to D in degrees,S1,1061,labelled
+slots,4,number of slots drawn at 90 degrees,S1,1061,labelled
+opening_parts,3,"clamp opening diameter is M + (D1 - M) / 3 (appearance, approximate)",S1,1061,approximate
+ring_parts,3,"friction ring thickness is (H - h) / 3 (appearance, approximate)",S1,1061,approximate

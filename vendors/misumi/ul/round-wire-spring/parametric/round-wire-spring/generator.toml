@@ -1,0 +1,1212 @@
+format = "solidcraft-generator/2"
+id = "round-wire-spring"
+name = "MISUMI UL and UTT stainless round wire springs"
+license = "CC0-1.0"
+model = "round-wire-spring.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UL", "UTT"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # <D>-<L>, read by the code reader
+pattern = '{part_type}{joined}'
+
+[rows."UL2-5"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL2-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL2-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL2-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL2-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL2-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-5"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL3-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-5"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL4-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-5"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL5-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-5"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL6-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL8-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-10"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL10-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL12-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL13-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-15"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL16-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-20"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-25"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-30"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-35"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-40"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-45"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-50"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-60"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-70"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UL20-80"]
+source = "S1"
+page = "2019 US p.2540"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-5"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT3-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-5"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT4-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-5"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT5-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-5"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT6-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT8-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-10"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT10-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT13-80"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-15"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT16-80"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-20"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-25"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-30"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-35"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-40"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-45"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-50"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-60"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-70"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"
+
+[rows."UTT20-80"]
+source = "S1"
+page = "2019 US p.2541"
+status = "needs_review"
+note = "Printed D, L, d and solid length; turns derived"

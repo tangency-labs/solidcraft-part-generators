@@ -1,0 +1,45 @@
+== MFJC44-LDC14.5-20
+PASS      closed bodies                                                spec Hub1, Hub2, Spacer  got Hub1, Hub2, Spacer           [S1 2019 US p.1110]
+PASS      outer end of the d1 hub at x = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1110]
+PASS      L overall length                                             spec        46  got    46.0000  +-0.005  [S1 2019 US p.1110]
+GAP       length of the hub tongues                                    spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+GAP       width of the hub tongues                                     spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+PASS      Hub1: D outer diameter (Y)                                   spec        44  got    44.0000  +-0.005  [S1 2019 US p.1110]
+PASS      Hub1: D/2 away from the slit (Z)                             spec        22  got    22.0000  +-0.005  [S1 2019 US p.1110]
+PASS      Hub1: D, d1 bore and d3 about the shaft axis                 spec       yes  got        yes           [S1 2019 US p.1110] measured [14.5, 22.5, 44.0], wanted [14.5, 22.5, 44]
+PASS      Hub1: l hub face                                             spec       yes  got        yes           [S1 2019 US p.1110] a face at x = 15
+PASS      Hub1: tongue side toward Z+                                  spec       yes  got        yes           [S1 2019 US p.1110] a flat face past the hub face
+PASS      Hub1: tongue side toward Z-                                  spec       yes  got        yes           [S1 2019 US p.1110] a flat face past the hub face
+PASS      Hub1: slit wall Y+                                           spec       yes  got        yes           [S1 2019 US p.1110]
+PASS      Hub1: slit wall Y-                                           spec       yes  got        yes           [S1 2019 US p.1110]
+PASS      Hub1: M thread side at F and A                               spec       yes  got        yes           [S1 2019 US p.1110] diameter 5; measured [5.0, 5.6, 9.3]
+PASS      Hub1: clearance and head bore on the other side              spec       yes  got        yes           [S1 2019 US p.1110] two round faces on the screw axis
+GAP       Hub1: width of the slit                                      spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+GAP       Hub1: clearance, head bore and head seat of the clamp screw  spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+PASS      Hub1: no keyway in the d1 bore                               spec       yes  got        yes           [S1 2019 US p.1110] flat faces beside the bore: 0
+PASS      Hub2: D/2 away from the slit (Y)                             spec        22  got    22.0000  +-0.005  [S1 2019 US p.1110]
+PASS      Hub2: D outer diameter (Z)                                   spec        44  got    44.0000  +-0.005  [S1 2019 US p.1110]
+PASS      Hub2: D, d2 bore and d3 about the shaft axis                 spec       yes  got        yes           [S1 2019 US p.1110] measured [20.0, 22.5, 44.0], wanted [20.0, 22.5, 44]
+PASS      Hub2: l hub face                                             spec       yes  got        yes           [S1 2019 US p.1110] a face at x = 31
+PASS      Hub2: tongue side toward Y+                                  spec       yes  got        yes           [S1 2019 US p.1110] a flat face past the hub face
+PASS      Hub2: tongue side toward Y-                                  spec       yes  got        yes           [S1 2019 US p.1110] a flat face past the hub face
+PASS      Hub2: slit wall Z+                                           spec       yes  got        yes           [S1 2019 US p.1110]
+PASS      Hub2: slit wall Z-                                           spec       yes  got        yes           [S1 2019 US p.1110]
+PASS      Hub2: M thread side at F and A                               spec       yes  got        yes           [S1 2019 US p.1110] diameter 5; measured [5.0, 5.6, 9.3]
+PASS      Hub2: clearance and head bore on the other side              spec       yes  got        yes           [S1 2019 US p.1110] two round faces on the screw axis
+GAP       Hub2: width of the slit                                      spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+GAP       Hub2: clearance, head bore and head seat of the clamp screw  spec not printed  got          -           [S1 2019 US p.1110] scaled from the drawing; never checked
+PASS      Hub2: no keyway in the d2 bore                               spec       yes  got        yes           [S1 2019 US p.1110] flat faces beside the bore: 0
+PASS      spacer: first face                                           spec        16  got    16.0000  +-0.005  [S1 2019 US p.1110]
+PASS      spacer: T thickness                                          spec        14  got    14.0000  +-0.005  [S1 2019 US p.1110]
+PASS      spacer: D1 (Y)                                               spec      44.3  got    44.3000  +-0.005  [S1 2019 US p.1110]
+PASS      spacer: D1 (Z)                                               spec      44.3  got    44.3000  +-0.005  [S1 2019 US p.1110]
+PASS      spacer: d3 bore                                              spec       yes  got        yes           [S1 2019 US p.1110]
+PASS      spacer: G, floor of the slot on the d1 side                  spec       yes  got        yes           [S1 2019 US p.1110] a face at x = 25
+PASS      spacer: G, floor of the slot on the d2 side                  spec       yes  got        yes           [S1 2019 US p.1110] a face at x = 21
+PASS      spacer: W, d1 slot wall Z+                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at z = 5.2
+PASS      spacer: W, d2 slot wall Y+                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at y = 5.2
+PASS      spacer: W, d1 slot wall Z-                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at z = -5.2
+PASS      spacer: W, d2 slot wall Y-                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at y = -5.2
+GAP       hub end chamfers, thread helix and pitch                     spec not printed  got          -           [S1 2019 US p.1110] not modeled; never checked
+36/36 passed, 7 declared gaps (GAP rows: shown, not counted)

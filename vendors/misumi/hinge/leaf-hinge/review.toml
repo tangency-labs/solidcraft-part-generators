@@ -1,0 +1,57 @@
+reviewer = "Independent catalog AI reviewer"
+reviewer_kind = "ai"
+author = "Generator lane"
+date = "2026-12-22"
+commit = "d95fb51d06b96e8111b576a45fe80ecda9cfbb7e"
+sources_hash = "sha256:53a2d831efd97e6668deeb9c3985122230c0a1854949e769aa45a6bf785fbbef"
+method = "The spread with pp.2940 and 2941 was rendered, every drawing enlarged, and the letters, sides, hole types and the five tables read and noted before the data, the recipe or the maker's notes were opened; then every row of data/ was compared with that reading, the section depths measured from the vector strokes, and the reader, checker and manifest read. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All three sizes and every column, merged cells N, T, E, R, CR and D included. K+P+K gives L and J+S+J gives W. Slots are horizontal, in the right leaf, centers at J+S."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All three sizes and every column."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All three sizes and every column; L 47 covers No.5 and 6, E and R 5.5 cover No.6 and 8."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All four sizes; D, d and h are one merged cell for No.6, 8 and 8-45. J+S+J gives W."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All five sizes; J1+F1+F2+J2 gives W. D, d and h split after No.845-5."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "3.5, R1, 80, 43, 18.5, (1.5), 8.1, R7.5, diameter 8, and 2-diameter 6.5 with diameter 11 counterbore, whose leader ends on a hole of the J1 leaf."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "HHPNL: the lower left leaf carries the pin, pointing up. Cast views: the lower knuckle belongs to the left leaf, the upper to the right, seen from the gaps. SHPSNA: from the top right, left, right, left. SHHPSZ: top and bottom left, middle right. Right-hand forms are a mirror image the page does not draw, as not_guaranteed says."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "The J1 counterbore depth was 4.4: the printed h of the figure was not among the heights and a reading tolerance rounded 4.3996 up. A depth without a printed value takes the smallest scaling and is never rounded up: 2.680 against h 2.500 (printed 4.1) gives 4.395, against 8.1 gives 4.3996, so 4.3. The other measured lengths were not measured again; their form (smallest over the heights, along L) was checked."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Seen as drawn parts below the lower knuckle and a pin above it, with no printed size; declared appearance. The points were not measured again."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Materials, finishes, bushings, loads and masses as printed. The page offers SHHPSZ6-SET as its example and also says SET is not available for No.5, 6 and 8; the code is refused either way."

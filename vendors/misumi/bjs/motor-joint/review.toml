@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Ray"
+date = "2026-12-23"
+commit = "d7e4b51f5ed5714e7b02d57268748cc057f88875"
+sources_hash = "sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772ec04c3"
+method = "Second reading: the 2019 US p.811 page rendered and read before the data, recipe and checker. No SolidCraft build or person review. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: p.811 plan view looked at again (4-R5, K, Through for No. 12C). J and N are renamed dim_J and dim_N in recipe and reader. A tap hole under the deck may open on the R5 corner, computed from R, K, P.C.D. and the hole radius (0.073 on 12C); a hole that stops short still fails. No row changed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Read all 11 rows of the p.811 table from the rendered page before the data: every column agrees. Side view: D2 and support unit on the screw side, D1 and M2 threads (view a) on the motor face, X1/X2/Y1/Y2 chain from the unit's outer face; D3 extension lines end at the screw shoulder and the collar outside, the two openings of the unit beside the bearing. E from the underside; window J x K with R5; d1 holes drawn plain, no counterbore."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Footnote and Support Units column agree: 8A, 8B, 10A, 12A are BJS only."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Type table agrees: one main body material and finish for both types; support units black oxide or electroless nickel."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "4-C1, 2-C2, 4-R5, C 0.5 and the inset (16 deep from the screw side, diameter 56) agree. The inset is labeled BJS20A only; keeping it for BJSM20A rests on the shared 20A row and main body entry, now said in not_guaranteed. The plan view note names BJS20A and BJSM20A for the wrench relief; whether its unsized pocket is this counterbore the page does not say."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Drawn without a size, as stated."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Not printed, as stated."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Agreed: W1 70 = D1 70 with the bore axis above H2 leaves the motor wall without sides; every other row prints W1 = K (82 here). Refused in both types, not corrected."

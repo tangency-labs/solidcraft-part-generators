@@ -1,0 +1,173 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "866e6d155c80461f7568b2a6551d2ca189524f435b28199a28afe736549ac8c7"
+catalogue = "MISUMI FA catalog 2019 US: Miniature Linear Guides (Long Blocks), newest file of pp.620 and 621"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0620_001.pdf"
+pages = "620 (left page of the PDF) and 621 (right page); 2019_US_0620_002 and _003 do not exist"
+
+[[source]]
+id = "S2"
+sha256 = "d7373168d7310ec7edcced3023d514d5ef857beb440e206a9552307184244013"
+catalogue = "MISUMI FA catalog 2019 US: Details of Rail Length (L Dimension) Configurable Type, Special Greases, Low Temperature Black Chrome Plating"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0608_002.pdf"
+pages = "608 (left page of the PDF) and 609 (right page); newest file, _003 does not exist"
+
+[[source]]
+id = "S3"
+sha256 = "5cb43349c89504290600df2f210fb45f3bb4f846cbdec9fec7dbbc5d9ecf913a"
+catalogue = "MISUMI FA catalog 2019 US: Miniature Linear Guides (Long Blocks), first file of pp.620 and 621"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0620.pdf"
+pages = "620; cited only for the carbon steel types that S1 no longer prints"
+
+[[dimension]]
+id = 1
+item = "Block and rail dimensions of H 6 to 20: W, L1, B, C, S x l, L2, K, Cb, W1, W2, H1, Ca, d1 x d2 x h, F, G"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "620 dimension table and drawing"
+status = "published"
+note = "data/sizes.csv. The drawing is the H13 size at true scale and shows which feature each letter ends at."
+
+[[dimension]]
+id = 2
+item = "Shortest and longest L, with the shortest L of the 2-block types in parentheses"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "620 dimension table, column L"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 3
+item = "Selectable lengths between the shortest and the longest: L = 2 G + (M - 1) F"
+value = ""
+source = ["S1"]
+source_text = "printed G, F and L limits"
+page = "620 dimension table"
+status = "derived"
+note = "Every printed limit (1 to 4 blocks) and both printed examples (275, 215-B3, 220-B4) fit this rule."
+
+[[dimension]]
+id = 4
+item = "Two mounting threads on H 6, in the middle of the block"
+value = ""
+source = ["S1"]
+source_text = "dash in column C and the H6 plan view"
+page = "620 table and H6 Type view"
+status = "labelled"
+note = "data/sizes.csv, empty C"
+
+[[dimension]]
+id = 5
+item = "Types, material, grade, preload, number of blocks; H 6 in high grade only"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "620 type table and its notes"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Lubrication unit MX for H 10 to 20"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "620 dimension table, column MX"
+status = "published"
+note = "data/sizes.csv, column mx"
+
+[[dimension]]
+id = 7
+item = "Mass of block and rail"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "620 mass columns"
+status = "published"
+note = "data/sizes.csv; shown as declared gaps, not compared"
+
+[[dimension]]
+id = 8
+item = "Alterations MC (rail thread per H), LLC and RLC (L Cut and N per H), B3, B4, WC"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "621 Alterations"
+status = "published"
+note = "data/options.csv, data/alterations.csv. LLC is the left end with the product ID toward the viewer and the datum side away."
+
+[[dimension]]
+id = 9
+item = "Shortest rails for 3 and 4 blocks"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "621 Selectable Shortest Rail Length for B3/B4"
+status = "published"
+note = "data/options.csv; the first file (S3) prints other values, the newest file is used"
+
+[[dimension]]
+id = 10
+item = "Rail cut to length in 1 mm steps: number of holes M per L, and G = (L - (M - 1) F) / 2 at both ends"
+value = ""
+source = ["S2"]
+source_text = "printed table and formula"
+page = "608 M (Number of Mounting Holes) and G Dimensions"
+status = "published"
+note = "data/holes.csv; the H 6 and 8 column is one printed column"
+
+[[dimension]]
+id = 11
+item = "Greases L and G after H; not with the lubrication unit"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "608 About Special Greases; example also on 621 (S1)"
+status = "published"
+note = "data/greases.csv"
+
+[[dimension]]
+id = 12
+item = "Carbon steel types SELB, SEL2B, SELBL, SEL2BL with V and Z"
+value = ""
+source = ["S3"]
+source_text = "printed table"
+page = "620 type table of the first file"
+status = "published"
+note = "data/not_modeled.csv; refused, S1 no longer prints them"
+
+[[dimension]]
+id = 13
+item = "Plated types RSELB, RSELBL, RSEL2B, RSEL2BL"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "609 Low Temperature Black Chrome Plated Miniature Linear Guides"
+status = "published"
+note = "data/not_modeled.csv; refused, not modeled"
+
+[[dimension]]
+id = 14
+item = "Section of the end caps, and the channel of the block at the rail width and height"
+value = "the section of the metal body; W1 x H1"
+source = ["S1"]
+source_text = "no printed dimension"
+page = "620 drawing"
+status = "approximate"
+note = "appearance only, not checked"
+
+[[dimension]]
+id = 15
+item = "Distance between neighboring blocks"
+value = "5 mm"
+source = ["S1"]
+source_text = "not a catalog dimension"
+page = "620"
+status = "approximate"
+note = "illustration only; fits every printed shortest rail"

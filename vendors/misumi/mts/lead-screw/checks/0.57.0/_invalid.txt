@@ -1,0 +1,39 @@
+MTSRK17-456-F37-R10-T20-Q12-S10-E9	MTSRK17-456-F37-R10-T20-Q12-S10-E9: D 17 mm is not offered as MTSRK (2019 US catalog p.826); offered: 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 50
+RMTSRK36-456-F37-R17-T20-Q20-S10-E12	RMTSRK36-456-F37-R17-T20-Q20-S10-E12: D 36 mm is not offered as RMTSRK (2019 US catalog p.826); offered: 12, 14, 16, 18, 20, 22, 25, 28, 32; D 36 mm is offered as MTSRK
+MTSTRK22-456-F37-R10-T20-Q12-S10-E9	MTSTRK22-456-F37-R10-T20-Q12-S10-E9: D 22 mm is not offered as MTSTRK (2019 US catalog p.826); offered: 12, 14, 16, 18, 20, 25, 28, 32; D 22 mm is offered as MTSRK
+MTSTLK25-456-F37-R12-T20-Q12-S10-E9	MTSTLK25-456-F37-R12-T20-Q12-S10-E9: D 25 mm is not offered as MTSTLK (2019 US catalog p.826); offered: 12, 14, 16, 18, 20; D 25 mm is offered as MTSTRK
+MTSYKA12-456-F37-R9-T20-Q9-S10-E8-X150	MTSYKA12-456-F37-R9-T20-Q9-S10-E8-X150: D 12 mm is not offered as MTSYKA (2019 US catalog p.826); offered: 14, 16, 20, 25, 28, 32; D 12 mm is offered as MTSWKA
+MTSRK16-99-F37-R10-T20-Q12-S10-E9	MTSRK16-99-F37-R10-T20-Q12-S10-E9: L 99 mm is outside 100 to 1200 mm (2019 US catalog p.826)
+MTSRK14-1001-F37-R10-T20-Q10-S10-E9	MTSRK14-1001-F37-R10-T20-Q10-S10-E9: L 1001 mm is outside 80 to 1000 mm (2019 US catalog p.826)
+RMTSRK16-1001-F37-R10-T20-Q12-S10-E9	RMTSRK16-1001-F37-R10-T20-Q12-S10-E9: L 1001 mm is outside 100 to 1000 mm (2019 US catalog p.826)
+MTSRK16-456-F37-R11-T20-Q12-S10-E9	MTSRK16-456-F37-R11-T20-Q12-S10-E9: R 11 mm is not offered for D 16 mm (2019 US catalog p.826); offered: 9, 10, 12
+MTSRK16-456-F37-R10-T20-Q14-S10-E9	MTSRK16-456-F37-R10-T20-Q14-S10-E9: Q 14 mm is not offered for D 16 mm (2019 US catalog p.826); offered: 9, 10, 12
+MTSWKB20-582-F10-E10-G15-V16-S25-R15-X200	MTSWKB20-582-F10-E10-G15-V16-S25-R15-X200: V 16 mm is not offered for D 20 mm (2019 US catalog p.826); offered: 10, 12, 14, 15
+MTSRK16-456-F37-R10-T20-Q12-S10-E5	MTSRK16-456-F37-R10-T20-Q12-S10-E5: E 5 mm is outside 6 to 11 mm, Q/2 to Q - 1 (2019 US catalog p.826)
+MTSRK16-456-F37-R10-T20-Q12-S10-E12	MTSRK16-456-F37-R10-T20-Q12-S10-E12: E 12 mm is outside 6 to 11 mm, Q/2 to Q - 1 (2019 US catalog p.826)
+MTSRK16-456-F51-R10-T20-Q12-S10-E9	MTSRK16-456-F51-R10-T20-Q12-S10-E9: F 51 mm is outside 2 to 50 mm, 5 x R (2019 US catalog p.826)
+MTSRK16-456-F1-R10-T20-Q12-S10-E9	MTSRK16-456-F1-R10-T20-Q12-S10-E9: F 1 mm is outside 2 to 50 mm, 5 x R (2019 US catalog p.826)
+MTSRK16-456-F37-R10-T20-Q12-S64-E9	MTSRK16-456-F37-R10-T20-Q12-S64-E9: S 64 mm is outside 2 to 63 mm, 7 x E (2019 US catalog p.826)
+MTSWKA16-456-F37-R10-T20-Q12-S46-E9-X150	MTSWKA16-456-F37-R10-T20-Q12-S46-E9-X150: S 46 mm is outside 2 to 45 mm, 5 x E (2019 US catalog p.826)
+MTSRK12-80-F49-R7-T20-Q9-S11-E5	MTSRK12-80-F49-R7-T20-Q9-S11-E5: L - F - T - S = 0 mm leaves no thread
+MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X49	MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X49: X 49 mm is outside 50 to 523 mm, 560 - F (2019 US catalog p.826)
+MTSWKA16-1200-F37-R10-T20-Q12-S10-E9-X524	MTSWKA16-1200-F37-R10-T20-Q12-S10-E9-X524: X 524 mm is outside 50 to 523 mm, 560 - F (2019 US catalog p.826)
+MTSYKA14-1000-F2-R8-T2-Q8-S2-E4-X484	MTSYKA14-1000-F2-R8-T2-Q8-S2-E4-X484: X 484 mm is outside 50 to 483 mm, 485 - F (2019 US catalog p.826)
+MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X309	MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X309: Y = L - 80 - F - T - S - X = 0 mm leaves no right-hand thread
+MTSWKA16-1200-F37-R10-T20-Q12-S10-E9-X200	MTSWKA16-1200-F37-R10-T20-Q12-S10-E9-X200: Y = L - 80 - F - T - S - X = 853 mm is over 530 mm, 560 - T - S (2019 US catalog p.826)
+MTSRK16456-F37-R10-T20-Q12-S10-E9	MTSRK16456-F37-R10-T20-Q12-S10-E9: did you mean MTSRK16-456-F37-R10-T20-Q12-S10-E9?
+MTSRK16-456-F37R10-T20-Q12-S10-E9	MTSRK16-456-F37R10-T20-Q12-S10-E9: did you mean MTSRK16-456-F37-R10-T20-Q12-S10-E9?
+MTSRK16-456-F37-R10-T20-Q12-S10-E9-X150	MTSRK16-456-F37-R10-T20-Q12-S10-E9-X150: MTSRK is written MTSRK<D>-<L>-F-R-T-Q-S-E, each letter with its number in whole millimeters, such as MTSRK16-456-F37-R10-T20-Q12-S10-E9 (2019 US catalog p.827)
+MTSWKA16-456-F37-R10-T20-Q12-S10-E9	MTSWKA16-456-F37-R10-T20-Q12-S10-E9: MTSWKA is written MTSWKA<D>-<L>-F-R-T-Q-S-E-X, each letter with its number in whole millimeters, such as MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150 (2019 US catalog p.827)
+MTSWKB16-456-F37-R10-T20-Q12-S10-E9-X150	MTSWKB16-456-F37-R10-T20-Q12-S10-E9-X150: MTSWKB is written MTSWKB<D>-<L>-F-E-G-V-S-R-X, each letter with its number in whole millimeters, such as MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200 (2019 US catalog p.827)
+MTSRK16-456.5-F37-R10-T20-Q12-S10-E9	MTSRK16-456.5-F37-R10-T20-Q12-S10-E9: MTSRK is written MTSRK<D>-<L>-F-R-T-Q-S-E, each letter with its number in whole millimeters, such as MTSRK16-456-F37-R10-T20-Q12-S10-E9 (2019 US catalog p.827)
+MTSRK16-456	MTSRK16-456: MTSRK is written MTSRK<D>-<L>-F-R-T-Q-S-E, each letter with its number in whole millimeters, such as MTSRK16-456-F37-R10-T20-Q12-S10-E9 (2019 US catalog p.827)
+MTSRK16-456-F37-R10-T20-Q12-S10-E9-MR4	MTSRK16-456-F37-R10-T20-Q12-S10-E9-MR4: alteration MR, tapped hole, is printed (2019 US catalog p.827) but not modeled; without it: MTSRK16-456-F37-R10-T20-Q12-S10-E9
+MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200-KV2-C8	MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200-KV2-C8: alteration KV, keyway, is printed (2019 US catalog p.827) but not modeled; without it: MTSBWKB20-582-F10-E10-G15-V12-S25-R15-X200
+MTSWK16-456-F37-R10-T20-Q12-S10-E9-X150	MTSWK: ordered with the end form A or B: MTSWKA has the single step at the left-hand thread, MTSWKB has the double step there (2019 US catalog p.826)
+MTSBYK16-456-F37-R10-T20-Q12-S10-E9-X150	MTSBYK: ordered with the end form A or B: MTSBYKA has the single step at the left-hand thread, MTSBYKB has the double step there (2019 US catalog p.826)
+MTSWYKB20-582-F10-E10-G15-V12-S25-R15-X200	MTSWYKB: printed beside a drawing but in no type table; the black oxide type is MTSBWKB (2019 US catalog p.826)
+RMTSYKA16-456-F37-R10-T20-Q12-S10-E9-X150	RMTSYKA: not offered: the precision types come without low temperature black chrome plating, as MTSYKA and MTSBYKA (2019 US catalog p.826)
+MTSTWKA16-456-F37-R10-T20-Q12-S10-E9-X150	MTSTWKA: not offered: 303 stainless steel comes only as MTSTRK and MTSTLK (2019 US catalog p.826)
+MTSRW16-456-F37-R10-T20-Q20-S10-E9-MR4	MTSRW: printed in the alterations example but in no type table; the right and left-hand types are MTSWKA and MTSWKB (2019 US catalog p.827)
+MTSRK-F37	`MTSRKF37` is not a MISUMI MTS lead screw with stepped ends ordering code

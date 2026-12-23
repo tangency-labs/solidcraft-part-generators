@@ -21,6 +21,7 @@ PASS      slot depth, L slot 2 (outer face to floor)                            
 PASS      slot depth, L slot 3 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
 PASS      slot depth, B slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
 PASS      slot depth, B slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      core up, 16 to 24                                                                                      spec         8  got     8.0000  +-0.005  [S31 p.2688 '8']
 PASS      slot-floor center groove: two flank planes in the top slot                                             spec         2  got          2           [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
@@ -40,5 +41,7 @@ PASS      outer corners R1 (count)                                              
 PASS      lip-tip rounds R0.3 (count)                                                                            spec      >=44  got         44           [S31 p.2688 drawing] measured
 PASS      cavity rounds R2 (count)                                                                               spec       >=4  got          4           [S31 p.2688 drawing] measured from the drawing, not printed
 PASS      volume = area x L                                                                                      spec  2.31e+05  got 230952.8365  +-0.7    [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-4060-350  got HFS5-4060-350           [-]
-40/40 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)
+43/43 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)

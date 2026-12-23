@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+import unittest.mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
@@ -166,6 +167,27 @@ class LdoMgn(unittest.TestCase):
         self.assertEqual(registry.find('SLR9H-1R-450').id, 'ldo.mgn.rail-set')
         self.assertEqual(registry.find('LDO-MGN9H-1R-300').id, 'ldo.mgn.rail-set')
 
+
+    def test_shifted_rail_holes_fail(self):
+        """Holes moved along the rail keep count and pitch; only the two end distances catch it."""
+        spec = importlib.util.spec_from_file_location('ldo_mgn_check', GEN / 'src/check.py')
+        check = importlib.util.module_from_spec(spec)
+        with unittest.mock.patch.dict(sys.modules, {'catalogue': ldo}):
+            spec.loader.exec_module(check)
+        part = ldo.parse('LDO-MGN12H-1R-400')
+
+        def rows(shift):
+            holes = [{'cylinder': {'origin': [part.end_distance + shift + j*part.rail['P'], 0, 0], 'axis': [0, 0, 1],
+                                   'radius': part.rail[key]/2}} for key in ('d', 'D') for j in range(part.holes)]
+            box = {'min': [0, -part.rail['WR']/2, 0], 'max': [part.rail_length, part.rail['WR']/2, part.rail['HR']]}
+            reply = [{'bodies': [{'name': 'Rail', 'bbox': box}]}, {'faces': holes}] + [{'faces': []}]*3
+            check.run_measure = lambda *args: reply
+            return {r[1]: r[0] for r in check.check(part, DESIGN, None).rows if r[1].startswith('rail ')}
+
+        good, shifted = rows(0), rows(.5)
+        ends = [f'rail {key} E {end} (appearance E rule)' for key in ('d', 'D') for end in ('start', 'end')]
+        self.assertTrue(all(good[name] for name in ends))
+        self.assertEqual(sorted(name for name, ok in shifted.items() if good[name] and not ok), sorted(ends))
 
 if __name__ == '__main__':
     unittest.main()

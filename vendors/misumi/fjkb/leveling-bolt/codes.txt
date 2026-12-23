@@ -1,0 +1,52 @@
+# Square end, fixed L: every row of the table
+FJKB12
+FJKB16
+FJKB20
+FJKB24
+FJKBS12
+FJKBS24
+FJKBB20
+FJKBB24
+FJKBB30
+# Square end, selectable L: every listed length
+FJKBF12-60
+FJKBF12-100
+FJKBF16-80
+FJKBF16-100
+FJKBF16-120
+FJKBF20-120
+# Hexagon end
+FJKC12
+FJKC16
+FJKC20
+FJKCS16
+FJKCF12-60
+FJKCF12-80
+FJKCF12-100
+FJKCF16-80
+FJKCF16-100
+FJKCF16-120
+FJKCF20-100
+FJKCF20-120
+# Flanged tip
+FJKF12-60
+FJKF12-80
+FJKF12-100
+FJKF16-80
+FJKF16-100
+FJKF16-120
+FJKF20-100
+FJKF20-120
+
+!FJKB30        # M30 is made with fine thread only (FJKBB30)
+!FJKBB12       # FJKBB starts at M20
+!FJKB12-80     # the fixed L is not part of the code
+!FJKBF12       # L is missing
+!FJKBF12-80    # 80 is the fixed L of FJKB12, not a selectable one
+!FJKBF12100    # a hyphen is missing
+!FJKBF24-100   # no selectable M24
+!FJKC12-100    # selectable lengths are FJKCF
+!FJKC24        # hexagon end stops at M20
+!FJKCF20-80    # not listed for M20
+!FJKF12        # L is missing
+!FJKF16-60     # not listed for M16

@@ -52,7 +52,7 @@ that would be a new data row with its page, not a guess.
   thread helix and any chamfer.
   See `data/appearance.csv`.
 - Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's d and e, masses, hardness and
-  strength class (these are in the part's properties as printed).
+  strength class (none of this is stored on the part).
 
 ## Left out
 
@@ -69,5 +69,6 @@ catalog is the newest edition MISUMI serves as a text PDF; its current product p
 - **0.1.4, corrected:** the head height and the hex socket were swapped in every screw. The head is now as high as the printed E and the
   socket as wide as the printed B: an M8 `CB` has an 8 mm head and a 6 mm socket. The socket of `BCB` is as deep as the printed minimum C.
   No accepted code changed.
+- **0.1.6, unchanged shapes:** the check's countersink and hex socket measurements are shared with `misumi.hfbcm.extrusion-screw` (`runtime/screw.py`).
 
 Not made, endorsed or checked by MISUMI.

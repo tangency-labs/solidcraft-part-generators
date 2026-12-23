@@ -1,0 +1,102 @@
+# Printed cells come from the size tables, drawn_* values from readings.csv (src/catalogue.py scales them to the size; docs in sources.toml).
+[[rows]]
+designs = ["slotted-hinge"]
+data = "python:catalogue.SLOTTED"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+edge_to_hole = "J"
+hole_span = "S"
+hole_low = "K"
+hole_pitch = "P"
+hole_d = "N"
+slot_w = "Z_width"
+slot_l = "Z_length"
+leaf_t = "T"
+axis_h = "E"
+knuckle_r = "R"
+corner_r = "CR"
+pin_d = "D"
+clearance = "drawn_clearance"
+
+# The knuckle of SHHPSZ touches the back plane, so C1 is its diameter and the axis lies at half of it.
+[[rows]]
+designs = ["heavy-hinge"]
+data = "python:catalogue.HEAVY"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+hole_span = "S"
+hole_pitch = "P"
+hole_d = "N"
+sink_d = "N_countersunk"
+leaf_t = "T"
+axis_h = "C1 / 2"
+knuckle_r = "C1 / 2"
+pin_d = "C"
+end_knuckle = "drawn_end_knuckle"
+joint_gap = "drawn_joint_gap"
+clearance = "drawn_clearance"
+corner_r = "drawn_corner_r"
+
+[[rows]]
+designs = ["aluminum-hinge-left", "aluminum-hinge-right"]
+data = "python:catalogue.ALUMINUM"
+key = "{key}"
+[rows.values]
+overall_w = "W"
+leaf_l = "L"
+edge_to_hole = "J"
+hole_low = "K"
+hole_pitch = "P"
+hole_d = "N"
+sink_d = "N_countersunk"
+axis_h = "E"
+knuckle_r = "R"
+knuckle_l = "drawn_knuckle"
+clearance = "drawn_clearance"
+pin_d = "drawn_pin_d"
+pin_reach = "drawn_pin_reach"
+pin_out = "drawn_pin_out"
+washer_d = "drawn_washer_d"
+washer_t = "drawn_washer_t"
+ring_d = "drawn_ring_d"
+ring_end = "drawn_ring_end"
+
+# HHPNLK, HHPNRK: S is centered on the hinge axis.
+[[rows]]
+designs = ["cast-hinge-left", "cast-hinge-right"]
+match = "(?P<no>5-25|6|8|8-45)"
+data = "python:catalogue.CAST"
+key = "{key}"
+[rows.values]
+pin_reach_w = "J + S / 2"
+free_reach_w = "W - J - S / 2"
+pin_hole_x = "S / 2"
+free_hole_x = "S / 2"
+pin_hole_d = "d"
+pin_bore_d = "D"
+pin_bore_h = "h"
+free_hole_d = "d"
+free_bore_d = "D"
+free_bore_h = "h"
+
+# HHPNDLK, HHPNDRK: the pin half is the J1/F1 leaf; its holes are drawing labels, the same for every size (drawing.csv).
+[[rows]]
+designs = ["cast-hinge-left", "cast-hinge-right"]
+match = "(?P<no>6-5|8-5|845-5|8-6|845-6)"
+data = "python:catalogue.MIXED"
+key = "{key}"
+[rows.values]
+pin_reach_w = "J1 + F1"
+free_reach_w = "F2 + J2"
+pin_hole_x = "F1"
+free_hole_x = "F2"
+pin_hole_d = "6.5"
+pin_bore_d = "11"
+pin_bore_h = "drawn_wide_h"
+free_hole_d = "d"
+free_bore_d = "D"
+free_bore_h = "h"

@@ -1,0 +1,5 @@
+key,body_l,depth,body_h,ear_span,ear_h,ear_pitch,ear_hole,hole_h,foot_t,foot_d,wall_t,slot_w,slot_c,plate_l,plate_w,plate_t,plate_pitch,plate_hole,sink_d,retention_kgf,latching_kgf,mass_g,color,source,page,status
+MGCC1,29,15,11.2,45,9,36,4,5,1.5,12,2.5,4,7,51,16,1.5,40,3.5,6.7,1.0,,21,black,S1,3270,published
+MGCC2,29,15,11.2,45,9,36,4,5,1.5,12,2.5,4,7,51,16,1.5,40,3.5,6.7,1.4,,22,gray,S1,3270,published
+MGCC3,29,15,11.2,45,9,36,4,5,1.5,12,2.5,4,7,51,16,1.5,40,3.5,6.7,2.0,,24,white,S1,3270,published
+MGCC4,29,15,11.2,45,9,36,4,5,1.5,12,2.5,4,7,51,16,1.5,40,3.5,6.7,3.3,,25,white,S1,3270,published

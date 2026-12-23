@@ -1,0 +1,17 @@
+[[rows]]
+designs = ["flange-bracket"]
+data = "flange.csv"
+same = true
+[rows.blank]
+foot_x2 = "HBLTS845 has one hole in each leg"
+up_x2 = "HBLTS845 has one hole in each leg"
+at_2 = "HBLTS845 has one hole in each leg"
+slot_in = "only HBLUD8-45 has slots in its diagonal"
+slot_out = "only HBLUD8-45 has slots in its diagonal"
+rib_h = "only HBLUD8-45 has slots in its diagonal"
+cap_r = "only HBLUD8-45 has slots in its diagonal"
+
+[[rows]]
+designs = ["triangle-bracket"]
+data = "triangle.csv"
+same = true

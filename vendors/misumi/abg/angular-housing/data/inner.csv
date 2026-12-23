@@ -1,0 +1,10 @@
+key,collar_od,collar_id,collar_t,spacer_od,spacer_id,spacer_less,source,page,status
+7002,20,15,8.5,20,15,38,S1,1015,labelled
+7003,20,17,8.5,20,17,41,S1,1015,labelled
+7004,25,20,9.5,25,20,48,S1,1015,labelled
+7005,30,25,10.5,30,25,49,S1,1015,labelled
+7006,40,30,10.5,40,30,52,S1,1015,labelled
+7007,45,35,10.5,45,35,56,S1,1015,labelled
+7008,50,40,11.5,50,40,59,S1,1015,labelled
+7009,55,45,11.5,55,45,62,S1,1015,labelled
+7010,60,50,13.5,60,50,64,S1,1015,labelled

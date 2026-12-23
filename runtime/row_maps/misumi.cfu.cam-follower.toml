@@ -1,0 +1,25 @@
+# The printed values go to the recipe as they are; the two scaled ones come from data/scaled.csv.
+[[rows]]
+designs = ["crowned-cam-follower", "flat-cam-follower"]
+data = "sizes.csv"
+key = "{d}-{D}"
+[rows.values]
+d = 'd'
+outer = 'D'
+width = 'B'
+overall = 'B1'
+length = 'L'
+hole_d = 'd1'
+round_r = 'r'
+# R250 for d 5, R500 for d 6 to 10: a step by d, not a column of the size table; the test reads each row against the page.
+[rows.unchecked]
+crown_r = 'a step by d (data/drawing.csv), read row by row in tests/test_misumi_cfu.py'
+
+[[rows]]
+designs = ["crowned-cam-follower", "flat-cam-follower"]
+data = "scaled.csv"
+key = "{key}"
+[rows.values]
+plate_d = 'plate_d'
+hole_h = 'hole_h'
+

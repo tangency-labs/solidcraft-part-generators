@@ -1,0 +1,344 @@
+# pp.1200-1201, compared with the PDF text. The type, load and unit cells are read by eye.
+[[table]]
+csv = "data/studs.csv"
+source = "S1"
+page = 1201
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(24|32|42)'
+key_header = "No."
+region = [610, 478, 1108, 542]
+header_y = [518, 540]
+body_y = [480, 515]
+key_x = [670, 720]
+anchors = ["Allowable Load"]
+[table.columns]
+D = "D"
+D1 = "D1"
+d = "d"
+h1 = "h1"
+h2 = "h2"
+F1 = "F1"
+
+[[table]]
+csv = "data/press.csv"
+source = "S1"
+page = 1201
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(20|26|69)'
+key_header = "No."
+region = [610, 280, 1108, 342]
+header_y = [318, 340]
+body_y = [282, 315]
+key_x = [670, 720]
+anchors = ["Allowable Load"]
+[table.columns]
+D = "D"
+D1 = "D1"
+D2 = "D2"
+d = "d"
+H = "H"
+h = "h"
+h1 = "h1"
+P = "P"
+movement = "Ball Movement"
+
+[[table]]
+csv = "data/screw.csv"
+source = "S1"
+page = 1201
+pdf_page = 1
+key_template = "{no}"
+row_pattern = '(40|55|50)'
+key_header = "No."
+region = [610, 60, 1108, 124]
+header_y = [100, 122]
+body_y = [62, 98]
+key_x = [670, 720]
+anchors = ["Allowable Load"]
+[table.columns]
+D = "D"
+D1 = "D1"
+d = "d"
+G = "G"
+B = "B"
+h1 = "h1"
+h2 = "h2"
+F1 = "F1"
+F2 = "F2"
+
+[[unchecked]]
+csv = "data/studs.csv"
+column = "key"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/studs.csv"
+column = "type"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/studs.csv"
+column = "no"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/press.csv"
+column = "key"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/press.csv"
+column = "type"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/press.csv"
+column = "no"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "key"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "type"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "no"
+reason = "type and key cells, read by eye"
+
+[[unchecked]]
+csv = "data/studs.csv"
+column = "thread"
+reason = "thread labels of the drawings, read by eye"
+
+[[unchecked]]
+csv = "data/studs.csv"
+column = "load"
+reason = "printed with kgf in one cell, read by eye"
+
+[[unchecked]]
+csv = "data/press.csv"
+column = "load"
+reason = "printed with kgf in one cell, read by eye"
+
+[[unchecked]]
+csv = "data/screw.csv"
+column = "load"
+reason = "printed with kgf in one cell, read by eye"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "key"
+reason = "p.1200 unit table, read by eye"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "type"
+reason = "p.1200 unit table, read by eye"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "no"
+reason = "p.1200 unit table, read by eye"
+
+[[unchecked]]
+csv = "data/units.csv"
+column = "rollers"
+reason = "p.1200 unit table, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "key"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "roller"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "overall"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "width"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "height"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "pitch"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "end"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "hole_span"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "hole_d"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "cbore_d"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "cbore_depth"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "bore"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/unit_frames.csv"
+column = "load"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "key"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "M"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "L"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "L1"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "H"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "d"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hex_roller.csv"
+column = "S"
+reason = "BCHL row M 16 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "key"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "D1"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "D"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "L"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "H"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "L1"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/press_roller.csv"
+column = "d"
+reason = "BCHA row D1 24 of p.1198, read by eye"
+
+[[unchecked]]
+csv = "data/hole_positions.csv"
+column = "key"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/hole_positions.csv"
+column = "x_list"
+reason = "p.1200 drawing dimensions, read by eye"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type tables, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "type tables, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type tables, read by eye"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "not printed: scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "not printed: scaled from the drawing"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "meaning"
+reason = "not printed: scaled from the drawing"

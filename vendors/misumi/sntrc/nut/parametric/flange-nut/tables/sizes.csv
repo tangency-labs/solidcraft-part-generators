@@ -1,0 +1,13 @@
+key,row,thread,H,L_min,L_max,D,T_list
+FRNUT3,3,M3,,,,,
+FRNUT4,4,M4,,,,,
+FRNUT5,5,M5,,,,,
+FRNUT6,6,M6,,,,,
+FRNUT8,8,M8,,,,,
+FRNUT10,10,M10,,,,,
+FRSNUT3,3S,M3,,,,,
+FRSNUT4,4S,M4,,,,,
+FRSNUT5,5S,M5,,,,,
+FRSNUT6,6S,M6,,,,,
+FRSNUT8,8S,M8,,,,,
+FRSNUT10,10S,M10,,,,,

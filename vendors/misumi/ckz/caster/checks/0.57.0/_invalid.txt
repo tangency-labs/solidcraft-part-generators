@@ -1,0 +1,22 @@
+CKZJ80-H	CKZJ80-H: wheel material H is not printed for CKZJ80 (2019 US catalog p.3140); printed: N; did you mean CKZJ80-N?
+CKZJ100-P	CKZJ100-P: wheel material P is not printed for CKZJ100 (2019 US catalog p.3140); printed: N; did you mean CKZJ100-N?
+CKZJ100-D	CKZJ100-D: wheel material D is not printed for CKZJ100 (2019 US catalog p.3140); printed: N; did you mean CKZJ100-N?
+CGZJ50-H	CGZJ50-H: wheel material H is not printed for CGZJ50 (2019 US catalog p.3140); printed: P, N, D
+CKZK50-R	CKZK50-R: wheel material R is not printed for CKZK50 (2019 US catalog p.3140); printed: H, P, N, D
+CSTUN50A-N	CSTUN50A-N: wheel material N is not printed for CSTUN50A (2019 US catalog p.3141); printed: R; did you mean CSTUN50A-R?
+CKZJ60-P	CKZJ60-P: CKZJ has no D 60 (2019 US catalog p.3140); listed: 50, 65, 75, 80, 100
+CKZK80-N	CKZK80-N: CKZK has no D 80 (2019 US catalog p.3140); listed: 50, 65, 75
+CGZJ80-N	CGZJ80-N: CGZJ has no D 80 (2019 US catalog p.3140); listed: 50, 65, 75
+CKZJ050-P	CKZJ050-P: CKZJ has no D 050 (2019 US catalog p.3140); listed: 50, 65, 75, 80, 100; did you mean CKZJ50-P?
+CKZJ65A-P	CKZJ65A-P: CKZJ has no D 65A (2019 US catalog p.3140); listed: 50, 65, 75, 80, 100; did you mean CKZJ65-P?
+CSTUN50-R	CSTUN50-R: CSTUN has no D 50 (2019 US catalog p.3141); listed: 50A, 50B, 65A, 65B, 75A, 75B; did you mean CSTUN50A-R or CSTUN50B-R?
+CSTUNS75-R	CSTUNS75-R: CSTUNS has no D 75 (2019 US catalog p.3141); listed: 50A, 50B, 65A, 65B, 75A, 75B; did you mean CSTUNS75A-R or CSTUNS75B-R?
+CSTUN40A-R	CSTUN40A-R: CSTUN has no D 40A (2019 US catalog p.3141); listed: 50A, 50B, 65A, 65B, 75A, 75B
+CKZJ65P	CKZJ65P: did you mean CKZJ65-P?
+CSTUN75BR	CSTUN75BR: did you mean CSTUN75B-R?
+CKZJ65	CKZJ65: the wheel material is missing; printed for CKZJ65: H, P, N, D (2019 US catalog p.3140)
+CKZJ80	CKZJ80: the wheel material is missing; printed for CKZJ80: N (2019 US catalog p.3140)
+CKZJ65PX	`CKZJ65PX` is not a MISUMI casters ordering code
+CLTUN65A-R	CLTUN casters are not modeled: the drawing dimensions the nut width b and height t but the table gives neither (2019 US catalog p.3141)
+CLTUNS40-R	CLTUNS casters are not modeled: the drawing dimensions the nut width b and height t but the table gives neither (2019 US catalog p.3141)
+CLTUN50	CLTUN casters are not modeled: the drawing dimensions the nut width b and height t but the table gives neither (2019 US catalog p.3141)

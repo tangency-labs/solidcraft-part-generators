@@ -1,0 +1,15 @@
+# 2019 US p.3270
+MGCC1
+MGCC2
+MGCC3
+MGCC4
+MGCCU1
+JMCG1W
+JMCG2B
+JMCG2W
+!MGCC5  # MGCC is offered as No. 1 to 4
+!MGCCU2  # MGCCU is offered as No. 1
+!JMCG1B  # No. 1 is white only
+!JMCG2  # the color letter is missing
+!JMCG3W  # no No. 3
+!MGCC1W  # MGCC numbers have no color letter

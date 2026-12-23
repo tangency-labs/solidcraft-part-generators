@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "stepped-hinge"
+name = "MISUMI HHPSSD stepped hinge"
+license = "CC0-1.0"
+model = "stepped-hinge.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HHPSSD"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.3260"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.3260"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"

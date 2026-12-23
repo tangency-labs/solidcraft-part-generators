@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "19ae4bbd20022e4f856161a5b1d012ced13b627b194253598a9c30fa8030f3af"
+catalogue = "MISUMI FA catalog 2019 US: Casters, Super Heavy Load / Low Profile and Screw Fit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3140.pdf"
+pages = "3140 (left page of the PDF) and 3141 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "Plate casters CKZJ, CKZK, CGZJ: D, B, H, A, C, F, G, d, t, E, swivel radius r, allowable load, printed wheel materials"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3140 both tables and the footnote on D80 and D100"
+status = "published"
+note = "data/plate.csv. A cell the page prints as a dash is empty: where C or G is empty the plate is A x A or the holes are F x F; E and r are empty for the fixed CKZK."
+
+[[dimension]]
+id = 2
+item = "Screw-in casters CSTUN and CSTUNS: H, M (coarse), b, t, l, r, B, E, allowable load"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3141 upper table"
+status = "published"
+note = "data/screw.csv; the pitch column is the ISO 261 coarse pitch of the printed M (coarse) size."
+
+[[dimension]]
+id = 3
+item = "Which side of the drawing each letter and one-sided feature is on: wheel trails the swivel axis by E, A and F along the trail, C and G along the axle, CSTUNS brake lever on one side of the fork"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3140 and 3141 drawings"
+status = "labelled"
+note = "PR text and README; the checker measures the signed side."
+
+[[dimension]]
+id = 4
+item = "Body material, surface treatment, seal, bearings and wheel material with color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3140 and 3141 tables beside the drawings"
+status = "published"
+note = "data/types.csv, data/wheels.csv, data/plate.csv; stated as text only, never checked."
+
+[[dimension]]
+id = 5
+item = "Thread length on the CSTUN and CSTUNS stud, scaled from each type's own side view"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "3141 CSTUN and CSTUNS side views"
+status = "measured"
+note = "data/drawing.csv. The page does not print the thread length and draws one view per type, not one per size. The drawn length is scaled against every printed vertical dimension of that view (H, l, t) for every size of the type; the smallest result, rounded down to 0.1 mm, is drawn for all of them."
+
+[[dimension]]
+id = 6
+item = "Types CLTUN and CLTUNS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3141 lower table and drawings"
+status = "published"
+note = "data/not_modeled.csv: the drawings dimension b and t, the table has no b or t column."
+
+[[dimension]]
+id = 7
+item = "Appearance lengths the page does not print: swivel race, fork, gap to the wheel, axle and heads, brake lever, wheel edge"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "3140 and 3141 drawings"
+status = "measured"
+note = "data/drawing.csv. Appearance, approximate, never checked: each drawn length at the smallest scale of the printed lengths of its figure (heights against H, l, t; widths against E, D, B, b, A, C, F, G), rounded down to 0.1 mm. The wheel edge is the drawn corner, or the smallest chamfer that keeps the wheel inside the printed r where that is more."

@@ -1,0 +1,41 @@
+key,bearings,ring_rtws,ring_rtwn,aluminum,steel,belt
+9-20,695ZZ,RTWS13,RTWN13,yes,no,mm code 040
+9-25,695ZZ,RTWS13,RTWN13,yes,yes,mm code 040
+10-25,696ZZ,RTWS15,RTWN15,yes,no,inch code 019
+11-25,696ZZ,RTWS15,RTWN15,yes,yes,mm code 060
+11.5-25,696ZZ,RTWS15,RTWN15,yes,yes,inch code 025
+14-30,698ZZ,RTWS19,RTWN19,yes,no,inch code 031
+15-30,698ZZ,RTWS19,RTWN19,yes,yes,"inch code 037, mm code 100"
+16-40,6000ZZ,RTWS26,RTWN26,yes,yes,"inch code 037, mm code 100"
+19-30,698ZZ,RTWS19,RTWN19,yes,no,inch code 050
+19-35,628ZZ,RTWS24,RTWN24,yes,yes,inch code 050
+19-45,6200ZZ,RTWS30,RTWN30,yes,yes,inch code 050
+22-35,6000ZZ,RTWS26,RTWN26,yes,no,mm code 150
+22-45,6200ZZ,RTWS30,RTWN30,yes,yes,mm code 150
+26-40,6000ZZ,RTWS26,RTWN26,yes,no,inch code 075
+26-45,6200ZZ,RTWS30,RTWN30,yes,no,inch code 075
+26-50,6200ZZ,RTWS30,RTWN30,yes,yes,inch code 075
+9-15,675ZZ x 2,none,none,yes,no,mm code 040
+9-20W,676ZZ x 2,none,none,yes,no,mm code 040
+11-15,675ZZ x 2,none,none,yes,no,mm code 060
+11-20,676ZZ x 2,none,none,yes,no,mm code 060
+11.5-15,675ZZ x 2,none,none,yes,no,inch code 025
+11.5-20,676ZZ x 2,none,none,yes,no,inch code 025
+15-20,686ZZ x 2,none,none,yes,no,"inch code 037, mm code 100"
+15-25,688ZZ x 2,none,none,yes,no,"inch code 037, mm code 100"
+19-25,688ZZ x 2,none,none,yes,no,inch code 050
+19-30W,688ZZ x 2,none,none,yes,no,inch code 050
+22-25,688ZZ x 2,none,none,yes,no,mm code 150
+22-35W,6000ZZ x 2,none,none,yes,no,mm code 150
+26-40W,6000ZZ x 2,none,none,yes,no,inch code 075
+26-45W,6201ZZ x 2,none,none,yes,no,inch code 075
+27-60,6201ZZ x 2,none,none,yes,no,mm code 200
+32-45,6201ZZ x 2,none,none,yes,no,"inch code 100, mm code 250"
+32-65,6201ZZ x 2,none,none,yes,no,"inch code 100, mm code 250"
+37-55,6201ZZ x 2,none,none,yes,no,mm code 300
+37-65,6201ZZ x 2,none,none,yes,no,mm code 300
+45-70,6202ZZ x 2,none,none,yes,no,inch code 150
+49-60,6202ZZ x 2,none,none,yes,no,mm code 400
+49-70,6202ZZ x 2,none,none,yes,no,mm code 400
+58-60,6202ZZ x 2,none,none,yes,no,mm code 500
+59-70,6202ZZ x 2,none,none,yes,no,inch code 200

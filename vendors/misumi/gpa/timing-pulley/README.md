@@ -1,6 +1,6 @@
 # MISUMI GPA 2GT timing pulleys
 
-Version 0.1.0: GPA high torque timing pulleys for 2 mm pitch GT2 (MISUMI's "2GT") belts, A shape (flanged, no hub), from
+Version 0.1.4: GPA high torque timing pulleys for 2 mm pitch GT2 (MISUMI's "2GT") belts, A shape (flanged, no hub), from
 MISUMI's 2019 US catalog, as used in Voron printers. Every data row in `data/` cites its source in `sources.toml`. No MISUMI
 CAD or images are included.
 
@@ -31,7 +31,7 @@ Not covered, because the 2019 US catalog does not print them (the offered-codes 
 
 - GT2 16T pulley with a 5 mm bore: the page prints only 3 and 4 mm bores for 16 teeth.
 - GT2 80T pulley: the page stops at 60 teeth.
-- GT2 20T toothed idler, 6 mm and 9 mm: the page of MISUMI's flanged idlers with teeth (p.1424) prints 2GT idlers with 5 mm bearing
+- GT2 20T toothed idler, 6 mm and 9 mm: the page of MISUMI's flanged idlers with teeth (p.1425) prints 2GT idlers with 5 mm bearing
   bores only for 30 teeth (AGTFW, belts GT2040, GT2060 and GT2090) and a 40 tooth center-bearing idler with a 6 mm bore; no 20 tooth
   2GT idler is printed. They are left out of this generator.
 
@@ -59,5 +59,6 @@ its current product pages are script-rendered without table text.
 - **0.1.3, corrected:** each flange lies directly against the teeth, as drawn on p.1340, so the clear width between the flanges is the
   printed A (5, 7 or 10 mm). Before, a 0.65 mm wide groove of diameter E lay between flange and teeth and the gap was 1.3 mm too wide.
   E is now the shoulder outside the flange. No accepted code changed.
+- **0.1.4, citation:** the 2GT idler tables that this README names are on p.1425, not p.1424. No part or accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

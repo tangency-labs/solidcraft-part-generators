@@ -1,0 +1,22 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "msize", "expression": "10", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "stroke", "expression": "5", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "pin_d", "expression": "4", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "body_l", "expression": "34", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "thread_l", "expression": "30", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "end_d", "expression": "8.4", "unit": "mm", "comment": "From data/; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "reduced", "expression": "1", "unit": "", "comment": "From data/; see sources.toml"}},
+{"command": "component.create", "params": {"name": "Spring plunger"}},
+{"command": "config.configure", "params": {"params": ["msize", "stroke", "pin_d", "body_l", "thread_l", "end_d", "reduced"], "features": []}},
+{"command": "config.row", "params": {"name": "H8-3", "values": {"param:msize": "8", "param:stroke": "3", "param:pin_d": "3", "param:body_l": "25", "param:thread_l": "25", "param:end_d": "6.4", "param:reduced": "0"}}},
+{"command": "config.row", "params": {"name": "H8-5", "values": {"param:msize": "8", "param:stroke": "5", "param:pin_d": "3", "param:body_l": "25", "param:thread_l": "25", "param:end_d": "6.4", "param:reduced": "0"}}},
+{"command": "config.row", "params": {"name": "H10-5", "values": {"param:msize": "10", "param:stroke": "5", "param:pin_d": "4", "param:body_l": "34", "param:thread_l": "30", "param:end_d": "8.4", "param:reduced": "1"}}},
+{"command": "config.row", "params": {"name": "H10-10", "values": {"param:msize": "10", "param:stroke": "10", "param:pin_d": "4", "param:body_l": "38", "param:thread_l": "30", "param:end_d": "8.4", "param:reduced": "1"}}},
+{"command": "config.row", "params": {"name": "H12-5", "values": {"param:msize": "12", "param:stroke": "5", "param:pin_d": "5", "param:body_l": "35", "param:thread_l": "35", "param:end_d": "10.1", "param:reduced": "0"}}},
+{"command": "config.row", "params": {"name": "H12-10", "values": {"param:msize": "12", "param:stroke": "10", "param:pin_d": "5", "param:body_l": "40", "param:thread_l": "35", "param:end_d": "10.1", "param:reduced": "1"}}},
+{"command": "solid.cylinder", "params": {"diameter": "pin_d", "height": "stroke", "base": [0, 0, 0], "axis": "X", "operation": "new", "name": "Pin", "body_name": "Plunger"}},
+{"command": "solid.cylinder", "params": {"diameter": "msize", "height": "thread_l", "base": ["stroke", 0, 0], "axis": "X", "operation": "join", "name": "Body", "targets": ["Plunger"]}},
+{"command": "solid.cylinder", "params": {"diameter": "end_d", "height": "body_l-thread_l", "base": ["stroke+thread_l", 0, 0], "axis": "X", "operation": "join", "name": "ReducedEnd", "targets": ["Plunger"]}},
+{"command": "config.rule", "params": {"rules": [{"id": "ReducedEnd-on", "name": "ReducedEnd on", "condition": {"type": "parameter", "parameter": "reduced", "operator": "eq", "expression": "1"}, "effect": {"type": "drive_suppression", "feature": "ReducedEnd", "value": false}}, {"id": "ReducedEnd-off", "name": "ReducedEnd off", "condition": {"type": "not", "condition": {"type": "parameter", "parameter": "reduced", "operator": "eq", "expression": "1"}}, "effect": {"type": "drive_suppression", "feature": "ReducedEnd", "value": true}}]}},
+{"command": "config.activate", "params": {"row": "H10-5"}}
+]}

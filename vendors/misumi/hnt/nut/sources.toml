@@ -1,33 +1,33 @@
 [meta]
 clean_room = "Supplied 2019 US catalog pages only; no vendor CAD, images or copied prose."
-edition_note = "2019 US authoritative; side artwork is schematic and conflicts with labels."
+edition_note = "2019 US authoritative; side artwork is schematic and conflicts with labels. MISUMI serves two files of pp.2756-2757 and of pp.2796-2797: the _001 files (February 2021) are newer than the plain ones (June 2019) and are used here. They print the HNTE and SHNTE stopper as polypropylene, not polyamide; no other printed text and no drawing differs. The other pages used here have no _001 file."
 
 [[source]]
 id = "S1"
-sha256 = "0716e1f9ffd5fbc187a84f900aec10c5eee427a0854928288a783f70b6001609"
+sha256 = "eb21fef82c66c462fdb2c491c74c8967bd92ce302e831876f0b80a41799fc935"
 catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf"
 pages = "2756; PDF page index 0, left page"
 
 [[source]]
 id = "S2"
-sha256 = "ab1098c59c411b33e73cb74d5e824313847cd38bafee66ff7ac8cb6734edc41d"
+sha256 = "9366e2703b8f2abcd70cca41d7aac4c07c67e013e7819243d981c34cd9eb347b"
 catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf"
 pages = "2796; PDF page index 0, left page"
 
 [[source]]
 id = "S5"
-sha256 = "0716e1f9ffd5fbc187a84f900aec10c5eee427a0854928288a783f70b6001609"
+sha256 = "eb21fef82c66c462fdb2c491c74c8967bd92ce302e831876f0b80a41799fc935"
 catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table (shared HNTE/SHNTE geometry; HNTE carbon-steel material and finish)"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756_001.pdf"
 pages = "2757; PDF page index 0, right page"
 
 [[source]]
 id = "S6"
-sha256 = "ab1098c59c411b33e73cb74d5e824313847cd38bafee66ff7ac8cb6734edc41d"
+sha256 = "9366e2703b8f2abcd70cca41d7aac4c07c67e013e7819243d981c34cd9eb347b"
 catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table (shared HNTE/SHNTE geometry; HNTE carbon-steel material and finish)"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796_001.pdf"
 pages = "2797; PDF page index 0, right page"
 
 [[source]]

@@ -1,0 +1,16 @@
+== NWGM5-30
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.3220]
+PASS      H face of the head (-X) to the mounting face        spec        20  got    20.0000  +-0.002  [S1 2019 US p.3220]
+PASS      L stud beyond the mounting face (+X)                spec        15  got    15.0000  +-0.002  [S1 2019 US p.3220]
+PASS      d boss diameter at the mounting face                spec        14  got    14.0000  +-0.002  [S1 2019 US p.3220]
+PASS      two rounded wing tips on the Y axis                 spec   [-1, 1]  got    [-1, 1]           [S1 2019 US p.3220]
+PASS      B wing thickness (Z, twice R)                       spec         8  got     8.0000  +-0.002  [S1 2019 US p.3220]
+PASS      R = B/2 tip radius                                  spec         4  got     4.0000  +-0.002  [S1 2019 US p.3220]
+PASS      D wing span (Y)                                     spec        30  got    30.0000  +-0.002  [S1 2019 US p.3220]
+PASS      centered on the axis (Y)                            spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      S boss, mounting face to the back of the head (-X)  spec         5  got     5.0000  +-0.002  [S1 2019 US p.3220]
+PASS      one thread                                          spec         1  got          1           [S1 2019 US p.3220]
+PASS      M5 stud on the +X side                              spec       yes  got        yes           [S1 2019 US p.3220]
+PASS      M5 thread from x                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.3220]
+PASS      M5 thread to x                                      spec        15  got    15.0000  +-0.002  [S1 2019 US p.3220]
+14/14 passed

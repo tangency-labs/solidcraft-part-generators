@@ -1,0 +1,52 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "6b06c60434135e65dd590a0383c3946b2c8693e8"
+sources_hash = "sha256:461e40366c8e2216fefadac5d597df8a8f0569980773c2e34c330ab7e76c32b6"
+method = "Read pp.2540 and 2541 from the page file before the notes and data; compared the 200 table rows by text position; looked at the two figures enlarged."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "All 115 UL rows (d, solid length, F, N, asterisk) compared with the table text of p.2540 by position; no difference. The row count in the note was 119."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "All 85 UTT rows compared with p.2541 the same way; no difference. The row count in the note was 81."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D spans the outside of the coil on both figures, d the wire section, L end to end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Captions: Closed Ends (Both Ends Not Ground*) and Closed Ends (Both Ends Ground)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "D 0/-0.5 to 10, 0/-0.8 from 12; L +/-1.5 to 50, +/-2.5 from 55."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Material label 304 Stainless Steel-WPB."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "solid / d - 1 holds only for ends not ground; closed and ground ends give solid / d. Not printed, so still derived."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "No hand in words; the figures look right-hand."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Example UL16-80 and UTT16-80; LKC under both types."

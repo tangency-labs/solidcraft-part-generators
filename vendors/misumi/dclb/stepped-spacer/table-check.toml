@@ -1,0 +1,294 @@
+# p.2322 (left) and p.2323 (right) of one spread. Ranges print with a dash glyph that pypdf reads as U+0152.
+# The stepped table prints each V and H range with its condition on the line below, so each D row is read in its own narrow band.
+
+[[table]]
+csv = "data/stepped.csv"
+source = "S1"
+page = 2323
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9.]+'
+row_filter = { key = "5-10" }
+key_header = "D"
+region = [612, 340, 1105, 495]
+header_y = [488, 494]
+body_y = [462, 470]
+key_x = [690, 750]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"h" = "H"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}"
+"v" = "{v_min}Œ{v_max}"
+"h" = "{h_min}Œ{h_max}"
+
+[[table]]
+csv = "data/stepped.csv"
+source = "S1"
+page = 2323
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9.]+'
+row_filter = { key = "10.5-20" }
+key_header = "D"
+region = [612, 340, 1105, 495]
+header_y = [488, 494]
+body_y = [433, 440]
+key_x = [690, 750]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"h" = "H"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}"
+"v" = "{v_min}Œ{v_max}"
+"h" = "{h_min}Œ{h_max}"
+
+[[table]]
+csv = "data/stepped.csv"
+source = "S1"
+page = 2323
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9.]+'
+row_filter = { key = "20.5-30" }
+key_header = "D"
+region = [612, 340, 1105, 495]
+header_y = [488, 494]
+body_y = [405, 412]
+key_x = [690, 750]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"h" = "H"
+"t" = "T"
+"l" = "L"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}"
+"v" = "{v_min}Œ{v_max}"
+"h" = "{h_min}Œ{h_max}"
+"t" = "{t_min}Œ{t_max}"
+"l" = "{l_min}Œ{l_max}"
+
+[[table]]
+csv = "data/stepped.csv"
+source = "S1"
+page = 2323
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9.]+'
+row_filter = { key = "30.5-40" }
+key_header = "D"
+region = [612, 340, 1105, 495]
+header_y = [488, 494]
+body_y = [376, 383]
+key_x = [690, 750]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"h" = "H"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}"
+"v" = "{v_min}Œ{v_max}"
+"h" = "{h_min}Œ{h_max}"
+
+[[table]]
+csv = "data/stepped.csv"
+source = "S1"
+page = 2323
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}"
+row_pattern = '[0-9.]+Œ[0-9.]+'
+row_filter = { key = "40.5-50" }
+key_header = "D"
+region = [612, 340, 1105, 495]
+header_y = [488, 494]
+body_y = [347, 354]
+key_x = [690, 750]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"h" = "H"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}"
+"v" = "{v_min}Œ{v_max}"
+"h" = "{h_min}Œ{h_max}"
+
+[[table]]
+csv = "data/grinding.csv"
+source = "S1"
+page = 2322
+pdf_page = 1
+key_template = "{d_min}Œ{d_max}{mark}"
+row_pattern = '[0-9.]+Œ[0-9.]+\*?'
+key_header = "D"
+region = [47, 270, 545, 512]
+header_y = [490, 506]
+body_y = [270, 490]
+key_x = [100, 180]
+shared_distance = 200
+merged_columns = ["l", "max_qty"]
+anchors = ["Machining Conditions"]
+[table.columns]
+"d" = "D"
+"v" = "V"
+"l" = "0.1 mm Increment"
+"max_qty" = "Maximum Quantity"
+[table.value_templates]
+"d" = "{d_min}Œ{d_max}{mark}"
+"v" = "{v_solid} {v_small_1} {v_small_2} {v_from}Œ{v_max}"
+"l" = "{l_min}Œ{l_max}"
+"max_qty" = "{max_qty} pcs."
+[table.rules.v]
+multiline = true
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "key"
+reason = "our row name; the D cell is compared"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "v_gap"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "h_add_min"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "h_add_max"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stepped.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "key"
+reason = "our row name; the D cell is compared"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "tier_l"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "tier_gap"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "tool_steel"
+reason = "printed as a condition or note, not as a number cell; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grinding.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_upper"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "l_lower"
+reason = "type table and drawing labels; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and notes; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and notes; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and notes; pinned in tests/test_misumi_dclb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

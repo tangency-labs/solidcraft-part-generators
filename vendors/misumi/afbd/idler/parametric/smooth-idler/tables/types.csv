@@ -1,0 +1,9 @@
+key,flanged,column,ring,material,flange_material,bearing_material,surface,page
+AFBD,no,aluminum,ring_rtws,2000 series aluminum alloy,no flange,steel,clear anodize,1428
+BFBD,no,steel,ring_rtwn,1045 carbon steel or equivalent,no flange,steel,black oxide,1428
+MFBD,no,steel,ring_rtws,1045 carbon steel or equivalent,no flange,steel,electroless nickel plating,1428
+SFBD,no,steel,ring_rtws,304 stainless steel,no flange,stainless steel,none printed,1428
+AFDF,yes,aluminum,ring_rtws,2000 series aluminum alloy,aluminum alloy,steel,clear anodize,1428
+BFDF,yes,steel,ring_rtwn,1045 carbon steel or equivalent,low carbon steel,steel,black oxide,1428
+MFDF,yes,steel,ring_rtws,1045 carbon steel or equivalent,low carbon steel,steel,electroless nickel plating,1428
+SFDF,yes,steel,ring_rtws,304 stainless steel,304 stainless steel,stainless steel,none printed,1428

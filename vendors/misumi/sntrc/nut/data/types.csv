@@ -1,0 +1,23 @@
+key,design,table,variant,row_suffix,material,surface,hardness,note,source,page,status
+SNTRC,hex-nut,compact,T,,304 stainless steel,-,-,strength class 5T equivalent,S1,2430,labelled
+SNTRCS,hex-nut,compact,T1,S,304 stainless steel,-,-,thin; strength class 4T equivalent,S1,2430,labelled
+PACK-SNTRC,hex-nut,compact,T,,304 stainless steel,-,-,pack of 10; strength class 5T equivalent,S1,2430,labelled
+PACK-SNTRCS,hex-nut,compact,T1,S,304 stainless steel,-,-,pack of 10; thin; strength class 4T equivalent,S1,2430,labelled
+FNT,acorn-nut,acorn,-,,304 stainless steel or equivalent,-,-,domed; hex nut and dome welded,S1,2430,labelled
+NT,tall-nut,tall,-,,1045 carbon steel or equivalent,trivalent bright chromate plating,25 to 30 HRC min.,tall,S1,2430,labelled
+SNT,tall-nut,tall,-,,304 stainless steel,-,-,tall,S1,2430,labelled
+NTFL,tall-nut,long,-,L,1018 carbon steel,electroless nickel plating,-,configurable length,S1,2430,labelled
+NTFLS,tall-nut,long,-,L,304 stainless steel,-,-,configurable length,S1,2430,labelled
+FRNT,knurled-nut,knurled,-,,1045 carbon steel or equivalent,black oxide,-,knurled,S1,2430,labelled
+FRNTS,knurled-nut,knurled,-,,304 stainless steel,-,-,knurled,S1,2430,labelled
+FRNUT,flange-nut,flanged,T,,SWCH10R carbon steel,trivalent chromate,-,flanged; not serrated,S1,2431,labelled
+FRSNUT,flange-nut,flanged,T_s,S,302 HQ stainless steel,-,-,flanged; not serrated,S1,2431,labelled
+RBNT,cylindrical-nut,cylindrical,-,,304 stainless steel,-,-,"cylindrical, cross tapped",S1,2431,labelled
+RNSB,socket-nut,socket,L,,1045 carbon steel or equivalent,black oxide,35 to 40 HRC min.,"round, hex socket",S1,2431,labelled
+RNSM,socket-nut,socket,L,,1045 carbon steel or equivalent,electroless nickel plating,35 to 40 HRC min.,"round, hex socket",S1,2431,labelled
+RNLB,socket-nut,socket,L1,L,1045 carbon steel or equivalent,black oxide,35 to 40 HRC min.,"round, hex socket, long",S1,2431,labelled
+RNLM,socket-nut,socket,L1,L,1045 carbon steel or equivalent,electroless nickel plating,35 to 40 HRC min.,"round, hex socket, long",S1,2431,labelled
+CRNT,side-hole-nut,sidehole,coarse,,1045 carbon steel or equivalent,black oxide,-,"round, side holes, coarse thread",S1,2431,labelled
+CRNTS,side-hole-nut,sidehole,fine,F,1045 carbon steel or equivalent,black oxide,-,"round, side holes, fine thread",S1,2431,labelled
+SCRNT,side-hole-nut,sidehole,coarse,,304 stainless steel,-,-,"round, side holes, coarse thread",S1,2431,labelled
+SCRNTS,side-hole-nut,sidehole,fine,F,304 stainless steel,-,-,"round, side holes, fine thread",S1,2431,labelled

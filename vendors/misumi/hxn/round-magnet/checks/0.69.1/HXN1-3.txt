@@ -1,0 +1,17 @@
+== HXN1-3
+PASS      one closed body                                             spec         1  got          1           [S1 2019 US p.2474]
+PASS      D outer diameter (X)                                        spec       0.9  got     1.0000  +-0.100001 [S1 2019 US p.2474] printed limits 0.8 to 1 mm
+PASS      D outer diameter (Y)                                        spec       0.9  got     1.0000  +-0.100001 [S1 2019 US p.2474] printed limits 0.8 to 1 mm
+PASS      L length                                                    spec      2.95  got     3.0000  +-0.050001 [S1 2019 US p.2474] printed limits 2.9 to 3 mm; end face to end face
+PASS      one end face at z = 0                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis at X = 0                                               spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis at Y = 0                                               spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      D outer diameter (cylinder)                                 spec       0.9  got     1.0000  +-0.100001 [S1 2019 US p.2474] printed limits 0.8 to 1 mm
+PASS      faces: one cylinder and two ends                            spec         3  got          3           [S1 2019 US p.2474]
+PASS      two flat end faces at z = 0 and z = L                       spec [0.0, 3.0]  got [0.0, 3.0]           [S1 2019 US p.2474]
+PASS      volume of the plain cylinder                                spec     2.356  got     2.3562  +-0.013  [S1 2019 US p.2474]
+GAP       magnetization direction and pole marking                    spec   printed  got          -           [S1 2019 US p.2474] not modeled; never checked
+GAP       edge chamfer or plating radius                              spec   printed  got          -           [S1 2019 US p.2474] appearance, approximate; never checked
+GAP       material, surface treatment and heat resistant temperature  spec   printed  got          -           [S1 2019 US p.2474] not geometry; never checked
+GAP       attraction force and surface flux density                   spec   printed  got          -           [S1 2019 US p.2474] reference values; never checked
+11/11 passed, 4 declared gaps (GAP rows: shown, not counted)

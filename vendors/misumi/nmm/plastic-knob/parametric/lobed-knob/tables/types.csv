@@ -1,0 +1,12 @@
+key,form,tapped,knob_material,screw_material,surface,color,rohs,page
+NTM,L,0,phenol,12L14 carbon steel,bright chromate plating (matte black),none printed,RoHS 10,3220
+NTLF,plain,1,phenol,brass,none printed,none printed,RoHS 10,3220
+NKPM,color,0,nylon 6 (gloss),1018 carbon steel or equivalent,trivalent chromate,,RoHS 10,3221
+NKPF,color,1,nylon 6 (gloss),gunmetal (insert),none printed,,RoHS 10,3221
+NCRM,L,0,nylon 6 (mat black),12L13 carbon steel,trivalent chromate,mat black,RoHS 10,3221
+NCRF,plain,1,nylon 6 (mat black),12L13 carbon steel,trivalent chromate,mat black,RoHS 10,3221
+NPEM,L,0,ABS resin,1018 carbon steel or equivalent,chromate,none printed,RoHS 10,3221
+NPEF,plain,1,ABS resin,brass (insert),none printed,none printed,RoHS 10,3221
+NHM,L,0,ABS resin,1018 carbon steel or equivalent,chromate,none printed,not RoHS compliant,3221
+NHMS,L,0,ABS resin,304 stainless steel,none printed,none printed,RoHS 10,3221
+NHF,plain,1,ABS resin,brass (insert),none printed,none printed,RoHS 10,3221

@@ -18,6 +18,9 @@ def missing_prefixes(prefixes, codes):
 
 
 def drawn_prefixes(generator, prefixes):
+    if generator.id == 'misumi.se.cable-carrier':
+        # SE200F to SZ300F are read only to be refused: two of their bracket holes have no printed places.
+        return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.hfs.extrusion':
         # types.csv lists drawn types; fixed.csv lists their sold K variants; not_sold.csv names the (type, size) pairs refused.
         refused = {(r['type'], r['size']) for r in read_csv(generator.dir / 'data/not_sold.csv')}
@@ -33,25 +36,68 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.lb.linear-bushing':
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
-        return prefixes - {'C', 'E'} - set(generator.module('bushing').UNMODELLED)
+        return {p for p in prefixes if not p.startswith('C-')} - {'E'} - set(generator.module('bushing').UNMODELLED)
     if generator.id == 'misumi.hnt.nut':
         # Printed types whose nut or stopper is not drawn: claimed so that they reach their "not modeled" refusal.
         return {p for p in prefixes if not p.removeprefix('PACK').lstrip('-').startswith(('HNTTV', 'HNTTSN', 'SHNST', 'HNST5'))}
     if generator.id == 'misumi.sth.flanged-shaft-support':
         # Economy codes and the printed types that are not modeled are read only so that they reach their refusal.
         return {p for p in prefixes if p in generator.module('support').MODELED}
-    if generator.id == 'misumi.clbu.bearing-spacer':
-        # The spacers for the outer ring are read only so that they reach their "not modeled" refusal.
+    if generator.id == 'misumi.ckz.caster':
+        # CLTUN and CLTUNS are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.afbd.idler':
+        # The resin idlers are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.bng.bearing-nut':
+        # The hexagonal clamping screw nuts of the page are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.mts.lead-screw':
+        # Types without A or B and types the page does not offer are read only so that they reach their refusal, which names the right type.
+        return prefixes - set(generator.module('catalogue').OTHER_TYPES)
+
+    if generator.id == 'misumi.sselb.miniature-guide':
+        # The carbon steel and the plated types are read only so that they reach their refusal, which names the stainless steel code.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.hblts845.extruded-bracket':
+        # The other brackets of the same spread are read only so that they reach their "does not make it" refusal.
+        return prefixes - {row['stem'] for row in generator.module('catalogue').NOT_MADE.values()}
+
+    if generator.id == 'misumi.cpf.set-screw-coupling':
+        # The jaw and spider couplings of the facing page are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.lhbb.bushing-block':
+        # The clamp-lever blocks are read only to be refused.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.mts.lead-screw-nut':
+        # The tapped, anti-backlash, renamed and unlisted left-hand types are read only so that they reach their refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.shsp.bottom-mount-support':
+        # A type the page does not print is read only so that it reaches its refusal, which names the nearest type.
+        return prefixes - set(generator.module('catalogue').NOT_PRINTED)
+
+    if generator.id == 'misumi.tns.chain-tensioner':
+        # The idler set THBS (p.1531) is read only so that it reaches its "not modeled" refusal.
+        return prefixes - {'THBS'}
     if generator.id == 'misumi.sfa.stepped-shaft':
         # The precision types (modeled = 0) are read only to be refused.
         return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['modeled'] != '1'}
+    if generator.id == 'misumi.fxca.cantilever-shaft':
+        # HFXNCA and SLXNC are read only so that they reach their refusal, which names the type that is offered.
+        return prefixes - set(generator.module('catalogue').NOT_TYPES)
     if generator.id == 'misumi.sfj.shaft':
         # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.
-        return prefixes - {'C', 'E'} - set(generator.module('shaft').UNMODELLED)
+        return {p for p in prefixes if not p.startswith('C-')} - {'E'} - set(generator.module('shaft').UNMODELLED)
+    if generator.id == 'misumi.unka.universal-joint':
+        # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
+        return prefixes - {'CSC'}
     return prefixes
 
 

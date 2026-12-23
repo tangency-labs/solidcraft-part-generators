@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "jmcg-catch"
+name = "MISUMI JMCG resin catch"
+license = "CC0-1.0"
+model = "jmcg-catch.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JMCG"] }
+no_code = { type = "text", min = 1, max = 20, escape = "[0-9A-Za-z]" }
+
+[[template]]
+pattern = '{part_type}{no_code}'
+
+[rows."JMCG1W"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the JMCG drawing and table; unprinted contours in data/appearance.csv"
+
+[rows."JMCG2B"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the JMCG drawing and table; unprinted contours in data/appearance.csv"
+
+[rows."JMCG2W"]
+source = "S1"
+page = "2019 US p.3270"
+status = "needs_review"
+note = "Printed sizes of the JMCG drawing and table; unprinted contours in data/appearance.csv"

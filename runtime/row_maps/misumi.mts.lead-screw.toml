@@ -1,0 +1,9 @@
+# One row per printed D. The 80 mm center of the W types has no printed diameter and is drawn at D (sources.toml).
+[[rows]]
+designs = ["lead-screw"]
+match = 'D(?P<size>\d+)'
+data = "sizes.csv"
+key = "{D}"
+find = "{size}"
+[rows.values]
+d = "D"

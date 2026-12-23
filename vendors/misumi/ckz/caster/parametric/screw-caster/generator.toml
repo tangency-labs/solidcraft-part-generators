@@ -1,0 +1,93 @@
+format = "solidcraft-generator/2"
+id = "screw-caster"
+name = "MISUMI screw-in casters"
+license = "CC0-1.0"
+model = "screw-caster.sc"
+
+[parameters]
+caster_type = { type = "choice", values = ["CSTUN", "CSTUNS"] }
+d_code = { type = "text", min = 1, max = 4, escape = "[0-9A-Za-z]" }
+wheel = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+other_type = { type = "choice", values = ["CLTUN", "CLTUNS"] }
+
+[[template]]
+pattern = '{caster_type}{d_code}\-{wheel}'
+
+[[template]]    # not written as printed: refused, with the reason and the near code
+pattern = '{caster_type}{joined}'
+
+[[template]]    # printed types that are not modeled
+pattern = '{other_type}{joined}'
+
+[rows."CSTUN50A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUN50B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUN65A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUN65B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUN75A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUN75B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS50A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS50B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS65A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS65B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS75A"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"
+
+[rows."CSTUNS75B"]
+source = "S1"
+page = "2019 US p.3141"
+status = "needs_review"
+note = "Printed table values; fork, race, axle and wheel chamfers are appearance"

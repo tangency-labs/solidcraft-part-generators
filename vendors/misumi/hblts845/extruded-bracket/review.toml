@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "707f80b8d41d2d16b347bc217328e45258d65fe2"
+sources_hash = "sha256:b1605b9b27e5fb7dbd9e1fe42ab1ddb9fe4412b901fd6b7bc13b8e420f8b6c51"
+method = "Read pp.2820 and 2821 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; measured the HBLTSW8 dimension lines from the page vectors. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Chains 10, 30, 33, 12 in both legs and 15 + 15 across match: holes 45 and 75 from the corner, boss at 12."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Section, front view and isometric match. The 7.5 starts at the outer face of the other tab, 2 outside the mounting face; the 22.5 and 90 start at the mounting face, as drawn to scale."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The 10 is from the left side face on the 6L figure and from the right on the 6R figure, seen from the foot tip. The application figure labelled HBLTS845-6R shows the upright screw toward the right, too."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "NBLTD8-45 and HBLTD8-45 share one drawing and one table row; HBLTD8-45 was refused as not made and is now made, with C."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Both tables compared: mass, screws, nuts, loads, materials and surfaces match."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2821: one cell lists all seven screw and nut sets for the five brackets on that page; C does not list NBLTD8-45. p.2820 prints C for HBLDSWT8 without defining it, so the refusal stands."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "HBLTSW8: the horizontal 12 gives the largest points per mm (0.491; 85 gives 0.40, the vertical 33 gives 0.425), so 3.9 is the smallest cavity wall; the foot wall alone would be 4.8 by the vertical lengths."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Diagonal wall, holes, counterbores and keyhole offset compared roughly with the drawn lines; all agree to within 1 mm."

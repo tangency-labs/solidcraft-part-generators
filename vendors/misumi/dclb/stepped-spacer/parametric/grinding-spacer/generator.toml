@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "grinding-spacer"
+name = "MISUMI DWSS simultaneous grinding spacers"
+license = "CC0-1.0"
+model = "grinding-spacer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["DWSSB", "DWSSM", "DWSSS", "DWSSKB", "DWSSKM"] }
+after = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{after}'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."4-10"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"
+
+[rows."10.5-15.5"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"
+
+[rows."16-20"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"
+
+[rows."20.5-30"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"
+
+[rows."30.5-39.5"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"
+
+[rows."40-50"]
+source = "S1"
+page = "2019 US p.2322"
+status = "needs_review"
+note = "Printed D, V and L values and machining conditions"

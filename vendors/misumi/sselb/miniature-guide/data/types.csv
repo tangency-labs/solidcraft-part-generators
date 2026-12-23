@@ -1,0 +1,13 @@
+key,blocks,length,grade,preload,high_grade,selectable,configurable,material,source,page,status
+SSELB,1,selectable,high,light preload,SSELB,SSELB,SSELBL,"stainless steel, 56 HRC min.",S1,620,published
+SSELBV,1,selectable,precision,light preload,SSELB,SSELBV,SSELBLV,"stainless steel, 56 HRC min.",S1,620,published
+SSELBZ,1,selectable,standard,slight clearance,SSELB,SSELBZ,SSELBLZ,"stainless steel, 56 HRC min.",S1,620,published
+SSELBL,1,configurable,high,light preload,SSELBL,SSELB,SSELBL,"stainless steel, 56 HRC min.",S1,620,published
+SSELBLV,1,configurable,precision,light preload,SSELBL,SSELBV,SSELBLV,"stainless steel, 56 HRC min.",S1,620,published
+SSELBLZ,1,configurable,standard,slight clearance,SSELBL,SSELBZ,SSELBLZ,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2B,2,selectable,high,light preload,SSEL2B,SSEL2B,SSEL2BL,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2BV,2,selectable,precision,light preload,SSEL2B,SSEL2BV,SSEL2BLV,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2BZ,2,selectable,standard,slight clearance,SSEL2B,SSEL2BZ,SSEL2BLZ,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2BL,2,configurable,high,light preload,SSEL2BL,SSEL2B,SSEL2BL,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2BLV,2,configurable,precision,light preload,SSEL2BL,SSEL2BV,SSEL2BLV,"stainless steel, 56 HRC min.",S1,620,published
+SSEL2BLZ,2,configurable,standard,slight clearance,SSEL2BL,SSEL2BZ,SSEL2BLZ,"stainless steel, 56 HRC min.",S1,620,published

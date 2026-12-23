@@ -1,0 +1,7 @@
+key,material,heat_c,surface,magnetized,pole_color,D_list
+HXNN,Powerful neodymium magnet,60,Nickel plating,axial,green,1|2|3|4|5|6|8|10|12|15|20
+HXN,Neodymium magnet,80,Nickel plating,axial,red,1|2|3|4|5|6|8|10|12|15|20
+HXNH,Heat-resistant neodymium magnet,150,Nickel plating,axial,black,1|2|3|4|5|6|8|10|12|15|20
+HXMS,Samarium-cobalt magnet,200,Nickel plating,axial,blue,1|2|3|4|5|6|8|10|12|15
+HXNJ,Neodymium magnet,80,Epoxy resin coating,axial,white,3|4|5|6|8|10
+RHXN,Neodymium magnet,80,Nickel plating,diametral,red,5|10

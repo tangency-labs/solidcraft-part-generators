@@ -1,0 +1,570 @@
+# pp.2220-2221, one sheet. The sizes and the merged W, l1 and A columns are read in separate blocks, so that the M and N lists between them stay out.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["5"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 284, 665]
+row_pattern = '(5)'
+[table.header_bands]
+"@D" = [333, 335]
+"@l_min" = [333, 335]
+"@f_min" = [333, 335]
+"@sc_max" = [333, 335]
+[table.header_x]
+D = [166, 172]
+l_min = [178, 182]
+f_min = [234, 240]
+sc_max = [253, 258]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["6", "8", "10", "12", "15", "20", "25", "30"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 284, 665]
+row_pattern = '(6|8|10|12|15|20|25|30)'
+[table.header_bands]
+"@D" = [333, 335]
+"@l_min" = [333, 335]
+"@f_min" = [333, 335]
+"@sc_max" = [333, 335]
+[table.header_x]
+D = [166, 172]
+l_min = [178, 182]
+f_min = [234, 240]
+sc_max = [253, 258]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+[table.value_templates]
+l_min = "{l_min}.0{l_max}.0Œ"
+l_max = "{l_min}.0{l_max}.0Œ"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["35", "50"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 284, 665]
+row_pattern = '\*(35|50)'
+key_strip_prefix = "*"
+[table.header_bands]
+"@D" = [333, 335]
+"@l_min" = [333, 335]
+"@f_min" = [333, 335]
+"@sc_max" = [333, 335]
+[table.header_x]
+D = [166, 172]
+l_min = [178, 182]
+f_min = [234, 240]
+sc_max = [253, 258]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+[table.rules.D]
+literal_prefix = "*"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["40"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 284, 665]
+row_pattern = '\*40'
+key_strip_prefix = "*"
+[table.header_bands]
+"@D" = [333, 335]
+"@l_min" = [333, 335]
+"@f_min" = [333, 335]
+"@sc_max" = [333, 335]
+[table.header_x]
+D = [166, 172]
+l_min = [178, 182]
+f_min = [234, 240]
+sc_max = [253, 258]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+[table.value_templates]
+l_min = "{l_max}.0{l_min}.0Œ"
+l_max = "{l_max}.0{l_min}.0Œ"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+[table.rules.D]
+literal_prefix = "*"
+
+[[table]]
+body_x = [498, 550]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["5", "6", "8", "10", "12", "15", "20", "25", "30"] }
+key_template = "{D}"
+key_header = "@w"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 545, 665]
+row_pattern = '(5|6|8|10|12|15|20|25|30)'
+merged_columns = ["l1"]
+shared_distance = 40
+[table.header_bands]
+"@w" = [338, 341]
+"@l1" = [338, 341]
+"@a" = [338, 341]
+[table.header_x]
+w = [501, 512]
+l1 = [515, 519]
+a = [528, 536]
+[table.columns]
+w = "w"
+l1 = "l1"
+a = "a"
+
+[[table]]
+body_x = [498, 550]
+csv = "data/sizes.csv"
+source = "S1"
+page = 2220
+pdf_page = 1
+row_filter = { key = ["35", "40", "50"] }
+key_template = "{D}"
+key_header = "@w"
+key_x = [165, 182]
+body_y = [176, 320]
+region = [165, 172, 545, 665]
+row_pattern = '\*(35|40|50)'
+key_strip_prefix = "*"
+merged_columns = ["l1"]
+shared_distance = 40
+[table.header_bands]
+"@w" = [338, 341]
+"@l1" = [338, 341]
+"@a" = [338, 341]
+[table.header_x]
+w = [501, 512]
+l1 = [515, 519]
+a = [528, 536]
+[table.columns]
+w = "w"
+l1 = "l1"
+a = "a"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the printed D, compared as D"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "l_step"
+reason = "the column heading and its note give the step (0.5 for D 5, 35, 40, 50, else 0.1)"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "m"
+reason = "a list printed one number per column position; typed again in the test and compared with it"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "n"
+reason = "a list printed one number per column position; typed again in the test and compared with it"
+
+[[table]]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["5"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 882, 665]
+row_pattern = '(5)'
+[table.header_bands]
+"@D" = [649, 653]
+"@l_min" = [655, 658]
+"@f_min" = [649, 653]
+"@g_min" = [649, 653]
+"@sc_max" = [653, 657]
+[table.header_x]
+D = [670, 680]
+l_min = [704, 712]
+f_min = [755, 760]
+g_min = [803, 810]
+sc_max = [852, 858]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+g_min = "g_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+g_max = "@g_min"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.g_min]
+range_part = "min"
+[table.rules.g_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+
+[[table]]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["6", "8", "10", "12", "15", "20", "25", "30"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 882, 665]
+row_pattern = '(6|8|10|12|15|20|25|30)'
+[table.header_bands]
+"@D" = [649, 653]
+"@l_min" = [655, 658]
+"@f_min" = [649, 653]
+"@g_min" = [649, 653]
+"@sc_max" = [653, 657]
+[table.header_x]
+D = [670, 680]
+l_min = [704, 712]
+f_min = [755, 760]
+g_min = [803, 810]
+sc_max = [852, 858]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+g_min = "g_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+g_max = "@g_min"
+[table.value_templates]
+l_min = "{l_min}.0{l_max}.0Œ"
+l_max = "{l_min}.0{l_max}.0Œ"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.g_min]
+range_part = "min"
+[table.rules.g_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+
+[[table]]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["35", "50"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 882, 665]
+row_pattern = '\*(35|50)'
+key_strip_prefix = "*"
+[table.header_bands]
+"@D" = [649, 653]
+"@l_min" = [655, 658]
+"@f_min" = [649, 653]
+"@g_min" = [649, 653]
+"@sc_max" = [653, 657]
+[table.header_x]
+D = [670, 680]
+l_min = [704, 712]
+f_min = [755, 760]
+g_min = [803, 810]
+sc_max = [852, 858]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+g_min = "g_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+g_max = "@g_min"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.g_min]
+range_part = "min"
+[table.rules.g_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+[table.rules.D]
+literal_prefix = "*"
+
+[[table]]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["40"] }
+key_template = "{D}"
+key_header = "@D"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 882, 665]
+row_pattern = '\*40'
+key_strip_prefix = "*"
+[table.header_bands]
+"@D" = [649, 653]
+"@l_min" = [655, 658]
+"@f_min" = [649, 653]
+"@g_min" = [649, 653]
+"@sc_max" = [653, 657]
+[table.header_x]
+D = [670, 680]
+l_min = [704, 712]
+f_min = [755, 760]
+g_min = [803, 810]
+sc_max = [852, 858]
+[table.columns]
+D = "D"
+l_min = "l_min"
+f_min = "f_min"
+g_min = "g_min"
+sc_max = "sc_max"
+l_max = "@l_min"
+f_max = "@f_min"
+g_max = "@g_min"
+[table.value_templates]
+l_min = "{l_max}.0{l_min}.0Œ"
+l_max = "{l_max}.0{l_min}.0Œ"
+[table.rules.f_min]
+range_part = "min"
+[table.rules.f_max]
+range_part = "max"
+[table.rules.g_min]
+range_part = "min"
+[table.rules.g_max]
+range_part = "max"
+[table.rules.sc_max]
+range_part = "max"
+[table.rules.D]
+literal_prefix = "*"
+
+[[table]]
+body_x = [1040, 1110]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["5", "6", "8", "10", "12", "15", "20", "25", "30"] }
+key_template = "{D}"
+key_header = "@w"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 1110, 665]
+row_pattern = '(5|6|8|10|12|15|20|25|30)'
+merged_columns = ["l1"]
+shared_distance = 40
+[table.header_bands]
+"@w" = [655, 658]
+"@l1" = [655, 658]
+"@a" = [655, 658]
+[table.header_x]
+w = [1045, 1052]
+l1 = [1068, 1071]
+a = [1091, 1097]
+[table.columns]
+w = "w"
+l1 = "l1"
+a = "a"
+
+[[table]]
+body_x = [1040, 1110]
+csv = "data/psizes.csv"
+source = "S1"
+page = 2221
+pdf_page = 1
+row_filter = { key = ["35", "40", "50"] }
+key_template = "{D}"
+key_header = "@w"
+key_x = [668, 682]
+body_y = [508, 637]
+region = [668, 504, 1110, 665]
+row_pattern = '\*(35|40|50)'
+key_strip_prefix = "*"
+merged_columns = ["l1"]
+shared_distance = 40
+[table.header_bands]
+"@w" = [655, 658]
+"@l1" = [655, 658]
+"@a" = [655, 658]
+[table.header_x]
+w = [1045, 1052]
+l1 = [1068, 1071]
+a = [1091, 1097]
+[table.columns]
+w = "w"
+l1 = "l1"
+a = "a"
+
+[[unchecked]]
+csv = "data/psizes.csv"
+column = "key"
+reason = "the printed D, compared as D"
+
+[[unchecked]]
+csv = "data/psizes.csv"
+column = "l_step"
+reason = "the column heading and its note give the step (0.5 for D 5, 35, 40, 50, else 0.1)"
+
+[[unchecked]]
+csv = "data/psizes.csv"
+column = "m"
+reason = "a list printed one number per column position; typed again in the test and compared with it"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "kind"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "flats"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "large"
+reason = "the type table of p.2220, read by eye"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed: ISO coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pitch"
+reason = "not printed: ISO coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed: ISO coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels"

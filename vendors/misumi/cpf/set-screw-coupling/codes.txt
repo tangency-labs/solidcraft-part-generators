@@ -1,0 +1,26 @@
+# MISUMI sleeved set screw couplings CPF, 2019 US p.1120: each D with its smallest and largest bore pair and a mixed pair, LDC and RDC,
+# the one set screw casings (bore 4 mm or less), and what is refused.
+CPF16-3-4
+CPF16-3-8
+CPF16-4-6
+CPF16-5-8
+CPF16-6.35-8
+CPF16-LDC3.5-RDC4.1
+CPF20-5-5
+CPF20-10-10
+CPF20-6.35-8
+CPF25-6-12
+CPF25-LDC7.6-RDC9.1
+CPF32-8-8
+CPF32-12-14
+CPF32-8-RDC13.5
+!CPF16-10-10  # bore 10 is not listed for D 16
+!CPF18-8-8  # D 18 is not listed
+!CPF20-10-8  # the smaller bore comes first: CPF20-8-10
+!CPF25-7.6-10  # 7.6 is not a listed bore; ordered as LDC7.6
+!CPF25-RDC7.6-9  # RDC belongs to the second bore
+!CPF32-LDC7.9-10  # LDC for D 32 starts at 8
+!CPF201010  # the hyphens are missing
+!CPF20-1010  # one hyphen is missing: CPF20-10-10
+!CPF20-10-10-LKC  # LKC is not offered for CPF
+!CPJLW50-10-12  # jaw and spider type, not modeled

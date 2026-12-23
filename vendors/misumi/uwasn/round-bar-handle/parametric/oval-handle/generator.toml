@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "oval-handle"
+name = "MISUMI oval grip handles"
+license = "CC0-1.0"
+model = "oval-handle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["USAST", "USASTS"] }
+l_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{l_code}'
+
+[rows."110"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"
+
+[rows."120"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"
+
+[rows."125"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"
+
+[rows."160"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"
+
+[rows."200"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"
+
+[rows."250"]
+source = "S1"
+page = "2019 US p.3241"
+status = "needs_review"
+note = "Printed L, L1, L2 and the drawing dimensions, with R11 and the 12 x 8 section; section corners approximate"

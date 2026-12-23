@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "independent catalog re-read"
+author = "generator author"
+date = "2026-12-22"
+commit = "ceb817b1be05b5d252bf7575037827a988789fef"
+sources_hash = "sha256:3cfc65dc2dbf1800e439654cc9f885956f884958bb59f12320f9f081da273e34"
+method = "Wrote down the feature of every printed letter and the values of the smallest, a middle and the largest size from pp.1064 and 1065 before opening the data, recipe, reader or checker. Compared all printed cells and marks with data/sizes.csv by script from the PDF text positions; the merged L ranges by eye against the cell lines. Compared every length in 0.1 mm steps from 0 to 101.9 mm, for all types and modeled sizes, with the availability typed from the page; followed the values through the reader and the recipe to the profile points; altered the profile to see that the checker fails. No geometry build."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1065: all 34 rows, D, d, Dh and bearings cell by cell; L ranges 1.0-50.0 for D 6 to 16, 3.0-50.0 for 17 and 19, 3.0-100.0 from 19A. On the drawing D ends at the outside cylinder, d at the through bore, Dh at the mouth of the bore chamfer in the end face."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1065 does print d 34 with Dh 32 for D 37 (6904ZZ). The mouth of the chamfer cannot be smaller than the bore, and the other 33 rows all have Dh = d + 1. Nothing on the page says which number is wrong, so refusing the size is right; 37A (34, 35) is not affected."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1064, both outer ring drawings: d +0.3/+0.1, D -0.1/-0.2, L 0/-0.1 and +0.1/0. L ends at the two end faces. Followed to the profile: CLBS6-3 bore 4.2, outside 5.85; CLBS24-50 19.2, 23.85; CLBT70-100 63.2, 69.85."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1064: the C0.5 leader ends at the bore edge of the left end; the right end is drawn alike and the outside edges are sharp. The profile has it there, and the checker fails when the chamfer is outside, at one end only, or half as large."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1065: all 408 marks compared. D 70 has dashes in stainless steel; 42A has two empty stainless steel cells above 25.0 mm, which are not dots, so refusing them is right."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1064 table above the drawings: eight outer ring types, materials and surface treatments."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1065: CLBS19-25.4 and CLBS19-25.4-LKC as printed; LKC 0/-0.02 for negative, UKC +0.02/0 for positive tolerance. The alteration heading calls the fields B and T, but its examples show D and L."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.1064 prints the note once, in the frame both rings share, and names no ring. Both rings carry C0.5 and both tables start at L 1.0, so reading it for both is right, but it is a reading, not a printed statement. 0.2 is the largest value allowed; the mouth is then d + 0.4, not the Dh of the table."

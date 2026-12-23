@@ -1,0 +1,81 @@
+# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# set screws: SBPP at the shortest and longest L of every size, the other types spread over the sizes
+SBPP3-5
+SBPP3-20
+SBPP4-6
+SBPP4-20
+SBPP5-8
+SBPP5-25
+SBPP6-8
+SBPP6-50
+SBPP8-10
+SBPP8-60
+SBPP10-12
+SBPP10-50
+SBPP10-80
+SBPP12-16
+SBPP12-100
+SBCP3-5
+SBCP8-30
+SBCP12-80
+SBCT5-8
+SBCT8-50
+SBCT12-50
+SBPPS3-10
+SBPPS6-30
+SBPPS12-50
+SBCPS4-12
+SBCPS10-50
+SBCTS6-16
+SBCTS10-40
+# cap set screws: every size
+CBPP3-10
+CBPP4-15
+CBPP5-20
+CBPP6-30
+CBPP8-40
+CBCP3-20
+CBCP8-20
+CBPPS5-15
+CBCPS6-15
+# crush pads: every size row
+SEPN3
+SEPN4
+SEPN5
+SEPN6
+SEPN8
+SEPN10
+SEPN12
+SEPNS3
+SEPNS4
+SEPNS5
+SEPNS6
+PACK-SEPN4
+PACK-SEPNS6
+# refused
+!SBCT3-8  # SBCT3-8: SBCT is not offered in M3 (2019 US catalog p.2410); offered: M5, M6, M8, M10, M12
+!SBCTS4-10  # SBCTS4-10: SBCTS is not offered in M4 (2019 US catalog p.2410); offered: M5, M6, M8, M10, M12
+!SBCT8-60  # SBCT8-60: L 60 mm is printed in parentheses, for SBPP and SBCP only (2019 US catalog p.2410); SBCT8 lists up to 50 mm
+!SBPPS8-60  # SBPPS8-60: L 60 mm is printed in parentheses, for SBPP and SBCP only (2019 US catalog p.2410); SBPPS8 lists up to 50 mm
+!SBCPS10-80  # SBCPS10-80: L 80 mm is printed in parentheses, for SBPP and SBCP only (2019 US catalog p.2410); SBCPS10 lists up to 50 mm
+!SBCTS12-100  # SBCTS12-100: L 100 mm is printed in parentheses, for SBPP and SBCP only (2019 US catalog p.2410); SBCTS12 lists up to 50 mm
+!SBPP3-4  # SBPP3-4: L 4 mm is not a listed length for SBPP3 (2019 US catalog p.2410); listed: 5, 6, 8, 10, 12, 16, 20
+!SBPP4-5  # SBPP4-5: L 5 mm is not a listed length for SBPP4 (2019 US catalog p.2410); listed: 6, 8, 10, 12, 16, 20
+!SBPP5-30  # SBPP5-30: L 30 mm is not a listed length for SBPP5 (2019 US catalog p.2410); listed: 8, 10, 12, 16, 20, 25
+!SBPP6-60  # SBPP6-60: L 60 mm is not a listed length for SBPP6 (2019 US catalog p.2410); listed: 8, 10, 12, 16, 20, 25, 30, 40, 50
+!SBPP8-80  # SBPP8-80: L 80 mm is not a listed length for SBPP8 (2019 US catalog p.2410); listed: 10, 12, 16, 20, 25, 30, 40, 50, 60
+!SBPP12-12  # SBPP12-12: L 12 mm is not a listed length for SBPP12 (2019 US catalog p.2410); listed: 16, 20, 25, 30, 40, 50, 60, 80, 100
+!SBPP7-10  # SBPP7-10: SBPP is not offered in M7 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8, M10, M12
+!SBPP2-5  # SBPP2-5: SBPP is not offered in M2 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8, M10, M12
+!SBPP03-10  # SBPP03-10: SBPP is not offered in M03 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8, M10, M12
+!SBPP3-05  # SBPP3-05: L 05 mm is not a listed length for SBPP3 (2019 US catalog p.2410); listed: 5, 6, 8, 10, 12, 16, 20
+!CBPP10-20  # CBPP10-20: CBPP is not offered in M10 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8
+!CBPP3-8  # CBPP3-8: L 8 mm is not a listed length for CBPP3 (2019 US catalog p.2410); listed: 10, 15, 20
+!CBCP5-10  # CBCP5-10: L 10 mm is not a listed length for CBCP5 (2019 US catalog p.2410); listed: 15, 20, 30
+!CBPPS8-60  # CBPPS8-60: L 60 mm is not a listed length for CBPPS8 (2019 US catalog p.2410); listed: 20, 30, 40
+!SEPN7  # SEPN7: SEPN is not offered in M7 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8, M10, M12
+!SEPNS8  # SEPNS8: SEPNS is not offered in M8 (2019 US catalog p.2410); offered: M3, M4, M5, M6; the standard thickness pad is SEPN8
+!PACK-SEPNS10  # PACK-SEPNS10: PACK-SEPNS is not offered in M10 (2019 US catalog p.2410); offered: M3, M4, M5, M6; the standard thickness pad is PACK-SEPN10
+!SEPN2  # SEPN2: SEPN is not offered in M2 (2019 US catalog p.2410); offered: M3, M4, M5, M6, M8, M10, M12
+!SBPP1050  # SBPP1050: did you mean SBPP10-50?
+!CBCP315  # CBCP315: did you mean CBCP3-15?

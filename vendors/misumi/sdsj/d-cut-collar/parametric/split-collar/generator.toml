@@ -1,0 +1,59 @@
+format = "solidcraft-generator/2"
+id = "split-collar"
+name = "MISUMI D cut compact split collars"
+license = "CC0-1.0"
+model = "split-collar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SDNJ", "PSDNJ", "SSCDNJ"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{width_code}'
+
+[[template]]    # B or a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.360"
+status = "needs_review"
+note = "Printed table row; tap drills not printed"

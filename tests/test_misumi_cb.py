@@ -11,6 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / 'vendors/misumi/cb/cap-screw'
 sys.path.insert(0, str(ROOT))
+from runtime.screw import countersink                              # noqa: E402
 spec = importlib.util.spec_from_file_location('misumi_cb_catalogue', GEN / 'src/catalogue.py')
 cat = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = cat
@@ -227,7 +228,7 @@ class FlatHeadAndSocket(unittest.TestCase):
             body, faces, edges = measurement(part)
             edges[1] = edges[0]
             with self.subTest(code=code):
-                self.assertAlmostEqual(check.countersink(part, edges)[2], angle, delta=.6)
+                self.assertAlmostEqual(countersink(part.size, edges)[2], angle, delta=.6)
                 self.assertIn(self.ANGLE, failures(check, part, (body, faces, edges)))
 
     def test_a_cylindrical_head_on_a_flat_screw_fails(self):

@@ -42,7 +42,7 @@ The generator has four pieces. Read them in this order.
 | `<L\|R><C\|W\|E><H\|V\|P>` | wrench access holes at the left or right end: one, two or three holes, horizontal, vertical or crisscross. Crisscross (`P`) drills both directions at the same positions, as the p.759 drawings of LCP, LWP and LEP show. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
 | `FL` / `FR` | moves that end's wrench holes 3 mm toward the end; only together with a wrench hole code for that end | S5 p.755, S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
-| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `AV<n>` added wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; the 6 series types and sizes other than the 3030 | S2, S3, S5 |
+| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `AV<n>` added wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040, 4040, 2060 and 2080; codes the p.759 / p.760 tables print a dash for, refused as not offered (below); the 6 series types and sizes other than the 3030 | S2, S3, S5 |
 
 `generator.toml` holds the code template, `{part_type}\-{profile}[\-{length}][\-{alts}]`. `generator.rhai`
 (`resolve`) checks the fields against `tables/` and returns the configuration row (`2020`) and the parameter values: `length`,
@@ -512,17 +512,28 @@ Code reading (0.19.1): no printed ordering code changes. The hyphens are require
 `HFS5-2020-800`, which the checker refused). A code that lacks one hyphen is refused with the code it stands for, or with both when it
 can stand for two (`HFS5-40402050: did you mean HFS5-4040-2050 or HFS5-404020-50?`). The part number writes the length one way (`800`, not `800.0` or `0800`). The 45 degree
 cuts `LAT45` to `RDT45` (2014 p.2-757) are refused as valid but not modeled instead of as unknown. Wrench access holes on the
-`HFS30A5-20`, `HFS45A5-20`, `HFS60A5-20` and `HFSR5-2020` are refused as not offered: the table on 2014 p.2-759 prints a dash for them.
+`HFS30A5-20`, `HFS45A5-20`, `HFS60A5-20`, `HFSR5-2020` and `HFSR5-404020` are refused as not offered: the table on 2014 p.2-759 prints a dash for them.
+On p.2-760 the vertical (`V`) and crisscross (`P`) codes are dashed for `HFS6-50100`, `EFS6-30300`, `HFS8-80160` and `HFSB8-80160` (the last keeps
+`RCP`, `RWP` and `REP`, whose cells are open), and are refused as not offered.
 Every refusal has the same words from SolidCraft and the checker.
 
 Catalog re-read (0.19.2): no part changes. The sizes that are not sold in the US cite the pages that show it (2019 US p.2723, 2725, 2728
 and 2730). The web between a slot flank and the cavity flank and the R0.3 lip tips are measured, not printed: the 1.5 printed on the 4040
 is the rib between two neighboring slots, and the printed R0.3 is the inside corner of the L sections. The 8 series side walls (3, 2.5
-and 5) and the 6 series web 2 are printed.
+and 5) and the web 2 of the 3090 and 6090 are printed.
+
+Checker (0.20.4): a side hole nobody asked for, a wrench hole off the center line or through one wall only, a thread that is not on a tapped bore
+and a thread on an end that was not ordered now fail. No shape and no accepted code changed; the dashed wrench codes above say "not offered".
 
 Shape corrections (0.20.0): new 6 series parts have the slot-floor groove the 2019 US pages print and the printed inner walls of the 60120, 50100, 606030 and
 30300 (revision 2 below). `HFSR5-2020` takes end tapping: M4 depth 12 in its O3.3 bore (2014 p.2-757). The wrench hole table's 25 mm row is 12.5 / 25 / 25
 (2014 p.2-759); those holes are not offered, so no part changes.
+
+Checker (0.20.1): every wall, chamber, core and web the catalog prints a number for has its own row in the spec check, measured between the two faces its
+dimension ends at (`PRINTED_WALLS` in `src/check.py`). No part changes.
+
+Labels (0.20.3): 91 boundary elements of `data/shape.csv` that stand at a printed number were called measured and are cited as printed now: walls,
+the 12 / 18 chains, the 12 bore cores, the web 2 beside a slot flank of the 3090 and 6090, and the bore arcs (half the printed Ø6.8 or Ø3.3). No value and no part changes.
 
 ## Shape revisions
 

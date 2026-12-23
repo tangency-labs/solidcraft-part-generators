@@ -25,17 +25,11 @@ def _load(name):
 TYPES = _load("types.csv")
 SIZES = _load("sizes.csv")
 ALTERATIONS = _load("alterations.csv")
-NOT_MODELED = _load("not_modeled.csv")
 DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
 
 
-def _either(names):
-    return "|".join(sorted(names, key=len, reverse=True))
-
-
 # SolidCraft takes one separator between the type and d, and ignores case; the other hyphens are part of the code.
-TYPE = re.compile(rf"^({_either(TYPES)})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)
-OUTER = re.compile(rf"^({_either(NOT_MODELED)})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)
+TYPE = re.compile(rf"^({'|'.join(sorted(TYPES, key=len, reverse=True))})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]*)$", re.I)
 REST = re.compile(r"^([0-9]{1,3})-([0-9]{1,3})-([0-9][0-9.]{0,5})(?:-([A-Z0-9]{1,8}))?$")
 LENGTH = re.compile(r"^(0|[1-9][0-9]*)(?:\.([0-9]))?$")
 
@@ -109,9 +103,6 @@ def parse(code: str, **opts) -> Spacer:
     if opts:
         raise ValueError("MISUMI bearing spacers have no order options")
     text = code.strip()
-    if m := OUTER.match(text):
-        raise ValueError(f"{m[1].upper()}: spacers for the outer ring are not modeled, only the inner ring types "
-                         f"{', '.join(TYPES)} (2019 US catalog p.{NOT_MODELED[m[1].upper()]['page']})")
     if not (m := TYPE.match(text)):
         raise NotPrinted(f"`{text.upper()}` is not a {NAME} ordering code")
     typ, rest = m[1].upper(), m[2].upper()

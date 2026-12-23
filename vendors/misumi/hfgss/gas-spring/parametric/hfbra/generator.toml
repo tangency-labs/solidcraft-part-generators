@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "hfbra"
+name = "MISUMI HFBRA bracket for HFGSS gas springs"
+license = "CC0-1.0"
+model = "hfbra.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFBRA"] }
+
+[[template]]
+pattern = '{part_type}'
+
+[rows."HFBRA"]
+source = "S1"
+page = "2019 US p.2560"
+status = "needs_review"
+note = "HFBRA drawing; unprinted contours in data/appearance.csv"

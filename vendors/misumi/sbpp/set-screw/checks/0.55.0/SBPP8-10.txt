@@ -1,0 +1,22 @@
+== SBPP8-10
+PASS      one closed body                                          spec         1  got          1           [S1 2019 US p.2410]
+PASS      circles at the socket end face: M 8                      spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [8.0] at x = 0
+PASS      circles at the thread end at the tip side: M 8 and d 6   spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.0, 8.0] at x = 10
+PASS      circles at the tip end face: d 6                         spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [6.0] at x = 12
+PASS      no circle at any other station                           spec       yes  got        yes           [S1 2019 US p.2410] (radius, x) []
+PASS      widest diameter (Y)                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2410]
+PASS      widest diameter (Z)                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2410]
+PASS      socket end of the part (x)                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2410] socket end face
+PASS      tip end of the part (x): L + S                           spec        12  got    12.0000  +-0.005  [S1 2019 US p.2410] L leaves out the tip S
+PASS      L: thread end face at the tip side                       spec       yes  got        yes           [S1 2019 US p.2410] x = 10
+PASS      hex socket flats                                         spec         6  got          6           [S1 2019 US p.2410]
+PASS      B across flats 0                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      B across flats 1                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      B across flats 2                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      B across flats 3                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      B across flats 4                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      B across flats 5                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2410]
+PASS      hex socket opens at the socket end face, not at the tip  spec       yes  got        yes           [S1 2019 US p.2410]
+PASS      C socket depth                                           spec         5  got     5.0000  +-0.005  [S1 2019 US p.2410] printed C (Min.); the model sits at it
+GAP       thread pitch and helix, chamfers, pad seat               spec not printed  got          -           [S1 2019 US p.2410] not modeled; never checked
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,0 +1,13 @@
+format = "solidcraft-generator/2"
+id = "pjlh-plunger"
+name = "MISUMI PJLH spring plungers"
+license = "CC0-1.0"
+model = "pjlh-plunger.sc"
+
+[parameters]
+kind = { type = "choice", values = ["PJLH"] }
+size = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+stroke = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+
+[[template]]
+pattern = '{kind}{size}\-{stroke}'

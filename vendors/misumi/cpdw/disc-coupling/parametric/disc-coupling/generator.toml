@@ -1,0 +1,120 @@
+format = "solidcraft-generator/2"
+id = "disc-coupling"
+name = "MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)"
+license = "CC0-1.0"
+model = "disc-coupling.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CPDW", "CPDT", "CPDD", "CPDS"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."CPDW19"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 19 for CPDW"
+
+[rows."CPDW25"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 25 for CPDW"
+
+[rows."CPDW32"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 32 for CPDW"
+
+[rows."CPDW40"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 40 for CPDW"
+
+[rows."CPDW50"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 50 for CPDW"
+
+[rows."CPDT19"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 19 for CPDT"
+
+[rows."CPDT25"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 25 for CPDT"
+
+[rows."CPDT32"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 32 for CPDT"
+
+[rows."CPDT40"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 40 for CPDT"
+
+[rows."CPDT50"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 50 for CPDT"
+
+[rows."CPDD32"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 32 for CPDD"
+
+[rows."CPDD40"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 40 for CPDD"
+
+[rows."CPDD50"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 50 for CPDD"
+
+[rows."CPDD63"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 63 for CPDD"
+
+[rows."CPDS32"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 32 for CPDS"
+
+[rows."CPDS40"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 40 for CPDS"
+
+[rows."CPDS50"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 50 for CPDS"
+
+[rows."CPDS63"]
+source = "S1"
+page = "2019 US p.1096"
+status = "needs_review"
+note = "Printed row D 63 for CPDS"

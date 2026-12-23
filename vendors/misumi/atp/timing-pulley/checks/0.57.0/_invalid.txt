@@ -1,0 +1,19 @@
+ATP30H150-A-N52	ATP30H150-A-N52: N bores of 51 to 54 mm cannot be manufactured (2019 US catalog p.1360); did you mean ATP30H150-A-N50?
+ATP30H150-A-N55	ATP30H150-A-N55: no keyway size is printed for a 55 mm bore (the New JIS table, European catalog p.1498, ends at 50N); did you mean ATP30H150-A-N50?
+ATP18H150-B-N36	ATP18H150-B-N36: bore 36 is outside 12 to 35 for 18 teeth, B shape, N (2019 US catalog p.1360); did you mean ATP18H150-B-N35?
+ATP18H300-A-H20	ATP18H300-A-H20: H300 is not offered as a pulley (2019 US catalog p.1360 lists H075, H100, H150 and H200; H300 is only in the dimension table)
+ATPA38H150-A-H20	ATPA38H150-A-H20: ATPA is an aluminum type, offered with 14 to 36 teeth; only the steel types ATPT, ATP and ATPP have 38 teeth (2019 US catalog p.1360)
+ATP38H075-A-H20	ATP38H075-A-H20: H075 and H200 are offered up to 36 teeth; 38 teeth has H100 and H150 (2019 US catalog p.1360)
+ATP38H150-B-H25	ATP38H150-B-H25: shape B is not offered for 38 teeth (2019 US catalog p.1360); offered: A and D
+ATP18H150-D-H20	ATP18H150-D-H20: shape D is not offered for 18 teeth (2019 US catalog p.1360); offered: A and B
+ATP60H150-A-H30	ATP60H150-A-H30: shape A is not offered for 60 teeth (2019 US catalog p.1360); offered: D
+ATP50H150-D-H25	ATP50H150-D-H25: the D shape at 50 teeth is not offered: the table prints E (175) under 50 teeth and its note gives the values in parentheses to 38-48 teeth (2019 US catalog p.1360)
+ATP18H150-A-F20-Z30-J10	ATP18H150-A-F20-Z30-J10: the F bore is for the B shape only (2019 US catalog p.1360)
+ATP40H150-D-V25-Z40-J10	ATP40H150-D-V25-Z40-J10: the V bore is not available for the D shape (2019 US catalog p.1360)
+ATP18H150-B-Y20-Q30-R30-S5-T5	ATP18H150-B-Y20-Q30-R30-S5-T5: the Y bore is for the A shape only (2019 US catalog p.1360)
+ATP18H150-A-H57	ATP18H150-A-H57: bore 57 is outside 12 to 56 for 18 teeth, A shape, H (2019 US catalog p.1360); did you mean ATP18H150-A-H56?
+ATP18H150-A-PUG	ATP18H150-A-PUG: the tapped inch bore PU is not modeled: the tapped hole table on p.1360 is headed P / N / C and prints no thread size for an inch bore
+ATP30H150-A-P66	ATP30H150-A-P66: no tapped hole size is printed for a 66 mm bore (the table gives 12, 13-17, 18-30, 31-46 and 47-65, p.1360); did you mean ATP30H150-A-P65?
+ATP18H150-A-V20-Z38-J42.5	ATP18H150-A-V20-Z38-J42.5: J must be from 3.0 to 42 mm, W - 3.0 (2019 US catalog p.1360)
+ATP18H150-A-Y25-Q30-R30-S22-T21	ATP18H150-A-Y25-Q30-R30-S22-T21: S + T must be at most 42 mm, W - 3 (2019 US catalog p.1360)
+ATP18H150-B-H20-KSC30-K4	ATP18H150-B-H20-KSC30-K4: the alteration KSC30 is not modeled here

@@ -1,0 +1,23 @@
+== HBLTSW8
+PASS      one closed bracket body                                        spec         1  got          1           [S1 2019 US p.2820]
+PASS      -X side face                                                   spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2820]
+PASS      +X side face                                                   spec        15  got    15.0000  +-0.005  [S1 2019 US p.2820]
+PASS      foot tip face, +Y                                              spec        85  got    85.0000  +-0.005  [S1 2019 US p.2820]
+PASS      upright tip face, +Z                                           spec        85  got    85.0000  +-0.005  [S1 2019 US p.2820]
+PASS      foot underside, -Z                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2820]
+PASS      upright back, -Y                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2820]
+PASS      foot thickness: inner face at z                                spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      upright thickness: inner face at y                             spec       yes  got        yes           [S1 2019 US p.2820]
+PASS      foot hole count                                                spec         2  got          2           [S1 2019 US p.2820]
+PASS      upright hole count                                             spec         2  got          2           [S1 2019 US p.2820]
+PASS      foot hole 1 (x, distance from the upright back) at (0, 45)     spec       yes  got        yes           [S1 2019 US p.2820] nearest found (0.0, 45.0)
+PASS      upright hole 1 (x, height over the foot underside) at (0, 45)  spec       yes  got        yes           [S1 2019 US p.2820] nearest found (-0.0, 45.0)
+PASS      foot hole 2 (x, distance from the upright back) at (0, 75)     spec       yes  got        yes           [S1 2019 US p.2820] nearest found (-0.0, 75.0)
+PASS      upright hole 2 (x, height over the foot underside) at (0, 75)  spec       yes  got        yes           [S1 2019 US p.2820] nearest found (0.0, 75.0)
+PASS      screw boss hole (y, z) at (12, 12)                             spec       yes  got        yes           [S1 2019 US p.2820] nearest found (12.0, 12.0)
+GAP       screw boss outside diameter                                    spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
+GAP       diagonal web                                                   spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
+GAP       cavity face under the diagonal web                             spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
+GAP       cavity walls                                                   spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
+GAP       mass at 2.70 g/cm3                                             spec       113  got   107.2755           [S1 2019 US p.2820] DECLARED GAP: walls, webs and rounds that are not printed are scaled from the figure, so the mass is not expected to match
+16/16 passed, 5 declared gaps (GAP rows: shown, not counted)

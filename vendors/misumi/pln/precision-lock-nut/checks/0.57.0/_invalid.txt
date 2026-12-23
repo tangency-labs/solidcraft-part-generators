@@ -1,0 +1,12 @@
+PLN6	PLN6: M6 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+PLN14	PLN14: M14 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+PLNY16	PLNY16: M16 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+PLNY65	PLNY65: M65 is not listed (2019 US catalog p.1062); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50, 55, 60
+PLNM20	PLNM20: did you mean PLN20?
+PLNY08	PLNY08: did you mean PLNY8?
+PLN-Y8	PLN-Y8: did you mean PLNY8?
+PLNY20X1.0	PLNY20X1.0: did you mean PLNY20?
+PLN8X0.75	PLN8X0.75: did you mean PLN8?
+PLNS20	`PLNS20` is not a MISUMI PLN and PLNY precision lock nuts ordering code
+PLN20X1.5	`PLN20X1.5` is not a MISUMI PLN and PLNY precision lock nuts ordering code
+PLNY20-10	`PLNY20-10` is not a MISUMI PLN and PLNY precision lock nuts ordering code

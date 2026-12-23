@@ -1,0 +1,9 @@
+key,value,meaning,source,page,status
+head_chamfer,30,squared type: angle in degrees of the chamfer on the square end measured from the axis,S1,3181,labelled
+tip_chamfer,60,squared type: angle in degrees of the chamfer from the thread to the pilot measured from the axis,S1,3181,labelled
+hex_length,10,hex type: end face to the end of the hexagon,S1,3181,labelled
+hex_foot,6,hex type: foot of the thread end chamfer to the tip,S1,3181,labelled
+hex_lead,2.4,hex type: axial length of the cone from the hexagon to the full thread; scaled against the printed 10 and 6 (smaller result),S1,3181,derived
+hex_tip_chamfer,1.7,hex type: axial length of the chamfer between the thread and the pilot; scaled against the printed 10 and 6 (smaller result),S1,3181,derived
+nut_place,0.25,squared and hex types: place of the loose nut as a fraction of the free thread; the page gives no position,S1,3181,approximate
+nut_place_flanged,0.2,flanged type: the same,S1,3181,approximate

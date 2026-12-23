@@ -1,0 +1,69 @@
+# One row per printed type and D; "-L10" is the same pin with the shallower thread the footnote gives at L 10 (only switches differ).
+[[rows]]
+designs = ["straight-pin"]
+match = "(?P<k>[A-Z]+[0-9.]+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{k}"
+[rows.values]
+part_type = "type"
+size_code = "D"
+d = "D"
+l1 = "l1"
+l2 = "l2"
+c2 = "l2 * 0.26794919"
+[rows.unchecked]
+length = "the reader always sends the length of the code; the row holds the first printed one"
+
+[[rows]]
+designs = ["radius-tapped-pin"]
+match = "(?P<k>[A-Z]+[0-9.]+)(-L10)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{k}"
+[rows.values]
+part_type = "type"
+size_code = "D"
+d = "D"
+l1 = "l1"
+[rows.unchecked]
+length = "the reader always sends the length of the code; the row holds the first printed one"
+r_end = "the smaller end of the printed range R0.1~0.2 (data/drawing.csv), a drawing label"
+
+[[rows]]
+designs = ["tapped-pin", "hollow-pin"]
+match = "(?P<k>[A-Z]+[0-9.]+)(-L10)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{k}"
+[rows.values]
+part_type = "type"
+size_code = "D"
+d = "D"
+l1 = "l1"
+l2 = "l2"
+[rows.unchecked]
+length = "the reader always sends the length of the code; the row holds the first printed one"
+c2 = "scaled from the drawing, data/l2_chamfer.csv; pinned in tests/test_misumi_dowel_pin.py"
+
+[[rows]]
+designs = ["taper-pin"]
+match = "(?P<k>[A-Z]+[0-9.]+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{k}"
+[rows.values]
+part_type = "type"
+size_code = "D"
+d = "D"
+[rows.unchecked]
+length = "the reader always sends the length of the code; the row holds the first printed one"
+
+[[tables]]
+designs = ["radius-tapped-pin", "tapped-pin"]
+table = "l10.csv"
+data = "sizes.csv"
+key = "{key}"
+[tables.values]
+key = "key"
+l = "l_at_10"

@@ -21,9 +21,21 @@ PASS      slot depth, slot 12 (outer face to floor)                             
 PASS      slot-floor center groove: two flank planes in the first slot                                           spec         2  got          2           [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      boss length from the inner side wall, right, web face at -16                                           spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, left, web face at -16                                            spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, right, web face at -13.8145                                      spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, left, web face at -13.8145                                       spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, right, web face at 13.8145                                       spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, left, web face at 13.8145                                        spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, right, web face at 16                                            spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss length from the inner side wall, left, web face at 16                                             spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
 PASS      boss thickness, right                                                                                  spec         6  got     6.0000  +-0.005  [S41 p.2729 '6']
 PASS      boss thickness, left                                                                                   spec         6  got     6.0000  +-0.005  [S41 p.2729 '6']
-PASS      boss length from the inner side wall                                                                   spec        10  got    10.0000  +-0.005  [S41 p.2729 '10']
+PASS      boss thickness, right, lower web                                                                       spec         6  got     6.0000  +-0.005  [S41 p.2729 '6']
+PASS      boss thickness, left, lower web                                                                        spec         6  got     6.0000  +-0.005  [S41 p.2729 '6']
+PASS      core across, 9 to 21                                                                                   spec        12  got    12.0000  +-0.005  [S41 p.2729 '12']
+PASS      core up, 39 to 51                                                                                      spec        12  got    12.0000  +-0.005  [S41 p.2729 '12']
+PASS      web between a slot flank and the chamber flank                                                         spec         2  got     2.0000  +-0.005  [S36 p.576 and p.577 '2' (printed on the 3090 and 6090; the series web here)]
 PASS      cross-section area vs drawing                                                                          spec      1678  got  1678.0419  +-1.67804 [S36 p.577 drawing] area from the dimensions
 PASS      cross-section area vs published 1677                                                                   spec      1677  got  1678.0419  +-5.031  [S36 p.577] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
 CONFLICT  mass per meter vs published 4.53 kg/m (consistency)                                                    spec      4.53  got     4.5357  +-0.005  [S36 p.577] SOURCE CONFLICT: At the pooled A6N01SS-T5 density 2.703 g/cm3, section mass 4.535747 kg/m differs from printed 4.53 by more than rounding 0.005. Pool uses surviving printed mass/area figures only. (data/conflicts.csv)
@@ -52,6 +64,12 @@ PASS      tapped bore (-15, 45): diameter of the M8 thread's hole = printed pilo
 PASS      tapped bore (15, -45): diameter of the M8 thread's hole = printed pilot bore                           spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tapped bore (-15, -45): diameter of the M8 thread's hole = printed pilot bore                          spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
 PASS      tap R: M8 threads present                                                                              spec         4  got          4           [S2 p.757] 4 tapped hole(s) per end
+PASS      tap R: M8 on the bore at (15, 45)                                                                      spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (-15, 45)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (15, -45)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (-15, -45)                                                                    spec         1  got          1           [S2 p.757]
 PASS      tap R: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS6-60120-400-RTP  got HFS6-60120-400-RTP           [-]
-54/54 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+72/72 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

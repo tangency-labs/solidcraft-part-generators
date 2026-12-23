@@ -1,0 +1,226 @@
+# The size table of the left page (p.1120). A column has no header text of its own here: a printed cell of that column places it.
+# M is printed once for two rows, between them. H is printed as two numbers with a slash.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1120
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '(16|20|25|32)'
+key_header = "D"
+key_x = [92, 106]
+header_y = [515, 520]
+body_y = [468, 510]
+body_x = [90, 495]
+region = [90, 466, 495, 522]
+shared_distance = 200
+[table.header_bands]
+"@b3" = [502, 507]
+"@b4" = [502, 507]
+"@b5" = [502, 507]
+"@b6" = [502, 507]
+"@b6_35" = [502, 507]
+"@b8" = [502, 507]
+"@b10" = [492, 497]
+"@b12" = [481, 486]
+"@b14" = [470, 475]
+"@L" = [502, 507]
+"@B" = [502, 507]
+"@l" = [502, 507]
+"@t" = [502, 507]
+"@F" = [502, 507]
+"@C" = [502, 507]
+"@K" = [502, 507]
+"@H" = [502, 507]
+"@M" = [497, 502]
+[table.header_x]
+b3 = [113, 123]
+b4 = [131, 141]
+b5 = [149, 159]
+b6 = [167, 177]
+b6_35 = [182, 192]
+b8 = [204, 214]
+b10 = [220, 230]
+b12 = [239, 249]
+b14 = [257, 267]
+L = [279, 289]
+B = [303, 313]
+l = [328, 338]
+t = [353, 362]
+F = [377, 387]
+C = [400, 409]
+K = [424, 434]
+H = [445, 456]
+M = [472, 481]
+[table.columns]
+b3 = "b3"
+b4 = "b4"
+b5 = "b5"
+b6 = "b6"
+b6_35 = "b6_35"
+b8 = "b8"
+b10 = "b10"
+b12 = "b12"
+b14 = "b14"
+L = "L"
+B = "B"
+l = "l"
+t = "t"
+F = "F"
+C = "C"
+K = "K"
+H = "H"
+M = "M"
+[table.value_templates]
+H = "{Hs}/{Hl}"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "Hs"
+reason = "compared as H, printed as Hs/Hl"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "Hl"
+reason = "compared as H, printed as Hs/Hl"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "D"
+reason = "four rows of the alteration table of p.1120, pinned in tests/test_misumi_cpf.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "min"
+reason = "four rows of the alteration table of p.1120, pinned in tests/test_misumi_cpf.py"
+
+[[unchecked]]
+csv = "data/ldc.csv"
+column = "max"
+reason = "four rows of the alteration table of p.1120, pinned in tests/test_misumi_cpf.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "read from the drawing and its note, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "read from the drawing and its note, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "read from the drawing and its note, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "D"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "root"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "hs"
+reason = "scaled from the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "a type that is only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "name"
+reason = "a type that is only refused; no dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "reason"
+reason = "a type that is only refused; no dimension"

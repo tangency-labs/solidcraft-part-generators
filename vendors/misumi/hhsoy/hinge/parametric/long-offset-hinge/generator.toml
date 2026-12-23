@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "long-offset-hinge"
+name = "MISUMI HHSOY hinge with offset holes, shape B"
+license = "CC0-1.0"
+model = "long-offset-hinge.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HHSOY"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."75"]
+source = "S1"
+page = "2019 US p.3260"
+status = "needs_review"
+note = "Printed table and drawing labels; scaled values from data/readings.csv"

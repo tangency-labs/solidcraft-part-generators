@@ -1,0 +1,96 @@
+format = "solidcraft-generator/2"
+id = "precision-lock-nut"
+name = "MISUMI PLN and PLNY precision lock nuts"
+license = "CC0-1.0"
+model = "precision-lock-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PLN", "PLNY"] }
+size_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are a choice, not printed or drawn for two screws"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are a choice, not printed or drawn for two screws"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are a choice, not printed or drawn for two screws"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are a choice, not printed or drawn for two screws"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are a choice, not printed or drawn for two screws"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."45"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."55"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.1062"
+status = "needs_review"
+note = "Printed M, D, d, B, S, T, m and the 0.5 mm raised end face; the set-screw positions are measured from the drawing"

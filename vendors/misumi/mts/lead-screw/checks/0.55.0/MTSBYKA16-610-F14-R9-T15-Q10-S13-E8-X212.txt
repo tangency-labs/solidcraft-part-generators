@@ -1,0 +1,28 @@
+== MTSBYKA16-610-F14-R9-T15-Q10-S13-E8-X212
+PASS      one closed screw body                        spec         1  got          1           [S1 2019 US p.826]
+PASS      left end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.826]
+PASS      L, end face to end face, all steps included  spec       610  got   610.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Y)                     spec        16  got    16.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Z)                     spec        16  got    16.0000  +-0.002  [S1 2019 US p.826]
+PASS      flat faces across the axis                   spec         5  got          5           [S1 2019 US p.826] the two end faces and every shoulder
+PASS      other flat faces                             spec         0  got          0           [S1 2019 US p.826] no flat, slot or keyway
+PASS      every cylinder is on the axis                spec       yes  got        yes           [S1 2019 US p.826] no cross hole or keyway
+PASS      no center hole or tapped hole                spec       yes  got        yes           [S1 2019 US p.826] one circle on each end face
+PASS      F, left: length of R                         spec        14  got    14.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      R diameter, left (F)                         spec         9  got     9.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      thread, middle                               spec       568  got   568.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      D diameter, middle (thread)                  spec        16  got    16.0000  +-0.002  [S1 2019 US p.826] crest of the thread
+PASS      T, right: length of Q                        spec        15  got    15.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      Q diameter, right (T)                        spec        10  got    10.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      S, right: length of E                        spec        13  got    13.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      E diameter, right (S)                        spec         8  got     8.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      R0.3 at the foot of R, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of Q, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of E, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      volume of the nominal shape                  spec 1.169e+05  got 116927.0289  +-1.16927 [S1 2019 US p.826] derived from the printed values; mm3
+PASS      part number                                  spec MTSBYKA16-610-F14-R9-T15-Q10-S13-E8-X212  got MTSBYKA16-610-F14-R9-T15-Q10-S13-E8-X212           [-]
+PASS      hand, pitch and extent of the thread         spec D 16 mm, pitch 3 mm, left-hand from x = 14 to 226 mm, right-hand from x = 256 to 582 mm  got D 16 mm, pitch 3 mm, left-hand from x = 14 to 226 mm, right-hand from x = 256 to 582 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
+GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
+GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
+GAP       30 mm between the threads                    spec      D h7  got          -           [S1 2019 US p.826] same diameter as the threads, so it cannot be told apart on the solid; in the description
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

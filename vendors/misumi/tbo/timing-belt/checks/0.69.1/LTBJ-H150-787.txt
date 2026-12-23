@@ -1,0 +1,10 @@
+== LTBJ-H150-787
+PASS      one closed belt body                              spec         1  got          1           [S1 2019 US p.1444]
+PASS      length starts at x = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      thickness starts at y = 0                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      width starts at z = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      overall length, teeth x pitch (X)                 spec      9995  got  9994.9000  +-0.005  [S1 2019 US p.1444] 787 teeth x 12.7; straight strip
+PASS      H total thickness (Y)                             spec      4.36  got     4.3600  +-0.005  [S1 2019 US p.1444]
+PASS      belt width (Z)                                    spec      38.1  got    38.1000  +-0.005  [S1 2019 US p.1444]
+GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1444] appearance, approximate; never checked
+7/7 passed, 1 declared gap (GAP rows: shown, not counted)

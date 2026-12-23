@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "heavy-hinge"
+name = "MISUMI SHHPSZ heavy load hinge"
+license = "CC0-1.0"
+model = "heavy-hinge.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHHPSZ"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, P, S, C, C1, T and N; knuckle lengths, gaps and corner radii read from the drawing"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, P, S, C, C1, T and N; knuckle lengths, gaps and corner radii read from the drawing"
+
+[rows."8-45"]
+source = "S1"
+page = "2019 US p.2940"
+status = "needs_review"
+note = "Printed L, W, P, S, C, C1, T and N; knuckle lengths, gaps and corner radii read from the drawing"

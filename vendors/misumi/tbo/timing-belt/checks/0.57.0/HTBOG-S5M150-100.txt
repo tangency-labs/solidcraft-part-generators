@@ -1,0 +1,10 @@
+== HTBOG-S5M150-100
+PASS      one closed belt body                              spec         1  got          1           [S1 2019 US p.1445]
+PASS      length starts at x = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      thickness starts at y = 0                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      width starts at z = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1445]
+PASS      overall length, teeth x pitch (X)                 spec       500  got   500.0000  +-0.005  [S1 2019 US p.1445] 100 teeth x 5; straight strip
+PASS      H total thickness (Y)                             spec      3.61  got     3.6100  +-0.005  [S1 2019 US p.1445]
+PASS      belt width (Z)                                    spec        15  got    15.0000  +-0.005  [S1 2019 US p.1445]
+GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1445] appearance, approximate; never checked
+7/7 passed, 1 declared gap (GAP rows: shown, not counted)

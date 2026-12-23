@@ -1,0 +1,103 @@
+# Every size in each of the four screw and nut types (L in turn shortest, longest and between), and every bracket.
+MSSRA401-30-S5-Q2.5
+MSSRW401-60-F4-V2.5-S6-Q2.5
+MSSR401-30
+MSSRN401
+MSSRA402-150-S5-Q2.5
+MSSRW402-150-F4-V2.5-S6-Q2.5
+MSSR402-150
+MSSRN402
+MSSRA601-140-S5-Q3
+MSSRW601-140-F4-V3-S6-Q3
+MSSR601-140
+MSSRN601
+MSSRA602-100-S5-Q4
+MSSRW602-60-F4-V4-S6-Q4
+MSSR602-30
+MSSRN602
+MSSRA609-250-S5-Q3
+MSSRW609-250-F4-V3-S6-Q3
+MSSR609-250
+MSSRN609
+MSSRA618-140-S5-Q4
+MSSRW618-140-F4-V4-S6-Q4
+MSSR618-140
+MSSRN618
+MSSRA801-100-S5-Q4
+MSSRW801-60-F4-V4-S6-Q4
+MSSR801-40
+MSSRN801
+MSSRA802-250-S5-Q5
+MSSRW802-250-F4-V5-S6-Q5
+MSSR802-250
+MSSRN802
+MSSRA812-195-S5-Q4
+MSSRW812-195-F4-V4-S6-Q4
+MSSR812-195
+MSSRN812
+MSSRA824-100-S5-Q6
+MSSRW824-60-F4-V6-S6-Q6
+MSSR824-40
+MSSRN824
+MSSRA1002-250-S5-Q5
+MSSRW1002-250-F4-V5-S6-Q5
+MSSR1002-250
+MSSRN1002
+MSSRA1015-275-S5-Q6
+MSSRW1015-275-F4-V6-S6-Q6
+MSSR1015-275
+MSSRN1015
+MSSRA1030-100-S5-Q7
+MSSRW1030-60-F4-V7-S6-Q7
+MSSR1030-50
+MSSRN1030
+MSSRA1202-250-S5-Q6
+MSSRW1202-250-F4-V6-S6-Q6
+MSSR1202-250
+MSSRN1202
+MSSRA1218-300-S5-Q8
+MSSRW1218-300-F4-V8-S6-Q8
+MSSR1218-300
+MSSRN1218
+MSSRA1236-100-S5-Q9
+MSSRW1236-60-F4-V9-S6-Q9
+MSSR1236-50
+MSSRN1236
+MSSRH6
+MSSRH8
+MSSRH10
+MSSRH12
+# the page examples, the ends of the printed ranges and the footnote
+MSSRA812-300-S10-Q5
+MSSRW1202-250-F20-V6-S8-Q6
+MSSR812-300
+MSSRA401-30-S2-Q2.5
+MSSRA401-30-S7-Q2.5
+MSSRA824-350-S11-Q4
+MSSRA824-350-S24-Q6
+MSSRW1236-550-F45-V9-S45-Q9
+MSSRW812-40-F11-V4-S11-Q4
+MSSRW1236-51-F30-V6-S20-Q6
+!MSSRA403-100-S5-Q2.5  # MSSRA403-100-S5-Q2.5: size 403 (D and lead) is not listed (2019 US catalog p.850); listed: 401, 402, 601, 602, 609, 618, 801, 802, 812, 824, 1002, 1015, 1030, 1202, 1218, 1236
+!MSSRA812  # MSSRA812: written MSSRA812-<L>-S<S>-Q<Q> (2019 US catalog p.850)
+!MSSRA812-300  # MSSRA812-300: written MSSRA812-<L>-S<S>-Q<Q> (2019 US catalog p.850)
+!MSSRA812-300-Q5-S10  # MSSRA812-300-Q5-S10: written MSSRA812-<L>-S<S>-Q<Q> (2019 US catalog p.850)
+!MSSRA812-39-S10-Q5  # MSSRA812-39-S10-Q5: L 39 mm is outside the printed range 40 to 350 mm for size 812 (2019 US catalog p.850)
+!MSSRA812-351-S10-Q5  # MSSRA812-351-S10-Q5: L 351 mm is outside the printed range 40 to 350 mm for size 812 (2019 US catalog p.850)
+!MSSRA812-300.5-S10-Q5  # MSSRA812-300.5-S10-Q5: L 300.5 is not a whole number of mm (2019 US catalog p.850)
+!MSSRA812-300-S10-Q6  # MSSRA812-300-S10-Q6: Q 6 is not printed for size 812; printed: 4, 5 (2019 US catalog p.850)
+!MSSRA812-300-S1-Q5  # MSSRA812-300-S1-Q5: S 1 mm is outside the printed range 2 to 20 mm for Q 5 (2019 US catalog p.850)
+!MSSRA812-300-S21-Q5  # MSSRA812-300-S21-Q5: S 21 mm is outside the printed range 2 to 20 mm for Q 5 (2019 US catalog p.850)
+!MSSRA812-300-S10.5-Q5  # MSSRA812-300-S10.5-Q5: S 10.5 is not a whole number of mm (2019 US catalog p.850)
+!MSSRA812-300-S12-Q4  # MSSRA812-300-S12-Q4: S 12 mm with Q 4 is not offered here: the page's footnote says less than 3 times it, so only up to 11 mm is accepted (2019 US catalog p.850)
+!MSSRW824-300-F12-V4-S10-Q5  # MSSRW824-300-F12-V4-S10-Q5: F 12 mm with V 4 is not offered here: the page's footnote says less than 3 times it, so only up to 11 mm is accepted (2019 US catalog p.850)
+!MSSRA401-30-S8-Q2.5  # MSSRA401-30-S8-Q2.5: S 8 mm is outside the printed range 2 to 7.5 mm for Q 2.5 (2019 US catalog p.850)
+!MSSRW812-300-S10-Q5  # MSSRW812-300-S10-Q5: written MSSRW812-<L>-F<F>-V<V>-S<S>-Q<Q> (2019 US catalog p.850)
+!MSSRW1236-50-F30-V6-S20-Q6  # MSSRW1236-50-F30-V6-S20-Q6: the steps leave no thread between them; L includes them (2019 US catalog p.850)
+!MSSRA812-300-S10-Q5-AQ13.3  # MSSRA812-300-S10-Q5-AQ13.3: the alteration AQ is not modeled (2019 US catalog p.850)
+!MSSRA812-300-S10-Q5-LKC  # MSSRA812-300-S10-Q5-LKC: LKC is not a printed option (2019 US catalog p.850)
+!MSSR812  # MSSR812: written MSSR812-<L> (2019 US catalog p.851)
+!MSSR812-300-S10  # MSSR812-300-S10: MSSR has no field after L; written MSSR812-<L> (2019 US catalog p.851)
+!MSSRN812-300  # MSSRN812-300: the nut alone takes no length or other field; did you mean MSSRN812? (2019 US catalog p.851)
+!MSSRH4  # MSSRH4: bracket No. 4 is not listed (2019 US catalog p.851); listed: 6, 8, 10, 12
+!MSSRH8-300  # MSSRH8-300: the bracket has no further field; did you mean MSSRH8? (2019 US catalog p.851)

@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog reviewer"
 author = "Ray"
 date = "2026-12-22"
-commit = "b4f5da804e56b415d0f874396d386dfa45dc96d7"
-sources_hash = "sha256:eac61aeaebd8213a38a2f3b1d43704956edd3a198013036feeafc2c9dd8d2a06"
-method = "Independent page image reading recorded locally before implementation inspection; scripted PDF table and availability comparison; static reader-to-profile trace; synthetic measurement regression tests. No SolidCraft build or person review."
+commit = "7e4e0261c39ba696f1aa52c840c75a61ac73cdd9"
+sources_hash = "sha256:9d25ca081f8ecf932080e68565827496b44afa86fcefb55010d47b442310e713"
+method = "Independent page image reading recorded locally before implementation inspection; scripted PDF table and availability comparison; static reader-to-profile trace; synthetic measurement regression tests. No SolidCraft build or person review. Version 0.1.1, read again by a second AI reader: pp.1064 and 1065 rendered and all 7 rows compared with data/ and the recipe rows; tools/table-check and tools/tables --check pass."
 
 [[row]]
 id = 1
@@ -29,7 +29,7 @@ note = "1064: all 588 material/length availability cells compared with PDF text;
 [[row]]
 id = 5
 verdict = "agree"
-note = "1064: eight inner-ring types agree with material and surface treatment table; outer-ring types are explicitly refused. No finish thickness inferred."
+note = "1064: eight inner-ring types agree with material and surface treatment table; outer-ring codes are left to misumi.clbs.bearing-spacer. No finish thickness inferred."
 
 [[row]]
 id = 6

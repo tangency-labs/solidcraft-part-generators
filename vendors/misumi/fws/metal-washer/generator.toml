@@ -1,0 +1,39 @@
+id = "misumi.fws.metal-washer"
+name = "MISUMI configurable metal washers (FWS, FWAS and their material and finish forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FWSSC-D30-V10-T5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Washer", "Metal washer", "Configurable washer", "FWS", "FWAS"]
+keywords = ["washer", "spacer", "plain washer", "flat washer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "metal-washer"
+generator  = "metal-washer"
+pattern    = '^(?P<type>FWSSAB|FWSSSR|FWASSR|FWSSC|FWSSB|FWSSM|FWSSR|FWSSA|FWSBB|FWSSS|FWSUS|FWASC|FWASB|FWASM|FWASR|FWSAA|FWASA|FWASS|FWASU|FWSA|FWAS|FWS)-D(?P<d>[0-9.]+)-V(?P<v>[0-9.]+)-T(?P<t>[0-9.]+)(?:-(?P<alt>[A-Z][A-Z0-9.]{0,9}))?(?:-(?P<alt2>[A-Z][A-Z0-9.]{0,9}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", v_code = "{v}", t_code = "{t}", alt = "{alt}", alt2 = "{alt2}" }
+examples          = ["FWSSC-D71-V50.0-T10.0", "FWASB-D15.5-V5.5-T2.6", "FWS-D30-V10-T5-SC9-VKC"]
+negative_examples = ["FWS-D10-V5", "LBNR10"]
+
+[inputs]
+part_type = { choices = ["FWS", "FWSSC", "FWSSB", "FWSSM", "FWSSR", "FWSA", "FWSSA", "FWSSAB", "FWSBB", "FWSSS", "FWSSSR", "FWSUS", "FWAS", "FWASC", "FWASB", "FWASM", "FWASR", "FWSAA", "FWASA", "FWASS", "FWASSR", "FWASU"] }
+
+[guarantee]
+not_guaranteed = [
+  "The chamfers of the plain washer are not drawn: the page prints only a largest value (C0.2 or less up to D 16, C0.5 or less above).",
+  "D, V, T, SC, WSC, b and t are drawn at their nominal values. Tolerances, including the VKC (H7), DKC (g6) and HKC (h7) changes, are text and do not change the shape.",
+  "Which face a single CC or CV chamfer is on, and which side an SC flat and a KC keyway are on, are conventions of this model: CC and CV on the face at z = T, the SC flat toward -X, the keyway toward +Y.",
+  "p.2311 prints no D/V machining condition for the precision grade and no upper limit for WVE: only a hole smaller than D is required, so a very thin wall may not be orderable.",
+  "Two alterations that both change the shape are not modeled; a tolerance change goes with any other the page does not forbid.",
+  "Surface roughness, concentricity, material, surface treatment and mass are not checked."
+]

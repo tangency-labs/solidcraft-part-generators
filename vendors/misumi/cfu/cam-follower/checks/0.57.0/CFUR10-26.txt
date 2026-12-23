@@ -1,0 +1,26 @@
+== CFUR10-26
+PASS      one closed body                                spec         1  got          1           [S1 2019 US p.1070]
+PASS      head face at x = 0                             spec         0  got     0.0000  +-0.001  [S1 2019 US p.1070]
+PASS      L head face to thread end                      spec        36  got    36.0000  +-0.001  [S1 2019 US p.1070]
+PASS      D outer diameter (Y)                           spec        26  got    26.0000  +-0.001  [S1 2019 US p.1070]
+PASS      D outer diameter (Z)                           spec        26  got    26.0000  +-0.001  [S1 2019 US p.1070]
+PASS      side plate face, head face                     spec       yes  got        yes           [S1 2019 US p.1070] x = 0
+PASS      side plate face, head side of the ring         spec       yes  got        yes           [S1 2019 US p.1070] x = 0.5
+PASS      side plate face, thread side of the ring       spec       yes  got        yes           [S1 2019 US p.1070] x = 12.5
+PASS      side plate face, B1 far face                   spec       yes  got        yes           [S1 2019 US p.1070] x = 13
+PASS      r round meets the ring side face, head side    spec       yes  got        yes           [S1 2019 US p.1070] B 12 centered in B1; r 1
+PASS      r round meets the crown R500, head side        spec       yes  got        yes           [S1 2019 US p.1070]
+PASS      r round meets the ring side face, thread side  spec       yes  got        yes           [S1 2019 US p.1070] B 12 centered in B1; r 1
+PASS      r round meets the crown R500, thread side      spec       yes  got        yes           [S1 2019 US p.1070]
+PASS      B outer ring width                             spec        12  got    12.0000  +-0.001  [S1 2019 US p.1070]
+PASS      d shank starts at the B1 face                  spec       yes  got        yes           [S1 2019 US p.1070]
+PASS      d shank ends at L                              spec       yes  got        yes           [S1 2019 US p.1070]
+PASS      d1 grease hole opens in the head face          spec       yes  got        yes           [S1 2019 US p.1070]
+PASS      no hole at the thread end                      spec       yes  got        yes           [S1 2019 US p.1070] the page: grease hole on the head only
+PASS      threads                                        spec         1  got          1           [S1 2019 US p.1070]
+PASS      thread size                                    spec  M10x1.25  got   M10x1.25           [S1 2019 US p.1070]
+PASS      thread ends at L                               spec        36  got    36.0000  +-0.01   [S1 2019 US p.1070]
+PASS      l thread length                                spec        13  got    13.0000  +-0.01   [S1 2019 US p.1070]
+GAP       side plate diameter                            spec not printed  got          -           [S1 2019 US p.1070] appearance, approximate; never checked
+GAP       grease hole depth                              spec not printed  got          -           [S1 2019 US p.1070] appearance, approximate; never checked
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

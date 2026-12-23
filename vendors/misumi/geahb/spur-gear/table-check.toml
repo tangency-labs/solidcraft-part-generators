@@ -1,0 +1,260 @@
+# The module 1.5 table on the left page (p.1480). The keyway ranges have no rule that reads them and are pinned in the tests. The key is the number of teeth; H (in part), L, l1, l2, M and the bore ranges are
+# merged cells, bounded by the ruled lines. The two l headers are the same glyph, so they are placed by position.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 1480
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d{2,3}'
+key_header = "of Teeth"
+region = [110, 60, 440, 496]
+header_y = [474, 495]
+body_y = [62, 473]
+key_x = [112, 132]
+shared_distance = 250
+anchors = ["Shape", "Keyway /"]     # bound the straight bore column on both sides
+merged_columns = ["H", "L", "l1", "l2", "M", "straight_min", "straight_max"]
+[table.header_x]
+"l1" = [389, 398]
+"l2" = [402, 412]
+[table.header_bands]
+"d" = [489, 491]
+"D" = [489, 491]
+"H" = [483, 485]
+"L" = [483, 485]
+"@l1" = [481.5, 483]
+"@l2" = [481.5, 483]
+[table.columns]
+"d" = "d"
+"D" = "D"
+"G" = "G Root"
+"H" = "H"
+"L" = "L"
+"l1" = "l1"
+"l2" = "l2"
+"M" = "M"
+"straight_min" = "Straight Bore"
+"straight_max" = "Straight Bore"
+[table.rules.straight_min]
+range_part = "min"
+[table.rules.straight_max]
+range_part = "max"
+[table.rules.M]
+strip_prefix = "M"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "listed"
+reason = "dots on p.1481 and a footnote; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "stainless"
+reason = "dots on p.1481 and a footnote; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "is_stainless"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "carbon_type"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "set_screw"
+reason = "the type table above the drawings, not the size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "key"
+reason = "the shape list and the specification box; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "teeth_12_13"
+reason = "the shape list and the specification box; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "teeth_14_up"
+reason = "the shape list and the specification box; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "title, column B and a footnote; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "title, column B and a footnote; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "title, column B and a footnote; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "key"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "P"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "b"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "t"
+reason = "from another document (S1498); pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/keyways.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "from another document (S2409); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "from another document (S2409); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "from another document (S2409); ISO coarse pitches"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "keyway_min"
+reason = "a range with an N on both ends, which no rule reads; pinned in tests/test_misumi_geahb.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "keyway_max"
+reason = "a range with an N on both ends, which no rule reads; pinned in tests/test_misumi_geahb.py"

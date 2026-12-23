@@ -1,0 +1,51 @@
+id = "misumi.clbs.bearing-spacer"
+name = "MISUMI bearing spacers for the outer ring (CLBS and CLBT, with their B, M and S types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CLBS19-25.4"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing spacer", "Outer ring spacer", "Spacer sleeve", "CLBS", "CLBT"]
+keywords = ["spacer", "bearing spacer", "outer ring spacer", "collar", "sleeve", "bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "outer-ring-spacer"
+generator  = "outer-ring-spacer"
+pattern    = '^(?P<type>CLB[ST][BMS]?)(?P<outer>\d{1,2}A?)-(?P<length>\d{1,3}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", outer_code = "{outer}", length_code = "{length}" }
+examples          = ["CLBS19-25.4", "CLBTM42A-100"]
+negative_examples = ["CLBS19", "CLBU10-17-33.5", "CLBS19-25.45"]
+
+[[declares.matches]]
+id         = "outer-ring-spacer-altered"
+generator  = "outer-ring-spacer"
+pattern    = '^(?P<type>CLB[ST][BMS]?)(?P<outer>\d{1,2}A?)-(?P<length>\d{1,3}(?:\.\d)?)-(?P<alt>LKC|UKC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", outer_code = "{outer}", length_code = "{length}", alt = "{alt}" }
+examples          = ["CLBS19-25.4-LKC", "CLBTB32A-12.5-UKC"]
+negative_examples = ["CLBS19-25.4", "CLBS19-25.4-NC"]
+
+[inputs]
+part_type = { choices = ["CLBS", "CLBSB", "CLBSM", "CLBSS", "CLBT", "CLBTB", "CLBTM", "CLBTS"] }
+length = { min = 1, max = 100 }
+alt = { choices = ["LKC", "UKC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the bore (d +0.1 to +0.3) and of the outer diameter (D -0.1 to -0.2) leave out the nominal value, so both are drawn at the middle of their limits: d + 0.2 and D - 0.15 mm. L is drawn at its nominal value, which is one end of its limits. A real part may lie anywhere inside the limits.",
+  "Bore chamfer for L less than 3 mm (approximate): the catalog prints C0.2 or less, once under the inner and outer ring drawings and without naming one of them; it is read as valid for both. The largest value, 0.2 mm, is drawn. The check accepts any chamfer above 0 and up to 0.2 mm there, and C0.5 for every other length.",
+  "(Dh), the bore diameter at the end face, is a printed reference dimension; it is shown in the check as a declared gap because it leaves out the tolerance of d.",
+  "D 37 is refused: the page prints d 34 with Dh 32 for it, and Dh, the wide end of the bore chamfer, cannot be smaller than d.",
+  "The LKC and UKC alterations change the printed length tolerance only; they do not change the shape; only the ordering code carries them.",
+  "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

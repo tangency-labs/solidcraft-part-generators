@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "185e33e465cc1ae3eb1c6d5667a1806b94e67be23e87963238e054b61ed351a8"
+catalogue = "MISUMI FA catalog 2019 US: Hard Locking Bearing Nuts / Fine U Nuts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1060.pdf"
+pages = "1061 (right page of the PDF; 1060 is the left page); no 2019_US_1061.pdf and no later edition of either name (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "M x Pitch, D, D1, d, T, S, H with its tolerance, h and the perpendicularity of the 12 sizes M8 to M50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1061 Fine U Nuts table"
+status = "published"
+note = "data/sizes.csv. d + 2 x T = D in every row, so the table's d is the diameter across the slot bottoms."
+
+[[dimension]]
+id = 2
+item = "Tolerances: D 0/-0.5, D1 0/-0.5, d 0/-0.5, S +-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1061 Fine U Nuts drawing"
+status = "labelled"
+note = "data/drawing.csv. The drawing prints the letter d on both the outer diameter (diagonal arrow, the table's D) and the slot bottoms (the table's d), and d1 for the table's D1."
+
+[[dimension]]
+id = 3
+item = "Chamfer from D1 to D, 30 degrees from the plane of the seat face"
+value = "30"
+source = ["S1"]
+source_text = "drawing label"
+page = "1061 Fine U Nuts side view"
+status = "labelled"
+note = "Printed on the seat side. The artwork draws about 37 degrees; the printed number is used."
+
+[[dimension]]
+id = 4
+item = "Four slots at 90 degrees through the whole main body, open to the outside; the clamp is on the side opposite the seat face"
+value = "4"
+source = ["S1"]
+source_text = "drawing"
+page = "1061 Fine U Nuts front and side views"
+status = "labelled"
+note = "The count and the side are read from the views; no size depends on them."
+
+[[dimension]]
+id = 5
+item = "Types and materials: FUNT, FUNTC and FUNTS, each in all 12 sizes; friction ring of 301 stainless steel"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1061 material table and size table"
+status = "published"
+note = "data/types.csv. The three types share one cell beside all 12 sizes; the page prints no availability marks and no exception."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><M>, screw accuracy JIS 6H (class 2)"
+value = ""
+source = ["S1"]
+source_text = "printed label"
+page = "1061 Part Number Example and the label below the drawing"
+status = "published"
+note = "The nut is modeled with a plain hole at the nominal thread size; the thread is stated in the part properties."
+
+[[dimension]]
+id = 7
+item = "Chamfer on the ring side of the main body, the mirror image of the printed one"
+value = "30"
+source = ["S1"]
+source_text = "drawn without a size"
+page = "1061 Fine U Nuts side view"
+status = "approximate"
+note = "Drawn symmetric to the seat side in the side view."
+
+[[dimension]]
+id = 8
+item = "Outer diameter of the clamp, equal to D1"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "1061 Fine U Nuts side view"
+status = "approximate"
+note = "Drawn at the same height as the seat face diameter. The small bevel on its outer edge has no size and is left out."
+
+[[dimension]]
+id = 9
+item = "Clamp opening M + (D1 - M) / 3 and friction ring thickness (H - h) / 3"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "1061 Fine U Nuts front and side views"
+status = "approximate"
+note = "Appearance only. The artwork is one schematic for all sizes, so nothing is measured from it. The ring is drawn in one body with the nut, with its hole at the nominal thread size; the real ring reaches into the thread."

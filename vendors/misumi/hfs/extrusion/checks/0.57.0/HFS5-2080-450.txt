@@ -11,7 +11,7 @@ PASS      core (slot floor to central cavity)                                   
 PASS      core between two central cavities                                                                      spec         8  got     8.0000  +-0.005  [S31 p.2688 core '8']
 PASS      leg (outer face to central cavity wall)                                                                spec         2  got     2.0000  +-0.005  [S31 p.2688 '2']
 PASS      central cavity width (wall to wall)                                                                    spec        16  got    16.0000  +-0.005  [S31 p.2688 '2' (outer face to wall)]
-PASS      central cavity height (roof to floor)                                                                  spec        12  got    12.0000  +-0.005  [S31 p.2688 drawing, measured from the drawing, not printed; roof = bore center less half the core]
+PASS      central cavity height (roof to floor)                                                                  spec        12  got    12.0000  +-0.005  [S31 p.2688 '12']
 PASS      central cavity wall length (shoulder to shoulder)                                                      spec         4  got     4.0000  +-0.005  [S31 p.2688 drawing, measured from the drawing, not printed]
 PASS      slot depth, R slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
 PASS      slot depth, R slot 2 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
@@ -23,6 +23,14 @@ PASS      slot depth, L slot 2 (outer face to floor)                            
 PASS      slot depth, L slot 3 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
 PASS      slot depth, L slot 4 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
 PASS      slot depth, B slot 1 (outer face to floor)                                                             spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      core up, -34 to -26                                                                                    spec         8  got     8.0000  +-0.005  [S31 p.2688 '8']
+PASS      chamber up, -26 to -14                                                                                 spec        12  got    12.0000  +-0.005  [S31 p.2688 '12']
+PASS      core up, -14 to -6                                                                                     spec         8  got     8.0000  +-0.005  [S31 p.2688 '8']
+PASS      chamber up, -6 to 6                                                                                    spec        12  got    12.0000  +-0.005  [S31 p.2688 '12']
+PASS      core up, 6 to 14                                                                                       spec         8  got     8.0000  +-0.005  [S31 p.2688 '8']
+PASS      chamber up, 14 to 26                                                                                   spec        12  got    12.0000  +-0.005  [S31 p.2688 '12']
+PASS      core up, 26 to 34                                                                                      spec         8  got     8.0000  +-0.005  [S31 p.2688 '8']
+PASS      arm between the two slots of a corner (flank to flank)                                                 spec       1.5  got     1.4991  +-0.005  [S31 p.2688 '1.5']
 PASS      slot-floor center groove: two flank planes in the top slot                                             spec         2  got          2           [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
 PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
@@ -41,5 +49,7 @@ PASS      bores O4.2 (count)                                                    
 PASS      outer corners R1 (count)                                                                               spec         4  got          4           [S31 p.2688] '4-R1'
 PASS      lip-tip rounds R0.3 (count)                                                                            spec      >=44  got         44           [S31 p.2688 drawing] measured
 PASS      volume = area x L                                                                                      spec 2.729e+05  got 272926.4866  +-0.9    [derived]
+PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-2080-450  got HFS5-2080-450           [-]
-43/43 passed
+53/53 passed

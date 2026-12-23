@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "set-screw-coupling"
+name = "MISUMI sleeved set screw couplings (CPF)"
+license = "CC0-1.0"
+model = "set-screw-coupling.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CPF", "CPJLW"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1120"
+status = "needs_review"
+note = "Printed row D 16; tooth outline and the sleeve bore step are scaled from the drawing"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1120"
+status = "needs_review"
+note = "Printed row D 20; tooth outline and the sleeve bore step are scaled from the drawing"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1120"
+status = "needs_review"
+note = "Printed row D 25; tooth outline and the sleeve bore step are scaled from the drawing"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.1120"
+status = "needs_review"
+note = "Printed row D 32; tooth outline and the sleeve bore step are scaled from the drawing"

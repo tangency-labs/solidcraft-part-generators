@@ -15,7 +15,9 @@ alts = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]" }
 other_type = { type = "choice", values = ["VFJT", "VSFJT", "VPFJT", "VPSFJT", "VRJT", "PSFGT", "PSSFGT", "VFJC", "VSFJC", "VPFJC", "VPSFJC", "VRJC", "PSFGC", "PSSFGC", "SFHC", "SSFHC", "PSFHC", "PSSFHC", "RSFHC", "PSGHC", "VFJW", "VSFJW", "VPFJW", "VPSFJW", "VRJW", "PSFGW", "PSSFGW", "VFJZ", "VSFJZ", "VPFJZ", "VPSFJZ", "VRJZ", "PSFGZ", "PSSFGZ", "SFHZ", "SSFHZ", "PSFHZ", "PSSFHZ", "RSFHZ", "PSGHZ", "VFPG", "VSFPG", "VPFPG", "VPSFPG", "VRPG", "VSRPG", "PFPGG", "PSFPGG", "VFPH", "VSFPH", "VPFPH", "VPSFPH", "VRPH", "VSRPH", "PFPGH", "PSFPGH", "PSFG", "PSSFG"] }
 other = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
 economy = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
-economy_c = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
+# The C- (Economy) names of this series' own types; read only to be refused.
+c_type = { type = "choice", values = ["C-SFJ", "C-SSFJ", "C-PSFJ", "C-PSSFJ", "C-SFU", "C-SSFU", "C-PSFU", "C-PSSFU", "C-RSFJ", "C-ZSFJ", "C-SFPG", "C-SFPH", "C-SSFPG", "C-SSFPH", "C-PSFPG", "C-PSFPH", "C-PSSFPG", "C-PSSFPH", "C-RSFPG", "C-RSFPH", "C-SFPU", "C-SFHU", "C-SSFPU", "C-SSFHU", "C-PSFPU", "C-PSFHU", "C-PSSFPU", "C-PSSFHU", "C-VFJT", "C-VSFJT", "C-VPFJT", "C-VPSFJT", "C-VRJT", "C-PSFGT", "C-PSSFGT", "C-VFJC", "C-VSFJC", "C-VPFJC", "C-VPSFJC", "C-VRJC", "C-PSFGC", "C-PSSFGC", "C-SFHC", "C-SSFHC", "C-PSFHC", "C-PSSFHC", "C-RSFHC", "C-PSGHC", "C-VFJW", "C-VSFJW", "C-VPFJW", "C-VPSFJW", "C-VRJW", "C-PSFGW", "C-PSSFGW", "C-VFJZ", "C-VSFJZ", "C-VPFJZ", "C-VPSFJZ", "C-VRJZ", "C-PSFGZ", "C-PSSFGZ", "C-SFHZ", "C-SSFHZ", "C-PSFHZ", "C-PSSFHZ", "C-RSFHZ", "C-PSGHZ", "C-VFPG", "C-VSFPG", "C-VPFPG", "C-VPSFPG", "C-VRPG", "C-VSRPG", "C-PFPGG", "C-PSFPGG", "C-VFPH", "C-VSFPH", "C-VPFPH", "C-VPSFPH", "C-VRPH", "C-VSRPH", "C-PFPGH", "C-PSFPGH", "C-PSFG", "C-PSSFG"] }
+c_rest = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9.-]" }
 # A code with a missing hyphen: the digits up to the first hyphen, a tenth, and what follows. Read only to be refused.
 run = { type = "int", min = 1, max = 99999999 }
 tenth = { type = "int", min = 0, max = 9 }
@@ -31,7 +33,7 @@ pattern = '{other_type}{size}[\-{other}]'
 pattern = 'E\-{economy}'
 
 [[template]]
-pattern = 'C\-{economy_c}'
+pattern = '{c_type}[{c_rest}]'
 
 [[template]]    # a hyphen is missing: refused, with the code it stands for
 pattern = '{part_type}{run}[\.{tenth}][\-{joined}]'

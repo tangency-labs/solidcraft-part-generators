@@ -1,0 +1,23 @@
+# The printed numbers of every configuration row against p.1120 (data/sizes.csv), the scaled ones against data/scaled.csv.
+[[rows]]
+designs = ["set-screw-coupling"]
+data = "sizes.csv"
+key = "{D}"
+codes = ["CPF{key}-8-8"]
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{D}"
+find = "{row}"
+[rows.values]
+D = 'D'
+L = 'L'
+B = 'B'
+l = 'l'
+F = 'F'
+C = 'C'
+K = 'K'
+Hs = 'Hs'
+Hl = 'Hl'
+M = 'thread(M)'
+Kr = 'scaled.root'
+hs = 'scaled.hs'
