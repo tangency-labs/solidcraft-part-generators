@@ -36,7 +36,7 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.lb.linear-bushing':
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
-        return prefixes - {'C', 'E'} - set(generator.module('bushing').UNMODELLED)
+        return {p for p in prefixes if not p.startswith('C-')} - {'E'} - set(generator.module('bushing').UNMODELLED)
     if generator.id == 'misumi.hnt.nut':
         # Printed types whose nut or stopper is not drawn: claimed so that they reach their "not modeled" refusal.
         return {p for p in prefixes if not p.removeprefix('PACK').lstrip('-').startswith(('HNTTV', 'HNTTSN', 'SHNST', 'HNST5'))}
@@ -80,7 +80,7 @@ def drawn_prefixes(generator, prefixes):
         return prefixes - set(generator.module('catalogue').NOT_TYPES)
     if generator.id == 'misumi.sfj.shaft':
         # The same: Economy codes and the types of data/unmodelled.csv are read only to be refused.
-        return prefixes - {'C', 'E'} - set(generator.module('shaft').UNMODELLED)
+        return {p for p in prefixes if not p.startswith('C-')} - {'E'} - set(generator.module('shaft').UNMODELLED)
     return prefixes
 
 
