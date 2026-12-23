@@ -198,7 +198,9 @@ def _config(text, typ, rest, kind):
     f = int(values["F"])
     if not int(size["f_min"]) <= f <= int(size["f_max"]):
         raise ValueError(f"{text}: F must be {size['f_min']} to {size['f_max']} for D{d}{page}")
-    if style == "socket" and e10 + l10 < float(size["sock_h1"]) * 20 + 20:
+    # p.955 names FCBDBR, FCBDBRH and FCBDR, the standard grade socket types; the precision ones have no such condition
+    named = style == "socket" and kind["grade"] == "standard"
+    if named and e10 + l10 < float(size["sock_h1"]) * 20 + 20:
         raise ValueError(f"{text}: E + L must be 2 x h1 + 2 or more, h1 is {size['sock_h1']} for D{d}{page}")
     return _pin(typ, kind, d, l10, e10, f, head, relief, "955")
 

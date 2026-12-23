@@ -55,6 +55,7 @@ FCBDGR4-5.0-A6-E2.0-F3
 FCBDGR6-20.0-A12-E4.0-F8-PC
 FCBDGR10-7.0-A16-E3.0-F6
 FCBDGR15-20.0-A24-E5.0-F15
+FCBDGR8-5.0-A12-E2.5-F5
 CBDBW4-1
 CBDBW6-10
 CBDBW10-5
@@ -113,7 +114,6 @@ FCBDL15-16.5-E3.5-F15-PC
 !FCBDW6-20.1-A10-E3.0-F6  # L above 20
 !FCBDR4-4.9-A6-E4.0-F4  # hex socket L below 5
 !FCBDR12-5.0-A18-E4.9-F8  # E + L under 2 h1 + 2
-!FCBDGR8-5.0-A12-E3.9-F5  # the same for the precision socket
 !FCBD6-10.05-A10-E3.0-F6  # two decimals
 !FCBD6-10.0-E3.0-F6  # A is missing
 !FCBD6-10.0-A10-E3.0-F6.5  # F in half steps

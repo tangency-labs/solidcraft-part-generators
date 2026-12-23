@@ -14,12 +14,11 @@ thread is F long from the shoulder end face.
 - Printed and checked: D, L, E, F, A, the chamfer C, the slot W x h, the socket B x h1, W1, G, the thread size M, the thread run-out, and
   the PC relief g x f.
 - **Not modeled:** the chamfer at the thread tip, the drill point under the socket, the chamfer of the hex head. None of them has a printed
-  size. M2.6 (D4) has no thread feature.
+  size. M2.6 (D4) is printed, but it is not an ISO 261 size and SolidCraft has no thread of it: no thread feature.
 - Nominal D; the printed limits (-0.01/-0.05, g6 for the precision types) are stated only.
 
 ## Refused
 
 - Sizes a table does not list, with the configurable code where that makes the same pin.
 - FCBDG: the configurable table has no precision slot type. D13 and D15 have no slot type, D13 no precision socket type.
-- Configurable hex socket types with E + L under 2 x h1 + 2. The page names FCBDBR, FCBDBRH and FCBDR; the rule is applied to FCBDGBR and
-  FCBDGR too, which have the same socket.
+- FCBDBR, FCBDBRH and FCBDR with E + L under 2 x h1 + 2, the printed condition. It does not name the precision types FCBDGBR and FCBDGR.

@@ -100,7 +100,7 @@ part_type = { choices = ["CBBD", "FCBBD", "CBBDH", "FCBBDH", "CBD", "FCBD", "CBD
 
 [guarantee]
 not_guaranteed = [
-  "The threads are cosmetic: no helix is cut, and the chamfer at the thread tip is drawn without a size and left out. M2.6 (D4) has no thread feature: its stud is a plain cylinder.",
+  "The threads are cosmetic: no helix is cut, and the chamfer at the thread tip is drawn without a size and left out. M2.6 x 0.45 (D4) is printed, but SolidCraft has no thread of that size, so D4 has no thread feature: its stud is a plain cylinder.",
   "The hex socket has a flat bottom at the printed depth h1; the drill point under it has no printed size and is left out.",
   "Hex head types: the chamfer drawn on the outer face of the head has no size and is left out.",
   "The PC relief has the nominal f (printed +0/-0.2) and sharp corners.",

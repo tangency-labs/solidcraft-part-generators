@@ -33,7 +33,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Lengths: E from the head end face to the seat, L from the seat to the shoulder end face, F from there to the thread tip; the run-out from the shoulder end face; h and h1 from the head end face |  | S1 | 954 and 955 drawings | published |
 | 5 | Thread relief PC: width g and diameter f by D |  | S1 | 955 alteration table | published |
 | 6 | D limits: -0.01/-0.05, or g6 for the precision types; L tolerance |  | S1 | 954 and 955 | published |
-| 7 | Configurable hex socket types: E + L must be 2 x h1 + 2 or more |  | S1 | 955 below the table | published |
+| 7 | FCBDBR, FCBDBRH and FCBDR: E + L must be 2 x h1 + 2 or more |  | S1 | 955 below the table | published |
 
 Data tables (every row cites a source id and page):
 
@@ -41,14 +41,14 @@ Data tables (every row cites a source id and page):
 - `data/standard.csv`: 18 rows
 - `data/types.csv`: 27 rows
 
-Sources hash: `sha256:27aa5cf67cfb418efa442d02ce0939eed3ea8c44da36524ea9da0230443bb71e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1ded7dc75f6f2a9984bd7672f89781435c626a70c69fba88e6b9c992b2e8a2ed` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -57,7 +57,7 @@ Sources hash: `sha256:27aa5cf67cfb418efa442d02ce0939eed3ea8c44da36524ea9da023044
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The threads are cosmetic: no helix is cut, and the chamfer at the thread tip is drawn without a size and left out. M2.6 (D4) has no thread feature: its stud is a plain cylinder.
+- The threads are cosmetic: no helix is cut, and the chamfer at the thread tip is drawn without a size and left out. M2.6 x 0.45 (D4) is printed, but SolidCraft has no thread of that size, so D4 has no thread feature: its stud is a plain cylinder.
 - The hex socket has a flat bottom at the printed depth h1; the drill point under it has no printed size and is left out.
 - Hex head types: the chamfer drawn on the outer face of the head has no size and is left out.
 - The PC relief has the nominal f (printed +0/-0.2) and sharp corners.
@@ -70,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cbd.fulcrum-pin",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:27aa5cf67cfb418efa442d02ce0939eed3ea8c44da36524ea9da0230443bb71e"
+  "sources_hash": "sha256:1ded7dc75f6f2a9984bd7672f89781435c626a70c69fba88e6b9c992b2e8a2ed"
 }
 ```
 

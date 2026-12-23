@@ -93,9 +93,21 @@ class Codes(unittest.TestCase):
                             ('FCBD6-10.0-A11-E3.0-F6', 'A must be 10 or 12'), ('FCBD6-10.0-A10-E4.1-F6', 'E must be 2.5 to 4.0'),
                             ('FCBDW4-10.0-A6-E2.0-F5', 'F must be 3 to 4'), ('FCBDW6-20.1-A10-E3.0-F6', 'L must be 1.0 to 20.0'),
                             ('FCBDR4-4.9-A6-E4.0-F4', 'L must be 5.0 to 20.0'), ('FCBDR12-5.0-A18-E4.9-F8', 'E + L must be 2 x h1 + 2'),
-                            ('FCBDGR8-5.0-A12-E3.9-F5', 'E + L must be'), ('FCBD6-10.05-A10-E3.0-F6', 'is ordered as'),
+                            ('FCBD6-10.05-A10-E3.0-F6', 'is ordered as'),
                             ('CBDBLH6-10', 'not a MISUMI fulcrum pin')):
             self.assertIn(words, refusal(code), code)
+
+    def test_the_socket_rule_is_only_for_the_three_types_the_page_names(self):
+        # p.955: "For FCBDBR / FCBDBRH / FCBDR, E+L>=2xh1+2". The precision types are not named; h1 = 3.5 at D8.
+        for typ in ('FCBDBR', 'FCBDBRH', 'FCBDR'):
+            self.assertIn('E + L must be 2 x h1 + 2', refusal(f'{typ}8-5.0-A12-E2.5-F5'), typ)
+        for typ in ('FCBDGBR', 'FCBDGR'):
+            code = f'{typ}8-5.0-A12-E2.5-F5'
+            self.same(code)
+            part = catalogue.parse(code)
+            # the socket ends 1 mm past the seat, inside the 5 mm shoulder
+            self.assertLess(part.h1 - part.E, part.L)
+            self.assertEqual(failed(part, model(part)), [], code)
 
     def test_a_near_code_is_suggested_only_when_it_is_one(self):
         for code, near in (('CBD8-11', 'FCBD8-11.0-A12-E3.0-F10'), ('CBD6-10-PC', 'FCBD6-10.0-A10-E2.5-F8-PC'),

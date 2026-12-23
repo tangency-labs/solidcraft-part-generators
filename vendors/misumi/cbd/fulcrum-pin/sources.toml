@@ -73,10 +73,10 @@ note = "The model has the nominal D; tolerances are never checked."
 
 [[dimension]]
 id = 7
-item = "Configurable hex socket types: E + L must be 2 x h1 + 2 or more"
+item = "FCBDBR, FCBDBRH and FCBDR: E + L must be 2 x h1 + 2 or more"
 value = ""
 source = ["S1"]
 source_text = "printed machining condition"
 page = "955 below the table"
 status = "published"
-note = "The page names FCBDBR, FCBDBRH and FCBDR. It is applied to FCBDGBR and FCBDGR too, which have the same socket."
+note = "The page names these three types. The precision types FCBDGBR and FCBDGR are not named and have no such condition."

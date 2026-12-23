@@ -167,7 +167,8 @@ fn config_fault(text, typ, rest, hint) {
     }
     let h1 = cell("sizes", d, "sock_h1");
     let least = parse_float(cell("sizes", d, "sock_h1")) * 20.0 + 20.0;
-    if (tenths(e) + l10).to_float() < least {
+    // p.955 names FCBDBR, FCBDBRH and FCBDR, the standard grade socket types only
+    if cell("types", typ, "grade") == "standard" && (tenths(e) + l10).to_float() < least {
         let message = text + ": E + L must be 2 x h1 + 2 or more, h1 is " + h1;
         return bad(message + " for D" + d + page);
     }
