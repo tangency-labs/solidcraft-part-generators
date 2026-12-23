@@ -1,5 +1,5 @@
 id = "misumi.hblfsn5.tabbed-bracket"
-name = "MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5, HBLFUD5)"
+name = "MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -11,7 +11,7 @@ check  = "check:check"
 shots  = "shots"
 
 [declares]
-labels   = ["Tabbed bracket", "HBLFSNF5", "HBLFSN5", "HBLFSNK5", "HBLFSNE5", "HBLFSR5", "HBLFSSW5", "HBLFSD5", "HBLFSDW5", "HBLFUD5"]
+labels   = ["Tabbed bracket", "HBLFSNF5", "HBLFSN5", "HBLFSNK5", "HBLFSNE5", "HBLFSR5", "HBLFSSW5", "HBLFSD5", "HBLFSDW5"]
 keywords = ["bracket", "aluminum frame", "extrusion bracket", "slot 6", "20 series", "5 series"]
 vendor   = "MISUMI"
 
@@ -35,27 +35,16 @@ params     = {}
 examples          = ["HBLFSR5", "HBLFSR5-C"]
 negative_examples = ["HBLFSR8", "HBLFSR5C"]
 
-[[declares.matches]]
-id         = "thick-bracket"
-generator  = "hblfsn5-thick-bracket"
-pattern    = '^HBLFUD5(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?$'
-flags      = "i"
-confidence = "exact"
-params     = {}
-examples          = ["HBLFUD5", "HBLFUD5-SET"]
-negative_examples = ["HBLFUD8", "HBLFUD5-4"]
-
 [inputs]
-type = { choices = ["HBLFSNF5", "HBLFSN5", "HBLFSN5-4", "HBLFSNB5", "HBLFSNM5", "CHBLFSN5", "HBLFSNK5", "HBLFSNE5", "HBLFSR5", "HBLFSSW5", "HBLFSSWB5", "HBLFSD5", "HBLFSDK5", "HBLFSDW5", "HBLFUD5"] }
+type = { choices = ["HBLFSNF5", "HBLFSN5", "HBLFSN5-4", "HBLFSNB5", "HBLFSNM5", "CHBLFSN5", "HBLFSNK5", "HBLFSNE5", "HBLFSR5", "HBLFSSW5", "HBLFSSWB5", "HBLFSD5", "HBLFSDK5", "HBLFSDW5"] }
 
 [guarantee]
 not_guaranteed = [
   "Side wall thickness, the middle rib of HBLFSDW5, the free edge between the two tips and the tip heights are not printed: scaled from the figure, rounded down to 0.1 mm (approximate).",
   "Upright thickness is printed on HBLFSNF5 only; on the others it is scaled from the figure (approximate).",
   "The place and length of the tabs along the legs are scaled from the figure. The tab width is printed on HBLFSR5 only (6); 6 is chosen for the other brackets (approximate). Tab height is printed.",
-  "HBLFSR5: the slot, the long tab and the end tabs of the upright, and the end tabs of the foot, are scaled from the figure (approximate). Its foot slot is printed.",
-  "HBLFUD5: the hollow in the back of the bracket is left out, because its width is not shown; the diagonal and the tip cuts are scaled from the figure (approximate).",
-  "The C alteration is one M5 thread through each outer side wall. Coarse pitch and the 4.2 tap drill are chosen, they are not printed. On HBLFUD5 the threads are stated in the part properties only: no depth is printed.",
+  "HBLFSR5: the slot, the long tab and the end tabs of the upright, and the end tabs of the foot, are scaled from the figure (approximate). Its foot slot is printed; the upright slot ends at a scaled 23.0, not at the foot's 22.3.",
+  "The C alteration is one M5 thread through each outer side wall. Coarse pitch and the 4.2 tap drill are chosen, they are not printed.",
   "HBLFSDK5: that the foot has no tabs comes from the 2014 catalog, p.2-541; the 2019 US page does not show its side view.",
   "Casting draft, rounds and reliefs without a printed size are left out. Screw and nut sets are accessories and are not part of the solid.",
   "Mass is a declared gap; material and surface treatment are stated as printed and never checked."

@@ -64,19 +64,3 @@ up_end_h = "scaled.up_end_h"
 up_end_a = "scaled.up_end_a"
 up_end_b = "scaled.up_end_b"
 tap_d = "scaled.tap_d"
-
-[[rows]]
-designs = ["hblfsn5-thick-bracket"]
-data = "thick.csv"
-same = true
-[rows.join.scaled]
-data = "thick_scaled.csv"
-[rows.values]
-up_t = "scaled.up_t"
-tip_c = "scaled.tip_c"
-tip_h = "scaled.tip_h"
-ramp = "scaled.ramp"
-web_k = "scaled.web_k"
-tab_a = "scaled.tab_a"
-tab_b = "scaled.tab_b"
-tab_w = "scaled.tab_w"

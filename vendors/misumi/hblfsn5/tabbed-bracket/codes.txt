@@ -17,8 +17,6 @@ HBLFSD5-C
 HBLFSDK5
 HBLFSDW5
 HBLFSDW5-C
-HBLFUD5
-HBLFUD5-C
 !HBLFSN5C  # did you mean
 !HBLFSN5-C-4  # did you mean
 !CHBLFSN5-4  # did you mean
@@ -27,4 +25,6 @@ HBLFUD5-C
 !HBLFSDK5-C  # no alteration is printed
 !HBLFSL5  # dia 5.3
 !HBLFSNT5  # 33 long
+!HBLFUD5  # its back is hollow
+!HBLFUD5-C  # its back is hollow
 !HABL5  # set of two plates

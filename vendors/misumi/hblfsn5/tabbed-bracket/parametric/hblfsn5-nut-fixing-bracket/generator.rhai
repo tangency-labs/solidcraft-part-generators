@@ -72,15 +72,11 @@ fn found_alt(code) {                    // [base, alteration]; refuses every oth
     refuse_not_made(code);
     refuse("invalid", "`" + code + "` is not an ordering code of these MISUMI 5 series tabbed brackets");
 }
-fn cover_text(base) {                   // what alteration C adds to this bracket
-    if table("types", base, "taps") == "drawn" { return " One M5 thread through each side wall."; }
-    " They are not drawn: no depth is printed."
-}
 fn described(code, base, alt) {
     let desc = "MISUMI " + code + " tabbed bracket, 2019 US catalog p.";
     desc += table("types", base, "page").to_string() + ".";
     if alt != "" { desc += " " + table("alterations", alt, "what").to_string() + "."; }
-    if alt == "C" { desc += cover_text(base); }
+    if alt == "C" { desc += " One M5 thread through each side wall."; }
     desc += " Walls, outline and tab places that are not printed are scaled from the figure; tab width and casting reliefs are approximate.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }

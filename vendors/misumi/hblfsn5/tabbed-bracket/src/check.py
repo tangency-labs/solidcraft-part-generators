@@ -14,7 +14,7 @@ A size scaled from the figure or chosen is never compared: it is a GAP row.
 """
 from runtime.check import GAP, Rows, run_measure
 
-from .catalogue import CAST, NUT_FIXING, TABS, THICK
+from .catalogue import CAST, NUT_FIXING, TABS
 
 TOL = 0.005
 X, Y, Z = 0, 1, 2
@@ -99,14 +99,12 @@ class Check:
         else:
             self.true(f"{leg}: no tabs", not tips, "the page prints tabs on the other leg only")
 
-    def cover(self, at, width, drawn=True):
+    def cover(self, at, width):
         on = self.part.alteration == "C"
         near = [(x, r, c) for x, r, c in round_faces(self.faces, X) if abs(x[0] - at) < 1 and abs(x[1] - at) < 1]
-        if not (on and drawn):
+        if not on:
             self.rows.eq("M5 cover threads", 0, len(self.threads), self.src)
             self.rows.eq("cover holes in the side walls", 0, len(near), self.src)
-            if on:
-                self.gap("M5 cover threads of alteration C: no depth is printed, not drawn")
             return
         self.rows.eq("M5 cover threads", 2, len(self.threads), self.src)
         for side, sign in SIDES:
@@ -184,21 +182,9 @@ def nut_fixing(m):
     m.cover(s["cover_at"], s["width"])
 
 
-def thick(m):
-    s = THICK[m.part.row]
-    m.envelope(s["width"], s["leg"], s["leg"])
-    m.true("foot thickness: top of the foot at the printed height", flat_at(m.faces, Z, s["foot_t"], lambda c: c[Y] > s["at"] - 10), f"z = {s['foot_t']:g}")
-    columns = [-s["hole_x"], s["hole_x"]]
-    for leg, axis in (("foot", Z), ("upright", Y)):
-        m.holes(leg, axis, [(x, s["at"]) for x in columns], s["hole_d"])
-        m.tabs(leg, axis, s["tab_h"], columns, True)
-    m.gap("upright thickness", "tip cuts and diagonal", "length and place of the tabs along the leg", "tab width", "hollow back (not modeled)")
-    m.cover(s["cover_at"], s["width"], drawn=False)
-
-
 def evaluate(part, measurement, faces, threads=()):
     m = Check(part, measurement, faces, threads)
-    {"hblfsn5-cast-bracket": cast, "hblfsn5-nut-fixing-bracket": nut_fixing, "hblfsn5-thick-bracket": thick}[part.design](m)
+    {"hblfsn5-cast-bracket": cast, "hblfsn5-nut-fixing-bracket": nut_fixing}[part.design](m)
     volume = m.body.get("volume_mm3")
     m.rows.gap("mass at 2.70 g/cm3", part.mass_g, None if volume is None else volume * 2.70 / 1000, m.src,
                "walls are scaled from the figure and the casting reliefs are left out, so the mass is not expected to match")

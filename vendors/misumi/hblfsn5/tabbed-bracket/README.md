@@ -20,7 +20,6 @@ in `data/` cites its page. Not made, endorsed or checked by MISUMI.
 | `HBLFSD5` | 30 x 30 x 40 | dia 5.2: two in the upright, four in the foot | both legs | C, SET, SST, SEU, SSU, SEP, SSP, SEC |
 | `HBLFSDK5` | 30 x 30 x 40 | as `HBLFSD5` | upright only | none |
 | `HBLFSDW5` | 45 x 38 x 40 | dia 5.2: four in each leg | both legs | C, SET, SST, SEU, SSU, SEP, SSP, SEC |
-| `HBLFUD5` | 56 x 56 x 34 | dia 5.5: two in each leg, side by side | both legs | C, SET, SST, SEU, SSU, SEP, SSP, SEC |
 
 One alteration per code, for example `HBLFSN5-C` or `HBLFSN5-4-SET`. C is an M5 thread through each side wall, 12 from both mounting
 faces. The other alterations are screw and nut sets; they are stated in the part properties and are not in the solid.
@@ -29,6 +28,8 @@ faces. The other alterations are screw and nut sets; they are stated in the part
 
 - `HBLFSL5`, `HBLFSLB5`, `HBLFSLM5`: the page prints dia 5.2 and dia 5.3 for the same screw holes.
 - `HBLFSNT5`: its cover is printed 33 long in one view and 32 in another, and its wall thickness is not printed.
+- `HBLFUD5`: its side view shows a hollow back, and no view prints or shows how wide the hollow is, so it cannot be drawn. A solid one would weigh
+  about 103 g against the 76 g printed. No depth is printed for its M5 threads either.
 - `HABL5`: a set of two plates and a screw; the hooks, the bends and how the parts sit in each other are not printed.
 
 ## Which leg is which
@@ -41,5 +42,6 @@ the upright, and only the tabs change legs.
 
 Printed and checked: leg lengths, width, foot thickness, hole diameters and places, tab height and the leg the tabs are on, the foot slot
 of `HBLFSR5`, and the place of the M5 threads. Not printed, scaled from the figure and marked approximate: side walls, middle rib, free
-edge, tab places and lengths, and the upright's thickness except on `HBLFSNF5`. The tab width is chosen as 6. The hollow back of
-`HBLFUD5`, its M5 threads, casting draft and small rounds are left out.
+edge, tab places and lengths, and the upright's thickness except on `HBLFSNF5`. The tab width is chosen as 6. Casting draft and
+small rounds are left out. On `HBLFSR5` the upright slot is scaled to end at 23.0: the page prints 22.3 for the foot slot only, although its
+figure draws both ends at the same distance.

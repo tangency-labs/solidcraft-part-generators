@@ -2,7 +2,9 @@
 import json
 import math
 from pathlib import Path
+import re
 import sys
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,8 +149,7 @@ class Printed(unittest.TestCase):
                 'HBLFSNE5': (30, 30, 20, 4.5, 1), 'HBLFSSW5': (38, 45, 20, 5, 0.8), 'HBLFSD5': (30, 30, 40, 4.5, 1), 'HBLFSDK5': (30, 30, 40, 4.5, 1),
                 'HBLFSDW5': (38, 45, 40, 5, 0.8)}
         self.assertEqual({k: (r['leg_y'], r['leg_z'], r['width'], r['foot_t'], r['tab_h']) for k, r in cat.CAST.items()}, want)
-        thick, slot = cat.THICK['HBLFUD5'], cat.NUT_FIXING['HBLFSR5']
-        self.assertEqual([thick[k] for k in ('leg', 'width', 'foot_t', 'hole_d', 'hole_x', 'at', 'tab_h')], [56, 34, 9, 5.5, 10, 41, 0.8])
+        slot = cat.NUT_FIXING['HBLFSR5']
         self.assertEqual([slot[k] for k in ('leg_y', 'leg_z', 'width', 'foot_t', 'slot_w', 'foot_in', 'foot_mid', 'foot_out', 'tab_h', 'tab_w')],
                          [28, 28, 20, 4, 5.2, 11.7, 15, 22.3, 4, 6])
 
@@ -172,20 +173,28 @@ class Printed(unittest.TestCase):
         self.assertEqual(got['HBLFSN5-4'], (15, 'CBM4-10', 2, 1176))
         self.assertEqual(got['HBLFSSW5'], (24, 'CBM5-10', 4, 1470))
         self.assertEqual(got['HBLFSDW5'], (47, 'CBM5-10', 8, 2156))
-        self.assertEqual(got['HBLFUD5'], (76, 'CBM5-14', 4, 1470))
 
 
 class Check(unittest.TestCase):
+    def test_hole_counts_match_the_page(self):
+        """review.toml [[holes]], counted from the page before the recipe was opened: round bores and threads in the recipe."""
+        entries = tomllib.loads((GEN.dir / 'review.toml').read_text())['holes']
+        for code in CODES:
+            _, faces, threads = built(code)
+            (entry,) = [e for e in entries if re.fullmatch(e['codes'], code)]
+            walls = {(tuple(f['cylinder']['axis']), tuple(f['cylinder']['origin'])) for f in faces
+                     if 'cylinder' in f and f['cylinder']['radius'] < 3}
+            screws = [w for w in walls if not w[0][0]]
+            slots = 2 if GEN.parse(code).design == 'hblfsn5-nut-fixing-bracket' else 0   # an elongated hole is a slot, not a hole
+            self.assertEqual(len(screws) - slots + len(threads), entry['holes'], code)
+
     def test_every_code_passes(self):
         for code in MADE + CODES:
             self.assertEqual(failed(code), [], code)
 
     def test_swapped_legs_fail(self):
         for code in MADE:
-            if code == 'HBLFUD5':                       # both legs alike on the page
-                self.assertEqual(failed(code, swap_legs), [])
-            else:
-                self.assertTrue(failed(code, swap_legs), code)
+            self.assertTrue(failed(code, swap_legs), code)
 
     def test_swapped_letters_fail(self):
         """The columns of two printed lengths exchanged in the checker's data must fail on the bracket."""
@@ -232,7 +241,6 @@ class Check(unittest.TestCase):
         def middle(measurement, faces, threads):
             faces.append({'cylinder': {'radius': 2.1, 'origin': [0, 12, 12], 'axis': [1, 0, 0]}, 'centroid': [0, 12, 12]})
         self.assertIn('cover holes in the outer side walls only', failed('HBLFSDW5-C', middle))
-        self.assertTrue([r for r in rows_of('HBLFUD5-C') if label(r[0]) == 'GAP' and 'no depth is printed' in r[1]])
 
     def test_slot_of_the_nut_fixing_bracket(self):
         def moved(measurement, faces, threads):
@@ -267,7 +275,7 @@ class Check(unittest.TestCase):
 
 class Recipe(unittest.TestCase):
     def test_thread_picks(self):
-        for design, count in (('hblfsn5-cast-bracket', 2), ('hblfsn5-nut-fixing-bracket', 2), ('hblfsn5-thick-bracket', 0)):
+        for design, count in (('hblfsn5-cast-bracket', 2), ('hblfsn5-nut-fixing-bracket', 2)):
             self.assertEqual(thread_picks.check_picks(self, recipe_of(design), design), count)
 
     def test_the_recipe_is_built_on_the_values_of_its_active_row(self):
@@ -324,8 +332,10 @@ class Codes(unittest.TestCase):
         'HBLFSLM5': 'dia 5.2 (isometric view) and dia 5.3 (side view)',
         'HBLFSNT5': 'printed 33 long in its own views and 32 when mounted',
         'HABL5-SET': 'a set of two plates and a screw',
+        'HBLFUD5': 'its back is hollow',
+        'HBLFUD5-C': 'its back is hollow',
+        'HBLFUD5-SET': 'its back is hollow',
         'HBLFSN5X': 'is not an ordering code',
-        'HBLFUD5-4': '4 is not one printed alteration code of HBLFUD5',
         'HBLFSR5-X': 'X is not one printed alteration code of HBLFSR5',
     }
 
@@ -346,7 +356,7 @@ class Codes(unittest.TestCase):
             self.assertEqual(reply['parameters']['cover'], '1' if part.alteration == 'C' else '0', code)
 
     def test_every_size_row_is_built(self):
-        self.assertEqual({GEN.parse(code).row for code in CODES}, set(cat.CAST) | set(cat.NUT_FIXING) | set(cat.THICK))
+        self.assertEqual({GEN.parse(code).row for code in CODES}, set(cat.CAST) | set(cat.NUT_FIXING))
 
 
 if __name__ == '__main__':

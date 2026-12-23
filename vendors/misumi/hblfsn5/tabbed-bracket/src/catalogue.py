@@ -18,14 +18,12 @@ def _load(name, text=()):
 
 
 CITED = ("key", "source", "page", "status")
-TYPES = _load("types.csv", CITED + ("size_row", "design", "stem", "material", "surface", "screw", "nut", "alts", "taps"))
+TYPES = _load("types.csv", CITED + ("size_row", "design", "stem", "material", "surface", "screw", "nut", "alts"))
 CAST = _load("cast.csv", CITED)
 CAST_SCALED = _load("cast_scaled.csv", CITED)
 TABS = _load("tabs.csv", CITED + ("foot_tabs", "up_tabs"))
 NUT_FIXING = _load("nut_fixing.csv", CITED)
 NUT_FIXING_SCALED = _load("nut_fixing_scaled.csv", CITED)
-THICK = _load("thick.csv", CITED)
-THICK_SCALED = _load("thick_scaled.csv", CITED)
 NEAR = _load("near.csv", CITED + ("meant",))
 NOT_MADE = _load("not_made.csv", CITED + ("why",))
 ALTERATIONS = _load("alterations.csv", CITED + ("what",))

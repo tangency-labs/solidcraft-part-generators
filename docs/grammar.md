@@ -917,11 +917,11 @@ but 15.
 
 | Field | Values | Source |
 | --- | --- | --- |
-| type | HBLFSNF5, HBLFSN5, HBLFSN5-4, HBLFSNB5, HBLFSNM5, CHBLFSN5, HBLFSNK5, HBLFSNE5, HBLFSR5, HBLFSSW5, HBLFSSWB5, HBLFSD5, HBLFSDK5, HBLFSDW5, HBLFUD5 | pp.2692 to 2695 part tables |
-| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP; SEC on HBLFSNF5, HBLFSN5, HBLFSNM5, CHBLFSN5, HBLFSR5, HBLFSD5, HBLFSDW5 and HBLFUD5; HBLFSNB5 and HBLFSSWB5 take C, SET, SEU and SEP only; HBLFSDK5 takes none | pp.2693 and 2695 alteration tables |
+| type | HBLFSNF5, HBLFSN5, HBLFSN5-4, HBLFSNB5, HBLFSNM5, CHBLFSN5, HBLFSNK5, HBLFSNE5, HBLFSR5, HBLFSSW5, HBLFSSWB5, HBLFSD5, HBLFSDK5, HBLFSDW5 | pp.2692 to 2695 part tables |
+| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP; SEC on HBLFSNF5, HBLFSN5, HBLFSNM5, CHBLFSN5, HBLFSR5, HBLFSD5 and HBLFSDW5; HBLFSNB5 and HBLFSSWB5 take C, SET, SEU and SEP only; HBLFSDK5 takes none | pp.2693 and 2695 alteration tables |
 
 Refused: a code with a missing hyphen or with the 4 of `HBLFSN5-4` in the wrong place (the refusal gives the code meant), any other
-alteration, and HBLFSL5, HBLFSLB5, HBLFSLM5, HBLFSNT5 and HABL5, each with the reason.
+alteration, and HBLFSL5, HBLFSLB5, HBLFSLM5, HBLFSNT5, HBLFUD5 and HABL5, each with the reason.
 
 ## misumi.hblts845.extruded-bracket
 
