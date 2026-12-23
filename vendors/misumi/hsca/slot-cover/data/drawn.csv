@@ -1,0 +1,85 @@
+key,figure,direction,label,value,drawn_pt,source,page,status
+B5-x-10,B5,x,10,10,23.811,S1,2903,measured
+B5-x-6,B5,x,6,6,14.288,S1,2903,measured
+B5-x-7,B5,x,7,7,16.730,S1,2903,measured
+B5-y-1,B5,y,1,1,2.381,S1,2903,measured
+B5-y-5.5,B5,y,5.5,5.5,13.096,S1,2903,measured
+B6-x-13,B6,x,13,13,30.160,S1,2903,measured
+B6-x-8,B6,x,8,8,18.560,S1,2903,measured
+B6-x-9,B6,x,9,9,20.914,S1,2903,measured
+B6-y-1,B6,y,1,1,2.320,S1,2903,measured
+B6-y-5.5,B6,y,5.5,5.5,12.759,S1,2903,measured
+B8-x-16,B8,x,16,16,36.510,S1,2903,measured
+B8-x-10 (wide),B8,x,10 (wide),10,22.818,S1,2903,measured
+B8-x-11,B8,x,11,11,25.270,S1,2903,measured
+B8-y-1.5,B8,y,1.5,1.5,3.424,S1,2903,measured
+B8-y-10 (high),B8,y,10 (high),10,22.818,S1,2903,measured
+M5-x-7,M5,x,7,7,18.747,S2,2904,measured
+M5-x-6,M5,x,6,6,16.386,S2,2904,measured
+M5-x-6.5,M5,x,6.5,6.5,17.604,S2,2904,measured
+M5-y-1.55,M5,y,1.55,1.55,4.095,S2,2904,measured
+M5-y-4.75,M5,y,4.75,4.75,12.866,S2,2904,measured
+M6-x-9,M6,x,9,9,23.151,S2,2904,measured
+M6-x-8,M6,x,8,8,20.915,S2,2904,measured
+M6-x-8.5,M6,x,8.5,8.5,22.082,S2,2904,measured
+M6-y-1.55,M6,y,1.55,1.55,4.027,S2,2904,measured
+M6-y-4.75,M6,y,4.75,4.75,12.243,S2,2904,measured
+M8-x-11,M8,x,11,11,27.663,S2,2904,measured
+M8-x-10,M8,x,10,10,24.936,S2,2904,measured
+M8-x-10.5,M8,x,10.5,10.5,26.179,S2,2904,measured
+M8-y-1.55,M8,y,1.55,1.55,3.846,S2,2904,measured
+M8-y-8.25,M8,y,8.25,8.25,20.569,S2,2904,measured
+Z6-x-8.5,Z6,x,8.5,8.5,14.436,S2,2904,measured
+Z6-x-8.1,Z6,x,8.1,8.1,12.734,S2,2904,measured
+Z6-x-1 (web),Z6,x,1 (web),1,1.591,S2,2904,measured
+Z6-x-4,Z6,x,4,4,6.367,S2,2904,measured
+Z6-x-6.2,Z6,x,6.2,6.2,12.103,S2,2904,measured
+Z6-y-2.4,Z6,y,2.4,2.4,3.183,S2,2904,measured
+Z6-y-0.7,Z6,y,0.7,0.7,1.114,S2,2904,measured
+Z6-y-5.5,Z6,y,5.5,5.5,8.747,S2,2904,measured
+Z6-y-8.7,Z6,y,8.7,8.7,14.328,S2,2904,measured
+Z6-y-1 (foot),Z6,y,1 (foot),1,1.594,S2,2904,measured
+Z8-x-10.6,Z8,x,10.6,10.6,18.673,S2,2904,measured
+Z8-x-10.1,Z8,x,10.1,10.1,16.769,S2,2904,measured
+Z8-x-1 (web),Z8,x,1 (web),1,1.673,S2,2904,measured
+Z8-x-5,Z8,x,5,5,8.354,S2,2904,measured
+Z8-x-7.9,Z8,x,7.9,7.9,16.382,S2,2904,measured
+Z8-y-5.9,Z8,y,5.9,5.9,9.774,S2,2904,measured
+Z8-y-1 (top),Z8,y,1 (top),1,1.672,S2,2904,measured
+Z8-y-8.3,Z8,y,8.3,8.3,13.897,S2,2904,measured
+Z8-y-12.2,Z8,y,12.2,12.2,20.716,S2,2904,measured
+Z8-y-1 (foot),Z8,y,1 (foot),1,1.671,S2,2904,measured
+Z845-x-10.6,Z845,x,10.6,10.6,18.842,S2,2904,measured
+Z845-x-10.1,Z845,x,10.1,10.1,16.770,S2,2904,measured
+Z845-x-1 (web),Z845,x,1 (web),1,1.678,S2,2904,measured
+Z845-x-5,Z845,x,5,5,8.397,S2,2904,measured
+Z845-x-8,Z845,x,8,8,16.792,S2,2904,measured
+Z845-y-6.4,Z845,y,6.4,6.4,10.648,S2,2904,measured
+Z845-y-1 (top),Z845,y,1 (top),1,1.679,S2,2904,measured
+Z845-y-8.6,Z845,y,8.6,8.6,14.443,S2,2904,measured
+Z845-y-12.7,Z845,y,12.7,12.7,21.667,S2,2904,measured
+Z845-y-1 (foot),Z845,y,1 (foot),1,1.680,S2,2904,measured
+A5-x-7.2,A5,x,7.2,7.2,25.895,S1,2903,measured
+A5-x-6 (top),A5,x,6 (top),6,22.908,S1,2903,measured
+A5-x-4.4,A5,x,4.4,4.4,16.720,S1,2903,measured
+A5-x-0.8,A5,x,0.8,0.8,2.952,S1,2903,measured
+A5-x-6 (bottom),A5,x,6 (bottom),6,21.790,S1,2903,measured
+A5-y-0.7,A5,y,0.7,0.7,2.942,S1,2903,measured
+A5-y-2.2,A5,y,2.2,2.2,7.927,S1,2903,measured
+A5-y-2.5,A5,y,2.5,2.5,9.121,S1,2903,measured
+A5-y-5.9,A5,y,5.9,5.9,21.426,S1,2903,measured
+A6-x-8,A6,x,8,8,22.728,S1,2903,measured
+A6-x-5.2,A6,x,5.2,5.2,14.675,S1,2903,measured
+A6-x-9 (wide),A6,x,9 (wide),9,25.398,S1,2903,measured
+A6-y-0.7,A6,y,0.7,0.7,1.975,S1,2903,measured
+A6-y-9 (high),A6,y,9 (high),9,25.399,S1,2903,measured
+V5-x-11,V5,x,11,11,24.809,S1,2903,measured
+V5-x-6.6,V5,x,6.6,6.6,14.885,S1,2903,measured
+V5-x-9,V5,x,9,9,20.298,S1,2903,measured
+V5-y-1,V5,y,1,1,2.256,S1,2903,measured
+V5-y-4,V5,y,4,4,9.022,S1,2903,measured
+V6-x-13,V6,x,13,13,29.414,S1,2903,measured
+V6-x-8.6,V6,x,8.6,8.6,19.458,S1,2903,measured
+V6-x-11,V6,x,11,11,24.888,S1,2903,measured
+V6-y-1,V6,y,1,1,2.263,S1,2903,measured
+V6-y-4,V6,y,4,4,9.051,S1,2903,measured

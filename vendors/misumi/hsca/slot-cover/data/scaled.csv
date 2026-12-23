@@ -1,0 +1,67 @@
+key,figure,name,value,feature,direction,drawn_pt,scaled_by,source,page,status
+B5-foot_d,B5,foot_d,3.5,top face to the top of the foot or barb,y,8.334,B5-y-5.5,S1,2903,derived
+B5-foot_side,B5,foot_side,0.5,height of the upright side of the barb,y,1.191,B5-y-5.5,S1,2903,derived
+B5-flat_w,B5,flat_w,2.9,width of the flat at the bottom (HSCB) or at the top (HSCV),x,7.144,B5-x-7,S1,2903,derived
+B5-top_r,B5,top_r,0.4,rounding of the two outer top edges,x,1.191,B5-x-7,S1,2903,derived
+B6-foot_d,B6,foot_d,3.5,top face to the top of the foot or barb,y,8.121,B6-y-1,S1,2903,derived
+B6-foot_side,B6,foot_side,0.4,height of the upright side of the barb,y,1.159,B6-y-1,S1,2903,derived
+B6-flat_w,B6,flat_w,4.9,width of the flat at the bottom (HSCB) or at the top (HSCV),x,11.600,B6-x-9,S1,2903,derived
+B6-top_r,B6,top_r,0.4,rounding of the two outer top edges,x,1.160,B6-x-9,S1,2903,derived
+B8-foot_d,B8,foot_d,7.9,top face to the top of the foot or barb,y,18.253,B8-y-1.5,S1,2903,derived
+B8-foot_side,B8,foot_side,0.5,height of the upright side of the barb,y,1.142,B8-y-1.5,S1,2903,derived
+B8-flat_w,B8,flat_w,6.9,width of the flat at the bottom (HSCB) or at the top (HSCV),x,15.974,B8-x-11,S1,2903,derived
+B8-top_r,B8,top_r,0.9,rounding of the two outer top edges,x,2.282,B8-x-11,S1,2903,derived
+M5-foot_d,M5,foot_d,3.7,top face to the top of the foot or barb,y,10.158,M5-y-4.75,S2,2904,derived
+M5-mouth_w,M5,mouth_w,1.9,narrowest gap between the two feet,x,5.354,M5-x-6,S2,2904,derived
+M5-cavity_w,M5,cavity_w,2.8,greatest width of the channel,x,7.836,M5-x-6,S2,2904,derived
+M5-cavity_d,M5,cavity_d,1.5,top face to the ceiling of the channel,y,4.198,M5-y-4.75,S2,2904,derived
+M5-cavity_r,M5,cavity_r,0.9,rounding of the two ceiling corners of the channel,x,2.708,M5-x-6,S2,2904,derived
+M5-top_r,M5,top_r,0.9,rounding of the two outer top edges,x,2.708,M5-x-6,S2,2904,derived
+M6-foot_d,M6,foot_d,3.7,top face to the top of the foot or barb,y,9.742,M6-y-1.55,S2,2904,derived
+M6-mouth_w,M6,mouth_w,3.9,narrowest gap between the two feet,x,10.306,M6-x-8,S2,2904,derived
+M6-cavity_w,M6,cavity_w,4.8,greatest width of the channel,x,12.706,M6-x-8,S2,2904,derived
+M6-cavity_d,M6,cavity_d,1.5,top face to the ceiling of the channel,y,4.028,M6-y-1.55,S2,2904,derived
+M6-cavity_r,M6,cavity_r,0.9,rounding of the two ceiling corners of the channel,x,2.596,M6-x-8,S2,2904,derived
+M6-top_r,M6,top_r,0.9,rounding of the two outer top edges,x,2.597,M6-x-8,S2,2904,derived
+M8-foot_d,M8,foot_d,7.2,top face to the top of the foot or barb,y,18.079,M8-y-8.25,S2,2904,derived
+M8-mouth_w,M8,mouth_w,4.0,narrowest gap between the two feet,x,10.202,M8-x-11,S2,2904,derived
+M8-cavity_w,M8,cavity_w,6.8,greatest width of the channel,x,17.194,M8-x-11,S2,2904,derived
+M8-cavity_d,M8,cavity_d,1.5,top face to the ceiling of the channel,y,3.866,M8-y-8.25,S2,2904,derived
+M8-cavity_r,M8,cavity_r,0.9,rounding of the two ceiling corners of the channel,x,2.495,M8-x-11,S2,2904,derived
+M8-top_r,M8,top_r,0.9,rounding of the two outer top edges,x,2.493,M8-x-11,S2,2904,derived
+Z6-wall,Z6,wall,0.5,horizontal thickness of the clip legs and tips,x,1.118,Z6-x-6.2,S2,2904,derived
+Z6-top_r,Z6,top_r,0.4,rounding of the two outer top edges,x,0.795,Z6-x-6.2,S2,2904,derived
+Z8-wall,Z8,wall,0.5,horizontal thickness of the clip legs and tips,x,1.195,Z8-x-7.9,S2,2904,derived
+Z8-top_r,Z8,top_r,0.4,rounding of the two outer top edges,x,0.835,Z8-x-7.9,S2,2904,derived
+Z845-wall,Z845,wall,0.5,horizontal thickness of the clip legs and tips,x,1.202,Z845-x-8,S2,2904,derived
+Z845-top_r,Z845,top_r,0.3,rounding of the two outer top edges,x,0.839,Z845-x-8,S2,2904,derived
+A5-shoulder_w,A5,shoulder_w,5.1,width between the inside faces of the legs just below the inner ledge,x,19.567,A5-x-6 (top),S1,2903,derived
+A5-top_r,A5,top_r,0.3,rounding of the two outer top edges,y,1.673,A5-y-0.7,S1,2903,derived
+A6-ledge_d,A6,ledge_d,2.0,top face to the top of the outer barb,y,5.646,A6-y-9 (high),S1,2903,derived
+A6-barb_w,A6,barb_w,9.0,outermost points of the outer barbs,x,25.603,A6-x-8,S1,2903,derived
+A6-barb_end_d,A6,barb_end_d,2.5,top face to the lower end of the upright part of the outer barb,y,7.281,A6-y-9 (high),S1,2903,derived
+A6-barb_low_d,A6,barb_low_d,3.2,top face to where the outer barb meets the leg,y,9.031,A6-y-9 (high),S1,2903,derived
+A6-inner_w,A6,inner_w,6.5,width between the inside faces of the legs,x,18.625,A6-x-8,S1,2903,derived
+A6-bump_d,A6,bump_d,2.3,top face to the top of the inner bumps,y,6.773,A6-y-9 (high),S1,2903,derived
+A6-bump_side_d,A6,bump_side_d,3.3,top face to the lower end of the upright part of the inner bumps,y,9.499,A6-y-9 (high),S1,2903,derived
+A6-bump_low_d,A6,bump_low_d,4.7,top face to where the inner bumps meet the leg,y,13.298,A6-y-9 (high),S1,2903,derived
+A6-rib_d,A6,rib_d,6.2,top face to the center of the round inner ribs,y,17.779,A6-y-9 (high),S1,2903,derived
+A6-rib_r,A6,rib_r,0.5,radius of the round inner ribs,x,1.693,A6-x-8,S1,2903,derived
+A6-top_r,A6,top_r,0.4,rounding of the two outer top edges,y,1.331,A6-y-9 (high),S1,2903,derived
+V5-flat_w,V5,flat_w,5.4,width of the flat at the bottom (HSCB) or at the top (HSCV),x,12.254,V5-x-11,S1,2903,derived
+V5-lip_mid_w,V5,lip_mid_w,8.2,width across the curved lips at the middle of their curve,x,18.697,V5-x-11,S1,2903,derived
+V5-lip_mid_d,V5,lip_mid_d,0.2,top face to the middle of the lip curve,y,0.470,V5-y-1,S1,2903,derived
+V5-edge_t,V5,edge_t,0.1,thickness of the lips at their tips,y,0.416,V5-y-1,S1,2903,derived
+V5-neck_top_w,V5,neck_top_w,6.2,width of the neck at the underside of the lips,x,13.984,V5-x-11,S1,2903,derived
+V5-foot_d,V5,foot_d,2.9,top face to the top of the foot or barb,y,6.767,V5-y-1,S1,2903,derived
+V5-arch_w,V5,arch_w,3.3,width of the channel at its mouth,x,7.668,V5-x-11,S1,2903,derived
+V5-arch_wall_d,V5,arch_wall_d,2.9,top face to where the arch of the channel starts,y,6.655,V5-y-1,S1,2903,derived
+V5-arch_d,V5,arch_d,1.8,top face to the crown of the channel,y,4.284,V5-y-1,S1,2903,derived
+V6-flat_w,V6,flat_w,7.4,width of the flat at the bottom (HSCB) or at the top (HSCV),x,16.818,V6-x-13,S1,2903,derived
+V6-lip_mid_w,V6,lip_mid_w,10.2,width across the curved lips at the middle of their curve,x,23.282,V6-x-13,S1,2903,derived
+V6-lip_mid_d,V6,lip_mid_d,0.2,top face to the middle of the lip curve,y,0.472,V6-y-1,S1,2903,derived
+V6-edge_t,V6,edge_t,0.1,thickness of the lips at their tips,y,0.416,V6-y-1,S1,2903,derived
+V6-neck_top_w,V6,neck_top_w,8.1,width of the neck at the underside of the lips,x,18.552,V6-x-13,S1,2903,derived
+V6-foot_d,V6,foot_d,3.0,top face to the top of the foot or barb,y,6.789,V6-y-1,S1,2903,derived
+V6-arch_w,V6,arch_w,4.5,width of the channel at its mouth,x,10.408,V6-x-13,S1,2903,derived
+V6-arch_d,V6,arch_d,1.6,top face to the crown of the channel,y,3.847,V6-y-1,S1,2903,derived

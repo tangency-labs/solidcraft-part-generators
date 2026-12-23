@@ -1,0 +1,18 @@
+key,type,color,name,material,source,page,status
+HSCA-B,HSCA,B,black,polyethylene,S1,2903,published
+HSCA-S,HSCA,S,light gray,polyethylene,S1,2903,published
+HSCA-Y,HSCA,Y,yellow,polyethylene,S1,2903,published
+HSCA-R,HSCA,R,red,polyethylene,S1,2903,published
+HSCAS-B,HSCAS,B,black,polyethylene,S1,2903,published
+HSCAS-S,HSCAS,S,light gray,polyethylene,S1,2903,published
+HSCL-B,HSCL,B,black,low density polyethylene,S1,2903,published
+HSCL-S,HSCL,S,light gray,low density polyethylene,S1,2903,published
+HSCLS-B,HSCLS,B,black,low density polyethylene,S1,2903,published
+HSCLS-S,HSCLS,S,light gray,low density polyethylene,S1,2903,published
+HSCB-S,HSCB,S,light gray,"styrene elastomer, Shore A60",S1,2903,published
+HSCV-B,HSCV,B,black,PVC,S1,2903,published
+HSCV-S,HSCV,S,light gray,PVC,S1,2903,published
+HSCJ-B,HSCJ,B,black,chloroprene rubber sponge,S1,2902,published
+HSCJ-R,HSCJ,R,vermilion,silicon rubber sponge,S1,2902,published
+HSCJF-B,HSCJF,B,black,chloroprene rubber sponge,S1,2902,published
+HSCJF-R,HSCJF,R,vermilion,silicon rubber sponge,S1,2902,published

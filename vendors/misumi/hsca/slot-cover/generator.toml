@@ -1,0 +1,62 @@
+id = "misumi.hsca.slot-cover"
+name = "MISUMI slot covers for aluminum extrusions (HSCZ, HSCM, HSCA, HSCL, HSCB, HSCV, HSCJ)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HSCZ6-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slot cover", "Extrusion slot cover", "Slot cover strip", "T-slot cover"]
+keywords = ["slot cover", "extrusion cover", "t-slot cover", "cover strip", "aluminum extrusion", "panel holder", "dust cover"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "aluminum-slot-cover"
+generator  = "hsca-cover"
+pattern    = '^(?P<type>HSC[ZM])(?P<size>5|6|8|845)-(?P<length>\d{2,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", second = "{length}" }
+examples          = ["HSCZ6-100", "HSCM5-100"]
+negative_examples = ["HSCZ6", "HSCM5-B", "HSCZ6-S-100"]
+
+[[declares.matches]]
+id         = "colored-slot-cover"
+generator  = "hsca-cover"
+pattern    = '^(?P<type>HSC[ALBV])(?P<size>5|6|8)-(?P<color>[BSYR])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", second = "{color}" }
+examples          = ["HSCA6-B", "HSCB8-S"]
+negative_examples = ["HSCA6", "HSCAS5-S"]
+
+[[declares.matches]]
+id         = "slot-cover-with-length-or-set"
+generator  = "hsca-cover"
+pattern    = '^(?P<type>HSC(?:AS?|LS?|JF?))(?P<size>5|6|8)-(?P<color>[BSYR])-(?P<tail>SET5|SET100|\d{2,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", second = "{color}", third = "{tail}" }
+examples          = ["HSCAS5-S-SET5", "HSCA5-B-SET100", "HSCJ6-B-12", "HSCJF5-R-500"]
+negative_examples = ["HSCA5-B", "HSCJF5-500"]
+
+[inputs]
+part_type = { choices = ["HSCZ", "HSCM", "HSCA", "HSCAS", "HSCL", "HSCLS", "HSCB", "HSCV", "HSCJ", "HSCJF"] }
+size_code = { choices = ["5", "6", "8", "845"] }
+color_code = { choices = ["B", "S", "Y", "R"] }
+length = { min = 50, max = 12000 }
+
+[guarantee]
+not_guaranteed = [
+  "Sizes without a printed number are scaled from the drawing of the same size, against every printed length of that drawing in the same direction, smallest result, rounded down to 0.1 mm; they are listed as declared gaps and never checked. HSCZ: thickness of the clip legs and tips, rounding of the top edges. HSCM: height of the wider foot, the channel (mouth, width, depth, rounding), rounding of the top edges. HSCB: height of the barb and of its upright side, width of the flat bottom, rounding of the top edges.",
+  "Scaled in the same way. HSCA and HSCL 5: width between the legs below the inner ledge, rounding of the top edges. HSCA and HSCL 6: height and width of the outer barbs, width between the legs, heights of the inner bumps, height and radius of the round inner ribs, rounding of the top edges. HSCV: width of the flat top, middle of the lip curve, thickness of the lips at their tips, width of the neck under the lips, height of the foot, the channel.",
+  "HSCZ 6, 8 and 845: the extension lines of 6.2, 7.9 and 8 end at the outer sides of the clip tips, and the tips are drawn there. The drawing itself shows them about 1.5 to 2 mm further apart. This concerns only the ends of the clips inside the slot.",
+  "Left out: small roundings of barbs, tips and feet, the small notch in the channel of HSCM, the slight outward lean of the clip legs of HSCZ and HSCA5, and the small undercuts below the lips of HSCV.",
+  "The covers are drawn as they are printed, not as they look pressed into a slot. No tolerance is printed. The resin covers get about 0.5 percent longer or shorter when the temperature changes by 20 degrees C.",
+  "A set (SET5, SET100) is drawn as one piece. Color, material and surface are stated as printed and never checked. No weight is printed, so there is no mass check."
+]

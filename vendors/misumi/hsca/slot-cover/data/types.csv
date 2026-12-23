@@ -1,0 +1,11 @@
+key,name,figure,form,sizes,size_845,colors,set,length_mm,l_min,l_max,code_length,sibling,material,surface,source,page,status
+HSCZ,low profile aluminum slot cover,Z,length,5|6|8|845,,,,,50,2500,,,6063-T5 aluminum alloy (JIS),anodize,S2,2904,published
+HSCM,aluminum slot cover,M,length,5|6|8,8,,,,50,4000,,,6063-T5 aluminum alloy (JIS),anodize,S2,2904,published
+HSCA,resin slot cover,A,color,5|6|8|845,,B|S|Y|R,SET100,2000,,,,HSCAS,,,S1,2903,published
+HSCAS,"resin slot cover, set of 5",A,set,5|6|8,,B|S,SET5,1500,,,,HSCA,,,S1,2903,published
+HSCL,soft resin slot cover,A,color,5|6|8|845,,B|S,SET100,2000,,,,HSCLS,,,S1,2903,published
+HSCLS,"soft resin slot cover, set of 5",A,set,5|6|8,,B|S,SET5,1500,,,,HSCL,,,S1,2903,published
+HSCB,elastomer slot cover,B,color,5|6|8,8,S,,2700,,,,,,,S1,2903,published
+HSCV,soft PVC slot cover,V,color,5|6|8,8,B|S,,5000,,,,,,,S1,2903,published
+HSCJ,"sponge slot cover, 12 m",J,fixed,5|6|8,8,B|R,,12000,,,12,HSCJF,,,S1,2902,published
+HSCJF,"sponge slot cover, cut to length",J,cut,5|6|8,8,B|R,,,100,3000,,HSCJ,,,S1,2902,published

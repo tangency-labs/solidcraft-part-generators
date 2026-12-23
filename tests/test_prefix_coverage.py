@@ -113,6 +113,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
         return prefixes - {'CSC'}
+    if generator.id == 'misumi.hsca.slot-cover':
+        # The seal and protection covers and the panel clamps of the same pages are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     return prefixes
 
 

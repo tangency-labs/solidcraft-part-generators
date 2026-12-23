@@ -1,0 +1,14 @@
+key,kind,why,page
+Z5,size,"the page prints 4.1 for the width over the slot but draws it about 6 mm wide next to its other sizes, and that is a fit size",2904
+A8,size,"the printed heights 0.7 and 12.4 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read",2903
+A845,size,"the printed heights 0.7 and 12.9 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read",2903
+V8,size,"the printed heights 1 and 8 of its drawing do not share one scale, so the unprinted height of its foot cannot be read",2903
+HSCG,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCGF,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCK,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCKF,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCD,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCDF,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSCWF,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2905
+HSDP,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2902
+HSDPF,type,"the page prints outer sizes, but not the curves, walls and openings of the section",2902
