@@ -53,6 +53,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.bng.bearing-nut':
         # The hexagonal clamping screw nuts of the page are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.mts.lead-screw':
+        # Types without A or B and types the page does not offer are read only so that they reach their refusal, which names the right type.
+        return prefixes - set(generator.module('catalogue').OTHER_TYPES)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)

@@ -1,0 +1,19 @@
+key,layout,hand,center,sizes,l_max,material,surface,near,source,page,status
+MTSRK,K,right,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,S1,826,published
+MTSBRK,K,right,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,S1,826,published
+RMTSRK,K,right,0,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSRK,S1,826,published
+MTSTRK,K,right,0,12|14|16|18|20|25|28|32,1200,303 stainless steel,none,MTSRK,S1,826,published
+MTSLK,K,left,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,S1,826,published
+MTSBLK,K,left,0,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,S1,826,published
+RMTSLK,K,left,0,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSLK,S1,826,published
+MTSTLK,K,left,0,12|14|16|18|20,1200,303 stainless steel,none,MTSTRK|MTSLK,S1,826,published
+MTSWKA,A,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,S1,826,published
+MTSBWKA,A,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,S1,826,published
+RMTSWKA,A,both,80,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSWKA,S1,826,published
+MTSYKA,A,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,none,MTSWKA,S1,826,published
+MTSBYKA,A,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,black oxide,MTSBWKA,S1,826,published
+MTSWKB,B,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,none,NONE,S1,826,published
+MTSBWKB,B,both,80,12|14|16|18|20|22|25|28|32|36|40|50,1200,1045 carbon steel equivalent,black oxide,NONE,S1,826,published
+RMTSWKB,B,both,80,12|14|16|18|20|22|25|28|32,1000,1045 carbon steel equivalent,low temperature black chrome plating,MTSWKB,S1,826,published
+MTSYKB,B,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,none,MTSWKB,S1,826,published
+MTSBYKB,B,both,30,14|16|20|25|28|32,1200,1045 carbon steel equivalent,black oxide,MTSBWKB,S1,826,published
