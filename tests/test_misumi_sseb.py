@@ -257,7 +257,7 @@ class Printed(unittest.TestCase):
                          [(6, 9, 129), (8, 9, 129), (10, 14, 274), (13, 19, 469), (16, 17, 669), (20, 12, 699)])
 
     def test_the_scaled_cap_sizes_follow_from_the_measured_lines(self):
-        """The smallest result over every printed letter of the end view in that direction, rounded down to 0.1 mm."""
+        """The smallest result over every printed letter of the end and side views in that direction (one scale), rounded down to 0.1 mm."""
         drawn = {}
         with (GEN.dir / 'data/drawing.csv').open(newline='') as f:
             for r in csv.DictReader(f):
