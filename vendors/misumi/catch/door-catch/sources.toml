@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0c1b6457c3a4c63f1d9e1413a63c4a5b8d8a88589894087f0cd40ee5a84c05c7"
+catalogue = "MISUMI FA catalog 2019 US: Low Particulate Generation Magnetic / Resin Catches"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3270.pdf"
+pages = "3270 (left page of the PDF); 3271 holds the types that are not modeled"
+
+[[dimension]]
+id = 1
+item = "MGCC body: 29, 15, 11.2, 45, 9, 36, hole 4 at 5, foot 1.5 and 12, wall 2.5, slot 4 ending at 7"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3270 MGCC drawing"
+status = "labelled"
+note = "data/mgcc.csv"
+
+[[dimension]]
+id = 2
+item = "MGCC catch plate: 51, 16, 1.5, 40, 3.5 through, 6.7 countersink"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3270 MGCC plate drawing"
+status = "labelled"
+note = "data/mgcc.csv"
+
+[[dimension]]
+id = 3
+item = "MGCC No. 1 to 4: retention force, mass and color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3270 MGCC table"
+status = "published"
+note = "data/mgcc.csv"
+
+[[dimension]]
+id = 4
+item = "MGCCU body and catch plate: 63.2, 15, 38, 28, 5.3, 2, 11, 6.5, 4.2 and the closed height (10.6)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3270 MGCCU drawing"
+status = "labelled"
+note = "data/mgccu.csv"
+
+[[dimension]]
+id = 5
+item = "MGCCU No. 1: retention force and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3270 MGCCU table"
+status = "published"
+note = "data/mgccu.csv"
+
+[[dimension]]
+id = 6
+item = "JMCG A, B, E, G, H, L, d1, d2 by No., forces, mass and color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3270 JMCG table"
+status = "published"
+note = "data/jmcg.csv"
+
+[[dimension]]
+id = 7
+item = "JMCG 12, 2.5, 7.5 (female height), 7.5 (male flange), 21.5 and 12.5"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "3270 JMCG drawings"
+status = "labelled"
+note = "data/jmcg.csv"
+
+[[dimension]]
+id = 8
+item = "Codes that are refused with the right code"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "3270 JMCG table, No. column"
+status = "published"
+note = "data/near.csv"
+
+[[dimension]]
+id = 9
+item = "Contours and positions without a printed size"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "3270 drawings"
+status = "approximate"
+note = "data/appearance.csv; appearance only, never checked"
