@@ -12,7 +12,7 @@ Source: MISUMI FA catalog 2019 US, p.1530. Every data row in `data/` cites it. N
 
 A code the page does not offer is refused with the reason, in the same words from SolidCraft and from the checker. A link bar code that lacks a
 hyphen or the letters is answered with the code it stands for. `THBS` (the idler set of p.1531) is refused as not modeled: the page does not size
-its eccentric pin or its base plate.
+the diameters or thread of its eccentric pin.
 
 ## What is modeled
 

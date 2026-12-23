@@ -155,7 +155,7 @@ def parse(code: str, **opts):
     typ, rest = m[1].upper(), m[2].upper()
     if typ == "THBS":
         raise ValueError(f"THBS{rest}: the chain tensioner idler set THBS (2019 US catalog p.1531) is not modeled: "
-                         "the page does not size the eccentric pin or the base plate")
+                         "the page does not size the diameters or thread of its eccentric pin")
     if typ == "SDPT":
         if SLIDE_CODE.match(rest):
             return _slide(rest)

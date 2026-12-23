@@ -92,7 +92,7 @@ fn resolve(fields) {
     if fields.set_type != () {
         let text = "THBS" + fields.joined.to_upper();
         text += ": the chain tensioner idler set THBS (2019 US catalog p.1531) is not modeled: ";
-        refuse("not_modelled", text + "the page does not size the eccentric pin or the base plate");
+        refuse("not_modelled", text + "the page does not size the diameters or thread of its eccentric pin");
     }
     let typ = fields.part_type.to_string();
     if fields.joined != () { suggest(typ, fields.joined.to_upper()); }

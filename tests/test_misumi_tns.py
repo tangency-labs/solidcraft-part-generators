@@ -1,4 +1,5 @@
 """MISUMI chain tensioners: the printed values, the two code readers, the recipes and the check (fails for swapped letters and mirroring)."""
+import dataclasses
 import json
 import math
 from pathlib import Path
@@ -47,6 +48,12 @@ class Printed(unittest.TestCase):
             for name, drawn in (('groove_w', .91), ('land_w', 1.80)):
                 self.assertEqual(cat.LINK_SCALED[d][name], math.floor(drawn * scale * 10 + 1e-6) / 10, (d, name))
 
+    def test_scaled_radius_of_the_slide_plate(self):
+        lines = dict(A=37.84, B=38.54, H=10.51, T=4.20, D=8.41, E=23.82, J=7.01, G=4.62, C=14.01, F=28.03)     # drawn, PDF points
+        for d, row in cat.SLIDE.items():
+            scale = min(row[letter] / drawn for letter, drawn in lines.items())
+            self.assertEqual(cat.SLIDE_SCALED[d]['R'], math.floor(2.81 * scale * 10 + 1e-6) / 10, d)
+
 
 class Codes(unittest.TestCase):
     def test_every_code_of_codes_txt(self):
@@ -65,7 +72,7 @@ class Codes(unittest.TestCase):
                 'TNSRL10-Y12-F5-L50': 'F 5 mm is outside the printed range 6 to 75 mm for D 10',
                 'TNSNL15-Y12-F10-L201': 'L 201 mm is outside', 'TNSRL15-Y012-F10-L50': 'Y 012 is not a whole number',
                 'TNSRL15-Y12-F10L50': 'did you mean TNSRL15-Y12-F10-L50?', 'SDPT9': 'listed: 8, 10, 12',
-                'SDPT8-Y12': 'write it like SDPT8', 'THBS40': 'is not modeled'}.items():
+                'SDPT8-Y12': 'write it like SDPT8', 'THBS40': 'is not modeled: the page does not size the diameters or thread'}.items():
             for read in (python, solidcraft):
                 got, message = read(code)
                 self.assertIsNone(got, code)
@@ -193,6 +200,19 @@ class Check(unittest.TestCase):
             self.assertTrue(failures(part, plate(part, mirror=True)), (code, 'mirrored'))
         part = GEN.parse('SDPT10')
         self.assertTrue(failures(part, plate(part, hole=part.A / 2)), 'D 10 at A/2 instead of 25.5')
+
+    def test_values_the_page_does_not_print_are_not_dimension_checked(self):
+        part = GEN.parse('TNSRL15-Y12-F10-L50')
+        other = bar(dataclasses.replace(part, groove_w=part.groove_w + .3, land_w=part.land_w + .4))
+        for f in other[1]['Link bar']:
+            if f.get('cylinder') and f['cylinder']['axis'][1]:
+                f['cylinder']['origin'][2] -= .5                             # the screw axis away from the middle of T
+        self.assertEqual(failures(part, other), [])
+        slide = GEN.parse('SDPT8')
+        self.assertEqual(failures(slide, plate(dataclasses.replace(slide, R=slide.R + 1))), [])
+        for name, built in ((part, bar(part)), (slide, plate(slide))):
+            rows = checker.evaluate(name, *built).rows
+            self.assertFalse([r[1] for r in rows if r[0] is not checker.GAP and ('scaled' in r[1] or 'radius at the tab' in r[1])])
 
 
 if __name__ == '__main__':

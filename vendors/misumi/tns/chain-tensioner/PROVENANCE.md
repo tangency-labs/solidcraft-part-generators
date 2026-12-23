@@ -48,7 +48,7 @@ Data tables (every row cites a source id and page):
 - `data/slide_sizes.csv`: 3 rows
 - `data/types.csv`: 3 rows
 
-Sources hash: `sha256:d9b864973a31816694314c64eedce84b66e37c84d299c458ec3a9bba3c05e4eb` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:97cc3003528a2a2b3712335fa83658fa5c8e877e0509985206bee19d5e4a514f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -79,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.tns.chain-tensioner",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d9b864973a31816694314c64eedce84b66e37c84d299c458ec3a9bba3c05e4eb"
+  "sources_hash": "sha256:97cc3003528a2a2b3712335fa83658fa5c8e877e0509985206bee19d5e4a514f"
 }
 ```
 

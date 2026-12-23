@@ -56,17 +56,16 @@ def _box(rows, box, want, src):
 
 
 def _pin(rows, part, box, faces, edges, src):
-    y, f, w = part.Y, part.F, part.groove_w
-    end = y + f + w + part.land_w
-    _box(rows, box, [("pin tip: M x 2 behind the bar face", 2, "min", -part.tail), ("pin end: land beyond the groove (scaled)", 2, "max", end),
+    y, f = part.Y, part.F
+    _box(rows, box, [("pin tip: M x 2 behind the bar face", 2, "min", -part.tail),
                      ("H collar across X, from the pin axis", 0, "max", part.H / 2)], src)
     circles = rings(edges)
     for label, diameter, want in (
             ("P spigot and M thread diameter: tip to the bar face", part.P, [-part.tail, 0]),
             ("H collar: 5 thick on the bar face", part.H, [0, part.collar_t]),
             ("V boss: from the collar to Y", part.V, [part.collar_t, y]),
-            ("D idler seat from Y to Y+F, and the land beyond the groove", part.D, [y, y + f, y + f + w, end]),
-            ("d ring groove from Y+F (width scaled)", part.d, [y + f, y + f + w])):
+            ("D idler seat from Y to Y+F", part.D, [y, y + f]),
+            ("d ring groove from Y+F", part.d, [y + f])):
         got = stations(circles, diameter)
         for i, z in enumerate(want):
             rows.num(f"{label}, z {i + 1} at diameter {diameter:g}", z, _near(got, z), TOL, src)
@@ -102,7 +101,6 @@ def _bar(rows, part, box, faces, src):
                   f"diameter {diameter:g}")
         c = found[0][1] if found else None
         rows.num(f"{label}: E beyond the second hole", part.L + part.E, c["origin"][0] if c else None, TOL, src)
-        rows.num(f"{label}: at the middle of T (drawn)", -part.T / 2, c["origin"][2] if c else None, TOL, src)
 
 
 def _plate(rows, part, box, faces, src):
@@ -133,12 +131,11 @@ def _plate(rows, part, box, faces, src):
             got = [c[1] for c in planes(faces, 1) if c[2] < part.T]
             rows.num(f"slot {side}: wall at y {wall:g}", wall, _near(got, wall), TOL, src)
     round_ = cylinders(faces, 1)
-    for label, radius, x, z in (("inner radius at the tab (scaled)", part.R, part.T + part.R, part.T + part.R),
-                                ("R0.5 top edge at the end away from the tab", part.edge_r, part.A - part.edge_r, part.T - part.edge_r)):
-        found = [c for c in round_ if abs(c["radius"] - radius) <= TOL]
-        rows.eq(label, 1, len(found), src)
-        rows.num(f"{label}: axis x", x, found[0]["origin"][0] if found else None, TOL, src)
-        rows.num(f"{label}: axis z", z, found[0]["origin"][2] if found else None, TOL, src)
+    label, x, z = "R0.5 top edge at the end away from the tab", part.A - part.edge_r, part.T - part.edge_r
+    found = [c for c in round_ if abs(c["radius"] - part.edge_r) <= TOL]
+    rows.eq(label, 1, len(found), src)
+    rows.num(f"{label}: axis x", x, found[0]["origin"][0] if found else None, TOL, src)
+    rows.num(f"{label}: axis z", z, found[0]["origin"][2] if found else None, TOL, src)
 
 
 def body_names(part):
@@ -155,13 +152,15 @@ def evaluate(part, measurement, faces, edges):
         rows.eq("one closed plate body", 1, len(closed) if len(bodies) == 1 else 0, src)
         box = next(iter(bodies.values()), {}).get("bbox") if len(bodies) == 1 else None
         _plate(rows, part, box, faces[part.code], src)
-        rows.rows.append((GAP, "corner rounds of the plate and tab outline", "not printed", "-", "", src, "appearance; not modeled"))
+        for name in ("inner radius at the tab", "corner rounds of the plate and tab outline"):
+            rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate; never checked"))
     else:
         rows.eq("closed bodies", "Link bar, Tension pin", ", ".join(sorted(str(n) for n in closed)), src)
         _bar(rows, part, bodies.get("Link bar", {}).get("bbox"), faces["Link bar"], src)
         _pin(rows, part, bodies.get("Tension pin", {}).get("bbox"), faces["Tension pin"], edges["Tension pin"], src)
-        rows.rows.append((GAP, "width of the ring groove and length of the end land", "not printed", "-", "", src, "scaled from the pin figure"))
-        rows.rows.append((GAP, "idler, retaining ring, clamp screw, nuts, washers, chamfers", "not printed", "-", "", src, "not modeled"))
+        for name in ("width of the ring groove and length of the pin end beyond it", "height of the clamp screw axis in T",
+                     "idler, retaining ring, clamp screw, nuts, washers, chamfers"):
+            rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate or a separate item; never checked"))
     return rows
 
 
