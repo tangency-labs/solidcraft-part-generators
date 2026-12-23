@@ -1245,3 +1245,15 @@ X at most (D-V)/2-1.5.
 
 Refused: every value the pages do not print (the refusal names the printed list or range, and the near code where there is one). A missing
 hyphen is answered with the code.
+
+## misumi.mpra.pillow-block
+
+`{type}{size}`, for example `MPRA10`, `MPBA16`, `MHCTS16` or `MHCTW-S30`. Source: MISUMI FA catalog 2019 US, pp.456-457.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MPRA, MPSA, MPCA (round, square, compact flange), MPBA (tall block); MHCTS, MHCTW (tall block compact, single and double), MHCAS, MHCAW (wide block compact, single and double), each of these four also with seals as -S | type tables of pp.456, 457 |
+| size | the shaft diameter in mm: MPRA, MPSA, MPCA and MPBA 6, 8, 10, 12, 13, 16, 20, 25, 30; the MHC types 10, 12, 16, 20, 25, 30 | size tables of pp.456, 457 |
+
+Refused: any other size (the refusal names the printed list), a sealed form of MPRA, MPSA, MPCA or MPBA (none is printed), and an `S` after the
+size, an `S` without its dash or a leading zero (the refusal names the right code).

@@ -1,0 +1,7 @@
+key,tolerance,holes,single,double
+10,+0.028 / 0 mm,"2 x M6 from the top; 2 x M5 across, counterbore 8 x 6 mm",24.8,49.6
+12,+0.034 / 0 mm,"2 x M6 from the top; 2 x M5 across, counterbore 8 x 6 mm",24.8,49.6
+16,+0.034 / 0 mm,"2 x M6 from the top; 2 x M6 across, counterbore 9 x 7 mm",29.8,59.6
+20,+0.041 / 0 mm,"2 x M6 from the top; 2 x M6 across, counterbore 9 x 7 mm",34.8,69.6
+25,+0.041 / 0 mm,"2 x M8 from the top; 2 x M8 across, counterbore 11 x 8 mm",49.8,99.6
+30,+0.041 / 0 mm,"2 x M8 from the top; 2 x M8 across, counterbore 11 x 8 mm",59.8,119.6

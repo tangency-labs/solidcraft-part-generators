@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "mpra-tall"
+name = "MISUMI oil-free bushing pillow block, tall block"
+license = "CC0-1.0"
+model = "mpra-tall.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MPBA"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]    # the reader checks the size itself, so that it can say why a code is refused
+pattern = '{part_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.456"
+status = "needs_review"
+note = "Printed block, holes and shaft bore; bushing, ring and openings of the bore ends omitted"
