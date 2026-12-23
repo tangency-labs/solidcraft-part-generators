@@ -1,5 +1,16 @@
 // MISUMI domed nuts (FNT), 2019 US catalog p.2430 and p.2431.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn tnum(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn digits(text) {
     if text == "" || text.len() > 4 { return false; }
     for letter in text.chars() {
@@ -77,22 +88,22 @@ fn written(rest) {
 fn outside(key, length) {
     if length.contains(".") { return true; }
     let value = parse_int(length);
-    value < table("sizes", key, "L_min").to_float() || value > table("sizes", key, "L_max").to_float()
+    value < tnum("sizes", key, "L_min") || value > tnum("sizes", key, "L_max")
 }
 // The rule on the second and third number of a code that is offered with M; () when it keeps it.
 fn limits(typ, key, parts) {
     let text = typ + written_parts(parts);
-    let form = table("lists", typ, "form").to_string();
+    let form = cell("lists", typ, "form");
     let M = plain(parts[0]);
     if form == "<M>-<L>" && outside(key, plain(parts[1])) {
-        let message = text + ": M " + M + " is offered with L " + table("sizes", key, "L_min").to_string();
-        message += " to " + table("sizes", key, "L_max").to_string();
+        let message = text + ": M " + M + " is offered with L " + cell("sizes", key, "L_min");
+        message += " to " + cell("sizes", key, "L_max");
         return message + " mm in 1 mm steps";
     }
     if form != "<M>-<D>-<T>" { return (); }
-    let D = table("sizes", key, "D").to_string();
+    let D = cell("sizes", key, "D");
     if plain(parts[1]) != D { return text + ": M " + M + " is offered with D " + D; }
-    let thick = table("sizes", key, "T_list");
+    let thick = cell("sizes", key, "T_list");
     if !offered(thick, plain(parts[2])) {
         return text + ": M " + M + " is offered with T " + listed(thick);
     }
@@ -109,8 +120,8 @@ fn written_parts(parts) {
 // The first rule a whole code breaks; () when the generator makes it.
 fn reading(typ, rest) {
     let text = typ + rest;
-    let page = " (2019 US catalog p." + table("types", typ, "page").to_string() + ")";
-    let form = table("lists", typ, "form").to_string();
+    let page = " (2019 US catalog p." + cell("types", typ, "page") + ")";
+    let form = cell("lists", typ, "form");
     if !shaped(rest, form) {
         let usage = typ + " is ordered as " + typ + form;
         return #{ message: usage + page, unknown: true };
@@ -152,17 +163,17 @@ fn resolve(fields) {
     let code = typ + rest;
     let parts = split_on(rest, "-");
     let key = typ + parts[0];
-    let designation = table("sizes", key, "thread").to_string();
-    let surface = table("types", typ, "surface").to_string();
+    let designation = cell("sizes", key, "thread");
+    let surface = cell("types", typ, "surface");
     if surface == "-" { surface = "NONE"; }
-    let hardness = table("types", typ, "hardness").to_string();
+    let hardness = cell("types", typ, "hardness");
     if hardness == "-" { hardness = "NONE"; }
-    let desc = "MISUMI " + code + " nut, " + table("types", typ, "note").to_string();
-    desc += ", " + designation + " thread, 2019 US catalog p." + table("types", typ, "page").to_string() + ".";
+    let desc = "MISUMI " + code + " nut, " + cell("types", typ, "note");
+    desc += ", " + designation + " thread, 2019 US catalog p." + cell("types", typ, "page") + ".";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, size: rest };
-    let props = #{ part_number: code, material: table("types", typ, "material").to_string(), surface: surface, hardness: hardness, thread_size: designation, description: desc };
-    #{ configuration: table("sizes", key, "row").to_string(), parameters: params, properties: props }
+    let props = #{ part_number: code, material: cell("types", typ, "material"), surface: surface, hardness: hardness, thread_size: designation, description: desc };
+    #{ configuration: cell("sizes", key, "row"), parameters: params, properties: props }
 }
 fn fields(configuration, parameters) {
     #{ part_type: parameters.part_type, rest: parameters.size }
