@@ -7,7 +7,7 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 
-from .catalogue import designation, screws, tap
+from .catalogue import designation, screws
 
 TOL = 2e-3
 AXES = "XYZ"
@@ -67,16 +67,15 @@ def evaluate(part, measurement, faces, edges, threads):
 
     # Clamp screws.
     wanted = screws(part)
-    r = tap(part.M) / 2
     for hub, x, axis, offset, head in wanted:
         i = AXES.index(axis)
         j = 3 - i                                   # the other of Y and Z
         name = f"{hub} screw {offset:+g} on {AXES[j]}, axis {axis}"
+        own = [t for t in threads if near(t["axis_point"][0], x) and near(t["axis_point"][j], offset) and abs(t["axis"][i]) > .999999]
         found = [c for c in hole_cylinders(faces.get(hub, []))
                  if abs(c["axis"][i]) > .999999 and near(c["origin"][0], x) and near(c["origin"][j], offset)]
         rows.true(f"{name}: F from the end face, {'G' if w else 'A'} from the shaft axis",
-                  any(near(c["radius"], r) for c in found), src, "tap drill not printed")
-        own = [t for t in threads if near(t["axis_point"][0], x) and near(t["axis_point"][j], offset) and abs(t["axis"][i]) > .999999]
+                  bool(found) and bool(own), src, "a bore and its thread on this axis")
         rows.eq(f"{name}: M thread", designation(part.M), ", ".join(t.get("designation", "") for t in own), src)
         reach = [t["axis_point"][i] + t["axis"][i] * t[k] for t in own[:1] for k in ("start", "end")]
         rows.true(f"{name}: thread on the side of the slit away from the head", bool(reach) and all(-head * v > 0 for v in reach), src,
@@ -87,7 +86,8 @@ def evaluate(part, measurement, faces, edges, threads):
         found = on_axis(faces.get("Spacer", []))
         rows.num("d3 spacer bore", part.d3, found[0] if found else None, TOL, src)
 
-    for name, spec, why in (("slit, screw head bore and thread length", "not printed", "appearance, approximate"),
+    for name, spec, why in (("tap drill bore of the clamp screws", "not printed", "appearance, approximate"),
+                            ("slit, screw head bore and thread length", "not printed", "appearance, approximate"),
                             ("disc, spacer and pins", "not printed", "appearance, approximate; pins not drawn"),
                             ("material and surface", "aluminum alloy, clear anodize; stainless steel disc", "stated as printed")):
         rows.rows.append((GAP, name, spec, "-", "", src, why + "; never checked"))
