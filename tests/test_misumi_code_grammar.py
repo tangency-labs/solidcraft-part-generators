@@ -95,6 +95,7 @@ class Grammar(unittest.TestCase):
                 ('misumi.fxca.cantilever-shaft', 'FXCA1212-F15-G6', 'FXCA12-12-F15-G6'),
 
                 ('misumi.tbc.belt-clamp', 'TBCSXL025', 'TBCS-XL025'),
+                ('misumi.kbyk.post-clamp', 'KBYMS15250', 'KBYMS15-250'),
 
                 ('misumi.agtf.toothed-idler', 'AGTFW30-GT20605', 'AGTFW30-GT2060-5'),
                 ('misumi.agtf.toothed-idler', 'AGTFW30GT2060-5', 'AGTFW30-GT2060-5'),

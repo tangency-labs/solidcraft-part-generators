@@ -899,3 +899,19 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.kbyk.post-clamp
+
+`{type}{D}` for a clamp, for example `KBYK20` or `ALQD20`, and `{type}{D}-{L}` for an anti-rotation clamp with its post, for example
+`KBYMS15-250`. Source: MISUMI FA catalog 2019 US, pp.2270 and 2271.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, clamp alone | KBYK (black oxide), KBYM (nickel plated), KBYS (stainless steel) | p.2270 |
+| type, clamp with post | KBYKS, KBYMS, KBYSS | p.2270 |
+| type, square and round bore | BLQD, NLQD, ALQD, HLQD, SLQD | p.2271 |
+| type, two square bores | BLQQD, NLQQD, ALQQD, HLQQD, SLQQD | p.2271 |
+| D | 10, 12, 15, 20, 25 | size tables |
+| L | only with a post: D 10: 100, 150, 200; D 12, 15, 20: 100, 150, 200, 250, 300; D 25: 200, 250, 300 | p.2270 Available Types |
+
+Refused: any other D or L (the refusal names the printed list), a set without its length, and a clamp alone with a length (the refusal names the set).

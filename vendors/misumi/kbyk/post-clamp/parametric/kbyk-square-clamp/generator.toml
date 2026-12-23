@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "kbyk-square-clamp"
+name = "MISUMI BLQD to SLQQD square-bore post clamps"
+license = "CC0-1.0"
+model = "kbyk-square-clamp.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BLQD", "NLQD", "ALQD", "HLQD", "SLQD", "BLQQD", "NLQQD", "ALQQD", "HLQQD", "SLQQD"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."QD10"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QD12"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QD15"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QD20"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QD25"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QQD10"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QQD12"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QQD15"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QQD20"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
+
+[rows."QQD25"]
+source = "S1"
+page = "2019 US p.2271"
+status = "needs_review"
+note = "Printed D and its limits, D1, A, B, C, E, F, H, S, M and d; drawn at the middle of the limits of D; W is scaled from the drawing"
