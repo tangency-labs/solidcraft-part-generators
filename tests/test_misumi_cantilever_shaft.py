@@ -178,6 +178,8 @@ class Checker(unittest.TestCase):
             self.assertIn('wrench flats: sides', failed(part, measurement, faces + [extra], threads), code)
             missing = [f for f in faces if f['plane_normal'] != [0, 0, 1]]
             self.assertIn('wrench flats: sides', failed(part, measurement, missing + [left], threads), code)
+            turned = dict(next(f for f in faces if f['plane_normal'] == [0, 0, 1]), plane_normal=[0, .174, .985])
+            self.assertIn('wrench flats: sides', failed(part, measurement, missing + [turned, left], threads), code)
 
     def test_the_mirror_image_fails(self):
         for code in CASES:
