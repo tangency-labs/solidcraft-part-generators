@@ -270,6 +270,28 @@ class Recipe(unittest.TestCase):
                     if design == 'clamp':
                         self.assertLess(point[2], -names['slit'] / 2, p['name'])
 
+    def test_every_row_builds_on_its_own_values(self):
+        # config.rule rebuilds each row before a code's values arrive: a bore left from another size removes the body
+        for design, sizes in (('set-screw', SET), ('clamp', CLAMP)):
+            commands = recipe(design)
+            defaults = {c['params']['name']: c['params']['expression'] for c in commands
+                        if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
+            rows = [c['params'] for c in commands if c['command'] == 'config.row']
+            self.assertEqual(sorted(r['name'] for r in rows), sorted(sizes))
+            for row in rows:
+                n = {k: float(v) for k, v in defaults.items()}
+                n.update({k.removeprefix('param:'): float(v) for k, v in row['values'].items() if not k.endswith('_code')})
+                bores = [float(b) for b in sizes[row['name']][0].split()]
+                for key in ('d1', 'd2'):
+                    self.assertIn(n[key], bores, (design, row['name'], key))
+                    self.assertEqual(row['values'][f'param:{key}_code'], row['values'][f'param:{key}'])
+                self.assertLessEqual(n['d1'], n['d2'], (design, row['name']))
+                self.assertEqual(n['stepped'], n['d2'] > n['d1'], (design, row['name']))
+                if design == 'clamp':
+                    self.assertGreater(n['A'] - n['screw_m'] / 2, max(bores) / 2, row['name'])
+                else:
+                    self.assertGreater(n['D'], max(bores), row['name'])
+
     def test_no_counterbore_and_the_screw_holes_open_to_the_outside(self):
         # p.1125 sizes no counterbore, and every scaling of the drawn one is narrower than the screw head or breaks the body
         for code in every_code():
