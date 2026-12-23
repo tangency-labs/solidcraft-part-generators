@@ -1,0 +1,13 @@
+key,value,what,source,page,status
+45-wall,4.9,wall of an arm beside the pocket,S1,2702,measured
+45-strut_t,3.3,thickness of the strut between the arms,S1,2702,measured
+45-strut_end,18.7,from the end of an arm to the strut on its inner face,S1,2702,measured
+45-boss_r,4.3,radius of the screw boss,S1,2702,measured
+45-neck_w,4.8,width of the web between an arm and the screw boss,S1,2702,measured
+45-neck_past,0.9,far side of that web past the axis of the screw boss,S1,2702,measured
+45-nose_r,1.4,radius of the outer corner,S1,2702,measured
+135-wall,4.7,wall of an arm beside the pocket,S1,2702,measured
+135-web_t,3.4,thickness of the diagonal,S1,2702,measured
+135-boss_r,4.4,radius of the screw boss,S1,2702,measured
+135-rib_t,3.4,thickness of the web between the screw boss and the diagonal,S1,2702,measured
+135-nose_r,4.9,radius of the outer corner,S1,2702,measured

@@ -1,0 +1,640 @@
+# Part tables of the 2019 US pages 2702 (angled brackets), 2703 and 2750 (corner blind brackets). One entry per printed column: the columns
+# have merged cells and two header lines. Drawing labels are not table cells; they are listed under [[unchecked]].
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [366, 369]
+body_y = [312, 355]
+body_x = [85, 110]
+shared_distance = 17
+[table.columns]
+mass_g = "Mass"
+[table.header_x]
+mass_g = [85, 92]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [358, 361]
+body_y = [312, 355]
+body_x = [110, 150]
+shared_distance = 17
+[table.columns]
+screw = "Screw"
+[table.header_x]
+screw = [118, 125]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [358, 361]
+body_y = [312, 355]
+body_x = [155, 170]
+shared_distance = 17
+[table.columns]
+screw_qty = "Qty."
+[table.header_x]
+screw_qty = [155, 165]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [358, 361]
+body_y = [312, 355]
+body_x = [180, 215]
+shared_distance = 17
+[table.columns]
+nut = "T Nut"
+[table.header_x]
+nut = [188, 195]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [358, 361]
+body_y = [312, 355]
+body_x = [225, 240]
+shared_distance = 17
+[table.columns]
+nut_qty = "Qty."
+[table.header_x]
+nut_qty = [225, 232]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2702
+row_page = 2702
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBL(45|135)T[SD]5'
+key_header = "Part Number"
+region = [40, 310, 280, 372]
+header_y = [366, 369]
+body_y = [312, 355]
+body_x = [250, 275]
+shared_distance = 17
+[table.columns]
+load_n = "Allowable Load"
+[table.header_x]
+load_n = [243, 248]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2703
+row_page = 2703
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]5'
+key_header = "Part Number"
+region = [605, 90, 860, 150]
+header_y = [143, 145]
+body_y = [93, 130]
+body_x = [660, 680]
+shared_distance = 8
+[table.columns]
+mass_g = "Mass"
+[table.header_x]
+mass_g = [658, 662]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2703
+row_page = 2703
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]5'
+key_header = "Part Number"
+region = [605, 90, 860, 150]
+header_y = [136, 138]
+body_y = [93, 130]
+body_x = [688, 745]
+shared_distance = 24
+[table.columns]
+screw = "Screw"
+[table.header_x]
+screw = [702, 706]
+[table.value_templates]
+screw = "Set Screw {screw}"
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2703
+row_page = 2703
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]5'
+key_header = "Part Number"
+region = [605, 90, 860, 150]
+header_y = [136, 138]
+body_y = [93, 130]
+body_x = [750, 765]
+shared_distance = 8
+[table.columns]
+screw_qty = "Qty."
+[table.header_x]
+screw_qty = [752, 757]
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2703
+row_page = 2703
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]5'
+key_header = "Part Number"
+region = [605, 90, 860, 150]
+header_y = [143, 145]
+body_y = [93, 130]
+body_x = [800, 830]
+shared_distance = 8
+[table.columns]
+load_n = "Allowable Load"
+[table.header_x]
+load_n = [793, 797]
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2750
+row_page = 2750
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]6'
+key_header = "Part Number"
+region = [45, 92, 290, 150]
+header_y = [144, 146]
+body_y = [95, 130]
+body_x = [112, 125]
+shared_distance = 8
+[table.columns]
+mass_g = "Mass"
+[table.header_x]
+mass_g = [110, 115]
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2750
+row_page = 2750
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]6'
+key_header = "Part Number"
+region = [45, 92, 290, 150]
+header_y = [137, 139]
+body_y = [95, 130]
+body_x = [157, 200]
+shared_distance = 24
+[table.columns]
+screw = "Screw"
+[table.header_x]
+screw = [157, 162]
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2750
+row_page = 2750
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]6'
+key_header = "Part Number"
+region = [45, 92, 290, 150]
+header_y = [137, 139]
+body_y = [95, 130]
+body_x = [208, 220]
+shared_distance = 8
+[table.columns]
+screw_qty = "Qty."
+[table.header_x]
+screw_qty = [208, 213]
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2750
+row_page = 2750
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'S?HBLBC[AB]6'
+key_header = "Part Number"
+region = [45, 92, 290, 150]
+header_y = [144, 146]
+body_y = [95, 130]
+body_x = [250, 275]
+shared_distance = 8
+[table.columns]
+load_n = "Allowable Load"
+[table.header_x]
+load_n = [243, 248]
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "how this generator files the code, not a printed cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "how this generator files the code, not a printed cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "config"
+reason = "how this generator files the code, not a printed cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "stem"
+reason = "how this generator files the code, not a printed cell"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the material table at the top of the page, by type and not by part number"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the material table at the top of the page, by type and not by part number"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "alts"
+reason = "printed as a list of brackets beside each code in the alteration table, read by eye"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "alteration table of p.2702, a description in our own words"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "what"
+reason = "alteration table of p.2702, a description in our own words"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "key"
+reason = "short spellings, not printed cells"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "meant"
+reason = "short spellings, not printed cells"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "key"
+reason = "the reason why a printed code is not made"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "full"
+reason = "the reason why a printed code is not made"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "why"
+reason = "the reason why a printed code is not made"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "the reason why a printed code is not made"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "why"
+reason = "the reason why a printed code is not made"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "plate"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "thick"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "corner_r"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "core_w"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "neck_h"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "wing_w"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "wing_z"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "wing_h"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "gap"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "wing_len"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "hole_end"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "thread"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "arm"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_at"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "arm_t"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "flat"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "boss_at"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "core_d"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "width"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "edge"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "pitch"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "what"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "key"
+reason = "not printed: coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "size"
+reason = "not printed: coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "pitch"
+reason = "not printed: coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "drill"
+reason = "not printed: coarse pitch and tap drill"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/blind.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "source"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "page"
+reason = "citation of the row"
+
+[[unchecked]]
+csv = "data/tap.csv"
+column = "status"
+reason = "citation of the row"

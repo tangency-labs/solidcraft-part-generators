@@ -1,0 +1,13 @@
+key,config,stem,material,surface,alts,page
+HBLBCA5,A5,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,,2703
+SHBLBCA5,A5,SHBLBC,CF-8 stainless steel cast,None,,2703
+HBLBCB5,B5,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,,2703
+SHBLBCB5,B5,SHBLBC,CF-8 stainless steel cast,None,,2703
+HBLBCA6,A6,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,,2750
+SHBLBCA6,A6,SHBLBC,CF-8 stainless steel cast,None,,2750
+HBLBCB6,B6,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,,2750
+SHBLBCB6,B6,SHBLBC,CF-8 stainless steel cast,None,,2750
+HBL45TS5,S,HBL45T,A6N01SS-T5 aluminum alloy,Clear anodize,C|SET|SST|SEU|SSU|SEP|SSP,2702
+HBL45TD5,D,HBL45T,A6N01SS-T5 aluminum alloy,Clear anodize,SET|SST|SEU|SSU|SEP|SSP,2702
+HBL135TS5,S,HBL135T,A6N01SS-T5 aluminum alloy,Clear anodize,C|SET|SST|SEU|SSU|SEP|SSP,2702
+HBL135TD5,D,HBL135T,A6N01SS-T5 aluminum alloy,Clear anodize,SET|SST|SEU|SSU|SEP|SSP,2702

@@ -1,0 +1,40 @@
+# Corner blind brackets: p.2703 and p.2750 (data/blind.csv). Angled brackets: p.2702 (data/angle.csv), unprinted walls from data/scaled.csv.
+
+[[rows]]
+designs = ["hblcs-blind-corner"]
+match = "[AB](?P<size>[56])"
+data = "blind.csv"
+find = "{size}"
+same = true
+[rows.values]
+drill = 'cell("tap.csv", "drill", "key", thread)'
+
+[[rows]]
+designs = ["hblcs-angle-45"]
+match = "(?P<type>[SD])(-C)?"
+data = "angle.csv"
+find = "45{type}"
+same = true
+[rows.values]
+hole_x = '0 if pitch == "" else pitch / 2'
+wall = 'cell("scaled.csv", "value", "key", "45-wall")'
+strut_t = 'cell("scaled.csv", "value", "key", "45-strut_t")'
+strut_end = 'cell("scaled.csv", "value", "key", "45-strut_end")'
+boss_r = 'cell("scaled.csv", "value", "key", "45-boss_r")'
+neck_w = 'cell("scaled.csv", "value", "key", "45-neck_w")'
+neck_past = 'cell("scaled.csv", "value", "key", "45-neck_past")'
+nose_r = 'cell("scaled.csv", "value", "key", "45-nose_r")'
+
+[[rows]]
+designs = ["hblcs-angle-135"]
+match = "(?P<type>[SD])(-C)?"
+data = "angle.csv"
+find = "135{type}"
+same = true
+[rows.values]
+hole_x = '0 if pitch == "" else pitch / 2'
+wall = 'cell("scaled.csv", "value", "key", "135-wall")'
+web_t = 'cell("scaled.csv", "value", "key", "135-web_t")'
+rib_t = 'cell("scaled.csv", "value", "key", "135-rib_t")'
+boss_r = 'cell("scaled.csv", "value", "key", "135-boss_r")'
+nose_r = 'cell("scaled.csv", "value", "key", "135-nose_r")'
