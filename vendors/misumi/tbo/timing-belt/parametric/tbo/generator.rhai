@@ -1,4 +1,14 @@
 // MISUMI open end and long timing belts, 2019 US catalog pp.1444-1445. The checker reads the codes the same way (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
@@ -133,7 +143,7 @@ fn resolve(fields) {
     let height = table("profiles", row, "H");
     let soft = table("profiles", row, "H_pu");
     if table("types", maker, "column").to_string() == "polyurethane" && soft != () && soft.to_string() != "" { height = soft; }
-    let length = num(table("profiles", row, "pitch")) * parse_int(code.teeth).to_float();
+    let length = parse_float(cell("profiles", row, "pitch")) * parse_int(code.teeth).to_float();
     let number = maker + "-" + rest;
     let material = table("types", maker, "material").to_string();
     let desc = "MISUMI " + number + " timing belt, 2019 US catalog p." + page_of(series);
