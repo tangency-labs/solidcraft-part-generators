@@ -10,7 +10,7 @@ from vendors.misumi.hnt.nut.src import hnt6, hnt6_check, nut, tables
 
 GEN = Path(__file__).resolve().parents[1] / 'vendors/misumi/hnt/nut'
 NOT_SOLD = 'not sold on MISUMI US (2019 US catalog)'
-# Written out from the M tables of 2019 US p.2760.
+# Written out from the M tables of 2019 US p.2760-2761.
 OFFERED = {'HNTAP6': '3456', 'SHNTAP6': '3456', 'HNTAJ6': '3456', 'PACK-HNTAJ6': '3456',
            'HNTR6': '3456', 'HNTRSN6': '3456', 'HNTRZ6': '6', 'HNTRP6': '6'}
 DESIGNS = ('hnt6-post-nut', 'hnt6-lock-nut')
@@ -108,8 +108,12 @@ class Checker(unittest.TestCase):
             rows = hnt6_check.evaluate(part, *measured(part)).rows
             self.assertEqual([r[1] for r in rows if r[0] is False], [], code)
             gap = [r for r in rows if r[0] == GAP]
-            self.assertEqual(len(gap), 1)
+            self.assertEqual(len(gap), 1, code)
             self.assertIn('never checked', gap[0][1])
+            self.assertEqual('set screw hole depth is not printed' in gap[0][-1], part.size in hnt6.LOCK, code)
+            # the drawings of the short and lock nuts are on the right-hand page of the spread
+            self.assertEqual(part.spec['page'], '2760' if part.size == 'tap' else '2761', code)
+            self.assertEqual(hnt6.TYPES[part.part_type]['page'], part.spec['page'], code)
 
     def test_mirror_image_fails(self):
         for code in ('HNTR6-4', 'HNTRP6-6'):          # M4 thread and M4 screw: told apart by place only

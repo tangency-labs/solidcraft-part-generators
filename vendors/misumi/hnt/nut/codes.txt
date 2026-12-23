@@ -265,7 +265,7 @@ PACK-SHNTP8-8
 !HNTP66  # HNTP66: did you mean HNTP6-6?
 !PACKHNTP6-6  # PACKHNTP6-6: did you mean PACK-HNTP6-6?
 
-# Leaf spring, short and lock nuts of the 6 series: 2019 US p.2760
+# Leaf spring, short and lock nuts of the 6 series: 2019 US p.2760-2761
 HNTAP6-3
 HNTAP6-4
 HNTAP6-5

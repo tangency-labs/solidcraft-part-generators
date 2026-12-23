@@ -1159,7 +1159,7 @@ id = "S10"
 sha256 = "0f913c3a9ff47ebd9ea9b73f48701a5e322bc76bc69cefbae22bec02f204ac59"
 catalogue = "MISUMI FA catalogue 2019 US: HFS6 series post-assembly spring nuts (HNTP6 types), drawing, M and L1 table and bulk packages; leaf spring, short and lock nuts (HNTAP6, HNTAJ6, HNTR6, HNTRP6 types), drawings and M tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2760.pdf"
-pages = "2760; PDF page index 0, left page"
+pages = "2760-2761; PDF page index 0, one spread: p.2760 left, p.2761 right"
 
 [[source]]
 id = "S11"
@@ -1475,7 +1475,7 @@ item = "HNTAJ6 length"
 value = 10
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 drawing"
+page = "2019 US p.2761 HNTAJ6 drawing"
 note = "Printed 10: the two ends of the nut in the front view."
 
 
@@ -1485,7 +1485,7 @@ item = "HNTAJ6 width"
 value = 11.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 drawing"
+page = "2019 US p.2761 HNTAJ6 drawing"
 note = "Printed 11.5: the two long edges in the front view."
 
 
@@ -1495,7 +1495,7 @@ item = "HNTAJ6 thickness"
 value = 6.3
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 drawing"
+page = "2019 US p.2761 HNTAJ6 drawing"
 note = "Printed 6.3: the tip face and the neck face in the side view."
 
 
@@ -1505,7 +1505,7 @@ item = "HNTAJ6 neck"
 value = 7.8
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 drawing"
+page = "2019 US p.2761 HNTAJ6 drawing"
 note = "Printed 7.8: the two neck sides in the side view."
 
 
@@ -1515,7 +1515,7 @@ item = "HNTAJ6 shoulder"
 value = 5.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 drawing"
+page = "2019 US p.2761 HNTAJ6 drawing"
 note = "Printed 5.5: the tip face and the shoulder in the side view."
 
 
@@ -1525,7 +1525,7 @@ item = "HNTR6 length"
 value = 17
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 17: the two ends of the nut in the front view."
 
 
@@ -1535,7 +1535,7 @@ item = "HNTR6 width"
 value = 11.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 11.5: the two long edges in the front view."
 
 
@@ -1545,7 +1545,7 @@ item = "HNTR6 thickness"
 value = 6.3
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 6.3: the tip face and the neck face in the side view."
 
 
@@ -1555,7 +1555,7 @@ item = "HNTR6 neck"
 value = 7.8
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 7.8: the two neck sides in the side view."
 
 
@@ -1565,7 +1565,7 @@ item = "HNTR6 shoulder"
 value = 5.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 5.5: the tip face and the shoulder in the side view."
 
 
@@ -1575,7 +1575,7 @@ item = "HNTRP6 length"
 value = 17
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 17: the two ends of the nut in the front view."
 
 
@@ -1585,7 +1585,7 @@ item = "HNTRP6 width"
 value = 11.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 11.5: the two long edges in the front view."
 
 
@@ -1595,7 +1595,7 @@ item = "HNTRP6 thickness"
 value = 6.3
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 6.3: the tip face and the neck face in the side view."
 
 
@@ -1605,7 +1605,7 @@ item = "HNTRP6 neck"
 value = 7.8
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 7.8: the two neck sides in the side view."
 
 
@@ -1615,7 +1615,7 @@ item = "HNTRP6 shoulder"
 value = 5.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 5.5: the tip face and the shoulder in the side view."
 
 
@@ -1625,7 +1625,7 @@ item = "HNTR6 hole_far"
 value = 6.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 6.5: the thread axis and the end away from the set screw hole in the front view."
 
 
@@ -1635,7 +1635,7 @@ item = "HNTR6 screw_x"
 value = 3.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed 3.5: the set screw axis and the near end in the front view."
 
 
@@ -1645,7 +1645,7 @@ item = "HNTR6 screw_d"
 value = 4
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 drawing"
+page = "2019 US p.2761 HNTR6 drawing"
 note = "Printed M4 leader on the smaller hole in the front view."
 
 
@@ -1655,7 +1655,7 @@ item = "HNTRP6 hole_far"
 value = 6.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 6.5: the thread axis and the end away from the set screw hole in the front view."
 
 
@@ -1665,7 +1665,7 @@ item = "HNTRP6 screw_x"
 value = 3.5
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed 3.5: the set screw axis and the near end in the front view."
 
 
@@ -1675,7 +1675,7 @@ item = "HNTRP6 screw_d"
 value = 4
 status = "labelled"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 drawing"
+page = "2019 US p.2761 HNTRP6 drawing"
 note = "Printed M4 leader on the smaller hole in the front view."
 
 
@@ -1705,7 +1705,7 @@ item = "HNTAJ6 bottom_half"
 value = 3.1
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 side view"
+page = "2019 US p.2761 HNTAJ6 side view"
 note = "Scaled from the side view. Half the tip face against the printed 7.8 and 11.5 (same direction): the smallest result, rounded down to 0.1 mm."
 
 
@@ -1715,7 +1715,7 @@ item = "HNTAJ6 crest_z"
 value = 4.4
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTAJ6 side view"
+page = "2019 US p.2761 HNTAJ6 side view"
 note = "Scaled from the side view. Tip face to the widest point, sharp corner, against the printed 5.5 and 6.3 (same direction): the smallest result, rounded down to 0.1 mm."
 
 
@@ -1725,7 +1725,7 @@ item = "HNTR6 bottom_half"
 value = 3.5
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 side view"
+page = "2019 US p.2761 HNTR6 side view"
 note = "Scaled from the side view. Half the tip face against the printed 7.8 and 11.5 (same direction): the smallest result, rounded down to 0.1 mm."
 
 
@@ -1735,8 +1735,8 @@ item = "HNTR6 crest_z"
 value = 3.8
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTR6 side view"
-note = "Scaled from the side view. Tip face to the widest point, sharp corner, against the printed 5.5 and 6.3 (same direction): the smallest result, rounded down to 0.1 mm."
+page = "2019 US p.2761 HNTR6 side view"
+note = "Scaled from the side view. Tip face to the widest point, sharp corner, against the printed 5.5 and 6.3 (same direction): the smallest result, rounded down to 0.1 mm. This view is not to scale along the thread (5.5 and 6.3 give 4.8 and 3.8); the across scale (3.1) is not used for this direction."
 
 
 [[dimension]]
@@ -1745,7 +1745,7 @@ item = "HNTRP6 bottom_half"
 value = 3.6
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 side view"
+page = "2019 US p.2761 HNTRP6 side view"
 note = "Scaled from the side view. Half the tip face against the printed 7.8 and 11.5 (same direction): the smallest result, rounded down to 0.1 mm."
 
 
@@ -1755,5 +1755,5 @@ item = "HNTRP6 crest_z"
 value = 3.9
 status = "derived"
 source = ["S10"]
-page = "2019 US p.2760 HNTRP6 side view"
+page = "2019 US p.2761 HNTRP6 side view"
 note = "Scaled from the side view. Tip face to the widest point, sharp corner, against the printed 5.5 and 6.3 (same direction): the smallest result, rounded down to 0.1 mm."

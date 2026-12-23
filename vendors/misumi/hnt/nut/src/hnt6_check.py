@@ -50,9 +50,11 @@ def evaluate(part, measurement, faces, distances):
     rows.eq('shoulder faces look toward the neck, one each side', 2,
             len({f['centroid'][1] > 0 for f in facing(s['shoulder'], 1)}), src)
     volume = bodies[0].get('volume_mm3') if bodies else None
+    depth = (' The set screw hole depth is not printed and never checked: it is modeled through the nut, as the application '
+             'section draws the screw coming out of the tip face.') if lock else ''
     rows.gap('side outline, never checked (volume shown, not an outline measurement)', 0, volume, src,
              'The tip face width and the flank height are scaled from the drawing: never checked. Corner rounds, the leaf '
-             'spring, thread helices and the loose set screw are not modeled. No drawing-match claim.')
+             'spring, thread helices and the loose set screw are not modeled. No drawing-match claim.' + depth)
     return rows
 
 

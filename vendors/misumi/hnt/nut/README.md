@@ -176,7 +176,7 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 ## Leaf spring, short and lock nuts of the 6 series (0.8.0)
 
-From 2019 US p.2760: leaf spring nuts HNTAP6 and SHNTAP6 (M3 to M6), short nuts
+From 2019 US p.2760 (HNTAP6, SHNTAP6) and p.2761 (the others): leaf spring nuts HNTAP6 and SHNTAP6 (M3 to M6), short nuts
 HNTAJ6 and PACK-HNTAJ6 (M3 to M6, 10 long), lock nuts HNTR6 and HNTRSN6 (M3 to M6),
 HNTRZ6 (M6) and the lock nut with leaf spring HNTRP6 (M6). No default thread is
 printed, so a code without one is refused. Two designs: `hnt6-post-nut` and

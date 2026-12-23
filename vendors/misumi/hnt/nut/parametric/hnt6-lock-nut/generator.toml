@@ -17,12 +17,12 @@ pattern = '{part_type}{tail}'
 
 [rows."tr"]
 source = "S10"
-page = "2019 US p.2760"
+page = "2019 US p.2761"
 status = "needs_review"
 note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"
 
 [rows."trp"]
 source = "S10"
-page = "2019 US p.2760"
+page = "2019 US p.2761"
 status = "needs_review"
 note = "Printed dimensions; scaled outline; leaf spring and set screw not modeled: requires review"

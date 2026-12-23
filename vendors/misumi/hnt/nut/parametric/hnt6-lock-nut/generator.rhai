@@ -16,7 +16,7 @@ fn resolve(fields) {
     if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     m = m.to_string();
     if !is_sold(typ, m) { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
-    let desc = "MISUMI post-assembly lock nut, 2019 US catalog p.2760. https://us.misumi-ec.com/ Flanks scaled from the drawing; leaf spring and the loose set screw not modeled. Nominal cylindrical holes; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI post-assembly lock nut, 2019 US catalog p.2761. https://us.misumi-ec.com/ Flanks scaled from the drawing; leaf spring and the loose set screw not modeled. Nominal cylindrical holes; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
     desc += " Accessory: " + table("types", typ, "accessory").to_string() + ".";
     let params = #{ part_type: typ, thread_d: m };
     let props = #{ part_number: typ + "-" + m, material: table("types", typ, "material"), surface: table("types", typ, "surface"), package_quantity: table("types", typ, "package_qty"), description: desc };

@@ -1,4 +1,4 @@
-"""Independent 2019 US p.2760 availability and dimensions of the other 6 series post-assembly nuts: leaf spring
+"""Independent 2019 US p.2760-2761 availability and dimensions of the other 6 series post-assembly nuts: leaf spring
 (HNTAP6, SHNTAP6), short (HNTAJ6 and its pack) and lock nuts (HNTR6, HNTRSN6, HNTRZ6, HNTRP6)."""
 import re
 from dataclasses import dataclass
