@@ -1,0 +1,12 @@
+# Every configuration row holds the printed row of its shaft size (pp.380-381); the parameters carry the column names of data/.
+[[rows]]
+designs = ["single_round", "single_square", "single_compact2", "single_compact4"]
+data = "single_sizes.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["double_round", "double_square", "double_compact2", "double_compact4"]
+data = "double_sizes.csv"
+key = "{key}"
+same = true
