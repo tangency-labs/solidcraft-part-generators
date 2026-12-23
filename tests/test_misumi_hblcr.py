@@ -45,6 +45,9 @@ def measurement(part):
         faces.append({'cylinder': {'radius': part.access_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis}})
     for axis in ([1, 0, 0], [0, 1, 0], [0, 0, 1])[:part.screw_hole_qty]:
         faces.append({'cylinder': {'radius': part.screw_hole_d / 2, 'origin': [0, 0, 0], 'axis': axis}})
+    for axis, center in ((0, (2.3, 9, 9.5)), (1, (9.5, 2.3, 9.5)), (2, (9.5, 9, 2.3)), (0, (16.7, 9, 9.5)), (2, (9.5, 9, 16.7))):
+        normal = [int(i == axis) for i in range(3)]
+        faces.append({'plane_normal': normal, 'centroid': list(center)})
     body = {'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [part.width_x, part.depth_y, part.height_z]}}
     return {'bodies': [body]}, faces
 
@@ -88,6 +91,17 @@ class SpecCheck(unittest.TestCase):
             self.assertTrue([r for r in check.evaluate(part, *measurement(bad)).rows if r[0] is False], field)
 
 
+    def test_a_hole_of_another_length_is_caught(self):
+        check = load_check()
+        part = cat.parse('HBLCR5-B')
+        measured, faces = measurement(part)
+        for face in faces:
+            if face.get('centroid') == [2.3, 9, 9.5]:
+                face['centroid'] = [9.5, 9, 9.5]    # the old hole, to the block center
+        failed = [r for r in check.evaluate(part, measured, faces).rows if r[0] is False]
+        self.assertEqual(len(failed), 1, failed)
+
+
 class Recipes(unittest.TestCase):
     def test_recipe_rows_match_data(self):
         commands = json.loads((PKG / 'hblcr-bracket.recipe.json').read_text())['commands']
@@ -96,7 +110,13 @@ class Recipes(unittest.TestCase):
         g = lambda v: ('%.4f' % float(v)).rstrip('0').rstrip('.')
         self.assertEqual(rows, {'HBLCR5': {'param:width_x': g(d['width_x']), 'param:depth_y': g(d['depth_y']),
                                            'param:height_z': g(d['height_z']), 'param:access_d': g(d['access_hole_d']),
-                                           'param:screw_d': g(d['screw_hole_d']), 'param:pocket_depth': '4'}})
+                                           'param:screw_d': g(d['screw_hole_d']), 'param:wall': g(cat.SCALED['wall'])}})
+
+    def test_every_hole_is_one_wall_long(self):
+        commands = json.loads((PKG / 'hblcr-bracket.recipe.json').read_text())['commands']
+        holes = {c['params']['name']: c['params']['height'] for c in commands if c['command'] == 'solid.cylinder'}
+        self.assertEqual(holes, dict.fromkeys(('ScrewHoleX', 'ScrewHoleY', 'ScrewHoleZ', 'AccessPocketX', 'AccessPocketZ'), 'wall'))
+        self.assertEqual(cat.SCALED, {'wall': 2.3})
 
     def test_tables_follow_data(self):
         done = subprocess.run([str(ROOT / 'tools/tables'), '--check', str(GEN)], capture_output=True, text=True)

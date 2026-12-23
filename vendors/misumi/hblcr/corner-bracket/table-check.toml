@@ -146,3 +146,7 @@ csv = "data/appearance.csv"
 column = "value"
 reason = "not printed: appearance"
 
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawing, not printed"

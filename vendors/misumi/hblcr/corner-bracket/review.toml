@@ -40,3 +40,8 @@ note = "p.2703 material table: HBLCR5 (1) AG40A Zinc Alloy, (2) Polyamide; the h
 id = 7
 verdict = "agree"
 note = "Appearance: the views show pocket, holes, hollow and feet without positions or depths; data/appearance.csv marks its three rows approximate."
+
+[[row]]
+id = 8
+verdict = "pending"
+note = "Added with version 0.1.2 by the writer of the fix. Rows 7 and 8 and data/scaled.csv have not had a second reading; sources_hash is left as it was until they have."

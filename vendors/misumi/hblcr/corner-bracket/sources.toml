@@ -71,9 +71,19 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 7
-item = "Access pocket depth 4, screw holes to the block center, every hole on the center of its face, solid block instead of the hollow casting"
+item = "Every hole on the center of its face, solid block instead of the hollow casting"
 value = ""
 source = []
 page = "not printed"
 status = "approximate"
 note = "data/appearance.csv; appearance only, never checked"
+
+[[dimension]]
+id = 8
+item = "HBLCR5 wall 2.3, the length of the three 5.1 screw holes and the two 10 access holes"
+value = "2.3"
+source = ["S1"]
+source_text = "scaled from the drawing, not printed"
+page = "2019 US p.2703 drawing (1), Back Side"
+status = "measured"
+note = "data/scaled.csv. Vector paths of the view, scaled by the printed 19 in the same direction: top face, rim of the 10 mm hole, 2.35; top and bottom edge of the open side 2.40; its two side edges 2.40 and 2.46; the other 10 mm hole 2.89. Smallest, rounded down. The Front Side view shows no thickness."
