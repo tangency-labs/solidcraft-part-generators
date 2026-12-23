@@ -27,11 +27,13 @@ import re
 import tomllib
 from pathlib import Path
 
+from . import sc
 from .check import GAP, run_measure
 
 COUNTED = {"codes": str, "holes": int, "source": str, "page": str, "note": str}
 UNCOUNTED = {"codes": str, "uncounted": str, "source": str, "page": str}
 NAME = "number of holes, counted on the page"
+SINCE = (0, 57)       # SolidCraft 0.55.0 lists fewer or more bores than the part has (slotted bores are missing)
 EXEMPT = Path(__file__).resolve().parent.parent / "tools" / "holes-exempt.toml"
 
 
@@ -74,7 +76,7 @@ def problems(gen, exempt=None):
     return out
 
 
-def add_row(result, gen, code, host, out_dir, measure=run_measure):
+def add_row(result, gen, code, host, out_dir, measure=run_measure, ver=None):
     """Append the comparison to a spec check's rows. Nothing happens for a generator without counts."""
     rows = table(gen.dir) if hasattr(gen, "dir") else []      # tests use bare stand-ins without a folder
     if not rows or not hasattr(result, "rows"):
@@ -87,6 +89,10 @@ def add_row(result, gen, code, host, out_dir, measure=run_measure):
     source = f"{row['source']} p.{row['page']}"
     if "uncounted" in row:
         result.rows.append((GAP, NAME, "-", "-", "", source, row["uncounted"]))
+        return result
+    ver = ver or sc.VER
+    if tuple(int(n) for n in re.findall(r"\d+", ver)[:2]) < SINCE:
+        result.rows.append((GAP, NAME, str(row["holes"]), "-", "", source, f"SolidCraft {ver} does not list holes reliably; compared from 0.57.0 on"))
         return result
     try:
         found = measure(str(host), [{"command": "inspect.holes", "params": {}}], str(out_dir), "holes")[0]
