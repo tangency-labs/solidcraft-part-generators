@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+C1,1,chamfer at the four plan corners of the base (4-C1),S1,811,labelled
+C2,2,chamfer on the two top edges of each end wall (2-C2),S1,811,labelled
+R,5,window corner radius (4-R5),S1,811,labelled
+C05,0.5,chamfer on both edges of the D1 bore (C 0.5),S1,811,labelled
+cbore,56,diameter of the BJS20A counterbore in the motor wall,S1,811,labelled
+cbore_depth,16,depth of that counterbore from the screw-side face of the wall,S1,811,labelled
