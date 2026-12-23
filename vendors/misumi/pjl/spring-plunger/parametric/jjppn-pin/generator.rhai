@@ -14,17 +14,43 @@ fn resolve(fields) {
     let d = fields.tip.to_string();
     let nut = "";
     if fields.nut != () { nut = "-NT" + fields.nut.to_string(); }
-    let name = "JJPPN" + size + "-" + d + nut;
+    let name = "JJPPN";
+    name += size;
+    name += "-";
+    name += d;
+    name += nut;
     let tip = tip_of(size);
     if tip == () {
         let near = near_size(size.parse_int());
-        bad(name + ": M" + size + " is not offered for JJPPN (2019 US catalog p.1760); offered: 2, 3, 4, 5; did you mean JJPPN" + near + "-" + tip_of(near) + "?");
+        let msg = name;
+        msg += ": M";
+        msg += size;
+        msg += " is not offered for JJPPN (2019 US catalog p.1760); offered: 2, 3, 4, 5; did you mean JJPPN";
+        msg += near;
+        msg += "-";
+        msg += tip_of(near);
+        msg += "?";
+        bad(msg);
     }
     if d != tip {
-        bad(name + ": D is " + tip + " for JJPPN" + size + " (2019 US catalog p.1760); did you mean JJPPN" + size + "-" + tip + "?");
+        let msg = name;
+        msg += ": D is ";
+        msg += tip;
+        msg += " for JJPPN";
+        msg += size;
+        msg += " (2019 US catalog p.1760); did you mean JJPPN";
+        msg += size;
+        msg += "-";
+        msg += tip;
+        msg += "?";
+        bad(msg);
     }
     if nut != "" {
-        bad(name + ": the nuts alteration " + nut.sub_string(1) + " is not modeled; the page offers NT1 and NT2 for M2 only (p.1760)");
+        let msg = name;
+        msg += ": the nuts alteration ";
+        msg += nut.sub_string(1);
+        msg += " is not modeled; the page offers NT1 and NT2 for M2 only (p.1760)";
+        bad(msg);
     }
     let desc = "MISUMI JJPPN micro spring pin M" + size + ", tip D " + d + " mm, pin drawn fully out, spring not drawn, 2019 US p.1760-1761. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let props = #{ part_number: name, material: "SK steel pin and sleeve, polyacetal tip, brass collar", surface: "electroless nickel plating", description: desc };
