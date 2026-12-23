@@ -1,0 +1,47 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "f9a889dbf312b62c3615c22c026d79523642f5e1"
+sources_hash = "sha256:43a196de9c8b33cd3e26b9fb6fea1afbc6122e6484387656f90920f7dfbf6675"
+method = "Rendered the spread of pp.318-319 and p.2409 (cited PDFs, pinned sha256 matches) and enlarged the drawings and tables. Read the two ends of every letter, the side of every one-sided feature, the holes and the whole of the four tables from the images before opening the generator. Then by script: 424 cells of the four size tables against that reading; types, materials, footnotes and threads read against data/. Followed the recipe rows, hole places, thread picks, both code readers and the checker. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.318 set screw and wide set screw tables and drawings: listed H per D (blue numbers only, no dots or dashes), H1 = H + 9 to H + 30 and H + 10 to H + 30, L, T with the aluminum value in parentheses for D 18 to 40, L1, set screw M and M1, merged cells followed. H and H1 start at the mounting face A, H ends on the bore axis, H1 on the top face."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.319 slit and wide slit tables and drawings: H, H1, L, T, L1, E, M, M1, d, d1, l and C for all rows. Wide D 10 prints H + 19 and D 12 H + 18, as in the data; the clamp screw clears the bore and the top face in both. M Depth starts at the slit face; where it exceeds the leg (D 8, D 10, wide D 20) the tap runs out of the side, as printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.318-319: M1 x 1.5 runs from the mounting face to the end of the full thread, not to the drill point. Two taps at T/2 (the standard types and wide D 10-25); four on the wide D 30-40, the rows T/2 apart and drawn centered, so T/4 and 3T/4."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.318: set screws run from the top face into the bore on the middle of L; one at T/2, two T/2 apart and drawn centered on the wide D 30-40, as the note says."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.319: slit from the top face into the bore on the bore axis, width C between its faces; E from the bore axis to the screw axis; in the front view the counterbore is in the right leg and the tap in the left, and the side view to the right of it shows the counterbore."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "pp.318-319 type tables: types, materials, surfaces and accessories agree. The note beside each wide table gives D 30-40 two screws (two set screws on p.318), which the inserted part's accessories did not say. SHSBK black anodize is printed and kept. The p.318 accessory column names a head cap screw for the wide set screw types; kept as printed below D 30."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "pp.318-319: <type><D>-<H>; HC in 0.1 mm steps, H min < HC < H max. p.319 bars it for the wide type; p.318 bars it for 'Stocked Items - Wide Type', and the page lists no other wide set screw type that could take it."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2409, column MxP (coarse): 4x0.7, 6x1.0, 8x1.25. The tap drill size is derived from them and never counted as checked."
