@@ -1,50 +1,41 @@
-"""Control for the 5050 difference: the same saved part, updated with designs whose geometry inputs are all the released ones."""
-import json, re, shutil, sys, tarfile, io, subprocess
+"""Saved extrusions of v0.5.7 updated with candidate designs, and new ones inserted with them. argv: work folder, group."""
+import io, json, shutil, subprocess, sys, tarfile
 from importlib.machinery import SourceFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
-ROOT = Path.cwd(); sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path.cwd()))
 L = SourceFileLoader("held_parts", "tools/held-parts"); held = module_from_spec(spec_from_loader("held_parts", L)); L.exec_module(held)
 rebuild, model = held.rebuild, held.model
 D = "vendors/misumi/hfs/extrusion/parametric/hfs-other-shapes"
-W = Path(sys.argv[1]).resolve(); old = W / "old"; old.mkdir(parents=True)
-tarfile.open(fileobj=io.BytesIO(subprocess.run(["git", "archive", "v0.5.7", D], capture_output=True, check=True).stdout)).extractall(old)
-R = "hfs-other-shapes.recipe.json"
-def profile(cmds):
-    i = next(i for i, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"].get("name") == "Profile5050")
-    return range(i, next(k for k in range(i, len(cmds)) if cmds[k]["command"] == "solid.extrude"))
-def variant(name, change):
-    f = W / name / "hfs-other-shapes"; shutil.copytree(old / D, f)
-    r = json.loads((f / R).read_text()); change(r["commands"]); (f / R).write_text(json.dumps(r)); return f
-def comment(c): c[0]["params"]["comment"] += " (control)"
-def as_text(c):          # the released numbers, written as expressions
-    comment(c)
-    def t(x): return f"{x!r} mm" if isinstance(x, (int, float)) else [t(y) for y in x] if isinstance(x, list) else x
-    for k in profile(c):
-        for key in ("points", "end", "through", "start"):
-            if key in c[k]["params"]: c[k]["params"][key] = t(c[k]["params"][key])
-def fresh(name, change):
-    f = W / name / "hfs-other-shapes"; shutil.copytree(ROOT / D, f)
-    r = json.loads((f / R).read_text()); change(r["commands"]); (f / R).write_text(json.dumps(r)); return f
-OLD = json.loads((old / D / R).read_text())["commands"]
-def old_profile(c):      # this release with the released 5050 sketch
-    for k, o in zip(profile(c), profile(OLD)): c[k] = OLD[o]
-def same_both(c):        # this release's 5050 sketch, both branches of every `if` with the released number
-    def t(x):
-        if isinstance(x, str) and (m := re.fullmatch(r"if\(ge\(shape_revision, 2\), (.+), (.+)\)", x)): return f"if(ge(shape_revision, 2), {m[2]}, {m[2]})"
-        return [t(y) for y in x] if isinstance(x, list) else {k: t(v) for k, v in x.items()} if isinstance(x, dict) else x
-    for k in profile(c): c[k] = t(c[k])
-sets = {"this-release": ROOT / D, "old-5050-sketch": fresh("o", old_profile), "both-branches-released": fresh("b", same_both)}
-for code in ("HFS6-5050-500", "KHFSB6-5050-4000"):
-    pkg = W / "pkg" / "hfs-other-shapes"; shutil.rmtree(pkg, ignore_errors=True); pkg.mkdir(parents=True)
-    rebuild.replace_contents(pkg, old / D); model.build_design(pkg, force=True)
-    s = W / f"{code}.sc"; rebuild.run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": code}}], save=s)
-    a = rebuild.measure(s); print(code, "inserted with v0.5.7", json.dumps(list(a.values())[0]), "| measured again equal:", a == rebuild.measure(s), flush=True)
-    for name, src in sets.items():
-        rebuild.replace_contents(pkg, src)
-        try: model.build_design(pkg, force=True)
-        except Exception as e: print("  ", name, "does not build:", str(e)[:300], flush=True); continue
-        t = W / f"{code}-{name.split()[0]}.sc"
-        try: rebuild.run([{"command": "component.update_links", "params": {}}], design=s, save=t); b = rebuild.measure(t)
-        except SystemExit as e: print("  ", name, "REFUSED:", str(e)[:500], flush=True); continue
-        print("  ", name, json.dumps(list(b.values())[0]), "->", rebuild.differences(a, b) or "unchanged", flush=True)
+W, group = Path(sys.argv[1]).resolve(), sys.argv[2]
+REFS = {"old": "v0.5.7", "release": "101d4ff6017d81266b71545f9cc11921d247a266", "fix": "fa191dba1a68064b3be093331745b8dfd319dfe0", "walls": "89cb8d44d1ba43dfdefa391c9d1beb909ea00315"}
+GROUPS = {"5050a": (["HFS6-5050-500", "KHFSB6-5050-4000"], ["fix", "walls"]), "5050b": (["HFS6-5050-400-LTP-RTP", "HFS6-5050-3990-TPW"], ["fix", "walls"]),
+          "walls": (["KHFS6-60120-4000", "KHFSB6-50100-4000", "KHFS6-606030-4000", "KEFS6-30300-4000"], ["release", "walls"])}
+codes, tries = GROUPS[group]; bad = 0
+def folder(ref):
+    f = W / ref
+    if not f.exists():
+        f.mkdir(parents=True); tarfile.open(fileobj=io.BytesIO(subprocess.run(["git", "archive", REFS[ref], D], capture_output=True, check=True).stdout)).extractall(f)
+    return f / D
+pkg = W / "pkg" / "hfs-other-shapes"
+def use(ref):
+    pkg.mkdir(parents=True, exist_ok=True); rebuild.replace_contents(pkg, folder(ref)); model.build_design(pkg, force=True)
+def insert(code, file): rebuild.run([{"command": "generator.insert", "params": {"generator": str(pkg), "code": code}}], save=file); return rebuild.measure(file)
+def attempt(what, f):
+    global bad
+    try: return f()
+    except (SystemExit, Exception) as e: bad += 1; print("FAIL", what, str(e)[:420], flush=True); return None
+def vol(m): return {k: round(v["volume_mm3"], 4) for k, v in m.items()}
+use("old"); before = {c: attempt(f"{c} insert v0.5.7", lambda: insert(c, W / f"{c}.sc")) for c in codes}; fresh = {}
+for ref in dict.fromkeys(["release", *tries]):
+    if attempt(f"build {ref}", lambda: use(ref) or 1) is None: continue
+    for c in codes:
+        if ref in tries and before[c]:
+            t = W / f"{c}-{ref}.sc"
+            now = attempt(f"{c} saved, {ref}", lambda: (rebuild.run([{"command": "component.update_links", "params": {}}], design=W / f"{c}.sc", save=t), rebuild.measure(t))[1])
+            if now: d = rebuild.differences(before[c], now); bad += bool(d); print("FAIL" if d else "ok  ", c, "saved,", ref, vol(now), d or "unchanged", flush=True)
+        new = attempt(f"{c} new, {ref}", lambda: insert(c, W / f"{c}-{ref}-new.sc"))
+        if new:
+            fresh[ref, c] = new; r = fresh.get(("release", c)); d = [x for x in rebuild.differences(r, new) if ref != "release"] if r else []
+            print("note" if d else "ok  ", c, "new,", ref, vol(new), d or "", flush=True)
+raise SystemExit(f"control: {bad} failed" if bad else 0)

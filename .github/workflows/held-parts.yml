@@ -15,13 +15,13 @@ on:
         default: "0.69.1"
 jobs:
   held:
-    name: saved parts ${{ matrix.shard }}
+    name: control ${{ matrix.ver }} ${{ matrix.shard }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     strategy:
       fail-fast: false
-      matrix: { shard: ["0.55.0", "0.57.0", "0.69.1"] }
+      matrix: { ver: ["0.55.0", "0.57.0", "0.69.1"], shard: ["5050a", "5050b", "walls"] }
     env:
-      SC_VER: ${{ matrix.shard }}
+      SC_VER: ${{ matrix.ver }}
       OLD_REF: ${{ inputs.old_ref }}
       CORRECTED: ${{ inputs.corrected }}
     steps:
@@ -36,4 +36,4 @@ jobs:
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: rebuild saved parts
-        run: python3 tools/control-5050.py "$RUNNER_TEMP/h50"
+        run: python3 tools/control-5050.py "$RUNNER_TEMP/h50" "${{ matrix.shard }}"
