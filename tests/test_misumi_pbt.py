@@ -151,6 +151,8 @@ class Model:
                     self.cyl('Housing', v['slot_w'] / 2, 2, [0, y + e * (v['slot_l'] - v['slot_w']) / 2, 0])
             elif 'tap_m' in v:
                 self.cyl('Housing', 4, 2, [0, y, 0])
+                for z in (0, v['thread_l']):
+                    self.circle('Housing', 4, y, z)
                 self.threads.append({'designation': v['tap_m'], 'axis': [0, 0, 1], 'axis_point': [0, y, 0], 'start': 0, 'end': v['thread_l']})
             else:
                 self.cyl('Housing', v['hole_d'] / 2, 2, [0, y, 0])
@@ -167,6 +169,11 @@ class Model:
             p[self.ax] = along
             out[name] = p
         self.edges[body].append(out)
+
+    def circle(self, body, radius, y, z):
+        """A full circle around an upright hole at (0, y)."""
+        near, far = [radius, y, z], [-radius, y, z]
+        self.edges[body].append({'start': list(near), 'mid': far, 'end': list(near)})
 
     def mirrored(self, axis):
         other = copy.deepcopy(self)
@@ -500,6 +507,34 @@ class Check(unittest.TestCase):
                 failed = Model(code, v).mirrored(axis).failed(code)
                 self.assertTrue(any(f.startswith('S bearing center') for f in failed), failed)
                 self.assertTrue(any(f.startswith('set screws in the collar') for f in failed), failed)
+
+    def test_the_left_right_mirror_image_fails(self):
+        """The second set screw is to the lower left seen from the collar; to the lower right is another part."""
+        for code, v in PRINTED.items():
+            if code.startswith(('PBR', 'HBR')):
+                continue                                                            # one screw, straight up: no left or right
+            with self.subTest(code=code):
+                failed = Model(code, v).mirrored(0 if code.startswith('HB') else 1).failed(code)
+                self.assertIn('set screws to the lower left seen from the collar', failed)
+
+    def test_set_screws_turned_away_from_the_drawn_directions_fail(self):
+        for code, v in PRINTED.items():
+            model = Model(code, v)
+            up = 1 if code.startswith('HB') else 2
+            for thread in model.threads:
+                thread['axis'][up] *= -1
+            with self.subTest(code=code):
+                self.assertIn('set screws straight up (away from the base, or toward an ear)', model.failed(code))
+
+    def test_a_base_hole_through_the_shaft_bore_or_shallow_fails(self):
+        for top in (30.2, 11):
+            model = Model('PDB20', PRINTED['PDB20'])
+            for edge in model.edges['Housing']:
+                if edge['start'][2] == 12:
+                    for point in edge.values():
+                        point[2] = top
+            with self.subTest(top=top):
+                self.assertEqual(model.failed('PDB20'), [f'base hole at y {s}: closed below the shaft bore, at least l deep' for s in '-+'])
 
     def test_threads_of_the_wrong_size_place_or_number_fail(self):
         for code, change, row in (('PBT15', lambda t: t[0].update(designation='M4x0.7'), 'set screw thread M4x0.5'),

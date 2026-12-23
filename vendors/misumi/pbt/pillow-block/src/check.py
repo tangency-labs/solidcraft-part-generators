@@ -123,6 +123,11 @@ def _screws(rows, part, threads, axis, place, center, high, src):
               ", ".join(sorted({str(t.get("designation")) for t in screws})))
     rows.true(f"set screws in the collar (+{AXES[axis]} of the bearing center)", None not in (center, high) and bool(screws)
               and all(center < t["axis_point"][axis] < high for t in screws), src)
+    # as seen from the collar: (right, up) is (y, z) on a pillow block and (x, y) on a flange
+    up = [v for v in outward if abs(v[0]) < TOL and v[1] > TOL]
+    rows.eq("set screws straight up (away from the base, or toward an ear)", 1, len(up), src)
+    if part.screws == 2:
+        rows.eq("set screws to the lower left seen from the collar", 1, sum(v[0] < -TOL and v[1] < -TOL for v in outward), src)
     if part.screws == 2 and part.page == "1050":
         angle = None
         if len(outward) == 2 and all(math.hypot(*v) > TOL for v in outward):
@@ -157,8 +162,16 @@ def _slots(rows, part, faces, src):
         rows.num(f"{name}: x", 0, max((c["origin"][0] for c in ends), key=abs, default=None), TOL, src)
 
 
-def _tapped(rows, part, threads, src):
-    """PDB: tapped holes that open at the base."""
+def _tapped(rows, part, threads, faces, edges, src):
+    """PDB: tapped holes that open at the base only."""
+    bores = [c for c in along(faces, 2) if abs(c["origin"][1]) > TOL]
+    rows.eq("2-M holes in the base", 2, len(bores), src)
+    for hole, sign in zip(sorted(bores, key=lambda c: c["origin"][1]) if len(bores) == 2 else (None, None), (-1, 1)):
+        name = f"base hole at y {'+' if sign > 0 else '-'}"
+        levels = rings(edges, 2, hole["origin"], hole["radius"]) if hole else []
+        rows.num(f"{name}: opens at the base", 0, min(levels, default=None), TOL, src)
+        rows.true(f"{name}: closed below the shaft bore, at least l deep", bool(levels)
+                  and part.thread_l - TOL < max(levels) < part.height_h - part.d / 2, src, f"{max(levels):g}" if levels else "")
     rows.eq("2-M threads in the base", 2, len(threads), src)
     for t, sign in zip(sorted(threads, key=lambda t: t["axis_point"][1]) if len(threads) == 2 else (None, None), (-1, 1)):
         name = f"base thread at y {'+' if sign > 0 else '-'}"
@@ -198,7 +211,8 @@ NEVER = (("cast contour, fillets, recesses and grease nipple", "not printed"),
          ("tap drill diameters and thread form", "not printed; cosmetic threads"))
 EXTRA = {"ring": (("through hole of the eccentric ring", "left out, no size printed"),),
          "p1051": (("angle between the set screws", "drawn 135 degrees, not printed"),),
-         "PDB": (("drill runout behind the base threads", "left out, no size printed"),)}
+         "PDB": (("drill runout behind the base threads", "left out, no size printed"),),
+         "slot": (("shape of the slot ends", "no view from above; round ends assumed"),)}
 
 
 def evaluate(part, measurement, faces, edges, threads):
@@ -212,12 +226,12 @@ def evaluate(part, measurement, faces, edges, threads):
     axis, place, center, high = _bearing(rows, part, faces, edges, src)
     rest = _screws(rows, part, threads, axis, place, center, high, src)
     if part.part_type == "PDB":
-        _tapped(rows, part, rest, src)
+        _tapped(rows, part, rest, faces["Housing"], edges["Housing"], src)
     else:
         rows.eq("other threads", 0, len(rest), src)
         (_slots if part.design == "pbt-slotted" else _holes)(rows, part, faces["Housing"], src)
     extra = EXTRA["ring"] if part.eccentric else EXTRA["p1051"] if part.page == "1051" else ()
-    for name, why in NEVER + extra + EXTRA.get(part.part_type, ()):
+    for name, why in NEVER + extra + EXTRA.get(part.part_type, ()) + (EXTRA["slot"] if part.design == "pbt-slotted" else ()):
         rows.rows.append((GAP, name, why, "-", "", src, "appearance, approximate; never checked"))
     return rows
 
