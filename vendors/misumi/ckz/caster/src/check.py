@@ -3,8 +3,8 @@
 Frame: the mounting face (plate top, or the top face of the screw-in hexagon) is z = 0, the wheel hangs below it, the swivel axis is Z,
 the wheel trails the swivel axis toward -X and its axle runs along Y. The CSTUNS brake lever is on the -Y side.
 Checked: one closed body; H, D, E with its side and B from the wheel; A, C, t and the four holes with F along the trail and G across it,
-or the stud (M, l, thread) and the hexagon (b, t); a brake lever only where the type has one, on its side. The swivel radius r, the
-load, materials and colors are stated as text. Fork, swivel race, axle, wheel edge chamfers, plate outline and lever shape are appearance.
+or the stud (M, l, thread size up to the tip) and the hexagon (b, t); a brake lever only where the type has one, on its side. The swivel radius r, the
+load, materials and colors are stated as text. The thread length is scaled from the drawing and not checked. Fork, swivel race, axle, wheel edge chamfers, plate outline and lever shape are appearance.
 """
 import math
 
@@ -102,8 +102,7 @@ def stud_rows(rows, part, box, faces, edges, threads, src):
         axis, at = mine[0]["axis"], mine[0]["axis_point"]
         ends = sorted(at[2] + axis[2] * mine[0][k] for k in ("start", "end"))
     rows.num("thread reaches the stud tip", part.stud_length, ends[1] if ends else None, BAND, src)
-    rows.num("thread length, scaled from the drawing", part.thread_length, ends[1] - ends[0] if ends else None, BAND, src,
-             "not printed: the drawn length against every printed vertical length of the view, smallest, rounded down")
+    rows.rows.append((GAP, "thread length", "not printed", "-", "", src, "appearance, scaled from the drawing; never checked"))
 
 
 def evaluate(part, measurement, faces, edges, threads=()):

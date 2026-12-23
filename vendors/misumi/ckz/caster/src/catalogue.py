@@ -74,11 +74,42 @@ def printed_wheels(key):
     return str(SIZES[key]["wheels"]).split("|")
 
 
-def thread_length(typ, height, length, t):
-    """The drawn thread scaled against every printed vertical length of its view; the smallest, rounded down to 0.1 mm."""
-    drawn = DRAWING[f"{typ}_thread"]
-    low = min(drawn * value / DRAWING[f"{typ}_{letter}"] for letter, value in (("H", height), ("l", length), ("t", t)))
-    return math.floor(10 * low + 1e-9) / 10
+# printed lengths that run up the figure, and those that run along the trail or the axle
+UP, ACROSS = ("H", "l", "t"), ("E", "D", "B", "b", "A", "C", "F", "G")
+
+
+def scale(typ, letters):
+    """mm per page point: the smallest over every printed length of the type's figure among `letters`, for every size."""
+    rows = [r for r in SIZES.values() if r["type"] == typ]
+    return min(float(r[k] or r[{"C": "A", "G": "F"}[k]]) / DRAWING[f"{typ}_{k}"]
+               for k in letters if f"{typ}_{k}" in DRAWING for r in rows)
+
+
+def scaled(typ, name, letters=ACROSS):
+    """A length the page does not print: the drawn one at the smallest scale, rounded down to 0.1 mm."""
+    return math.floor(10 * DRAWING[f"{typ}_{name}"] * scale(typ, letters) + 1e-9) / 10
+
+
+def thread_length(typ):
+    return scaled(typ, "thread", UP)
+
+
+def appearance(key):
+    """The design's unprinted lengths for one size, all appearance: scaled from the type's figure. The wheel edge is
+    the drawn corner, or the smallest chamfer that keeps the wheel inside the printed swivel radius when that is more."""
+    row = SIZES[key]
+    typ = row["type"]
+    up = ["race_h", "crown_h"] + (["lever_h"] if f"{typ}_lever_h" in DRAWING else [])
+    across = ["race_d", "wall", "gap", "lug", "axle_d", "head_h", "head_d"]
+    across += [n for n in ("lever_x", "lever_t", "pedal_y", "pedal_x") if f"{typ}_{n}" in DRAWING]
+    out = {n: scaled(typ, n, UP) for n in up} | {n: scaled(typ, n) for n in across}
+    edge = scaled(typ, "corner", UP + ACROSS)
+    if row["r"] not in ("", None):
+        trail, half, r = float(row["E"]) + float(row["D"]) / 2, float(row["B"]) / 2, float(row["r"])
+        forced = max(half - math.sqrt(r * r - trail * trail), trail - math.sqrt(r * r - half * half))
+        edge = max(edge, math.ceil(10 * forced - 1e-9) / 10)
+    out["edge"] = edge
+    return out
 
 
 def near(typ, d, wheel):
@@ -155,7 +186,7 @@ def _caster(typ, d, wheel):
         pitch=(float(row["F"]), float(row["G"] or row["F"])) if plate else None,
         hole=float(row["d"]) if plate else None, plate_t=t if plate else None,
         stud=None if plate else int(row["M"]), stud_length=None if plate else float(row["l"]),
-        thread_length=None if plate else thread_length(typ, height, float(row["l"]), t),
+        thread_length=None if plate else thread_length(typ),
         nut_b=None if plate else float(row["b"]), nut_t=None if plate else t,
         brake=kind["brake"] == "yes", load=int(row["load"]), page=str(row["page"]), source=row["source"])
 

@@ -112,7 +112,7 @@ fn words(typ, number, wheel, color) {
     desc += ", 2019 US catalog p." + table("types", typ, "page").to_string();
     desc += ". Wheel " + table("wheels", wheel, "name").to_string() + " (" + color + ").";
     desc += " Overall height, offset, wheel diameter and width, stud and hexagon sizes are printed values; the thread length is scaled from the drawing.";
-    desc += " Fork, swivel race, axle, wheel edge chamfers and any brake lever are appearance, approximate.";
+    desc += " Fork, swivel race, axle, wheel edge chamfers and any brake lever are appearance, approximate, scaled from the drawing.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn props(typ, key, number, wheel) {

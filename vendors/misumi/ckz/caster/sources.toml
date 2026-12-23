@@ -56,7 +56,7 @@ source = ["S1"]
 source_text = "measured on the drawing"
 page = "3141 CSTUN and CSTUNS side views"
 status = "measured"
-note = "data/drawing.csv. The page does not print the thread length. The drawn length is scaled against each printed vertical dimension of the same view (H, l, t); the smallest result, rounded down to 0.1 mm, is drawn."
+note = "data/drawing.csv. The page does not print the thread length and draws one view per type, not one per size. The drawn length is scaled against every printed vertical dimension of that view (H, l, t) for every size of the type; the smallest result, rounded down to 0.1 mm, is drawn for all of them."
 
 [[dimension]]
 id = 6
@@ -67,3 +67,13 @@ source_text = "printed table"
 page = "3141 lower table and drawings"
 status = "published"
 note = "data/not_modeled.csv: the drawings dimension b and t, the table has no b or t column."
+
+[[dimension]]
+id = 7
+item = "Appearance lengths the page does not print: swivel race, fork, gap to the wheel, axle and heads, brake lever, wheel edge"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "3140 and 3141 drawings"
+status = "measured"
+note = "data/drawing.csv. Appearance, approximate, never checked: each drawn length at the smallest scale of the printed lengths of its figure (heights against H, l, t; widths against E, D, B, b, A, C, F, G), rounded down to 0.1 mm. The wheel edge is the drawn corner, or the smallest chamfer that keeps the wheel inside the printed r where that is more."

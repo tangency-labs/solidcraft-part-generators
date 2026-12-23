@@ -172,8 +172,23 @@ class Printed(unittest.TestCase):
 
     def test_thread_lengths_are_scaled_and_rounded_down(self):
         got = {(GEN.parse(c).part_type, GEN.parse(c).d): GEN.parse(c).thread_length for c in VALID if c.startswith('CS')}
-        self.assertEqual(got, {('CSTUN', 50): 25.0, ('CSTUN', 65): 30.0, ('CSTUN', 75): 32.7,
-                               ('CSTUNS', 50): 24.9, ('CSTUNS', 65): 30.0, ('CSTUNS', 75): 32.6})
+        # one drawing per type, so one length per type: the smallest over every size's printed H, l and t
+        self.assertEqual(got, {(typ, d): {'CSTUN': 25.0, 'CSTUNS': 24.9}[typ] for typ in ('CSTUN', 'CSTUNS') for d in (50, 65, 75)})
+
+    def test_appearance_lengths_are_scaled_from_the_figure(self):
+        # CKZJ: the smallest scale is the printed E 12 over its drawn 9.72; CSTUN: D 50 over 33.44; heights: H 74 over 43.26
+        self.assertEqual(cat.scaled('CKZJ', 'race_d'), math.floor(10 * 36.42 * 12 / 9.72) / 10)
+        self.assertEqual(cat.scaled('CSTUN', 'race_d'), math.floor(10 * 20.08 * 50 / 33.44) / 10)
+        self.assertEqual(cat.scaled('CSTUN', 'race_h', cat.UP), math.floor(10 * 3.33 * 74 / 43.26) / 10)
+        for design in ('plate-caster', 'screw-caster'):
+            for row in (c['params'] for c in recipe(design) if c['command'] == 'config.row'):
+                for name, value in cat.appearance(row['name']).items():
+                    self.assertEqual(float(row['values']['param:' + name]), value, (row['name'], name))
+
+    def test_the_wheel_edge_is_the_drawn_corner_unless_r_needs_more(self):
+        got = {k: cat.appearance(k)['edge'] for k in ('CKZJ50', 'CKZJ75', 'CKZJ100', 'CKZK50', 'CSTUN50A', 'CSTUN65A', 'CSTUNS75B')}
+        self.assertEqual(got, {'CKZJ50': 3.5, 'CKZJ75': 7.8, 'CKZJ100': 7.2, 'CKZK50': 3.0, 'CSTUN50A': 3.8, 'CSTUN65A': 2.0,
+                               'CSTUNS75B': 1.9})
 
     def test_every_printed_size_and_wheel_is_built(self):
         self.assertEqual(sorted(VALID), sorted(f'{k}-{w}' for k in cat.SIZES for w in cat.printed_wheels(k)))
@@ -235,8 +250,10 @@ class Shape(unittest.TestCase):
 
     def test_the_thread_is_checked(self):
         measurement, faces, edges, threads = built('CSTUN65B-R')
-        name = 'thread length, scaled from the drawing'
-        self.assertIn(name, failed('CSTUN65B-R', (measurement, faces, edges, [dict(threads[0], end=40)])))
+        short = (measurement, faces, edges, [dict(threads[0], start=1)])
+        self.assertIn('thread reaches the stud tip', failed('CSTUN65B-R', short))
+        # the scaled length is appearance: listed, never checked
+        self.assertEqual(failed('CSTUN65B-R', (measurement, faces, edges, [dict(threads[0], end=5)])), set())
         self.assertIn('one M16 thread on the stud', failed('CSTUN65B-R', (measurement, faces, edges, [])))
         self.assertIn('one M16 thread on the stud', failed('CSTUN65B-R', (measurement, faces, edges, [dict(threads[0], designation='M12')])))
 

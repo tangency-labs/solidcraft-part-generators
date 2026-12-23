@@ -24,7 +24,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Casters, Super Heavy Load / Low Profile and Screw Fit | https://us.misumi-ec.com/pdf/fa/2019/2019_US_3140.pdf | 3140 (left page of the PDF) and 3141 (right page); no later edition of this file (_001, _002) is published |
 
-6 cited rows (1 labelled, 1 measured, 4 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+7 cited rows (1 labelled, 2 measured, 4 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -34,17 +34,18 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 4 | Body material, surface treatment, seal, bearings and wheel material with color |  | S1 | 3140 and 3141 tables beside the drawings | published |
 | 5 | Thread length on the CSTUN and CSTUNS stud, scaled from each type's own side view |  | S1 | 3141 CSTUN and CSTUNS side views | measured |
 | 6 | Types CLTUN and CLTUNS |  | S1 | 3141 lower table and drawings | published |
+| 7 | Appearance lengths the page does not print: swivel race, fork, gap to the wheel, axle and heads, brake lever, wheel edge |  | S1 | 3140 and 3141 drawings | measured |
 
 Data tables (every row cites a source id and page):
 
-- `data/drawing.csv`: 8 rows
+- `data/drawing.csv`: 97 rows
 - `data/not_modeled.csv`: 2 rows
 - `data/plate.csv`: 11 rows
 - `data/screw.csv`: 12 rows
 - `data/types.csv`: 5 rows
 - `data/wheels.csv`: 5 rows
 
-Sources hash: `sha256:01b122f7b406ac6d2a7654efb1ac2a65b5252bf9a6407d40407fe0980686cb6c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:43851910b2cf19ae17fe0403b7637953482cba8e5ba186566a63d05dceaca59f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,9 +62,9 @@ Sources hash: `sha256:01b122f7b406ac6d2a7654efb1ac2a65b5252bf9a6407d40407fe09806
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The outline of the mounting plate (drawn as a plain A x C rectangle; the corner radius and the notched outline of the fixed CKZK plate are not dimensioned), the fork (its width, wall, shape and the gap to the wheel), the swivel race, the axle, its heads and nuts are appearance, approximate.
-- The wheel edges are chamfered by B/5, appearance, so that the wheel stays inside the printed swivel radius; the tread profile, hub, bearings and seals are not modeled.
+- Every unprinted length is appearance, approximate, scaled from the figure of its type at the smallest scale of its printed lengths and rounded down to 0.1 mm. The wheel edges are chamfered by the drawn corner radius, or by more where the wheel needs it to stay inside the printed swivel radius (CKZJ75, CKZJ80, CKZJ100, CSTUN50, CSTUN75); the tread profile, hub, bearings and seals are not modeled.
 - The CSTUNS brake lever is appearance, approximate: the page shows it and its side but no size; its position (released or locked) is not stated. The CKZ and CGZJ tabs on the fork are not modeled.
-- The thread length on the CSTUN and CSTUNS stud is not printed: it is scaled from each type's own side view (the drawn length against every printed vertical length, the smallest, rounded down to 0.1 mm). The chamfer at the stud tip and the short neck at the hexagon are left out.
+- The thread length on the CSTUN and CSTUNS stud is not printed: it is scaled from each type's own side view (the drawn length against every printed vertical length of every size, the smallest, rounded down to 0.1 mm: one length for CSTUN, 25 mm, and one for CSTUNS, 24.9 mm). The chamfer at the stud tip and the short neck at the hexagon are left out.
 - The swivel radius r, the allowable load, materials, surface treatment and wheel color are stated as text and are never checked. The mass is left out.
 - CLTUN and CLTUNS (2019 US catalog p.3141) are refused as not modeled: their drawings dimension b and t, but the table gives neither.
 
@@ -74,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ckz.caster",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:01b122f7b406ac6d2a7654efb1ac2a65b5252bf9a6407d40407fe0980686cb6c"
+  "sources_hash": "sha256:43851910b2cf19ae17fe0403b7637953482cba8e5ba186566a63d05dceaca59f"
 }
 ```
 

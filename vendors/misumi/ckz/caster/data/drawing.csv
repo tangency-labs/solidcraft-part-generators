@@ -1,9 +1,98 @@
 key,value,meaning,source,page,status
+CKZJ_H,58.38,"drawn length of the printed H on the CKZJ figure, page points",S1,3140,measured
+CKZJ_t,1.84,"drawn length of the printed t on the CKZJ figure, page points",S1,3140,measured
+CKZJ_E,9.72,"drawn length of the printed E on the CKZJ figure, page points",S1,3140,measured
+CKZJ_D,38.86,"drawn length of the printed D on the CKZJ figure, page points",S1,3140,measured
+CKZJ_B,20.73,"drawn length of the printed B on the CKZJ figure, page points",S1,3140,measured
+CKZJ_A,48.55,"drawn length of the printed A on the CKZJ figure, page points",S1,3140,measured
+CKZJ_F,39.07,"drawn length of the printed F on the CKZJ figure, page points",S1,3140,measured
+CKZJ_C,41.57,"drawn length of the printed C on the CKZJ figure, page points",S1,3140,measured
+CKZJ_G,32.61,"drawn length of the printed G on the CKZJ figure, page points",S1,3140,measured
+CKZJ_race_d,36.42,"drawn swivel race diameter, page points",S1,3140,measured
+CKZJ_race_h,5.42,"drawn swivel race height, page points",S1,3140,measured
+CKZJ_crown_h,6.31,"drawn fork crown height, page points",S1,3140,measured
+CKZJ_wall,2.13,"drawn fork wall thickness, page points",S1,3140,measured
+CKZJ_gap,1.00,"drawn gap from a wheel side face to the fork, page points",S1,3140,measured
+CKZJ_lug,9.53,"drawn half width of a fork side at the axle, page points",S1,3140,measured
+CKZJ_axle_d,9.10,"drawn axle diameter, page points",S1,3140,measured
+CKZJ_head_h,4.29,"drawn axle head thickness, page points",S1,3140,measured
+CKZJ_head_d,9.23,"drawn axle head diameter, page points",S1,3140,measured
+CKZJ_corner,2.90,"drawn wheel edge corner radius, page points",S1,3140,measured
+CKZK_H,42.60,"drawn length of the printed H on the CKZK figure, page points",S1,3140,measured
+CKZK_t,1.41,"drawn length of the printed t on the CKZK figure, page points",S1,3140,measured
+CKZK_D,28.40,"drawn length of the printed D on the CKZK figure, page points",S1,3140,measured
+CKZK_B,21.10,"drawn length of the printed B on the CKZK figure, page points",S1,3140,measured
+CKZK_A,44.26,"drawn length of the printed A on the CKZK figure, page points",S1,3140,measured
+CKZK_F,34.30,"drawn length of the printed F on the CKZK figure, page points",S1,3140,measured
+CKZK_C,47.66,"drawn length of the printed C on the CKZK figure, page points",S1,3140,measured
+CKZK_G,34.34,"drawn length of the printed G on the CKZK figure, page points",S1,3140,measured
+CKZK_race_d,36.93,"drawn swivel race diameter, page points",S1,3140,measured
+CKZK_race_h,2.11,"drawn swivel race height, page points",S1,3140,measured
+CKZK_crown_h,1.41,"drawn fork crown height, page points",S1,3140,measured
+CKZK_wall,1.41,"drawn fork wall thickness, page points",S1,3140,measured
+CKZK_gap,0.88,"drawn gap from a wheel side face to the fork, page points",S1,3140,measured
+CKZK_lug,8.55,"drawn half width of a fork side at the axle, page points",S1,3140,measured
+CKZK_axle_d,8.07,"drawn axle diameter, page points",S1,3140,measured
+CKZK_head_h,3.74,"drawn axle head thickness, page points",S1,3140,measured
+CKZK_head_d,8.35,"drawn axle head diameter, page points",S1,3140,measured
+CKZK_corner,1.75,"drawn wheel edge corner radius, page points",S1,3140,measured
+CGZJ_H,41.16,"drawn length of the printed H on the CGZJ figure, page points",S1,3140,measured
+CGZJ_t,0.89,"drawn length of the printed t on the CGZJ figure, page points",S1,3140,measured
+CGZJ_E,6.65,"drawn length of the printed E on the CGZJ figure, page points",S1,3140,measured
+CGZJ_D,31.22,"drawn length of the printed D on the CGZJ figure, page points",S1,3140,measured
+CGZJ_B,19.95,"drawn length of the printed B on the CGZJ figure, page points",S1,3140,measured
+CGZJ_A,41.62,"drawn length of the printed A on the CGZJ figure, page points",S1,3140,measured
+CGZJ_F,32.48,"drawn length of the printed F on the CGZJ figure, page points",S1,3140,measured
+CGZJ_C,41.54,"drawn length of the printed C on the CGZJ figure, page points",S1,3140,measured
+CGZJ_G,32.35,"drawn length of the printed G on the CGZJ figure, page points",S1,3140,measured
+CGZJ_race_d,30.38,"drawn swivel race diameter, page points",S1,3140,measured
+CGZJ_race_h,3.44,"drawn swivel race height, page points",S1,3140,measured
+CGZJ_crown_h,3.80,"drawn fork crown height, page points",S1,3140,measured
+CGZJ_wall,1.25,"drawn fork wall thickness, page points",S1,3140,measured
+CGZJ_gap,0.42,"drawn gap from a wheel side face to the fork, page points",S1,3140,measured
+CGZJ_lug,7.47,"drawn half width of a fork side at the axle, page points",S1,3140,measured
+CGZJ_axle_d,7.35,"drawn axle diameter, page points",S1,3140,measured
+CGZJ_head_h,2.44,"drawn axle head thickness, page points",S1,3140,measured
+CGZJ_head_d,8.55,"drawn axle head diameter, page points",S1,3140,measured
+CGZJ_corner,2.27,"drawn wheel edge corner radius, page points",S1,3140,measured
+CSTUN_H,43.26,"drawn length of the printed H on the CSTUN figure, page points",S1,3141,measured
+CSTUN_l,15.62,"drawn length of the printed l on the CSTUN figure, page points",S1,3141,measured
+CSTUN_t,1.78,"drawn length of the printed t on the CSTUN figure, page points",S1,3141,measured
+CSTUN_E,12.49,"drawn length of the printed E on the CSTUN figure, page points",S1,3141,measured
+CSTUN_D,33.44,"drawn length of the printed D on the CSTUN figure, page points",S1,3141,measured
+CSTUN_B,11.15,"drawn length of the printed B on the CSTUN figure, page points",S1,3141,measured
+CSTUN_b,9.36,"drawn length of the printed b on the CSTUN figure, page points",S1,3141,measured
+CSTUN_race_d,20.08,"drawn swivel race diameter, page points",S1,3141,measured
+CSTUN_race_h,3.33,"drawn swivel race height, page points",S1,3141,measured
+CSTUN_crown_h,3.48,"drawn fork crown height, page points",S1,3141,measured
+CSTUN_wall,1.02,"drawn fork wall thickness, page points",S1,3141,measured
+CSTUN_gap,1.56,"drawn gap from a wheel side face to the fork, page points",S1,3141,measured
+CSTUN_lug,4.81,"drawn half width of a fork side at the axle, page points",S1,3141,measured
+CSTUN_axle_d,3.57,"drawn axle diameter, page points",S1,3141,measured
+CSTUN_head_h,0.67,"drawn axle head thickness, page points",S1,3141,measured
+CSTUN_head_d,5.35,"drawn axle head diameter, page points",S1,3141,measured
+CSTUN_corner,1.34,"drawn wheel edge corner radius, page points",S1,3141,measured
 CSTUN_thread,14.62,"drawn thread length from the stud tip to the end of the straight thread lines, page points",S1,3141,measured
-CSTUN_H,43.26,"drawn H in the same view, page points",S1,3141,measured
-CSTUN_l,15.62,"drawn l in the same view, page points",S1,3141,measured
-CSTUN_t,1.78,"drawn t in the same view, page points",S1,3141,measured
+CSTUNS_H,41.14,"drawn length of the printed H on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_l,14.85,"drawn length of the printed l on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_t,1.70,"drawn length of the printed t on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_E,11.88,"drawn length of the printed E on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_D,31.80,"drawn length of the printed D on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_B,10.60,"drawn length of the printed B on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_b,8.81,"drawn length of the printed b on the CSTUNS figure, page points",S1,3141,measured
+CSTUNS_race_d,19.09,"drawn swivel race diameter, page points",S1,3141,measured
+CSTUNS_race_h,3.08,"drawn swivel race height, page points",S1,3141,measured
+CSTUNS_crown_h,3.54,"drawn fork crown height, page points",S1,3141,measured
+CSTUNS_wall,0.96,"drawn fork wall thickness, page points",S1,3141,measured
+CSTUNS_gap,1.50,"drawn gap from a wheel side face to the fork, page points",S1,3141,measured
+CSTUNS_lug,4.46,"drawn half width of a fork side at the axle, page points",S1,3141,measured
+CSTUNS_axle_d,3.40,"drawn axle diameter, page points",S1,3141,measured
+CSTUNS_head_h,0.64,"drawn axle head thickness, page points",S1,3141,measured
+CSTUNS_head_d,5.09,"drawn axle head diameter, page points",S1,3141,measured
+CSTUNS_corner,1.27,"drawn wheel edge corner radius, page points",S1,3141,measured
 CSTUNS_thread,13.89,"drawn thread length from the stud tip to the end of the straight thread lines, page points",S1,3141,measured
-CSTUNS_H,41.14,"drawn H in the same view, page points",S1,3141,measured
-CSTUNS_l,14.85,"drawn l in the same view, page points",S1,3141,measured
-CSTUNS_t,1.70,"drawn t in the same view, page points",S1,3141,measured
+CSTUNS_lever_x,31.70,"drawn brake lever length along the trail, page points",S1,3141,measured
+CSTUNS_lever_h,17.11,"drawn brake lever plate height, page points",S1,3141,measured
+CSTUNS_lever_t,0.85,"drawn brake lever plate thickness, page points",S1,3141,measured
+CSTUNS_pedal_y,10.63,"drawn brake pedal reach out from the fork, page points",S1,3141,measured
+CSTUNS_pedal_x,7.46,"drawn brake pedal length along the trail, page points",S1,3141,measured

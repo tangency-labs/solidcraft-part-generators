@@ -15,7 +15,16 @@ hole_d = 'd'
 plate_t = 't'
 offset_e = "E if E != '' else 0"
 [rows.unchecked]
-race_d = "appearance: the swivel race has no printed size"
+race_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+race_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+crown_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+wall = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+gap = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lug = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+axle_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+edge = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
 
 [[rows]]
 designs = ["screw-caster"]
@@ -31,4 +40,18 @@ stud_l = 'l'
 nut_b = 'b'
 nut_t = 't'
 [rows.unchecked]
-race_d = "appearance: the swivel race has no printed size"
+race_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+race_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+crown_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+wall = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+gap = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lug = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+axle_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+head_d = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+edge = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_x = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_h = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+lever_t = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+pedal_y = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
+pedal_x = "appearance: not printed, scaled from the drawing (data/drawing.csv)"
