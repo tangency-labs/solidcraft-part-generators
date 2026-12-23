@@ -1,0 +1,611 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HBKUS5",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg",
+    "expression": "51",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_t",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "14",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_1",
+    "expression": "41",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_at",
+    "expression": "12",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "core_d",
+    "expression": "4.2",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cav_off",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cav_k",
+    "expression": "35",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "web_k",
+    "expression": "40",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_w",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_h",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "0.4",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_l",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_c",
+    "expression": "0.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_k",
+    "expression": "2.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Extruded bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ProfileSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "leg",
+      0
+     ],
+     [
+      "leg",
+      "leg_t"
+     ],
+     [
+      "web_k-leg_t",
+      "leg_t"
+     ],
+     [
+      "leg_t",
+      "web_k-leg_t"
+     ],
+     [
+      "leg_t",
+      "leg"
+     ],
+     [
+      0,
+      "leg"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "name": "Profile",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "CavitySection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "cav_off",
+      "cav_off"
+     ],
+     [
+      "cav_k-cav_off",
+      "cav_off"
+     ],
+     [
+      "cav_off",
+      "cav_k-cav_off"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "name": "Cavity",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "width",
+    "width": "boss_at-cav_off+1",
+    "height": "boss_at-cav_off+1",
+    "corner": [
+     "-(width/2)",
+     "cav_off-1",
+     "cav_off-1"
+    ],
+    "operation": "add",
+    "name": "BossNeck"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "boss_d",
+    "height": "width",
+    "base": [
+     "-(width/2)",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "add",
+    "name": "Boss"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "TabSection",
+    "offset": "-(tab_w/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "leg",
+      0.5
+     ],
+     [
+      "leg",
+      "-rib_h"
+     ],
+     [
+      "leg-tab_c",
+      "-tab_h"
+     ],
+     [
+      "leg-tab_l+tab_c",
+      "-tab_h"
+     ],
+     [
+      "leg-tab_l",
+      "-rib_h"
+     ],
+     [
+      "tab_k",
+      "-rib_h"
+     ],
+     [
+      "tab_k-tab_c",
+      "-tab_h"
+     ],
+     [
+      0.2,
+      "-tab_h"
+     ],
+     [
+      "-tab_h",
+      0.2
+     ],
+     [
+      "-tab_h",
+      "tab_k-tab_c"
+     ],
+     [
+      "-rib_h",
+      "tab_k"
+     ],
+     [
+      "-rib_h",
+      "leg-tab_l"
+     ],
+     [
+      "-tab_h",
+      "leg-tab_l+tab_c"
+     ],
+     [
+      "-tab_h",
+      "leg-tab_c"
+     ],
+     [
+      "-rib_h",
+      "leg"
+     ],
+     [
+      0.5,
+      "leg"
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "tab_w",
+    "name": "Tabs",
+    "operation": "add",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "BossSlotSection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "boss_at",
+      "boss_at"
+     ],
+     [
+      "boss_at+7.7274066",
+      "boss_at+2.0705524"
+     ],
+     [
+      "boss_at+2.0705524",
+      "boss_at+7.7274066"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "name": "BossSlot",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "core_d",
+    "height": "width+2",
+    "base": [
+     "-(width/2)-1",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "BossHole",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     0,
+     "at_1",
+     -2
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FootHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     0,
+     -2,
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UprightHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "leg",
+     "leg_t",
+     "width",
+     "hole_d",
+     "at_1",
+     "boss_at",
+     "core_d",
+     "boss_d",
+     "cav_off",
+     "cav_k",
+     "web_k",
+     "tab_w",
+     "tab_h",
+     "rib_h",
+     "tab_l",
+     "tab_c",
+     "tab_k"
+    ],
+    "features": [
+     "Tabs"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBKUS5",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:at_1": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9",
+     "param:cav_off": "5",
+     "param:cav_k": "35",
+     "param:web_k": "40",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBKUSB5",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:at_1": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9",
+     "param:cav_off": "5",
+     "param:cav_k": "35",
+     "param:web_k": "40",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLUS5",
+    "values": {
+     "param:leg": "51",
+     "param:leg_t": "9",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:at_1": "41",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9",
+     "param:cav_off": "5",
+     "param:cav_k": "35",
+     "param:web_k": "40",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true
+    }
+   }
+  }
+ ]
+}

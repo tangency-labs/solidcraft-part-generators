@@ -1,0 +1,40 @@
+HBLTS5
+HBLTS5-SET
+HBLTS5-C
+HBLTS5-4
+HBLTS5-4-SEC
+NBLTS5
+HBLTSB5
+HBLTSB5-SEP
+CHBLTS5-SSP
+HBLTV5
+HBLTVB5-C
+HBKTST5
+HBKTS5
+HBKTS5-C
+HBKTSB5-SEU
+HBLTH5
+HBLTHB5
+HBLTSW5
+HBLTSW5-SSP
+HBLTVW5
+HBLTF5
+HBKUS5
+HBKUSB5
+HBLUS5
+HBLUS5-C
+!HBLTS  # did you mean
+!HBKTS  # did you mean
+!HBLTF-SET  # did you mean
+!HBLTS54  # did you mean
+!HBLTS5C  # did you mean
+!NBLTS5-4  # prints the -4 form
+!HBLTSB5-4  # prints the -4 form
+!NBLTS5-SET  # no alteration is printed
+!NBLTS5-C  # no alteration is printed
+!HBLTSB5-C  # not one printed alteration code
+!HBLTSB5-SST  # not one printed alteration code
+!HBKTST5-C  # not one printed alteration code
+!HBKUSB5-C  # not one printed alteration code
+!HBLTSW5-SEC  # not one printed alteration code
+!HBLTS5-SET-C  # not one printed alteration code

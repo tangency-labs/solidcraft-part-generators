@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "268316031077c7439bf5a6910a318f42b23f5306d8869ad4c02eef51679ecb04"
+catalogue = "MISUMI FA catalog 2019 US: Extruded Brackets for 1 Slot, HFS5 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2696.pdf"
+pages = "2696 (left page of the PDF) and 2697 (right page)"
+
+[[dimension]]
+id = 1
+item = "Legs, thickness, width, hole positions and diameters, boss hole of the one-slot brackets"
+value = "35/37/57, 5, 12/14/19, 25 or 30 and 50, dia 5.5 (4.5 on HBLTS5-4), 12, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2696 and 2697 isometrics"
+status = "labelled"
+note = "data/thick.csv."
+
+[[dimension]]
+id = 2
+item = "HBLTH5 and HBLTHB5 hole axis across the width"
+value = "5 from one side face, 7 from the other"
+source = ["S1"]
+source_text = "drawing label"
+page = "2697 Eccentric Brackets isometric"
+status = "labelled"
+note = "The 5 is on the side away from the drawn end face: +X in the frame of src/check.py. Both legs: the foot hole is drawn at the same place as the upright hole."
+
+[[dimension]]
+id = 3
+item = "HBKUS5 and HBLUS5 legs, width, thickness, holes and boss hole"
+value = "51, 14, 9, 41, dia 5.5, 12, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2696 isometrics"
+status = "labelled"
+note = "data/ultra.csv."
+
+[[dimension]]
+id = 4
+item = "Tabs of HBKTST5, HBKTS5, HBKTSB5, HBKUS5 and HBKUSB5"
+value = "width 6, 1 and 0.4 proud"
+source = ["S1"]
+source_text = "drawing label"
+page = "2696 isometrics and section views"
+status = "labelled"
+note = "The strip between the end tabs is 0.4 proud and the tabs 1, both from the face the legs are measured from, as the section view dimensions them."
+
+[[dimension]]
+id = 5
+item = "Tab lengths and chamfers"
+value = "3, 0.6, 2.6"
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2696 section views"
+status = "measured"
+note = "The section views are to scale with their printed 1 and 0.4 and with the leg lengths of the isometrics."
+
+[[dimension]]
+id = 6
+item = "Ramp, boss diameter and slot opening of the thick brackets"
+value = "ramp 16.8 to 21.8, boss 9.4"
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2696 section view of HBKTS5 and the profile faces of the isometrics"
+status = "measured"
+note = "Each figure: the profile face unprojected from the vector drawing with its printed leg lengths, rounded down. HBKTSB5 and HBKTST5 share the HBKTS5 figure; black, clear and material variants share the figure of their anodized type."
+
+[[dimension]]
+id = 7
+item = "Web, cavity and boss of HBKUS5 and HBLUS5"
+value = "diagonal 40, cavity 5 and 35, boss 9"
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2696 section view of HBKUS5 and the HBLUS5 isometric"
+status = "measured"
+note = "The diagonal is read on both figures; the cavity and boss of HBLUS5 are read from the HBKUS5 section, which the HBLUS5 isometric draws alike."
+
+[[dimension]]
+id = 8
+item = "Mass, applicable screws and nuts, allowable load, material, surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2696 and 2697 tables"
+status = "published"
+note = "data/types.csv. No material is printed for HBLTV5 and HBLTVB5."
+
+[[dimension]]
+id = 9
+item = "Alteration codes and the brackets they apply to"
+value = "C, SET, SST, SEU, SSU, SEP, SSP, SEC"
+source = ["S1"]
+source_text = "printed table"
+page = "2697 alteration tables"
+status = "published"
+note = "NBLTS5 is in neither table. HBLTSB5, HBKTST5, HBKTSB5 and HBKUSB5 are not listed for C."
