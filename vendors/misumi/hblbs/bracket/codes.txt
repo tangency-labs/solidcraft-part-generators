@@ -1,0 +1,19 @@
+# One code per line; !CODE must be refused.
+HBLBS5
+SHBLBS5
+HBLBSL5
+SHBLBSL5
+HBLPBS5
+HABLBS5
+HBLTBA20
+HBLTBA20-SET1
+HBLTBA20-SET2
+!HBLTBBN20  # the page's two views put the anti-spin boss on opposite sides
+!HBLTBBN20-SET3  # same part, the same conflict
+!HBLTBA20-SET  # SET is printed for HBLTBBN20 only
+!HBLTBA20-SET3  # SET3 is printed for HBLTBBN20 only
+!HBLTBA20SET1  # hyphen missing
+!HBLTBA20-SET4  # not a printed alteration
+!HBLBS5-SET  # no alteration is printed for the blind brackets
+!HBLBS6  # not on the page
+!SHBLPBS5  # no stainless sheet metal type is printed

@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hblbs-sheet"
+name = "MISUMI sheet metal blind bracket for HFS5"
+license = "CC0-1.0"
+model = "hblbs-sheet.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLPBS5"] }
+alt = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[rows."HBLPBS5"]
+source = "S1"
+page = "2019 US p.2704"
+status = "needs_review"
+note = "Printed legs, width, neck and thickness; scaled bend radii"

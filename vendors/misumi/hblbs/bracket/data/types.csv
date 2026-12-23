@@ -1,0 +1,9 @@
+key,design,config,material,surface,mass_g,load_n,screw,screw_qty,sets,source,page,status
+HBLBS5,hblbs-blind,short,1045 carbon steel or equivalent,trivalent chromate,11,196,set screw M4 x 5,2,,S1,2704,published
+SHBLBS5,hblbs-blind,short,CF-8 stainless steel cast,none printed,11,196,set screw M4 x 5,2,,S1,2704,published
+HBLBSL5,hblbs-blind,long,1045 carbon steel or equivalent,trivalent chromate,17,274,set screw M4 x 5,4,,S1,2704,published
+SHBLBSL5,hblbs-blind,long,CF-8 stainless steel cast,none printed,17,274,set screw M4 x 5,4,,S1,2704,published
+HBLPBS5,hblbs-sheet,HBLPBS5,low carbon steel,trivalent chromate,6,190,set screw M4 x 5,2,,S1,2704,published
+HABLBS5,hblbs-post,HABLBS5,"CF-8 stainless steel cast body, sintered 304 stainless steel nuts",none printed,11,190,set screw M4 x 3,2,,S1,2704,published
+HBLTBA20,hblbs-pivot,HBLTBA20,ADC12 aluminum alloy cast,none printed,10.8,,hex socket flat head cap screw M4 x 6,1,SET1|SET2,S1,2705,published
+HBLTBBN20,hblbs-pivot,,ADC12 aluminum alloy cast,none printed,10.8,,hex socket flat head cap screw M4 x 6,1,SET|SET3,S1,2705,published

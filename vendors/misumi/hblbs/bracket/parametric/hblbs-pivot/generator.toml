@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hblbs-pivot"
+name = "MISUMI free angle brackets for HFS5"
+license = "CC0-1.0"
+model = "hblbs-pivot.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLTBA20", "HBLTBBN20"] }
+alt = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[rows."HBLTBA20"]
+source = "S1"
+page = "2019 US p.2705"
+status = "needs_review"
+note = "Printed outline, bores and anti-spin boss; scaled countersink and thread wall"

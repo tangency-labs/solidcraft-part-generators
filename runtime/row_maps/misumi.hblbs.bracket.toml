@@ -1,0 +1,60 @@
+# Each design's configuration rows against the printed, scaled and chosen values (data/, sources.toml).
+[[rows]]
+designs = ["hblbs-blind"]
+data = "blind.csv"
+same = true
+[rows.join.scaled]
+data = "blind-scaled.csv"
+key = "{key}"
+[rows.join.thickness]
+data = "blind-thickness.csv"
+key = "{key}"
+[rows.values]
+tongue = "scaled.tongue"
+fillet = "scaled.fillet"
+flange_len = "scaled.flange_len"
+thick = "thickness.thick"
+tap_drill = "3.3"
+[rows.blank]
+pitch = "the short type has one hole in each leg; its second-hole features are suppressed"
+
+[[rows]]
+designs = ["hblbs-sheet"]
+data = "sheet.csv"
+same = true
+[rows.join.scaled]
+data = "sheet-scaled.csv"
+key = "{key}"
+[rows.values]
+bend_out = "scaled.bend_out"
+bend_in = "scaled.bend_in"
+tap_drill = "3.3"
+
+[[rows]]
+designs = ["hblbs-post"]
+data = "post.csv"
+same = true
+[rows.join.scaled]
+data = "post-scaled.csv"
+key = "{key}"
+[rows.values]
+slant = "scaled.slant"
+nut_low_w = "scaled.nut_low_w"
+nut_chamfer = "scaled.nut_chamfer"
+tap_drill = "3.3"
+nut_a = "12"
+nut_b = "24"
+
+[[rows]]
+designs = ["hblbs-pivot"]
+data = "pivot.csv"
+same = true
+[rows.join.scaled]
+data = "pivot-scaled.csv"
+key = "{key}"
+[rows.values]
+sink_d = "scaled.sink_d"
+pivot_hole_d = "scaled.pivot_hole_d"
+wall = "scaled.wall"
+tap_drill = "3.3"
+channel_w = "8.7"
