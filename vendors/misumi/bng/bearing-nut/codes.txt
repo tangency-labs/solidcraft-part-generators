@@ -1,0 +1,83 @@
+# Every size of every shape once, the types in turn. BNR12 is the catalog's own part number example (2019 US p.1063).
+BNG3
+BNGC4
+BNGS5
+BNG6
+BNGC8
+BNGS10
+BNG12
+BNGC16
+BNGS20
+BNG24
+BNGC30
+BNR3
+BNRC4
+BNRS5
+BNR6
+BNRC8
+BNRS10
+BNR12
+BNRC15
+BNRS17
+BNR20
+BNRC25
+BNRS30
+BNR35
+BNRC40
+BNRS50
+BNCM5
+BNCMS6
+BNCM8
+BNCMS10
+BNCM12
+BNCMS16
+BNCM20
+BNCMS24
+BNCM30
+BNSC5
+BNSCC6
+BNSCS8
+BNSC10
+BNSCC12
+BNSCS15
+BNSC20
+BNSCC25
+BNSCS30
+# Every type at its smallest and largest size, where not listed above.
+BNG30
+BNGC3
+BNGS3
+BNGS30
+BNR50
+BNRC3
+BNRC50
+BNRS3
+BNCMS5
+BNCMS30
+BNSC30
+BNSCC30
+BNSCS5
+# Refused, with the reason both readers give.
+!BNG15  # BNG15: M15 is printed with a fine thread only (2019 US catalog p.1063); did you mean BNR15?
+!BNGC17  # BNGC17: M17 is printed with a fine thread only (2019 US catalog p.1063); did you mean BNRC17?
+!BNGS50  # BNGS50: M50 is printed with a fine thread only (2019 US catalog p.1063); did you mean BNRS50?
+!BNR16  # BNR16: M16 is printed with a coarse thread only (2019 US catalog p.1063); did you mean BNG16?
+!BNRC24  # BNRC24: M24 is printed with a coarse thread only (2019 US catalog p.1063); did you mean BNGC24?
+!BNCM15  # BNCM15: M15 is printed with a fine thread only (2019 US catalog p.1063); did you mean BNSC15?
+!BNCMS25  # BNCMS25: M25 is printed with a fine thread only (2019 US catalog p.1063); did you mean BNSCS25?
+!BNSC16  # BNSC16: M16 is printed with a coarse thread only (2019 US catalog p.1063); did you mean BNCM16?
+!BNSCS24  # BNSCS24: M24 is printed with a coarse thread only (2019 US catalog p.1063); did you mean BNCMS24?
+!BNG7  # BNG7: size 7 is not listed for BNG (2019 US catalog p.1063); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30
+!BNR45  # BNR45: size 45 is not listed for BNR (2019 US catalog p.1063); listed: 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50
+!BNCM3  # BNCM3: size 3 is not listed for BNCM (2019 US catalog p.1063); listed: 5, 6, 8, 10, 12, 16, 20, 24, 30
+!BNCM17  # BNCM17: size 17 is not listed for BNCM (2019 US catalog p.1063); listed: 5, 6, 8, 10, 12, 16, 20, 24, 30
+!BNSC40  # BNSC40: size 40 is not listed for BNSC (2019 US catalog p.1063); listed: 5, 6, 8, 10, 12, 15, 20, 25, 30
+!BNSCC5  # BNSCC5: size 5 is not listed for BNSCC (2019 US catalog p.1063); listed: 6, 8, 10, 12, 15, 20, 25, 30
+!BNSCC16  # BNSCC16: size 16 is not listed for BNSCC (2019 US catalog p.1063); listed: 6, 8, 10, 12, 15, 20, 25, 30
+!BNG-M12  # BNGM12: did you mean BNG12?
+!BNG-S12  # BNG-S12: did you mean BNGS12?
+!BNCM-S8  # BNCM-S8: did you mean BNCMS8?
+!BNSC-C8  # BNSC-C8: did you mean BNSCC8?
+!BNBM12  # BNBM: hexagonal clamping screw nuts are not modeled, only the types BNG, BNGC, BNGS, BNR, BNRC, BNRS, BNCM, BNCMS, BNSC, BNSCC, BNSCS (2019 US catalog p.1063)
+!BNBS12  # BNBS: hexagonal clamping screw nuts are not modeled, only the types BNG, BNGC, BNGS, BNR, BNRC, BNRS, BNCM, BNCMS, BNSC, BNSCC, BNSCS (2019 US catalog p.1063)
+!BNBSS30  # BNBSS: hexagonal clamping screw nuts are not modeled, only the types BNG, BNGC, BNGS, BNR, BNRC, BNRS, BNCM, BNCMS, BNSC, BNSCC, BNSCS (2019 US catalog p.1063)

@@ -185,6 +185,18 @@ Refused: any W, D or Nominal the page does not print (the refusal names the prin
 much), a size with a dash for the type, a bearing on both sides in another type than AFBD and AFDF, and the resin idlers TPBSN and TPCFN (not
 modeled). The B, M and S types come in nine sizes with one bearing: 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50.
 
+## misumi.bng.bearing-nut
+
+`{type}{M}`, for example `BNR12`. Source: MISUMI FA catalog 2019 US, p.1063.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | square nuts: BNG, BNGC, BNGS (coarse thread), BNR, BNRC, BNRS (fine thread); hexagon nuts: BNCM, BNCMS (coarse thread), BNSC, BNSCC, BNSCS (fine thread). The last letter C is 1045 steel, S stainless steel | p.1063 |
+| M | BNG types 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30; BNR types 3, 4, 5, 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; BNCM types 5, 6, 8, 10, 12, 16, 20, 24, 30; BNSC types 5 (not BNSCC), 6, 8, 10, 12, 15, 20, 25, 30 | p.1063 M x Pitch and Available Types columns |
+
+Refused: a size with a dash for the type (the refusal names the code with the other thread), any other size (with the printed list), and the
+clamping screw nuts of the page (BNB types, not modeled).
+
 ## misumi.jln.lock-nut
 
 `{type}{No.}`, for example `JLN25` or `JLNS10`. Source: MISUMI FA catalog 2019 US, p.1060.

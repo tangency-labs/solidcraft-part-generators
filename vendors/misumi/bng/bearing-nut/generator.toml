@@ -1,0 +1,84 @@
+id = "misumi.bng.bearing-nut"
+name = "MISUMI bearing lock nuts, square and hexagon (BNG, BNR, BNCM and BNSC, with their C and S types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BNR12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing lock nut", "Bearing nut", "Square lock nut", "Hexagon lock nut", "BNG", "BNR", "BNCM", "BNSC"]
+keywords = ["nut", "bearing nut", "lock nut", "bearing lock nut", "square nut", "hexagon nut", "set screw", "bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "square-nut-coarse"
+generator  = "square-nut"
+pattern    = '^(?P<type>BNG[CS]?)(?P<m>[34568]|1[026]|2[04]|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{m}" }
+examples          = ["BNG3", "BNGC12", "BNGS30"]
+negative_examples = ["BNG15", "BNR12", "BNG12.5"]
+
+[[declares.matches]]
+id         = "square-nut-fine"
+generator  = "square-nut"
+pattern    = '^(?P<type>BNR[CS]?)(?P<m>[34568]|1[0257]|2[05]|3[05]|40|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{m}" }
+examples          = ["BNR12", "BNRC17", "BNRS50"]
+negative_examples = ["BNR16", "BNG12", "BNR45"]
+
+[[declares.matches]]
+id         = "hexagon-nut-coarse"
+generator  = "hexagon-nut"
+pattern    = '^(?P<type>BNCMS?)(?P<m>[568]|1[026]|2[04]|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{m}" }
+examples          = ["BNCM12", "BNCMS30"]
+negative_examples = ["BNCM15", "BNSC12", "BNCM3"]
+
+[[declares.matches]]
+id         = "hexagon-nut-fine"
+generator  = "hexagon-nut"
+pattern    = '^(?P<type>BNSCS?)(?P<m>[568]|1[025]|2[05]|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{m}" }
+examples          = ["BNSC12", "BNSCS5"]
+negative_examples = ["BNSC16", "BNCM12", "BNSCS3"]
+
+[[declares.matches]]
+id         = "hexagon-nut-fine-1045"
+generator  = "hexagon-nut"
+pattern    = '^(?P<type>BNSCC)(?P<m>[68]|1[025]|2[05]|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{m}" }
+examples          = ["BNSCC6", "BNSCC25"]
+negative_examples = ["BNSCC5", "BNSCC24", "BNSC12"]
+
+[inputs]
+part_type = { choices = ["BNG", "BNGC", "BNGS", "BNR", "BNRC", "BNRS", "BNCM", "BNCMS", "BNSC", "BNSCC", "BNSCS"] }
+size_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "16", "17", "20", "24", "25", "30", "35", "40", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "The main thread and the set-screw threads are plain cylindrical holes at the major diameters M, m and M1: no helix, no pitch. A coarse and a fine nut of the same size therefore have the same shape; the thread is stated in the part properties as printed.",
+  "The set screw and the copper alloy set piece that come with the nut are not modeled.",
+  "Square nuts: the bevel of the bore edge at the collar end is drawn without a size; it is left out.",
+  "Square nuts BNGC and BNRC: the identification mark (C) on the side is not modeled; no size is printed.",
+  "Hexagon nut BNSCC: the round identification groove in front is not modeled; it is not drawn and no size is printed.",
+  "Hexagon nuts: the 120 degrees between the two set-screw holes are measured from the drawing; not a printed dimension.",
+  "Set-screw holes start 0.1 x M from the nut axis, inside the bore. For M3, where both holes are 3 mm wide, two slivers at most 0.03 mm thick stay beside the opening (appearance, approximate).",
+  "The collar of the hexagon nut is drawn at the upper end of its printed limits 0/-0.2. No other tolerance is printed. (e) is a reference dimension.",
+  "Material, hardness, surface treatment and surface roughness are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.",
+  "The hexagonal clamping screw nuts (BNBM, BNBMS, BNBS, BNBSC, BNBSS) of the same page are refused as not modeled."
+]

@@ -46,6 +46,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.afbd.idler':
         # The resin idlers are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.bng.bearing-nut':
+        # The hexagonal clamping screw nuts of the page are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
