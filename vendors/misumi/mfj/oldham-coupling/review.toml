@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "815a0cf2ddfff47da0197c0ae0aba9ec94d935b1"
-sources_hash = "sha256:1438650f1677260f7ef3da22e6ff6efe4bda43ce82984353cfe1c43ec01cc6db"
-method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the lane's description: hub sides, tongue directions, set screws, keyways, slits and screw sides. Compared the size tables by eye, measured the drawn lines from the page's vectors and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by script. No geometry was built."
+commit = "a5d4a63a26fa808810ee704d2f4e5571fe56eb9f"
+sources_hash = "sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012"
+method = "Rendered pages 1110 and 1111 (cited PDF, pinned sha256 matches) and read the drawings before the notes and data: hub sides, tongue directions, set screws, keyways, slits, groove and screw sides. Compared the size tables by eye and recomputed data/scaled.csv from data/figure.csv and data/sizes.csv by test. No geometry was built."
 
 [[row]]
 id = 1
@@ -34,14 +34,24 @@ note = "p.1110 Alterations: b 8 at 22 and b 10 at 30, t 3.3."
 [[row]]
 id = 6
 verdict = "agree"
-note = "p.1110 and 1111 type tables and examples: types, materials, screws and the code form match. MFJCLK, MFJCRK, MFJCWK and MFJCGWK are drawn and tabled on the pages and are refused as not modeled."
+note = "p.1110 and 1111 type tables and examples: types, materials, screws and the code form match. MFJCLK, MFJCRK, MFJCWK and MFJCGWK are drawn and tabled and are now modeled; only the MFJS spacer on its own is refused."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "The drawn lengths measured again from the vectors of the set screw, clamp and end views match data/figure.csv; the MFJGWK figure was checked by eye."
+note = "The set screw, clamp and end views were measured again from the vectors for 0.1.0. The MFJCGWK side and end views of 0.2.0 were read by eye, enlarged, and agree with data/figure.csv in proportion."
 
 [[row]]
 id = 8
+verdict = "corrected"
+note = "data/scaled.csv follows from the figure and size tables. MFJCGWK ring groove: the diameter left had been scaled smallest, which made the groove deepest; now the depth is scaled smallest (groove_d 35 and 42.6). The end views draw no groove circle, so the full ring rests on the side view."
+
+[[row]]
+id = 9
 verdict = "agree"
-note = "Recomputed: data/scaled.csv follows from the figure and size tables; the D 70 tongue width of MFJ and MFJC is held to the spacer slot W = 15, as stated. No screw bore reaches a shaft bore: the earlier statement that the head bore cuts into the largest bores was wrong and is removed."
+note = "p.1110 Keyway: LK5 RK8, LK is Left Shaft (d1) and RK Right Shaft (d2), widths per bore as data/keyways.csv. The 45 degree leader on the MFJ figure ends on the set screw hole over the keyway and gives no angle between two drawn things."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "p.1111 clamping table: both MFJCGWK rows and their ranges match; the keyway is at 45 degrees, away toward the front of the side view and downward on both end views."
