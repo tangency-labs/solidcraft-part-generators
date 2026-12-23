@@ -3,6 +3,10 @@
 The back face is at z = 0 and the magnet face at z = L. Every body (Holder, Magnet and, as the page shows them, Ring, Cover or Pole) is
 measured by itself: box, plane faces with their side and height, circle edges with their center, and volume. A part turned over or
 mirrored along Z fails, and so does an HXE tapped hole on -X.
+
+Two values of the model are not printed and are never judged as exact: the tap drill (read off the part, only held under the thread
+size) and the recess or cover thickness inside its printed range (read off the part and checked as within). Everything that depends on
+either is computed with the measured value.
 """
 from math import dist, pi
 
@@ -17,16 +21,18 @@ def body_names(part):
     return ["Holder", "Magnet"] + extra.get(part.design, [])
 
 
-def extents(part):
-    """body -> (outer diameter, inner diameter, z low, z high) of every part inside the holder."""
+def extents(part, gap=None):
+    """body -> (outer diameter, inner diameter, z low, z high) of every part inside the holder. `gap` is the recess of the magnet face,
+    or the cover thickness, to use instead of the modeled one."""
     L = part.L
-    top = L - (part.W if part.design == "pole-magnet" else part.recess)
+    gap = part.recess if gap is None else gap
+    top = L - (part.W if part.design == "pole-magnet" else gap)
     found = {"Magnet": (part.d1, 0, L - part.seat, top)}
     names = body_names(part)
     if "Ring" in names:
-        found["Ring"] = (part.d2, part.d1, L - part.step, L - part.recess)
+        found["Ring"] = (part.d2, part.d1, L - part.step, L - gap)
     if "Cover" in names:
-        found["Cover"] = (part.d2, 0, L - part.recess, L)
+        found["Cover"] = (part.d2, 0, L - gap, L)
     if "Pole" in names:
         found["Pole"] = (part.d1, 0, L - part.W, L)
     return found
@@ -36,7 +42,8 @@ def two_steps(part):
     return part.seat - part.step > TOL
 
 
-def holder_volume(part):
+def holder_volume(part, drill=None):
+    drill = part.drill if drill is None else drill
     R = part.D / 2
     volume = pi * R * R * part.L
     for leg in (part.back_c, part.front_c):
@@ -44,11 +51,12 @@ def holder_volume(part):
     volume -= pi * (part.d2 / 2) ** 2 * part.step
     if two_steps(part):
         volume -= pi * (part.d1 / 2) ** 2 * (part.seat - part.step)
-    return volume - pi * (part.drill / 2) ** 2 * (part.L - part.seat if part.thread else 0)
+    return volume - pi * (drill / 2) ** 2 * (part.L - part.seat if part.thread else 0)
 
 
-def holder_circles(part):
+def holder_circles(part, drill=None):
     """(z, x of the center, diameter) of every circle edge of the holder."""
+    drill = part.drill if drill is None else drill
     L, D = part.L, part.D
     found = [(0, 0, D - 2 * part.back_c), (part.back_c, 0, D), (L - part.front_c, 0, D), (L, 0, D - 2 * part.front_c), (L, 0, part.d2)]
     if two_steps(part):
@@ -56,14 +64,15 @@ def holder_circles(part):
     else:
         found += [(L - part.seat, 0, part.d2)]
     if part.thread:
-        found += [(0, part.S, part.drill), (L - part.seat, part.S, part.drill)]
+        found += [(0, part.S, drill), (L - part.seat, part.S, drill)]
     return sorted({(round(z, 2) + 0.0, round(x, 2) + 0.0, round(d, 2)) for z, x, d in found})
 
 
-def holder_faces(part):
+def holder_faces(part, drill=None):
     """(side along Z, height) -> area of every plane face of the holder."""
+    drill = part.drill if drill is None else drill
     L, R = part.L, part.D / 2
-    hole = pi * (part.drill / 2) ** 2
+    hole = pi * (drill / 2) ** 2
     found = {(-1, 0): pi * (R - part.back_c) ** 2 - hole, (1, L): pi * (R - part.front_c) ** 2 - pi * (part.d2 / 2) ** 2}
     if two_steps(part):
         found[(1, L - part.seat)] = pi * (part.d1 / 2) ** 2 - hole
@@ -95,6 +104,24 @@ def circle(edge):
 
 def circles(edges):
     return sorted({(round(z, 2) + 0.0, round(x, 2) + 0.0, round(d, 2)) for z, x, y, d in filter(None, map(circle, edges)) if abs(y) < TOL})
+
+
+def measured_drill(part, found):
+    """Diameter of the one hole at the back face on the tapped hole's axis that is smaller than the thread, else None."""
+    if not part.thread:
+        return None
+    here = [d for z, x, d in found if z == 0 and x == round(part.S, 2) and 0 < d < float(part.thread[1:])]
+    return here[0] if len(here) == 1 else None
+
+
+def measured_gap(part, bodies):
+    """(the recess of the magnet face or the cover thickness as measured, or None; whether it is inside the printed range)."""
+    name, side = ("Cover", "min") if part.design == "covered-magnet" else ("Magnet", "max")
+    end = (bodies.get(name, {}).get("bbox") or {}).get(side)
+    if not end:
+        return None, False
+    gap = part.L - end[2]
+    return gap, part.recess_min - TOL <= gap <= part.recess_max + TOL
 
 
 def plane_areas(faces):
@@ -130,24 +157,25 @@ def evaluate(part, measurement, faces, edges, threads):
     holder = bodies.get("Holder", {})
     _box(rows, "Holder", holder, part.D, 0, part.L, src)
     got = plane_areas(faces.get("Holder", []))
-    want = holder_faces(part)
+    round_edges = circles(edges.get("Holder", []))
+    drill = measured_drill(part, round_edges)
+    want = holder_faces(part, drill)
     rows.eq("Holder: flat faces (side along Z, height)", sorted((s, round(z, 2) + 0.0) for s, z in want), sorted(got), src)
     for (side, z), area in want.items():
         key = (side, round(z, 2) + 0.0)
         rows.num(f"Holder: flat face {'+' if side > 0 else '-'}Z at z = {z:g}", area, got.get(key), .02, src)
-    rows.eq("Holder: circle edges (z, center x, diameter)", holder_circles(part), circles(edges.get("Holder", [])), src)
+    rows.eq("Holder: circle edges (z, center x, diameter)", holder_circles(part, drill), round_edges, src)
     cones = sum(f.get("surface_type") == "cone" for f in faces.get("Holder", []))
     rows.eq("Holder: chamfer cones", 2 if part.front_c else 1, cones, src)
-    rows.num("Holder: volume", holder_volume(part), holder.get("volume_mm3"), .05, src)
+    rows.num("Holder: volume", holder_volume(part, drill), holder.get("volume_mm3"), .05, src)
 
-    for name, (outer, inner, low, high) in extents(part).items():
+    gap, within = measured_gap(part, bodies)
+    if part.design != "pole-magnet":
+        what = "Cover: thickness" if part.design == "covered-magnet" else "Magnet: face behind the front face"
+        rows.num(f"{what}, within the printed range", (part.recess_min + part.recess_max) / 2, gap,
+                 (part.recess_max - part.recess_min) / 2 + TOL, src, f"{part.recess:g} modeled")
+    for name, (outer, inner, low, high) in extents(part, gap if within else None).items():
         body = bodies.get(name, {})
-        if name == "Magnet" and part.design not in ("pole-magnet", "covered-magnet"):
-            top = (body.get("bbox") or {}).get("max")
-            recess = None if not top else part.L - top[2]
-            rows.num("Magnet: face behind the front face, within the printed range", (part.recess_min + part.recess_max) / 2, recess,
-                     (part.recess_max - part.recess_min) / 2 + TOL, src, f"{part.recess:g} modeled")
-            high = top[2] if top and abs(recess - (part.recess_min + part.recess_max) / 2) <= (part.recess_max - part.recess_min) / 2 + TOL else high
         _box(rows, name, body, outer, low, high, src)
         ends = plane_areas(faces.get(name, []))
         area = pi * (outer ** 2 - inner ** 2) / 4
@@ -167,7 +195,8 @@ def evaluate(part, measurement, faces, edges, threads):
         ends = sorted(at[2] + thread["axis"][2] * thread[k] for k in ("start", "end")) if thread else [None, None]
         rows.num("thread starts at the back face", 0, ends[0], .01, src)
         rows.num("thread ends at the magnet seat", part.L - part.seat, ends[1], .01, src)
-        rows.rows.append((GAP, "tap drill diameter", "not printed", "-", "", src, "appearance, approximate; never checked"))
+        rows.rows.append((GAP, "tap drill diameter", "not printed", "-" if drill is None else f"{drill:g}", "", src,
+                          "appearance, approximate; never checked"))
     rows.rows.append((GAP, "magnetization, N and S marking", "printed", "-", "", src, "not modeled"))
     rows.rows.append((GAP, "tolerances, materials, plating and forces", "printed", "-", "", src, "nominal values only"))
     return rows

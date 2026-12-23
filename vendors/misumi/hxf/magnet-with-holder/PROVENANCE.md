@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Recess of the magnet face (HXU, HX 0.25 of the printed 0.2 to 0.3; HXD, HXE 0.2 of 0.1 to 0.3) and the HXK cover thickness (0.2 of 0.1 to 0.3): the middle of the printed range.
 - Tap drill diameter of the tapped hole (appearance, approximate): not printed. The thread runs through the whole wall behind the magnet, as drawn.
 - The HXD drill point in the floor under the magnet is drawn without any size and is not modeled.
-- The HXF front outer edge has no printed chamfer and is left sharp; other edges the page does not label are sharp.
+- The HXF front outer edge is drawn with a small unlabeled round and no size: it is left sharp, as are other edges the page does not label.
 - The clearance around the magnet is the printed d1 and d2 step; the adhesive, the HXK cover fit and the press fit of the brass ring are not modeled.
 - Tolerances (Dh7 and the minus 0.1 limits), materials, plating, temperature, attraction force and flux density are stated or left out and never checked.
 

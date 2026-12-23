@@ -172,8 +172,9 @@ class Recipes(unittest.TestCase):
             self.assertEqual(names, defaults, design)
 
 
-def model(part):
-    """Faces, box, circle edges and thread of the bodies the page shows, from the parsed part."""
+def model(part, drill=None, gap=None):
+    """Faces, box, circle edges and thread of the bodies the page shows, from the parsed part; `drill` and `gap` build another tap
+    drill and another recess or cover thickness than the modeled ones."""
     def plane(side, z, area):
         return {'surface_type': 'plane', 'plane_normal': [0, 0, side], 'centroid': [0, 0, z], 'area': area}
 
@@ -181,12 +182,12 @@ def model(part):
         return {'name': name, 'closed': True, 'bbox': {'min': [-outer / 2, -outer / 2, low], 'max': [outer / 2, outer / 2, high]},
                 'volume_mm3': volume}
 
-    faces = {'Holder': [plane(s, z, a) for (s, z), a in check.holder_faces(part).items()] +
+    faces = {'Holder': [plane(s, z, a) for (s, z), a in check.holder_faces(part, drill).items()] +
              [{'surface_type': 'cone'}] * (2 if part.front_c else 1)}
     edges = {'Holder': [{'start': [x + d / 2, 0, z], 'mid': [x - d / 2, 0, z], 'end': [x + d / 2, 0, z]}
-                        for z, x, d in check.holder_circles(part)]}
-    bodies = [box('Holder', part.D, 0, part.L, check.holder_volume(part))]
-    for name, (outer, inner, low, high) in check.extents(part).items():
+                        for z, x, d in check.holder_circles(part, drill)]}
+    bodies = [box('Holder', part.D, 0, part.L, check.holder_volume(part, drill))]
+    for name, (outer, inner, low, high) in check.extents(part, gap).items():
         area = pi * (outer ** 2 - inner ** 2) / 4
         faces[name] = [plane(-1, low, area), plane(1, high, area)]
         bodies.append(box(name, outer, low, high, area * (high - low)))
@@ -267,6 +268,24 @@ class Checker(unittest.TestCase):
                 wrong = copy.copy(part)
                 wrong.recess = recess
                 self.assertIn('Magnet: face behind the front face, within the printed range', failed(part, model(wrong)), code)
+
+    def test_the_tap_drill_is_read_off_the_part_and_not_judged(self):
+        for code in ('HXF4', 'HXUMN16', 'HXE8', 'HXK16'):
+            part = catalogue.parse(code)
+            for drill in (part.drill - .1, part.drill + .1):
+                self.assertEqual(failed(part, model(part, drill=drill)), [], f'{code} {drill}')
+            self.assertTrue(failed(part, model(part, drill=float(part.thread[1:]) + .1)), f'{code}: a hole over the thread size')
+
+    def test_any_value_inside_a_printed_range_passes(self):
+        for code in ('HXUMN10', 'HXMN10', 'HXD8', 'HXE8', 'HXK10'):
+            part = catalogue.parse(code)
+            for gap in (part.recess_min, part.recess_max):
+                self.assertEqual(failed(part, model(part, gap=gap)), [], f'{code} {gap}')
+
+    def test_cover_outside_the_printed_range_fails(self):
+        part = catalogue.parse('HXK10')
+        for gap in (part.recess_min - .05, part.recess_max + .05):
+            self.assertIn('Cover: thickness, within the printed range', failed(part, model(part, gap=gap)), gap)
 
     def test_the_body_names_are_the_recipes(self):
         for code in CASES:
