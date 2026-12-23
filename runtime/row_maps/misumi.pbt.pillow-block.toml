@@ -1,0 +1,178 @@
+# Every geometry parameter of a row is a printed cell of the type's table (data/) or a scaled value (data/scaled.csv).
+
+[[rows]]
+designs = ["pbt-pillow"]
+match = '(?P<t>PBT)(?P<d>\d+)'
+data = "pillow.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+ring_b = "ring_b_set"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+
+[[rows]]
+designs = ["pbt-pillow"]
+match = '(?P<t>PBRS?)(?P<d>\d+)'
+data = "pillow.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+ring_b = "ring_b_ring"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+
+[[rows]]
+designs = ["pbt-pillow"]
+match = '(?P<t>PBRSX)(?P<d>\d+)'
+data = "pillow.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+ring_b = "ring_b_ring"
+foot_t = "foot_t_sx"
+height_h1 = "height_h1_sx"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+
+[[rows]]
+designs = ["pbt-diamond"]
+match = '(?P<t>HBT)(?P<d>\d+)'
+data = "diamond.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+ring_b = "ring_b_set"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+drum_d = "sc.drum_d"
+ear_w = "sc.ear_w"
+root_w = "sc.root_w"
+
+[[rows]]
+designs = ["pbt-diamond"]
+match = '(?P<t>HBRS?X?)(?P<d>\d+)'
+data = "diamond.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+ring_b = "ring_b_ring"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+drum_d = "sc.drum_d"
+ear_w = "sc.ear_w"
+root_w = "sc.root_w"
+
+[[rows]]
+designs = ["pbt-slotted"]
+match = '(?P<t>PDR)(?P<d>\d+)'
+data = "pdr-pdb.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+height_h = "height_h_pdr"
+length_l = "length_l_pdr"
+pitch_l1 = "pitch_l1_pdr"
+foot_t = "foot_t_pdr"
+height_h1 = "height_h1_pdr"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+body_w = "sc.body_w"
+
+[[rows]]
+designs = ["pbt-slotted"]
+match = '(?P<t>PDRCP)(?P<d>\d+)'
+data = "pdrcp.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+body_w = "sc.body_w"
+
+[[rows]]
+designs = ["pbt-tapped"]
+match = '(?P<t>PDB)(?P<d>\d+)'
+data = "pdr-pdb.csv"
+key = "{key}"
+find = "{d}"
+same = true
+[rows.join.sc]
+data = "scaled.csv"
+key = "{key}"
+find = "{t}{d}"
+[rows.values]
+bore_d = "key"
+height_h = "height_h_pdb"
+length_l = "length_l_pdb"
+pitch_l1 = "pitch_l1_pdb"
+foot_t = "foot_t_pdb"
+height_h1 = "height_h1_pdb"
+collar_d = "sc.collar_d"
+insert_d = "sc.insert_d"
+insert_w = "sc.insert_w"
+screw_pos = "sc.screw_pos"
+body_d = "sc.body_d"
+body_w = "sc.body_w"
+pad_w = "sc.pad_w"

@@ -1,0 +1,5 @@
+key,page,d_list,elsewhere,material
+HBT,1050,10|12|15|17|20|25|30,8:HBR8,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals"
+HBR,1050,8|10|12|15|17|20|25|30,-,"Zinc alloy die cast housing, 52100 bearing steel, NBR seals"
+HBRS,1050,10|12|15|17|20|25|30,8:HBR8,"Zinc alloy die cast housing with nickel chrome plating, 440C bearing, NBR seals"
+HBRSX,1050,10|12|15|17|20|25,8:HBR8|30:HBRS30,"Stainless steel cast housing (JIS SCS13), 440C bearing, NBR seals"
