@@ -134,7 +134,8 @@ def side_rows(rows, tag, part, body, faces):
         rows.num(f'{tag}{name} T, top of the step below the top face', depth, worst(measured, depth), TOL, cite(spec))
         rows.num(f'{tag}{name} set-in wall', half - inset,
                  closest([w for w in walls if w < half - TOL], half - inset), TOL, source)
-    under = [(n, c) for n, c in found if n[2] < -.1 and abs(n[1]) > .1 and c[2] < low + .45*height]
+    under = [(n, c) for n, c in found
+             if abs(n[0]) < 1e-6 and n[2] < 0 and abs(abs(n[1]) - abs(n[2])) < 1e-6 and c[2] < low + .45*height]
     for name, side in (('left (+Y)', 1), ('right (-Y)', -1)):
         if flange:
             across = float(shape['wing_w'])*width                  # a 45 degree slope
@@ -142,10 +143,14 @@ def side_rows(rows, tag, part, body, faces):
             reach = half - inset if side == 1 else half
             mid = (side*(foot + reach)/2, low + (reach - foot)/2)
         else:
-            wall = half - inset if side == 1 else half
-            mid = (side*(wall - chamfer/2), low + chamfer/2)
-        errors = [max(abs(c[1] - center - mid[0]), abs(c[2] - mid[1])) for n, c in under if side*n[1] > .1]
-        rows.num(f'{tag}{name} bottom chamfer, distance from the drawn position', 0, min(errors, default=None), TOL, source)
+            foot = (half - inset if side == 1 else half) - chamfer
+            mid = (side*(foot + chamfer/2), low + chamfer/2)
+        # The distance of the drawn point from the face's plane. The centroid lies in that plane but not mid-slope: on QRW the
+        # relief of the mounting holes breaks out through the slope.
+        errors = [abs(n[1]*(c[1] - center - mid[0]) + n[2]*(c[2] - mid[1])) for n, c in under
+                  if side*n[1] > 0 and side*(c[1] - center) > foot - TOL]
+        rows.gap(f'{tag}{name} bottom chamfer, distance from the drawn position', 0, min(errors, default=None), source,
+                 'scaled from the drawing; never checked (only that a 45 degree face is there)')
     groove = height - float(shape['groove_h'])*height
     mids = sorted(c[1] - center for n, c in found if n[2] > .999999 and abs(c[2] - groove) < TOL)
     offset = (float(shape['groove_u1']) + float(shape['groove_u2']))/2*width

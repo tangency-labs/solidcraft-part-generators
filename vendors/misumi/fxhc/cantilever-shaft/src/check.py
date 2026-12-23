@@ -100,7 +100,8 @@ def flat_faces(faces):
     across, along = {}, {}
     for f in faces:
         n, c = f.get('plane_normal'), f.get('centroid')
-        if not n or not c:
+        # SolidCraft gives a normal for a piece of a cylinder too (what a flat leaves of the collar); a flat is a plane.
+        if f.get('surface_type', 'plane') != 'plane' or not n or not c:
             continue
         if abs(n[0]) > .999999:
             sign = 1 if n[0] > 0 else -1

@@ -235,6 +235,34 @@ class Shapes(unittest.TestCase):
             finally:
                 table[model.part.q] = row
 
+    def test_end_faces_are_no_floor_and_a_floor_in_the_bore_is(self):
+        row = 'support side no floor in the bearing bore'
+        model = Model('MTWZ-S8-SET')
+        lo, hi = model.bodies['Support side housing']
+        h = float(CAT.UNITS['8']['h'])
+        for x, way in ((lo[0], -1), (hi[0], 1)):                 # the end faces SolidCraft reports, centered across
+            model.plane('Support side housing', (way, 0, 0), (x, 0, h + 1))
+        model.faces['Support side housing'].append({'surface_type': 'cylinder', 'plane_normal': [1, 0, 0],
+                                                    'centroid': [(lo[0] + hi[0])/2, 0, h]})
+        self.assertNotIn(row, failures(model.part, model.measurement(), model.faces))
+        model.plane('Support side housing', (-1, 0, 0), ((lo[0] + hi[0])/2, 0, h))
+        self.assertIn(row, failures(model.part, model.measurement(), model.faces))
+
+    def test_the_nut_recess_floor_is_found_off_center_and_only_at_its_depth(self):
+        row = 'nut recess ends at l + l1'
+        for code in ('MTWZ-S8', 'MTWZ-LP15'):
+            model = Model(code)
+            end = float(CAT.UNITS[model.part.q]['l']) + float(CAT.UNITS[model.part.q]['l1'])
+            floors = [f for f in model.faces['Stop plate'] if f.get('plane_normal') == [-1, 0, 0]
+                      and abs(f['centroid'][0] - end) < .001]
+            self.assertEqual(len(floors), 1, code)
+            floors[0]['centroid'][1] -= 1.5                       # the relief arc's bite moves the centroid
+            self.assertNotIn(row, failures(model.part, model.measurement(), model.faces), code)
+            floors[0]['centroid'][0] += .5
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
+            model.faces['Stop plate'].remove(floors[0])
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
+
     def test_the_wrong_part_fails(self):
         model = Model('MTWZ-S12')
         for code in ('MTWZ12', 'MTWZ-CP12', 'MTWZ-S12-SET', 'MTWZ-S10'):

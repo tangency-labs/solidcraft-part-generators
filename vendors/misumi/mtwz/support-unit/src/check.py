@@ -41,12 +41,22 @@ def side(box, end, axis):
     return box[end][axis] if box else None
 
 
+def body_min(box):
+    return box['min'][0] if box else 0
+
+
+def body_max(box):
+    return box['max'][0] if box else 0
+
+
 def along(faces, axis):
     return [c for c in hole_cylinders(faces) if abs(c['axis'][axis]) > .999999]
 
 
 def planes(faces):
-    return [(f['plane_normal'], f['centroid']) for f in faces if f.get('plane_normal') and f.get('centroid')]
+    # SolidCraft gives a normal for a piece of a cylinder too, so the surface type says which faces are flat.
+    return [(f['plane_normal'], f['centroid']) for f in faces
+            if f.get('surface_type', 'plane') == 'plane' and f.get('plane_normal') and f.get('centroid')]
 
 
 def closest(values, wanted):
@@ -166,8 +176,15 @@ def plate_rows(rows, part, boxes, faces):
     rows.num('counterbore depth from the outer face', num(plate, 'cbore_depth'),
              worst([length + thick - x for f in floors for x in f], num(plate, 'cbore_depth')), TOL, source)
     rows.eq('shaft bore E on the axis', 1, len(bores(pf, 0, num(unit, 'E')/2, ((1, 0), (2, h)))), cite(unit))
+    # The recess floor: the plane inside the plate facing the unit, within the nut's radius of the axis. The relief arc bites into
+    # it, so its centroid is off the axis.
+    near_axis = num(ACCESSORY[part.q], 'spanner')/2
+    floor = [x for x in flats(pf, 0, -1, ((1, 0, near_axis), (2, h, near_axis)))
+             if body_min(body) + TOL < x < body_max(body) - TOL]
+    seen = '' if floor else 'planes facing -X: ' + '; '.join(
+        f'x={c[0]:.3f} y={c[1]:.3f} z={c[2]:.3f}' for n, c in planes(pf) if -n[0] > .999999)
     rows.num('nut recess ends at l + l1', num(unit, 'l') + num(unit, 'l1'),
-             closest(flats(pf, 0, -1, ((1, 0, .01), (2, h, .01))), num(unit, 'l') + num(unit, 'l1')), TOL, cite(unit))
+             closest(floor, num(unit, 'l') + num(unit, 'l1')), TOL, cite(unit), seen)
     for name, way in (('left', -1), ('right', 1)):
         walls = flats(pf, 1, -way, ((2, (h + top)/2, top - h), (1, way*num(plate, 'slot_w')/2, 1.5)))
         rows.num(f'slot {name} wall', way*num(plate, 'slot_w')/2, closest(walls, way*num(plate, 'slot_w')/2), TOL, source)
@@ -201,7 +218,10 @@ def support_rows(rows, part, tag, names, boxes, faces):
     outline_rows(rows, tag, spec, body, hf, num(spec, 'T'), 'T')
     bore = bores(hf, 0, num(spec, 'V')/2, ((1, 0), (2, num(spec, 'h'))))
     rows.eq(f'{tag}bearing bore V through', 1, len(bore), source)
-    rows.eq(f'{tag}no floor in the bearing bore', 0, len(flats(hf, 0, 1, ((1, 0, .01),))) + len(flats(hf, 0, -1, ((1, 0, .01),))), source)
+    # A floor closing the bore lies between the two end faces, across the axis. The end faces are centered too, and are no floor.
+    across = ((1, 0, num(spec, 'V')/2), (2, num(spec, 'h'), num(spec, 'V')/2))
+    closing = [x for way in (-1, 1) for x in flats(hf, 0, way, across) if body_min(body) + TOL < x < body_max(body) - TOL]
+    rows.eq(f'{tag}no floor in the bearing bore', 0, len(closing), source)
     start = (body['min'][0] if body else 0) + num(spec, 'N')
     bearing_rows(rows, tag, names[1], boxes.get(names[1]), faces.get(names[1], []), start, float(part.q), spec, spec)
 

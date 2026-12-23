@@ -60,7 +60,7 @@ Sources hash: `sha256:5cd955fd73916e5077bc70e84a3867bcb823c93ca98778a5778a0d4d9f
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The thread is a plain cylinder of diameter D (appearance, approximate): the catalog prints D and the pitch, no root diameter and no flank angle. The hand, the pitch and the extent of each thread are part properties. A right-hand and a left-hand screw of one size have the same solid.
+- The thread is a plain cylinder of diameter D (appearance, approximate): the catalog prints D and the pitch, no root diameter and no flank angle. The hand, the pitch and the extent of each thread are stated in the part description. A right-hand and a left-hand screw of one size have the same solid.
 - The 80 mm between the two threads of the MTSWK, MTSBWK and RMTSWK types is an incomplete thread, not usable. The page draws it narrower than the threads but prints no diameter, so it is drawn at the printed D (appearance, approximate) and the solid does not show where it starts. The 80 mm themselves are printed as about 80 mm.
 - The 30 mm between the two threads of the MTSYK and MTSBYK types has the printed diameter D, the same as the threads, so the solid does not show where it starts. It holds about 1.5 pitches of incomplete thread at each end.
 - The bevels at the two ends and at the inner ends of the threads are drawn without a size and are left out.

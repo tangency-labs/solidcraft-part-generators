@@ -34,7 +34,7 @@ not_guaranteed = [
   "The identification mark drawn on the MTRFR flange has no size and is left out.",
   "The flats of the MTSPNR flange are sharp: the page draws the C0.5 on the round rim only.",
   "The fit h8 of the pilot D is stated; the nominal D is drawn. No other tolerance is printed.",
-  "The printed mass is stated in the part properties and is not checked: the page prints no density, and the threaded hole is a plain bore.",
+  "The printed mass is stated in the part description and is not checked: the page prints no density, and the threaded hole is a plain bore.",
   "Material is stated as printed and never checked. Surface roughness is not modeled.",
   "MTSER is refused (S is labeled with no value), and so is the anti-backlash nut MTBLR."
 ]

@@ -98,7 +98,7 @@ def model(part):
     else:
         circles += [(0, part.A), (T, part.A)]
     edges = [{'start': [d / 2, 0, z], 'mid': [-d / 2, 0, z], 'end': [d / 2, 0, z]} for z, d in circles]
-    measurement = {'bodies': [{'closed': True, 'bbox': {'min': [-a, -a, 0], 'max': [a, a, T]}, 'volume': check.volume(part)}]}
+    measurement = {'bodies': [{'closed': True, 'bbox': {'min': [-a, -a, 0], 'max': [a, a, T]}, 'volume_mm3': check.volume(part)}]}
     return measurement, faces, edges
 
 

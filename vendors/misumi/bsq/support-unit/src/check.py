@@ -90,7 +90,8 @@ def evaluate(part, measurement, faces, edges, threads):
     start = box("Bearing", "min", 0)
     rows.num("bearing face to the nut end", part.reach, None if end is None or start is None else end - start, TOL, src, "L2; BSQ L1")
     proud = DRAWING["screw_head"] if part.series == "bsa" else 0
-    flat = [q[0] for e in edges.get("Cover", []) if straight(e) for q in points(e)]        # the square cover's own edges
+    # The square cover's own edges, those in a plane across the axis. A screw head's seam is a straight line too, but runs along X.
+    flat = [q[0] for e in edges.get("Cover", []) if straight(e) and near(points(e)[0][0], points(e)[2][0]) for q in points(e)]
     if part.boss:
         rows.num("L1 cover beyond the housing", part.L + part.boss, max(flat) if flat else None, TOL, src)
     rows.num("outer end of the cover" + (" with its screw heads" if proud else ""), part.L + part.boss + proud,

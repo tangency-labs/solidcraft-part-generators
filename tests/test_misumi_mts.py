@@ -53,6 +53,10 @@ def row(code):
     return next(c['params'] for c in recipe() if c['command'] == 'config.row' and c['params']['name'] == reply['configuration'])['values']
 
 
+def described(thread):
+    return f'A nut. Thread: {thread}. More words.'
+
+
 def built(part, turn=0.0, mirror=False):
     """Faces, edges and measurement of the shape as the printed values make it, with the recipe row's numbers."""
     v = {k.removeprefix('param:'): float(x) for k, x in row(part.code).items() if k.startswith('param:')}
@@ -81,7 +85,7 @@ def built(part, turn=0.0, mirror=False):
     across = boss if part.shape == 'two_hole' else outer
     body = {'closed': True, 'volume_mm3': checker.volume(part),
             'bbox': {'min': [0, -across, -outer], 'max': [length, across, outer]}}
-    return {'bodies': [body]}, faces, edges, {'part_number': part.code, 'thread_size': part.thread_size}
+    return {'bodies': [body]}, faces, edges, {'part_number': part.code, 'description': described(part.thread_size)}
 
 
 def failed(code, shape=None):
@@ -127,13 +131,20 @@ class Shape(unittest.TestCase):
         """A shape built with D and D1 - 2 K swapped, or with another size's table row, does not pass."""
         for code, other in (('MTSPFR20', 'MTSPFR22'), ('MTSQR22', 'MTSQR28'), ('MTRFR16', 'MTXFR16')):
             shape = built(GEN.parse(other))
-            shape[3].update(part_number=code, thread_size=GEN.parse(code).thread_size)
+            shape[3].update(part_number=code, description=described(GEN.parse(code).thread_size))
             self.assertTrue(failed(code, shape), (code, other))
 
-    def test_the_hand_is_only_in_the_properties(self):
+    def test_the_hand_is_only_in_the_description(self):
         shape = built(GEN.parse('MTSPFL20'))
         shape[3]['part_number'] = 'MTSPFR20'
         self.assertEqual(failed('MTSPFR20', shape), {'screw size, pitch and hand of the thread'})
+
+    def test_the_reader_gives_the_description_that_solidcraft_stores(self):
+        # SolidCraft keeps the top-level `description` of resolve() on the part and drops `properties`.
+        for code in ('MTSPFR20', 'MTSPFL20', 'MTSPFR12'):
+            reply = READER.parse(code)[0]
+            self.assertEqual(checker.stated_thread(reply['description']), GEN.parse(code).thread_size, code)
+        self.assertIsNone(checker.stated_thread(None))
 
 
 class Codes(unittest.TestCase):
