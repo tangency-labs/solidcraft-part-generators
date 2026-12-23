@@ -98,12 +98,6 @@ def problem(typ, teeth, width, shape, bore):
         if family == "tap" and used == "A":
             return used, (f"{name}: shaft bores with set screws are not available for shape A (2019 US catalog p.1480); "
                           f"write -{allowed[0]}-")
-        if family == "keyway" and used == "K":
-            text = (f"{name}: p.1480 prints both \"Keyway + Tap (Shape B)\" and \"Keyway + Tap Shape B / Shape K\", so a keyway bore "
-                    "in shape K is not offered")
-            if not shape:
-                text += f"; without a shape letter {teeth} teeth are shape K, write -A- for a keyway without a tapped hole"
-            return used, text
         return used, f"{name}: shape {used} is not selectable with {teeth} teeth (2019 US catalog p.1480); selectable: {', '.join(allowed)}"
     m = BORE.match(bore)
     whole, fraction, suffix = m[1], m[2] or "", m[3] or ""

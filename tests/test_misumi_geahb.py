@@ -215,7 +215,7 @@ class Codes(unittest.TestCase):
         'GEAB1.5-20-10-B-8': 'face width B is 15', 'GEAS1.5-32-15-B-10': 'GEAB in carbon steel', 'GEAHS1.5-15-15-A-8': 'GEAHB in carbon',
         'GEAKS1.5-80-15-A-12N': 'GEAKB in carbon', 'GEAB1.5-20-15-A-8': 'write -B-', 'GEAB1.5-12-15-A-8': 'write -K-',
         'GEAHB1.5-12-15-B-8': 'selectable: A, K', 'GEAHB1.5-20-15-K-8': 'selectable: A, B', 'GEAB1.5-13-15-B-8': 'selectable: K',
-        'GEAKB1.5-12-15-K-8N': 'Shape B / Shape K', 'GEAKB1.5-13-15-8N': 'write -A-', 'GEAKB1.5-20-15-B-9N': 'no 9 mm row',
+        'GEAKB1.5-20-15-K-8N': 'selectable: A, B', 'GEAKB1.5-20-15-B-9N': 'no 9 mm row',
         'GEAKB1.5-20-15-B-10': 'write 10N', 'GEAKB1.5-20-15-A-10K': 'write 10N', 'GEAKB1.5-20-15-B-13N': '8N to 12N',
         'GEAKB1.5-20-15-B-6.35': 'written with N', 'GEAB1.5-20-15-B-8N': 'without N or K', 'GEAB1.5-20-15-B-17': '6 to 16 mm',
         'GEAHB1.5-40-15-A-6.35': '8 to 33 mm', 'GEAB1.5-20-15-B-6.5': 'not offered with 20 teeth', 'GEAB1.5-020-15-B-8': 'ordering code',
@@ -267,6 +267,15 @@ class Model(unittest.TestCase):
                          ('GEAKB1.5-20-15-A-10N', {'Keyway'}), ('GEAKB1.5-20-15-B-10N', {'Keyway', 'Hub', 'TapDrill', 'Tap4'})):
             _, off = solve(code)
             self.assertEqual({'Hub', 'Keyway', 'TapDrill', 'Tap4', 'Tap5', 'Tap6'} - off, on, code)
+
+    def test_keyway_and_tap_in_shape_k(self):
+        for code, number in (('GEAKB1.5-12-15-8N', 'GEAKB1.5-12-15-K-8N'), ('GEAKBG1.5-13-15-K-8N', 'GEAKBG1.5-13-15-K-8N')):
+            self.assertEqual(python(code), (number, None))
+            self.assertEqual(solidcraft(code), (number, None))
+            names, off = solve(code)
+            self.assertEqual({'Hub', 'Keyway', 'TapDrill', 'Tap4'} & off, set(), code)
+            self.assertEqual(names['hub_d'], names['tip_d'], code)
+            self.assertEqual(failed(results(code)), set(), code)
 
     def test_every_row_and_every_code_of_codes_txt_passes(self):
         codes = [line.strip() for line in (GEN.dir / 'codes.txt').read_text().splitlines() if line.strip() and line[0] not in '!#']

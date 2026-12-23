@@ -19,7 +19,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Spur Gears, Pressure Angle 20 degrees, Module 1.5 | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1480.pdf | 1480 (left page of the PDF) and 1481 (Available Types) |
-| K1 | MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions | https://de.misumi-ec.com/files/images/products/docs/gears.pdf | 1498 (right page of the first sheet of the PDF) |
+| K1 | MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions | https://de.misumi-ec.com/files/images/products/docs/gears.pdf | 1498 (right page of the first sheet of the PDF); 1505 (module 1.5 gear shapes by bore specification) |
 | S2409 | MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12 | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf | 2409 |
 
 10 cited rows (1 approximate, 2 derived, 1 labelled, 6 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
@@ -30,7 +30,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 2 | Shaft bore P H7 ranges in 1 mm steps: straight bore and straight bore with tap; keyway and keyway with tap; 6.35 for straight bores; 9N and 10K footnotes |  | S1 | 1480 table and footnotes | published |
 | 3 | Numbers of teeth each type offers, and no 304 stainless steel at 15, 32 and 80 teeth |  | S1 | 1481 Available Types; 1480 footnote | published |
 | 4 | Types, materials, surface treatments and set screw materials of GEAHB, GEAB, GEAKB and their BB, BG and S forms |  | S1 | 1480 Type table | published |
-| 5 | Gear shapes by bore specification and number of teeth: A, B, K; shape when none is written: K for 12 and 13, B for 14 to 120 |  | S1 | 1480 shape list, bore specification box, table and note | published |
+| 5 | Gear shapes by bore specification and number of teeth: A, B, K; shape when none is written: K for 12 and 13, B for 14 to 120 |  | S1;K1 | 1480 shape list, bore specification box, table and note; European 1505 | published |
 | 6 | Module 1.5, pressure angle 20 degrees, face width B 15; drawing: B from the free end, L = B + l1, l2 from the hub end to the tapped hole axis |  | S1 | 1480 title, table and Gear Shape drawings | labelled |
 | 7 | Keyway width b (JS9) and depth t (+0.1/0, from the bore on the keyway center line) for 8N to 47N and 10K |  | K1 | 1498 N: New JIS (B1301) Keyway Dimensions | published |
 | 8 | Coarse pitch and tap drill of M4, M5 and M6 |  | S2409 | 2409 M x P (Coarse) table | derived |
@@ -46,16 +46,16 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 3 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:a8b11b72a6ef318f01b113cc9a3eeb22ad3cb4e706603602bee93791bc378120` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531cc9eed` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (9 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -76,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.geahb.spur-gear",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a8b11b72a6ef318f01b113cc9a3eeb22ad3cb4e706603602bee93791bc378120"
+  "sources_hash": "sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531cc9eed"
 }
 ```
 

@@ -62,6 +62,8 @@ GEAHBG1.5-120-15-A-54
 GEAKS1.5-120-15-B-47N
 GEAB1.5-14-15-B-6
 GEAKB1.5-14-15-B-8N
+GEAKB1.5-12-15-8N
+GEAKBG1.5-13-15-K-8N
 !GEAB1.5-11-15-B-8  # GEAB1.5-11-15-B-8: 11 teeth is not in the dimension table (2019 US catalog p.1480); offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
 !GEAB1.5-31-15-B-8  # GEAB1.5-31-15-B-8: 31 teeth is not in the dimension table (2019 US catalog p.1480); offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
 !GEAB1.5-33-15-B-8  # GEAB1.5-33-15-B-8: p.1480 has a row for 33 teeth but Available Types on p.1481 has none, so it is not offered; offered: 12-30, 32, 34-36, 38, 40, 42, 44-46, 48, 50, 52, 54-56, 58, 60, 62, 64-66, 68, 70, 72, 75, 80, 84, 85, 90, 95, 100, 120
@@ -74,8 +76,6 @@ GEAKB1.5-14-15-B-8N
 !GEAHB1.5-12-15-B-8  # GEAHB1.5-12-15-B-8: shape B is not selectable with 12 teeth (2019 US catalog p.1480); selectable: A, K
 !GEAB1.5-13-15-B-8  # GEAB1.5-13-15-B-8: shape B is not selectable with 13 teeth (2019 US catalog p.1480); selectable: K
 !GEAHB1.5-20-15-K-8  # GEAHB1.5-20-15-K-8: shape K is not selectable with 20 teeth (2019 US catalog p.1480); selectable: A, B
-!GEAKB1.5-12-15-K-8N  # GEAKB1.5-12-15-K-8N: p.1480 prints both "Keyway + Tap (Shape B)" and "Keyway + Tap Shape B / Shape K", so a keyway bore in shape K is not offered
-!GEAKB1.5-13-15-8N  # GEAKB1.5-13-15-8N: p.1480 prints both "Keyway + Tap (Shape B)" and "Keyway + Tap Shape B / Shape K", so a keyway bore in shape K is not offered; without a shape letter 13 teeth are shape K, write -A- for a keyway without a tapped hole
 !GEAKB1.5-20-15-B-9N  # GEAKB1.5-20-15-B-9N: the keyway table has no 9 mm row, so bore 9N has no printed keyway size
 !GEAKB1.5-20-15-B-10  # GEAKB1.5-20-15-B-10: a keyway bore is written with N (2019 US catalog p.1480); write 10N
 !GEAKB1.5-20-15-A-10K  # GEAKB1.5-20-15-A-10K: 10K is printed for Keyway + Tap only (2019 US catalog p.1480); with shape A write 10N

@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
 commit = "8e6eb536d6dfb9c695a536f08dac6a61f3984559"
-sources_hash = "sha256:a8b11b72a6ef318f01b113cc9a3eeb22ad3cb4e706603602bee93791bc378120"
+sources_hash = "sha256:5254fc3479ab15a298bd47144a260b00f7d52e7d7c7dad2fb3be29d531cc9eed"
 method = "Rendered and enlarged 2019 US pp.1480-1481 (pinned sha256 matches) and read them before the writer's notes: every cell of the dimension table and Available Types, the shape drawings and their extension lines, the notes. Compared data/ with that reading. Read the keyway table on European p.1498 and the M x P table on p.2409 the same way. Recomputed the involute by unwinding the base circle for all tooth counts in data/: the three-point arc stays within 0.02 mm; at 12 teeth the thickness on the pitch circle is 2.322 against pi x m / 2 = 2.356, inside twice that, and 2.357 at 120 teeth. No geometry was built."
 
 [[row]]
@@ -28,8 +28,8 @@ note = "Twelve types, materials, surface treatments and set screw materials matc
 
 [[row]]
 id = 5
-verdict = "agree"
-note = "A or K at 12 and 13, A or B from 14; default K, then B. Keyway + Tap in shape K is printed both ways on p.1480 (box: B; list: B and K) and stays refused; European p.1505 prints B and K."
+verdict = "corrected"
+note = "A or K at 12 and 13, A or B from 14; default K, then B. Keyway + Tap in shape K: the US box prints B, the US list and European p.1505 (box and list) print B and K; offered."
 
 [[row]]
 id = 6

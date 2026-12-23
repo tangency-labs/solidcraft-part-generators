@@ -73,15 +73,6 @@ fn shape_problem(name, family, teeth, shape) {
         let text = name + ": shaft bores with set screws are not available for shape A (2019 US catalog p.1480); write -";
         return text + allowed[0] + "-";
     }
-    if family == "keyway" && used == "K" {
-        let text = name + ": p.1480 prints both \"Keyway + Tap (Shape B)\" and \"Keyway + Tap Shape B / Shape K\", so a keyway bore ";
-        text += "in shape K is not offered";
-        if shape == "" {
-            text += "; without a shape letter " + teeth;
-            text += " teeth are shape K, write -A- for a keyway without a tapped hole";
-        }
-        return text;
-    }
     let text = name + ": shape " + used;
     text += " is not selectable with " + teeth;
     text += " teeth (2019 US catalog p.1480); selectable: ";

@@ -16,7 +16,7 @@ id = "K1"
 sha256 = "4cdf8665312c28dd25294ca62d3fec79d6681aab32b469bf3169ee4ba99def39"
 catalogue = "MISUMI European catalog, Gears section (English): Gears Overview / Technical Data, Keyway Dimensions"
 url = "https://de.misumi-ec.com/files/images/products/docs/gears.pdf"
-pages = "1498 (right page of the first sheet of the PDF)"
+pages = "1498 (right page of the first sheet of the PDF); 1505 (module 1.5 gear shapes by bore specification)"
 
 [[source]]
 id = "S2409"
@@ -69,11 +69,11 @@ note = "data/types.csv"
 id = 5
 item = "Gear shapes by bore specification and number of teeth: A, B, K; shape when none is written: K for 12 and 13, B for 14 to 120"
 value = ""
-source = ["S1"]
+source = ["S1", "K1"]
 source_text = "printed table"
-page = "1480 shape list, bore specification box, table and note"
+page = "1480 shape list, bore specification box, table and note; European 1505"
 status = "published"
-note = "data/shapes.csv. The box prints Keyway + Tap (Shape B) and the list beside the table Shape B / Shape K: keyway bores in shape K are not offered. The MISUMI European catalog p.1505 (in the K1 file) prints Shape B, Shape K in both places; it is not used while the US page disagrees with itself."
+note = "data/shapes.csv. Keyway + Tap in shape K: the box on 2019 US p.1480 prints (Shape B), the list beside the table Shape B / Shape K, and the MISUMI European catalog p.1505 (in the K1 file) prints Shape B, Shape K in both places. It is offered."
 
 [[dimension]]
 id = 6
