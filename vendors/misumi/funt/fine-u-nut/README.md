@@ -25,7 +25,7 @@ One body along the X axis: the seat face, which goes against the bearing, at x =
 - **Printed and checked:** the outer diameter D, the seat face diameter D1, the diameter d across the slot bottoms, the slot depth T and width S on all
   four slots, the overall height H, the height h of the main body, and the 30 degree chamfer on the seat side. All are drawn at the nominal
   values; the printed limits (D, D1 and d 0/-0.5, S +-0.2, H +-0.3 to +-1.0) are quoted in the check.
-- **Thread:** a plain hole at the nominal size M. The pitch and the accuracy (JIS 6H, class 2) are in the part properties.
+- **Thread:** a plain hole at the nominal size M. The pitch and the accuracy (JIS 6H, class 2) are not stored on the part.
 - **Appearance, approximate:** the friction ring, the clamp's outer diameter (drawn equal to D1) and opening, and the chamfer on the ring side. The
   page draws them without sizes.
 - **Left out:** the small bevel on the clamp's outer edge, which has no size either.
