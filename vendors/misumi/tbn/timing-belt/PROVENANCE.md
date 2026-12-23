@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -20,33 +20,35 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Timing Belts, MXL, XL, L, H Type | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1434.pdf | 1434 (left page of the PDF: drawing, profile table, MXL lengths) and 1435 (XL, L and H lengths, part number example) |
 
-5 cited rows (1 approximate, 1 labelled, 3 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+6 cited rows (1 approximate, 1 derived, 1 labelled, 3 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
 | 1 | Teeth, belt circumference length and the widths with a dot, TBN and TUN, of every belt number |  | S1 | 1434 Type MXL; 1435 Type XL, L and H | published |
 | 2 | Pitch, total thickness H and tooth height h of MXL rubber, MXL polyurethane, XL, L and H |  | S1 | 1434 profile table | published |
 | 3 | Width code in mm: 019 4.8, 025 6.4, 031 7.9, 037 9.5, 050 12.7, 075 19.1, 100 25.4, 150 38.1, 200 50.8 |  | S1 | 1434 and 1435 Belt Nom. Width columns | labelled |
-| 4 | Codes left out: a cell with both a dot and a dash, and two rows whose teeth x pitch is not the printed length |  | S1 | 1434 (487MXL); 1435 (194XL to 200XL TBN 050, 240H) | published |
+| 4 | Codes left out: a cell with both a dot and a dash, and the XL code 019, whose width in mm the XL table does not print |  | S1 | 1435 (194XL to 200XL TBN 050; XL width column) | published |
 | 5 | The belt shape: a straight solid strip of the printed length, H and width; teeth and the loop are not drawn |  |  | not printed | approximate |
+| 6 | Length of 487MXL and 240H: teeth x pitch (989.584 and 609.6 mm), where the table prints 989.56 and 609.50 |  | S1 | 1434 (487MXL, profile table pitch); 1435 (240H, part number note on belt numbers) | derived |
 
 Data tables (every row cites a source id and page):
 
 - `data/belts.csv`: 359 rows
+- `data/taken.csv`: 2 rows
 - `data/types.csv`: 7 rows
-- `data/unclear.csv`: 12 rows
+- `data/unclear.csv`: 5 rows
 - `data/widths.csv`: 9 rows
 
-Sources hash: `sha256:7bdb733e23185937e3c0818ff105332da1228eebd260da39655e0b3470632d0e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (4 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -56,7 +58,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The belt is one solid straight strip of the printed belt circumference length (the core wire length), the printed total thickness H and the printed nominal width.
 - The teeth, tooth height h, flank angle, tip width Lr, radii Rr and Ra, the core wire and the loop around pulleys are not modeled.
 - Materials, unit mass and operating temperature are not modeled.
-- The metric width of the XL TBN code 019 (4.8 mm) is printed only beside the MXL table of the same page.
+- TBN487MXL and TBN240H are drawn teeth x pitch long (989.584 and 609.6 mm); the table prints 989.56 and 609.50.
+- XL belts with the width code 019 are left out: the XL table prints no width in mm for it.
 
 ## Stamp stored on a placed part
 
@@ -65,7 +68,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.tbn.timing-belt",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:7bdb733e23185937e3c0818ff105332da1228eebd260da39655e0b3470632d0e"
+  "sources_hash": "sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42"
 }
 ```
 
