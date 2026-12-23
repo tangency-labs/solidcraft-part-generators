@@ -46,7 +46,7 @@ fn resolve(fields) {
     let wrong = problem(typ, size);
     if wrong != "" { refuse("invalid", wrong); }
     if !"|16|20|25|30|35|40|50|".contains("|" + size + "|") {
-        refuse("invalid", "`" + typ + size + "` is not a double_compact4 ordering code");
+        refuse("invalid", "`" + typ + size + "` is not a double compact flange code with 4 holes");
     }
     let grease = "NONE";
     if parts[1] != "" { grease = parts[1]; }

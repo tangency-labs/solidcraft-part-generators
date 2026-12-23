@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "double_square"
+id = "double-square"
 name = "MISUMI US double flanged linear bushings, square flange"
 license = "CC0-1.0"
 model = "double_square.sc"

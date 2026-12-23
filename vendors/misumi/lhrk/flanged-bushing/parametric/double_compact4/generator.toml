@@ -1,5 +1,5 @@
 format = "solidcraft-generator/2"
-id = "double_compact4"
+id = "double-compact4"
 name = "MISUMI US double flanged linear bushings, compact flange, 4 holes"
 license = "CC0-1.0"
 model = "double_compact4.sc"
