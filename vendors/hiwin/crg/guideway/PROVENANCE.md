@@ -326,7 +326,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The rail raceway profile and the block channel are drawn-only values read from the p.183 end view; rollers are not modeled
 - End caps, seal outlines and placement, maximum-length projection shape and placement, grease fitting shape and diameter, lube ports, bolt relief diameter, cap chamfers and cover strip width are appearance, approximate
 - The side walls below T, the bottom chamfers and the center-row holes of CRGW35CC and CRGW35HC (thread 7.8 mm deep, pocket diameter 14 mm) are measured from the size 35 end views, not printed dimensions; walls and chamfers are scaled to the other sizes
-- The center-row hole depth of the other CRGW sizes is neither printed nor drawn at their size: 3.1, 2.6, 3.7, 4.5, 8.6, 10.2 and 9.2 mm (sizes 15, 20, 25, 30, 45, 55, 65) are scaled from the drawing of size 35, the smallest result over its printed heights, and may differ from the real block, so check it there
+- The center-row hole depth of the other CRGW sizes is neither printed nor drawn at their size: 3.1, 2.6, 3.7, 4.5, 8.6, 10.2 and 9.2 mm (sizes 15, 20, 25, 30, 45, 55, 65) are scaled from the drawing of size 35, the smallest result over its printed heights, and may differ from the real block, so check it there; the wider pocket drawn below that thread is not modeled at these sizes
 - T of the CRGL blocks is a declared gap: the drawing on p.184 has no edge at that height
 - The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions
 - Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused
