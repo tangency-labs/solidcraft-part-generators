@@ -1,0 +1,50 @@
+id = "misumi.geahb.spur-gear"
+name = "MISUMI spur gears module 1.5 (GEAHB, GEAB, GEAKB and their BB, BG and S forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GEAB1.5-20-15-B-8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Spur gear", "Gear", "Pinion", "GEAHB", "GEAB", "GEAKB"]
+keywords = ["gear", "spur gear", "pinion", "module 1.5", "involute", "keyway", "set screw"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "spur-gear"
+generator  = "spur-gear"
+pattern    = '^(?P<type>GEA(?:HB[BG]?|HS|B[BG]?|S|KB[BG]?|KS))1\.5-(?P<teeth>\d{1,3})-(?P<width>15)-(?P<shape>[ABK])-(?P<bore>\d{1,2}(?:\.\d{1,2})?[NK]?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", teeth_code = "{teeth}", width_code = "{width}", shape = "{shape}", bore_code = "{bore}" }
+examples          = ["GEAB1.5-20-15-B-8", "GEAKBG1.5-30-15-A-10N"]
+negative_examples = ["GEAB1.5-20-15-B", "GEAB1.0-20-15-B-8", "GEAB1.5-20-10-B-8"]
+
+[[declares.matches]]
+id         = "spur-gear-default-shape"
+generator  = "spur-gear"
+pattern    = '^(?P<type>GEA(?:HB[BG]?|HS|B[BG]?|S|KB[BG]?|KS))1\.5-(?P<teeth>\d{1,3})-(?P<width>15)-(?P<bore>\d{1,2}(?:\.\d{1,2})?[NK]?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", teeth_code = "{teeth}", width_code = "{width}", bore_code = "{bore}" }
+examples          = ["GEAB1.5-20-15-8"]
+negative_examples = ["GEAB1.5-20-15"]
+
+[inputs]
+part_type = { choices = ["GEAHB", "GEAHBB", "GEAHBG", "GEAHS", "GEAB", "GEABB", "GEABG", "GEAS", "GEAKB", "GEAKBB", "GEAKBG", "GEAKS"] }
+shape = { choices = ["A", "B", "K"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tooth flank is the involute of module 1.5 and 20 degrees without backlash, drawn as one three-point arc per flank; the largest distance from the true involute is 0.02 mm.",
+  "Below the base circle (41 teeth and fewer) the flank is a straight radial line (appearance, approximate). Undercut, root fillet and backlash are not modeled, so the roots of a real gear differ and two models can overlap at the root.",
+  "Tooth, bore and hub chamfers and the run-out of the teeth into the hub of shape K are drawn on the page without sizes and are not modeled.",
+  "The position of the keyway and the tapped hole relative to the teeth is not fixed; a tooth is drawn centered on them.",
+  "Keyway width and depth come from the MISUMI European catalog's keyway table, because the 2019 US keyway page is not served.",
+  "Tooth accuracy (JIS B 1702 class), tolerances, strength, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight."
+]

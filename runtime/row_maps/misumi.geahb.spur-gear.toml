@@ -1,0 +1,20 @@
+# Row names: the number of teeth. The row holds the printed diameters, hub, length, l2 and thread of that number.
+
+[[rows]]
+designs = ["spur-gear"]
+data = "sizes.csv"
+key = '{key}'
+[rows.join.thread]
+data = 'threads.csv'
+key = '{key}'
+find = '{M}'
+[rows.values]
+teeth = 'key'
+ref_d = 'd'
+tip_d = 'D'
+root_d = 'G'
+hub_d = 'H'
+total_l = 'L'
+hub_off = 'l2'
+screw_m = 'M'
+pilot = 'thread.pilot'
