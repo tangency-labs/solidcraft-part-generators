@@ -1,0 +1,101 @@
+format = "solidcraft-generator/2"
+id = "short-double"
+name = "MISUMI short double bearings with housing"
+license = "CC0-1.0"
+model = "short-double.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BGREB", "BGRE", "SBGRE", "BGSEB", "BGSE", "SBGSE", "BGCEB", "BGCE", "SBGCE"] }
+joined = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+bearing = { type = "choice", values = ["606", "608", "6900", "6000", "6901", "6001", "6902", "6002", "6903", "6003", "6904", "6004", "6005", "6006"] }
+seal = { type = "choice", values = ["ZZ", "VV", "DD"] }
+square = { type = "int", min = 0, max = 1 }
+compact = { type = "int", min = 0, max = 1 }
+loose = { type = "int", min = 0, max = 1 }
+
+[[template]]    # the reader reads what follows the type, so that every refusal names the code
+pattern = '{part_type}{joined}'
+
+[rows."B606"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B608"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6900"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6000"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6901"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6001"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6902"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6002"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6903"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6003"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6904"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6004"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6005"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
+
+[rows."B6006"]
+source = "S1"
+page = "2019 US p.971"
+status = "needs_review"
+note = "Printed d, D, B, H, W, T, T1, dh, D1, P.C.D., K, A, F, M, d2, d1, H1 and the 2 mm lip; retaining ring, groove size and bearing details are appearance"
