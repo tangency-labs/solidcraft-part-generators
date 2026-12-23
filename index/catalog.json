@@ -1070,158 +1070,62 @@
    "sources_hash": "sha256:c9d8564c8846649203184220a89aa1556824f7beb3b9f42d1451a77a344cbaf2"
   },
   {
-   "id": "misumi.bng.bearing-nut",
-   "name": "MISUMI bearing lock nuts, square and hexagon (BNG, BNR, BNCM and BNSC, with their C and S types)",
+   "id": "misumi.bnf.nut-bracket",
+   "name": "MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)",
    "version": "0.1.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
    "labels": [
-    "Bearing lock nut",
-    "Bearing nut",
-    "Square lock nut",
-    "Hexagon lock nut",
-    "BNG",
-    "BNR",
-    "BNCM",
-    "BNSC"
+    "Ball screw nut bracket",
+    "Nut bracket",
+    "Nut housing block",
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
    ],
    "keywords": [
-    "nut",
-    "bearing nut",
-    "lock nut",
-    "bearing lock nut",
-    "square nut",
-    "hexagon nut",
-    "set screw",
-    "bearing"
+    "ball screw",
+    "nut bracket",
+    "nut housing",
+    "ball screw nut",
+    "bracket block",
+    "lead screw table"
    ],
    "prefixes": [
-    "BNCM",
-    "BNCMS",
-    "BNSC",
-    "BNSCC",
-    "BNSCS",
-    "BNBM",
-    "BNBMS",
-    "BNBS",
-    "BNBSC",
-    "BNBSS",
-    "BNG",
-    "BNGC",
-    "BNGS",
-    "BNR",
-    "BNRC",
-    "BNRS"
+    "BNFB",
+    "BNFM",
+    "BNFR",
+    "BNFA"
    ],
-   "valid_codes": 57,
+   "valid_codes": 84,
    "matches": [
     {
-     "id": "square-nut-coarse",
-     "generator": "square-nut",
-     "pattern": "^(?P<type>BNG[CS]?)(?P<m>[34568]|1[026]|2[04]|30)$",
+     "id": "nut-bracket",
+     "generator": "nut-bracket",
+     "pattern": "^(?P<type>BNF[BMRA])(?P<size>\\d{3,4}[CRSX])-(?P<height>\\d{2})$",
      "flags": "i",
      "confidence": "exact",
      "params": {
       "part_type": "{type}",
-      "size_code": "{m}"
+      "code": "{size}-{height}"
      },
      "examples": [
-      "BNG3",
-      "BNGC12",
-      "BNGS30"
+      "BNFB802S-20",
+      "BNFA1505C-45",
+      "BNFM3210R-40"
      ],
      "negative_examples": [
-      "BNG15",
-      "BNR12",
-      "BNG12.5"
-     ]
-    },
-    {
-     "id": "square-nut-fine",
-     "generator": "square-nut",
-     "pattern": "^(?P<type>BNR[CS]?)(?P<m>[34568]|1[0257]|2[05]|3[05]|40|50)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "size_code": "{m}"
-     },
-     "examples": [
-      "BNR12",
-      "BNRC17",
-      "BNRS50"
-     ],
-     "negative_examples": [
-      "BNR16",
-      "BNG12",
-      "BNR45"
-     ]
-    },
-    {
-     "id": "hexagon-nut-coarse",
-     "generator": "hexagon-nut",
-     "pattern": "^(?P<type>BNCMS?)(?P<m>[568]|1[026]|2[04]|30)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "size_code": "{m}"
-     },
-     "examples": [
-      "BNCM12",
-      "BNCMS30"
-     ],
-     "negative_examples": [
-      "BNCM15",
-      "BNSC12",
-      "BNCM3"
-     ]
-    },
-    {
-     "id": "hexagon-nut-fine",
-     "generator": "hexagon-nut",
-     "pattern": "^(?P<type>BNSCS?)(?P<m>[568]|1[025]|2[05]|30)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "size_code": "{m}"
-     },
-     "examples": [
-      "BNSC12",
-      "BNSCS5"
-     ],
-     "negative_examples": [
-      "BNSC16",
-      "BNCM12",
-      "BNSCS3"
-     ]
-    },
-    {
-     "id": "hexagon-nut-fine-1045",
-     "generator": "hexagon-nut",
-     "pattern": "^(?P<type>BNSCC)(?P<m>[68]|1[025]|2[05]|30)$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "size_code": "{m}"
-     },
-     "examples": [
-      "BNSCC6",
-      "BNSCC25"
-     ],
-     "negative_examples": [
-      "BNSCC5",
-      "BNSCC24",
-      "BNSC12"
+      "BNFB802S",
+      "BNF802S-20",
+      "BJS8A"
      ]
     }
    ],
-   "path": "vendors/misumi/bng/bearing-nut",
+   "path": "vendors/misumi/bnf/nut-bracket",
    "level": "Reviewed",
-   "sources_hash": "sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1c28ced"
+   "sources_hash": "sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a677fb85"
   },
   {
    "id": "misumi.brg.ball-bearing",

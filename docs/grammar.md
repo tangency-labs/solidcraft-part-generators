@@ -93,6 +93,19 @@ and 991 (BGLK, BGLF).
 Refused: KCC (the page does not show the edges), KKC on the h selectable and BGBWT types, two alterations on one code. Numbers are written as
 printed, without leading zeros.
 
+## misumi.bnf.nut-bracket
+
+`{type}{No.}-{H}`, for example `BNFB802S-20`. Source: MISUMI FA catalog 2019 US, p.810.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BNFB, BNFM, BNFR (steel, three finishes), BNFA (aluminum) | p.810 type table |
+| No. | 801X to 3210R, as the table lists them | p.810 size table |
+| H | one of the numbers the H selection prints for the No. | p.810 size table |
+
+The part number example shows no H; it is written after a hyphen. Refused: a missing H, an H the No. does not list (the refusal names the
+list), another No., and No. 2505C (no printed L and l3).
+
 ## misumi.lmu.linear-bushing
 
 `{type}{dr}`, for example `LMU8` or `LMUW8`. Source: MISUMI FA catalog 2019 US, p.375 (the right page of the 374-375 PDF).
