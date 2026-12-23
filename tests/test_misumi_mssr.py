@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import recipe_static, registry
-from tests import rhai_reader
+from tests import rhai_reader, thread_picks
 
 ID = 'misumi.mssr.slide-screw'
 GEN = next(g for g in registry.generators() if g.id == ID)
@@ -66,7 +66,7 @@ def build(code):
     for key, value in row.items():
         if key.startswith('suppress:'):
             (off.add if value else off.discard)(key.removeprefix('suppress:'))
-    bodies, faces, edges, threads, sketches, pilots, body = {}, {}, {}, [], {}, [], None
+    bodies, faces, edges, threads, sketches, pilots, body = {}, {}, {}, [], {}, {}, None
 
     def ring(name, x, r):
         edges[name].append({'start': [x, r, 0], 'mid': [x, -r, 0], 'end': [x, r, 0]})
@@ -130,13 +130,11 @@ def build(code):
                     center[axis] = station
                     circle(body, center, r, axis)
             if p['name'].startswith('Pilot'):
-                pilots.append((axis, base, h))
+                pilots[p['name']] = (axis, base, h)
         elif kind == 'solid.thread':
-            face, source = at(p['face']), at(p['from'])
+            source = at(p['from'])
             axis = next(i for i in range(3) if abs(source[i]) >= 999)
-            others = [i for i in range(3) if i != axis]
-            _, base, h = next(x for x in pilots if x[0] == axis and abs(math.dist([x[1][i] for i in others], [face[i] for i in others])
-                                                                        - values['m_pilot' if axis == 0 else 'm1_pilot'] / 2) < 1e-6)
+            _, base, h = pilots[('PilotTop_' if 'Top' in p['name'] else 'PilotM_') + p['name'][-1]]
             length = at(p['length'])
             if source[axis] < 0:
                 start = bodies['Bracket'][0][axis] - base[axis]
@@ -318,6 +316,16 @@ class Package(unittest.TestCase):
             self.assertEqual(written, code)
             self.assertEqual(again['size_code'], GEN.parse(code).size)
 
+
+class ThreadPicks(unittest.TestCase):
+    def test_each_thread_is_picked_on_a_bore_of_its_tap_drill(self):
+        commands = recipe('nut-bracket')
+        self.assertEqual(thread_picks.check_picks(self, commands, 'nut-bracket'), 16)
+        for thread, _, live in thread_picks.picks(commands):
+            size = re.match(r'M(\d)', thread['designation'])[1]
+            drill = float(cat.THREADS[size]['pilot'])
+            on = thread_picks.walls(thread_picks.pick_of(thread), live)
+            self.assertIn(drill, [2 * c['radius'] for c in on], thread['name'])
 
 if __name__ == '__main__':
     unittest.main()
