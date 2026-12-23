@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hblss-block-bracket"
+name = "MISUMI block bracket for 5 series extrusions"
+license = "CC0-1.0"
+model = "hblss-block-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLBL5"] }
+tail = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLBL5"]
+source = "S1"
+page = "2019 US p.2701"
+status = "needs_review"
+note = "Printed block, bores and closed end; the wall under the vertical bore scaled from the section"

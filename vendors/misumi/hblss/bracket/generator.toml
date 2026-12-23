@@ -1,0 +1,73 @@
+id = "misumi.hblss.bracket"
+name = "MISUMI thin, block and plate brackets and struts for 5 series (HBLSS5, HBLSD5, HBLST5, HBLBL5, HBLPL5, HFBL5)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLSD5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Thin bracket", "Block bracket", "Plate bracket", "Reinforcement strut", "HBLSS5", "HBLSD5", "HBLST5", "HBLBL5", "HBLPL5", "HFBL5"]
+keywords = ["bracket", "aluminum frame", "extrusion bracket", "slot 6", "20 series", "corner brace"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hblss-thin-bracket"
+generator  = "hblss-thin-bracket"
+pattern    = '^(?:HBLS[SD]5(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?|HBLS[SD]B5(?:-(?:SET|SEU|SEP))?|HBLST5(?:-(?:P|SET|SST|SEU|SSU|SEP|SSP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLSS5", "HBLSDB5-SET", "HBLST5-P"]
+negative_examples = ["HBLSP5", "HBLSSB5-SST", "HBLSD5-P"]
+
+[[declares.matches]]
+id         = "hblss-block-bracket"
+generator  = "hblss-block-bracket"
+pattern    = '^HBLBL5(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLBL5", "HBLBL5-SSU"]
+negative_examples = ["HBLBL6", "HBLBL5-P"]
+
+[[declares.matches]]
+id         = "hblss-strut"
+generator  = "hblss-strut"
+pattern    = '^HFBL5-(?:2020|2040|4020)-(?:[1-4]\d\d|500)(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HFBL5-2020-300", "HFBL5-4020-500-SET"]
+negative_examples = ["HFBL5-2020", "HFBL5-4040-300", "HFBL5-2020-501"]
+
+[[declares.matches]]
+id         = "hblss-plate-bracket"
+generator  = "hblss-plate-bracket"
+pattern    = '^HBLPL5-4040(?:-DC(?:1\d|20))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLPL5-4040", "HBLPL5-4040-DC12"]
+negative_examples = ["HBLPL5", "HBLPL5-4040-DC21"]
+
+[inputs]
+type = { choices = ["HBLSS5", "HBLSSB5", "HBLSD5", "HBLSDB5", "HBLST5", "HBLBL5", "HFBL5-2020", "HFBL5-2040", "HFBL5-4020", "HBLPL5-4040"] }
+length = { min = 100, max = 500 }
+
+[guarantee]
+not_guaranteed = [
+  "Angle brackets: the 3 mm thickness is printed at the foot only; the thickness of the upright is scaled from the figure (approximate).",
+  "HBLST5-P: the places of the two foot holes along the width are not printed; they are scaled from the figure (approximate), 11.9 and 31.8 mm from the end where the printed 22 starts.",
+  "HBLBL5: the wall between the vertical bore and the underside is not printed; it is scaled from the section (approximate).",
+  "HFBL5: drawn as a plain bar with the printed width, 45 degree ends and holes. The slots and core holes of the extrusion are left out (appearance): the page does not name the extrusion. The holes at the upper end mirror the printed detail of the lower end, as drawn.",
+  "HFBL5-2040: the distance between the two rows of holes is not printed; it is scaled from the front view (approximate), 19.8 mm, centered on the width.",
+  "HBLPL5: the counterbores in the back have no printed sizes of their own; they are drawn with the diameters of the printed ones in the front, as the page prints M5 for both, and their depth is scaled from the section (approximate).",
+  "Not made: HBLSP5. Only the depth of its slot tabs is printed, not their width, length or position.",
+  "Screw and nut sets are accessories and are not part of the solid. Edges without a printed chamfer or round are sharp.",
+  "Mass, allowable load, material and surface treatment are not checked."
+]

@@ -1,0 +1,587 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HBLPL5-4040",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_l",
+    "expression": "80",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_w",
+    "expression": "40",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thick",
+    "expression": "9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_c",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "9.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_depth",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_cb_d",
+    "expression": "9.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_depth",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "inner_x",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "outer_x",
+    "expression": "30",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "row_y",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "center_d",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "DC, the center hole of alteration DC, from the ordering code"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Plate bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "PlateSection"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(plate_l/2)+corner_c",
+      "-(plate_w/2)"
+     ],
+     [
+      "plate_l/2-corner_c",
+      "-(plate_w/2)"
+     ],
+     [
+      "plate_l/2",
+      "-(plate_w/2)+corner_c"
+     ],
+     [
+      "plate_l/2",
+      "plate_w/2-corner_c"
+     ],
+     [
+      "plate_l/2-corner_c",
+      "plate_w/2"
+     ],
+     [
+      "-(plate_l/2)+corner_c",
+      "plate_w/2"
+     ],
+     [
+      "-(plate_l/2)",
+      "plate_w/2-corner_c"
+     ],
+     [
+      "-(plate_l/2)",
+      "-(plate_w/2)+corner_c"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "thick",
+    "operation": "new",
+    "name": "Plate",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "cb_depth+1",
+    "base": [
+     "-inner_x",
+     "-row_y",
+     "thick-cb_depth"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontCounterbore1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "thick+2",
+    "base": [
+     "-inner_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_cb_d",
+    "height": "back_depth+1",
+    "base": [
+     "-outer_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackCounterbore1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_hole_d",
+    "height": "thick+2",
+    "base": [
+     "-outer_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "cb_depth+1",
+    "base": [
+     "inner_x",
+     "-row_y",
+     "thick-cb_depth"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontCounterbore2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "thick+2",
+    "base": [
+     "inner_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_cb_d",
+    "height": "back_depth+1",
+    "base": [
+     "outer_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackCounterbore2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_hole_d",
+    "height": "thick+2",
+    "base": [
+     "outer_x",
+     "-row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "cb_depth+1",
+    "base": [
+     "-inner_x",
+     "row_y",
+     "thick-cb_depth"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontCounterbore3",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "thick+2",
+    "base": [
+     "-inner_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontHole3",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_cb_d",
+    "height": "back_depth+1",
+    "base": [
+     "-outer_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackCounterbore3",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_hole_d",
+    "height": "thick+2",
+    "base": [
+     "-outer_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackHole3",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "cb_depth+1",
+    "base": [
+     "inner_x",
+     "row_y",
+     "thick-cb_depth"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontCounterbore4",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "thick+2",
+    "base": [
+     "inner_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FrontHole4",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_cb_d",
+    "height": "back_depth+1",
+    "base": [
+     "outer_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackCounterbore4",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "back_hole_d",
+    "height": "thick+2",
+    "base": [
+     "outer_x",
+     "row_y",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "BackHole4",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "center_d",
+    "height": "thick+2",
+    "base": [
+     0,
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "CenterHole",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "plate_l",
+     "plate_w",
+     "thick",
+     "corner_c",
+     "hole_d",
+     "cb_d",
+     "cb_depth",
+     "back_cb_d",
+     "back_hole_d",
+     "back_depth",
+     "inner_x",
+     "outer_x",
+     "row_y"
+    ],
+    "features": [
+     "CenterHole"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLPL5-4040",
+    "values": {
+     "param:plate_l": "80",
+     "param:plate_w": "40",
+     "param:thick": "9",
+     "param:corner_c": "1",
+     "param:hole_d": "5.5",
+     "param:cb_d": "9.5",
+     "param:cb_depth": "5.5",
+     "param:back_cb_d": "9.5",
+     "param:back_hole_d": "5.5",
+     "param:back_depth": "5.5",
+     "param:inner_x": "10",
+     "param:outer_x": "30",
+     "param:row_y": "10",
+     "suppress:CenterHole": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLPL5-4040-DC",
+    "values": {
+     "param:plate_l": "80",
+     "param:plate_w": "40",
+     "param:thick": "9",
+     "param:corner_c": "1",
+     "param:hole_d": "5.5",
+     "param:cb_d": "9.5",
+     "param:cb_depth": "5.5",
+     "param:back_cb_d": "9.5",
+     "param:back_hole_d": "5.5",
+     "param:back_depth": "5.5",
+     "param:inner_x": "10",
+     "param:outer_x": "30",
+     "param:row_y": "10",
+     "suppress:CenterHole": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "dbbc0f838527309e102bb438d4a273ea36758365f7b9d00d48880ebaa0f16772"
+catalogue = "MISUMI FA catalog 2019 US: Thin Brackets, Block Brackets, Brackets for Reinforcement, Plate Brackets, HFS5 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2700.pdf"
+pages = "2700 (left page of the PDF) and 2701 (right page)"
+
+[[dimension]]
+id = 1
+item = "HBLSS5, HBLSD5, HBLST5 (and the black HBLSSB5, HBLSDB5): width, legs, foot thickness, holes"
+value = "14 / 34 / 54, 20 x 20, 3, dia 5.5, 15, 10, 7, 20"
+source = ["S1"]
+source_text = "drawing label"
+page = "2700 Thin Brackets, one isometric per width"
+status = "labelled"
+note = "15 is the foot hole from the back of the upright, 10 the upright hole from the underside. The chain 7, 20, 7 is printed over the upright; the foot holes are drawn in line with it."
+
+[[dimension]]
+id = 2
+item = "HBLST5-P: upright holes and distances from the corner"
+value = "22, 20, 12, 10, 10"
+source = ["S1"]
+source_text = "drawing label"
+page = "2700 table Hole Position Modification Alteration"
+status = "labelled"
+note = "The chain ends at the two upright holes: 22 from the far left end, 12 from the near right end, seen at the inside of the corner. The foot holes are drawn offset by 10 without a number (id 7)."
+
+[[dimension]]
+id = 3
+item = "HBLBL5: block, bores, closed end"
+value = "25 x 20 x 14, dia 9.5, dia 5.5, 15, 10, 10, 7, 3"
+source = ["S1"]
+source_text = "drawing label"
+page = "2701 Block Brackets, isometric, top view, section and end view"
+status = "labelled"
+note = "The 3 is the wall at the closed end; the wall under the vertical bore has no number (id 7)."
+
+[[dimension]]
+id = 4
+item = "HFBL5-2020, HFBL5-2040, HFBL5-4020: legs, angle, width, holes"
+value = "L 100 to 500 in 1 mm steps, 45 deg, 20 / 40, 13.9, 14.36, 3, dia 5.5, dia 9.5"
+source = ["S1"]
+source_text = "drawing label and printed table"
+page = "2701 Brackets for Reinforcement, side views, detail A, front views, part table"
+status = "labelled"
+note = "L is the outer leg; the long edge sqrt(2) L follows from it. 13.9 runs from the inner corner of the cut, 14.36 from its outer tip. The bar depth is the other half of the extrusion number: 20 for 2020 and 2040, 40 for 4020. Detail A is printed for the lower end; the upper end is drawn as its mirror image (13.88 by the same scale)."
+
+[[dimension]]
+id = 5
+item = "HBLPL5-4040: plate, corners, hole pattern, front counterbores, alteration DC"
+value = "80 x 40 x 9, C1, 10-10-10-20-10-10-10, 10-20-10, dia 5.5, dia 9.5, 5.5, DC 10 to 20"
+source = ["S1"]
+source_text = "drawing label and alteration table"
+page = "2701 Plate Brackets, plan view, section Y-Y, table Through Hole"
+status = "labelled"
+note = "Z1 (four inner holes) is counterbored from the front, Z2 (four outer holes) from the back. The counterbore sizes are printed at a Z1 hole; Z2 has the same printed screw, M5, and equal circles in the plan view."
+
+[[dimension]]
+id = 6
+item = "Mass, screws, nuts, load, material, surface treatment, alterations per bracket"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2700 and 2701 tables"
+status = "published"
+note = "data/types.csv, data/alterations.csv, data/refused.csv."
+
+[[dimension]]
+id = 7
+item = "Sizes without a printed number"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2700 and 2701 figures"
+status = "measured"
+note = "data/scaled.csv: line positions of the vector drawing against every printed length of the same figure in that direction, the smallest result, rounded down to 0.1 mm. The isometric figures of HBLSS5 and HBLSD5 draw the 3 mm foot thicker than their legs; the upright is drawn exactly as thick as that foot."

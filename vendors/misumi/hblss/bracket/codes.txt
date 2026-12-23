@@ -1,0 +1,50 @@
+# Every shape, every finish and every set once; struts at both ends of the range.
+HBLSS5
+HBLSS5-SET
+HBLSS5-SST
+HBLSSB5
+HBLSSB5-SEU
+HBLSD5
+HBLSD5-SSU
+HBLSDB5
+HBLSDB5-SEP
+HBLST5
+HBLST5-P
+HBLST5-SSP
+HBLBL5
+HBLBL5-SET
+HFBL5-2020-100
+HFBL5-2020-300
+HFBL5-2020-300-SET
+HFBL5-2020-500
+HFBL5-2040-100
+HFBL5-2040-347
+HFBL5-2040-500-SSP
+HFBL5-4020-100
+HFBL5-4020-250-SEU
+HFBL5-4020-500
+HBLPL5-4040
+HBLPL5-4040-DC10
+HBLPL5-4040-DC12
+HBLPL5-4040-DC18
+HBLPL5-4040-DC19
+HBLPL5-4040-DC20
+!HBLSP5  # not made: only the 0.9 mm depth of its slot tabs is printed, not their width, length or position
+!HBLSD5-P  # give it for the 54 mm bracket (2019 US catalog p.2700); did you mean HBLST5-P?
+!HBLST5-P-SET  # P-SET is not one printed alteration code of HBLST5
+!HBLSTB5  # did you mean HBLST5?
+!HBLSSB5-SST  # SST is not one printed alteration code of HBLSSB5
+!HBLSDB5-SSU  # SSU is not one printed alteration code of HBLSDB5
+!HBLSS5-SEC  # SEC is not one printed alteration code of HBLSS5
+!HBLBL5-P  # P is not one printed alteration code of HBLBL5
+!HFBL5-2020  # L is missing; printed: 100 to 500 mm in 1 mm steps
+!HFBL5-2020-99  # L 99 mm is outside the printed range 100 to 500 mm
+!HFBL5-4020-501  # L 501 mm is outside the printed range 100 to 500 mm
+!HFBL5-2020-300.5  # L 300.5 is not a whole number of mm
+!HFBL5-4040-300  # no printed extrusion number follows HFBL5; printed: 2020, 2040, 4020
+!HFBL5-2020-300-C  # no table of the page says what it changes
+!HFBL5-2020-300-SEC  # no table of the page says what it holds
+!HFBL5-2020300  # did you mean HFBL5-2020-300?
+!HBLPL5  # did you mean HBLPL5-4040?
+!HBLPL5-4040-DC21  # DC 21 mm is outside the printed range DC10 to DC20
+!HBLPL5-4040-SET  # SET is not a printed alteration of HBLPL5-4040

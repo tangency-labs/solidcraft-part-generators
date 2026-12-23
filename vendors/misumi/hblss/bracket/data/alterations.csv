@@ -1,0 +1,9 @@
+key,what,source,page,status
+P,"Alteration P: four holes instead of six, moved so that two parallel extrusions can be joined",S1,2700,published
+DC,"Alteration DC: a through hole in the center of the plate",S1,2701,published
+SET,Supplied with the SET set of screws and nuts (not part of the solid),S1,2700,published
+SST,Supplied with the SST set of stainless steel screws and nuts (not part of the solid),S1,2700,published
+SEU,Supplied with the SEU set of screws and pre-assembly insertion spring nuts (not part of the solid),S1,2700,published
+SSU,Supplied with the SSU set of stainless steel screws and pre-assembly insertion spring nuts (not part of the solid),S1,2700,published
+SEP,Supplied with the SEP set of screws and post-assembly insertion spring nuts (not part of the solid),S1,2700,published
+SSP,Supplied with the SSP set of stainless steel screws and post-assembly insertion spring nuts (not part of the solid),S1,2700,published
