@@ -1,0 +1,42 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "26ddcf138766f5aee98ef8e4c1baa1eb00ce8750"
+sources_hash = "sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f373d33d"
+method = "Read p.1130 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; compared the table by eye. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All ten letters of the five d compared with the table: match. L = 2 l and LD = L + A on every row. D, C, l and A end where the drawings put their extension lines."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Front views and end views read as third angle: left hub keyway up, screws up and back; UNKA right hub keyway front, screws front and down; UNKW right hub keyway up, screws up and front. The text matches."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "The lower extension line of t ends at the corner of keyway wall and bore, as modeled. The difference from t above the bore is 0.23 to 0.46 mm, not up to 0.3."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Material line: SCM415 alloy steel (JIS), carburized."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Yokes, cross pins and middle body are drawn without a size."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "No tap drill on the page; M is coarse."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The CSC figure and table print KC only."
