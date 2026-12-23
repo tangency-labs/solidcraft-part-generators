@@ -191,7 +191,8 @@ class Recipes(unittest.TestCase):
                     head = lambda q: (-turn * (q[1] - o[1]) / math.dist(o, q), turn * (q[0] - o[0]) / math.dist(o, q))
                     curves.append((p['id'], a, b, head(a), head(b)))
             path = [c for c in commands if c['command'] == 'solid.pipe'][0]['params']['path']
-            self.assertEqual([c[0] for c in curves], path, code)
+            drawn = [c[0] for c in curves]
+            self.assertIn(path, (drawn, drawn[::-1]), code)    # one chain, swept from either end
             for one, two in zip(curves, curves[1:]):
                 self.assertLess(math.dist(one[2], two[1]), 1e-6, (code, one[0], two[0]))
                 self.assertGreater(one[4][0] * two[3][0] + one[4][1] * two[3][1], 1 - 1e-6, (code, one[0], two[0]))
