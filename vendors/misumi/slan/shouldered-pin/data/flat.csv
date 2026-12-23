@@ -1,0 +1,7 @@
+key,D,p_min,p_max,L,l1,H,d,R,set_screw,source,page,status
+6,6,3.0,8.0,8,8,9,4,1,M5,S1,1651,published
+8,8,3.0,10.0,8,8,11,5,1.5,M5,S1,1651,published
+10,10,4.5,12.0,10,8,13,7,2,M6,S1,1651,published
+10T,10,4.5,12.0,5,8,13,7,2,M6,S1,1651,published
+12,12,9.0,14.0,12,10,15,9,3,M8,S1,1651,published
+16,16,13.0,18.0,12,10,19,13,4,M8,S1,1651,published

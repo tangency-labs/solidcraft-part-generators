@@ -1,0 +1,17 @@
+key,kind,shape,material,hardness,surface,dicoat,source,page,status
+SLANA,threaded,round,4137 alloy steel,35-40 HRC min.,none (hardened),0,S1,1650,published
+SLAND,threaded,diamond,4137 alloy steel,35-40 HRC min.,none (hardened),0,S1,1650,published
+TSLANA,threaded,round,SCM415 alloy steel (JIS),"55 HRC min., depth 0.7-0.8 mm",none (carburized; no carburizing on the threads),0,S1,1650,published
+TSLAND,threaded,diamond,SCM415 alloy steel (JIS),"55 HRC min., depth 0.7-0.8 mm",none (carburized; no carburizing on the threads),0,S1,1650,published
+R-SANA,threaded,round,4137 alloy steel,"35-40 HRC min., surface 750 HV min.",hard chrome plating,0,S1,1650,published
+R-SAND,threaded,diamond,4137 alloy steel,"35-40 HRC min., surface 750 HV min.",hard chrome plating,0,S1,1650,published
+D-SANA,threaded,round,D2 tool steel equivalent,"55 HRC min., surface 3000 HV min.",Dicoat treated,1,S1,1650,published
+D-SAND,threaded,diamond,D2 tool steel equivalent,"55 HRC min., surface 3000 HV min.",Dicoat treated,1,S1,1650,published
+SLATA,flat,round,4137 alloy steel,35-40 HRC,none (hardened),0,S1,1651,published
+SLATD,flat,diamond,4137 alloy steel,35-40 HRC,none (hardened),0,S1,1651,published
+TSLATA,flat,round,SCM415 alloy steel (JIS),"55 HRC min., depth 0.7-0.8 mm",none (carburized; no carburizing on the threads),0,S1,1651,published
+TSLATD,flat,diamond,SCM415 alloy steel (JIS),"55 HRC min., depth 0.7-0.8 mm",none (carburized; no carburizing on the threads),0,S1,1651,published
+R-SATA,flat,round,4137 alloy steel,"35-40 HRC min., surface 750 HV min.",hard chrome plating,0,S1,1651,published
+R-SATD,flat,diamond,4137 alloy steel,"35-40 HRC min., surface 750 HV min.",hard chrome plating,0,S1,1651,published
+D-SATA,flat,round,D2 tool steel equivalent,"55 HRC min., surface 3000 HV min.",Dicoat treated,1,S1,1651,published
+D-SATD,flat,diamond,D2 tool steel equivalent,"55 HRC min., surface 3000 HV min.",Dicoat treated,1,S1,1651,published

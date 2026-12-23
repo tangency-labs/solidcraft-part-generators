@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+b_min,2,least B,S1,1650 and 1651,published
+b_max,30,most B,S1,1650 and 1651,published
+b_per_p,4,B at most P x 4,S1,1650 and 1651,published
+b_min_dicoat_flat,5,least B of the Dicoat treated set screw types,S1,1651,published
+e_min,1,least E of tip shape A,S1,1650 and 1651,published
+e_max,10,most E of tip shape A,S1,1650 and 1651,published
+tip_min,0.73,least P - 2E tan(A/2),S1,1650 and 1651,published
+tip_min_dicoat,2,"least P - 2E tan(A/2), Dicoat treated",S1,1650 and 1651,published
+kd_gap,2,KD: least H - P,S1,1650 and 1651,published
+mc_min,3,MC: least M,S1,1650 and 1651,published
+mc_part,3,MC: M at least D divided by this,S1,1650 and 1651,published

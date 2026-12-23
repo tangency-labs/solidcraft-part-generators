@@ -1,0 +1,5 @@
+key,tan_half,tip_b,source,page,status
+30,0.267,no,S1,1650 and 1651,published
+60,0.577,yes,S1,1650 and 1651,published
+90,1,yes,S1,1650 and 1651,published
+120,1.7320508,yes,S1,"1650 and 1651 (A = 120; the page prints no tangent for it, this is tan 60)",derived

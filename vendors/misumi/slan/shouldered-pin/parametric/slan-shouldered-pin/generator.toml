@@ -1,0 +1,95 @@
+format = "solidcraft-generator/2"
+id = "slan-shouldered-pin"
+name = "MISUMI shouldered locating pins with a selectable tip, threaded or set screw flat"
+license = "CC0-1.0"
+model = "slan-shouldered-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SLANA", "SLAND", "TSLANA", "TSLAND", "R-SANA", "R-SAND", "D-SANA", "D-SAND", "SLATA", "SLATD", "TSLATA", "TSLATD", "R-SATA", "R-SATD", "D-SATA", "D-SATD"] }
+tip_code = { type = "choice", values = ["A", "B"] }
+d_code = { type = "text", min = 1, max = 4, escape = "[0-9Tt]" }
+p_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+b_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+l_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+a_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+e_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{tip_code}{d_code}\-P{p_code}\-B{b_code}[\-L{l_code}]\-A{a_code}[\-E{e_code}][\-{alt}]'
+
+[[template]]    # anything else after a type: refused with the printed forms
+pattern = '{part_type}{joined}'
+
+[rows."threaded-6"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."threaded-8"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."threaded-10"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."threaded-10T"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."threaded-12"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."threaded-16"]
+source = "S1"
+page = "2019 US p.1650"
+status = "needs_review"
+note = "Printed D, l1, H and R and the thread of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-6"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-8"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-10"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-10T"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-12"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
+
+[rows."flat-16"]
+source = "S1"
+page = "2019 US p.1651"
+status = "needs_review"
+note = "Printed D, l1, H and R, L and d of this D; P, B, L, A, E and the alteration come from the code"
