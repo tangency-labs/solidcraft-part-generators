@@ -1,0 +1,5 @@
+key,name,material,surface,pad,paren,sizes,package_qty,page
+SEPN,crush pad,not printed,none printed,none,no,3|4|5|6|8|10|12,1,2410
+SEPNS,thin crush pad,not printed,none printed,none,no,3|4|5|6,1,2410
+PACK-SEPN,"crush pad, pack of 50",not printed,none printed,none,no,3|4|5|6|8|10|12,50,2410
+PACK-SEPNS,"thin crush pad, pack of 50",not printed,none printed,none,no,3|4|5|6,50,2410
