@@ -16,6 +16,8 @@ What counts as one hole:
 - a bore that crosses open space counts once for each wall it is cut into: a clamp screw hole across a slit is two, and so is a screw hole
   with an access bore in a wall further out. Bores on one axis that meet end to end (a counterbore on its hole) are one;
 - an access opening that leaves through a slanted face or an edge and has no closed wall of its own is no hole;
+- a bore counts in the body it is cut into, also when another body fills it: a bearing's seat in its housing, a stud's hole in a foot;
+- a round channel with a slot along its side is one hole when its round wall goes more than half way around, and none when it is flatter;
 - slots, hexagon sockets and keyways are not holes;
 - holes of parts that are not modeled (loose screws, nuts) are not counted.
 A part without holes has `holes = 0`. Where the page cannot be counted, `uncounted = "why, in one line"` stands in place of `holes`;
