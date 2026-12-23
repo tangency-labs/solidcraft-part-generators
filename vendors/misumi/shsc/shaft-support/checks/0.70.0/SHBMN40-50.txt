@@ -1,0 +1,53 @@
+== SHBMN40-50
+PASS      closed bodies                                                   spec Shaft support  got Shaft support           [S1 2019 US p.318]
+PASS      T back face at x = 0                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.318]
+PASS      T front face                                                    spec        40  got    40.0000  +-0.005  [S1 2019 US p.318]
+PASS      L left side face                                                spec       -25  got   -25.0000  +-0.005  [S1 2019 US p.318]
+PASS      L right side face                                               spec        25  got    25.0000  +-0.005  [S1 2019 US p.318]
+PASS      mounting face A at z = 0                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.318]
+PASS      H1 datum A to the top face                                      spec        80  got    80.0000  +-0.005  [S1 2019 US p.318] H + 30
+PASS      D shaft bore                                                    spec        40  got    40.0000  +-0.005  [S1 2019 US p.318]
+PASS      H datum A to the bore axis                                      spec        50  got    50.0000  +-0.005  [S1 2019 US p.318]
+PASS      bore axis on the middle of L                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.318]
+PASS      mounting tap left at x = 10: T and L1 place                     spec       yes  got        yes           [S1 2019 US p.318] L1 / 2 from the bore axis, on the printed place along T
+PASS      mounting tap left at x = 10: M1                                 spec        M8  got         M8           [S1 2019 US p.318]
+PASS      mounting tap left at x = 10: thread starts at datum A           spec         0  got     0.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap left at x = 10: M1 x 1.5 thread depth              spec        12  got    12.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap right at x = 10: T and L1 place                    spec       yes  got        yes           [S1 2019 US p.318] L1 / 2 from the bore axis, on the printed place along T
+PASS      mounting tap right at x = 10: M1                                spec        M8  got         M8           [S1 2019 US p.318]
+PASS      mounting tap right at x = 10: thread starts at datum A          spec         0  got     0.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap right at x = 10: M1 x 1.5 thread depth             spec        12  got    12.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap left at x = 30: T and L1 place                     spec       yes  got        yes           [S1 2019 US p.318] L1 / 2 from the bore axis, on the printed place along T
+PASS      mounting tap left at x = 30: M1                                 spec        M8  got         M8           [S1 2019 US p.318]
+PASS      mounting tap left at x = 30: thread starts at datum A           spec         0  got     0.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap left at x = 30: M1 x 1.5 thread depth              spec        12  got    12.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap right at x = 30: T and L1 place                    spec       yes  got        yes           [S1 2019 US p.318] L1 / 2 from the bore axis, on the printed place along T
+PASS      mounting tap right at x = 30: M1                                spec        M8  got         M8           [S1 2019 US p.318]
+PASS      mounting tap right at x = 30: thread starts at datum A          spec         0  got     0.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting tap right at x = 30: M1 x 1.5 thread depth             spec        12  got    12.0000  +-0.01   [S1 2019 US p.318]
+PASS      mounting face area                                              spec      1855  got  1854.7328  +-0.02   [S1 2019 US p.318] derived from T, L and the taps
+PASS      set screw at x = 10: on the middle of L, printed place along T  spec       yes  got        yes           [S1 2019 US p.318]
+PASS      set screw at x = 10: M                                          spec        M8  got         M8           [S1 2019 US p.318]
+PASS      set screw at x = 10: thread starts at the top face              spec        80  got    80.0000  +-0.01   [S1 2019 US p.318]
+PASS      set screw at x = 10: thread runs down into the shaft bore       spec       yes  got        yes           [S1 2019 US p.318]
+PASS      set screw at x = 30: on the middle of L, printed place along T  spec       yes  got        yes           [S1 2019 US p.318]
+PASS      set screw at x = 30: M                                          spec        M8  got         M8           [S1 2019 US p.318]
+PASS      set screw at x = 30: thread starts at the top face              spec        80  got    80.0000  +-0.01   [S1 2019 US p.318]
+PASS      set screw at x = 30: thread runs down into the shaft bore       spec       yes  got        yes           [S1 2019 US p.318]
+PASS      top face area                                                   spec      1927  got  1927.3664  +-0.02   [S1 2019 US p.318] derived from T, L and the set screws
+PASS      left side face area: plain                                      spec      3200  got  3200.0000  +-0.02   [S1 2019 US p.318] derived from T and H1
+PASS      right side face area: plain                                     spec      3200  got  3200.0000  +-0.02   [S1 2019 US p.318] derived from T and H1
+PASS      threads in all                                                  spec         6  got          6           [S1 2019 US p.318]
+PASS      volume                                                          spec 1.073e+05  got 107259.7075  +-1.0726 [S1 2019 US p.318] derived from the printed letters: no other material or cut
+GAP       screw tap drill of M8                                           spec not printed  got      6.800           [S1 2019 US p.318] DECLARED GAP: thread size less the coarse pitch; never checked
+GAP       mounting tap drill of M8                                        spec not printed  got      6.800           [S1 2019 US p.318] DECLARED GAP: thread size less the coarse pitch; never checked
+GAP       drill beyond the thread depth                                   spec drawn, no number: left out  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       D tolerance                                                     spec        H7  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       H tolerance                                                     spec +-0.02 mm  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       bore parallel to A                                              spec   0.02 mm  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       face perpendicular to A                                         spec 0.05/100 mm  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface roughness                                               spec 1.6 / 6.3 / 25  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       material                                                        spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface treatment                                               spec electroless nickel plating  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       accessories                                                     spec 2 stainless hex socket set screws  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
+40/40 passed, 11 declared gaps (GAP rows: shown, not counted)
