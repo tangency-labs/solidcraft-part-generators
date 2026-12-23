@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -35,7 +35,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S1 | MISUMI FA catalog 2019 US: Grub Screw Sets / Clamp Plates / Shims for Clamp Plates | https://us.misumi-ec.com/pdf/fa/2019/2019_US_1720_002.pdf | 1720 (left half of the PDF page) and 1721 (right half) |
 
-16 cited rows (2 approximate, 3 derived, 2 labelled, 9 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+16 cited rows (1 approximate, 4 derived, 2 labelled, 9 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -50,17 +50,17 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 9 | SGKA: L, D, P, D1, D2, L1, L2, L3, d1, B of M4 to M16, and the (2) mm neck |  | S1 | 1721, Flanged Type | published |
 | 10 | Mass of every SGBS, SGBSN, SGTS, SGTP and SGTPP code |  | S1 | 1720, with Ball Point and with Thrust Point | published |
 | 11 | Types, materials and surface treatments |  | S1 | 1720 and 1721, the table beside each drawing | published |
-| 12 | Neck, slot, socket depths, collar foot, cone and boss sizes without a printed dimension |  | S1 | 1720 and 1721, the five screw set drawings | derived |
+| 12 | Neck, slot, socket depths, collar foot, cone and boss sizes without a printed dimension |  | S1 | 1720 and 1721, the five screw set drawings and the pad views of SGBS and SGTP | derived |
 | 13 | SGKA16: small end of the pad cone 11 mm |  | S1 | 1721, Flanged Type | derived |
-| 14 | SGTS, SGTP, SGTPP: height of the domed end H1 - t - e1, and depth of the SGTP bore e2 plus that height |  | S1 | 1720, with Thrust Point | derived |
-| 15 | 120 degree cone at the bottom of the pad bores; SGBS ball resting on it |  | S1 | 1720, the pad views | approximate |
-| 16 | SGTPP: cap wall up to the pad wall height h2 |  | S1 | 1720, Pad Part of SGTPP | approximate |
+| 14 | SGTS, SGTP, SGTPP: height of the domed end; depth of the pad bore of SGBS, SGBSN, SGTP and SGTPP |  | S1 | 1720, the screw part and the pad views | derived |
+| 15 | 120 degree cone at the bottom of the pad bores |  | S1 | 1720, the pad views | approximate |
+| 16 | SGTPP: height of the cap wall; cap wall against the pad's D |  | S1 | 1720, Pad Part of SGTPP | derived |
 
 Data tables (every row cites a source id and page):
 
 - `data/ball.csv`: 3 rows
 - `data/drawing.csv`: 13 rows
-- `data/figure.csv`: 56 rows
+- `data/figure.csv`: 63 rows
 - `data/flanged.csv`: 6 rows
 - `data/masses.csv`: 67 rows
 - `data/plates.csv`: 8 rows
@@ -72,7 +72,7 @@ Data tables (every row cites a source id and page):
 - `data/thrust.csv`: 6 rows
 - `data/types.csv`: 12 rows
 
-Sources hash: `sha256:52268f010a2a01a201ea4ab633a4f4a2717e433c9266415ea0ef4e6d37ea33fb` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f2860ecc0b2da489d62e6422e4fa870bf55b88725ce1f78af3e558f45c74ea4e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -81,18 +81,18 @@ Sources hash: `sha256:52268f010a2a01a201ea4ab633a4f4a2717e433c9266415ea0ef4e6d37
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (12 rows agree, 4 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Scaled values. The page prints no size for these features, so each is measured on the drawing against every printed length of the same view and direction, the smallest result, rounded down to 0.1 mm, and never checked. SGBS, SGBSN: neck diameter and end, start of the thread, slot width and depth (SGBS), socket depth (SGBSN), foot of the pad's collar. SGTS, SGTP, SGTPP: length of the cone from neck to thread, socket depth. SGKS and SGKA: socket depth, small end of the pad's cone. SGKG: boss diameter and length, small end of the cone, neck diameter, socket depth.
-- SGKA16: the scaled small end of the pad's cone (10.7 mm) is less than the printed neck D2 = 11 mm, so it is drawn at 11 mm. Never checked.
-- SGTS, SGTP and SGTPP: the height of the domed end is not printed. The drawing shows the end flange level with the end of the bore wall in the pad, which gives H1 - t - e1. The depth of the bore in the SGTP and SGTPP pad is not printed either; it is drawn at e2 plus that height. Never checked.
-- Pads of SGBS and SGT: the bottom of the bore is drawn as a 120 degree cone, as measured on five of the six views; the SGTS pad view shows about 143 degrees. The ball of SGBS rests on that cone, so its bore wall ends where the printed e and B put it. Never checked.
-- SGTPP: the page prints the cap's outside diameter D1 and the 1.5 mm floor. The cap wall is drawn up to the pad's wall height h2 without the lip that hooks over the pad. Never checked.
+- Scaled values. The page prints no size for these features, so each is measured on the drawing against every printed length of the same view and direction, the smallest result, rounded down to 0.1 mm, and never checked. SGBS, SGBSN: neck diameter and end, start of the thread, slot width and depth (SGBS), socket depth (SGBSN), foot of the pad's collar, depth of the pad's bore. SGTS, SGTP, SGTPP: height of the domed end, length of the cone from neck to thread, socket depth. SGTP, SGTPP: depth of the pad's bore. SGTPP: height of the cap wall, scaled against the printed 1.5 and therefore 6.9 mm in every size. SGKS and SGKA: socket depth, small end of the pad's cone. SGKG: boss diameter and length, small end of the cone, neck diameter, socket depth.
+- SGKA16: the scaled small end of the pad's cone (10.7 mm) is less than the printed neck D2 = 11 mm, so the neck overhangs it by 0.15 mm of radius. Never checked.
+- SGTS, SGTP and SGTPP: screw and pad overlap. The dome height and the depth of the SGTP and SGTPP bore are scaled from two different views and each rounded down, so the screw's end flange cuts into the cone at the bottom of the pad's bore by up to 1.4 mm of radius (worst at SGTS16). The position of the screw is the printed e1 or e2. Never checked.
+- Pads of SGBS and SGT: the bottom of the bore is drawn as a 120 degree cone, as measured on five of the six views; the SGTS pad view shows about 143 degrees. The ball of SGBS stands up to 0.5 mm clear of that cone, because the bore depth is scaled and rounded down. Never checked.
+- SGTPP: the page prints the cap's outside diameter D1 and the 1.5 mm floor. The cap wall is drawn against the pad's D, without the lip that hooks over the pad. Never checked.
 - Left out because the page gives no size: the retaining ring and its groove, the lip in the SGBS pad, recesses in the pad faces, edge rounds and chamfers of pads and screws, the drill cone under the sockets, the joint of screw and pad inside the SGKS, SGKG and SGKA pads (the screw ends at the pad's end face).
 - Screw and pad are separate bodies in the position the page draws. SGBS, SGBSN, SGTS, SGTP and SGTPP ship unassembled.
 - Clamp plates: A and L are drawn at the middle of their printed limits (nominal - 0.2 mm), T at its nominal value. The page prints 4-R1 or less; R1 is drawn on the four edges of the work face and the check accepts any round up to R1. PCWJ has none.
@@ -106,7 +106,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.pcwn.clamp-plate",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:52268f010a2a01a201ea4ab633a4f4a2717e433c9266415ea0ef4e6d37ea33fb"
+  "sources_hash": "sha256:f2860ecc0b2da489d62e6422e4fa870bf55b88725ce1f78af3e558f45c74ea4e"
 }
 ```
 

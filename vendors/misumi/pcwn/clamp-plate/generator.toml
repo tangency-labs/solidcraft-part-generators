@@ -1,5 +1,5 @@
 id = "misumi.pcwn.clamp-plate"
-name = "MISUMI clamp plates (PCWN, PCW, PCWJ), their shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)"
+name = "MISUMI clamp plates (PCWN, PCW, PCWJ), shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
