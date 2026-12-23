@@ -62,7 +62,8 @@ length = { min = 6, max = 40 }
 not_guaranteed = [
   "Knurls are not modeled: every head and rim is a plain cylinder of the printed outer diameter D. The page prints no knurl size.",
   "Edge chamfers and rounds of the head, rim, boss and stud end are drawn without a size and are left out (appearance).",
-  "HOKP and HOKNP: the depth of the cross slit (W) is not printed. It is scaled from the drawing against every printed vertical length, smallest result, rounded down to 0.1 mm: 14.9, 14.9 and 16.1 mm from the top of the hub for D 40, 50 and 63. Not a printed dimension.",
+  "HOKP40 and HOKNP40: the depth of the cross slit (W) is not printed. It is scaled from the drawing against every printed vertical length, smallest result, rounded down to 0.1 mm: 14.9 mm from the top of the hub. Not a printed dimension, never checked.",
+  "HOKP and HOKNP of D 50 and 63: the cross slit is left out. Its depth is not printed and the scaled values (14.9 and 16.1 mm) do not fit the drawing, which ends the slit at the far wall of the bore. These parts have the slot along the hub and the screw holes but no cross slit, so they would not clamp.",
   "HOKP and HOKNP: the clamp screw is drawn in the middle of h1. The label on the drawing reads h/2, but the drawing, which is to scale for D 40, shows h1/2 (5 mm); h/2 (3.25 mm) would put the 8.5 mm screw seat through the hub end.",
   "HOKP and HOKNP: the narrow relief slot below the bore, with its sloped end, is drawn without a depth and is left out. The slot along the hub is drawn up to the cross slit.",
   "The blind bore of the standard handwheels ends flat at the printed Lr; the drill point and the short step behind it are drawn without a size and are left out, so the real hole is deeper.",
@@ -70,6 +71,5 @@ not_guaranteed = [
   "Set screws, clamp screws and handle screws are not modeled, only their threads. Tap drill diameters are nominal diameter less coarse pitch (appearance, approximate).",
   "The stud is drawn with the full thread diameter over the length l without full thread; the page draws a run-out there without a diameter.",
   "Bores and square holes are drawn at their nominal value (H8; SC +0.1/0 or +0.15/0). The printed mass, surface treatment and material are never checked.",
-  "KC (keyway) is refused as not modeled: the page ends the lines of the depth t at the edge where the keyway meets the bore, while the key standards count the same t values from the top of the bore.",
-  "SC (square hole) is refused on the types with set screw: the page does not show where the set screw meets the square hole.",
+  "SC (square hole) on a type with set screw: the page gives these types a set screw but does not draw it with the square hole. It is kept at its printed place, on top at h, where it meets a corner of the hole as drawn.",
 ]

@@ -2,7 +2,7 @@
 
 Source S1: MISUMI FA catalog 2019 US, p.3210 (handwheels HOK, HBK, HOKP and their types, with the HC, KC and SC alterations) and
 p.3211 (knobs NOB, NKB, NOM, NKM, the thick NOBA, NKBA, NOMA, NKMA and their types, with the MC alteration). S2, p.2409: coarse pitches.
-Codes: <type><D>[-<d>] or <type><D>-HC<n> or -SC<n> for a handwheel; <type><M>-<L>[-<A>] for a knob with a stud; <type><M>[-<A>] or
+Codes: <type><D>[-<d>] or <type><D>-HC<n>, -KC<n> or -SC<n> for a handwheel; <type><M>-<L>[-<A>] for a knob with a stud; <type><M>[-<A>] or
 NKMS<M>-MC for a tapped knob. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
@@ -25,6 +25,10 @@ KNOB_TYPES, WHEEL_TYPES = _load("knob-types.csv"), _load("handwheel-types.csv")
 KNOBS, WHEELS, SLIT = _load("knobs.csv"), _load("handwheels.csv"), _load("slit.csv")
 SCALED, DRAWING, MC = _load("scaled.csv"), _load("drawing.csv"), _load("mc.csv")
 HC, HC_THREADS, SC, SC_CORNERS = _load("hc.csv"), _load("hc-threads.csv"), _load("sc.csv"), _load("sc-corners.csv")
+KC_LISTS, KEYS = _load("kc.csv"), _load("keys.csv")
+# (D, KC) -> M of the set screw; KC -> (b, t) of its keyway.
+KC = {(str(r["D"]), int(v)): r["M"] for r in KC_LISTS.values() for v in str(r["KC"]).split("|")}
+KEYWAYS = {int(v): (r["b"], r["t"]) for r in KEYS.values() for v in str(r["KC"]).split("|")}
 DRILLS = {int(k): float(r["drill"]) for k, r in _load("threads.csv").items()}
 TYPES = {**KNOB_TYPES, **WHEEL_TYPES}
 # SolidCraft takes one separator between the type and the rest, and ignores case; the other hyphens are part of the code.
@@ -48,10 +52,11 @@ class Part:
     side_m: int = 0                  # MC: thread of the set screw hole
     handle: bool = False
     handle_material: str = ""
-    kind: str = ""                   # handwheels: tap, plain, HC, SC or slit
+    kind: str = ""                   # handwheels: tap, plain, HC, KC, SC or slit
     bore: float = 0
     taps: tuple = ()                 # (side, M) of every set screw thread
     square: int = 0
+    key: tuple = ()                  # KC: keyway width b and depth t
     corner: float = 0
     slit: dict = field(default_factory=dict)
     slit_depth: float = 0
@@ -146,14 +151,13 @@ def altered_problem(typ, d, alt, name):
     if kind["design"] == "hok-slit-handwheel":
         return f"{name}: HC, KC and SC are not applicable to the types with slit {WHEEL_PAGE}"
     if letters == "KC":
-        return (f"{name}: the keyway KC is not modeled: the page draws its depth t from the edge of the bore wall, "
-                f"the key standards count the same t from the top of the bore {WHEEL_PAGE}")
+        listed = [v for k, v in KC if k == d]
+        if int(value) in listed:
+            return ""
+        return f"{name}: KC {value} mm is not listed for D {d} mm {WHEEL_PAGE}; listed: {spelled(listed)}"
     low, high = (HC if letters == "HC" else SC)[d][f"{letters}_min"], (HC if letters == "HC" else SC)[d][f"{letters}_max"]
     if not low <= int(value) <= high:
         return f"{name}: {letters} {value} mm is outside the printed range {low} to {high} mm for D {d} mm {WHEEL_PAGE}"
-    if letters == "SC" and kind["tapped"] == "yes":
-        return (f"{name}: SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole "
-                f"{WHEEL_PAGE}" + also(kind["untapped"], f"{d}-SC{value}"))
     return ""
 
 
@@ -250,15 +254,21 @@ def _wheel(typ, kind, parts):
     alt = alteration(parts[1])
     if slit:
         part.kind, part.bore, part.slit = "slit", int(parts[1]), SLIT[d]
-        part.slit_depth, part.slot_w = SCALED[d]["slit_depth"], DRAWING["slot_w"]["value"]
+        # The depth is not printed. The scaled value fits the drawing for the size it is drawn to (D 40) only.
+        part.slit_depth = SCALED.get(d, {}).get("slit_depth", 0)
+        part.slot_w = DRAWING["slot_w"]["value"]
     elif not alt:
         part.kind, part.bore = "tap" if kind["tapped"] == "yes" else "plain", int(parts[1])
         part.taps = (("top", row["M"]),) if part.kind == "tap" else ()
     elif alt[0] == "HC":
         size = next(r["M"] for r in HC_THREADS.values() if r["HC_min"] <= int(alt[1]) <= r["HC_max"])
         part.kind, part.bore, part.taps = "HC", int(alt[1]), (("top", size), ("side", size))
+    elif alt[0] == "KC":
+        part.kind, part.bore = "KC", int(alt[1])
+        part.key, part.taps = KEYWAYS[part.bore], (("top", KC[d, part.bore]),)
     else:
         part.kind, part.square = "SC", int(alt[1])
+        part.taps = (("top", row["M"]),) if kind["tapped"] == "yes" else ()
         part.corner = next(r["C"] for r in SC_CORNERS.values() if r["SC_min"] <= part.square <= r["SC_max"])
     return part
 

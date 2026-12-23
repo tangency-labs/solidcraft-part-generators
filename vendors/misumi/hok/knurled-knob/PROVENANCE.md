@@ -24,21 +24,22 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | S1 | MISUMI FA catalog 2019 US: Knurled Handwheels; Knurled Knobs / Thick Knurled Knobs | https://us.misumi-ec.com/pdf/fa/2019/2019_US_3210.pdf | 3210 (left half of the PDF page) and 3211 (right half) |
 | S2 | MISUMI FA catalog 2019 US: hexagon socket set screws, M x P (Coarse) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf | 2409 |
 
-11 cited rows (1 approximate, 2 derived, 1 labelled, 7 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+12 cited rows (1 approximate, 2 derived, 1 labelled, 8 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
 | 1 | Handwheels: D, d, H, A, S, D1, Lr, h, P, B, G, M and mass of the four sizes |  | S1 | 3210 size table | published |
 | 2 | Handwheels with slit: h1, W, X, Y, d1, d2, M1 of D 40, 50 and 63 |  | S1 | 3210 size table, With Slit | published |
 | 3 | Width of the slot along the hub of the slit types | 1.5 | S1 | 3210 With Slit Handle, view from the hub end | labelled |
-| 4 | Depth of the cross slit, scaled: drawn 12.80 pt from the top of the hub against every printed vertical length of the same drawing, smallest result per size, rounded down to 0.1 mm |  | S1 | 3210 With Slit Handle | derived |
+| 4 | Depth of the cross slit of D 40, scaled: drawn 12.80 pt from the top of the hub against every printed vertical length of the same drawing, smallest result, rounded down to 0.1 mm |  | S1 | 3210 With Slit Handle | derived |
 | 5 | Place of the clamp screw along the hub: the middle of h1 |  | S1 | 3210 With Slit Handle | derived |
 | 6 | Handwheel types, handle, tap, material and surface treatment |  | S1 | 3210 type table | published |
-| 7 | Alterations HC (H8 bore, two set screw threads 2-M) and SC (square hole with corner chamfer C) |  | S1 | 3210 Alterations | published |
+| 7 | Alterations HC (H8 bore, two set screw threads 2-M), KC (H8 bore, keyway, one set screw thread M) and SC (square hole with corner chamfer C) |  | S1 | 3210 Alterations | published |
 | 8 | Knobs: M, L, A, D, d, T, H, S and l of 6 thin and 22 thick sizes |  | S1 | 3211 size tables | published |
 | 9 | Knob types, material and surface treatment |  | S1 | 3211 type tables | published |
 | 10 | Alteration MC: set screw thread in the boss of NKMS, S/2 from the boss end, M6, M8 and M10 only |  | S1 | 3211 Alteration | published |
 | 11 | Tap drills: nominal diameter less the coarse pitch, as a drill size |  | S2 | 2409 M x P (Coarse) | approximate |
+| 12 | KC keyway: width b and depth t for each KC bore |  | S1 | 3210 Alterations | published |
 
 Data tables (every row cites a source id and page):
 
@@ -47,23 +48,25 @@ Data tables (every row cites a source id and page):
 - `data/handwheels.csv`: 4 rows
 - `data/hc-threads.csv`: 3 rows
 - `data/hc.csv`: 4 rows
+- `data/kc.csv`: 5 rows
+- `data/keys.csv`: 3 rows
 - `data/knob-types.csv`: 28 rows
 - `data/knobs.csv`: 28 rows
 - `data/mc.csv`: 3 rows
 - `data/sc-corners.csv`: 2 rows
 - `data/sc.csv`: 4 rows
-- `data/scaled.csv`: 3 rows
+- `data/scaled.csv`: 1 rows
 - `data/slit.csv`: 3 rows
 - `data/threads.csv`: 6 rows
 
-Sources hash: `sha256:8a4ac133ec99724e1f04b5a621771860cf524ac036e05f7bc6e3e0fd541b5a64` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2cdef70464d64a43f2cca4f376e139cefe462842590db9c86986ad4005999411` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 41.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 40.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -74,7 +77,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Knurls are not modeled: every head and rim is a plain cylinder of the printed outer diameter D. The page prints no knurl size.
 - Edge chamfers and rounds of the head, rim, boss and stud end are drawn without a size and are left out (appearance).
-- HOKP and HOKNP: the depth of the cross slit (W) is not printed. It is scaled from the drawing against every printed vertical length, smallest result, rounded down to 0.1 mm: 14.9, 14.9 and 16.1 mm from the top of the hub for D 40, 50 and 63. Not a printed dimension.
+- HOKP40 and HOKNP40: the depth of the cross slit (W) is not printed. It is scaled from the drawing against every printed vertical length, smallest result, rounded down to 0.1 mm: 14.9 mm from the top of the hub. Not a printed dimension, never checked.
+- HOKP and HOKNP of D 50 and 63: the cross slit is left out. Its depth is not printed and the scaled values (14.9 and 16.1 mm) do not fit the drawing, which ends the slit at the far wall of the bore. These parts have the slot along the hub and the screw holes but no cross slit, so they would not clamp.
 - HOKP and HOKNP: the clamp screw is drawn in the middle of h1. The label on the drawing reads h/2, but the drawing, which is to scale for D 40, shows h1/2 (5 mm); h/2 (3.25 mm) would put the 8.5 mm screw seat through the hub end.
 - HOKP and HOKNP: the narrow relief slot below the bore, with its sloped end, is drawn without a depth and is left out. The slot along the hub is drawn up to the cross slit.
 - The blind bore of the standard handwheels ends flat at the printed Lr; the drill point and the short step behind it are drawn without a size and are left out, so the real hole is deeper.
@@ -82,8 +86,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Set screws, clamp screws and handle screws are not modeled, only their threads. Tap drill diameters are nominal diameter less coarse pitch (appearance, approximate).
 - The stud is drawn with the full thread diameter over the length l without full thread; the page draws a run-out there without a diameter.
 - Bores and square holes are drawn at their nominal value (H8; SC +0.1/0 or +0.15/0). The printed mass, surface treatment and material are never checked.
-- KC (keyway) is refused as not modeled: the page ends the lines of the depth t at the edge where the keyway meets the bore, while the key standards count the same t values from the top of the bore.
-- SC (square hole) is refused on the types with set screw: the page does not show where the set screw meets the square hole.
+- SC (square hole) on a type with set screw: the page gives these types a set screw but does not draw it with the square hole. It is kept at its printed place, on top at h, where it meets a corner of the hole as drawn.
 
 ## Stamp stored on a placed part
 
@@ -92,7 +95,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hok.knurled-knob",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8a4ac133ec99724e1f04b5a621771860cf524ac036e05f7bc6e3e0fd541b5a64"
+  "sources_hash": "sha256:2cdef70464d64a43f2cca4f376e139cefe462842590db9c86986ad4005999411"
 }
 ```
 

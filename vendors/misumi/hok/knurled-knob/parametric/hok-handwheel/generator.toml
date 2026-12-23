@@ -226,3 +226,111 @@ source = "S1"
 page = "2019 US p.3210"
 status = "needs_review"
 note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."40-KC-M5"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."50-KC-M5"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-KC-M5"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-KC-M6"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."80-KC-M6"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."40-SC-tap"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."50-SC-tap"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-SC-tap"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."80-SC-tap"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."40-KC-M5-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."50-KC-M5-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-KC-M5-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-KC-M6-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."80-KC-M6-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."40-SC-tap-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."50-SC-tap-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."63-SC-tap-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"
+
+[rows."80-SC-tap-handle"]
+source = "S1"
+page = "2019 US p.3210"
+status = "needs_review"
+note = "Printed sizes; knurl, chamfers, rounds and the handle screw left out"

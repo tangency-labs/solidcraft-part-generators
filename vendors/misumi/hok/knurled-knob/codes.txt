@@ -156,6 +156,26 @@ HOKNP63-12
 HOKP40-8
 HOKP50-10
 HOKP63-12
+# Keyway KC and square hole on the types with set screw.
+HOK40-KC10
+HBK50-KC12
+HOKW63-KC15
+HOKS63-KC16
+HBK80-KC21
+HOKN40-KC11
+HBKN50-KC11
+HBKNW63-KC14
+HOKN63-KC17
+HOKNS80-KC18
+HOK40-SC10
+HOKW50-SC12
+HOKS63-SC15
+HOK80-SC23
+HOKN40-SC12
+HOKNW50-SC10
+HOKNS63-SC10
+HOKN80-SC14
+
 # d left out: the page gives 8, 10, 12 or 16 mm.
 HOK40
 # Refused, with the reason both readers give.
@@ -169,9 +189,8 @@ HOK40
 !HBK50-HC9  # HBK50-HC9: HC 9 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
 !HBK50-HC16  # HBK50-HC16: HC 16 mm is outside the printed range 10 to 15 mm for D 50 mm (2019 US catalog p.3210)
 !HBK50-10-HC12  # HBK50-10-HC12: an alteration takes the place of d (2019 US catalog p.3210); HBK50-HC12 is offered
-!HBK40-KC10  # HBK40-KC10: the keyway KC is not modeled: the page draws its depth t from the edge of the bore wall, the key standards count the same t from the top of the bore (2019 US catalog p.3210)
-!HOK50-SC12  # HOK50-SC12: SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole (2019 US catalog p.3210); HBK50-SC12 is offered
-!HOKS50-SC12  # HOKS50-SC12: SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole (2019 US catalog p.3210)
+!HBK40-KC12  # HBK40-KC12: KC 12 mm is not listed for D 40 mm (2019 US catalog p.3210); listed: 10, 11
+!HOKP50-KC10  # HOKP50-KC10: HC, KC and SC are not applicable to the types with slit (2019 US catalog p.3210)
 !HBK40-SC13  # HBK40-SC13: SC 13 mm is outside the printed range 10 to 12 mm for D 40 mm (2019 US catalog p.3210)
 !HBK80-SC24  # HBK80-SC24: SC 24 mm is outside the printed range 10 to 23 mm for D 80 mm (2019 US catalog p.3210)
 !HOKP80-16  # HOKP80-16: D 80 mm is not listed for HOKP (2019 US catalog p.3210); listed: 40, 50, 63

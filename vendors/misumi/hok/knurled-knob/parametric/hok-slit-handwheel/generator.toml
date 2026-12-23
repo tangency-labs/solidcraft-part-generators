@@ -21,13 +21,13 @@ note = "Printed sizes; the depth of the cross slit is scaled from the drawing; k
 source = "S1"
 page = "2019 US p.3210"
 status = "needs_review"
-note = "Printed sizes; the depth of the cross slit is scaled from the drawing; knurl, chamfers, rounds and screws left out"
+note = "Printed sizes; the cross slit is left out (its depth is not printed); knurl, chamfers, rounds and screws left out"
 
 [rows."63"]
 source = "S1"
 page = "2019 US p.3210"
 status = "needs_review"
-note = "Printed sizes; the depth of the cross slit is scaled from the drawing; knurl, chamfers, rounds and screws left out"
+note = "Printed sizes; the cross slit is left out (its depth is not printed); knurl, chamfers, rounds and screws left out"
 
 [rows."40-handle"]
 source = "S1"
@@ -39,10 +39,10 @@ note = "Printed sizes; the depth of the cross slit is scaled from the drawing; k
 source = "S1"
 page = "2019 US p.3210"
 status = "needs_review"
-note = "Printed sizes; the depth of the cross slit is scaled from the drawing; knurl, chamfers, rounds and screws left out"
+note = "Printed sizes; the cross slit is left out (its depth is not printed); knurl, chamfers, rounds and screws left out"
 
 [rows."63-handle"]
 source = "S1"
 page = "2019 US p.3210"
 status = "needs_review"
-note = "Printed sizes; the depth of the cross slit is scaled from the drawing; knurl, chamfers, rounds and screws left out"
+note = "Printed sizes; the cross slit is left out (its depth is not printed); knurl, chamfers, rounds and screws left out"

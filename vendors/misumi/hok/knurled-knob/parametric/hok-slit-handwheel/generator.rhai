@@ -92,7 +92,9 @@ fn resolve(fields) {
     let row = d;
     if table("types", typ, "handle") == "with" { row += "-handle"; }
     let desc = "MISUMI " + typ + written + " knurled handwheel with slit, 2019 US catalog p.3210. The knurl is not modeled: ";
-    desc += "the rim is a plain cylinder of the printed D. The depth of the cross slit is scaled from the drawing; it is not a printed dimension. ";
+    desc += "the rim is a plain cylinder of the printed D. ";
+    if d == "40" { desc += "The depth of the cross slit is scaled from the drawing; it is not a printed dimension. "; }
+    else { desc += "The cross slit is left out: its depth is not printed, and no scaled value fits the drawing for this size. "; }
     desc += "Chamfers, rounds, the relief slot below the bore and the screws are left out. ";
     desc += "https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, rest: written };

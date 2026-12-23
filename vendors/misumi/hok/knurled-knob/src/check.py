@@ -51,7 +51,8 @@ def drilled(faces, axis, center, under):
 
 def planes(faces, axis):
     """Centroids of the flat faces across `axis`."""
-    return [f["centroid"] for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][axis]) > .999999]
+    return [f["centroid"] for f in faces if f.get("surface_type", "plane") == "plane" and f.get("plane_normal") and f.get("centroid")
+            and abs(f["plane_normal"][axis]) > .999999]
 
 
 def reach(thread, axis):
@@ -124,30 +125,58 @@ def knob_rows(rows, part, body, faces, edges, threads, src):
 
 def square_rows(rows, part, faces, edges, total, src):
     half = math.sqrt(.5)
-    flats = [f for f in faces if f.get("plane_normal") and f.get("centroid") and abs(f["plane_normal"][0]) < 1e-6]
+    flats = [f for f in faces if f.get("surface_type", "plane") == "plane" and f.get("plane_normal") and f.get("centroid")
+             and abs(f["plane_normal"][0]) < 1e-6]
     away = lambda f: abs(sum(n * c for n, c in zip(f["plane_normal"], f["centroid"])))
     sides = [away(f) for f in flats if near(abs(f["plane_normal"][1]), half, 1e-6)]
-    corners = [away(f) for f in flats if abs(f["plane_normal"][1]) < 1e-6 or abs(f["plane_normal"][2]) < 1e-6]
+    # A set screw hole cuts the top corner flat in two: one corner for each place, not for each face.
+    places = {(round(f["plane_normal"][1], 3) + 0.0, round(f["plane_normal"][2], 3) + 0.0, round(away(f), 3)): away(f)
+              for f in flats if abs(f["plane_normal"][1]) < 1e-6 or abs(f["plane_normal"][2]) < 1e-6}
+    corners = list(places.values())
     rows.eq("square hole: four sides at 45 degrees", 4, len(sides), src, "corners up, down, left and right, as drawn")
     for i, value in enumerate(sides):
         rows.num(f"SC across the flats, side {i + 1}", part.square, 2 * value, TOL, src)
     rows.eq("C at four corners", 4, len(corners), src)
     for i, value in enumerate(corners):
         rows.num(f"C leg along the side, corner {i + 1}", part.corner, part.square - value / half, .005, src)
-    along = [sorted((e["start"][0], e["end"][0])) for e in edges if e.get("start") and e.get("end")
-             and math.dist(e["start"][1:], e["end"][1:]) < TOL and abs(e["start"][0] - e["end"][0]) > TOL]
-    rows.true("square hole through from face to face", sum(near(a, 0) and near(b, total) for a, b in along) >= 8, src)
+    lines = {}
+    for e in edges:
+        if e.get("start") and e.get("end") and math.dist(e["start"][1:], e["end"][1:]) < TOL and abs(e["start"][0] - e["end"][0]) > TOL:
+            key = tuple(round(v, 3) + 0.0 for v in e["start"][1:])
+            lines.setdefault(key, []).extend((e["start"][0], e["end"][0]))
+    rows.true("square hole through from face to face", sum(near(min(v), 0) and near(max(v), total) for v in lines.values()) >= 8, src)
+
+
+def key_rows(rows, part, faces, src):
+    b, t = part.key
+    wall = math.sqrt((part.bore / 2) ** 2 - (b / 2) ** 2)            # where the keyway walls meet the bore
+    floor = sorted({round(c[2], 3) + 0.0 for c in planes(faces, 2)})
+    rows.eq("one keyway floor", 1, len(floor), src)
+    rows.num("t keyway depth from where its walls meet the bore", t, floor[0] - wall if len(floor) == 1 else None, TOL, src,
+             "above the axis, under the set screw")
+    sides = sorted({round(c[1], 3) + 0.0 for c in planes(faces, 1)})
+    rows.num("b keyway width", b, sides[1] - sides[0] if len(sides) == 2 else None, TOL, src)
+    rows.num("keyway centered on the axis", 0, (sides[0] + sides[1]) / 2 if len(sides) == 2 else None, TOL, src)
 
 
 def slit_rows(rows, part, faces, edges, threads, total, src):
     row, z = part.size, part.slit
     walls = sorted({round(c[0], 3) for c in planes(faces, 0) if row["A"] + TOL < c[0] < total - TOL})
-    two = walls if len(walls) == 2 else [None, None]
-    rows.num("h1 hub end to the cross slit", z["h1"], minus(total, two[1]), TOL, src)
-    rows.num("W cross slit width, toward the rim", z["W"], minus(two[1], two[0]), TOL, src)
     floor = [c[2] for c in planes(faces, 2)]
-    rows.num("cross slit depth from the top of the hub", part.slit_depth, row["D1"] / 2 - floor[0] if floor else None, TOL, src,
-             "scaled from the drawing; not a printed dimension")
+    if part.slit_depth:
+        two = walls if len(walls) == 2 else [None, None]
+        rows.num("h1 hub end to the cross slit", z["h1"], minus(total, two[1]), TOL, src)
+        rows.num("W cross slit width, toward the rim", z["W"], minus(two[1], two[0]), TOL, src)
+        # The depth is scaled from the drawing: it is shown, never counted as verified.
+        got = row["D1"] / 2 - floor[0] if floor else None
+        if not near(got, part.slit_depth):
+            rows.true("cross slit cut to the scaled depth", False, src)
+        rows.rows.append((GAP, "cross slit depth", "not printed", "-" if got is None else f"{got:g}", "", src,
+                          "scaled from the drawing; never checked against the catalog"))
+    else:
+        rows.num("slot ends h1 + W from the hub end", z["h1"] + z["W"], minus(total, walls[0]) if len(walls) == 1 else None, TOL, src)
+        rows.true("no cross slit: its depth is not printed", not floor, src)
+        rows.rows.append((GAP, "cross slit", "not printed", "-", "", src, "depth not printed; left out; never checked"))
     sides = [c for c in planes(faces, 1) if abs(c[1]) < z["Y"] - TOL]
     ys = sorted({round(c[1], 3) for c in sides})
     rows.eq("slot 1.5 wide, centered on the axis", [-part.slot_w / 2, part.slot_w / 2], ys, src)
@@ -188,6 +217,8 @@ def wheel_rows(rows, part, bodies, faces, edges, threads, src):
         rows.num("Lr bore depth from the hub end" if blind else "bore depth: through to the front face", row["Lr"] if blind else total,
                  minus(bore[1], bore[0]), TOL, src, "closed at the front face" if blind else "")
         rows.eq("bores on the axis", 1, len(drilled(wheel, 0, (0.0, 0.0), row["D1"])), src)
+    if part.kind == "KC":
+        key_rows(rows, part, wheel, src)
     if part.kind == "slit":
         slit_rows(rows, part, wheel, edges.get("Handwheel", []), threads, total, src)
     else:

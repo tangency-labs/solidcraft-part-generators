@@ -48,13 +48,13 @@ note = "data/drawing.csv"
 
 [[dimension]]
 id = 4
-item = "Depth of the cross slit, scaled: drawn 12.80 pt from the top of the hub against every printed vertical length of the same drawing, smallest result per size, rounded down to 0.1 mm"
+item = "Depth of the cross slit of D 40, scaled: drawn 12.80 pt from the top of the hub against every printed vertical length of the same drawing, smallest result, rounded down to 0.1 mm"
 value = ""
 source = ["S1"]
 source_text = "drawing, scaled"
 page = "3210 With Slit Handle"
 status = "derived"
-note = "data/scaled.csv. Drawn D 34.21, D1 18.79, d 6.845, P 12.41, B 11.12, X 5.98, d1 7.26, d2 3.85 and M1 3.43 pt. The drawing is to scale for D 40. Not a printed dimension."
+note = "data/scaled.csv. Drawn D 34.21, D1 18.79, d 6.845, P 12.41, B 11.12, X 5.98, d1 7.26, d2 3.85 and M1 3.43 pt. The drawing is to scale for D 40 and ends the slit at the far wall of the bore (15.0). Not a printed dimension. D 50 and 63 have no row: their scaled values do not fit the drawing, so their cross slit is left out."
 
 [[dimension]]
 id = 5
@@ -78,13 +78,13 @@ note = "data/handwheel-types.csv. The cell for a stainless steel wheel with hand
 
 [[dimension]]
 id = 7
-item = "Alterations HC (H8 bore, two set screw threads 2-M) and SC (square hole with corner chamfer C)"
+item = "Alterations HC (H8 bore, two set screw threads 2-M), KC (H8 bore, keyway, one set screw thread M) and SC (square hole with corner chamfer C)"
 value = ""
 source = ["S1"]
 source_text = "printed table and drawings"
 page = "3210 Alterations"
 status = "published"
-note = "data/hc.csv, data/hc-threads.csv, data/sc.csv, data/sc-corners.csv. The altered bore goes through; not applicable to the slit types. KC (keyway) is refused: the lines of its depth t end where the keyway walls meet the bore, the key standards count the same values from the top of the bore."
+note = "data/hc.csv, data/hc-threads.csv, data/kc.csv, data/sc.csv, data/sc-corners.csv. The altered bore goes through; not applicable to the slit types. SC comes with one set screw on the tapped types."
 
 [[dimension]]
 id = 8
@@ -125,3 +125,13 @@ source_text = "calculated"
 page = "2409 M x P (Coarse)"
 status = "approximate"
 note = "data/threads.csv; the drill is not printed for these parts."
+
+[[dimension]]
+id = 12
+item = "KC keyway: width b and depth t for each KC bore"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "3210 Alterations"
+status = "published"
+note = "data/keys.csv. In the key drawing the lower line of t ends where the keyway walls meet the bore, not at the top of the bore; t is modeled that way."

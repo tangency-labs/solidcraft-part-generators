@@ -112,8 +112,11 @@ fn altered_problem(typ, d, alt, name) {
     let letters = alt.sub_string(0, 2);
     let value = parse_float(alt.sub_string(2));
     if letters == "KC" {
-        let text = name + ": the keyway KC is not modeled: the page draws its depth t from the edge of the bore wall, ";
-        return text + "the key standards count the same t from the top of the bore " + wheel_page();
+        if listed(table("sizes", d, "KC_list"), alt.sub_string(2)) { return ""; }
+        let text = name + ": KC " + alt.sub_string(2);
+        text += " mm is not listed for D " + d + " mm ";
+        text += wheel_page() + "; listed: ";
+        return text + spelled(table("sizes", d, "KC_list"));
     }
     if value < tnum("sizes", d, letters + "_min") || value > tnum("sizes", d, letters + "_max") {
         let text = name + ": " + letters + " " + alt.sub_string(2);
@@ -121,13 +124,18 @@ fn altered_problem(typ, d, alt, name) {
         text += " to " + table("sizes", d, letters + "_max").to_string();
         return text + " mm for D " + d + " mm " + wheel_page();
     }
-    if letters == "HC" || table("types", typ, "tapped") == "no" { return ""; }
-    let text = name + ": SC on a type with set screw is not modeled: the page does not show where the set screw meets the square hole ";
-    text + wheel_page() + also(table("types", typ, "untapped"), d + "-" + alt)
+    ""
 }
 fn kind_of(typ, d, second) {            // the kind of bore and thread: part of the row name
     if second.starts_with("HC") { return "HC-M" + table("taps", second.sub_string(2), "M").to_string(); }
-    if second.starts_with("SC") { return "SC"; }
+    if second.starts_with("KC") {
+        let key = d + "-" + second.sub_string(2);
+        return "KC-M" + table("keyways", key, "M").to_string();
+    }
+    if second.starts_with("SC") {
+        if table("types", typ, "tapped") == "yes" { return "SC-tap"; }
+        return "SC";
+    }
     if table("types", typ, "tapped") == "yes" { return "tap"; }
     "plain"
 }
@@ -135,9 +143,7 @@ fn resolve(fields) {
     let typ = fields.part_type.to_string();
     let rest = fields.rest.to_upper();
     let wrong = problem(typ, rest);
-    let kind = "invalid";
-    if wrong.contains("is not modeled") { kind = "not_modelled"; }
-    if wrong != "" { refuse(kind, suggest(typ, rest, wrong)); }
+    if wrong != "" { refuse("invalid", suggest(typ, rest, wrong)); }
     let parts = rest.split("-");
     let d = parts[0];
     let second = table("sizes", d, "d_std").to_string();
@@ -150,11 +156,19 @@ fn resolve(fields) {
     if number(second) { bore = parse_float(second); }
     if second.starts_with("HC") { bore = parse_float(second.sub_string(2)); }
     if second.starts_with("SC") { square = parse_float(second.sub_string(2)); }
+    let key_b = 4.0;                    // the keyway is off for every other code
+    let key_top = 6.3826;
+    if second.starts_with("KC") {
+        bore = parse_float(second.sub_string(2));
+        let key = d + "-" + second.sub_string(2);
+        key_b = tnum("keyways", key, "b");
+        key_top = tnum("keyways", key, "top");
+    }
     let corner = tnum("corners", square.to_int().to_string(), "C");
     let desc = "MISUMI " + typ + written + " knurled handwheel, 2019 US catalog p.3210. The knurl is not modeled: ";
     desc += "the rim is a plain cylinder of the printed D. Chamfers, rounds, the drill point of a blind bore, the handle screw and the set screw are left out. ";
     desc += "https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, rest: written, bore_d: bore, square: square, square_c: corner };
+    let params = #{ part_type: typ, rest: written, bore_d: bore, square: square, square_c: corner, key_b: key_b, key_top: key_top };
     let props = #{ part_number: typ + written, material: table("types", typ, "material"), surface: table("types", typ, "surface"), handle_material: table("types", typ, "handle_material"), description: desc };
     #{ configuration: row, parameters: params, properties: props }
 }

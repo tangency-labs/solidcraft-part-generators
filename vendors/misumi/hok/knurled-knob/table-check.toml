@@ -105,6 +105,33 @@ region = [85, 50, 160, 76]
 strip_prefix = ["M"]
 
 [[table]]
+csv = "data/kc.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(1011|101112|121415|1617|161718192021)'
+key_header = "KC (H8)"
+region = [210, 84, 330, 124]
+merged_columns = ["M"]
+[table.columns]
+"M" = "M"
+
+[[table]]
+csv = "data/keys.csv"
+source = "S1"
+page = 3210
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(101112|14151617|18192021)'
+key_header = "KC (H8)"
+region = [210, 44, 392, 82]
+anchors = ["Tolerance"]
+[table.columns]
+"b" = "Dimensions"
+"t" = "t"
+
+[[table]]
 csv = "data/sc.csv"
 source = "S1"
 page = 3210
