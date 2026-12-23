@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,7 +59,7 @@ Sources hash: `sha256:4d4cf4fe8a1ceee1f9845b8cd306ae23874dda15c0d6c71400f8029371
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (11 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -68,7 +68,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The nut stands in the middle of its motion range Y. That place is chosen: the catalog prints the range only. Screw, nut and collar are separate bodies.
 - The ball thread is a plain cylinder at the printed outer diameter 8 or 10 mm (appearance, approximate). The catalog prints the root diameter in parentheses, (7) and (8.4), and no groove form; ball groove, balls and return path are left out. Lead and right hand are stated in the part description only.
-- The bore of the nut is drawn at the screw's outer diameter (appearance, approximate). The catalog prints no bore. The larger recess that view X-X shows in the flange face has no size and is left out.
+- The bore of the nut is drawn at the screw's outer diameter (appearance, approximate). The catalog prints no bore, so screw and nut touch there and do not overlap. The larger recess that view X-X shows in the flange face has no size and is left out.
 - The place of the oil inlet along the flange, 3 mm on 0802 and 5.5 mm on 1004 from the barrel side, is scaled from the drawing; not a printed dimension. The drawing has it in the middle of the flange.
 - The oil inlet's tap drill is the thread diameter less the printed pitch, 2.5 or 3.3 mm, and ends flat at the printed thread depth of 6 mm. The drawing continues it deeper, toward the balls, without a size.
 - Every size is nominal: the printed limits are not modeled. Those of the journals, the bearing seats and the nut barrel leave out the nominal value by 0.002 to 0.007 mm, so a drawn part is that much larger than the largest real one.
