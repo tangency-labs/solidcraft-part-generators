@@ -2,8 +2,8 @@
 
 The part lies along X with the pin fully out: pin nose at x = 0, body on +X. Every surface is expected at its own place and side: plane
 faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their length, flats and hexagon
-faces by their distance from the axis, whether they face away from it, and position along it. Springs are not drawn; the scaled and
-appearance sizes are never checked.
+faces by their distance from the axis, whether they face away from it, and position along it. Springs are not drawn. A size the page does
+not print (scaled or appearance) is never compared: a surface that has one is found by its place or type, and the size is a GAP row.
 """
 import math
 
@@ -20,7 +20,7 @@ def expected(part):
         head, collar = v["m"] + v["b"], v["m"] + v["b"] + v["l1"]
         sleeve = collar + v["t"]
         boss = sleeve + v["l"]
-        cylinders = [("D tip and pin head", v["tip_d"], 0, head), ("pin rod under the spring (scaled, position only)", v["rod_d"], head, collar),
+        cylinders = [("D tip and pin head", v["tip_d"], 0, head), ("pin rod under the spring", None, head, collar),
                      ("H collar", v["h"], collar, sleeve), ("M sleeve", v["size"], sleeve, boss),
                      ("d boss", v["boss_d"], boss, boss + v["st"]), ("d1 pin tail (L2)", v["pin_d"], boss + v["st"], end)]
         planes += [("end of the pin head at m + B", head, 1), ("near face of the collar at L1", collar, -1),
@@ -34,14 +34,13 @@ def expected(part):
         cylinders.append(("d pin, out by S", pin, 0, s))
     cylinders.append(("M body to the end of the threaded length", v["size"], start, thread_end))
     if v["reduced"]:
-        cylinders.append(("reduced far end (scaled, position only)", v["end_d"], thread_end, end))
+        cylinders.append(("reduced far end", None, thread_end, end))
         planes.append(("end of the threaded length, L1 from the body face", thread_end, 1))
     if part.family == "pjtp":
         planes += [("end of the flats at T", v["t"], -1), ("floor of the tapped hole at L2", v["l2"], -1)]
         flats = [("W pin flats", v["w"] / 2, True, 2, v["t"] / 2)]
     if part.family == "pjr":
-        flats = [("H hex nose pin", v["h"] / 2, True, 6, None), ("B hex socket (scaled depth)", v["b"] / 2, False, 6, end - v["socket_h"] / 2)]
-        planes.append(("floor of the hex socket (scaled depth)", end - v["socket_h"], 1))
+        flats = [("H hex nose pin", v["h"] / 2, True, 6, None), ("B hex socket", v["b"] / 2, False, 6, None)]
     return cylinders, planes, flats
 
 
@@ -82,8 +81,8 @@ def evaluate(part, measurement, faces, edges=()):
     cylinders, planes, flats = surfaces(faces)
     want_cylinders, want_planes, want_flats = expected(part)
     for name, diameter, start, stop in want_cylinders:
-        same = [x for d, x in cylinders if abs(d - diameter) <= TOL]
-        if "scaled" not in name:
+        same = [x for d, x in cylinders if diameter is None or abs(d - diameter) <= TOL]
+        if diameter is not None:
             rows.num(name + " diameter", diameter, diameter if same else nearest([d for d, _ in cylinders], diameter), TOL, src)
         rows.num("x of the middle of: " + name, (start + stop) / 2, nearest(same, (start + stop) / 2), TOL, src)
     for name, x, side in want_planes:
@@ -96,6 +95,9 @@ def evaluate(part, measurement, faces, edges=()):
     if part.family == "pjr":
         want = v["r"] - math.sqrt(v["r"] ** 2 - (v["h"] / 2) ** 2)
         rows.num("R ball nose (where its arcs on the hexagon faces begin)", want, nose_radius(part, edges), .02, src, "R %g" % v["r"])
+    scaled = [name + " diameter" for name, diameter, _, _ in want_cylinders if diameter is None]
+    for name in scaled + (["depth of the B hex socket"] if part.family == "pjr" else []):
+        rows.rows.append((GAP, name, "not printed", "-", "", src, "scaled from the drawing; never checked"))
     rows.rows.append((GAP, "spring, chamfers, undimensioned nose ends and sockets", "not printed", "-", "", src, "appearance or left out; never checked"))
     return rows
 
