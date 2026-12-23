@@ -1,0 +1,14 @@
+key,type,family,name,material,surface,series,length_min,length_max,length_step,length_fixed,tap,tap_depth,bore,width,height,wall,outer_wall,groove,rows,base,mouth,cavity,head,stem,bottom,rib,edge,axis_z,shoulder,radius,mass_kg_m,area_mm2,source,page,status
+HRLFLJ2,HRLFLJ2,rail,slide rail for two 5 mm panels,"ABS resin, light gray",none printed,HFS5 HFS6 HFS8(-45),50,2000,1,,,,,18,25,2,,6,2,7,3,3,,,,,,,,,0.185,,S1,2910,published
+HRLFLJ3,HRLFLJ3,rail,slide rail for three 5 mm panels,"ABS resin, light gray",none printed,HFS5 HFS6 HFS8(-45),50,2000,1,,,,,26,25,2,,6,3,7,3,3,,,,,,,,,0.277,,S1,2910,published
+HRLCN5,HRLCN5,connector,slide rail connector for the HFS5 series,"polypropylene, light gray",none printed,HFS5,50,2000,1,,,,,13,10,,,,,,,,2.5,1,5,,,,,,0.045,,S1,2910,published
+HRLCN6,HRLCN6,connector,slide rail connector for the HFS6 series,"polypropylene, light gray",none printed,HFS6,50,2000,1,,,,,13,12.5,,,,,,,,2.5,2,7,,,,,,0.064,,S1,2910,published
+HRLCN8,HRLCN8,connector,slide rail connector for the HFS8 series,"polypropylene, light gray",none printed,HFS8(-45),50,2000,1,,,,,13,16,,,,,,,,2.5,2,9,,,,,,0.072,,S1,2910,published
+HRLCS5,HRLCS5,holder,sheet holder for the HFS5 series,"polypropylene, light gray",none printed,HFS5,50,2000,1,,,,,13,7.2,,,,,,,,2,1.5,5,,,,,,0.045,,S1,2911,published
+HRLCS6,HRLCS6,holder,sheet holder for the HFS6 series,"polypropylene, light gray",none printed,HFS6,50,2000,1,,,,,13,9.7,,,,,,,,2,1.7,7,,,,,,0.064,,S1,2911,published
+HRLCS8,HRLCS8,holder,sheet holder for the HFS8 series,"polypropylene, light gray",none printed,HFS8 HFS8-45,50,2000,1,,,,,14,13.2,,,,,,,,2,1.7,8.8,,,,,,0.072,,S1,2911,published
+HRLSP,HRLSP,spacer,slide spacer,"polyethylene, black",none printed,HRLFL HRLFLJ HFHRF HFHRT,2000,2000,1,2000,,,,6,12,1,,,,,,,,,,,,,,,,,S1,2910,published
+HRLFL,HRLFL,slide_rail,aluminum slide rail for two 5 mm panels,A6N01SS-T5 aluminum alloy,clear anodize,HFS6 HFS8 HFS8-45,50,3000,1,,,,,30,21,2,,7,2,3,8,16.5,,,,1,,11,,,0.716,265,S2,2981,published
+HFHRF5,HFHRF5-2020,door,sliding door extrusion 2020 for two 5 mm panels,A6N01SS-T5 aluminum alloy,clear anodize,HFS5,50,4000,0.5,,M5,15,4.2,20,36,2,2,7,2,18,6,12,,,,1,0,10,,1,0.83,308,S2,2981,published
+HFHRF6,HFHRF6-3030,door,sliding door extrusion 3030 for two 5 mm panels,A6N01SS-T5 aluminum alloy,clear anodize,HFS6,50,4000,0.5,,M8,24,6.8,30,43,2,2,7,2,25,8,16.5,,,,1,5,15,30,2,1.43,528,S2,2981,published
+HFHRT6,HFHRT6-3030,door,sliding door extrusion 3030 for three 5 mm panels,A6N01SS-T5 aluminum alloy,clear anodize,HFS6,50,4000,0.5,,M8,24,6.8,30,43,2,2.5,7,3,25,8,,,,,1,0,15,,2,1.43,529,S2,2981,published

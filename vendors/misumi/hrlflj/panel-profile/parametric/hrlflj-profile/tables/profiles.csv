@@ -1,0 +1,14 @@
+key,type,material,surface,name,length_min,length_max,length_step,length_fixed,tap,page,kind,size
+HRLFLJ2,HRLFLJ2,"ABS resin, light gray",none printed,slide rail for two 5 mm panels,50,2000,1,,,2910,1,
+HRLFLJ3,HRLFLJ3,"ABS resin, light gray",none printed,slide rail for three 5 mm panels,50,2000,1,,,2910,2,
+HRLCN5,HRLCN5,"polypropylene, light gray",none printed,slide rail connector for the HFS5 series,50,2000,1,,,2910,3,
+HRLCN6,HRLCN6,"polypropylene, light gray",none printed,slide rail connector for the HFS6 series,50,2000,1,,,2910,4,
+HRLCN8,HRLCN8,"polypropylene, light gray",none printed,slide rail connector for the HFS8 series,50,2000,1,,,2910,5,
+HRLCS5,HRLCS5,"polypropylene, light gray",none printed,sheet holder for the HFS5 series,50,2000,1,,,2911,6,
+HRLCS6,HRLCS6,"polypropylene, light gray",none printed,sheet holder for the HFS6 series,50,2000,1,,,2911,7,
+HRLCS8,HRLCS8,"polypropylene, light gray",none printed,sheet holder for the HFS8 series,50,2000,1,,,2911,8,
+HRLSP,HRLSP,"polyethylene, black",none printed,slide spacer,2000,2000,1,2000,,2910,9,
+HRLFL,HRLFL,A6N01SS-T5 aluminum alloy,clear anodize,aluminum slide rail for two 5 mm panels,50,3000,1,,,2981,10,
+HFHRF5,HFHRF5-2020,A6N01SS-T5 aluminum alloy,clear anodize,sliding door extrusion 2020 for two 5 mm panels,50,4000,0.5,,M5,2981,11,2020
+HFHRF6,HFHRF6-3030,A6N01SS-T5 aluminum alloy,clear anodize,sliding door extrusion 3030 for two 5 mm panels,50,4000,0.5,,M8,2981,12,3030
+HFHRT6,HFHRT6-3030,A6N01SS-T5 aluminum alloy,clear anodize,sliding door extrusion 3030 for three 5 mm panels,50,4000,0.5,,M8,2981,13,3030
