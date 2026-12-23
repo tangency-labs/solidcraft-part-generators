@@ -1,0 +1,8 @@
+key,reason,nearest,page
+CLNNM,the nickel plated slotted type is written without the N,CLNM,2250
+CLNAM,the clear anodized slotted type is written without the M,CLNA,2250
+CLNBM,the slotted type is not printed in black anodize,CLNA,2250
+CLCM,the nickel plated compact type is written with N,CLCNM,2251
+CLCA,the clear anodized compact type is written with M,CLCAM,2251
+CLHM,the nickel plated block type is written with N,CLHNM,2251
+CLHA,the clear anodized block type is written with M,CLHAM,2251

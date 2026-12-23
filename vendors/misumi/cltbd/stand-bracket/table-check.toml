@@ -1,0 +1,701 @@
+# The four size tables of pp.2250 and 2251 (two pages on one PDF sheet). Most cells are merged over several rows and are read inside the
+# painted cell lines.
+
+[[table]]
+csv = "data/cast-sizes.csv"
+source = "S1"
+page = 2250
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "D"
+region = [45, 346, 560, 422]
+header_y = [402, 421]
+body_y = [347, 402]
+key_x = [105, 122]
+shared_distance = 200
+body_x = [146, 462]
+merged_columns = ["A", "B", "L", "T", "F", "G", "K", "J", "h", "H", "E", "d", "d1", "Z", "MA", "W", "P"]
+anchors = ["Included Screw"]
+[table.columns]
+A = "A"
+B = "B"
+L = "L"
+T = "T"
+F = "F"
+G = "G"
+K = "K"
+J = "J"
+h = "h"
+H = "H"
+E = "E"
+d = "d"
+d1 = "d1"
+Z = "Z"
+MA = "MA"
+W = "W"
+P = "P"
+[table.value_templates]
+MA = "M{MA}"
+
+[[table]]
+csv = "data/slotted-sizes.csv"
+source = "S1"
+page = 2250
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "DH"
+region = [60, 78, 560, 150]
+header_y = [131, 142]
+body_y = [79, 130]
+key_x = [124, 142]
+shared_distance = 200
+body_x = [167, 480]
+merged_columns = ["A", "B", "L", "T", "G", "F", "J", "K", "h", "H", "E", "d1", "Z", "MA"]
+anchors = ["d", "W", "Included Screw"]
+[table.columns]
+A = "A"
+B = "B"
+L = "L"
+T = "T"
+G = "G"
+F = "F"
+J = "J"
+K = "K"
+h = "h"
+H = "H"
+E = "E"
+d1 = "d1"
+Z = "Z"
+MA = "MA"
+[table.value_templates]
+MA = "M{MA}"
+
+[[table]]
+csv = "data/compact-sizes.csv"
+source = "S1"
+page = 2251
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "D"
+region = [612, 424, 1110, 494]
+header_y = [475, 492]
+body_y = [425, 475]
+key_x = [650, 668]
+shared_distance = 200
+body_x = [700, 1050]
+merged_columns = ["A", "B", "L", "T", "F", "G", "K", "h", "H", "E", "d", "d1", "Z", "MA", "W"]
+anchors = ["Included Screws"]
+[table.columns]
+A = "A"
+B = "B"
+L = "L"
+T = "T"
+F = "F"
+G = "G"
+K = "K"
+h = "h"
+H = "H"
+E = "E"
+d = "d"
+d1 = "d1"
+Z = "Z"
+MA = "MA"
+W = "W"
+[table.value_templates]
+MA = "M{MA}"
+
+[[table]]
+csv = "data/block-sizes.csv"
+source = "S1"
+page = 2251
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "D"
+region = [612, 123, 1110, 197]
+header_y = [178, 195]
+body_y = [124, 178]
+key_x = [659, 676]
+shared_distance = 200
+body_x = [708, 1050]
+merged_columns = ["A", "B", "M", "S1", "S2", "h", "H", "E", "d", "d1", "Z", "MA"]
+anchors = ["Included Screws"]
+[table.columns]
+A = "A"
+B = "B"
+M = "M"
+S1 = "S1"
+S2 = "S2"
+h = "h"
+H = "H"
+E = "E"
+d = "d"
+d1 = "d1"
+Z = "Z"
+MA = "MA"
+[table.value_templates]
+M = "M{M}"
+MA = "M{MA}"
+
+# The letters of the slotted figure lie under this table as text. In column d they hide the cell of D 20 and add a small 1 to that of D 25; in
+# column W they hide the cell of D 30. Both cells are merged with a row that is read here.
+
+[[table]]
+csv = "data/slotted-sizes.csv"
+source = "S1"
+page = 2250
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "DH"
+region = [60, 78, 560, 150]
+header_y = [131, 142]
+body_y = [79, 130]
+key_x = [124, 142]
+shared_distance = 200
+body_x = [167, 480]
+merged_columns = ["d"]
+anchors = ["E", "d1"]
+row_filter = { D = ["25"] }
+[table.columns]
+d = "d"
+[table.value_templates]
+d = "{d}^1"
+
+[[table]]
+csv = "data/slotted-sizes.csv"
+source = "S1"
+page = 2250
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "DH"
+region = [60, 78, 560, 150]
+header_y = [131, 142]
+body_y = [79, 130]
+key_x = [124, 142]
+shared_distance = 200
+body_x = [167, 480]
+merged_columns = ["d"]
+anchors = ["E", "d1"]
+row_filter = { D = ["30", "35", "40", "50"] }
+[table.columns]
+d = "d"
+
+[[table]]
+csv = "data/slotted-sizes.csv"
+source = "S1"
+page = 2250
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{2}'
+key_header = "DH"
+region = [60, 78, 560, 150]
+header_y = [131, 142]
+body_y = [79, 130]
+key_x = [124, 142]
+shared_distance = 200
+body_x = [167, 480]
+merged_columns = ["W"]
+anchors = ["MA", "Included Screw"]
+row_filter = { D = ["20", "25", "35", "40", "50"] }
+[table.columns]
+W = "W"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "D"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "D_upper"
+reason = "the H7 tolerance is printed as two stacked numbers over several rows; pinned in tests/test_misumi_cltbd.py, stated only as a gap"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "W"
+reason = "printed as 2 on the figure for all sizes, not a table column"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "screws"
+reason = "text with a count; pinned in tests/test_misumi_cltbd.py, stated as a property only"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "D"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "thread_depth"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "drill_depth"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "thread_depth_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "drill_depth_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block-threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "D"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "recess_mouth"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "recess_floor"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "recess_mouth_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "recess_floor_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-relief.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "D"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "D_upper"
+reason = "the H7 tolerance is printed as two stacked numbers over several rows; pinned in tests/test_misumi_cltbd.py, stated only as a gap"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "P_upper"
+reason = "the H7 tolerance is printed as two stacked numbers; pinned in tests/test_misumi_cltbd.py, stated only as a gap"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "screws"
+reason = "text with a count; pinned in tests/test_misumi_cltbd.py, stated as a property only"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/cast-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "over"
+reason = "six rows of p.2250, pinned in tests/test_misumi_cltbd.py; stated only as a gap"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "up_to"
+reason = "six rows of p.2250, pinned in tests/test_misumi_cltbd.py; stated only as a gap"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "plus_minus"
+reason = "six rows of p.2250, pinned in tests/test_misumi_cltbd.py; stated only as a gap"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/casting-tolerance.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "D"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "D_upper"
+reason = "the H7 tolerance is printed as two stacked numbers over several rows; pinned in tests/test_misumi_cltbd.py, stated only as a gap"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "screws"
+reason = "text with a count; pinned in tests/test_misumi_cltbd.py, stated as a property only"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/compact-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-pins.csv"
+column = "D"
+reason = "text cells merged over two rows; stated as a property only"
+
+[[unchecked]]
+csv = "data/dowel-pins.csv"
+column = "pins"
+reason = "text cells merged over two rows; stated as a property only"
+
+[[unchecked]]
+csv = "data/dowel-pins.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-pins.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-pins.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "D"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "recess_mouth"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "recess_floor"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "recess_mouth_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "recess_floor_from"
+reason = "scaled from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/dowel-relief.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "figure"
+reason = "measured on the vector lines of the drawings"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "letter"
+reason = "measured on the vector lines of the drawings"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "points"
+reason = "measured on the vector lines of the drawings"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn-lengths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "key"
+reason = "types that are not on the pages"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "reason"
+reason = "types that are not on the pages"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "nearest"
+reason = "types that are not on the pages"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-printed-types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "the contradiction between the example and the note of p.2251"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "reason"
+reason = "the contradiction between the example and the note of p.2251"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "D"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "D_upper"
+reason = "the H7 tolerance is printed as two stacked numbers over several rows; pinned in tests/test_misumi_cltbd.py, stated only as a gap"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "screws"
+reason = "text with a count; pinned in tests/test_misumi_cltbd.py, stated as a property only"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/slotted-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "the pitch is read from p.2409; the drill size is derived"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "accessories"
+reason = "text columns and notes, pinned in tests/test_misumi_cltbd.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
