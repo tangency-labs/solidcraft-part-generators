@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,7 +47,7 @@ Data tables (every row cites a source id and page):
 - `data/stopper.csv`: 7 rows
 - `data/types.csv`: 35 rows
 
-Sources hash: `sha256:cdd8c39f663f1bfe533bb3be29d71f2b8a0b331a9208ee50ba90f430369a604e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c3d97101b110289ec0f588e7dd2626fa877de27d5c1bcde7ac476baaa4991d77` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -56,7 +56,7 @@ Sources hash: `sha256:cdd8c39f663f1bfe533bb3be29d71f2b8a0b331a9208ee50ba90f43036
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (7 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -64,7 +64,7 @@ Sources hash: `sha256:cdd8c39f663f1bfe533bb3be29d71f2b8a0b331a9208ee50ba90f43036
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The thread is cosmetic on a plain cylinder at the major diameter M: no helix and no thread run-out, which is not printed.
-- Chamfers without a printed size are scaled from the drawing at the smallest scale of the printed lengths of the figure, rounded down to 0.1 mm, and are never dimension-checked: the tip end chamfer of the stopper bolts and of the round head locating bolts, and the socket end chamfer of the stopper screws. The stopper bolt and stopper screw chamfers are drawn without an angle and are built at 45 degrees; the drawing of the stopper bolts shows a steeper face.
+- Chamfers without a printed size are scaled from the drawing at the smallest scale of the printed lengths of the figure, rounded down to 0.1 mm, and are never dimension-checked: the tip end chamfer of the stopper bolts and of the round head locating bolts, and the socket end chamfer of the stopper screws. No angle is printed for them: the tip end chamfer of the stopper bolts takes both legs from the drawing, which shows a face steeper than 45 degrees; the others are built at 45 degrees, as drawn.
 - The cone under each hexagon socket and the turn of the socket and of the head hexagon about the axis are not dimensioned: the sockets are flat bottomed at the printed depth.
 - The head hexagon is built from the printed B; the printed (C) is a rounded reference and is not checked.
 - The nut of a locating bolt has a plain bore at M (no internal thread) and its place on the bolt is appearance, approximate. Its (30 degree) chamfer is on the face away from the head, starting at diameter B, as drawn.
@@ -79,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.strcb.stopper-bolt",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:cdd8c39f663f1bfe533bb3be29d71f2b8a0b331a9208ee50ba90f430369a604e"
+  "sources_hash": "sha256:c3d97101b110289ec0f588e7dd2626fa877de27d5c1bcde7ac476baaa4991d77"
 }
 ```
 
