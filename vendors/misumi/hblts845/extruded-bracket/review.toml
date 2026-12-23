@@ -45,3 +45,38 @@ note = "HBLTSW8: the horizontal 12 gives the largest points per mm (0.491; 85 gi
 id = 8
 verdict = "corrected"
 note = "Changed after the first pass, which agreed: the keyhole offset is no feature. Re-read: every hidden line of the section in the diagonal is one of four 14 mm bores on the screw axes (x 22.5 and 67.5, z 22.5 and 67.5, centred in the width) and their two 45 degree crossing lines; a bore 8.9 toward a tip would need lines at 24.5 to 38.5 or 69.5 to 83.5, and there are none. Front view and isometric outlines are those bores leaving the faces (outer face y+z=99, inner 86.3). Exits alone cannot tell the two readings apart; the section does. FootKeyhole1/2, UprightKeyhole1/2 and key_off removed; wall, hole and counterbore unchanged. The check now also asks for each access bore."
+
+[[holes]]
+codes = "HBLTSW8"
+holes = 4
+source = "S1"
+page = "2820"
+note = "two round screw holes in each leg; the open C-shaped screw channel across the width is a groove"
+
+[[holes]]
+codes = "HBLDSWT8-45(-SET)?"
+holes = 4
+source = "S1"
+page = "2820"
+note = "two counterbored screw holes in each leg; the access openings in the slanted wall belong to them"
+
+[[holes]]
+codes = "HBLTS845-6[LR]"
+holes = 2
+source = "S1"
+page = "2820"
+note = "one round screw hole in each leg; the C-shaped screw channel is a groove"
+
+[[holes]]
+codes = "(NBLTD8-45(-SEC)?|HBLTD8-45|HBLUD8-45)"
+holes = 4
+source = "S1"
+page = "2821"
+note = "two round screw holes in each leg; the C-shaped screw channel is a groove"
+
+[[holes]]
+codes = "(HBLTD8-45|HBLUD8-45)-C"
+holes = 6
+source = "S1"
+page = "2821"
+note = "four screw holes plus the added M5 tap at each of the two side ends of the screw channel"

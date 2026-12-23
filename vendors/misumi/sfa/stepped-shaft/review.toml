@@ -130,3 +130,59 @@ note = "pp.246, 250, 254 and 272: C and R are upper limits only and are not mode
 id = 25
 verdict = "agree"
 note = "p.254, note under the standard table: when D - P is 4 or less the stepped section chamfer C is 0.2 or less. data/rules.csv step_chamfer and step_chamfer_gap carry it; an upper limit, not modeled."
+
+[[holes]]
+codes = '[A-Z]*(?:FAG|FUG|FGG)\d+-.+'
+holes = 1
+source = "S246"
+page = "246"
+note = "one end tapped hole in the stepped end"
+
+[[holes]]
+codes = '[A-Z]*(?:FAC|FCU|CGC)\d+-.+'
+holes = 0
+source = "S246"
+page = "246"
+note = "stepped solid shaft, no tapped ends; alterations add only flats or keyways"
+
+[[holes]]
+codes = '(?!SFAH50-40-F25-P19-M16-T18$)[A-Z]*(?:FAH|FUH|FGH)\d+-.+'
+holes = 2
+source = "S250"
+page = "250"
+note = "one tapped hole in each stepped end"
+
+[[holes]]
+codes = 'SFAH50-40-F25-P19-M16-T18'
+holes = 1
+source = "S250"
+page = "250"
+note = "both pilot drills (16 x 2.5 + 4 = 44 mm each) exceed half the 83 mm length, so they meet as one through hole"
+
+[[holes]]
+codes = '[A-Z]*(?:FAJ|FUJ|FGJ)\d+-.+'
+holes = 0
+source = "S250"
+page = "250"
+note = "both ends stepped, not tapped"
+
+[[holes]]
+codes = '[A-Z]*(?:FAA|FUE|FGA)\d+-.+'
+holes = 2
+source = "S254"
+page = "254"
+note = "one tapped hole in each end"
+
+[[holes]]
+codes = '[A-Z]*(?:FNA|FEU|NGA)\d+-.+'
+holes = 1
+source = "S254"
+page = "254"
+note = "one tapped hole in the plain end"
+
+[[holes]]
+codes = '[A-Z]*(?:FAR|FUR|FGR)\d+-.+'
+holes = 0
+source = "S272"
+page = "272"
+note = "solid shaft with retaining ring grooves only"

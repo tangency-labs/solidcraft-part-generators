@@ -35,3 +35,10 @@ note = "Both types, materials, treatments and screw materials match."
 id = 6
 verdict = "corrected"
 note = "The S recess and the R groove wall follow from the smallest scale of every printed axial length of their figures. The screw hole depth is removed: its scaled value is less than the supplied screws reach."
+
+[[holes]]
+codes = "ABGCB?70(0[2-9]|10)-[NSR]-[0-9]+"
+holes = 29
+source = "S1"
+page = "1014"
+note = "housing 13 (4 flange counterbores, 4 cover taps per end, bore), two covers 5 each, spacer 1, two inner collars 2, three bearing bores 3; screws and seals not counted"

@@ -45,3 +45,10 @@ note = "Read again for 0.1.2: hole positions and the solid block in place of the
 id = 8
 verdict = "agree"
 note = "Second reading of 0.1.2, measured from the page vectors before reading the writer's numbers, each scaled by the printed dimension in its direction: top face, rim of the 10 mm hole, 2.39 to 2.45; edges of the open side 2.40 to 2.51; the other 10 mm hole 2.90; Front Side top hole 2.50 (view scale 1.05, taken from its 10 mm hole). Smallest, rounded down: 2.3. The holes are blind in the solid block; the hollow is declared not modeled. A test moves each hole floor back to its old place and the check fails."
+
+[[holes]]
+codes = "HBLCR5-[BS]"
+holes = 3
+source = "S1"
+page = "2703"
+note = "three 5.1 screw holes in the cast cube; the two 10 access bores opposite them belong to those holes; the cap has none"

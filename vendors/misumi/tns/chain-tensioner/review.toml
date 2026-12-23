@@ -55,3 +55,17 @@ note = "Drawn 2.81 points; 2.6, 3.3 and 4.0 follow from the smallest scale of ea
 id = 10
 verdict = "agree"
 note = "TNSRL black oxide with steel accessories, TNSNL electroless nickel plating with stainless, both 1045; SDPT 1045 precision casting, black oxide."
+
+[[holes]]
+codes = "TNS[RN]L(6|8|10|12|15|17|20)-Y[0-9]+-F[0-9]+-L[0-9]+"
+holes = 4
+source = "S1"
+page = "1530"
+note = "two H7 bores in the link bar plus the clamp screw hole on both sides of the slit; the pin is solid, the idler optional"
+
+[[holes]]
+codes = "SDPT(8|10|12)"
+holes = 1
+source = "S1"
+page = "1530"
+note = "one H7 bore; the two elongated openings are slots"

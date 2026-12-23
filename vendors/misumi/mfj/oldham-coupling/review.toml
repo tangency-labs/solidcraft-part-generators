@@ -55,3 +55,17 @@ note = "p.1110 Keyway: LK5 RK8, LK is Left Shaft (d1) and RK Right Shaft (d2), w
 id = 10
 verdict = "agree"
 note = "p.1111 clamping table: both MFJCGWK rows and their ranges match; the keyway is at 45 degrees, away toward the front of the side view and downward on both end views."
+
+[[holes]]
+codes = 'MFJ(?!CGWK)[A-Z]*\d+-.+'
+holes = 7
+source = "S1"
+page = "1110-1111"
+note = "two hub bores, the spacer center bore, and two screw positions per hub or one clamp screw per hub: four holes either way; keyways are not holes"
+
+[[holes]]
+codes = 'MFJCGWK\d+-.+'
+holes = 11
+source = "S1"
+page = "1111"
+note = "two hub bores, the spacer center bore, and two clamp screws per hub each counted as clearance and tapped side; slit end reliefs belong to the slits"

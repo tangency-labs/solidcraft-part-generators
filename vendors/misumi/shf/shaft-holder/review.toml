@@ -4915,3 +4915,52 @@ note = "p.308, SHWT wide D40: H 60 is printed in the row."
 id = 1009
 verdict = "agree"
 note = "p.308, SHWT wide D40: H 80 is printed in the row."
+
+[[holes]]
+codes = 'SHST(B|M|S|A|D)H?\d+-[\d.]+'
+holes = 5
+source = "S307"
+page = "307"
+note = "shaft bore, two base mounting holes, clamp screw across the slit (counterbored side and tapped side)"
+
+[[holes]]
+codes = 'SHST[BMS]K\d+-[\d.]+'
+holes = 6
+source = "S307"
+page = "307"
+note = "shaft bore, two base mounting holes, clamp screw on both sides of the slit, one blind dowel hole in the base"
+
+[[holes]]
+codes = 'SHST[BMSA]N([89]|1\d|2\d)-[\d.]+'
+holes = 5
+source = "S307"
+page = "307"
+note = "wide type up to D25: shaft bore, two base holes, one clamp screw cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHST[BMSA]N([345]\d)-[\d.]+'
+holes = 9
+source = "S307"
+page = "307"
+note = "wide type D30 and up: shaft bore, four base holes, two clamp screws each cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHWT[BMSA]H?\d+-[\d.]+'
+holes = 5
+source = "S308_SIDE"
+page = "308"
+note = "side slit standard: shaft bore, two base holes, one clamp screw cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHWT[BMSA]N([89]|1\d|2\d)-[\d.]+'
+holes = 5
+source = "S308_WIDE"
+page = "308"
+note = "side slit wide up to D25: shaft bore, two base holes, one clamp screw cut into both sides of the slit"
+
+[[holes]]
+codes = 'SHWT[BMSA]N([34]\d)-[\d.]+'
+holes = 9
+source = "S308_WIDE"
+page = "308"
+note = "side slit wide D30 and up: shaft bore, four base holes, two clamp screws each cut into both sides of the slit"

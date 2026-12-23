@@ -35,3 +35,10 @@ note = "pp.330, 331: materials and surface treatments agree. Corrected: the comp
 id = 6
 verdict = "agree"
 note = "No tap drill is printed. Marked approximate, used for a cosmetic thread bore only and reported as never checked."
+
+[[holes]]
+codes = '[PS]?S?CC(N|A[BW]?|J)?\d+-\d+'
+holes = 3
+source = "S1"
+page = "330-331"
+note = "shaft bore and two tapped set screw holes"

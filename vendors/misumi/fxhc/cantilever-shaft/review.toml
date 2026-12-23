@@ -60,3 +60,10 @@ note = "Pilot 5, C0.5 and diameter D (table D = APCg6) agree. The depth start is
 id = 11
 verdict = "agree"
 note = "Marked approximate; the page prints no tap drill."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "930-931"
+note = "one tapped hole in the bolt mount end; the possible centering holes are not drawn"

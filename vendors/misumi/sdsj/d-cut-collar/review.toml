@@ -20,3 +20,17 @@ note = "The front view draws no chamfer along the flat, the side view cuts the t
 id = 3
 verdict = "agree"
 note = "Usual coarse-thread drills; not printed, listed as appearance."
+
+[[holes]]
+codes = '(PS|SSC|S)DSJ\d+-\d+'
+holes = 5
+source = "S1"
+page = "360"
+note = "shaft bore, two tapped holes in the flat, and the clamp screw across the slit as clearance side and tapped side"
+
+[[holes]]
+codes = '(PS|SSC|S)DNJ\d+-\d+'
+holes = 7
+source = "S1"
+page = "360"
+note = "shaft bore, two tapped holes in the flat, and two clamp screws each counted as clearance side and tapped side"
