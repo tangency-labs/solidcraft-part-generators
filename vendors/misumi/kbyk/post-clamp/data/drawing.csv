@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+thread_factor,2,M x 2: thread depth of the two tapped holes of the parallel clamp,S1,2270,labelled
+slit_left,2,width of the slit at the square bore on the left,S1,2271,labelled

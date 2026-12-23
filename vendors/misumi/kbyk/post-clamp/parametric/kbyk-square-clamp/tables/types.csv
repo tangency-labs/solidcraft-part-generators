@@ -1,0 +1,11 @@
+key,right_bore,material,surface,accessories,page
+BLQD,round,1045 carbon steel or equivalent,black oxide,hex socket head cap screws,2271
+NLQD,round,1045 carbon steel or equivalent,electroless nickel plating,hex socket head cap screws,2271
+ALQD,round,6063 aluminum alloy,black anodize,hex socket head cap screws,2271
+HLQD,round,6063 aluminum alloy,clear anodize,hex socket head cap screws,2271
+SLQD,round,304 stainless steel,none printed,hex socket head cap screws,2271
+BLQQD,square,1045 carbon steel or equivalent,black oxide,hex socket head cap screws,2271
+NLQQD,square,1045 carbon steel or equivalent,electroless nickel plating,hex socket head cap screws,2271
+ALQQD,square,6063 aluminum alloy,black anodize,hex socket head cap screws,2271
+HLQQD,square,6063 aluminum alloy,clear anodize,hex socket head cap screws,2271
+SLQQD,square,304 stainless steel,none printed,hex socket head cap screws,2271
