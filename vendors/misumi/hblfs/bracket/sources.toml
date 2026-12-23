@@ -1,5 +1,5 @@
 [meta]
-clean_room = "Supplied public MISUMI catalog PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalog text."
+clean_room = "Supplied public MISUMI catalog PDFs. No CAD, web access, vendor images or copied catalog text."
 edition_note = "2019 US is authoritative. No older or other-region source used."
 
 [[source]]
@@ -207,21 +207,6 @@ status = "labelled"
 source = ["S1", "S2", "S3", "S4"]
 page = "2019 US pp.2735, 2736, 2777, 2778"
 note = "Depth and pitch are not printed. No inferred depth is used."
-
-[[source]]
-id = "S6"
-catalogue = "JIS H 5302 Aluminium alloy die castings: ADC12 reference density"
-url = "https://www.jisc.go.jp/"
-pages = "ADC12 reference value; 2.70 g/cm3, reviewer-specified reference"
-
-[[dimension]]
-id = 20
-item = "ADC12 reference density, g/cm3"
-value = 2.70
-status = "published"
-source = ["S6"]
-page = "JIS H 5302 ADC12 reference value"
-note = "Reference value specified by the reviewer; not fitted to modeled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
 
 [[dimension]]
 id = 21
