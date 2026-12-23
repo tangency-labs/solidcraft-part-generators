@@ -63,6 +63,9 @@ def measured(code, **wrong):
         faces.append({'surface_type': 'plane', 'plane_normal': [-1, 0, 0], 'centroid': [g['tap'], 0, 0],
                       'area': pi * (pilot ** 2 - hole ** 2)})
         total -= pi * (pilot ** 2 - hole ** 2) * g['tap']
+    if pilot and g['tap'] >= L:                          # the tap drill takes the whole bore and its floor
+        faces = [f for f in faces if f['surface_type'] == 'cylinder' and f['cylinder']['radius'] != hole]
+        edges = [e for e in edges if abs(e['start'][1]) != hole] + [rings(L, pilot)]
     if g['sc'] is not None:
         half, a, b = g['W'] / 2, g['sc'], g['sc'] + g['l1']
         chord = sqrt(max(0, R * R - half * half))
@@ -237,6 +240,15 @@ class Check(unittest.TestCase):
                             'SC from the far end': dict(sc=p.length - p.sc - p.l1), 'mirrored': dict(mirror=True)}.items():
             with self.subTest(wrong=name):
                 self.assertTrue(failures(self.CODE, **wrong))
+
+    def test_a_tap_as_long_as_the_shaft_leaves_no_plain_bore(self):
+        for code in ('PSPJT25-40-M20', 'SPJT40-60-M30', 'SSPJT20-32-M16'):
+            p = GEN.parse(code)
+            self.assertEqual(p.tap_length, p.length)
+            self.assertEqual(failures(code), [], code)
+            self.assertEqual(failures(code, drill=p.drill - .4), [], code)      # the drill is not printed
+            for wrong in (dict(tap=p.length - 5), dict(M=0, drill=0), dict(L=p.length + 5), dict(M=p.thread - 2)):
+                self.assertTrue(failures(code, **wrong), (code, wrong))
 
     def test_a_mirrored_tapped_shaft_fails(self):
         for code in ('SPJT20-100-M16', 'SPJT16-200-M12'):

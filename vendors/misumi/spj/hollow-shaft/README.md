@@ -37,5 +37,6 @@ A tube along the X axis; x = 0 is the tapped end (the page's M side).
 - **Not checked:** tolerances, wall thickness deviation, surface roughness, material and surface treatment.
 
 The page notes that tap pilot holes may go through when M x 2.5 + 4 >= L; that is not modeled.
+Where M x 2 is the whole length (such as `SPJT40-60-M30`), the tap leaves no plain bore, and the check asks for exactly that.
 
 No table-check map: the text reader of `tools/table-check` cannot read this page's joined text runs.

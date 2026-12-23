@@ -66,6 +66,11 @@ def pilot_radius(part, radii):
     return found[0] if len(found) == 1 else None
 
 
+def tapped_through(part):
+    """Whether the M x 2 tap takes the whole length, so that its drill, wider than d, leaves no plain bore (the page's note on short shafts)."""
+    return bool(part.thread) and part.drill > part.d and part.tap_length >= part.length - TOL
+
+
 def _nearest(values, wanted):
     return min(values, key=lambda v: abs(v - wanted), default=None)
 
@@ -85,14 +90,14 @@ def _ends(rows, part, circles, low, high, pilot, src):
         sizes = tuple(c if got is None else got for got in legs.values())
         rows.num(f"C chamfer, {name}, 45 degrees (axial leg = radial leg)", sizes[0], sizes[1], TOL, src)
         measured.append(sizes)
-        hole = pilot if name == "M end" and pilot else part.d / 2
+        hole = pilot if pilot and (name == "M end" or tapped_through(part)) else part.d / 2
         rows.true(f"no chamfer on the hole, {name}", x is not None and any(abs(r - hole) < TOL and abs(s - x) < TOL for r, s in circles),
                   src, "as drawn: the hole reaches the end face")
     return measured
 
 
 def _tap(rows, part, radii, pilot, faces, threads, src):
-    want_radii = {round(part.d / 2, 3), round(part.D / 2, 3)}
+    want_radii = {round(part.D / 2, 3)} | (set() if tapped_through(part) else {round(part.d / 2, 3)})
     rows.eq("coaxial cylinder radii, the drawn pilot aside", sorted(want_radii),
             sorted({round(r, 3) for r in radii if r != pilot}), src)
     if not part.thread:
@@ -155,12 +160,16 @@ def evaluate(part, measurement, faces, edges, threads=()):
     radii = [c["radius"] for c in hole_cylinders(faces)
              if abs(c["axis"][0]) > .999999 and hypot(c["origin"][1], c["origin"][2]) < TOL]
     bore = _nearest(radii, part.d / 2)
-    rows.num("d bore", part.d, None if bore is None else 2 * bore, TOL, src)
     circles = rings(edges)
     far = high[0]
-    rows.true("d bore runs out through the far end", far is not None and any(
-        abs(r - part.d / 2) < TOL and abs(s - far) < TOL for r, s in circles), src)
     pilot = pilot_radius(part, radii)
+    if tapped_through(part):
+        rows.true("no plain bore: M x 2 is the whole length", bore is not None and abs(bore - part.d / 2) > TOL, src)
+    else:
+        rows.num("d bore", part.d, None if bore is None else 2 * bore, TOL, src)
+    hole = pilot if tapped_through(part) else part.d / 2
+    rows.true(("tapped hole" if tapped_through(part) else "d bore") + " runs out through the far end", far is not None and hole is not None
+              and any(abs(r - hole) < TOL and abs(s - far) < TOL for r, s in circles), src)
     _tap(rows, part, radii, pilot, faces, list(threads), src)
     chamfers = _ends(rows, part, circles, low[0], far, pilot, src)
     _flats(rows, part, faces, edges, src)
