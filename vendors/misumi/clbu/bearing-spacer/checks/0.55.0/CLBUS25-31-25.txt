@@ -14,4 +14,5 @@ PASS      C chamfer, far end, axial leg         spec       0.5  got     0.5000  
 PASS      no chamfer on the bore, far end       spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the bore reaches the end face
 GAP       (Ds) end face diameter                spec        30  got    29.8000           [S1 2019 US p.1064] DECLARED GAP: a reference dimension in parentheses; it is D less two 0.5 mm chamfers and leaves out the tolerance of D
 GAP       surface roughness 6.3 on the ends     spec   printed  got          -           [S1 2019 US p.1064] not geometry; never checked
-13/13 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.1064] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

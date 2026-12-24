@@ -1,6 +1,6 @@
 id = "misumi.bgb.bearing-housing"
 name = "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "BGBK6000ZZ-30"
@@ -56,7 +56,7 @@ alteration = { choices = ["KKC", "NA"] }
 [guarantee]
 not_guaranteed = [
   "Each bearing is one plain ring with the printed d, D and B (appearance, approximate): the balls, the cage, the shields or seals and the edge radii are not modeled. The seals ZZ, VV and DD have the same shape and differ in the part properties only.",
-  "The retaining ring of the BGBK, BGBF, BGLK and BGLF types is drawn without a dimension on the page: its thickness, its opening (drawn at the top), the depth it reaches into the housing and the matching groove are (appearance, approximate). The groove starts at the printed distance B from the seat face, and that is checked.",
+  "The retaining ring of the BGBK, BGBF, BGLK and BGLF types is drawn without a dimension on the page: its thickness, the depth it reaches into the housing and the matching groove are (appearance, approximate). The groove starts at the printed distance B from the seat face, and that is checked. No line view shows the opening of the retaining ring, only the product photos (2019 US p.1004 and p.991); its place at the top is approximate.",
   "The tapped holes of the bottom mount types are plain holes at the nominal diameter M without a helix, as deep as the printed M x 1.5. The page draws the drill running on below the thread without a dimension; it is left out and the hole ends flat (appearance, approximate).",
   "With the alteration NA the bearings and the retaining ring lie beside the housing on the shaft axis; where they lie is (appearance, approximate).",
   "Printed tolerances (D H7, h +-0.02, B +0.1/0 or 0/-0.1, L +0.2/0), parallelism, concentricity, surface roughness and the bearing accuracy class are not modeled: the part has the nominal sizes.",

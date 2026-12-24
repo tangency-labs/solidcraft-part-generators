@@ -46,4 +46,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSR5-404020-300-TPW  got HFSR5-404020-300-TPW           [-]
-47/47 passed
+GAP       number of holes, counted on the page                                                                   spec         2  got          -           [S33 p.2689] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+47/47 passed, 1 declared gap (GAP rows: shown, not counted)

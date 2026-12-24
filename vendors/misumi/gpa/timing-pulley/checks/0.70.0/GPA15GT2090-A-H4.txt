@@ -1,0 +1,22 @@
+== GPA15GT2090-A-H4
+PASS      one closed pulley body                                      spec         1  got          1           [S1 2019 US p.1340]
+PASS      W overall width (A + 2 x 1.65)                              spec      13.3  got    13.3000  +-0.005  [S1 2019 US p.1340] GT2090: A 10
+PASS      F flange diameter (Y)                                       spec        14  got    14.0000  +-0.005  [S1 2019 US p.1340]
+PASS      F flange diameter (Z)                                       spec        14  got    14.0000  +-0.005  [S1 2019 US p.1340]
+PASS      d shaft bore (cylinder face)                                spec         4  got     4.0000  +-0.005  [S1 2019 US p.1340]
+PASS      E shoulder diameter (cylinder face)                         spec         7  got     7.0000  +-0.005  [S1 2019 US p.1340]
+PASS      O.D. outside diameter (cylinder face)                       spec      9.04  got     9.0400  +-0.005  [S1 2019 US p.1340]
+PASS      F flange diameter (cylinder face)                           spec        14  got    14.0000  +-0.005  [S1 2019 US p.1340]
+PASS      four coaxial cylinder faces (bore, shoulder, O.D., flange)  spec         4  got          4           [S1 2019 US p.1340]
+PASS      x of pulley end                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1340]
+PASS      x of flange outer face (1.65 - t)                           spec      0.65  got     0.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of tooth zone start 1.65                                  spec      1.65  got     1.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of tooth zone end (1.65 + A)                              spec     11.65  got    11.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of far flange outer face (1.65 + A + t)                   spec     12.65  got    12.6500  +-0.005  [S1 2019 US p.1340]
+PASS      x of pulley far end                                         spec      13.3  got    13.3000  +-0.005  [S1 2019 US p.1340]
+PASS      A clear width between the flanges                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1340] each flange lies directly against the tooth zone
+PASS      x of the E shoulder center, near end                        spec     0.325  got     0.3250  +-0.005  [S1 2019 US p.1340] the shoulder lies outside the flange
+PASS      x of the E shoulder center, far end                         spec     12.98  got    12.9750  +-0.005  [S1 2019 US p.1340] the shoulder lies outside the flange
+GAP       tooth profile and flange rim                                spec not printed as a dimensioned shape  got          -           [S1 2019 US p.1340] appearance, approximate; never checked
+PASS      number of holes, counted on the page                        spec         1  got          1           [S1 p.1340] round shaft bore only, no tapped holes; flanges are fitted rings
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

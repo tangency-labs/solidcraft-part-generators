@@ -19,4 +19,5 @@ PASS      B across flats 4                                         spec         
 PASS      B across flats 5                                         spec         3  got     3.0000  +-0.005  [S2 2019 US p.2389]
 GAP       socket depth                                             spec not printed  got          -           [S2 2019 US p.2389] appearance, approximate; never checked
 GAP       thread helix, chamfers and dome shape                    spec not printed  got          -           [S2 2019 US p.2389] appearance, approximate; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                     spec         0  got          -           [S2 p.2388–2389] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -40,3 +40,25 @@ note = "p.105 (13 rows) and p.133 (15 rows): all 28 dk values match, with the pa
 id = 7
 verdict = "agree"
 note = "unmodelled.csv, all 95 names against pp.104, 106, 108 and 132, including the -2LS names formed from the heavy-duty suffix column. The dash there for d 15 and 17 means no -2LS; d 220 to 300 is printed only sealed."
+
+[[holes]]
+codes = 'GE\d+E'
+holes = 1
+source = "S1"
+page = "104"
+note = "shaft bore only"
+
+[[holes]]
+codes = 'GE\d+ES'
+holes = 5
+not_modeled = 4
+source = "S1"
+page = "104"
+note = "shaft bore and the two lubrication holes in each ring shown in the section view; not modeled: the four lubrication holes"
+
+[[holes]]
+codes = 'GE\d+(?:C|CJ2)'
+holes = 1
+source = "S1"
+page = "132"
+note = "shaft bore only"

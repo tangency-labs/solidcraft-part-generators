@@ -41,3 +41,9 @@ id = 7
 verdict = "agree"
 note = "1064: short-length note permits C0.2 or less for L below 3; choice 0.2 is disclosed. Checker accepts positive chamfer up to 0.2 and rejects zero or oversized chamfers."
 
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1064"
+note = "one bore through the sleeve"

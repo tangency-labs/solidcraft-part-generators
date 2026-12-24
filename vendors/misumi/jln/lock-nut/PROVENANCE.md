@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,33 +45,33 @@ Sources hash: `sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 616 of 616 dimension rows match, over 22 codes.
+   - SolidCraft 0.70.0: 638 of 638 dimension rows match, over 22 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `JLN10` | - | 28/28 | `checks/0.69.1/JLN10.txt` |
-   | `JLN12` | - | 28/28 | `checks/0.69.1/JLN12.txt` |
-   | `JLN15` | - | 28/28 | `checks/0.69.1/JLN15.txt` |
-   | `JLN17` | - | 28/28 | `checks/0.69.1/JLN17.txt` |
-   | `JLN20` | - | 28/28 | `checks/0.69.1/JLN20.txt` |
-   | `JLN25` | - | 28/28 | `checks/0.69.1/JLN25.txt` |
-   | `JLN30` | - | 28/28 | `checks/0.69.1/JLN30.txt` |
-   | `JLN35` | - | 28/28 | `checks/0.69.1/JLN35.txt` |
-   | `JLN40` | - | 28/28 | `checks/0.69.1/JLN40.txt` |
-   | `JLN45` | - | 28/28 | `checks/0.69.1/JLN45.txt` |
-   | `JLN50` | - | 28/28 | `checks/0.69.1/JLN50.txt` |
-   | `JLNS10` | - | 28/28 | `checks/0.69.1/JLNS10.txt` |
-   | `JLNS12` | - | 28/28 | `checks/0.69.1/JLNS12.txt` |
-   | `JLNS15` | - | 28/28 | `checks/0.69.1/JLNS15.txt` |
-   | `JLNS17` | - | 28/28 | `checks/0.69.1/JLNS17.txt` |
-   | `JLNS20` | - | 28/28 | `checks/0.69.1/JLNS20.txt` |
-   | `JLNS25` | - | 28/28 | `checks/0.69.1/JLNS25.txt` |
-   | `JLNS30` | - | 28/28 | `checks/0.69.1/JLNS30.txt` |
-   | `JLNS35` | - | 28/28 | `checks/0.69.1/JLNS35.txt` |
-   | `JLNS40` | - | 28/28 | `checks/0.69.1/JLNS40.txt` |
-   | `JLNS45` | - | 28/28 | `checks/0.69.1/JLNS45.txt` |
-   | `JLNS50` | - | 28/28 | `checks/0.69.1/JLNS50.txt` |
+   | `JLN10` | - | 29/29 | `checks/0.70.0/JLN10.txt` |
+   | `JLN12` | - | 29/29 | `checks/0.70.0/JLN12.txt` |
+   | `JLN15` | - | 29/29 | `checks/0.70.0/JLN15.txt` |
+   | `JLN17` | - | 29/29 | `checks/0.70.0/JLN17.txt` |
+   | `JLN20` | - | 29/29 | `checks/0.70.0/JLN20.txt` |
+   | `JLN25` | - | 29/29 | `checks/0.70.0/JLN25.txt` |
+   | `JLN30` | - | 29/29 | `checks/0.70.0/JLN30.txt` |
+   | `JLN35` | - | 29/29 | `checks/0.70.0/JLN35.txt` |
+   | `JLN40` | - | 29/29 | `checks/0.70.0/JLN40.txt` |
+   | `JLN45` | - | 29/29 | `checks/0.70.0/JLN45.txt` |
+   | `JLN50` | - | 29/29 | `checks/0.70.0/JLN50.txt` |
+   | `JLNS10` | - | 29/29 | `checks/0.70.0/JLNS10.txt` |
+   | `JLNS12` | - | 29/29 | `checks/0.70.0/JLNS12.txt` |
+   | `JLNS15` | - | 29/29 | `checks/0.70.0/JLNS15.txt` |
+   | `JLNS17` | - | 29/29 | `checks/0.70.0/JLNS17.txt` |
+   | `JLNS20` | - | 29/29 | `checks/0.70.0/JLNS20.txt` |
+   | `JLNS25` | - | 29/29 | `checks/0.70.0/JLNS25.txt` |
+   | `JLNS30` | - | 29/29 | `checks/0.70.0/JLNS30.txt` |
+   | `JLNS35` | - | 29/29 | `checks/0.70.0/JLNS35.txt` |
+   | `JLNS40` | - | 29/29 | `checks/0.70.0/JLNS40.txt` |
+   | `JLNS45` | - | 29/29 | `checks/0.70.0/JLNS45.txt` |
+   | `JLNS50` | - | 29/29 | `checks/0.70.0/JLNS50.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
 

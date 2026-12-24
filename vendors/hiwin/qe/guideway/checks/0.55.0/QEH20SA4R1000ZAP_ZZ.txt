@@ -28,4 +28,5 @@ PASS      T                                                                spec 
 GAP       block_kg                                                         spec      0.15  got          -           [S116 p.116] DECLARED GAP: no cited material density.
 PASS      side step depth, left side seen from the grease nipple end (-X)  spec       0.3  got     0.3000  +-0.005  [G99TE24-2410 pp.116-118, drawn-only]
 PASS      steps on the right side seen from the nipple end (+X)            spec         0  got          0           [G99TE24-2410 pp.116-118]
-27/27 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec        57  got          -           [S116 p.116] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -35,4 +35,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec KCAF8-4040-4000  got KCAF8-4040-4000           [-]
-32/32 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         5  got          5           [S37 p.2-631] the O10.5 center bore plus its four O2 round lobes; corner chambers are square
+33/33 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

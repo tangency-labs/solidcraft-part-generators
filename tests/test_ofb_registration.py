@@ -59,7 +59,9 @@ class InsertedBodyMeasurements(unittest.TestCase):
                         for command in commands
                     ]
 
-                with patch.object(module, 'run_measure', side_effect=measure) as hook:
+                # the hole count asks SolidCraft by itself and has its own tests (test_holes)
+                with patch.object(module, 'run_measure', side_effect=measure) as hook, \
+                        patch.object(model.holes, 'add_row', side_effect=lambda result, *rest: result):
                     rows = model.spec_check(generator, part, Path('unused.sc'),
                                             '.lane', 'InsertedBushing', code)
                     self.assertIs(module.run_measure, hook)

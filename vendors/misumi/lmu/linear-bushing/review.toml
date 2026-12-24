@@ -25,3 +25,10 @@ note = "p.375 type table: LMU and LMUW have a 52100 bearing steel outer cylinder
 id = 4
 verdict = "agree"
 note = "Simplification, not a printed value. The p.375 drawing shows balls, retainer, seals and two retaining ring grooves (B, W, D1) that the part leaves out, and data/appearance.csv says so and is marked approximate. The page prints no groove for dr 3 and 4 (dashes)."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "375"
+note = "one shaft bore; balls and seals add no holes"

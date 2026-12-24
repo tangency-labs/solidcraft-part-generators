@@ -110,4 +110,5 @@ PASS      Rail h bore 11                           spec         9  got     9.000
 PASS      Rail h bore 12                           spec         9  got     9.0000  +-0.005  [S15 p.57 table (1) rail dimensions]
 PASS      Rail h bore 13                           spec         9  got     9.0000  +-0.005  [S15 p.57 table (1) rail dimensions]
 GAP       Rail mass kg/m (model volume mm3 shown)  spec      4.35  got 541841.2877           [S15 p.57 table (1) rail dimensions Weight] DECLARED GAP: No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass
-110/110 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec        13  got          -           [S15 p.56] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+110/110 passed, 2 declared gaps (GAP rows: shown, not counted)

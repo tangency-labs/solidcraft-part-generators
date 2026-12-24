@@ -8,4 +8,5 @@ PASS      D outside diameter of the ring present                      spec      
 PASS      D1 flange diameter                                          spec      15.6  got    15.6000  +-0.005  [S2 2019 US p.1032] largest cylinder
 PASS      C flange thickness (step face at B - C from the ring face)  spec       yes  got        yes           [S2 2019 US p.1032] printed 0.8; 1 planar face(s) found there
 GAP       balls, cage, shield sheets and the recess on each face      spec not printed  got          -           [S2 2019 US p.1032] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                        spec         1  got          -           [S2 p.1032] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+8/8 passed, 2 declared gaps (GAP rows: shown, not counted)

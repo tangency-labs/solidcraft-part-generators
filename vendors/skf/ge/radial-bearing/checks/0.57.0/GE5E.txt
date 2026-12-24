@@ -9,4 +9,5 @@ PASS      C outer ring face                           spec       yes  got       
 PASS      C outer ring other face                     spec       yes  got        yes           [S1 SKF catalog p.104] printed C 4, ring centered on B 6; 1 planar face(s) at x = 5
 PASS      dk sphere diameter                          spec        10  got    10.0000  +-0.005  [S1 SKF catalog p.105] largest diameter of the inner ring
 GAP       edge chamfers, radii, groove and seals      spec not modeled  got          -           [S1 SKF catalog p.104] never checked
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page        spec         1  got          1           [S1 p.104] shaft bore only
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

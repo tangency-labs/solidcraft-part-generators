@@ -40,7 +40,8 @@ the printed count wins, so both rims are beveled.
 The MPBZU guide diameter is printed (D - 0.05 to D - 0.03), its length is not: the
 0.5 mm depth is approximate.
 The small undercut between flange back and barrel on the MPT and SHT types has no
-printed size and is not modeled. Graphite, surface texture and surface finish are
+printed size and is not modeled. The hexagon socket low head cap screws that the catalog lists as accessories of the MPT and SHT types are not modeled.
+Graphite, surface texture and surface finish are
 not modeled.
 
 No mass or density is assumed.

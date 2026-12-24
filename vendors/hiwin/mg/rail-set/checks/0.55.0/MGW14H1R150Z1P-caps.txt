@@ -116,4 +116,5 @@ PASS      bolt cap D at 135, 0                  spec      8.15  got     8.1500  
 PASS      bolt cap D across at 135, 0           spec      8.15  got     8.1500  +-0.005  [S4 p.82 Table 2-4-9]
 PASS      bolt cap H at 135, 0                  spec       2.2  got     2.2000  +-0.005  [S4 p.82 Table 2-4-9]
 PASS      bolt cap seat at 135, 0               spec         9  got     9.0000  +-0.005  [S4 p.82 Table 2-4-9; flush with the rail top]
-115/115 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page  spec        11  got          -           [S4 p.89] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+115/115 passed, 3 declared gaps (GAP rows: shown, not counted)

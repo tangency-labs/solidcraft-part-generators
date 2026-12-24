@@ -16,4 +16,5 @@ PASS      outside end chamfer axial              spec       0.4  got     0.4000 
 PASS      outside chamfer angle                  spec        45  got    45.0000  +-0.005  [S449 2019 US p.449]
 PASS      inlet guide axial length               spec      1.75  got     1.7500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
 PASS      inlet guide angle                      spec        15  got    15.0000  +-0.005  [S449 2019 US p.449] Measured from end-specific tangent circles.
-17/17 passed
+PASS      number of holes, counted on the page   spec         1  got          1           [S449 p.449] one shaft bore; graphite plugs fill their pockets
+18/18 passed

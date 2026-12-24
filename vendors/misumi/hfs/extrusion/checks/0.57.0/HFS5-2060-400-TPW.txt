@@ -58,4 +58,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         6  got          6           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-2060-400-TPW  got HFS5-2060-400-TPW           [-]
-59/59 passed
+PASS      number of holes, counted on the page                                                                   spec         3  got          3           [S31 p.2688] three closed core bores along the length
+60/60 passed

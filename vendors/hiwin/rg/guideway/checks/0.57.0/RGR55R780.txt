@@ -105,4 +105,5 @@ PASS      rail E first                           spec        30  got    30.0000 
 PASS      rail E last                            spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
 PASS      rail h counterbore depth               spec        20  got    20.0000  +-0.005  [S17 p.166 table (1); rail dimensions]
 GAP       RGR rail_kg_m (body volume mm3 shown)  spec     13.98  got 1347140.0503           [S17 p.166 table (1)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
-103/103 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec        13  got         13           [S17 p.165] rail only: 13 mounting holes (L 780, P 60, E 30, standard E)
+104/104 passed, 3 declared gaps (GAP rows: shown, not counted)

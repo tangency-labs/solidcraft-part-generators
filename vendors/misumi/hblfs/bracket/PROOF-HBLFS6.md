@@ -31,7 +31,7 @@ Section of the inserted part: area 487.600 mm², Iu 24951.0 mm⁴, Iv 24951.0 mm
 
 1. Drawn-only ribs, tabs and curved boundary. Side scales 0.895179 and 0.895214 pt/mm; half-stroke uncertainty 0.274247 mm. No back-solving.
 2. Optional M5 cover taps at 12 from heel are not modeled: depth and pitch are not printed. Set accessories are metadata.
-3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). The printed mass is not compared: no vendor page gives a density for it.
+3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (drawn with hidden lines, no size printed). The printed mass is not compared: no vendor page gives a density for it.
 
 ## The generator's spec check on the inserted part (17 of 17 pass)
 

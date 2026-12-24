@@ -161,4 +161,5 @@ PASS      block 1: H1 above rail base                                        spe
 PASS      block 1: N left                                                    spec      13.5  got    13.5000  +-0.005  [S130 p.130]
 PASS      block 1: N right                                                   spec      13.5  got    13.5000  +-0.005  [S130 p.130]
 PASS      block 1: within the rail length                                    spec       yes  got        yes           [S120 p.120]
-153/153 passed, 9 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec        18  got          -           [S130 p.130] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+153/153 passed, 10 declared gaps (GAP rows: shown, not counted)

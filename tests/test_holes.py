@@ -11,11 +11,19 @@ from runtime.check import GAP, Rows, label
 ENTRY = '[[holes]]\ncodes = "AB[12](-SET)?"\nholes = 4\nsource = "S1"\npage = "10"\nnote = "two in each leg"\n'
 
 # today's number of entries that avoid the plain comparison; lower it when one goes
-LIMITS = {"since": 4, "uncounted": 2, "list_splits": 3}
+LIMITS = {"since": 12, "uncounted": 5, "list_splits": 14}
 # holes left out on purpose, summed over each generator's entries: raising one is a change to this table
 NOT_MODELED_AT_MOST = {
+    "hiwin.ag.guideway": 42,
     "hiwin.cg.guideway": 88,
+    "hiwin.crg.guideway": 74,
+    "hiwin.eg.guideway": 40,
+    "hiwin.hg.guideway": 186,
+    "hiwin.qh.guideway": 70,
     "hiwin.qr.guideway": 94,
+    "hiwin.qw.guideway": 50,
+    "hiwin.rg.guideway": 176,
+    "hiwin.we.guideway": 50,
     "misumi.abg.angular-housing": 33,
     "misumi.bjs.motor-joint": 4,
     "misumi.bms.ball-plunger": 3,
@@ -27,6 +35,7 @@ NOT_MODELED_AT_MOST = {
     "misumi.hdh.bearing-unit": 4,
     "misumi.hfc.end-cap": 13,
     "misumi.hnfjn.compact-mounts": 1,
+    "misumi.hnt.nut": 5,
     "misumi.hok.knurled-knob": 7,
     "misumi.jpqs.locating-pin": 2,
     "misumi.lhbb.bushing-block": 3,
@@ -36,34 +45,10 @@ NOT_MODELED_AT_MOST = {
     "misumi.pcwn.clamp-plate": 2,
     "misumi.slan.shouldered-pin": 2,
     "misumi.unka.universal-joint": 1,
+    "skf.ge.radial-bearing": 4,
 }
-# the generators from before the count, by name: one may leave this set, none may take its place
-EXEMPT_AT_MOST = {
-    "hiwin.ag.guideway",
-    "hiwin.crg.guideway",
-    "hiwin.eg.guideway",
-    "hiwin.hg.guideway",
-    "hiwin.mg.rail-set",
-    "hiwin.qe.guideway",
-    "hiwin.qh.guideway",
-    "hiwin.qw.guideway",
-    "hiwin.rg.guideway",
-    "hiwin.we.guideway",
-    "ldo.mgn.rail-set",
-    "misumi.brg.ball-bearing",
-    "misumi.cb.cap-screw",
-    "misumi.clbu.bearing-spacer",
-    "misumi.gbn.belt-2gt",
-    "misumi.gpa.timing-pulley",
-    "misumi.hfs.extrusion",
-    "misumi.hnt.nut",
-    "misumi.jln.lock-nut",
-    "misumi.lb.linear-bushing",
-    "misumi.lbnr.nut-washer-shim",
-    "misumi.lmu.linear-bushing",
-    "misumi.ofb.oil-free-bushing",
-    "skf.ge.radial-bearing",
-}
+# generators without a count, by name: none is left, and none may come back
+EXEMPT_AT_MOST = set()
 
 
 class Holes(unittest.TestCase):

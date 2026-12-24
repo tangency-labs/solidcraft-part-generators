@@ -33,4 +33,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSR5-2020-50  got HFSR5-2020-50           [-]
-29/29 passed, 5 declared source conflicts (CONFLICT rows: shown, not counted)
+GAP       number of holes, counted on the page                                                                   spec         1  got          -           [S33 p.2689] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 5 declared source conflicts (CONFLICT rows: shown, not counted), 1 declared gap (GAP rows: shown, not counted)

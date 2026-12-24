@@ -13,4 +13,5 @@ PASS      tip face at Z = 0 looks away from the neck                            
 PASS      neck face at Z = T looks toward +Z                                      spec      True  got       True           [S9 2019 US p.2716]
 PASS      shoulder faces at Z = E look toward the neck, one each side             spec         2  got          2           [S9 2019 US p.2716]
 GAP       side outline, never checked (volume shown, not an outline measurement)  spec         0  got   372.3342           [S9 2019 US p.2716] DECLARED GAP: The tip face width and the flank height are scaled from the drawing: never checked. Small drawn detents, ball, spring and their recess are not modeled. No drawing-match claim.
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         1  got          1           [S9 p.2716] the page shows 2, 1 of them not modeled: one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

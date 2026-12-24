@@ -6,4 +6,5 @@ PASS      B overall width                                         spec       2.5
 PASS      d bore                                                  spec         2  got     2.0000  +-0.005  [S1 2019 US p.1028] smallest cylinder
 PASS      D outside diameter of the ring present                  spec       yes  got        yes           [S1 2019 US p.1028] printed 5; cylinders found at diameters 2, 2.9, 4.1, 5
 GAP       balls, cage, shield sheets and the recess on each face  spec not printed  got          -           [S1 2019 US p.1028] appearance, approximate; never checked
-6/6 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         1  got          1           [S1 p.1028] shaft bore of the inner ring
+7/7 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -42,11 +42,12 @@ fn resolve(fields) {
     number += "-1R-" + fields.rail_mm.to_string() + preload;
     let material = "Gr15 bearing steel rail.";
     if series == "SLR" { material = "Stainless steel by LDO's name; the drawing it is built from shows bearing steel."; }
-    let params = #{rail_length: length, hole_count: holes, end_distance: end_dist};
+    let params = #{rail_length: length, hole_count: holes, end_distance: end_dist,
+                  shape_revision: "2"};      // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
     let text = "LDO " + series + key;
     text += " rail with one carriage. " + material;
     text += " Dimensions from LDO drawing LDO-MGN" + size;
-    text += "H/C rev. A; end distance, block clearance and lube ports are appearance, approximate. Not made, endorsed or checked by LDO Motors.";
+    text += "H/C rev. A; end distance and block clearance are appearance, approximate. Not made, endorsed or checked by LDO Motors.";
     let props = #{part_number: number, description: text};
     #{configuration: key, parameters: params, properties: props}
 }

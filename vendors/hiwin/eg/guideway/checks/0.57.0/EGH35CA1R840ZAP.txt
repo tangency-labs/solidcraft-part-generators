@@ -145,4 +145,5 @@ PASS      Block 1 mounting depth l bore 2                                   spec
 PASS      Block 1 mounting depth l bore 3                                   spec        12  got    12.0000  +-0.005  [S15 p.57 table (1) EGH-SA/CA]
 PASS      Block 1 mounting depth l bore 4                                   spec        12  got    12.0000  +-0.005  [S15 p.57 table (1) EGH-SA/CA]
 GAP       Block mass kg (model steel volume mm3 shown)                      spec       1.1  got 153166.1914           [S15 p.57 table (1) EGH-SA/CA Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-144/144 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec        19  got         19           [S15 p.57] the page shows 21, 2 of them not modeled: one rail with 11 mounting holes (L 840, P 80, E 20, standard E) plus 1 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: its ports are counted, the other face is not shown
+145/145 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -35,3 +35,10 @@ note = "p.1340 header: 2000 Series Aluminum Alloy, Aluminum Alloy flange, Clear 
 id = 6
 verdict = "corrected"
 note = "Appearance, rewritten for 0.1.3: straight flange disc against the teeth for the slanted rim, shoulder E to W (the drawing ends it about 0.3 mm inside). Matches the vectors; marked approximate and never checked."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1340"
+note = "round shaft bore only, no tapped holes; flanges are fitted rings"

@@ -1,0 +1,14 @@
+HGH15HA2R200	block type/load/size: combination not listed, S7 pp.38-42
+HGW20HC1R500	rail end distance: exceeds P/2, S7 p.37
+HGH20CA1R10	rail length: below the catalog minimum 100 mm, S7 p.24 Table 2-1-1
+HGR15R5000	rail length: exceeds material maximum, S7 p.37 table 2-1-27
+HGH20CB	block mounting: square blocks use A only, S7 pp.38-39
+HGH20CAE	special block E: dimensions unspecified, S7 p.23
+HGR20R1000E	special rail E: geometry unspecified, S7 p.23
+HGH20CA2R1000II	Roman numerals denote matched rails, p.23; multi-rail axes are not modeled
+HGR20R1000+RC	reinforced cap RC: accessory not modeled, S7 p.23
+HGR15R60	rail length: below the catalog minimum 100 mm, S7 p.24 Table 2-1-1
+HGH25HA1R110Z0C+KK	the ordered blocks with their dust protection and E2 unit are longer than this rail: order fewer blocks or a longer rail, S7 pp.23,34,38-42,213
+HGH25CA2R167Z0C	the ordered blocks with their dust protection and E2 unit are longer than this rail: order fewer blocks or a longer rail, S7 pp.23,34,38-42,213
+HGH25CA2R1600ZAPV	Roman numerals denote matched rails, p.23; multi-rail axes are not modeled
+HGH25CAZAH+SH	high dust-proof accessories SH, ZH, DH, KH, SW and ZW are offered (S7 pp.32-33) but not modeled

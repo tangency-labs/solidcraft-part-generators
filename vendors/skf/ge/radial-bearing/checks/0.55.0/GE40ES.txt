@@ -9,4 +9,5 @@ PASS      C outer ring face                           spec       yes  got       
 PASS      C outer ring other face                     spec       yes  got        yes           [S1 SKF catalog p.104] printed C 22, ring centered on B 28; 1 planar face(s) at x = 25
 PASS      dk sphere diameter                          spec        53  got    53.0000  +-0.005  [S1 SKF catalog p.105] largest diameter of the inner ring
 GAP       edge chamfers, radii, groove and seals      spec not modeled  got          -           [S1 SKF catalog p.104] never checked
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page        spec         1  got          -           [S1 p.104] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+9/9 passed, 2 declared gaps (GAP rows: shown, not counted)

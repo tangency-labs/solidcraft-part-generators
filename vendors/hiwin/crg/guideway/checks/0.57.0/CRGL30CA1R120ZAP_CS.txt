@@ -65,4 +65,5 @@ PASS      block 1 maximum L with screw heads and seal lips                      
 PASS      block 1 front end seal t1                                                     spec       2.4  got     2.4000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 PASS      block 1 rear end seal t1                                                      spec       2.4  got     2.4000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 GAP       block 1 block mass kg                                                         spec       0.8  got          -           [S184, G99TE24-2410 (2024), printed p.184] DECLARED GAP: the catalog states no density; rollers and internal passages are omitted
-63/63 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                          spec        15  got         15           [S184 p.184] the page shows 17, 2 of them not modeled: one rail with 3 mounting holes (L 120, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image
+64/64 passed, 3 declared gaps (GAP rows: shown, not counted)

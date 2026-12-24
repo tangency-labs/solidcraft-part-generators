@@ -391,4 +391,5 @@ PASS      Block 2 H3 rear                                                       
 PASS      Block 2 G                                                                           spec        12  got    12.0000  +-0.005  [S17 p.166 table (1)]
 PASS      Block 2 G front projection                                                          spec        12  got    12.0000  +-0.005  [S17 p.166 table (1)]
 PASS      Block 2 H2                                                                          spec      10.2  got    10.2000  +-0.005  [S17 p.166 table (1)]
-387/387 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                spec        54  got         54           [S17 p.166] the page shows 58, 4 of them not modeled: one rail with 34 mounting holes (L 1007.5, P 30, E 8.75, equal ends, E<=P/2) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: its ports are counted, the other face is not shown
+388/388 passed, 5 declared gaps (GAP rows: shown, not counted)

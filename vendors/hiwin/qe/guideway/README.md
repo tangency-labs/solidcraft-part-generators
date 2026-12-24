@@ -21,6 +21,9 @@ Cap and seal widths, rail clearances and hardware shapes are appearance, approxi
 Rails have nominal through holes and counterbores, repeated by a feature pattern. Assemblies place blocks
 in equal length cells for display. These arrangements are not installation guidance.
 
+The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate). The bores in the two end faces, under the grease nipple and the end plug, are drawn without a diameter or depth: the small sketch for the moment M_R on pp.116-118 shows the open port, H2 gives its height, and their size in the model is approximate.
+Drawn on pp.116-118 without a size and not modeled: the shallow recesses along the top face of the block, the two cross-recessed screws in each end face (the model has only a small block for their projection), the plug opposite the grease nipple, the tap drill with its point below the threads of QEH blocks, and the chamfers at the mouths of the threads and the rail holes.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the

@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.2.4. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
+Version 0.2.5. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -30,6 +30,9 @@ top. Port diameter and depth are appearance, approximate (1 mm); only the
 printed axis positions are dimension checks. Missing, duplicate or shifted
 port axes fail those checks. CI checks the listed codes and their refused examples. A declared GAP is a value that is shown and not matched.
 No manufacturer CAD or photographs are included. See `not_guaranteed` for what is not checked.
+
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+Drawn on pp.57-59 without a size and not modeled: the two shallow recesses along the top face of EGW blocks (EGH blocks have theirs), the tap drill below the threads of EGH blocks, and the chamfers at the mouths of the threads and the rail holes.
 
 ## Shape revisions
 

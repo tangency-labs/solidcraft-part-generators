@@ -35,4 +35,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         8  got          8           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSP5-2525-300-TPW  got HFSP5-2525-300-TPW           [-]
-36/36 passed
+PASS      number of holes, counted on the page                                                                   spec         5  got          5           [S35 p.2690] the O6.8 center bore plus its four small round lobes (milled HFS5 section)
+37/37 passed

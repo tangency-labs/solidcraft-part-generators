@@ -35,3 +35,17 @@ note = "p.1028 and p.1032 both print 52100 Bearing Steel and Bearing Accuracy JI
 id = 6
 verdict = "agree"
 note = "Appearance, not a printed value. The drawings show balls, cage and pressed shields without sizes, so land ratio 0.3 and recess depth ratio 0.06 have nothing to be compared with; data/appearance.csv marks all three rows approximate and not printed, which is right."
+
+[[holes]]
+codes = 'BR?\d.*ZZ'
+holes = 1
+source = "S1"
+page = "1028"
+note = "shaft bore of the inner ring"
+
+[[holes]]
+codes = 'M?FL.*ZZ'
+holes = 1
+source = "S2"
+page = "1032"
+note = "shaft bore of the inner ring of the flanged bearing"
