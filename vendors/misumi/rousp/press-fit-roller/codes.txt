@@ -109,5 +109,5 @@ ROUSP50-12-30-MC
 !ROUSP208-30  # ROUSP208-30: did you mean ROUSP20-8-30?
 !ROUSP20-830  # ROUSP20-830: did you mean ROUSP20-8-30?
 !ROUSP20-8-30MC  # ROUSP20-8-30MC: did you mean ROUSP20-8-30-MC?
-!ROUSP20-8  # `ROUSP20-8` is not a MISUMI ROUSP press-fit roller ordering code
-!ROUSP020-8-30  # `ROUSP020-8-30` is not a MISUMI ROUSP press-fit roller ordering code
+!ROUSP20-8  # `ROUSP20-8` is not a MISUMI ROUSP press-fit straight rollers ordering code
+!ROUSP020-8-30  # `ROUSP020-8-30` is not a MISUMI ROUSP press-fit straight rollers ordering code

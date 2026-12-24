@@ -104,7 +104,7 @@ fn problem(typ, size, bore, length, alt) {
     name + ": " + fault
 }
 fn unknown(text) {
-    refuse("invalid", "`" + text + "` is not a MISUMI ROUSP press-fit roller ordering code");
+    refuse("invalid", "`" + text + "` is not a MISUMI ROUSP press-fit straight rollers ordering code");
 }
 fn offered(typ, size, bore, length, alt) {  // the code, or "" when the page does not offer it
     for text in [size, bore, length] { if text.starts_with("0") { return ""; } }
