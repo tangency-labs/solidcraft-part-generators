@@ -64,7 +64,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.5 | Reviewed | 22 | EGH, EGW, EGR |
 | [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.2 | Reviewed | 98 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.2.0 | Reviewed | 26 | MGN7, MGN9, MGN12, MGN15, MGW |
-| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.2 | Reviewed | 185 | QEH, QEW |
+| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.3 | Reviewed | 185 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.3 | Reviewed | 101 | QH |
 | [HIWIN QR roller guideway: block or rail with blocks](vendors/hiwin/qr/guideway/) | hiwin.qr.guideway | 0.1.0 | Reviewed | 62 | QRH, QRL, QRW |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.5 | Reviewed | 21 | QWH, QWW |
@@ -78,7 +78,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI H type timing pulleys (12.7 mm pitch), ATP, ATPA and ATPT families](vendors/misumi/atp/timing-pulley/) | misumi.atp.timing-pulley | 0.1.0 | Reviewed | 93 | ATPA, ATPB, ATPK, ATPN, ATPT, … |
 | [MISUMI counterbored urethane bumpers (AZF, AZA, AZE and ZVULF types) and their collars (AZC, AZM, AZS)](vendors/misumi/azf/counterbored-bumper/) | misumi.azf.counterbored-bumper | 0.1.0 | Reviewed | 91 | AZFS, AZFH, AZFM, AZFL, AZFY, … |
 | [MISUMI ball rollers and ball roller units (BCHG to BCHH, BUHL, BUHA)](vendors/misumi/bch/ball-roller/) | misumi.bch.ball-roller | 0.1.0 | Reviewed | 15 | BCHC, BCHE, BCHW, BCHY, BCHG, … |
-| [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.1 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |
+| [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.2 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |
 | [MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)](vendors/misumi/bgc/bearing-housing/) | misumi.bgc.bearing-housing | 0.1.0 | Reviewed | 73 | BGREB, BGRE, SBGRE, BGSEB, BGSE, … |
 | [MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR), square (BGSR, BASR), compact (BGCR, BACR)](vendors/misumi/bgr/bearing-housing/) | misumi.bgr.bearing-housing | 0.1.0 | Reviewed | 62 | BGRRB, BGRR, BARR, SBARR, SBGRR, … |
 | [MISUMI motor joint units for AC servo motors (BJS, BJSM)](vendors/misumi/bjs/motor-joint/) | misumi.bjs.motor-joint | 0.1.0 | Reviewed | 16 | BJSM, BJS |

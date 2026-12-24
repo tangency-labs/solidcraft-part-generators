@@ -519,7 +519,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -1695,7 +1695,7 @@
   {
    "id": "misumi.bgb.bearing-housing",
    "name": "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
