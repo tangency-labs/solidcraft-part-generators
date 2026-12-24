@@ -358,3 +358,8 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_010" --code HGR15R60 --refused-now
           tools/rebuild-check vendors/hiwin/mg/rail-set/parametric/mg-set --old-ref "$MG_016" --code MGN9C1R195ZFH --refused-now
+      - name: HIWIN RG rails with an end hole open at the end face keep their holes and new input gets one hole fewer
+        env: { RG_023: v0.5.9 }
+        run: |
+          tools/rebuild-check vendors/hiwin/rg/guideway/parametric/rg-rail-0 --old-ref "$RG_023" --code RGR25R995 --new-shape
+          tools/rebuild-check vendors/hiwin/rg/guideway/parametric/rg-rail-0 --old-ref "$RG_023" --code RGR25R1000

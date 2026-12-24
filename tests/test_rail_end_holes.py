@@ -1,7 +1,6 @@
-"""No rail ends in a cut mounting hole: E is more than half the widest hole for every length a generator accepts, and HIWIN RG refuses
-the others with the nearest lengths that work."""
+"""No rail ends in a cut mounting hole: E is more than half the widest hole for every length a generator accepts. HIWIN RG gets there by
+taking one hole fewer where the pitch would put the end holes into the end faces."""
 import importlib
-import json
 import math
 import re
 import unittest
@@ -9,19 +8,11 @@ import unittest
 from tests import hiwin_rhai as rhai
 
 FOLDER = 'vendors/hiwin/rg/guideway'
-RELEASED = '1d14a8d5'           # hiwin.rg.guideway 0.2.3: accepted every length from 100 to 4000 mm
-SAVED_ROW = 'RGH25CA4R1021.5ZBSPIII+KK/E2+RC'
-# code: (E, hole, the lengths the refusal names)
-REFUSED = {
-    'RGR25R995': ('2.5', '11 mm counterbore', '990 mm or 1000 mm'),
-    'RGR25R1001': ('5.5', '11 mm counterbore', '1000 mm or 1002 mm'),
-    'RGR25T995': ('2.5', 'M6 thread', '990 mm or 997 mm'),
-    'RGR45R1000': ('1.25', '20 mm counterbore', '997.5 mm or 1018 mm'),
-    'RGR65R1000': ('12.5', '26 mm counterbore', '975 mm or 1002 mm'),
-    'RGR65R100': ('12.5', '26 mm counterbore', '102 mm'),
-    'RGR65R4000': ('12.5', '26 mm counterbore', '3975 mm'),
-    'RGH25CA3R1119.5Z0PII+ZZ/E2+RC': ('4.75', '11 mm counterbore', '1110 mm or 1120 mm'),
-    SAVED_ROW: ('0.75', '11 mm counterbore', '1020 mm or 1030 mm'),
+# code: (holes, E before the correction, holes, E now)
+FEWER = {
+    'RGR25R995': (34, 2.5, 33, 17.5), 'RGR25R1001': (34, 5.5, 33, 20.5), 'RGR25T995': (34, 2.5, 33, 17.5), 'RGR45R1000': (20, 1.25, 19, 27.5),
+    'RGR65R1000': (14, 12.5, 13, 50), 'RGR65R4000': (54, 12.5, 53, 50), 'RGH25CA3R1119.5Z0PII+ZZ/E2+RC': (38, 4.75, 37, 19.75),
+    'RGH25CA4R1021.5ZBSPIII+KK/E2+RC': (35, 0.75, 34, 15.75),
 }
 STANDARD = {                    # printed p.165, Table 2-9-29
     '15': (160, 220, 340, 460, 580, 700, 940, 1120, 1360, 4000), '20': (220, 280, 340, 460, 640, 820, 1000, 1180, 1360, 4000),
@@ -112,113 +103,63 @@ class EveryRailGenerator(unittest.TestCase):
 
 
 class RollerGuideway(unittest.TestCase):
-    def refusal(self, code):
-        with self.assertRaises(rg.NotModelled) as raised:
-            rg.parse(code)
-        return str(raised.exception)
+    def test_a_cut_end_hole_costs_one_hole(self):
+        for code, (count, end, fewer, farther) in FEWER.items():
+            with self.subTest(code=code):
+                part = rg.parse(code)
+                self.assertEqual(rg.holes_for(part.rail_length, part.rail['P'], part.rail['Es']), (count, end))
+                self.assertEqual((part.holes, part.end_distance), (fewer, farther))
+                self.assertIn(f'E = {farther:g} mm, above the {part.rail["P"] / 2:g} mm (P/2) that p.165 gives', part.notes[0])
 
-    def test_only_lengths_with_cut_end_holes_are_refused(self):
+    def test_every_length_has_whole_holes_and_all_others_stay(self):
         for size, rail in rg.RAILS.items():
             for mount in 'RT':
-                hole = widest(rail, mount)
+                hole, refused = widest(rail, mount), []
                 for step in range(200, 8001):
                     length = step / 2
-                    beyond = math.fmod(length, rail['P'])         # what is left past the last whole pitch: 2E of a length that is not standard
-                    standard = math.fmod(length - 2 * rail['Es'], rail['P']) == 0
-                    try:
-                        rg.parse(f'RGR{size}{mount}{length:g}')
-                        refused = False
-                    except rg.NotModelled:
-                        refused = True
-                    self.assertEqual(refused, 0 < beyond <= hole and not standard, f'RGR{size}{mount}{length:g}')
-
-    def test_the_refusal_names_the_end_distance_and_the_nearest_lengths(self):
-        for code, (end, hole, near) in REFUSED.items():
-            with self.subTest(code=code):
-                message = self.refusal(code)
-                self.assertTrue(message.startswith('p.165: on a '))
-                self.assertIn(f'E = {end} mm from the rail ends, so the {hole} runs into the end face; nearest rail length that works: {near};', message)
-                for length in re.findall(r'[\d.]+(?= mm)', near):
-                    rg.parse(code[:5] + re.sub(r'([RT])[\d.]+', rf'\g<1>{length}', code[5:], count=1))
-
-    def test_no_nearer_whole_length_works(self):
-        for size, rail in rg.RAILS.items():
-            for mount in 'RT':
-                for length in range(100, 4001):
                     count, end = rg.holes_for(length, rail['P'], rail['Es'])
-                    if end > widest(rail, mount) / 2:
+                    try:
+                        part = rg.parse(f'RGR{size}{mount}{length:g}')
+                    except rg.NotModelled:
+                        refused.append(length)
                         continue
-                    near = rg.working_lengths(length, rail, mount)
-                    self.assertTrue(near)
-                    for good in near:
-                        self.assertGreater(rg.holes_for(good, rail['P'], rail['Es'])[1], widest(rail, mount) / 2, (size, mount, length, good))
-                    low, high = min([*near, length]), max([*near, length])
-                    for between in range(math.floor(low) + 1, math.ceil(high)):
-                        self.assertLessEqual(rg.holes_for(between, rail['P'], rail['Es'])[1], widest(rail, mount) / 2, (size, mount, length, between))
+                    self.assertAlmostEqual((part.holes - 1) * rail['P'] + 2 * part.end_distance, length)
+                    self.assertGreaterEqual(part.holes, 2)
+                    self.assertGreater(part.end_distance, hole / 2)
+                    self.assertEqual((part.holes, bool(part.notes)), (count, False) if end > hole / 2 else (count - 1, True), (size, mount, length))
+                self.assertEqual(refused, [100, 100.5, 101] if (size, mount) == ('65', 'R') else [])
 
-    def test_a_named_length_holds_the_ordered_blocks(self):
-        rail = rg.RAILS['25']
-        self.assertEqual(rg.working_lengths(995, rail, 'R', 980), [990, 1000])
-        self.assertEqual(rg.working_lengths(995, rail, 'R', 992), [1000])
-
-    def test_one_hole_less_is_no_way_out(self):
-        for size, rail in rg.RAILS.items():
-            for length in range(150, 4001):
-                count, end = rg.holes_for(length, rail['P'], rail['Es'])
-                if end <= rail['D'] / 2:
-                    self.assertGreater((length - (count - 2) * rail['P']) / 2, rail['P'] / 2, (size, length))
+    def test_a_rail_without_room_for_two_holes_is_refused(self):
+        for code in ('RGR65R100', 'RGR65R101'):
+            with self.assertRaisesRegex(rg.NotModelled, 'no room for two whole mounting holes'):
+                rg.parse(code)
 
     def test_every_printed_standard_length_stays(self):
         for size, lengths in STANDARD.items():
             for length in lengths:
                 for mount in 'RT':
-                    self.assertEqual(rg.parse(f'RGR{size}{mount}{length:g}').end_distance, rg.RAILS[size]['Es'])
+                    part = rg.parse(f'RGR{size}{mount}{length:g}')
+                    self.assertEqual((part.end_distance, part.notes), (rg.RAILS[size]['Es'], []))
 
 
 class CodeReaders(unittest.TestCase):
-    def test_reader_and_checker_give_the_same_words(self):
-        # those after REFUSED are not in codes.txt, so no tables/refusals.csv has them: the reader works the message out
-        codes = [*REFUSED, 'RGR15R1235.5', 'RGR20T3004', 'RGR25R1000.5', 'RGR30R1010', 'RGR35T1601.5H', 'RGR45T2102', 'RGR55R3961P+RC', 'RGR65T3975.5',
-                 'RGH25CA1R1001ZAP', 'RGW45CC2R1477ZAP', 'RGH65HA4R1505ZBP', 'RGW30HC3T1204Z0H+KK', 'RGW55CC4R1501ZAP+DD']
+    def test_reader_and_checker_agree(self):
+        codes = [*FEWER, 'RGR15R1235.5', 'RGR20T3004', 'RGR25R1000.5', 'RGR30R1010', 'RGR35T1601.5H', 'RGR45T2102', 'RGR55R3961P+RC', 'RGR65T3975.5',
+                 'RGH25CA1R1001ZAP', 'RGW45CC2R1477ZAP', 'RGH65HA4R1505ZBP', 'RGW30HC3T1204Z0H+KK', 'RGW55CC4R1501ZAP+DD',
+                 'RGR25R990', 'RGR25R1000', 'RGR25R1002', 'RGR45R997.5', 'RGR65R102', 'RGH25CA3R1120ZAP']
         for code in codes:
             with self.subTest(code=code):
-                with self.assertRaises(rg.NotModelled) as raised:
-                    rg.parse(code)
-                answers = [reader.parse(code) for reader in rhai.readers(rhai.ROOT / FOLDER).values()]
-                answers = [answer for answer in answers if answer is not None]
-                self.assertTrue(answers)
-                self.assertEqual({answer[1] for answer in answers}, {str(raised.exception)})      # whichever design is asked first
-
-    def test_the_lengths_next_to_them_are_built(self):
-        for code in ('RGR25R990', 'RGR25R1000', 'RGR25R1002', 'RGR25T997', 'RGR45R997.5', 'RGR45R1018', 'RGR65R975', 'RGR65R1002', 'RGH25CA3R1120ZAP'):
-            with self.subTest(code=code):
+                part = rg.parse(code)
                 got, refusal = rhai.read(rhai.ROOT / FOLDER, code)
                 self.assertIsNone(refusal)
-                self.assertAlmostEqual(float(got['parameters']['rail_end']), rg.parse(code).end_distance)
+                self.assertEqual(int(got['parameters']['rail_holes']), part.holes)
+                self.assertAlmostEqual(float(got['parameters']['rail_end']), part.end_distance)
+                self.assertEqual(got['properties'].get('rail_end_note'), part.notes[0] if part.notes else None)
 
-    @unittest.skipUnless(rhai.has_commit(RELEASED), 'needs the released commit')
-    def test_the_released_version_accepted_them(self):
-        for code in REFUSED:
-            with self.subTest(code=code):
-                self.assertIsNone(rhai.read(rhai.released(FOLDER, RELEASED), code)[1])
-
-
-class SavedParts(unittest.TestCase):
-    """A part in a design is rebuilt from its row and parameters, without the code reader: the row must stay."""
-
-    def test_the_row_named_after_a_refused_length_stays(self):
-        recipe = json.loads((rhai.ROOT / FOLDER / 'parametric/rg-set-4/rg-set-4.recipe.json').read_text())
-        rows = [c['params']['name'] for c in recipe['commands'] if c['command'] == 'config.row']
-        self.assertEqual(rows, [SAVED_ROW, 'RGW45CC4T1500ZBP'])
-        self.assertEqual(rhai.read(rhai.ROOT / FOLDER, 'RGH25CA4R4000ZAP')[0]['configuration'], SAVED_ROW)
-
-    def test_editing_it_starts_from_a_code_that_is_accepted(self):
-        for name in ('rg-set-1', 'rg-set-2', 'rg-set-3', 'rg-set-4'):
-            recipe = json.loads((rhai.ROOT / FOLDER / f'parametric/{name}/{name}.recipe.json').read_text())
-            for row in [c['params']['name'] for c in recipe['commands'] if c['command'] == 'config.row']:
-                with self.subTest(design=name, row=row):
-                    fields = rhai.readers(rhai.ROOT / FOLDER)[name].function('fields', [row, {}])
-                    rg.parse(fields['series'] + fields['ordering_code'])
+    def test_both_refuse_in_the_same_words(self):
+        with self.assertRaises(rg.NotModelled) as raised:
+            rg.parse('RGR65R100')
+        self.assertEqual(rhai.read(rhai.ROOT / FOLDER, 'RGR65R100'), (None, str(raised.exception)))
 
 
 if __name__ == '__main__':
