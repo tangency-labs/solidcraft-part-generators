@@ -1,6 +1,6 @@
 id = "hiwin.eg.guideway"
 name = "HIWIN EG low-profile linear guideway: rail, block or rail with blocks"
-version = "0.2.5"
+version = "0.3.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "EGW25CA2R640ZAP"

@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.2.5. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
+Version 0.3.0. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
