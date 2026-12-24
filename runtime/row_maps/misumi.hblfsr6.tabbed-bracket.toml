@@ -1,0 +1,35 @@
+# The scaled sizes are in their own data file, joined by the row name.
+
+[[rows]]
+designs = ["hblfsr6-nut-fixing-bracket"]
+data = "nut_fixing.csv"
+same = true
+[rows.join.scaled]
+data = "nut_fixing_scaled.csv"
+[rows.values]
+foot_slot_w = "scaled.foot_slot_w"
+up_t = "scaled.up_t"
+rib = "scaled.rib"
+toe_h = "scaled.toe_h"
+top_t = "scaled.top_t"
+foot_tab_base = "scaled.foot_tab_base"
+foot_tab_tip = "scaled.foot_tab_tip"
+up_in = "scaled.up_in"
+up_out = "scaled.up_out"
+up_tab_h = "scaled.up_tab_h"
+up_tab_w = "scaled.up_tab_w"
+up_tab_base = "scaled.up_tab_base"
+up_tab_tip = "scaled.up_tab_tip"
+end_x1 = "scaled.end_x1"
+end_x2 = "scaled.end_x2"
+foot_end_h = "scaled.foot_end_h"
+foot_end_a = "scaled.foot_end_a"
+foot_end_b = "scaled.foot_end_b"
+up_end_h = "scaled.up_end_h"
+up_end_a = "scaled.up_end_a"
+up_end_b = "scaled.up_end_b"
+rel_w = "scaled.rel_w"
+rel_a = "scaled.rel_a"
+rel_b = "scaled.rel_b"
+rel_d = "scaled.rel_d"
+tap_d = "scaled.tap_d"
