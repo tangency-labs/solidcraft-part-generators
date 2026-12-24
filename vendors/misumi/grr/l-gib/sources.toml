@@ -1,0 +1,139 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "6c48de83df1bfa3eae19a6f91ef5713dbf0aa734a0b799a744b1565a727728d8"
+catalogue = "MISUMI FA catalog 2019 US: L-Gibs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0728.pdf"
+pages = "728 (left page of the PDF) and 729 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "B, the A and S selections of each B, W, T, X, Y, d1, d2, h, d3"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "l, dowel hole to dowel hole"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 table"
+status = "published"
+note = "data/pitch.csv: the table prints one l for each A, the same for every B."
+
+[[dimension]]
+id = 3
+item = "Types each size is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 table, Available Types"
+status = "published"
+note = "data/types.csv column not_for: the B, or the B and A, marked with a dash. All other sizes have a dot."
+
+[[dimension]]
+id = 4
+item = "Number of holes: 3 for A 150 and more, and for A 120 with B 12.5 and 15; 2 for the others"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "729 drawings and the note below the table"
+status = "published"
+note = "data/sizes.csv column three. The third hole is at X + (A - 2X) / 2."
+
+[[dimension]]
+id = 5
+item = "Y is measured from the upper edge, W from the lower edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "729 front view"
+status = "labelled"
+note = "The lines of Y end at the upper edge and the hole axis, those of W at the lower edge and the dashed line of the ledge."
+
+[[dimension]]
+id = 6
+item = "Counterbores d1, depth h, from the front face; the relief S from the back face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "729 front view and side views"
+status = "labelled"
+note = "Both circles are solid in the front view. In the side view the wide part of the hole and the leg are at the side of the front face, and the lines of S end at the opposite face and at the wall of the relief."
+
+[[dimension]]
+id = 7
+item = "S +0.05/+0.02, GRRP +/-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "729 side views"
+status = "labelled"
+note = "data/types.csv columns s_lower and s_upper"
+
+[[dimension]]
+id = 8
+item = "Corner chamfer 4-C0.5 or less, drawn at its largest value; R0.2 or less between leg and ledge, left out"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "729 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 9
+item = "SC: S in 1 mm steps, 1 to T - 2"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 Part Number Alterations"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 10
+item = "Dowel holes on the axis line of the mounting holes, the pair in the middle of A"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "729 With Dowel Holes"
+status = "measured"
+note = "Declared as a gap in the check."
+
+[[dimension]]
+id = 11
+item = "GRRMG is refused"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 Oil Groove Dimension, Oil Groove Pitch and Arrow View"
+status = "published"
+note = "The zigzag starts 5 mm from one end and ends 5 mm from the other, but A - 10 is not a whole number of half pitches for most sizes with S 8 and more, and the page does not say what gives way."
+
+[[dimension]]
+id = 12
+item = "Part number form <type><B>-<A>-<S>, with -SC<n>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "729 Part Number Example and Part Number Alterations"
+status = "published"
+note = "Examples GRR20-100-10, GRMZ20-100-10, GRRP20-100-10, GRR20-100-8-SC5. The headings of the example read A twice; the numbers and the alteration show that the second is S."
+
+[[dimension]]
+id = 13
+item = "Material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "729 type table"
+status = "published"
+note = "data/types.csv"

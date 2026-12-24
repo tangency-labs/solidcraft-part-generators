@@ -1,0 +1,7 @@
+key,dowel,s_lower,s_upper,not_for,material,surface,hardness,source,page,status
+GRR,,0.02,0.05,,1045 carbon steel equivalent,,,S1,729,published
+GRRN,yes,0.02,0.05,,1045 carbon steel equivalent,,,S1,729,published
+GRRM,,0.02,0.05,,1045 carbon steel equivalent,"hardened, electroless nickel plating (plating after grinding)",HV 500~,S1,729,published
+GRRMN,yes,0.02,0.05,,1045 carbon steel equivalent,"hardened, electroless nickel plating (plating after grinding)",HV 500~,S1,729,published
+GRMZ,,0.02,0.05,12.5,"C86300 bronze, special solid lubricant embedded",,,S1,729,published
+GRRP,,-0.2,0.2,12.5|15-150|25-250|30-300,ultra high molecular weight polyethylene,,,S1,729,published

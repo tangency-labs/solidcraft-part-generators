@@ -68,6 +68,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.cpf.set-screw-coupling':
         # The jaw and spider couplings of the facing page are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.grr.l-gib':
+        # The gib with an oil groove is read only so that it reaches its refusal, which names the gib without the groove.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)

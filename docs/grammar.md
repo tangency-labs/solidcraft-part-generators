@@ -1065,3 +1065,18 @@ Refused: everything else, and SC with NC in one code. A code that lacks one hyph
 | A | B 15: 40, 60, 80, 100, 120; B 20: 60, 80, 100, 120, 150, 200; B 25 and 30: 80, 100, 120, 150, 200 | p.731 table |
 
 Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `SGRMZ20-15120` with `SGRMZ20-15-120`.
+
+## misumi.grr.l-gib
+
+`{type}{B}-{A}-{S}[-SC{depth}]`, for example `GRR20-100-10` or `GRR20-100-8-SC5`. Source: MISUMI FA catalog 2019 US, p.729.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRR, GRRN (dowel holes), GRRM, GRRMN (dowel holes), GRMZ (not B 12.5), GRRP (not B 12.5, nor 15-150, 25-250, 30-300) | p.729 table |
+| B | 12.5, 15, 20, 25, 30 | p.729 table |
+| A | B 12.5: 30, 40, 60, 80, 100, 120; B 15: 40, 60, 80, 100, 120, 150; B 20: 60, 80, 100, 120, 150, 200; B 25: 80, 100, 120, 150, 200, 250; B 30: 80, 100, 120, 150, 200, 300 | p.729 table |
+| S | B 12.5 and 15: 5; B 20: 8, 10; B 25: 10, 12, 15; B 30: 12, 15, 20 | p.729 table |
+| SC | relief depth in whole mm, 1 to T - 2 (8, 8, 13, 18, 23 for B 12.5 to 30) | p.729 Part Number Alterations |
+
+Refused: everything else, and `GRRMG`, whose oil groove the page does not place for every A; the answer names the same part as `GRRM`. A code that
+lacks one hyphen is answered with the code it stands for: `GRR20-1008` with `GRR20-100-8`.
