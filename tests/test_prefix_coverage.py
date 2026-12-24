@@ -104,6 +104,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.sjk.leveling-screw':
         # LNV and LNVM, the misprinted head of the lock nut table, are read only so that they reach their refusal, which names LVN.
         return prefixes - set(generator.module('catalogue').NOT_OFFERED)
+    if generator.id == 'misumi.rorla.bearing-pipe-roller':
+        # RORLAH stands in the type table but in no availability table and is read only so that it reaches its refusal, which says so.
+        return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['sizes'] == 'none'}
     if generator.id == 'misumi.lhbb.bushing-block':
         # The clamp-lever blocks are read only to be refused.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
