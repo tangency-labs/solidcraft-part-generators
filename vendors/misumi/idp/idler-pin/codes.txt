@@ -1,0 +1,93 @@
+# Every printed A of every pin once, B in turn the shortest, the middle and the longest; IDPS at the shortest and the longest A.
+IDP6000S-12-30
+IDP6000S-14-40
+IDP6000S-16-45
+IDP6000S-18-40
+IDP6000S-20-45
+IDP6000W-12-50
+IDP6000W-14-40
+IDP6000W-16-50
+IDP6000W-18-55
+IDP6000W-20-50
+IDP6001S-14-40
+IDP6001S-16-50
+IDP6001S-18-40
+IDP6001S-20-45
+IDP6001S-22-55
+IDP6001W-14-45
+IDP6001W-16-50
+IDP6001W-18-60
+IDP6001W-20-50
+IDP6001W-22-55
+IDP6201S-14-45
+IDP6201S-16-40
+IDP6201S-18-45
+IDP6201S-20-55
+IDP6201S-22-45
+IDP6201W-14-50
+IDP6201W-16-60
+IDP6201W-18-50
+IDP6201W-20-60
+IDP6201W-22-65
+IDP6202S-16-45
+IDP6202S-18-50
+IDP6202S-20-55
+IDP6202S-22-50
+IDP6202S-24-55
+IDP6202W-16-65
+IDP6202W-18-55
+IDP6202W-20-65
+IDP6202W-22-70
+IDP6202W-24-65
+IDP6203S-16-50
+IDP6203S-18-55
+IDP6203S-20-50
+IDP6203S-22-55
+IDP6203S-24-60
+IDP6203W-16-55
+IDP6203W-18-65
+IDP6203W-20-70
+IDP6203W-22-60
+IDP6203W-24-70
+IDP6204S-20-65
+IDP6204S-22-55
+IDP6204S-24-65
+IDP6204S-26-70
+IDP6204S-28-65
+IDP6204S-30-70
+IDP6204W-20-80
+IDP6204W-22-70
+IDP6204W-24-80
+IDP6204W-26-85
+IDP6204W-28-75
+IDP6204W-30-85
+IDPS6000S-12-30
+IDPS6000S-20-40
+IDPS6001S-14-35
+IDPS6001S-22-45
+IDPS6201S-14-35
+IDPS6201S-22-45
+IDPS6202S-16-45
+IDPS6202S-24-50
+IDPS6203S-16-45
+IDPS6203S-24-50
+IDPS6204S-20-55
+IDPS6204S-30-65
+# Not offered, or not written as printed.
+!IDP6205S-20-55  # IDP6205S-20-55: bearing No. 6205 is not listed; listed: 6000, 6001, 6201, 6202, 6203, 6204 (2019 US catalog p.1526)
+!IDP6200S-14-35  # IDP6200S-14-35: bearing No. 6200 is not listed; listed: 6000, 6001, 6201, 6202, 6203, 6204 (2019 US catalog p.1526)
+!IDP6000-16-35  # IDP6000-16-35: the letter after the bearing No. is missing, S for one bearing or W for two (2019 US catalog p.1526)
+!IDP6000D-16-35  # IDP6000D-16-35: type D is not offered; offered: S for one bearing, W for two (2019 US catalog p.1526)
+!IDPS6000W-16-45  # IDPS6000W-16-45: IDPS is offered as type S only (2019 US catalog p.1526); in carbon steel the type is IDP6000W
+!IDP6000S-13-35  # IDP6000S-13-35: A 13 is not offered for 6000S; offered: 12, 14, 16, 18, 20 mm (2019 US catalog p.1526)
+!IDP6000S-22-40  # IDP6000S-22-40: A 22 is not offered for 6000S; offered: 12, 14, 16, 18, 20 mm (2019 US catalog p.1526)
+!IDP6001S-12-35  # IDP6001S-12-35: A 12 is not offered for 6001S; offered: 14, 16, 18, 20, 22 mm (2019 US catalog p.1526)
+!IDP6000S-16-30  # IDP6000S-16-30: B 30 is not offered for 6000S with A 16; offered: 35 to 45 mm in 5 mm steps (2019 US catalog p.1526)
+!IDP6000S-16-50  # IDP6000S-16-50: B 50 is not offered for 6000S with A 16; offered: 35 to 45 mm in 5 mm steps (2019 US catalog p.1526)
+!IDP6000S-16-38  # IDP6000S-16-38: B 38 is not offered for 6000S with A 16; offered: 35 to 45 mm in 5 mm steps (2019 US catalog p.1526)
+!IDPS6204S-28-60  # IDPS6204S-28-60: B 60 is not offered for 6204S with A 28; offered: 65 to 75 mm in 5 mm steps (2019 US catalog p.1526)
+!IDP6000S16-35  # IDP6000S16-35: did you mean IDP6000S-16-35?
+!IDP6000S-1635  # IDP6000S-1635: did you mean IDP6000S-16-35?
+!IDP6000S-16  # `IDP6000S-16` is not a MISUMI idler pin ordering code; write IDP<bearing No.><S or W>-<A>-<B>, such as IDP6000S-16-35
+!IDP6000S-016-35  # `IDP6000S-016-35` is not a MISUMI idler pin ordering code; write IDP<bearing No.><S or W>-<A>-<B>, such as IDP6000S-16-35
+!IDPX6000S-16-35  # `IDPX6000S-16-35` is not a MISUMI idler pin ordering code; write IDP<bearing No.><S or W>-<A>-<B>, such as IDP6000S-16-35

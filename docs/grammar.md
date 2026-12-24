@@ -785,6 +785,21 @@ the fixed side), and a code with a missing or extra hyphen (the refusal names th
 
 Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
 
+## misumi.idp.idler-pin
+
+`{type}{bearing No.}{S or W}-{A}-{B}`, for example `IDP6000S-16-35`. Source: MISUMI FA catalog 2019 US, p.1526.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | IDP (carbon steel), IDPS (stainless steel, only with S) | p.1526, Available Types |
+| bearing No. | 6000, 6001, 6201, 6202, 6203, 6204 | p.1526 table |
+| S or W | S (one bearing), W (two bearings) | p.1526 table |
+| A | the five or six values printed for the pin, from 12 to 30 | p.1526, A Selection |
+| B | screw length: the range printed for A, 10 mm wide, in 5 mm steps | p.1526, B Selection |
+
+Refused: any other value (the refusal names the printed list or range), a code without S or W, and IDPS with W. `IDP6000S16-35` is answered with
+`IDP6000S-16-35`.
+
 ## misumi.scsbr.bearing-fixing-collar
 
 `{type}{D}-{Ds}`, with `-YC` for thread locking set screws, for example `SCSBS12-18` or `SCSBS20-23-YC`. Source: MISUMI FA catalog 2019 US,
