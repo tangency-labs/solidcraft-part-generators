@@ -92,6 +92,8 @@ views (pp.104-106) draw the slope and both chamfers too. Top face recesses, cham
 scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+
 ## Changes
 
 - **0.2.1, corrected:** new blocks step in below T on the left side only, seen from the grease nipple end
