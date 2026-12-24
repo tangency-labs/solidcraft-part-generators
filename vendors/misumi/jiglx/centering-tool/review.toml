@@ -1,0 +1,45 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:4a2328e8e7714bf6a0b398f958659c111c5396d3e1c03234809babad1c43447b"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. All four cited pages were read. Remark: the tolerance frame with 0.01 is printed on pp.532, 536 and 540; on p.528 the frame is there but empty. not_guaranteed gives 0.01 without that difference; no size depends on it. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "528, 532, 536, 540: all ten codes agree: D, d, D1, d1, L, T, l and the adapter plates. No other D is offered for a series, and none is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "528, 532, 536, 540: D and T belong to the thick end, L is the whole length with T, D1 the thin end. d is open at the thick end and stops l before the thin end; d1 is open at the thin end and l long. The recipe has the same order along the axis. p.528 lacks the labels L, T and D1, but its lines are the same. D is h7 on three pages and H7 on p.540, and the small edge breaks have no size; both are named."
+
+[[holes]]
+codes = 'JIGLX20-.+'
+holes = 1
+source = "S1"
+page = "528"
+note = "d and d1 on one axis, meeting end to end: one stepped hole"
+
+[[holes]]
+codes = 'JIGLX26-.+'
+holes = 1
+source = "S2"
+page = "532"
+note = "d and d1 on one axis, meeting end to end: one stepped hole"
+
+[[holes]]
+codes = 'JIGLX30-.+'
+holes = 1
+source = "S3"
+page = "536"
+note = "d and d1 on one axis, meeting end to end: one stepped hole"
+
+[[holes]]
+codes = 'JIGLX45-.+'
+holes = 1
+source = "S4"
+page = "540"
+note = "d and d1 on one axis, meeting end to end: one stepped hole"

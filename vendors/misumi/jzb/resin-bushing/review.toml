@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:c2681e094c91f8239e955a2618e8b364e0a06c7c25a5d43e044570568de3f637"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark on the first text of not_guaranteed: that the loose bore is larger and that D is measured before press-fit are conclusions; the page prints neither. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "463: all 17 d agree with their merged cells: limits of d and D, F, T (1 to d 18, 1.5 to d 25, 2 to d 40, 2.5 for d 50) with 0/-0.10 and 0/-0.15, a 1 and 2, b C0.3 to d 10, R0.4 to d 35, R0.6, R0.8, c 0.3 and 0.5. b points at the bore edge of the first end, which is the shoulder face for JZF. Both designs use them there."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "463: the L column with *8, (3), *4 and (12) agrees with the dots of both tables except JZB22-25, which only the dots offer. 142 codes are accepted, and that one is refused with the reason."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "463: 0/-0.3 up to L 10 and 0/-0.5 from L 12, for both types. L of JZF starts behind the shoulder."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "463: the footnote names these nine straight codes, 4-6 but not 4-5. The code reader gives a = 0.5 to exactly these."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "463: a runs along the axis from the end away from b. The straight view prints 0.3 per side for all sizes, also for d 40 and 50; the shoulder view has c. The recipe makes the outside smaller at that end only; the other outside edge of JZB and the far edge of the bore are sharp, as drawn."
+
+[[holes]]
+codes = 'JZ[BF]\d+-\d+'
+holes = 1
+source = "S1"
+page = "463"
+note = "the bore, from end to end"

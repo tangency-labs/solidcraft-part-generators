@@ -1,0 +1,58 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:7cc74bdf534ac5ada7a045353a37534790b9880bd84adac0b6fe92cbee83971f"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark: page and part agree; nothing open. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "384: all nine nominals agree cell by cell, also the merged cells: D +0.2/0 for 6 to 16 and +0.3/0 for 20 to 30, d 3.5 for 6 and 8, 4.5 for 10 to 16, 5.5 for 20 and 25, 6.6 for 30. H is the outside diameter, or the size over the rounded ends; W is over the flats of the square; A is the hole spacing along the long side, F across it. The recipe uses each letter there in all 27 rows."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "384: T 1, 3 and 5 for every type and nominal; +-0.1 on the side view, where T runs from face to face. No other T is accepted."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "384: D+5.9 ends at the two flats of both compact views; the recipe cuts the flats (bore_d+5.9)/2 from the axis."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "384: round and square have four holes on P.C.D., those of the square toward its corners; compact 6 to 13 has two holes on the center line, A apart, 16 to 30 four holes F by A. The recipe switches the same patterns on. It turns the square by 45 degrees against the page, holes and corners together."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "384: LCSR round, LCSS square, LCSC compact, all in 304 stainless steel or equivalent."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "384: the corner round has no printed size. On the view its arc is clearly tighter than a circle about the axis, as not_guaranteed says; the size over the corners against W fits the printed H to W."
+
+[[holes]]
+codes = 'LCS[RS]\d+-[135]'
+holes = 5
+source = "S1"
+page = "384"
+note = "four mounting holes on P.C.D. and the center bore"
+
+[[holes]]
+codes = 'LCSC(6|8|10|12|13)-[135]'
+holes = 3
+source = "S1"
+page = "384"
+note = "view dr 6 to 13: two mounting holes and the center bore"
+
+[[holes]]
+codes = 'LCSC(16|20|25|30)-[135]'
+holes = 5
+source = "S1"
+page = "384"
+note = "view dr 16 to 30: four mounting holes and the center bore"
