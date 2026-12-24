@@ -1,6 +1,6 @@
 # LDO MGN miniature linear rails (SLR stainless and MGN)
 
-Version 0.2.3: LDO Motors' 9 mm and 12 mm miniature rails with one carriage, as used in Voron printers.
+Version 0.2.4: LDO Motors' 9 mm and 12 mm miniature rails with one carriage, as used in Voron printers.
 SLR9H, SLR9C, SLR12H and SLR12C are LDO's stainless rails; LDO-MGN9H/C and LDO-MGN12H/C are the rails on LDO's drawings.
 Every data row in `data/` cites its source in `sources.toml`. No LDO CAD or images are included.
 
@@ -31,11 +31,17 @@ rails are not built from HIWIN's table.
 - Rail: width, height, counterbored mounting holes and pitch, as printed. The end distance E is printed without a value:
   the holes are placed symmetrically with E at least a quarter pitch (appearance, approximate).
 - Carriage: overall length L, body length L1, width, height and the four M3 holes at B x C, as printed.
-  Its clearance above the mounting surface, the seal lips inside L, the lubrication ports and the end-region cross sections
+  Its clearance above the mounting surface, the seal lips inside L and the end-region cross sections
   are appearance, approximate.
 - Not modeled: ball grooves, chamfers, screws, recirculation, masses (not printed).
 
-LDO's sheets show no lubrication port; the bore in each carriage end face is an addition of this model.
+LDO's sheets show no lubrication port, and new parts have none.
+
+## Shape revisions
+
+- 1: as first released, with a bore in each carriage end face (1.4 mm on size 9, 2 mm on size 12, 1 mm deep). It was an addition
+  of the model. A part saved before revision 2 keeps it.
+- 2 (0.2.4): no bore in the carriage end faces. Insert the code again for this shape.
 
 ## Not covered
 

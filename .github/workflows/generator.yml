@@ -199,6 +199,12 @@ jobs:
           for code in SCSGT6-10 SCSGT40-18; do
             tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-three --old-ref "$SCS_012" --code "$code" --new-shape
           done
+      - name: LDO MGN parts saved with the end-face lube bores keep them and new input has none
+        env: { LDO_022: 578d1862e2d0dfc4e2388ea361e7ede9a4c5a03f }   # ldo.mgn.rail-set/v0.2.2
+        run: |
+          for code in SLR9H-1R-450 SLR12C-1R-235Z1; do
+            tools/rebuild-check vendors/ldo/mgn/rail-set/parametric/ldo-mgn-set --old-ref "$LDO_022" --code "$code" --new-shape
+          done
       - name: HFS 0.20.0 tapped bars keep their body when the right thread's start point moves to 2100 mm
         env: { HFS_0200: fdda4d3ebc25f0bb67e6829d9f2f87a52dda9c9d }   # misumi.hfs.extrusion/v0.20.0
         run: |

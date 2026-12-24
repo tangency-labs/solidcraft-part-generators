@@ -4,6 +4,7 @@ name = "LDO MGN miniature linear rails with one carriage"
 license = "CC0-1.0"
 model = "ldo-mgn-set.sc"
 [parameters]
+shape_revision = { type = "int", min = 1, max = 2 }     # README "Shape revisions"
 prefix = { type = "choice", values = ["LDO"] }
 series = { type = "choice", values = ["SLR", "MGN"] }
 size = { type = "choice", values = ["7", "9", "12", "15"] }

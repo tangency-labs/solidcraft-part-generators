@@ -938,7 +938,7 @@
   {
    "id": "ldo.mgn.rail-set",
    "name": "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "LDO Motors",

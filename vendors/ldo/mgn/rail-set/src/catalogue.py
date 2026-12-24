@@ -58,6 +58,7 @@ class LdoRail:
     look: dict
     notes: list
     caps: bool = False
+    shape_revision: int = 2                  # the newest shape; 1 (a saved part) keeps a bore in each carriage end face
 
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
