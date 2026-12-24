@@ -60,7 +60,7 @@ fn split_rest(rest) {
     }
     if !only(height, "0123456789") || height.len() > 2 || height.starts_with("0") { return (); }
     let length = parts[1];
-    if !only(length, "0123456789.") || length.len() > 6 { return (); }
+    if !only(length, "0123456789.") || length.split(".").len() > 2 || length.len() > 6 { return (); }
     if length.starts_with("0") || length.starts_with(".") { return (); }
     let alt = "";
     if parts.len() == 3 {

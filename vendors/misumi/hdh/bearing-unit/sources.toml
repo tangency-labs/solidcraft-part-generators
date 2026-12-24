@@ -73,7 +73,7 @@ source = ["S1"]
 source_text = "scaled from the drawing"
 page = "1052 and 1053 drawings"
 status = "approximate"
-note = "data/scaled.csv: appearance, never checked"
+note = "data/scaled.csv: appearance, never checked; data/scaled_1.csv: the released values, which saved units of shape revision 1 keep"
 
 [[dimension]]
 id = 8

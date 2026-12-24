@@ -248,3 +248,4 @@ RGW65HC4R2000ZBP
 !RGH25CA1R640ZAPI+ZZ  # a single rail has no numeral: order RGH25CA1R640ZAP+ZZ (p.152)
 !RGH25CA2R640ZAPM  # the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)
 !RGH25CA2R640ZAPD  # the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)
+!RGR65R100  # p.165: a 100 mm rail of size 65 has no room for two whole mounting holes; order a longer rail

@@ -4,6 +4,7 @@ No geometry is built. The recipe's own boxes, cylinders and patterns are
 evaluated for every configuration row and handed to the real checker as the
 bodies, faces and edges that SolidCraft would list.
 """
+import dataclasses
 import csv
 import json
 import math
@@ -15,7 +16,7 @@ from test_hiwin_rg_land import evaluate
 from test_hiwin_rg_shape import FRONT, REAR, designs, feature
 from tests.hiwin_rhai import read
 from vendors.hiwin.rg.guideway.src import check
-from vendors.hiwin.rg.guideway.src.catalogue import RAILS, NotModelled, cap_dims, parse
+from vendors.hiwin.rg.guideway.src.catalogue import RAILS, NotModelled, cap_dims, holes_for, parse
 from vendors.hiwin.rg.guideway.src.tables import block_configurations
 
 ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/rg/guideway'
@@ -236,6 +237,8 @@ class BottomRail(unittest.TestCase):
                 self.assertEqual((values['rail_length'], values['rail_holes']), (part.rail_length, part.holes))
                 self.assertAlmostEqual(values['rail_end'], part.end_distance)
                 self.assertEqual(parse(answer['configuration']).rail_mount, 'T')
+                if code == 'RGR65T100':              # too short for two whole counterbores from the top
+                    continue
                 top = read(ROOT, code.replace('T', 'R', 1))[0]
                 self.assertEqual(parse(top['configuration']).rail_mount, 'R')
 
@@ -258,6 +261,9 @@ class BottomRail(unittest.TestCase):
             if part.kind == 'block':
                 continue
             with self.subTest(code=part.code):
+                # a row keeps the holes it was released with, also where a new part gets one hole fewer
+                count, end = holes_for(part.rail_length, part.rail['P'], part.rail['Es'])
+                part = dataclasses.replace(part, holes=count, end_distance=end)
                 faces, edges = rail_holes(commands, env, suppressed)
                 rows = rail_rows(part, faces, edges, part.rail['h'])
                 self.assertEqual({k for k, ok in rows.items() if not ok}, set())

@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "46a387f606c74b8c2b1ff5d573c332bb54c57f3a"
-sources_hash = "sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd7e9368"
-method = "Rendered the pinned PDF (2019 US p.1052/1053), enlarged the six figures and four tables, and wrote down every letter, side and table before opening the generator. Then compared data/, recipes, readers, checker and codes; ran tools/table-check against the PDF; read the drawing's vector lines for the shaft diameter lengths. The page prints no availability marks, footnotes on sizes or alterations. No geometry was built in SolidCraft."
+date = "2026-12-24"
+commit = "a1287664579d17a78f6890cbc7820940590e466d"
+sources_hash = "sha256:298bfb8956ef2edd74cfac6156f9b2ff78780ef1386d80eb8470b8b8e11d4934"
+method = "Rendered the pinned PDF (2019 US p.1052/1053), enlarged the six figures and four tables, and wrote down every letter, side and table before opening the generator. Then compared data/, recipes, readers, checker and codes; ran tools/table-check against the PDF; read the drawing's vector lines for the shaft diameter lengths. The page prints no availability marks, footnotes on sizes or alterations. No geometry was built in SolidCraft. Later, by another reader: row 7 again on both pages, after sizes with one printed housing got shared diameters; lengths taken from the vector paths of the PDF, data/scaled.csv had been listed before the figures were measured. No other value or citation changed since the earlier reading."
 
 [[row]]
 id = 1
@@ -39,7 +39,7 @@ note = "data/drawing.csv: the shaft diameter D of HDH, HDF and HDHCP was 162, 14
 [[row]]
 id = 7
 verdict = "corrected"
-note = "data/scaled.csv recomputed from the corrected D. The smallest scaling over the printed lengths of the same figure and direction often is D, which the drawing shows large against the housing, so small sizes get a small bearing (HDH12 29.5 mm outside diameter): that is the rule applied, not a measured bearing. Appearance only, never checked."
+note = "HDF25 to HDF50 in data/scaled.csv were corrected after the last reading, and by my own measuring they are right. p.1052 prints L of HDF twice, below and to the right of the front view; the extension lines are 50.55 (width) and 53.31 (height) page points apart, 607 and 640 px in data/drawing.csv. Smallest scaling: D for HDF20, the L of the height for HDF25 to HDF50. Mine/data for HDF20, 25, 30, 35, 40, 45, 50: bearing outside diameter 49.2/49.3, 54.6/54.6, 62/62.1, 67.2/67.2, 74.7/74.7, 78.7/78.7, 82.1/82.2; inner ring (bore plus twice the drawn wall) 30.6/31, 36.8/37, 43.6/43.8, 49.6/49.8, 56.2/56.6, 62.2/62.4, 68/68.2; round housing 63/63, 69.9/69.7, 79.4/79.3, 86/85.9, 95.6/95.4, 100.8/100.6, 105.2/105. Largest differences 0.1, 0.4 and 0.2 mm, from reading the drawn lengths. HDF12, 15 and 17 have the values of HDF20. L1 is printed twice as well, drawn 36.75 wide and 38.67 high; data/drawing.csv has only the width, and no value depends on it, because L of the height or D gives a smaller scaling in every row. HDH, HDHCP and HDMC print every length once in the front view, so the same mistake cannot be there. The other groups were read before and did not change: HDH, HDHCP, HDMC and HDTKP share the values of the largest bore with the same printed housing. data/scaled_1.csv holds the released values for saved units and was not compared with the page. Scaled, not printed: appearance only, never checked."
 
 [[row]]
 id = 8

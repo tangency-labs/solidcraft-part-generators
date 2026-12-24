@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "11d2c03e735819019eb6d48052e6b84c317edae3"
+date = "2026-12-24"
+commit = "a7203357d673368823df2e15476554977d37bcf6"
 sources_hash = "sha256:8055de943d6a2396fb38cfc14b15b34fb27e8775ca986b94ed2666ff000b3577"
-method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 and 1624. A third reading, by an AI reviewer who made none of those changes, took these three: the features of the letters were written down from the page images of pp.166, 168 and 171 before the data, recipes, reader or checker were opened; the caps and the p.171 end view were then measured on the page vectors, the 56 table cells of p.171 compared with data/rails-bottom.csv, and sizes followed through the tables, recipes and checker by reading them. The other rows and tables keep their verdicts. No geometry was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.166 and 168 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took row 1700 and the changed note of row 1623 and followed the values to the faces by calculation. No model was built. Version 0.2.3 added row 1701 and changed the center-hole text of rows 1605 and 1620: the AI reviewer of the p.168 audit measured the center row on the page vectors, changed data, recipes, reader and checker and recorded row 1701 itself; that change has not been read by anyone else. No geometry was built."
+method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 and 1624. A third reading, by an AI reviewer who made none of those changes, took these three: the features of the letters were written down from the page images of pp.166, 168 and 171 before the data, recipes, reader or checker were opened; the caps and the p.171 end view were then measured on the page vectors, the 56 table cells of p.171 compared with data/rails-bottom.csv, and sizes followed through the tables, recipes and checker by reading them. The other rows and tables keep their verdicts. No geometry was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.166 and 168 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took row 1700 and the changed note of row 1623 and followed the values to the faces by calculation. No model was built. Version 0.2.3 added row 1701 and changed the center-hole text of rows 1605 and 1620: the AI reviewer of the p.168 audit measured the center row on the page vectors, changed data, recipes, reader and checker and recorded row 1701 itself; that change has not been read by anyone else. No geometry was built. After new rails got whole end holes, a further AI reviewer, who did not make that change, read pp.165, 166 and 171 again, worked out the number of holes from the printed L, P and hole diameter before opening the reader, corrected five hole counts and extended the note of row 1608; the rail holes of all other codes were compared by script. No geometry was built."
 
 [[row]]
 id = 1600
@@ -49,7 +49,7 @@ note = "p.166 and p.168 rail columns: WR, HR, D, h, d and bolt of all eight size
 [[row]]
 id = 1608
 verdict = "agree"
-note = "p.165 Table 2-9-29: P and Es of all eight sizes; all 73 printed standard and maximum standard lengths satisfy L = (n - 1)P + 2E. The text caps E at P/2 for nonstandard lengths and prints no minimum."
+note = "p.165 Table 2-9-29: P and Es of all eight sizes; all 73 printed standard and maximum standard lengths satisfy L = (n - 1)P + 2E. The text caps E at P/2 for nonstandard lengths and prints no minimum. Read again on p.165 for the whole end holes: no smallest E is printed in the text, the table, its notes or the figure, and the cap of P/2 is printed for non-standard lengths only. The standard lengths have E 20 (sizes 15 to 35), 22.5, 30 and 35; for sizes 15, 20 and 25 that is above P/2 = 15. Worked out by hand from the printed values, holes and E: RGR25 with 600 mm 20 and 15, 611 mm 20 and 20.5, 612 mm 21 and 6, 995 mm 33 and 17.5, 1000 mm (standard) 33 and 20, 1001 mm 33 and 20.5; RGR65 with 100 mm one hole only, two would have E 12.5 against D/2 = 13, and 102 mm 2 and 13.5. Every counterbore is whole, the closest 0.5 mm from the end (612 and 102 mm). src/catalogue.py gives the same and refuses the 100 mm rail. The note on a rail with one hole fewer quotes p.165 correctly. Open: a length that fits the standard E but is not in its size's column of the table (RGR15R1000, RGR25T100) gets that E of 20, above P/2 and without a note; with the most whole holes RGR15R1000 would have 34 and RGR25T100 4, both with E 5. Their hole counts below keep the standard E."
 
 [[row]]
 id = 1609
@@ -245,19 +245,19 @@ note = "one rail with 35 mounting holes (L 1049.5, P 30, E 14.75, equal ends, E<
 
 [[holes]]
 codes = 'RGH25CA3R1119\.5Z0PII\+ZZ/E2\+RC'
-holes = 74
+holes = 73
 not_modeled = 6
 source = "S17"
 page = "166"
-note = "one rail with 38 mounting holes (L 1119.5, P 30, E 4.75, equal ends, E<=P/2, end holes break through the rail end) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+note = "one rail with 37 mounting holes (L 1119.5, P 30, counterbore D 11 (p.166): the most would be 38 holes, 37 x 30 = 1110, E (1119.5 - 1110)/2 = 4.75, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 37 holes, 36 x 30 = 1080, E (1119.5 - 1080)/2 = 19.75, end holes whole) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
 
 [[holes]]
 codes = 'RGH25CA4R1021\.5ZBSPIII\+KK/E2\+RC'
-holes = 83
+holes = 82
 not_modeled = 8
 source = "S17"
 page = "166"
-note = "one rail with 35 mounting holes (L 1021.5, P 30, E 0.75, equal ends, E<=P/2, end holes break through the rail end) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+note = "one rail with 34 mounting holes (L 1021.5, P 30, counterbore D 11 (p.166): the most would be 35 holes, 34 x 30 = 1020, E (1021.5 - 1020)/2 = 0.75, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 34 holes, 33 x 30 = 990, E (1021.5 - 990)/2 = 15.75, end holes whole) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
 
 [[holes]]
 codes = 'RGH25CA4R1091\.5Z0SPIV\+ZZ/E2\+RC'
@@ -390,10 +390,10 @@ note = "rail only: 33 mounting holes (L 990, P 30, E 15, equal ends, E<=P/2)"
 
 [[holes]]
 codes = 'RGR25R995'
-holes = 34
+holes = 33
 source = "S17"
 page = "165"
-note = "rail only: 34 mounting holes (L 995, P 30, E 2.5, equal ends, E<=P/2, end holes break through the rail end)"
+note = "rail only: 33 mounting holes (L 995, P 30, counterbore D 11 (p.166): the most would be 34 holes, 33 x 30 = 990, E (995 - 990)/2 = 2.5, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 33 holes, 32 x 30 = 960, E (995 - 960)/2 = 17.5, end holes whole)"
 
 [[holes]]
 codes = '(?:RGR30R1000|RGR30T1000|RGR35R1000|RGR35R1000H|RGR35T1000H)'
@@ -411,10 +411,10 @@ note = "rail only: 26 mounting holes (L 1020, P 40, E 10, equal ends, E<=P/2)"
 
 [[holes]]
 codes = 'RGR45R1000'
-holes = 20
+holes = 19
 source = "S17"
 page = "165"
-note = "rail only: 20 mounting holes (L 1000, P 52.5, E 1.25, equal ends, E<=P/2, end holes break through the rail end)"
+note = "rail only: 19 mounting holes (L 1000, P 52.5, counterbore D 20 (p.166): the most would be 20 holes, 19 x 52.5 = 997.5, E (1000 - 997.5)/2 = 1.25, less than D/2 = 10, so the end holes would be open at the end faces; one fewer: 19 holes, 18 x 52.5 = 945, E (1000 - 945)/2 = 27.5, end holes whole)"
 
 [[holes]]
 codes = '(?:RGR45R3982\.5|RGR45T3982\.5)'
@@ -446,10 +446,10 @@ note = "rail only: 13 mounting holes (L 780, P 60, E 30, standard E)"
 
 [[holes]]
 codes = 'RGR65R1000'
-holes = 14
+holes = 13
 source = "S17"
 page = "165"
-note = "rail only: 14 mounting holes (L 1000, P 75, E 12.5, equal ends, E<=P/2, end holes break through the rail end)"
+note = "rail only: 13 mounting holes (L 1000, P 75, counterbore D 26 (p.166): the most would be 14 holes, 13 x 75 = 975, E (1000 - 975)/2 = 12.5, less than D/2 = 13, so the end holes would be open at the end faces; one fewer: 13 holes, 12 x 75 = 900, E (1000 - 900)/2 = 50, end holes whole)"
 
 [[holes]]
 codes = '(?:RGR65R1270P|RGR65T1270P)'

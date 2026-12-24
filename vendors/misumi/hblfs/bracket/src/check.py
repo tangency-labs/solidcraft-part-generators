@@ -6,6 +6,7 @@ SPEC = {key: {name: float(row[name]) for name in (
     'leg', 'width', 'hole_d', 'hole_from_heel', 'cover_from_heel',
     'toe_height', 'tab_projection', 'mass_g')} for key, row in SIZES.items()}
 RIB = {r['key']: float(r['rib']) for r in read(DATA / 'casting.csv')}
+COVER = {r['key']: r for r in read(DATA / 'cover-taps.csv')}
 
 
 def rib_walls(faces):
@@ -17,7 +18,53 @@ def rib_walls(faces):
                         and abs(abs(f['plane_normal'][0])-1) < 1e-9 and f['centroid'][1] < 0 < f['centroid'][2]], tol=1e-6))
 
 
-def evaluate(part, measurement, faces, thickness):
+def cover_taps(faces, threads, size):
+    """{'left' | 'right': (bore walls, threads)} on the axis the page gives the M5 taps, across the width. Left is x below half the width.
+
+    The two taps share one axis, so a bore wall is placed by its centroid and a thread by the middle of its length. The inner heel round
+    of the 8 series lies on the same axis; it is wider than the thread and no bore.
+    """
+    s, major = SPEC[size], float(COVER[size]['thread'].removeprefix('M'))
+
+    def on_axis(axis, point):
+        return (abs(abs(axis[0]) - 1) < 1e-6 and abs(point[1] + s['cover_from_heel']) < .02
+                and abs(point[2] - s['cover_from_heel']) < .02)
+    out = {'left': ([], []), 'right': ([], [])}
+    for f in faces:
+        c = f.get('cylinder')
+        if c and on_axis(c['axis'], c['origin']) and 2*c['radius'] < major:
+            out['left' if f['centroid'][0] < s['width']/2 else 'right'][0].append(c)
+    for t in threads:
+        if on_axis(t['axis'], t['axis_point']):
+            # start and end are given along the thread's own axis from its axis point
+            low, high = sorted(t['axis_point'][0] + t['axis'][0]*t[e] for e in ('start', 'end'))
+            out['left' if low + high < s['width'] else 'right'][1].append((t.get('designation'), low, high, t['axis_point']))
+    return out
+
+
+def cover_rows(r, part, faces, threads, source):
+    """Option C: one M5 tap in each side wall, 12 from both mounting faces, from the outer face to the pocket. Without C: none."""
+    s, tap, rib = SPEC[part.size], COVER[part.size], RIB[part.size]
+    found = cover_taps(faces, threads, part.size)
+    if not part.cover:
+        r.eq('cover taps (option C not ordered)', 0, len(threads) + sum(len(bores) for bores, _ in found.values()), source)
+        return
+    r.eq('threads in all', int(tap['sides']), len(threads), source, 'M5 on both sides')
+    for side, low, high in (('left', 0, rib), ('right', s['width']-rib, s['width'])):
+        bores, mine = found[side]
+        one = mine[0] if len(mine) == 1 else (None, None, None, None)
+        name = side + ' cover tap'
+        r.eq(name + ' thread', tap['thread'], one[0], source)
+        for label, k, sign in (('upright face', 1, -1), ('base face', 2, 1)):
+            r.num(f'{name} from the {label}', s['cover_from_heel'], sign*one[3][k] if one[3] else None, .005, source)
+        for label, want, got in (('from', low, one[1]), ('to', high, one[2])):
+            r.num(f'{name} {label}', want, got, .01, source, 'through the side wall, read from the drawing, not printed (data/cover-taps.csv)')
+        radii = uniq([b['radius'] for b in bores])
+        r.gap(name + ' bore diameter', float(tap['drill']), 2*radii[0] if len(radii) == 1 else None, source,
+              'not printed: coarse M5 less its pitch; never checked')
+
+
+def evaluate(part, measurement, faces, thickness, threads=()):
     """Read actual body bounds and cylinder axes; absent geometry fails the row."""
     r = Rows()
     s = SPEC[part.size]
@@ -51,8 +98,7 @@ def evaluate(part, measurement, faces, thickness):
     for label, i in (('left', 0), ('right', 2)):
         r.num('rib thickness '+label, RIB[part.size], walls[i+1]-walls[i] if len(walls) == 4 else None, .005, source,
               'measured from the drawing, not printed (data/casting.csv)')
-    r.true('cover taps explicitly omitted', True, source,
-           'M5 centers 12 from heel; depth and pitch absent, taps not modeled' if part.cover else 'No optional tap requested')
+    cover_rows(r, part, faces, threads, source)
     return r
 
 
@@ -68,6 +114,7 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': a},
             {'type': 'face', 'body': part.code, 'point': b}]}})
+    commands.append({'command': 'model.threads', 'params': {}})
     result = run_measure(design, commands, out, 'hblfs-casting')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, [v.get('distance_mm') for v in result[2:]])
+    return evaluate(part, result[0], faces, [v.get('distance_mm') for v in result[2:4]], result[4]['threads'])
