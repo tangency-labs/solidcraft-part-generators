@@ -1,0 +1,23 @@
+== C-BUN10
+PASS      closed bodies                                                   spec Support bearing, Support housing  got Support bearing, Support housing           [S1 2019 US p.805]
+PASS      threads in the part                                             spec         0  got          0           [S1 2019 US p.805]
+PASS      housing face at x = 0                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.805]
+PASS      L housing along the shaft                                       spec        20  got    20.0000  +-0.002  [S1 2019 US p.805]
+PASS      B width of the wide part                                        spec        70  got    70.0000  +-0.002  [S1 2019 US p.805]
+PASS      B/2, side face to the bore axis                                 spec       -35  got   -35.0000  +-0.002  [S1 2019 US p.805]
+PASS      h, mounting face to the bore axis                               spec       -25  got   -25.0000  +-0.002  [S1 2019 US p.805]
+PASS      H, mounting face to the top                                     spec        43  got    43.0000  +-0.002  [S1 2019 US p.805]
+PASS      B1 raised middle, -Y side face                                  spec       -18  got   -18.0000  +-0.002  [S1 2019 US p.805]
+PASS      H1, mounting face to the top of the wide part, -Y side          spec        24  got    24.0000  +-0.002  [S1 2019 US p.805]
+PASS      B1 raised middle, +Y side face                                  spec        18  got    18.0000  +-0.002  [S1 2019 US p.805]
+PASS      H1, mounting face to the top of the wide part, +Y side          spec        24  got    24.0000  +-0.002  [S1 2019 US p.805]
+PASS      mounting hole +Y, at L/2 and P/2: d1 through, not counterbored  spec       yes  got        yes           [S1 2019 US p.805]
+PASS      mounting hole -Y, at L/2 and P/2: d1 through, not counterbored  spec       yes  got        yes           [S1 2019 US p.805]
+PASS      upright cylinders in the housing                                spec         2  got          2           [S1 2019 US p.805]
+PASS      V bore through the whole length                                 spec       yes  got        yes           [S1 2019 US p.805]
+PASS      d bore of the bearing                                           spec         8  got     8.0000  +-0.002  [S1 2019 US p.805]
+PASS      V, outer diameter of the bearing                                spec        22  got    22.0000  +-0.002  [S1 2019 US p.805]
+GAP       length of the support bearing and its place in V                spec    scaled  got          -           [S1 2019 US p.805] scaled from the drawing, approximate; never checked
+GAP       tolerances and finishes                                         spec h, B/2, V H7  got          -           [S1 2019 US p.805] nominal values only; never checked
+GAP       material and surface                                            spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.805] stated as printed; never checked
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)
