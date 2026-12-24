@@ -60,3 +60,17 @@ note = "Drawing choice, stated as appearance."
 id = 4
 verdict = "agree"
 note = "p.1062 front view: the extension lines of T end at the slot floor and at the line between the corners; with the printed D, S, T and d only M12 and M15 reach inside the raised face, by 0.11 and 0.09 mm."
+
+[[holes]]
+codes = 'PLNY?(8|10|12|15|17)'
+holes = 3
+source = "S1"
+page = "1062"
+note = "the threaded bore and two radial tapped set screw holes; the outside notches are slots"
+
+[[holes]]
+codes = 'PLNY?(20|25|30|35|40|45|50|55|60)'
+holes = 4
+source = "S1"
+page = "1062"
+note = "the threaded bore and three radial tapped set screw holes; the outside notches are slots"

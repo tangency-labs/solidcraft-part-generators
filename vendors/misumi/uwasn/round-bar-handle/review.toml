@@ -70,3 +70,31 @@ note = "12 wide, 8 thick, R11 outside (inner 3 drawn), 32 and 40 from the tab to
 id = 13
 verdict = "agree"
 note = "section corners 2.9 and tab corners 5 are appearance, inside 12 by 8; the printed mass per length (0.70 g/mm) agrees with that section in steel"
+
+[[holes]]
+codes = "UGFN(40|53|70)"
+holes = 2
+source = "S1"
+page = "3240"
+note = "one tapped insert in each leg end"
+
+[[holes]]
+codes = "UWA(SN|SNB|NSS)[0-9]+"
+holes = 2
+source = "S1"
+page = "3241"
+note = "one mounting hole in each foot tab"
+
+[[holes]]
+codes = "UWAN(G|SG)[0-9]+"
+holes = 6
+source = "S1"
+page = "3241"
+note = "a tap in each leg end, and in each of the two pedestals a countersunk mounting hole and a countersunk hole for the leg screw; loose screws not counted"
+
+[[holes]]
+codes = "USAST(S)?[0-9]+"
+holes = 2
+source = "S1"
+page = "3241"
+note = "one mounting hole in each foot tab"

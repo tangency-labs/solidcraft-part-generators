@@ -40,3 +40,17 @@ note = "No tap drill on the page; M is coarse."
 id = 7
 verdict = "agree"
 note = "The CSC figure and table print KC only."
+
+[[holes]]
+codes = 'UNKA\d+'
+holes = 6
+source = "S1"
+page = "1130"
+note = "two end yoke bores and four set screw taps; cross pin holes are filled by pins and not counted"
+
+[[holes]]
+codes = 'UNKW\d+'
+holes = 6
+source = "S1"
+page = "1130"
+note = "two end yoke bores and four set screw taps; the bore through the middle link is not modeled; pin holes not counted"

@@ -40,3 +40,17 @@ note = "The rod under the spring is drawn as wide as d1 but carries no letter; i
 id = 7
 verdict = "agree"
 note = "The page prints no tap drill; M1 and M are Coarse and the drill sizes are appearance, never checked."
+
+[[holes]]
+codes = 'PJ[LH]TP.*'
+holes = 1
+source = "S1"
+page = "1760"
+note = "tapped hole in the plunger pin tip; the pin fills the body bore and the hex socket is not a hole"
+
+[[holes]]
+codes = '(?!PJ[LH]TP).*'
+holes = 0
+source = "S1"
+page = "1760-1761"
+note = "no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted"

@@ -55,3 +55,23 @@ note = "p.1110 Keyway: LK5 RK8, LK is Left Shaft (d1) and RK Right Shaft (d2), w
 id = 10
 verdict = "agree"
 note = "p.1111 clamping table: both MFJCGWK rows and their ranges match; the keyway is at 45 degrees, away toward the front of the side view and downward on both end views."
+
+[[holes]]
+codes = '(?!(?:MFJWK44-15-20|MFJWK70-28-30-KRH10|MFJ44-15-20-LK5-RK6|MFJ70-28-38-LK8-RK10)$)MFJ(?!CGWK)[A-Z]*\d+-.+'
+holes = 7
+source = "S1"
+page = "1110-1111"
+note = "two hub bores, the spacer center bore, and two screw positions per hub or one clamp screw per hub: four holes either way; keyways are not holes"
+
+[[holes]]
+codes = 'MFJCGWK\d+-.+'
+holes = 9
+source = "S1"
+page = "1111"
+note = "the spacer center bore and two clamp screws per hub, each clearance and tapped side; two slits cut each hub bore into two half walls"
+
+[[holes]]
+codes = '(?:MFJWK44-15-20|MFJWK70-28-30-KRH10|MFJ44-15-20-LK5-RK6|MFJ70-28-38-LK8-RK10)'
+uncounted = "the page shows 7 holes; SolidCraft's hole list leaves out the keyed first hub bore of these codes, though the bore is cut: the d1 row of this check finds and measures it"
+source = "S1"
+page = "1110-1111"

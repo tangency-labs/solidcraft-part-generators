@@ -55,3 +55,10 @@ note = "p.2400: not printed. The smallest result of the two button head figures 
 id = 10
 verdict = "agree"
 note = "Appearance only: one arc from the flat top to the rim at the seat, marked approximate and not checked."
+
+[[holes]]
+codes = '.*'
+holes = 0
+source = "S1"
+page = "2400-2401"
+note = "solid captive screws; only hex head sockets, which are not holes"

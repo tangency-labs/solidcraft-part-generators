@@ -65,3 +65,80 @@ note = "Printed note on p.796."
 id = 12
 verdict = "corrected"
 note = "BSAM was entered as carbon steel; the material cell 1045 Carbon Steel is one merged cell for BSA and BSAM. Corrected in data/types.csv. The other types, finishes and plated names (BSWGN) agree."
+
+[[holes]]
+codes = 'BSQM?8'
+holes = 10
+source = "S1"
+page = "796"
+note = "housing bore and 4 bottom taps (5), cover bore, one bearing ring, collar, oil seal, nut; the 4 cover face holes are not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSQM?(10S?|12|15)'
+holes = 10
+source = "S1"
+page = "796"
+note = "housing bore and 4 bottom taps (5), cover bore, one bearing ring, collar, one oil seal, nut; the 4 cover face holes and the second oil seal are not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSVM?6'
+holes = 7
+source = "S1"
+page = "796"
+note = "housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, nut; the 4 cover face holes are not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSVM?8S'
+holes = 8
+source = "S1"
+page = "796"
+note = "housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, oil seal, nut; the 4 cover face holes are not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSVM?(10S?|12|15|20)'
+holes = 8
+source = "S1"
+page = "796"
+note = "housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, one oil seal, nut; the page also shows 4 cover screws: their 4 holes and 4 taps are not drawn (not_guaranteed), nor the second oil seal, and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSAM?(10S?|12|15)'
+holes = 10
+source = "S1"
+page = "796"
+note = "housing bore and 4 mounting holes (5), cover bore, one bearing ring, collar, one oil seal, nut; the page also shows 4 cover screws: their 4 holes and 4 taps are not drawn (not_guaranteed), nor the second oil seal, and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSWGN?8S?'
+holes = 9
+source = "S1"
+page = "797"
+note = "housing bore, 2 mounting holes and the round dowel hole (4, the elongated one is a slot), cover bore, one bearing ring, collar, oil seal, nut; the 4 cover face holes are not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSWGN?(1022|10S?|1223|12|1526|1528|15)'
+holes = 9
+source = "S1"
+page = "797"
+note = "housing bore and 2 mounting holes and the round dowel hole (4, the elongated one is a slot), cover bore, one bearing ring, collar, one oil seal, nut; the page also shows 4 cover screws: their 4 holes and 4 taps are not drawn (not_guaranteed), nor the second oil seal, and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSWGN?(20|25)'
+holes = 11
+source = "S1"
+page = "797"
+note = "housing bore and 4 mounting holes and the round dowel hole (6, the elongated one is a slot), cover bore, one bearing ring, collar, one oil seal, nut; the page also shows 4 cover screws: their 4 holes and 4 taps are not drawn (not_guaranteed), nor the second oil seal, and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSWD(1022|10S?|1223|12|1526|1528|15)'
+holes = 8
+source = "S1"
+page = "797"
+note = "housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, one oil seal, nut; the page lists and shows no cover screws; the second oil seal is not modeled and the bearing pair is one ring"
+
+[[holes]]
+codes = 'BSWD(20|25)'
+holes = 10
+source = "S1"
+page = "797"
+note = "housing bore and 4 mounting holes (5), cover bore, one bearing ring, collar, one oil seal, nut; the page lists and shows no cover screws; the second oil seal is not modeled and the bearing pair is one ring"

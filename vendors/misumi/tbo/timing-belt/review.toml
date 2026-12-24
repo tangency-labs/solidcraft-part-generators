@@ -35,3 +35,10 @@ note = "Overall length is teeth x pitch; the part number form agrees with the ex
 id = 6
 verdict = "agree"
 note = "Open belts are cut lengths; the long belts are joined into a loop and drawn straight, which is declared."
+
+[[holes]]
+codes = '(TBO|TBOG|HTBO|HTBOG|PTBOG|TTBO|LTBJ|LTBN|LTBR)-.*'
+holes = 0
+source = "S1"
+page = "1444-1445"
+note = "open end or joined toothed belt, no holes"

@@ -50,3 +50,17 @@ note = "Front view vectors: the bore center lies exactly midway between top and 
 id = 9
 verdict = "agree"
 note = "Tap drills as recorded; drill depth is not printed."
+
+[[holes]]
+codes = 'MSSR([AWN]?\d{3,4}(-[FVSQ]?[\d.]+)*)'
+holes = 5
+source = "S850"
+page = "850-851"
+note = "resin nut: threaded bore and four flange through holes; the screw shaft has none (possible centering dimples on machined ends not counted)"
+
+[[holes]]
+codes = 'MSSRH\d+'
+holes = 9
+source = "S850"
+page = "851"
+note = "nut bracket: nut bore, four tapped holes in the face, four tapped holes in the top; the shallow top groove is not a hole"

@@ -40,3 +40,31 @@ note = "SHTB8-25, SHTMH15-25.6 and SHTBN35-50 are printed as the examples."
 id = 7
 verdict = "agree"
 note = "Tap drill bore is M less the coarse pitch: 2.5, 3.3, 5.0, 6.8 for M3, M4, M6, M8. p.306 prints the thread size only; the bore is named in not_guaranteed. p.2409 re-read: 3x0.5, 4x0.7, 6x1.0, 8x1.25."
+
+[[holes]]
+codes = 'SHT(B|M|S|A)H?\d+-[\d.]+'
+holes = 4
+source = "S1"
+page = "306"
+note = "shaft bore, two base mounting holes, one tapped set screw hole from the top"
+
+[[holes]]
+codes = 'SHT[BMS]K\d+-[\d.]+'
+holes = 5
+source = "S1"
+page = "306"
+note = "shaft bore, two base mounting holes, one set screw hole, one blind dowel hole in the base"
+
+[[holes]]
+codes = 'SHT[BMS]N([89]|1\d|2\d)-[\d.]+'
+holes = 4
+source = "S1"
+page = "306"
+note = "wide type up to D25: shaft bore, two base holes, one set screw hole"
+
+[[holes]]
+codes = 'SHT[BMS]N([345]\d)-[\d.]+'
+holes = 7
+source = "S1"
+page = "306"
+note = "wide type D30 and up: shaft bore, four base holes, two set screw holes"

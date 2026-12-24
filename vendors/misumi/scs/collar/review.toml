@@ -1820,3 +1820,45 @@ note = "data/conflicts.csv:2: the merged Z cell of D18, B10 on p.332 prints 13_1
 id = 363
 verdict = "agree"
 note = "data/conflicts.csv:3: the merged Z cell of D18, B12 on p.332 prints 13_14 with an underscore on the page image; the D20 row prints 13-14 with a dash. Reading it as the range 13 to 14 is right, and the row exempts only this cell."
+
+[[holes]]
+codes = '([PS]?SCS|SCSA[BW]?)\d+-\d+'
+holes = 3
+source = "US332"
+page = "332"
+note = "shaft bore, plus the clamp screw across the slit as clearance side and tapped side"
+
+[[holes]]
+codes = '[PS]?SCS(BN|LS)\d+-\d+'
+holes = 3
+source = "US347"
+page = "347"
+note = "shaft bore, plus the clamp screw across the slit as clearance side and tapped side"
+
+[[holes]]
+codes = '([PS]?SCSP|SCNPAW?)\d+-\d+'
+holes = 4
+source = "US334"
+page = "334"
+note = "two clamp screws each counted as clearance side and tapped side; the shaft bore is cut into two half rings, neither more than half way around"
+
+[[holes]]
+codes = '[PS]?SCSG\d+-\d+'
+holes = 5
+source = "US337"
+page = "337"
+note = "shaft bore, clamp screw clearance and tapped sides, and two counterbored mounting holes"
+
+[[holes]]
+codes = '[PS]?SCSGT\d+-\d+'
+holes = 6
+source = "US337"
+page = "337"
+note = "shaft bore, clamp screw clearance and tapped sides, and three counterbored mounting holes"
+
+[[holes]]
+codes = '[PS]?SCSM\d+-\d+'
+holes = 5
+source = "US338"
+page = "338"
+note = "shaft bore, clamp screw clearance and tapped sides, and two through mounting holes"

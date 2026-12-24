@@ -25,3 +25,10 @@ note = "No angle is printed. The model keeps 90 degrees as drawn; the checker re
 id = 4
 verdict = "agree"
 note = "No tap drill is printed; the values are appearance, marked approximate, and never counted as verified."
+
+[[holes]]
+codes = '([PS]?SCSB[RS]|SCS[RS]AW)\d+-\d+(-YC)?'
+holes = 3
+source = "S1"
+page = "344"
+note = "shaft bore and two tapped set screw holes; the thread-lock option adds no hole"
