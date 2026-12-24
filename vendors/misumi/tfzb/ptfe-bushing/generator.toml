@@ -1,0 +1,49 @@
+id = "misumi.tfzb.ptfe-bushing"
+name = "MISUMI oil-free bushings, PTFE resin (TFZB straight and TFZF with shoulder)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TFZF12-15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Oil-free bushing", "PTFE bushing", "Plain bearing", "Shouldered bushing"]
+keywords = ["bushing", "oil-free", "ptfe", "plain bearing", "flanged bushing", "sleeve bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "straight"
+generator  = "tfzb-straight"
+pattern    = '^(?P<type>TFZB)(?P<d>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["TFZB3-3", "TFZB20-30"]
+negative_examples = ["TFZB12", "TFZF12-15", "SHBZ12-15"]
+
+[[declares.matches]]
+id         = "shoulder"
+generator  = "tfzb-shoulder"
+pattern    = '^(?P<type>TFZF)(?P<d>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["TFZF12-15", "TFZF3-5"]
+negative_examples = ["TFZF12", "TFZB12-15", "SHFZ12-15"]
+
+[inputs]
+part_type = { choices = ["TFZB", "TFZF"] }
+d_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "16", "20"] }
+length_code = { choices = ["3", "5", "8", "10", "12", "15", "20", "25", "30"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of d and D leave out the nominal values, so both are drawn at the middle of their limits, as sold and at 25 degrees C. Pressing the bushing into its housing makes the bore smaller; the page prints that bore as a reference value only.",
+  "L is drawn at its nominal value, the upper end of its limits (0/-0.2 up to L 8, 0/-0.25 from L 10). For TFZF the page prints limits for L up to 8 only. The shoulder thickness T is drawn at its nominal value (+0.1/0).",
+  "The letter a is printed as C0.3, C0.5 or C0.8 and is drawn as a 45 degree chamfer of that size on every edge that carries the letter. The outline drawing shows some of these edges with other proportions.",
+  "Material and allowable temperature are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
+]

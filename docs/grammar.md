@@ -934,3 +934,15 @@ Refused: any other No., L or alteration, each with the printed list or range.
 | dr | 5, 6, 8, 10, 12, 13, 16, 20, 25, 30 | p.384 table |
 
 Refused: any other dr, with the printed list.
+
+## misumi.tfzb.ptfe-bushing
+
+`{type}{d}-{L}`, for example `TFZF12-15`. Source: MISUMI FA catalog 2019 US, p.464.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TFZB (straight), TFZF (with shoulder) | p.464 |
+| d | 3, 4, 5, 6, 8, 10, 12, 16, 20 | p.464 table |
+| L | the two to four lengths printed for the bore, from 3 to 30 mm | p.464 table and Available Types |
+
+Refused: any other d or L (the refusal names the printed list), and a code without L, which is answered with the lengths of its bore.

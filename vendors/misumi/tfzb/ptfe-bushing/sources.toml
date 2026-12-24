@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f887d50fb748b9f1a7a8766c1286e7d75c80d205089ecdba9f61e9c5a498393c"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Bushings (Polyacetal Resin & PTFE Resin)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0464.pdf"
+pages = "464 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "d and D with their limits, F, T and a of the bores 3 to 20 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "464 table under the drawings"
+status = "published"
+note = "data/sizes.csv; the limits, F, T and a cells are merged over several rows. d is the value before press-fit. F and T belong to TFZF only."
+
+[[dimension]]
+id = 2
+item = "Lengths L offered for each d; the same for TFZB and TFZF"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "464 L column and both Available Types tables"
+status = "published"
+note = "data/sizes.csv, lengths; the L column and the dots of the two tables agree in every row."
+
+[[dimension]]
+id = 3
+item = "Limits of L: 0/-0.2 for L 8 and less; TFZB 0/-0.25 for L 10 and more"
+value = ""
+source = ["S1"]
+source_text = "drawing note"
+page = "464 notes under the two drawings"
+status = "labelled"
+note = "data/length_limits.csv. The note under TFZF prints the first line only, so TFZF has no limits for L 10 and more."
+
+[[dimension]]
+id = 4
+item = "Limits of the shoulder thickness: T +0.1/0"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "464 TFZF side view"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Edges that carry the letter a: TFZB both ends, inside and outside; TFZF both ends of the bore and the far end outside"
+value = ""
+source = ["S1"]
+source_text = "drawing leaders"
+page = "464 side views"
+status = "labelled"
+note = "L of TFZF starts at the back of the shoulder. The edges of the shoulder and the corner between shoulder and sleeve are drawn sharp."

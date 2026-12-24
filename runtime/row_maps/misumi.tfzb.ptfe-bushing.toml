@@ -1,0 +1,9 @@
+# Every configuration row holds the printed row of its d (p.464). d and D are drawn at the middle of their printed limits.
+[[rows]]
+designs = ["tfzb-straight", "tfzb-shoulder"]
+data = "sizes.csv"
+key = "{key}"
+same = true
+[rows.values]
+inner_drawn = 'inner_d + (inner_upper + inner_lower) / 2'
+outer_drawn = 'outer_d + (outer_upper + outer_lower) / 2'
