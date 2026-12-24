@@ -1,4 +1,14 @@
 // MISUMI metal washers KWS of shape D: MISUMI 2019 US catalog p.2320. Sizes are compared in tenths of a millimeter.
+fn tnum(tbl, row, col) {                // a number of a table; a missing one is refused by name
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
+    value.to_float()
+}
 fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
@@ -43,10 +53,9 @@ fn not_a_code(text) {
     let message = "`" + text + "` is not a MISUMI spacers, collars and washers ordering code";
     #{ error: message, loose: true }
 }
-fn limit(key, col) { table("ranges", key, col).to_int() }
 fn on_grid(value, key) {
-    if value < limit(key, "lo") || value > limit(key, "hi") { return false; }
-    rem(value - limit(key, "lo"), limit(key, "step")) == 0
+    if value < tnum("ranges", key, "lo").to_int() || value > tnum("ranges", key, "hi").to_int() { return false; }
+    rem(value - tnum("ranges", key, "lo").to_int(), tnum("ranges", key, "step").to_int()) == 0
 }
 fn half(value) {                        // half of a length in tenths, written in millimeters
     if rem(value, 2) == 0 { return shown(value / 2); }
@@ -56,11 +65,11 @@ fn half(value) {                        // half of a length in tenths, written i
     text + cents.to_string()
 }
 fn neighbors(value, key) {
-    let low = limit(key, "lo");
+    let low = tnum("ranges", key, "lo").to_int();
     if value < low { return shown(low); }
-    if value > limit(key, "hi") { return shown(limit(key, "hi")); }
-    let below = value - rem(value - low, limit(key, "step"));
-    shown(below) + " or " + shown(below + limit(key, "step"))
+    if value > tnum("ranges", key, "hi").to_int() { return shown(tnum("ranges", key, "hi").to_int()); }
+    let below = value - rem(value - low, tnum("ranges", key, "step").to_int());
+    shown(below) + " or " + shown(below + tnum("ranges", key, "step").to_int())
 }
 fn rule_b(d, v, x) {
     if 2 * x < v + 40 { return "shape B needs X at least V/2+2 = " + shown((v + 40) / 2) + " mm"; }
@@ -98,7 +107,7 @@ fn written_form(shape) {
 fn value_problem(d, v, x, t, has_x, text) {
     let p = " (2019 US catalog p.2320)";
     let key = "kws_D_low";
-    if d >= limit("kws_D_high", "lo") { key = "kws_D_high"; }
+    if d >= tnum("ranges", "kws_D_high", "lo").to_int() { key = "kws_D_high"; }
     if !on_grid(d, key) {
         let near = "20.5 or 21";
         if d <= 205 || d >= 210 { near = neighbors(d, key); }
@@ -194,7 +203,7 @@ fn read_kws(typ, parts, text) {
     #{ error: "", row: shape, rest: rest, d: s.d, v: s.v, x: s.x, t: s.t, hard: hard }
 }
 fn middle(upper, lower) {
-    (table("drawing", upper, "value").to_float() + table("drawing", lower, "value").to_float()) / 2.0
+    (tnum("drawing", upper, "value") + tnum("drawing", lower, "value")) / 2.0
 }
 // Reads the code without refusing: #{ error, loose } or the row and the values. The checker gives the same words (src/catalogue.py).
 fn read(code) {

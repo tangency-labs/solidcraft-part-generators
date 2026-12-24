@@ -1,4 +1,14 @@
 // MISUMI hollow collars SGP and STPG: MISUMI 2019 US catalog p.2321. Sizes are compared in tenths of a millimeter.
+fn tnum(tbl, row, col) {                // a number of a table; a missing one is refused by name
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
+    value.to_float()
+}
 fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
@@ -53,8 +63,8 @@ fn read_hollow(typ, parts, text) {
         return bad(message + spelled(items("hollow")));
     }
     let value = tenths(parts[1]);
-    let low = table("hollow", size, "l_min").to_int();
-    let high = table("hollow", size, "l_max").to_int();
+    let low = tnum("hollow", size, "l_min").to_int();
+    let high = tnum("hollow", size, "l_max").to_int();
     if value < 0 || value < 10 * low || value > 10 * high || rem(value, 5) != 0 {
         let message = text + ": L " + parts[1] + " mm is not a length of " + typ + size + ": ";
         message += low.to_string() + ".0 to " + high.to_string() + ".0 mm in 0.5 mm steps (2019 US catalog p.2321)";
