@@ -1,0 +1,43 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:5ab348f874721901ff9e25da87aee136c686213d1ec3d6119d5c31f4c97ed683"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. OPEN: generator.toml line 34 says that the bore is one plain bore of diameter d and names only the seats of the seals. The section and the end views of p.465 also show both mouths of the housing wider than d, as wide as the outside of the resin bushing, without a size. That simplification is not named under not_guaranteed. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "465: all five d agree cell by cell with the merged cells. H is the flange diameter, T the flange, L the overall length with the flange, L1 the h7 length from the back of the flange, S the length between the two seal grooves, d2 by t the counterbore, d1 the hole behind it. d ends at the inner of the two circles about the axis. The recipe uses each letter there in all ten rows; S is not modeled and named. The wider mouths of the housing, which have no letter, are the open point in the method."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "465: L +-0.3; housing relief D -0.1/-0.3 on the sleeve beyond L1; D+6 ends at the two flats of both compact views. The recipe draws the relief 0.2 below D, the middle, and the flats (D+6)/2 from the axis."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "465: the counterbores open to the face of the flange away from the sleeve. JFMA four holes on P.C.D.; JFRA 6 to 12 two holes A apart along the long side; JFRA 16 four holes, A along and F across. The recipe agrees in side, number and direction."
+
+[[holes]]
+codes = 'JFMA\d+'
+holes = 5
+source = "S1"
+page = "465"
+note = "four counterbored mounting holes and the shaft bore, which is one hole with its seal grooves"
+
+[[holes]]
+codes = 'JFRA(6|8|10|12)'
+holes = 3
+source = "S1"
+page = "465"
+note = "view d 6 to 12: two counterbored mounting holes and the shaft bore"
+
+[[holes]]
+codes = 'JFRA16'
+holes = 5
+source = "S1"
+page = "465"
+note = "view d 16: four counterbored mounting holes and the shaft bore"
