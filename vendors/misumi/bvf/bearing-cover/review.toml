@@ -1,0 +1,60 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
+sources_hash = "sha256:79e9b085f6dd5300e3d764fac5ff6d0cf0b0f21db791a9593abd7e9269061065"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and every table value and the end of every extension line were written down before any file of the generator except sources.toml was opened. A script then compared that reading with data/cover.csv and data/plate.csv (319 cells) and with the configuration rows of all six recipes (1169 values): no difference. The recipes, their suppression rules, the code readers and the checker were read by eye against the drawings. Not checked: nothing was built or measured in SolidCraft, no repository check and no test was run, and the material texts were compared by eye only."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1058: all 7 rows agree, merged cells included. D (h7) ends at the pilot, which stands 2 above the inner flange face; D2 at the flange; T at both flange faces without the pilot. d3 with t2 is the counterbore in the outer face, d4 goes through. Standard: dh is the recess that opens at the pilot end, d2 the bore behind it in the outer face. With seal: S1 with St opens in the outer face, dh opens at the pilot end, S2 joins them; d5 and d6 are the inside and outside of the gasket groove in the inner flange face, d6 in parentheses the outside of the gasket. The two recipes cut each on that side."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1059: all 23 rows agree. H is the round flange and the circle through the corners of the square one, W the distance across the flats. d1 with h (=d) is the counterbore in the outer face, d goes through. D (h7) and S are the pilot on the other face, S from the flange face to the pilot end. V +0.1/+0.3 is the bore right through. The holes stand on the diagonals, away from the flats. The recipes do the same."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1058: 2 is the pilot height, 3 the web from the outer face to the dh recess (so the recess is T-1 deep), 1 the depth of the dh recess with seal, 0.8 the gasket groove, 1 the gasket. 1059: C0.5 points at both rims at H and at the outer edge of the pilot end; max R0.5 at the foot of the pilot. The V bore has no chamfer on the page and none in the recipe. p.1058 prints no chamfer and the recipe draws none. That max R0.5 and the edges of the four flats are drawn sharp is named in not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1059 Alterations: 3 <= FC <= T-1 in 1 mm steps, so 3-4, 3-5, 3-6 and 3-7 for T 5, 6, 7 and 8. In both small figures FC runs from the face toward the bearing (for a pilot type from the pilot end) to the bottom of the hole, with R0.5 in the corner at the bottom; the outer face stays closed. The recipes do this. MXC gives six holes 60 degrees apart, two of them on one center line, and only on round flanges. NC leaves a through hole d. The order FC, MXC, NC is the printed one."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1058 and 1059: 15 types with material and surface agree, dashes included: no BVFC or BVIC in plain 1045, no BVFSA, no BVFCA. No type and no size is accepted that the page does not offer."
+
+[[holes]]
+codes = 'BVFCC[MS]?[0-9]+'
+holes = 5
+source = "S1"
+page = "1058"
+note = "four through holes d4, each with a counterbore d3 in the outer face, and the stepped center bore (d2 and the dh recess, one axis)"
+
+[[holes]]
+codes = 'BVFPC[MS]?[0-9]+'
+holes = 10
+source = "S1"
+page = "1058"
+note = "cover: four counterbored holes d4 and the stepped center bore (S1, S2, dh, one axis); included gasket, a body of its own: four holes d4 and its round opening d5. The gasket groove is a ring, not a hole. The oil seal and the screws are loose parts"
+
+[[holes]]
+codes = 'BV(FC[MS]|FSM?|IC[MA]|IS[MA]?)[0-9]+(-FC[0-9])?(-NC)?'
+holes = 5
+source = "S1"
+page = "1059"
+note = "four through holes d, with a counterbore d1 unless NC is ordered, and the center bore V, through or blind with FC"
+
+[[holes]]
+codes = 'BV(FC[MS]|IC[MA])[0-9]+(-FC[0-9])?-MXC(-NC)?'
+holes = 7
+source = "S1"
+page = "1059"
+note = "MXC: six through holes d instead of four, and the center bore V, through or blind with FC"

@@ -11,12 +11,12 @@ pp.2178 and 2179 (file 2019_US_2178). Every data row in `data/` cites it. Not ma
 | DIN rail, 31 mm installation surface, for M4 or M5 | `DNR314-<L>`, `DNR315-<L>` | `DNR314-1000`, `DNR315-1000` |
 | C-shaped sensor rail | `SERCC-<L>` | L 200, 300, 500 |
 | Simple strip bracket, round holes or slots | the type alone | `EYST`, `EYSTE` |
-| Grounding block with 3, 6 or 12 tapped holes | `ETB3-<M>`, `ETB6-<M>`, `ETB12-<M>` | M 4, 5, 6 |
+| Grounding block with 6 or 12 tapped holes | `ETB6-<M>`, `ETB12-<M>` | M 4, 5, 6 |
 
 **Not made: DIN rails of L 100, 150 and 200.** The page sells them and says they are cut at random positions, so nobody can say where their
 slots lie. Their codes are refused with that reason and the code that is made.
 
-Any other code is refused with the reason, in the same words from SolidCraft and from the checker. A missing hyphen (`ETB34`) or a
+Any other code is refused with the reason, in the same words from SolidCraft and from the checker. A missing hyphen (`ETB64`) or a
 written letter (`DNR314-L1000`) is answered with the code it stands for.
 
 ## What is modeled
@@ -30,8 +30,8 @@ Every part lies along the X axis from x = 0 and is centered on y = 0; its mounti
 - **Sensor rail.** Printed and checked: 15 x 8, the 1 mm back wall, the 6 mm opening (15 less 4.5 on each side), slot size and pitch. Scaled and never
   checked: side walls, lips, and the place of the first slot, 16.5 mm from the rail end. The far end cuts the last slot open, as drawn.
 - **Strip brackets.** Every size is printed and checked, with the volume. They are drawn flat; the page says they can be bent where needed.
-- **Grounding blocks.** Every size is printed and checked, with the volume: the two 3 mm chamfers on the front face, the d holes, and the M threads through
-  the full 6 mm. Only the tap drill is approximate.
+- **Grounding blocks.** `ETB3` is refused: the page shows it from the front only and prints no thickness. For `ETB6` and `ETB12` every size is printed and checked, with the volume: the two 3 mm chamfers on the front face, the d holes, and the M threads through
+  the full 6 mm. Only the tap drill is approximate; that the d holes go through is taken from their open circles.
 
 Material and surface treatment are stated and never checked.
 
@@ -43,7 +43,7 @@ Material and surface treatment are stated and never checked.
 | `dnr-rail-31` | DNR314, DNR315 |
 | `dnr-sensor-rail` | SERCC |
 | `dnr-strip-bracket` | EYST, EYSTE |
-| `dnr-grounding-block` | ETB3, ETB6 |
+| `dnr-grounding-block` | ETB6 |
 | `dnr-grounding-block-double` | ETB12 |
 
 The six designs share one code reader; each has its own types table.

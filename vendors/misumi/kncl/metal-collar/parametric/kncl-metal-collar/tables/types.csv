@@ -12,25 +12,25 @@ NCLA,plain,configurable,2017 aluminum alloy,clear anodize,none printed,0/-0.1 mm
 AASC,plain,configurable,2017 aluminum alloy,clear anodize,none printed,+0.01/-0.01 mm,600,none,none,2324
 NCLSS,plain,configurable,420 stainless steel,none printed,none printed,0/-0.1 mm,600,none,none,2324
 SASC,plain,configurable,420 stainless steel,none printed,none printed,+0.01/-0.01 mm,600,none,none,2324
-NCLCH,lettered,configurable,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0/-0.1 mm,600,none,none,2325
-ASH,lettered,configurable,1045 carbon steel or equivalent,none printed,45 to 50 HRC,+0.01/-0.01 mm,600,none,none,2325
-NCLBH,lettered,configurable,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0/-0.1 mm,600,none,none,2325
-ASC,lettered,configurable,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,+0.01/-0.01 mm,600,none,none,2325
-NCLMH,lettered,configurable,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0/-0.1 mm,600,none,none,2325
-PASC,lettered,configurable,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,+0.01/-0.01 mm,600,none,none,2325
-NCLSSH,lettered,configurable,440C or 420 stainless steel,none printed,45 to 50 HRC,0/-0.1 mm,600,none,none,2325
-SASCH,lettered,configurable,440C or 420 stainless steel,none printed,45 to 50 HRC,+0.01/-0.01 mm,600,none,none,2325
-FNCLCH,lettered,free,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0/-0.1 mm,1000,none,none,2325
-FAS,lettered,free,1045 carbon steel or equivalent,none printed,45 to 50 HRC,+0.01/-0.01 mm,500,none,none,2325
-FNCLBH,lettered,free,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0/-0.1 mm,1000,none,none,2325
-FASC,lettered,free,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,+0.01/-0.01 mm,500,none,none,2325
-FNCLMH,lettered,free,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0/-0.1 mm,1000,none,none,2325
-FPASC,lettered,free,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,+0.01/-0.01 mm,500,none,none,2325
-FNCSK,lettered,free,O1 tool steel,none printed,55 HRC or more,0/-0.1 mm,750,o1,none,2325
-FASK,lettered,free,O1 tool steel,none printed,55 HRC or more,+0.01/-0.01 mm,500,o1,none,2325
-FNCSKB,lettered,free,O1 tool steel,black oxide,55 HRC or more,0/-0.1 mm,750,o1,none,2325
-FASKB,lettered,free,O1 tool steel,black oxide,55 HRC or more,+0.01/-0.01 mm,500,o1,none,2325
-FNCSKM,lettered,free,O1 tool steel,electroless nickel plating,55 HRC or more,0/-0.1 mm,750,o1,none,2325
-FASKM,lettered,free,O1 tool steel,electroless nickel plating,55 HRC or more,+0.01/-0.01 mm,500,o1,none,2325
-FNCLSH,lettered,free,440C or 420 stainless steel,none printed,45 to 50 HRC,0/-0.1 mm,1000,none,none,2325
-FSASCH,lettered,free,440C or 420 stainless steel,none printed,45 to 50 HRC,+0.01/-0.01 mm,500,none,none,2325
+NCLCH,lettered,configurable,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0/-0.1 mm,600,none,none,2325
+ASH,lettered,configurable,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,+0.01/-0.01 mm,600,none,none,2325
+NCLBH,lettered,configurable,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0/-0.1 mm,600,none,none,2325
+ASC,lettered,configurable,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,+0.01/-0.01 mm,600,none,none,2325
+NCLMH,lettered,configurable,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0/-0.1 mm,600,none,none,2325
+PASC,lettered,configurable,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,+0.01/-0.01 mm,600,none,none,2325
+NCLSSH,lettered,configurable,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0/-0.1 mm,600,none,none,2325
+SASCH,lettered,configurable,440C or 420 stainless steel,none printed,45 to 50 HRC min.,+0.01/-0.01 mm,600,none,none,2325
+FNCLCH,lettered,free,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0/-0.1 mm,1000,none,none,2325
+FAS,lettered,free,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,+0.01/-0.01 mm,500,none,none,2325
+FNCLBH,lettered,free,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0/-0.1 mm,1000,none,none,2325
+FASC,lettered,free,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,+0.01/-0.01 mm,500,none,none,2325
+FNCLMH,lettered,free,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0/-0.1 mm,1000,none,none,2325
+FPASC,lettered,free,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,+0.01/-0.01 mm,500,none,none,2325
+FNCSK,lettered,free,O1 tool steel,none printed,55 HRC min.,0/-0.1 mm,750,o1,none,2325
+FASK,lettered,free,O1 tool steel,none printed,55 HRC min.,+0.01/-0.01 mm,500,o1,none,2325
+FNCSKB,lettered,free,O1 tool steel,black oxide,55 HRC min.,0/-0.1 mm,750,o1,none,2325
+FASKB,lettered,free,O1 tool steel,black oxide,55 HRC min.,+0.01/-0.01 mm,500,o1,none,2325
+FNCSKM,lettered,free,O1 tool steel,electroless nickel plating,55 HRC min.,0/-0.1 mm,750,o1,none,2325
+FASKM,lettered,free,O1 tool steel,electroless nickel plating,55 HRC min.,+0.01/-0.01 mm,500,o1,none,2325
+FNCLSH,lettered,free,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0/-0.1 mm,1000,none,none,2325
+FSASCH,lettered,free,440C or 420 stainless steel,none printed,45 to 50 HRC min.,+0.01/-0.01 mm,500,none,none,2325

@@ -36,6 +36,8 @@ A sleeve along the X axis, the first end face at x = 0.
   with a wall under 3 mm is refused.
 - Between L 50.0 and 50.5 no wall limit is printed; the stricter one is used.
 - The tables with listed sizes offer thin long sleeves (V 8, D 10, L 100) and print no wall limit beside them; they are offered as printed.
+- Hardened 1045 carbon steel may be under 45 HRC, depending on thickness and length; the page names no size for that.
+- "Not available for FSASCH" on p.2325 does not say what is meant. It is read as D 61 to 100, which are refused for `FSASCH` anyway.
 - `NCLC` and `ACSC` stand in the 304 stainless steel cell of p.2324; the material is stated that way.
 
 ## Other generators

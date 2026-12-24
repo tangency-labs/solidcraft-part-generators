@@ -31,4 +31,4 @@ threaded body, and `Ball` or `Head`, the part that presses.
   the teeth stand beyond L on the page, without a size, and are left out.
 - **Approximate:** neck diameter, head length and neck length of the long-lock screws are scaled from the drawing.
 - **Left out:** the thread's pitch and end chamfers, the drill cone of the socket, everything inside the body behind a flattened ball or a
-  long-lock head, and the white polyacetal cap that comes with `BALTAN` (its bore is not printed).
+  long-lock head, and the white polyacetal cap that comes with `BALTAN` (the diameter of its recess is not printed).

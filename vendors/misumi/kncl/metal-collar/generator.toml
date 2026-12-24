@@ -58,5 +58,7 @@ not_guaranteed = [
   "The bore edges are drawn sharp, as on the page; the leader of 4-C points at an outer edge, and the four corners of the side view are the two outer edges.",
   "The first list of wall limits on p.2325 names no material, so it is applied to the O1 tool steel types as well as their own list. For L 50.1 to 50.4 the page prints no limit; the one from 50.5 is applied.",
   "The page prints no wall limit beside the table of fixed sizes, so every size and length of that table is offered as printed.",
+  "Hardened 1045 carbon steel: the page says the hardness may be under 45 HRC, depending on thickness and length. No size is named there.",
+  "FSASCH: a note under the table of largest D on p.2325 says Not available for FSASCH without saying what. It is taken to mean the D from 61 to 100, which are refused for this type anyway (assumption).",
   "Material is stated as printed: the page gives 304 stainless steel for NCLC and ACSC. Surface treatment, hardness and surface roughness are stated or left out and never checked. The page prints no weight, so there is no mass check."
 ]

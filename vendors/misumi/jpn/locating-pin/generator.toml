@@ -50,7 +50,7 @@ part_type = { choices = ["JPN", "GJPN", "SJPN", "HJPN", "CJPN", "FPN", "GFPN", "
 
 [guarantee]
 not_guaranteed = [
-  "Not drawn, because the page prints no size for them: the relief at the shoulder, the chamfer on the threaded end, the center holes in both ends and the identification groove of the 440C/420 pins.",
+  "Not drawn, because the page prints no size for them: the relief at the shoulder, the chamfer on the threaded end, the center hole in the tip of the head and the identification groove of the 440C/420 pins.",
   "The incomplete thread is not drawn. Where L is under two pitches the page counts two pitches of incomplete thread in ML, so the drawn thread ends two pitches before ML; the coarse pitch is from p.2429 of the same catalog.",
   "D, P, L, B, ML and m are drawn at their nominal values. Tolerances (D g6, P 0/-0.01, L -0.1/-0.3, B +0.3/0), concentricity and surface roughness are text and do not change the shape.",
   "The diamond lands face +Z and -Z and the wrench flats face +Y and -Y; the page fixes no direction. The land width W and the 60 degrees between the flats are reference values on the page.",

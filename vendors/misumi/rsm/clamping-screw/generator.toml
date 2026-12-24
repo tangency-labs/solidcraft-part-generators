@@ -69,6 +69,6 @@ not_guaranteed = [
   "Serration type: L and S2 end at the tooth roots on the page. The teeth stand beyond that and are drawn without a size, so they are left out: the real screw is longer than L by the tooth height.",
   "Long-lock screws: the neck diameter (2.6, 3.6, 4.6 mm; BALTAN 2.3, 3.2, 4 mm), the head length of BALTAR and SALTAR (2.2, 2.9, 3.5 mm) and the neck length of BALTAN (1.5 mm) are not printed; they are scaled from the drawing against every printed length of the same figure, the smallest result rounded down to 0.1 mm (appearance, approximate).",
   "Long-lock screws: the ball and the shank inside the body are not modeled; (F) is a reference dimension on the page.",
-  "BALTAN: the loose polyacetal cap (D by S, 3 mm deep) that comes with it is not modeled, because the diameter of its bore is not printed.",
+  "BALTAN: the loose polyacetal cap (D by S, 3 mm deep) that comes with it is not modeled, because the diameter of its recess is not printed.",
   "Withstand load, mass, hardness, tolerances and the 9 degree tilt limit are not modeled."
 ]

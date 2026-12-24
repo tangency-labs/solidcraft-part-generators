@@ -1,0 +1,69 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
+sources_hash = "sha256:05dcd9b7b163f42f5dcc81ab747aecda326673be8ea9055a97a9e463cf89b25d"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and the size tables, notes and drawings were written down before any file of the generator except sources.toml was opened. A script then compared that reading of the V, D and L tables with data/sizes.csv and the reader's tables/bores.csv: no difference. The other data files, the recipe, both code readers and the checker were read by eye. Every size and the shape agree; two printed notes are missing or shortened (rows 1 and 5). Not checked: nothing was built or measured in SolidCraft, and no repository check and no test was run."
+
+[[row]]
+id = 1
+verdict = "disagree"
+note = "2324 and 2325: all 35 types agree in grade, material and surface; the 304 cell does span KNCLSS, NCLC and ACSC. The hardness does not: the page prints 45~50 HRC min. for the 1045 and 440C or 420 types, data/types.csv lines 15 to 28, 35 and 36 say 45 to 50 HRC and drop min., while lines 29 to 34 turn 55 HRC min. into 55 HRC or more. The note below the type table, that hardened 1045 may be under 45 HRC depending on thickness and length, is nowhere in the generator, though the hardness goes into the part's properties."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2324: 62 V-D pairs, read from the position under each column, and the seven lengths agree."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2324 and 2325: 97 pairs agree; L 10 to 16 for V 2, 10 to 50 for V 3 to 6, 10 to 100 from V 8. Both pages give the same pairs. (15) and (16) stand in parentheses without a note on p.2324 and plain on p.2325; offering them for V 8, 10 and 12 is right."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2325: V 2.0, 2.6 and 3.0 to 90.0 in 0.5 steps, D 4.0 to 20.0 in 0.5 and 21 to 100 in 1 mm steps, L 10.0 to 100.0 in 0.1 mm steps."
+
+[[row]]
+id = 5
+verdict = "disagree"
+note = "2325: the three largest D (100, 75, 50) agree with the second and third note. The first note under the same table, Not available for FSASCH, is left out: it does not say what is not available. It most likely belongs to the asterisk at D 61-80 and 81-100, which FSASCH is refused for anyway, but that is a guess. generator.toml offers FSASCH in every V and L up to D 50 and not_guaranteed says nothing about the note."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2325: (D-V)/2 at least 1 up to L 50.0 and at least 3 from L 50.5; O1 tool steel V at most D-2, D-4, D-6, D-8, D-10 by D. Written as D-V: 2 and 6, and 2, 4, 6, 8, 10. L 50.1 to 50.4 and the use of the first list for O1 are named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2324 and 2325: V ends at the dashed lines of the bore, which run through; D at the outside; L at both end faces. The limits agree. The recipe turns that profile around X, bore V+0.2, the middle of the limits, named in not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2324 and 2325: the leader of 4-C ends at an outer corner of the side view, which has four: the outer edge at both ends. C0.1 to 0.2 up to D 16, C0.5 or less above (p.2324 says from 20, p.2325 from 16.5; no listed D lies between). The recipe cuts both outer edges and leaves the bore edges sharp."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2324 and 2325: 0.2 and 0.5 are the largest printed values, and not_guaranteed says so. At the thinnest wall (1 mm less 0.1 for the bore) the end face keeps 0.7 or 0.4 mm."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "2324 and 2325: KNCLB3-5-10, NCLB3-5-10.5, NCLCH-V6-D12-L25.5, FNCLCH-V10.5-D19.5-L50.5 and FNCLBH-V10.5-D30-L30.5-VKC are read as printed."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "2325: D 6 to 40, V 3 or more, L 40 or less, L at most V x 4 under V 5 and V x 3 from V 5, D-V at least 3, 4, 5, 6 for D up to 15, 18, 20, 40. Both readers do this. The page prints H7 without numbers; drawing V is named in not_guaranteed."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2324 and 2325"
+note = "one bore V through the collar"

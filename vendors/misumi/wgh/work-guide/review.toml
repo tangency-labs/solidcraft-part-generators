@@ -4,7 +4,7 @@ author = "generator author"
 date = "2026-12-24"
 commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
 sources_hash = "sha256:2a6e12c5824a00708008ff15937b0c84c460bca25f03914ce725319f2fce2af4"
-method = "The catalog PDF was downloaded again (same sha256 as sources.toml), rendered large, and every table value and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the four recipes and the size tables of the readers: every number agrees. The recipes and the checker were read by eye against the drawings, and there three shapes are wrong (rows 1, 3 and 4). Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, and the generator's tests were not run. The errors were found by reading the coordinates."
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), rendered large, and every table value and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the four recipes and the size tables of the readers: every number agrees. The recipes and the checker were read by eye against the drawings, and there three shapes are wrong (rows 1, 3 and 4). Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, and the generator's tests were not run. The errors were found by reading the coordinates. Second pass: both pages rendered and read again, the recipe rows compared with data/ by script again, and the three errors worked out again from the recipe's coordinates."
 
 [[row]]
 id = 1
@@ -44,7 +44,7 @@ note = "1724 and 1725: the printed examples are read in the order A, H, T."
 [[row]]
 id = 8
 verdict = "agree"
-note = "1725: T has its lines at the foot only. The upright has no letter, and it is drawn thinner in the side view than in the plan view. Leaving the nine WGN types out is right."
+note = "1725: T has its lines at the foot only. The upright has no letter, and it is drawn thinner in the side view than in the plan view (5.3 against 6.1 PDF points, the foot 5.7). Leaving the nine WGN types out is right."
 
 [[holes]]
 codes = 'WGH.+'

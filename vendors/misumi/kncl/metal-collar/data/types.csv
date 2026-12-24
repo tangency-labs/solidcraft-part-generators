@@ -12,25 +12,25 @@ NCLA,plain,configurable,standard,2017 aluminum alloy,clear anodize,none printed,
 AASC,plain,configurable,precision,2017 aluminum alloy,clear anodize,none printed,0.01,-0.01,60,none,none,S1,2324,published
 NCLSS,plain,configurable,standard,420 stainless steel,none printed,none printed,0,-0.1,60,none,none,S1,2324,published
 SASC,plain,configurable,precision,420 stainless steel,none printed,none printed,0.01,-0.01,60,none,none,S1,2324,published
-NCLCH,lettered,configurable,standard,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0,-0.1,60,none,none,S1,2325,published
-ASH,lettered,configurable,precision,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0.01,-0.01,60,none,none,S1,2325,published
-NCLBH,lettered,configurable,standard,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0,-0.1,60,none,none,S1,2325,published
-ASC,lettered,configurable,precision,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0.01,-0.01,60,none,none,S1,2325,published
-NCLMH,lettered,configurable,standard,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0,-0.1,60,none,none,S1,2325,published
-PASC,lettered,configurable,precision,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0.01,-0.01,60,none,none,S1,2325,published
-NCLSSH,lettered,configurable,standard,440C or 420 stainless steel,none printed,45 to 50 HRC,0,-0.1,60,none,none,S1,2325,published
-SASCH,lettered,configurable,precision,440C or 420 stainless steel,none printed,45 to 50 HRC,0.01,-0.01,60,none,none,S1,2325,published
-FNCLCH,lettered,free,standard,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0,-0.1,100,none,none,S1,2325,published
-FAS,lettered,free,precision,1045 carbon steel or equivalent,none printed,45 to 50 HRC,0.01,-0.01,50,none,none,S1,2325,published
-FNCLBH,lettered,free,standard,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0,-0.1,100,none,none,S1,2325,published
-FASC,lettered,free,precision,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,0.01,-0.01,50,none,none,S1,2325,published
-FNCLMH,lettered,free,standard,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0,-0.1,100,none,none,S1,2325,published
-FPASC,lettered,free,precision,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,0.01,-0.01,50,none,none,S1,2325,published
-FNCSK,lettered,free,standard,O1 tool steel,none printed,55 HRC or more,0,-0.1,75,o1,none,S1,2325,published
-FASK,lettered,free,precision,O1 tool steel,none printed,55 HRC or more,0.01,-0.01,50,o1,none,S1,2325,published
-FNCSKB,lettered,free,standard,O1 tool steel,black oxide,55 HRC or more,0,-0.1,75,o1,none,S1,2325,published
-FASKB,lettered,free,precision,O1 tool steel,black oxide,55 HRC or more,0.01,-0.01,50,o1,none,S1,2325,published
-FNCSKM,lettered,free,standard,O1 tool steel,electroless nickel plating,55 HRC or more,0,-0.1,75,o1,none,S1,2325,published
-FASKM,lettered,free,precision,O1 tool steel,electroless nickel plating,55 HRC or more,0.01,-0.01,50,o1,none,S1,2325,published
-FNCLSH,lettered,free,standard,440C or 420 stainless steel,none printed,45 to 50 HRC,0,-0.1,100,none,none,S1,2325,published
-FSASCH,lettered,free,precision,440C or 420 stainless steel,none printed,45 to 50 HRC,0.01,-0.01,50,none,none,S1,2325,published
+NCLCH,lettered,configurable,standard,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0,-0.1,60,none,none,S1,2325,published
+ASH,lettered,configurable,precision,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0.01,-0.01,60,none,none,S1,2325,published
+NCLBH,lettered,configurable,standard,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0,-0.1,60,none,none,S1,2325,published
+ASC,lettered,configurable,precision,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0.01,-0.01,60,none,none,S1,2325,published
+NCLMH,lettered,configurable,standard,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0,-0.1,60,none,none,S1,2325,published
+PASC,lettered,configurable,precision,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0.01,-0.01,60,none,none,S1,2325,published
+NCLSSH,lettered,configurable,standard,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0,-0.1,60,none,none,S1,2325,published
+SASCH,lettered,configurable,precision,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0.01,-0.01,60,none,none,S1,2325,published
+FNCLCH,lettered,free,standard,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0,-0.1,100,none,none,S1,2325,published
+FAS,lettered,free,precision,1045 carbon steel or equivalent,none printed,45 to 50 HRC min.,0.01,-0.01,50,none,none,S1,2325,published
+FNCLBH,lettered,free,standard,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0,-0.1,100,none,none,S1,2325,published
+FASC,lettered,free,precision,1045 carbon steel or equivalent,black oxide,45 to 50 HRC min.,0.01,-0.01,50,none,none,S1,2325,published
+FNCLMH,lettered,free,standard,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0,-0.1,100,none,none,S1,2325,published
+FPASC,lettered,free,precision,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC min.,0.01,-0.01,50,none,none,S1,2325,published
+FNCSK,lettered,free,standard,O1 tool steel,none printed,55 HRC min.,0,-0.1,75,o1,none,S1,2325,published
+FASK,lettered,free,precision,O1 tool steel,none printed,55 HRC min.,0.01,-0.01,50,o1,none,S1,2325,published
+FNCSKB,lettered,free,standard,O1 tool steel,black oxide,55 HRC min.,0,-0.1,75,o1,none,S1,2325,published
+FASKB,lettered,free,precision,O1 tool steel,black oxide,55 HRC min.,0.01,-0.01,50,o1,none,S1,2325,published
+FNCSKM,lettered,free,standard,O1 tool steel,electroless nickel plating,55 HRC min.,0,-0.1,75,o1,none,S1,2325,published
+FASKM,lettered,free,precision,O1 tool steel,electroless nickel plating,55 HRC min.,0.01,-0.01,50,o1,none,S1,2325,published
+FNCLSH,lettered,free,standard,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0,-0.1,100,none,none,S1,2325,published
+FSASCH,lettered,free,precision,440C or 420 stainless steel,none printed,45 to 50 HRC min.,0.01,-0.01,50,none,none,S1,2325,published

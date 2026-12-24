@@ -58,12 +58,12 @@ negative_examples = ["EYST-200", "EYSTX"]
 [[declares.matches]]
 id         = "grounding-block"
 generator  = "dnr-grounding-block"
-pattern    = '^(?P<type>ETB[36])-(?P<size>[456])$'
+pattern    = '^(?P<type>ETB6)-(?P<size>[456])$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", size_code = "{size}" }
-examples          = ["ETB3-4", "ETB6-6"]
-negative_examples = ["ETB3", "ETB3-8", "ETB12-4"]
+examples          = ["ETB6-4", "ETB6-6"]
+negative_examples = ["ETB3-4", "ETB6-8", "ETB12-4"]
 
 [[declares.matches]]
 id         = "grounding-block-double"
@@ -85,6 +85,8 @@ not_guaranteed = [
   "DIN rails of L 100, 150 and 200 mm are not made: the page says they are cut at random positions, so the places of their slots are not defined.",
   "Sensor rail SERCC: the thickness of the side walls and of the lips and the place of the first slot from the rail end are scaled from the drawing. Do not drill by the slots' distance from the end. The inside corners are drawn sharp, inside the printed R0.5 or less.",
   "Strip brackets: the corners are drawn as the 1 mm chamfer their label C1 names; the drawing itself shows them slightly round. The strips are drawn flat; the page says they can be bent where needed.",
+  "Grounding block ETB3 is not made: the page shows it from the front only and prints no thickness for it.",
+  "Grounding blocks: the d holes are drawn as open circles without a depth; they are taken as through holes (assumption).",
   "Grounding blocks: the thread is the coarse thread of its size; the page prints M only. The tap drill bore is approximate.",
   "Material and surface treatment are stated as printed and never checked. The page prints no weight, so there is no mass check."
 ]

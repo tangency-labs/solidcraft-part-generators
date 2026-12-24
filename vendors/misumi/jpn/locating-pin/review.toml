@@ -8,8 +8,8 @@ method = "Pages 1548 and 1549 rendered large and every printed letter written do
 
 [[row]]
 id = 1
-verdict = "agree"
-note = "1548: all 15 types with material, surface treatment and hardness agree. BB is printed for JPN, SJPN and CJPN only."
+verdict = "disagree"
+note = "1548: all 15 types, materials, surface treatments and shapes agree; BB is printed for JPN, SJPN and CJPN only. The hardness of GJPN, GFPN and GFPNL is not complete in data/types.csv: the page prints 50-55 HRC and, below it, a plating hardness of 750 HV min.; only the first is there. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
 
 [[row]]
 id = 2
@@ -49,7 +49,7 @@ note = "1548: the note says so. The drawn thread ends two pitches before ML when
 [[row]]
 id = 9
 verdict = "agree"
-note = "2429: all nine pitches agree. The cited file is not the newest: 2019_US_2428_001.pdf exists and prints the same pitches."
+note = "2429: all nine pitches agree. The cited file is not the newest edition, which docs/review.md asks for: 2019_US_2428_001.pdf exists and prints the same nine pitches."
 
 [[row]]
 id = 10
@@ -59,7 +59,7 @@ note = "1549: 10 runs from the underside of the head along the head, SC is the w
 [[row]]
 id = 11
 verdict = "agree"
-note = "1548: the tip diameter is not printed; it follows from P, m and the 15 degrees."
+note = "1548: the tip diameter is not printed; it follows from P, m and the 15 degrees. Not_guaranteed in generator.toml speaks of center holes in both ends; the page shows one, in the head tip."
 
 [[holes]]
 codes = '[A-Z]*PNBB[0-9].*'
