@@ -1,0 +1,60 @@
+id = "misumi.fxhb.cantilever-shaft"
+name = "MISUMI cantilever shafts, bolt mount, with tapped end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXHB12-20-F30-MA6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXHB", "FXJB", "LXHB"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "bolt mount shaft", "tapped mount", "tapped end"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxhb-standard"
+generator  = "fxhb-standard"
+pattern    = '^(?P<type>FXHB|PFXHB|SFXHB|PHFXHB)(?P<rest>\d+A?-\d+-F\d+-MA\d+(?:-YKC|-WSC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXHB6-20-F30-MA3", "SFXHB17-16-F25-MA10-APC", "FXHB25-50-F32-MA10-YKC-APC"]
+negative_examples = ["FXHB6-20", "FXJB6-20-F30-MA3", "FXHB6-20-F30-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxhb-stepped"
+generator  = "fxhb-stepped"
+pattern    = '^(?P<type>FXJB|PFXJB|SFXJB)(?P<rest>\d+A?-\d+-F\d+-MA\d+(?:-YKC|-WSC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXJB6-7-F100-MA3", "FXJB17-20-F30-MA6-WSC", "FXJB12-24-F18-MA6"]
+negative_examples = ["SFXJB6-7", "LXHB6-7-F100-MA3", "SFXJB6-7-F100-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxhb-hex"
+generator  = "fxhb-hex"
+pattern    = '^(?P<type>LXHB|PLXHB|SLXHB)(?P<rest>\d+A?-\d+-F\d+-MA\d+(?:-YKC|-APC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["PLXHB6-16-F25-MA3-APC", "SLXHB17-30-F35-MA10-APC", "LXHB30A-20-F30-MA8"]
+negative_examples = ["PLXHB6-16", "FXHB6-16-F25-MA3-APC", "PLXHB6-16-F25-MA3-APC-LKC"]
+
+[inputs]
+part_type = { choices = ["FXHB", "PFXHB", "SFXHB", "PHFXHB", "FXJB", "PFXJB", "SFXJB", "LXHB", "PLXHB", "SLXHB"] }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic: no helix is cut. The bores have a tap drill size that the page does not print, and flat bottoms: the drawn drill points have no size.",
+  "The drawing shows the drilled hole a little deeper than the thread of a tapped hole and prints no depth for it: the bore ends with the thread, at MA x 2 and M x 1.5. On p.929 the note \"When the pilot hole interferes, it goes through\" is therefore not modeled.",
+  "The least wall t is printed per D and M without the A sizes; it is applied by M.",
+  "With APC the hole depth is taken from the face of the added pilot, as the alteration figure draws it; the figure dimensions no depth. R0.5 at its root is left out.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, hardness, material and mass are stated or left out and never checked."
+]

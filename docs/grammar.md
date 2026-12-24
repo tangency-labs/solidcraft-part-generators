@@ -1050,3 +1050,17 @@ Refused: every other alteration.
 | options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.927 |
 
 Refused: SET, FW, MM and YC, and APC on 8A or when the hole goes through, and every other alteration.
+
+## misumi.fxhb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-MA<size>[-YKC][-WSC][-APC]`, for example `FXJB12-24-F18-MA6` or `FXHB25-50-F32-MA10-YKC-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXHB, PFXHB, SFXHB, PHFXHB; stepped FXJB, PFXJB, SFXJB; hex LXHB, PLXHB, SLXHB | pp.928-929 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row, and Y + F - MA x 2 at least the printed t | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.929 |
+
+Refused: the page's example FXHB20-17-F25-MA10 (its t is 22, the table asks for 25), and every other alteration.
