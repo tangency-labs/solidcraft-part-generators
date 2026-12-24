@@ -924,3 +924,13 @@ Refused: any other nominal or T (the refusal names the printed list), and a code
 | alteration | MC (oil groove) | p.384 Part Number Alterations |
 
 Refused: any other No., L or alteration, each with the printed list or range.
+
+## misumi.lmst.fixing-plate
+
+`LMST{dr}`, for example `LMST16`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| dr | 5, 6, 8, 10, 12, 13, 16, 20, 25, 30 | p.384 table |
+
+Refused: any other dr, with the printed list.

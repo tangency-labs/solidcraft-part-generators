@@ -1,0 +1,16 @@
+# Every printed size; LMST16 is the part number example of the page (2019 US p.384).
+LMST5
+LMST6
+LMST8
+LMST10
+LMST12
+LMST13
+LMST16
+LMST20
+LMST25
+LMST30
+# Refused, with the reason both readers give.
+!LMST4  # LMST4: dr 4 is not listed (2019 US catalog p.384); listed: 5, 6, 8, 10, 12, 13, 16, 20, 25, 30
+!LMST35  # LMST35: dr 35 is not listed (2019 US catalog p.384); listed: 5, 6, 8, 10, 12, 13, 16, 20, 25, 30
+!LMST16-5  # `LMST16-5` is not a MISUMI LMST linear bushing fixing plate ordering code
+!LMSTM16  # `LMSTM16` is not a MISUMI LMST linear bushing fixing plate ordering code
