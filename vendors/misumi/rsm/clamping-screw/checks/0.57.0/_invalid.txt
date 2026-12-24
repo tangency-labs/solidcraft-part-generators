@@ -1,0 +1,27 @@
+RSM4-10	RSM4-10: L 10 mm is not a listed length for RSM4 (2019 US catalog p.1716); listed: 6.5, 10.5, 16.5
+RSM8-10	RSM8-10: L 10 mm is not a listed length for RSM8 (2019 US catalog p.1716); listed: 11.2, 13.2, 21.2, 26.2, 31.2
+RSU3-16.5	RSU3-16.5: L 16.5 mm is not a listed length for RSU3 (2019 US catalog p.1716); listed: 5.2, 10.2
+RSM2-5.2	RSM2-5.2: RSM is not offered in M2 (2019 US catalog p.1716); offered: M3, M4, M5, M6, M8, M10, M12, M16
+RSU20-50	RSU20-50: RSU is not offered in M20 (2019 US catalog p.1716); offered: M3, M4, M5, M6, M8, M10, M12, M16
+RSM03-5.2	RSM03-5.2: RSM is not offered in M03 (2019 US catalog p.1716); offered: M3, M4, M5, M6, M8, M10, M12, M16
+RSM5-8.60	RSM5-8.60: L 8.60 mm is not a listed length for RSM5 (2019 US catalog p.1716); listed: 8.6, 12.6, 20.6
+FSM3-6	FSM3-6: FSM is not offered in M3 (2019 US catalog p.1716); offered: M4, M5, M6, M8, M10, M12, M16
+FSM8-16	FSM8-16: L 16 mm is not a listed length for FSM8 (2019 US catalog p.1716); listed: 10, 12, 20, 25, 30
+FSM16-16	FSM16-16: L 16 mm is not a listed length for FSM16 (2019 US catalog p.1716); listed: 20, 25, 35, 50
+FSU16-20	FSU16-20: FSU is not offered in M16 (2019 US catalog p.1716); offered: M4, M5, M6, M8, M10, M12; the page offers FSM16-20
+FSU16-50	FSU16-50: FSU is not offered in M16 (2019 US catalog p.1716); offered: M4, M5, M6, M8, M10, M12; the page offers FSM16-50
+FSMB4-10	FSMB4-10: FSMB is not offered in M4 (2019 US catalog p.1717); offered: M6, M8, M10, M12, M16; the page offers FSM4-10
+FSUB5-12	FSUB5-12: FSUB is not offered in M5 (2019 US catalog p.1717); offered: M6, M8, M10, M12, M16; the page offers FSU5-12
+FSMG10-30	FSMG10-30: L 30 mm is not a listed length for FSMG10 (2019 US catalog p.1717); listed: 12, 16, 20, 25, 35
+FSUG6-30	FSUG6-30: L 30 mm is not a listed length for FSUG6 (2019 US catalog p.1717); listed: 10, 16, 20, 25
+BALTAR6-20	BALTAR6-20: L 20 mm is not a listed length for BALTAR6 (2019 US catalog p.1717); listed: 30; the page offers SALTAR6-20
+BALTAR6-50	BALTAR6-50: L 50 mm is not a listed length for BALTAR6 (2019 US catalog p.1717); listed: 30; the page offers BALTAN6-50
+SALTAR8-60	SALTAR8-60: L 60 mm is not a listed length for SALTAR8 (2019 US catalog p.1717); listed: 25, 40; the page offers BALTAN8-60
+BALTAN6-20	BALTAN6-20: L 20 mm is not a listed length for BALTAN6 (2019 US catalog p.1717); listed: 30, 50; the page offers SALTAR6-20
+BALTAN8-25	BALTAN8-25: L 25 mm is not a listed length for BALTAN8 (2019 US catalog p.1717); listed: 40, 60; the page offers SALTAR8-25, BALTAR8-25
+BALTAN10-30	BALTAN10-30: L 30 mm is not a listed length for BALTAN10 (2019 US catalog p.1717); listed: 50, 70; the page offers SALTAR10-30, BALTAR10-30
+BALTAR12-50	BALTAR12-50: BALTAR is not offered in M12 (2019 US catalog p.1717); offered: M6, M8, M10
+SALTAR5-20	SALTAR5-20: SALTAR is not offered in M5 (2019 US catalog p.1717); offered: M6, M8, M10
+RSM410.5	RSM410.5: did you mean RSM4-10.5?
+FSMB616	FSMB616: did you mean FSMB6-16?
+BALTAR630	BALTAR630: did you mean BALTAR6-30?

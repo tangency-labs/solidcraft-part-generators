@@ -1,0 +1,17 @@
+== SJPDC12-16.00
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1586]
+PASS      from X                                                       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to X                                                         spec        40  got    40.0000  +-0.005  [S1 2019 US p.1586]
+PASS      from Y                                                       spec        -8  got    -8.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to Y                                                         spec         8  got     8.0000  +-0.005  [S1 2019 US p.1586]
+PASS      from Z                                                       spec        -8  got    -8.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to Z                                                         spec         8  got     8.0000  +-0.005  [S1 2019 US p.1586]
+PASS      chamfer C on the shank end                                   spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shank D meets the shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shoulder at L, on P                                          spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      chamfer C on the head end                                    spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      volume of the nominal shape                                  spec      6124  got  6124.0113  +-0.12448 [S1 2019 US p.1586] derived from the code's sizes; mm3
+GAP       center holes, identification groove, relief at the shoulder  spec not printed  got          -           [S1 2019 US p.1586] no size on the page: not drawn, never checked
+PASS      threads                                                      spec         0  got          0           [S1 2019 US p.1586]
+GAP       number of holes, counted on the page                         spec         0  got          -           [S1 p.1586] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

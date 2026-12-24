@@ -1,0 +1,13 @@
+== KDGMS16-50-0
+PASS      one closed body                             spec         1  got          1           [S1 2019 US p.2166]
+PASS      L, low X side                               spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      L, high X side                              spec        50  got    50.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, low Z side              spec        -8  got    -8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, high Z side             spec         8  got     8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      wrench flats 10 long, S from the end x = 0  spec       yes  got        yes           [S1 2019 US p.2166] x = 0 to 10
+PASS      two parallel wrench flats                   spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      W across the wrench flats                   spec        14  got    14.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      threads                                     spec         1  got          1           [S1 2019 US p.2166]
+PASS      thread over the whole length M16            spec       yes  got        yes           [S1 2019 US p.2166]
+GAP       number of holes, counted on the page        spec         0  got          -           [S1 p.2166] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

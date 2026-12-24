@@ -1,0 +1,19 @@
+== DMG30-10
+PASS      one closed body                          spec         1  got          1           [S1 2019 US p.2167]
+PASS      width 14, low Z side                     spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2167]
+PASS      width 14, high Z side                    spec        14  got    14.0000  +-0.0001 [S1 2019 US p.2167]
+PASS      D outside diameter, low X side           spec       -15  got   -15.0000  +-0.0001 [S1 2019 US p.2167]
+PASS      D outside diameter, high X side          spec        15  got    15.0000  +-0.0001 [S1 2019 US p.2167]
+PASS      bore thread through the whole width M10  spec       yes  got        yes           [S1 2019 US p.2167]
+GAP       bore under the thread M                  spec       8.5  got     8.5000           [S1 2019 US p.2167] DECLARED GAP: tap drill, not printed (nominal minus pitch); never checked
+PASS      bore and outside cylinders               spec         2  got          2           [S1 2019 US p.2167]
+PASS      C1 outside, face z = 0                   spec       yes  got        yes           [S1 2019 US p.2167]
+PASS      C1 outside, face z = 14                  spec       yes  got        yes           [S1 2019 US p.2167]
+PASS      threads                                  spec         3  got          3           [S1 2019 US p.2167]
+PASS      set screw hole up (+Y) M8                spec       yes  got        yes           [S1 2019 US p.2167]
+PASS      set screw hole down (-Y) M8              spec       yes  got        yes           [S1 2019 US p.2167]
+GAP       set screws in the middle of the width    spec         7  got     7.0000           [S1 2019 US p.2167] DECLARED GAP: drawn in the middle, not printed; never checked
+GAP       bore under the set screw threads         spec       6.8  got     6.8000           [S1 2019 US p.2167] DECLARED GAP: tap drill, not printed (nominal minus pitch); never checked
+GAP       accessory                                spec set screw 2 pcs., brass ball 2 pcs.  got          -           [S1 2019 US p.2167] not modeled; never checked
+GAP       number of holes, counted on the page     spec         3  got          -           [S1 p.2167] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 5 declared gaps (GAP rows: shown, not counted)
