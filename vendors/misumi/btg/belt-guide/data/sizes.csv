@@ -1,0 +1,11 @@
+key,A,B,C,D,E,belts,holes,source,page,status
+100,12,8.6,20,10,1.4,T5100/AT5100,no,S1,1446,published
+150,17,8.6,23,10,1.4,T5150/AT5150,yes,S1,1446,published
+150A,17,9,23,12,3,T10150/AT10150,yes,S1,1446,published
+200,22,8.6,30,10,1.4,T5200,yes,S1,1446,published
+200A,22,9,30,12,3,T10200/AT10200,yes,S1,1446,published
+250,27,9,35,12,3,T10250/AT10250,yes,S1,1446,published
+250B,27,8.6,35,10,1.4,T5250,yes,S1,1446,published
+300,32,9,42,12,3,T10300,yes,S1,1446,published
+400,43,9,53,12,3,T10400,yes,S1,1446,published
+500,53,9,63,12,3,T10500,yes,S1,1446,published

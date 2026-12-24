@@ -1,0 +1,10 @@
+# Row names are the nominal sizes. The holes and L come from the code reader.
+[[rows]]
+designs = ["btg-guide"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+chan_a = 'A'
+floor_b = 'B'
+wide_c = 'C'
+high_d = 'D'

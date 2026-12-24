@@ -80,6 +80,22 @@ drawing on the page), and a hole written for the other side.
 Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
 S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
+## misumi.btg.belt-guide
+
+`BTG{nominal}-{L}` or `BTGZ{nominal}-{L}-P{P}-H{H}-K{K}`, for example `BTG150-300` or `BTGZ200A-1200-P160-H8-K5`. Source: MISUMI FA catalog 2019 US, p.1446.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BTG without holes, BTGZ with one row of counterbored holes | p.1446 |
+| nominal | 100, 150, 150A, 200, 200A, 250, 250B, 300, 400, 500; 100 only for BTG | p.1446 size table and note |
+| L | 200 to 1800 mm in 10 mm steps | p.1446 |
+| P | 50 to 500 mm in 5 mm steps | p.1446 |
+| H | 2 to 10 holes; P x (H - 1) + 16 mm must fit in L | p.1446 |
+| K | 4, 5, 6 | p.1446 Details of Hole Dimensions |
+
+Refused: every other value (the refusal names the printed list or range), hole fields on BTG, and BTGZ without them. A code that lacks one hyphen is
+answered with the code it stands for: `BTG150300` with `BTG150-300`.
+
 ## misumi.cpf.set-screw-coupling
 
 `CPF<D>-<d1>-<d2>` for a sleeved set screw coupling, for example `CPF20-10-10` or `CPF25-LDC7.6-RDC9.1`. Source: MISUMI FA catalog 2019 US, p.1120.

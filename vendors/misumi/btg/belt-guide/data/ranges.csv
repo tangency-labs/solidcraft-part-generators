@@ -1,0 +1,4 @@
+key,low,high,step,unit,meaning,source,page,status
+L,200,1800,10,mm,overall length,S1,1446,published
+P,50,500,5,mm,hole pitch,S1,1446,published
+H,2,10,1,,number of holes,S1,1446,published
