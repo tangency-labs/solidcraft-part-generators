@@ -177,7 +177,8 @@ def height_adjusting(m):
            [("hole of the wall along X (F, X)", free, p.X), ("hole of the wall along Y (F, X)", p.X, free)])
     if shelf < p.A:
         m.gap("inside corner of the shelf's outer faces, R2 or less", "drawn sharp, inside the printed limit")
-    return m.finish(corner_volume(p.A, p.W, p.slope_from, p.top) + p.T * p.T * p.H)
+    # the shelf stands T in front of both walls up to their free ends: the open corner is a square of A - W above H and of A - W - T below it
+    return m.finish(corner_volume(p.A, p.W, p.slope_from, p.top) + ((p.A - p.W) ** 2 - (p.A - shelf) ** 2) * p.H)
 
 
 def evaluate(part, measurement, faces):

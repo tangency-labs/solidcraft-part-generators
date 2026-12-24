@@ -333,6 +333,16 @@ class Shape(unittest.TestCase):
         measurement['bodies'].append(dict(measurement['bodies'][0], name='Shelf'))
         self.assertIn('closed bodies', failed('WGDLJ-30-10-5', (measurement, faces)))
 
+    def test_a_shelf_in_the_inner_corner_only_fails(self):
+        """p.1725: the shelf runs along both walls up to their free ends (plan and front view), it is not a square block in the corner."""
+        for code in ('WGDLJ-40-10-5', 'WGDLNE-20-10-3', 'WGDLJ-50-40-3'):
+            solids, cylinders = built(code)
+            part = GEN.parse(code)
+            side = part.W + part.T
+            self.assertEqual([(s.ends, max(u for u, _ in s.points)) for s in solids[2:]], [((0.0, side), part.A), ((0.0, part.A), side)], code)
+            block = Prism([(0, 0), (side, 0), (side, part.H), (0, part.H)], 'Y', 0.0, side)
+            self.assertIn('volume', failed(code, measured((solids[:2] + [block], cylinders))), code)
+
     def test_what_the_page_does_not_size_is_never_a_pass(self):
         for code in ('WGLJ-40-20-20', 'WGDLJ-30-10-5'):
             rows = checker.evaluate(GEN.parse(code), *measured(built(code))).rows
