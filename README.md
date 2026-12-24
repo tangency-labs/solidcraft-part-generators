@@ -61,14 +61,14 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.11 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN CG ball guideway: rail, block or rail with blocks](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.1 | Reviewed | 82 | CGH, CGL, CGW, CGR |
 | [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.2 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
-| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.5 | Reviewed | 22 | EGH, EGW, EGR |
-| [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.2 | Reviewed | 98 | HGH, HGL, HGW, HGR |
+| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.6 | Reviewed | 22 | EGH, EGW, EGR |
+| [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.3 | Reviewed | 98 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.2.1 | Reviewed | 26 | MGN7, MGN9, MGN12, MGN15, MGW |
-| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.3 | Reviewed | 185 | QEH, QEW |
+| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.4 | Reviewed | 185 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.3 | Reviewed | 101 | QH |
 | [HIWIN QR roller guideway: block or rail with blocks](vendors/hiwin/qr/guideway/) | hiwin.qr.guideway | 0.1.1 | Reviewed | 62 | QRH, QRL, QRW |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.5 | Reviewed | 21 | QWH, QWW |
-| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.3.0 | Reviewed | 207 | RGH, RGW, RGR |
+| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.3.1 | Reviewed | 207 | RGH, RGW, RGR |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.3 | Reviewed | 45 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.4 | Reviewed | 16 | SLR, LDO |
 | [MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing](vendors/misumi/abg/angular-housing/) | misumi.abg.angular-housing | 0.1.0 | Reviewed | 108 | ABGC, ABGCB |
@@ -198,7 +198,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)](vendors/misumi/sntrc/nut/) | misumi.sntrc.nut | 0.1.0 | Reviewed | 122 | FNT, RBNT, FRNUT, FRSNUT, SNTRC, … |
 | [MISUMI roller chain sprockets 25B and 35B (SP25B, SSP25B, SP35B, BSP35B, SSP35B)](vendors/misumi/sp25b/sprocket/) | misumi.sp25b.sprocket | 0.1.0 | Reviewed | 119 | SP25B, SSP25B, SP35B, BSP35B, SSP35B |
 | [MISUMI hollow linear shafts, plain and one end tapped](vendors/misumi/spj/hollow-shaft/) | misumi.spj.hollow-shaft | 0.1.0 | Reviewed | 67 | SPJ, SSPJ, PSPJ, RSPJ, SPJT, … |
-| [MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)](vendors/misumi/sseb/miniature-guide/) | misumi.sseb.miniature-guide | 0.1.0 | Reviewed | 155 | SSEB, SSEBV, SSEBZ, SSEBL, SSEBLV, … |
+| [MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)](vendors/misumi/sseb/miniature-guide/) | misumi.sseb.miniature-guide | 0.1.1 | Reviewed | 155 | SSEB, SSEBV, SSEBZ, SSEBL, SSEBLV, … |
 | [MISUMI miniature linear guides with long blocks (SSELB, SSEL2B, SSELBL, SSEL2BL, with their V and Z grades)](vendors/misumi/sselb/miniature-guide/) | misumi.sselb.miniature-guide | 0.1.0 | Reviewed | 61 | SSELB, SSELBV, SSELBZ, SSELBL, SSELBLV, … |
 | [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.2 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)](vendors/misumi/strcb/stopper-bolt/) | misumi.strcb.stopper-bolt | 0.1.0 | Reviewed | 78 | STCB, STCBM, SSTCB, STBB, STBBM, … |

@@ -222,7 +222,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.5",
+   "version": "0.2.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -327,7 +327,7 @@
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -519,7 +519,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -735,7 +735,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -15729,7 +15729,7 @@
   {
    "id": "misumi.sseb.miniature-guide",
    "name": "MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

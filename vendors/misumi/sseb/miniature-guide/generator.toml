@@ -1,6 +1,6 @@
 id = "misumi.sseb.miniature-guide"
 name = "MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SSE2BM13-270"
