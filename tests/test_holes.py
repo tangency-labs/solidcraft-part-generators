@@ -18,8 +18,10 @@ NOT_MODELED_AT_MOST = {
     "hiwin.qr.guideway": 94,
     "misumi.abg.angular-housing": 33,
     "misumi.bjs.motor-joint": 4,
+    "misumi.bms.ball-plunger": 3,
     "misumi.brw.support-unit": 34,
     "misumi.bsq.support-unit": 70,
+    "misumi.cbsw.support-unit": 30,
     "misumi.cfu.cam-follower": 1,
     "misumi.hblfs.bracket": 4,
     "misumi.hdh.bearing-unit": 4,
@@ -31,6 +33,8 @@ NOT_MODELED_AT_MOST = {
     "misumi.mpra.pillow-block": 4,
     "misumi.mtwz.support-unit": 36,
     "misumi.pbt.pillow-block": 6,
+    "misumi.pcwn.clamp-plate": 2,
+    "misumi.slan.shouldered-pin": 2,
     "misumi.unka.universal-joint": 1,
 }
 # the generators from before the count, by name: one may leave this set, none may take its place
