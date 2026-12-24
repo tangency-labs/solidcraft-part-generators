@@ -60,7 +60,12 @@ fn resolve(fields) {
     let typ = fields.part_type.to_string();
     let size = fields.size.to_string().to_upper();
     let name = typ + size;
-    if !digits(size) { strange(name); }
+    if !digits(size) {
+        if size.starts_with("L") && (typ.ends_with("PXA") || typ.ends_with("PXK") || typ == "SXPA" || typ == "SXPK") {      // PXAL and its relatives are a family of their own
+            refuse("invalid", "`" + name + "` is not a MISUMI PXAL, PXKL, SXPAL and SXPKL long indexing plungers ordering code");
+        }
+        strange(name);
+    }
     if typ == "SXYA" { not_printed(name); }
     let sizes = table("lists", "sizes", "items");
     if !listed(sizes, size) { wrong_size(name, typ, size, sizes); }

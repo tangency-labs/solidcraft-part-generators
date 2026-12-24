@@ -134,8 +134,7 @@ class Model:
             if not kind.startswith('solid.') or off.get(p['name']):
                 continue
             if kind == 'solid.thread':
-                x = p['faces'][0]['point'][0]
-                start = v['stroke'] if x > v['stroke'] else 0.0
+                start = 0.0 if p['name'].startswith('NoseThread') else v['stroke']      # the picked point is a place on the wall in the row it was picked in
                 self.threads.append({'designation': p['designation'], 'axis': [1.0, 0.0, 0.0], 'axis_point': [start, 0.0, 0.0], 'start': 0.0, 'end': n(p['length'])})
                 continue
             shape = {'solid.cylinder': self.cylinder, 'solid.extrude': self.extrude, 'solid.revolve': self.revolve}[kind](p, n, sketches)
@@ -439,6 +438,8 @@ class Geometry(unittest.TestCase):
                 changed = copy.deepcopy(steps)
                 values = changed[at]['params']['values']
                 values[name] = str(float(values[name]) - .1)
+                if key == 'nose_r' and values['param:nose_r'] and float(values['param:pin_d']) > 2 * float(values['param:nose_r']):
+                    continue        # a round smaller than half the pin has no such profile: SolidCraft refuses to build it
                 self.assertNotEqual(failures(python(code)[0], Model(design, reply['configuration'], changed).reply()), [], (code, key))
 
     def test_a_flat_or_a_cone_is_no_round_pin_end(self):
