@@ -1,0 +1,40 @@
+id = "misumi.tbcf.configurable-rack"
+name = "MISUMI timing belt fittings, hole position configurable type (TBCF)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TBCF-S5M250-4H-M4-L48-P31.5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt rack", "Hole position configurable belt fitting", "TBCF"]
+keywords = ["belt clamp", "belt fitting", "belt holder", "open end belt", "rack only", "tapped", "XL", "S5M", "T5", "AT10"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "configurable-rack"
+generator  = "tbcf-rack"
+pattern    = '^(?P<type>TBCF)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|MA3|MA5|MA8|T5|T10|AT5|AT10)\d{3}-[468]H-[NM][345]-L\d{1,3}-P\d{1,2}(?:\.5)?)$'
+flags      = "i"
+confidence = "possible"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["TBCF-S5M250-4H-M4-L48-P31.5", "TBCF-S5M150-6H-M4-L30-P22"]
+negative_examples = ["TBCF-S5M250", "TBCK-XL025", "TBCF-S5M250-5H-M4-L48-P31"]
+
+[inputs]
+part_type = { choices = ["TBCF"] }
+belt_type = { choices = ["MXL", "XL", "L", "H", "S2M", "S3M", "S5M", "S8M", "MA3", "MA5", "MA8", "T5", "T10", "AT5", "AT10"] }
+holes = { choices = ["4H", "6H", "8H"] }
+hole_spec = { choices = ["N3", "N4", "N5", "M3", "M4", "M5"] }
+
+[guarantee]
+not_guaranteed = [
+  "The teeth are not modeled: the page prints no tooth form. The rack has a smooth strip instead, W wide and h high, whose top lies at the tooth tips; it does not grip a belt.",
+  "The tap drill diameters (M3 2.5, M4 3.3, M5 4.2 mm) are the usual ones for the coarse thread; the page does not print them.",
+  "The alterations AC and BC, which cut the plate shorter or narrower, are not modeled.",
+  "The limits of h (0.04 mm to both sides) are stated and never checked; other tolerances are not printed. Material and surface treatment are stated and never checked."
+]

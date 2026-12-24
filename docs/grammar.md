@@ -91,6 +91,21 @@ S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
 Refused: any other belt type or width (the refusal names the printed list), and MA5100, MA5250, T10100 and T10200, whose printed numbers do not fit together.
 
+## misumi.tbcf.configurable-rack
+
+`TBCF-{belt type}{belt nominal width}-{holes}-{N|M}{screw}-L{L}-P{P}`, for example `TBCF-S5M250-4H-M4-L48-P31.5`. Source: MISUMI FA catalog 2019 US, p.1449.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| belt type, belt nominal width | as printed; 15 belt types | p.1449 table |
+| holes | 4H, 6H, 8H | p.1449 table |
+| N, M | through holes, tapped holes | p.1449 table |
+| screw | 3, 4, 5, as printed for the size | p.1449 table |
+| L | whole millimeters in the printed range; with 8H a multiple of 3 | p.1449 table and note |
+| P | steps of 0.5 mm in the printed range | p.1449 table |
+
+Refused: values outside the ranges or the printed machining limits, the size L150 (its W is printed as 3.1 mm) and the alterations AC and BC.
+
 ## misumi.btg.belt-guide
 
 `BTG{nominal}-{L}` or `BTGZ{nominal}-{L}-P{P}-H{H}-K{K}`, for example `BTG150-300` or `BTGZ200A-1200-P160-H8-K5`. Source: MISUMI FA catalog 2019 US, p.1446.
