@@ -75,7 +75,7 @@ Sources hash: `sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The jaws and the spider are appearance, approximate: three jaws per hub and six spider legs, with radii and angles chosen. The catalog prints none of them.
+- The jaws and the spider are appearance, approximate: three jaws per hub and six spider legs, with radii and angles chosen. The catalog prints none of them. The page shows the spider only from the side; whether it has a center opening is not shown and none is modeled.
 - The set screws are not drawn. Their threads use the ISO coarse pitch on a tap drill the page does not print, and run through the hub wall.
 - Which way the screws of each hub point, and how the two hubs are turned to each other, follow the views; the catalog prints no angle.
 - C, the gap between a hub face and the spider, is not verified on D 14 to 30: those views draw the letter C from the screw axis to the hub face, while the printed numbers fit only the gap (L = 2 l + B + 2 C on every row, and F + C is not l). The D 40 views draw it on the gap, and the part has that gap on every size.
