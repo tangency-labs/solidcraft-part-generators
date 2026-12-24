@@ -92,6 +92,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.mbwac.round-belt-pulley':
         # MBWA and MBXA stand only in an alteration example and are read only so that they reach their refusal, which names the listed type.
         return prefixes - set(generator.module('catalogue').NOT_OFFERED)
+    if generator.id == 'misumi.wgh.work-guide':
+        # The angle type WGN of the facing page is read only so that it reaches its refusal, which says what the page does not print.
+        return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
