@@ -22,5 +22,6 @@ def tables(design):
     out["selectable.csv"] = [["key", "lengths", "E"]] + [[k, ", ".join(map(str, r["L"])), str(scaled(r["E"], 1))] for k, r in SELECTABLE.items()]
     out["lists.csv"] = [["key", "items"], ["D", ", ".join(SELECTABLE)]]
     if design == "sfst-flat":
-        out["drawing.csv"] = [["key", "value"], ["cham", str(CHAMFERS["C0.1"])], ["tan", str(DRAWING["tan"])]]
+        out["chamfers.csv"] = [["key", "C"], ["C0.1", str(CHAMFERS["C0.1"])]]
+        out["drawing.csv"] = [["key", "value"], ["tan", str(DRAWING["tan"])]]
     return out

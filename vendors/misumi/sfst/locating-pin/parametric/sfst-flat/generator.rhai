@@ -204,7 +204,7 @@ fn resolve(fields) {
     }
     let pin_d = size.to_float() / 10.0;
     if places == 2 { pin_d = size.to_float() / 100.0; }
-    let cham = real("drawing", "cham", "value");
+    let cham = real("chamfers", "C0.1", "C");
     let tip_e = cham;                   // the flat tip: C0.1
     let tip_d = pin_d - 2.0 * cham;
     if table("types", typ, "tip") == "tapered" {
