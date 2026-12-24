@@ -43,13 +43,13 @@ note = "data/drawing.csv. (5) is in parentheses, a reference value."
 
 [[dimension]]
 id = 4
-item = "Screw jacks: wrench holes 5 mm below the top face of the head"
+item = "Screw jacks: wrench holes 4.8 mm below the top face of the head"
 value = ""
 source = ["S1"]
 source_text = "measured from the drawing; not a printed dimension"
 page = "1714, Screw Jacks, front view"
 status = "derived"
-note = "The printed 10 is 13.50 pt and S+10 is 27.00 pt (S = 10), 1.35 pt per mm; the center lies 6.75 pt from the top face. Never checked."
+note = "The printed 10 is 13.50 pt and S+10 is 27.00 pt (S = 10), 1.35 pt per mm; the center lies 6.75 pt from the top face, 5.0 mm. The hole itself, printed 5.8, is 8.10 pt: against it the result is 4.8, the smallest. Never checked."
 
 [[dimension]]
 id = 5
@@ -59,7 +59,7 @@ source = ["S1"]
 source_text = "scaled from the drawing; not a printed dimension"
 page = "1714, Screw Jacks, front view"
 status = "derived"
-note = "The hidden end of the screw lies 27.00 pt below the head: 20.0 mm against the printed 10, against S+10 and against L 40 of S = 10. For strokes 20 and 30 the result against the 10 (20 mm) is left out, because the screw would then leave the nut before the printed longest L; against S+10 and L it is S + 10. At the shortest L a longer screw would stand out of the base. Never checked."
+note = "The hidden end of the screw lies 27.00 pt below the head: 20.0 mm against the printed 10, against S+10 and against L 40 of S = 10. The printed 5.8 of the wrench hole (8.10 pt) would give 19.3. For strokes 20 and 30 the results against the 10 (20 mm) and the 5.8 are left out, because the screw would then leave the nut before the printed longest L; against S+10 and L it is S + 10. At the shortest L a longer screw would stand out of the base. Never checked."
 
 [[dimension]]
 id = 6
