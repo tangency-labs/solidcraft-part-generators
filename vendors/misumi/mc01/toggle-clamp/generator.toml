@@ -37,6 +37,7 @@ negative_examples = ["MC04-1", "MC04-5LS"]
 
 [guarantee]
 not_guaranteed = [
+  "The pivot holes of the side plates, uprights and arm are not drawn.",
   "The whole linkage is appearance, approximate: the uprights, the pivot block and the handle grip are plain blocks, and link plates, pivot pins and nuts are not modeled. The clamp is shown closed; the open positions and their printed heights and reaches are not modeled.",
   "The position of the spindle along the arm (except MC01-1, MC01-S1, MC04-7 and MC04-S7) and every size named in the column scaled of data/*.csv are readings of the drawing (appearance, approximate), never dimension-checked.",
   "Heads and rubber pads of the spindle bolts are appearance, approximate. MC01-S3 and MC01-S4 are drawn without a rubber pad, as the page notes; the length of their stainless bolt is not printed.",

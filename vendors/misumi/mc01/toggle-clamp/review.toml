@@ -100,7 +100,7 @@ note = "four round base holes; the arm opening is a slot; pivot holes filled by 
 
 [[holes]]
 codes = 'MC04-[1-4]LS'
-holes = 8
+holes = 4
 source = "S2"
 page = "1790"
-note = "four round holes through both side plates of the straight base, one in each wall; the arm opening is a slot; pivot holes not counted"
+note = "the four mounting holes of the callout, two in each of the two side plates; the arm opening is a slot; pivot holes not counted"

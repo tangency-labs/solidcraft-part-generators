@@ -63,7 +63,7 @@ note = "e of tip B = P/2/tan(A/2) + R - R/sin(A/2); the nose meets the taper tan
 
 [[holes]]
 codes = '(R-|D-|T)?SLA[NT][AD].*|(R-|D-|T)?SA[NT][AD].*'
-holes = 2
+holes = 0
 source = "S1"
 page = "1650-1651"
-note = "a blind center hole in the tip and one in the tail end, drawn dashed, size not printed; each is a cone with no straight wall, which SolidCraft will not report"
+note = "the conical center holes at both ends, drawn without a straight wall and without a size, are not modeled"

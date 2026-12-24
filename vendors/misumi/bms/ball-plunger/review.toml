@@ -68,24 +68,24 @@ note = "M2 less 0.5 is a calculation from the printed thread, listed as approxim
 
 [[holes]]
 codes = "(BMS|BSM|BSZF|BSX|NBSS|NBSM|NBSZ|NBSX|BMPJ|BMSJ|BPK)[0-9]+"
-holes = 1
+holes = 0
 source = "S1"
 page = "1748-1749"
-note = "Body: one bore from the ball end, seen in the section. The rear hex socket is not a hole; spacer, ball and spring have none."
+note = "the body bore for ball and spring that the page shows is not modeled (no printed size); the rear hex socket is not a hole"
 
 [[holes]]
 codes = "(BSMN|BSZN|BNMN|BNZN)[0-9]+"
-holes = 1
+holes = 0
 source = "S1"
 page = "1749"
-note = "Body: one bore from the ball end. The rear screwdriver slot is not a hole."
+note = "the body bore for ball and spring that the page shows is not modeled (no printed size); the rear screwdriver slot is not a hole"
 
 [[holes]]
 codes = "(BPRM|BPRJ)[0-9]+"
-holes = 2
+holes = 1
 source = "S1"
 page = "1748"
-note = "Body: the spring bore and the small h hole into the socket meet end to end (one). Sub-ball cup: one hole through its floor."
+note = "the h hole below the rear socket; the spring bore and the sub-ball cup with its small hole are not modeled (no printed size)"
 
 [[holes]]
 codes = "(BPCF|NPCF)[0-9]+"
