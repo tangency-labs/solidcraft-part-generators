@@ -11,7 +11,8 @@ Outputs in `dist/workshop/` are one `<id>-<generator-version>.zip` per package, 
 for all packages together `index.json` (every listing, with the zip's link, size and
 SHA-256) and `SHA256SUMS` (check downloads with `sha256sum --ignore-missing -c SHA256SUMS`).
 Up to v0.5.9 each package also had its own `<id>.json` and `.zip.sha256`; they held
-the same data and used up the 1000 files a GitHub release can hold.
+the same data, and the next release would have passed the 1,000 files a GitHub
+release can hold.
 
 Each zip contains one `<id>/` folder
 with the version-2 manifest, model, optional Rhai script and CSV tables. It also
@@ -28,11 +29,13 @@ Code**; the Parts Library panel hides the package folders. Package ordering-code
 prefixes come from the manifest's `[[template]]` patterns and parameter definitions,
 not from the package folder name. See [the library layout](parts-library.md#generator-packages).
 
-Archives sort entries, fix permissions and use the commit timestamp (or
-`SOURCE_DATE_EPOCH`). Generator versions name assets; the repository library
+Archives sort entries, fix permissions and give every entry the same timestamp:
+`SOURCE_DATE_EPOCH` if it is set, else 1980-01-01. Generator versions name assets; the repository library
 version names the release tag, matching the existing parts-library workflow.
 Bump generator versions when their payload changes. Never replace an already
-published asset with different bytes at the same version.
+published asset with different bytes at the same version. A new release may pack
+the same generator version again with a newer provenance report or preview, so
+`SHA256SUMS` belongs to the release it is attached to.
 
 ```
 tools/workshop --check       # no output files or SolidCraft required
@@ -59,19 +62,18 @@ host generator's declared regex patterns; `code.examples` includes distinct vali
 `codes.txt` lines without their options or rejection lines. These are discovery
 metadata; the package's field templates and Rhai remain authoritative for parsing.
 Sources use the RFC's title/URL shape with source ids and pages added. Release
-metadata records the tag, asset URL, SHA-256 and size. The repository index embeds
-all individual listings. No runtime, capabilities or plugin entry is invented for
+metadata records the tag, asset URL, SHA-256 and size. `index.json` holds every
+listing; there are no separate listing files. No runtime, capabilities or plugin entry is invented for
 the folder engine, which supersedes the RFC's earlier WASM generator sketch.
 
 `ENGINE_MIN_SOLIDCRAFT = "0.55.0"` in `tools/workshop` is the single compatibility
-constant to confirm when the first engine-bearing release is known. The engine
+constant for the oldest supported release, the first with the generator engine. The engine
 currently reads folders, not zip archives: extract the id folder into the engine's
 generators directory or pass its folder path. Workshop downloading, archive
 installation and the final generator listing schema still need upstream support.
 
-Once the repository and release assets are public and the engine release and
-listing schema are confirmed, publish a version tag, then submit each listing
-through the Workshop publisher flow (or an index pull request). Confirm hashes
+Once the listing schema is confirmed, publish a version tag, then submit each
+entry of `index.json` through the Workshop publisher flow (or an index pull request). Confirm hashes
 against the release assets. Listing submission is a maintainer action. The Workshop
 owns review, tier assignment and signing of its index snapshot; this repository
 produces hashes and an unsigned index, and does not sign or claim Community status.

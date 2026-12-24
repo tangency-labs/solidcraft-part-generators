@@ -29,7 +29,7 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
 - `tools/release` refuses when any packed code fails its spec check, when no generator is Checked, when the folder breaks the
   index's rules (package files confined to package folders, no symbolic links), or when the manifest does not match
   `schema/parts-library.schema.json` (a copy of the index's schema).
-- The zip is reproducible: sorted entries, the commit time as every timestamp.
+- The zip is reproducible: sorted entries, one fixed timestamp for all (`SOURCE_DATE_EPOCH` if it is set, else 1980-01-01).
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
 - `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256`, the manifest and the
   card picture to the GitHub release.
