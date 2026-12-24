@@ -150,6 +150,7 @@ fn resolve(fields) {
     let rest = fields.lead.to_string() + fields.tail.to_string().to_upper();
     let wrong = problem(typ, rest);
     if wrong == () { suggest(typ, rest); }
+    if wrong != "" && table("refused", typ, "reason") != () { refuse("not_modelled", wrong); }
     if wrong != "" { refuse("invalid", wrong); }
     let code = split_code(rest);
     let size = code.size;
