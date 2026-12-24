@@ -48,14 +48,16 @@ note = "not printed; usual coarse tap drills, declared as appearance"
 
 [[holes]]
 codes = '.*-LAC'
-holes = 2
+holes = 3
+not_modeled = 1
 source = "S1"
 page = "1580-1581"
-note = "tapped hole in the shank end and the wrench cross hole through the head; the center hole at the head tip is not modeled"
+note = "tapped hole in the shank end and the wrench cross hole through the head; the center hole at the head tip; not modeled: the center hole"
 
 [[holes]]
 codes = '(?!.*-LAC$).*'
-holes = 1
+holes = 2
+not_modeled = 1
 source = "S1"
 page = "1580-1581"
-note = "tapped hole in the shank end; the center hole at the head tip is not modeled"
+note = "tapped hole in the shank end; the center hole at the head tip; not modeled: the center hole"

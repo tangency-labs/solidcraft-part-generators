@@ -1,6 +1,6 @@
 # MISUMI jaw couplings, set screw
 
-`misumi.cpj.jaw-coupling` 0.1.0: CPJ (round bores) and CPJK (keyed bores), two hubs and a polyurethane spider, D 14 to 40. Source: MISUMI FA
+`misumi.cpj.jaw-coupling` 0.1.1: CPJ (round bores) and CPJK (keyed bores), two hubs and a polyurethane spider, D 14 to 40. Source: MISUMI FA
 catalog 2019 US, pp.1116 and 1117. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

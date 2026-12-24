@@ -88,50 +88,106 @@ page = "3211"
 note = "tapped center hole plus one radial set screw tap in the hub"
 
 [[holes]]
-codes = 'HOKN?P\d+-\d+'
+codes = 'HOKP\d+-\d+'
+holes = 4
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "shaft bore plus the clamp screw across the slit, clearance side and tapped side, and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = 'HOKNP\d+-\d+'
 holes = 3
 source = "S1"
 page = "3210"
-note = "shaft bore plus the clamp screw across the slit, clearance side and tapped side; handle joint filled by its screw"
+note = "shaft bore plus the clamp screw across the slit, clearance side and tapped side; no handle"
 
 [[holes]]
-codes = 'HOK40|(HOK|HOKW|HOKS|HOKN|HOKNW|HOKNS)\d+-\d+'
+codes = 'HOK40|(HOK|HOKW|HOKS)\d+-\d+'
+holes = 3
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "shaft bore and one radial set screw tap, and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = '(HOKN|HOKNW|HOKNS)\d+-\d+'
 holes = 2
 source = "S1"
 page = "3210"
-note = "shaft bore and one radial set screw tap; the handle screw fills its hole in the wheel and handle"
+note = "shaft bore and one radial set screw tap; no handle"
 
 [[holes]]
-codes = '(HBK|HBKW|HBKS|HBKN|HBKNW|HBKNS)\d+-\d+'
+codes = '(HBK|HBKW|HBKS)\d+-\d+'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "shaft bore only (no tap), and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = '(HBKN|HBKNW|HBKNS)\d+-\d+'
 holes = 1
 source = "S1"
 page = "3210"
-note = "shaft bore only (no tap); the handle screw fills its hole in the wheel and handle"
+note = "shaft bore only (no tap); no handle"
 
 [[holes]]
-codes = 'H[OB]K[NWS]*\d+-HC\d+'
+codes = 'H[OB]K[WS]?\d+-HC\d+'
+holes = 4
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "H8 bore plus two radial set screw taps, and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = 'H[OB]KN[WS]?\d+-HC\d+'
 holes = 3
 source = "S1"
 page = "3210"
-note = "H8 bore plus two radial set screw taps"
+note = "H8 bore plus two radial set screw taps; no handle"
 
 [[holes]]
-codes = 'H[OB]K[NWS]*\d+-KC\d+'
+codes = 'H[OB]K[WS]?\d+-KC\d+'
+holes = 3
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "keyed bore plus one tap over the keyway (the keyway is not a hole), and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = 'H[OB]KN[WS]?\d+-KC\d+'
 holes = 2
 source = "S1"
 page = "3210"
-note = "keyed bore plus one tap over the keyway; the keyway is not a hole"
+note = "keyed bore plus one tap over the keyway (the keyway is not a hole); no handle"
 
 [[holes]]
-codes = '(HOK|HOKW|HOKS|HOKN|HOKNW|HOKNS)\d+-SC\d+'
+codes = '(HOK|HOKW|HOKS)\d+-SC\d+'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "the set screw tap of the tapped type (the square hub hole is a hollow profile), and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = '(HOKN|HOKNW|HOKNS)\d+-SC\d+'
 holes = 1
 source = "S1"
 page = "3210"
-note = "the set screw tap of the tapped type; the square hub hole is a hollow profile, not a bore"
+note = "the set screw tap of the tapped type (the square hub hole is a hollow profile); no handle"
 
 [[holes]]
-codes = '(HBK|HBKW|HBKN|HBKNW|HBKNS)\d+-SC\d+'
+codes = '(HBK|HBKW|HBKS)\d+-SC\d+'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "3210"
+note = "square hub hole only (untapped type), a hollow profile and no bore, and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud"
+
+[[holes]]
+codes = '(HBKN|HBKNW|HBKNS)\d+-SC\d+'
 holes = 0
 source = "S1"
 page = "3210"
-note = "square hub hole only (untapped type), a hollow profile, not a bore"
+note = "square hub hole only (untapped type), a hollow profile and no bore; no handle"

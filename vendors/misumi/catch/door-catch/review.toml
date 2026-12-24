@@ -52,11 +52,10 @@ verdict = "corrected"
 note = "The corners of radius 5 at the inner end of the MGCCU screw recess have no printed radius and were a formula of two printed sizes without a mention in not_guaranteed. Now their own row in data/appearance.csv (5.10 pt at 1.0205 pt per mm on the drawn curves) and named as not guaranteed. The MGCCU end set of 2.0 agrees with the drawn arc."
 
 [[holes]]
-codes = "MGCC[1-4]"
-holes = 2
+codes = 'MGCC[1-4]'
+uncounted = "the page shows 4 holes; SolidCraft's hole list leaves out the two countersunk plate holes, which are in the part but have no straight wall; the rows that measure them: 'Catch plate: left hole 3.5 on the magnet face'; 'Catch plate: left hole 6.7 countersink on the outer face'; 'Catch plate: right hole 3.5 on the magnet face'; 'Catch plate: right hole 6.7 countersink on the outer face'"
 source = "S1"
 page = "3270"
-note = "one round hole in each ear; the two plate through holes are modeled as one cone each from 3.5 to 6.7, which the part count does not see"
 
 [[holes]]
 codes = "MGCCU1"

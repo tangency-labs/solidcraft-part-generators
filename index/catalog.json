@@ -2370,7 +2370,7 @@
   {
    "id": "misumi.brw.support-unit",
    "name": "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3260,7 +3260,7 @@
   {
    "id": "misumi.cfu.cam-follower",
    "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8583,7 +8583,7 @@
   {
    "id": "misumi.mtwz.support-unit",
    "name": "MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

@@ -54,32 +54,36 @@ page = "2721"
 note = "pins show no dashed hidden bore; inner circles and solid lines read as pin tip and rib detail"
 
 [[holes]]
-codes = "HFC5-2060-[BS]"
-holes = 0
+codes = 'HFC5-2060-[BS]'
+holes = 3
+not_modeled = 3
 source = "S1"
 page = "2721"
-note = "the page draws three hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+note = "the page draws three hollow pins, each a blind bore shown by hidden lines; not modeled: the pin bores"
 
 [[holes]]
-codes = "HFC5-4060-[BS]"
-holes = 0
+codes = 'HFC5-4060-[BS]'
+holes = 4
+not_modeled = 4
 source = "S1"
 page = "2721"
-note = "the page draws four hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+note = "the page draws four hollow pins, each a blind bore shown by hidden lines; not modeled: the pin bores"
 
 [[holes]]
-codes = "HFC5-404020-[BS]"
-holes = 0
+codes = 'HFC5-404020-[BS]'
+holes = 3
+not_modeled = 3
 source = "S1"
 page = "2721"
-note = "the page draws three hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+note = "the page draws three hollow pins, each a blind bore shown by hidden lines; not modeled: the pin bores"
 
 [[holes]]
-codes = "HFC5-2550-[BS]"
-holes = 0
+codes = 'HFC5-2550-[BS]'
+holes = 2
+not_modeled = 2
 source = "S1"
 page = "2721"
-note = "the page draws two hollow pins, each a blind bore shown by hidden lines; these bores are not modeled (not_guaranteed)"
+note = "the page draws two hollow pins, each a blind bore shown by hidden lines; not modeled: the pin bores"
 
 [[holes]]
 codes = "HFC5-(4040|2525)-[BS]"
@@ -96,8 +100,9 @@ page = "2721"
 note = "three solid pins with center lines only"
 
 [[holes]]
-codes = "HFCR5-2020-[BS]"
-holes = 0
+codes = 'HFCR5-2020-[BS]'
+holes = 1
+not_modeled = 1
 source = "S1"
 page = "2721"
-note = "the page draws the middle pin has a hidden core bore; the two small pins are solid; these bores are not modeled (not_guaranteed)"
+note = "the page draws the middle pin has a hidden core bore; the two small pins are solid; not modeled: the pin bores"
