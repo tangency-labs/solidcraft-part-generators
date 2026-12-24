@@ -112,6 +112,23 @@ fn picked(code, read) {                 // the L selectable types: D and L from 
     why += " is not offered for the L selectable types";
     said(code, why, "1617")
 }
+// The tip length E against its printed range: size in hundredths of a millimeter, length in tenths.
+fn tip_problem(code, group, read, of, size, length) {
+    let step = num("ranges", group, "E_step");
+    let grid = written(step, 1);
+    let low = num("ranges", group, "E_min");
+    let high = num("ranges", group, "E_max");
+    if size / 10 < high { high = size / 10; }
+    if length - 10 < high { high = length - 10; }
+    high = high - high % step;
+    let depth = units(read[3], 1);
+    let where = of + " and L " + read[2];
+    if depth < low || depth > high || depth % step != 0 {
+        return said(code, outside("E", read[3], where, low, high, 1, grid), "1617");
+    }
+    ""
+}
+
 // Why the catalog does not offer the code, or "" when it does. The checker gives the same words (src/catalogue.py).
 fn problem(typ, rest, read) {
     let code = whole(typ, rest);
@@ -135,18 +152,8 @@ fn problem(typ, rest, read) {
         return said(code, outside("L", read[2], of, low, high, 1, grid), "1617");
     }
     if read[3] != "" {
-        step = num("ranges", group, "E_step");
-        grid = written(step, 1);
-        low = num("ranges", group, "E_min");
-        high = num("ranges", group, "E_max");
-        if size / 10 < high { high = size / 10; }
-        if length - 10 < high { high = length - 10; }
-        high -= high % step;
-        let depth = units(read[3], 1);
-        of += " and L " + read[2];
-        if depth < low || depth > high || depth % step != 0 {
-            return said(code, outside("E", read[3], of, low, high, 1, grid), "1617");
-        }
+        let tip = tip_problem(code, group, read, of, size, length);
+        if tip != "" { return tip; }
     }
     if read[4] == "GDC" { return said(code, "the alteration GDC is printed but not modeled; order the pin without it", "1617"); }
     if read[4] == "CC" && size < 150 { return said(code, "the alteration CC needs D 1.5 or more", "1617"); }
