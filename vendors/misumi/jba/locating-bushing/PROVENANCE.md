@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -53,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/stock.csv`: 50 rows
 - `data/types.csv`: 54 rows
 
-Sources hash: `sha256:ff2b2958cc506573b699ad38aeefe9cc652970ec614ddc2cc4566458acbccf71` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c5d529f989fbba2795161441d0a94f5880a19fd1d3dc07dc2b7c9027a9e71537` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -62,7 +62,7 @@ Sources hash: `sha256:ff2b2958cc506573b699ad38aeefe9cc652970ec614ddc2cc4566458ac
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 44.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (12 rows agree, 1 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Guide part length of the configurable types: the pages print 1 to 3 mm. It is drawn 1 mm long, a choice inside that range, and only the range is checked.
 - R of JBAF types with D 12 and P 8.00 or more: p.1681 prints only 2 mm or less where the wall is 2 mm or less, and the table's R 2.0 would leave no end face. It is drawn at 1.5 mm, a choice; only the printed limit is checked.
 - The undercut behind the flange of the stock flanged types (JBH, JBHU) is drawn on p.1682 without a size. It is left out: the corner between flange and barrel is sharp.
-- RC on JBHF types with D 12 and P 7.96 or more: the round R 2.0 is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L comes out up to 0.1 mm short, inside the printed 0/-0.3.
+- RC on JBHF types with D 12 and P 7.96 or more: the round R 2.0 is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L comes out up to 0.02 mm short, inside the printed 0/-0.3.
 - Concentricity, surface roughness, material, surface treatment and hardness are stated as printed or left out and are never checked. The pages print no weight, so there is no mass check.
 
 ## Stamp stored on a placed part
@@ -83,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.jba.locating-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ff2b2958cc506573b699ad38aeefe9cc652970ec614ddc2cc4566458acbccf71"
+  "sources_hash": "sha256:c5d529f989fbba2795161441d0a94f5880a19fd1d3dc07dc2b7c9027a9e71537"
 }
 ```
 

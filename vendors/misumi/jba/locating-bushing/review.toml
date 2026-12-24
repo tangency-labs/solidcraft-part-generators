@@ -1,0 +1,86 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "08f09dc56f8b2e8d4b8ecf03da7ed0d3e2940670"
+sources_hash = "sha256:c5d529f989fbba2795161441d0a94f5880a19fd1d3dc07dc2b7c9027a9e71537"
+method = "Rendered the cited PDFs (sha256 equal to sources.toml), counted the holes, enlarged every drawing and table and typed an own copy of the size tables before reading data/ or the generator. A script compared 908 cells with data/stock.csv and data/configurable.csv: no difference. Then read the fits, types and drawing values, both readers, src/check.py and one recipe's opening. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1680, both tables typed from the image before data/ was read: all 25 bore sizes agree in d, D, N, R, L list and * marks (JBA 4: 16; 13: 15 and 25; 15: 25; 25: 35; JBAU 13: 15)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1682, both tables: all 25 sizes agree in d, D, N, R, H, T, L list and * marks; dashes: d 2 for JBHN/JBHMN/JBHC/JBHMC, d 13 for JBHC/JBHMC and for the four plated and stainless thin wall types."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "p.1681 and p.1683: D 5 to 35 agree cell by cell in P, L, N, R and on p.1683 H and T. The source note named the wrong rows where N does not match D and P; corrected."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "D tolerance columns of the four pages: the five bands of data/outside-fits.csv agree."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "d tolerance columns of p.1680 and p.1682 and P +0.01/0 on the drawings agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Drawings: L from end face to end face, flanged from the back face of the flange without T; R only at the entry end; H and T on the flange. The thin wall stock drawings print d at the outside diameter."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1.5 mm axial and 10 degrees from the outside wall, plain end only; the groove drawn behind the flange on p.1682 has no size."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Guide Part D -0.03/-0.05, 1 to 3 mm, at the plain end of both configurable drawings; no lead-in cone there."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "C0.5 (a chamfer callout; only the front edge is called out) and, on p.1683, 1.0 wide from the flange back face with D 0/-0.2 at the groove bottom."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Both notes agree. With TC the table's T is used, so the part number without the alteration is one the page offers."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.1681 note. At D 12 with P 8.00 or more the wall is 2 mm or less and the table's R 2.0 would leave no end face; 1.5 mm is a choice and is a GAP row."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "p.1683 Alterations table and p.1681 RS column. RC: D 10 or more, wall 1.5 mm or more; TC: 3 to T in 1 mm steps, D 12 or more."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "The four type tables and part number examples agree with data/types.csv; the older edition (S3) prints the eight JBHUF types and the newest does not."
+
+[[holes]]
+codes = "JBAU?.*"
+holes = 1
+source = "S1"
+page = "1680, 1681"
+note = "straight bushing: the one through bore; chamfers, rounds and adhesive grooves are not holes"
+
+[[holes]]
+codes = "JBH.*"
+holes = 1
+source = "S2"
+page = "1682, 1683"
+note = "flanged bushing: the one through bore through flange and guide part; no screw holes in the flange"
