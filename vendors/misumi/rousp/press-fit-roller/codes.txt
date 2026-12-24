@@ -1,0 +1,113 @@
+# Every D and d once, with ROUSP: the types in turn, L in turn the shortest, the longest and one between.
+ROUSP20-8-15
+ROUSP25-8-50
+ROUSP25-10-30
+ROUSP25-12-15
+ROUSP30-8-50
+ROUSP30-10-30
+ROUSP30-12-15
+ROUSP30-15-50
+ROUSP35-10-30
+ROUSP35-12-20
+ROUSP35-15-50
+ROUSP35-20-30
+ROUSP40-10-20
+ROUSP40-12-50
+ROUSP40-15-30
+ROUSP40-20-20
+ROUSP50-12-50
+ROUSP50-15-40
+ROUSP50-20-25
+ROUSP50-25-50
+# Every D and d once, with ROUAP: the types in turn, L in turn the shortest, the longest and one between.
+ROUAP20-8-15
+ROUAP25-8-50
+ROUAP25-10-30
+ROUAP25-12-15
+ROUAP30-8-50
+ROUAP30-10-30
+ROUAP30-12-15
+ROUAP30-15-50
+ROUAP35-10-30
+ROUAP35-12-20
+ROUAP35-15-50
+ROUAP35-20-30
+ROUAP40-10-20
+ROUAP40-12-50
+ROUAP40-15-30
+ROUAP40-20-20
+ROUAP50-12-50
+ROUAP50-15-40
+ROUAP50-20-25
+ROUAP50-25-50
+# Every D and d once, with ROMAP: the types in turn, L in turn the shortest, the longest and one between.
+ROMAP20-8-15
+ROMAP25-8-50
+ROMAP25-10-30
+ROMAP25-12-15
+ROMAP30-8-50
+ROMAP30-10-30
+ROMAP30-12-15
+ROMAP30-15-50
+ROMAP35-10-30
+ROMAP35-12-20
+ROMAP35-15-50
+ROMAP35-20-30
+ROMAP40-10-20
+ROMAP40-12-50
+ROMAP40-15-30
+ROMAP40-20-20
+ROMAP50-12-50
+ROMAP50-15-40
+ROMAP50-20-25
+ROMAP50-25-50
+# Every D and d once, with ROSAP: the types in turn, L in turn the shortest, the longest and one between.
+ROSAP25-8-15
+ROSAP25-10-50
+ROSAP25-12-30
+ROSAP30-8-15
+ROSAP30-10-50
+ROSAP30-12-30
+ROSAP30-15-15
+ROSAP50-12-50
+ROSAP50-15-40
+ROSAP50-20-25
+ROSAP50-25-50
+# Two tapped holes (MC): every thread size in every shape of roller.
+ROUSP20-8-15-MC
+ROUSP30-10-50-MC
+ROUSP35-15-30-MC
+ROUSP40-20-20-MC
+ROUAP25-8-15-MC
+ROUAP30-12-50-MC
+ROUAP35-20-30-MC
+ROUAP50-12-25-MC
+ROMAP25-10-15-MC
+ROMAP30-15-50-MC
+ROMAP40-10-30-MC
+ROMAP50-15-25-MC
+# The catalog's own part number examples (2019 US p.1155), and the antistatic cover on both types it is printed for.
+ROUSP20-8-30
+ROUSP20-8-30-UDC
+ROUAP40-15-50-UDC
+ROUSP50-12-30-MC
+# Refused, with the reason both readers give.
+!ROUSP22-8-30  # ROUSP22-8-30: D 22 mm is not listed (2019 US catalog p.1155); listed: 20, 25, 30, 35, 40, 50
+!ROUSP60-12-50  # ROUSP60-12-50: D 60 mm is not listed (2019 US catalog p.1155); listed: 20, 25, 30, 35, 40, 50
+!ROSAP20-8-30  # ROSAP20-8-30: D 20 mm is not offered for ROSAP (2019 US catalog p.1155); offered: 25, 30, 50
+!ROSAP40-10-30  # ROSAP40-10-30: D 40 mm is not offered for ROSAP (2019 US catalog p.1155); offered: 25, 30, 50
+!ROUSP25-9-30  # ROUSP25-9-30: d 9 mm is not listed for D 25 mm (2019 US catalog p.1155); listed: 8, 10, 12
+!ROUSP20-10-30  # ROUSP20-10-30: d 10 mm is not listed for D 20 mm (2019 US catalog p.1155); listed: 8
+!ROUSP20-8-27  # ROUSP20-8-27: L 27 mm is not listed for D 20 mm (2019 US catalog p.1155); listed: 15, 20, 25, 30, 40, 50
+!ROUSP35-10-15  # ROUSP35-10-15: L 15 mm is not listed for D 35 mm (2019 US catalog p.1155); listed: 20, 25, 30, 40, 50
+!ROUSP50-12-100  # ROUSP50-12-100: L 100 mm is not listed for D 50 mm (2019 US catalog p.1155); listed: 25, 30, 40, 50
+!ROUSP20-8-30-XX  # ROUSP20-8-30-XX: alteration XX is not printed (2019 US catalog p.1155); printed, one per code: MC, UDC
+!ROUSP20-8-30-MC-UDC  # ROUSP20-8-30-MC-UDC: alteration MC-UDC is not printed (2019 US catalog p.1155); printed, one per code: MC, UDC
+!ROSAP30-8-30-MC  # ROSAP30-8-30-MC: MC is not offered for ROSAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP, ROMAP
+!ROMAP20-8-30-UDC  # ROMAP20-8-30-UDC: UDC is not offered for ROMAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP
+!ROSAP30-8-30-UDC  # ROSAP30-8-30-UDC: UDC is not offered for ROSAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP
+!ROUSP208-30  # ROUSP208-30: did you mean ROUSP20-8-30?
+!ROUSP20-830  # ROUSP20-830: did you mean ROUSP20-8-30?
+!ROUSP20-8-30MC  # ROUSP20-8-30MC: did you mean ROUSP20-8-30-MC?
+!ROUSP20-8  # `ROUSP20-8` is not a MISUMI ROUSP press-fit roller ordering code
+!ROUSP020-8-30  # `ROUSP020-8-30` is not a MISUMI ROUSP press-fit roller ordering code

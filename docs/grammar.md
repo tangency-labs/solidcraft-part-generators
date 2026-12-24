@@ -297,6 +297,19 @@ code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`
 Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
 `misumi.rols.roller`.
 
+## misumi.rousp.press-fit-roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ROUSP, ROUAP (urethane), ROMAP (foam urethane), ROSAP (chloroprene rubber sponge) | p.1155 type table |
+| D, d | the 20 printed pairs, D 20 to 50; ROSAP only D 25, 30 and 50 | p.1155 size table |
+| L | the printed list for D, 15 to 50 | p.1155 size table |
+| alteration | MC (not with ROSAP) or UDC (ROUSP and ROUAP) | p.1155 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list), two alterations in one code.
+
 ## misumi.funt.fine-u-nut
 
 `{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.
