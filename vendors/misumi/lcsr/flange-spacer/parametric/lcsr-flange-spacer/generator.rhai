@@ -71,12 +71,18 @@ fn suggest(typ, rest) {                 // names every real code with one more h
     if names != "" { names += " or "; }
     refuse("invalid", typ + rest + ": did you mean " + names + last + "?");
 }
+fn digits(text) {                       // a text field takes letters too
+    for c in text.split("") {
+        if c != "" && !"0123456789".contains(c) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
     if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let nominal = fields.nominal.to_string();
     let thickness = fields.t_code.to_string();
-    if !plain(thickness) { suggest(typ, nominal + "-" + thickness); }
+    if !plain(thickness) || !digits(nominal) { suggest(typ, nominal + "-" + thickness); }
     let wrong = problem(typ, nominal, thickness);
     if wrong != "" { refuse("invalid", wrong); }
 
