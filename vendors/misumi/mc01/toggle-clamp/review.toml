@@ -61,46 +61,46 @@ codes = 'MC01-S?1'
 holes = 1
 source = "S1"
 page = "1780"
-note = "the spindle eye at the end of the arm (size not printed); the four base openings are slots; pivot holes filled by rivets are not counted"
+note = "the spindle eye at the end of the arm (size not printed); the four base openings are slots; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC01-(2|S2|2B|3|S3|4|S4)|MC01H-[34]'
 holes = 0
 source = "S1"
 page = "1780-1781"
-note = "base openings and the arm opening are slots; pivot holes filled by rivets are not counted"
+note = "base openings and the arm opening are slots; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC01-10'
 holes = 4
 source = "S1"
 page = "1781"
-note = "four round base holes; the arm opening is a slot; pivot holes filled by rivets are not counted"
+note = "four round base holes; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC04-S?6'
 holes = 0
 source = "S2"
 page = "1791"
-note = "base openings are ovals and the arm opening is a slot; pivot holes filled by rivets are not counted"
+note = "base openings are ovals and the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC04-S?7'
 holes = 5
 source = "S2"
 page = "1791"
-note = "four round base holes and the spindle bore in the arm end (size not printed); pivot holes filled by rivets are not counted"
+note = "four round base holes and the spindle bore in the arm end (size not printed); pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC04-(8|S8|9)'
 holes = 4
 source = "S2"
 page = "1791"
-note = "four round base holes; the arm opening is a slot; pivot holes filled by rivets are not counted"
+note = "four round base holes; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
 
 [[holes]]
 codes = 'MC04-[1-4]LS'
 holes = 4
 source = "S2"
 page = "1790"
-note = "the four mounting holes of the callout, two in each of the two side plates; the arm opening is a slot; pivot holes not counted"
+note = "the four mounting holes of the callout, two in each of the two side plates; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
