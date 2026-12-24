@@ -624,6 +624,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Mating-support fillet limits and shoulder heights on p.127 are declared gaps; mating supports are not modeled.
 - Special (E) blocks and rails and bottom-mounted (T) rails are refused.
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+- The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 
 ## Stamp stored on a placed part
 
