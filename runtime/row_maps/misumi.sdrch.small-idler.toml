@@ -1,0 +1,15 @@
+# Row names are <No.>-<D>.
+[[rows]]
+designs = ["sdrch-idler"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+land_d = 'D'
+bore_d = 'd'
+total_l = 'L'
+land_t = 'T'
+open_d = 'dh'
+step_h = 'H'
+side_s = 'S'
+seat_d = 'D1'
+bear_b = 'B'
