@@ -1,6 +1,6 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.2.2 builds catalog envelope models of RGR rails
+`hiwin.rg.guideway` 0.2.4 builds catalog envelope models of RGR rails
 (mounted from the top, R, or from the bottom, T),
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-171.
@@ -12,7 +12,8 @@ by a person. Not made, endorsed or checked by HIWIN.
 All 30 printed block rows and SS (default), ZZ, DD and KK lengths are
 represented by 120 configuration rows. Rail lengths span 100-4000 mm;
 nonstandard end distances follow p.165 (decimal lengths such as 3,982.5 mm
-stay). Assemblies support 1, 2, 3 and 4 blocks per rail. The ordered blocks,
+stay). A length that would leave the end holes cut by the rail ends is refused
+with the nearest lengths that work (see "Rail ends"). Assemblies support 1, 2, 3 and 4 blocks per rail. The ordered blocks,
 the gap between them (the grease fitting length G plus 5 mm, so a fitting never
 reaches the next block) and a fitting G beyond each outer block must fit the
 rail, or the code is refused. E2, RC, preload, precision and matched-rail
@@ -27,6 +28,30 @@ lengths without building geometry.
 Bottom-mounted rails (RGR25T640, RGW35CC2T1000ZAP) have the thread S of depth h
 from the rail base (p.171), with the section, pitch and end distance of the
 top-mounted rail.
+
+## Rail ends
+
+p.165 gives L = (n-1) P + 2E with E at most P/2 and prints no smallest E; a
+different E is agreed with HIWIN (note 3). A length is refused when E is not
+more than half the counterbore D (R rails) or half the thread S (T rails),
+because the end holes would then run into the end faces. That is geometry, not
+a catalog limit. It happens when the length is at most one hole diameter beyond
+a multiple of P; the printed standard lengths all stay. One hole less would put
+E above P/2, so the holes are never moved to make a length fit.
+
+| Size | P | Refused beyond a multiple of P, R | Refused beyond a multiple of P, T |
+|---|---|---|---|
+| 15 | 30 | up to 7.5 mm | up to 5 mm |
+| 20 | 30 | up to 9.5 mm | up to 6 mm |
+| 25 | 30 | up to 11 mm | up to 6 mm |
+| 30 | 40 | up to 14 mm | up to 8 mm |
+| 35 | 40 | up to 14 mm | up to 8 mm |
+| 45 | 52.5 | up to 20 mm | up to 12 mm |
+| 55 | 60 | up to 23 mm | up to 14 mm |
+| 65 | 75 | up to 26 mm | up to 20 mm |
+
+Versions up to 0.2.3 built these lengths. A part already in a design keeps its
+row and its parameters, so it is not refused; only new codes are.
 
 ## Checks
 

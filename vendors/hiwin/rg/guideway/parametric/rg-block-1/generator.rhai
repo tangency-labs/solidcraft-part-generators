@@ -60,6 +60,55 @@ fn num(value) {
  let text = value.to_string();
  parse_float(text)
 }
+// Whole rail ends. S17 p.165 prints no smallest E (note 3: a different E is agreed with HIWIN), so this is geometry, not a
+// catalog limit. One hole less would put E above P/2, which p.165 rules out. src/catalogue.py gives the same words.
+fn shown(value) {
+ let scaled = value * 1000.0 + 0.5;
+ let whole = scaled.floor();
+ let rounded = whole / 1000.0;
+ let text = rounded.to_string();
+ if text.ends_with(".0") {
+ let kept = text.len() - 2;
+ text = text.sub_string(0, kept);
+ }
+ text
+}
+fn working_lengths(size, length, diameter, needed) {
+ let pitch = tnum("rails", size, "P");
+ let ends = 2.0 * tnum("rails", size, "Es");
+ let spans = (length - 0.000000001) / pitch;
+ let whole = spans.floor();
+ let shorter = whole * pitch;
+ let standard = shorter + ends % pitch;
+ let reach = shorter + diameter;
+ let longer = reach.floor();
+ longer += 1.0;
+ if standard < length { shorter = standard; }
+ if standard > length && standard < longer { longer = standard; }
+ let near = "";
+ if shorter >= 100.0 && shorter >= needed { near = shown(shorter) + " mm"; }
+ if longer <= 4000.0 {
+ if near != "" { near += " or "; }
+ near += shown(longer) + " mm";
+ }
+ near
+}
+fn check_end_holes(size, mounting, length, ending, needed) {
+ let diameter = tnum("rails", size, "D");
+ let hole = shown(diameter) + " mm counterbore";
+ if mounting == "T" {
+ diameter = tnum("rails", size, "tap");
+ hole = "M" + shown(diameter) + " thread";
+ }
+ let broken = ending <= diameter / 2.0;
+ let message = "p.165: on a " + shown(length);
+ message += " mm rail the end holes sit E = " + shown(ending);
+ message += " mm from the rail ends, so the " + hole;
+ message += " runs into the end face; nearest rail length that works: ";
+ message += working_lengths(size, length, diameter, needed);
+ message += "; any other E is agreed with HIWIN (note 3)";
+ require_modeled(!broken, message);
+}
 fn resolve(fields) {
  let full_code = fields.series + fields.ordering_code;
  let code = full_code.to_upper();
@@ -237,6 +286,17 @@ fn resolve(fields) {
  let cell = table("rails", size, "h");
  rail_values["rail_cb_depth"] = cell.to_string();
  for name in ["rail_width","rail_height"] { values[name] = rail_values[name]; }
+ // The design that is asked first gives the refusal, so a set gets its own reason here too.
+ if assembly {
+ let too_many = count > 4;
+ require_modeled(!too_many, count.to_string() + " blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)");
+ let block_len = tnum("dimensions", key, "block_length");
+ let grease = tnum("dimensions", key, "aux_g");
+ let needed = count.to_float() * block_len + (count.to_float() - 1.0) * (grease + 5.0) + 2.0 * grease;
+ let rejected = needed > length;
+ require_valid(!rejected, "the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)");
+ check_end_holes(size, rail_mount, length, ending, needed);
+ }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };
