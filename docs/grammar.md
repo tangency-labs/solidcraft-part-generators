@@ -1177,3 +1177,17 @@ Refused: the alteration SET, and every other alteration.
 | options | YKC, APC, each once | p.935 |
 
 Refused: every other alteration.
+
+## misumi.fxfc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-M<size> or -MSC<size>[-YKC][-APC]`, for example `PFXFC10-20-F40-MSC10-APC` or `FXFC20-30-F45-M12`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | round flange FXFC, PFXFC, SFXFC | p.935 |
+| No. | 6, 6A, 8, 8A, 10, 10A, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50; SFXFC up to 30 | p.935 |
+| Y, F | whole mm in the range of the row; Y counts from the mount face of the flange | p.935 |
+| size | the M sizes of the row; `MSC` in place of `M` for fine thread; 15 and 25 are fine thread only, no fine thread 4, 5, 16 or 24 | p.935 |
+| options | YKC, APC, each once | p.935 |
+
+Refused: every other alteration.
