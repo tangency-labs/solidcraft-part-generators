@@ -1025,3 +1025,16 @@ hexagon only; M is the left end of the side view, N the right.
 
 Refused: everything else, with the near code when there is one, and the names NLSBRK, BLSBRK, ALSBRK (a dash in the type table) and SLSFB (printed as
 SLSBFA). A code that lacks one hyphen is answered with the codes it stands for: `LSFB648` with `LSFB6-48`.
+
+## misumi.sgcb.gib-cover
+
+`SGCB{B}-{A}-{T}[-ZC]`, for example `SGCB40-50-5` or `SGCB50-60-9-ZC`. Source: MISUMI FA catalog 2019 US, p.737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| B | 40, 50, 60, 80 | p.737 table |
+| A | B 40: 40, 50; B 50: 50, 60; B 60: 60, 80, 100; B 80: 80, 100, 120 | p.737 table |
+| T | 5, 9, 12 | p.737 table |
+| ZC | counterbored mounting holes; not with T 5 | p.737 Part Number Alterations |
+
+Refused: everything else, with the printed list. A code that lacks one hyphen is answered with the code it stands for: `SGCB40-509` with `SGCB40-50-9`.

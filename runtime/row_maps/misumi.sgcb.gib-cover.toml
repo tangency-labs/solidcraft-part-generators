@@ -1,0 +1,29 @@
+# One row per B, and one more per B with the counterbored holes of ZC. A and T come from the code reader.
+
+[[rows]]
+designs = ["sgcb-gib-cover"]
+match = "(?P<b>[0-9]+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{b}"
+[rows.values]
+b_w = "key"
+x_in = "X"
+pitch_y = "Y"
+hole_d = "N"
+cb_d = "zc_d1"
+cb_h = "zc_h"
+
+[[rows]]
+designs = ["sgcb-gib-cover"]
+match = "(?P<b>[0-9]+)-ZC"
+data = "sizes.csv"
+key = "{key}"
+find = "{b}"
+[rows.values]
+b_w = "key"
+x_in = "X"
+pitch_y = "Y"
+hole_d = "zc_d2"
+cb_d = "zc_d1"
+cb_h = "zc_h"

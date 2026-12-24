@@ -1,0 +1,38 @@
+id = "misumi.sgcb.gib-cover"
+name = "MISUMI gib covers (SGCB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SGCB40-50-9-ZC"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Gib cover", "Gib cover plate", "SGCB"]
+keywords = ["gib cover", "gib", "cover plate", "slide guide", "keeper plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sgcb-gib-cover"
+generator  = "sgcb-gib-cover"
+pattern    = '^(?P<type>SGCB)(?P<rest>\d{2}-\d{2,3}-\d{1,2}(?:-ZC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SGCB40-50-5", "SGCB50-60-9-ZC"]
+negative_examples = ["SGCB40-50", "SGCB40-50-5-NC"]
+
+[inputs]
+part_type = { choices = ["SGCB"] }
+length = { min = 40, max = 120 }
+thickness = { min = 5, max = 12 }
+
+[guarantee]
+not_guaranteed = [
+  "The four corners are printed C0.5 or less; the largest value, 0.5 mm, is drawn, and the check accepts any chamfer above 0 and up to 0.5 mm.",
+  "The page gives the hole rows only their distance Y. They are drawn centered in B, as the front view shows them.",
+  "Tolerances, surface roughness, material, hardness and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]
