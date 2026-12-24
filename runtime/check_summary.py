@@ -9,6 +9,12 @@ ROW = re.compile(r'^\s*(PASS|FAIL|CONFLICT|GAP)\s+(.+?)\s+spec\s+(.*?)\s+got\s+(
 VERSION = re.compile(r'^\d+\.\d+\.\d+(?:[-+].*)?$')
 
 
+def artifact_version(name):
+    """The SolidCraft version of a folder named spec-checks-sc-<version>, with -part<n> when the run had several jobs; else None."""
+    version = re.sub(r'-part\d+$', '', name.removeprefix('spec-checks-sc-'))
+    return version if VERSION.fullmatch(version) else None
+
+
 def cell(value):
     return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('|', '&#124;').replace('`', '&#96;').replace('\n', ' ')
 
@@ -47,8 +53,7 @@ def report(folder, full=False):
     # tools/check prints insertion/build exceptions only to stdout. Saved logs
     # retain those diagnostics; never infer an error from an absent report.
     for path in sorted(folder.rglob('*.log')):
-        ver = next((p.removeprefix('spec-checks-sc-') for p in path.parts
-                    if VERSION.fullmatch(p.removeprefix('spec-checks-sc-'))), 'unknown')
+        ver = next((v for p in path.parts if (v := artifact_version(p))), 'unknown')
         gen = None
         for line in path.read_text(encoding='utf-8').splitlines():
             if line.startswith('## '):
