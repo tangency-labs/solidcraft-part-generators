@@ -1008,3 +1008,17 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.fxaa.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>][-YKC][-WSC]`, for example `FXAA10-25-F18` or `PLXNAA12-15-F25-N12`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAA, PFXAA, SFXAA, HFXAA (D from 6), FXNAA, PFXNAA, SFXNAA; stepped FXBA, PFXBA, SFXBA, PHFXBA (D from 6); hex LXAA, PLXAA, SLXAA, LXNAA, PLXNAA, SLXNAA | pp.914-915 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| options | YKC, WSC (not hex), each once | p.915 |
+
+Refused: SET (the ring has no printed dimensions), and every other alteration.

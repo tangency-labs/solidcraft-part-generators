@@ -1,0 +1,8 @@
+key,thread,d_least,material,surface
+FXAA,fixed,3,1045 carbon steel or equivalent,black oxide
+PFXAA,fixed,3,1045 carbon steel or equivalent,electroless nickel plating
+SFXAA,fixed,3,304 stainless steel,none
+HFXAA,fixed,6,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",black oxide
+FXNAA,configurable,3,1045 carbon steel or equivalent,black oxide
+PFXNAA,configurable,3,1045 carbon steel or equivalent,electroless nickel plating
+SFXNAA,configurable,3,304 stainless steel,none
