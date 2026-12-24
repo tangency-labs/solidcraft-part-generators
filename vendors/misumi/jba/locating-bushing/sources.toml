@@ -50,7 +50,7 @@ source = ["S1", "S2"]
 source_text = "printed table"
 page = "1681 and 1683 tables"
 status = "published"
-note = "data/configurable.csv. The printed thickness range is not (D - P)/2 of the printed P range in every row (JBAF D 17 and 18 rows of JBHF); D and P are used, the thickness range is kept as printed and never drawn."
+note = "data/configurable.csv. The printed thickness range is not (D - P)/2 of the printed P range in every row: JBAF D 17 (printed 3.25 to 4.00, D and P give 2.75 to 4.00, so the printed N and the printed P disagree above P 10.50), and JBHF D 6, 7, 9, 11, 13, 14, 16, 17, 19, 21, 23, 24, 27 to 29 and 31 to 34, where the printed N is wider, narrower or shifted against D and P (often one N for several rows). The code orders D and P, so those are used; which print is wrong cannot be told. N is kept as printed and never drawn."
 
 [[dimension]]
 id = 4

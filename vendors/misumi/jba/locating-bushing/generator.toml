@@ -65,6 +65,6 @@ not_guaranteed = [
   "Guide part length of the configurable types: the pages print 1 to 3 mm. It is drawn 1 mm long, a choice inside that range, and only the range is checked.",
   "R of JBAF types with D 12 and P 8.00 or more: p.1681 prints only 2 mm or less where the wall is 2 mm or less, and the table's R 2.0 would leave no end face. It is drawn at 1.5 mm, a choice; only the printed limit is checked.",
   "The undercut behind the flange of the stock flanged types (JBH, JBHU) is drawn on p.1682 without a size. It is left out: the corner between flange and barrel is sharp.",
-  "RC on JBHF types with D 12 and P 7.96 or more: the round R 2.0 is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L comes out up to 0.1 mm short, inside the printed 0/-0.3.",
+  "RC on JBHF types with D 12 and P 7.96 or more: the round R 2.0 is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L comes out up to 0.02 mm short, inside the printed 0/-0.3.",
   "Concentricity, surface roughness, material, surface treatment and hardness are stated as printed or left out and are never checked. The pages print no weight, so there is no mass check."
 ]

@@ -187,7 +187,7 @@ fn describe(typ, number, plain_end) {
     let desc = "MISUMI " + number + " flanged configurable bushing for locating pins, 2019 US catalog p." + cell("types", typ, "page").to_string();
     desc += ". Bore, outside diameter, groove and guide part are drawn at the middle of their printed limits, the lengths at their nominal values. ";
     desc += "The guide part is drawn 1 mm long, a choice inside the printed 1 to 3 mm.";
-    if plain_end == 2 { desc += " The second round (RC) is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L ends up to 0.1 mm short."; }
+    if plain_end == 2 { desc += " The second round (RC) is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L ends up to 0.02 mm short."; }
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn resolve(fields) {

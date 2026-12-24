@@ -40,7 +40,7 @@ the back face of its flange at x = 0, the flange from -T to 0 and the barrel fro
 - Configurable types: the guide part at the plain end (D -0.03/-0.05). The pages print 1 to 3 mm for its length; it is drawn 1 mm long, a choice.
 - Flanges: C0.5 on the front edge. Configurable flanged types: the groove behind the flange, 1.0 mm wide.
 - `RC` with D 12 and P 7.96 or more: the round is wider than the wall at the guide part, so it runs out into it and the plain end is an edge. L is then up to
-  0.1 mm short, inside its printed 0/-0.3.
+  0.02 mm short, inside its printed 0/-0.3.
 - `JBAF` types with D 12 and P 8.00 or more: p.1681 prints only "R 2 or less" there. R is drawn at 1.5 mm, a choice.
 
 Not modeled: the undercut behind the flange of the stock flanged types, which p.1682 draws without a size; concentricity, surface roughness, material,

@@ -269,7 +269,7 @@ class Shape(unittest.TestCase):
                 self.assertEqual(READERS[part.design].parse(code)[0]['parameters']['plain_end'], 2 if out else 1)
                 self.assertEqual(failed(code), set())
                 end = max(s[0] for s, _, _ in build(code))
-                self.assertTrue(part.length - .1 < end <= part.length)
+                self.assertTrue(part.length - .02 < end <= part.length)     # the most any text says
 
     def test_the_wall_condition_of_the_second_round_holds_everywhere(self):
         """p.1683: RC for a wall of 1.5 mm or more. No listed P comes under it from D 10 up, so the readers have no message for it."""
