@@ -51,6 +51,8 @@ Table 2-12-15 (p.209) prints 19 holes for the 1180 mm AG20 and AG25 rails and 14
 
 Seals, balls and retainers are not modeled. See `not_guaranteed` in `generator.toml`.
 
+The second end-face lube port of each carriage is not cut as a bore.
+
 ## Omitted side details
 
 The two half-round notches on the right block side wall in each p.210 2x2-hole view are omitted; each measures about 0.55 mm deep and 1.45 mm high, with 5.0 mm center spacing. They are not shown in the 2x5-hole views. Measured from the drawing; not printed dimensions. No separate AG30 drawing establishes their size.
