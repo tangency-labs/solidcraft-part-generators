@@ -102,17 +102,19 @@ note = "shim with two open-ended slots only"
 
 [[holes]]
 codes = 'SGBSN?\d+-\d+'
-holes = 1
+holes = 2
+not_modeled = 1
 source = "S1"
 page = "1720"
-note = "pad ball socket bore; the shallow round recess in the pad's bottom face is not modeled (no printed size); the screw has only a slot or hex socket"
+note = "pad ball socket bore and the shallow round recess in the pad's bottom face; not modeled: the recess (no printed size); the screw has only a slot or hex socket"
 
 [[holes]]
 codes = 'SGTS\d+-\d+'
-holes = 1
+holes = 2
+not_modeled = 1
 source = "S1"
 page = "1720"
-note = "pad blind socket with cone bottom; the retaining ring with its open bore and the shallow recess in the pad's bottom face are not modeled"
+note = "pad blind socket with cone bottom and the shallow round recess in the pad's bottom face; not modeled: the recess (no printed size); the retaining ring is not counted"
 
 [[holes]]
 codes = 'SGTP\d+-\d+'
