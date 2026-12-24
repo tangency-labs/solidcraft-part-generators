@@ -1573,3 +1573,18 @@ Refused: the inch blocks 100 to 103, 110 to 113, 115 and 116 (the refusal names 
 
 Refused: B 50 of the 33VS types and B 65 of the 44VS types (printed, but the last base hole would lie under the upright leg without a printed depth), and every
 size or selection the pages do not print.
+
+## misumi.arl.rough-locator
+
+`ARL-{specification}`, for example `ARL-075R` or `ARL-151RH`. Source: MISUMI FA catalog 2019 US, pp.1932, 1935 and 1936.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ARL | p.1932 |
+| specification, L bent toward the foot | 075R to 250R and 076R to 251R in steps of 25 | p.1932 table |
+| specification, L bent away from the foot | 075L to 250L and 076L to 251L in steps of 25 | p.1935 table |
+| specification, straight | 145, 170, 195, 220, 245, 270, 298, 320 and 146, 171, 196, 221, 246, 271, 299, 321 | p.1936 table |
+| H at the end | case hardened, with every number above | the same tables |
+
+Refused: the locators with a resin guide (P, LP and RP numbers of pp.1931, 1933 and 1934, not completely dimensioned) and every number the pages do not
+print. `ARL-75R`, `ARL-075` and `ARL-295` are answered with the printed numbers.
