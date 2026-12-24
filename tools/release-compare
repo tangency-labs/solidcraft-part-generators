@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""tools/release-compare ZIP [--per-generator N]: build parts of a packed release again, one after another, and compare them.
+
+tools/release builds parts side by side. This takes N codes (default 1) of every generator, builds each one alone,
+and compares it with the file in the zip: every line of the spec check with its hole count, the measured body with its volume, and
+the STEP geometry. A spec check that fails counts as a difference. The .sc files are not compared byte by byte, and both builds use the
+model of this run: whether a model is right is for the spec check. Prints one line per code and exits 1 on any difference."""
+import argparse, sys, tempfile, zipfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import registry, model, provenance, release_build
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("zip")
+ap.add_argument("--per-generator", type=int, default=1, metavar="N")
+a = ap.parse_args()
+if a.per_generator < 1:
+    ap.error("--per-generator must be at least 1")
+
+picked = [(g, c) for g in registry.generators() if provenance.badge(g)[0] is not None
+          for c in release_build.sample([c for c in g.codes() if c.valid], a.per_generator)]
+if not picked:
+    raise SystemExit("no code to compare")
+bad = 0
+with zipfile.ZipFile(a.zip) as z, tempfile.TemporaryDirectory() as work:
+    # <folder>/<Vendor>/<SERIES generator>/<code>.sc: looked up without the vendor's display name
+    names = {tuple(n.split("/")[2:]): n for n in z.namelist() if n.count("/") == 3}
+    for g, c in picked:
+        key = (f"{g.dir.parent.name.upper()} {g.dir.name}", release_build.part_name(c))
+        files = [names.get((key[0], key[1] + ext)) for ext in (".sc", ".step")]
+        if None in files:
+            diff = ["not in the zip"]
+        else:
+            try:
+                diff = release_build.compare(g, c, z.read(files[0]), z.read(files[1]), Path(work))
+            except (ValueError, SystemExit, model.ModelError) as ex:
+                diff = [f"could not be compared: {ex}"]
+        bad += bool(diff)
+        print(f"{'DIFF' if diff else 'SAME'}  {g.id} {c.code}" + (": " + ", ".join(diff) if diff else ""), flush=True)
+print(f"{len(picked)} compared, {bad} different")
+sys.exit(1 if bad else 0)
