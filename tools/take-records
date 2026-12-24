@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import unpacked spec-checks-sc-<version> artifacts without network or git access."""
+"""Import unpacked spec-checks-sc-<version>[-part<n>] artifacts without network or git access."""
 import argparse
 import re
 import stat
@@ -61,7 +61,7 @@ def plan(folder, allow_fail, selected=None):
     changes = {}
     for artifact in artifacts:
         directory(artifact)
-        match = re.fullmatch('spec-checks-sc-(' + VERSION + ')', artifact.name)
+        match = re.fullmatch('spec-checks-sc-(' + VERSION + ')(?:-part[0-9]+)?', artifact.name)
         if not match:
             raise ValueError(f"unexpected artifact: {artifact.name}")
         version = match[1]

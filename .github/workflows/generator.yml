@@ -1,10 +1,13 @@
 name: generator
 # Nightly on main, or by hand on any branch (pull requests run quick.yml).
+# The plan job chooses the generators (tools/nightly-plan): each night those that changed since the last nightly that passed, plus
+# the next seventh of the others, split into jobs of about two hours. Its summary names what is not checked and why; a job
+# with nothing to do shows as skipped. A night after one that failed or was canceled skips no job.
 # The spec-check matrix reports code failures and tool errors, and uploads its check records.
 # The independent generated-files job checks a fresh committed tree, names stale files,
 # and never reads the matrix's rewritten records: stale metadata cannot fail a spec check.
 on:
-  # The whole matrix runs nightly on main and by hand; pull requests get quick.yml (their checks/ results come committed).
+  # Pull requests get quick.yml (their checks/ results come committed).
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
@@ -14,18 +17,51 @@ on:
         required: false
         default: ""
 concurrency:
-  group: generator-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: generator-${{ github.event_name }}-${{ github.ref }}   # a hand run on main never replaces a waiting nightly
+  cancel-in-progress: false
 jobs:
+  plan:
+    name: plan
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    permissions:
+      contents: read
+      actions: read   # the earlier nightlies
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      repeat: ${{ steps.plan.outputs.repeat }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Choose the generators
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GENERATORS: ${{ inputs.generators }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            api="repos/$GITHUB_REPOSITORY/actions"
+            gh api "$api/workflows/generator.yml/runs?event=schedule&branch=main&per_page=100" > "$RUNNER_TEMP/runs.json"
+            created=$(gh api "$api/runs/$GITHUB_RUN_ID" --jq .created_at)   # the day this run belongs to, also when it is re-run later
+            tools/nightly-plan nightly --runs "$RUNNER_TEMP/runs.json" --run-number "$GITHUB_RUN_NUMBER" --date "$created"
+          else
+            tools/nightly-plan hand $GENERATORS
+          fi
   check:
-    name: spec check (SC ${{ matrix.sc_ver }})
-    runs-on: blacksmith-4vcpu-ubuntu-2404   # the nightly takes over 5 hours on 4 vCPU, close to the 6-hour limit
+    name: spec check (SC ${{ matrix.sc_ver }}${{ matrix.shard.part }})
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     strategy:
       fail-fast: false
       matrix:
         sc_ver: ["0.55.0", "0.57.0", "0.70.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.70.0: the current release
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
+      DIRS: ${{ matrix.shard.dirs }}
+      PYTHONUNBUFFERED: "1"   # so the time of each log line is the time of that code
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -38,45 +74,36 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Changed generators
-        id: changed
-        env:
-          GENERATORS: ${{ inputs.generators }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$GENERATORS" ]; then
-            # a hand run of one family: only those folders, each a real generator folder
-            for d in $GENERATORS; do
-              [[ "$d" =~ ^vendors/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$ ]] && [ -f "$d/generator.toml" ] || { echo "::error::not a generator folder: $d"; exit 1; }
-            done
-            echo "dirs=$(echo $GENERATORS)" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "dirs=" >> "$GITHUB_OUTPUT"; exit 0; fi
-          base=$(git merge-base origin/${{ github.base_ref }} HEAD)
-          changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
-          if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort); else
-            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.stdin.read().splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' <<<"$changed"); fi
-          # a file shared by a series (vendors/<vendor>/<series>/<file>) re-checks every generator of that series
-          for series in $(grep -oE '^vendors/[^/]+/[^/]+/[^/]+$' <<<"$changed" | xargs -r -n1 dirname | sort -u); do
-            for manifest in "$series"/*/generator.toml; do [ -f "$manifest" ] && dirs="$dirs ${manifest%/generator.toml}"; done
-          done
-          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
-      - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
-        if: github.event_name == 'pull_request'
-        run: tools/versions check "origin/${{ github.base_ref }}"
       - name: Python compiles
         run: |
           mkdir -p .lane/pycache
           PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
-      - run: tools/check ${{ steps.changed.outputs.dirs }}
+      - name: Spec check
+        # without the committed records of these generators, so a code that did not run has none
+        run: |
+          for d in $DIRS; do rm -f -- "$d/checks/$SC_VER"/*.txt; done
+          tools/check $DIRS
+      - name: Records of this job's generators
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/records"
+          for d in $DIRS; do
+            if [ -d "$d/checks/$SC_VER" ]; then
+              mkdir -p "$RUNNER_TEMP/records/${d#vendors/}/checks"
+              cp -R "$d/checks/$SC_VER" "$RUNNER_TEMP/records/${d#vendors/}/checks/"
+            fi
+          done
       - name: Spec check reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: spec-checks-sc-${{ matrix.sc_ver }}
-          path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
-          if-no-files-found: warn   # none while the repository has no generators
+          name: spec-checks-sc-${{ matrix.sc_ver }}${{ matrix.shard.suffix }}
+          path: ${{ runner.temp }}/records/
+          if-no-files-found: warn   # none when every generator of the job needs a newer release
   generated-files:
     name: generated files (committed tree)
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.repeat != 'true' }}   # skipped only on a commit that already passed
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
@@ -123,6 +150,8 @@ jobs:
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
     # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
     name: held part rebuild (SC 0.70.0)
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.repeat != 'true' }}   # skipped only on a commit that already passed
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
       SC_VER: "0.70.0"
