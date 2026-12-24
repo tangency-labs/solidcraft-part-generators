@@ -1,0 +1,44 @@
+id = "misumi.sli.slide-block"
+name = "MISUMI slide blocks (SLI and SLD)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SLI-A120-B50-C20-T10-L100-SQ30-Y15-G10-M5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide block", "T-block", "Slide guide", "SLI", "SLD"]
+keywords = ["slide block", "t-block", "slide guide", "sliding block", "configurable block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sli-slide-block"
+generator  = "sli-slide-block"
+pattern    = '^(?P<type>SLI|SLD)-A(?P<rest>\d{2,3}-B\d{2}-C\d{1,2}-T\d{1,2}-L\d{2,3}(?:-SS\d{1,2}-M\d{1,2}|-SQ\d{1,2}-Y\d{1,2}-G\d{1,2}-M\d{1,2}|-JD\d{1,3}-Y\d{1,3}-G\d{1,3}-M\d{1,2}|-TM\d{1,2}-F\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SLI-A120-B50-C20-T10-L100", "SLI-A120-B50-C20-T10-L100-SS15-M5", "SLD-A120-B50-C20-T10-L100-JD40-Y12-G30-M8"]
+negative_examples = ["SLI-A120-B50-C20-T10", "SLI-A120-B50-C20-T10-L100-JQ15-F20-Y12-G50-M6"]
+
+[inputs]
+part_type = { choices = ["SLI", "SLD"] }
+base_width = { min = 50, max = 150 }
+height = { min = 20, max = 80 }
+shoulder = { min = 5, max = 60 }
+flange = { min = 5, max = 15 }
+length = { min = 50, max = 150 }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of T (-0.1 to -0.05) leave out the nominal value, so it is drawn at the middle, T - 0.075 mm.",
+  "The edges are printed as chamfered C0.2 to C0.5 all around, without saying which size an edge gets. They are drawn sharp.",
+  "The alteration JQ (four threads in the top) is refused: the page cuts off its thread depth.",
+  "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse, and each threaded bore ends flat at the thread depth M x 2.",
+  "The printed smallest wall b between holes and between a hole and an edge is applied to the nominal thread size, and to the shoulder and the bottom as well as to the outer edges.",
+  "Flatness, squareness, parallelism, the general tolerance +/-0.1, surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

@@ -1092,3 +1092,21 @@ lacks one hyphen is answered with the code it stands for: `GRR20-1008` with `GRR
 | L | W 20 and 30: 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300; W 40, 50, 60 and 80: from L = W, without the other values below 60 | p.733 table |
 
 Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `STRLU30150` with `STRLU30-150`.
+
+## misumi.sli.slide-block
+
+`{type}-A{A}-B{B}-C{C}-T{T}-L{L}[-{alteration}]`, for example `SLI-A120-B50-C20-T10-L100-SS15-M5`. Source: MISUMI FA catalog 2019 US, p.732.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SLI (steel), SLD (hardened, nickel plated) | p.732 |
+| A, B, C, T, L | 50 to 150, 20 to 80, 5 to 60, 5 to 15, 50 to 150, in 1 mm steps; B - T 5 to 60, A - 2C 20 or more, L 100 or less when C is over 15 | p.732 table and Machining Conditions |
+| SS{n}-M{m} | one thread in the end | p.732 Part Number Alterations |
+| SQ{n}-Y{n}-G{n}-M{m} | four threads in the end | p.732 Part Number Alterations |
+| JD{n}-Y{n}-G{n}-M{m} | two threads in the top | p.732 Part Number Alterations |
+| TM{n}-F{n} | two grooves in the bottom; TM and F 2 or more, TM + F at most A/2 - 2 | p.732 Part Number Alterations |
+| M | 3, 4, 5, 6, 8, 10 | p.732 Part Number Alterations |
+
+Refused: everything else; `JQ`, whose thread depth the page cuts off; two alterations in one code; holes that leave less than the printed wall of
+0.8 mm (M3 to M5) or 1 mm (M6 to M10). A code that lacks one hyphen is answered with the code it stands for: `SLI-A120-B50-C20-T10L100` with
+`SLI-A120-B50-C20-T10-L100`.
