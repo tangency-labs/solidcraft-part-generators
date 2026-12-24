@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "204e73926456d6efba6b660c8488e1b683adda0a"
-sources_hash = "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
-method = "Two readings on the same day. The first rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match), read every cell of data/ against the images and measured the drawn-only values from the vector paths; it found the HBLFS8 rib too thick, which was then corrected. This second reading, by a reviewer who did not make that correction, measured the HBLFS8 rib on p.2777 from the vector strokes with an own script, and read the corrected page citation of data/compatibility.csv on p.2859. All other rows and tables are unchanged since the first reading, checked by script, except that the unused HBLFS6 row 25 and its cell were removed; they keep its verdicts. No geometry was built. JIS H 5302 was not available. Later, by another reader: the differences to the reviewed commit were read (dimension 20, a reference density that no catalog page prints, its source S6 and data/materials.csv removed; notes reworded). No value or citation of another row changed; no page was read again."
+date = "2026-12-24"
+commit = "a7203357d673368823df2e15476554977d37bcf6"
+sources_hash = "sha256:a108cd89e918edf78489a7d1b84b159ee5821985a85169bc25f25db84abcc2c4"
+method = "Two readings on the same day. The first rendered pages 2735, 2736, 2777, 2778, 2858 and 2859 (five cited PDFs, pinned sha256 match), read every cell of data/ against the images and measured the drawn-only values from the vector paths; it found the HBLFS8 rib too thick, which was then corrected. This second reading, by a reviewer who did not make that correction, measured the HBLFS8 rib on p.2777 from the vector strokes with an own script, and read the corrected page citation of data/compatibility.csv on p.2859. All other rows and tables are unchanged since the first reading, checked by script, except that the unused HBLFS6 row 25 and its cell were removed; they keep its verdicts. No geometry was built. JIS H 5302 was not available. Later, by another reader: the differences to the reviewed commit were read (dimension 20, a reference density that no catalog page prints, its source S6 and data/materials.csv removed; notes reworded). No value or citation of another row changed; no page was read again. Then rows 19, 41 and 42 were read by a further reader after option C got its taps: pp.2735, 2736, 2777 and 2778 rendered large and the circles measured from the vector paths before the recipe was opened, and p.2861 looked at for the pitch of the cover screw. No geometry was built for this reading."
 
 [[row]]
 id = 1
@@ -99,7 +99,7 @@ note = "p.2777 side and isometric views and table: allowable load 2058 N, one me
 [[row]]
 id = 19
 verdict = "agree"
-note = "M5 (when specifying alteration C) at 12 from the heel on pp.2735 and 2777; M5 on Both Sides in the C rows of pp.2736 and 2778. No depth or pitch is printed. The set tables, quantities and dots on those pages match data/accessories.csv. The captured-washer screws in data/compatibility.csv match the list on p.2859; the citation said p.2858 and is corrected."
+note = "pp.2735 and 2777: M5 (when specifying alteration C), 12 and 12 to its axis from both mounting faces in the side view and again in the isometric view; pp.2736 and 2778, C row: M5 on Both Sides. The drawn axis measures 12.0 from both faces on both pages. No depth or pitch is printed. In the recipe the axis runs across the width, 12 from the base and 12 from the upright, with one bore in each side wall. The set tables and data/compatibility.csv were not read again; the earlier readings agree with them (pp.2736, 2778 and 2859)."
 
 [[row]]
 id = 21
@@ -170,6 +170,16 @@ note = "Measured again on p.2777: the dashed inner heel fillet has a tangent len
 id = 40
 verdict = "agree"
 note = "Measured again on p.2735: the diagonal extended to the outer legs meets them at 3.65 and 3.66. It is a different feature from the 4.5 plate face."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "Not printed, and the row says so. p.2735 and p.2777 alike: the isometric view draws one tap on the outer face of the near side wall and one on the pocket face of the far side wall; the side view fills the thread circle white and the casting gray, so it shows open space behind both taps. The through hole is read from the two views together: the isometric view alone shows one face of each wall and fills both taps gray, while its screw holes are white. A cover is screwed on from outside, so the far tap, open to the pocket, has to go through. Outer thread circle 5.00 mm on both pages. In the recipe the left bore runs from outside x = 0 through the wall into the pocket and the right bore from the pocket through the other wall, each thread as long as the wall."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "pp.2735, 2736, 2777 and 2778 print M5 without a pitch, and p.2861 lists the cover screw HCBM by M and length only. 0.8 is the coarse pitch of M5 and 4.2 is 5 less 0.8. The drawn inner circle measures 3.98 mm on p.2735 and 3.59 mm on p.2777, so it gives no bore size. Called approximate and never checked, which is right."
 
 [[holes]]
 codes = "HBLFSB?6(-(SET|SEC|SST|SSU|SSP|SEU|SEP))?"
