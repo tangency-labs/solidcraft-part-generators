@@ -29,5 +29,5 @@ PASS      one thread M8 x 1.25 on the spindle          spec       yes  got      
 GAP       uprights, pivot block and handle grip        spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
 GAP       spindle head or rubber pad                   spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
 GAP       plate corners and bends                      spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
-PASS      number of holes, counted on the page         spec         4  got          4           [S2 p.1791] four round base holes; the arm opening is a slot; pivot holes filled by rivets are not counted
+PASS      number of holes, counted on the page         spec         4  got          4           [S2 p.1791] four round base holes; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes
 23/23 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -25,5 +25,5 @@ PASS      no other circle on the body                            spec       yes 
 PASS      threads                                                spec        M6  got         M6           [S1 2019 US p.1749]
 GAP       spring, spacer, ball seat, end chamfers                spec no size printed  got          -           [S1 2019 US p.1749] not drawn; never checked
 GAP       materials and load                                     spec nylon 66 (white); 8 to 16 N  got          -           [S1 2019 US p.1749] stated as printed; never checked
-PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.1749] the body bore for ball and spring that the page shows is not modeled (no printed size); the rear screwdriver slot is not a hole
+PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.1749] the page shows 1, 1 of them not modeled: the body bore for ball and spring; not modeled: that bore (no printed size); the rear screwdriver slot is not a hole
 24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

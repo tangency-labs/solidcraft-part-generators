@@ -46,5 +46,5 @@ GAP       set screw position along the shaft and turned position                
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       angle between the set screws                                                spec drawn 135 degrees, not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       drill runout behind the base threads                                        spec left out, no size printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
-PASS      number of holes, counted on the page                                        spec         6  got          6           [S1 p.1051] bearing seat, two tapped holes in the bottom, insert shaft bore and two set screw holes; the grease nipple port on top is not modeled
+PASS      number of holes, counted on the page                                        spec         6  got          6           [S1 p.1051] the page shows 7, 1 of them not modeled: bearing seat, two tapped holes in the bottom, insert shaft bore and two set screw holes, the grease nipple hole on top; not modeled: the grease nipple hole
 40/40 passed, 8 declared gaps (GAP rows: shown, not counted)

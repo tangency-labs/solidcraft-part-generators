@@ -20,4 +20,5 @@ PASS      V, outer diameter of the bearing                                spec  
 GAP       length of the support bearing and its place in V                spec    scaled  got          -           [S1 2019 US p.805] scaled from the drawing, approximate; never checked
 GAP       tolerances and finishes                                         spec h, B/2, V H7  got          -           [S1 2019 US p.805] nominal values only; never checked
 GAP       material and surface                                            spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.805] stated as printed; never checked
-18/18 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         4  got          -           [S1 p.805] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)

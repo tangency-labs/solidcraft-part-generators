@@ -49,4 +49,5 @@ GAP       nut bore, the tap drill of M20x1                                      
 GAP       length of the support bearing and its place in V                              spec    scaled  got          -           [S1 2019 US p.804-805] scaled from the drawing, approximate; never checked
 GAP       tolerances and finishes                                                       spec h, B/2, V H7  got          -           [S1 2019 US p.804-805] nominal values only; never checked
 GAP       material and surface                                                          spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.804-805] stated as printed; never checked
-42/42 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                          spec        11  got         11           [S1 p.804-805] the page shows 23, 12 of them not modeled: the fixed unit (19) and its support unit (4); not modeled: the 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the bores of the 2 collars the page lists; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+43/43 passed, 8 declared gaps (GAP rows: shown, not counted)

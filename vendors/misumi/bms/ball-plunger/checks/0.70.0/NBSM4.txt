@@ -30,5 +30,5 @@ PASS      no other circle on the body                                           
 PASS      threads                                                                                          spec        M4  got         M4           [S1 2019 US p.1748]
 GAP       spring, spacer, ball seat, end chamfers                                                          spec no size printed  got          -           [S1 2019 US p.1748] not drawn; never checked
 GAP       materials and load                                                                               spec 304 stainless steel or equivalent; 2 to 4.9 N  got          -           [S1 2019 US p.1748] stated as printed; never checked
-PASS      number of holes, counted on the page                                                             spec         0  got          0           [S1 p.1748-1749] the body bore for ball and spring that the page shows is not modeled (no printed size); the rear hex socket is not a hole
+PASS      number of holes, counted on the page                                                             spec         0  got          0           [S1 p.1748-1749] the page shows 1, 1 of them not modeled: the body bore for ball and spring; not modeled: that bore (no printed size); the rear hex socket is not a hole
 30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

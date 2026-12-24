@@ -32,5 +32,5 @@ GAP       S length of the bushing                                      spec     
 GAP       openings of the bore ends beyond the bushing                 spec   no size  got          -           [S1 2019 US p.456] left out; never checked
 GAP       groove at the flange root                                    spec   no size  got          -           [S1 2019 US p.456] left out; never checked
 GAP       relief diameter within its limits                            spec      14.8  got          -           [S1 2019 US p.456] the middle of the printed limits, chosen; never checked
-PASS      number of holes, counted on the page                         spec         3  got          3           [S1 p.456] shaft bore and two counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)
+PASS      number of holes, counted on the page                         spec         3  got          3           [S1 p.456] the page shows 4, 1 of them not modeled: shaft bore through the bushing, the bushing seat in the housing and two counterbored flange holes; not modeled: the bushing seat in the housing (housing and bushing are one body)
 28/28 passed, 6 declared gaps (GAP rows: shown, not counted)
