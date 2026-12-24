@@ -91,7 +91,7 @@ class Rorla(Shared, unittest.TestCase):
             self.assertNotIn('order', self.same(code)[1])
 
     def test_a_loose_code_is_read_as_one_part(self):
-        for code in ('RORLAU30 T3-8-LC253', 'RORLAU30T3-8-LC253', 'rolau30-t3-8-lc253', 'RORLAU-30-T3-8-LC253', ' RORLAU30-T3-8-LC253 ', 'RORLAU30-T3-8-LC 253'):
+        for code in ('RORLAU30 T3-8-LC253', 'RORLAU30T3-8-LC253', 'rorlau30-t3-8-lc253', 'RORLAU-30-T3-8-LC253', ' RORLAU30-T3-8-LC253 ', 'RORLAU30-T3-8-LC 253'):
             self.assertEqual(self.same(code), ('RORLAU30-T3-8-LC253', None), code)
         for code in ('RORLAU30--T3-8-LC253', 'RORLAU30-T3-8LC253', 'RORLAU30-T3-8-LC253.5', 'RORLAU30-T3-8-LC253-', 'RORLAU30-T3-08-LC253', 'RORLAU30-8-T3-LC253'):
             self.assertIsNone(self.same_or_unread(code), code)
