@@ -46,7 +46,7 @@ codes = 'UNKA\d+'
 holes = 6
 source = "S1"
 page = "1130"
-note = "two end yoke bores and four set screw taps; cross pin holes are not in this number: the page does not show how many the parts have or where they end"
+note = "two end yoke bores and four set screw taps; cross pin holes are not in this number: the page lists 2 set pins, but no view shows which holes take them or how many walls each pin passes through"
 
 [[holes]]
 codes = 'UNKW\d+'
@@ -54,4 +54,4 @@ holes = 7
 not_modeled = 1
 source = "S1"
 page = "1130"
-note = "two end yoke bores, four set screw taps and the bore through the middle link; not modeled: the middle link bore; cross pin holes are not in this number: the page does not show how many the parts have or where they end"
+note = "two end yoke bores, four set screw taps and the bore through the middle link; not modeled: the middle link bore; cross pin holes are not in this number: the page lists 2 ring snap pins, but no view shows which holes take them or how many walls each pin passes through"
