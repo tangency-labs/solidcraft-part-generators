@@ -50,10 +50,10 @@ note = "shaft bore only"
 
 [[holes]]
 codes = 'GE\d+ES'
-holes = 5
+holes = 1
 source = "S1"
 page = "104"
-note = "shaft bore plus two lubrication holes in each ring, as the section view shows"
+note = "shaft bore only; the two lubrication holes in each ring shown in the section view are not modeled"
 
 [[holes]]
 codes = 'GE\d+(?:C|CJ2)'
