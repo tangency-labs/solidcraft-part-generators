@@ -62,8 +62,14 @@ verdict = "agree"
 note = "2325: D 6 to 40, V 3 or more, L 40 or less, L at most V x 4 under V 5 and V x 3 from V 5, D-V at least 3, 4, 5, 6 for D up to 15, 18, 20, 40. Both readers do this. The page prints H7 without numbers; drawing V is named in not_guaranteed."
 
 [[holes]]
-codes = '.+'
+codes = '(?!(?:FNCLCH-V89-D91-L50|FAS-V47-D49-L10\.1)$).+'
 holes = 1
 source = "S1"
 page = "2324 and 2325"
 note = "one bore V through the collar"
+
+[[holes]]
+codes = '(?:FNCLCH-V89-D91-L50|FAS-V47-D49-L10\.1)'
+uncounted = "the page shows 1; SolidCraft 0.71.0 leaves the bore out of its hole list when the wall is under about 5 % of D (1 mm here); the rows V bore and coaxial cylinders measure it"
+source = "S1"
+page = "2324 and 2325"
