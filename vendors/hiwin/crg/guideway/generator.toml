@@ -62,4 +62,5 @@ not_guaranteed = [
   "Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused",
   "Preload and accuracy are recorded in the code only; masses are declared gaps; scraper and seal lateral outlines are appearance, approximate",
   "The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.",
+  "The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).",
 ]

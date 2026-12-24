@@ -59,7 +59,7 @@ bodies with printed t1 or t2 thickness, selected by the protection option. Their
 that each axial protection layer meets the preceding seal without a gap or overlap. Small appearance cylinders represent the printed
 maximum-L projections; their diameter and lateral placement are approximate.
 
-The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 
 ## Declared gaps
 
