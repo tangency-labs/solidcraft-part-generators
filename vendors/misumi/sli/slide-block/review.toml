@@ -1,0 +1,112 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:e967e0ee14b8bc860821afb5a467dab3315f19095989026dfe7049e450bae266"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remarks: the plan views of JD and JQ show one rectangle without the shoulder lines, so it is read as the top part; the order codes JD40 (middle of the 80 mm top of the example block) and JQ15-F20 fit that reading, but the page does not say it in words. TM-F10 on the page lacks the number of TM. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "732: the five ranges agree, 1 mm steps for all."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "732: the three conditions agree and are applied to the ordered values."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "732: T goes from the bottom to the shoulder, -0.05/-0.1. Drawn at T - 0.075, named. B goes from the bottom to the top."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "732: C on the left and on the right, from the side of the base to the side of the top part; A is the base width, L the depth in the side view."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "732: the lines of b end at the outer thread circle and the edge, and at two thread circles; 0.8 for 3, 4, 5 and 1.0 for 6, 8, 10. The use on the shoulder and the bottom is an assumption, and it is named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "732: on the end face with the T profile; axis at A/2, SS from the bottom to the axis, depth Mx2. The recipe drills from that face inward."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "732: SQ from each side of the base to the hole axis, Y from the bottom to the lower row, G from the lower to the upper row, depth Mx2, same face as SS."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "732: JD from the left edge of the plan view to the axis, Y from its lower edge to the first hole, G to the second, L the whole view, depth Mx2. The recipe counts JD from the side of the top part and drills from the top."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "732: the label reads Depth Mx and nothing after it, while the other three read Mx2. Refused with this reason and named."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "732: TM from each side of the base to the groove, F the groove width, 1.5 deep in the bottom, two grooves over the whole L; limits agree. The code form with a number for TM is the generator's reading of the printed text, given in the refusal and in codes.txt."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "732: Circumference Chamfered C0.2-C0.5, no place given; drawn sharp and named."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "732: both printed examples are accepted. The form prints (SS / SQ ...etc.); no code with two alterations is shown."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "732: 1045 carbon steel or equivalent; hardened electroless nickel plating after grinding for SLD only."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "732: no tap drill is printed; size less coarse pitch, marked approximate and named."
+
+[[holes]]
+codes = 'SL[ID]-A[0-9]+-B[0-9]+-C[0-9]+-T[0-9]+-L[0-9]+'
+holes = 0
+source = "S1"
+page = "732"
+note = "no hole in the block without an alteration"
+
+[[holes]]
+codes = 'SL[ID]-A[0-9]+-B[0-9]+-C[0-9]+-T[0-9]+-L[0-9]+-TM[0-9]+-F[0-9]+'
+holes = 0
+source = "S1"
+page = "732"
+note = "two flat grooves in the bottom, no hole"
+
+[[holes]]
+codes = 'SL[ID]-A[0-9]+-B[0-9]+-C[0-9]+-T[0-9]+-L[0-9]+-SS.+'
+holes = 1
+source = "S1"
+page = "732"
+note = "1-M, blind, in the end face"
+
+[[holes]]
+codes = 'SL[ID]-A[0-9]+-B[0-9]+-C[0-9]+-T[0-9]+-L[0-9]+-SQ.+'
+holes = 4
+source = "S1"
+page = "732"
+note = "4-M, blind, in the end face"
+
+[[holes]]
+codes = 'SL[ID]-A[0-9]+-B[0-9]+-C[0-9]+-T[0-9]+-L[0-9]+-JD.+'
+holes = 2
+source = "S1"
+page = "732"
+note = "2-M, blind, in the top"

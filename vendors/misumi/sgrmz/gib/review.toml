@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:03794dffeb9ff9ee06df048704f88dcdbd2a02241c7cba08eea6b8c1d65e04df"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remark: the heading A<150 of the two-hole view would include A 120 with B 15, but the three-hole view names that size itself, so three holes is right. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "731: all 21 sizes and every cell agree; one T for each B, and no other size is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "731: Y ends at the upper edge and at the hole axis; the lower edge is the sliding edge with the plugs. The recipe places the axis at B less Y from the lower edge."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "731: both circles are solid in the front view, and the wide part in the side view is at the front face (6.3 finish), away from the 1.6 face. h has no line in the figure and is given in the leader text as the depth. The recipe cuts d1 from the front face, h deep."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "731: three holes for A 150 and 200, and for A 120 only with B 15; two otherwise. The middle hole is (A-2X)/2 from the left one, the middle of A."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "731: leader to the upper right corner, 4 places, C0.5 or less; drawn 0.5 at the four corners of the front view, named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "731: beside T in the side view; not checked, named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "731: small black fields along the lower edge without a size or a place; left out and named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "731: SGRMZ20-15-120, T before A. No alteration is printed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "731: C86300 bronze with special solid lubricant embedded."
+
+[[holes]]
+codes = 'SGRMZ(15-10-(40|60|80|100)|(20-15|25-20|30-25)-(60|80|100|120))'
+holes = 2
+source = "S1"
+page = "731"
+note = "2-d2, counterbored d1; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'SGRMZ(15-10-120|(20-15|25-20|30-25)-(150|200))'
+holes = 3
+source = "S1"
+page = "731"
+note = "3-d2, counterbored d1; the filled lubricant places have no number and are not counted"

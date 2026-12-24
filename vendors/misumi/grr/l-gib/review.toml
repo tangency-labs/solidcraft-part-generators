@@ -1,0 +1,100 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:8dd93eeaeb6a936690100c5e852f08056491423bfe00260e3666f181e67c4e25"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Oil groove (GRRMG, refused): read as well. e goes from the wall and from the back edge to the middle line of the turns, 90 degrees, P = 2 x (S - 2e) holds for all six S, 5 mm to the middle line of both ends; the half pitch goes into A - 10 for every size with S 5, but not for most sizes with S 8 and more, so the refusal is right. Remark: the arrow view, which belongs to GRRMG only, also shows small bevels at the corners of the A by T outline; the leader 4-C0.5 or less stands at the corner of the front view, and that is where the part has them. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "729: every cell of the five B agrees, with the A and S selections of each."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "729: ten A values, one l each, the same under every B; l ends at the two dowel axes."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "729: dashes only for GRRMG, GRMZ and GRRP in B 12.5 and for GRRP in 15-150, 25-250 and 30-300; all else has a dot. The reader refuses the same sizes."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "729: 2-d2 for A 30 to 120, 3-d2 for A 150 to 300 and for A 120 with B 12.5 and 15, as the note under the table says. The third axis is (A-2X)/2 from the left one."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "729: Y from the upper edge to the hole axis, W from the lower edge to the dashed ledge line. The recipe places the axes at B less Y and the ledge at W."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "729: solid circles in the front view, wide part at the left face of the side view, the face the leg is flush with. S goes from the opposite face to the wall of the leg, so the relief is at the lower edge on the back. The recipe cuts d1 from the front, the relief from the back."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "729: +0.05/+0.02 in the views of GRR, GRRN, GRRM, GRRMN, GRRMG and GRMZ, +/-0.2 for GRRP. Drawn at S + 0.035, GRRP at S, named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "729: C0.5 or less with its leader at the corner of the front view, drawn 0.5 at the four corners; R0.2 or less at the inner corner left out; both named."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "729: 1 to T - 2 in 1 mm steps; the figure measures SC from the back face to the new wall. No limit is printed for SC and no type is excluded."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "729: both dowel holes on the axis line of the mounting holes. Measured in both figures, the pair is in the middle of A; not printed, named."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "729: the page offers GRRMG in B 15 to 30, but A - 10 is no whole number of half pitches for most sizes with S 8 and more. Refused with this reason and the near code GRRM."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "729: A before S in all four examples and in GRR20-100-8-SC5; the second box of the first form reads A by mistake."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "729: 1045 for the steel types, C86300 bronze for GRMZ, ultra high molecular weight polyethylene for GRRP; plating and HV 500~ for GRRM and GRRMN."
+
+[[holes]]
+codes = 'GRR(M|P)?(12\.5-(30|40|60|80|100)|15-(40|60|80|100)|(20|25|30)-(60|80|100|120))-[0-9]+(-SC[0-9]+)?|GRMZ(12\.5-(30|40|60|80|100)|15-(40|60|80|100)|(20|25|30)-(60|80|100|120))-[0-9]+(-SC[0-9]+)?'
+holes = 2
+source = "S1"
+page = "729"
+note = "2-d2, counterbored d1 from the front; the filled lubricant places of GRMZ have no number and are not counted"
+
+[[holes]]
+codes = 'GRR(M|P)?(12\.5-120|15-1[25]0|20-(150|200)|25-(150|200|250)|30-(150|200|300))-[0-9]+(-SC[0-9]+)?|GRMZ(12\.5-120|15-1[25]0|20-(150|200)|25-(150|200|250)|30-(150|200|300))-[0-9]+(-SC[0-9]+)?'
+holes = 3
+source = "S1"
+page = "729"
+note = "3-d2, counterbored d1 from the front; the filled lubricant places of GRMZ have no number and are not counted"
+
+[[holes]]
+codes = 'GRRM?N(12\.5-(30|40|60|80|100)|15-(40|60|80|100)|(20|25|30)-(60|80|100|120))-[0-9]+(-SC[0-9]+)?'
+holes = 4
+source = "S1"
+page = "729"
+note = "2-d2 counterbored and 2-d3 through"
+
+[[holes]]
+codes = 'GRRM?N(12\.5-120|15-1[25]0|20-(150|200)|25-(150|200|250)|30-(150|200|300))-[0-9]+(-SC[0-9]+)?'
+holes = 5
+source = "S1"
+page = "729"
+note = "3-d2 counterbored and 2-d3 through"
