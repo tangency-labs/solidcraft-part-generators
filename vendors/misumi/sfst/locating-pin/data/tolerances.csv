@@ -1,0 +1,6 @@
+key,upper,lower,meaning,source,page,status
+fixed,0,-0.005,L selectable and L configurable types,S1,1617,published
+P,0.005,0,letter behind the type,S1,1617,published
+Q,0.002,-0.002,letter behind the type,S1,1617,published
+R,0,-0.005,letter behind the type,S1,1617,published
+H,0,-0.01,letter behind the type,S1,1617,published

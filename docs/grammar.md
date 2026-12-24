@@ -1565,3 +1565,20 @@ All sizes in 0.1 mm steps. Refused: any size outside its range (the refusal name
 
 Refused: any other value (the refusal names the list or the range that applies), and the printed alterations GDC, AC, DKM, DKP, DKG and DKH,
 which are not modeled.
+
+## misumi.sfst.locating-pin
+
+`{type}-D{D}-L{L}`, `{type}-D{D}-L{L}-E{E}` or `{type}{tolerance}-D{D}-L{L}`, the last two with an optional `-CC`; for example `SPKS-D1-L5`,
+`SXST-D1.5-L5.0-E1.0` or `SPPTP-D0.55-L5.0`. Source: MISUMI FA catalog 2019 US, p.1617.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, L selectable | SFKT, SFKS, SPKT, SPKS, SXKT, SXKS | p.1617 type table |
+| type, L configurable | SFST, SFSS, SFSXC, SPST, SPSS, SPSXC, SPSSG, SPSDG, STST, STSS, STSXC, SXST, SXSS, SXSXC | p.1617 type table |
+| type, with a tolerance letter | SFFPT, SFPS, SFPXC, SPPT, SPPS, SPPXC, STPT, STPS, STPXC, SXFPT, SXFPS, SXFPXC, then P, Q, R or H | p.1617 type table |
+| D | selectable 1, 1.5, 2, 3; configurable 1.0 to 3.0 in 0.1 mm steps; with a letter 0.50 to 3.00 in 0.01 mm steps, from 1.01 for all but SFFPT, SFPS, SPPT, SPPS | p.1617 |
+| L | selectable: the printed lengths of the D; configurable 3.0 to 30.0 in 0.5 mm steps, with a letter in 0.1 mm steps; taper R (ST): L - 1 at least 1.85 D - 2.75 R | p.1617 |
+| E | tapered types (SX) that are not selectable: 0.5 to 2.5 in 0.5 mm steps, at most D and L - 1 | p.1617 |
+| CC | back chamfer 0.3 instead of 0.1; D 1.5 or more, not for the selectable types | p.1617 alterations |
+
+Refused: any other value (the refusal names the list or the range that applies), and the printed alteration GDC, which is not modeled.

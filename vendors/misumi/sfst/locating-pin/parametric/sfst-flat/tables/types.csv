@@ -1,0 +1,17 @@
+key,tip,group,D_min,material,hardness
+SFKT,flat,selectable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SFKS,flat,selectable,10,304 stainless steel equivalent,none printed
+SXKT,tapered,selectable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SXKS,tapered,selectable,10,304 stainless steel equivalent,none printed
+SFST,flat,configurable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SFSS,flat,configurable,10,304 stainless steel equivalent,none printed
+SFSXC,flat,configurable,10,440C or 420 stainless steel,50 to 55 HRC min.
+SXST,tapered,configurable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SXSS,tapered,configurable,10,304 stainless steel equivalent,none printed
+SXSXC,tapered,configurable,10,440C or 420 stainless steel,50 to 55 HRC min.
+SFFPT,flat,tolerance,50,W1-9 tool steel equivalent,50 to 58 HRC min.
+SFPS,flat,tolerance,50,304 stainless steel equivalent,none printed
+SFPXC,flat,tolerance,101,440C or 420 stainless steel,50 to 55 HRC min.
+SXFPT,tapered,tolerance,101,W1-9 tool steel equivalent,50 to 58 HRC min.
+SXFPS,tapered,tolerance,101,304 stainless steel equivalent,none printed
+SXFPXC,tapered,tolerance,101,440C or 420 stainless steel,50 to 55 HRC min.
