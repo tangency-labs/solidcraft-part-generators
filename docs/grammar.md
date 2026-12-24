@@ -1037,3 +1037,16 @@ Refused: SET (the ring has no printed dimensions), and every other alteration.
 | options | YKC, WSC (not hex), each once | p.917 |
 
 Refused: every other alteration.
+
+## misumi.fxha.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-YKC][-WSC][-APC]`, for example `FXHA12-5-F15` or `PLXHA10-20-F35`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXHA, PFXHA, SFXHA; stepped FXJA, PFXJA, SFXJA; hex LXHA, PLXHA | pp.926-927 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.927 |
+
+Refused: SET, FW, MM and YC, and APC on 8A or when the hole goes through, and every other alteration.
