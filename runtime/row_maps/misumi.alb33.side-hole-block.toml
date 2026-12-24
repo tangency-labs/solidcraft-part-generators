@@ -2,15 +2,15 @@
 
 [[rows]]
 designs = ["alb33-hs-block"]
-match = "(?P<n>[34])-(?P<base>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
+match = "(?P<n>[34])-(?P<low_code>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
 data = "holes.csv"
 key = "{key}"
 find = "{n}"
-codes = ["ALB{n}{n}HS25-T15-A100-B100-{base}-D8F-{up}-DA8H"]
+codes = ["ALB{n}{n}HS25-T15-A100-B100-{low_code}-D8F-{up}-DA8H"]
 [rows.join.low]
 data = "selection.csv"
 key = "{key}"
-find = "{base}"
+find = "{low_code}"
 [rows.join.high]
 data = "selection.csv"
 key = "{key}"
@@ -32,15 +32,15 @@ up_sel_d = "high.diameter"
 
 [[rows]]
 designs = ["alb33-vs-block"]
-match = "(?P<n>[34])-(?P<base>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
+match = "(?P<n>[34])-(?P<low_code>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
 data = "holes.csv"
 key = "{key}"
 find = "{n}"
-codes = ["ALB{n}{n}VS25-T15-A100-B100-{base}-D8F-{up}-DA8H"]
+codes = ["ALB{n}{n}VS25-T15-A100-B100-{low_code}-D8F-{up}-DA8H"]
 [rows.join.low]
 data = "selection.csv"
 key = "{key}"
-find = "{base}"
+find = "{low_code}"
 [rows.join.high]
 data = "selection.csv"
 key = "{key}"
