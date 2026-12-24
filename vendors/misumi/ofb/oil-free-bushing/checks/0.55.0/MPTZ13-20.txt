@@ -24,5 +24,5 @@ PASS      detail A radius back                  spec         2  got     2.0000  
 PASS      detail A angle back                   spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
 PASS      detail A opposite-side extent back    spec         3  got     3.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
 GAP       flange-back undercut                  spec no printed size  got          -           [S447 2019 US p.447] Not modeled: no size is printed.
-GAP       number of holes, counted on the page  spec         3  got          -           [S446 p.446] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+GAP       number of holes, counted on the page  spec         3  got          -           [S447 p.447] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
 24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

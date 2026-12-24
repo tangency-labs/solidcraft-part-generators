@@ -34,5 +34,5 @@ PASS      detail A opposite-side extent back    spec         3  got     3.0000  
 GAP       flange-back undercut                  spec no printed size  got          -           [S447 2019 US p.447] Not modeled: no size is printed.
 PASS      W square flange width 1               spec        50  got    50.0000  +-0      [S447 2019 US p.447] Distance between opposing diagonal flats.
 PASS      W square flange width 2               spec        50  got    50.0000  +-0      [S447 2019 US p.447] Distance between opposing diagonal flats.
-PASS      number of holes, counted on the page  spec         5  got          5           [S446 p.446] shaft bore plus four flange holes in the square flange
+PASS      number of holes, counted on the page  spec         5  got          5           [S447 p.447] shaft bore plus four flange holes in the square flange
 35/35 passed, 1 declared gap (GAP rows: shown, not counted)

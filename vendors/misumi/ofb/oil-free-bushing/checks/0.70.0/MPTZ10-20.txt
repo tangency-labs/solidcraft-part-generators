@@ -24,5 +24,5 @@ PASS      detail A radius back                  spec         2  got     1.0000  
 PASS      detail A angle back                   spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
 PASS      detail A opposite-side extent back    spec         3  got     2.3000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
 GAP       flange-back undercut                  spec no printed size  got          -           [S447 2019 US p.447] Not modeled: no size is printed.
-PASS      number of holes, counted on the page  spec         3  got          3           [S446 p.446] shaft bore plus two counterbored flange holes
+PASS      number of holes, counted on the page  spec         3  got          3           [S447 p.447] shaft bore plus two counterbored flange holes
 25/25 passed, 1 declared gap (GAP rows: shown, not counted)
