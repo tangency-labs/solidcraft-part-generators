@@ -899,3 +899,15 @@ Refused: any D, Y, F or L the page does not print (the refusal names the printed
 
 Refused: any other D or wheel material (with the near code when there is one), and CLTUN and CLTUNS as not modeled (their table has
 no b or t).
+
+## misumi.lcsr.flange-spacer
+
+`{type}{nominal}-{T}`, for example `LCSR12-5`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LCSR (round flange), LCSS (square flange), LCSC (compact flange) | p.384 type table |
+| nominal | 6, 8, 10, 12, 13, 16, 20, 25, 30 | p.384 table |
+| T | 1, 3, 5 | p.384 table |
+
+Refused: any other nominal or T (the refusal names the printed list), and a code without T, which is answered with the three codes there are.
