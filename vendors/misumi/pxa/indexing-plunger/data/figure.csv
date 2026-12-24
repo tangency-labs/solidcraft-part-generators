@@ -20,6 +20,7 @@ fine_k_nut_at,8.01,pt,"body face to the lock nut, view with lock nut",S1,2019 US
 coarse_a_l,60.29,pt,"L, view without lock nut",S1,2019 US p.1764,measured
 coarse_a_l1,26.74,pt,"L1, view without lock nut",S1,2019 US p.1764,measured
 coarse_a_l2,7.02,pt,"L2, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_l5,15.44,pt,"L5 of the rest position types, view without lock nut",S1,2019 US p.1764,measured
 coarse_a_l3,23.77,pt,"L3, view without lock nut",S1,2019 US p.1764,measured
 coarse_a_s,7.12,pt,"S, view without lock nut",S1,2019 US p.1764,measured
 coarse_a_rim_h,5.73,pt,"knob: top to the underside of the knurled rim, view without lock nut",S1,2019 US p.1764,measured
@@ -31,6 +32,7 @@ coarse_a_stem_d,13.07,pt,"knob: width of its stem at the narrowest place, view w
 coarse_k_l,60.29,pt,"L, view with lock nut",S1,2019 US p.1764,measured
 coarse_k_l1,26.74,pt,"L1, view with lock nut",S1,2019 US p.1764,measured
 coarse_k_l2,7.02,pt,"L2, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_l5,15.44,pt,"L5 of the rest position types, view with lock nut",S1,2019 US p.1764,measured
 coarse_k_l3,23.77,pt,"L3, view with lock nut",S1,2019 US p.1764,measured
 coarse_k_l4,6,pt,"L4, view with lock nut",S1,2019 US p.1764,measured
 coarse_k_s,7.12,pt,"S, view with lock nut",S1,2019 US p.1764,measured
@@ -48,7 +50,7 @@ flanged_a_d1,15.76,pt,"D1, view without lock nut",S1,2019 US p.1765,measured
 flanged_a_size,11.49,pt,"M, view without lock nut",S1,2019 US p.1765,measured
 flanged_a_b,5.74,pt,"B, view without lock nut",S1,2019 US p.1765,measured
 flanged_a_w,39.5,pt,"W, view without lock nut",S1,2019 US p.1765,measured
-flanged_a_stem_d,13.12,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_stem_d,13,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1765,measured
 flanged_k_l,48.73,pt,"L, view with lock nut",S1,2019 US p.1765,measured
 flanged_k_l1,18.63,pt,"L1, view with lock nut",S1,2019 US p.1765,measured
 flanged_k_l2,5.74,pt,"L2, view with lock nut",S1,2019 US p.1765,measured

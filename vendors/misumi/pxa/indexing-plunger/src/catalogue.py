@@ -92,6 +92,13 @@ def _values(family, key):
     return v
 
 
+def _rescale(family, v):
+    """The rest position types have an S of their own, and the coarse ones an L5 in place of L2: the sizes along the axis follow the smallest scale."""
+    f, own = FAMILIES[family], ("s", "l5") if family == "coarse" else ("s",)
+    for name, view in [(n, "_a") for n, direction in f.scaled if direction == "along"] + ([("nut_at", "_k")] if f.nut else []):
+        v[name] = min(v[name], scaled(family + view, name, v, own))
+
+
 def _rows(family):
     """The configuration rows: every size, as return or rest position type (-Y) where the table tells them apart, without or with lock nut (-K)."""
     out, f = {}, FAMILIES[family]
@@ -103,6 +110,7 @@ def _rows(family):
                 if rest:
                     v["l"] = v["l_rest"]
                     v["s"] = v.get("s_rest", v["s"])
+                    _rescale(family, v)
                 if family != "compact":
                     v["hex_t"] = v["l5"] if rest and family == "coarse" else v["l2"]
                 if family == "flanged" and nut:

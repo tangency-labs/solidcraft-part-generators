@@ -46,14 +46,34 @@ examples          = ["FPXA8", "FPXR16L"]
 negative_examples = ["FPXA6", "PXA10"]
 
 [[declares.matches]]
-id         = "tapped"
+id         = "tapped-10"
 generator  = "pxa-tapped"
-pattern    = '^(?P<type>PXT[ANYS][BS])(?P<size>10|12|16)-(?P<stroke>(?<=10-)[58]|(?<=12-)(?:6|10)|(?<=16-)(?:7|12))$'
+pattern    = '^(?P<type>PXT[ANYS][BS])(?P<size>10)-(?P<stroke>[58])$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", size = "{size}", stroke = "{stroke}" }
-examples          = ["PXTAB10-5", "PXTSS16-12"]
+examples          = ["PXTAB10-5", "PXTYS10-8"]
 negative_examples = ["PXTAB10", "PXTAB10-6"]
+
+[[declares.matches]]
+id         = "tapped-12"
+generator  = "pxa-tapped"
+pattern    = '^(?P<type>PXT[ANYS][BS])(?P<size>12)-(?P<stroke>6|10)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PXTAB12-6", "PXTNS12-10"]
+negative_examples = ["PXTAB12", "PXTAB12-5"]
+
+[[declares.matches]]
+id         = "tapped-16"
+generator  = "pxa-tapped"
+pattern    = '^(?P<type>PXT[ANYS][BS])(?P<size>16)-(?P<stroke>7|12)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PXTAB16-7", "PXTSS16-12"]
+negative_examples = ["PXTAB16", "PXTAB16-10"]
 
 [[declares.matches]]
 id         = "short-aluminum"
@@ -107,6 +127,8 @@ not_guaranteed = [
   "Rest position types: the notch and tongue that hold the pin back are drawn without sizes and are not modeled. PMXYA and PMXYK: the hexagon L5 is drawn without its slots.",
   "The end of the pin of the types of p.1764 and of PXSA, PXSK, PXRA and PXRK is drawn round or chamfered without a size; it is modeled flat. On the other types without tapped nose it is a ball end of the printed radius.",
   "PXSAN to PXRKS, PXSA, PXSK, PXRA, PXRK, PMXSB, PMXSM, PMXYSB and PMXYSM: the page prints no threaded length. It is scaled from the drawing and rounded to the short side (approximate), so the real thread is likely longer.",
+  "PXSAN to PXRKS and PXSA to PXRK of size 12 and 16: the lock nut reaches 1 to 3.2 mm past the scaled thread, although the page draws it wholly on the thread. The thread is the short side of the scaling.",
+  "FPXA8L and FPXY8L: the flange ends 0.5 mm past the printed thread length of 14; its place is scaled from the drawing and is adjustable on the real part.",
   "PXT, PXSAN to PXRKS, PXSA to PXRK and long types: the neck under the upper hexagon is scaled from the drawing (approximate). On the other types the neck is drawn as wide as M.",
   "PXT types: the depth of the M1 hole in the pin tip is scaled from the drawing (approximate) and its tap drill is chosen. Measure the hole before you choose a screw length.",
   "The lock nut and the flange of the FPX types are adjustable. Their place on the thread is read from the drawing (approximate). Both bores are drawn plain at the size M; the flange has a tapped hole on the page.",
