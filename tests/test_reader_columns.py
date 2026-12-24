@@ -8,6 +8,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARDED = {("sections", "wrench_h"): ("wrench_modelled", "1"), ("sections", "wrench_j"): ("wrench_modelled", "1"),
            ("sections", "wrench_k"): ("wrench_modelled", "1"), ("sections", "tap_depth"): ("tap_thread", "*"),
            ("plates", "height"): ("top_from", ""),
+           # panel profiles: only the slide spacer is sold in one fixed length
+           ("profiles", "length_fixed"): ("length_fixed", "*"),
            # CG and QR blocks: a flange block has T1 (and C1 where the hole pitches differ), a square one a tap depth
            ("blocks", "T1"): ("T1", "*"), ("blocks", "C1"): ("C1", "*"), ("blocks", "tap_depth"): ("T1", "")}
 # columns the reader tests for an empty cell itself before reading the number

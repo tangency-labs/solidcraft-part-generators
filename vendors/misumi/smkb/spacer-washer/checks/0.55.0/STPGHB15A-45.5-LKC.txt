@@ -18,5 +18,5 @@ PASS      C0.5 on the bore edge, far end, radial leg          spec       yes  go
 PASS      C0.5 on the bore edge, far end, axial leg           spec       yes  got        yes           [S1 2019 US p.2321]
 GAP       weld seam inside the bore                           spec   printed  got          -           [S1 2019 US p.2321] no rise is printed for this type; place and width not printed; not drawn
 GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
-PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2321] the one through bore of the tube
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         1  got          -           [S1 p.2321] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

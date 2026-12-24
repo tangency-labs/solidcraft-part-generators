@@ -82,7 +82,11 @@ class SourceOfEachRow(unittest.TestCase):
         for path in sorted((GEN / "parametric").glob("*/generator.toml")):
             with path.open("rb") as stream:
                 for key, row in tomllib.load(stream)["rows"].items():
-                    self.assertEqual(row["page"], f"2019 US p.{pages[row['source']]}", (path.parent.name, key))
+                    # a spread holds two pages: the row names the spread as sources.toml writes it, or the one page of it
+                    held = pages[row["source"]]
+                    first, _, last = held.partition("-")
+                    single = [str(n) for n in range(int(first), int(last or first) + 1)]
+                    self.assertIn(row["page"], [f"2019 US p.{p}" for p in [held] + single], (path.parent.name, key))
 
 
 class BackRound(unittest.TestCase):
