@@ -30,7 +30,8 @@ page prints no length between them.
   nut follows L2 and L3. L1 is drawn as the reach of the cover beyond the housing, as p.797 draws it for the same numbers.
 - **Scaled from the drawing, approximate:** outer diameter and length of the bearing pair, oil seal section, cover outline and bore, nut length
   and corner circle, length of the support bearing (`data/drawn.csv`, `data/scaled.csv`, `data/scaled-support.csv`).
-- **Left out:** collars, the second oil seal of No. 10S to 20, cover screws, set screw, retaining ring, balls and shields, edge chamfers.
+- **Left out:** collars, the second oil seal of No. 10S to 20, cover screws with their holes in cover
+  and housing, the two spanner holes of the flush cover, set screw and its hole, retaining ring, balls and shields, edge chamfers.
 
 The full list is `not_guaranteed` in `generator.toml`.
 

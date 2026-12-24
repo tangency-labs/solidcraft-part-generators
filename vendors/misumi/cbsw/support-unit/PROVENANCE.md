@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -60,7 +60,7 @@ Sources hash: `sha256:4ce0c63a206666d79c9cd85f9259200f715607e079f8a6d6bc76828b7a
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (14 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -71,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - No. 10 to 20: p.804 draws L1 to the end of the nut, but its own L, L2 and L3 put the nut end further out. The nut follows L3 + L2; L1 is drawn as the cover's reach beyond the housing, as p.797 draws it for the same numbers. The check shows both as gaps and never counts them as passed.
 - Support side: the bearing is one plain ring with bore d and outer diameter V; its length is scaled from the drawing, approximate, and it stands in the middle of V as drawn. No. 6 and 8 hold the same bearing (B606ZZ), so both get the smaller result.
 - In a SET the two units stand 100 mm apart on one axis, the support unit on the screw side; that length is chosen, not a catalog dimension. Move them to the ends of your screw.
-- Not drawn: both collars, the second oil seal of No. 10 to 20, the cover screws and their holes, the holes in the flush cover, the set screw and set piece of the nut, the retaining ring of the support side (it belongs on the face away from the screw), balls and shields, and the edge chamfers.
+- Not drawn: both collars, the second oil seal of No. 10 to 20, the four cover screws of No. 10 to 20 with their holes (through the cover, tapped in the housing), the two spanner holes of the flush cover, the set screw of the nut with its hole and set piece, the retaining ring of the support side (it belongs on the face away from the screw), balls and shields, and the edge chamfers.
 - The nut thread is cosmetic on a tap drill the page does not print. The nut's flats are drawn level and upright; the real nut stops where it is tightened.
 - Tolerances (h, B/2 ±0.02, V H7) and surface finishes are not geometry: the nominal values are drawn and checked.
 - Material and surface treatment are stated as printed and are never checked.
