@@ -19,10 +19,10 @@ pattern = '{part_type}{tail}'
 source = "S1"
 page = "2019 US p.2735"
 status = "needs_review"
-note = "Drawn-only casting dimensions; cover taps not modeled"
+note = "Drawn-only casting dimensions; pitch and bore of the option C taps are not printed"
 
 [rows."8"]
 source = "S3"
 page = "2019 US p.2777"
 status = "needs_review"
-note = "Drawn-only casting dimensions; cover taps not modeled"
+note = "Drawn-only casting dimensions; pitch and bore of the option C taps are not printed"

@@ -215,6 +215,7 @@ jobs:
           HFS_0190: 043d036b141713bc3ff40a25c68ddc0d4a5d1d90    # misumi.hfs.extrusion/v0.19.0 (this design is the same up to 0.19.2)
           HNT_050: 3b889d71ae75b43acf4b62e1dace0207947b7f44     # misumi.hnt.nut/v0.5.0 (this design is the same up to 0.5.2)
           HBLFS_017: ccf6a6031211e5b83e1e0158c55f258104708ab0   # misumi.hblfs.bracket/v0.1.7
+          HBLFS_022: 578d1862e2d0dfc4e2388ea361e7ede9a4c5a03f   # misumi.hblfs.bracket/v0.2.2
           SCS_012: ccf6a6031211e5b83e1e0158c55f258104708ab0     # misumi.scs.collar/v0.1.2
         run: |
           for code in HFS6-3030-500 HFS6-50100-500 HFS6-60120-500; do
@@ -222,6 +223,9 @@ jobs:
           done
           tools/rebuild-check vendors/misumi/hnt/nut/parametric/shnte-nut --old-ref "$HNT_050" --code SHNTE6-6 --new-shape
           tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_017" --code HBLFS8 --new-shape
+          for code in HBLFS6-C HBLFS8-C; do             # shape revision 3: the cover taps of option C
+            tools/rebuild-check vendors/misumi/hblfs/bracket/parametric/hblfs-bracket --old-ref "$HBLFS_022" --code "$code" --new-shape
+          done
           for code in SCSG6-8 SCSG16-12 SCSG50-22; do
             tools/rebuild-check vendors/misumi/scs/collar/parametric/scs-counterbored --old-ref "$SCS_012" --code "$code" --new-shape
           done
@@ -354,3 +358,8 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_010" --code HGR15R60 --refused-now
           tools/rebuild-check vendors/hiwin/mg/rail-set/parametric/mg-set --old-ref "$MG_016" --code MGN9C1R195ZFH --refused-now
+      - name: HIWIN RG rails with an end hole open at the end face keep their holes and new input gets one hole fewer
+        env: { RG_023: v0.5.9 }
+        run: |
+          tools/rebuild-check vendors/hiwin/rg/guideway/parametric/rg-rail-0 --old-ref "$RG_023" --code RGR25R995 --new-shape
+          tools/rebuild-check vendors/hiwin/rg/guideway/parametric/rg-rail-0 --old-ref "$RG_023" --code RGR25R1000

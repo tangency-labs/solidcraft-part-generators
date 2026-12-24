@@ -22,9 +22,11 @@ particularly the transverse tab extent and isometric rib measurement. The tab
 span currently uses the extrusion's shared mouth value; independent transverse
 seating evidence is still required. No dimension was back-solved.
 
-Optional M5 cover taps have no printed pitch or depth and are not modeled.
-Their printed centers are recorded as requirements, not claimed as measured
-features. Screws and nuts are accessories in the data, never additional bodies.
+Option C (for example `HBLFS6-C`, `HBLFS8-C-SEC`) adds two M5 cover taps, one in each side wall, 12 mm from both mounting faces.
+Thread, place and "both sides" are printed (2019 US pp.2735, 2736, 2777 and 2778). No depth is printed; the drawing shows each tap open
+on both faces of its wall, so it goes through (`sources.toml` row 41). **Approximate:** pitch and bore are not printed; the thread is
+cosmetic, a coarse M5 on a 4.2 mm bore (`data/cover-taps.csv`, row 42), and the bore is never checked.
+Screws and nuts are accessories in the data, never additional bodies.
 The 6 series excludes SST, SSU and SSP on HBLFSB6. Slot values are read from the
 extrusion generator's single series table; no second source of shared values exists.
 
@@ -62,6 +64,7 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 - 1: as first released; the ribs of the 8 series are 5.5 mm thick.
 - 2 (0.2.0): those ribs are 4.4 mm (`HBLFS8`, `HBLFSB8` and their options). The 6 series is unchanged.
+- 3 (0.3.0): codes with option C have their two M5 cover taps. Codes without C are unchanged.
 
 Version 0.2.2 removes the mass comparison: its ADC12 density came from a standard that is not a vendor page and whose cited
 address does not print it. No part or accepted code changed.

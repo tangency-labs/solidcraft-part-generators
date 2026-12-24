@@ -60,6 +60,34 @@ fn num(value) {
  let text = value.to_string();
  parse_float(text)
 }
+// S17 p.165 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the end
+// face, the rail gets one hole fewer and says so: E is then above P/2, as on the printed standard lengths of sizes 15 to 25.
+// src/catalogue.py does the same with the same words.
+fn shown(value) {
+ let scaled = value * 1000.0 + 0.5;
+ let whole = scaled.floor();
+ let rounded = whole / 1000.0;
+ let text = rounded.to_string();
+ if text.ends_with(".0") {
+ let kept = text.len() - 2;
+ text = text.sub_string(0, kept);
+ }
+ text
+}
+fn whole_holes(size, mounting, length, count, ending) {
+ let diameter = tnum("rails", size, "D");
+ if mounting == "T" { diameter = tnum("rails", size, "tap"); }
+ if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+ let text = "p.165: a " + shown(length);
+ text += " mm rail of size " + size;
+ require_modeled(count > 2, text + " has no room for two whole mounting holes; order a longer rail");
+ let half = tnum("rails", size, "P") / 2.0;
+ let farther = ending + half;
+ let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+ note += " mm, above the " + shown(half);
+ note += " mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E";
+ #{ count: count - 1, ending: farther, note: note }
+}
 fn resolve(fields) {
  let full_code = fields.series + fields.ordering_code;
  let code = full_code.to_upper();
@@ -221,6 +249,10 @@ fn resolve(fields) {
  let unused = length - occupied;
  ending = unused / 2.0;
  }
+ let placed = #{ count: hole_count, ending: ending, note: "" };
+ if assembly { placed = whole_holes(size, rail_mount, length, hole_count, ending); }
+ hole_count = placed.count;
+ ending = placed.ending;
  let rail_values = #{};
  rail_values["rail_length"] = length.to_string();
  let cell = table("rails", size, "WR");
@@ -255,6 +287,7 @@ fn resolve(fields) {
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, rail_mounting: rail_mount, load_class: load };
+ if placed.note != "" { metadata["rail_end_note"] = placed.note; }
  let rejected = !assembly || [2,3,4].contains(count);
  require_modeled(!rejected, "code belongs to another design (p.152)");
  values["block_count"] = count.to_string();
