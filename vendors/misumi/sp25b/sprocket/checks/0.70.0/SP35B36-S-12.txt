@@ -21,4 +21,5 @@ PASS      no keyway (S)                                            spec         
 PASS      no tapped holes (S)                                      spec         0  got          0           [S1 2019 US p.1513]
 GAP       tooth form: seat radius, flank and tip width             spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: not printed; the seat has the printed roller diameter, the flank angle is chosen
 GAP       taper of the tooth tips and round of the hub edge        spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: drawn without a size; not modeled
-20/20 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         1  got          1           [S1 p.1512-1513] pilot bore only
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

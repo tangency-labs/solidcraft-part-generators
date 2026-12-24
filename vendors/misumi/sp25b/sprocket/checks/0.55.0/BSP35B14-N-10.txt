@@ -40,4 +40,5 @@ GAP       tooth form: seat radius, flank and tip width                 spec not 
 GAP       taper of the tooth tips and round of the hub edge            spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: drawn without a size; not modeled
 GAP       bore of the tapped holes (tap drill)                         spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: not printed; a usual tap drill, chosen
 GAP       side of the second tapped hole                               spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: the page does not settle it; drawn clockwise from the keyway, seen from the hub end
-37/37 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec         3  got          -           [S1 p.1512-1513] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+37/37 passed, 5 declared gaps (GAP rows: shown, not counted)
