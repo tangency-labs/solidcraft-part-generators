@@ -21,6 +21,8 @@ Cap and seal widths, rail clearances and hardware shapes are appearance, approxi
 Rails have nominal through holes and counterbores, repeated by a feature pattern. Assemblies place blocks
 in equal length cells for display. These arrangements are not installation guidance.
 
+The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate). The bores in the two end faces, under the grease nipple and the end plug, are an addition of the model; the page (pp.116-118) draws only the fittings.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the
