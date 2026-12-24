@@ -1019,7 +1019,7 @@ list_splits = 6
 source = "S3"
 page = "2-759"
 since = "0.70"
-note = "one core bore, split in the hole list into 3 pieces by the wrench drill (O7.35, through the section), plus two crossing holes at each of the 2 crisscross positions, each split by the core bore into 2 walls; compared from SolidCraft 0.70.0 on: 0.57.0 splits these bores differently in its hole list, while every other row measures the same on 0.57.0 and 0.70.0 (the mesh-based polar moment within 1 %)"
+note = "one core bore, split in the hole list into 3 pieces by the wrench drill (O7.35, through the section), plus two crossing holes at each of the 2 crisscross positions, each split by the other into 2 pieces; compared from SolidCraft 0.70.0 on: 0.57.0 splits these bores differently in its hole list, while every other row measures the same on 0.57.0 and 0.70.0 (the mesh-based polar moment within 1 %)"
 
 [[holes]]
 codes = '(?:HFS5\-2020\-300\-TPW\-RWV)'
@@ -1055,4 +1055,4 @@ list_splits = 10
 source = "S3"
 page = "2-759"
 since = "0.70"
-note = "one core bore, split in the hole list into 5 pieces by the wrench drill (O7.35, through the section), plus two crossing holes at each of 3 crisscross positions, each split by the core bore into 2 walls, and one at the single-direction position; compared from SolidCraft 0.70.0 on: 0.57.0 splits these bores differently in its hole list, while every other row measures the same on 0.57.0 and 0.70.0 (the mesh-based polar moment within 1 %)"
+note = "one core bore, split in the hole list into 5 pieces by the wrench drill (O7.35, through the section), plus two crossing holes at each of 3 crisscross positions, each split by the other into 2 pieces, and one at the single-direction position; compared from SolidCraft 0.70.0 on: 0.57.0 splits these bores differently in its hole list, while every other row measures the same on 0.57.0 and 0.70.0 (the mesh-based polar moment within 1 %)"
