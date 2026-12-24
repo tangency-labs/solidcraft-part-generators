@@ -1,0 +1,31 @@
+== D-SATDB12-P14.0-B21-A120
+PASS      one closed body                               spec         1  got          1           [S1 2019 US p.1651]
+PASS      from X                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1651]
+PASS      to X                                          spec     59.58  got    59.5774  +-0.005  [S1 2019 US p.1651]
+PASS      from Y                                        spec      -6.5  got    -6.5000  +-0.005  [S1 2019 US p.1651]
+PASS      to Y                                          spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.1651]
+PASS      from Z                                        spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.1651]
+PASS      to Z                                          spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.1651]
+PASS      free end of D                                 spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      end land of D is l1 long                      spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      neck is d at the shank, l1 behind the land    spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      neck is not d at the land                     spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      shank starts with a step to D                 spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      shank meets the flange at L                   spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      flange H starts at L                          spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      flange H is 3 thick                           spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      flange flat toward -Y                         spec       yes  got        yes           [S1 2019 US p.1651] all four corners, over the full 3 mm
+PASS      land edge +Z +Y ends at the start of the tip  spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      land edge +Z -Y ends at the start of the tip  spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      land edge -Z +Y ends at the start of the tip  spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      land edge -Z -Y ends at the start of the tip  spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      side ridge toward +Y runs out on the tip      spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      side ridge toward -Y runs out on the tip      spec       yes  got        yes           [S1 2019 US p.1651]
+PASS      ball R meets the taper                        spec       yes  got        yes           [S1 2019 US p.1651] e is printed as a formula
+PASS      relief length                                 spec      0.75  got     0.7500  +-0.250001 [S1 2019 US p.1651] reference values on the page: anywhere inside the printed range
+PASS      relief under P in diameter                    spec       0.1  got     0.1200  +-0.050001 [S1 2019 US p.1651] reference values on the page: anywhere inside the printed range
+GAP       place of the relief inside its range          spec not printed  got          -           [S1 2019 US p.1651] a place inside it is drawn (chosen); never checked
+PASS      volume of the nominal shape                   spec      6311  got  6311.4828  +-0.12823 [S1 2019 US p.1651] derived from the code's sizes; mm3
+PASS      threads                                       spec         0  got          0           [S1 2019 US p.1651]
+GAP       number of holes, counted on the page          spec         0  got          -           [S1 p.1650-1651] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

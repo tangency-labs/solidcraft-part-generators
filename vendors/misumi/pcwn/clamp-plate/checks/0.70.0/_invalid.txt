@@ -1,0 +1,35 @@
+PCWN14-12-50	PCWN14-12-50: A 14 mm is not listed for PCWN (2019 US catalog p.1721); listed: 12, 15, 16, 19, 25, 30, 40, 50
+PCWN50-2-75	PCWN50-2-75: T 2 mm is not listed for PCWN (2019 US catalog p.1721); listed: 12, 15, 20
+PCWJ19-12-30	PCWJ19-12-30: L 30 mm is not a listed length for PCWJ19 (2019 US catalog p.1721); listed: 50, 75, 100
+PCW50-20-80	PCW50-20-80: L 80 mm is not a listed length for PCW50 (2019 US catalog p.1721); listed: 50, 75, 100
+PCWN50-20	`PCWN50-20` is not a MISUMI SGBS and SGBSN grub screw sets with ball point ordering code
+PCWN5020-100	PCWN5020-100: did you mean PCWN50-20-100?
+PCW-N50-20-100	PCW-N50-20-100: did you mean PCWN50-20-100?
+PCWN50-20-100.0	`PCWN50-20-100.0` is not a MISUMI SGBS and SGBSN grub screw sets with ball point ordering code
+CPWC14-1-50	CPWC14-1-50: A 14 mm is not listed for CPWC (2019 US catalog p.1721); listed: 12, 15, 16, 19, 25, 30, 40, 50
+CPWC50-12-75	CPWC50-12-75: T 12 mm is not listed for CPWC (2019 US catalog p.1721); listed: 0.1, 0.2, 0.5, 1, 2, 4
+CPWC19-1-30	CPWC19-1-30: L 30 mm is not a listed length for CPWC19 (2019 US catalog p.1721); listed: 50, 75, 100
+CPWC50-0.3-75	CPWC50-0.3-75: T 0.3 mm is not listed for CPWC (2019 US catalog p.1721); listed: 0.1, 0.2, 0.5, 1, 2, 4
+CPWC50-75	`CPWC50-75` is not a MISUMI SGBS and SGBSN grub screw sets with ball point ordering code
+CPWC50-0.10-75	CPWC50-0.10-75: T 0.10 mm is not listed for CPWC (2019 US catalog p.1721); listed: 0.1, 0.2, 0.5, 1, 2, 4
+SGBS6-40	SGBS6-40: SGBS is not offered in M6 (2019 US catalog p.1720); offered: M8, M10, M12
+SGBSN16-100	SGBSN16-100: SGBSN is not offered in M16 (2019 US catalog p.1720); offered: M8, M10, M12
+SGBS10-60	SGBS10-60: L 60 mm is not a listed length for SGBS10 (2019 US catalog p.1720); listed: 50, 63, 80
+SGBS1050	SGBS1050: did you mean SGBS10-50?
+SGBS10	`SGBS10` is not a MISUMI clamp plates, shims and swivel pad screws ordering code
+SGTS4-30	SGTS4-30: SGTS is not offered in M4 (2019 US catalog p.1720); offered: M6, M8, M10, M12, M16, M20
+SGTS10-63	SGTS10-63: L 63 mm is not a listed length for SGTS10 (2019 US catalog p.1720); listed: 50, 60, 80
+SGTP6-30	SGTP6-30: SGTP is not offered in M6 (2019 US catalog p.1720); offered: M8, M10, M12, M16; the standard type is SGTS6-30
+SGTP20-150	SGTP20-150: SGTP is not offered in M20 (2019 US catalog p.1720); offered: M8, M10, M12, M16; the standard type is SGTS20-150
+SGTPP6-40	SGTPP6-40: SGTPP is not offered in M6 (2019 US catalog p.1720); offered: M8, M10, M12, M16; the standard type is SGTS6-40
+SGTPP20-100	SGTPP20-100: SGTPP is not offered in M20 (2019 US catalog p.1720); offered: M8, M10, M12, M16; the standard type is SGTS20-100
+SGTP6-35	SGTP6-35: SGTP is not offered in M6 (2019 US catalog p.1720); offered: M8, M10, M12, M16
+SGTPP10-70	SGTPP10-70: L 70 mm is not a listed length for SGTPP10 (2019 US catalog p.1720); listed: 50, 60, 80
+SGKS12-100	SGKS12-100: SGKS is not offered in M12 (2019 US catalog p.1720); offered: M4, M6, M8, M10
+SGKS8-60	SGKS8-60: L 60 mm is not a listed length for SGKS8 (2019 US catalog p.1720); listed: 30, 50, 80
+SGKG20-125	SGKG20-125: SGKG is not offered in M20 (2019 US catalog p.1721); offered: M4, M6, M8, M10, M12, M16
+SGKG12-80	SGKG12-80: L 80 mm is not a listed length for SGKG12 (2019 US catalog p.1721); listed: 100
+SGKG4-50	SGKG4-50: L 50 mm is not a listed length for SGKG4 (2019 US catalog p.1721); listed: 30
+SGKA5-30	SGKA5-30: SGKA is not offered in M5 (2019 US catalog p.1721); offered: M4, M6, M8, M10, M12, M16
+SGKA16-100	SGKA16-100: L 100 mm is not a listed length for SGKA16 (2019 US catalog p.1721); listed: 125
+SGKA12100	SGKA12100: did you mean SGKA12-100?

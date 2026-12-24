@@ -1,0 +1,23 @@
+== MTSGL50
+PASS      one closed nut body                                        spec         1  got          1           [S1 2019 US p.834]
+PASS      free flange face at x = 0                                  spec         0  got    -0.0000  +-0.002  [S1 2019 US p.834] the boss points toward +X
+PASS      L1 length, flange included                                 spec        80  got    80.0000  +-0.002  [S1 2019 US p.835] end face to end face
+PASS      D1 flange (Z)                                              spec       109  got   109.0000  +-0.002  [S1 2019 US p.835] round rim, top to bottom
+PASS      flange width (Y)                                           spec        72  got    72.0000  +-0.002  [S1 2019 US p.835] W between the flats
+PASS      D1 rim or corners (cylinder)                               spec       yes  got        yes           [S1 2019 US p.835] radius 54.5 on the axis
+PASS      D boss (cylinder)                                          spec       yes  got        yes           [S1 2019 US p.835] radius 34 on the axis; fit h8, the nominal is drawn
+PASS      one threaded hole, smaller than d, through both end faces  spec       yes  got        yes           [S1 2019 US p.834] diameter not printed, not checked
+PASS      T: faces across the axis at x = 0, T and L1 only           spec       yes  got        yes           [S1 2019 US p.835] x = 0, 10 and 80
+PASS      W: two flats, left and right                               spec       yes  got        yes           [S1 2019 US p.835] 72 apart, facing 0, 180 degrees
+PASS      C0.5 at the free flange face                               spec       yes  got        yes           [S1 2019 US p.834] round part of the flange rim at x = 0
+PASS      C0.5 at the boss side of the flange                        spec       yes  got        yes           [S1 2019 US p.834] round part of the flange rim at x = T
+PASS      C0.5 at the free boss end                                  spec       yes  got        yes           [S1 2019 US p.834] boss rim at x = L1
+PASS      R0.4 where the boss meets the flange                       spec       yes  got        yes           [S1 2019 US p.834]
+PASS      K and P.C.D.: 4 holes at 60, 120, 240, 300 degrees         spec       yes  got        yes           [S1 2019 US p.835] K 11 on P.C.D. 85
+PASS      volume of the nominal shape                                spec 2.118e+05  got 211846.8434  +-21.1847 [S1 2019 US p.835] derived from the printed values; mm3
+PASS      part number                                                spec   MTSGL50  got    MTSGL50           [-]
+PASS      screw size, pitch and hand of the thread                   spec d 50, pitch 8, left-hand  got d 50, pitch 8, left-hand           [S1 2019 US p.835] the solid is the same for either hand
+GAP       threaded hole diameter and thread form                     spec d - pitch = 42  got          -           [S1 2019 US p.834] a plain bore; appearance, approximate; never checked
+GAP       printed mass                                               spec    1362 g  got          -           [S1 2019 US p.834] no density is printed and the thread is a plain bore; never checked
+PASS      number of holes, counted on the page                       spec         5  got          5           [S1 p.834] threaded shaft bore, and four flange holes 30 degrees each side of the vertical axis
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

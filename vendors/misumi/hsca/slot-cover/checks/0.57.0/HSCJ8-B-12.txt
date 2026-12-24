@@ -1,0 +1,11 @@
+== HSCJ8-B-12
+PASS      one closed cover                      spec         1  got          1           [S1 2019 US p.2902]
+PASS      length                                spec   1.2e+04  got 12000.0000  +-0.005  [S1 2019 US p.2902] end face to end face; no tolerance is printed
+PASS      outside face at y = 0                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.2902] the slot side points to -y
+PASS      total height                          spec        12  got    12.0000  +-0.005  [S1 2019 US p.2902] outside face to the lowest point
+PASS      the same section at both ends         spec       yes  got        yes           [S1 2019 US p.2902]
+PASS      width, left half                      spec         6  got     6.0000  +-0.005  [S1 2019 US p.2902] side faces
+PASS      width, right half                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.2902] side faces
+PASS      a solid rectangle                     spec         4  got          4           [S1 2019 US p.2902] edges of the end face
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2902-2903] Resin, elastomer, PVC and sponge strips: open channels and grooves only; the HSCV5 and HSCV6 arches reach half a circle at most, and no drilled hole is drawn.
+9/9 passed

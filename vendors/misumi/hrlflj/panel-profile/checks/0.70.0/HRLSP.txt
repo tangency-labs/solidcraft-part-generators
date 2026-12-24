@@ -1,0 +1,15 @@
+== HRLSP
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2910]
+PASS      L length                              spec      2000  got  2000.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width                                 spec         6  got     6.0000  +-0.005  [S1 2019 US p.2910]
+PASS      height                                spec        12  got    12.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width centered on the X axis          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      bottom face at z = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      left wall thickness                   spec         1  got     1.0000  +-0.005  [S1 2019 US p.2910]
+PASS      right wall thickness                  spec         1  got     1.0000  +-0.005  [S1 2019 US p.2910]
+PASS      bottom wall thickness                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.2910]
+PASS      top wall thickness                    spec         1  got     1.0000  +-0.005  [S1 2019 US p.2910]
+GAP       outer corner radius                   spec         1  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       inner corner radius                   spec       0.5  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2910] rectangular hollow tube, a profile chamber
+11/11 passed, 2 declared gaps (GAP rows: shown, not counted)

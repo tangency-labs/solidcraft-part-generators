@@ -1,0 +1,22 @@
+KBYK11	KBYK11: D 11 mm is not listed (2019 US catalog p.2270); listed: 10, 12, 15, 20, 25
+KBYMS30-200	KBYMS30-200: D 30 mm is not listed (2019 US catalog p.2270); listed: 10, 12, 15, 20, 25
+KBYMS10-250	KBYMS10-250: L 250 mm is not offered with D 10 mm (2019 US catalog p.2270); offered: 100, 150, 200
+KBYKS10-300	KBYKS10-300: L 300 mm is not offered with D 10 mm (2019 US catalog p.2270); offered: 100, 150, 200
+KBYSS25-100	KBYSS25-100: L 100 mm is not offered with D 25 mm (2019 US catalog p.2270); offered: 200, 250, 300
+KBYKS25-150	KBYKS25-150: L 150 mm is not offered with D 25 mm (2019 US catalog p.2270); offered: 200, 250, 300
+KBYMS15-175	KBYMS15-175: L 175 mm is not offered with D 15 mm (2019 US catalog p.2270); offered: 100, 150, 200, 250, 300
+KBYMS15	KBYMS15: KBYMS is a clamp with a post and needs its length L (2019 US catalog p.2270); offered with D 15 mm: 100, 150, 200, 250, 300
+KBYSS25	KBYSS25: KBYSS is a clamp with a post and needs its length L (2019 US catalog p.2270); offered with D 25 mm: 200, 250, 300
+KBYK15-250	KBYK15-250: KBYK is the clamp alone (2019 US catalog p.2270); the set with a post is KBYKS15-250
+KBYM10-250	KBYM10-250: KBYM is the clamp alone (2019 US catalog p.2270); the sets with a post are KBYMS10-100, KBYMS10-150, KBYMS10-200
+KBYS25-200	KBYS25-200: KBYS is the clamp alone (2019 US catalog p.2270); the set with a post is KBYSS25-200
+KBYMS15250	KBYMS15250: did you mean KBYMS15-250?
+KBYKS10150	KBYKS10150: did you mean KBYKS10-150?
+KBYK-S15-250	KBYK S15-250: did you mean KBYKS15-250?
+KBYK152	KBYK152: D 152 mm is not listed (2019 US catalog p.2270); listed: 10, 12, 15, 20, 25
+KBYK15-A	`KBYK15-A` is not a MISUMI KBYK, KBYM and KBYS anti-rotation post clamps ordering code
+KBYMS15-25000	`KBYMS15-25000` is not a MISUMI KBYK, KBYM and KBYS anti-rotation post clamps ordering code
+BLQD30	BLQD30: D 30 mm is not listed (2019 US catalog p.2271); listed: 10, 12, 15, 20, 25
+ALQD8	ALQD8: D 8 mm is not listed (2019 US catalog p.2271); listed: 10, 12, 15, 20, 25
+SLQQD16	SLQQD16: D 16 mm is not listed (2019 US catalog p.2271); listed: 10, 12, 15, 20, 25
+ALQDX0	`ALQDX0` is not a MISUMI KBYK, KBYM and KBYS anti-rotation post clamps ordering code

@@ -1,0 +1,17 @@
+== HRLCN5-50
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2910]
+PASS      L length                              spec        50  got    50.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width                                 spec        13  got    13.0000  +-0.005  [S1 2019 US p.2910]
+PASS      height                                spec        10  got    10.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width centered on the X axis          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      bottom face at z = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      head thickness at its end             spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.2910]
+PASS      stem thickness                        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width across the legs at the bottom   spec         5  got     5.0000  +-0.005  [S1 2019 US p.2910]
+GAP       width across the barbs                spec       7.4  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       barb point above the bottom face      spec       2.9  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       snap leg end above the bottom face    spec       4.5  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       floor between the legs, thickness     spec       0.8  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       mass per meter                        spec     0.045  got          -           [S1 2019 US p.2910] printed; no density is printed, so never checked
+GAP       number of holes, counted on the page  spec         0  got          -           [S1 p.2910] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+9/9 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,19 @@
+== WM13-45
+PASS      one closed body                                  spec         1  got          1           [S2 2019 US p.2532]
+PASS      lower end at z = 0                               spec         0  got     0.0000  +-0.05   [S2 2019 US p.2532]
+PASS      L free length                                    spec        45  got    45.0000  +-0.05   [S2 2019 US p.2532] nominal; the tolerance is not modeled
+PASS      D outside diameter (X)                           spec        13  got    13.0000  +-0.05   [S2 2019 US p.2532] over the outside of the coil; nominal, the upper limit of the minus-only tolerance
+PASS      axis of the coil at X = 0                        spec         0  got     0.0000  +-0.05   [S2 2019 US p.2532]
+PASS      D outside diameter (Y)                           spec        13  got    13.0000  +-0.05   [S2 2019 US p.2532] over the outside of the coil; nominal, the upper limit of the minus-only tolerance
+PASS      axis of the coil at Y = 0                        spec         0  got     0.0000  +-0.05   [S2 2019 US p.2532]
+PASS      flat end faces                                   spec         2  got          2           [S2 2019 US p.2532]
+PASS      d wire diameter, lower end, radially             spec       1.4  got     1.4000  +-0.005  [S2 2019 US p.2532] D less twice the radius of the middle of the wire
+PASS      d wire diameter, lower end, axially              spec       1.4  got     1.4000  +-0.005  [S2 2019 US p.2532] twice the distance from the end of the spring to the middle of the wire
+PASS      d wire diameter, upper end, radially             spec       1.4  got     1.4000  +-0.005  [S2 2019 US p.2532] D less twice the radius of the middle of the wire
+PASS      d wire diameter, upper end, axially              spec       1.4  got     1.4000  +-0.005  [S2 2019 US p.2532] twice the distance from the end of the spring to the middle of the wire
+GAP       hand of the coil                                 spec     right  got      right           [S2 2019 US p.2532] appearance: the hand is not printed, the figures look right-hand; a left-hand coil fails
+GAP       turns                                            spec     10.36  got    10.3571           [S2 2019 US p.2532] DECLARED GAP: appearance: not printed; drawn from the solid length and d, measured from the volume; never checked
+GAP       closed ends                                      spec drawn on the page  got          -           [S2 2019 US p.2532] no dimension is printed for them; an open helix is drawn
+GAP       spring constant, load, deflection, solid length  spec   printed  got          -           [S2 2019 US p.2532] not geometry; never checked
+PASS      number of holes, counted on the page             spec         0  got          0           [S2 p.2532 and 2533] A coiled round wire compression spring; the drawing shows the wire coil only and no hole.
+13/13 passed, 4 declared gaps (GAP rows: shown, not counted)

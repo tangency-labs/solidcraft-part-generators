@@ -1,0 +1,18 @@
+== JBAFB24-P13.50-L40.0
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.1681]
+PASS      entry end face at x = 0                                         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1681]
+PASS      L, end face to end face                                         spec     39.85  got    40.0000  +-0.15   [S1 2019 US p.1681] printed limits 39.7 to 40 mm
+PASS      P bore                                                          spec      13.5  got    13.5050  +-0.005  [S1 2019 US p.1681] printed limits 13.5 to 13.51 mm
+PASS      R at the entry end                                              spec         2  got     2.0000  +-0.005  [S1 2019 US p.1681] bore round at the entry end
+PASS      R is a full quarter round, from the bore to the entry end face  spec       yes  got        yes           [S1 2019 US p.1681]
+PASS      D outside diameter, up to the guide part                        spec     24.01  got    24.0145  +-0.0065 [S1 2019 US p.1681] printed limits 24.008 to 24.021 mm
+PASS      guide part diameter at the plain end                            spec     23.96  got    23.9600  +-0.01   [S1 2019 US p.1681] printed limits 23.95 to 23.97 mm
+PASS      guide part length                                               spec         2  got     1.0000  +-1.003  [S1 2019 US p.1681] printed range 1 to 3 mm
+GAP       guide part length as drawn                                      spec         1  got     1.0000           [S1 2019 US p.1681] DECLARED GAP: a choice inside the printed range
+PASS      the bore edge at the plain end is sharp                         spec       yes  got        yes           [S1 2019 US p.1681]
+PASS      cylinder diameters                                              spec         3  got          3           [S1 2019 US p.1681]
+PASS      circular edges, so nothing extra                                spec         7  got          7           [S1 2019 US p.1681]
+GAP       material, surface treatment and hardness                        spec O1 tool steel or equivalent  got          -           [S1 2019 US p.1681] not modeled; never checked
+GAP       surface roughness and concentricity                             spec   printed  got          -           [S1 2019 US p.1681] not modeled; never checked
+PASS      number of holes, counted on the page                            spec         1  got          1           [S1 p.1680, 1681] straight bushing: the one through bore; chamfers, rounds and adhesive grooves are not holes
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

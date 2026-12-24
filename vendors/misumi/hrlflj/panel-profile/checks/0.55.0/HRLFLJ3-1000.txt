@@ -1,0 +1,28 @@
+== HRLFLJ3-1000
+PASS      one closed body                             spec         1  got          1           [S1 2019 US p.2910]
+PASS      L length                                    spec      1000  got  1000.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width                                       spec        26  got    26.0000  +-0.005  [S1 2019 US p.2910]
+PASS      height                                      spec        25  got    25.0000  +-0.005  [S1 2019 US p.2910]
+PASS      width centered on the X axis                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      bottom face at z = 0                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2910]
+PASS      wall faces that reach the top               spec         8  got          8           [S1 2019 US p.2910]
+PASS      wall 1 from the left, thickness             spec         2  got     2.0000  +-0.005  [S1 2019 US p.2910]
+PASS      wall 2 from the left, thickness             spec         2  got     2.0000  +-0.005  [S1 2019 US p.2910]
+PASS      wall 3 from the left, thickness             spec         2  got     2.0000  +-0.005  [S1 2019 US p.2910]
+PASS      wall 4 from the left, thickness             spec         2  got     2.0000  +-0.005  [S1 2019 US p.2910]
+PASS      panel groove 1 width                        spec         6  got     6.0000  +-0.005  [S1 2019 US p.2910]
+PASS      panel groove 1 floor above the bottom face  spec         7  got     7.0000  +-0.005  [S1 2019 US p.2910] groove depth 18
+PASS      panel groove 2 width                        spec         6  got     6.0000  +-0.005  [S1 2019 US p.2910]
+PASS      panel groove 2 floor above the bottom face  spec         7  got     7.0000  +-0.005  [S1 2019 US p.2910] groove depth 18
+PASS      panel groove 3 width                        spec         6  got     6.0000  +-0.005  [S1 2019 US p.2910]
+PASS      panel groove 3 floor above the bottom face  spec         7  got     7.0000  +-0.005  [S1 2019 US p.2910] groove depth 18
+PASS      bottom slot width                           spec         3  got     3.0000  +-0.005  [S1 2019 US p.2910]
+PASS      connector cavity height                     spec         3  got     3.0000  +-0.005  [S1 2019 US p.2910]
+GAP       lip under the connector cavity              spec         2  got     2.0000           [S1 2019 US p.2910] DECLARED GAP: not printed; scaled from the drawing
+GAP       connector cavity width                      spec        14  got    14.0000           [S1 2019 US p.2910] DECLARED GAP: not printed; scaled from the drawing
+GAP       web above the connector cavity              spec         2  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       small hollow width                          spec         2  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       small hollow height                         spec         3  got          -           [S1 2019 US p.2910] not printed; scaled from the drawing, never checked
+GAP       mass per meter                              spec     0.277  got          -           [S1 2019 US p.2910] printed; no density is printed, so never checked
+GAP       number of holes, counted on the page        spec         0  got          -           [S1 p.2910] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 7 declared gaps (GAP rows: shown, not counted)

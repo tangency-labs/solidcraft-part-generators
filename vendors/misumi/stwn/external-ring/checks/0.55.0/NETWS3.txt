@@ -1,0 +1,13 @@
+== NETWS3
+PASS      one closed body                               spec         1  got          1           [S1 2019 US p.2459]
+PASS      D outer diameter (X)                          spec         7  got     7.0000  +-0.005  [S1 2019 US p.2459]
+PASS      D/2 outer radius opposite the opening (+Y)    spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.2459]
+PASS      D outer cylinder on the ring axis             spec       yes  got        yes           [S1 2019 US p.2459]
+PASS      d inner diameter of the contact lands         spec         3  got     3.0000  +-0.005  [S1 2019 US p.2459]
+PASS      t thickness (Z)                               spec       0.6  got     0.6000  +-0.005  [S1 2019 US p.2459]
+PASS      H opening between the jaw corners (-Y)        spec       2.6  got     2.6000  +-0.005  [S1 2019 US p.2459]
+PASS      opening at -Y (the ring does not reach -D/2)  spec       yes  got        yes           [S1 2019 US p.2459]
+GAP       diameter of the relief pockets                spec not printed  got          -           [S1 2019 US p.2459] scaled from the drawing (data/scaled.csv); never checked
+GAP       land angles and jaw face angle                spec not printed  got          -           [S1 2019 US p.2459] appearance, approximate; never checked
+GAP       number of holes, counted on the page          spec         0  got          -           [S1 p.2459] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+8/8 passed, 3 declared gaps (GAP rows: shown, not counted)

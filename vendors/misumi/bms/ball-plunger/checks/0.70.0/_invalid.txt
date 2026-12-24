@@ -1,0 +1,31 @@
+BMS2	BMS2: M2 is not offered for BMS (2019 US catalog p.1748): the ultra light load of M2 is a dash; offered: M3, M4, M5, M6, M8, M10, M12, M16; did you mean BSM2?
+BSX2	BSX2: M2 is not offered for BSX (2019 US catalog p.1748): the extra heavy load of M2 is a dash; offered: M3, M4, M5, M6, M8, M10, M12, M16; did you mean BSZF2?
+NBSS2	NBSS2: M2 is not offered for NBSS (2019 US catalog p.1748): no plastic ball is printed for M2; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSM2?
+NBSM2	NBSM2: M2 is not offered for NBSM (2019 US catalog p.1748): no plastic ball is printed for M2; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSM2?
+NBSZ2	NBSZ2: M2 is not offered for NBSZ (2019 US catalog p.1748): no plastic ball is printed for M2; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSZF2?
+NBSX2	NBSX2: M2 is not offered for NBSX (2019 US catalog p.1748): no plastic ball is printed for M2; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSZF2?
+NBSS3	NBSS3: M3 is not offered for NBSS (2019 US catalog p.1748): the page marks M3 with the asterisk of NBSS, but prints a dash for the d and S of its plastic ball; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BMS3?
+NBSM3	NBSM3: M3 is not offered for NBSM (2019 US catalog p.1748): no plastic ball is printed for M3; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSM3?
+NBSZ3	NBSZ3: M3 is not offered for NBSZ (2019 US catalog p.1748): no plastic ball is printed for M3; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSZF3?
+NBSX3	NBSX3: M3 is not offered for NBSX (2019 US catalog p.1748): no plastic ball is printed for M3; offered: M4, M5, M6, M8, M10, M12, M16; did you mean BSX3?
+BSM7	BSM7: M7 is not offered for BSM (2019 US catalog p.1748); offered: M2, M3, M4, M5, M6, M8, M10, M12, M16; did you mean BSM6?
+BSZF14	BSZF14: M14 is not offered for BSZF (2019 US catalog p.1748); offered: M2, M3, M4, M5, M6, M8, M10, M12, M16; did you mean BSZF12?
+BSX20	BSX20: M20 is not offered for BSX (2019 US catalog p.1748); offered: M3, M4, M5, M6, M8, M10, M12, M16
+BPRM4	BPRM4: M4 is not offered for BPRM (2019 US catalog p.1748); offered: M5, M6, M8, M10, M12, M16; did you mean BPRM5?
+BPRJ3	BPRJ3: M3 is not offered for BPRJ (2019 US catalog p.1748); offered: M5, M6, M8, M10, M12, M16; did you mean BPRJ5?
+BPCF6	BPCF6: M6 is not offered for BPCF (2019 US catalog p.1748); offered: M8, M10, M12; did you mean BPCF8?
+NPCF16	NPCF16: M16 is not offered for NPCF (2019 US catalog p.1748); offered: M8, M10, M12
+BSMN5	BSMN5: M5 is not offered for BSMN (2019 US catalog p.1749); offered: M6, M8, M10; did you mean BSMN6?
+BSZN12	BSZN12: M12 is not offered for BSZN (2019 US catalog p.1749); offered: M6, M8, M10; did you mean BSZN10?
+BNMN4	BNMN4: M4 is not offered for BNMN (2019 US catalog p.1749); offered: M6, M8, M10; did you mean BNMN6?
+BNZN16	BNZN16: M16 is not offered for BNZN (2019 US catalog p.1749); offered: M6, M8, M10
+BMPJ10	BMPJ10: M10 is not offered for BMPJ (2019 US catalog p.1749); offered: M3, M4, M5, M6, M8; did you mean BMPJ8?
+BMSJ2	BMSJ2: M2 is not offered for BMSJ (2019 US catalog p.1749); offered: M3, M4, M5, M6, M8; did you mean BMSJ3?
+BPK10	BPK10: M10 is not offered for BPK (2019 US catalog p.1749); offered: M3, M4, M5, M6, M8; did you mean BPK8?
+BPK2	BPK2: M2 is not offered for BPK (2019 US catalog p.1749); offered: M3, M4, M5, M6, M8; did you mean BPK3?
+BSM08	BSM08: did you mean BSM8?
+BMS100	BMS100: M100 is not offered for BMS (2019 US catalog p.1748); offered: M3, M4, M5, M6, M8, M10, M12, M16
+BSZ8	`BSZ8` is not a MISUMI load adjustable ball plungers (BPCF, NPCF) ordering code
+BSX8-15	`BSX8-15` is not a MISUMI load adjustable ball plungers (BPCF, NPCF) ordering code
+BPJ5	`BPJ5` is not a MISUMI load adjustable ball plungers (BPCF, NPCF) ordering code
+BSX	`BSX` is not a MISUMI load adjustable ball plungers (BPCF, NPCF) ordering code

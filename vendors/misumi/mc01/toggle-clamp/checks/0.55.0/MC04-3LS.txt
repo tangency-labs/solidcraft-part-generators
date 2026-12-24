@@ -1,0 +1,34 @@
+== MC04-3LS
+PASS      closed bodies                                 spec Main, Spindle  got Main, Spindle           [S2 2019 US p.1790]
+PASS      underside of the side plates                  spec         0  got     0.0000  +-0.005  [S2 2019 US p.1790]
+PASS      handle top height                             spec       156  got   156.0000  +-0.005  [S2 2019 US p.1790]
+PASS      arm tip, reach ahead of the plate edge        spec    -131.4  got  -131.4500  +-0.005  [S2 2019 US p.1790]
+PASS      arm tip to the far end of the side plate tab  spec     26.55  got    26.5500  +-0.005  [S2 2019 US p.1790]
+PASS      side plate edge on the arm side               spec       yes  got        yes           [S2 2019 US p.1790] x = -17.45
+PASS      side plate edge on the far side               spec       yes  got        yes           [S2 2019 US p.1790] x = 17.45
+PASS      near side plate, inner face                   spec       yes  got        yes           [S2 2019 US p.1790] y = -3
+PASS      near side plate, outer face                   spec       yes  got        yes           [S2 2019 US p.1790] y = -6
+PASS      far side plate, inner face                    spec       yes  got        yes           [S2 2019 US p.1790] y = 3
+PASS      far side plate, outer face                    spec       yes  got        yes           [S2 2019 US p.1790] y = 6
+PASS      mounting hole, arm side                       spec       yes  got        yes           [S2 2019 US p.1790] x = -9.5, z = 7.1, diameter 7.2
+PASS      mounting hole, handle side                    spec       yes  got        yes           [S2 2019 US p.1790] x = 9.5, z = 7.1, diameter 7.2
+PASS      arm underside at its printed height           spec       yes  got        yes           [S2 2019 US p.1790] z = 46.8
+PASS      arm top face, thickness above the underside   spec       yes  got        yes           [S2 2019 US p.1790] z = 62.8
+PASS      arm tip end face                              spec       yes  got        yes           [S2 2019 US p.1790] x = -131.45
+GAP       arm width, near side                          spec       yes  got        yes           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+GAP       arm width, far side                           spec       yes  got        yes           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+GAP       arm slot, outer end                           spec       yes  got        yes           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+GAP       arm slot, inner end                           spec       yes  got        yes           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+PASS      arm slot, distance between the end centers    spec      90.2  got    90.2000  +-0.005  [S2 2019 US p.1790]
+PASS      arm slot width, near wall                     spec       yes  got        yes           [S2 2019 US p.1790]
+PASS      arm slot width, far wall                      spec       yes  got        yes           [S2 2019 US p.1790]
+GAP       spindle axis                                  spec       yes  got        yes           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+GAP       spindle stud top                              spec        72  got         72           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+PASS      spindle length, pad or head to stud top       spec        63  got    63.0000  +-0.005  [S2 2019 US p.1790]
+GAP       spindle lower end above the base              spec         9  got          9           [S2 2019 US p.1790] read from the drawing, not printed; never checked
+PASS      one thread M8 x 1.25 on the spindle           spec       yes  got        yes           [S2 2019 US p.1790] the thread reads M8
+GAP       uprights, pivot block and handle grip         spec not printed  got          -           [S2 2019 US p.1790] appearance, approximate; never checked
+GAP       spindle head or rubber pad                    spec not printed  got          -           [S2 2019 US p.1790] appearance, approximate; never checked
+GAP       plate corners and bends                       spec not printed  got          -           [S2 2019 US p.1790] appearance, approximate; never checked
+GAP       number of holes, counted on the page          spec         4  got          -           [S2 p.1790] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+21/21 passed, 11 declared gaps (GAP rows: shown, not counted)

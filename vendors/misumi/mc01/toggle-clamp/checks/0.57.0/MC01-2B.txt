@@ -1,0 +1,46 @@
+== MC01-2B
+PASS      closed bodies                                      spec Main, Spindle  got Main, Spindle           [S1 2019 US p.1780]
+PASS      underside of the base                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1780]
+PASS      pivot height, top of the linkage                   spec      34.6  got    34.6000  +-0.005  [S1 2019 US p.1780]
+PASS      arm tip, reach ahead of the base edge              spec     -51.9  got   -51.9000  +-0.005  [S1 2019 US p.1780]
+PASS      base depth, lowest y                               spec     -11.9  got   -11.9000  +-0.005  [S1 2019 US p.1780]
+PASS      base depth, highest y                              spec      11.9  got    11.9000  +-0.005  [S1 2019 US p.1780]
+GAP       overall length from the arm tip                    spec       101  got        101           [S1 2019 US p.1780] printed in parentheses, a reference dimension; never checked
+PASS      base edge on the arm side                          spec       yes  got        yes           [S1 2019 US p.1780] x = -11.9
+PASS      base edge on the far side                          spec       yes  got        yes           [S1 2019 US p.1780] x = 11.9
+PASS      base top face, plate thickness                     spec       yes  got        yes           [S1 2019 US p.1780] z = 1.5
+PASS      base slot, near row, arm side: outer round end     spec       yes  got        yes           [S1 2019 US p.1780] center -7.95, -7.95, radius 2.2
+PASS      base slot, near row, arm side: inner round end     spec       yes  got        yes           [S1 2019 US p.1780] center -5.55, -7.95
+PASS      base slot, near row, arm side: lower wall          spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, near row, arm side: upper wall          spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, near row, handle side: outer round end  spec       yes  got        yes           [S1 2019 US p.1780] center 7.95, -7.95, radius 2.2
+PASS      base slot, near row, handle side: inner round end  spec       yes  got        yes           [S1 2019 US p.1780] center 5.55, -7.95
+PASS      base slot, near row, handle side: lower wall       spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, near row, handle side: upper wall       spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, far row, arm side: outer round end      spec       yes  got        yes           [S1 2019 US p.1780] center -7.95, 7.95, radius 2.2
+PASS      base slot, far row, arm side: inner round end      spec       yes  got        yes           [S1 2019 US p.1780] center -5.55, 7.95
+PASS      base slot, far row, arm side: lower wall           spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, far row, arm side: upper wall           spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, far row, handle side: outer round end   spec       yes  got        yes           [S1 2019 US p.1780] center 7.95, 7.95, radius 2.2
+PASS      base slot, far row, handle side: inner round end   spec       yes  got        yes           [S1 2019 US p.1780] center 5.55, 7.95
+PASS      base slot, far row, handle side: lower wall        spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      base slot, far row, handle side: upper wall        spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      arm underside at its printed height                spec       yes  got        yes           [S1 2019 US p.1780] z = 25
+PASS      arm top face, thickness above the underside        spec       yes  got        yes           [S1 2019 US p.1780] z = 31.8
+PASS      arm tip end face                                   spec       yes  got        yes           [S1 2019 US p.1780] x = -51.9
+GAP       arm width, near side                               spec       yes  got        yes           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+GAP       arm width, far side                                spec       yes  got        yes           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+GAP       arm slot, outer end                                spec       yes  got        yes           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+GAP       arm slot, inner end                                spec       yes  got        yes           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+GAP       arm slot, distance between the end centers         spec        32  got         32           [S1 2019 US p.1780] printed in parentheses, a reference dimension; never checked
+PASS      arm slot width, near wall                          spec       yes  got        yes           [S1 2019 US p.1780]
+PASS      arm slot width, far wall                           spec       yes  got        yes           [S1 2019 US p.1780]
+GAP       spindle axis                                       spec       yes  got        yes           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+PASS      spindle stud top                                   spec        43  got    43.0000  +-0.005  [S1 2019 US p.1780]
+GAP       spindle head or pad bottom above the base          spec         0  got          0           [S1 2019 US p.1780] read from the drawing, not printed; never checked
+PASS      one thread M5 x 0.8 on the spindle                 spec       yes  got        yes           [S1 2019 US p.1780] the thread reads M5
+GAP       uprights, pivot block and handle grip              spec not printed  got          -           [S1 2019 US p.1780] appearance, approximate; never checked
+GAP       spindle head or rubber pad                         spec not printed  got          -           [S1 2019 US p.1780] appearance, approximate; never checked
+GAP       plate corners and bends                            spec not printed  got          -           [S1 2019 US p.1780] appearance, approximate; never checked
+PASS      number of holes, counted on the page               spec         0  got          0           [S1 p.1780-1781] base openings and the arm opening are slots; pivot holes filled by rivets are not counted
+33/33 passed, 11 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,24 @@
+== MTSCR16
+PASS      one closed nut body                                        spec         1  got          1           [S1 2019 US p.834]
+PASS      free flange face at x = 0                                  spec         0  got    -0.0000  +-0.002  [S1 2019 US p.834] the boss points toward +X
+PASS      L1 length, flange included                                 spec        35  got    35.0000  +-0.002  [S1 2019 US p.835] end face to end face
+PASS      D1 flange (Z)                                              spec        51  got    51.0000  +-0.002  [S1 2019 US p.835] across two opposite corners
+PASS      flange width (Y)                                           spec        51  got    51.0000  +-0.002  [S1 2019 US p.835] D1 across the other two corners
+PASS      D1 rim or corners (cylinder)                               spec       yes  got        yes           [S1 2019 US p.835] radius 25.5 on the axis
+PASS      D boss (cylinder)                                          spec       yes  got        yes           [S1 2019 US p.835] radius 14 on the axis; fit h8, the nominal is drawn
+PASS      one threaded hole, smaller than d, through both end faces  spec       yes  got        yes           [S1 2019 US p.834] diameter not printed, not checked
+PASS      T: faces across the axis at x = 0, T and L1 only           spec       yes  got        yes           [S1 2019 US p.835] x = 0, 6 and 35
+PASS      W1: four sides, corners up, down, left and right           spec       yes  got        yes           [S1 2019 US p.835] 38 apart, facing 45, 135, 225, 315 degrees
+PASS      C0.5 at the free flange face                               spec       yes  got        yes           [S1 2019 US p.834] round part of the flange rim at x = 0
+PASS      C0.5 at the boss side of the flange                        spec       yes  got        yes           [S1 2019 US p.834] round part of the flange rim at x = T
+PASS      C0.5 at the free boss end                                  spec       yes  got        yes           [S1 2019 US p.834] boss rim at x = L1
+PASS      R0.4 where the boss meets the flange                       spec       yes  got        yes           [S1 2019 US p.834]
+PASS      K and P.C.D.: 4 holes at 0, 90, 180, 270 degrees           spec       yes  got        yes           [S1 2019 US p.835] K 6.6 on P.C.D. 38
+PASS      volume of the nominal shape                                spec   2.1e+04  got 20997.2041  +-2.09972 [S1 2019 US p.835] derived from the printed values; mm3
+PASS      part number                                                spec   MTSCR16  got    MTSCR16           [-]
+PASS      screw size, pitch and hand of the thread                   spec d 16, pitch 3, right-hand  got d 16, pitch 3, right-hand           [S1 2019 US p.835] the solid is the same for either hand
+GAP       threaded hole diameter and thread form                     spec d - pitch = 13  got          -           [S1 2019 US p.834] a plain bore; appearance, approximate; never checked
+GAP       form of the four corners                                   spec arcs of D1  got          -           [S1 2019 US p.834] drawn rounder, no radius printed; appearance, approximate; never checked
+GAP       printed mass                                               spec     169 g  got          -           [S1 2019 US p.834] no density is printed and the thread is a plain bore; never checked
+GAP       number of holes, counted on the page                       spec         5  got          -           [S1 p.834] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)
