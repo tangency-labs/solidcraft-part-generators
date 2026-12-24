@@ -790,10 +790,10 @@ note = "one tapped hole in the nut with its stopper frame"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTU|HNTUV|HNTUZ|SHNTU)6(?:-\d+)?'
-holes = 2
+holes = 1
 source = "S5"
 page = "2757"
-note = "tapped through hole plus a blind spring and ball pocket in the back face"
+note = "one tapped through hole; the blind spring and ball pocket in the back face is not modeled"
 
 [[holes]]
 codes = '(?:PACK-)?(?:S?HNTE)8(?:-\d+)?'
@@ -804,10 +804,10 @@ note = "one tapped hole in the nut with its stopper frame"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTU|HNTUV|HNTUZ|SHNTU)8(?:-\d+)?'
-holes = 2
+holes = 1
 source = "S6"
 page = "2797"
-note = "tapped through hole plus a blind spring and ball pocket in the back face"
+note = "one tapped through hole; the blind spring and ball pocket in the back face is not modeled"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTA|HNTAV|HNTAZ|HNTASS|HNTASN)5(?:-\d+)?'
@@ -832,21 +832,21 @@ note = "one tapped hole"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)5(?:-\d+)?'
-holes = 2
+holes = 1
 source = "S9"
 page = "2716"
-note = "tapped through hole plus a blind spring and ball pocket in the back face"
+note = "one tapped through hole; the blind spring and ball pocket in the back face is not modeled"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)6(?:-\d+)?'
-holes = 2
+holes = 1
 source = "S10"
 page = "2760"
-note = "tapped through hole plus a blind spring and ball pocket in the back face"
+note = "one tapped through hole; the blind spring and ball pocket in the back face is not modeled"
 
 [[holes]]
 codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)8(?:-\d+)?'
-holes = 2
+holes = 1
 source = "S11"
 page = "2800"
-note = "tapped through hole plus a blind spring and ball pocket in the back face"
+note = "one tapped through hole; the blind spring and ball pocket in the back face is not modeled"
