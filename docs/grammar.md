@@ -1008,3 +1008,22 @@ for example `NKMS6-MC`. Source: MISUMI FA catalog 2019 US, pp.3210 and 3211.
 
 Refused: any other size (the refusal names the printed list or range), HBKS (printed as a dash), KC and, on the types with set screw, SC (not modeled:
 the page does not fix the shape). A code that lacks one hyphen is answered with the codes it stands for: `HOK408` with `HOK40-8`.
+
+## misumi.bvgh.v-guide
+
+`{type}{No.}` for a wheel, `{type}{No.}-{specification}` for a bushing and `{type}{No.}-[MTC]{L}` for a track or a set, for example `BVGH3`, `BVGBS1-E`,
+`BVGTNL1-640`, `BVGTNL1-MTC740`, `BVGUR25-90` or `BVGU25-840`. Source: MISUMI FA catalog 2019 US, pp.724 and 725.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type (wheel) | BVGH (bearing steel), BVGHS (stainless steel, rubber seal), BVGHT (stainless steel, to 260 C) | p.724 type table |
+| type (bushing) | BVGBS | p.725 |
+| type (track) | single-sided: BVGTNL (carbon steel), BVGTNSL (stainless steel); double-sided: BVGUR (carbon steel, black oxide), BVGURS (stainless steel) | p.725 type tables |
+| type (set) | BVGU (rail with one carriage), BV2GU (rail with two carriages) | p.724 |
+| No. | wheels, bushings and single-sided tracks: 1, 2, 3; double-sided tracks: 25, 44; sets: 25, 25L, 44 | pp.724, 725 |
+| specification | C (fixed) or E (eccentric) | p.725 |
+| L | 50 mm steps from 90 mm: to 1790 for the single-sided tracks, to 1740 for the double-sided tracks and the sets; BV2GU from 140 (No. 25) or 240 (No. 25L and 44) | pp.724, 725 |
+| MTC | before L, BVGTNL only: electroless nickel plating | p.725 Alteration |
+
+Refused: any other No., specification or L (the refusal names the printed list, range or both neighbors), MTC on any other type, and the shortest BV2GU
+rails, on which the wheels of two carriages do not all stand. A code that lacks its hyphen, L or specification is answered with the right code.

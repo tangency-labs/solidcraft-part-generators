@@ -11,7 +11,7 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure, uniq
 
-from .catalogue import BUSHING, DOUBLE, DRAWING, SINGLE, WHEEL, WHEELS
+from .catalogue import BUSHING, DOUBLE, DRAWING, SINGLE, WHEEL
 
 TOL = .005
 SAME = 1e-5                 # two places that are one place of an exact body
@@ -346,6 +346,7 @@ def set_rows(rows, part, boxes, faces, edges, src):
         rows.true("every wheel axis is over the rail", min(axles) > rail["min"][0] and max(axles) < rail["max"][0], src, "the places are an illustration")
         rows.true("the plates do not touch", all(a["max"][0] < b["min"][0] for a, b in zip(plates, plates[1:])), src)
     for item, spec, why in (("threads of the plate", f"{part.size['d1']}, {part.size['d2']}", "plain holes of the nominal diameter"),
+                            ("(H) relief groove of the wheels", "reference", "a flat floor of the printed width and depth"),
                             ("washers and hexagon sockets", "no size on the page", "not drawn")):
         rows.rows.append((GAP, item, spec, "-", "", src, why + "; never checked"))
 
