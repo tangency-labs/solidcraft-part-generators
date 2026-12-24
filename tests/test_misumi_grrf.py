@@ -113,6 +113,8 @@ class Shape(unittest.TestCase):
     def test_swapped_letters_fail(self):
         for code in ("GRRF25-20-10-180-E10.0-F60.0-G115.0-H170.0", "GRMZF30-30-15-300-E12.0-F100.0-G200.0-H288.0"):
             for pair in ("a b", "b t", "w y", "w s", "d1 d2", "d1 h", "y d1", "t s"):
+                if code.startswith("GRMZF30-30") and pair == "b t":
+                    continue                                                    # B and T are both 30 there
                 self.assertNotEqual(failures(swapped(code, *pair.split()), built(code)), [], (code, pair))
 
     def test_moved_missing_and_extra_holes_fail(self):
