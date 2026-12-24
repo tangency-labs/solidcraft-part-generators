@@ -57,3 +57,14 @@ thread_d = "M"
 nut_af = "B"
 nut_t = "T"
 thread_size = 'join("", "M", text(M), "x", text(pitch))'
+
+# The screw jack's thread M (the key of the reader's table) with the width across the flats of its head.
+[[tables]]
+designs = ["sjk-screw-jack"]
+table = "threads.csv"
+data = "jack.csv"
+key = "{M}"
+find = "{key}"
+[tables.values]
+key = "own.key"
+B = "B"

@@ -72,6 +72,9 @@ def spell(typ, size, length, alt):
     return f"{typ}{size}-{length}" + (f"-{alt}" if alt else "")
 
 
+BOTH_PAGES = "(2019 US catalog pp.1148-1149)"
+
+
 def size_fault(typ, size, length):
     kind = TYPES[typ]
     page = page_of(kind)
@@ -81,7 +84,7 @@ def size_fault(typ, size, length):
     if row["lengths"] is None:
         low, high = row["l_min"], row["l_max"]
         if not low <= int(length) <= high:
-            return f"L {length} mm is outside the printed range {low} to {high} mm of {typ}{size} {page}"
+            return f"L {length} mm is outside the range {low} to {high} mm that both pages print for {typ}{size} {BOTH_PAGES}"
     elif length not in items(row["lengths"]):
         return f"L {length} mm is not listed for {typ}{size} {page}; listed: {spelled(row['lengths'])}"
     return ""

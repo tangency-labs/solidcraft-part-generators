@@ -26,7 +26,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1149 availability tables"
 status = "published"
-note = "data/sizes.csv, rows short: a dash or no line for the longer L. The availability tables join 35 with 35A, 40 with 40A and 50 with 50A; the size table keeps the A sizes at L 50 or less."
+note = "data/sizes.csv, rows short: a dash or no line for the longer L. The availability tables of the listed lengths join 35 with 35A, 40 with 40A and 50 with 50A; the size table keeps the A sizes at L 50 or less."
 
 [[dimension]]
 id = 3
@@ -34,9 +34,9 @@ item = "D, L range, d, D1, dh, B and the bearing of the 8 sizes, L in 1 mm steps
 value = ""
 source = ["S1"]
 source_text = "printed table"
-page = "1148 table L Configurable"
+page = "1148 table L Configurable; 1149 table L Configurable"
 status = "published"
-note = "data/sizes.csv, rows configurable. Its merged cell gives dh 18 for No. 35A, where the other table has 15; each type is drawn with its own table. dh fits nothing."
+note = "data/sizes.csv, rows configurable. The two pages disagree on L of No. 50 and 50A: 1148 prints 26 to 99 for both, 1149 prints 26 to 50 for No. 50 and 51 to 99 for No. 50A. Only what both pages allow is offered. Its merged cell gives dh 18 for No. 35A, where the other table has 15; each type is drawn with its own table. dh fits nothing."
 
 [[dimension]]
 id = 4
