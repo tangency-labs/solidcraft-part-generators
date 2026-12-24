@@ -1,0 +1,41 @@
+id = "misumi.cbsw.support-unit"
+name = "MISUMI support units, square, standard (C-BSW fixed side, C-BSW-SET both sides, C-BUN support side)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "C-BSW15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Support unit", "Ball screw support", "Fixed side support unit", "Support side unit", "C-BSW", "C-BSW-SET", "C-BUN"]
+keywords = ["ball screw", "support unit", "square support unit", "fixed side", "support side", "bearing block", "ball screw end support"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "support-unit"
+generator  = "support-unit"
+pattern    = '^(?P<type>C-BSW|C-BUN)(?P<no>\d{1,3}S?(-SET)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{no}" }
+examples          = ["C-BSW15", "C-BSW10S", "C-BSW15-SET", "C-BUN20"]
+negative_examples = ["C-BSW", "BSW15", "C-BUR10", "C-BRW10-SET", "BSWG10"]
+
+[inputs]
+part_type = { choices = ["C-BSW", "C-BUN"] }
+
+[guarantee]
+not_guaranteed = [
+  "Fixed side: the bearing pair is one plain ring with bore d from L3. Its outer diameter and length, the oil seal section, the cover's outline and bore, and the nut's length and corner circle are not printed: they are scaled from the drawing, approximate (the smallest result over the printed lengths of the same figure in that direction, rounded down to 0.1 mm). Do not order bearings, seals or nuts by them.",
+  "No. 10 to 20: p.804 draws L1 to the end of the nut, but its own L, L2 and L3 put the nut end further out. The nut follows L3 + L2; L1 is drawn as the cover's reach beyond the housing, as p.797 draws it for the same numbers. The check shows both as gaps and never counts them as passed.",
+  "Support side: the bearing is one plain ring with bore d and outer diameter V; its length is scaled from the drawing, approximate, and it stands in the middle of V as drawn. No. 6 and 8 hold the same bearing (B606ZZ), so both get the smaller result.",
+  "In a SET the two units stand 100 mm apart on one axis, the support unit on the screw side; that length is chosen, not a catalog dimension. Move them to the ends of your screw.",
+  "Not drawn: both collars, the second oil seal of No. 10 to 20, the cover screws and their holes, the holes in the flush cover, the set screw and set piece of the nut, the retaining ring of the support side (it belongs on the face away from the screw), balls and shields, and the edge chamfers.",
+  "The nut thread is cosmetic on a tap drill the page does not print. The nut's flats are drawn level and upright; the real nut stops where it is tightened.",
+  "Tolerances (h, B/2 ±0.02, V H7) and surface finishes are not geometry: the nominal values are drawn and checked.",
+  "Material and surface treatment are stated as printed and are never checked."
+]

@@ -1,0 +1,651 @@
+# The configuration rows against pp.804-805 (data/*.csv). "drawn" values are scaled from the drawing (data/scaled.csv), never checked on the part.
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>6|8S|8)'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_d = 'drawn.cover_d'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+d2 = 'd2'
+ell = 'ell'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+boss = "a placeholder: no active feature of these rows reads it"
+cover_w = "a placeholder: no active feature of these rows reads it"
+sd = "a placeholder: no active feature of these rows reads it"
+sL = "a placeholder: no active feature of these rows reads it"
+sB = "a placeholder: no active feature of these rows reads it"
+sH = "a placeholder: no active feature of these rows reads it"
+sh = "a placeholder: no active feature of these rows reads it"
+sB1 = "a placeholder: no active feature of these rows reads it"
+sH1 = "a placeholder: no active feature of these rows reads it"
+sP = "a placeholder: no active feature of these rows reads it"
+sV = "a placeholder: no active feature of these rows reads it"
+sd1 = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+sbw = "a placeholder: no active feature of these rows reads it"
+sx = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>10S|10|12|15S|15|20)'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd = "a placeholder: no active feature of these rows reads it"
+sL = "a placeholder: no active feature of these rows reads it"
+sB = "a placeholder: no active feature of these rows reads it"
+sH = "a placeholder: no active feature of these rows reads it"
+sh = "a placeholder: no active feature of these rows reads it"
+sB1 = "a placeholder: no active feature of these rows reads it"
+sH1 = "a placeholder: no active feature of these rows reads it"
+sP = "a placeholder: no active feature of these rows reads it"
+sV = "a placeholder: no active feature of these rows reads it"
+sd1 = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+sbw = "a placeholder: no active feature of these rows reads it"
+sx = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>6)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "6"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "6"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_d = 'drawn.cover_d'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+d2 = 'd2'
+ell = 'ell'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+sd2 = 'unit.d2'
+sell = 'unit.ell'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+boss = "a placeholder: no active feature of these rows reads it"
+cover_w = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>10S)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "10"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "10"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>10)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "10"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "10"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>12)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "12"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "12"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>15)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "15"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "15"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>15S)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "15"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "15"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BSW(?P<no>20)-SET'
+data = "fixed.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BSW{key}-SET"]
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "{no}"
+[rows.join.unit]
+data = "support.csv"
+key = "{key}"
+find = "20"
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "20"
+[rows.values]
+d = 'd'
+L = 'L'
+L3 = 'L3'
+B = 'B'
+H = 'H'
+h = 'h'
+B1 = 'B1'
+H1 = 'H1'
+P = 'P'
+d1 = 'd1'
+seal = 'seal'
+T = 'T'
+nut_end = 'L3 + L2'
+bearing_w = 'drawn.bearing_w'
+bearing_d = 'drawn.bearing_d'
+seal_w = 'drawn.seal_w'
+seal_d = 'drawn.seal_d'
+cover_w = 'drawn.cover_w'
+cover_bore = 'drawn.cover_bore'
+nut_w = 'drawn.nut_w'
+nut_d = 'drawn.nut_d'
+boss = 'L1'
+sd = 'unit.d'
+sL = 'unit.L'
+sB = 'unit.B'
+sH = 'unit.H'
+sh = 'unit.h'
+sB1 = 'unit.B1'
+sH1 = 'unit.H1'
+sP = 'unit.P'
+sV = 'unit.V'
+sd1 = 'unit.d1'
+sbw = 'sdrawn.bearing_w'
+sx = '-(100 + unit.L)'
+[rows.unchecked]
+tap = "chosen: tap drill of the printed thread; tests/test_misumi_cbsw.py checks it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BUN(?P<no>6|8)'
+data = "support.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BUN{key}"]
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+sd = 'd'
+sL = 'L'
+sB = 'B'
+sH = 'H'
+sh = 'h'
+sB1 = 'B1'
+sH1 = 'H1'
+sP = 'P'
+sV = 'V'
+sd1 = 'd1'
+sbw = 'sdrawn.bearing_w'
+sx = '0'
+sd2 = 'd2'
+sell = 'ell'
+[rows.unchecked]
+d = "a placeholder: no active feature of these rows reads it"
+L = "a placeholder: no active feature of these rows reads it"
+L3 = "a placeholder: no active feature of these rows reads it"
+boss = "a placeholder: no active feature of these rows reads it"
+B = "a placeholder: no active feature of these rows reads it"
+H = "a placeholder: no active feature of these rows reads it"
+h = "a placeholder: no active feature of these rows reads it"
+B1 = "a placeholder: no active feature of these rows reads it"
+H1 = "a placeholder: no active feature of these rows reads it"
+P = "a placeholder: no active feature of these rows reads it"
+d1 = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+seal = "a placeholder: no active feature of these rows reads it"
+T = "a placeholder: no active feature of these rows reads it"
+nut_end = "a placeholder: no active feature of these rows reads it"
+tap = "a placeholder: no active feature of these rows reads it"
+bearing_w = "a placeholder: no active feature of these rows reads it"
+bearing_d = "a placeholder: no active feature of these rows reads it"
+seal_w = "a placeholder: no active feature of these rows reads it"
+seal_d = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+cover_w = "a placeholder: no active feature of these rows reads it"
+cover_bore = "a placeholder: no active feature of these rows reads it"
+nut_w = "a placeholder: no active feature of these rows reads it"
+nut_d = "a placeholder: no active feature of these rows reads it"
+
+[[rows]]
+designs = ["support-unit"]
+match = 'C-BUN(?P<no>10|12|15|20)'
+data = "support.csv"
+key = "{key}"
+find = "{no}"
+codes = ["C-BUN{key}"]
+[rows.join.sdrawn]
+data = "scaled-support.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+sd = 'd'
+sL = 'L'
+sB = 'B'
+sH = 'H'
+sh = 'h'
+sB1 = 'B1'
+sH1 = 'H1'
+sP = 'P'
+sV = 'V'
+sd1 = 'd1'
+sbw = 'sdrawn.bearing_w'
+sx = '0'
+[rows.unchecked]
+sd2 = "a placeholder: no active feature of these rows reads it"
+sell = "a placeholder: no active feature of these rows reads it"
+d = "a placeholder: no active feature of these rows reads it"
+L = "a placeholder: no active feature of these rows reads it"
+L3 = "a placeholder: no active feature of these rows reads it"
+boss = "a placeholder: no active feature of these rows reads it"
+B = "a placeholder: no active feature of these rows reads it"
+H = "a placeholder: no active feature of these rows reads it"
+h = "a placeholder: no active feature of these rows reads it"
+B1 = "a placeholder: no active feature of these rows reads it"
+H1 = "a placeholder: no active feature of these rows reads it"
+P = "a placeholder: no active feature of these rows reads it"
+d1 = "a placeholder: no active feature of these rows reads it"
+d2 = "a placeholder: no active feature of these rows reads it"
+ell = "a placeholder: no active feature of these rows reads it"
+seal = "a placeholder: no active feature of these rows reads it"
+T = "a placeholder: no active feature of these rows reads it"
+nut_end = "a placeholder: no active feature of these rows reads it"
+tap = "a placeholder: no active feature of these rows reads it"
+bearing_w = "a placeholder: no active feature of these rows reads it"
+bearing_d = "a placeholder: no active feature of these rows reads it"
+seal_w = "a placeholder: no active feature of these rows reads it"
+seal_d = "a placeholder: no active feature of these rows reads it"
+cover_d = "a placeholder: no active feature of these rows reads it"
+cover_w = "a placeholder: no active feature of these rows reads it"
+cover_bore = "a placeholder: no active feature of these rows reads it"
+nut_w = "a placeholder: no active feature of these rows reads it"
+nut_d = "a placeholder: no active feature of these rows reads it"

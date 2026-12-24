@@ -344,6 +344,19 @@ clamp-lever blocks LHSSC, LHSLC, LHSSWC and LHSLWC (p.401, not modeled). Sizes a
 Refused: any other No. (the refusal names the printed list, or the near number), C-BRW15S, 15 and 20 (the printed pilot D is wider than the
 flange or differs from the other tables of the same flange) and -SET on a support-side type.
 
+## misumi.cbsw.support-unit
+
+`{type}{No.}[-SET]`, for example `C-BSW15`, `C-BSW15-SET` or `C-BUN10`. Source: MISUMI FA catalog 2019 US, pp.804-805.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | C-BSW (square, fixed side), C-BUN (square, support side) | pp.804, 805 |
+| No. | C-BSW: 6, 8S, 8, 10S, 10, 12, 15S, 15, 20; C-BUN: 6, 8, 10, 12, 15, 20 | size tables |
+| -SET | C-BSW only, not with 8S and 8: the fixed unit and the support unit of the SET table | p.805 |
+
+Refused: any other No. (the refusal names the near number or the printed list), -SET on C-BUN, a missing printed hyphen (with the code it
+stands for), and C-BSW8S-SET and C-BSW8-SET, because the SET table pairs them with C-BUN6, whose bore axis is 4 mm lower.
+
 ## misumi.cfu.cam-follower
 
 `{type}{d}-{D}`, for example `CFUR10-22`. Source: MISUMI FA catalog 2019 US, pp.1070 and 1071.
