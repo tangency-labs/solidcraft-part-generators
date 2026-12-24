@@ -37,7 +37,9 @@ fn is_number(text) {                    // 20 or 20.5, no leading zero
 fn known() { ["WGDLNE", "WGDLJ", "WGDLN"] }                  // longest names first
 fn split_type(whole) {                  // [type, rest] of the longest type name the text starts with; () when it starts with none
     for name in known() {
-        if whole.starts_with(name) { return [name, whole.sub_string(name.len())]; }
+        if !whole.starts_with(name) { continue; }
+        let rest = whole.sub_string(name.len());
+        return [name, rest];
     }
     ()
 }
