@@ -1,6 +1,6 @@
 id = "misumi.bgc.bearing-housing"
 name = "MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "BGCTB20"

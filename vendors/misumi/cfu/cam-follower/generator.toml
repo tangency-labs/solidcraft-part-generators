@@ -1,6 +1,6 @@
 id = "misumi.cfu.cam-follower"
 name = "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CFUR10-22"

@@ -1,6 +1,6 @@
 id = "misumi.mtwz.support-unit"
 name = "MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "MTWZ-CP12-SET"

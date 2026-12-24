@@ -1,6 +1,6 @@
 # MISUMI press-in extrusion end caps, 5 series
 
-`misumi.hfc.end-cap` 0.1.0: the polyamide caps that close the cut end of a 5 series aluminum extrusion. Source: MISUMI FA catalog 2019 US,
+`misumi.hfc.end-cap` 0.1.1: the polyamide caps that close the cut end of a 5 series aluminum extrusion. Source: MISUMI FA catalog 2019 US,
 p.2721. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
