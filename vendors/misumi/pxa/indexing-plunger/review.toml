@@ -1,0 +1,149 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
+sources_hash = "sha256:97302d9ad0bd23f331a30baa6d1928c6f40ff479c37db16ddfad2a1d250b6ff8"
+method = "The four pages were read first and typed into tables of my own, before the generator was opened. Then every printed value of data/ (529 cells) and every value of the recipe rows was compared with that reading by a script, and the 43 types with their sizes, 181 codes, with the printed ones. Every measurement of data/figure.csv was measured again from the lines of the page's vector drawings, the rest position drawings too, and every scaled size was worked out again. Each letter was followed from the drawing to the feature in the recipe that uses it, with its end and side. Holes were counted from the page. The code readers were read, not run. Not done: no SolidCraft build, no measured part, no test or repository gate was run; the generator is unbuilt and unproven, and no person has checked it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1764: all three sizes agree, with the shorter S of the M16 rest position types in brackets, (7), and the separate loads of the stainless steel types. SXYA is a dash on the page and is refused."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1764: all four sizes agree. L5 takes the place of L2 on the rest position types, as drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1765: all eight sizes agree. With lock nut the nut is on the pin side of the flange, as drawn; W is the long side, P the distance of the two holes d along it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1765: all six pairs of M and S agree. M1 is in the tip of the pin."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1766: both sizes agree. L3 is the height of the lock nut here, not a thread length."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1766: both sizes agree. L3 is the height of the lock nut here too."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1767: both sizes agree. The one hexagon SW, corners cut to D1, reaches from L1 to the knob; there is no lock nut."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1767: all eight sizes agree."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1764 to 1767: rest position, lock nut, body, pin and knob material and surface agree for all 43 types."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1764 to 1767: all printed limits of B agree, with h11 of the coarse types from the table on 1764, and +0.5/0 of S where printed. Where B itself is outside its limits the middle of the limits is drawn, as named."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "1765: 6, 4-C4 and two holes d through, as printed. The corners are drawn smaller than C4; the printed size is taken and the difference named."
+
+[[row]]
+id = 12
+verdict = "disagree"
+note = "1764 to 1767: two errors. First, 1765: the stem of the flanged types is 13.00 pt wide at its narrowest place, at the hexagon, not 13.12 (data/figure.csv line 51); the stem becomes 9.0, 11.3, 13.3 and 18.0 for M8, M10, M12 and M16, not 9.1, 11.4, 13.4 and 18.2, in every row of pxa-flanged.recipe.json. The other measurements agree within 0.12 pt and give the same sizes. Second, 1764: src/catalogue.py line 99 scales the rest position types from the drawing of the return types, not from their own, where S, L and L5 differ. Coarse, drawn rim 5.73 pt, nut 12.68 pt, L5 15.44 pt: PMXYA10M and PMXYK10M need rim 3.8, not 4.2 (pxa-coarse.recipe.json lines 31, 32), PMXYK10M nut at 8.6, not 9.4; 12M needs rim 5.0, not 5.1, and nut at 11.0, not 11.3 (lines 35, 36). Fine, S (7): PXYA16, PXYK16 and SXYK16 need rim 4.3, not 4.6, and with nut 7.4, not 8.2 (pxa-fine.recipe.json lines 31, 32). All other scaled sizes are the smallest result. Not errors of the rule, but two results of the smallest scale contradict the page and are not named: the lock nut of the short types is drawn wholly on the thread (1766) but reaches past the scaled thread by 1.8 and 3.2 mm (aluminum knob, M12 and M16) and 1.0 and 2.0 mm (plastic knob); the flange of FPXA8L and FPXY8L ends 14.5 mm from the body face, 0.5 mm past the printed L3 of 14."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "1765: the page prints no tap drill. 2.5, 3.3 and 4.2 are chosen, marked approximate and named; the depth of the hole is scaled."
+
+[[holes]]
+codes = '(PXY?A|SXPA|PMXY?A)\d+M?'
+holes = 0
+source = "S1"
+page = "1764"
+note = "no lock nut, no hole; the pin fills the bore of the body, whose inside is not drawn with sizes"
+
+[[holes]]
+codes = '(PXY?K|SX[PY]K|PMXY?K)\d+M?'
+holes = 1
+source = "S1"
+page = "1764"
+note = "the tapped hole of the lock nut, drawn plain"
+
+[[holes]]
+codes = 'FPX[AY]\d+L?'
+holes = 3
+source = "S1"
+page = "1765"
+note = "in the flange: two holes d and the tapped hole that holds the plunger, drawn plain"
+
+[[holes]]
+codes = 'FPX[KR]\d+L?'
+holes = 4
+source = "S1"
+page = "1765"
+note = "in the flange two holes d and the tapped hole that holds the plunger; and the tapped hole of the lock nut"
+
+[[holes]]
+codes = 'PXT[AY][BS]\d+-\d+'
+holes = 1
+source = "S1"
+page = "1765"
+note = "the tapped hole M1 in the tip of the pin"
+
+[[holes]]
+codes = 'PXT[NS][BS]\d+-\d+'
+holes = 2
+source = "S1"
+page = "1765"
+note = "the tapped hole M1 in the tip of the pin and the tapped hole of the lock nut"
+
+[[holes]]
+codes = 'PX[SR]A[NS]?\d+'
+holes = 0
+source = "S2"
+page = "1766"
+note = "no lock nut, no hole; the pin fills the bore of the body"
+
+[[holes]]
+codes = 'PX[SR]K[NS]?\d+'
+holes = 1
+source = "S2"
+page = "1766"
+note = "the tapped hole of the lock nut, drawn plain"
+
+[[holes]]
+codes = 'PMXY?S[BM]\d+'
+holes = 0
+source = "S2"
+page = "1767"
+note = "no lock nut and no hole; the pin fills the bore of the body"
+
+[[holes]]
+codes = '(PX|SXP)AL\d+L?'
+holes = 0
+source = "S2"
+page = "1767"
+note = "no lock nut, no hole; the pin fills the bore of the body"
+
+[[holes]]
+codes = '(PX|SXP)KL\d+L?'
+holes = 1
+source = "S2"
+page = "1767"
+note = "the tapped hole of the lock nut, drawn plain"
