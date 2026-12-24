@@ -95,7 +95,13 @@ page = "2167"
 note = "the plain through bore and two tapped set screw holes, one on each side of it"
 
 [[holes]]
-codes = 'DMG[0-9]+-[0-9]+'
+codes = 'DMG(25|30)-8'
+uncounted = "the page shows 3; the two set screw holes are as wide as the tapped bore they meet in (6.8 mm), so SolidCraft lists them as one; each is measured by its own row, set screw hole up and down"
+source = "S1"
+page = "2167"
+
+[[holes]]
+codes = 'DMG(30-10|[45]0-[0-9]+)'
 holes = 3
 source = "S1"
 page = "2167"
