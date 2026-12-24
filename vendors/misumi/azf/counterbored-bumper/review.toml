@@ -74,6 +74,7 @@ note = "Both part number examples match."
 [[holes]]
 codes = "(AZF(S|H|M|L|Y|HE|ME|LE|AN|HH)|AZAH|AZAM|AZEFH|AZEFM|ZVULFH|ZVULFM)-D[0-9]+-V[0-9]+-H[0-9]+-G[0-9]+-L[0-9]+(-[NB])?"
 holes = 1
+since = "0.70"
 source = "S1"
 page = "2580"
 note = "one central counterbored hole through the bumper"
