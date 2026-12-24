@@ -160,6 +160,8 @@ fn block_or_set(code) {
     let length = 0.0;
     let rail_result = ();
     if assembly {
+        let invalid = digits.len() > 18;       // parse_int() reads no longer run
+        reject(invalid, "invalid", "block count: write how many blocks one rail carries, such as 1 or 2, S7 p.23");
         count = parse_int(digits);
         let invalid = count < 1;
         reject(invalid, "invalid", "block count: at least one per rail, S7 p.23");

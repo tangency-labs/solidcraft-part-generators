@@ -45,7 +45,8 @@ fn trimmed(fraction) {                  // 50 as 5, 00 as nothing
 fn canonical(text) {                    // 035.50 as 35.5; "" when it is not a number
     let parts = text.split(".");
     if parts.len() > 2 || !digits(parts[0]) { return ""; }
-    let whole = parse_int(parts[0]).to_string();
+    let whole = parts[0];               // kept as text: parse_int() stops at 18 digits
+    while whole.len() > 1 && whole.starts_with("0") { whole = whole.sub_string(1); }
     if parts.len() == 1 { return whole; }
     if !digits(parts[1]) { return ""; }
     let fraction = trimmed(parts[1]);
