@@ -63,12 +63,18 @@ fn suggest(typ, rest) {                 // names every real code with one more h
     if names != "" { names += " or "; }
     refuse("invalid", typ + rest + ": did you mean " + names + last + "?");
 }
+fn digits(text) {                       // a text field takes letters too
+    for c in text.split("") {
+        if c != "" && !"0123456789".contains(c) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
     if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let d = fields.d_code.to_string();
     let length = fields.length_code.to_string();
-    if !plain(length) { suggest(typ, d + "-" + length); }
+    if !plain(length) || !digits(d) { suggest(typ, d + "-" + length); }
     let wrong = problem(typ, d, length);
     if wrong != "" { refuse("invalid", wrong); }
 
