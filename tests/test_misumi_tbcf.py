@@ -244,7 +244,7 @@ class Threads(unittest.TestCase):
         for command in RECIPE:
             kind, p = command['command'], command['params']
             if kind == 'parameters.add' and p['unit'] != 'text' and p['name'] not in DERIVED:
-                names[p['name']] = float(p['expression'])
+                names[p['name']] = value(p['expression'], names)
             elif kind == 'parameters.change':
                 self.assertEqual(set(p['changes']), {'screw_m', 'hole_d'})
                 names.update({k: float(v) for k, v in p['changes'].items()})
@@ -262,6 +262,18 @@ class Threads(unittest.TestCase):
                 seen.append(p['name'])
         self.assertEqual(len(set(seen)), 3 * 8)
         self.assertEqual((names['screw_m'], names['hole_d']), (4, 3.3))
+
+    def test_the_default_holes_lie_on_every_plate(self):
+        """SolidCraft builds each row with the default holes before a code sets its own, so they must meet the plate beside the teeth."""
+        defaults = {c['params']['name']: c['params']['expression'] for c in RECIPE if c['command'] == 'parameters.add'}
+        for name, row in ROWS.items():
+            names = {k: float(v) for k, v in row.items()}
+            along, across, r = value(defaults['hole_l'], names), value(defaults['hole_p'], names), max(cat.TAP.values()) / 2
+            with self.subTest(row=name):
+                self.assertLess(along / 2 + r, names['plate_a'] / 2)
+                self.assertGreater(along / 3, 2 * r)
+                self.assertLess(across / 2 + 1.65, names['plate_b'] / 2)
+                self.assertGreater(across / 2 - 1.65, names['belt_w'] / 2)
 
 
 class Readers(unittest.TestCase):
