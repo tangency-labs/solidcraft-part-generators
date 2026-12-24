@@ -175,6 +175,26 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI universal joints, single and double (UNKA, UNKW)](vendors/misumi/unka/universal-joint/) | misumi.unka.universal-joint | 0.1.0 | Reviewed | 10 | UNKA, UNKW, CSC |
 | [MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)](vendors/misumi/uwasn/round-bar-handle/) | misumi.uwasn.round-bar-handle | 0.2.0 | Reviewed | 49 | USAST, USASTS, UWANG, UWANSG, UGFN, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.3 | Reviewed | 11 | GE |
+| [MISUMI adjusting bolts (AJST, AJSTC and AJSTR hexagon heads, AJKTN and AJSTK knurled knobs)](vendors/misumi/ajst/adjusting-bolt/) | misumi.ajst.adjusting-bolt | 0.1.0 | Reviewed | 53 | AJST, AJSTM, AJSTS, AJSTF, AJSTMF, … |
+| [MISUMI base plates for leveling mounts and casters (HAJP, HAJPC, HAJPD and stainless types)](vendors/misumi/hajp/base-plate/) | misumi.hajp.base-plate | 0.1.0 | Reviewed | 30 | HAJP, HAJPSS, HAJPC, HAJPCS, HAJPD, … |
+| [MISUMI one-slot extruded brackets, 5 series (HBKTS5, HBLTS5, HBLTV5, HBKUS5, HBLUS5, HBLTH5, HBLTSW5, HBLTF5)](vendors/misumi/hbkts/extruded-bracket/) | misumi.hbkts.extruded-bracket | 0.1.0 | Reviewed | 25 | HBLTSB, CHBLTS, HBLTVB, HBKTST, HBKTSB, … |
+| [MISUMI blind and post-assembly brackets for HFS5 (HBLBS5 family)](vendors/misumi/hblbs/bracket/) | misumi.hblbs.bracket | 0.1.0 | Reviewed | 6 | HBLBS5, SHBLBS5, HBLBSL5, SHBLBSL5, HABLBS5, … |
+| [MISUMI corner blind brackets (HBLBCA, HBLBCB) and 45 / 135 degree angled brackets (HBL45T, HBL135T) for 5 and 6 series](vendors/misumi/hblcs/frame-bracket/) | misumi.hblcs.frame-bracket | 0.1.0 | Reviewed | 18 | HBL135T, HBL45T, SHBLBC, HBLBC, HBLCS, … |
+| [MISUMI thin, block and plate brackets and struts for 5 series (HBLSS5, HBLSD5, HBLST5, HBLBL5, HBLPL5, HFBL5)](vendors/misumi/hblss/bracket/) | misumi.hblss.bracket | 0.1.0 | Reviewed | 30 | HBLBL5, HBLPL5, HFBL5, HBLSSB5, HBLSS5, … |
+| [MISUMI brackets for 6 series extrusions: thin, one-slot, triangle and large (HBLSS6, HBLSD6, HBLST6, HBLTH6, HBLTF6, HBLTT6)](vendors/misumi/hblss6/bracket/) | misumi.hblss6.bracket | 0.1.0 | Reviewed | 36 | HBLTT6, NBLTT6, HBLTH6, HBLTF6, HBLTSW6, … |
+| [MISUMI compact swivel leveling mounts, door caster kits and anchor feet (HNFJN, HNFJR, SQCM, HFDANK)](vendors/misumi/hnfjn/compact-mounts/) | misumi.hnfjn.compact-mounts | 0.1.0 | Reviewed | 44 | HFDANK, HFSANKW, HFSANK, SQCM, HNFJN, … |
+| [MISUMI sheet metal brackets for HFS5 extrusions (HPTSS, HPTLS, HPTCUL, HPTTS, HPTBS, HPTGS and more)](vendors/misumi/hptss/sheet-bracket/) | misumi.hptss.sheet-bracket | 0.1.0 | Reviewed | 38 | HPTBS5, SHPTBS5, HPTBD5, SHPTBD5, HPTBDW5, … |
+| [MISUMI sheet metal brackets for HFS8-45 extrusions (HPTTS, HPTTD, HPTPS, HPTBS, SHPTBD, HPTGS)](vendors/misumi/hptts8/sheet-bracket/) | misumi.hptts8.sheet-bracket | 0.1.0 | Reviewed | 16 | HPTBS8, SHPTBS8, SHPTBD8-45, HPTBD8-45, SHPTBD8, … |
+| [MISUMI blind joint screws and plates: HCJ and SHCJ screw joints, and HTJXL Torx bits](vendors/misumi/htj/blind-joint/) | misumi.htj.blind-joint | 0.1.0 | Reviewed | 8 | HCJ, SHCJ, HTJXL, HTJ |
+| [MISUMI round belt pulleys and idlers, double groove (MBWAC, MBWS, MBXAC, MBXS)](vendors/misumi/mbwac/round-belt-pulley/) | misumi.mbwac.round-belt-pulley | 0.1.0 | Reviewed | 95 | MBXAC, MBXS, MBXA, MBWAC, MBWS, … |
+| [MISUMI oil-free bushing pillow blocks (MPRA, MPSA, MPCA, MPBA, MHCTS, MHCTW, MHCAS, MHCAW)](vendors/misumi/mpra/pillow-block/) | misumi.mpra.pillow-block | 0.1.0 | Reviewed | 84 | MPCA, MPRA, MPSA, MPBA, MHCTS, … |
+| [MISUMI cast pillow blocks and diamond flange units (PBT, PBR, HBT, HBR, PDR, PDB and PDRCP)](vendors/misumi/pbt/pillow-block/) | misumi.pbt.pillow-block | 0.1.0 | Reviewed | 81 | HBT, HBR, HBRS, HBRSX, PBT, … |
+| [MISUMI indexing plungers: lever, switch lever, push button and plate mounted (PMXRB, PXVB, PMXSR, PMXPB, PXSP)](vendors/misumi/pmxrb/indexing-plunger/) | misumi.pmxrb.indexing-plunger | 0.1.0 | Reviewed | 42 | PXVB, PXVBK, SPXVB, SPXVBK, PMXRB, … |
+| [MISUMI rotary shafts with one stepped end (SFRMHP, SFRMGP, SFRHP, SFRP, with their N, P and SS types, and HFRP)](vendors/misumi/sfrhp/stepped-rotary-shaft/) | misumi.sfrhp.stepped-rotary-shaft | 0.1.0 | Reviewed | 71 | NSFRMHP, SFRMHP, PSFRMHP, SSFRMHP, NSFRMGP, … |
+| [MISUMI spacers, thin and hollow collars, slotted and shaped washers (SMKB, TASC, SGP, STPG, WL, KWS)](vendors/misumi/smkb/spacer-washer/) | misumi.smkb.spacer-washer | 0.1.0 | Reviewed | 84 | SGP, SGPBB, STPG, STPGB, STPGH, … |
+| [MISUMI roller chain sprockets 25B and 35B (SP25B, SSP25B, SP35B, BSP35B, SSP35B)](vendors/misumi/sp25b/sprocket/) | misumi.sp25b.sprocket | 0.1.0 | Reviewed | 119 | SP25B, SSP25B, SP35B, BSP35B, SSP35B |
+| [MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)](vendors/misumi/strcb/stopper-bolt/) | misumi.strcb.stopper-bolt | 0.1.0 | Reviewed | 78 | STCB, STCBM, SSTCB, STBB, STBBM, … |
+| [MISUMI crowned mold bearings, urethane or silicone rubber tire (UMBBR, UMBWR, UMSBR, UMSWR, SUMBBR)](vendors/misumi/umbbr/mold-bearing/) | misumi.umbbr.mold-bearing | 0.1.0 | Reviewed | 64 | UMBBR, UMBWR, UMSBR, UMSWR, SUMBBR |
 
 <!-- generators:end -->
 
