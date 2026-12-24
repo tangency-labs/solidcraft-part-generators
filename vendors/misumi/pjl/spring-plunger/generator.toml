@@ -1,6 +1,6 @@
 id = "misumi.pjl.spring-plunger"
 name = "MISUMI micro spring pins and spring plungers, JJPPN and PJ types"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "PJLR12-10"
