@@ -344,7 +344,8 @@ class Codes(unittest.TestCase):
             if theirs == (None, 'no template'):
                 self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code$', code)
             else:
-                self.assertEqual(theirs, ours, code)
+                # of two separators after the type SolidCraft takes the first one and hands over the rest
+                self.assertEqual(theirs, (ours[0], ours[1] and re.sub(r'^`([A-Z]+)[-.](?=[-.])', r'`\1', ours[1])), code)
 
     def test_the_registry_gives_the_codes_to_this_generator(self):
         for code in sorted(printed_codes()):
