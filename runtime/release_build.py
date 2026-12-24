@@ -6,7 +6,7 @@ from __future__ import annotations
 import contextlib, io, multiprocessing, shutil, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from . import model, sc
+from . import design_picture, model, sc
 
 _g = None            # the generator the workers build, set before they are forked
 _codes: list = []
@@ -28,6 +28,7 @@ def _pack(i: int, gdir: str, work: str) -> tuple[bool, str]:
             part = g.parse(c.code, **c.opts)
             step = own / (c.name + ".step")
             path, _ = g.insert(c.code, own, c.name, step)
+            Path(path).write_bytes(design_picture.compact(Path(path).read_bytes()))     # before the check: it reads the file that ships
             body = model.first_body(path, own)
             with contextlib.redirect_stdout(io.StringIO()) as buf:
                 ok = model.spec_check(g, part, path, own, body, c.code).print()

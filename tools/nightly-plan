@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""tools/nightly-plan: choose the generators a run of generator.yml checks and split them into jobs (the rules: runtime/nightly.py).
+
+  tools/nightly-plan nightly --runs FILE --run-number N --date DAY   the nightly N of DAY (UTC); FILE is GitHub's list of this workflow's runs
+  tools/nightly-plan hand [GENERATOR_DIR ...]                        a hand run of those folders, or of every generator
+
+Prints the plan. In a workflow it also writes the outputs `shards` (the matrix entries, JSON) and `repeat` (true when the last nightly passed
+on this same commit) and the job summary. Needs the full git history for `nightly`; changes nothing."""
+import argparse, json, os, subprocess, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import nightly
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+
+
+def workflow_at(rev):
+    r = git("show", f"{rev}:{nightly.WORKFLOW}")
+    return nightly.spec_check_part(r.stdout) if r.returncode == 0 else None
+
+
+def diff(sha):
+    """(changed paths, spec-check part of the workflow changed) from `sha` to HEAD, or None when git cannot compare them."""
+    r = git("diff", "--name-only", "--no-renames", "-z", sha, "HEAD")     # --no-renames: a file moved away is a change too
+    if r.returncode:
+        return None
+    return [p for p in r.stdout.split("\0") if p], workflow_at(sha) != workflow_at("HEAD")
+
+
+def append(variable, text):
+    if os.environ.get(variable):
+        with open(os.environ[variable], "a", encoding="utf-8") as f:
+            f.write(text)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    kinds = parser.add_subparsers(dest="kind", required=True)
+    night = kinds.add_parser("nightly")
+    night.add_argument("--runs", type=Path, required=True)
+    night.add_argument("--run-number", type=int, required=True)
+    night.add_argument("--date", type=nightly.day_of, required=True)
+    hand = kinds.add_parser("hand")
+    hand.add_argument("dirs", nargs="*")
+    args = parser.parse_args()
+    if args.kind == "hand":
+        try:
+            plan = nightly.plan_hand(ROOT, args.dirs)
+        except ValueError as error:
+            print(f"::error::{error}")
+            return 1
+    else:
+        head = git("rev-parse", "HEAD")
+        if head.returncode:
+            print(f"::error::{head.stderr.strip()}")
+            return 1
+        runs = json.loads(args.runs.read_text())["workflow_runs"]
+        plan = nightly.plan_night(ROOT, runs, args.run_number, args.date, head.stdout.strip(), diff)
+    jobs = nightly.shards(ROOT, plan.chosen)
+    text = nightly.report(plan, jobs)
+    print(text)
+    for line in nightly.skipped_jobs(plan):
+        print(f"::notice title=Skipped::{line}")
+    append("GITHUB_OUTPUT", f"shards={json.dumps(jobs)}\nrepeat={str(plan.repeat).lower()}\n")
+    append("GITHUB_STEP_SUMMARY", text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

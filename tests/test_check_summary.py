@@ -44,6 +44,13 @@ class CheckSummaryTests(unittest.TestCase):
         self.assertEqual(out.count('### vendor.series.family: insertion failed'), 1)
         self.assertIn('C (SC 0.55.0), D (SC 0.55.0)', out)
 
+    def test_log_of_one_part_counts_for_its_version(self):
+        self.record('0.55.0', 'A')
+        log = self.root / 'spec-checks-sc-0.55.0-part2/job.log'
+        log.parent.mkdir(parents=True)
+        log.write_text('## vendor.series.family\nFAIL  C: insertion failed\n')
+        self.assertIn('C (SC 0.55.0)', report(self.root))
+
     def test_cap_and_full(self):
         for i in range(45):
             self.record('0.64.0', str(i), True, name=f'check {i}')
