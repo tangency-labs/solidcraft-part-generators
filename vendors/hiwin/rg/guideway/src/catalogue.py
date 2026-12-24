@@ -19,8 +19,7 @@ times three rows (the two flank rows at B apart and one row on the rail axis). R
 rail axis C1 apart.
 """
 from __future__ import annotations
-import math
-import re
+import math, re
 from dataclasses import dataclass
 from pathlib import Path
 from runtime.table import read_csv, num
@@ -155,36 +154,21 @@ def end_hole_diameter(rail: dict, mount: str) -> float:
     """Widest printed diameter of a mounting hole: the counterbore D of R (p.166, 168), the nominal thread S of T (p.171)."""
     return rail["D"] if mount == "R" else rail["tap"]
 
-def working_lengths(length: float, rail: dict, mount: str, needed: float = 0.0) -> list[float]:
-    """The nearest shorter and longer rail with whole end holes, for a length `end_holes` refuses.
+def rail_holes(size: str, mount: str, length: float) -> tuple[int, float, list[str]]:
+    """Holes, E and notes of a rail whose end holes are whole.
 
-    Such a length lies at most one hole diameter beyond a multiple of P. The multiple itself works (E = P/2), and so does the
-    first whole mm past the diameter; a standard length in between has the printed Es. A rail out of the catalog range or
-    shorter than `needed` (the ordered blocks) is left out.
+    S17 p.165 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the
+    end face, the rail gets one hole fewer and says so: E is then above P/2, as on the printed standard lengths of sizes 15 to 25.
     """
-    diameter = end_hole_diameter(rail, mount)
-    shorter = math.floor((length - 1e-9) / rail["P"]) * rail["P"]
-    longer = math.floor(shorter + diameter) + 1.0
-    standard = shorter + math.fmod(2 * rail["Es"], rail["P"])
-    if standard < length:
-        shorter = standard
-    if length < standard < longer:
-        longer = standard
-    return [x for x in (shorter, longer) if max(MIN_LEN, needed) <= x <= MAX_LEN]
-
-def end_holes(length: float, E: float, rail: dict, mount: str, needed: float = 0.0) -> None:
-    """Refuse a rail whose end holes run into the end face.
-
-    S17 p.165 prints no smallest E (note 3: a different E is agreed with HIWIN), so this is geometry and not a catalog limit.
-    One hole less is no way out: E would be more than P/2, which p.165 rules out.
-    """
-    diameter = end_hole_diameter(rail, mount)
-    if E > diameter / 2:
-        return
-    hole = f"{_mm(diameter)} mm counterbore" if mount == "R" else f"M{_mm(diameter)} thread"
-    near = " or ".join(f"{_mm(x)} mm" for x in working_lengths(length, rail, mount, needed))
-    raise NotModelled(f"p.165: on a {_mm(length)} mm rail the end holes sit E = {_mm(E)} mm from the rail ends, so the {hole} runs into "
-                      f"the end face; nearest rail length that works: {near}; any other E is agreed with HIWIN (note 3)")
+    rail = RAILS[size]
+    count, E = holes_for(length, rail["P"], rail["Es"])
+    if E > end_hole_diameter(rail, mount) / 2:
+        return count, E, []
+    if count <= 2:
+        raise NotModelled(f"p.165: a {_mm(length)} mm rail of size {size} has no room for two whole mounting holes; order a longer rail")
+    half = rail["P"] / 2
+    return count - 1, E + half, [f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(E + half)} mm, above the "
+                                 f"{_mm(half)} mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E"]
 
 def _size(size):
     if size not in RAILS:
@@ -202,13 +186,11 @@ def block_gap(series, size, load):
     return _GREASE[(series, size, load)] + GAP_BEYOND_G
 
 def _fit(series, size, load, count, block_length, rail_length):
-    """The ordered blocks, the gap between them and a grease fitting G beyond each outer block must fit the rail. -> their length"""
+    """The ordered blocks, the gap between them and a grease fitting G beyond each outer block must fit the rail."""
     G = _GREASE[(series, size, load)]
-    needed = count * block_length + (count - 1) * (G + GAP_BEYOND_G) + 2 * G
-    if needed > rail_length:
+    if count * block_length + (count - 1) * (G + GAP_BEYOND_G) + 2 * G > rail_length:
         raise CodeError("the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: "
                         "order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)")
-    return needed
 
 def _numeral(m, c):
     """Matched-rail numeral (p.152): a single rail has none; RG has no material letter, so only I, V and X occur."""
@@ -273,9 +255,7 @@ def parse(code: str) -> RgSet:
             raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P"), "a rail ordered alone (interchangeable rail)")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
-        end_holes(length, E, r, rm)
-        notes = []
+        n, E, notes = rail_holes(size, rm, length)
         return RgSet(code=code, kind="rail", series="RGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=prec, dust=None,
                      options=m["opt"], block=None, rail=r, notes=notes)
@@ -292,7 +272,7 @@ def parse(code: str) -> RgSet:
             raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P", "SP", "UP"), "a rail with blocks (non-interchangeable set)")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
+        n, E, notes = rail_holes(size, rm, length)
         if m['rails']:
             _numeral(m, c)
         nb = int(m["n"])
@@ -300,8 +280,7 @@ def parse(code: str) -> RgSet:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail; p.152)")
         if nb > MAX_BLOCKS:
             raise NotModelled(f"{nb} blocks on one rail is not modeled: the designs cover 1 to {MAX_BLOCKS} blocks (p.152)")
-        end_holes(length, E, r, rm, _fit("RG" + m["kind"].upper(), size, m["load"].upper(), nb, b["L"], length))
-        notes = []
+        _fit("RG" + m["kind"].upper(), size, m["load"].upper(), nb, b["L"], length)
         return RgSet(code=code, kind="set", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=(m["preload"] or "").upper() or None, precision=prec, dust=dust,

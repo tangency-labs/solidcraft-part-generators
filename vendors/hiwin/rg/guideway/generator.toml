@@ -22,7 +22,7 @@ pattern    = '^RG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<load>[
 flags      = "i"
 confidence = "exact"
 params     = { series = "RG{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
-examples          = ["RGH20CA2R1000ZAH", "RGW25CC1R640ZAP", "RGH65HA1R1270", "RGH25CA3R1000ZBPII", "RGH25CA4R1035.5ZBSPIII+KK/E2+RC", "RGW35CC2T1000ZAP"]
+examples          = ["RGH20CA2R1000ZAH", "RGW25CC1R640ZAP", "RGH65HA1R1270", "RGH25CA3R1000ZBPII", "RGH25CA4R1021.5ZBSPIII+KK/E2+RC", "RGW35CC2T1000ZAP"]
 negative_examples = ["RGH20CA", "RGR15R160", "RGH20CA2", "RG20"]
 
 [[declares.matches]]

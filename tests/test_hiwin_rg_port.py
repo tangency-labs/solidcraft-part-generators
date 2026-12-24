@@ -119,7 +119,7 @@ class RGIndependentRows(unittest.TestCase):
 
     def test_printed_pitch_uses_neighboring_measured_axes(self):
         for size in rg.SIZES:
-            part = rg.parse(f'RGR{size}R1020')
+            part = rg.parse(f'RGR{size}R1000')
             faces = [{'cylinder': dict(origin=[part.end_distance+i*part.rail['P'], 0, 0],
                       axis=[0, 0, 1], radius=part.rail['d']/2)}
                      for i in range(part.holes)]
@@ -164,7 +164,7 @@ class RGIndependentRows(unittest.TestCase):
                 for load in ('C', 'H'):
                     if size == '15' and load == 'H':
                         continue
-                    for suffix in ('', '1R1020', '+ZZ'):
+                    for suffix in ('', '1R1000', '+ZZ'):
                         code = f'{series}{size}{load}{mount}{suffix}'
                         with self.subTest(code=code):
                             part = rg.parse(code)
@@ -183,7 +183,7 @@ class RGIndependentRows(unittest.TestCase):
         from runtime.table import read_csv
         for rail in read_csv(rg.DATA/'rails.csv'):
             size = rail['size']
-            for code in (f'RGR{size}R1020', f'RGW{size}CC1R1020'):
+            for code in (f'RGR{size}R1000', f'RGW{size}CC1R1000'):
                 with self.subTest(code=code):
                     rows = self.check.evaluate(rg.parse(code), {'bodies': []}, {}).rows
                     bolts = [r for r in rows if r[1].startswith('rail mounting bolt ')]
@@ -517,17 +517,10 @@ class RGRailGrammarProperties(unittest.TestCase):
     def test_2400_computed_lengths(self):
         # Independent enumeration of integer lengths, not a code lookup table.
         import math
-        count = refused = 0
+        count = 0
         for size in rg.SIZES:
             r = rg.RAILS[size]
             for length in range(100, 4000, 13):
-                count += 1
-                beyond = length % r['P']            # past the last whole pitch: 2E of the layout that is not standard
-                if 0 < beyond <= r['D'] and (length-2*r['Es']) % r['P']:
-                    refused += 1
-                    with self.assertRaisesRegex(rg.NotModelled, 'counterbore runs into the end face'):
-                        rg.parse(f'RGR{size}R{length}P+RC')
-                    continue
                 part = rg.parse(f'RGR{size}R{length}P+RC')
                 self.assertAlmostEqual((part.holes-1)*r['P']+2*part.end_distance, length)
                 standard = (length-2*r['Es'])/r['P']
@@ -536,8 +529,8 @@ class RGRailGrammarProperties(unittest.TestCase):
                 else:
                     self.assertGreater(part.end_distance, 0)
                     self.assertLessEqual(part.end_distance, r['P']/2)
+                count += 1
         self.assertEqual(count, 2400)
-        self.assertGreater(refused, 0)
 
     def test_500_invalid_lengths(self):
         for length in range(4001, 4501):
@@ -711,7 +704,7 @@ class RGFlangeDeclarations(unittest.TestCase):
         RGIndependentRows.setUpClass()
         for row in read_csv(DIRECTORY/'data/rgw.csv'):
             size = row['size']
-            part = rg.parse(f'RGW{size}CC2R1020')
+            part = rg.parse(f'RGW{size}CC2R1000')
             self.assertEqual(part.block['M_depth'], float(row['T1']))
             rows = RGIndependentRows.check.evaluate(
                 part, dict(bodies=[]), {},
@@ -851,10 +844,10 @@ class RGFittingDatum(unittest.TestCase):
             part = rg.parse(code)
             b = part.block
             for count in (1, 2):
-                part = rg.parse(code if count == 1 else code+'2R1020')
+                part = rg.parse(code if count == 1 else code+'2R1000')
                 bodies = []
                 for i in range(count):
-                    center = 0 if count == 1 else 510+(i-.5)*(b['L']+rg.block_gap(part.series, part.size, part.load))
+                    center = 0 if count == 1 else 500+(i-.5)*(b['L']+rg.block_gap(part.series, part.size, part.load))
                     bodies += [dict(name=f'Block {i+1}', bbox=dict(
                         min=[center-b['L1']/2, -b['W']/2, b['H1']],
                         max=[center+b['L1']/2, b['W']/2, b['H']])),
@@ -1281,11 +1274,9 @@ class RGReviewCitations(unittest.TestCase):
         self.assertNotIn('I-IV', grammar['item'])
 
     def test_nonstandard_end_distance_has_no_invented_minimum(self):
-        # S17 p.165 caps nonstandard E at P/2, but prints no minimum: only an end hole that would run into the end face is refused.
-        part = rg.parse('RGR25R612')
-        self.assertEqual((part.holes, part.end_distance), (21, 6.0))
-        with self.assertRaisesRegex(ValueError, 'runs into the end face'):
-            rg.parse('RGR25R611')
+        # S17 p.165 caps nonstandard E at P/2, but prints no minimum.
+        part = rg.parse('RGR25R601')
+        self.assertEqual((part.holes, part.end_distance), (21, 0.5))
 
 class RGSideStep(unittest.TestCase):
     @classmethod
@@ -1430,10 +1421,7 @@ class RGOfferedCodes(unittest.TestCase):
                 need = math.ceil((count*L + (count-1)*gap + 2*G)*10 + 1e-6)/10     # shortest rail in 0.1 mm steps
                 if need >= rg.MIN_LEN and need + .5 <= rg.MAX_LEN:
                     exact = f'{base}{count}R{need:.1f}'.replace('.0', '')
-                    try:
-                        self.assertEqual(rg.parse(exact).n_blocks, count)
-                    except rg.NotModelled as refusal:       # they fit; only the end holes of a rail that short do not
-                        self.assertIn('counterbore runs into the end face', str(refusal))
+                    self.assertEqual(rg.parse(exact).n_blocks, count)
                 if need - .5 >= rg.MIN_LEN and need - .5 < count*L + (count-1)*gap + 2*G:
                     short = f'{base}{count}R{need - .5:.1f}'.replace('.0', '')
                     self.assertTrue(self.refused(short).startswith(

@@ -176,7 +176,7 @@ class RailOutline(unittest.TestCase):
             right = [(u*rail['WR'], w*rail['HR']) for u, w in OLD_RAIL]
             old = walls(right+[(-u, w) for u, w in reversed(right)], True)
             self.assertAlmostEqual(check.side_wall_width(old), .893327*rail['WR'], 3)
-            rows = check.evaluate(parse(f'RGR{size}R1020'), dict(bodies=[]), dict(Rail=old)).rows
+            rows = check.evaluate(parse(f'RGR{size}R1000'), dict(bodies=[]), dict(Rail=old)).rows
             self.assertIs(next(r[0] for r in rows if r[1] == 'WR at the rail base'), False)
 
     def test_missing_side_face_gives_no_width(self):

@@ -60,8 +60,9 @@ fn num(value) {
  let text = value.to_string();
  parse_float(text)
 }
-// Whole rail ends. S17 p.165 prints no smallest E (note 3: a different E is agreed with HIWIN), so this is geometry, not a
-// catalog limit. One hole less would put E above P/2, which p.165 rules out. src/catalogue.py gives the same words.
+// S17 p.165 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the end
+// face, the rail gets one hole fewer and says so: E is then above P/2, as on the printed standard lengths of sizes 15 to 25.
+// src/catalogue.py does the same with the same words.
 fn shown(value) {
  let scaled = value * 1000.0 + 0.5;
  let whole = scaled.floor();
@@ -73,41 +74,19 @@ fn shown(value) {
  }
  text
 }
-fn working_lengths(size, length, diameter, needed) {
- let pitch = tnum("rails", size, "P");
- let ends = 2.0 * tnum("rails", size, "Es");
- let spans = (length - 0.000000001) / pitch;
- let whole = spans.floor();
- let shorter = whole * pitch;
- let standard = shorter + ends % pitch;
- let reach = shorter + diameter;
- let longer = reach.floor();
- longer += 1.0;
- if standard < length { shorter = standard; }
- if standard > length && standard < longer { longer = standard; }
- let near = "";
- if shorter >= 100.0 && shorter >= needed { near = shown(shorter) + " mm"; }
- if longer <= 4000.0 {
- if near != "" { near += " or "; }
- near += shown(longer) + " mm";
- }
- near
-}
-fn check_end_holes(size, mounting, length, ending, needed) {
+fn whole_holes(size, mounting, length, count, ending) {
  let diameter = tnum("rails", size, "D");
- let hole = shown(diameter) + " mm counterbore";
- if mounting == "T" {
- diameter = tnum("rails", size, "tap");
- hole = "M" + shown(diameter) + " thread";
- }
- let broken = ending <= diameter / 2.0;
- let message = "p.165: on a " + shown(length);
- message += " mm rail the end holes sit E = " + shown(ending);
- message += " mm from the rail ends, so the " + hole;
- message += " runs into the end face; nearest rail length that works: ";
- message += working_lengths(size, length, diameter, needed);
- message += "; any other E is agreed with HIWIN (note 3)";
- require_modeled(!broken, message);
+ if mounting == "T" { diameter = tnum("rails", size, "tap"); }
+ if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+ let text = "p.165: a " + shown(length);
+ text += " mm rail of size " + size;
+ require_modeled(count > 2, text + " has no room for two whole mounting holes; order a longer rail");
+ let half = tnum("rails", size, "P") / 2.0;
+ let farther = ending + half;
+ let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+ note += " mm, above the " + shown(half);
+ note += " mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E";
+ #{ count: count - 1, ending: farther, note: note }
 }
 fn resolve(fields) {
  let full_code = fields.series + fields.ordering_code;
@@ -270,6 +249,10 @@ fn resolve(fields) {
  let unused = length - occupied;
  ending = unused / 2.0;
  }
+ let placed = #{ count: hole_count, ending: ending, note: "" };
+ if assembly { placed = whole_holes(size, rail_mount, length, hole_count, ending); }
+ hole_count = placed.count;
+ ending = placed.ending;
  let rail_values = #{};
  rail_values["rail_length"] = length.to_string();
  let cell = table("rails", size, "WR");
@@ -300,11 +283,11 @@ fn resolve(fields) {
  let needed = count.to_float() * block_len + (count.to_float() - 1.0) * (grease + 5.0) + 2.0 * grease;
  let rejected = needed > length;
  require_valid(!rejected, "the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)");
- check_end_holes(size, rail_mount, length, ending, needed);
  }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, rail_mounting: rail_mount, load_class: load };
+ if placed.note != "" { metadata["rail_end_note"] = placed.note; }
  let rejected = !assembly || [2,3,4].contains(count);
  require_modeled(!rejected, "code belongs to another design (p.152)");
  values["block_count"] = count.to_string();

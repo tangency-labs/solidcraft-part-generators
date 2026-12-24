@@ -4,7 +4,6 @@ No geometry is built. The recipe's own boxes, cylinders and patterns are
 evaluated for every configuration row and handed to the real checker as the
 bodies, faces and edges that SolidCraft would list.
 """
-import re
 import csv
 import json
 import math
@@ -38,7 +37,7 @@ def modeled():
     for design, commands, name, env in designs():
         try:
             part = parse(name)
-        except NotModelled:                 # a row kept for saved parts: the special block E, a rail with cut end holes
+        except NotModelled:                 # a row kept for the special block E
             continue
         values = next(c['params']['values'] for c in commands
                       if c['command'] == 'config.row' and c['params']['name'] == name)
@@ -223,11 +222,9 @@ class BottomRail(unittest.TestCase):
             self.assertLess(rail['hT'], rail['HR'])
 
     def test_reader_and_checker_agree_on_every_code(self):
-        def mount(row):                      # a row keeps the length it was released with, also one that is refused as an order now
-            return re.search(r'\d([RT])\d', row)[1]
-        codes = [f'RGR{size}T{length}' for size in RAILS for length in ('145', '1020', '1497.5', '3960')]
+        codes = [f'RGR{size}T{length}' for size in RAILS for length in ('100', '1000', '3982.5', '4000')]
         codes += [f'{stem}{n}T{length}ZAP' for stem in ('RGH25CA', 'RGW45CC', 'RGH65HA', 'RGW15CC')
-                  for n in (1, 2, 3, 4) for length in ('1500', '3959.5')]
+                  for n in (1, 2, 3, 4) for length in ('1500', '3999.5')]
         for code in codes+['RGR35T1000H+RC', 'RGW35CC2T1000ZAPII+KK/E2+RC']:
             with self.subTest(code=code):
                 part = parse(code)
@@ -238,9 +235,9 @@ class BottomRail(unittest.TestCase):
                 self.assertEqual((values['rail_tap'], values['rail_tap_depth']), (part.rail['tap'], part.rail['hT']))
                 self.assertEqual((values['rail_length'], values['rail_holes']), (part.rail_length, part.holes))
                 self.assertAlmostEqual(values['rail_end'], part.end_distance)
-                self.assertEqual(mount(answer['configuration']), 'T')
+                self.assertEqual(parse(answer['configuration']).rail_mount, 'T')
                 top = read(ROOT, code.replace('T', 'R', 1))[0]
-                self.assertEqual(mount(top['configuration']), 'R')
+                self.assertEqual(parse(top['configuration']).rail_mount, 'R')
 
     def test_rules_of_the_top_mounted_rail_still_apply(self):
         for code in ('RGR20T60', 'RGR20T4500', 'RGR20T640E', 'RGR20T640SP', 'RGR20T640+ZZ', 'RGH25CA1T640ZAPI',
@@ -329,10 +326,10 @@ class BottomRail(unittest.TestCase):
     def test_printed_mass_of_the_bottom_rail_is_disclosed(self):
         from vendors.hiwin.rg.guideway.src import proof
         for size, printed in PAGE_171.items():
-            rows = check.evaluate(parse(f'RGR{size}T1020'), dict(bodies=[]), {}).rows
+            rows = check.evaluate(parse(f'RGR{size}T1000'), dict(bodies=[]), {}).rows
             mass = next(r for r in rows if r[1].startswith('RGR rail_kg_m'))
             self.assertEqual((float(mass[2]), mass[5]), (float(f'{printed[6]:.4g}'), 'S17 p.171 table (6)'))
-            self.assertIn(f'printed {printed[6]:g} kg/m (S17 p.171', proof.mass_notes(f'RGR{size}T1020')[0])
+            self.assertIn(f'printed {printed[6]:g} kg/m (S17 p.171', proof.mass_notes(f'RGR{size}T1000')[0])
 
 
 if __name__ == '__main__':
