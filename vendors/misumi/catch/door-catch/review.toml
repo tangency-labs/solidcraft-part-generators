@@ -53,11 +53,9 @@ note = "The corners of radius 5 at the inner end of the MGCCU screw recess have 
 
 [[holes]]
 codes = 'MGCC[1-4]'
-holes = 4
-not_modeled = 2
+uncounted = "the page shows 4 holes; SolidCraft's hole list leaves out the two countersunk plate holes, which are in the part but have no straight wall; the rows that measure them: 'Catch plate: left hole 3.5 on the magnet face'; 'Catch plate: left hole 6.7 countersink on the outer face'; 'Catch plate: right hole 3.5 on the magnet face'; 'Catch plate: right hole 6.7 countersink on the outer face'"
 source = "S1"
 page = "3270"
-note = "one round hole in each ear and two countersunk plate through holes; not modeled: a straight bore in the two plate holes, which are each one countersink cone from 6.7 to 3.5 that the hole list does not show"
 
 [[holes]]
 codes = "MGCCU1"
