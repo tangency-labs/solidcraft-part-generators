@@ -121,6 +121,7 @@ jobs:
     # and keeps its old walls.
     # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
+    # HDH 0.2.0 does the same for the bearing and housing diameters of the bores 12 to 17.
     # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
     name: held part rebuild (SC 0.70.0)
     runs-on: blacksmith-2vcpu-ubuntu-2404
@@ -325,3 +326,12 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/hg/guideway/parametric/hg-guideway --old-ref "$HG_010" --code HGR15R60 --refused-now
           tools/rebuild-check vendors/hiwin/mg/rail-set/parametric/mg-set --old-ref "$MG_016" --code MGN9C1R195ZFH --refused-now
+      - name: HDH 0.1.1 units keep their shape and a new small bore gets the diameters its housing shares with the largest one
+        env: { HDH_011: v0.5.9 }
+        run: |
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/diamond --old-ref "$HDH_011" --code HDH12 --new-shape
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/diamond --old-ref "$HDH_011" --code HDHCP15 --new-shape
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/square --old-ref "$HDH_011" --code HDF12 --new-shape
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/pilot --old-ref "$HDH_011" --code HDMC12 --new-shape
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/take-up --old-ref "$HDH_011" --code HDTKP12 --new-shape
+          tools/rebuild-check vendors/misumi/hdh/bearing-unit/parametric/square --old-ref "$HDH_011" --code HDF50
