@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "73463d73bf0185c4c00c55187105444ce1af0b9651d173e70c2ecbe7579fdb7a"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Bushings (Polyacetal Resin & PTFE Resin)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0462.pdf"
+pages = "463 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "d and D with their limits, F, T with its limits, a, b and c of the bores 3 to 50 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "463 table under the drawings"
+status = "published"
+note = "data/sizes.csv; the limits and the T, a, b and c cells are merged over several rows. The limits of d hold after press-fit. F, T and c belong to JZF only."
+
+[[dimension]]
+id = 2
+item = "Lengths L offered for each type and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "463 L column with its two notes, and both Available Types tables"
+status = "published"
+note = "data/sizes.csv, lengths_jzb and lengths_jzf. In the L column an asterisk means JZB only and brackets mean JZF only. It agrees with the dots everywhere except JZB22-25 (data/conflicts.csv), which is refused."
+
+[[dimension]]
+id = 3
+item = "Limits of L: 0/-0.3 for L 10 and less, 0/-0.5 for L 12 and more"
+value = ""
+source = ["S1"]
+source_text = "drawing note"
+page = "463 note under the drawings"
+status = "labelled"
+note = "data/length_limits.csv"
+
+[[dimension]]
+id = 4
+item = "a = 0.5 for the straight codes 3-3, 3-4, 4-3, 4-4, 4-6, 5-3, 5-4, 6-4 and 6-5"
+value = ""
+source = ["S1"]
+source_text = "footnote"
+page = "463 first note under the table"
+status = "labelled"
+note = "data/short_lead.csv. The note names 4-6 and not 4-5; both are taken as printed. It is for the straight type only, so JZF keeps the a of the table."
+
+[[dimension]]
+id = 5
+item = "Smaller far end: 0.3 mm per side for every JZB; c for JZF"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "463 side views"
+status = "labelled"
+note = "data/drawing.csv for JZB, data/sizes.csv (tip) for JZF. a runs along the axis from the far end."

@@ -946,3 +946,16 @@ Refused: any other dr, with the printed list.
 | L | the two to four lengths printed for the bore, from 3 to 30 mm | p.464 table and Available Types |
 
 Refused: any other d or L (the refusal names the printed list), and a code without L, which is answered with the lengths of its bore.
+
+## misumi.jzb.resin-bushing
+
+`{type}{d}-{L}`, for example `JZF12-15`. Source: MISUMI FA catalog 2019 US, p.463.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JZB (straight), JZF (with shoulder) | p.463 |
+| d | 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50 | p.463 table |
+| L | the two to six lengths printed for the type and bore, from 3 to 50 mm | p.463 table and Available Types |
+
+Refused: any other d or L (the refusal names the printed list, and the other type where that one has the length), a code without L, and JZB22-25,
+which the L column leaves out and the Available Types table marks.
