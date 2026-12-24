@@ -17,5 +17,5 @@ PASS      C0.5 on D, front face of D, axial leg               spec       yes  go
 PASS      sharp root of the pilot D1                          spec       yes  got        yes           [S1 2019 US p.2320]
 PASS      sharp end of the pilot D1                           spec       yes  got        yes           [S1 2019 US p.2320]
 GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
-PASS      number of holes, counted on the page                spec         0  got          0           [S1 p.2320] the only opening is an elongated slot
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         0  got          -           [S1 p.2320] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 2 declared gaps (GAP rows: shown, not counted)

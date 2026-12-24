@@ -16,4 +16,5 @@ PASS      tip face at Z = 0 looks away from the neck                            
 PASS      neck face at Z = thickness looks toward +Z                              spec      True  got       True           [S10 2019 US p.2761]
 PASS      shoulder faces look toward the neck, one each side                      spec         2  got          2           [S10 2019 US p.2761]
 GAP       side outline, never checked (volume shown, not an outline measurement)  spec         0  got   833.1117           [S10 2019 US p.2761] DECLARED GAP: The tip face width and the flank height are scaled from the drawing: never checked. Corner rounds, the leaf spring, thread helices and the loose set screw are not modeled. No drawing-match claim. The set screw hole depth is not printed and never checked: it is modeled through the nut, as the application section draws the screw coming out of the tip face.
-16/16 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         2  got          2           [S10 p.2761] the tapped hole M and the smaller M4 hole for the set screw
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

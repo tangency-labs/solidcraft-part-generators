@@ -5,8 +5,14 @@ fn text_of(row, col) {
     if value == () { return ""; }
     value.to_string()
 }
-fn num(row, col) {
-    let value = table("profiles", row, col);
+fn tnum(tbl, row, col) {
+    let value = table(tbl, row, col);
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
     if type_of(value) == "string" { return parse_float(value); }
     value.to_float()
 }
@@ -46,7 +52,7 @@ fn fixed_problem(key, rest, name) {     // HRLSP: one length, no length in the c
     if rest == "SET" {
         return name + ": HRLSP-SET is a set of 30 pieces, not one part; insert HRLSP " + page_of(key);
     }
-    let text = name + ": HRLSP is sold " + whole(num(key, "length_fixed"));
+    let text = name + ": HRLSP is sold " + whole(tnum("profiles", key, "length_fixed"));
     text + " mm long only; did you mean HRLSP " + page_of(key) + "?"
 }
 fn size_problem(key, parts, name) {     // the door extrusions carry 2020 or 3030 in the part number
@@ -76,15 +82,15 @@ fn alteration_problem(key, alts, name) {
     ""
 }
 fn length_problem(key, length, name) {
-    let half = num(key, "length_step") == 0.5;
+    let half = tnum("profiles", key, "length_step") == 0.5;
     if !length_ok(length, half) {
         let steps = "1";
         if half { steps = "0.5"; }
         return name + ": L " + length + " is not a length in " + steps + " mm steps " + page_of(key);
     }
     let value = parse_float(length);
-    let low = num(key, "length_min");
-    let high = num(key, "length_max");
+    let low = tnum("profiles", key, "length_min");
+    let high = tnum("profiles", key, "length_max");
     if value < low || value > high {
         let text = name + ": L " + length + " mm is outside the printed range ";
         return text + whole(low) + " to " + whole(high) + " mm " + page_of(key);
@@ -129,7 +135,7 @@ fn resolve(fields) {
     let length = 0.0;
     let alt = "";
     if text_of(key, "length_fixed") != "" {
-        length = num(key, "length_fixed");
+        length = tnum("profiles", key, "length_fixed");
     } else {
         length = parse_float(parts[0]);
         number += "-" + whole(length);
@@ -142,7 +148,7 @@ fn resolve(fields) {
     let desc = "MISUMI " + number + ", " + text_of(key, "name") + ", 2019 US catalog p." + text_of(key, "page");
     desc += ". Unprinted lips, barbs and core details are read from the drawing and not guaranteed.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
-    let params = #{ kind: num(key, "kind").to_int(), length: length, tap_l: tap_l, tap_r: tap_r };
+    let params = #{ kind: tnum("profiles", key, "kind").to_int(), length: length, tap_l: tap_l, tap_r: tap_r };
     let props = #{ part_number: number, material: text_of(key, "material"), surface: text_of(key, "surface"), description: desc };
     #{ configuration: key, parameters: params, properties: props }
 }
