@@ -297,6 +297,21 @@ code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`
 Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
 `misumi.rols.roller`.
 
+## misumi.aroe.aluminum-roller
+
+`{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | AROE (aluminum alloy, clear anodize) | p.1156 |
+| D | 30, 40, 50, 60 | p.1156 size table |
+| L | whole mm, 50 to 300 | p.1156 size table |
+| d | whole mm, 19 to 55 and at most D - 5: the seat at both ends | p.1156 size table |
+| B | whole mm, 4 to 15: the depth of each seat | p.1156 size table |
+| P | whole mm, 15 to 53 and at most d - 2: the bore between the seats | p.1156 size table |
+
+Refused: any value outside its printed range or limit; a code without the letters B and P (the refusal names the code with them).
+
 ## misumi.rousp.press-fit-roller
 
 `{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.
