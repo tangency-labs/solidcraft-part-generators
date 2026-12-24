@@ -1094,3 +1094,18 @@ Refused: every other alteration.
 | options | YKC, WSC (not hex), each once | p.923 |
 
 Refused: every other alteration.
+
+## misumi.fxcc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXCC8-15-F25-G5-MA5` or `PFXNCC10-27-F10-G5-N10-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCC, PFXCC, SFXCC, FXNCC, PFXNCC, SFXNCC; stepped FXDC, PFXDC, SFXDC; hex LXCC, PLXCC, SLXCC | pp.924-925 |
+| No. | the rows of the type's table that show no dash for the type | tables |
+| Y, F, G | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the sizes of the row; `MSC` in place of `MA` for fine thread; 15 and 25 are fine thread only, no fine thread 16 or 24 | tables |
+| options | YKC, WSC (not hex), each once | p.925 |
+
+Refused: No. 5A of the standard type (printed with W 17 and H 13), and every other alteration.
