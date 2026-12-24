@@ -67,7 +67,7 @@ fn fault_of(typ, size, length, bore, seat, through) {
 }
 fn meant(run, typ, size, length, bore, seat, through) {     // a letter or a hyphen is missing; always refuses
     if fault_of(typ, size, length, bore, seat, through) != "" {
-        refuse("invalid", "`" + run + "` is not a MISUMI AROE aluminum roller ordering code");
+        refuse("invalid", "`" + run + "` is not a MISUMI AROE aluminum rollers ordering code");
     }
     refuse("invalid", run + ": did you mean " + spell(typ, size, length, bore, seat, through) + "?");
 }

@@ -11,7 +11,7 @@ from pathlib import Path
 from runtime.table import num, read_csv
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-NAME = "MISUMI AROE aluminum roller"
+NAME = "MISUMI AROE aluminum rollers"
 
 
 def _load(name):

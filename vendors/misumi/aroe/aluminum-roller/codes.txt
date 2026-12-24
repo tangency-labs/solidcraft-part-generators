@@ -38,6 +38,6 @@ AROE30-100-24-B6-P22
 !AROE30-100-24-6-22  # AROE30-100-24-6-22: did you mean AROE30-100-24-B6-P22?
 !AROE30-100-24B6P22  # AROE30-100-24B6P22: did you mean AROE30-100-24-B6-P22?
 !AROE30-100-24-B6P22  # AROE30-100-24B6P22: did you mean AROE30-100-24-B6-P22?
-!AROE30-100-24-P22-B6  # `AROE30-100-24-P22-B6` is not a MISUMI AROE aluminum roller ordering code
-!AROE30-100-24  # `AROE30-100-24` is not a MISUMI AROE aluminum roller ordering code
-!AROE30-0100-24-B6-P22  # `AROE30-0100-24-B6-P22` is not a MISUMI AROE aluminum roller ordering code
+!AROE30-100-24-P22-B6  # `AROE30-100-24-P22-B6` is not a MISUMI AROE aluminum rollers ordering code
+!AROE30-100-24  # `AROE30-100-24` is not a MISUMI AROE aluminum rollers ordering code
+!AROE30-0100-24-B6-P22  # `AROE30-0100-24-B6-P22` is not a MISUMI AROE aluminum rollers ordering code
