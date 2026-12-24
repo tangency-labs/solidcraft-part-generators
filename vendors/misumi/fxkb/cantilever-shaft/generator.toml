@@ -40,6 +40,7 @@ part_type = { choices = ["FXKB", "PFXKB", "SFXKB", "FXNKB", "PFXNKB", "SFXNKB", 
 
 [guarantee]
 not_guaranteed = [
+  "No. 17 is refused: the page prints B 22 with (C) 27.5, and no regular hexagon has both.",
   "The threads are cosmetic: no helix is cut. The bore has a tap drill size that the page does not print, and a flat bottom: the drawn drill point has no size.",
   "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
   "The page says the retaining ring type may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",

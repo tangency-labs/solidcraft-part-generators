@@ -1,6 +1,6 @@
 // MISUMI shafts for tension, push type, 2019 US catalog p.896.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.896)" }
+fn page() { " (2019 US catalog pp.896-897)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

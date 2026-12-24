@@ -217,8 +217,8 @@ class Codes(unittest.TestCase):
         for code, words in (
                 ('FXHA12-20F30', 'did you mean FXHA12-20-F30?'),
                 ('LXHA12A-20-F30', 'did you mean LXHA12?'),
-                ('FXHA12-61-F30', 'Y must be 2 to 60 for FXHA12 (2019 US catalog p.926)'),
-                ('FXHA7-20-F30', 'No. 7 is not listed for FXHA (2019 US catalog p.926)'),
+                ('FXHA12-61-F30', 'Y must be 2 to 60 for FXHA12 (2019 US catalog pp.926-927)'),
+                ('FXHA7-20-F30', 'No. 7 is not listed for FXHA (2019 US catalog pp.926-927)'),
                 ('LXHA12-20-F30-WSC', 'WSC applies to the standard and stepped types only'),
                 ('FXHA12-20-F30-SET', 'SET adds a retaining ring'),
                 ('FXHA8A-20-F30-APC', 'a pilot depth of 2 mm beside a pilot drawn 5 long'),

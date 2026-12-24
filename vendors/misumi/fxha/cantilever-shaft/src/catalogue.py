@@ -25,7 +25,7 @@ APC_ROWS = {r["key"]: int(r["M"]) for r in read_csv(DATA / "apc.csv")}
 TAP_DRILL = {3: 2.5, 4: 3.3, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0, 20: 17.5}
 OPTIONS = ("YKC", "WSC", "APC")
 NOT_MODELED = ("FW", "MM", "YC")               # printed alterations that change the shape and are not drawn
-PAGES = {"standard": " (2019 US catalog p.926)", "stepped": " (2019 US catalog p.926)", "hex": " (2019 US catalog p.927)"}
+PAGES = {"standard": " (2019 US catalog pp.926-927)", "stepped": " (2019 US catalog pp.926-927)", "hex": " (2019 US catalog p.927)"}
 DIGITS = "0123456789"
 
 

@@ -19,7 +19,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "896 table"
 status = "published"
-note = "data/sizes.csv; merged cells read by their borders. L minimum and maximum and (Y) are corrected values, printed in red."
+note = "data/sizes.csv; merged cells read by their borders. L minimum and maximum and (Y) are partly printed in red, which the page explains as added specifications."
 
 [[dimension]]
 id = 2
@@ -29,7 +29,7 @@ source = ["S1"]
 source_text = "printed table and notes"
 page = "896 type table"
 status = "published"
-note = "data/types.csv. NSFMRPS and NSFMRPL are corrected names, printed in red."
+note = "data/types.csv. NSFMRPS and NSFMRPL are printed in red, which the page explains as added specifications."
 
 [[dimension]]
 id = 3

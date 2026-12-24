@@ -20,7 +20,7 @@ CHAMFER = float({r["key"]: r for r in read_csv(DATA / "rules.csv")}["chamfer"]["
 # Tap drills, appearance only: the nominal diameter minus the coarse pitch, as a drill size. M2.6 gets no thread feature.
 TAP_DRILL = {2.6: 2.1, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2}
 ALTERATIONS = ("FC", "WFC", "SC", "TA", "TB")          # printed, change the shape, not drawn
-PAGE = " (2019 US catalog p.896)"
+PAGE = " (2019 US catalog pp.896-897)"
 DIGITS = "0123456789"
 
 
