@@ -1,0 +1,37 @@
+id = "misumi.sgrmz.gib"
+name = "MISUMI oil free gibs (SGRMZ)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SGRMZ20-15-120"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Gib", "Oil free gib", "Bronze slide rail", "SGRMZ"]
+keywords = ["gib", "oil free gib", "bronze gib", "slide rail", "solid lubricant"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sgrmz-gib"
+generator  = "sgrmz-gib"
+pattern    = '^(?P<type>SGRMZ)(?P<rest>\d{2}-\d{2}-\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SGRMZ20-15-120", "SGRMZ15-10-40"]
+negative_examples = ["SGRMZ20-15", "SGRMZ20-15-120-SC5"]
+
+[inputs]
+part_type = { choices = ["SGRMZ"] }
+length = { min = 40, max = 200 }
+
+[guarantee]
+not_guaranteed = [
+  "The plugs of solid lubricant are drawn on the page without sizes or places, so they are left out: the sliding faces are plain.",
+  "The four corners are printed C0.5 or less and drawn C0.5; the check accepts any chamfer above 0 and up to 0.5 mm.",
+  "T +/-0.05 and the other tolerances, surface roughness and material are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

@@ -1053,3 +1053,15 @@ Refused: everything else, with the printed list. A code that lacks one hyphen is
 | NC | two dowel holes | p.737 Part Number Alterations |
 
 Refused: everything else, and SC with NC in one code. A code that lacks one hyphen is answered with the code it stands for: `SGRA50-6015` with `SGRA50-60-15`.
+
+## misumi.sgrmz.gib
+
+`SGRMZ{B}-{T}-{A}`, for example `SGRMZ20-15-120`. Source: MISUMI FA catalog 2019 US, p.731.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SGRMZ | p.731 |
+| B, T | 15 with 10, 20 with 15, 25 with 20, 30 with 25 | p.731 table |
+| A | B 15: 40, 60, 80, 100, 120; B 20: 60, 80, 100, 120, 150, 200; B 25 and 30: 80, 100, 120, 150, 200 | p.731 table |
+
+Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `SGRMZ20-15120` with `SGRMZ20-15-120`.
