@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Timing belt rack", "Hole position configurable belt fitting", "TBCF"]
-keywords = ["belt clamp", "belt fitting", "belt holder", "open end belt", "rack only", "tapped", "XL", "S5M", "T5", "AT10"]
+keywords = ["belt clamp", "belt fitting", "belt holder", "open end belt", "rack only", "tapped"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
