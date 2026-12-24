@@ -36,6 +36,7 @@ rails are not built from HIWIN's table.
 - Not modeled: ball grooves, chamfers, screws, recirculation, masses (not printed).
 
 LDO's sheets show no lubrication port; the bore in each carriage end face is an addition of this model.
+Drawn on LDO's sheets without a size and not modeled: the shallow recess along the middle of the carriage top, the small groove in one side wall of the carriage, the small notch in the rail base and the laser engraving on the carriage.
 
 ## Not covered
 

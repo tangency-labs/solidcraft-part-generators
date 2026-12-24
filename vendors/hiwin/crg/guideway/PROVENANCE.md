@@ -333,6 +333,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Preload and accuracy are recorded in the code only; masses are declared gaps; scraper and seal lateral outlines are appearance, approximate
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
 - The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
+- Drawn on pp.183-185 without a size and not modeled: the heads of the two cross-recessed screws on each end face, the slot low in each side of the end caps, the small notch in the middle of the rail base, the tap drill with its point below the threads of CRGH and CRGL blocks, and the chamfers at the mouths of the threads and the rail holes. The cover strip is a flat strip in the model; the page draws it lower between its ends, with a tongue bent down over each end face of the rail.
 
 ## Stamp stored on a placed part
 

@@ -39,6 +39,7 @@ diameters and depths and fitting shape are appearance, approximate. Checks cover
 validation runs in CI; no full drawing compliance is claimed.
 
 The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+Drawn on pp.38-43 without a size and not modeled: the two shallow recesses along the top face of HGW blocks (HGH and HGL blocks have theirs), the tap drill with its point below the threads of HGH and HGL blocks and of HGR-T rails, the chamfers at the mouths of the threads and the rail holes, the two screws in each end face and the plug opposite the grease nipple.
 
 ## Shape revisions
 

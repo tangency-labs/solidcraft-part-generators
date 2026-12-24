@@ -44,6 +44,7 @@ Not modeled: seals and scrapers (p.125), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
 
 The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
+Drawn on pp.129-130 without a size and not modeled: the two cross-recessed screws in each end face, the plug opposite the grease nipple, and the chamfers at the mouths of the threads and the rail holes.
 
 ## Shape revisions
 

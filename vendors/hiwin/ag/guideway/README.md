@@ -52,6 +52,7 @@ Table 2-12-15 (p.209) prints 19 holes for the 1180 mm AG20 and AG25 rails and 14
 Seals, balls and retainers are not modeled. See `not_guaranteed` in `generator.toml`.
 
 The second end-face lube port of each carriage is not cut as a bore.
+Drawn on p.210 without a size and not modeled: the two cross-recessed screws in the end face of each cap, the plug opposite each grease nipple and the small chamfers at the mouths of the rail holes.
 
 ## Omitted side details
 

@@ -183,6 +183,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Block placement and spacing are illustration choices.
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
 - Side lube ports are cut on one side face only, the one the page draws.
+- Drawn on pp.38-43 without a size and not modeled: the two shallow recesses along the top face of HGW blocks (HGH and HGL blocks have theirs), the tap drill with its point below the threads of HGH and HGL blocks and of HGR-T rails, the chamfers at the mouths of the threads and the rail holes, the two screws in each end face and the plug opposite the grease nipple.
 
 ## Stamp stored on a placed part
 

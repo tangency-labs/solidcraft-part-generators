@@ -1235,6 +1235,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - N (block overhang beyond the rail side) is a declared GAP for standalone blocks, which have no rail; it is measured on assemblies.
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
 - Side lube ports are cut on one side face only, the one the page draws.
+- The drill point at the bottom of the QHH mounting holes and the plug opposite the grease nipple, drawn on pp.103-106 without a size, are not modeled.
 
 ## Stamp stored on a placed part
 
