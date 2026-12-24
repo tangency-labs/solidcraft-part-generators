@@ -911,3 +911,16 @@ no b or t).
 | T | 1, 3, 5 | p.384 table |
 
 Refused: any other nominal or T (the refusal names the printed list), and a code without T, which is answered with the three codes there are.
+
+## misumi.lbs.bushing-spacer
+
+`{type}{No.}-{L}[-{alteration}]`, for example `LBSA12-55` or `LBSA12-55-MC`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LBS (carbon steel, black oxide), LBSA (aluminum alloy) | p.384 type table |
+| No. | 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50 | p.384 table |
+| L | whole mm: 5 to 50 for No. 3 to 8, 10 to 100 for No. 10 to 25, 10 to 150 for No. 30 to 50 | p.384 table |
+| alteration | MC (oil groove) | p.384 Part Number Alterations |
+
+Refused: any other No., L or alteration, each with the printed list or range.
