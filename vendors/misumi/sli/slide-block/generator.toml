@@ -37,6 +37,7 @@ length = { min = 50, max = 150 }
 not_guaranteed = [
   "The printed limits of T (-0.1 to -0.05) leave out the nominal value, so it is drawn at the middle, T - 0.075 mm.",
   "The edges are printed as chamfered C0.2 to C0.5 all around, without saying which size an edge gets. They are drawn sharp.",
+  "JD is measured from the left edge of the top part, not of the base: the page draws one plain rectangle and does not say it in words. The printed code JD40 agrees with this reading.",
   "The alteration JQ (four threads in the top) is refused: the page cuts off its thread depth.",
   "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse, and each threaded bore ends flat at the thread depth M x 2.",
   "The printed smallest wall b between holes and between a hole and an edge is applied to the nominal thread size, and to the shoulder and the bottom as well as to the outer edges.",
