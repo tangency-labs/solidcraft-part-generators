@@ -297,6 +297,19 @@ code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`
 Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
 `misumi.rols.roller`.
 
+## misumi.rorb.bearing-roller
+
+`{type}{No.}-{L}[-{alteration}]`, for example `ROFRSS40-38` or `RORNS40-50-SB`. Source: MISUMI FA catalog 2019 US, pp.1148 and 1149.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight without a lining: RORB, RORM, RORS, RORA; straight with a lining: RORKS, RORKA, RORUS, RORUZ, RORUA, RORUP, RORGS, RORGA, RORHS, RORHA, RORSS, RORSA, RORJS, RORJA, RORWS, RORTS, RORTA, RORNS, RORNA; crowned: ROCRB, ROCRM, ROCRS, ROCRA, ROCRUS, ROCRUA, ROCRGS, ROCRGA, ROCRHS, ROCRSS; L in 1 mm steps: ROFRUS, ROFRUA, ROFRGA, ROFRHA, ROFRSS, ROFRTS | p.1148 |
+| No. | 25, 30, 35A, 35, 40A, 40, 50A, 50; 20 only without a lining; no A sizes for RORUP | p.1148 size tables |
+| L | the printed list for the No., 15 to 100; the A sizes up to 50; above 50 only No. 50 for the silicone rubber, heat resistant urethane, NBR and crowned types; for the types in 1 mm steps the printed range, such as 21 to 49 for No. 25 | p.1148 size tables, p.1149 availability tables |
+| alteration | UDC (natural color urethane of Shore A90) or SB (not RORUZ) | p.1149 |
+
+Refused: any No. or L the pages do not print (the refusal names the printed list or range, and the code of the type that has the length), two alterations in one code.
+
 ## misumi.rousp.press-fit-roller
 
 `{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.

@@ -1,0 +1,173 @@
+format = "solidcraft-generator/2"
+id = "rorb-straight-roller"
+name = "MISUMI RORB rollers with bearings, straight"
+license = "CC0-1.0"
+model = "rorb-straight-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RORB", "RORM", "RORS", "RORA", "RORKS", "RORKA", "RORUS", "RORUZ", "RORUA", "RORUP", "RORGS", "RORGA", "RORHS", "RORHA", "RORSS", "RORSA", "RORJS", "RORJA", "RORWS", "RORTS", "RORTA", "RORNS", "RORNA", "ROFRUS", "ROFRUA", "ROFRGA", "ROFRHA", "ROFRSS", "ROFRTS"] }
+size = { type = "int", min = 1, max = 9999 }
+wide = { type = "choice", values = ["A"] }
+length_mm = { type = "int", min = 1, max = 9999 }
+alt = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9-]" }
+glued = { type = "choice", values = ["UDC", "SB"] }
+run = { type = "int", min = 1, max = 9999999999 }
+
+[[template]]
+pattern = '{part_type}{size}[{wide}]\-{length_mm}[\-{alt}]'
+
+[[template]]    # the hyphen before the alteration is missing: refused, with the code it stands for
+pattern = '{part_type}{size}[{wide}]\-{length_mm}{glued}'
+
+[[template]]    # the hyphen before L is missing: refused, with the codes it can stand for
+pattern = '{part_type}{run}[\-{alt}]'
+
+[rows."C-20"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-25"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-30"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-35A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-35"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-40A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-40"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-50A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."C-50"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-25"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-30"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-35A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-35"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-40A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-40"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-50A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."U-50"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-25"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-30"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-35A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-35"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-40A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-40"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-50A"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"
+
+[rows."F-50"]
+source = "S1"
+page = "2019 US p.1148"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B of the No.; core under the lining D - 6; F rows are the L Configurable table"

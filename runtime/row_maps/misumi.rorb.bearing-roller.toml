@@ -1,0 +1,73 @@
+# core_d is D less two linings of 3 mm (rows U and F), or D without a lining (rows C); inner_d, seat_d, seat_l and bore_d are the printed dh, D1, B and d.
+[[rows]]
+designs = ["rorb-straight-roller"]
+match = 'C-(?P<ordered>\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "full-{ordered}"
+codes = ["RORB{ordered}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
+"suppress:Lining*" = 'True'
+[[rows]]
+designs = ["rorb-straight-roller"]
+match = 'U-(?P<ordered>\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "full-{ordered}"
+codes = ["RORKS{ordered}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * 3'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
+"suppress:Lining*" = 'False'
+[[rows]]
+designs = ["rorb-straight-roller"]
+match = 'F-(?P<ordered>\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "configurable-{ordered}"
+codes = ["ROFRUS{ordered}-{l_min}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * 3'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
+"suppress:Lining*" = 'False'
+[[rows]]
+designs = ["rorb-crowned-core"]
+match = 'C-(?P<ordered>\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "full-{ordered}"
+codes = ["ROCRB{ordered}-{item(lengths, 1)}"]
+[rows.values]
+outer_d = 'D'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
+[[rows]]
+designs = ["rorb-crowned-lined"]
+match = 'U-(?P<ordered>\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "full-{ordered}"
+codes = ["ROCRUS{ordered}-{item(lengths, 1)}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * 3'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
