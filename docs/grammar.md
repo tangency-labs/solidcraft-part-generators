@@ -980,3 +980,14 @@ Refused: any other number; the refusal names the printed list.
 | d | 6, 8, 10, 12, 16 | p.465 table |
 
 Refused: any other d; the refusal names the printed list.
+
+## misumi.jiglx.centering-tool
+
+`JIGLX{series}-{D}`, for example `JIGLX20-20`. Source: MISUMI FA catalog 2019 US, pp.528, 532, 536 and 540.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 20, 26, 30, 45 | one page each |
+| D | 20 and 30 (series 20 and 26); 30, 36 and 38.1 (series 30); 30, 36 and 50 (series 45) | the table of the series |
+
+Refused: any other series or D (the refusal names the printed list), and a code without D.
