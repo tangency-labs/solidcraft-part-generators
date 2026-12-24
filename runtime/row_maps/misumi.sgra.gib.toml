@@ -1,0 +1,25 @@
+# One row per type and B, and one more with the dowel holes of NC. A and the groove depth come from the code reader; W + 0.1 is the middle of the
+# printed limits +0.05/+0.15 (sources.toml).
+
+[[rows]]
+designs = ["sgra-gib"]
+match = "SGR[AB]-(?P<b>[0-9]+)(?:-NC)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{b}"
+[rows.join.tap]
+data = "taps.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+b_w = "key"
+groove_w = "W + 0.1"
+thick = "T"
+x_in = "X"
+pitch_y = "Y"
+cb_d = "d1"
+hole_d = "d2"
+cb_h = "h"
+tap_d = "tap.drill"
+tap_h = "M * 2"
+dowel_d = "nc_d"

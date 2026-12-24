@@ -1038,3 +1038,18 @@ SLSBFA). A code that lacks one hyphen is answered with the codes it stands for: 
 | ZC | counterbored mounting holes; not with T 5 | p.737 Part Number Alterations |
 
 Refused: everything else, with the printed list. A code that lacks one hyphen is answered with the code it stands for: `SGCB40-509` with `SGCB40-50-9`.
+
+## misumi.sgra.gib
+
+`{type}{B}-{A}-{S}[-SC{depth}|-NC]`, for example `SGRA40-50-12` or `SGRA80-100-25-SC10`. Source: MISUMI FA catalog 2019 US, p.737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SGRA (counterbored from the back), SGRB (threads in the grooved face, two counterbored holes in the groove) | p.737 drawings |
+| B | 40, 50, 60, 80 | p.737 table |
+| A | B 40: 40, 50; B 50: 50, 60; B 60: 60, 80, 100; B 80: 80, 100, 120 | p.737 table |
+| S | B 40: 12; B 50 and 60: 15, 20; B 80: 20, 25 | p.737 table |
+| SC | groove depth in whole mm: 1 to 21 for B 50 and 60, 1 to 28 for B 80, not for B 40 | p.737 Part Number Alterations |
+| NC | two dowel holes | p.737 Part Number Alterations |
+
+Refused: everything else, and SC with NC in one code. A code that lacks one hyphen is answered with the code it stands for: `SGRA50-6015` with `SGRA50-60-15`.
