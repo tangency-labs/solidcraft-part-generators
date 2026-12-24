@@ -13,9 +13,9 @@ pages = "1548 (left page of the PDF) and 1549 (right page). The files without a 
 
 [[source]]
 id = "S2"
-sha256 = "3a354ac4ef81a221dc144e5057feac91e2c672b09ca6a3babc0cfa616cedd4c0"
+sha256 = "c905744d57bb8731d3f4608fb43c6ac7f02e122a3a6a21274492e1bfb9fa195a"
 catalogue = "MISUMI FA catalog 2019 US: table with the coarse pitch of M3 to M20"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2428.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2428_001.pdf"
 pages = "2429 (right page). S1 points to p.4010 for the pitch; that page is not published as a file."
 
 [[dimension]]
