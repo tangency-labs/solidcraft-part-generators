@@ -9,4 +9,5 @@ PASS      nominal thread hole M4                                   spec         
 PASS      hole center 0                                            spec       7.5  got     7.5000  +-0.005  [S8 2019 US p.2714; centered in drawing]
 PASS      hole center 1                                            spec         0  got    -0.0000  +-0.005  [S8 2019 US p.2714; centered in drawing]
 GAP       side outline (volume shown, not an outline measurement)  spec         0  got   266.6382           [S8 2019 US p.2714] DECLARED GAP: Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         1  got          1           [S8 p.2714] one tapped hole
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -103,4 +103,5 @@ PASS      Block 1 G                                spec       4.5  got     4.500
 PASS      Block 1 nipple join                      spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1); G measured from the L end face]
 GAP       Block 1 mass kg (volume mm3 shown)       spec     0.059  got  7736.7027           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.
 GAP       rail mass kg/m (volume mm3 shown)        spec      1.06  got 29099.2465           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.
-102/102 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec        12  got         12           [S4 p.88] one rail with 5 mounting holes (L 200, P 40, E 20, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 3): 2 lube bores (one per end cap, under nipple and plug) and the end seal bore around the nipple
+103/103 passed, 2 declared gaps (GAP rows: shown, not counted)

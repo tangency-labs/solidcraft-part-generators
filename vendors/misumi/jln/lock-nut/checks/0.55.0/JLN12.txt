@@ -30,4 +30,5 @@ PASS      volume of the nominal shape                     spec     879.2  got   
 GAP       thread helix, pitch and core diameter           spec M12 x 1.0  got          -           [S1 2019 US p.1060] a plain bore at M; appearance, approximate; never checked
 GAP       bore chamfers                                   spec   no size  got          -           [S1 2019 US p.1060] drawn without a size, left out; never checked
 GAP       reference weight                                spec     6.4 g  got          -           [S1 2019 US p.1060] no density is printed and the thread is a plain bore; never checked
-28/28 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page            spec         1  got          -           [S1 p.1060] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 4 declared gaps (GAP rows: shown, not counted)

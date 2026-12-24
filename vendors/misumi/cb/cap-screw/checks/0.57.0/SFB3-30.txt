@@ -19,4 +19,5 @@ PASS      B across flats 4                                         spec         
 PASS      B across flats 5                                         spec         2  got     2.0000  +-0.005  [S3 2019 US p.2390]
 GAP       socket depth                                             spec not printed  got          -           [S3 2019 US p.2390] appearance, approximate; never checked
 GAP       thread helix, chamfers and dome shape                    spec not printed  got          -           [S3 2019 US p.2390] appearance, approximate; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         0  got          0           [S3 p.2390] solid screw; the hex socket is not a hole
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

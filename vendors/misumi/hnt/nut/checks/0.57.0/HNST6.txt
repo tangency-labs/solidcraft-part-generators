@@ -6,4 +6,5 @@ PASS      thickness                                                             
 PASS      opening length                                                                   spec      14.2  got    14.2000  +-0.005  [S1 2019 US p.2756]
 PASS      opening width                                                                    spec      15.2  got    15.2000  +-0.005  [S1 2019 US p.2756]
 GAP       outer corner rounds, clip tabs and the bowed side (drawn-only, not dimensioned)  spec         0  got   210.2115           [S1 2019 US p.2756] DECLARED GAP: The page labels five sizes only. Corner rounds are drawn-only (data/hnst-outline.csv); tabs, notches and the bow of the side view are not modeled. No mass is printed.
-6/6 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                             spec         0  got          0           [S1 p.2756] square open stopper frame with small notches, no round hole
+7/7 passed, 1 declared gap (GAP rows: shown, not counted)

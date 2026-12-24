@@ -120,4 +120,5 @@ PASS      bolt cap 4 1: cap_H                    spec       1.1  got     1.1000 
 PASS      bolt cap 4 1: top seating              spec       9.3  got     9.3000  +-0.005  [S1 G99TE24-2410 printed p.69 Table 2-3-13] Top flush with rail; cap represented before press-fit deformation
 PASS      bolt cap 4 1: closed                   spec      True  got       True           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
 PASS      unmatched bolt caps                    spec         0  got          0           [S1 G99TE24-2410 printed p.69 Table 2-3-13]
-119/119 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         8  got          8           [S1 p.72] rail only: 4 mounting holes in 2 rows (L 150, P 40, E 15, standard E)
+120/120 passed, 2 declared gaps (GAP rows: shown, not counted)

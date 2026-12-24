@@ -48,4 +48,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSB5-4040-1500  got HFSB5-4040-1500           [-]
-45/45 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         4  got          4           [S32 p.2687] four O4.2 core bores, round channels slit into a chamber, wall more than half round
+46/46 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

@@ -1,40 +1,41 @@
 == MPTNZ50-100
-PASS      one closed bushing                  spec         1  got          1           [S447 2019 US p.447]
-PASS      L overall length                    spec      99.8  got    99.8000  +-0.1    [S447 2019 US p.447] Printed limits 99.7 to 99.9 mm.
-PASS      concentric axial surface count      spec       >=2  got          3           [S447 2019 US p.447]
-PASS      d F7 bore diameter                  spec     50.04  got    50.0375  +-0.0125 [S447 2019 US p.447] Printed limits 50.025 to 50.05 mm.
-PASS      D barrel diameter                   spec     61.98  got    61.9850  +-0.015  [S447 2019 US p.447] Printed limits 61.97 to 62 mm.
-PASS      H flange diameter                   spec        94  got    94.0000  +-0      [S447 2019 US p.447] Printed nominal; no fit tolerance stated.
-PASS      T flange thickness                  spec      9.95  got     9.9500  +-0.05   [S447 2019 US p.447]
-PASS      D+6 compact flange width            spec        68  got    68.0000  +-0      [S447 2019 US p.447]
-PASS      mounting hole count                 spec         4  got          4           [S447 2019 US p.447]
-PASS      d1 mounting clearance diameter 1    spec         9  got     9.0000  +-0      [S447 2019 US p.447]
-PASS      d2 counterbore diameter 1           spec        14  got    14.0000  +-0      [S447 2019 US p.447]
-PASS      F mounting coordinate 1             spec        25  got    25.0000  +-0      [S447 2019 US p.447]
-PASS      A mounting coordinate 1             spec        30  got    30.0000  +-0      [S447 2019 US p.447]
-PASS      t counterbore depth 1               spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
-PASS      d1 mounting clearance diameter 2    spec         9  got     9.0000  +-0      [S447 2019 US p.447]
-PASS      d2 counterbore diameter 2           spec        14  got    14.0000  +-0      [S447 2019 US p.447]
-PASS      F mounting coordinate 2             spec       -25  got   -25.0000  +-0      [S447 2019 US p.447]
-PASS      A mounting coordinate 2             spec        30  got    30.0000  +-0      [S447 2019 US p.447]
-PASS      t counterbore depth 2               spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
-PASS      d1 mounting clearance diameter 3    spec         9  got     9.0000  +-0      [S447 2019 US p.447]
-PASS      d2 counterbore diameter 3           spec        14  got    14.0000  +-0      [S447 2019 US p.447]
-PASS      F mounting coordinate 3             spec        25  got    25.0000  +-0      [S447 2019 US p.447]
-PASS      A mounting coordinate 3             spec       -30  got   -30.0000  +-0      [S447 2019 US p.447]
-PASS      t counterbore depth 3               spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
-PASS      d1 mounting clearance diameter 4    spec         9  got     9.0000  +-0      [S447 2019 US p.447]
-PASS      d2 counterbore diameter 4           spec        14  got    14.0000  +-0      [S447 2019 US p.447]
-PASS      F mounting coordinate 4             spec       -25  got   -25.0000  +-0      [S447 2019 US p.447]
-PASS      A mounting coordinate 4             spec       -30  got   -30.0000  +-0      [S447 2019 US p.447]
-PASS      t counterbore depth 4               spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
-PASS      inlet guide axial length            spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from free-end coaxial tangent circles.
-PASS      inlet guide angle                   spec        15  got    15.0000  +-0.005  [S447 2019 US p.447] Measured from free-end coaxial tangent circles.
-PASS      detail A radius front               spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
-PASS      detail A angle front                spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
-PASS      detail A extent front               spec         5  got     5.0000  +-2      [S447 2019 US p.447] Measured from exact coaxial edge stations.
-PASS      detail A radius back                spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
-PASS      detail A angle back                 spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
-PASS      detail A opposite-side extent back  spec         3  got     3.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
-GAP       flange-back undercut                spec no printed size  got          -           [S447 2019 US p.447] Not modeled: no size is printed.
-37/37 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      one closed bushing                    spec         1  got          1           [S447 2019 US p.447]
+PASS      L overall length                      spec      99.8  got    99.8000  +-0.1    [S447 2019 US p.447] Printed limits 99.7 to 99.9 mm.
+PASS      concentric axial surface count        spec       >=2  got          3           [S447 2019 US p.447]
+PASS      d F7 bore diameter                    spec     50.04  got    50.0375  +-0.0125 [S447 2019 US p.447] Printed limits 50.025 to 50.05 mm.
+PASS      D barrel diameter                     spec     61.98  got    61.9850  +-0.015  [S447 2019 US p.447] Printed limits 61.97 to 62 mm.
+PASS      H flange diameter                     spec        94  got    94.0000  +-0      [S447 2019 US p.447] Printed nominal; no fit tolerance stated.
+PASS      T flange thickness                    spec      9.95  got     9.9500  +-0.05   [S447 2019 US p.447]
+PASS      D+6 compact flange width              spec        68  got    68.0000  +-0      [S447 2019 US p.447]
+PASS      mounting hole count                   spec         4  got          4           [S447 2019 US p.447]
+PASS      d1 mounting clearance diameter 1      spec         9  got     9.0000  +-0      [S447 2019 US p.447]
+PASS      d2 counterbore diameter 1             spec        14  got    14.0000  +-0      [S447 2019 US p.447]
+PASS      F mounting coordinate 1               spec        25  got    25.0000  +-0      [S447 2019 US p.447]
+PASS      A mounting coordinate 1               spec        30  got    30.0000  +-0      [S447 2019 US p.447]
+PASS      t counterbore depth 1                 spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
+PASS      d1 mounting clearance diameter 2      spec         9  got     9.0000  +-0      [S447 2019 US p.447]
+PASS      d2 counterbore diameter 2             spec        14  got    14.0000  +-0      [S447 2019 US p.447]
+PASS      F mounting coordinate 2               spec       -25  got   -25.0000  +-0      [S447 2019 US p.447]
+PASS      A mounting coordinate 2               spec        30  got    30.0000  +-0      [S447 2019 US p.447]
+PASS      t counterbore depth 2                 spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
+PASS      d1 mounting clearance diameter 3      spec         9  got     9.0000  +-0      [S447 2019 US p.447]
+PASS      d2 counterbore diameter 3             spec        14  got    14.0000  +-0      [S447 2019 US p.447]
+PASS      F mounting coordinate 3               spec        25  got    25.0000  +-0      [S447 2019 US p.447]
+PASS      A mounting coordinate 3               spec       -30  got   -30.0000  +-0      [S447 2019 US p.447]
+PASS      t counterbore depth 3                 spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
+PASS      d1 mounting clearance diameter 4      spec         9  got     9.0000  +-0      [S447 2019 US p.447]
+PASS      d2 counterbore diameter 4             spec        14  got    14.0000  +-0      [S447 2019 US p.447]
+PASS      F mounting coordinate 4               spec       -25  got   -25.0000  +-0      [S447 2019 US p.447]
+PASS      A mounting coordinate 4               spec       -30  got   -30.0000  +-0      [S447 2019 US p.447]
+PASS      t counterbore depth 4                 spec       5.2  got     5.2000  +-0      [S447 2019 US p.447]
+PASS      inlet guide axial length              spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from free-end coaxial tangent circles.
+PASS      inlet guide angle                     spec        15  got    15.0000  +-0.005  [S447 2019 US p.447] Measured from free-end coaxial tangent circles.
+PASS      detail A radius front                 spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
+PASS      detail A angle front                  spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
+PASS      detail A extent front                 spec         5  got     5.0000  +-2      [S447 2019 US p.447] Measured from exact coaxial edge stations.
+PASS      detail A radius back                  spec         2  got     2.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
+PASS      detail A angle back                   spec        10  got    10.0000  +-0.005  [S447 2019 US p.447] Measured from exact coaxial edge stations.
+PASS      detail A opposite-side extent back    spec         3  got     3.0000  +-1      [S447 2019 US p.447] Measured from exact coaxial edge stations.
+GAP       flange-back undercut                  spec no printed size  got          -           [S447 2019 US p.447] Not modeled: no size is printed.
+GAP       number of holes, counted on the page  spec         5  got          -           [S446 p.446] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+37/37 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -37,4 +37,5 @@ PASS      tap L: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         1  got          1           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS6-3030-400-LTP  got HFS6-3030-400-LTP           [-]
-37/37 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         5  got          5           [S38 p.2723] center bore and four round corner bores
+38/38 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)

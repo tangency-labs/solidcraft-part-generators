@@ -18,4 +18,5 @@ PASS      A clear width between the flanges                           spec      
 PASS      x of the E shoulder center, near end                        spec     0.325  got     0.3250  +-0.005  [S1 2019 US p.1340] the shoulder lies outside the flange
 PASS      x of the E shoulder center, far end                         spec     12.98  got    12.9750  +-0.005  [S1 2019 US p.1340] the shoulder lies outside the flange
 GAP       tooth profile and flange rim                                spec not printed as a dimensioned shape  got          -           [S1 2019 US p.1340] appearance, approximate; never checked
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         1  got          1           [S1 p.1340] round shaft bore only, no tapped holes; flanges are fitted rings
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

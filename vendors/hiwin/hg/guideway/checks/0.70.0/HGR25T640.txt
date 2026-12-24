@@ -1,0 +1,80 @@
+== HGR25T640
+PASS      rail datum start X                     spec         0  got     0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum left Y                      spec     -11.5  got   -11.5000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail datum base Z                      spec         0  got    -0.0000  +-0.005  [S7 p.37-43] Derived datum: E from the rail end, WR centered on holes, HR from the rail base
+PASS      rail length                            spec       640  got   640.0000  +-0.005  [S7 p.37-43]
+PASS      rail WR                                spec        23  got    23.0000  +-0.005  [S7 p.37-43]
+PASS      rail HR                                spec        22  got    22.0000  +-0.005  [S7 p.37-43]
+PASS      rail S nominal diameter hole count     spec        11  got         11           [S7 p.38-43]
+PASS      rail S nominal diameter diameter 1     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 1   spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 2     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 2   spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 3     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 3   spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 4     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 4   spec         0  got    -0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 5     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 5   spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 6     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 6   spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 7     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 7   spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 8     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 8   spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 9     spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 9   spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 10    spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 10  spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter diameter 11    spec         6  got     6.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter centerline 11  spec         0  got     0.0000  +-0.005  [S7 p.38-43]
+PASS      rail S nominal diameter E left         spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter E right        spec        20  got    20.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 1            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 2            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 3            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 4            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 5            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 6            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 7            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 8            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 9            spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail S nominal diameter P 10           spec        60  got    60.0000  +-0.005  [S7 p.37]
+PASS      rail hT axis count                     spec        11  got         11           [S7 p.38-43]
+PASS      rail hT 1                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 1 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 1 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 2                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 2 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 2 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 3                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 3 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 3 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 4                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 4 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 4 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 5                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 5 bottom Z                     spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 5 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 6                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 6 bottom Z                     spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 6 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 7                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 7 bottom Z                     spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 7 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 8                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 8 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 8 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 9                              spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 9 bottom Z                     spec         0  got    -0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 9 top Z                        spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 10                             spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 10 bottom Z                    spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 10 top Z                       spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 11                             spec        12  got    12.0000  +-0.005  [S7 p.38-43] Nominal cylindrical extent between measured circular boundaries
+PASS      rail hT 11 bottom Z                    spec         0  got     0.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+PASS      rail hT 11 top Z                       spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
+GAP       rail mass kg/m                         spec      3.35  got          -           [S7 p.43 table (6)] DECLARED GAP: Rail profile is drawn-only, appearance approximate. Mass is a GAP: no material density is assumed.
+GAP       catalog outline                        spec         0  got          -           [S7 p.38-43] DECLARED GAP: Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.
+PASS      number of holes, counted on the page   spec        11  got         11           [S7 p.37] rail only: 11 mounting holes (L 640, P 60, E 20, standard E)
+76/76 passed, 2 declared gaps (GAP rows: shown, not counted)

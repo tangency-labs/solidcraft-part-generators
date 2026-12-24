@@ -5,4 +5,5 @@ PASS      D outer diameter (Y)                                spec         5  go
 PASS      T thickness                                         spec      0.05  got     0.0500  +-0.0005 [S3 2019 US p.2346]
 PASS      d inner diameter                                    spec         3  got     3.0000  +-0.005  [S3 2019 US p.2346]
 GAP       thread helix, chamfers, edge rounds and tolerances  spec not printed  got          -           [S3 2019 US p.2346] appearance, approximate; never checked
-5/5 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         1  got          1           [S3 p.2346] one center bore
+6/6 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -67,4 +67,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         8  got          8           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS8-80160-500-TPW  got HFS8-80160-500-TPW           [-]
-64/64 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         8  got          8           [S37 p.2-636] eight O6.8 core bores: four closed and four round channels slit into a chamber, wall more than half round
+65/65 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

@@ -89,4 +89,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec EFS6-30300-50  got EFS6-30300-50           [-]
-87/87 passed, 3 declared source conflicts (CONFLICT rows: shown, not counted)
+GAP       number of holes, counted on the page                                                                   spec         -  got          -           [S41 p.2728] the page draws ten slotted round bores and the hole list of SolidCraft leaves them out; src/check.py measures their walls (rows bore O6.8 at (x, y) and bores O6.8 (count))
+87/87 passed, 3 declared source conflicts (CONFLICT rows: shown, not counted), 1 declared gap (GAP rows: shown, not counted)

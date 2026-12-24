@@ -50,4 +50,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec KHFS5-4080-4000  got KHFS5-4080-4000           [-]
-47/47 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         8  got          8           [S31 p.2688] eight O4.2 core bores: four closed and four round channels slit into a chamber, wall more than half round
+48/48 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

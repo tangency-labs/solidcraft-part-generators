@@ -88,4 +88,5 @@ PASS      block 1 mounting depth T1 4 bottom Z                           spec   
 PASS      block 1 mounting depth T1 4 top Z                              spec        42  got    42.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
 GAP       block mass kg                                                  spec      1.09  got          -           [S7 p.40 table (3)] DECLARED GAP: Printed mass includes balls, seals and end caps; with the raceways not modeled, a complete-component mass comparison is not possible.
 GAP       catalog outline                                                spec         0  got          -           [S7 p.38-43] DECLARED GAP: Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.
-87/87 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                           spec         8  got          -           [S7 p.40] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+87/87 passed, 3 declared gaps (GAP rows: shown, not counted)
