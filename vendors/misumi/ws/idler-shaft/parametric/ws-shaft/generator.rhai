@@ -39,7 +39,7 @@ fn size_like(text) {
     if !all_digits(all, 0, 3) { return false; }
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(all[3])
 }
-fn describe(size) {
+fn summary(size) {
     let desc = "MISUMI WS" + size + " idler shaft, threads " + table("threads", size, "left");
     desc += " and " + table("threads", size, "right") + ", 2019 US catalog p.1429.";
     desc += " The nuts and spring washers that come with it are not modeled.";
@@ -57,7 +57,7 @@ fn resolve(fields) {
         text += " is not listed; listed: " + joined(listed);
         refuse("invalid", text + " " + page());
     }
-    let props = #{ part_number: number, material: "1045 carbon steel or equivalent, black oxide", description: describe(size) };
+    let props = #{ part_number: number, material: "1045 carbon steel or equivalent, black oxide", description: summary(size) };
     #{ configuration: size, parameters: #{ part_type: typ, size_code: size }, properties: props }
 }
 

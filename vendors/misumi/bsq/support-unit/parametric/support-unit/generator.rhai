@@ -45,7 +45,7 @@ fn refuse_number(typ, number, no, listed) {
     text += " (2019 US catalog p." + page + ")";
     refuse("invalid", text);
 }
-fn describe(code) {
+fn summary(code) {
     let desc = "MISUMI " + code + " support unit, square, fixed side, 2019 US catalog pp.796-797.";
     desc += " The mounting face is the bottom; the nut is on the far end from the ball screw. Bearings, nut length and cover are approximate.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
@@ -57,7 +57,7 @@ fn answer(typ, no) {
     let material = table("types", typ, "material");
     let surface = table("types", typ, "surface");
     let params = #{ part_type: typ, size_no: no };
-    let props = #{ part_number: code, material: material, surface: surface, description: describe(code) };
+    let props = #{ part_number: code, material: material, surface: surface, description: summary(code) };
     #{ configuration: series + no, parameters: params, properties: props }
 }
 fn resolve(fields) {
