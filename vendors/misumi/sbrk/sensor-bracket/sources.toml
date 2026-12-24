@@ -103,7 +103,7 @@ source = ["S1"]
 source_text = "scaled from the drawing"
 page = "2167"
 status = "derived"
-note = "data/scaled.csv. Scaled against D and A of the same figure, the smallest result, rounded down to 0.1 mm. For D 30 the passage comes out at 4.3, smaller than the M5 screw, so D 30 is refused."
+note = "data/scaled.csv. Scaled for every size against D, A and the bore d or M of the same figure, the smallest result, rounded down to 0.1 mm. Where the passage comes out smaller than the clamp screw (D 30: 4.3 for M5; DMS50-12 and DMSL50-12: 5.2 for M6) the size is refused."
 
 [[dimension]]
 id = 9

@@ -72,7 +72,7 @@ pattern    = '^(?P<type>DSG|DMSL|DMS)(?P<rest>[45]0-1[26])$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
-examples          = ["DSG40-12", "DMS50-16", "DMSL50-12"]
+examples          = ["DSG40-12", "DMS50-16", "DMSL50-16"]
 negative_examples = ["DSG30-10", "DMS40"]
 
 [inputs]
@@ -81,7 +81,7 @@ length = { min = 50, max = 600 }
 
 [guarantee]
 not_guaranteed = [
-  "DSG, DMS and DMSL: no diameter is printed for the counterbore and the passage of the clamp screw. They are scaled from the drawing (D 40: 9.5 and 6.4; D 50: 11.8 and 7.9; DMSL: 11.0 and 7.4 mm) and never checked. D 30 is not made for that reason.",
+  "DSG, DMS and DMSL: no diameter is printed for the counterbore and the passage of the clamp screw. They are scaled from the drawing (counterbore 7.9 to 11.8 mm, passage 5.2 to 7.9 mm, the smallest result for each size) and never checked. D 30, DMS50-12 and DMSL50-12 are not made for that reason.",
   "The bore d of DSS and DSG is drawn at d + 0.15, the middle of the printed limits +0.1 to +0.2. D is drawn at its nominal value; its tolerance 0.1 is not modeled.",
   "DSS, DMG and the slit discs: the set screws and the clamp screw are drawn in the middle of the width of 14; that place is not printed and never checked.",
   "X, the depth of the slit beyond the bore, is measured from the wall of the bore as modeled: the bore d, or the tap drill of the M types.",

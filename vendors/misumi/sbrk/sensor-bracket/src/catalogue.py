@@ -27,8 +27,8 @@ SCALED = _load("scaled.csv")
 THREADS = _load("threads.csv")
 DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
 FINITE = {**BRACKETS, **DISCS, **SLITS}
-REASON = ("no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of D 30 is "
-          "smaller than its M5 screw (2019 US catalog p.2167); the slit discs are made for D 40 and 50")
+REASON = ("no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is "
+          "smaller than its clamp screw (2019 US catalog p.2167); made: ")
 
 # SolidCraft takes one separator between the type and the size, and ignores case. A run of separators or one at an end is no code.
 CODE = re.compile(r"^(" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")[ \-_/.]?([A-Z0-9.-]{1,40})$", re.I)
@@ -85,7 +85,7 @@ def problem(typ, rest):
     row = FINITE.get(typ + rest)
     if row is None or row["part_type"] != typ:
         return f"{typ}{rest}: not in the table of {typ} (2019 US catalog p.{TYPES[typ]['page']}); offered: {offered(typ)}"
-    return "" if made(row) else f"{typ}{rest}: {REASON}"
+    return "" if made(row) else f"{typ}{rest}: {REASON}{offered(typ)}"
 
 
 def parse(code: str, **opts) -> Part:
@@ -113,7 +113,7 @@ def parse(code: str, **opts) -> Part:
     else:
         out.size = FINITE[out.row]
         if out.figure == "slit-disc":
-            out.scaled = SCALED[out.size["figure"]]
+            out.scaled = SCALED[out.row]
     return out
 
 

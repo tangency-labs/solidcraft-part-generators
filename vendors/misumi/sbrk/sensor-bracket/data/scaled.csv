@@ -1,5 +1,13 @@
 key,seat_d,pass_d,seat_pt,pass_pt,scale_pt,scale_of,source,page,status
-S40,9.5,6.4,7.79,5.21,0.8128,D 40,S1,2167,derived
-S50,11.8,7.9,7.79,5.21,0.6594,A 16.5,S1,2167,derived
-L50,11.0,7.4,7.79,5.21,0.7019,A 15.5,S1,2167,derived
-S30,,,7.79,5.21,1.2089,"A 9 (6.4 and 4.3, smaller than the M5 screw: not made)",S1,2167,derived
+DSG30-10,,,7.79,5.21,1.2089,"A 9 (6.4 and 4.3, smaller than the M5 screw: not made)",S1,2167,derived
+DSG40-12,8.9,6.0,7.79,5.21,0.8667,d 12,S1,2167,derived
+DSG40-16,9.5,6.4,7.79,5.21,0.8128,D 40,S1,2167,derived
+DSG50-12,8.9,6.0,7.79,5.21,0.8667,d 12,S1,2167,derived
+DSG50-16,11.8,7.9,7.79,5.21,0.6594,A 16.5,S1,2167,derived
+DMS30-10,,,7.79,5.21,1.2089,"A 9 (6.4 and 4.3, smaller than the M5 screw: not made)",S1,2167,derived
+DMS40-12,7.9,5.2,7.79,5.21,0.9858,M 12,S1,2167,derived
+DMS40-16,9.5,6.4,7.79,5.21,0.8128,D 40,S1,2167,derived
+DMS50-12,,,7.79,5.21,0.9858,M 12,S1,2167,derived
+DMS50-16,10.5,7.0,7.79,5.21,0.7394,M 16,S1,2167,derived
+DMSL50-12,,,7.79,5.21,0.9858,M 12,S1,2167,derived
+DMSL50-16,10.5,7.0,7.79,5.21,0.7394,M 16,S1,2167,derived

@@ -33,5 +33,5 @@ Not modeled: end chamfers of the rods, thread run-outs, set screws, brass balls 
 
 ## Refused
 
-- `DSG30-10` and `DMS30-10`: scaled from the drawing, the passage of the clamp screw would be smaller than its M5 screw.
+- `DSG30-10`, `DMS30-10`, `DMS50-12` and `DMSL50-12`: scaled from the drawing, the passage of the clamp screw would be smaller than the screw.
 - Sizes that are not in the tables, L outside the printed range or not in 5 mm steps, S beyond L - 10. The refusal names what is printed.

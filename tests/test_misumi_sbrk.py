@@ -291,7 +291,7 @@ class Printed(unittest.TestCase):
     def test_scaled_sizes_are_rounded_down(self):
         for key, row in cat.SCALED.items():
             if row['seat_d'] is None:
-                self.assertLess(row['pass_pt'] / row['scale_pt'], 5, key)       # smaller than the M5 screw: refused
+                self.assertLess(row['pass_pt'] / row['scale_pt'], cat.SLITS[key]['M1'], key)       # smaller than the clamp screw: refused
                 continue
             for size in ('seat', 'pass'):
                 self.assertEqual(row[size + '_d'], math.floor(row[size + '_pt'] / row['scale_pt'] * 10 + 1e-9) / 10, (key, size))
@@ -306,7 +306,7 @@ class Codes(unittest.TestCase):
         'DGMS16-300-291': 'printed: 0 to L - 10, here 290 mm', 'DGMS10-100-2.5': 'in whole mm', 'DGMS10-100-05': 'in whole mm',
         'DSS25-10': 'offered: DSS25-8, DSS30-10', 'DSS30-8': 'offered: DSS25-8, DSS30-10', 'DMG25-10': 'offered: DMG25-8, DMG30-8',
         'DMGFS40-16': 'offered: DMGFS40-12, DMGFS50-12, DMGFS50-16', 'DMGFS30-10': 'not in the table of DMGFS',
-        'DSG30-10': 'made for D 40 and 50', 'DMS30-10': 'made for D 40 and 50', 'DSG40-10': 'offered: DSG40-12', 'DMSL40-12': 'offered: DMSL50-12, DMSL50-16',
+        'DSG30-10': 'made: DSG40-12, DSG40-16', 'DMS30-10': 'made: DMS40-12, DMS40-16, DMS50-16', 'DMS50-12': 'smaller than its clamp screw', 'DMSL50-12': 'made: DMSL50-16', 'DSG40-10': 'offered: DSG40-12', 'DMSL40-12': 'offered: DMSL50-16',
     }
 
     def test_refusals_say_why_in_both_readers(self):
@@ -330,7 +330,7 @@ class Codes(unittest.TestCase):
                 self.assertEqual(solidcraft(typ + size), python(typ + size), typ + size)
 
     def test_spelling(self):
-        for code, number in (('dgsf10-150', 'DGSF10-150'), ('DGMS16-300-100', 'DGMS16-300-100'), ('DMSL 50-12', 'DMSL50-12'), ('KDGMS-10-50-0', 'KDGMS10-50-0')):
+        for code, number in (('dgsf10-150', 'DGSF10-150'), ('DGMS16-300-100', 'DGMS16-300-100'), ('DMSL 50-16', 'DMSL50-16'), ('KDGMS-10-50-0', 'KDGMS10-50-0')):
             self.assertEqual(python(code), (number, None), code)
             self.assertEqual(solidcraft(code), (number, None), code)
         for code in ('DGSF10--150', 'DGSF10-150-', 'DGSF', 'XDSB12'):
@@ -341,7 +341,7 @@ class Codes(unittest.TestCase):
         finite = {k for k, r in cat.FINITE.items() if cat.made(r)}
         self.assertLessEqual(finite, set(VALID))
         self.assertEqual({GEN.parse(c).part_type for c in VALID}, set(cat.TYPES))
-        self.assertEqual({k for k in cat.FINITE if k not in finite}, {'DSG30-10', 'DMS30-10'})
+        self.assertEqual({k for k in cat.FINITE if k not in finite}, {'DSG30-10', 'DMS30-10', 'DMS50-12', 'DMSL50-12'})
 
 
 class Recipes(unittest.TestCase):
@@ -386,7 +386,7 @@ class Recipes(unittest.TestCase):
     def test_no_wall_vanishes(self):
         for key, row in cat.SLITS.items():
             if cat.made(row):
-                drawn = cat.SCALED[row['figure']]
+                drawn = cat.SCALED[row['key']]
                 self.assertGreater(row['A'] - drawn['seat_d'] / 2, row['size'] / 2, key)           # the counterbore misses the bore
                 self.assertLess(row['A'] + drawn['pass_d'] / 2, row['D'] / 2, key)                 # the passage stays inside D
                 self.assertLess(row['size'] / 2 + .1 + row['X'], row['D'] / 2, key)                # the slit does not cut the disc in two
@@ -423,8 +423,8 @@ class Sides(unittest.TestCase):
                 ('DGMS16-300-100', 'DGMS16-300-90', 'wrench flats 10 long, S from the end x = 0'), ('DGM10-100', 'DGMS10-100-20', 'no wrench flats'),
                 ('DSS30-10', 'DMG30-10', 'd bore'), ('DMG30-10', 'DSS30-10', 'bore thread through the whole width M10'),
                 ('DMG40-12', 'DMGFS40-12', 'bore and outside cylinders'), ('DMGFS50-12', 'DMG50-12', 'flange 1.5 thick at z = 0'),
-                ('DMS50-12', 'DMSL50-12', 'A from the axis to the clamp screw, toward the opening'),
-                ('DMSL50-12', 'DMS50-12', 'Y from the axis to the floor of the counterbore, head on +X'),
+                ('DMS50-16', 'DMSL50-16', 'A from the axis to the clamp screw, toward the opening'),
+                ('DMSL50-16', 'DMS50-16', 'Y from the axis to the floor of the counterbore, head on +X'),
                 ('DSG40-12', 'DSG50-12', 'X from the bore wall to the closed end of the slit')):
             self.fails(code, built(other), name)
 
