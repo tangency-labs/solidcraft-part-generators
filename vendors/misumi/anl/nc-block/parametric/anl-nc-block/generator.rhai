@@ -37,7 +37,7 @@ fn problem(typ, spec) {
     if near != number && table("specs", near, "page") != () { text += "; did you mean " + near + "?"; }
     text
 }
-fn describe(number) {
+fn summary(number) {
     let text = "MISUMI " + number + " L-shaped NC block, " + cell("specs", number, "holes");
     text += ", " + cell("specs", number, "size");
     text += ", 2019 US catalog p." + cell("specs", number, "page");
@@ -55,7 +55,7 @@ fn resolve(fields) {
     let props = #{ part_number: number, material: cell("specs", number, "material"), surface_treatment: cell("specs", number, "coating") };
     props.dowel_holes = "2, " + cell("specs", number, "dowel_hole");
     props.selection_holes = cell("specs", number, "selection_hole");
-    props.description = describe(number);
+    props.description = summary(number);
     #{ configuration: spec, parameters: params, properties: props }
 }
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, spec: parameters.spec } }

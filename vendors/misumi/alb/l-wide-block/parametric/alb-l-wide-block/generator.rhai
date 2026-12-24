@@ -17,7 +17,7 @@ fn problem(number) {
     let text = number + ": " + reason;
     text + " (2019 US catalog p." + cell("refused", number, "page") + ")"
 }
-fn describe(number) {
+fn summary(number) {
     let text = "MISUMI " + number + " L wide block, " + cell("specs", number, "holes");
     text += ", " + cell("specs", number, "size");
     text += ", 2019 US catalog p." + cell("specs", number, "page");
@@ -36,7 +36,7 @@ fn resolve(fields) {
     props.base_dowel_holes = "2, " + cell("specs", number, "base_dowel");
     props.upright_holes = cell("specs", number, "upright_hole");
     props.upright_dowel_holes = "2, " + cell("specs", number, "upright_dowel");
-    props.description = describe(number);
+    props.description = summary(number);
     #{ configuration: spec, parameters: params, properties: props }
 }
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, spec: parameters.spec } }

@@ -54,7 +54,7 @@ fn problem(typ, spec) {
     text += " is not printed (2019 US catalog pp.1931-1936)";
     text + hint(typ, number, head, tail)
 }
-fn describe(number) {
+fn summary(number) {
     let text = "MISUMI " + number + " rough locator, " + cell("specs", number, "form");
     text += ", A " + cell("specs", number, "A") + " mm";
     text += ", 2019 US catalog p." + cell("specs", number, "page");
@@ -72,7 +72,7 @@ fn resolve(fields) {
     let props = #{ part_number: number, material: cell("specs", number, "material"), heat_treatment: cell("specs", number, "finish") };
     props.thickness = cell("specs", number, "thickness");
     props.slot = cell("specs", number, "slot");
-    props.description = describe(number);
+    props.description = summary(number);
     #{ configuration: cell("specs", number, "row"), parameters: params, properties: props }
 }
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, spec: parameters.spec } }

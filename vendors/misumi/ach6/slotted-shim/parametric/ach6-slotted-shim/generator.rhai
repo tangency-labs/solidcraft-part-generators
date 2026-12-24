@@ -36,7 +36,7 @@ fn problem(typ, spec) {
     let text = number + ": specification " + spec;
     text + " is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)"
 }
-fn describe(number) {
+fn summary(number) {
     let text = "MISUMI " + number + " slotted shim, 110 x 110 mm, thickness " + cell("specs", number, "thickness");
     text += ", two slots 10.6 mm wide, 2019 US catalog p." + cell("specs", number, "page");
     text + ". https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
@@ -50,7 +50,7 @@ fn resolve(fields) {
     let params = #{ part_type: typ, spec: spec };
     let props = #{ part_number: number, material: "SAE 1010 cold rolled steel", surface: cell("specs", number, "finish") };
     props.thickness = cell("specs", number, "thickness");
-    props.description = describe(number);
+    props.description = summary(number);
     #{ configuration: spec, parameters: params, properties: props }
 }
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, spec: parameters.spec } }
