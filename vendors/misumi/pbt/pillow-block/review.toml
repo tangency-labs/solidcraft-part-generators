@@ -70,10 +70,11 @@ note = "housing bearing seat and two base holes, plus the bearing insert: shaft 
 
 [[holes]]
 codes = 'PBR(S|SX)?\d+'
-holes = 5
+holes = 7
+not_modeled = 2
 source = "S1"
 page = "1050"
-note = "housing bearing seat, two base holes, insert shaft bore and ring set screw hole; the eccentric ring's own seat bore (ring is one with the inner ring) and its through hole are not modeled"
+note = "housing bearing seat, two base holes, insert shaft bore and ring set screw hole, the eccentric ring's seat bore and its rod hole; not modeled: the ring's seat bore (the ring is one with the inner ring) and the rod hole"
 
 [[holes]]
 codes = 'HBT\d+'
@@ -84,17 +85,19 @@ note = "diamond flange: bearing seat and two flange holes, plus insert shaft bor
 
 [[holes]]
 codes = 'HBR(S|SX)?\d+'
-holes = 5
+holes = 7
+not_modeled = 2
 source = "S1"
 page = "1050"
-note = "bearing seat, two flange holes, insert shaft bore and ring set screw hole; the eccentric ring's own seat bore (ring is one with the inner ring) and its through hole are not modeled"
+note = "bearing seat, two flange holes, insert shaft bore and ring set screw hole, the eccentric ring's seat bore and its rod hole; not modeled: the ring's seat bore (the ring is one with the inner ring) and the rod hole"
 
 [[holes]]
 codes = 'PDR\d+'
-holes = 4
+holes = 5
+not_modeled = 1
 source = "S1"
 page = "1051"
-note = "bearing seat, insert shaft bore and two set screw holes; base holes are slots; the grease nipple port on top is not modeled"
+note = "bearing seat, insert shaft bore and two set screw holes; base holes are slots, the grease nipple hole on top; not modeled: the grease nipple hole"
 
 [[holes]]
 codes = 'PDRCP\d+'
@@ -105,7 +108,8 @@ note = "bearing seat, insert shaft bore and two set screw holes; base holes are 
 
 [[holes]]
 codes = 'PDB\d+'
-holes = 6
+holes = 7
+not_modeled = 1
 source = "S1"
 page = "1051"
-note = "bearing seat, two tapped holes in the bottom, insert shaft bore and two set screw holes; the grease nipple port on top is not modeled"
+note = "bearing seat, two tapped holes in the bottom, insert shaft bore and two set screw holes, the grease nipple hole on top; not modeled: the grease nipple hole"

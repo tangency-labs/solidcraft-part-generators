@@ -80,7 +80,7 @@ part_type = { choices = ["MPRA", "MPSA", "MPCA", "MPBA", "MHCTS", "MHCTS-S", "MH
 
 [guarantee]
 not_guaranteed = [
-  "MPRA, MPSA, MPCA and MPBA are one body with the shaft bore d through the whole length. The page prints no outside diameter for the bushing and no size for the wider openings at its ends, so the bushing is not a body of its own there; its printed length S is stated in the part's text only.",
+  "MPRA, MPSA, MPCA and MPBA are one body with the shaft bore d through the whole length. The page prints no outside diameter for the bushing and no size for the wider openings at its ends, so the bushing is not a body of its own there and its seat in the housing is not modeled; its printed length S is stated in the part's text only.",
   "The housing relief of MPRA, MPSA and MPCA beyond L1 is drawn at the middle of its printed limits (D - 0.2 up to D 26, D - 0.4 from D 30): chosen within the limits.",
   "The retaining rings and their grooves, the seals of the -S forms (0.3 mm thick, no diameter printed) and the graphite plugs are not drawn: the pages print no size for them.",
   "The bushings of MHCTS, MHCTW, MHCAS and MHCAW are plain sleeves with the outside diameter of the housing bore D. The tall figure draws the bushing of MHCTS and MHCTW a little smaller than D, without a size: there the outside diameter is appearance and never checked.",

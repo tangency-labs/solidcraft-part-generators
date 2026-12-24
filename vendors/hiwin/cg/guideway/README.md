@@ -23,5 +23,6 @@ Accuracy is C, H or P (SP and UP on matched sets), preload Z0 or ZA (ZB on match
 - Rails with counterbored holes (R) or threads in the base (T), and the cover strip.
 
 End caps, seals, grease fitting, ports and strip width are appearance, approximate. Balls are not modeled.
+The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 
 Not made, endorsed or checked by HIWIN.

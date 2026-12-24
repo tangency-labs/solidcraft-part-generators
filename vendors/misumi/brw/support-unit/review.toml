@@ -83,31 +83,35 @@ note = "BRW20 (p.800) and C-BUR20 print D 57, C-BRW20 prints 50."
 
 [[holes]]
 codes = 'C-BRW(6|8S|8)'
-holes = 10
+holes = 16
+not_modeled = 6
 source = "S1"
 page = "808"
-note = "fixed side: housing bore and 4 mounting holes (5), cover bore (1), one bearing ring, one collar, one oil seal, bearing nut; the 4 spanner holes of the flush cover are not modeled and the bearing pair is one ring"
+note = "fixed side: housing bore and 4 mounting holes (5), cover bore (1), one bearing ring, one collar, one oil seal, bearing nut; not modeled: the 4 spanner holes of the flush cover, the nut's set screw hole and the bore of the second collar (the page lists 2 collars, the drawing shows one); the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"
 
 [[holes]]
 codes = 'C-BRW(10S|10|12)'
-holes = 14
+holes = 25
+not_modeled = 11
 source = "S1"
 page = "808"
-note = "fixed side: housing bore and 4 mounting holes (5), cover bore and the same 4 mounting holes through the cover (5), one bearing ring, one collar, one oil seal, bearing nut; the 4 cover screw holes, their 4 taps and the second oil seal are not modeled and the bearing pair is one ring"
+note = "fixed side: housing bore and 4 mounting holes (5), cover bore and the same 4 mounting holes through the cover (5), one bearing ring, one collar, one oil seal, bearing nut; not modeled: the 4 cover screw holes and their 4 taps, the second oil seal, the nut's set screw hole and the bore of the second collar (the page lists 2 collars, the drawing shows one); the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"
 
 [[holes]]
 codes = 'C-BRW(6|8S|8)-SET'
-holes = 16
+holes = 22
+not_modeled = 6
 source = "S1"
 page = "808-809"
-note = "fixed side (10): housing bore and 4 mounting holes (5), cover bore (1), one bearing ring, one collar, one oil seal, bearing nut; the 4 spanner holes of the flush cover are not modeled and the bearing pair is one ring; support side unit: housing bore, 4 mounting holes, bearing bore (6)"
+note = "fixed side (10): housing bore and 4 mounting holes (5), cover bore (1), one bearing ring, one collar, one oil seal, bearing nut; not modeled: the 4 spanner holes of the flush cover, the nut's set screw hole and the bore of the second collar (the page lists 2 collars, the drawing shows one); the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one); support side unit: housing bore, 4 mounting holes, bearing bore (6)"
 
 [[holes]]
 codes = 'C-BRW(10S|10|12)-SET'
-holes = 20
+holes = 31
+not_modeled = 11
 source = "S1"
 page = "808-809"
-note = "fixed side (14): housing bore and 4 mounting holes (5), cover bore and the same 4 mounting holes through the cover (5), one bearing ring, one collar, one oil seal, bearing nut; the 4 cover screw holes, their 4 taps and the second oil seal are not modeled and the bearing pair is one ring; support side unit: housing bore, 4 mounting holes, bearing bore (6)"
+note = "fixed side (14): housing bore and 4 mounting holes (5), cover bore and the same 4 mounting holes through the cover (5), one bearing ring, one collar, one oil seal, bearing nut; not modeled: the 4 cover screw holes and their 4 taps, the second oil seal, the nut's set screw hole and the bore of the second collar (the page lists 2 collars, the drawing shows one); the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one); support side unit: housing bore, 4 mounting holes, bearing bore (6)"
 
 [[holes]]
 codes = 'C-BUR\d+'

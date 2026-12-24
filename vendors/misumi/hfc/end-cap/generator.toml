@@ -1,6 +1,6 @@
 id = "misumi.hfc.end-cap"
 name = "MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFC5-4040-B"

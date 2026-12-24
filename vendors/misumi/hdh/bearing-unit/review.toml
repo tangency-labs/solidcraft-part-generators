@@ -48,17 +48,19 @@ note = "pp.1052, 1053 Part Number Example boxes: HDH20, HDF25, HDHCP25, HDMC20, 
 
 [[holes]]
 codes = 'HDH\d+'
-holes = 6
+holes = 7
+not_modeled = 1
 source = "S1"
 page = "1052"
-note = "housing bearing seat, two flange holes, plus the bearing insert: shaft bore and two set screw holes; the grease nipple and its hole are not modeled"
+note = "housing bearing seat, two flange holes, plus the bearing insert: shaft bore and two set screw holes; not modeled: the grease nipple hole"
 
 [[holes]]
 codes = 'HDF\d+'
-holes = 8
+holes = 9
+not_modeled = 1
 source = "S1"
 page = "1052"
-note = "housing bearing seat, four flange holes, plus the bearing insert: shaft bore and two set screw holes; the grease nipple and its hole are not modeled"
+note = "housing bearing seat, four flange holes, plus the bearing insert: shaft bore and two set screw holes; not modeled: the grease nipple hole"
 
 [[holes]]
 codes = 'HDHCP\d+'
@@ -69,14 +71,16 @@ note = "compact housing with no grease fitting: bearing seat, two flange holes, 
 
 [[holes]]
 codes = 'HDMC\d+'
-holes = 8
+holes = 9
+not_modeled = 1
 source = "S1"
 page = "1053"
-note = "housing bearing seat, four flange holes, plus the bearing insert: shaft bore and two set screw holes; the grease nipple and its hole are not modeled"
+note = "housing bearing seat, four flange holes, plus the bearing insert: shaft bore and two set screw holes; not modeled: the grease nipple hole"
 
 [[holes]]
 codes = 'HDTKP\d+'
-holes = 5
+holes = 6
+not_modeled = 1
 source = "S1"
 page = "1053"
-note = "take-up: bearing seat, adjusting screw hole in the end lug, plus the bearing insert: shaft bore and two set screw holes; the grease nipple and its hole are not modeled; window and guide grooves not counted"
+note = "take-up: bearing seat, adjusting screw hole in the end lug, plus the bearing insert: shaft bore and two set screw holes; not modeled: the grease nipple hole; window and guide grooves not counted"

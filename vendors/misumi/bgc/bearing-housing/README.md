@@ -1,6 +1,6 @@
 # MISUMI bearings with housings: thrust and short double bearing types
 
-`misumi.bgc.bearing-housing` 0.1.0. Source: MISUMI FA catalog 2019 US, p.970 (thrust types) and p.971 (short double bearings,
+`misumi.bgc.bearing-housing` 0.1.1. Source: MISUMI FA catalog 2019 US, p.970 (thrust types) and p.971 (short double bearings,
 retained); every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
