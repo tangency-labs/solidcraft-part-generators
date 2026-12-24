@@ -115,7 +115,10 @@ fn bad_row(typ, got) {
     if table("sizes", no, "D") == () {
         let near = got.number + "A";
         if got.number != no { near = got.number; }
-        if table("sizes", near, "D") != () { return bad_near(start + "no No. " + no + " is listed for " + typ, typ + near); }
+        let said = start + "no No. " + no;
+        said += " is listed for " + typ;
+        let right = typ + near;
+        if table("sizes", near, "D") != () { return bad_near(said, right); }
         return bad(start + "No. " + no + " is not listed for " + typ);
     }
     if dashed(typ, no) { return not_offered(typ, no); }
@@ -187,7 +190,11 @@ fn bad_length(text, typ, no, letter, value) {
 }
 fn bad_end(text, typ, got) {
     let size = got.size;
-    if !whole(size) { return bad(text + ": " + got.letters + " is a whole size written without a leading zero"); }
+    if !whole(size) {
+        let said = text + ": ";
+        said += got.letters + " is a whole size written without a leading zero";
+        return bad(said);
+    }
     let listed = [];
     let fine_only = false;
     for token in cell("sizes", got.no, "MA").split(" ") {
@@ -197,13 +204,21 @@ fn bad_end(text, typ, got) {
         listed.push(plain);
     }
     if !listed.contains(size) {
-        return bad(text + ": " + typ + got.no + " takes the end thread sizes " + joined(listed, " and "));
+        let said = text + ": ";
+        said += typ + got.no;
+        said += " takes the end thread sizes " + joined(listed, " and ");
+        return bad(said);
     }
     if got.letters == "MA" && fine_only {
-        return bad_near(text + ": M" + size + " is fine thread only and is ordered as MSC" + size, as_fine(text, size));
+        let said = text + ": M";
+        said += size + " is fine thread only and is ordered as MSC";
+        said += size;
+        return bad_near(said, as_fine(text, size));
     }
     if got.letters == "MSC" && table("threads", "MSC" + size, "dia") == () {
-        return bad(text + ": the fine thread tables list no M" + size);
+        let said = text + ": the fine thread tables list no M";
+        said += size;
+        return bad(said);
     }
     ()
 }

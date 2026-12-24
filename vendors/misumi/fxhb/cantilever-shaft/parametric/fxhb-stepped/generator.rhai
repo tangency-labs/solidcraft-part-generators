@@ -96,7 +96,10 @@ fn bad_row(typ, got) {
     if table("sizes", no, "D") == () {
         let near = got.number + "A";
         if got.number != no { near = got.number; }
-        if table("sizes", near, "D") != () { return bad_near(start + "no No. " + no + " is listed for " + typ, typ + near); }
+        let said = start + "no No. " + no;
+        said += " is listed for " + typ;
+        let right = typ + near;
+        if table("sizes", near, "D") != () { return bad_near(said, right); }
         return bad(start + "No. " + no + " is not listed for " + typ);
     }
     ()
@@ -128,7 +131,10 @@ fn bad_end(text, typ, got) {
     if !whole(size) { return bad(text + ": MA is a whole size written without a leading zero"); }
     let listed = pieces_by(cell("sizes", got.no, "MA"));
     if !listed.contains(size) {
-        return bad(text + ": " + typ + got.no + " takes the end hole MA " + joined(listed, " or "));
+        let said = text + ": ";
+        said += typ + got.no;
+        said += " takes the end hole MA " + joined(listed, " or ");
+        return bad(said);
     }
     let long = count_of(got.y) + count_of(got.f);
     let m = cell("sizes", got.no, "M");

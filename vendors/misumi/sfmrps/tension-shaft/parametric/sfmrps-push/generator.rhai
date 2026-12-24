@@ -105,7 +105,11 @@ fn bad_row(typ, no) {
     }
     let least = cell("types", typ, "d_least");
     if parse_int(no) < parse_int(least) {
-        return bad(typ + no + ": D " + no + " is not available for " + typ + ", which starts at D " + least);
+        let said = typ + no;
+        said += ": D " + no;
+        said += " is not available for " + typ;
+        said += ", which starts at D " + least;
+        return bad(said);
     }
     ()
 }
@@ -144,9 +148,16 @@ fn bad_lengths(text, typ, got) {
 fn bad_options(text, typ, options) {
     for option in options {
         for printed in ["FC", "WFC", "SC", "TA", "TB"] {
-            if option.starts_with(printed) { return bad(text + ": the alteration " + printed + " is printed but not modeled"); }
+            if option.starts_with(printed) {
+                let said = text + ": the alteration ";
+                said += printed + " is printed but not modeled";
+                return bad(said);
+            }
         }
-        return unread(text + ": " + option + " is not an alteration of " + typ + "; the page lists FC, WFC, SC, TA and TB");
+        let said = text + ": ";
+        said += option + " is not an alteration of ";
+        said += typ + "; the page lists FC, WFC, SC, TA and TB";
+        return unread(said);
     }
     ()
 }

@@ -79,14 +79,28 @@ fn sc_value(extra) {                     // "5" of SC5; "" for anything else
 fn size_problem(typ, name, code, page) {
     let all = cell("lists", "B", "items");
     if !listed(all, code.size) { return not_listed(name, "B", code.size, " " + page, all); }
-    let place = " for B " + code.size + " " + page;
+    let place = " for B " + code.size;
+    place += " " + page;
     let lengths = cell("sizes", code.size, "A");
     let length = shown(code.length);
     if !listed(lengths, length) { return not_listed(name, "A", code.length, place, lengths); }
     let missing = table("types", typ, "not_for");
     if missing != () {
-        if listed(missing, code.size) { return name + ": " + typ + " is not offered in B " + code.size + " " + page; }
-        if listed(missing, code.size + "-" + length) { return name + ": " + typ + " is not offered in B " + code.size + " with A " + length + " " + page; }
+        if listed(missing, code.size) {
+            let said = name + ": ";
+            said += typ + " is not offered in B ";
+            said += code.size + " ";
+            said += page;
+            return said;
+        }
+        if listed(missing, code.size + "-" + length) {
+            let said = name + ": ";
+            said += typ + " is not offered in B ";
+            said += code.size + " with A ";
+            said += length + " ";
+            said += page;
+            return said;
+        }
     }
     let reliefs = cell("sizes", code.size, "S");
     if !listed(reliefs, shown(code.relief)) { return not_listed(name, "S", code.relief, place, reliefs); }

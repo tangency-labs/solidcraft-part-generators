@@ -156,18 +156,43 @@ fn alteration_problem(typ, name, code, page) {
     if key == "" { return ""; }
     let all = cell("lists", "alterations", "items");
     if !listed(all, key) {
-        let text = name + ": the alteration " + key + " is not printed for " + typ;
-        return text + " " + page + "; printed: " + spelled(all);
+        let text = name + ": the alteration ";
+        text += key + " is not printed for ";
+        text += typ;
+        let said = text + " ";
+        said += page + "; printed: ";
+        said += spelled(all);
+        return said;
     }
     let reason = table("alterations", key, "refused");
-    if reason != () { return name + ": " + key + " is not modeled " + page + ": " + reason; }
+    if reason != () {
+        let said = name + ": ";
+        said += key + " is not modeled ";
+        said += page + ": ";
+        said += reason;
+        return said;
+    }
     let wanted = cell("alterations", key, "fields");
     let complete = code.names == wanted;
-    if complete { for field in wanted.split("|") { if code.values[field] == "" { complete = false; } } }
-    if !complete { return name + ": " + key + " is written " + cell("alterations", key, "form") + ", one alteration to a code " + page; }
     for field in wanted.split("|") {
-        if field != "M" && (!whole(code.values[field]) || of(code.values, field) < 1.0) {
-            return name + ": " + field + " must be a whole number of millimeters, 1 or more " + page;
+        if code.values[field] == "" { complete = false; }
+    }
+    if !complete {
+        let said = name + ": ";
+        said += key + " is written ";
+        said += cell("alterations", key, "form") + ", one alteration to a code ";
+        said += page;
+        return said;
+    }
+    for field in wanted.split("|") {
+        let given = code.values[field];
+        let right = field == "M";
+        if !right && whole(given) { right = of(code.values, field) >= 1.0; }
+        if !right {
+            let said = name + ": ";
+            said += field + " must be a whole number of millimeters, 1 or more ";
+            said += page;
+            return said;
         }
     }
     if key == "TM" { return groove_problem(name, code.values, code.size, page); }
@@ -229,13 +254,18 @@ fn resolve(fields) {
     if key != "" {
         row = key;
         for field in cell("alterations", key, "fields").split("|") {
-            if field == "M" { plain += "-M" + code.values.M; } else { plain += "-" + field + shown(code.values[field]); }
+            let given = code.values[field];
+            if field != "M" { given = shown(given); }
+            plain += "-" + field;
+            plain += given;
         }
         if key != "TM" { row += "-M" + code.values.M; }
         extra = " " + key + ": " + cell("alterations", key, "text") + ".";
     }
-    let number = typ + "-A" + plain;
-    let desc = "MISUMI " + number + " slide block, 2019 US catalog p." + cell("types", typ, "page");
+    let number = typ + "-A";
+    number += plain;
+    let desc = "MISUMI " + number;
+    desc += " slide block, 2019 US catalog p." + cell("types", typ, "page");
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI." + extra;
     desc += " T is drawn at the middle of its printed limits -0.1/-0.05. The edges, printed as chamfered C0.2 to C0.5, are drawn sharp.";
     let middle = (num("drawing", "t_lower", "value") + num("drawing", "t_upper", "value")) / 2.0;

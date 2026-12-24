@@ -56,20 +56,33 @@ fn split_code(rest) {
 fn problem(typ, rest) {
     let code = split_code(rest);
     if code == () { return (); }
-    let page = "(2019 US catalog p." + cell("types", typ, "page") + ")";
+    let page = "(2019 US catalog p." + cell("types", typ, "page");
+    page += ")";
     let name = typ + rest;
     let width = code.width;
     let all = cell("lists", "W", "items");
     if !listed(all, width) { return not_listed(name, "W", width, " " + page, all); }
     let widths = cell("types", typ, "W");
-    if !listed(widths, width) { return name + ": " + typ + " is not offered in W " + width + " " + page + "; offered: " + spelled(widths); }
+    if !listed(widths, width) {
+        let said = name + ": ";
+        said += typ + " is not offered in W ";
+        said += width + " ";
+        said += page + "; offered: ";
+        said += spelled(widths);
+        return said;
+    }
     let lengths = cell("widths", width, "L");
     if !listed(lengths, shown(code.length)) { return not_listed(name, "L", code.length, " for W " + width + " " + page, lengths); }
     let fewer = table("types", typ, "L");
     if fewer != () {
         if !listed(fewer, shown(code.length)) {
-            let text = name + ": " + typ + " is not offered in L " + shown(code.length);
-            return text + " " + page + "; offered: " + spelled(fewer);
+            let text = name + ": ";
+            text += typ + " is not offered in L ";
+            text += shown(code.length);
+            let said = text + " ";
+            said += page + "; offered: ";
+            said += spelled(fewer);
+            return said;
         }
     }
     ""

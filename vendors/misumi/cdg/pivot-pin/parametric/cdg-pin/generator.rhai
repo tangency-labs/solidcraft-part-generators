@@ -123,8 +123,17 @@ fn bad_place(text, typ, no, value) {
 fn bad_options(text, typ, no, options) {
     let seen = false;
     for option in options {
-        if !lettered(option, "NC") { return unread(text + ": " + option + " is not an alteration of " + typ + "; the page lists NC"); }
-        if chosen(typ) { return bad(text + ": NC is for the types with configurable L, not for " + typ); }
+        if !lettered(option, "NC") {
+            let said = text + ": ";
+            said += option + " is not an alteration of ";
+            said += typ + "; the page lists NC";
+            return unread(said);
+        }
+        if chosen(typ) {
+            let said = text + ": NC is for the types with configurable L, not for ";
+            said += typ;
+            return bad(said);
+        }
         if seen { return bad(text + ": duplicate NC"); }
         let found = bad_place(text, typ, no, after(option, 2));
         if found != () { return found; }

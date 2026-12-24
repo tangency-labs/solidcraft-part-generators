@@ -87,7 +87,7 @@ def built(code):
             hexed = (value(p['distance']), values['af'])
         elif c['command'] == 'solid.thread':
             threads.append(p)
-    first, last = min(a for a, _, _ in outer), max(b for _, b, _ in outer)
+    first, last = min([a for a, _, _ in outer] + ([0] if hexed else [])), max(b for _, b, _ in outer)      # the hexagon starts at x = 0
     bores = [(max(a, first), min(b, last), d) for a, b, d in bores]
     wsc = any(name == 'FlatLeft' for _, name in flats)
     sides = 4 if wsc else 2

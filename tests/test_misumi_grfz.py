@@ -58,9 +58,12 @@ class Codes(unittest.TestCase):
             self.assertIsNone(self.same(code)[0], code)
 
     def test_manifest_examples(self):
-        for match in tomllib.loads((GEN.dir / "generator.toml").read_text())["declares"]["matches"]:
+        matches = tomllib.loads((GEN.dir / "generator.toml").read_text())["declares"]["matches"]
+        for code in milled.codes(GEN, True):
+            self.assertEqual(sum(bool(re.search(m["pattern"], code, re.I)) for m in matches), 1, code)
+        for match in matches:
             pattern = re.compile(match["pattern"], re.I)
-            for code in match["examples"] + milled.codes(GEN, True):
+            for code in match["examples"]:
                 self.assertRegex(code, pattern)
                 self.assertEqual(rhai_reader.read(GEN.dir, code), (match["generator"], None))
             for code in match["negative_examples"]:

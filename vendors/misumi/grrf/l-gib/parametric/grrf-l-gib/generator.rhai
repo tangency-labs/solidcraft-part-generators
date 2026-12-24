@@ -52,7 +52,11 @@ fn split_code(rest) {
     if parts.len() < 4 || parts.len() > 8 { return (); }
     let letters = ["", "", "", "", "E", "F", "G", "H"];
     for i in 0..parts.len() {
-        if !parts[i].starts_with(letters[i]) || !number_shaped(parts[i].sub_string(letters[i].len())) { return (); }
+        let part = parts[i];
+        let letter = letters[i];
+        if !part.starts_with(letter) { return (); }
+        let figure = part.sub_string(letter.len());
+        if !number_shaped(figure) { return (); }
     }
     let places = [];
     for i in 4..parts.len() { places.push(parts[i].sub_string(1)); }
@@ -75,50 +79,99 @@ fn line_of(typ, size, length) {
 fn length_problem(typ, name, code, page) {
     if line_of(typ, code.size, code.length) == "" {
         let text = "";
+        let group = cell("types", typ, "group");
         for i in 1..4 {
-            let key = cell("types", typ, "group") + "-" + code.size + "-" + i.to_string();
-            if table("ranges", key, "holes") != () {
-                if text != "" { text += ", "; }
-                text += cell("ranges", key, "A_min") + " to " + cell("ranges", key, "A_max");
-            }
+            let key = group + "-";
+            key += code.size + "-";
+            key += i.to_string();
+            if table("ranges", key, "holes") == () { continue; }
+            if text != "" { text += ", "; }
+            text += cell("ranges", key, "A_min") + " to ";
+            text += cell("ranges", key, "A_max");
         }
-        let start = name + ": A " + code.length + " mm is not offered for " + typ;
-        return start + " with B " + code.size + " " + page + "; offered in 1 mm steps: " + text;
+        let start = name + ": A ";
+        start += code.length + " mm is not offered for ";
+        start += typ;
+        let said = start + " with B ";
+        said += code.size + " ";
+        said += page + "; offered in 1 mm steps: ";
+        said += text;
+        return said;
     }
     let ranges = table("types", typ, "A");
     if ranges == () { return ""; }
     for range in ranges.split("|") {
         let ends = range.split("-");
-        if parse_float(code.length) >= parse_float(ends[0]) && parse_float(code.length) <= parse_float(ends[1]) { return ""; }
+        let long = parse_float(code.length);
+        let low = parse_float(ends[0]);
+        let high = parse_float(ends[1]);
+        if long >= low && long <= high { return ""; }
     }
-    name + ": A " + code.length + " mm lies between the lengths " + typ + " is offered in " + page + ": " + spelled(ranges)
+    let said = name + ": A ";
+    said += code.length + " mm lies between the lengths ";
+    said += typ + " is offered in ";
+    said += page + ": ";
+    said += spelled(ranges);
+    said
 }
 fn place_problem(typ, name, code, page) {
     let key = line_of(typ, code.size, code.length);
     let letters = cell("lists", "holes", "items").split("|");
     let count = num("ranges", key, "holes");
-    if code.places.len() != parse_int(cell("ranges", key, "holes")) {
-        let last = letters[parse_int(cell("ranges", key, "holes")) - 1];
-        return name + ": A " + shown(code.length) + " has " + shown(count.to_string()) + " holes, so the code ends with E to " + last + " " + page;
+    let holes = parse_int(cell("ranges", key, "holes"));
+    if code.places.len() != holes {
+        let last = letters[holes - 1];
+        let said = name + ": A ";
+        said += shown(code.length) + " has ";
+        said += shown(count.to_string()) + " holes, so the code ends with E to ";
+        said += last + " ";
+        said += page;
+        return said;
     }
     for i in 0..code.places.len() {
         let letter = letters[i];
-        let twice = (parse_float(code.places[i]) * 2.0).to_string();
-        if !whole(twice) || !between(code.places[i], key, letter) {
-            let text = name + ": " + letter + " must be " + cell("ranges", key, letter + "_min") + " to " + cell("ranges", key, letter + "_max");
-            return text + " mm in 0.5 mm steps for A " + shown(code.length) + " " + page;
+        let place = code.places[i];
+        let half = parse_float(place) * 2.0;
+        let right = whole(half.to_string());
+        if right { right = between(place, key, letter); }
+        if !right {
+            let text = name + ": ";
+            text += letter + " must be ";
+            let low = letter + "_min";
+            let high = letter + "_max";
+            text += cell("ranges", key, low) + " to ";
+            text += cell("ranges", key, high);
+            let said = text + " mm in 0.5 mm steps for A ";
+            said += shown(code.length) + " ";
+            said += page;
+            return said;
         }
     }
     let head = num("sizes", code.size, "d1");
     for i in 1..code.places.len() {
-        if parse_float(code.places[i]) - parse_float(code.places[i - 1]) <= head {
-            return name + ": the counterbores at " + letters[i - 1] + " and " + letters[i] + " run into each other, d1 is " + shown(head.to_string()) + " mm " + page;
+        let here = parse_float(code.places[i]);
+        let before = parse_float(code.places[i - 1]);
+        if here - before <= head {
+            let said = name + ": the counterbores at ";
+            let first = letters[i - 1];
+            let next = letters[i];
+            let wide = shown(head.to_string());
+            said += first + " and ";
+            said += next + " run into each other, d1 is ";
+            said += wide + " mm ";
+            said += page;
+            return said;
         }
     }
     let end = parse_float(code.length) - parse_float(code.places[code.places.len() - 1]);
     if end <= head / 2.0 {
-        let text = name + ": the counterbore at " + letters[code.places.len() - 1] + " runs out of the end at A " + shown(code.length);
-        return text + ", d1 is " + shown(head.to_string()) + " mm " + page;
+        let text = name + ": the counterbore at ";
+        text += letters[code.places.len() - 1] + " runs out of the end at A ";
+        text += shown(code.length);
+        let said = text + ", d1 is ";
+        said += shown(head.to_string()) + " mm ";
+        said += page;
+        return said;
     }
     ""
 }

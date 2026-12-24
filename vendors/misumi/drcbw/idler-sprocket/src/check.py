@@ -44,7 +44,7 @@ def _teeth(rows, part, faces, src):
     circles = uniq([2 * math.hypot(*c["origin"][1:]) for c in seats], tol=TOL)
     rows.num("Dp circle through the centers of the roller seats", part.Dp, circles[0] if len(circles) == 1 else None, TOL, src)
     pitch = 2 * math.pi / part.teeth
-    places_ = {round(math.atan2(c["origin"][2], c["origin"][1]) / pitch - .5) % part.teeth for c in seats}
+    places_ = {round(math.atan2(c["origin"][2], c["origin"][1]) % (2 * math.pi), 4) for c in seats}      # counted where they stand, whatever the pitch should be
     even = all(near(math.remainder(math.atan2(c["origin"][2], c["origin"][1]) - pitch / 2, pitch), 0, 1e-5) for c in seats)
     rows.eq("number of teeth", part.teeth, len(places_), src)
     rows.true("the teeth are evenly spaced", even and bool(seats), src)

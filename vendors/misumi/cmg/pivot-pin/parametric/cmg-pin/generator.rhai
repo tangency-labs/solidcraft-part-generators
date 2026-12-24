@@ -113,11 +113,20 @@ fn bad_length(text, typ, no, value) {
     let start = text + ": L";
     if !chosen(typ) { return bad_range(start, value, cell("sizes", no, "l_min"), cell("sizes", no, "l_max"), typ + no); }
     let listed = pieces(cell("sizes", no, "pick"), " ");
-    if !listed.contains(value) { return bad(start + " must be " + joined(listed, " or ") + " for " + typ + no); }
+    if !listed.contains(value) {
+        let said = start + " must be ";
+        said += joined(listed, " or ") + " for ";
+        said += typ + no;
+        return bad(said);
+    }
     if typ == "CMG" && cell("sizes", no, "starred") == value {
         let others = "CMGH" + no + "-" + value;
         others += " and SCMG" + no + "-" + value;
-        return bad(text + ": the page marks L " + value + " as not available for CMG" + no + "; " + others + " are offered");
+        let said = text + ": the page marks L ";
+        said += value + " as not available for CMG";
+        said += no + "; ";
+        said += others + " are offered";
+        return bad(said);
     }
     ()
 }
@@ -130,8 +139,17 @@ fn bad_place(text, typ, no, value) {
 fn bad_options(text, typ, no, options) {
     let seen = false;
     for option in options {
-        if !lettered(option, "NC") { return unread(text + ": " + option + " is not an alteration of " + typ + "; the page lists NC"); }
-        if chosen(typ) { return bad(text + ": NC is for the types with configurable L, not for " + typ); }
+        if !lettered(option, "NC") {
+            let said = text + ": ";
+            said += option + " is not an alteration of ";
+            said += typ + "; the page lists NC";
+            return unread(said);
+        }
+        if chosen(typ) {
+            let said = text + ": NC is for the types with configurable L, not for ";
+            said += typ;
+            return bad(said);
+        }
         if seen { return bad(text + ": duplicate NC"); }
         let found = bad_place(text, typ, no, after(option, 2));
         if found != () { return found; }

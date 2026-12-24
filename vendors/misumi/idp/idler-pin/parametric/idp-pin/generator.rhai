@@ -106,9 +106,11 @@ fn split_head(text) {
             if letters != "" { return []; }
             digits += c;
         } else {
-            if !("ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(c)) { return []; }
             letters += c;
         }
+    }
+    for c in chars(letters) {
+        if !("ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(c)) { return []; }
     }
     if !whole_like(digits) || letters.len() > 2 { return []; }
     [digits, letters]

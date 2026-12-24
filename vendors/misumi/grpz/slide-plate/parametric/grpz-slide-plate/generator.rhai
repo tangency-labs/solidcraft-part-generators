@@ -75,16 +75,30 @@ fn length_problem(typ, name, code, page) {
 fn width_problem(typ, name, code, page) {
     let b = parse_float(code.width);
     if shown(code.width).contains(".") || b < num("types", typ, "B_min") || b > num("types", typ, "B_max") {
-        let text = name + ": B must be " + cell("types", typ, "B_min") + " to " + cell("types", typ, "B_max");
-        return text + " mm in 1 mm steps for " + typ + " " + page;
+        let text = name + ": B must be ";
+        text += cell("types", typ, "B_min") + " to ";
+        text += cell("types", typ, "B_max");
+        let said = text + " mm in 1 mm steps for ";
+        said += typ + " ";
+        said += page;
+        return said;
     }
     if table("types", typ, "B_clear") != () {
         if b > num("types", typ, "B_clear") {
-            let text = name + ": " + typ + " with B over " + cell("types", typ, "B_clear") + " mm is not modeled " + page;
-            return text + ": " + cell("types", typ, "reason");
+            let text = name + ": ";
+            text += typ + " with B over ";
+            text += cell("types", typ, "B_clear") + " mm is not modeled ";
+            text += page;
+            let said = text + ": ";
+            said += cell("types", typ, "reason");
+            return said;
         }
     }
-    if parse_float(code.length) < b { return name + ": A must be B or more " + page; }
+    if parse_float(code.length) < b {
+        let said = name + ": A must be B or more ";
+        said += page;
+        return said;
+    }
     ""
 }
 // Why the code is not made here, or "" when it is; () when it is not written as a code. The checker gives the same words.
