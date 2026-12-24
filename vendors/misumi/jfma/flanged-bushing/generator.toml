@@ -31,7 +31,7 @@ size_code = { choices = ["6", "8", "10", "12", "16"] }
 
 [guarantee]
 not_guaranteed = [
-  "The aluminum housing, the resin bushing (S long) and the two O-ring seals are one body with one plain bore of diameter d. The page prints no sizes for the seats of the seals.",
+  "The aluminum housing, the resin bushing (S long) and the two O-ring seals are one body with one plain bore of diameter d. The page also draws the housing opening wider than d at both ends, about as wide as the outside of the resin bushing; the part has the bore d there too. It prints no sizes for these ends or for the seats of the seals.",
   "The bore is drawn at the middle of the printed limits of d, which leave out the nominal value. The sleeve beyond L1 is drawn 0.2 mm smaller than D, the middle of the printed relief of -0.1 to -0.3. D (h7), L (+/-0.3), H, T and the holes are drawn at nominal size.",
   "The narrow groove where the sleeve meets the flange and the rounds at the far end are drawn without sizes and are left out.",
   "Material and surface treatment are stated as printed and never checked. No weight is printed, so there is no mass check."

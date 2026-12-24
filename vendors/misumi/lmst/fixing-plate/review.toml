@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:6cdfff14c7a866a32b1e0c6f0234b713733381c780686bd05bfed8dc5c56371d"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark: page and part agree; nothing open. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "384: all ten sizes agree cell by cell. H runs from the bushing axis to the edge away from the bushing, h from the axis to the hole centers, B from that edge to the lower edge beside the arc (chamfer included), W over the side edges, P between the holes, t over the plate, D1 is the arc about the bushing axis. The recipe uses each letter there. Worked out for every size: the arc leaves a flat piece of the lower edge on both sides, as drawn."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "384: 2-C1 points at the two corners away from the bushing; the two lower corners are sharp. The recipe cuts the same two."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "384: D1 0/-0.1 on the front view, t +-0.05 on the section; both drawn at nominal and named."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "384: D, F, G and the mass agree for all ten sizes. They belong to the bushing in its housing and are not modeled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "384: 304 stainless steel, printed below the drawing."
+
+[[holes]]
+codes = 'LMST\d+'
+holes = 2
+source = "S1"
+page = "384"
+note = "2-d; the arc D1 is an open notch of less than half a circle and no hole"

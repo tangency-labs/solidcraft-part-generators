@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:e9e6d86f03956f8718ba67cbc4db6a2772ed3d384ee05b576da3944627b50e87"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark: page and part agree; nothing open. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "464: all nine d agree: limits of d before press-fit, D with its limits, F, T and a with their merged cells (F 9 for d 3 and 4; T 1.5, 2, 3; a C0.3, C0.5, C0.8). d ends at the bore, D at the sleeve, F at the shoulder, T at its two faces. Both designs draw d and D at the middle of these limits."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "464: the L column and the dots of both Available Types tables agree; exactly these 62 codes are accepted."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "464: TFZB 0/-0.2 up to 8 and 0/-0.25 from 10; under TFZF only the line up to 8 is printed. Stored and named so."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "464: T +0.1/0 beside the shoulder of TFZF."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "464: TFZB has four leaders a, inside and outside at both ends. TFZF has three: the bore at the shoulder face, the bore and the outside at the free end. L of TFZF starts behind the shoulder. The recipe chamfers the same edges and has the shoulder on the same end; the round drawn at the free end outside carries the letter a and is named."
+
+[[holes]]
+codes = 'TFZ[BF]\d+-\d+'
+holes = 1
+source = "S1"
+page = "464"
+note = "the bore, from end to end"

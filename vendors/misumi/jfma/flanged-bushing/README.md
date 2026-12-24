@@ -22,7 +22,7 @@ face. The flats of the compact flange lie across Y, its holes along Z.
 - **Drawn at nominal size:** D, L, L1, H, T, d1, d2, t and the hole positions.
 - **Drawn at the middle of the printed limits:** the bore d, and the sleeve beyond L1, 0.2 mm smaller than D.
 - **One body:** housing, resin bushing (S long) and both seals, with one plain bore.
-- **Left out:** the seats of the seals, the narrow groove at the flange and the rounds at the far end, all without printed sizes.
+- **Left out:** the wider housing opening at both ends, the seats of the seals, the narrow groove at the flange and the rounds at the far end, all without printed sizes.
 - **Not checked:** material, surface treatment.
 
 ## Other generators
