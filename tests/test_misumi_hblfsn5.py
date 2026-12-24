@@ -274,6 +274,12 @@ class Check(unittest.TestCase):
 
 
 class Recipe(unittest.TestCase):
+    def test_cover_threads_run_one_wall_each(self):
+        """The two cover bores share one axis: SolidCraft runs a `full` thread along both when nothing stands between them."""
+        for design in ('hblfsn5-cast-bracket', 'hblfsn5-nut-fixing-bracket'):
+            threads = [c['params'] for c in recipe_of(design) if c['command'] == 'solid.thread']
+            self.assertEqual([(t['extent'], t.get('length')) for t in threads], [('length', 'rib')] * 2, design)
+
     def test_thread_picks(self):
         for design, count in (('hblfsn5-cast-bracket', 2), ('hblfsn5-nut-fixing-bracket', 2)):
             self.assertEqual(thread_picks.check_picks(self, recipe_of(design), design), count)
