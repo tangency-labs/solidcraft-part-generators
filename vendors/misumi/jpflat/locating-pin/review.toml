@@ -1,0 +1,73 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
+sources_hash = "sha256:123a960370111092d946f500cb25feecd37a99ad5f35af33894a7017c7dd2c15"
+method = "Pages 1586 and 1587 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the three tables compared by script with that reading, types, dashes and alterations by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are not printed; the price list the page points to for combinations was not seen."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1586: all 12 types with material, surface treatment and hardness agree. The page title is Locating Pins (Large Flat Head); sources.toml quotes it as Flat Head and adds press fit, which the page does not print."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1587: dashes at D 13 and 20 of SJPDA and SJPDPA and at D 20 of CJPDA and CJPDPA; none in the two other tables."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1586: DA and DC are m6, DPA and DPC p6; the FP types have DC and DPC only."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1586: all 12 rows agree, with the merged cells. L runs from the shank end to the underside of the head, B from there to the head end; C points to both ends; the insertion guide starts where the shank chamfer ends. The recipe uses L, B and C that way; the guide is not drawn, which not_guaranteed says."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1586: all 12 rows agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1587: all 12 rows agree."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1587: M4 6 deep for D 12 and 13, M6 9 deep for D 16 and 20, B at least the depth plus 4. The depth starts at the head end; the recipe drills from there."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1587: the arc lies in the corner between shank and underside of the head and takes the place of the relief; P-D 2 or more."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1587: only the chamfer on P, 0.5 or less, D 3 or more; the shank end keeps C. Drawn as 0.5, which not_guaranteed says."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1587: not printed; 3.3 and 5 are the usual tap drills and are named as appearance under not_guaranteed."
+
+[[holes]]
+codes = '.*-MH'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1586-1587"
+note = "the blind tapped hole in the head end and the conical center hole in the shank end, drawn without a size; not modeled: the center hole"
+
+[[holes]]
+codes = '(?!.*-MH$).*'
+holes = 2
+not_modeled = 2
+source = "S1"
+page = "1586"
+note = "a conical center hole in each end, drawn without a size; the page says 304 stainless pins sometimes have none; not modeled: both center holes"
