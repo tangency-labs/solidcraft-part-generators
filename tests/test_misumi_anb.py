@@ -252,7 +252,7 @@ class Shape(unittest.TestCase):
                 self.assertEqual(failed(code, built(code)), set())
 
     def test_a_wrong_or_swapped_value_fails(self):
-        both = [dict(nut_t=13, nut_af=5), dict(thread_size='M8'), dict(tip_r=9), dict(length=39), dict(nut_af=12), dict(nut_t=6.5), dict(thread_d=10)]
+        both = [dict(nut_t=13, nut_af=5), dict(thread_size='M8'), dict(tip_r=9), dict(length=39), dict(nut_af=12), dict(nut_t=5.7), dict(thread_d=10)]
         cases = {'ANB8-40': [dict(socket_af=5), dict(socket_l=5)],
                  'ANS8-40': [dict(flat_af=5), dict(flat_l=8)],
                  'HANS8-40': [dict(pilot_l=8), dict(pilot_d=4, pilot_t=3), dict(pilot_t=5), dict(pilot_d=7), dict(socket_l=6, pilot_l=4)],
