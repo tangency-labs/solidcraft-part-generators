@@ -27,6 +27,12 @@ NAME = re.compile(r'[A-Za-z_]\w*')
 REVIEWED = {
     ('hiwin.ag.guideway', 'rail_length'): 'the length field is an int of the template, not text',
     ('hiwin.ag.guideway', 'resolve'): 'block_count is an int of the template, not text',
+    ('misumi.atp.timing-pulley', 'check_family'): 'the teeth are in the printed table before they are parsed',
+    ('misumi.atp.timing-pulley', 'resolve'): 'check_family() refused teeth that are not in the printed table',
+    ('misumi.spj.hollow-shaft', 'size_problem'): 'the size is in the printed list before it is parsed',
+    ('misumi.sseb.miniature-guide', 'cut_problem'): 'split_rest() lets only digits and one point through',
+    ('misumi.sseb.miniature-guide', 'range_problem'): 'split_rest() lets only digits and one point through',
+    ('misumi.sseb.miniature-guide', 'length_problem'): 'split_rest() lets only digits and one point through',
 }
 # fields() writes the code of a part that is already inserted: its arguments are the design's own values, never what a user typed.
 OWN_VALUES = {'fields', 'wrench_letters'}
@@ -44,6 +50,8 @@ FAILED = {                                           # generator: the codes that
         ('SHSBB25HC' + NINES, 'expected a code like SHSBB8-15'),
         ('SHSC25' + NINES, 'expected a code like SHSC'),
     ],
+    'misumi.rtwn.ring-and-pin': [('NSPN5-AB', 'L AB mm is not listed for No. 5 (')],
+    'misumi.sseb.miniature-guide': [('SSEB8-1.2.3', 'is not a MISUMI miniature linear guide ordering code')],
     'hiwin.eg.guideway': [(f'EGH15CA{NINES}R280ZAC', 'at most two blocks per rail')],
     'hiwin.hg.guideway': [(f'HGH20CA{NINES}R1000ZAC', 'block count: write how many blocks one rail carries')],
     'hiwin.qe.guideway': [(f'QEH15CA1R{NINES}ZAC', 'p.109: rail length must be 100–4000 mm')],
