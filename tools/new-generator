@@ -100,8 +100,9 @@ never hand-edit or commit a .sc model. Add unit tests in test_generator.py.
 
 Then follow CONTRIBUTING.md and skills/prove-a-part/SKILL.md: build tables and models,
 run checks and commit checks/<version>/, render preview.png, generate PROVENANCE.md
-and public proofs, and regenerate the index. The initial lint failures for missing
-PROVENANCE.md, preview.png, checks/ and the recipe are intentional.
+and public proofs, and regenerate the index. A second reader counts the holes on the
+catalog page ([[holes]] in review.toml). The initial lint failures for missing
+PROVENANCE.md, preview.png, checks/, the hole count and the recipe are intentional.
 ''',
         'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Unfinished generator placeholder</title><rect x="2" y="2" width="60" height="60" fill="none" stroke="gray"/><text x="32" y="38" text-anchor="middle">TODO</text></svg>\n',
         'test_generator.py': '''"""TODO: replace this scaffold guard with catalog parsing and checker tests.

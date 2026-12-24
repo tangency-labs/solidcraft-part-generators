@@ -28,4 +28,5 @@ PASS      Bracket: right side of the screw slot      spec       yes  got        
 GAP       Bracket: spacer diameter                   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
 GAP       Bracket: washer diameter                   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
 GAP       Bracket: nut height and screw slot depth   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
-26/26 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page       spec         2  got          -           [S1 p.2560] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

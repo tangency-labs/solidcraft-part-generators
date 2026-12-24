@@ -1,0 +1,32 @@
+== TBCS-S2M040
+PASS      closed bodies                                            spec Rack, SupportPlate  got Rack, SupportPlate           [S1 2019 US p.1450]
+PASS      Rack: A along the belt                                   spec        26  got    26.0000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: B across the belt                                  spec        16  got    16.0000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: T1 thickness                                       spec         4  got     4.0000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: face toward -Z                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1450] back face
+PASS      Rack: number of holes                                    spec         6  got          6           [S1 2019 US p.1450]
+PASS      Rack: L along the belt, equal columns, P across          spec       yes  got        yes           [S1 2019 US p.1450] expected [(-9.0, -4.0), (-9.0, 4.0), (0.0, -4.0), (0.0, 4.0), (9.0, -4.0), (9.0, 4.0)]
+PASS      Rack: d of hole 0                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: d of hole 1                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: d of hole 2                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: d of hole 3                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: d of hole 4                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: d of hole 5                                        spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      Rack: volume with every hole through                     spec      1446  got  1446.0991  +-0.14461 [S1 2019 US p.1450] derived from the values above; mm3
+PASS      SupportPlate: A along the belt                           spec        26  got    26.0000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: B across the belt                          spec        16  got    16.0000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: T2 thickness                               spec         4  got     4.0000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: face toward -Z                             spec         4  got     4.0000  +-0.005  [S1 2019 US p.1450] appearance: the plate lies on the tooth face
+PASS      SupportPlate: number of holes                            spec         6  got          6           [S1 2019 US p.1450]
+PASS      SupportPlate: L along the belt, equal columns, P across  spec       yes  got        yes           [S1 2019 US p.1450] expected [(-9.0, -4.0), (-9.0, 4.0), (0.0, -4.0), (0.0, 4.0), (9.0, -4.0), (9.0, 4.0)]
+PASS      SupportPlate: d of hole 0                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: d of hole 1                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: d of hole 2                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: d of hole 3                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: d of hole 4                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: d of hole 5                                spec       3.4  got     3.4000  +-0.005  [S1 2019 US p.1450]
+PASS      SupportPlate: volume with every hole through             spec      1446  got  1446.0991  +-0.14461 [S1 2019 US p.1450] derived from the values above; mm3
+GAP       teeth                                                    spec depth h 0.76  got          -           [S1 2019 US p.1450] not modeled: no tooth form is printed; flat at the tooth tips
+GAP       screws, nuts and assembled position                      spec     M3-12  got          -           [S1 2019 US p.1450] not drawn; the plates touch
+PASS      number of holes, counted on the page                     spec        12  got         12           [S1 p.1450] unit of two bodies: 6 holes in the toothed plate plus 6 in the support plate; loose screws and nuts not counted
+28/28 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -207,4 +207,5 @@ PASS      roller 12, flange D H and body L: +z end            spec      26.5  go
 PASS      roller 12, body D1                                  spec       yes  got        yes           [S1 2019 US p.1200]
 GAP       sub balls, spacer, spring, rounded edges and seams  spec no size printed  got          -           [S1 2019 US p.1200] appearance, approximate; never checked
 GAP       material and allowable load                         spec 6063 aluminum frame, clear anodized; 304 stainless rollers, 440C balls; 343 N  got          -           [S1 2019 US p.1200] stated as printed; never checked
-206/206 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec        20  got         20           [S1 p.1200] frame bar: 8 counterbored mounting holes plus 12 seats or stud holes for the rollers; rollers have none
+207/207 passed, 2 declared gaps (GAP rows: shown, not counted)

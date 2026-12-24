@@ -24,4 +24,5 @@ PASS      flat at y = -W/2: l1 long                            spec        15  g
 PASS      wrench flat at y = +W/2                              spec       yes  got        yes           [S1 2019 US p.2220]
 PASS      flat at y = +W/2: SC from the left face              spec       805  got   805.0000  +-0.001  [S1 2019 US p.2220]
 PASS      flat at y = +W/2: l1 long                            spec        15  got    15.0000  +-0.001  [S1 2019 US p.2220]
-24/24 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         1  got          1           [S1 p.2220] one blind tap in one end; the other end is an outside thread
+25/25 passed, 1 declared gap (GAP rows: shown, not counted)

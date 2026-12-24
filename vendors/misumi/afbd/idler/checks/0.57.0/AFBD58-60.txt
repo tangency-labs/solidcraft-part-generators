@@ -23,4 +23,5 @@ PASS      left bearing: flush with the left end face                      spec  
 PASS      right bearing: flush with the right end face                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1428]
 GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
-22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         3  got          3           [S1 p.1428] both sides bearing type: through bore of the body plus the inner ring bore of each of the two bearings
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

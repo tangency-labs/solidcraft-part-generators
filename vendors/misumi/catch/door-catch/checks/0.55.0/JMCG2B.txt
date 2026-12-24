@@ -29,4 +29,5 @@ PASS      Male side: underside of the flange                    spec       yes  
 PASS      Male side: top of the flange                          spec       yes  got        yes           [S1 2019 US p.3270] at 7.5
 GAP       jaws and tongue inside the printed envelope           spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
 GAP       height of the male piece above the cabinet face       spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
-28/28 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         2  got          -           [S1 p.3270] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -72,4 +72,5 @@ PASS      Pin: lower end                                                   spec 
 PASS      Pin: upper end                                                   spec        48  got    48.0000  +-0.005  [S1 2019 US p.2940] level with the leaves, as drawn
 GAP       clearance between pin and bore, bushings                         spec         -  got          -           [S1 2019 US p.2940] not printed; drawn without a gap
 GAP       mass and allowable load                                          spec         -  got          -           [S1 2019 US p.2940] no density is printed; stated as printed, never checked
-71/71 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec         6  got          -           [S1 p.2940] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+71/71 passed, 3 declared gaps (GAP rows: shown, not counted)

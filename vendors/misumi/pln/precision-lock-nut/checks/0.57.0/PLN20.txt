@@ -44,4 +44,5 @@ GAP       thread helix, pitch and core diameter                                 
 GAP       set screws and locking metal                                                           spec    3 x M5  got          -           [S1 2019 US p.1062] no length is printed; left out; never checked
 GAP       chamfer on the outer edge of the far end                                               spec   no size  got          -           [S1 2019 US p.1062] drawn without a size, left out; never checked
 GAP       perpendicularity of the end face                                                       spec 0.002 max  got          -           [S1 2019 US p.1062] a tolerance, not geometry; never checked
-41/41 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                   spec         4  got          4           [S1 p.1062] the threaded bore and three radial tapped set screw holes; the outside notches are slots
+42/42 passed, 4 declared gaps (GAP rows: shown, not counted)

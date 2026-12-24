@@ -16,4 +16,5 @@ PASS      Lf hole bottom, depth from the mounting face (-X)         spec       y
 PASS      hole opens on the mounting face                           spec       yes  got        yes           [S1 2019 US p.3221]
 PASS      M10 thread from x                                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.3221]
 PASS      M10 thread to x                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
-15/15 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                      spec         1  got          -           [S1 p.3220-3221] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

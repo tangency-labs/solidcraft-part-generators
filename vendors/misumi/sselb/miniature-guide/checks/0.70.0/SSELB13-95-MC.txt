@@ -1,0 +1,69 @@
+== SSELB13-95-MC
+PASS      bodies                                                              spec         4  got          4           [S1 2019 US p.620] rail, and a metal body with two end caps per block
+PASS      every body is closed                                                spec       yes  got        yes           [S1 2019 US p.620]
+PASS      L rail length                                                       spec        95  got    95.0000  +-0.005  [S1 2019 US p.620 and p.621]
+PASS      rail start (LLC end) at x = 0                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail underside at z = 0                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail reference side face                                            spec         6  got     6.0000  +-0.005  [S1 2019 US p.620] W1 is centered on the mounting holes
+PASS      W1 rail width                                                       spec        12  got    12.0000  +-0.005  [S1 2019 US p.620]
+PASS      H1 rail height                                                      spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.620]
+PASS      Ca rail bottom edges, number of chamfered long edges                spec         2  got          2           [S1 2019 US p.620]
+PASS      Ca rail bottom edges, reference side (+Y), leg across               spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      Ca rail bottom edges, reference side (+Y), leg upright              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      Ca rail bottom edges, product ID side (-Y), leg across              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      Ca rail bottom edges, product ID side (-Y), leg upright             spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      M number of rail holes                                              spec         4  got          4           [S1 2019 US p.620]
+PASS      G at the LLC end (x = 0)                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.620 and p.621] end face to the first hole axis
+PASS      G at the RLC end                                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.620 and p.621] end face to the last hole axis
+PASS      F hole pitch 1                                                      spec        25  got    25.0000  +-0.005  [S1 2019 US p.620]
+PASS      F hole pitch 2                                                      spec        25  got    25.0000  +-0.005  [S1 2019 US p.620]
+PASS      F hole pitch 3                                                      spec        25  got    25.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail hole 1, on the center line                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail hole 1, MC thread M4 (nominal)                                 spec         4  got     4.0000  +-0.005  [S1 2019 US p.621]
+PASS      rail hole 1, MC is one through hole                                 spec         0  got          0           [S1 2019 US p.621]
+PASS      rail hole 2, on the center line                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail hole 2, MC thread M4 (nominal)                                 spec         4  got     4.0000  +-0.005  [S1 2019 US p.621]
+PASS      rail hole 2, MC is one through hole                                 spec         0  got          0           [S1 2019 US p.621]
+PASS      rail hole 3, on the center line                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail hole 3, MC thread M4 (nominal)                                 spec         4  got     4.0000  +-0.005  [S1 2019 US p.621]
+PASS      rail hole 3, MC is one through hole                                 spec         0  got          0           [S1 2019 US p.621]
+PASS      rail hole 4, on the center line                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620]
+PASS      rail hole 4, MC thread M4 (nominal)                                 spec         4  got     4.0000  +-0.005  [S1 2019 US p.621]
+PASS      rail hole 4, MC is one through hole                                 spec         0  got          0           [S1 2019 US p.621]
+PASS      block 1 H, rail underside to block top                              spec        13  got    13.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 K, block top to block underside                             spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 W                                                           spec        27  got    27.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 W2, reference side (+Y)                                     spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.620] block side face to rail side face
+PASS      block 1 W2, product ID side (-Y)                                    spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.620] block side face to rail side face
+PASS      block 1 L2, metal body without end caps                             spec      31.8  got    31.8000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 L1, with end caps                                           spec      45.8  got    45.8000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 end cap joins the body at its start                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 end cap joins the body at its end                           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 L2 centered in L1                                           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.620] as drawn
+PASS      block 1 Cb top edges, number of chamfered long edges                spec         2  got          2           [S1 2019 US p.620]
+PASS      block 1 Cb top edges, reference side (+Y), leg across               spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 Cb top edges, reference side (+Y), leg upright              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 Cb top edges, product ID side (-Y), leg across              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 Cb top edges, product ID side (-Y), leg upright             spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 number of mounting threads                                  spec         4  got          4           [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, reference side (+Y), B/2 from the middle   spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, reference side (+Y), C/2 from the middle   spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, reference side (+Y), M3 (nominal)          spec         3  got     3.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, reference side (+Y), l from the top face   spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, product ID side (-Y), B/2 from the middle  spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, product ID side (-Y), C/2 from the middle  spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, product ID side (-Y), M3 (nominal)         spec         3  got     3.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, LLC end, product ID side (-Y), l from the top face  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, reference side (+Y), B/2 from the middle   spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, reference side (+Y), C/2 from the middle   spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, reference side (+Y), M3 (nominal)          spec         3  got     3.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, reference side (+Y), l from the top face   spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, product ID side (-Y), B/2 from the middle  spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, product ID side (-Y), C/2 from the middle  spec        10  got    10.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, product ID side (-Y), M3 (nominal)         spec         3  got     3.0000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 thread, RLC end, product ID side (-Y), l from the top face  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.620]
+PASS      block 1 is on the rail and clear of its neighbor                    spec       yes  got        yes           [S1 2019 US p.620] the position along the rail is an illustration
+GAP       block mass, kg (volume in mm3 shown)                                spec      0.06  got  6761.8898           [S1 2019 US p.620] DECLARED GAP: end caps, balls and raceways are not modeled and no density is printed; the volume is no mass check
+GAP       rail mass, kg/m (volume in mm3 shown)                               spec      0.61  got  8149.2589           [S1 2019 US p.620] DECLARED GAP: the ball grooves are drawn without dimensions and not modeled, and no density is printed; the volume is no mass check
+PASS      number of holes, counted on the page                                spec         8  got          8           [S1 p.620, 608] 1 block(s) with 4 tapped holes each plus 4 rail mounting holes (counterbored, tapped with MC); end cap screws not counted
+65/65 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -49,35 +49,35 @@ Sources hash: `sha256:64ebcd28058c5108d557d355d23639e2ef24fc79b81ae4e41d0531b534
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 352 of 352 dimension rows match, over 24 codes.
+   - SolidCraft 0.70.0: 376 of 376 dimension rows match, over 24 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HFC5-2020-B` | - | 13/13 | `checks/0.70.0/HFC5-2020-B.txt` |
-   | `HFC5-2020-S` | - | 13/13 | `checks/0.70.0/HFC5-2020-S.txt` |
-   | `HFC5-2040-B` | - | 14/14 | `checks/0.70.0/HFC5-2040-B.txt` |
-   | `HFC5-2040-S` | - | 14/14 | `checks/0.70.0/HFC5-2040-S.txt` |
-   | `HFC5-2060-B` | - | 14/14 | `checks/0.70.0/HFC5-2060-B.txt` |
-   | `HFC5-2060-S` | - | 14/14 | `checks/0.70.0/HFC5-2060-S.txt` |
-   | `HFC5-4040-B` | - | 14/14 | `checks/0.70.0/HFC5-4040-B.txt` |
-   | `HFC5-4040-S` | - | 14/14 | `checks/0.70.0/HFC5-4040-S.txt` |
-   | `HFC5-4060-B` | - | 14/14 | `checks/0.70.0/HFC5-4060-B.txt` |
-   | `HFC5-4060-S` | - | 14/14 | `checks/0.70.0/HFC5-4060-S.txt` |
-   | `HFC5-404020-B` | - | 18/18 | `checks/0.70.0/HFC5-404020-B.txt` |
-   | `HFC5-404020-S` | - | 18/18 | `checks/0.70.0/HFC5-404020-S.txt` |
-   | `HFC5-2525-B` | - | 14/14 | `checks/0.70.0/HFC5-2525-B.txt` |
-   | `HFC5-2525-S` | - | 14/14 | `checks/0.70.0/HFC5-2525-S.txt` |
-   | `HFC5-2550-B` | - | 14/14 | `checks/0.70.0/HFC5-2550-B.txt` |
-   | `HFC5-2550-S` | - | 14/14 | `checks/0.70.0/HFC5-2550-S.txt` |
-   | `HFC30A5-B` | - | 16/16 | `checks/0.70.0/HFC30A5-B.txt` |
-   | `HFC30A5-S` | - | 16/16 | `checks/0.70.0/HFC30A5-S.txt` |
-   | `HFC45A5-B` | - | 15/15 | `checks/0.70.0/HFC45A5-B.txt` |
-   | `HFC45A5-S` | - | 15/15 | `checks/0.70.0/HFC45A5-S.txt` |
-   | `HFC60A5-B` | - | 16/16 | `checks/0.70.0/HFC60A5-B.txt` |
-   | `HFC60A5-S` | - | 16/16 | `checks/0.70.0/HFC60A5-S.txt` |
-   | `HFCR5-2020-B` | - | 14/14 | `checks/0.70.0/HFCR5-2020-B.txt` |
-   | `HFCR5-2020-S` | - | 14/14 | `checks/0.70.0/HFCR5-2020-S.txt` |
+   | `HFC5-2020-B` | - | 14/14 | `checks/0.70.0/HFC5-2020-B.txt` |
+   | `HFC5-2020-S` | - | 14/14 | `checks/0.70.0/HFC5-2020-S.txt` |
+   | `HFC5-2040-B` | - | 15/15 | `checks/0.70.0/HFC5-2040-B.txt` |
+   | `HFC5-2040-S` | - | 15/15 | `checks/0.70.0/HFC5-2040-S.txt` |
+   | `HFC5-2060-B` | - | 15/15 | `checks/0.70.0/HFC5-2060-B.txt` |
+   | `HFC5-2060-S` | - | 15/15 | `checks/0.70.0/HFC5-2060-S.txt` |
+   | `HFC5-4040-B` | - | 15/15 | `checks/0.70.0/HFC5-4040-B.txt` |
+   | `HFC5-4040-S` | - | 15/15 | `checks/0.70.0/HFC5-4040-S.txt` |
+   | `HFC5-4060-B` | - | 15/15 | `checks/0.70.0/HFC5-4060-B.txt` |
+   | `HFC5-4060-S` | - | 15/15 | `checks/0.70.0/HFC5-4060-S.txt` |
+   | `HFC5-404020-B` | - | 19/19 | `checks/0.70.0/HFC5-404020-B.txt` |
+   | `HFC5-404020-S` | - | 19/19 | `checks/0.70.0/HFC5-404020-S.txt` |
+   | `HFC5-2525-B` | - | 15/15 | `checks/0.70.0/HFC5-2525-B.txt` |
+   | `HFC5-2525-S` | - | 15/15 | `checks/0.70.0/HFC5-2525-S.txt` |
+   | `HFC5-2550-B` | - | 15/15 | `checks/0.70.0/HFC5-2550-B.txt` |
+   | `HFC5-2550-S` | - | 15/15 | `checks/0.70.0/HFC5-2550-S.txt` |
+   | `HFC30A5-B` | - | 17/17 | `checks/0.70.0/HFC30A5-B.txt` |
+   | `HFC30A5-S` | - | 17/17 | `checks/0.70.0/HFC30A5-S.txt` |
+   | `HFC45A5-B` | - | 16/16 | `checks/0.70.0/HFC45A5-B.txt` |
+   | `HFC45A5-S` | - | 16/16 | `checks/0.70.0/HFC45A5-S.txt` |
+   | `HFC60A5-B` | - | 17/17 | `checks/0.70.0/HFC60A5-B.txt` |
+   | `HFC60A5-S` | - | 17/17 | `checks/0.70.0/HFC60A5-S.txt` |
+   | `HFCR5-2020-B` | - | 15/15 | `checks/0.70.0/HFCR5-2020-B.txt` |
+   | `HFCR5-2020-S` | - | 15/15 | `checks/0.70.0/HFCR5-2020-S.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

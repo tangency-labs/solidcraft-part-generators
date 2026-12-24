@@ -34,4 +34,5 @@ PASS      Bearing 2: first face from the left end face        spec       5.8  go
 GAP       tooth grooves                                       spec not printed  got          -           [S1 2019 US p.1425] not modeled: plain cylinder at O.D.
 GAP       flange thickness and lean                           spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing  spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
-32/32 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         3  got          3           [S1 p.1424-1425] both sides bearing type: through bore of the body plus the bores of the two bearings
+33/33 passed, 3 declared gaps (GAP rows: shown, not counted)

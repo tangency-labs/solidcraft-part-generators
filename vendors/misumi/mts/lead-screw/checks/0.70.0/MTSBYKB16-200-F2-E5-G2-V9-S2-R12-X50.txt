@@ -1,0 +1,29 @@
+== MTSBYKB16-200-F2-E5-G2-V9-S2-R12-X50
+PASS      one closed screw body                        spec         1  got          1           [S1 2019 US p.826]
+PASS      left end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.826]
+PASS      L, end face to end face, all steps included  spec       200  got   200.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Y)                     spec        16  got    16.0000  +-0.002  [S1 2019 US p.826]
+PASS      D across the threads (Z)                     spec        16  got    16.0000  +-0.002  [S1 2019 US p.826]
+PASS      flat faces across the axis                   spec         5  got          5           [S1 2019 US p.826] the two end faces and every shoulder
+PASS      other flat faces                             spec         0  got          0           [S1 2019 US p.826] no flat, slot or keyway
+PASS      every cylinder is on the axis                spec       yes  got        yes           [S1 2019 US p.826] no cross hole or keyway
+PASS      no center hole or tapped hole                spec       yes  got        yes           [S1 2019 US p.826] one circle on each end face
+PASS      F, left: length of E                         spec         2  got     2.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      E diameter, left (F)                         spec         5  got     5.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      G, left: length of V                         spec         2  got     2.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      V diameter, left (G)                         spec         9  got     9.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      thread, middle                               spec       194  got   194.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      D diameter, middle (thread)                  spec        16  got    16.0000  +-0.002  [S1 2019 US p.826] crest of the thread
+PASS      S, right: length of R                        spec         2  got     2.0000  +-0.002  [S1 2019 US p.826] flat face to flat face, from the left end
+PASS      R diameter, right (S)                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.826] h7 is not modeled
+PASS      R0.3 at the foot of E, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of V, left                  spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      R0.3 at the foot of R, right                 spec       yes  got        yes           [S1 2019 US p.826] the corner with the next larger section
+PASS      volume of the nominal shape                  spec  3.94e+04  got 39400.3155  +-0.394003 [S1 2019 US p.826] derived from the printed values; mm3
+PASS      part number                                  spec MTSBYKB16-200-F2-E5-G2-V9-S2-R12-X50  got MTSBYKB16-200-F2-E5-G2-V9-S2-R12-X50           [-]
+PASS      hand, pitch and extent of the thread         spec D 16 mm, pitch 3 mm, left-hand from x = 4 to 54 mm, right-hand from x = 84 to 198 mm  got D 16 mm, pitch 3 mm, left-hand from x = 4 to 54 mm, right-hand from x = 84 to 198 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
+GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
+GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
+GAP       30 mm between the threads                    spec      D h7  got          -           [S1 2019 US p.826] same diameter as the threads, so it cannot be told apart on the solid; in the description
+PASS      number of holes, counted on the page         spec         0  got          0           [S1 p.826-827] solid stepped threaded shaft; no tapping or other hole in the offered codes
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

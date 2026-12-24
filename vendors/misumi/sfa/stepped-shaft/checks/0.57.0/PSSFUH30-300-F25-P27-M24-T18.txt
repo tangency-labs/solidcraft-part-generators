@@ -31,4 +31,5 @@ PASS      volume                                   spec 1.951e+05  got 195114.10
 GAP       D h5 upper limit                         spec        30  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       D h5 lower limit                         spec     29.99  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       end chamfer C, at most                   spec         1  got          -           [S250 US p.250] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
-22/22 passed, 10 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec         2  got          2           [S250 p.250] one tapped hole in each stepped end
+23/23 passed, 10 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,32 @@
+== BTRM15
+PASS      closed bodies                                                                           spec Support bearing, Support housing  got Support bearing, Support housing           [S2 2019 US p.802]
+PASS      threads in the part                                                                     spec         0  got          0           [S2 2019 US p.802]
+PASS      pilot end at x = 0                                                                      spec         0  got     0.0000  +-0.002  [S2 2019 US p.802]
+PASS      L, pilot end to the far face of the flange                                              spec        17  got    17.0000  +-0.002  [S2 2019 US p.802]
+PASS      D pilot from x = 0 to F                                                                 spec       yes  got        yes           [S2 2019 US p.802]
+PASS      F, mounting face of the flange                                                          spec         8  got     8.0000  +-0.002  [S2 2019 US p.802]
+PASS      H flange                                                                                spec         9  got     9.0000  +-0.002  [S2 2019 US p.802]
+PASS      B width                                                                                 spec        52  got    52.0000  +-0.002  [S2 2019 US p.802]
+PASS      B/2 about the axis, width                                                               spec       -26  got   -26.0000  +-0.002  [S2 2019 US p.802]
+PASS      B height                                                                                spec        52  got    52.0000  +-0.002  [S2 2019 US p.802]
+PASS      B/2 about the axis, height                                                              spec       -26  got   -26.0000  +-0.002  [S2 2019 US p.802]
+PASS      A corners                                                                               spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y +, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y +, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y -, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y -, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y +, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y +, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y -, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S2 2019 US p.802]
+PASS      hole at y -, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S2 2019 US p.802]
+PASS      V bore through the whole length                                                         spec       yes  got        yes           [S2 2019 US p.802]
+PASS      groove walls in the V bore                                                              spec         2  got          2           [S2 2019 US p.802] a ring groove only where C is listed
+PASS      C, face at L to the deeper wall of the ring groove                                      spec         4  got     4.0000  +-0.002  [S2 2019 US p.802]
+PASS      d bore of the bearing                                                                   spec        15  got    15.0000  +-0.002  [S2 2019 US p.802]
+PASS      V, outer diameter of the bearing                                                        spec        32  got    32.0000  +-0.002  [S2 2019 US p.802]
+GAP       width and depth of the ring groove                                                      spec not printed  got          -           [S2 2019 US p.802] appearance, approximate; never checked
+GAP       bearing width, seal, cover, collar and nut sizes                                        spec not printed  got          -           [S2 2019 US p.802] appearance, approximate; never checked
+GAP       tolerances and finishes                                                                 spec    g6, H7  got          -           [S2 2019 US p.802] nominal values only; never checked
+GAP       material and surface                                                                    spec 1045 carbon steel; electroless nickel plating  got          -           [S2 2019 US p.802] stated as printed; never checked
+PASS      number of holes, counted on the page                                                    spec         6  got          6           [S2 p.802] support side: housing bearing seat, four counterbored mounting holes, bearing bore; retaining rings not counted
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

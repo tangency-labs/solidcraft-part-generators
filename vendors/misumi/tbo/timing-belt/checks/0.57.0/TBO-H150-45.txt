@@ -7,4 +7,5 @@ PASS      overall length, teeth x pitch (X)                 spec     571.5  got 
 PASS      H total thickness (Y)                             spec       4.3  got     4.3000  +-0.005  [S1 2019 US p.1445]
 PASS      belt width (Z)                                    spec      38.1  got    38.1000  +-0.005  [S1 2019 US p.1445]
 GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1445] appearance, approximate; never checked
-7/7 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page              spec         0  got          0           [S1 p.1444-1445] open end or joined toothed belt, no holes
+8/8 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/release [--out DIR] [--tag TAG] [--commit SHA] [--keep]: pack the parts-library release described in library.toml.
+"""tools/release [--out DIR] [--tag TAG] [--commit SHA] [--keep] [--jobs N]: pack the parts-library release described in library.toml.
 
 For every generator at the Checked level or above, every valid code in its codes.txt is inserted with SolidCraft's generator.insert
 of the generator's design (its model built from the recipe, solidcraft-cli SC_VER) into a native design (.sc) and a STEP file, and
@@ -23,11 +23,11 @@ The listing in the parts index (runtime/index_listing.py), instead of packing:
   --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
   --open-index-pr FILE    move the listing to the manifest FILE (the release's <library>.json): a new commit on the ONE open
                           listing pull request (it keeps its number and review), or a new pull request if none is open"""
-import argparse, contextlib, hashlib, io, json, os, re, shlex, shutil, subprocess, sys, tomllib
+import argparse, hashlib, json, os, re, shlex, shutil, subprocess, sys, tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, sc, model, card
+from runtime import registry, provenance, sc, model, card, release_build
 from runtime.schema import validate
 from runtime.archive import source_epoch, write_zip
 
@@ -44,7 +44,10 @@ ap.add_argument("--commit")
 ap.add_argument("--keep", action="store_true", help="keep the unpacked folder next to the zip")
 ap.add_argument("--check-index", action="store_true", help="check the parts index lists the newest release (or a PR does)")
 ap.add_argument("--open-index-pr", metavar="MANIFEST", help="update the open parts index listing pull request (or open one) for this release manifest")
+ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, metavar="N", help="parts built at the same time (default: one per CPU)")
 a = ap.parse_args()
+if a.jobs < 1:
+    ap.error("--jobs must be at least 1")
 
 if a.notes:
     from runtime.release_notes import render
@@ -99,6 +102,7 @@ def workshop():
     return _workshop
 
 _workshop = None
+MAX_ASSET = 2 * 1024**3          # GitHub's limit for one release file, and the parts index's (scripts/check.py)
 GENERATORS = "Generators"        # <folder>/Generators/<id>/: one generator package each
 PACKAGE_EXTS = {".toml", ".rhai", ".csv"}   # allowed only inside a package folder
 problems: list[str] = []
@@ -112,28 +116,12 @@ for g in registry.generators():
     gdir = top / vendor_name(g) / folder_name(g)
     gdir.mkdir(parents=True, exist_ok=True)
     n = 0
-    for c in g.codes():
-        if not c.valid:
-            continue
-        opts = sorted(k for k, v in c.opts.items() if v is True)
-        fname = sc.slug(c.code) + "".join(f" ({o})" for o in opts)
-        try:
-            part = g.parse(c.code, **c.opts)
-            step = work / (c.name + ".step")
-            path, _ = g.insert(c.code, work, c.name, step)
-            body = model.first_body(path, work)
-            with contextlib.redirect_stdout(io.StringIO()) as buf:
-                R = model.spec_check(g, part, path, work, body, c.code)
-                ok = R.print()
-        except (ValueError, SystemExit, model.ModelError) as ex:
-            problems.append(f"{g.id} {c.code}: {ex}"); continue
-        last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
-        if not ok:
-            problems.append(f"{g.id} {c.code}: spec check fails on the built design ({last})"); continue
-        shutil.copyfile(path, gdir / (fname + ".sc"))
-        shutil.copyfile(step, gdir / (fname + ".step"))
-        n += 1
-        print(f"PACK  {c.code} {' '.join(opts)}  {last}")
+    for ok, line in release_build.pack(g, gdir, work, a.jobs):
+        if ok:
+            n += 1
+            print(line, flush=True)
+        else:
+            problems.append(line)
     shutil.copyfile(g.dir / "PROVENANCE.md", gdir / "README.md")
     if (g.dir / "preview.png").exists():
         shutil.copyfile(g.dir / "preview.png", gdir / "preview.png")
@@ -205,6 +193,8 @@ for p in files:
 directories.add(lib["folder"] + "/")
 write_zip(zpath, {p.relative_to(stage).as_posix(): p.read_bytes() for p in files},
           source_epoch(), directories)
+if zpath.stat().st_size >= MAX_ASSET:
+    raise SystemExit(f"{asset} is {zpath.stat().st_size} bytes; GitHub and the parts index take less than {MAX_ASSET}")
 digest = hashlib.sha256(zpath.read_bytes()).hexdigest()
 (out / (asset + ".sha256")).write_text(f"{digest}  {asset}\n")
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -56,56 +56,56 @@ Sources hash: `sha256:505f11c7f31f499e83faebd6c44865f6dd488eb80d8b18123be8e03a4e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1300 of 1300 dimension rows match, over 45 codes.
+   - SolidCraft 0.70.0: 1345 of 1345 dimension rows match, over 45 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `C-BRW6` | - | 30/30 | `checks/0.69.1/C-BRW6.txt` |
-   | `C-BRW8S` | - | 30/30 | `checks/0.69.1/C-BRW8S.txt` |
-   | `C-BRW8` | - | 30/30 | `checks/0.69.1/C-BRW8.txt` |
-   | `C-BRW10S` | - | 30/30 | `checks/0.69.1/C-BRW10S.txt` |
-   | `C-BRW10` | - | 30/30 | `checks/0.69.1/C-BRW10.txt` |
-   | `C-BRW12` | - | 30/30 | `checks/0.69.1/C-BRW12.txt` |
-   | `C-BRW6-SET` | - | 53/53 | `checks/0.69.1/C-BRW6-SET.txt` |
-   | `C-BRW8S-SET` | - | 53/53 | `checks/0.69.1/C-BRW8S-SET.txt` |
-   | `C-BRW8-SET` | - | 53/53 | `checks/0.69.1/C-BRW8-SET.txt` |
-   | `C-BRW10S-SET` | - | 53/53 | `checks/0.69.1/C-BRW10S-SET.txt` |
-   | `C-BRW10-SET` | - | 53/53 | `checks/0.69.1/C-BRW10-SET.txt` |
-   | `C-BRW12-SET` | - | 53/53 | `checks/0.69.1/C-BRW12-SET.txt` |
-   | `C-BUR6` | - | 24/24 | `checks/0.69.1/C-BUR6.txt` |
-   | `C-BUR10` | - | 24/24 | `checks/0.69.1/C-BUR10.txt` |
-   | `C-BUR12` | - | 24/24 | `checks/0.69.1/C-BUR12.txt` |
-   | `C-BUR15` | - | 24/24 | `checks/0.69.1/C-BUR15.txt` |
-   | `C-BUR20` | - | 24/24 | `checks/0.69.1/C-BUR20.txt` |
-   | `BUR6` | - | 24/24 | `checks/0.69.1/BUR6.txt` |
-   | `BUR10` | - | 24/24 | `checks/0.69.1/BUR10.txt` |
-   | `BUR12` | - | 24/24 | `checks/0.69.1/BUR12.txt` |
-   | `BUR15` | - | 24/24 | `checks/0.69.1/BUR15.txt` |
-   | `BUR20` | - | 24/24 | `checks/0.69.1/BUR20.txt` |
-   | `BUR25` | - | 24/24 | `checks/0.69.1/BUR25.txt` |
-   | `BURM6` | - | 24/24 | `checks/0.69.1/BURM6.txt` |
-   | `BURM10` | - | 24/24 | `checks/0.69.1/BURM10.txt` |
-   | `BURM12` | - | 24/24 | `checks/0.69.1/BURM12.txt` |
-   | `BURM15` | - | 24/24 | `checks/0.69.1/BURM15.txt` |
-   | `BURM20` | - | 24/24 | `checks/0.69.1/BURM20.txt` |
-   | `BURM25` | - | 24/24 | `checks/0.69.1/BURM25.txt` |
-   | `BURR6` | - | 24/24 | `checks/0.69.1/BURR6.txt` |
-   | `BURR10` | - | 24/24 | `checks/0.69.1/BURR10.txt` |
-   | `BURR12` | - | 24/24 | `checks/0.69.1/BURR12.txt` |
-   | `BURR15` | - | 24/24 | `checks/0.69.1/BURR15.txt` |
-   | `BURR20` | - | 24/24 | `checks/0.69.1/BURR20.txt` |
-   | `BURR25` | - | 24/24 | `checks/0.69.1/BURR25.txt` |
-   | `BTR6` | - | 25/25 | `checks/0.69.1/BTR6.txt` |
-   | `BTR10` | - | 25/25 | `checks/0.69.1/BTR10.txt` |
-   | `BTR12` | - | 25/25 | `checks/0.69.1/BTR12.txt` |
-   | `BTR15` | - | 25/25 | `checks/0.69.1/BTR15.txt` |
-   | `BTR20` | - | 25/25 | `checks/0.69.1/BTR20.txt` |
-   | `BTRM6` | - | 25/25 | `checks/0.69.1/BTRM6.txt` |
-   | `BTRM10` | - | 25/25 | `checks/0.69.1/BTRM10.txt` |
-   | `BTRM12` | - | 25/25 | `checks/0.69.1/BTRM12.txt` |
-   | `BTRM15` | - | 25/25 | `checks/0.69.1/BTRM15.txt` |
-   | `BTRM20` | - | 25/25 | `checks/0.69.1/BTRM20.txt` |
+   | `C-BRW6` | - | 31/31 | `checks/0.70.0/C-BRW6.txt` |
+   | `C-BRW8S` | - | 31/31 | `checks/0.70.0/C-BRW8S.txt` |
+   | `C-BRW8` | - | 31/31 | `checks/0.70.0/C-BRW8.txt` |
+   | `C-BRW10S` | - | 31/31 | `checks/0.70.0/C-BRW10S.txt` |
+   | `C-BRW10` | - | 31/31 | `checks/0.70.0/C-BRW10.txt` |
+   | `C-BRW12` | - | 31/31 | `checks/0.70.0/C-BRW12.txt` |
+   | `C-BRW6-SET` | - | 54/54 | `checks/0.70.0/C-BRW6-SET.txt` |
+   | `C-BRW8S-SET` | - | 54/54 | `checks/0.70.0/C-BRW8S-SET.txt` |
+   | `C-BRW8-SET` | - | 54/54 | `checks/0.70.0/C-BRW8-SET.txt` |
+   | `C-BRW10S-SET` | - | 54/54 | `checks/0.70.0/C-BRW10S-SET.txt` |
+   | `C-BRW10-SET` | - | 54/54 | `checks/0.70.0/C-BRW10-SET.txt` |
+   | `C-BRW12-SET` | - | 54/54 | `checks/0.70.0/C-BRW12-SET.txt` |
+   | `C-BUR6` | - | 25/25 | `checks/0.70.0/C-BUR6.txt` |
+   | `C-BUR10` | - | 25/25 | `checks/0.70.0/C-BUR10.txt` |
+   | `C-BUR12` | - | 25/25 | `checks/0.70.0/C-BUR12.txt` |
+   | `C-BUR15` | - | 25/25 | `checks/0.70.0/C-BUR15.txt` |
+   | `C-BUR20` | - | 25/25 | `checks/0.70.0/C-BUR20.txt` |
+   | `BUR6` | - | 25/25 | `checks/0.70.0/BUR6.txt` |
+   | `BUR10` | - | 25/25 | `checks/0.70.0/BUR10.txt` |
+   | `BUR12` | - | 25/25 | `checks/0.70.0/BUR12.txt` |
+   | `BUR15` | - | 25/25 | `checks/0.70.0/BUR15.txt` |
+   | `BUR20` | - | 25/25 | `checks/0.70.0/BUR20.txt` |
+   | `BUR25` | - | 25/25 | `checks/0.70.0/BUR25.txt` |
+   | `BURM6` | - | 25/25 | `checks/0.70.0/BURM6.txt` |
+   | `BURM10` | - | 25/25 | `checks/0.70.0/BURM10.txt` |
+   | `BURM12` | - | 25/25 | `checks/0.70.0/BURM12.txt` |
+   | `BURM15` | - | 25/25 | `checks/0.70.0/BURM15.txt` |
+   | `BURM20` | - | 25/25 | `checks/0.70.0/BURM20.txt` |
+   | `BURM25` | - | 25/25 | `checks/0.70.0/BURM25.txt` |
+   | `BURR6` | - | 25/25 | `checks/0.70.0/BURR6.txt` |
+   | `BURR10` | - | 25/25 | `checks/0.70.0/BURR10.txt` |
+   | `BURR12` | - | 25/25 | `checks/0.70.0/BURR12.txt` |
+   | `BURR15` | - | 25/25 | `checks/0.70.0/BURR15.txt` |
+   | `BURR20` | - | 25/25 | `checks/0.70.0/BURR20.txt` |
+   | `BURR25` | - | 25/25 | `checks/0.70.0/BURR25.txt` |
+   | `BTR6` | - | 26/26 | `checks/0.70.0/BTR6.txt` |
+   | `BTR10` | - | 26/26 | `checks/0.70.0/BTR10.txt` |
+   | `BTR12` | - | 26/26 | `checks/0.70.0/BTR12.txt` |
+   | `BTR15` | - | 26/26 | `checks/0.70.0/BTR15.txt` |
+   | `BTR20` | - | 26/26 | `checks/0.70.0/BTR20.txt` |
+   | `BTRM6` | - | 26/26 | `checks/0.70.0/BTRM6.txt` |
+   | `BTRM10` | - | 26/26 | `checks/0.70.0/BTRM10.txt` |
+   | `BTRM12` | - | 26/26 | `checks/0.70.0/BTRM12.txt` |
+   | `BTRM15` | - | 26/26 | `checks/0.70.0/BTRM15.txt` |
+   | `BTRM20` | - | 26/26 | `checks/0.70.0/BTRM20.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 

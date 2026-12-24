@@ -15,4 +15,5 @@ PASS      access hole Z: ends one wall (2.3 mm) behind its face  spec       yes 
 GAP       hole positions                                         spec not printed  got          -           [S1 2019 US p.2703] appearance, approximate or a separate item; never checked
 GAP       hollow inside, corner pocket and feet                  spec not printed  got          -           [S1 2019 US p.2703] appearance, approximate or a separate item; never checked
 GAP       cap and screws                                         spec not printed  got          -           [S1 2019 US p.2703] appearance, approximate or a separate item; never checked
-13/13 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         5  got          5           [S1 p.2703] three 5.1 screw holes plus the two 10 access bores in the opposite walls, one per wall
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

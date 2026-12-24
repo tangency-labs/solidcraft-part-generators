@@ -1,11 +1,12 @@
 == TUN124L-100
-PASS      one closed belt body                 spec         1  got          1           [S1 2019 US p.1435]
-PASS      length starts at x = 0               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
-PASS      thickness starts at y = 0            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
-PASS      width starts at z = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
-PASS      L belt circumference length (X)      spec     314.3  got   314.3300  +-0.005  [S1 2019 US p.1435] straight strip of the printed length
-PASS      H total thickness (Y)                spec      3.61  got     3.6100  +-0.005  [S1 2019 US p.1435]
-PASS      nominal width (Z)                    spec      25.4  got    25.4000  +-0.005  [S1 2019 US p.1435]
-PASS      length is the printed teeth x pitch  spec       yes  got        yes           [S1 2019 US p.1435] 33 teeth x pitch 9.525
-GAP       teeth, tooth profile and the loop    spec not modeled  got          -           [S1 2019 US p.1435] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      one closed belt body                  spec         1  got          1           [S1 2019 US p.1435]
+PASS      length starts at x = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      thickness starts at y = 0             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      width starts at z = 0                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      L belt circumference length (X)       spec     314.3  got   314.3300  +-0.005  [S1 2019 US p.1435] straight strip of the printed length
+PASS      H total thickness (Y)                 spec      3.61  got     3.6100  +-0.005  [S1 2019 US p.1435]
+PASS      nominal width (Z)                     spec      25.4  got    25.4000  +-0.005  [S1 2019 US p.1435]
+PASS      length is the printed teeth x pitch   spec       yes  got        yes           [S1 2019 US p.1435] 33 teeth x pitch 9.525
+GAP       teeth, tooth profile and the loop     spec not modeled  got          -           [S1 2019 US p.1435] appearance, approximate; never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.1434-1435] endless toothed belt, no holes
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

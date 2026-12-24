@@ -48,4 +48,5 @@ PASS      Bearing 2: bore at x = 11                                        spec 
 PASS      retaining ring in the groove at 2 + (B x 2)                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.971]
 GAP       retaining ring: thickness, diameters and opening                 spec not printed  got          -           [S1 2019 US p.971] appearance; never checked
 GAP       balls, cages, shields, seals and edge radii of the bearings      spec not printed  got          -           [S1 2019 US p.971] appearance; never checked
-46/46 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec         8  got          -           [S1 p.971] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+46/46 passed, 4 declared gaps (GAP rows: shown, not counted)

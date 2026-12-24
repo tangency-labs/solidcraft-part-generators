@@ -1,0 +1,20 @@
+== CSTUN50B-R
+PASS      one closed caster body                                spec         1  got          1           [S1 2019 US p.3141]
+PASS      H mounting face to wheel bottom                       spec        74  got    74.0000  +-0.01   [S1 2019 US p.3141]
+PASS      D wheel diameter                                      spec        50  got    50.0000  +-0.01   [S1 2019 US p.3141]
+PASS      E wheel axle behind the swivel axis (x = -E, signed)  spec       -27  got   -27.0000  +-0.01   [S1 2019 US p.3141] the wheel trails toward -X
+PASS      wheel axle below the mounting face (H - D/2)          spec       -49  got   -49.0000  +-0.01   [S1 2019 US p.3141]
+PASS      B wheel width                                         spec        28  got    28.0000  +-0.01   [S1 2019 US p.3141] between the two side faces of the wheel
+PASS      wheel centered in the fork (y)                        spec         0  got     0.0000  +-0.01   [S1 2019 US p.3141]
+PASS      l stud length above the mounting face                 spec        40  got    40.0000  +-0.01   [S1 2019 US p.3141]
+PASS      M stud diameter                                       spec        16  got    16.0000  +-0.01   [S1 2019 US p.3141]
+PASS      b across the hexagon flats (Y)                        spec        23  got    23.0000  +-0.01   [S1 2019 US p.3141] two flats face +Y and -Y
+PASS      hexagon across corners (X)                            spec     26.56  got    26.5581  +-0.01   [S1 2019 US p.3141]
+PASS      t hexagon height                                      spec       4.8  got     4.8000  +-0.01   [S1 2019 US p.3141]
+PASS      one M16 thread on the stud                            spec         1  got          1           [S1 2019 US p.3141] coarse pitch
+PASS      thread reaches the stud tip                           spec        40  got    40.0000  +-0.01   [S1 2019 US p.3141]
+GAP       thread length                                         spec not printed  got          -           [S1 2019 US p.3141] appearance, scaled from the drawing; never checked
+PASS      no brake lever                                        spec       yes  got        yes           [S1 2019 US p.3141] the same reach to +Y and -Y
+GAP       r swivel radius                                       spec        53  got          -           [S1 2019 US p.3141] stated as text, not shape
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.3141] threaded stem mount, no plate holes; the wheel axle fills its bore
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

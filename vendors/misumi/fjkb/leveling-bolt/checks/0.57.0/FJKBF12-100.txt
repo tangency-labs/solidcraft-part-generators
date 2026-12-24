@@ -26,4 +26,5 @@ GAP       (e) across the corners of the nut                               spec  
 GAP       place of the loose nut on the thread                            spec no dimension  got          -           [S1 2019 US p.3181] DECLARED GAP: appearance, approximate; never checked
 GAP       nut chamfers and thread end rounds                              spec   no size  got          -           [S1 2019 US p.3181] DECLARED GAP: drawn without a size, left out; never checked
 GAP       load capacity and mass                                          spec 23.6 kN, 75 g  got          -           [S1 2019 US p.3181] DECLARED GAP: not geometry; never checked
-20/20 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         1  got          1           [S1 p.3181] the bore of the loose nut, its own body, filled by the thread; the bolt is solid
+21/21 passed, 7 declared gaps (GAP rows: shown, not counted)

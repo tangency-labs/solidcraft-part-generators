@@ -13,4 +13,5 @@ PASS      P bore                                          spec        10  got   
 PASS      t keyway floor above the bore center line (+Y)  spec       6.4  got     6.4000  +-0.0001 [S1 2019 US p.1480]
 PASS      b keyway width                                  spec         3  got     3.0000  +-0.0001 [S1 2019 US p.1480]
 PASS      no tapped hole                                  spec         0  got          0           [S1 2019 US p.1480]
-14/14 passed
+PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.1480] shaft bore only, no tapped hole in this type and shape
+15/15 passed

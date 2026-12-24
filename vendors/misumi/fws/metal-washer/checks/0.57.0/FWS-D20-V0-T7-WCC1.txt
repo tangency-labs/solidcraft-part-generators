@@ -12,4 +12,5 @@ PASS      chamfer depth on the outer diameter, top face     spec       yes  got 
 PASS      outer diameter on the bottom face                 spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      chamfer depth on the outer diameter, bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      no hole                                           spec       yes  got        yes           [S1 2019 US p.2310] V0 is no hole machining
-13/13 passed
+PASS      number of holes, counted on the page              spec         0  got          0           [S1 p.2310] V0 means no hole machining: a solid disc
+14/14 passed

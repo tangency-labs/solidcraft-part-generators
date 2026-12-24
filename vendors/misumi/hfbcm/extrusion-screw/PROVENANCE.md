@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -51,103 +51,103 @@ Sources hash: `sha256:5a5a220a5e78064c573be19be6ff5ae51aef57c75844f8c5e6027a450d
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1330 of 1330 dimension rows match, over 92 codes.
+   - SolidCraft 0.70.0: 1422 of 1422 dimension rows match, over 92 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HFBCM3-6` | - | 18/18 | `checks/0.69.1/HFBCM3-6.txt` |
-   | `HFBCM3-10` | - | 18/18 | `checks/0.69.1/HFBCM3-10.txt` |
-   | `HFBCM3-12` | - | 18/18 | `checks/0.69.1/HFBCM3-12.txt` |
-   | `HFBCM4-6` | - | 18/18 | `checks/0.69.1/HFBCM4-6.txt` |
-   | `HFBCM4-10` | - | 18/18 | `checks/0.69.1/HFBCM4-10.txt` |
-   | `HFBCM4-12` | - | 18/18 | `checks/0.69.1/HFBCM4-12.txt` |
-   | `HFBCM5-6` | - | 18/18 | `checks/0.69.1/HFBCM5-6.txt` |
-   | `HFBCM5-15` | - | 18/18 | `checks/0.69.1/HFBCM5-15.txt` |
-   | `HFBCM5-40` | - | 18/18 | `checks/0.69.1/HFBCM5-40.txt` |
-   | `HFBCM6-8` | - | 18/18 | `checks/0.69.1/HFBCM6-8.txt` |
-   | `HFBCM6-12` | - | 18/18 | `checks/0.69.1/HFBCM6-12.txt` |
-   | `HFBCM6-20` | - | 18/18 | `checks/0.69.1/HFBCM6-20.txt` |
-   | `HFBCM8-12` | - | 18/18 | `checks/0.69.1/HFBCM8-12.txt` |
-   | `HFBCM8-16` | - | 18/18 | `checks/0.69.1/HFBCM8-16.txt` |
-   | `HFBCM8-20` | - | 18/18 | `checks/0.69.1/HFBCM8-20.txt` |
-   | `HFBCM10-16` | - | 18/18 | `checks/0.69.1/HFBCM10-16.txt` |
-   | `HFBCM10-18` | - | 18/18 | `checks/0.69.1/HFBCM10-18.txt` |
-   | `SHFBS3-8` | - | 18/18 | `checks/0.69.1/SHFBS3-8.txt` |
-   | `SHFBS3-10` | - | 18/18 | `checks/0.69.1/SHFBS3-10.txt` |
-   | `SHFBS3-12` | - | 18/18 | `checks/0.69.1/SHFBS3-12.txt` |
-   | `SHFBS4-6` | - | 18/18 | `checks/0.69.1/SHFBS4-6.txt` |
-   | `SHFBS4-10` | - | 18/18 | `checks/0.69.1/SHFBS4-10.txt` |
-   | `SHFBS4-12` | - | 18/18 | `checks/0.69.1/SHFBS4-12.txt` |
-   | `SHFBS5-6` | - | 18/18 | `checks/0.69.1/SHFBS5-6.txt` |
-   | `SHFBS5-15` | - | 18/18 | `checks/0.69.1/SHFBS5-15.txt` |
-   | `SHFBS5-45` | - | 18/18 | `checks/0.69.1/SHFBS5-45.txt` |
-   | `SHFBS6-8` | - | 18/18 | `checks/0.69.1/SHFBS6-8.txt` |
-   | `SHFBS6-12` | - | 18/18 | `checks/0.69.1/SHFBS6-12.txt` |
-   | `SHFBS6-20` | - | 18/18 | `checks/0.69.1/SHFBS6-20.txt` |
-   | `SHFBS8-12` | - | 18/18 | `checks/0.69.1/SHFBS8-12.txt` |
-   | `SHFBS8-16` | - | 18/18 | `checks/0.69.1/SHFBS8-16.txt` |
-   | `SHFBS8-20` | - | 18/18 | `checks/0.69.1/SHFBS8-20.txt` |
-   | `SHFBS10-16` | - | 18/18 | `checks/0.69.1/SHFBS10-16.txt` |
-   | `SHFBS12-20` | - | 18/18 | `checks/0.69.1/SHFBS12-20.txt` |
-   | `HFBMB3-12` | - | 18/18 | `checks/0.69.1/HFBMB3-12.txt` |
-   | `HFBMB4-10` | - | 18/18 | `checks/0.69.1/HFBMB4-10.txt` |
-   | `HFBMB4-12` | - | 18/18 | `checks/0.69.1/HFBMB4-12.txt` |
-   | `HFBMB5-8` | - | 18/18 | `checks/0.69.1/HFBMB5-8.txt` |
-   | `HFBMB5-12` | - | 18/18 | `checks/0.69.1/HFBMB5-12.txt` |
-   | `HFBMB5-20` | - | 18/18 | `checks/0.69.1/HFBMB5-20.txt` |
-   | `HFBMB6-8` | - | 18/18 | `checks/0.69.1/HFBMB6-8.txt` |
-   | `HFBMB6-12` | - | 18/18 | `checks/0.69.1/HFBMB6-12.txt` |
-   | `HFBMB6-20` | - | 18/18 | `checks/0.69.1/HFBMB6-20.txt` |
-   | `HFBMB8-12` | - | 18/18 | `checks/0.69.1/HFBMB8-12.txt` |
-   | `HFBMB8-16` | - | 18/18 | `checks/0.69.1/HFBMB8-16.txt` |
-   | `HFBMB8-20` | - | 18/18 | `checks/0.69.1/HFBMB8-20.txt` |
-   | `HBCBM5-10` | - | 16/16 | `checks/0.69.1/HBCBM5-10.txt` |
-   | `HBCBM5-15` | - | 16/16 | `checks/0.69.1/HBCBM5-15.txt` |
-   | `HBCBM6-20` | - | 16/16 | `checks/0.69.1/HBCBM6-20.txt` |
-   | `HBCBM6-25` | - | 16/16 | `checks/0.69.1/HBCBM6-25.txt` |
-   | `HBCBM8-20` | - | 16/16 | `checks/0.69.1/HBCBM8-20.txt` |
-   | `HBCBM8-25` | - | 16/16 | `checks/0.69.1/HBCBM8-25.txt` |
-   | `HBCBM8-35` | - | 16/16 | `checks/0.69.1/HBCBM8-35.txt` |
-   | `SBCB4-12` | - | 16/16 | `checks/0.69.1/SBCB4-12.txt` |
-   | `SBCB6-25` | - | 16/16 | `checks/0.69.1/SBCB6-25.txt` |
-   | `SBCB8-25` | - | 16/16 | `checks/0.69.1/SBCB8-25.txt` |
-   | `SBCB8-35` | - | 16/16 | `checks/0.69.1/SBCB8-35.txt` |
-   | `SBCB10-30` | - | 16/16 | `checks/0.69.1/SBCB10-30.txt` |
-   | `SBCB12-35` | - | 16/16 | `checks/0.69.1/SBCB12-35.txt` |
-   | `HCBM3-6` | - | 8/8 | `checks/0.69.1/HCBM3-6.txt` |
-   | `HCBM4-5` | - | 8/8 | `checks/0.69.1/HCBM4-5.txt` |
-   | `HCBM4-10` | - | 8/8 | `checks/0.69.1/HCBM4-10.txt` |
-   | `HCBM4-12` | - | 8/8 | `checks/0.69.1/HCBM4-12.txt` |
-   | `HCBM5-8` | - | 8/8 | `checks/0.69.1/HCBM5-8.txt` |
-   | `HCBM5-15` | - | 8/8 | `checks/0.69.1/HCBM5-15.txt` |
-   | `HCBM5-35` | - | 8/8 | `checks/0.69.1/HCBM5-35.txt` |
-   | `HCBM6-10` | - | 8/8 | `checks/0.69.1/HCBM6-10.txt` |
-   | `HCBM6-12` | - | 8/8 | `checks/0.69.1/HCBM6-12.txt` |
-   | `HCBM6-15` | - | 8/8 | `checks/0.69.1/HCBM6-15.txt` |
-   | `SHCBM3-6` | - | 8/8 | `checks/0.69.1/SHCBM3-6.txt` |
-   | `SHCBM4-5` | - | 8/8 | `checks/0.69.1/SHCBM4-5.txt` |
-   | `SHCBM4-10` | - | 8/8 | `checks/0.69.1/SHCBM4-10.txt` |
-   | `SHCBM4-12` | - | 8/8 | `checks/0.69.1/SHCBM4-12.txt` |
-   | `SHCBM5-8` | - | 8/8 | `checks/0.69.1/SHCBM5-8.txt` |
-   | `SHCBM5-12` | - | 8/8 | `checks/0.69.1/SHCBM5-12.txt` |
-   | `SHCBM5-15` | - | 8/8 | `checks/0.69.1/SHCBM5-15.txt` |
-   | `SHCBM6-10` | - | 8/8 | `checks/0.69.1/SHCBM6-10.txt` |
-   | `SHCBM6-12` | - | 8/8 | `checks/0.69.1/SHCBM6-12.txt` |
-   | `HCBMB4-8` | - | 8/8 | `checks/0.69.1/HCBMB4-8.txt` |
-   | `HCBMB4-10` | - | 8/8 | `checks/0.69.1/HCBMB4-10.txt` |
-   | `HCBMB4-12` | - | 8/8 | `checks/0.69.1/HCBMB4-12.txt` |
-   | `HCBMB5-8` | - | 8/8 | `checks/0.69.1/HCBMB5-8.txt` |
-   | `HCBMB5-12` | - | 8/8 | `checks/0.69.1/HCBMB5-12.txt` |
-   | `HCBMB5-15` | - | 8/8 | `checks/0.69.1/HCBMB5-15.txt` |
-   | `HCBMB6-10` | - | 8/8 | `checks/0.69.1/HCBMB6-10.txt` |
-   | `HCBMB6-12` | - | 8/8 | `checks/0.69.1/HCBMB6-12.txt` |
-   | `HFBCM5-10-SET1` | - | 18/18 | `checks/0.69.1/HFBCM5-10-SET1.txt` |
-   | `SHFBS5-45-SET1` | - | 18/18 | `checks/0.69.1/SHFBS5-45-SET1.txt` |
-   | `HFBMB4-12-SET1` | - | 18/18 | `checks/0.69.1/HFBMB4-12-SET1.txt` |
-   | `HCBM5-35-SET1` | - | 8/8 | `checks/0.69.1/HCBM5-35-SET1.txt` |
-   | `HCBMB4-8-SET1` | - | 8/8 | `checks/0.69.1/HCBMB4-8-SET1.txt` |
-   | `SHCBM3-6-SET1` | - | 8/8 | `checks/0.69.1/SHCBM3-6-SET1.txt` |
+   | `HFBCM3-6` | - | 19/19 | `checks/0.70.0/HFBCM3-6.txt` |
+   | `HFBCM3-10` | - | 19/19 | `checks/0.70.0/HFBCM3-10.txt` |
+   | `HFBCM3-12` | - | 19/19 | `checks/0.70.0/HFBCM3-12.txt` |
+   | `HFBCM4-6` | - | 19/19 | `checks/0.70.0/HFBCM4-6.txt` |
+   | `HFBCM4-10` | - | 19/19 | `checks/0.70.0/HFBCM4-10.txt` |
+   | `HFBCM4-12` | - | 19/19 | `checks/0.70.0/HFBCM4-12.txt` |
+   | `HFBCM5-6` | - | 19/19 | `checks/0.70.0/HFBCM5-6.txt` |
+   | `HFBCM5-15` | - | 19/19 | `checks/0.70.0/HFBCM5-15.txt` |
+   | `HFBCM5-40` | - | 19/19 | `checks/0.70.0/HFBCM5-40.txt` |
+   | `HFBCM6-8` | - | 19/19 | `checks/0.70.0/HFBCM6-8.txt` |
+   | `HFBCM6-12` | - | 19/19 | `checks/0.70.0/HFBCM6-12.txt` |
+   | `HFBCM6-20` | - | 19/19 | `checks/0.70.0/HFBCM6-20.txt` |
+   | `HFBCM8-12` | - | 19/19 | `checks/0.70.0/HFBCM8-12.txt` |
+   | `HFBCM8-16` | - | 19/19 | `checks/0.70.0/HFBCM8-16.txt` |
+   | `HFBCM8-20` | - | 19/19 | `checks/0.70.0/HFBCM8-20.txt` |
+   | `HFBCM10-16` | - | 19/19 | `checks/0.70.0/HFBCM10-16.txt` |
+   | `HFBCM10-18` | - | 19/19 | `checks/0.70.0/HFBCM10-18.txt` |
+   | `SHFBS3-8` | - | 19/19 | `checks/0.70.0/SHFBS3-8.txt` |
+   | `SHFBS3-10` | - | 19/19 | `checks/0.70.0/SHFBS3-10.txt` |
+   | `SHFBS3-12` | - | 19/19 | `checks/0.70.0/SHFBS3-12.txt` |
+   | `SHFBS4-6` | - | 19/19 | `checks/0.70.0/SHFBS4-6.txt` |
+   | `SHFBS4-10` | - | 19/19 | `checks/0.70.0/SHFBS4-10.txt` |
+   | `SHFBS4-12` | - | 19/19 | `checks/0.70.0/SHFBS4-12.txt` |
+   | `SHFBS5-6` | - | 19/19 | `checks/0.70.0/SHFBS5-6.txt` |
+   | `SHFBS5-15` | - | 19/19 | `checks/0.70.0/SHFBS5-15.txt` |
+   | `SHFBS5-45` | - | 19/19 | `checks/0.70.0/SHFBS5-45.txt` |
+   | `SHFBS6-8` | - | 19/19 | `checks/0.70.0/SHFBS6-8.txt` |
+   | `SHFBS6-12` | - | 19/19 | `checks/0.70.0/SHFBS6-12.txt` |
+   | `SHFBS6-20` | - | 19/19 | `checks/0.70.0/SHFBS6-20.txt` |
+   | `SHFBS8-12` | - | 19/19 | `checks/0.70.0/SHFBS8-12.txt` |
+   | `SHFBS8-16` | - | 19/19 | `checks/0.70.0/SHFBS8-16.txt` |
+   | `SHFBS8-20` | - | 19/19 | `checks/0.70.0/SHFBS8-20.txt` |
+   | `SHFBS10-16` | - | 19/19 | `checks/0.70.0/SHFBS10-16.txt` |
+   | `SHFBS12-20` | - | 19/19 | `checks/0.70.0/SHFBS12-20.txt` |
+   | `HFBMB3-12` | - | 19/19 | `checks/0.70.0/HFBMB3-12.txt` |
+   | `HFBMB4-10` | - | 19/19 | `checks/0.70.0/HFBMB4-10.txt` |
+   | `HFBMB4-12` | - | 19/19 | `checks/0.70.0/HFBMB4-12.txt` |
+   | `HFBMB5-8` | - | 19/19 | `checks/0.70.0/HFBMB5-8.txt` |
+   | `HFBMB5-12` | - | 19/19 | `checks/0.70.0/HFBMB5-12.txt` |
+   | `HFBMB5-20` | - | 19/19 | `checks/0.70.0/HFBMB5-20.txt` |
+   | `HFBMB6-8` | - | 19/19 | `checks/0.70.0/HFBMB6-8.txt` |
+   | `HFBMB6-12` | - | 19/19 | `checks/0.70.0/HFBMB6-12.txt` |
+   | `HFBMB6-20` | - | 19/19 | `checks/0.70.0/HFBMB6-20.txt` |
+   | `HFBMB8-12` | - | 19/19 | `checks/0.70.0/HFBMB8-12.txt` |
+   | `HFBMB8-16` | - | 19/19 | `checks/0.70.0/HFBMB8-16.txt` |
+   | `HFBMB8-20` | - | 19/19 | `checks/0.70.0/HFBMB8-20.txt` |
+   | `HBCBM5-10` | - | 17/17 | `checks/0.70.0/HBCBM5-10.txt` |
+   | `HBCBM5-15` | - | 17/17 | `checks/0.70.0/HBCBM5-15.txt` |
+   | `HBCBM6-20` | - | 17/17 | `checks/0.70.0/HBCBM6-20.txt` |
+   | `HBCBM6-25` | - | 17/17 | `checks/0.70.0/HBCBM6-25.txt` |
+   | `HBCBM8-20` | - | 17/17 | `checks/0.70.0/HBCBM8-20.txt` |
+   | `HBCBM8-25` | - | 17/17 | `checks/0.70.0/HBCBM8-25.txt` |
+   | `HBCBM8-35` | - | 17/17 | `checks/0.70.0/HBCBM8-35.txt` |
+   | `SBCB4-12` | - | 17/17 | `checks/0.70.0/SBCB4-12.txt` |
+   | `SBCB6-25` | - | 17/17 | `checks/0.70.0/SBCB6-25.txt` |
+   | `SBCB8-25` | - | 17/17 | `checks/0.70.0/SBCB8-25.txt` |
+   | `SBCB8-35` | - | 17/17 | `checks/0.70.0/SBCB8-35.txt` |
+   | `SBCB10-30` | - | 17/17 | `checks/0.70.0/SBCB10-30.txt` |
+   | `SBCB12-35` | - | 17/17 | `checks/0.70.0/SBCB12-35.txt` |
+   | `HCBM3-6` | - | 9/9 | `checks/0.70.0/HCBM3-6.txt` |
+   | `HCBM4-5` | - | 9/9 | `checks/0.70.0/HCBM4-5.txt` |
+   | `HCBM4-10` | - | 9/9 | `checks/0.70.0/HCBM4-10.txt` |
+   | `HCBM4-12` | - | 9/9 | `checks/0.70.0/HCBM4-12.txt` |
+   | `HCBM5-8` | - | 9/9 | `checks/0.70.0/HCBM5-8.txt` |
+   | `HCBM5-15` | - | 9/9 | `checks/0.70.0/HCBM5-15.txt` |
+   | `HCBM5-35` | - | 9/9 | `checks/0.70.0/HCBM5-35.txt` |
+   | `HCBM6-10` | - | 9/9 | `checks/0.70.0/HCBM6-10.txt` |
+   | `HCBM6-12` | - | 9/9 | `checks/0.70.0/HCBM6-12.txt` |
+   | `HCBM6-15` | - | 9/9 | `checks/0.70.0/HCBM6-15.txt` |
+   | `SHCBM3-6` | - | 9/9 | `checks/0.70.0/SHCBM3-6.txt` |
+   | `SHCBM4-5` | - | 9/9 | `checks/0.70.0/SHCBM4-5.txt` |
+   | `SHCBM4-10` | - | 9/9 | `checks/0.70.0/SHCBM4-10.txt` |
+   | `SHCBM4-12` | - | 9/9 | `checks/0.70.0/SHCBM4-12.txt` |
+   | `SHCBM5-8` | - | 9/9 | `checks/0.70.0/SHCBM5-8.txt` |
+   | `SHCBM5-12` | - | 9/9 | `checks/0.70.0/SHCBM5-12.txt` |
+   | `SHCBM5-15` | - | 9/9 | `checks/0.70.0/SHCBM5-15.txt` |
+   | `SHCBM6-10` | - | 9/9 | `checks/0.70.0/SHCBM6-10.txt` |
+   | `SHCBM6-12` | - | 9/9 | `checks/0.70.0/SHCBM6-12.txt` |
+   | `HCBMB4-8` | - | 9/9 | `checks/0.70.0/HCBMB4-8.txt` |
+   | `HCBMB4-10` | - | 9/9 | `checks/0.70.0/HCBMB4-10.txt` |
+   | `HCBMB4-12` | - | 9/9 | `checks/0.70.0/HCBMB4-12.txt` |
+   | `HCBMB5-8` | - | 9/9 | `checks/0.70.0/HCBMB5-8.txt` |
+   | `HCBMB5-12` | - | 9/9 | `checks/0.70.0/HCBMB5-12.txt` |
+   | `HCBMB5-15` | - | 9/9 | `checks/0.70.0/HCBMB5-15.txt` |
+   | `HCBMB6-10` | - | 9/9 | `checks/0.70.0/HCBMB6-10.txt` |
+   | `HCBMB6-12` | - | 9/9 | `checks/0.70.0/HCBMB6-12.txt` |
+   | `HFBCM5-10-SET1` | - | 19/19 | `checks/0.70.0/HFBCM5-10-SET1.txt` |
+   | `SHFBS5-45-SET1` | - | 19/19 | `checks/0.70.0/SHFBS5-45-SET1.txt` |
+   | `HFBMB4-12-SET1` | - | 19/19 | `checks/0.70.0/HFBMB4-12-SET1.txt` |
+   | `HCBM5-35-SET1` | - | 9/9 | `checks/0.70.0/HCBM5-35-SET1.txt` |
+   | `HCBMB4-8-SET1` | - | 9/9 | `checks/0.70.0/HCBMB4-8-SET1.txt` |
+   | `SHCBM3-6-SET1` | - | 9/9 | `checks/0.70.0/SHCBM3-6-SET1.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 

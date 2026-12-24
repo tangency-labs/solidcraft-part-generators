@@ -1,0 +1,43 @@
+== SCNPA3-8
+PASS      D                                     spec      3.03  got     3.0300  +-0.0200001 [US334 2019 US p.334] Printed bounds 3.01 to 3.05 mm
+PASS      B                                     spec         8  got     8.0000  +-0.1    [US334 2019 US p.334] Printed bounds 7.9 to 8.1 mm
+PASS      D1                                    spec        16  got    16.0000  +-0.1    [US334 2019 US p.334] Printed bounds 15.9 to 16.1 mm
+PASS      W                                     spec         1  got     1.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 1.0 to 1.0 mm
+PASS      d negative                            spec       3.4  got     3.4000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.4 to 3.4 mm
+PASS      d positive                            spec       3.4  got     3.4000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.4 to 3.4 mm
+PASS      R negative                            spec         3  got     3.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.0 to 3.0 mm
+PASS      R positive                            spec         3  got     3.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.0 to 3.0 mm
+PASS      X negative                            spec       4.5  got     4.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 4.5 to 4.5 mm
+PASS      X positive                            spec       4.5  got     4.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 4.5 to 4.5 mm
+PASS      Y negative                            spec       2.2  got     2.2000  +-1e-07  [US334 2019 US p.334] Printed bounds 2.2 to 2.2 mm
+PASS      Y positive                            spec       2.2  got     2.2000  +-1e-07  [US334 2019 US p.334] Printed bounds 2.2 to 2.2 mm
+PASS      screw axial position negative         spec         4  got     4.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 4.0 to 4.0 mm
+PASS      screw axial position positive         spec         4  got     4.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 4.0 to 4.0 mm
+PASS      counterbore diameter negative         spec         6  got     6.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 6.0 to 6.0 mm
+PASS      counterbore diameter positive         spec         6  got     6.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 6.0 to 6.0 mm
+PASS      chamfer outer bottom negative radial  spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer bottom negative axial   spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer bottom positive radial  spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer bottom positive axial   spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer top negative radial     spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer top negative axial      spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer top positive radial     spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer outer top positive axial      spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore bottom negative radial   spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore bottom negative axial    spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore bottom positive radial   spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore bottom positive axial    spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore top negative radial      spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore top negative axial       spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore top positive radial      spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      chamfer bore top positive axial       spec       0.5  got     0.5000  +-1e-07  [US334 2019 US p.334] Printed bounds 0.5 to 0.5 mm
+PASS      M clamp thread negative               spec         3  got     3.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.0 to 3.0 mm
+PASS      M clamp thread positive               spec         3  got     3.0000  +-1e-07  [US334 2019 US p.334] Printed bounds 3.0 to 3.0 mm
+GAP       included clamp screw count            spec   2 count  got          -           [US334 2019 US p.334] DECLARED GAP: Included screws are not modeled.
+GAP       surface roughness, marked faces       spec    6.3 um  got          -           [US334 2019 US p.334] DECLARED GAP: Surface roughness measurement is not implemented.
+GAP       surface roughness, unmarked faces     spec     25 um  got          -           [US334 2019 US p.334] DECLARED GAP: Surface roughness measurement is not implemented.
+PASS      inserted closed bodies                spec         2  got          2           [US334 2019 US p.334]
+PASS      slit walls clamp side                 spec       yes  got        yes           [US334 2019 US p.334]
+PASS      slit walls relief side                spec       yes  got        yes           [US334 2019 US p.334]
+PASS      number of holes, counted on the page  spec         4  got          4           [US334 p.334] two clamp screws each counted as clearance side and tapped side; the shaft bore is cut into two half rings, neither more than half way around
+38/38 passed, 3 declared gaps (GAP rows: shown, not counted)

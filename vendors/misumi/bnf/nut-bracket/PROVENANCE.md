@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -42,95 +42,95 @@ Sources hash: `sha256:4b1ec7e5016b2416ba82e44024f51e697718e74009bd2523e4a84508a6
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 5020 of 5020 dimension rows match, over 84 codes.
+   - SolidCraft 0.70.0: 5104 of 5104 dimension rows match, over 84 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BNFB801X-10` | - | 60/60 | `checks/0.69.1/BNFB801X-10.txt` |
-   | `BNFM801X-20` | - | 60/60 | `checks/0.69.1/BNFM801X-20.txt` |
-   | `BNFB802S-18` | - | 60/60 | `checks/0.69.1/BNFB802S-18.txt` |
-   | `BNFR802S-25` | - | 60/60 | `checks/0.69.1/BNFR802S-25.txt` |
-   | `BNFB802C-17` | - | 60/60 | `checks/0.69.1/BNFB802C-17.txt` |
-   | `BNFA802C-25` | - | 60/60 | `checks/0.69.1/BNFA802C-25.txt` |
-   | `BNFB802R-17` | - | 50/50 | `checks/0.69.1/BNFB802R-17.txt` |
-   | `BNFM802R-30` | - | 50/50 | `checks/0.69.1/BNFM802R-30.txt` |
-   | `BNFB804R-17` | - | 60/60 | `checks/0.69.1/BNFB804R-17.txt` |
-   | `BNFR804R-30` | - | 60/60 | `checks/0.69.1/BNFR804R-30.txt` |
-   | `BNFB1002R-17` | - | 60/60 | `checks/0.69.1/BNFB1002R-17.txt` |
-   | `BNFA1002R-30` | - | 60/60 | `checks/0.69.1/BNFA1002R-30.txt` |
-   | `BNFB1002X-17` | - | 60/60 | `checks/0.69.1/BNFB1002X-17.txt` |
-   | `BNFM1002X-30` | - | 60/60 | `checks/0.69.1/BNFM1002X-30.txt` |
-   | `BNFB1002S-17` | - | 60/60 | `checks/0.69.1/BNFB1002S-17.txt` |
-   | `BNFR1002S-40` | - | 60/60 | `checks/0.69.1/BNFR1002S-40.txt` |
-   | `BNFB1004S-20` | - | 60/60 | `checks/0.69.1/BNFB1004S-20.txt` |
-   | `BNFA1004S-40` | - | 60/60 | `checks/0.69.1/BNFA1004S-40.txt` |
-   | `BNFB1004C-17` | - | 60/60 | `checks/0.69.1/BNFB1004C-17.txt` |
-   | `BNFM1004C-40` | - | 60/60 | `checks/0.69.1/BNFM1004C-40.txt` |
-   | `BNFB1004R-17` | - | 60/60 | `checks/0.69.1/BNFB1004R-17.txt` |
-   | `BNFR1004R-40` | - | 60/60 | `checks/0.69.1/BNFR1004R-40.txt` |
-   | `BNFB1010R-17` | - | 60/60 | `checks/0.69.1/BNFB1010R-17.txt` |
-   | `BNFA1010R-40` | - | 60/60 | `checks/0.69.1/BNFA1010R-40.txt` |
-   | `BNFB1010S-17` | - | 60/60 | `checks/0.69.1/BNFB1010S-17.txt` |
-   | `BNFM1010S-40` | - | 60/60 | `checks/0.69.1/BNFM1010S-40.txt` |
-   | `BNFB1202S-20` | - | 60/60 | `checks/0.69.1/BNFB1202S-20.txt` |
-   | `BNFR1202S-40` | - | 60/60 | `checks/0.69.1/BNFR1202S-40.txt` |
-   | `BNFB1204S-23` | - | 60/60 | `checks/0.69.1/BNFB1204S-23.txt` |
-   | `BNFA1204S-40` | - | 60/60 | `checks/0.69.1/BNFA1204S-40.txt` |
-   | `BNFB1204C-20` | - | 60/60 | `checks/0.69.1/BNFB1204C-20.txt` |
-   | `BNFM1204C-40` | - | 60/60 | `checks/0.69.1/BNFM1204C-40.txt` |
-   | `BNFB1204R-20` | - | 60/60 | `checks/0.69.1/BNFB1204R-20.txt` |
-   | `BNFR1204R-40` | - | 60/60 | `checks/0.69.1/BNFR1204R-40.txt` |
-   | `BNFB1205S-20` | - | 60/60 | `checks/0.69.1/BNFB1205S-20.txt` |
-   | `BNFA1205S-40` | - | 60/60 | `checks/0.69.1/BNFA1205S-40.txt` |
-   | `BNFB1210S-20` | - | 60/60 | `checks/0.69.1/BNFB1210S-20.txt` |
-   | `BNFM1210S-40` | - | 60/60 | `checks/0.69.1/BNFM1210S-40.txt` |
-   | `BNFB1405R-20` | - | 60/60 | `checks/0.69.1/BNFB1405R-20.txt` |
-   | `BNFR1405R-40` | - | 60/60 | `checks/0.69.1/BNFR1405R-40.txt` |
-   | `BNFB1505C-20` | - | 60/60 | `checks/0.69.1/BNFB1505C-20.txt` |
-   | `BNFA1505C-45` | - | 60/60 | `checks/0.69.1/BNFA1505C-45.txt` |
-   | `BNFB1505R-20` | - | 60/60 | `checks/0.69.1/BNFB1505R-20.txt` |
-   | `BNFM1505R-45` | - | 60/60 | `checks/0.69.1/BNFM1505R-45.txt` |
-   | `BNFB1505S-20` | - | 60/60 | `checks/0.69.1/BNFB1505S-20.txt` |
-   | `BNFR1505S-45` | - | 60/60 | `checks/0.69.1/BNFR1505S-45.txt` |
-   | `BNFB1510S-20` | - | 60/60 | `checks/0.69.1/BNFB1510S-20.txt` |
-   | `BNFA1510S-45` | - | 60/60 | `checks/0.69.1/BNFA1510S-45.txt` |
-   | `BNFB1510C-20` | - | 60/60 | `checks/0.69.1/BNFB1510C-20.txt` |
-   | `BNFM1510C-45` | - | 60/60 | `checks/0.69.1/BNFM1510C-45.txt` |
-   | `BNFB1510R-20` | - | 60/60 | `checks/0.69.1/BNFB1510R-20.txt` |
-   | `BNFR1510R-45` | - | 60/60 | `checks/0.69.1/BNFR1510R-45.txt` |
-   | `BNFB1520S-23` | - | 60/60 | `checks/0.69.1/BNFB1520S-23.txt` |
-   | `BNFA1520S-45` | - | 60/60 | `checks/0.69.1/BNFA1520S-45.txt` |
-   | `BNFB2005C-25` | - | 60/60 | `checks/0.69.1/BNFB2005C-25.txt` |
-   | `BNFM2005C-45` | - | 60/60 | `checks/0.69.1/BNFM2005C-45.txt` |
-   | `BNFB2010C-25` | - | 60/60 | `checks/0.69.1/BNFB2010C-25.txt` |
-   | `BNFR2010C-45` | - | 60/60 | `checks/0.69.1/BNFR2010C-45.txt` |
-   | `BNFB2005S-25` | - | 60/60 | `checks/0.69.1/BNFB2005S-25.txt` |
-   | `BNFA2005S-45` | - | 60/60 | `checks/0.69.1/BNFA2005S-45.txt` |
-   | `BNFB2005R-25` | - | 60/60 | `checks/0.69.1/BNFB2005R-25.txt` |
-   | `BNFM2005R-45` | - | 60/60 | `checks/0.69.1/BNFM2005R-45.txt` |
-   | `BNFB2020R-25` | - | 60/60 | `checks/0.69.1/BNFB2020R-25.txt` |
-   | `BNFR2020R-45` | - | 60/60 | `checks/0.69.1/BNFR2020R-45.txt` |
-   | `BNFB2505R-28` | - | 60/60 | `checks/0.69.1/BNFB2505R-28.txt` |
-   | `BNFA2505R-55` | - | 60/60 | `checks/0.69.1/BNFA2505R-55.txt` |
-   | `BNFB2010S-28` | - | 60/60 | `checks/0.69.1/BNFB2010S-28.txt` |
-   | `BNFM2010S-55` | - | 60/60 | `checks/0.69.1/BNFM2010S-55.txt` |
-   | `BNFB2525R-28` | - | 60/60 | `checks/0.69.1/BNFB2525R-28.txt` |
-   | `BNFR2525R-55` | - | 60/60 | `checks/0.69.1/BNFR2525R-55.txt` |
-   | `BNFB2505S-30` | - | 60/60 | `checks/0.69.1/BNFB2505S-30.txt` |
-   | `BNFA2505S-55` | - | 60/60 | `checks/0.69.1/BNFA2505S-55.txt` |
-   | `BNFB2010R-35` | - | 60/60 | `checks/0.69.1/BNFB2010R-35.txt` |
-   | `BNFM2010R-55` | - | 60/60 | `checks/0.69.1/BNFM2010R-55.txt` |
-   | `BNFB2510S-35` | - | 60/60 | `checks/0.69.1/BNFB2510S-35.txt` |
-   | `BNFR2510S-55` | - | 60/60 | `checks/0.69.1/BNFR2510S-55.txt` |
-   | `BNFB2510R-35` | - | 60/60 | `checks/0.69.1/BNFB2510R-35.txt` |
-   | `BNFA2510R-55` | - | 60/60 | `checks/0.69.1/BNFA2510R-55.txt` |
-   | `BNFB2806R-35` | - | 60/60 | `checks/0.69.1/BNFB2806R-35.txt` |
-   | `BNFM2806R-55` | - | 60/60 | `checks/0.69.1/BNFM2806R-55.txt` |
-   | `BNFB3232R-35` | - | 60/60 | `checks/0.69.1/BNFB3232R-35.txt` |
-   | `BNFR3232R-55` | - | 60/60 | `checks/0.69.1/BNFR3232R-55.txt` |
-   | `BNFB3210R-40` | - | 60/60 | `checks/0.69.1/BNFB3210R-40.txt` |
-   | `BNFA3210R-55` | - | 60/60 | `checks/0.69.1/BNFA3210R-55.txt` |
+   | `BNFB801X-10` | - | 61/61 | `checks/0.70.0/BNFB801X-10.txt` |
+   | `BNFM801X-20` | - | 61/61 | `checks/0.70.0/BNFM801X-20.txt` |
+   | `BNFB802S-18` | - | 61/61 | `checks/0.70.0/BNFB802S-18.txt` |
+   | `BNFR802S-25` | - | 61/61 | `checks/0.70.0/BNFR802S-25.txt` |
+   | `BNFB802C-17` | - | 61/61 | `checks/0.70.0/BNFB802C-17.txt` |
+   | `BNFA802C-25` | - | 61/61 | `checks/0.70.0/BNFA802C-25.txt` |
+   | `BNFB802R-17` | - | 51/51 | `checks/0.70.0/BNFB802R-17.txt` |
+   | `BNFM802R-30` | - | 51/51 | `checks/0.70.0/BNFM802R-30.txt` |
+   | `BNFB804R-17` | - | 61/61 | `checks/0.70.0/BNFB804R-17.txt` |
+   | `BNFR804R-30` | - | 61/61 | `checks/0.70.0/BNFR804R-30.txt` |
+   | `BNFB1002R-17` | - | 61/61 | `checks/0.70.0/BNFB1002R-17.txt` |
+   | `BNFA1002R-30` | - | 61/61 | `checks/0.70.0/BNFA1002R-30.txt` |
+   | `BNFB1002X-17` | - | 61/61 | `checks/0.70.0/BNFB1002X-17.txt` |
+   | `BNFM1002X-30` | - | 61/61 | `checks/0.70.0/BNFM1002X-30.txt` |
+   | `BNFB1002S-17` | - | 61/61 | `checks/0.70.0/BNFB1002S-17.txt` |
+   | `BNFR1002S-40` | - | 61/61 | `checks/0.70.0/BNFR1002S-40.txt` |
+   | `BNFB1004S-20` | - | 61/61 | `checks/0.70.0/BNFB1004S-20.txt` |
+   | `BNFA1004S-40` | - | 61/61 | `checks/0.70.0/BNFA1004S-40.txt` |
+   | `BNFB1004C-17` | - | 61/61 | `checks/0.70.0/BNFB1004C-17.txt` |
+   | `BNFM1004C-40` | - | 61/61 | `checks/0.70.0/BNFM1004C-40.txt` |
+   | `BNFB1004R-17` | - | 61/61 | `checks/0.70.0/BNFB1004R-17.txt` |
+   | `BNFR1004R-40` | - | 61/61 | `checks/0.70.0/BNFR1004R-40.txt` |
+   | `BNFB1010R-17` | - | 61/61 | `checks/0.70.0/BNFB1010R-17.txt` |
+   | `BNFA1010R-40` | - | 61/61 | `checks/0.70.0/BNFA1010R-40.txt` |
+   | `BNFB1010S-17` | - | 61/61 | `checks/0.70.0/BNFB1010S-17.txt` |
+   | `BNFM1010S-40` | - | 61/61 | `checks/0.70.0/BNFM1010S-40.txt` |
+   | `BNFB1202S-20` | - | 61/61 | `checks/0.70.0/BNFB1202S-20.txt` |
+   | `BNFR1202S-40` | - | 61/61 | `checks/0.70.0/BNFR1202S-40.txt` |
+   | `BNFB1204S-23` | - | 61/61 | `checks/0.70.0/BNFB1204S-23.txt` |
+   | `BNFA1204S-40` | - | 61/61 | `checks/0.70.0/BNFA1204S-40.txt` |
+   | `BNFB1204C-20` | - | 61/61 | `checks/0.70.0/BNFB1204C-20.txt` |
+   | `BNFM1204C-40` | - | 61/61 | `checks/0.70.0/BNFM1204C-40.txt` |
+   | `BNFB1204R-20` | - | 61/61 | `checks/0.70.0/BNFB1204R-20.txt` |
+   | `BNFR1204R-40` | - | 61/61 | `checks/0.70.0/BNFR1204R-40.txt` |
+   | `BNFB1205S-20` | - | 61/61 | `checks/0.70.0/BNFB1205S-20.txt` |
+   | `BNFA1205S-40` | - | 61/61 | `checks/0.70.0/BNFA1205S-40.txt` |
+   | `BNFB1210S-20` | - | 61/61 | `checks/0.70.0/BNFB1210S-20.txt` |
+   | `BNFM1210S-40` | - | 61/61 | `checks/0.70.0/BNFM1210S-40.txt` |
+   | `BNFB1405R-20` | - | 61/61 | `checks/0.70.0/BNFB1405R-20.txt` |
+   | `BNFR1405R-40` | - | 61/61 | `checks/0.70.0/BNFR1405R-40.txt` |
+   | `BNFB1505C-20` | - | 61/61 | `checks/0.70.0/BNFB1505C-20.txt` |
+   | `BNFA1505C-45` | - | 61/61 | `checks/0.70.0/BNFA1505C-45.txt` |
+   | `BNFB1505R-20` | - | 61/61 | `checks/0.70.0/BNFB1505R-20.txt` |
+   | `BNFM1505R-45` | - | 61/61 | `checks/0.70.0/BNFM1505R-45.txt` |
+   | `BNFB1505S-20` | - | 61/61 | `checks/0.70.0/BNFB1505S-20.txt` |
+   | `BNFR1505S-45` | - | 61/61 | `checks/0.70.0/BNFR1505S-45.txt` |
+   | `BNFB1510S-20` | - | 61/61 | `checks/0.70.0/BNFB1510S-20.txt` |
+   | `BNFA1510S-45` | - | 61/61 | `checks/0.70.0/BNFA1510S-45.txt` |
+   | `BNFB1510C-20` | - | 61/61 | `checks/0.70.0/BNFB1510C-20.txt` |
+   | `BNFM1510C-45` | - | 61/61 | `checks/0.70.0/BNFM1510C-45.txt` |
+   | `BNFB1510R-20` | - | 61/61 | `checks/0.70.0/BNFB1510R-20.txt` |
+   | `BNFR1510R-45` | - | 61/61 | `checks/0.70.0/BNFR1510R-45.txt` |
+   | `BNFB1520S-23` | - | 61/61 | `checks/0.70.0/BNFB1520S-23.txt` |
+   | `BNFA1520S-45` | - | 61/61 | `checks/0.70.0/BNFA1520S-45.txt` |
+   | `BNFB2005C-25` | - | 61/61 | `checks/0.70.0/BNFB2005C-25.txt` |
+   | `BNFM2005C-45` | - | 61/61 | `checks/0.70.0/BNFM2005C-45.txt` |
+   | `BNFB2010C-25` | - | 61/61 | `checks/0.70.0/BNFB2010C-25.txt` |
+   | `BNFR2010C-45` | - | 61/61 | `checks/0.70.0/BNFR2010C-45.txt` |
+   | `BNFB2005S-25` | - | 61/61 | `checks/0.70.0/BNFB2005S-25.txt` |
+   | `BNFA2005S-45` | - | 61/61 | `checks/0.70.0/BNFA2005S-45.txt` |
+   | `BNFB2005R-25` | - | 61/61 | `checks/0.70.0/BNFB2005R-25.txt` |
+   | `BNFM2005R-45` | - | 61/61 | `checks/0.70.0/BNFM2005R-45.txt` |
+   | `BNFB2020R-25` | - | 61/61 | `checks/0.70.0/BNFB2020R-25.txt` |
+   | `BNFR2020R-45` | - | 61/61 | `checks/0.70.0/BNFR2020R-45.txt` |
+   | `BNFB2505R-28` | - | 61/61 | `checks/0.70.0/BNFB2505R-28.txt` |
+   | `BNFA2505R-55` | - | 61/61 | `checks/0.70.0/BNFA2505R-55.txt` |
+   | `BNFB2010S-28` | - | 61/61 | `checks/0.70.0/BNFB2010S-28.txt` |
+   | `BNFM2010S-55` | - | 61/61 | `checks/0.70.0/BNFM2010S-55.txt` |
+   | `BNFB2525R-28` | - | 61/61 | `checks/0.70.0/BNFB2525R-28.txt` |
+   | `BNFR2525R-55` | - | 61/61 | `checks/0.70.0/BNFR2525R-55.txt` |
+   | `BNFB2505S-30` | - | 61/61 | `checks/0.70.0/BNFB2505S-30.txt` |
+   | `BNFA2505S-55` | - | 61/61 | `checks/0.70.0/BNFA2505S-55.txt` |
+   | `BNFB2010R-35` | - | 61/61 | `checks/0.70.0/BNFB2010R-35.txt` |
+   | `BNFM2010R-55` | - | 61/61 | `checks/0.70.0/BNFM2010R-55.txt` |
+   | `BNFB2510S-35` | - | 61/61 | `checks/0.70.0/BNFB2510S-35.txt` |
+   | `BNFR2510S-55` | - | 61/61 | `checks/0.70.0/BNFR2510S-55.txt` |
+   | `BNFB2510R-35` | - | 61/61 | `checks/0.70.0/BNFB2510R-35.txt` |
+   | `BNFA2510R-55` | - | 61/61 | `checks/0.70.0/BNFA2510R-55.txt` |
+   | `BNFB2806R-35` | - | 61/61 | `checks/0.70.0/BNFB2806R-35.txt` |
+   | `BNFM2806R-55` | - | 61/61 | `checks/0.70.0/BNFM2806R-55.txt` |
+   | `BNFB3232R-35` | - | 61/61 | `checks/0.70.0/BNFB3232R-35.txt` |
+   | `BNFR3232R-55` | - | 61/61 | `checks/0.70.0/BNFR3232R-55.txt` |
+   | `BNFB3210R-40` | - | 61/61 | `checks/0.70.0/BNFB3210R-40.txt` |
+   | `BNFA3210R-55` | - | 61/61 | `checks/0.70.0/BNFA3210R-55.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 

@@ -23,4 +23,5 @@ PASS      left bearing: flush with the left end face                      spec  
 PASS      right bearing: flush with the right end face                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1428]
 GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
-22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         3  got          -           [S1 p.1428] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -90,4 +90,5 @@ GAP       thread helix and countersinks                                   spec  
 GAP       bushing inside                                                  spec     LMU13  got          -           [S1 2019 US p.400] a plain sleeve; balls, retainers, seals and rings not drawn; never checked
 GAP       grease fitting shape                                            spec        M6  got          -           [S1 2019 US p.400] a plain cylinder; never checked
 GAP       end face chamfers                                               spec   no size  got          -           [S1 2019 US p.400] not drawn; never checked
-87/87 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         7  got          7           [S1 p.400] the page shows 8, 1 of them not modeled: double: housing bore, four mounting holes (tapped one end, clearance the other), two bushing bores; not modeled: the hole under the grease fitting, retaining ring lug holes not counted
+88/88 passed, 4 declared gaps (GAP rows: shown, not counted)

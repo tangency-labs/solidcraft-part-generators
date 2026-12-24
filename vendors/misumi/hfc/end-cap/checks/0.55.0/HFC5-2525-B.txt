@@ -15,4 +15,5 @@ PASS      R1 top left corner                             spec         1  got    
 PASS      press-in pins 5.5 above the plate              spec         4  got          4           [S1 2019 US p.2721]
 GAP       press-in pin shape, diameter and place         spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
 GAP       fit on HFS5-2525, polyamide, color Black       spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
-14/14 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page           spec         0  got          -           [S1 p.2721] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

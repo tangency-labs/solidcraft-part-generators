@@ -1,0 +1,32 @@
+== AGTF40GT2090
+PASS      closed bodies                                                spec Bearing 1, Idler  got Bearing 1, Idler           [S1 2019 US p.1425]
+PASS      W from end face to end face                                  spec      13.3  got    13.3000  +-0.005  [S1 2019 US p.1425]
+PASS      F flange diameter (Y)                                        spec        30  got    30.0000  +-0.005  [S1 2019 US p.1425]
+PASS      F flange diameter (Z)                                        spec        30  got    30.0000  +-0.005  [S1 2019 US p.1425]
+PASS      O.D. of the tooth zone                                       spec     24.96  got    24.9600  +-0.005  [S1 2019 US p.1425]
+PASS      E shoulder diameter                                          spec        21  got    21.0000  +-0.005  [S1 2019 US p.1425]
+PASS      D bearing seat diameter                                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1425]
+PASS      O.D.: number of edges along the axis                         spec         2  got          2           [S1 2019 US p.1425]
+PASS      O.D.: A left end, from the left end face                     spec      1.65  got     1.6500  +-0.005  [S1 2019 US p.1425]
+PASS      O.D.: A right end, from the left end face                    spec     11.65  got    11.6500  +-0.005  [S1 2019 US p.1425]
+PASS      F: two flanges, two edges each                               spec         4  got          4           [S1 2019 US p.1425]
+PASS      A: inner face of the left flange                             spec      1.65  got     1.6500  +-0.005  [S1 2019 US p.1425]
+PASS      A: inner face of the right flange                            spec     11.65  got    11.6500  +-0.005  [S1 2019 US p.1425]
+PASS      E left: the shoulder begins at the left end face             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1425]
+PASS      E right: the shoulder ends at the right end face             spec      13.3  got    13.3000  +-0.005  [S1 2019 US p.1425]
+PASS      D: number of edges along the axis                            spec         2  got          2           [S1 2019 US p.1425]
+PASS      D: shoulder on the left, S from the left end face            spec      5.15  got     5.1500  +-0.005  [S1 2019 US p.1425]
+PASS      D: open to the right end face                                spec      13.3  got    13.3000  +-0.005  [S1 2019 US p.1425]
+PASS      left opening: smaller than the bearing, wider than its bore  spec       yes  got        yes           [S1 2019 US p.1425] the page draws the shoulder on the side away from the retaining ring and prints no size for the opening
+PASS      right opening: as wide as the bearing                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.1425]
+PASS      Bearing 1: B width                                           spec         3  got     3.0000  +-0.005  [S1 2019 US p.1425]
+PASS      Bearing 1: d bore                                            spec         6  got     6.0000  +-0.005  [S1 2019 US p.1425]
+PASS      Bearing 1: D outer diameter                                  spec        10  got    10.0000  +-0.005  [S1 2019 US p.1425] bearing 676ZZ
+PASS      Bearing 1: first face from the left end face                 spec      5.15  got     5.1500  +-0.005  [S1 2019 US p.1425]
+GAP       retaining ring right of the bearing and its groove           spec not printed  got          -           [S1 2019 US p.1425] not modeled: the page prints no size
+GAP       size of the opening beside the bearing                       spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
+GAP       tooth grooves                                                spec not printed  got          -           [S1 2019 US p.1425] not modeled: plain cylinder at O.D.
+GAP       flange thickness and lean                                    spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
+GAP       balls, cage, shields and edge radii of the bearing           spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
+PASS      number of holes, counted on the page                         spec         2  got          2           [S1 p.1425] body bore plus the bore of the one bearing
+25/25 passed, 5 declared gaps (GAP rows: shown, not counted)

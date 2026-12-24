@@ -1,13 +1,14 @@
 == FWASM-D25-V0-T3
-PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2311]
-PASS      from X                             spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.2311]
-PASS      to X                               spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2311]
-PASS      from Y                             spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.2311]
-PASS      to Y                               spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2311]
-PASS      from Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2311]
-PASS      to Z                               spec         3  got     3.0000  +-0.005  [S1 2019 US p.2311]
-PASS      volume of the nominal shape        spec      1473  got  1472.6216  +-0.0147262 [S1 2019 US p.2311] derived from the code's sizes; mm3
-PASS      outer diameter on the top face     spec       yes  got        yes           [S1 2019 US p.2311]
-PASS      outer diameter on the bottom face  spec       yes  got        yes           [S1 2019 US p.2311]
-PASS      no hole                            spec       yes  got        yes           [S1 2019 US p.2311] V0 is no hole machining
-11/11 passed
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2311]
+PASS      from X                                spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.2311]
+PASS      to X                                  spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2311]
+PASS      from Y                                spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.2311]
+PASS      to Y                                  spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2311]
+PASS      from Z                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to Z                                  spec         3  got     3.0000  +-0.005  [S1 2019 US p.2311]
+PASS      volume of the nominal shape           spec      1473  got  1472.6216  +-0.0147262 [S1 2019 US p.2311] derived from the code's sizes; mm3
+PASS      outer diameter on the top face        spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      outer diameter on the bottom face     spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      no hole                               spec       yes  got        yes           [S1 2019 US p.2311] V0 is no hole machining
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2310] V0 means no hole machining: a solid disc
+12/12 passed

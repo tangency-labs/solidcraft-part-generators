@@ -22,4 +22,5 @@ PASS      bracket holes and slots: place, side, diameter, countersink      spec 
 PASS      countersinks                                                     spec         0  got          0           [S1 2019 US pp.741]
 GAP       bending radius R                                                 spec       100  got          -           [S1 2019 US pp.741] the carrier is drawn straight
 GAP       link and bracket outlines, slit width, pivot marks, tooth width  spec not printed  got          -           [S1 2019 US pp.741] appearance
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         0  got          0           [S1 p.740] the end flange openings are slots; one link, no joint between links; the marks at the two flange joints are half circles at the inset flange walls, not bores
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

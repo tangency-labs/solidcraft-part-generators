@@ -1,0 +1,10 @@
+CPF16-10-10	CPF16-10-10: bore d1 10 mm is not listed for CPF16; listed: 3, 4, 5, 6, 6.35, 8 (2019 US catalog p.1120)
+CPF18-8-8	CPF18-8-8: D 18 is not listed for CPF; listed: 16, 20, 25, 32 (2019 US catalog p.1120)
+CPF20-10-8	CPF20-10-8: the smaller bore comes first (d1 ≤ d2): did you mean CPF20-8-10?
+CPF25-7.6-10	CPF25-7.6-10: bore d1 7.6 mm is not listed for CPF25; listed: 6, 6.35, 8, 10, 12 (2019 US catalog p.1120); another size in 0.1 mm steps is ordered as LDC7.6
+CPF25-RDC7.6-9	CPF25-RDC7.6-9: LDC belongs to the first bore and RDC to the second (2019 US catalog p.1120)
+CPF32-LDC7.9-10	CPF32-LDC7.9-10: LDC7.9 is not in the printed range 8 to 14 mm for D 32, in 0.1 mm steps (2019 US catalog p.1120)
+CPF201010	`CPF201010` is not a MISUMI sleeved set screw coupling ordering code; write CPF<D>-<d1>-<d2>, such as CPF20-10-10
+CPF20-1010	CPF20-1010: did you mean CPF20-10-10?
+CPF20-10-10-LKC	`CPF20-10-10-LKC` is not a MISUMI sleeved set screw coupling ordering code; write CPF<D>-<d1>-<d2>, such as CPF20-10-10
+CPJLW50-10-12	CPJLW50-10-12: the jaw and spider set screw coupling CPJLW is not modeled: p.1121 prints no dimensions for the jaws or the spider

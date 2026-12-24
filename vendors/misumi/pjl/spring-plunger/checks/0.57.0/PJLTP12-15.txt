@@ -17,4 +17,5 @@ PASS      W pin flats faces                                             spec    
 PASS      x of the middle of: W pin flats                               spec         2  got     2.0000  +-0.005  [S1 2019 US p.1760-1761]
 GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-16/16 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         1  got          1           [S1 p.1760] tapped hole in the plunger pin tip; the pin fills the body bore and the hex socket is not a hole
+17/17 passed, 2 declared gaps (GAP rows: shown, not counted)

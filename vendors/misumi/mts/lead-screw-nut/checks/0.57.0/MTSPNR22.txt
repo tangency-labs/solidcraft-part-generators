@@ -19,4 +19,5 @@ PASS      part number                                                spec  MTSPN
 PASS      screw size, pitch and hand of the thread                   spec d 22, pitch 5, right-hand  got d 22, pitch 5, right-hand           [S1 2019 US p.836] the solid is the same for either hand
 GAP       threaded hole diameter and thread form                     spec d - pitch = 17  got          -           [S1 2019 US p.836] a plain bore; appearance, approximate; never checked
 GAP       printed mass                                               spec     143 g  got          -           [S1 2019 US p.836] no density is printed and the thread is a plain bore; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         3  got          3           [S1 p.836] threaded bore plus two through holes in the cut flange
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

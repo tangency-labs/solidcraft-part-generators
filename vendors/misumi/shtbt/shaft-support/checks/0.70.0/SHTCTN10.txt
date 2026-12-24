@@ -48,4 +48,5 @@ GAP       surface roughness                                              spec  6
 GAP       material                                                       spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
 GAP       surface treatment                                              spec black oxide  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
 GAP       accessories                                                    spec 1 hex socket head cap screw  got          -           [S1 2019 US p.304] DECLARED GAP: printed, stated or left out, not modeled or not checked
-38/38 passed, 11 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                           spec         5  got          5           [S1 p.304] wide side slit up to D16: shaft bore, two base holes, clamp screw cut into both sides of the slit
+39/39 passed, 11 declared gaps (GAP rows: shown, not counted)

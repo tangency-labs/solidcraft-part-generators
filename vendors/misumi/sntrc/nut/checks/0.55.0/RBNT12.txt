@@ -1,18 +1,19 @@
 == RBNT12
-PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2431]
-PASS      box X from                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
-PASS      box X to                           spec        24  got    24.0000  +-0.002  [S1 2019 US p.2431]
-PASS      box Y from                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2431]
-PASS      box Y to                           spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
-PASS      box Z from                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2431]
-PASS      box Z to                           spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
-PASS      end face at x = L (chamfer C)      spec     283.5  got   283.5287  +-0.01   [S1 2019 US p.2431]
-PASS      end face at x = 0, less the slot   spec     236.2  got   236.1662  +-0.01   [S1 2019 US p.2431]
-PASS      W deep: the slot's floor at x = W  spec       yes  got        yes           [S1 2019 US p.2431]
-PASS      W wide: the lower slot wall        spec       yes  got        yes           [S1 2019 US p.2431]
-PASS      W wide: the upper slot wall        spec       yes  got        yes           [S1 2019 US p.2431]
-PASS      bore under the thread (tap drill)  spec      10.2  got    10.2000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
-PASS      one M12 cross thread               spec         1  got          1           [S1 2019 US p.2431]
-PASS      cross hole at mid L                spec        12  got    12.0000  +-0.002  [S1 2019 US p.2431] drawn at the middle; no printed dimension
-PASS      cross hole on the axis             spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2431]
-16/16 passed
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2431]
+PASS      box X from                            spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box X to                              spec        24  got    24.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y from                            spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y to                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z from                            spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z to                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      end face at x = L (chamfer C)         spec     283.5  got   283.5287  +-0.01   [S1 2019 US p.2431]
+PASS      end face at x = 0, less the slot      spec     236.2  got   236.1662  +-0.01   [S1 2019 US p.2431]
+PASS      W deep: the slot's floor at x = W     spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the lower slot wall           spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the upper slot wall           spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      bore under the thread (tap drill)     spec      10.2  got    10.2000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
+PASS      one M12 cross thread                  spec         1  got          1           [S1 2019 US p.2431]
+PASS      cross hole at mid L                   spec        12  got    12.0000  +-0.002  [S1 2019 US p.2431] drawn at the middle; no printed dimension
+PASS      cross hole on the axis                spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2431]
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.2431] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,0 +1,17 @@
+== PJLH10-10
+PASS      one closed body                                               spec         1  got          1           [S1 2019 US p.1760-1761]
+PASS      x of the pin nose                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      overall length, pin fully out                                 spec        48  got    48.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      d pin, out by S diameter                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: d pin, out by S                           spec         5  got     5.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      M body to the end of the threaded length diameter             spec        10  got    10.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: M body to the end of the threaded length  spec        25  got    25.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: reduced far end                           spec        44  got    44.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the pin nose at the near end                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the far end                                              spec        48  got    48.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the near face of the body at S                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the end of the threaded length, L1 from the body face    spec        40  got    40.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
+GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
+PASS      number of holes, counted on the page                          spec         0  got          0           [S1 p.1760-1761] no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

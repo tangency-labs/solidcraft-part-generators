@@ -28,4 +28,5 @@ GAP       clamp outer diameter                        spec        56  got    56.
 GAP       clamp opening                               spec     48.67  got    48.6667           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
 GAP       friction ring thickness                     spec    0.8333  got     0.8333           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
 GAP       perpendicularity of the seat face           spec  0.05 max  got          -           [S1 2019 US p.1061] a manufacturing tolerance; never checked
-25/25 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page        spec         1  got          1           [S1 p.1061] one threaded bore through nut body, clamp and friction ring, which the part draws as one body; the side notches are slots
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

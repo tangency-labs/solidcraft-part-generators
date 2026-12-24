@@ -56,4 +56,5 @@ GAP       static_n                                                              
 GAP       round_mass_g                                                               spec        52  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
 GAP       material                                                                   spec 52100 Bearing Steel Equivalent  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
 GAP       surface                                                                    spec      None  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
-49/49 passed, 8 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                       spec         5  got          -           [S1 p.380-381] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+49/49 passed, 9 declared gaps (GAP rows: shown, not counted)

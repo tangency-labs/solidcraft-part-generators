@@ -16,4 +16,5 @@ PASS      thread reaches the stud tip                           spec        40  
 GAP       thread length                                         spec not printed  got          -           [S1 2019 US p.3141] appearance, scaled from the drawing; never checked
 PASS      no brake lever                                        spec       yes  got        yes           [S1 2019 US p.3141] the same reach to +Y and -Y
 GAP       r swivel radius                                       spec        53  got          -           [S1 2019 US p.3141] stated as text, not shape
-15/15 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         0  got          -           [S1 p.3141] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,21 +1,22 @@
 == JPQSTA6T-4.00-RC
-PASS      one closed body                      spec         1  got          1           [S1 2019 US p.1580]
-PASS      from X                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1580]
-PASS      to X                                 spec        17  got    17.0000  +-0.005  [S1 2019 US p.1580]
-PASS      from Y                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
-PASS      to Y                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
-PASS      from Z                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
-PASS      to Z                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
-PASS      volume of the nominal shape          spec     346.3  got   346.2949  +-0.0089259 [S1 2019 US p.1580] derived from the code's sizes; mm3
-GAP       bore of the tapped hole (tap drill)  spec not printed  got          -           [S1 2019 US p.1580] appearance, approximate; never checked
-PASS      end chamfer on the tapped end        spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      shoulder at L                        spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      sphere starts at L+B                 spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      R0.5 meets the shoulder              spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      R0.5 meets the head                  spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      threads                              spec         1  got          1           [S1 2019 US p.1580]
-PASS      thread size                          spec M2.6x0.45  got  M2.6x0.45           [S1 2019 US p.1580]
-PASS      thread on the pin axis               spec       yes  got        yes           [S1 2019 US p.1580]
-PASS      thread opens in the tapped end       spec         0  got     0.0000  +-0.01   [S1 2019 US p.1580]
-PASS      thread depth                         spec         4  got     4.0000  +-0.01   [S1 2019 US p.1580]
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.1580]
+PASS      from X                                spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to X                                  spec        17  got    17.0000  +-0.005  [S1 2019 US p.1580]
+PASS      from Y                                spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to Y                                  spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      from Z                                spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      to Z                                  spec         3  got     3.0000  +-0.005  [S1 2019 US p.1580]
+PASS      volume of the nominal shape           spec     346.3  got   346.2949  +-0.0089259 [S1 2019 US p.1580] derived from the code's sizes; mm3
+GAP       bore of the tapped hole (tap drill)   spec not printed  got          -           [S1 2019 US p.1580] appearance, approximate; never checked
+PASS      end chamfer on the tapped end         spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      shoulder at L                         spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      sphere starts at L+B                  spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      R0.5 meets the shoulder               spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      R0.5 meets the head                   spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      threads                               spec         1  got          1           [S1 2019 US p.1580]
+PASS      thread size                           spec M2.6x0.45  got  M2.6x0.45           [S1 2019 US p.1580]
+PASS      thread on the pin axis                spec       yes  got        yes           [S1 2019 US p.1580]
+PASS      thread opens in the tapped end        spec         0  got     0.0000  +-0.01   [S1 2019 US p.1580]
+PASS      thread depth                          spec         4  got     4.0000  +-0.01   [S1 2019 US p.1580]
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.1580-1581] the page shows 2, 1 of them not modeled: tapped hole in the shank end; the center hole at the head tip; not modeled: the center hole
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

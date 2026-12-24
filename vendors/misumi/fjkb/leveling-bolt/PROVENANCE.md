@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -49,46 +49,46 @@ Sources hash: `sha256:7962478d04505bce71f40b3580e610aa14c2cf28e2f6c3f64d4a2078c5
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 627 of 627 dimension rows match, over 35 codes.
+   - SolidCraft 0.70.0: 662 of 662 dimension rows match, over 35 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `FJKB12` | - | 20/20 | `checks/0.69.1/FJKB12.txt` |
-   | `FJKB16` | - | 20/20 | `checks/0.69.1/FJKB16.txt` |
-   | `FJKB20` | - | 20/20 | `checks/0.69.1/FJKB20.txt` |
-   | `FJKB24` | - | 20/20 | `checks/0.69.1/FJKB24.txt` |
-   | `FJKBS12` | - | 20/20 | `checks/0.69.1/FJKBS12.txt` |
-   | `FJKBS24` | - | 20/20 | `checks/0.69.1/FJKBS24.txt` |
-   | `FJKBB20` | - | 20/20 | `checks/0.69.1/FJKBB20.txt` |
-   | `FJKBB24` | - | 20/20 | `checks/0.69.1/FJKBB24.txt` |
-   | `FJKBB30` | - | 19/19 | `checks/0.69.1/FJKBB30.txt` |
-   | `FJKBF12-60` | - | 20/20 | `checks/0.69.1/FJKBF12-60.txt` |
-   | `FJKBF12-100` | - | 20/20 | `checks/0.69.1/FJKBF12-100.txt` |
-   | `FJKBF16-80` | - | 20/20 | `checks/0.69.1/FJKBF16-80.txt` |
-   | `FJKBF16-100` | - | 20/20 | `checks/0.69.1/FJKBF16-100.txt` |
-   | `FJKBF16-120` | - | 20/20 | `checks/0.69.1/FJKBF16-120.txt` |
-   | `FJKBF20-120` | - | 20/20 | `checks/0.69.1/FJKBF20-120.txt` |
-   | `FJKC12` | - | 14/14 | `checks/0.69.1/FJKC12.txt` |
-   | `FJKC16` | - | 14/14 | `checks/0.69.1/FJKC16.txt` |
-   | `FJKC20` | - | 14/14 | `checks/0.69.1/FJKC20.txt` |
-   | `FJKCS16` | - | 14/14 | `checks/0.69.1/FJKCS16.txt` |
-   | `FJKCF12-60` | - | 14/14 | `checks/0.69.1/FJKCF12-60.txt` |
-   | `FJKCF12-80` | - | 14/14 | `checks/0.69.1/FJKCF12-80.txt` |
-   | `FJKCF12-100` | - | 14/14 | `checks/0.69.1/FJKCF12-100.txt` |
-   | `FJKCF16-80` | - | 14/14 | `checks/0.69.1/FJKCF16-80.txt` |
-   | `FJKCF16-100` | - | 14/14 | `checks/0.69.1/FJKCF16-100.txt` |
-   | `FJKCF16-120` | - | 14/14 | `checks/0.69.1/FJKCF16-120.txt` |
-   | `FJKCF20-100` | - | 14/14 | `checks/0.69.1/FJKCF20-100.txt` |
-   | `FJKCF20-120` | - | 14/14 | `checks/0.69.1/FJKCF20-120.txt` |
-   | `FJKF12-60` | - | 20/20 | `checks/0.69.1/FJKF12-60.txt` |
-   | `FJKF12-80` | - | 20/20 | `checks/0.69.1/FJKF12-80.txt` |
-   | `FJKF12-100` | - | 20/20 | `checks/0.69.1/FJKF12-100.txt` |
-   | `FJKF16-80` | - | 20/20 | `checks/0.69.1/FJKF16-80.txt` |
-   | `FJKF16-100` | - | 20/20 | `checks/0.69.1/FJKF16-100.txt` |
-   | `FJKF16-120` | - | 20/20 | `checks/0.69.1/FJKF16-120.txt` |
-   | `FJKF20-100` | - | 20/20 | `checks/0.69.1/FJKF20-100.txt` |
-   | `FJKF20-120` | - | 20/20 | `checks/0.69.1/FJKF20-120.txt` |
+   | `FJKB12` | - | 21/21 | `checks/0.70.0/FJKB12.txt` |
+   | `FJKB16` | - | 21/21 | `checks/0.70.0/FJKB16.txt` |
+   | `FJKB20` | - | 21/21 | `checks/0.70.0/FJKB20.txt` |
+   | `FJKB24` | - | 21/21 | `checks/0.70.0/FJKB24.txt` |
+   | `FJKBS12` | - | 21/21 | `checks/0.70.0/FJKBS12.txt` |
+   | `FJKBS24` | - | 21/21 | `checks/0.70.0/FJKBS24.txt` |
+   | `FJKBB20` | - | 21/21 | `checks/0.70.0/FJKBB20.txt` |
+   | `FJKBB24` | - | 21/21 | `checks/0.70.0/FJKBB24.txt` |
+   | `FJKBB30` | - | 20/20 | `checks/0.70.0/FJKBB30.txt` |
+   | `FJKBF12-60` | - | 21/21 | `checks/0.70.0/FJKBF12-60.txt` |
+   | `FJKBF12-100` | - | 21/21 | `checks/0.70.0/FJKBF12-100.txt` |
+   | `FJKBF16-80` | - | 21/21 | `checks/0.70.0/FJKBF16-80.txt` |
+   | `FJKBF16-100` | - | 21/21 | `checks/0.70.0/FJKBF16-100.txt` |
+   | `FJKBF16-120` | - | 21/21 | `checks/0.70.0/FJKBF16-120.txt` |
+   | `FJKBF20-120` | - | 21/21 | `checks/0.70.0/FJKBF20-120.txt` |
+   | `FJKC12` | - | 15/15 | `checks/0.70.0/FJKC12.txt` |
+   | `FJKC16` | - | 15/15 | `checks/0.70.0/FJKC16.txt` |
+   | `FJKC20` | - | 15/15 | `checks/0.70.0/FJKC20.txt` |
+   | `FJKCS16` | - | 15/15 | `checks/0.70.0/FJKCS16.txt` |
+   | `FJKCF12-60` | - | 15/15 | `checks/0.70.0/FJKCF12-60.txt` |
+   | `FJKCF12-80` | - | 15/15 | `checks/0.70.0/FJKCF12-80.txt` |
+   | `FJKCF12-100` | - | 15/15 | `checks/0.70.0/FJKCF12-100.txt` |
+   | `FJKCF16-80` | - | 15/15 | `checks/0.70.0/FJKCF16-80.txt` |
+   | `FJKCF16-100` | - | 15/15 | `checks/0.70.0/FJKCF16-100.txt` |
+   | `FJKCF16-120` | - | 15/15 | `checks/0.70.0/FJKCF16-120.txt` |
+   | `FJKCF20-100` | - | 15/15 | `checks/0.70.0/FJKCF20-100.txt` |
+   | `FJKCF20-120` | - | 15/15 | `checks/0.70.0/FJKCF20-120.txt` |
+   | `FJKF12-60` | - | 21/21 | `checks/0.70.0/FJKF12-60.txt` |
+   | `FJKF12-80` | - | 21/21 | `checks/0.70.0/FJKF12-80.txt` |
+   | `FJKF12-100` | - | 21/21 | `checks/0.70.0/FJKF12-100.txt` |
+   | `FJKF16-80` | - | 21/21 | `checks/0.70.0/FJKF16-80.txt` |
+   | `FJKF16-100` | - | 21/21 | `checks/0.70.0/FJKF16-100.txt` |
+   | `FJKF16-120` | - | 21/21 | `checks/0.70.0/FJKF16-120.txt` |
+   | `FJKF20-100` | - | 21/21 | `checks/0.70.0/FJKF20-100.txt` |
+   | `FJKF20-120` | - | 21/21 | `checks/0.70.0/FJKF20-120.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

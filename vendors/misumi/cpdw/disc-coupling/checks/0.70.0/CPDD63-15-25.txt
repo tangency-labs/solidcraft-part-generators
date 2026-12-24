@@ -1,0 +1,29 @@
+== CPDD63-15-25
+PASS      closed bodies                                                                   spec Disc1, Disc2, Hub1, Hub2, Spacer  got Disc1, Disc2, Hub1, Hub2, Spacer           [S1 2019 US p.1096]
+PASS      outer end of the d1 hub at x = 0                                                spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1096]
+PASS      L overall length                                                                spec        58  got    58.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub1: l1 length with the flange                                                 spec      22.3  got    22.3000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub1: D outer diameter                                                          spec        63  got    63.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub1: d1 bore                                                                   spec        15  got    15.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub1: l neck length from the outer end                                          spec        18  got    18.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub1: D1 neck at the outer end                                                  spec       yes  got        yes           [S1 2019 US p.1096]
+PASS      Hub1: flange from l to l1                                                       spec       yes  got        yes           [S1 2019 US p.1096]
+PASS      Hub2: l1 length with the flange                                                 spec      22.3  got    22.3000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub2: D outer diameter                                                          spec        63  got    63.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub2: d2 bore                                                                   spec        25  got    25.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub2: l neck length from the outer end                                          spec        18  got    18.0000  +-0.002  [S1 2019 US p.1096]
+PASS      Hub2: D1 neck at the outer end                                                  spec       yes  got        yes           [S1 2019 US p.1096]
+PASS      Hub2: flange from l to l1                                                       spec       yes  got        yes           [S1 2019 US p.1096]
+PASS      Hub1 screw +17 on Y, axis Z: F from the end face, A from the shaft axis         spec       yes  got        yes           [S1 2019 US p.1096] a bore and its thread on this axis
+PASS      Hub1 screw +17 on Y, axis Z: M thread                                           spec        M6  got         M6           [S1 2019 US p.1096]
+PASS      Hub1 screw +17 on Y, axis Z: thread on the side of the slit away from the head  spec       yes  got        yes           [S1 2019 US p.1096] which side the head is on follows the drawings
+PASS      Hub2 screw -17 on Y, axis Z: F from the end face, A from the shaft axis         spec       yes  got        yes           [S1 2019 US p.1096] a bore and its thread on this axis
+PASS      Hub2 screw -17 on Y, axis Z: M thread                                           spec        M6  got         M6           [S1 2019 US p.1096]
+PASS      Hub2 screw -17 on Y, axis Z: thread on the side of the slit away from the head  spec       yes  got        yes           [S1 2019 US p.1096] which side the head is on follows the drawings
+PASS      threads in the part                                                             spec         2  got          2           [S1 2019 US p.1096]
+GAP       tap drill bore of the clamp screws                                              spec not printed  got          -           [S1 2019 US p.1096] appearance, approximate; never checked
+GAP       slit, screw head bore and thread length                                         spec not printed  got          -           [S1 2019 US p.1096] appearance, approximate; never checked
+GAP       disc, spacer and pins                                                           spec not printed  got          -           [S1 2019 US p.1096] appearance, approximate; pins not drawn; never checked
+GAP       material and surface                                                            spec aluminum alloy, clear anodize; stainless steel disc  got          -           [S1 2019 US p.1096] stated as printed; never checked
+PASS      number of holes, counted on the page                                            spec         9  got          9           [S1 p.1096] two hub bores, two disc bores, spacer bore, and one clamp screw per hub counted as clearance and tapped side; pin holes are not in this number: the page does not show how many the parts have or where they end
+23/23 passed, 4 declared gaps (GAP rows: shown, not counted)

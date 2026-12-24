@@ -1,0 +1,23 @@
+== SETH25-55-F20-M5-N5
+PASS      one closed post body                                 spec         1  got          1           [S1 2019 US p.2220]
+PASS      F, tip of the M stud (left end, x = -F)              spec       -20  got   -20.0000  +-0.001  [S1 2019 US p.2220]
+PASS      right end at x = L                                   spec        55  got    55.0000  +-0.001  [S1 2019 US p.2220]
+PASS      D across the body (Y)                                spec        25  got    25.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      D across the body (Z)                                spec        25  got    25.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      body cylinder of diameter D                          spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      M stud diameter 5                                    spec       yes  got        yes           [S1 2019 US p.2220] at the left tip
+PASS      R0.5 where the M stud meets the body                 spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      tapped bore for M5 opens on x = L                    spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      tapped bore reaches the printed thread depth, N x 2  spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      no bore in the M end                                 spec       yes  got        yes           [S1 2019 US p.2220]
+GAP       tap drill bore, its diameter and floor               spec not printed  got          -           [S1 2019 US p.2220] appearance, approximate; never checked
+PASS      threads                                              spec         2  got          2           [S1 2019 US p.2220]
+PASS      M thread, left: size                                 spec        M5  got         M5           [S1 2019 US p.2220]
+PASS      M thread, left: starts                               spec       -20  got   -20.0000  +-0.01   [S1 2019 US p.2220]
+PASS      M thread, left: ends                                 spec        -4  got    -4.0000  +-0.01   [S1 2019 US p.2220] A stays plain
+PASS      N thread, right: size                                spec        M5  got         M5           [S1 2019 US p.2220]
+PASS      N thread, right: starts                              spec        45  got    45.0000  +-0.01   [S1 2019 US p.2220]
+PASS      N thread, right: ends                                spec        55  got    55.0000  +-0.01   [S1 2019 US p.2220]
+PASS      no wrench flats                                      spec         0  got          0           [S1 2019 US p.2220]
+PASS      number of holes, counted on the page                 spec         1  got          1           [S1 p.2220] one blind tap in one end; the other end is an outside thread
+20/20 passed, 1 declared gap (GAP rows: shown, not counted)

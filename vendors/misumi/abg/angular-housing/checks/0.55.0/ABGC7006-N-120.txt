@@ -108,4 +108,5 @@ PASS      Angular collar: collar: outer diameter, face toward x = L (x 120.5, di
 PASS      Angular collar: collar: bore, face toward x = L (x 120.5, diameter 30)                            spec       yes  got        yes           [S1 2019 US p.1014-1015]
 PASS      Angular collar: no other circle                                                                   spec       yes  got        yes           [S1 2019 US p.1014-1015]
 GAP       cover screw holes in the housing faces                                                            spec not printed  got          -           [S1 2019 US p.1014-1015] depth not printed; not modeled
-108/108 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                              spec        21  got          -           [S1 p.1014] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+108/108 passed, 2 declared gaps (GAP rows: shown, not counted)

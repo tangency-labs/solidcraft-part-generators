@@ -62,4 +62,5 @@ PASS      volume of the nominal shape                                        spe
 GAP       thread helix and drill points                                      spec        M5  got          -           [S1 2019 US p.810] cosmetic thread on a tap drill that ends flat at ell; never checked
 GAP       edge chamfers and countersinks                                     spec   no size  got          -           [S1 2019 US p.810] not drawn; never checked
 GAP       material and surface                                               spec 1045 carbon steel equivalent; black oxide  got          -           [S1 2019 US p.810] stated as printed; never checked
-60/60 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec         9  got          -           [S1 p.810] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+60/60 passed, 4 declared gaps (GAP rows: shown, not counted)

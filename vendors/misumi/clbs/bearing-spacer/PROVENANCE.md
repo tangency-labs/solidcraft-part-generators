@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,73 +47,73 @@ Sources hash: `sha256:3cfc65dc2dbf1800e439654cc9f885956f884958bb59f12320f9f081da
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 806 of 806 dimension rows match, over 62 codes.
+   - SolidCraft 0.70.0: 868 of 868 dimension rows match, over 62 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CLBS6-1` | - | 13/13 | `checks/0.69.1/CLBS6-1.txt` |
-   | `CLBSB7-50` | - | 13/13 | `checks/0.69.1/CLBSB7-50.txt` |
-   | `CLBSM8-25.5` | - | 13/13 | `checks/0.69.1/CLBSM8-25.5.txt` |
-   | `CLBSS10-1` | - | 13/13 | `checks/0.69.1/CLBSS10-1.txt` |
-   | `CLBT11-50` | - | 13/13 | `checks/0.69.1/CLBT11-50.txt` |
-   | `CLBTB13-25.5` | - | 13/13 | `checks/0.69.1/CLBTB13-25.5.txt` |
-   | `CLBTM14-1` | - | 13/13 | `checks/0.69.1/CLBTM14-1.txt` |
-   | `CLBTS15-50` | - | 13/13 | `checks/0.69.1/CLBTS15-50.txt` |
-   | `CLBS16-25.5` | - | 13/13 | `checks/0.69.1/CLBS16-25.5.txt` |
-   | `CLBSB17-3` | - | 13/13 | `checks/0.69.1/CLBSB17-3.txt` |
-   | `CLBSM19-50` | - | 13/13 | `checks/0.69.1/CLBSM19-50.txt` |
-   | `CLBSS19A-51.5` | - | 13/13 | `checks/0.69.1/CLBSS19A-51.5.txt` |
-   | `CLBT21-3` | - | 13/13 | `checks/0.69.1/CLBT21-3.txt` |
-   | `CLBTB22-100` | - | 13/13 | `checks/0.69.1/CLBTB22-100.txt` |
-   | `CLBTM24-51.5` | - | 13/13 | `checks/0.69.1/CLBTM24-51.5.txt` |
-   | `CLBTS24A-3` | - | 13/13 | `checks/0.69.1/CLBTS24A-3.txt` |
-   | `CLBS26-100` | - | 13/13 | `checks/0.69.1/CLBS26-100.txt` |
-   | `CLBSB26A-51.5` | - | 13/13 | `checks/0.69.1/CLBSB26A-51.5.txt` |
-   | `CLBSM28-3` | - | 13/13 | `checks/0.69.1/CLBSM28-3.txt` |
-   | `CLBSS30-100` | - | 13/13 | `checks/0.69.1/CLBSS30-100.txt` |
-   | `CLBT32-51.5` | - | 13/13 | `checks/0.69.1/CLBT32-51.5.txt` |
-   | `CLBTB32A-3` | - | 13/13 | `checks/0.69.1/CLBTB32A-3.txt` |
-   | `CLBTM35-100` | - | 13/13 | `checks/0.69.1/CLBTM35-100.txt` |
-   | `CLBTS37A-51.5` | - | 13/13 | `checks/0.69.1/CLBTS37A-51.5.txt` |
-   | `CLBS42-3` | - | 13/13 | `checks/0.69.1/CLBS42-3.txt` |
-   | `CLBSB42A-100` | - | 13/13 | `checks/0.69.1/CLBSB42A-100.txt` |
-   | `CLBSM47-51.5` | - | 13/13 | `checks/0.69.1/CLBSM47-51.5.txt` |
-   | `CLBSS47A-3` | - | 13/13 | `checks/0.69.1/CLBSS47A-3.txt` |
-   | `CLBT52-100` | - | 13/13 | `checks/0.69.1/CLBT52-100.txt` |
-   | `CLBTB52A-51.5` | - | 13/13 | `checks/0.69.1/CLBTB52A-51.5.txt` |
-   | `CLBTM55-3` | - | 13/13 | `checks/0.69.1/CLBTM55-3.txt` |
-   | `CLBTS62-100` | - | 13/13 | `checks/0.69.1/CLBTS62-100.txt` |
-   | `CLBS70-51.5` | - | 13/13 | `checks/0.69.1/CLBS70-51.5.txt` |
-   | `CLBS19-25.4` | - | 13/13 | `checks/0.69.1/CLBS19-25.4.txt` |
-   | `CLBS19-25.4-LKC` | - | 13/13 | `checks/0.69.1/CLBS19-25.4-LKC.txt` |
-   | `CLBS16-2.9` | - | 13/13 | `checks/0.69.1/CLBS16-2.9.txt` |
-   | `CLBS16-3` | - | 13/13 | `checks/0.69.1/CLBS16-3.txt` |
-   | `CLBS32A-12.5-LKC` | - | 13/13 | `checks/0.69.1/CLBS32A-12.5-LKC.txt` |
-   | `CLBSB16-2.9` | - | 13/13 | `checks/0.69.1/CLBSB16-2.9.txt` |
-   | `CLBSB16-3` | - | 13/13 | `checks/0.69.1/CLBSB16-3.txt` |
-   | `CLBSB32A-12.5-LKC` | - | 13/13 | `checks/0.69.1/CLBSB32A-12.5-LKC.txt` |
-   | `CLBSM16-2.9` | - | 13/13 | `checks/0.69.1/CLBSM16-2.9.txt` |
-   | `CLBSM16-3` | - | 13/13 | `checks/0.69.1/CLBSM16-3.txt` |
-   | `CLBSM32A-12.5-LKC` | - | 13/13 | `checks/0.69.1/CLBSM32A-12.5-LKC.txt` |
-   | `CLBSS16-2.9` | - | 13/13 | `checks/0.69.1/CLBSS16-2.9.txt` |
-   | `CLBSS16-3` | - | 13/13 | `checks/0.69.1/CLBSS16-3.txt` |
-   | `CLBSS32A-12.5-LKC` | - | 13/13 | `checks/0.69.1/CLBSS32A-12.5-LKC.txt` |
-   | `CLBT16-2.9` | - | 13/13 | `checks/0.69.1/CLBT16-2.9.txt` |
-   | `CLBT16-3` | - | 13/13 | `checks/0.69.1/CLBT16-3.txt` |
-   | `CLBT32A-12.5-UKC` | - | 13/13 | `checks/0.69.1/CLBT32A-12.5-UKC.txt` |
-   | `CLBTB16-2.9` | - | 13/13 | `checks/0.69.1/CLBTB16-2.9.txt` |
-   | `CLBTB16-3` | - | 13/13 | `checks/0.69.1/CLBTB16-3.txt` |
-   | `CLBTB32A-12.5-UKC` | - | 13/13 | `checks/0.69.1/CLBTB32A-12.5-UKC.txt` |
-   | `CLBTM16-2.9` | - | 13/13 | `checks/0.69.1/CLBTM16-2.9.txt` |
-   | `CLBTM16-3` | - | 13/13 | `checks/0.69.1/CLBTM16-3.txt` |
-   | `CLBTM32A-12.5-UKC` | - | 13/13 | `checks/0.69.1/CLBTM32A-12.5-UKC.txt` |
-   | `CLBTS16-2.9` | - | 13/13 | `checks/0.69.1/CLBTS16-2.9.txt` |
-   | `CLBTS16-3` | - | 13/13 | `checks/0.69.1/CLBTS16-3.txt` |
-   | `CLBTS32A-12.5-UKC` | - | 13/13 | `checks/0.69.1/CLBTS32A-12.5-UKC.txt` |
-   | `CLBS42-40` | - | 13/13 | `checks/0.69.1/CLBS42-40.txt` |
-   | `CLBS42A-40` | - | 13/13 | `checks/0.69.1/CLBS42A-40.txt` |
-   | `CLBSS42A-25` | - | 13/13 | `checks/0.69.1/CLBSS42A-25.txt` |
+   | `CLBS6-1` | - | 14/14 | `checks/0.70.0/CLBS6-1.txt` |
+   | `CLBSB7-50` | - | 14/14 | `checks/0.70.0/CLBSB7-50.txt` |
+   | `CLBSM8-25.5` | - | 14/14 | `checks/0.70.0/CLBSM8-25.5.txt` |
+   | `CLBSS10-1` | - | 14/14 | `checks/0.70.0/CLBSS10-1.txt` |
+   | `CLBT11-50` | - | 14/14 | `checks/0.70.0/CLBT11-50.txt` |
+   | `CLBTB13-25.5` | - | 14/14 | `checks/0.70.0/CLBTB13-25.5.txt` |
+   | `CLBTM14-1` | - | 14/14 | `checks/0.70.0/CLBTM14-1.txt` |
+   | `CLBTS15-50` | - | 14/14 | `checks/0.70.0/CLBTS15-50.txt` |
+   | `CLBS16-25.5` | - | 14/14 | `checks/0.70.0/CLBS16-25.5.txt` |
+   | `CLBSB17-3` | - | 14/14 | `checks/0.70.0/CLBSB17-3.txt` |
+   | `CLBSM19-50` | - | 14/14 | `checks/0.70.0/CLBSM19-50.txt` |
+   | `CLBSS19A-51.5` | - | 14/14 | `checks/0.70.0/CLBSS19A-51.5.txt` |
+   | `CLBT21-3` | - | 14/14 | `checks/0.70.0/CLBT21-3.txt` |
+   | `CLBTB22-100` | - | 14/14 | `checks/0.70.0/CLBTB22-100.txt` |
+   | `CLBTM24-51.5` | - | 14/14 | `checks/0.70.0/CLBTM24-51.5.txt` |
+   | `CLBTS24A-3` | - | 14/14 | `checks/0.70.0/CLBTS24A-3.txt` |
+   | `CLBS26-100` | - | 14/14 | `checks/0.70.0/CLBS26-100.txt` |
+   | `CLBSB26A-51.5` | - | 14/14 | `checks/0.70.0/CLBSB26A-51.5.txt` |
+   | `CLBSM28-3` | - | 14/14 | `checks/0.70.0/CLBSM28-3.txt` |
+   | `CLBSS30-100` | - | 14/14 | `checks/0.70.0/CLBSS30-100.txt` |
+   | `CLBT32-51.5` | - | 14/14 | `checks/0.70.0/CLBT32-51.5.txt` |
+   | `CLBTB32A-3` | - | 14/14 | `checks/0.70.0/CLBTB32A-3.txt` |
+   | `CLBTM35-100` | - | 14/14 | `checks/0.70.0/CLBTM35-100.txt` |
+   | `CLBTS37A-51.5` | - | 14/14 | `checks/0.70.0/CLBTS37A-51.5.txt` |
+   | `CLBS42-3` | - | 14/14 | `checks/0.70.0/CLBS42-3.txt` |
+   | `CLBSB42A-100` | - | 14/14 | `checks/0.70.0/CLBSB42A-100.txt` |
+   | `CLBSM47-51.5` | - | 14/14 | `checks/0.70.0/CLBSM47-51.5.txt` |
+   | `CLBSS47A-3` | - | 14/14 | `checks/0.70.0/CLBSS47A-3.txt` |
+   | `CLBT52-100` | - | 14/14 | `checks/0.70.0/CLBT52-100.txt` |
+   | `CLBTB52A-51.5` | - | 14/14 | `checks/0.70.0/CLBTB52A-51.5.txt` |
+   | `CLBTM55-3` | - | 14/14 | `checks/0.70.0/CLBTM55-3.txt` |
+   | `CLBTS62-100` | - | 14/14 | `checks/0.70.0/CLBTS62-100.txt` |
+   | `CLBS70-51.5` | - | 14/14 | `checks/0.70.0/CLBS70-51.5.txt` |
+   | `CLBS19-25.4` | - | 14/14 | `checks/0.70.0/CLBS19-25.4.txt` |
+   | `CLBS19-25.4-LKC` | - | 14/14 | `checks/0.70.0/CLBS19-25.4-LKC.txt` |
+   | `CLBS16-2.9` | - | 14/14 | `checks/0.70.0/CLBS16-2.9.txt` |
+   | `CLBS16-3` | - | 14/14 | `checks/0.70.0/CLBS16-3.txt` |
+   | `CLBS32A-12.5-LKC` | - | 14/14 | `checks/0.70.0/CLBS32A-12.5-LKC.txt` |
+   | `CLBSB16-2.9` | - | 14/14 | `checks/0.70.0/CLBSB16-2.9.txt` |
+   | `CLBSB16-3` | - | 14/14 | `checks/0.70.0/CLBSB16-3.txt` |
+   | `CLBSB32A-12.5-LKC` | - | 14/14 | `checks/0.70.0/CLBSB32A-12.5-LKC.txt` |
+   | `CLBSM16-2.9` | - | 14/14 | `checks/0.70.0/CLBSM16-2.9.txt` |
+   | `CLBSM16-3` | - | 14/14 | `checks/0.70.0/CLBSM16-3.txt` |
+   | `CLBSM32A-12.5-LKC` | - | 14/14 | `checks/0.70.0/CLBSM32A-12.5-LKC.txt` |
+   | `CLBSS16-2.9` | - | 14/14 | `checks/0.70.0/CLBSS16-2.9.txt` |
+   | `CLBSS16-3` | - | 14/14 | `checks/0.70.0/CLBSS16-3.txt` |
+   | `CLBSS32A-12.5-LKC` | - | 14/14 | `checks/0.70.0/CLBSS32A-12.5-LKC.txt` |
+   | `CLBT16-2.9` | - | 14/14 | `checks/0.70.0/CLBT16-2.9.txt` |
+   | `CLBT16-3` | - | 14/14 | `checks/0.70.0/CLBT16-3.txt` |
+   | `CLBT32A-12.5-UKC` | - | 14/14 | `checks/0.70.0/CLBT32A-12.5-UKC.txt` |
+   | `CLBTB16-2.9` | - | 14/14 | `checks/0.70.0/CLBTB16-2.9.txt` |
+   | `CLBTB16-3` | - | 14/14 | `checks/0.70.0/CLBTB16-3.txt` |
+   | `CLBTB32A-12.5-UKC` | - | 14/14 | `checks/0.70.0/CLBTB32A-12.5-UKC.txt` |
+   | `CLBTM16-2.9` | - | 14/14 | `checks/0.70.0/CLBTM16-2.9.txt` |
+   | `CLBTM16-3` | - | 14/14 | `checks/0.70.0/CLBTM16-3.txt` |
+   | `CLBTM32A-12.5-UKC` | - | 14/14 | `checks/0.70.0/CLBTM32A-12.5-UKC.txt` |
+   | `CLBTS16-2.9` | - | 14/14 | `checks/0.70.0/CLBTS16-2.9.txt` |
+   | `CLBTS16-3` | - | 14/14 | `checks/0.70.0/CLBTS16-3.txt` |
+   | `CLBTS32A-12.5-UKC` | - | 14/14 | `checks/0.70.0/CLBTS32A-12.5-UKC.txt` |
+   | `CLBS42-40` | - | 14/14 | `checks/0.70.0/CLBS42-40.txt` |
+   | `CLBS42A-40` | - | 14/14 | `checks/0.70.0/CLBS42A-40.txt` |
+   | `CLBSS42A-25` | - | 14/14 | `checks/0.70.0/CLBSS42A-25.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.
 

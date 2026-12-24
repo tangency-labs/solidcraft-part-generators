@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -44,63 +44,63 @@ Sources hash: `sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 416 of 416 dimension rows match, over 52 codes.
+   - SolidCraft 0.70.0: 468 of 468 dimension rows match, over 52 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TBN45MXL-019` | - | 8/8 | `checks/0.69.1/TBN45MXL-019.txt` |
-   | `TBN550MXL-019` | - | 8/8 | `checks/0.69.1/TBN550MXL-019.txt` |
-   | `TBN45MXL-025` | - | 8/8 | `checks/0.69.1/TBN45MXL-025.txt` |
-   | `TBN550MXL-025` | - | 8/8 | `checks/0.69.1/TBN550MXL-025.txt` |
-   | `TBN45MXL-037` | - | 8/8 | `checks/0.69.1/TBN45MXL-037.txt` |
-   | `TBN550MXL-037` | - | 8/8 | `checks/0.69.1/TBN550MXL-037.txt` |
-   | `TUN77MXL-025` | - | 8/8 | `checks/0.69.1/TUN77MXL-025.txt` |
-   | `TUN500MXL-025` | - | 8/8 | `checks/0.69.1/TUN500MXL-025.txt` |
-   | `TUN77MXL-037` | - | 8/8 | `checks/0.69.1/TUN77MXL-037.txt` |
-   | `TUN500MXL-037` | - | 8/8 | `checks/0.69.1/TUN500MXL-037.txt` |
-   | `TBN90MXL-050` | - | 8/8 | `checks/0.69.1/TBN90MXL-050.txt` |
-   | `TBN550MXL-050` | - | 8/8 | `checks/0.69.1/TBN550MXL-050.txt` |
-   | `TBN60XL-025` | - | 8/8 | `checks/0.69.1/TBN60XL-025.txt` |
-   | `TBN860XL-025` | - | 8/8 | `checks/0.69.1/TBN860XL-025.txt` |
-   | `TBN60XL-037` | - | 8/8 | `checks/0.69.1/TBN60XL-037.txt` |
-   | `TBN860XL-037` | - | 8/8 | `checks/0.69.1/TBN860XL-037.txt` |
-   | `TBN60XL-050` | - | 8/8 | `checks/0.69.1/TBN60XL-050.txt` |
-   | `TBN860XL-050` | - | 8/8 | `checks/0.69.1/TBN860XL-050.txt` |
-   | `TUN76XL-025` | - | 8/8 | `checks/0.69.1/TUN76XL-025.txt` |
-   | `TUN460XL-025` | - | 8/8 | `checks/0.69.1/TUN460XL-025.txt` |
-   | `TUN76XL-031` | - | 8/8 | `checks/0.69.1/TUN76XL-031.txt` |
-   | `TUN460XL-031` | - | 8/8 | `checks/0.69.1/TUN460XL-031.txt` |
-   | `TUN76XL-037` | - | 8/8 | `checks/0.69.1/TUN76XL-037.txt` |
-   | `TUN460XL-037` | - | 8/8 | `checks/0.69.1/TUN460XL-037.txt` |
-   | `TUN76XL-050` | - | 8/8 | `checks/0.69.1/TUN76XL-050.txt` |
-   | `TUN460XL-050` | - | 8/8 | `checks/0.69.1/TUN460XL-050.txt` |
-   | `TBN109L-050` | - | 8/8 | `checks/0.69.1/TBN109L-050.txt` |
-   | `TBN731L-050` | - | 8/8 | `checks/0.69.1/TBN731L-050.txt` |
-   | `TBN109L-075` | - | 8/8 | `checks/0.69.1/TBN109L-075.txt` |
-   | `TBN731L-075` | - | 8/8 | `checks/0.69.1/TBN731L-075.txt` |
-   | `TBN109L-100` | - | 8/8 | `checks/0.69.1/TBN109L-100.txt` |
-   | `TBN731L-100` | - | 8/8 | `checks/0.69.1/TBN731L-100.txt` |
-   | `TUN124L-050` | - | 8/8 | `checks/0.69.1/TUN124L-050.txt` |
-   | `TUN600L-050` | - | 8/8 | `checks/0.69.1/TUN600L-050.txt` |
-   | `TUN124L-075` | - | 8/8 | `checks/0.69.1/TUN124L-075.txt` |
-   | `TUN600L-075` | - | 8/8 | `checks/0.69.1/TUN600L-075.txt` |
-   | `TUN124L-100` | - | 8/8 | `checks/0.69.1/TUN124L-100.txt` |
-   | `TUN600L-100` | - | 8/8 | `checks/0.69.1/TUN600L-100.txt` |
-   | `TBN135L-150` | - | 8/8 | `checks/0.69.1/TBN135L-150.txt` |
-   | `TBN731L-150` | - | 8/8 | `checks/0.69.1/TBN731L-150.txt` |
-   | `TBN225H-075` | - | 8/8 | `checks/0.69.1/TBN225H-075.txt` |
-   | `TBN1700H-075` | - | 8/8 | `checks/0.69.1/TBN1700H-075.txt` |
-   | `TBN225H-100` | - | 8/8 | `checks/0.69.1/TBN225H-100.txt` |
-   | `TBN1700H-100` | - | 8/8 | `checks/0.69.1/TBN1700H-100.txt` |
-   | `TBN225H-150` | - | 8/8 | `checks/0.69.1/TBN225H-150.txt` |
-   | `TBN1700H-150` | - | 8/8 | `checks/0.69.1/TBN1700H-150.txt` |
-   | `TBN225H-200` | - | 8/8 | `checks/0.69.1/TBN225H-200.txt` |
-   | `TBN1700H-200` | - | 8/8 | `checks/0.69.1/TBN1700H-200.txt` |
-   | `TBN210MXL-025` | - | 8/8 | `checks/0.69.1/TBN210MXL-025.txt` |
-   | `TUN210L-050` | - | 8/8 | `checks/0.69.1/TUN210L-050.txt` |
-   | `TBN487MXL-025` | - | 8/8 | `checks/0.69.1/TBN487MXL-025.txt` |
-   | `TBN240H-100` | - | 8/8 | `checks/0.69.1/TBN240H-100.txt` |
+   | `TBN45MXL-019` | - | 9/9 | `checks/0.70.0/TBN45MXL-019.txt` |
+   | `TBN550MXL-019` | - | 9/9 | `checks/0.70.0/TBN550MXL-019.txt` |
+   | `TBN45MXL-025` | - | 9/9 | `checks/0.70.0/TBN45MXL-025.txt` |
+   | `TBN550MXL-025` | - | 9/9 | `checks/0.70.0/TBN550MXL-025.txt` |
+   | `TBN45MXL-037` | - | 9/9 | `checks/0.70.0/TBN45MXL-037.txt` |
+   | `TBN550MXL-037` | - | 9/9 | `checks/0.70.0/TBN550MXL-037.txt` |
+   | `TUN77MXL-025` | - | 9/9 | `checks/0.70.0/TUN77MXL-025.txt` |
+   | `TUN500MXL-025` | - | 9/9 | `checks/0.70.0/TUN500MXL-025.txt` |
+   | `TUN77MXL-037` | - | 9/9 | `checks/0.70.0/TUN77MXL-037.txt` |
+   | `TUN500MXL-037` | - | 9/9 | `checks/0.70.0/TUN500MXL-037.txt` |
+   | `TBN90MXL-050` | - | 9/9 | `checks/0.70.0/TBN90MXL-050.txt` |
+   | `TBN550MXL-050` | - | 9/9 | `checks/0.70.0/TBN550MXL-050.txt` |
+   | `TBN60XL-025` | - | 9/9 | `checks/0.70.0/TBN60XL-025.txt` |
+   | `TBN860XL-025` | - | 9/9 | `checks/0.70.0/TBN860XL-025.txt` |
+   | `TBN60XL-037` | - | 9/9 | `checks/0.70.0/TBN60XL-037.txt` |
+   | `TBN860XL-037` | - | 9/9 | `checks/0.70.0/TBN860XL-037.txt` |
+   | `TBN60XL-050` | - | 9/9 | `checks/0.70.0/TBN60XL-050.txt` |
+   | `TBN860XL-050` | - | 9/9 | `checks/0.70.0/TBN860XL-050.txt` |
+   | `TUN76XL-025` | - | 9/9 | `checks/0.70.0/TUN76XL-025.txt` |
+   | `TUN460XL-025` | - | 9/9 | `checks/0.70.0/TUN460XL-025.txt` |
+   | `TUN76XL-031` | - | 9/9 | `checks/0.70.0/TUN76XL-031.txt` |
+   | `TUN460XL-031` | - | 9/9 | `checks/0.70.0/TUN460XL-031.txt` |
+   | `TUN76XL-037` | - | 9/9 | `checks/0.70.0/TUN76XL-037.txt` |
+   | `TUN460XL-037` | - | 9/9 | `checks/0.70.0/TUN460XL-037.txt` |
+   | `TUN76XL-050` | - | 9/9 | `checks/0.70.0/TUN76XL-050.txt` |
+   | `TUN460XL-050` | - | 9/9 | `checks/0.70.0/TUN460XL-050.txt` |
+   | `TBN109L-050` | - | 9/9 | `checks/0.70.0/TBN109L-050.txt` |
+   | `TBN731L-050` | - | 9/9 | `checks/0.70.0/TBN731L-050.txt` |
+   | `TBN109L-075` | - | 9/9 | `checks/0.70.0/TBN109L-075.txt` |
+   | `TBN731L-075` | - | 9/9 | `checks/0.70.0/TBN731L-075.txt` |
+   | `TBN109L-100` | - | 9/9 | `checks/0.70.0/TBN109L-100.txt` |
+   | `TBN731L-100` | - | 9/9 | `checks/0.70.0/TBN731L-100.txt` |
+   | `TUN124L-050` | - | 9/9 | `checks/0.70.0/TUN124L-050.txt` |
+   | `TUN600L-050` | - | 9/9 | `checks/0.70.0/TUN600L-050.txt` |
+   | `TUN124L-075` | - | 9/9 | `checks/0.70.0/TUN124L-075.txt` |
+   | `TUN600L-075` | - | 9/9 | `checks/0.70.0/TUN600L-075.txt` |
+   | `TUN124L-100` | - | 9/9 | `checks/0.70.0/TUN124L-100.txt` |
+   | `TUN600L-100` | - | 9/9 | `checks/0.70.0/TUN600L-100.txt` |
+   | `TBN135L-150` | - | 9/9 | `checks/0.70.0/TBN135L-150.txt` |
+   | `TBN731L-150` | - | 9/9 | `checks/0.70.0/TBN731L-150.txt` |
+   | `TBN225H-075` | - | 9/9 | `checks/0.70.0/TBN225H-075.txt` |
+   | `TBN1700H-075` | - | 9/9 | `checks/0.70.0/TBN1700H-075.txt` |
+   | `TBN225H-100` | - | 9/9 | `checks/0.70.0/TBN225H-100.txt` |
+   | `TBN1700H-100` | - | 9/9 | `checks/0.70.0/TBN1700H-100.txt` |
+   | `TBN225H-150` | - | 9/9 | `checks/0.70.0/TBN225H-150.txt` |
+   | `TBN1700H-150` | - | 9/9 | `checks/0.70.0/TBN1700H-150.txt` |
+   | `TBN225H-200` | - | 9/9 | `checks/0.70.0/TBN225H-200.txt` |
+   | `TBN1700H-200` | - | 9/9 | `checks/0.70.0/TBN1700H-200.txt` |
+   | `TBN210MXL-025` | - | 9/9 | `checks/0.70.0/TBN210MXL-025.txt` |
+   | `TUN210L-050` | - | 9/9 | `checks/0.70.0/TUN210L-050.txt` |
+   | `TBN487MXL-025` | - | 9/9 | `checks/0.70.0/TBN487MXL-025.txt` |
+   | `TBN240H-100` | - | 9/9 | `checks/0.70.0/TBN240H-100.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

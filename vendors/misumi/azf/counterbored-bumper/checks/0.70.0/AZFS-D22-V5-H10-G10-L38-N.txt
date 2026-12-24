@@ -1,0 +1,18 @@
+== AZFS-D22-V5-H10-G10-L38-N
+PASS      one closed body                                    spec         1  got          1           [S1 2019 US p.2580]
+PASS      starts at x = 0                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.2580]
+PASS      coaxial cylinder walls                             spec         3  got          3           [S1 2019 US p.2580]
+PASS      flat faces across the axis: two ends and one step  spec         3  got          3           [S1 2019 US p.2580]
+PASS      circular edges, all of them sharp corners          spec         6  got          6           [S1 2019 US p.2580] every edge is drawn sharp; an edge break would add edges
+PASS      L total height                                     spec        38  got    38.0000  +-0.002  [S1 2019 US p.2580] end face to end face; printed limits 38 to 38.5 mm, drawn at the nominal value
+PASS      D outer diameter, at the V end                     spec        22  got    22.0000  +-0.002  [S1 2019 US p.2580] outside walls; printed limits 21.8 to 22.2 mm, drawn at the nominal value
+PASS      D outer diameter, at the counterbore end           spec        22  got    22.0000  +-0.002  [S1 2019 US p.2580] outside walls; printed limits 21.8 to 22.2 mm, drawn at the nominal value
+PASS      D outer diameter, across Y                         spec        22  got    22.0000  +-0.002  [S1 2019 US p.2580] outside walls; printed limits 21.8 to 22.2 mm, drawn at the nominal value
+PASS      D outer diameter, across Z                         spec        22  got    22.0000  +-0.002  [S1 2019 US p.2580] outside walls; printed limits 21.8 to 22.2 mm, drawn at the nominal value
+PASS      V hole, open at x = 0                              spec         5  got     5.0000  +-0.002  [S1 2019 US p.2580] the narrow bore, at the end H is measured from; printed limits 4.8 to 5.2 mm, drawn at the nominal value
+PASS      G counterbore, open at x = L                       spec        10  got    10.0000  +-0.002  [S1 2019 US p.2580] the wide bore, at the other end; printed limits 9.8 to 10.2 mm, drawn at the nominal value
+PASS      H from the V end to the counterbore floor          spec        10  got    10.0000  +-0.002  [S1 2019 US p.2580] the material under the counterbore, not its depth; printed limits 9.8 to 10.2 mm, drawn at the nominal value
+PASS      volume of the nominal shape                        spec 1.205e+04  got 12049.5786  +-0.120496 [S1 2019 US p.2580] derived from the printed values; mm3
+GAP       hardness                                           spec Shore A95  got          -           [S1 2019 US p.2580] a property of the material, not of the shape; never checked
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.2580] one central counterbored hole through the bumper
+15/15 passed, 1 declared gap (GAP rows: shown, not counted)

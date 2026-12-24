@@ -18,4 +18,5 @@ GAP       tap drills, and the position of bottom and end holes across the width 
 PASS      cylinder faces along X (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
 PASS      cylinder faces along Y (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
 PASS      cylinder faces along Z (one per hole and diameter)                     spec         1  got          1           [S1506 2019 US p.1506]
-17/17 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                   spec         1  got          -           [S1506 p.1506] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

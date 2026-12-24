@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -49,19 +49,19 @@ Sources hash: `sha256:d345e47aa97cbae7840992e6f7659f76e5712ccc97237ce82d9619145a
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 293 of 293 dimension rows match, over 8 codes.
+   - SolidCraft 0.70.0: 297 of 297 dimension rows match, over 8 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `MGCC1` | - | 38/38 | `checks/0.69.1/MGCC1.txt` |
-   | `MGCC2` | - | 38/38 | `checks/0.69.1/MGCC2.txt` |
-   | `MGCC3` | - | 38/38 | `checks/0.69.1/MGCC3.txt` |
-   | `MGCC4` | - | 38/38 | `checks/0.69.1/MGCC4.txt` |
-   | `MGCCU1` | - | 57/57 | `checks/0.69.1/MGCCU1.txt` |
-   | `JMCG1W` | - | 28/28 | `checks/0.69.1/JMCG1W.txt` |
-   | `JMCG2B` | - | 28/28 | `checks/0.69.1/JMCG2B.txt` |
-   | `JMCG2W` | - | 28/28 | `checks/0.69.1/JMCG2W.txt` |
+   | `MGCC1` | - | 38/38 | `checks/0.70.0/MGCC1.txt` |
+   | `MGCC2` | - | 38/38 | `checks/0.70.0/MGCC2.txt` |
+   | `MGCC3` | - | 38/38 | `checks/0.70.0/MGCC3.txt` |
+   | `MGCC4` | - | 38/38 | `checks/0.70.0/MGCC4.txt` |
+   | `MGCCU1` | - | 58/58 | `checks/0.70.0/MGCCU1.txt` |
+   | `JMCG1W` | - | 29/29 | `checks/0.70.0/JMCG1W.txt` |
+   | `JMCG2B` | - | 29/29 | `checks/0.70.0/JMCG2B.txt` |
+   | `JMCG2W` | - | 29/29 | `checks/0.70.0/JMCG2W.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

@@ -1,11 +1,12 @@
 == PSFMR5-15
-PASS      one closed shaft body              spec         1  got          1           [S1 2019 US p.854]
-PASS      L length                           spec        15  got    15.0000  +-0.005  [S1 2019 US p.854] end face to end face
-PASS      D diameter (Z)                     spec         5  got     5.0000  +-0.005  [S1 2019 US p.854] nominal; the printed tolerance band is not checked
-PASS      D diameter (Y)                     spec         5  got     5.0000  +-0.005  [S1 2019 US p.854] a flat covers only FC to FC+G, so the full D remains elsewhere along the shaft
-PASS      D diameter (cylinder)              spec         5  got     5.0000  +-0.005  [S1 2019 US p.854]
-PASS      end faces                          spec         2  got          2           [S1 2019 US p.854]
-PASS      C0.5 chamfer: start face area      spec     12.57  got    12.5664  +-0.01   [S1 2019 US p.854] flat end disc left inside the chamfer
-PASS      C0.5 chamfer: end face area        spec     12.57  got    12.5664  +-0.01   [S1 2019 US p.854] flat end disc left inside the chamfer
-GAP       end chamfer angle, flat end shape  spec not printed  got          -           [S1 2019 US p.854] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      one closed shaft body                 spec         1  got          1           [S1 2019 US p.854]
+PASS      L length                              spec        15  got    15.0000  +-0.005  [S1 2019 US p.854] end face to end face
+PASS      D diameter (Z)                        spec         5  got     5.0000  +-0.005  [S1 2019 US p.854] nominal; the printed tolerance band is not checked
+PASS      D diameter (Y)                        spec         5  got     5.0000  +-0.005  [S1 2019 US p.854] a flat covers only FC to FC+G, so the full D remains elsewhere along the shaft
+PASS      D diameter (cylinder)                 spec         5  got     5.0000  +-0.005  [S1 2019 US p.854]
+PASS      end faces                             spec         2  got          2           [S1 2019 US p.854]
+PASS      C0.5 chamfer: start face area         spec     12.57  got    12.5664  +-0.01   [S1 2019 US p.854] flat end disc left inside the chamfer
+PASS      C0.5 chamfer: end face area           spec     12.57  got    12.5664  +-0.01   [S1 2019 US p.854] flat end disc left inside the chamfer
+GAP       end chamfer angle, flat end shape     spec not printed  got          -           [S1 2019 US p.854] appearance, approximate; never checked
+GAP       number of holes, counted on the page  spec         0  got          -           [S1 p.854-855] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+8/8 passed, 2 declared gaps (GAP rows: shown, not counted)

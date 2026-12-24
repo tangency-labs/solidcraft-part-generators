@@ -23,4 +23,5 @@ PASS      thread from                                             spec         0
 PASS      thread to                                               spec         8  got     8.0000  +-0.01   [S1 2019 US p.2431]
 GAP       knurl                                                   spec     drawn  got          -           [S1 2019 US p.2431] no printed size; not modeled
 GAP       drill point of the wrench holes                         spec     drawn  got          -           [S1 2019 US p.2431] no printed size; not modeled
-22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                    spec         9  got          -           [S1 p.2431] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

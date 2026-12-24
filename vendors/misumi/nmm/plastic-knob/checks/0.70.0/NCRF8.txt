@@ -1,0 +1,20 @@
+== NCRF8
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.3221]
+PASS      H face of the head (-X) to the mounting face              spec        25  got    25.0000  +-0.002  [S1 2019 US p.3221]
+PASS      L stud beyond the mounting face (+X)                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
+PASS      d boss diameter at the mounting face                      spec        18  got    18.0000  +-0.002  [S1 2019 US p.3221]
+PASS      D head diameter (the lobes)                               spec        40  got    40.0000  +-0.002  [S1 2019 US p.3221]
+PASS      S boss, mounting face to the back of the head (-X)        spec        13  got    13.0000  +-0.002  [S1 2019 US p.3221]
+PASS      lobe notches                                              spec         4  got          4           [S1 2019 US p.3221]
+GAP       notch radius (appearance, approximate)                    spec      13.6  got    13.6000           [S1 2019 US p.3221] DECLARED GAP: the page prints no size for the lobe outline
+PASS      notch directions from +Y (drawing up) toward +Z, degrees  spec [45.0, 135.0, 225.0, 315.0]  got [45.0, 135.0, 225.0, 315.0]           [the front view]
+GAP       diameter at the notch bottoms (appearance, approximate)   spec        16  got    16.0000           [S1 2019 US p.3221] DECLARED GAP: the page prints no size for the lobe outline
+PASS      one thread                                                spec         1  got          1           [S1 2019 US p.3221]
+PASS      M8 tapped hole on the axis                                spec       yes  got        yes           [S1 2019 US p.3221]
+GAP       bore of the tapped hole (tap drill)                       spec not printed  got          -           [S1 2019 US p.3221] appearance, approximate; never checked
+PASS      Lf hole bottom, depth from the mounting face (-X)         spec       yes  got        yes           [S1 2019 US p.3221]
+PASS      hole opens on the mounting face                           spec       yes  got        yes           [S1 2019 US p.3221]
+PASS      M8 thread from x                                          spec       -14  got   -14.0000  +-0.002  [S1 2019 US p.3221]
+PASS      M8 thread to x                                            spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
+PASS      number of holes, counted on the page                      spec         1  got          1           [S1 p.3220-3221] one tapped insert hole; the dished top face on lobed knobs is not a hole
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

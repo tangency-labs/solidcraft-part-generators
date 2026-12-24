@@ -12,4 +12,5 @@ PASS      upper end faces along the wire (right-hand)      spec       yes  got  
 PASS      volume of the wire (d and the derived turns)     spec       yes  got        yes           [S1 2019 US p.2540] mm3, from 1172 to 1178; measured 1171.7194344973361
 GAP       closed and ground ends                           spec drawn on the page  got          -           [S1 2019 US p.2540] no dimension is printed for them; an open helix is drawn
 GAP       spring constant, load, deflection, solid length  spec   printed  got          -           [S1 2019 US p.2540] not geometry; never checked
-11/11 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page             spec         0  got          -           [S1 p.2540] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

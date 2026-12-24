@@ -39,4 +39,5 @@ GAP       surface roughness, unmarked faces     spec     25 um  got          -  
 PASS      inserted closed bodies                spec         2  got          2           [US334 2019 US p.334]
 PASS      slit walls clamp side                 spec       yes  got        yes           [US334 2019 US p.334]
 PASS      slit walls relief side                spec       yes  got        yes           [US334 2019 US p.334]
-37/37 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page  spec         4  got          -           [US334 p.334] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+37/37 passed, 4 declared gaps (GAP rows: shown, not counted)

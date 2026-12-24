@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -42,78 +42,78 @@ Sources hash: `sha256:9ec56eae78a6870b02c05160e42b31168d983d3b618da5fdb51e0a50d1
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1375 of 1375 dimension rows match, over 67 codes.
+   - SolidCraft 0.70.0: 1442 of 1442 dimension rows match, over 67 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `NETH5-15-F5-M2.6-N2.6` | - | 13/13 | `checks/0.69.1/NETH5-15-F5-M2.6-N2.6.txt` |
-   | `NETHS5-100-F25-SC0-M4-N3` | - | 24/24 | `checks/0.69.1/NETHS5-100-F25-SC0-M4-N3.txt` |
-   | `ETKH6-15-F5-M3-N3` | - | 19/19 | `checks/0.69.1/ETKH6-15-F5-M3-N3.txt` |
-   | `ETKHS6-240-F30-SC0-M5-N4` | - | 24/24 | `checks/0.69.1/ETKHS6-240-F30-SC0-M5-N4.txt` |
-   | `PETH8-20-F8-M3-N3` | - | 19/19 | `checks/0.69.1/PETH8-20-F8-M3-N3.txt` |
-   | `PETHS8-320-F40-SC312-M6-N5` | - | 24/24 | `checks/0.69.1/PETHS8-320-F40-SC312-M6-N5.txt` |
-   | `SETH10-20-F8-M3-N3` | - | 19/19 | `checks/0.69.1/SETH10-20-F8-M3-N3.txt` |
-   | `SETHS10-510-F45-SC502-M8-N6` | - | 24/24 | `checks/0.69.1/SETHS10-510-F45-SC502-M8-N6.txt` |
-   | `NETH12-25-F10-M4-N4` | - | 19/19 | `checks/0.69.1/NETH12-25-F10-M4-N4.txt` |
-   | `NETHS12-590-F55-SC580-M10-N8` | - | 24/24 | `checks/0.69.1/NETHS12-590-F55-SC580-M10-N8.txt` |
-   | `ETKH15-30-F12-M5-N5` | - | 19/19 | `checks/0.69.1/ETKH15-30-F12-M5-N5.txt` |
-   | `ETKHS15-680-F60-SC670-M12-N10` | - | 24/24 | `checks/0.69.1/ETKHS15-680-F60-SC670-M12-N10.txt` |
-   | `PETH20-40-F15-M5-N5` | - | 19/19 | `checks/0.69.1/PETH20-40-F15-M5-N5.txt` |
-   | `PETHS20-650-F75-SC640-M16-N12` | - | 24/24 | `checks/0.69.1/PETHS20-650-F75-SC640-M16-N12.txt` |
-   | `SETH25-55-F20-M5-N5` | - | 19/19 | `checks/0.69.1/SETH25-55-F20-M5-N5.txt` |
-   | `SETHS25-740-F80-SC730-M20-N16` | - | 24/24 | `checks/0.69.1/SETHS25-740-F80-SC730-M20-N16.txt` |
-   | `NETH30-65-F25-M5-N5` | - | 19/19 | `checks/0.69.1/NETH30-65-F25-M5-N5.txt` |
-   | `NETHS30-820-F90-SC805-M24-N20` | - | 24/24 | `checks/0.69.1/NETHS30-820-F90-SC805-M24-N20.txt` |
-   | `NETHS35-900-F100-SC885-M24-N24` | - | 24/24 | `checks/0.69.1/NETHS35-900-F100-SC885-M24-N24.txt` |
-   | `ETKHS40-1000-F110-SC980-M24-N24` | - | 24/24 | `checks/0.69.1/ETKHS40-1000-F110-SC980-M24-N24.txt` |
-   | `PETHS50-1000-F120-SC980-M24-N24` | - | 24/24 | `checks/0.69.1/PETHS50-1000-F120-SC980-M24-N24.txt` |
-   | `NETL5-15-F5-M2.6-N2.6` | - | 11/11 | `checks/0.69.1/NETL5-15-F5-M2.6-N2.6.txt` |
-   | `NETLS5-100-F25-SC0-M4-N3` | - | 22/22 | `checks/0.69.1/NETLS5-100-F25-SC0-M4-N3.txt` |
-   | `ETKL6-15-F5-M3-N3` | - | 17/17 | `checks/0.69.1/ETKL6-15-F5-M3-N3.txt` |
-   | `ETKLS6-240-F30-SC0-M5-N4` | - | 22/22 | `checks/0.69.1/ETKLS6-240-F30-SC0-M5-N4.txt` |
-   | `PETL8-20-F8-M3-N3` | - | 17/17 | `checks/0.69.1/PETL8-20-F8-M3-N3.txt` |
-   | `PETLS8-320-F40-SC312-M6-N5` | - | 22/22 | `checks/0.69.1/PETLS8-320-F40-SC312-M6-N5.txt` |
-   | `SETL10-20-F8-M3-N3` | - | 17/17 | `checks/0.69.1/SETL10-20-F8-M3-N3.txt` |
-   | `SETLS10-510-F45-SC502-M8-N6` | - | 22/22 | `checks/0.69.1/SETLS10-510-F45-SC502-M8-N6.txt` |
-   | `NETL12-25-F10-M4-N4` | - | 17/17 | `checks/0.69.1/NETL12-25-F10-M4-N4.txt` |
-   | `NETLS12-590-F55-SC580-M10-N8` | - | 22/22 | `checks/0.69.1/NETLS12-590-F55-SC580-M10-N8.txt` |
-   | `ETKL15-30-F12-M5-N5` | - | 17/17 | `checks/0.69.1/ETKL15-30-F12-M5-N5.txt` |
-   | `ETKLS15-680-F60-SC670-M12-N10` | - | 22/22 | `checks/0.69.1/ETKLS15-680-F60-SC670-M12-N10.txt` |
-   | `PETL20-40-F15-M5-N5` | - | 17/17 | `checks/0.69.1/PETL20-40-F15-M5-N5.txt` |
-   | `PETLS20-650-F75-SC640-M16-N12` | - | 22/22 | `checks/0.69.1/PETLS20-650-F75-SC640-M16-N12.txt` |
-   | `SETL25-55-F20-M5-N5` | - | 17/17 | `checks/0.69.1/SETL25-55-F20-M5-N5.txt` |
-   | `SETLS25-740-F80-SC730-M20-N16` | - | 22/22 | `checks/0.69.1/SETLS25-740-F80-SC730-M20-N16.txt` |
-   | `NETL30-65-F25-M5-N5` | - | 17/17 | `checks/0.69.1/NETL30-65-F25-M5-N5.txt` |
-   | `NETLS30-820-F90-SC805-M24-N20` | - | 22/22 | `checks/0.69.1/NETLS30-820-F90-SC805-M24-N20.txt` |
-   | `NETLS35-900-F100-SC885-M24-N24` | - | 22/22 | `checks/0.69.1/NETLS35-900-F100-SC885-M24-N24.txt` |
-   | `ETKLS40-1000-F110-SC980-M24-N24` | - | 22/22 | `checks/0.69.1/ETKLS40-1000-F110-SC980-M24-N24.txt` |
-   | `PETLS50-1000-F120-SC980-M24-N24` | - | 22/22 | `checks/0.69.1/PETLS50-1000-F120-SC980-M24-N24.txt` |
-   | `NETPS5-15-F5-G5-SC0-M2.6-N2.6` | - | 16/16 | `checks/0.69.1/NETPS5-15-F5-G5-SC0-M2.6-N2.6.txt` |
-   | `ETKPS5-100-F25-G25-SC92-M4-N4` | - | 22/22 | `checks/0.69.1/ETKPS5-100-F25-G25-SC92-M4-N4.txt` |
-   | `PETP6-15-F5-G5-M3-N3` | - | 17/17 | `checks/0.69.1/PETP6-15-F5-G5-M3-N3.txt` |
-   | `PETPS6-240-F30-G30-SC232-M5-N5` | - | 22/22 | `checks/0.69.1/PETPS6-240-F30-G30-SC232-M5-N5.txt` |
-   | `SETP8-20-F8-G8-M3-N3` | - | 17/17 | `checks/0.69.1/SETP8-20-F8-G8-M3-N3.txt` |
-   | `SETPS8-320-F40-G40-SC312-M6-N6` | - | 22/22 | `checks/0.69.1/SETPS8-320-F40-G40-SC312-M6-N6.txt` |
-   | `NETPS10-20-F8-G8-SC0-M3-N3` | - | 22/22 | `checks/0.69.1/NETPS10-20-F8-G8-SC0-M3-N3.txt` |
-   | `ETKPS10-510-F45-G45-SC502-M8-N8` | - | 22/22 | `checks/0.69.1/ETKPS10-510-F45-G45-SC502-M8-N8.txt` |
-   | `PETP12-25-F10-G10-M4-N4` | - | 17/17 | `checks/0.69.1/PETP12-25-F10-G10-M4-N4.txt` |
-   | `PETPS12-590-F55-G55-SC580-M10-N10` | - | 22/22 | `checks/0.69.1/PETPS12-590-F55-G55-SC580-M10-N10.txt` |
-   | `SETP15-30-F12-G12-M5-N5` | - | 17/17 | `checks/0.69.1/SETP15-30-F12-G12-M5-N5.txt` |
-   | `SETPS15-680-F60-G60-SC670-M12-N12` | - | 22/22 | `checks/0.69.1/SETPS15-680-F60-G60-SC670-M12-N12.txt` |
-   | `NETPS20-40-F15-G15-SC0-M5-N5` | - | 22/22 | `checks/0.69.1/NETPS20-40-F15-G15-SC0-M5-N5.txt` |
-   | `ETKPS20-650-F75-G75-SC640-M16-N16` | - | 22/22 | `checks/0.69.1/ETKPS20-650-F75-G75-SC640-M16-N16.txt` |
-   | `PETP25-55-F20-G20-M5-N5` | - | 17/17 | `checks/0.69.1/PETP25-55-F20-G20-M5-N5.txt` |
-   | `PETPS25-740-F80-G80-SC730-M20-N20` | - | 22/22 | `checks/0.69.1/PETPS25-740-F80-G80-SC730-M20-N20.txt` |
-   | `SETP30-65-F25-G25-M5-N5` | - | 17/17 | `checks/0.69.1/SETP30-65-F25-G25-M5-N5.txt` |
-   | `SETPS30-820-F90-G90-SC805-M24-N24` | - | 22/22 | `checks/0.69.1/SETPS30-820-F90-G90-SC805-M24-N24.txt` |
-   | `PETPS35-900-F100-G100-SC885-M24-N24` | - | 22/22 | `checks/0.69.1/PETPS35-900-F100-G100-SC885-M24-N24.txt` |
-   | `NETPS40-80-F35-G35-SC0-M8-N8` | - | 22/22 | `checks/0.69.1/NETPS40-80-F35-G35-SC0-M8-N8.txt` |
-   | `ETKPS40-1000-F110-G110-SC980-M24-N24` | - | 22/22 | `checks/0.69.1/ETKPS40-1000-F110-G110-SC980-M24-N24.txt` |
-   | `PETPS50-1000-F120-G120-SC980-M24-N24` | - | 22/22 | `checks/0.69.1/PETPS50-1000-F120-G120-SC980-M24-N24.txt` |
-   | `NETH12-100.5-F30-M8-N6` | - | 19/19 | `checks/0.69.1/NETH12-100.5-F30-M8-N6.txt` |
-   | `ETKLS12-300-F40-SC150-M5-N8` | - | 22/22 | `checks/0.69.1/ETKLS12-300-F40-SC150-M5-N8.txt` |
-   | `NETPS12-300-F40-G20-SC150-M8-N8` | - | 22/22 | `checks/0.69.1/NETPS12-300-F40-G20-SC150-M8-N8.txt` |
+   | `NETH5-15-F5-M2.6-N2.6` | - | 14/14 | `checks/0.70.0/NETH5-15-F5-M2.6-N2.6.txt` |
+   | `NETHS5-100-F25-SC0-M4-N3` | - | 25/25 | `checks/0.70.0/NETHS5-100-F25-SC0-M4-N3.txt` |
+   | `ETKH6-15-F5-M3-N3` | - | 20/20 | `checks/0.70.0/ETKH6-15-F5-M3-N3.txt` |
+   | `ETKHS6-240-F30-SC0-M5-N4` | - | 25/25 | `checks/0.70.0/ETKHS6-240-F30-SC0-M5-N4.txt` |
+   | `PETH8-20-F8-M3-N3` | - | 20/20 | `checks/0.70.0/PETH8-20-F8-M3-N3.txt` |
+   | `PETHS8-320-F40-SC312-M6-N5` | - | 25/25 | `checks/0.70.0/PETHS8-320-F40-SC312-M6-N5.txt` |
+   | `SETH10-20-F8-M3-N3` | - | 20/20 | `checks/0.70.0/SETH10-20-F8-M3-N3.txt` |
+   | `SETHS10-510-F45-SC502-M8-N6` | - | 25/25 | `checks/0.70.0/SETHS10-510-F45-SC502-M8-N6.txt` |
+   | `NETH12-25-F10-M4-N4` | - | 20/20 | `checks/0.70.0/NETH12-25-F10-M4-N4.txt` |
+   | `NETHS12-590-F55-SC580-M10-N8` | - | 25/25 | `checks/0.70.0/NETHS12-590-F55-SC580-M10-N8.txt` |
+   | `ETKH15-30-F12-M5-N5` | - | 20/20 | `checks/0.70.0/ETKH15-30-F12-M5-N5.txt` |
+   | `ETKHS15-680-F60-SC670-M12-N10` | - | 25/25 | `checks/0.70.0/ETKHS15-680-F60-SC670-M12-N10.txt` |
+   | `PETH20-40-F15-M5-N5` | - | 20/20 | `checks/0.70.0/PETH20-40-F15-M5-N5.txt` |
+   | `PETHS20-650-F75-SC640-M16-N12` | - | 25/25 | `checks/0.70.0/PETHS20-650-F75-SC640-M16-N12.txt` |
+   | `SETH25-55-F20-M5-N5` | - | 20/20 | `checks/0.70.0/SETH25-55-F20-M5-N5.txt` |
+   | `SETHS25-740-F80-SC730-M20-N16` | - | 25/25 | `checks/0.70.0/SETHS25-740-F80-SC730-M20-N16.txt` |
+   | `NETH30-65-F25-M5-N5` | - | 20/20 | `checks/0.70.0/NETH30-65-F25-M5-N5.txt` |
+   | `NETHS30-820-F90-SC805-M24-N20` | - | 25/25 | `checks/0.70.0/NETHS30-820-F90-SC805-M24-N20.txt` |
+   | `NETHS35-900-F100-SC885-M24-N24` | - | 25/25 | `checks/0.70.0/NETHS35-900-F100-SC885-M24-N24.txt` |
+   | `ETKHS40-1000-F110-SC980-M24-N24` | - | 25/25 | `checks/0.70.0/ETKHS40-1000-F110-SC980-M24-N24.txt` |
+   | `PETHS50-1000-F120-SC980-M24-N24` | - | 25/25 | `checks/0.70.0/PETHS50-1000-F120-SC980-M24-N24.txt` |
+   | `NETL5-15-F5-M2.6-N2.6` | - | 12/12 | `checks/0.70.0/NETL5-15-F5-M2.6-N2.6.txt` |
+   | `NETLS5-100-F25-SC0-M4-N3` | - | 23/23 | `checks/0.70.0/NETLS5-100-F25-SC0-M4-N3.txt` |
+   | `ETKL6-15-F5-M3-N3` | - | 18/18 | `checks/0.70.0/ETKL6-15-F5-M3-N3.txt` |
+   | `ETKLS6-240-F30-SC0-M5-N4` | - | 23/23 | `checks/0.70.0/ETKLS6-240-F30-SC0-M5-N4.txt` |
+   | `PETL8-20-F8-M3-N3` | - | 18/18 | `checks/0.70.0/PETL8-20-F8-M3-N3.txt` |
+   | `PETLS8-320-F40-SC312-M6-N5` | - | 23/23 | `checks/0.70.0/PETLS8-320-F40-SC312-M6-N5.txt` |
+   | `SETL10-20-F8-M3-N3` | - | 18/18 | `checks/0.70.0/SETL10-20-F8-M3-N3.txt` |
+   | `SETLS10-510-F45-SC502-M8-N6` | - | 23/23 | `checks/0.70.0/SETLS10-510-F45-SC502-M8-N6.txt` |
+   | `NETL12-25-F10-M4-N4` | - | 18/18 | `checks/0.70.0/NETL12-25-F10-M4-N4.txt` |
+   | `NETLS12-590-F55-SC580-M10-N8` | - | 23/23 | `checks/0.70.0/NETLS12-590-F55-SC580-M10-N8.txt` |
+   | `ETKL15-30-F12-M5-N5` | - | 18/18 | `checks/0.70.0/ETKL15-30-F12-M5-N5.txt` |
+   | `ETKLS15-680-F60-SC670-M12-N10` | - | 23/23 | `checks/0.70.0/ETKLS15-680-F60-SC670-M12-N10.txt` |
+   | `PETL20-40-F15-M5-N5` | - | 18/18 | `checks/0.70.0/PETL20-40-F15-M5-N5.txt` |
+   | `PETLS20-650-F75-SC640-M16-N12` | - | 23/23 | `checks/0.70.0/PETLS20-650-F75-SC640-M16-N12.txt` |
+   | `SETL25-55-F20-M5-N5` | - | 18/18 | `checks/0.70.0/SETL25-55-F20-M5-N5.txt` |
+   | `SETLS25-740-F80-SC730-M20-N16` | - | 23/23 | `checks/0.70.0/SETLS25-740-F80-SC730-M20-N16.txt` |
+   | `NETL30-65-F25-M5-N5` | - | 18/18 | `checks/0.70.0/NETL30-65-F25-M5-N5.txt` |
+   | `NETLS30-820-F90-SC805-M24-N20` | - | 23/23 | `checks/0.70.0/NETLS30-820-F90-SC805-M24-N20.txt` |
+   | `NETLS35-900-F100-SC885-M24-N24` | - | 23/23 | `checks/0.70.0/NETLS35-900-F100-SC885-M24-N24.txt` |
+   | `ETKLS40-1000-F110-SC980-M24-N24` | - | 23/23 | `checks/0.70.0/ETKLS40-1000-F110-SC980-M24-N24.txt` |
+   | `PETLS50-1000-F120-SC980-M24-N24` | - | 23/23 | `checks/0.70.0/PETLS50-1000-F120-SC980-M24-N24.txt` |
+   | `NETPS5-15-F5-G5-SC0-M2.6-N2.6` | - | 17/17 | `checks/0.70.0/NETPS5-15-F5-G5-SC0-M2.6-N2.6.txt` |
+   | `ETKPS5-100-F25-G25-SC92-M4-N4` | - | 23/23 | `checks/0.70.0/ETKPS5-100-F25-G25-SC92-M4-N4.txt` |
+   | `PETP6-15-F5-G5-M3-N3` | - | 18/18 | `checks/0.70.0/PETP6-15-F5-G5-M3-N3.txt` |
+   | `PETPS6-240-F30-G30-SC232-M5-N5` | - | 23/23 | `checks/0.70.0/PETPS6-240-F30-G30-SC232-M5-N5.txt` |
+   | `SETP8-20-F8-G8-M3-N3` | - | 18/18 | `checks/0.70.0/SETP8-20-F8-G8-M3-N3.txt` |
+   | `SETPS8-320-F40-G40-SC312-M6-N6` | - | 23/23 | `checks/0.70.0/SETPS8-320-F40-G40-SC312-M6-N6.txt` |
+   | `NETPS10-20-F8-G8-SC0-M3-N3` | - | 23/23 | `checks/0.70.0/NETPS10-20-F8-G8-SC0-M3-N3.txt` |
+   | `ETKPS10-510-F45-G45-SC502-M8-N8` | - | 23/23 | `checks/0.70.0/ETKPS10-510-F45-G45-SC502-M8-N8.txt` |
+   | `PETP12-25-F10-G10-M4-N4` | - | 18/18 | `checks/0.70.0/PETP12-25-F10-G10-M4-N4.txt` |
+   | `PETPS12-590-F55-G55-SC580-M10-N10` | - | 23/23 | `checks/0.70.0/PETPS12-590-F55-G55-SC580-M10-N10.txt` |
+   | `SETP15-30-F12-G12-M5-N5` | - | 18/18 | `checks/0.70.0/SETP15-30-F12-G12-M5-N5.txt` |
+   | `SETPS15-680-F60-G60-SC670-M12-N12` | - | 23/23 | `checks/0.70.0/SETPS15-680-F60-G60-SC670-M12-N12.txt` |
+   | `NETPS20-40-F15-G15-SC0-M5-N5` | - | 23/23 | `checks/0.70.0/NETPS20-40-F15-G15-SC0-M5-N5.txt` |
+   | `ETKPS20-650-F75-G75-SC640-M16-N16` | - | 23/23 | `checks/0.70.0/ETKPS20-650-F75-G75-SC640-M16-N16.txt` |
+   | `PETP25-55-F20-G20-M5-N5` | - | 18/18 | `checks/0.70.0/PETP25-55-F20-G20-M5-N5.txt` |
+   | `PETPS25-740-F80-G80-SC730-M20-N20` | - | 23/23 | `checks/0.70.0/PETPS25-740-F80-G80-SC730-M20-N20.txt` |
+   | `SETP30-65-F25-G25-M5-N5` | - | 18/18 | `checks/0.70.0/SETP30-65-F25-G25-M5-N5.txt` |
+   | `SETPS30-820-F90-G90-SC805-M24-N24` | - | 23/23 | `checks/0.70.0/SETPS30-820-F90-G90-SC805-M24-N24.txt` |
+   | `PETPS35-900-F100-G100-SC885-M24-N24` | - | 23/23 | `checks/0.70.0/PETPS35-900-F100-G100-SC885-M24-N24.txt` |
+   | `NETPS40-80-F35-G35-SC0-M8-N8` | - | 23/23 | `checks/0.70.0/NETPS40-80-F35-G35-SC0-M8-N8.txt` |
+   | `ETKPS40-1000-F110-G110-SC980-M24-N24` | - | 23/23 | `checks/0.70.0/ETKPS40-1000-F110-G110-SC980-M24-N24.txt` |
+   | `PETPS50-1000-F120-G120-SC980-M24-N24` | - | 23/23 | `checks/0.70.0/PETPS50-1000-F120-G120-SC980-M24-N24.txt` |
+   | `NETH12-100.5-F30-M8-N6` | - | 20/20 | `checks/0.70.0/NETH12-100.5-F30-M8-N6.txt` |
+   | `ETKLS12-300-F40-SC150-M5-N8` | - | 23/23 | `checks/0.70.0/ETKLS12-300-F40-SC150-M5-N8.txt` |
+   | `NETPS12-300-F40-G20-SC150-M8-N8` | - | 23/23 | `checks/0.70.0/NETPS12-300-F40-G20-SC150-M8-N8.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
 

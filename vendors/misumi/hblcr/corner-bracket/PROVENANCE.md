@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,13 +47,13 @@ Sources hash: `sha256:99a5cd556e4fcbf72506b66fae3ad6cef67c574f8b355623d57579949b
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 26 of 26 dimension rows match, over 2 codes.
+   - SolidCraft 0.70.0: 28 of 28 dimension rows match, over 2 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HBLCR5-B` | - | 13/13 | `checks/0.69.1/HBLCR5-B.txt` |
-   | `HBLCR5-S` | - | 13/13 | `checks/0.69.1/HBLCR5-S.txt` |
+   | `HBLCR5-B` | - | 14/14 | `checks/0.70.0/HBLCR5-B.txt` |
+   | `HBLCR5-S` | - | 14/14 | `checks/0.70.0/HBLCR5-S.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 4.
 

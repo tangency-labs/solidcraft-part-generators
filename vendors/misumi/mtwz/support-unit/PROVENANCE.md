@@ -89,43 +89,43 @@ Sources hash: `sha256:6b61c8582682e5ec36de3b7226ef75b3c3623db2dd90ecebd3622c0202
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 1916 of 1916 dimension rows match, over 32 codes.
+   - SolidCraft 0.70.0: 1948 of 1948 dimension rows match, over 32 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `MTWZ8` | - | 40/40 | `checks/0.70.0/MTWZ8.txt` |
-   | `MTWZ8-SET` | - | 62/62 | `checks/0.70.0/MTWZ8-SET.txt` |
-   | `MTWZ10` | - | 40/40 | `checks/0.70.0/MTWZ10.txt` |
-   | `MTWZ10-SET` | - | 62/62 | `checks/0.70.0/MTWZ10-SET.txt` |
-   | `MTWZ12` | - | 40/40 | `checks/0.70.0/MTWZ12.txt` |
-   | `MTWZ12-SET` | - | 62/62 | `checks/0.70.0/MTWZ12-SET.txt` |
-   | `MTWZ15` | - | 40/40 | `checks/0.70.0/MTWZ15.txt` |
-   | `MTWZ15-SET` | - | 62/62 | `checks/0.70.0/MTWZ15-SET.txt` |
-   | `MTWZ-S8` | - | 59/59 | `checks/0.70.0/MTWZ-S8.txt` |
-   | `MTWZ-S8-SET` | - | 81/81 | `checks/0.70.0/MTWZ-S8-SET.txt` |
-   | `MTWZ-S10` | - | 59/59 | `checks/0.70.0/MTWZ-S10.txt` |
-   | `MTWZ-S10-SET` | - | 81/81 | `checks/0.70.0/MTWZ-S10-SET.txt` |
-   | `MTWZ-S12` | - | 59/59 | `checks/0.70.0/MTWZ-S12.txt` |
-   | `MTWZ-S12-SET` | - | 81/81 | `checks/0.70.0/MTWZ-S12-SET.txt` |
-   | `MTWZ-S15` | - | 59/59 | `checks/0.70.0/MTWZ-S15.txt` |
-   | `MTWZ-S15-SET` | - | 81/81 | `checks/0.70.0/MTWZ-S15-SET.txt` |
-   | `MTWZ-CP8` | - | 60/60 | `checks/0.70.0/MTWZ-CP8.txt` |
-   | `MTWZ-CP8-SET` | - | 82/82 | `checks/0.70.0/MTWZ-CP8-SET.txt` |
-   | `MTWZ-CP10` | - | 60/60 | `checks/0.70.0/MTWZ-CP10.txt` |
-   | `MTWZ-CP10-SET` | - | 82/82 | `checks/0.70.0/MTWZ-CP10-SET.txt` |
-   | `MTWZ-CP12` | - | 60/60 | `checks/0.70.0/MTWZ-CP12.txt` |
-   | `MTWZ-CP12-SET` | - | 82/82 | `checks/0.70.0/MTWZ-CP12-SET.txt` |
-   | `MTWZ-CP15` | - | 60/60 | `checks/0.70.0/MTWZ-CP15.txt` |
-   | `MTWZ-CP15-SET` | - | 82/82 | `checks/0.70.0/MTWZ-CP15-SET.txt` |
-   | `MTWZ-LP12` | - | 60/60 | `checks/0.70.0/MTWZ-LP12.txt` |
-   | `MTWZ-LP12-SET` | - | 82/82 | `checks/0.70.0/MTWZ-LP12-SET.txt` |
-   | `MTWZ-LP15` | - | 60/60 | `checks/0.70.0/MTWZ-LP15.txt` |
-   | `MTWZ-LP15-SET` | - | 82/82 | `checks/0.70.0/MTWZ-LP15-SET.txt` |
-   | `MTUZ8` | - | 24/24 | `checks/0.70.0/MTUZ8.txt` |
-   | `MTUZ10` | - | 24/24 | `checks/0.70.0/MTUZ10.txt` |
-   | `MTUZ12` | - | 24/24 | `checks/0.70.0/MTUZ12.txt` |
-   | `MTUZ15` | - | 24/24 | `checks/0.70.0/MTUZ15.txt` |
+   | `MTWZ8` | - | 41/41 | `checks/0.70.0/MTWZ8.txt` |
+   | `MTWZ8-SET` | - | 63/63 | `checks/0.70.0/MTWZ8-SET.txt` |
+   | `MTWZ10` | - | 41/41 | `checks/0.70.0/MTWZ10.txt` |
+   | `MTWZ10-SET` | - | 63/63 | `checks/0.70.0/MTWZ10-SET.txt` |
+   | `MTWZ12` | - | 41/41 | `checks/0.70.0/MTWZ12.txt` |
+   | `MTWZ12-SET` | - | 63/63 | `checks/0.70.0/MTWZ12-SET.txt` |
+   | `MTWZ15` | - | 41/41 | `checks/0.70.0/MTWZ15.txt` |
+   | `MTWZ15-SET` | - | 63/63 | `checks/0.70.0/MTWZ15-SET.txt` |
+   | `MTWZ-S8` | - | 60/60 | `checks/0.70.0/MTWZ-S8.txt` |
+   | `MTWZ-S8-SET` | - | 82/82 | `checks/0.70.0/MTWZ-S8-SET.txt` |
+   | `MTWZ-S10` | - | 60/60 | `checks/0.70.0/MTWZ-S10.txt` |
+   | `MTWZ-S10-SET` | - | 82/82 | `checks/0.70.0/MTWZ-S10-SET.txt` |
+   | `MTWZ-S12` | - | 60/60 | `checks/0.70.0/MTWZ-S12.txt` |
+   | `MTWZ-S12-SET` | - | 82/82 | `checks/0.70.0/MTWZ-S12-SET.txt` |
+   | `MTWZ-S15` | - | 60/60 | `checks/0.70.0/MTWZ-S15.txt` |
+   | `MTWZ-S15-SET` | - | 82/82 | `checks/0.70.0/MTWZ-S15-SET.txt` |
+   | `MTWZ-CP8` | - | 61/61 | `checks/0.70.0/MTWZ-CP8.txt` |
+   | `MTWZ-CP8-SET` | - | 83/83 | `checks/0.70.0/MTWZ-CP8-SET.txt` |
+   | `MTWZ-CP10` | - | 61/61 | `checks/0.70.0/MTWZ-CP10.txt` |
+   | `MTWZ-CP10-SET` | - | 83/83 | `checks/0.70.0/MTWZ-CP10-SET.txt` |
+   | `MTWZ-CP12` | - | 61/61 | `checks/0.70.0/MTWZ-CP12.txt` |
+   | `MTWZ-CP12-SET` | - | 83/83 | `checks/0.70.0/MTWZ-CP12-SET.txt` |
+   | `MTWZ-CP15` | - | 61/61 | `checks/0.70.0/MTWZ-CP15.txt` |
+   | `MTWZ-CP15-SET` | - | 83/83 | `checks/0.70.0/MTWZ-CP15-SET.txt` |
+   | `MTWZ-LP12` | - | 61/61 | `checks/0.70.0/MTWZ-LP12.txt` |
+   | `MTWZ-LP12-SET` | - | 83/83 | `checks/0.70.0/MTWZ-LP12-SET.txt` |
+   | `MTWZ-LP15` | - | 61/61 | `checks/0.70.0/MTWZ-LP15.txt` |
+   | `MTWZ-LP15-SET` | - | 83/83 | `checks/0.70.0/MTWZ-LP15-SET.txt` |
+   | `MTUZ8` | - | 25/25 | `checks/0.70.0/MTUZ8.txt` |
+   | `MTUZ10` | - | 25/25 | `checks/0.70.0/MTUZ10.txt` |
+   | `MTUZ12` | - | 25/25 | `checks/0.70.0/MTUZ12.txt` |
+   | `MTUZ15` | - | 25/25 | `checks/0.70.0/MTUZ15.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 

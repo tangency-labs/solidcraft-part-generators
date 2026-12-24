@@ -16,4 +16,5 @@ PASS      rail holes on the center line (S thread)  spec         0  got     0.00
 PASS      tapped hole ends                          spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
 PASS      h thread depth from the base              spec        17  got    17.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
 GAP       rail mass kg/m                            spec      7.14  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
-16/16 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page      spec         5  got          5           [S144 p.144] rail alone: 5 mounting holes, (length - 2 x end distance) / pitch + 1; counterbored (R) or blind tapped from below (T)
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

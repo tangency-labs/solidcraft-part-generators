@@ -32,4 +32,5 @@ GAP       size of the opening beside the bearing                       spec not 
 GAP       tooth grooves                                                spec not printed  got          -           [S1 2019 US p.1425] not modeled: plain cylinder at O.D.
 GAP       flange thickness and lean                                    spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing           spec not printed  got          -           [S1 2019 US p.1425] appearance, approximate; never checked
-28/28 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec         3  got          3           [S1 p.1425] body bore plus the bores of the two bearings side by side
+29/29 passed, 5 declared gaps (GAP rows: shown, not counted)

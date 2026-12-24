@@ -37,4 +37,5 @@ GAP       mass                                                     spec     209 
 GAP       material                                                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
 GAP       surface treatment                                        spec black oxide  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
 GAP       accessories                                              spec 1 hex socket set screw  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
-29/29 passed, 9 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         4  got          4           [S1 p.314] shaft bore, two base holes, one tapped set screw hole from the top into the bore
+30/30 passed, 9 declared gaps (GAP rows: shown, not counted)

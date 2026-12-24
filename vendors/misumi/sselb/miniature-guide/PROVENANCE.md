@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,72 +59,72 @@ Sources hash: `sha256:db078a0d9c0669e0cfab026b24b2bf7121f0e339a46363f1f9e74b3299
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 6496 of 6496 dimension rows match, over 61 codes.
+   - SolidCraft 0.70.0: 6557 of 6557 dimension rows match, over 61 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SSELB6-40` | - | 58/58 | `checks/0.69.1/SSELB6-40.txt` |
-   | `SSELB6-100` | - | 82/82 | `checks/0.69.1/SSELB6-100.txt` |
-   | `SSELB8-40` | - | 66/66 | `checks/0.69.1/SSELB8-40.txt` |
-   | `SSELB8-130` | - | 102/102 | `checks/0.69.1/SSELB8-130.txt` |
-   | `SSELB10-55` | - | 66/66 | `checks/0.69.1/SSELB10-55.txt` |
-   | `SSELB10-275` | - | 132/132 | `checks/0.69.1/SSELB10-275.txt` |
-   | `SSELB13-70` | - | 66/66 | `checks/0.69.1/SSELB13-70.txt` |
-   | `SSELB13-470` | - | 162/162 | `checks/0.69.1/SSELB13-470.txt` |
-   | `SSELB16-110` | - | 66/66 | `checks/0.69.1/SSELB16-110.txt` |
-   | `SSELB16-670` | - | 150/150 | `checks/0.69.1/SSELB16-670.txt` |
-   | `SSELB20-160` | - | 66/66 | `checks/0.69.1/SSELB20-160.txt` |
-   | `SSELB20-700` | - | 120/120 | `checks/0.69.1/SSELB20-700.txt` |
-   | `SSEL2B6-70` | - | 95/95 | `checks/0.69.1/SSEL2B6-70.txt` |
-   | `SSEL2B8-85` | - | 117/117 | `checks/0.69.1/SSEL2B8-85.txt` |
-   | `SSEL2B10-95` | - | 111/111 | `checks/0.69.1/SSEL2B10-95.txt` |
-   | `SSEL2B13-120` | - | 111/111 | `checks/0.69.1/SSEL2B13-120.txt` |
-   | `SSEL2B13-270` | - | 147/147 | `checks/0.69.1/SSEL2B13-270.txt` |
-   | `SSEL2B16-150` | - | 105/105 | `checks/0.69.1/SSEL2B16-150.txt` |
-   | `SSEL2B20-220` | - | 105/105 | `checks/0.69.1/SSEL2B20-220.txt` |
-   | `SSELBL6-41` | - | 58/58 | `checks/0.69.1/SSELBL6-41.txt` |
-   | `SSELBL8-129` | - | 102/102 | `checks/0.69.1/SSELBL8-129.txt` |
-   | `SSELBL10-67` | - | 66/66 | `checks/0.69.1/SSELBL10-67.txt` |
-   | `SSELBL10-68` | - | 72/72 | `checks/0.69.1/SSELBL10-68.txt` |
-   | `SSELBL13-469` | - | 162/162 | `checks/0.69.1/SSELBL13-469.txt` |
-   | `SSELBL16-128` | - | 72/72 | `checks/0.69.1/SSELBL16-128.txt` |
-   | `SSELBL20-699` | - | 120/120 | `checks/0.69.1/SSELBL20-699.txt` |
-   | `SSEL2BL16-450` | - | 153/153 | `checks/0.69.1/SSEL2BL16-450.txt` |
-   | `SSELBV10-75` | - | 72/72 | `checks/0.69.1/SSELBV10-75.txt` |
-   | `SSELBZ13-95` | - | 72/72 | `checks/0.69.1/SSELBZ13-95.txt` |
-   | `SSELBLV16-111` | - | 66/66 | `checks/0.69.1/SSELBLV16-111.txt` |
-   | `SSELBLZ20-161` | - | 66/66 | `checks/0.69.1/SSELBLZ20-161.txt` |
-   | `SSEL2BV8-100` | - | 123/123 | `checks/0.69.1/SSEL2BV8-100.txt` |
-   | `SSEL2BZ20-280` | - | 111/111 | `checks/0.69.1/SSEL2BZ20-280.txt` |
-   | `SSEL2BLV10-100` | - | 111/111 | `checks/0.69.1/SSEL2BLV10-100.txt` |
-   | `SSEL2BLZ13-121` | - | 111/111 | `checks/0.69.1/SSEL2BLZ13-121.txt` |
-   | `SSELB-MX10-275` | - | 132/132 | `checks/0.69.1/SSELB-MX10-275.txt` |
-   | `SSEL2BL-MX16-333` | - | 135/135 | `checks/0.69.1/SSEL2BL-MX16-333.txt` |
-   | `SSELB10L-75` | - | 72/72 | `checks/0.69.1/SSELB10L-75.txt` |
-   | `SSELB10G-75` | - | 72/72 | `checks/0.69.1/SSELB10G-75.txt` |
-   | `SSELB6-40-MC` | - | 52/52 | `checks/0.69.1/SSELB6-40-MC.txt` |
-   | `SSELB8-55-MC` | - | 64/64 | `checks/0.69.1/SSELB8-55-MC.txt` |
-   | `SSELB10-75-MC` | - | 64/64 | `checks/0.69.1/SSELB10-75-MC.txt` |
-   | `SSELB13-95-MC` | - | 64/64 | `checks/0.69.1/SSELB13-95-MC.txt` |
-   | `SSEL2BL16-450-MC` | - | 129/129 | `checks/0.69.1/SSEL2BL16-450-MC.txt` |
-   | `SSELB20-220-MC` | - | 64/64 | `checks/0.69.1/SSELB20-220-MC.txt` |
-   | `SSELB10-55-LLC` | - | 66/66 | `checks/0.69.1/SSELB10-55-LLC.txt` |
-   | `SSELB10-55-RLC` | - | 66/66 | `checks/0.69.1/SSELB10-55-RLC.txt` |
-   | `SSELB13-95-LLC` | - | 72/72 | `checks/0.69.1/SSELB13-95-LLC.txt` |
-   | `SSELB13-95-RLC` | - | 72/72 | `checks/0.69.1/SSELB13-95-RLC.txt` |
-   | `SSEL2B16-150-LLC` | - | 105/105 | `checks/0.69.1/SSEL2B16-150-LLC.txt` |
-   | `SSEL2B16-150-RLC` | - | 105/105 | `checks/0.69.1/SSEL2B16-150-RLC.txt` |
-   | `SSELB6-85-B3` | - | 126/126 | `checks/0.69.1/SSELB6-85-B3.txt` |
-   | `SSELB8-115-B3` | - | 162/162 | `checks/0.69.1/SSELB8-115-B3.txt` |
-   | `SSELB10-215-B3` | - | 180/180 | `checks/0.69.1/SSELB10-215-B3.txt` |
-   | `SSELB13-170-B3` | - | 156/156 | `checks/0.69.1/SSELB13-170-B3.txt` |
-   | `SSELB16-230-B3` | - | 150/150 | `checks/0.69.1/SSELB16-230-B3.txt` |
-   | `SSELB20-280-B3` | - | 144/144 | `checks/0.69.1/SSELB20-280-B3.txt` |
-   | `SSELB10-195-B4` | - | 207/207 | `checks/0.69.1/SSELB10-195-B4.txt` |
-   | `SSELBZ13-220-B4` | - | 201/201 | `checks/0.69.1/SSELBZ13-220-B4.txt` |
-   | `SSELB16-270-B4` | - | 189/189 | `checks/0.69.1/SSELB16-270-B4.txt` |
-   | `SSELB20-340-B4` | - | 183/183 | `checks/0.69.1/SSELB20-340-B4.txt` |
+   | `SSELB6-40` | - | 59/59 | `checks/0.70.0/SSELB6-40.txt` |
+   | `SSELB6-100` | - | 83/83 | `checks/0.70.0/SSELB6-100.txt` |
+   | `SSELB8-40` | - | 67/67 | `checks/0.70.0/SSELB8-40.txt` |
+   | `SSELB8-130` | - | 103/103 | `checks/0.70.0/SSELB8-130.txt` |
+   | `SSELB10-55` | - | 67/67 | `checks/0.70.0/SSELB10-55.txt` |
+   | `SSELB10-275` | - | 133/133 | `checks/0.70.0/SSELB10-275.txt` |
+   | `SSELB13-70` | - | 67/67 | `checks/0.70.0/SSELB13-70.txt` |
+   | `SSELB13-470` | - | 163/163 | `checks/0.70.0/SSELB13-470.txt` |
+   | `SSELB16-110` | - | 67/67 | `checks/0.70.0/SSELB16-110.txt` |
+   | `SSELB16-670` | - | 151/151 | `checks/0.70.0/SSELB16-670.txt` |
+   | `SSELB20-160` | - | 67/67 | `checks/0.70.0/SSELB20-160.txt` |
+   | `SSELB20-700` | - | 121/121 | `checks/0.70.0/SSELB20-700.txt` |
+   | `SSEL2B6-70` | - | 96/96 | `checks/0.70.0/SSEL2B6-70.txt` |
+   | `SSEL2B8-85` | - | 118/118 | `checks/0.70.0/SSEL2B8-85.txt` |
+   | `SSEL2B10-95` | - | 112/112 | `checks/0.70.0/SSEL2B10-95.txt` |
+   | `SSEL2B13-120` | - | 112/112 | `checks/0.70.0/SSEL2B13-120.txt` |
+   | `SSEL2B13-270` | - | 148/148 | `checks/0.70.0/SSEL2B13-270.txt` |
+   | `SSEL2B16-150` | - | 106/106 | `checks/0.70.0/SSEL2B16-150.txt` |
+   | `SSEL2B20-220` | - | 106/106 | `checks/0.70.0/SSEL2B20-220.txt` |
+   | `SSELBL6-41` | - | 59/59 | `checks/0.70.0/SSELBL6-41.txt` |
+   | `SSELBL8-129` | - | 103/103 | `checks/0.70.0/SSELBL8-129.txt` |
+   | `SSELBL10-67` | - | 67/67 | `checks/0.70.0/SSELBL10-67.txt` |
+   | `SSELBL10-68` | - | 73/73 | `checks/0.70.0/SSELBL10-68.txt` |
+   | `SSELBL13-469` | - | 163/163 | `checks/0.70.0/SSELBL13-469.txt` |
+   | `SSELBL16-128` | - | 73/73 | `checks/0.70.0/SSELBL16-128.txt` |
+   | `SSELBL20-699` | - | 121/121 | `checks/0.70.0/SSELBL20-699.txt` |
+   | `SSEL2BL16-450` | - | 154/154 | `checks/0.70.0/SSEL2BL16-450.txt` |
+   | `SSELBV10-75` | - | 73/73 | `checks/0.70.0/SSELBV10-75.txt` |
+   | `SSELBZ13-95` | - | 73/73 | `checks/0.70.0/SSELBZ13-95.txt` |
+   | `SSELBLV16-111` | - | 67/67 | `checks/0.70.0/SSELBLV16-111.txt` |
+   | `SSELBLZ20-161` | - | 67/67 | `checks/0.70.0/SSELBLZ20-161.txt` |
+   | `SSEL2BV8-100` | - | 124/124 | `checks/0.70.0/SSEL2BV8-100.txt` |
+   | `SSEL2BZ20-280` | - | 112/112 | `checks/0.70.0/SSEL2BZ20-280.txt` |
+   | `SSEL2BLV10-100` | - | 112/112 | `checks/0.70.0/SSEL2BLV10-100.txt` |
+   | `SSEL2BLZ13-121` | - | 112/112 | `checks/0.70.0/SSEL2BLZ13-121.txt` |
+   | `SSELB-MX10-275` | - | 133/133 | `checks/0.70.0/SSELB-MX10-275.txt` |
+   | `SSEL2BL-MX16-333` | - | 136/136 | `checks/0.70.0/SSEL2BL-MX16-333.txt` |
+   | `SSELB10L-75` | - | 73/73 | `checks/0.70.0/SSELB10L-75.txt` |
+   | `SSELB10G-75` | - | 73/73 | `checks/0.70.0/SSELB10G-75.txt` |
+   | `SSELB6-40-MC` | - | 53/53 | `checks/0.70.0/SSELB6-40-MC.txt` |
+   | `SSELB8-55-MC` | - | 65/65 | `checks/0.70.0/SSELB8-55-MC.txt` |
+   | `SSELB10-75-MC` | - | 65/65 | `checks/0.70.0/SSELB10-75-MC.txt` |
+   | `SSELB13-95-MC` | - | 65/65 | `checks/0.70.0/SSELB13-95-MC.txt` |
+   | `SSEL2BL16-450-MC` | - | 130/130 | `checks/0.70.0/SSEL2BL16-450-MC.txt` |
+   | `SSELB20-220-MC` | - | 65/65 | `checks/0.70.0/SSELB20-220-MC.txt` |
+   | `SSELB10-55-LLC` | - | 67/67 | `checks/0.70.0/SSELB10-55-LLC.txt` |
+   | `SSELB10-55-RLC` | - | 67/67 | `checks/0.70.0/SSELB10-55-RLC.txt` |
+   | `SSELB13-95-LLC` | - | 73/73 | `checks/0.70.0/SSELB13-95-LLC.txt` |
+   | `SSELB13-95-RLC` | - | 73/73 | `checks/0.70.0/SSELB13-95-RLC.txt` |
+   | `SSEL2B16-150-LLC` | - | 106/106 | `checks/0.70.0/SSEL2B16-150-LLC.txt` |
+   | `SSEL2B16-150-RLC` | - | 106/106 | `checks/0.70.0/SSEL2B16-150-RLC.txt` |
+   | `SSELB6-85-B3` | - | 127/127 | `checks/0.70.0/SSELB6-85-B3.txt` |
+   | `SSELB8-115-B3` | - | 163/163 | `checks/0.70.0/SSELB8-115-B3.txt` |
+   | `SSELB10-215-B3` | - | 181/181 | `checks/0.70.0/SSELB10-215-B3.txt` |
+   | `SSELB13-170-B3` | - | 157/157 | `checks/0.70.0/SSELB13-170-B3.txt` |
+   | `SSELB16-230-B3` | - | 151/151 | `checks/0.70.0/SSELB16-230-B3.txt` |
+   | `SSELB20-280-B3` | - | 145/145 | `checks/0.70.0/SSELB20-280-B3.txt` |
+   | `SSELB10-195-B4` | - | 208/208 | `checks/0.70.0/SSELB10-195-B4.txt` |
+   | `SSELBZ13-220-B4` | - | 202/202 | `checks/0.70.0/SSELBZ13-220-B4.txt` |
+   | `SSELB16-270-B4` | - | 190/190 | `checks/0.70.0/SSELB16-270-B4.txt` |
+   | `SSELB20-340-B4` | - | 184/184 | `checks/0.70.0/SSELB20-340-B4.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 28.
 
