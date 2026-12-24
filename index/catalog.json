@@ -17155,6 +17155,6282 @@
    "path": "vendors/misumi/kncl/metal-collar",
    "level": "Checked",
    "sources_hash": "sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4"
+  },
+  {
+   "id": "misumi.anb.stopper-screw",
+   "name": "MISUMI adjusting stopper screws: hexagon socket (ANB), wrench flats (ANS, HANS), hexagon bolt (ANH) and knurled knob (ANK)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Adjusting stopper screw",
+    "Stopper screw",
+    "Stopper bolt",
+    "Set screw with spherical tip",
+    "Knurled stopper screw"
+   ],
+   "keywords": [
+    "stopper screw",
+    "adjusting screw",
+    "stopper bolt",
+    "positioning screw",
+    "hardened tip",
+    "spherical tip",
+    "end stop",
+    "fine thread"
+   ],
+   "prefixes": [
+    "ANS",
+    "SANS",
+    "ANSN",
+    "SANSN",
+    "ANH",
+    "SANH",
+    "ANHN",
+    "ANHNS",
+    "SANHN",
+    "ANKSB",
+    "ANKSM",
+    "ANKSS",
+    "ANKB",
+    "ANKM",
+    "ANKS",
+    "HANS",
+    "SHANS",
+    "HANB",
+    "SHANB",
+    "ANBM",
+    "ANB",
+    "ANFB",
+    "ANBH",
+    "ANFBH",
+    "ANBS",
+    "ANFBS",
+    "SANB",
+    "SANFB",
+    "ANBNM",
+    "ANBN",
+    "ANFBN",
+    "ANBNH",
+    "ANFBNH",
+    "ANBNS",
+    "ANFBNS",
+    "SANBN",
+    "SANFBN"
+   ],
+   "valid_codes": 87,
+   "matches": [
+    {
+     "id": "hex-socket",
+     "generator": "anb-socket-screw",
+     "pattern": "^(?P<type>ANFBNH|ANFBNS|SANFBN|ANBNH|ANBNM|ANBNS|ANFBH|ANFBN|ANFBS|SANBN|SANFB|ANBH|ANBM|ANBN|ANBS|ANFB|SANB|ANB)(?P<size>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "ANB8-40",
+      "ANBM5-30",
+      "ANFBNH12-37"
+     ],
+     "negative_examples": [
+      "ANB8",
+      "ANB840"
+     ]
+    },
+    {
+     "id": "wrench-flats",
+     "generator": "anb-flat-screw",
+     "pattern": "^(?P<type>SANSN|ANSN|SANS|ANS)(?P<size>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "ANS6-60",
+      "SANSN16-40"
+     ],
+     "negative_examples": [
+      "ANS6"
+     ]
+    },
+    {
+     "id": "flat-tip",
+     "generator": "anb-pilot-screw",
+     "pattern": "^(?P<type>SHANB|SHANS|HANB|HANS)(?P<size>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "HANS6-30",
+      "SHANB8-25"
+     ],
+     "negative_examples": [
+      "HANS6"
+     ]
+    },
+    {
+     "id": "hex-bolt",
+     "generator": "anb-hex-bolt",
+     "pattern": "^(?P<type>ANHNS|SANHN|ANHN|SANH|ANH)(?P<size>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "ANHN3-15",
+      "SANH8-25"
+     ],
+     "negative_examples": [
+      "ANH8"
+     ]
+    },
+    {
+     "id": "knurled-knob",
+     "generator": "anb-knob-screw",
+     "pattern": "^(?P<type>ANKSB|ANKSM|ANKSS|ANKB|ANKM|ANKS)(?P<size>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "ANKB6-20",
+      "ANKSS8-30"
+     ],
+     "negative_examples": [
+      "ANKB6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/anb/stopper-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f9c990b34783553df4fe72bd8cc4b928f5bdf3decc8e512061f8c4c92daac8d9"
+  },
+  {
+   "id": "misumi.aroe.aluminum-roller",
+   "name": "MISUMI aluminum rollers (AROE)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Aluminum roller",
+    "Roller tube",
+    "Conveyor roller"
+   ],
+   "keywords": [
+    "roller",
+    "aluminum roller",
+    "conveyor roller",
+    "roller tube",
+    "bearing seat"
+   ],
+   "prefixes": [
+    "AROE"
+   ],
+   "valid_codes": 21,
+   "matches": [
+    {
+     "id": "aroe-aluminum-roller",
+     "generator": "aroe-aluminum-roller",
+     "pattern": "^(?P<type>AROE)(?P<size>\\d{2})-(?P<length>\\d{2,3})-(?P<bore>\\d{2})-B(?P<seat>\\d{1,2})-P(?P<through>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}",
+      "bore": "{bore}",
+      "seat": "{seat}",
+      "through": "{through}"
+     },
+     "examples": [
+      "AROE30-100-24-B6-P22",
+      "AROE60-300-55-B15-P53"
+     ],
+     "negative_examples": [
+      "AROE30-100-24",
+      "AROE30-100-24-6-22",
+      "AROS30-100-24-B6-P22"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/aroe/aluminum-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:10ca20c5a09604fb39d56ee0db54f6ec1e9a35ac0fb6d374c5a1efa751f4ec5f"
+  },
+  {
+   "id": "misumi.btg.belt-guide",
+   "name": "MISUMI timing belt guides (BTG, BTGZ)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt guide",
+    "Belt guide rail",
+    "BTG",
+    "BTGZ"
+   ],
+   "keywords": [
+    "belt guide",
+    "timing belt",
+    "guide rail",
+    "UHMW",
+    "polyethylene",
+    "conveyor",
+    "T5",
+    "T10",
+    "counterbored"
+   ],
+   "prefixes": [
+    "BTG",
+    "BTGZ"
+   ],
+   "valid_codes": 20,
+   "matches": [
+    {
+     "id": "belt-guide",
+     "generator": "btg-guide",
+     "pattern": "^(?P<type>BTG)(?P<rest>[1-5][05]0[AB]?-[1-9]\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "BTG150-300",
+      "BTG200A-1800"
+     ],
+     "negative_examples": [
+      "BTG150",
+      "BTGZ150-300",
+      "BTG150-300-P50-H2-K4"
+     ]
+    },
+    {
+     "id": "belt-guide-with-holes",
+     "generator": "btg-guide",
+     "pattern": "^(?P<type>BTGZ)(?P<rest>[1-5][05]0[AB]?-[1-9]\\d{2,3}-P[1-9]\\d{1,2}-H(?:[2-9]|10)-K[456])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "BTGZ200A-1200-P160-H8-K5"
+     ],
+     "negative_examples": [
+      "BTGZ200A-1200",
+      "BTGZ200A-1200-P160-H8",
+      "BTG200A-1200-P160-H8-K5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/btg/belt-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:c29641783f31dbfb2c719373fc51fdef742c3582ec444e7e03b86a61288a2ec7"
+  },
+  {
+   "id": "misumi.bvf.bearing-cover",
+   "name": "MISUMI bearing cover plates: standard, with seal, flat and with pilot (BVFCC, BVFPC, BVFCM, BVFS, BVICM, BVIS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing cover plate",
+    "Bearing cover",
+    "Bearing retainer plate"
+   ],
+   "keywords": [
+    "bearing cover",
+    "bearing cover plate",
+    "cover plate",
+    "bearing retainer",
+    "end cap",
+    "oil seal cover",
+    "pilot flange"
+   ],
+   "prefixes": [
+    "BVFCM",
+    "BVFCS",
+    "BVFS",
+    "BVFSM",
+    "BVICM",
+    "BVICA",
+    "BVIS",
+    "BVISM",
+    "BVISA",
+    "BVFPC",
+    "BVFPCM",
+    "BVFPCS",
+    "BVFCC",
+    "BVFCCM",
+    "BVFCCS"
+   ],
+   "valid_codes": 138,
+   "matches": [
+    {
+     "id": "standard",
+     "generator": "bvf-standard",
+     "pattern": "^(?P<type>BVFCC[MS]?)(?P<size>10|12|15|17|20|25|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "BVFCC10",
+      "BVFCCS30"
+     ],
+     "negative_examples": [
+      "BVFCC8",
+      "BVFCC10-NC"
+     ]
+    },
+    {
+     "id": "sealed",
+     "generator": "bvf-sealed",
+     "pattern": "^(?P<type>BVFPC[MS]?)(?P<size>10|12|15|17|20|25|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "BVFPC20",
+      "BVFPCM15"
+     ],
+     "negative_examples": [
+      "BVFPC35",
+      "BVFCC20"
+     ]
+    },
+    {
+     "id": "flat-round",
+     "generator": "bvf-flat-round",
+     "pattern": "^(?P<type>BVFC[MS])(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<mxc>MXC))?(?:-(?P<nc>NC))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "fc": "{fc}",
+      "mxc": "{mxc}",
+      "nc": "{nc}"
+     },
+     "examples": [
+      "BVFCM10",
+      "BVFCM10-FC3-NC",
+      "BVFCS64-MXC"
+     ],
+     "negative_examples": [
+      "BVFCC10",
+      "BVFCM7",
+      "BVFCM10-NC-FC3"
+     ]
+    },
+    {
+     "id": "flat-square",
+     "generator": "bvf-flat-square",
+     "pattern": "^(?P<type>BVFSM?)(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<nc>NC))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "fc": "{fc}",
+      "nc": "{nc}"
+     },
+     "examples": [
+      "BVFS10",
+      "BVFSM40-FC6"
+     ],
+     "negative_examples": [
+      "BVFS10-MXC",
+      "BVIS10"
+     ]
+    },
+    {
+     "id": "pilot-round",
+     "generator": "bvf-pilot-round",
+     "pattern": "^(?P<type>BVIC[MA])(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<mxc>MXC))?(?:-(?P<nc>NC))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "fc": "{fc}",
+      "mxc": "{mxc}",
+      "nc": "{nc}"
+     },
+     "examples": [
+      "BVICM10",
+      "BVICA64-FC7-MXC-NC"
+     ],
+     "negative_examples": [
+      "BVICS10",
+      "BVISM10"
+     ]
+    },
+    {
+     "id": "pilot-square",
+     "generator": "bvf-pilot-square",
+     "pattern": "^(?P<type>BVIS[MA]?)(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<nc>NC))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "fc": "{fc}",
+      "nc": "{nc}"
+     },
+     "examples": [
+      "BVIS10",
+      "BVISA21-NC"
+     ],
+     "negative_examples": [
+      "BVISA10-MXC",
+      "BVICA10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bvf/bearing-cover",
+   "level": "Reviewed",
+   "sources_hash": "sha256:79e9b085f6dd5300e3d764fac5ff6d0cf0b0f21db791a9593abd7e9269061065"
+  },
+  {
+   "id": "misumi.cdg.pivot-pin",
+   "name": "MISUMI precision pivot pins, straight, retaining ring",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pivot pin",
+    "Precision pivot pin",
+    "Retaining ring type",
+    "CDG",
+    "CCG"
+   ],
+   "keywords": [
+    "pivot pin",
+    "precision pivot pin",
+    "fulcrum pin",
+    "hinge pin",
+    "pin with grooves",
+    "retaining ring groove",
+    "e-ring pin",
+    "c-ring pin"
+   ],
+   "prefixes": [
+    "CDG",
+    "CDGH",
+    "SCDG",
+    "CCG",
+    "CCGH",
+    "PCCG",
+    "PCCGH",
+    "GCCG",
+    "SCCG",
+    "SCCGH",
+    "GSCCGH"
+   ],
+   "valid_codes": 75,
+   "matches": [
+    {
+     "id": "cdg-selectable",
+     "generator": "cdg-pin",
+     "pattern": "^(?P<type>CDG|CDGH|SCDG)(?P<rest>\\d+-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "CDG8-30",
+      "SCDG10-25"
+     ],
+     "negative_examples": [
+      "CDG8",
+      "CDG8-30-NC3",
+      "CCG15-120.3"
+     ]
+    },
+    {
+     "id": "cdg-configurable",
+     "generator": "cdg-pin",
+     "pattern": "^(?P<type>CCG|CCGH|PCCG|PCCGH|GCCG|SCCG|SCCGH|GSCCGH)(?P<rest>\\d+-\\d+(?:\\.\\d)?(?:-NC\\d(?:\\.\\d)?)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "CCG15-120.3",
+      "CCG15-120.3-NC3"
+     ],
+     "negative_examples": [
+      "CCG15",
+      "CCG15-120.3-LKC",
+      "CDG8-30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cdg/pivot-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:9565cab27f7d24536ff7a585c00b4ceca68f83ba496d4668135aceac65b53ece"
+  },
+  {
+   "id": "misumi.cmg.pivot-pin",
+   "name": "MISUMI precision pivot pins, cotter pin",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pivot pin",
+    "Precision pivot pin",
+    "Cotter pin type",
+    "CMG",
+    "CLGN"
+   ],
+   "keywords": [
+    "pivot pin",
+    "precision pivot pin",
+    "fulcrum pin",
+    "hinge pin",
+    "clevis pin",
+    "cotter pin hole",
+    "cross drilled pin"
+   ],
+   "prefixes": [
+    "CMG",
+    "CMGH",
+    "SCMG",
+    "CLGN",
+    "CLGHN",
+    "PCLGN",
+    "PCLGHN",
+    "GCLGN",
+    "SCLGN",
+    "SCLGHN"
+   ],
+   "valid_codes": 76,
+   "matches": [
+    {
+     "id": "cmg-selectable",
+     "generator": "cmg-pin",
+     "pattern": "^(?P<type>CMG|CMGH|SCMG)(?P<rest>\\d+-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "CMG8-30",
+      "SCMG10-25"
+     ],
+     "negative_examples": [
+      "CMG8",
+      "CMG8-30-NC3",
+      "CLGN15-120.3"
+     ]
+    },
+    {
+     "id": "cmg-configurable",
+     "generator": "cmg-pin",
+     "pattern": "^(?P<type>CLGN|CLGHN|PCLGN|PCLGHN|GCLGN|SCLGN|SCLGHN)(?P<rest>\\d+-\\d+(?:\\.\\d)?(?:-NC\\d(?:\\.\\d)?)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "CLGN15-120.3",
+      "CLGN15-120.3-NC3"
+     ],
+     "negative_examples": [
+      "CLGN15",
+      "CLGN15-120.3-LKC",
+      "CMG8-30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cmg/pivot-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:b4b641d5a924a575f14632e6a8d3b019da9c80e07f83af5dac3792d677f6897a"
+  },
+  {
+   "id": "misumi.dnr.din-rail",
+   "name": "MISUMI DIN rails (DNR), C-shaped sensor rails (SERCC), simple strip brackets (EYST) and grounding blocks (ETB)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "DIN rail",
+    "Sensor rail",
+    "Strip bracket",
+    "Grounding block"
+   ],
+   "keywords": [
+    "din rail",
+    "35 mm rail",
+    "sensor rail",
+    "c rail",
+    "strip bracket",
+    "perforated strip",
+    "grounding block",
+    "ground bar",
+    "terminal bar"
+   ],
+   "prefixes": [
+    "ETB3",
+    "ETB6",
+    "ETB12",
+    "DNR274",
+    "DNR314",
+    "DNR315",
+    "SERCC",
+    "EYST",
+    "EYSTE"
+   ],
+   "valid_codes": 14,
+   "matches": [
+    {
+     "id": "din-rail-27",
+     "generator": "dnr-rail-27",
+     "pattern": "^(?P<type>DNR274)-(?P<size>1000)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "DNR274-1000"
+     ],
+     "negative_examples": [
+      "DNR274",
+      "DNR274-150",
+      "DNR314-1000"
+     ]
+    },
+    {
+     "id": "din-rail-31",
+     "generator": "dnr-rail-31",
+     "pattern": "^(?P<type>DNR31[45])-(?P<size>1000)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "DNR314-1000",
+      "DNR315-1000"
+     ],
+     "negative_examples": [
+      "DNR315",
+      "DNR315-200",
+      "DNR274-1000"
+     ]
+    },
+    {
+     "id": "sensor-rail",
+     "generator": "dnr-sensor-rail",
+     "pattern": "^(?P<type>SERCC)-(?P<size>[235]00)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "SERCC-200",
+      "SERCC-500"
+     ],
+     "negative_examples": [
+      "SERCC",
+      "SERCC-400"
+     ]
+    },
+    {
+     "id": "strip-bracket",
+     "generator": "dnr-strip-bracket",
+     "pattern": "^(?P<type>EYSTE?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}"
+     },
+     "examples": [
+      "EYST",
+      "EYSTE"
+     ],
+     "negative_examples": [
+      "EYST-200",
+      "EYSTX"
+     ]
+    },
+    {
+     "id": "grounding-block",
+     "generator": "dnr-grounding-block",
+     "pattern": "^(?P<type>ETB6)-(?P<size>[456])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "ETB6-4",
+      "ETB6-6"
+     ],
+     "negative_examples": [
+      "ETB3-4",
+      "ETB6-8",
+      "ETB12-4"
+     ]
+    },
+    {
+     "id": "grounding-block-double",
+     "generator": "dnr-grounding-block-double",
+     "pattern": "^(?P<type>ETB12)-(?P<size>[456])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "ETB12-5"
+     ],
+     "negative_examples": [
+      "ETB12",
+      "ETB12-3",
+      "ETB6-4"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/dnr/din-rail",
+   "level": "Checked",
+   "sources_hash": "sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7"
+  },
+  {
+   "id": "misumi.drcbw.idler-sprocket",
+   "name": "MISUMI idler sprockets with hub and two bearings (DRCBW, DRCSBW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Idler sprocket with hub",
+    "Double bearing idler sprocket",
+    "DRCBW",
+    "DRCSBW"
+   ],
+   "keywords": [
+    "idler",
+    "sprocket",
+    "roller chain",
+    "ball bearing",
+    "double pitch",
+    "tensioner",
+    "35B",
+    "40B",
+    "50B",
+    "60B",
+    "No.2040",
+    "No.2050",
+    "No.2060"
+   ],
+   "prefixes": [
+    "DRCBW",
+    "DRCSBW"
+   ],
+   "valid_codes": 83,
+   "matches": [
+    {
+     "id": "idler-sprocket",
+     "generator": "drcbw-idler",
+     "pattern": "^(?P<type>DRCS?BW)(?P<rest>(?:20)?[3-6][05]-[123][0-9])$",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "DRCBW50-20",
+      "DRCSBW40-25",
+      "DRCBW2040-23"
+     ],
+     "negative_examples": [
+      "DRCBW50",
+      "DRCB50-20",
+      "DRCBW80-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/drcbw/idler-sprocket",
+   "level": "Checked",
+   "sources_hash": "sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77e3d139"
+  },
+  {
+   "id": "misumi.ecrk.rubber-foot",
+   "name": "MISUMI electroconductive rubber feet (ECRK, ECRKC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rubber foot",
+    "Electroconductive rubber foot",
+    "ECRK",
+    "ECRKC"
+   ],
+   "keywords": [
+    "rubber feet",
+    "bumper foot",
+    "conductive",
+    "ESD",
+    "antistatic",
+    "NBR",
+    "equipment foot"
+   ],
+   "prefixes": [
+    "ECRK",
+    "ECRKC"
+   ],
+   "valid_codes": 14,
+   "matches": [
+    {
+     "id": "rubber-foot-with-collar",
+     "generator": "ecrk-foot",
+     "pattern": "^(?P<type>ECRKC)(?P<rest>15|20|30|3225|3520)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "ECRKC3225",
+      "ECRKC15"
+     ],
+     "negative_examples": [
+      "ECRKC10",
+      "ECRKC"
+     ]
+    },
+    {
+     "id": "rubber-foot",
+     "generator": "ecrk-foot",
+     "pattern": "^(?P<type>ECRK)(?P<rest>10|15|16|18|20|24|26|30|3225)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "ECRK10",
+      "ECRK3225"
+     ],
+     "negative_examples": [
+      "ECRK3617",
+      "ECRK3520"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ecrk/rubber-foot",
+   "level": "Checked",
+   "sources_hash": "sha256:79d03fd3ad2c8178c7bcbd4443e117bbab00fa90f7cdecf75545a4428e45f49a"
+  },
+  {
+   "id": "misumi.fxaa.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, threaded, with retaining ring groove",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXAA",
+    "FXBA",
+    "LXAA"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded mount",
+    "threaded stud shaft",
+    "retaining ring groove"
+   ],
+   "prefixes": [
+    "LXAA",
+    "PLXAA",
+    "SLXAA",
+    "LXNAA",
+    "PLXNAA",
+    "SLXNAA",
+    "FXAA",
+    "PFXAA",
+    "SFXAA",
+    "HFXAA",
+    "FXNAA",
+    "PFXNAA",
+    "SFXNAA",
+    "FXBA",
+    "PFXBA",
+    "SFXBA",
+    "PHFXBA"
+   ],
+   "valid_codes": 75,
+   "matches": [
+    {
+     "id": "fxaa-standard",
+     "generator": "fxaa-standard",
+     "pattern": "^(?P<type>FXAA|PFXAA|SFXAA|HFXAA|FXNAA|PFXNAA|SFXNAA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXAA3-20-F30",
+      "FXAA15-2-F150",
+      "FXAA20-20-F20-YKC"
+     ],
+     "negative_examples": [
+      "FXAA3-20",
+      "FXBA3-20-F30",
+      "FXAA3-20-F30-LKC"
+     ]
+    },
+    {
+     "id": "fxaa-stepped",
+     "generator": "fxaa-stepped",
+     "pattern": "^(?P<type>FXBA|PFXBA|SFXBA|PHFXBA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXBA3-7-F50-WSC",
+      "PHFXBA13-17-F40-YKC-WSC",
+      "PHFXBA30A-17-F40-WSC"
+     ],
+     "negative_examples": [
+      "SFXBA3-7",
+      "LXAA3-7-F50-WSC",
+      "SFXBA3-7-F50-WSC-LKC"
+     ]
+    },
+    {
+     "id": "fxaa-hex",
+     "generator": "fxaa-hex",
+     "pattern": "^(?P<type>LXAA|PLXAA|SLXAA|LXNAA|PLXNAA|SLXNAA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "PLXNAA3-16-F25-N6",
+      "SLXAA17-2-F150",
+      "PLXNAA12-15-F25-N12"
+     ],
+     "negative_examples": [
+      "PLXNAA3-16",
+      "FXAA3-16-F25-N6",
+      "PLXNAA3-16-F25-N6-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxaa/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:fb648cc89a05a803e57453be3a63de6b8f607a8c340fcd8215f92b5ace592030"
+  },
+  {
+   "id": "misumi.fxab.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, threaded, with tapped end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXAB",
+    "FXBB",
+    "LXAB"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded mount",
+    "threaded stud shaft",
+    "tapped end"
+   ],
+   "prefixes": [
+    "LXAB",
+    "PLXAB",
+    "SLXAB",
+    "LXNAB",
+    "PLXNAB",
+    "SLXNAB",
+    "FXAB",
+    "PFXAB",
+    "SFXAB",
+    "PHFXAB",
+    "FXNAB",
+    "PFXNAB",
+    "SFXNAB",
+    "FXBB",
+    "PFXBB",
+    "SFXBB"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "fxab-standard",
+     "generator": "fxab-standard",
+     "pattern": "^(?P<type>FXAB|PFXAB|SFXAB|PHFXAB|FXNAB|PFXNAB|SFXNAB)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?-MA\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXAB6-20-F30-MA3",
+      "FXNAB18-30-F35-N18-MA10-YKC-WSC",
+      "FXAB20-20-F20-MA10-YKC"
+     ],
+     "negative_examples": [
+      "FXAB6-20",
+      "FXBB6-20-F30-MA3",
+      "FXAB6-20-F30-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxab-stepped",
+     "generator": "fxab-stepped",
+     "pattern": "^(?P<type>FXBB|PFXBB|SFXBB)(?P<rest>\\d+A?-\\d+-F\\d+-MA\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXBB6-7-F75-MA3",
+      "FXBB17-20-F30-MA6-WSC",
+      "FXBB30A-17-F40-MA20-YKC-WSC"
+     ],
+     "negative_examples": [
+      "SFXBB6-7",
+      "LXAB6-7-F75-MA3",
+      "SFXBB6-7-F75-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxab-hex",
+     "generator": "fxab-hex",
+     "pattern": "^(?P<type>LXAB|PLXAB|SLXAB|LXNAB|PLXNAB|SLXNAB)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?-MA\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "PLXNAB6-16-F25-N12-MA3",
+      "PLXAB20-60-F10-MA6",
+      "PLXNAB12-15-F25-N12-MA6"
+     ],
+     "negative_examples": [
+      "PLXNAB6-16",
+      "FXAB6-16-F25-N12-MA3",
+      "PLXNAB6-16-F25-N12-MA3-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxab/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:947bbea727f81261cd89b19d018496804cd56e6ba983a2d97d48950b106d43ec"
+  },
+  {
+   "id": "misumi.fxac.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, both ends threaded",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXAC",
+    "FXBC",
+    "LXAC"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded mount",
+    "threaded stud shaft",
+    "threaded end",
+    "both ends threaded"
+   ],
+   "prefixes": [
+    "LXAC",
+    "PLXAC",
+    "SLXAC",
+    "LXNAC",
+    "FXAC",
+    "PFXAC",
+    "SFXAC",
+    "PHFXAC",
+    "FXNAC",
+    "PFXNAC",
+    "SFXNAC",
+    "FXBC",
+    "PFXBC",
+    "SFXBC"
+   ],
+   "valid_codes": 75,
+   "matches": [
+    {
+     "id": "fxac-standard",
+     "generator": "fxac-standard",
+     "pattern": "^(?P<type>FXAC|PFXAC|SFXAC|PHFXAC|FXNAC|PFXNAC|SFXNAC)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?-(?:MA|MSC)\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXAC3-20-F30-MA3",
+      "FXAC15-2-F100-MSC15",
+      "FXAC10-53-F30-MSC10-WSC"
+     ],
+     "negative_examples": [
+      "FXAC3-20",
+      "FXBC3-20-F30-MA3",
+      "FXAC3-20-F30-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxac-stepped",
+     "generator": "fxac-stepped",
+     "pattern": "^(?P<type>FXBC|PFXBC|SFXBC)(?P<rest>\\d+A?-\\d+-F\\d+-(?:MA|MSC)\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXBC3-7-F50-MA3-WSC",
+      "FXBC13-17-F40-MA6-YKC-WSC",
+      "FXBC30A-17-F40-MA30-WSC"
+     ],
+     "negative_examples": [
+      "SFXBC3-7",
+      "LXAC3-7-F50-MA3-WSC",
+      "SFXBC3-7-F50-MA3-WSC-LKC"
+     ]
+    },
+    {
+     "id": "fxac-hex",
+     "generator": "fxac-hex",
+     "pattern": "^(?P<type>LXAC|PLXAC|SLXAC|LXNAC)(?P<rest>\\d+A?-\\d+-F\\d+(?:-N\\d+)?-(?:MA|MSC)\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "LXAC3-16-F25-MSC3",
+      "SLXAC17-2-F75-MA12",
+      "LXNAC10-30-F50-N10-MA6"
+     ],
+     "negative_examples": [
+      "LXAC3-16",
+      "FXAC3-16-F25-MSC3",
+      "LXAC3-16-F25-MSC3-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxac/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:88d9e46bd2f2f7e15e6cbf772609019ed0c52cbd87a1bb7dc22b56a84cab7567"
+  },
+  {
+   "id": "misumi.fxcb.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, threaded pilot, with tapped end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXCB",
+    "FXDB",
+    "LXCB"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded pilot",
+    "tapped end"
+   ],
+   "prefixes": [
+    "LXCB",
+    "PLXCB",
+    "SLXCB",
+    "FXCB",
+    "PFXCB",
+    "SFXCB",
+    "FXNCB",
+    "PFXNCB",
+    "SFXNCB",
+    "FXDB",
+    "PFXDB",
+    "SFXDB"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "fxcb-standard",
+     "generator": "fxcb-standard",
+     "pattern": "^(?P<type>FXCB|PFXCB|SFXCB|FXNCB|PFXNCB|SFXNCB)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?-MA\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXCB6-20-F30-G5-MA3",
+      "SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC",
+      "FXCB15-10-F21-G7-MA6-WSC"
+     ],
+     "negative_examples": [
+      "FXCB6-20",
+      "FXDB6-20-F30-G5-MA3",
+      "FXCB6-20-F30-G5-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxcb-stepped",
+     "generator": "fxcb-stepped",
+     "pattern": "^(?P<type>FXDB|PFXDB|SFXDB)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+-MA\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXDB6-7-F100-G7-MA3",
+      "FXDB17-20-F30-G5-MA6-WSC",
+      "FXDB30A-17-F40-G5-MA20-YKC-WSC"
+     ],
+     "negative_examples": [
+      "SFXDB6-7",
+      "LXCB6-7-F100-G7-MA3",
+      "SFXDB6-7-F100-G7-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxcb-hex",
+     "generator": "fxcb-hex",
+     "pattern": "^(?P<type>LXCB|PLXCB|SLXCB)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+-MA\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "PLXCB6-16-F25-G10-MA3",
+      "LXCB18-20-F30-G5-MA6",
+      "SLXCB30A-4-F150-G12-MA16"
+     ],
+     "negative_examples": [
+      "PLXCB6-16",
+      "FXCB6-16-F25-G10-MA3",
+      "PLXCB6-16-F25-G10-MA3-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxcb/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:a4d8f8ba34e50aad8698073419adb42eca8d0f62b5d16b020c3f01476e410f62"
+  },
+  {
+   "id": "misumi.fxcc.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, threaded pilot, with threaded end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXCC",
+    "FXDC",
+    "LXCC"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "threaded pilot",
+    "threaded end",
+    "both ends threaded"
+   ],
+   "prefixes": [
+    "LXCC",
+    "PLXCC",
+    "SLXCC",
+    "FXCC",
+    "PFXCC",
+    "SFXCC",
+    "FXNCC",
+    "PFXNCC",
+    "SFXNCC",
+    "FXDC",
+    "PFXDC",
+    "SFXDC"
+   ],
+   "valid_codes": 74,
+   "matches": [
+    {
+     "id": "fxcc-standard",
+     "generator": "fxcc-standard",
+     "pattern": "^(?P<type>FXCC|PFXCC|SFXCC|FXNCC|PFXNCC|SFXNCC)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?-(?:MA|MSC)\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXCC3-20-F30-G3-MA3",
+      "SFXCC16-2-F150-G10-MA12",
+      "FXCC15-10-F21-G7-MSC15-WSC"
+     ],
+     "negative_examples": [
+      "FXCC3-20",
+      "FXDC3-20-F30-G3-MA3",
+      "FXCC3-20-F30-G3-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxcc-stepped",
+     "generator": "fxcc-stepped",
+     "pattern": "^(?P<type>FXDC|PFXDC|SFXDC)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+-(?:MA|MSC)\\d+(?:-YKC|-WSC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "PFXDC3-30-F3-G8-MSC3-YKC-WSC",
+      "SFXDC13-7-F75-G10-MA10",
+      "SFXDC30A-7-F75-G12-MA12-YKC"
+     ],
+     "negative_examples": [
+      "PFXDC3-30",
+      "LXCC3-30-F3-G8-MSC3-YKC-WSC",
+      "PFXDC3-30-F3-G8-MSC3-YKC-WSC-LKC"
+     ]
+    },
+    {
+     "id": "fxcc-hex",
+     "generator": "fxcc-hex",
+     "pattern": "^(?P<type>LXCC|PLXCC|SLXCC)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+-(?:MA|MSC)\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "LXCC3-17-F40-G3-MA3",
+      "PLXCC17-60-F10-G20-MSC12",
+      "PLXCC30A-16-F25-G20-MA16"
+     ],
+     "negative_examples": [
+      "LXCC3-17",
+      "FXCC3-17-F40-G3-MA3",
+      "LXCC3-17-F40-G3-MA3-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxcc/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:1031ac6998ec9dadb6536f06090d5b8f356765e967d97b25066da884a3621e30"
+  },
+  {
+   "id": "misumi.fxfa.cantilever-shaft",
+   "name": "MISUMI flanged cantilever shafts, with retaining ring groove",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Flanged shaft",
+    "Idler shaft",
+    "FXFA",
+    "FXEA"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "flanged cantilever shaft",
+    "flange mount shaft",
+    "idler shaft",
+    "idler axle",
+    "fulcrum pin",
+    "stub shaft",
+    "retaining ring groove"
+   ],
+   "prefixes": [
+    "FXEA",
+    "PFXEA",
+    "SFXEA",
+    "FXFA",
+    "PFXFA",
+    "SFXFA"
+   ],
+   "valid_codes": 72,
+   "matches": [
+    {
+     "id": "fxfa-round",
+     "generator": "fxfa-round",
+     "pattern": "^(?P<type>FXFA|PFXFA|SFXFA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-(?:YKC|APC))*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXFA6-25-F30",
+      "PFXFA8A-12-F100",
+      "FXFA12-27-F35"
+     ],
+     "negative_examples": [
+      "FXFA12-20",
+      "FXEA12-20-F30",
+      "FXFA12-20-F30-WSC"
+     ]
+    },
+    {
+     "id": "fxfa-compact",
+     "generator": "fxfa-compact",
+     "pattern": "^(?P<type>FXEA|PFXEA|SFXEA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-(?:YKC|APC))*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXEA6-30-F45-YKC",
+      "FXEA12-25-F30-YKC",
+      "SFXEA20-30-F45-APC"
+     ],
+     "negative_examples": [
+      "FXEA12-20",
+      "FXFA12-20-F30",
+      "FXEA12-20-F30-WSC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxfa/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:1b7f9cb7ab521bff22f221413485d8d31d8327ece5c1aa3087447a84d203b9fc"
+  },
+  {
+   "id": "misumi.fxfb.cantilever-shaft",
+   "name": "MISUMI flanged cantilever shafts, with tapped end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Flanged shaft",
+    "Idler shaft",
+    "FXFB",
+    "FXEB"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "flanged cantilever shaft",
+    "flange mount shaft",
+    "idler shaft",
+    "idler axle",
+    "fulcrum pin",
+    "stub shaft",
+    "tapped end"
+   ],
+   "prefixes": [
+    "FXEB",
+    "PFXEB",
+    "SFXEB",
+    "FXFB",
+    "PFXFB",
+    "SFXFB"
+   ],
+   "valid_codes": 72,
+   "matches": [
+    {
+     "id": "fxfb-round",
+     "generator": "fxfb-round",
+     "pattern": "^(?P<type>FXFB|PFXFB|SFXFB)(?P<rest>\\d+A?-\\d+-F\\d+-M\\d+(?:-(?:YKC|APC))*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXFB6-25-F30-M3",
+      "PFXFB8A-12-F100-M4",
+      "FXFB10-30-F40-M4"
+     ],
+     "negative_examples": [
+      "FXFB12-20-F30",
+      "FXEB12-20-F30-M8",
+      "FXFB12-20-F30-M8-WSC"
+     ]
+    },
+    {
+     "id": "fxfb-compact",
+     "generator": "fxfb-compact",
+     "pattern": "^(?P<type>FXEB|PFXEB|SFXEB)(?P<rest>\\d+A?-\\d+-F\\d+-M\\d+(?:-(?:YKC|APC))*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXEB6-30-F45-M3-YKC",
+      "FXEB12-25-F30-M8-YKC",
+      "SFXEB20-30-F45-M10-APC"
+     ],
+     "negative_examples": [
+      "FXEB12-20-F30",
+      "FXFB12-20-F30-M8",
+      "FXEB12-20-F30-M8-WSC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxfb/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:435089147f73d8d6c6d0e6cf97401b12b210d865ac41db6d0d9c4a14aa0a4890"
+  },
+  {
+   "id": "misumi.fxfc.cantilever-shaft",
+   "name": "MISUMI flanged cantilever shafts, with threaded end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Flanged shaft",
+    "Idler shaft",
+    "FXFC"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "flanged cantilever shaft",
+    "flange mount shaft",
+    "idler shaft",
+    "idler axle",
+    "fulcrum pin",
+    "stub shaft",
+    "lock nut thread"
+   ],
+   "prefixes": [
+    "FXFC",
+    "PFXFC",
+    "SFXFC"
+   ],
+   "valid_codes": 71,
+   "matches": [
+    {
+     "id": "fxfc-round",
+     "generator": "fxfc-round",
+     "pattern": "^(?P<type>FXFC|PFXFC|SFXFC)(?P<rest>\\d+A?-\\d+-F\\d+-M(?:SC)?\\d+(?:-(?:YKC|APC))*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXFC6-25-F30-M4",
+      "PFXFC8-12-F100-M6",
+      "FXFC20-30-F45-M12"
+     ],
+     "negative_examples": [
+      "FXFC12-20-F30",
+      "FXFB12-20-F30-M8",
+      "FXFC12-20-F30-M8-WSC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxfc/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:a6b5bed9400521960348acd1c3746105589a994a83869a8da075c94e137e2529"
+  },
+  {
+   "id": "misumi.fxha.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, bolt mount, with retaining ring groove",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXHA",
+    "FXJA",
+    "LXHA"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "bolt mount shaft",
+    "tapped mount",
+    "retaining ring groove"
+   ],
+   "prefixes": [
+    "LXHA",
+    "PLXHA",
+    "FXHA",
+    "PFXHA",
+    "SFXHA",
+    "FXJA",
+    "PFXJA",
+    "SFXJA"
+   ],
+   "valid_codes": 58,
+   "matches": [
+    {
+     "id": "fxha-standard",
+     "generator": "fxha-standard",
+     "pattern": "^(?P<type>FXHA|PFXHA|SFXHA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXHA6-20-F30",
+      "SFXHA18-30-F35-YKC-WSC",
+      "FXHA15-20-F22-APC"
+     ],
+     "negative_examples": [
+      "FXHA6-20",
+      "FXJA6-20-F30",
+      "FXHA6-20-F30-LKC"
+     ]
+    },
+    {
+     "id": "fxha-stepped",
+     "generator": "fxha-stepped",
+     "pattern": "^(?P<type>FXJA|PFXJA|SFXJA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXJA6-7-F100",
+      "FXJA17-20-F30-WSC",
+      "FXJA30A-17-F40-YKC-WSC"
+     ],
+     "negative_examples": [
+      "SFXJA6-7",
+      "LXHA6-7-F100",
+      "SFXJA6-7-F100-LKC"
+     ]
+    },
+    {
+     "id": "fxha-hex",
+     "generator": "fxha-hex",
+     "pattern": "^(?P<type>LXHA|PLXHA)(?P<rest>\\d+A?-\\d+-F\\d+(?:-YKC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "LXHA6-16-F25-APC",
+      "LXHA18-20-F30",
+      "PLXHA10-20-F35"
+     ],
+     "negative_examples": [
+      "LXHA6-16",
+      "FXHA6-16-F25-APC",
+      "LXHA6-16-F25-APC-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxha/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:0f459e1c3c1dee224faca652d404e5d79fed09cb7d8bcbe3725e9e993061f726"
+  },
+  {
+   "id": "misumi.fxhb.cantilever-shaft",
+   "name": "MISUMI cantilever shafts, bolt mount, with tapped end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Idler shaft",
+    "Pivot pin",
+    "FXHB",
+    "FXJB",
+    "LXHB"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "idler shaft",
+    "idler axle",
+    "pivot pin",
+    "fulcrum pin",
+    "bolt mount shaft",
+    "tapped mount",
+    "tapped end"
+   ],
+   "prefixes": [
+    "LXHB",
+    "PLXHB",
+    "SLXHB",
+    "FXHB",
+    "PFXHB",
+    "SFXHB",
+    "PHFXHB",
+    "FXJB",
+    "PFXJB",
+    "SFXJB"
+   ],
+   "valid_codes": 57,
+   "matches": [
+    {
+     "id": "fxhb-standard",
+     "generator": "fxhb-standard",
+     "pattern": "^(?P<type>FXHB|PFXHB|SFXHB|PHFXHB)(?P<rest>\\d+A?-\\d+-F\\d+-MA\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXHB6-20-F30-MA3",
+      "SFXHB17-16-F25-MA10-APC",
+      "FXHB25-50-F32-MA10-YKC-APC"
+     ],
+     "negative_examples": [
+      "FXHB6-20",
+      "FXJB6-20-F30-MA3",
+      "FXHB6-20-F30-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxhb-stepped",
+     "generator": "fxhb-stepped",
+     "pattern": "^(?P<type>FXJB|PFXJB|SFXJB)(?P<rest>\\d+A?-\\d+-F\\d+-MA\\d+(?:-YKC|-WSC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXJB6-7-F100-MA3",
+      "FXJB17-20-F30-MA6-WSC",
+      "FXJB12-24-F18-MA6"
+     ],
+     "negative_examples": [
+      "SFXJB6-7",
+      "LXHB6-7-F100-MA3",
+      "SFXJB6-7-F100-MA3-LKC"
+     ]
+    },
+    {
+     "id": "fxhb-hex",
+     "generator": "fxhb-hex",
+     "pattern": "^(?P<type>LXHB|PLXHB|SLXHB)(?P<rest>\\d+A?-\\d+-F\\d+-MA\\d+(?:-YKC|-APC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "PLXHB6-16-F25-MA3-APC",
+      "SLXHB17-30-F35-MA10-APC",
+      "LXHB30A-20-F30-MA8"
+     ],
+     "negative_examples": [
+      "PLXHB6-16",
+      "FXHB6-16-F25-MA3-APC",
+      "PLXHB6-16-F25-MA3-APC-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxhb/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:3e5ea0a7dbce81b9cb448b27632ee7c1373afd19d506e6d970a5f414d1271f83"
+  },
+  {
+   "id": "misumi.fxka.cantilever-shaft",
+   "name": "MISUMI cantilever shafts for tension, with retaining ring groove",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Tension shaft",
+    "Idler shaft",
+    "FXKA",
+    "FXLA"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "cantilever shaft for tension",
+    "idler shaft",
+    "idler axle",
+    "belt tension shaft",
+    "fulcrum pin",
+    "threaded pilot",
+    "hexagonal collar",
+    "retaining ring groove"
+   ],
+   "prefixes": [
+    "FXKA",
+    "PFXKA",
+    "SFXKA",
+    "FXNKA",
+    "PFXNKA",
+    "SFXNKA",
+    "FXLA",
+    "PFXLA",
+    "SFXLA",
+    "FXNLA",
+    "PFXNLA",
+    "SFXNLA"
+   ],
+   "valid_codes": 66,
+   "matches": [
+    {
+     "id": "fxka-standard",
+     "generator": "fxka-standard",
+     "pattern": "^(?P<type>FXKA|PFXKA|SFXKA|FXNKA|PFXNKA|SFXNKA)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXKA6-20-F30-G5",
+      "PFXKA12-5-F150-G15-YKC",
+      "FXKA20A-20-F12-G8"
+     ],
+     "negative_examples": [
+      "FXKA12-20-F30",
+      "FXLA12-20-F30-G6",
+      "FXKA12-20-F30-G6-LKC"
+     ]
+    },
+    {
+     "id": "fxka-stepped",
+     "generator": "fxka-stepped",
+     "pattern": "^(?P<type>FXLA|PFXLA|SFXLA|FXNLA|PFXNLA|SFXNLA)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXLA6-5-F100-G7",
+      "FXNLA12-15-F25-G5-N12-YKC",
+      "PFXNLA12-15-F21-G5-N14"
+     ],
+     "negative_examples": [
+      "FXLA12-20-F30",
+      "FXKA12-20-F30-G6",
+      "FXLA12-20-F30-G6-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxka/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:93419fb6848733d9b7336ff8dea32ccfa7a909d1d940173f6e8c48a0f4a0246d"
+  },
+  {
+   "id": "misumi.fxkb.cantilever-shaft",
+   "name": "MISUMI cantilever shafts for tension, with tapped end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cantilever shaft",
+    "Tension shaft",
+    "Idler shaft",
+    "FXKB",
+    "FXLB"
+   ],
+   "keywords": [
+    "cantilever shaft",
+    "cantilever shaft for tension",
+    "idler shaft",
+    "idler axle",
+    "belt tension shaft",
+    "fulcrum pin",
+    "threaded pilot",
+    "hexagonal collar",
+    "tapped end"
+   ],
+   "prefixes": [
+    "FXKB",
+    "PFXKB",
+    "SFXKB",
+    "FXNKB",
+    "PFXNKB",
+    "SFXNKB",
+    "FXLB",
+    "PFXLB",
+    "SFXLB",
+    "FXNLB",
+    "PFXNLB",
+    "SFXNLB"
+   ],
+   "valid_codes": 66,
+   "matches": [
+    {
+     "id": "fxkb-standard",
+     "generator": "fxkb-standard",
+     "pattern": "^(?P<type>FXKB|PFXKB|SFXKB|FXNKB|PFXNKB|SFXNKB)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?-MA\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FXKB6-20-F30-G5-MA3",
+      "PFXKB12-5-F120-G15-MA8-YKC",
+      "FXNKB12-15-F21-G5-N14-MA6"
+     ],
+     "negative_examples": [
+      "FXKB12-20-F30",
+      "FXLB12-20-F30-G6-MA6",
+      "FXKB12-20-F30-G6-MA6-LKC"
+     ]
+    },
+    {
+     "id": "fxkb-stepped",
+     "generator": "fxkb-stepped",
+     "pattern": "^(?P<type>FXLB|PFXLB|SFXLB|FXNLB|PFXNLB|SFXNLB)(?P<rest>\\d+A?-\\d+-F\\d+-G\\d+(?:-N\\d+)?-MA\\d+(?:-YKC)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFXLB6-5-F100-G7-MA3",
+      "FXNLB12-15-F25-G5-N12-MA8-YKC",
+      "FXNLB30A-17-F40-G5-N20-MA20-YKC"
+     ],
+     "negative_examples": [
+      "FXLB12-20-F30",
+      "FXKB12-20-F30-G6-MA6",
+      "FXLB12-20-F30-G6-MA6-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fxkb/cantilever-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:32a06a5d91b50eae529fb66258afb9be9f40d8c6a8f439bfa16daa267f099402"
+  },
+  {
+   "id": "misumi.gdt.chain-rail",
+   "name": "MISUMI raised tracks and channels for conveyor chain (GDT, GDC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Raised track",
+    "Chain channel",
+    "Chain guide rail",
+    "GDT",
+    "GDC"
+   ],
+   "keywords": [
+    "chain guide",
+    "raised track",
+    "channel",
+    "conveyor chain",
+    "UHMW",
+    "polyethylene",
+    "rail",
+    "No.40",
+    "No.50",
+    "No.60"
+   ],
+   "prefixes": [
+    "GDT",
+    "GDC"
+   ],
+   "valid_codes": 18,
+   "matches": [
+    {
+     "id": "chain-rail",
+     "generator": "gdt-rail",
+     "pattern": "^(?P<type>GD[TC])(?P<rest>[456]0-(?:450|950|2000))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "GDT50-450",
+      "GDC60-2000"
+     ],
+     "negative_examples": [
+      "GDT50",
+      "GDTC50-450",
+      "GDC60-1000"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gdt/chain-rail",
+   "level": "Checked",
+   "sources_hash": "sha256:13931d389da2169a901f1c13c1db1e5aba077c3bfef9f52e839e19c98cfa7634"
+  },
+  {
+   "id": "misumi.geab.spur-gear",
+   "name": "MISUMI spur gears module 0.8 (GEAHB, GEAB and their BN, BB, BG and BS forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Spur gear",
+    "Gear",
+    "Pinion",
+    "GEAHBN",
+    "GEABN",
+    "GEABS"
+   ],
+   "keywords": [
+    "gear",
+    "spur gear",
+    "pinion",
+    "module 0.8",
+    "involute",
+    "brass gear",
+    "set screw"
+   ],
+   "prefixes": [
+    "GEAHBN",
+    "GEAHBB",
+    "GEAHBG",
+    "GEAHB",
+    "GEAHBS",
+    "GEABN",
+    "GEABB",
+    "GEABG",
+    "GEAB",
+    "GEABS"
+   ],
+   "valid_codes": 83,
+   "matches": [
+    {
+     "id": "geab-spur-gear",
+     "generator": "geab-spur-gear",
+     "pattern": "^(?P<type>GEAH?B[NBGS]?)[ ]?0\\.8-(?P<teeth>\\d{1,3})-(?P<width>[57])-(?P<shape>[ABK])-(?P<bore>\\d{1,2}(?:\\.\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "teeth_code": "{teeth}",
+      "width_code": "{width}",
+      "shape": "{shape}",
+      "bore_code": "{bore}"
+     },
+     "examples": [
+      "GEAB0.8-25-5-B-6",
+      "GEAHB0.8-30-7-A-8",
+      "GEABS0.8-15-7-K-5"
+     ],
+     "negative_examples": [
+      "GEAB0.8-25-5-B",
+      "GEAB1.5-20-15-B-8",
+      "GEAB0.8-25-15-B-6"
+     ]
+    },
+    {
+     "id": "geab-spur-gear-default-shape",
+     "generator": "geab-spur-gear",
+     "pattern": "^(?P<type>GEAH?B[NBGS]?)[ ]?0\\.8-(?P<teeth>\\d{1,3})-(?P<width>[57])-(?P<bore>\\d{1,2}(?:\\.\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "teeth_code": "{teeth}",
+      "width_code": "{width}",
+      "bore_code": "{bore}"
+     },
+     "examples": [
+      "GEAB0.8-20-5-5"
+     ],
+     "negative_examples": [
+      "GEAB0.8-20-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/geab/spur-gear",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8f6e9078d5c6bc6c884271d0a0883b79e53c13a62e6bfe90cff72ca0fcd96ec4"
+  },
+  {
+   "id": "misumi.grfz.slide-plate",
+   "name": "MISUMI multi-layer slide plates (GRFZ, GRFZ2H, GRFZ4H, GRFZ6H)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide plate",
+    "Oil free slide plate",
+    "Multi-layer slide plate",
+    "GRFZ",
+    "GRFZ2H",
+    "GRFZ4H",
+    "GRFZ6H"
+   ],
+   "keywords": [
+    "slide plate",
+    "oil free plate",
+    "wear plate",
+    "ptfe plate",
+    "configurable plate"
+   ],
+   "prefixes": [
+    "GRFZ",
+    "GRFZ2H",
+    "GRFZ4H",
+    "GRFZ6H"
+   ],
+   "valid_codes": 28,
+   "matches": [
+    {
+     "id": "grfz-slide-plate-plain",
+     "generator": "grfz-slide-plate",
+     "pattern": "^(?P<type>GRFZ)-(?P<rest>\\d{2,3}-\\d{2,3}-(?:1|2\\.5))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "GRFZ-150-50-1",
+      "GRFZ-500-100-2.5"
+     ],
+     "negative_examples": [
+      "GRFZ-150-50",
+      "GRFZ2H-100-50-1"
+     ]
+    },
+    {
+     "id": "grfz-slide-plate-holes",
+     "generator": "grfz-slide-plate",
+     "pattern": "^(?P<type>GRFZ[246]H)-(?P<rest>\\d{2,3}-\\d{2,3}-(?:1|2\\.5)-X\\d{1,3}-Y\\d{1,2}-(?:N[34568]|P3))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "GRFZ2H-100-50-1-X80-Y25-N5",
+      "GRFZ6H-150-80-2.5-X60-Y50-P3"
+     ],
+     "negative_examples": [
+      "GRFZ2H-100-50-1",
+      "GRFZ-100-50-1-X80-Y25-N5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/grfz/slide-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:31e95c95cd2876835c796be2a51adc72aa3208adc674d446d854c4a350315d07"
+  },
+  {
+   "id": "misumi.grpz.slide-plate",
+   "name": "MISUMI configurable oil free slide plates (GRPZ)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide plate",
+    "Oil free slide plate",
+    "Configurable slide plate",
+    "GRPZ2H",
+    "GRPZ3H",
+    "GRPZ2HA",
+    "GRPZ2HB",
+    "GRPZ4H",
+    "GRPZ6H"
+   ],
+   "keywords": [
+    "slide plate",
+    "oil free plate",
+    "wear plate",
+    "bronze plate",
+    "configurable plate"
+   ],
+   "prefixes": [
+    "GRPZ2H",
+    "GRPZ3H",
+    "GRPZ2HA",
+    "GRPZ2HB",
+    "GRPZ4H",
+    "GRPZ6H"
+   ],
+   "valid_codes": 29,
+   "matches": [
+    {
+     "id": "grpz-slide-plate",
+     "generator": "grpz-slide-plate",
+     "pattern": "^(?P<type>GRPZ(?:2H[AB]?|[346]H))-(?P<rest>\\d{2,3}-\\d{2,3}-(?:5|10)-(?:P[56]|Z[68]))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "GRPZ4H-150-100-10-Z6",
+      "GRPZ2HA-80-60-10-P6",
+      "GRPZ2H-50-28-5-P5"
+     ],
+     "negative_examples": [
+      "GRPZ4H-150-100-10",
+      "GRPZ-150-100-10-Z6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/grpz/slide-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:c99a41d6f080d01c9001bc6392eab29abb59cb6fe483ca0c011a0de90a7d1b06"
+  },
+  {
+   "id": "misumi.grr.l-gib",
+   "name": "MISUMI L-gibs (GRR, GRRN, GRRM, GRRMN, GRMZ, GRRP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "L-gib",
+    "Gib",
+    "Slide guide",
+    "GRR",
+    "GRRN",
+    "GRRM",
+    "GRRMN",
+    "GRMZ",
+    "GRRP"
+   ],
+   "keywords": [
+    "l-gib",
+    "gib",
+    "slide guide",
+    "guide rail",
+    "oil free gib",
+    "dowel holes"
+   ],
+   "prefixes": [
+    "GRR",
+    "GRRN",
+    "GRRM",
+    "GRRMN",
+    "GRMZ",
+    "GRRP",
+    "GRRMG"
+   ],
+   "valid_codes": 104,
+   "matches": [
+    {
+     "id": "grr-l-gib",
+     "generator": "grr-l-gib",
+     "pattern": "^(?P<type>GRR|GRRN|GRRMN?|GRMZ|GRRP)(?P<rest>(?:12\\.5|\\d{2})-\\d{2,3}-\\d{1,2}(?:-SC\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "GRR20-100-10",
+      "GRRMN12.5-120-5",
+      "GRMZ20-100-10",
+      "GRR20-100-8-SC5"
+     ],
+     "negative_examples": [
+      "GRR20-100",
+      "GRRMG30-150-20",
+      "GRRF20-20-5-175"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/grr/l-gib",
+   "level": "Checked",
+   "sources_hash": "sha256:8dd93eeaeb6a936690100c5e852f08056491423bfe00260e3666f181e67c4e25"
+  },
+  {
+   "id": "misumi.grrf.l-gib",
+   "name": "MISUMI configurable L-gibs (GRRF, GRRMF, GRMZF)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "L-gib",
+    "Configurable gib",
+    "Slide guide",
+    "GRRF",
+    "GRRMF",
+    "GRMZF"
+   ],
+   "keywords": [
+    "l-gib",
+    "gib",
+    "configurable gib",
+    "slide guide",
+    "guide rail",
+    "oil free gib"
+   ],
+   "prefixes": [
+    "GRRF",
+    "GRRMF",
+    "GRMZF"
+   ],
+   "valid_codes": 33,
+   "matches": [
+    {
+     "id": "grrf-l-gib",
+     "generator": "grrf-l-gib",
+     "pattern": "^(?P<type>GRRF|GRRMF|GRMZF)(?P<rest>\\d{2}-\\d{2}-\\d{1,2}-\\d{2,3}-E\\d{1,3}(?:\\.\\d)?-F\\d{1,3}(?:\\.\\d)?(?:-G\\d{1,3}(?:\\.\\d)?(?:-H\\d{1,3}(?:\\.\\d)?)?)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "GRRF20-20-5-175-E8.0-F95.0-G160.0",
+      "GRMZF15-10-5-95-E6.0-F89.0"
+     ],
+     "negative_examples": [
+      "GRRF20-20-5-175",
+      "GRR20-100-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/grrf/l-gib",
+   "level": "Checked",
+   "sources_hash": "sha256:3ac61dabc2a6354024a196ffea1ccd2f2cb7674c6a62a8bc72b7af4dd08d4563"
+  },
+  {
+   "id": "misumi.idp.idler-pin",
+   "name": "MISUMI idler pins (IDP, IDPS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Idler pin",
+    "Idler sprocket pin",
+    "Bearing pin",
+    "IDP",
+    "IDPS"
+   ],
+   "keywords": [
+    "idler",
+    "sprocket",
+    "bearing seat",
+    "stepped sleeve",
+    "6000ZZ",
+    "6001ZZ",
+    "6201ZZ",
+    "6202ZZ",
+    "6203ZZ",
+    "6204ZZ"
+   ],
+   "prefixes": [
+    "IDP",
+    "IDPS"
+   ],
+   "valid_codes": 74,
+   "matches": [
+    {
+     "id": "idler-pin",
+     "generator": "idp-pin",
+     "pattern": "^(?P<type>IDP)(?P<rest>(?:600[01]|620[1-4])[SW]-[123][02468]-[3-9][05])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "IDP6000S-16-35",
+      "IDP6204W-30-90"
+     ],
+     "negative_examples": [
+      "IDP6000S-16",
+      "IDP6000-16-35",
+      "IDP6205S-20-55"
+     ]
+    },
+    {
+     "id": "stainless-idler-pin",
+     "generator": "idp-pin",
+     "pattern": "^(?P<type>IDPS)(?P<rest>(?:600[01]|620[1-4])S-[123][02468]-[3-7][05])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "IDPS6000S-16-35"
+     ],
+     "negative_examples": [
+      "IDPS6000W-16-45",
+      "IDPS6000S-16"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/idp/idler-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:76a04183ec4de898d60b8702ce430350c2cc1093b621ce71121175354a3e9eb0"
+  },
+  {
+   "id": "misumi.jfma.flanged-bushing",
+   "name": "MISUMI flanged oil-free bushings with a resin bushing in an aluminum housing (JFMA round, JFRA compact)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Oil-free bushing",
+    "Flanged bushing",
+    "Plain bearing"
+   ],
+   "keywords": [
+    "bushing",
+    "oil-free",
+    "flanged bushing",
+    "resin bushing",
+    "plain bearing",
+    "compact flange"
+   ],
+   "prefixes": [
+    "JFMA",
+    "JFRA"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "flanged",
+     "generator": "jfma-flanged-bushing",
+     "pattern": "^(?P<type>JFMA|JFRA)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "JFMA12",
+      "JFRA16"
+     ],
+     "negative_examples": [
+      "JFMA",
+      "JFBA10",
+      "JZF12-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jfma/flanged-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:5ab348f874721901ff9e25da87aee136c686213d1ec3d6119d5c31f4c97ed683"
+  },
+  {
+   "id": "misumi.jiglx.centering-tool",
+   "name": "MISUMI motor adapter centering tools for LX actuators (JIGLX)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Centering tool",
+    "Motor adapter centering tool",
+    "Assembly jig"
+   ],
+   "keywords": [
+    "centering tool",
+    "jig",
+    "motor adapter",
+    "linear actuator",
+    "alignment"
+   ],
+   "prefixes": [
+    "JIGLX"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "tool",
+     "generator": "jiglx-centering-tool",
+     "pattern": "^JIGLX(?P<series>20|26|30|45)-(?P<d>\\d{2}(\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "JIGLX",
+      "series": "{series}",
+      "d_code": "{d}"
+     },
+     "examples": [
+      "JIGLX20-20",
+      "JIGLX30-38.1"
+     ],
+     "negative_examples": [
+      "JIGLX20",
+      "LX2001-B1",
+      "JZB20-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jiglx/centering-tool",
+   "level": "Checked",
+   "sources_hash": "sha256:4a2328e8e7714bf6a0b398f958659c111c5396d3e1c03234809babad1c43447b"
+  },
+  {
+   "id": "misumi.jpflat.locating-pin",
+   "name": "MISUMI flat head locating pins, press fit (JP, FP and their material forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pin",
+    "Locating pin",
+    "Rest pin",
+    "Flat head pin"
+   ],
+   "keywords": [
+    "locating pin",
+    "location pin",
+    "rest pin",
+    "flat head pin",
+    "press fit pin",
+    "fixture"
+   ],
+   "prefixes": [
+    "JP",
+    "GJP",
+    "BJP",
+    "SJP",
+    "HJP",
+    "CJP",
+    "FP",
+    "GFP",
+    "BFP",
+    "SFP",
+    "HFP",
+    "CFP"
+   ],
+   "valid_codes": 89,
+   "matches": [
+    {
+     "id": "jp",
+     "generator": "jpflat-locating-pin",
+     "pattern": "^(?P<type>GJP|BJP|SJP|HJP|CJP|JP)(?P<tol>DPA|DPC|DA|DC)(?P<d>[0-9]{1,2})-(?P<p>[0-9.]+)(?:-(?P<alt>MH|RC|CN))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tol_code": "{tol}",
+      "d_code": "{d}",
+      "p_code": "{p}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "JPDA8-12",
+      "SJPDPC10-14.01",
+      "JPDPC12-14.01-MH"
+     ],
+     "negative_examples": [
+      "JPDA8",
+      "JPQSTA6-4.00"
+     ]
+    },
+    {
+     "id": "fp",
+     "generator": "jpflat-locating-pin",
+     "pattern": "^(?P<type>GFP|BFP|SFP|HFP|CFP|FP)(?P<tol>DPC|DC)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)(?:-(?P<alt>MH|RC|CN))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tol_code": "{tol}",
+      "d_code": "{d}",
+      "p_code": "{p}",
+      "l_code": "{l}",
+      "b_code": "{b}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "CFPDC12-P15.97-L12-B3.5",
+      "BFPDC6-P8.00-L9-B5.0-CN"
+     ],
+     "negative_examples": [
+      "CFPDC12-15.97",
+      "FPQSTA6-P4.00-L10-B5.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jpflat/locating-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:d13dff9b5299f8c955bc17013cffcca63991d07bd85a013d43f9647d95af10a1"
+  },
+  {
+   "id": "misumi.jpn.locating-pin",
+   "name": "MISUMI large head locating pins, threaded shank (JPN, FPN, FPNL and their material forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pin",
+    "Locating pin",
+    "Diamond pin",
+    "Threaded locating pin"
+   ],
+   "keywords": [
+    "locating pin",
+    "location pin",
+    "diamond pin",
+    "threaded pin",
+    "large head pin",
+    "fixture"
+   ],
+   "prefixes": [
+    "JPN",
+    "GJPN",
+    "SJPN",
+    "HJPN",
+    "CJPN",
+    "FPN",
+    "GFPN",
+    "BFPN",
+    "SFPN",
+    "HFPN",
+    "CFPN",
+    "FPNL",
+    "GFPNL",
+    "SFPNL",
+    "CFPNL"
+   ],
+   "valid_codes": 98,
+   "matches": [
+    {
+     "id": "jpn",
+     "generator": "jpn-locating-pin",
+     "pattern": "^(?P<type>GJPN|SJPN|HJPN|CJPN|JPN)(?P<shape>BB|A|D)(?P<d>[0-9]{1,2})-(?P<p>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shape_code": "{shape}",
+      "d_code": "{d}",
+      "p_code": "{p}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "JPNA3-5.20",
+      "JPNBB3-3.5",
+      "SJPND8-10.00"
+     ],
+     "negative_examples": [
+      "JPNA3",
+      "JPQSTA6-4.00"
+     ]
+    },
+    {
+     "id": "fpn",
+     "generator": "jpn-locating-pin",
+     "pattern": "^(?P<type>GFPN|BFPN|SFPN|HFPN|CFPN|FPN)(?P<shape>A|D)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shape_code": "{shape}",
+      "d_code": "{d}",
+      "p_code": "{p}",
+      "l_code": "{l}",
+      "b_code": "{b}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "FPNA5-P6.00-L5-B4.0",
+      "CFPND8-P10.00-L0-B12.0"
+     ],
+     "negative_examples": [
+      "FPNA5-6.00",
+      "FPQSTA6-P4.00-L10-B5.5"
+     ]
+    },
+    {
+     "id": "fpnl",
+     "generator": "jpn-locating-pin",
+     "pattern": "^(?P<type>GFPNL|SFPNL|CFPNL|FPNL)(?P<shape>A|D)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)-ML(?P<ml>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "shape_code": "{shape}",
+      "d_code": "{d}",
+      "p_code": "{p}",
+      "l_code": "{l}",
+      "b_code": "{b}",
+      "ml_code": "{ml}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "FPNLA8-P9.51-L8-B4.0-ML8"
+     ],
+     "negative_examples": [
+      "FPNLA8-P9.51-L8-B4.0"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jpn/locating-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:96f67778003ca39797b411d30d545b33afe4cd9d23f790461b8ce4fba1daa84b"
+  },
+  {
+   "id": "misumi.jzb.resin-bushing",
+   "name": "MISUMI oil-free bushings, polyacetal resin (JZB straight and JZF with shoulder)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Oil-free bushing",
+    "Resin bushing",
+    "Plain bearing",
+    "Shouldered bushing"
+   ],
+   "keywords": [
+    "bushing",
+    "oil-free",
+    "polyacetal",
+    "pom",
+    "plain bearing",
+    "flanged bushing",
+    "sleeve bearing"
+   ],
+   "prefixes": [
+    "JZF",
+    "JZB"
+   ],
+   "valid_codes": 142,
+   "matches": [
+    {
+     "id": "straight",
+     "generator": "jzb-straight",
+     "pattern": "^(?P<type>JZB)(?P<d>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "JZB10-12",
+      "JZB50-50"
+     ],
+     "negative_examples": [
+      "JZB12",
+      "JZF12-15",
+      "TFZB12-15"
+     ]
+    },
+    {
+     "id": "shoulder",
+     "generator": "jzb-shoulder",
+     "pattern": "^(?P<type>JZF)(?P<d>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "JZF12-15",
+      "JZF6-3"
+     ],
+     "negative_examples": [
+      "JZF12",
+      "JZB12-15",
+      "TFZF12-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jzb/resin-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:c2681e094c91f8239e955a2618e8b364e0a06c7c25a5d43e044570568de3f637"
+  },
+  {
+   "id": "misumi.jzw.resin-washer",
+   "name": "MISUMI oil-free resin washers (JZW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Resin washer",
+    "Thrust washer",
+    "Oil-free washer"
+   ],
+   "keywords": [
+    "washer",
+    "oil-free",
+    "polyacetal",
+    "pom",
+    "thrust washer",
+    "plain bearing"
+   ],
+   "prefixes": [
+    "JZW"
+   ],
+   "valid_codes": 6,
+   "matches": [
+    {
+     "id": "washer",
+     "generator": "jzw-resin-washer",
+     "pattern": "^JZW(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "JZW",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "JZW10",
+      "JZW23"
+     ],
+     "negative_examples": [
+      "JZW",
+      "JZB10-12",
+      "JZW10-2"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jzw/resin-washer",
+   "level": "Checked",
+   "sources_hash": "sha256:b35c1db70bd2df54a55a4efa6e02509404c5e41f14b094fa52c29d3b287e2a1f"
+  },
+  {
+   "id": "misumi.lbs.bushing-spacer",
+   "name": "MISUMI spacers for linear bushings (LBS and LBSA, with the oil groove alteration MC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing spacer",
+    "Spacer sleeve",
+    "Distance sleeve"
+   ],
+   "keywords": [
+    "spacer",
+    "linear bushing",
+    "sleeve",
+    "collar",
+    "oil groove",
+    "housing"
+   ],
+   "prefixes": [
+    "LBSA",
+    "LBS"
+   ],
+   "valid_codes": 33,
+   "matches": [
+    {
+     "id": "bushing-spacer",
+     "generator": "lbs-bushing-spacer",
+     "pattern": "^(?P<type>LBSA?)(?P<number>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "number": "{number}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "LBSA12-55",
+      "LBS50-150"
+     ],
+     "negative_examples": [
+      "LBSA12",
+      "CLBS19-25.4",
+      "LCSR12-5"
+     ]
+    },
+    {
+     "id": "bushing-spacer-oil-groove",
+     "generator": "lbs-bushing-spacer",
+     "pattern": "^(?P<type>LBSA?)(?P<number>\\d{1,2})-(?P<length>\\d{1,3})-(?P<alt>MC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "number": "{number}",
+      "length_code": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "LBSA12-55-MC"
+     ],
+     "negative_examples": [
+      "LBSA12-55",
+      "LBSA12-55-LC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lbs/bushing-spacer",
+   "level": "Checked",
+   "sources_hash": "sha256:b789225b51d37678a430720844386caeef366803de7603f9aa9967102c70957e"
+  },
+  {
+   "id": "misumi.lcsr.flange-spacer",
+   "name": "MISUMI height adjusting spacers for flanged linear bushings (LCSR, LCSS and LCSC)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Height adjusting spacer",
+    "Flange spacer",
+    "Linear bushing spacer",
+    "Shim plate"
+   ],
+   "keywords": [
+    "spacer",
+    "shim",
+    "linear bushing",
+    "flanged bushing",
+    "height adjusting",
+    "flange"
+   ],
+   "prefixes": [
+    "LCSR",
+    "LCSS",
+    "LCSC"
+   ],
+   "valid_codes": 30,
+   "matches": [
+    {
+     "id": "flange-spacer",
+     "generator": "lcsr-flange-spacer",
+     "pattern": "^(?P<type>LCS[RSC])(?P<nominal>\\d{1,2})-(?P<thickness>\\d)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "nominal": "{nominal}",
+      "t_code": "{thickness}"
+     },
+     "examples": [
+      "LCSR12-5",
+      "LCSC25-3"
+     ],
+     "negative_examples": [
+      "LCSR12",
+      "LBSA12-55",
+      "LMST16"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lcsr/flange-spacer",
+   "level": "Checked",
+   "sources_hash": "sha256:7cc74bdf534ac5ada7a045353a37534790b9880bd84adac0b6fe92cbee83971f"
+  },
+  {
+   "id": "misumi.lmst.fixing-plate",
+   "name": "MISUMI fixing plates for linear bushings (LMST)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing fixing plate",
+    "Bushing stopper plate",
+    "LMST"
+   ],
+   "keywords": [
+    "fixing plate",
+    "stopper plate",
+    "linear bushing",
+    "retaining plate"
+   ],
+   "prefixes": [
+    "LMST"
+   ],
+   "valid_codes": 10,
+   "matches": [
+    {
+     "id": "fixing-plate",
+     "generator": "lmst-fixing-plate",
+     "pattern": "^LMST(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "LMST",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "LMST16",
+      "LMST5"
+     ],
+     "negative_examples": [
+      "LMST",
+      "LMU16",
+      "LBSA12-55"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lmst/fixing-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:6cdfff14c7a866a32b1e0c6f0234b713733381c780686bd05bfed8dc5c56371d"
+  },
+  {
+   "id": "misumi.pxa.indexing-plunger",
+   "name": "MISUMI indexing plungers with knob: PXA, PMXA, FPXA, PXT, PXSA, PXSAN, PMXSB and PXAL types",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Indexing plunger",
+    "Index plunger",
+    "Index bolt"
+   ],
+   "keywords": [
+    "indexing plunger",
+    "plunger",
+    "index bolt",
+    "index pin",
+    "spring plunger with knob",
+    "flanged plunger",
+    "locking pin"
+   ],
+   "prefixes": [
+    "PMXA",
+    "PMXK",
+    "PMXYA",
+    "PMXYK",
+    "PMXSB",
+    "PMXSM",
+    "PMXYSB",
+    "PMXYSM",
+    "PXA",
+    "PXK",
+    "PXYA",
+    "PXYK",
+    "SXPA",
+    "SXPK",
+    "SXYK",
+    "SXYA",
+    "FPXA",
+    "FPXK",
+    "FPXY",
+    "FPXR",
+    "PXAL",
+    "PXKL",
+    "SXPAL",
+    "SXPKL",
+    "PXSAN",
+    "PXSAS",
+    "PXSKN",
+    "PXSKS",
+    "PXRAN",
+    "PXRAS",
+    "PXRKN",
+    "PXRKS",
+    "PXSA",
+    "PXSK",
+    "PXRA",
+    "PXRK",
+    "PXTAB",
+    "PXTAS",
+    "PXTNB",
+    "PXTNS",
+    "PXTYB",
+    "PXTYS",
+    "PXTSB",
+    "PXTSS"
+   ],
+   "valid_codes": 132,
+   "matches": [
+    {
+     "id": "fine",
+     "generator": "pxa-fine",
+     "pattern": "^(?P<type>PXA|PXK|SXPA|SXPK|PXYA|PXYK|SXYK)(?P<size>10|12|16)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PXA10",
+      "SXPK16"
+     ],
+     "negative_examples": [
+      "PXA8",
+      "SXYA10"
+     ]
+    },
+    {
+     "id": "coarse",
+     "generator": "pxa-coarse",
+     "pattern": "^(?P<type>PMXA|PMXK|PMXYA|PMXYK)(?P<size>6M|8M|10M|12M)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PMXA6M",
+      "PMXK10M"
+     ],
+     "negative_examples": [
+      "PMXA6",
+      "PMXSB10"
+     ]
+    },
+    {
+     "id": "flanged",
+     "generator": "pxa-flanged",
+     "pattern": "^(?P<type>FPXA|FPXK|FPXY|FPXR)(?P<size>8L?|10L?|12L?|16L?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "FPXA8",
+      "FPXR16L"
+     ],
+     "negative_examples": [
+      "FPXA6",
+      "PXA10"
+     ]
+    },
+    {
+     "id": "tapped-10",
+     "generator": "pxa-tapped",
+     "pattern": "^(?P<type>PXT[ANYS][BS])(?P<size>10)-(?P<stroke>[58])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "stroke": "{stroke}"
+     },
+     "examples": [
+      "PXTAB10-5",
+      "PXTYS10-8"
+     ],
+     "negative_examples": [
+      "PXTAB10",
+      "PXTAB10-6"
+     ]
+    },
+    {
+     "id": "tapped-12",
+     "generator": "pxa-tapped",
+     "pattern": "^(?P<type>PXT[ANYS][BS])(?P<size>12)-(?P<stroke>6|10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "stroke": "{stroke}"
+     },
+     "examples": [
+      "PXTAB12-6",
+      "PXTNS12-10"
+     ],
+     "negative_examples": [
+      "PXTAB12",
+      "PXTAB12-5"
+     ]
+    },
+    {
+     "id": "tapped-16",
+     "generator": "pxa-tapped",
+     "pattern": "^(?P<type>PXT[ANYS][BS])(?P<size>16)-(?P<stroke>7|12)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "stroke": "{stroke}"
+     },
+     "examples": [
+      "PXTAB16-7",
+      "PXTSS16-12"
+     ],
+     "negative_examples": [
+      "PXTAB16",
+      "PXTAB16-10"
+     ]
+    },
+    {
+     "id": "short-aluminum",
+     "generator": "pxa-short-aluminum",
+     "pattern": "^(?P<type>PX[SR][AK][NS])(?P<size>12|16)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PXSAN16",
+      "PXRKN12"
+     ],
+     "negative_examples": [
+      "PXSAN10",
+      "PXSA12"
+     ]
+    },
+    {
+     "id": "short-plastic",
+     "generator": "pxa-short-plastic",
+     "pattern": "^(?P<type>PX[SR][AK])(?P<size>12|16)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PXSA16",
+      "PXRK12"
+     ],
+     "negative_examples": [
+      "PXSA10",
+      "PXSAN12"
+     ]
+    },
+    {
+     "id": "compact",
+     "generator": "pxa-compact",
+     "pattern": "^(?P<type>PMXY?S[BM])(?P<size>8|10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PMXSB10",
+      "PMXYSM8"
+     ],
+     "negative_examples": [
+      "PMXSB12",
+      "PMXA10M"
+     ]
+    },
+    {
+     "id": "long",
+     "generator": "pxa-long",
+     "pattern": "^(?P<type>(?:PX|SXP)[AK]L)(?P<size>8L?|10L?|12L?|16L?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "PXAL8",
+      "SXPKL16L"
+     ],
+     "negative_examples": [
+      "PXAL6",
+      "PXA10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pxa/indexing-plunger",
+   "level": "Checked",
+   "sources_hash": "sha256:73aac358280a585e2aa050c9c4480f1d0fcd052c0613647b0046b266646df74c"
+  },
+  {
+   "id": "misumi.rng.return-guide",
+   "name": "MISUMI return guides for double speed chain extrusions (RNG)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Return guide",
+    "Double speed chain return guide",
+    "RNG"
+   ],
+   "keywords": [
+    "chain guide",
+    "double speed chain",
+    "conveyor",
+    "quarter round",
+    "UHMW",
+    "polyethylene",
+    "tapped",
+    "M6",
+    "M8"
+   ],
+   "prefixes": [
+    "RNG"
+   ],
+   "valid_codes": 3,
+   "matches": [
+    {
+     "id": "return-guide",
+     "generator": "rng-guide",
+     "pattern": "^(?P<type>RNG)(?P<rest>[345])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "RNG3",
+      "RNG5"
+     ],
+     "negative_examples": [
+      "RNG6",
+      "RNG3-SET",
+      "ARNG3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rng/return-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:33ae2048bbd61e72b0bbb1a0d74cca07fc013b91e7c736d0f9e66a227d3c8cf9"
+  },
+  {
+   "id": "misumi.rolla.pipe-roller",
+   "name": "MISUMI pipe rollers, straight type (ROLLA, ROLLM, ROLLS, ROLAU, ROLAG)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pipe roller",
+    "Conveyor roller",
+    "Urethane pipe roller",
+    "Roller tube with bushings"
+   ],
+   "keywords": [
+    "roller",
+    "pipe roller",
+    "conveyor roller",
+    "urethane roller",
+    "roller tube",
+    "bushing"
+   ],
+   "prefixes": [
+    "ROLLA",
+    "ROLAU",
+    "ROLAG",
+    "ROLLM",
+    "ROLLS"
+   ],
+   "valid_codes": 97,
+   "matches": [
+    {
+     "id": "rolla-plain",
+     "generator": "rolla-pipe-roller",
+     "pattern": "^(?P<type>ROLLA|ROLLM|ROLLS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-L(?P<length>\\d{3,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROLLA30-8-L100",
+      "ROLLS50-25-L500"
+     ],
+     "negative_examples": [
+      "ROLLA30-8",
+      "ROLLA30-8-100",
+      "ROLAU30-T3-8-L100"
+     ]
+    },
+    {
+     "id": "rolla-plain-cut",
+     "generator": "rolla-pipe-roller",
+     "pattern": "^(?P<type>ROLLA|ROLLM|ROLLS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "cut": "{cut}"
+     },
+     "examples": [
+      "ROLLA30-8-LC151"
+     ],
+     "negative_examples": [
+      "ROLLA30-8-L150",
+      "ROLLA30-8-151"
+     ]
+    },
+    {
+     "id": "rolau-lined",
+     "generator": "rolla-pipe-roller",
+     "pattern": "^(?P<type>ROLAU|ROLAG)(?P<size>\\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\\d{1,2})-L(?P<length>\\d{3,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "ROLAU30-T3-8-L100",
+      "ROLAG80-T10-35-L500"
+     ],
+     "negative_examples": [
+      "ROLAU30-8-L100",
+      "ROLAU30-T4-8-L100",
+      "ROLLA30-8-L100"
+     ]
+    },
+    {
+     "id": "rolau-lined-cut",
+     "generator": "rolla-pipe-roller",
+     "pattern": "^(?P<type>ROLAU|ROLAG)(?P<size>\\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\\d{1,2})-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "cut": "{cut}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "ROLAU30-T3-8-LC253",
+      "ROLAU30 T3-8-LC253"
+     ],
+     "negative_examples": [
+      "ROLAU30-T3-8-L250",
+      "ROLAU30-8-LC253"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rolla/pipe-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:5c3d9f8b2ef8a6257540ee56cebcef6ce6db0c7e6d899afb386265cd8e888c5e"
+  },
+  {
+   "id": "misumi.rols.roller",
+   "name": "MISUMI rollers, straight and crowned (ROLS, ROUS, ROCS and 33 other types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Roller",
+    "Conveyor roller",
+    "Urethane roller",
+    "Crowned roller"
+   ],
+   "keywords": [
+    "roller",
+    "conveyor roller",
+    "urethane roller",
+    "rubber roller",
+    "crowned roller",
+    "lined roller"
+   ],
+   "prefixes": [
+    "ROCS",
+    "ROCA",
+    "ROCUS",
+    "ROCUA",
+    "ROCGS",
+    "ROCGA",
+    "ROCHS",
+    "ROCHA",
+    "ROCSS",
+    "ROFCUA",
+    "ROLB",
+    "ROLM",
+    "ROLS",
+    "ROLA",
+    "ROKS",
+    "ROKA",
+    "ROUS",
+    "ROUA",
+    "ROGS",
+    "ROGA",
+    "ROHS",
+    "ROHA",
+    "ROMS",
+    "ROMA",
+    "ROSS",
+    "ROSA",
+    "ROJA",
+    "ROTS",
+    "ROTA",
+    "RONA",
+    "ROFUS",
+    "ROFUA",
+    "ROFGA",
+    "ROFHS",
+    "ROFHA",
+    "ROFSS"
+   ],
+   "valid_codes": 148,
+   "matches": [
+    {
+     "id": "rols-straight-roller",
+     "generator": "rols-straight-roller",
+     "pattern": "^(?P<type>ROFUS|ROFUA|ROFGA|ROFHS|ROFHA|ROFSS|ROLB|ROLM|ROLS|ROLA|ROKS|ROKA|ROUS|ROUA|ROGS|ROGA|ROHS|ROHA|ROMS|ROMA|ROSS|ROSA|ROJA|ROTS|ROTA|RONA)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROKS20-8-30",
+      "ROLB80-30-100",
+      "ROFUS50-12-73"
+     ],
+     "negative_examples": [
+      "ROKS20-8",
+      "ROCS20-8-30",
+      "ROUSN20-8-30"
+     ]
+    },
+    {
+     "id": "rols-straight-roller-altered",
+     "generator": "rols-straight-roller",
+     "pattern": "^(?P<type>ROFUS|ROFUA|ROFGA|ROFHS|ROFHA|ROFSS|ROLB|ROLM|ROLS|ROLA|ROKS|ROKA|ROUS|ROUA|ROGS|ROGA|ROHS|ROHA|ROMS|ROMA|ROSS|ROSA|ROJA|ROTS|ROTA|RONA)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>MC|UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROUS20-8-30-UDC",
+      "ROLS50-12-100-MC"
+     ],
+     "negative_examples": [
+      "ROUS20-8-30",
+      "ROUS20-8-30-XX",
+      "ROCUS20-8-30-UDC"
+     ]
+    },
+    {
+     "id": "rols-crowned-core",
+     "generator": "rols-crowned-core",
+     "pattern": "^(?P<type>ROCS|ROCA)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCS20-8-30",
+      "ROCA80-30-100"
+     ],
+     "negative_examples": [
+      "ROCS20-8",
+      "ROCSS20-8-30",
+      "ROCSN20-8-30"
+     ]
+    },
+    {
+     "id": "rols-crowned-core-altered",
+     "generator": "rols-crowned-core",
+     "pattern": "^(?P<type>ROCS|ROCA)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>MC|UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCS20-8-30-MC"
+     ],
+     "negative_examples": [
+      "ROCS20-8-30",
+      "ROCS20-8-30-XX",
+      "ROCUS20-8-30-MC"
+     ]
+    },
+    {
+     "id": "rols-crowned-lined",
+     "generator": "rols-crowned-lined",
+     "pattern": "^(?P<type>ROFCUA|ROCUS|ROCUA|ROCGS|ROCGA|ROCHS|ROCHA|ROCSS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCUS20-8-30",
+      "ROFCUA80-30-99"
+     ],
+     "negative_examples": [
+      "ROCUS20-8",
+      "ROCS20-8-30",
+      "ROCUSN20-8-30"
+     ]
+    },
+    {
+     "id": "rols-crowned-lined-altered",
+     "generator": "rols-crowned-lined",
+     "pattern": "^(?P<type>ROFCUA|ROCUS|ROCUA|ROCGS|ROCGA|ROCHS|ROCHA|ROCSS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>MC|UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCUS20-8-30-UDC",
+      "ROCGA50-12-100-MC"
+     ],
+     "negative_examples": [
+      "ROCUS20-8-30",
+      "ROCUS20-8-30-XX",
+      "ROCS20-8-30-MC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rols/roller",
+   "level": "Checked",
+   "sources_hash": "sha256:dc79561003fba6db60641b2e778f31cc57dd4d22f1f19578cb1edbc478a0408b"
+  },
+  {
+   "id": "misumi.rolsn.tapped-roller",
+   "name": "MISUMI tapped rollers, straight and crowned (ROLSN, ROUSN, ROCSN and 9 other types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tapped roller",
+    "Roller with tapped holes",
+    "Urethane roller",
+    "Conveyor roller"
+   ],
+   "keywords": [
+    "roller",
+    "tapped roller",
+    "set screw roller",
+    "conveyor roller",
+    "urethane roller",
+    "crowned roller"
+   ],
+   "prefixes": [
+    "ROCSN",
+    "ROCAN",
+    "ROCUSN",
+    "ROCUAN",
+    "ROLSN",
+    "ROLAN",
+    "ROUSN",
+    "ROUAN",
+    "ROGSN",
+    "ROGAN",
+    "ROHSN",
+    "ROHAN"
+   ],
+   "valid_codes": 122,
+   "matches": [
+    {
+     "id": "rolsn-straight-roller",
+     "generator": "rolsn-straight-roller",
+     "pattern": "^(?P<type>ROLSN|ROLAN|ROUSN|ROUAN|ROGSN|ROGAN|ROHSN|ROHAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROLAN30-8-30",
+      "ROUSN80-30-100"
+     ],
+     "negative_examples": [
+      "ROLAN30-8",
+      "ROLA30-8-30",
+      "ROCSN30-8-30"
+     ]
+    },
+    {
+     "id": "rolsn-straight-roller-altered",
+     "generator": "rolsn-straight-roller",
+     "pattern": "^(?P<type>ROLSN|ROLAN|ROUSN|ROUAN|ROGSN|ROGAN|ROHSN|ROHAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROUSN50-12-50-UDC"
+     ],
+     "negative_examples": [
+      "ROUSN50-12-50",
+      "ROUSN50-12-50-MC",
+      "ROUS50-12-50-UDC"
+     ]
+    },
+    {
+     "id": "rolsn-crowned-core",
+     "generator": "rolsn-crowned-core",
+     "pattern": "^(?P<type>ROCSN|ROCAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCSN20-8-30",
+      "ROCAN80-30-100"
+     ],
+     "negative_examples": [
+      "ROCSN20-8",
+      "ROCS20-8-30",
+      "ROCUSN20-8-30"
+     ]
+    },
+    {
+     "id": "rolsn-crowned-core-altered",
+     "generator": "rolsn-crowned-core",
+     "pattern": "^(?P<type>ROCSN|ROCAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCSN20-8-30-UDC"
+     ],
+     "negative_examples": [
+      "ROCSN20-8-30",
+      "ROCS20-8-30-UDC"
+     ]
+    },
+    {
+     "id": "rolsn-crowned-lined",
+     "generator": "rolsn-crowned-lined",
+     "pattern": "^(?P<type>ROCUSN|ROCUAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCUSN20-8-30",
+      "ROCUAN80-30-100"
+     ],
+     "negative_examples": [
+      "ROCUSN20-8",
+      "ROCUS20-8-30",
+      "ROCSN20-8-30"
+     ]
+    },
+    {
+     "id": "rolsn-crowned-lined-altered",
+     "generator": "rolsn-crowned-lined",
+     "pattern": "^(?P<type>ROCUSN|ROCUAN)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCUSN20-8-30-UDC"
+     ],
+     "negative_examples": [
+      "ROCUSN20-8-30",
+      "ROCUS20-8-30-UDC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rolsn/tapped-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:2cf94d86e922bf42c78ddc4a557c9e7e1b8c06b76debbe902a27867d2c95b2cc"
+  },
+  {
+   "id": "misumi.ronus.set-screw-roller",
+   "name": "MISUMI straight rollers with set screw holes (RONUS, ROEKUS, ROENUS and 14 other types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Roller with set screw holes",
+    "Feed roller",
+    "Urethane roller",
+    "Conveyor roller"
+   ],
+   "keywords": [
+    "roller",
+    "set screw roller",
+    "feed roller",
+    "urethane roller",
+    "conveyor roller",
+    "lined roller"
+   ],
+   "prefixes": [
+    "RONUS",
+    "RONUA",
+    "RONGS",
+    "RONGA",
+    "RONHA",
+    "RONSS",
+    "RONSA",
+    "RONTS",
+    "ROEKUS",
+    "ROEKUA",
+    "ROEKGS",
+    "ROEKGA",
+    "ROEKHA",
+    "ROENUS",
+    "ROENUA",
+    "ROENGA",
+    "ROENHA"
+   ],
+   "valid_codes": 78,
+   "matches": [
+    {
+     "id": "ronus-fixed-lining",
+     "generator": "ronus-set-screw-roller",
+     "pattern": "^(?P<type>RONUS|RONUA|RONGS|RONGA|RONHA|RONSS|RONSA|RONTS)(?P<size>\\d{2,3})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RONSS20-8-30",
+      "RONTS50-15-100"
+     ],
+     "negative_examples": [
+      "RONSS20-8",
+      "RONSS20-8-30-T5",
+      "ROEKUA50-15-80"
+     ]
+    },
+    {
+     "id": "ronus-fixed-lining-altered",
+     "generator": "ronus-set-screw-roller",
+     "pattern": "^(?P<type>RONUS|RONUA|RONGS|RONGA|RONHA|RONSS|RONSA|RONTS)(?P<size>\\d{2,3})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "RONUS20-8-30-UDC"
+     ],
+     "negative_examples": [
+      "RONUS20-8-30",
+      "RONUS20-8-30-MC"
+     ]
+    },
+    {
+     "id": "roekus-selected-lining",
+     "generator": "ronus-set-screw-roller",
+     "pattern": "^(?P<type>ROEKUS|ROEKUA|ROEKGS|ROEKGA|ROEKHA|ROENUS|ROENUA|ROENGA|ROENHA)(?P<size>\\d{2,3})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-T(?P<lining>5|10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "ROEKUA50-15-80-T10",
+      "ROENHA100-30-100-T5"
+     ],
+     "negative_examples": [
+      "ROEKUA50-15-80",
+      "ROEKUA50-15-80-T7",
+      "RONSS20-8-30"
+     ]
+    },
+    {
+     "id": "roekus-selected-lining-altered",
+     "generator": "ronus-set-screw-roller",
+     "pattern": "^(?P<type>ROEKUS|ROEKUA|ROEKGS|ROEKGA|ROEKHA|ROENUS|ROENUA|ROENGA|ROENHA)(?P<size>\\d{2,3})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-T(?P<lining>5|10)-(?P<alt>UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "lining": "{lining}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROEKUS50-15-80-T10-UDC"
+     ],
+     "negative_examples": [
+      "ROEKUS50-15-80-T10",
+      "ROEKUS50-15-80-UDC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ronus/set-screw-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:85111feca027647342e059a52ab744aaf74fdbf92c3a202ae014b05eba0ee57a"
+  },
+  {
+   "id": "misumi.rorb.bearing-roller",
+   "name": "MISUMI rollers with bearings, straight and crowned (RORB, RORUS, ROCRS and 36 other types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Roller with bearings",
+    "Conveyor roller",
+    "Urethane roller with bearings",
+    "Crowned roller with bearings"
+   ],
+   "keywords": [
+    "roller",
+    "bearing roller",
+    "conveyor roller",
+    "urethane roller",
+    "rubber roller",
+    "crowned roller",
+    "idler roller"
+   ],
+   "prefixes": [
+    "ROCRB",
+    "ROCRM",
+    "ROCRS",
+    "ROCRA",
+    "ROCRUS",
+    "ROCRUA",
+    "ROCRGS",
+    "ROCRGA",
+    "ROCRHS",
+    "ROCRSS",
+    "RORB",
+    "RORM",
+    "RORS",
+    "RORA",
+    "RORKS",
+    "RORKA",
+    "RORUS",
+    "RORUZ",
+    "RORUA",
+    "RORUP",
+    "RORGS",
+    "RORGA",
+    "RORHS",
+    "RORHA",
+    "RORSS",
+    "RORSA",
+    "RORJS",
+    "RORJA",
+    "RORWS",
+    "RORTS",
+    "RORTA",
+    "RORNS",
+    "RORNA",
+    "ROFRUS",
+    "ROFRUA",
+    "ROFRGA",
+    "ROFRHA",
+    "ROFRSS",
+    "ROFRTS"
+   ],
+   "valid_codes": 66,
+   "matches": [
+    {
+     "id": "rorb-straight-roller",
+     "generator": "rorb-straight-roller",
+     "pattern": "^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORB40-30"
+     ],
+     "negative_examples": [
+      "RORB40-30-SB",
+      "RORB4030",
+      "ROCRB40-30",
+      "RORB40A-30"
+     ]
+    },
+    {
+     "id": "rorb-straight-roller-altered",
+     "generator": "rorb-straight-roller",
+     "pattern": "^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\\d{2})-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "RORB40-30-SB"
+     ],
+     "negative_examples": [
+      "RORB40-30",
+      "RORB4030-SB",
+      "ROCRB40-30-SB",
+      "RORB40A-30-SB"
+     ]
+    },
+    {
+     "id": "rorb-straight-roller-a",
+     "generator": "rorb-straight-roller",
+     "pattern": "^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\\d{2})A-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORB40A-30"
+     ],
+     "negative_examples": [
+      "RORB40A-30-SB",
+      "RORB40A30",
+      "ROCRB40A-30",
+      "RORB40-30"
+     ]
+    },
+    {
+     "id": "rorb-straight-roller-a-altered",
+     "generator": "rorb-straight-roller",
+     "pattern": "^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\\d{2})A-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "RORB40A-30-SB"
+     ],
+     "negative_examples": [
+      "RORB40A-30",
+      "RORB40A30-SB",
+      "ROCRB40A-30-SB",
+      "RORB40-30-SB"
+     ]
+    },
+    {
+     "id": "rorb-crowned-core",
+     "generator": "rorb-crowned-core",
+     "pattern": "^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCRB40-30"
+     ],
+     "negative_examples": [
+      "ROCRB40-30-SB",
+      "ROCRB4030",
+      "RORB40-30",
+      "ROCRB40A-30"
+     ]
+    },
+    {
+     "id": "rorb-crowned-core-altered",
+     "generator": "rorb-crowned-core",
+     "pattern": "^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\\d{2})-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCRB40-30-SB"
+     ],
+     "negative_examples": [
+      "ROCRB40-30",
+      "ROCRB4030-SB",
+      "RORB40-30-SB",
+      "ROCRB40A-30-SB"
+     ]
+    },
+    {
+     "id": "rorb-crowned-core-a",
+     "generator": "rorb-crowned-core",
+     "pattern": "^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\\d{2})A-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCRB40A-30"
+     ],
+     "negative_examples": [
+      "ROCRB40A-30-SB",
+      "ROCRB40A30",
+      "RORB40A-30",
+      "ROCRB40-30"
+     ]
+    },
+    {
+     "id": "rorb-crowned-core-a-altered",
+     "generator": "rorb-crowned-core",
+     "pattern": "^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\\d{2})A-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCRB40A-30-SB"
+     ],
+     "negative_examples": [
+      "ROCRB40A-30",
+      "ROCRB40A30-SB",
+      "RORB40A-30-SB",
+      "ROCRB40-30-SB"
+     ]
+    },
+    {
+     "id": "rorb-crowned-lined",
+     "generator": "rorb-crowned-lined",
+     "pattern": "^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCRUS40-30"
+     ],
+     "negative_examples": [
+      "ROCRUS40-30-SB",
+      "ROCRUS4030",
+      "ROCRS40-30",
+      "ROCRUS40A-30"
+     ]
+    },
+    {
+     "id": "rorb-crowned-lined-altered",
+     "generator": "rorb-crowned-lined",
+     "pattern": "^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\\d{2})-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCRUS40-30-SB"
+     ],
+     "negative_examples": [
+      "ROCRUS40-30",
+      "ROCRUS4030-SB",
+      "ROCRS40-30-SB",
+      "ROCRUS40A-30-SB"
+     ]
+    },
+    {
+     "id": "rorb-crowned-lined-a",
+     "generator": "rorb-crowned-lined",
+     "pattern": "^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\\d{2})A-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROCRUS40A-30"
+     ],
+     "negative_examples": [
+      "ROCRUS40A-30-SB",
+      "ROCRUS40A30",
+      "ROCRS40A-30",
+      "ROCRUS40-30"
+     ]
+    },
+    {
+     "id": "rorb-crowned-lined-a-altered",
+     "generator": "rorb-crowned-lined",
+     "pattern": "^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\\d{2})A-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "wide": "A",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROCRUS40A-30-SB"
+     ],
+     "negative_examples": [
+      "ROCRUS40A-30",
+      "ROCRUS40A30-SB",
+      "ROCRS40A-30-SB",
+      "ROCRUS40-30-SB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rorb/bearing-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:49ee95e9fe2d4e48952ae47410853f8ea4c47541e21ed3b91362fc590091ff2a"
+  },
+  {
+   "id": "misumi.rorla.bearing-pipe-roller",
+   "name": "MISUMI pipe rollers, bearing type (RORLA, RORLM, RORLS and the urethane types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pipe roller with bearings",
+    "Conveyor roller",
+    "Urethane pipe roller",
+    "Roller tube with bearings"
+   ],
+   "keywords": [
+    "roller",
+    "pipe roller",
+    "bearing roller",
+    "conveyor roller",
+    "urethane roller",
+    "idler roller"
+   ],
+   "prefixes": [
+    "RORLA",
+    "RORLAK",
+    "RORLAU",
+    "RORLAG",
+    "RORLAH",
+    "RORLM",
+    "RORLS",
+    "RORLSU",
+    "RORLSG",
+    "RORLSH"
+   ],
+   "valid_codes": 108,
+   "matches": [
+    {
+     "id": "rorla-plain",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLA|RORLM|RORLS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-L(?P<length>\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORLA30-8-L100"
+     ],
+     "negative_examples": [
+      "RORLA30-8A-L100",
+      "RORLA30-8-LC253",
+      "RORLA30-8-100",
+      "RORLAU30-8-L100"
+     ]
+    },
+    {
+     "id": "rorla-plain-cut",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLA|RORLM|RORLS)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "cut": "{cut}"
+     },
+     "examples": [
+      "RORLA30-8-LC253"
+     ],
+     "negative_examples": [
+      "RORLA30-8A-LC253",
+      "RORLA30-8-L250",
+      "RORLA30-8-100",
+      "RORLAU30-8-L100"
+     ]
+    },
+    {
+     "id": "rorla-plain-8a",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLA|RORLM|RORLS)(?P<size>30)-(?P<bore>8)A-L(?P<length>\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "wide": "A",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORLA30-8A-L100"
+     ],
+     "negative_examples": [
+      "RORLA30-8-L100",
+      "RORLA30-8A-LC253",
+      "RORLA30-8A-100",
+      "RORLAU30-8A-L100"
+     ]
+    },
+    {
+     "id": "rorla-plain-8a-cut",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLA|RORLM|RORLS)(?P<size>30)-(?P<bore>8)A-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "wide": "A",
+      "cut": "{cut}"
+     },
+     "examples": [
+      "RORLA30-8A-LC253"
+     ],
+     "negative_examples": [
+      "RORLA30-8-LC253",
+      "RORLA30-8A-L250",
+      "RORLA30-8A-100",
+      "RORLAU30-8A-L100"
+     ]
+    },
+    {
+     "id": "rorla-lined",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>\\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\\d{1,2})-L(?P<length>\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "RORLAU30-T3-8-L100"
+     ],
+     "negative_examples": [
+      "RORLAU30-T3-8A-L100",
+      "RORLAU30-T3-8-LC253",
+      "RORLAU30-T3-8-100",
+      "RORLA30-T3-8-L100"
+     ]
+    },
+    {
+     "id": "rorla-lined-cut",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>\\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\\d{1,2})-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "cut": "{cut}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "RORLAU30-T3-8-LC253"
+     ],
+     "negative_examples": [
+      "RORLAU30-T3-8A-LC253",
+      "RORLAU30-T3-8-L250",
+      "RORLAU30-T3-8-100",
+      "RORLA30-T3-8-L100"
+     ]
+    },
+    {
+     "id": "rorla-lined-8a",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>30)[- ]?T(?P<lining>3|5|10)-(?P<bore>8)A-L(?P<length>\\d{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "wide": "A",
+      "length_mm": "{length}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "RORLAU30-T3-8A-L100"
+     ],
+     "negative_examples": [
+      "RORLAU30-T3-8-L100",
+      "RORLAU30-T3-8A-LC253",
+      "RORLAU30-T3-8A-100",
+      "RORLA30-T3-8A-L100"
+     ]
+    },
+    {
+     "id": "rorla-lined-8a-cut",
+     "generator": "rorla-pipe-roller",
+     "pattern": "^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>30)[- ]?T(?P<lining>3|5|10)-(?P<bore>8)A-LC(?P<cut>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "wide": "A",
+      "cut": "{cut}",
+      "lining": "{lining}"
+     },
+     "examples": [
+      "RORLAU30-T3-8A-LC253"
+     ],
+     "negative_examples": [
+      "RORLAU30-T3-8-LC253",
+      "RORLAU30-T3-8A-L250",
+      "RORLAU30-T3-8A-100",
+      "RORLA30-T3-8A-L100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rorla/bearing-pipe-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:5900c0cedc70742863be271468d097e4b0420a9df3681d8f7745bdc73b7680ed"
+  },
+  {
+   "id": "misumi.rorpos.plastic-roller",
+   "name": "MISUMI plastic rollers with bearings, straight and double flanged (RORPOS, RORPOWF and 10 other types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Plastic roller with bearings",
+    "Double flanged roller",
+    "Polyacetal roller",
+    "Conveyor roller"
+   ],
+   "keywords": [
+    "roller",
+    "plastic roller",
+    "flanged roller",
+    "polyacetal roller",
+    "UHMWPE roller",
+    "nylon roller",
+    "idler roller"
+   ],
+   "prefixes": [
+    "RORPOWF",
+    "RORPHWF",
+    "RORPEWF",
+    "RORPJWF",
+    "RORMCWF",
+    "RORPOS",
+    "RORPHS",
+    "RORPES",
+    "RORPJS",
+    "RORPSS",
+    "RORPQS",
+    "RORMCS"
+   ],
+   "valid_codes": 41,
+   "matches": [
+    {
+     "id": "rorpos-straight",
+     "generator": "rorpos-straight-roller",
+     "pattern": "^(?P<type>RORPOS|RORPHS|RORPES|RORPJS|RORPSS|RORPQS|RORMCS)(?P<size>\\d{2})-L(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORPOS60-L75"
+     ],
+     "negative_examples": [
+      "RORPOS60-75",
+      "RORPOS30-10-L30",
+      "RORPOWF60-L75"
+     ]
+    },
+    {
+     "id": "rorpos-straight-bearing",
+     "generator": "rorpos-straight-roller",
+     "pattern": "^(?P<type>RORPOS|RORPHS|RORPES|RORPJS|RORPSS|RORPQS|RORMCS)(?P<size>30|40)-(?P<bore>10|12|15|20)-L(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORPOS30-10-L30"
+     ],
+     "negative_examples": [
+      "RORPOS30-L30",
+      "RORPOS30-10-30",
+      "RORPOS30-8-L30"
+     ]
+    },
+    {
+     "id": "rorpos-flanged",
+     "generator": "rorpos-double-flanged",
+     "pattern": "^(?P<type>RORPOWF|RORPHWF|RORPEWF|RORPJWF|RORMCWF)(?P<size>\\d{2})-D(?P<barrel>\\d{2})-L(?P<length>\\d{2,3})-E(?P<near>\\d{1,2})-G(?P<far>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "barrel": "{barrel}",
+      "length_mm": "{length}",
+      "near": "{near}",
+      "far": "{far}"
+     },
+     "examples": [
+      "RORPOWF80-D60-L90-E10-G10"
+     ],
+     "negative_examples": [
+      "RORPOWF80-60-90-10-10",
+      "RORPOWF80-L90",
+      "RORPOS80-D60-L90-E10-G10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rorpos/plastic-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:3c194569366ad0502bbbd3d064e53a2fad3d0a22dd72cc28afa0365e0b78b01d"
+  },
+  {
+   "id": "misumi.rorusp.bearing-roller",
+   "name": "MISUMI press-fit rollers with bearings (RORUSP, RORUAP, RORMSP, RORMAP, RORSSP, RORSAP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Press-fit roller with bearings",
+    "Urethane roller with bearings",
+    "Foam urethane roller",
+    "Rubber sponge roller"
+   ],
+   "keywords": [
+    "roller",
+    "bearing roller",
+    "press-fit roller",
+    "urethane roller",
+    "foam roller",
+    "sponge roller",
+    "idler roller"
+   ],
+   "prefixes": [
+    "RORUSP",
+    "RORUAP",
+    "RORMSP",
+    "RORMAP",
+    "RORSSP",
+    "RORSAP"
+   ],
+   "valid_codes": 38,
+   "matches": [
+    {
+     "id": "rorusp-press-fit-roller",
+     "generator": "rorusp-press-fit-roller",
+     "pattern": "^(?P<type>RORUSP|RORUAP|RORMSP|RORMAP|RORSSP|RORSAP)(?P<size>\\d{2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "RORUSP40-30"
+     ],
+     "negative_examples": [
+      "RORUSP40-30-SB",
+      "RORUSP4030",
+      "ROUSP40-30"
+     ]
+    },
+    {
+     "id": "rorusp-press-fit-roller-altered",
+     "generator": "rorusp-press-fit-roller",
+     "pattern": "^(?P<type>RORUSP|RORUAP|RORMSP|RORMAP|RORSSP|RORSAP)(?P<size>\\d{2})-(?P<length>\\d{2,3})-(?P<alt>UDC|SB)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "RORUSP40-30-SB"
+     ],
+     "negative_examples": [
+      "RORUSP40-30",
+      "RORUSP4030-SB",
+      "ROUSP40-30-SB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rorusp/bearing-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:aced096f6f91d82cc51367710714d9c134ef2e884f5071d5438298775dda60b1"
+  },
+  {
+   "id": "misumi.rousp.press-fit-roller",
+   "name": "MISUMI press-fit straight rollers (ROUSP, ROUAP, ROMAP, ROSAP)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Press-fit roller",
+    "Urethane roller",
+    "Foam urethane roller",
+    "Rubber sponge roller"
+   ],
+   "keywords": [
+    "roller",
+    "press-fit roller",
+    "urethane roller",
+    "foam roller",
+    "sponge roller",
+    "conveyor roller"
+   ],
+   "prefixes": [
+    "ROUSP",
+    "ROUAP",
+    "ROMAP",
+    "ROSAP"
+   ],
+   "valid_codes": 87,
+   "matches": [
+    {
+     "id": "rousp-press-fit-roller",
+     "generator": "rousp-press-fit-roller",
+     "pattern": "^(?P<type>ROUSP|ROUAP|ROMAP|ROSAP)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "ROUSP20-8-30",
+      "ROSAP50-25-50"
+     ],
+     "negative_examples": [
+      "ROUSP20-8",
+      "ROUS20-8-30",
+      "ROSA20-8-30"
+     ]
+    },
+    {
+     "id": "rousp-press-fit-roller-altered",
+     "generator": "rousp-press-fit-roller",
+     "pattern": "^(?P<type>ROUSP|ROUAP|ROMAP|ROSAP)(?P<size>\\d{2})-(?P<bore>\\d{1,2})-(?P<length>\\d{2,3})-(?P<alt>MC|UDC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size": "{size}",
+      "bore": "{bore}",
+      "length_mm": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "ROUSP20-8-30-UDC",
+      "ROMAP50-12-50-MC"
+     ],
+     "negative_examples": [
+      "ROUSP20-8-30",
+      "ROUSP20-8-30-XX",
+      "ROUS20-8-30-UDC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rousp/press-fit-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:ecda65e64a1385d2e97060ef5aa43d9af61fb19066d7954a14246cda74f8249e"
+  },
+  {
+   "id": "misumi.rsm.clamping-screw",
+   "name": "MISUMI clamping screws (ball, angle, non-reverse, serration) and long-lock screws (BALTAR, SALTAR, BALTAN)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Clamping screw",
+    "Ball point set screw",
+    "Swivel tip set screw",
+    "Long-lock screw"
+   ],
+   "keywords": [
+    "clamping screw",
+    "ball point",
+    "set screw",
+    "swivel",
+    "serrated tip",
+    "hex socket",
+    "clamp",
+    "long-lock"
+   ],
+   "prefixes": [
+    "RSM",
+    "RSU",
+    "FSM",
+    "FSU",
+    "FSMB",
+    "FSUB",
+    "FSMG",
+    "FSUG",
+    "BALTAR",
+    "SALTAR",
+    "BALTAN"
+   ],
+   "valid_codes": 76,
+   "matches": [
+    {
+     "id": "rsm-ball",
+     "generator": "rsm-ball",
+     "pattern": "^(?P<type>RS[MU])(?P<size>\\d{1,2})-(?P<length>\\d{1,2}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "RSM4-10.5",
+      "RSU12-22"
+     ],
+     "negative_examples": [
+      "RSM4",
+      "FSM4-10",
+      "RSFJ16-500"
+     ]
+    },
+    {
+     "id": "rsm-flat-face",
+     "generator": "rsm-flat-face",
+     "pattern": "^(?P<type>FS[MU][BG]?)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "FSM8-20",
+      "FSMB6-16",
+      "FSUG16-35"
+     ],
+     "negative_examples": [
+      "FSM8",
+      "FSMC8-20",
+      "RSM4-10.5"
+     ]
+    },
+    {
+     "id": "rsm-long-lock",
+     "generator": "rsm-long-lock",
+     "pattern": "^(?P<type>[BS]ALTAR)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BALTAR6-30",
+      "SALTAR6-20"
+     ],
+     "negative_examples": [
+      "BALTAR6",
+      "BALTAN6-30"
+     ]
+    },
+    {
+     "id": "rsm-long-lock-flat",
+     "generator": "rsm-long-lock-flat",
+     "pattern": "^(?P<type>BALTAN)(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BALTAN6-30",
+      "BALTAN10-70"
+     ],
+     "negative_examples": [
+      "BALTAN6",
+      "SALTAR6-30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rsm/clamping-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:a881e687bf8b9a435612eb6896bf1c683faafd27f368a6ae63624eabb377e591"
+  },
+  {
+   "id": "misumi.sbrk.sensor-bracket",
+   "name": "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS, DSG, DMS, DMSL)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Sensor bracket",
+    "Sensor flag",
+    "Sensor dog",
+    "Proximity sensor bracket",
+    "Detection disc"
+   ],
+   "keywords": [
+    "sensor bracket",
+    "sensor flag",
+    "proximity sensor",
+    "sensor dog",
+    "flag rod",
+    "detection disc"
+   ],
+   "prefixes": [
+    "SBRK",
+    "DSB",
+    "DGSF",
+    "KDGSF",
+    "DGM",
+    "KDGM",
+    "DGMS",
+    "KDGMS",
+    "DSS",
+    "DMG",
+    "DMGFS",
+    "DSG",
+    "DMS",
+    "DMSL"
+   ],
+   "valid_codes": 52,
+   "matches": [
+    {
+     "id": "sbrk-bracket",
+     "generator": "sbrk-bracket",
+     "pattern": "^(?P<type>SBRK)(?P<rest>4-(?:8|12))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SBRK4-8",
+      "SBRK4-12"
+     ],
+     "negative_examples": [
+      "SBRK4",
+      "SBRK4-10"
+     ]
+    },
+    {
+     "id": "sbrk-flag-bracket",
+     "generator": "sbrk-flag-bracket",
+     "pattern": "^(?P<type>DSB)(?P<rest>10|12|16)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "DSB10",
+      "DSB16"
+     ],
+     "negative_examples": [
+      "DSB8",
+      "DSB12-10"
+     ]
+    },
+    {
+     "id": "sbrk-flag-rod",
+     "generator": "sbrk-flag-rod",
+     "pattern": "^(?P<type>K?DG(?:SF|M))(?P<rest>1[026]-\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "DGSF10-150",
+      "KDGM16-400"
+     ],
+     "negative_examples": [
+      "DGSF10",
+      "DGM10-150-20",
+      "DGSF8-150"
+     ]
+    },
+    {
+     "id": "sbrk-flag-rod-flats",
+     "generator": "sbrk-flag-rod",
+     "pattern": "^(?P<type>K?DGMS)(?P<rest>1[026]-\\d{2,3}-\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "DGMS16-300-100",
+      "KDGMS10-50-0"
+     ],
+     "negative_examples": [
+      "DGMS16-300"
+     ]
+    },
+    {
+     "id": "sbrk-set-disc",
+     "generator": "sbrk-set-disc",
+     "pattern": "^(?P<type>DSS|DMGFS|DMG)(?P<rest>(?:25|30|40|50)-(?:8|10|12|16))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "DSS25-8",
+      "DMG30-10",
+      "DMGFS50-16"
+     ],
+     "negative_examples": [
+      "DMG30",
+      "DSS60-16"
+     ]
+    },
+    {
+     "id": "sbrk-slit-disc",
+     "generator": "sbrk-slit-disc",
+     "pattern": "^(?P<type>DSG|DMSL|DMS)(?P<rest>[45]0-1[26])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "DSG40-12",
+      "DMS50-16",
+      "DMSL50-16"
+     ],
+     "negative_examples": [
+      "DSG30-10",
+      "DMS40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sbrk/sensor-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:ad5a0b5564efb12a3fb116596a963d46dfe3e442a5470e7a96c9ffe80a022911"
+  },
+  {
+   "id": "misumi.sdrch.small-idler",
+   "name": "MISUMI small idlers for roller chain (SDRCH)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Small idler",
+    "Chain idler roller",
+    "SDRCH"
+   ],
+   "keywords": [
+    "idler",
+    "roller chain",
+    "chain roller",
+    "ball bearing",
+    "35B",
+    "40B",
+    "50B",
+    "60B",
+    "tensioner roller"
+   ],
+   "prefixes": [
+    "SDRCH"
+   ],
+   "valid_codes": 11,
+   "matches": [
+    {
+     "id": "small-idler",
+     "generator": "sdrch-idler",
+     "pattern": "^(?P<type>SDRCH)(?P<rest>(?:35-[345]0|40-[456]0|50-[567]0|60-[67]0))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "SDRCH40-60",
+      "SDRCH35-30"
+     ],
+     "negative_examples": [
+      "SDRCH40",
+      "SDRCH60-50",
+      "DRCH40-60"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sdrch/small-idler",
+   "level": "Checked",
+   "sources_hash": "sha256:df4b07d515d2e9c740e6e7e27ce118a973a058461f5594edcf4e9317f7b79d99"
+  },
+  {
+   "id": "misumi.sfmrps.tension-shaft",
+   "name": "MISUMI shafts for tension, push type and pull type",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shaft for tension",
+    "Tension shaft",
+    "Rotary shaft",
+    "Push type",
+    "Pull type"
+   ],
+   "keywords": [
+    "shaft for tension",
+    "tension shaft",
+    "belt tension shaft",
+    "tensioner shaft",
+    "push type shaft",
+    "pull type shaft",
+    "shaft with flats",
+    "cross tapped shaft"
+   ],
+   "prefixes": [
+    "NSFMRPL",
+    "SFMRPL",
+    "PSFMRPL",
+    "SSFMRPL",
+    "NSFMRPS",
+    "SFMRPS",
+    "PSFMRPS",
+    "SSFMRPS"
+   ],
+   "valid_codes": 73,
+   "matches": [
+    {
+     "id": "sfmrps-push",
+     "generator": "sfmrps-push",
+     "pattern": "^(?P<type>NSFMRPS|SFMRPS|PSFMRPS|SSFMRPS)(?P<rest>\\d+-\\d+(?:\\.\\d)?-F\\d+(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFMRPS20-250-F30",
+      "SSFMRPS8-250.5-F8.5"
+     ],
+     "negative_examples": [
+      "SFMRPS20-250",
+      "SFMRPL20-250-F30",
+      "SFMRPS20-250-F30-T10"
+     ]
+    },
+    {
+     "id": "sfmrps-pull",
+     "generator": "sfmrps-pull",
+     "pattern": "^(?P<type>NSFMRPL|SFMRPL|PSFMRPL|SSFMRPL)(?P<rest>\\d+-\\d+(?:\\.\\d)?-F\\d+(?:\\.\\d)?-T\\d+(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SFMRPL12-300-F15-T7",
+      "PSFMRPL20-100.5-F20-T8.5"
+     ],
+     "negative_examples": [
+      "SFMRPL12-300-F15",
+      "SFMRPS12-300-F15-T7",
+      "SFMRPL12-300-F15-T7-FC10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfmrps/tension-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:644cd4a9aacaaa87e5ee4c04bc489948ddd8936bef828e2404a90cac7f8b4c82"
+  },
+  {
+   "id": "misumi.sgcb.gib-cover",
+   "name": "MISUMI gib covers (SGCB)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Gib cover",
+    "Gib cover plate",
+    "SGCB"
+   ],
+   "keywords": [
+    "gib cover",
+    "gib",
+    "cover plate",
+    "slide guide",
+    "keeper plate"
+   ],
+   "prefixes": [
+    "SGCB"
+   ],
+   "valid_codes": 50,
+   "matches": [
+    {
+     "id": "sgcb-gib-cover",
+     "generator": "sgcb-gib-cover",
+     "pattern": "^(?P<type>SGCB)(?P<rest>\\d{2}-\\d{2,3}-\\d{1,2}(?:-ZC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SGCB40-50-5",
+      "SGCB50-60-9-ZC"
+     ],
+     "negative_examples": [
+      "SGCB40-50",
+      "SGCB40-50-5-NC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sgcb/gib-cover",
+   "level": "Checked",
+   "sources_hash": "sha256:4670e665ad49f5be2c19096f4b5c6f865483cef3ad48fff2eee8130c16cf6104"
+  },
+  {
+   "id": "misumi.sgdt.steel-chain-guide",
+   "name": "MISUMI steel chain guides (SGDT)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Steel chain guide",
+    "Chain guide bar",
+    "SGDT"
+   ],
+   "keywords": [
+    "chain guide",
+    "steel",
+    "conveyor chain",
+    "hard chrome",
+    "guide bar",
+    "tapped",
+    "counterbored",
+    "No.40",
+    "No.50",
+    "No.60"
+   ],
+   "prefixes": [
+    "SGDT"
+   ],
+   "valid_codes": 36,
+   "matches": [
+    {
+     "id": "steel-chain-guide",
+     "generator": "sgdt-guide",
+     "pattern": "^(?P<type>SGDT)(?P<rest>[456]0(?:N|ST|HT|Z)-(?:300|500|1000))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "SGDT50ST-500",
+      "SGDT60Z-1000"
+     ],
+     "negative_examples": [
+      "SGDT50-500",
+      "SGDT50ST",
+      "GDT50-450"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sgdt/steel-chain-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:46ad2163d6ca68d82f6ae93ab55d6388a67ce869c93308d48432c886fdbb842f"
+  },
+  {
+   "id": "misumi.sgra.gib",
+   "name": "MISUMI grooved gibs (SGRA and SGRB)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Gib",
+    "Grooved gib",
+    "Slide guide",
+    "SGRA",
+    "SGRB"
+   ],
+   "keywords": [
+    "gib",
+    "grooved gib",
+    "slide guide",
+    "keyed guide",
+    "slide rail block",
+    "gib with groove"
+   ],
+   "prefixes": [
+    "SGRA",
+    "SGRB"
+   ],
+   "valid_codes": 56,
+   "matches": [
+    {
+     "id": "sgra-gib",
+     "generator": "sgra-gib",
+     "pattern": "^(?P<type>SGR[AB])(?P<rest>\\d{2}-\\d{2,3}-\\d{2}(?:-SC\\d{1,2}|-NC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SGRA40-50-12",
+      "SGRB80-100-25-SC10",
+      "SGRA60-80-15-NC"
+     ],
+     "negative_examples": [
+      "SGRA40-50",
+      "SGRA40-50-12-ZC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sgra/gib",
+   "level": "Checked",
+   "sources_hash": "sha256:eaff58871a1ccab6004d4f669fb184783ea1cabeff6f9cd42418ae822160d117"
+  },
+  {
+   "id": "misumi.sgrmz.gib",
+   "name": "MISUMI oil free gibs (SGRMZ)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Gib",
+    "Oil free gib",
+    "Bronze slide rail",
+    "SGRMZ"
+   ],
+   "keywords": [
+    "gib",
+    "oil free gib",
+    "bronze gib",
+    "slide rail",
+    "solid lubricant"
+   ],
+   "prefixes": [
+    "SGRMZ"
+   ],
+   "valid_codes": 21,
+   "matches": [
+    {
+     "id": "sgrmz-gib",
+     "generator": "sgrmz-gib",
+     "pattern": "^(?P<type>SGRMZ)(?P<rest>\\d{2}-\\d{2}-\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SGRMZ20-15-120",
+      "SGRMZ15-10-40"
+     ],
+     "negative_examples": [
+      "SGRMZ20-15",
+      "SGRMZ20-15-120-SC5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sgrmz/gib",
+   "level": "Checked",
+   "sources_hash": "sha256:03794dffeb9ff9ee06df048704f88dcdbd2a02241c7cba08eea6b8c1d65e04df"
+  },
+  {
+   "id": "misumi.sjk.leveling-screw",
+   "name": "MISUMI screw jacks (SJK), leveling screws (LVW, LVG), leveling bolts (LVB, LLVB) and lock nuts (LVN)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Screw jack",
+    "Leveling screw",
+    "Leveling bolt",
+    "Lock nut",
+    "Fine thread lock nut",
+    "Hollow set screw"
+   ],
+   "keywords": [
+    "screw jack",
+    "jack screw",
+    "leveling screw",
+    "leveling bolt",
+    "height adjustment",
+    "base plate",
+    "lock nut",
+    "fine thread"
+   ],
+   "prefixes": [
+    "LVGB",
+    "LVGM",
+    "LVGS",
+    "LVB",
+    "LVBM",
+    "LVBS",
+    "LVFB",
+    "LVFBM",
+    "LVFBS",
+    "LLVBB",
+    "LLVBM",
+    "LLVBS",
+    "LVN",
+    "LVNM",
+    "LVNS",
+    "LNV",
+    "LNVM",
+    "SJKB",
+    "SJKN",
+    "SJKS",
+    "LVW",
+    "LVWM",
+    "LVWS",
+    "LVFW",
+    "LVFWM",
+    "LVFWS"
+   ],
+   "valid_codes": 100,
+   "matches": [
+    {
+     "id": "screw-jack",
+     "generator": "sjk-screw-jack",
+     "pattern": "^(?P<type>SJK[BNS])(?P<size>\\d{2})-(?P<stroke>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{stroke}"
+     },
+     "examples": [
+      "SJKB17-20",
+      "SJKS24-10"
+     ],
+     "negative_examples": [
+      "SJKB17",
+      "SJKB17-20-SC"
+     ]
+    },
+    {
+     "id": "screw-jack-wrench-holes",
+     "generator": "sjk-screw-jack",
+     "pattern": "^(?P<type>SJK[BNS])(?P<size>\\d{2})-(?P<stroke>\\d{2})-(?P<alt>NR)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{stroke}",
+      "alt_code": "{alt}"
+     },
+     "examples": [
+      "SJKS24-10-NR"
+     ],
+     "negative_examples": [
+      "SJKS24-10",
+      "SJKS24-NR"
+     ]
+    },
+    {
+     "id": "socket-screw",
+     "generator": "sjk-socket-screw",
+     "pattern": "^(?P<type>LVF?W[MS]?)(?P<size>\\d{2})-(?P<length>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "LVW12-20",
+      "LVFWS30-47"
+     ],
+     "negative_examples": [
+      "LVW12",
+      "LVW1220"
+     ]
+    },
+    {
+     "id": "wrench-flat-screw",
+     "generator": "sjk-flat-screw",
+     "pattern": "^(?P<type>LVG[BMS])(?P<size>\\d{2})-(?P<length>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "LVGB20-40"
+     ],
+     "negative_examples": [
+      "LVG20-40",
+      "LVGB20"
+     ]
+    },
+    {
+     "id": "leveling-bolt",
+     "generator": "sjk-hex-bolt",
+     "pattern": "^(?P<type>LVF?B[MS]?|LLVB[BMS])(?P<size>\\d{1,2})-(?P<length>\\d{1,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "LVB12-15",
+      "LVFB20-60",
+      "LLVBM24-30"
+     ],
+     "negative_examples": [
+      "LVB12",
+      "LLVB24-30"
+     ]
+    },
+    {
+     "id": "lock-nut",
+     "generator": "sjk-lock-nut",
+     "pattern": "^(?P<type>LVN[MS]?)(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_code": "{size}"
+     },
+     "examples": [
+      "LVN20",
+      "LVNS8"
+     ],
+     "negative_examples": [
+      "LNV20",
+      "LVN20-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sjk/leveling-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:264ee7e8db07b53eb9c07c40145b17c19810e0180f1b211a9c53271cb2ad9e8c"
+  },
+  {
+   "id": "misumi.sli.slide-block",
+   "name": "MISUMI slide blocks (SLI and SLD)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide block",
+    "T-block",
+    "Slide guide",
+    "SLI",
+    "SLD"
+   ],
+   "keywords": [
+    "slide block",
+    "t-block",
+    "slide guide",
+    "sliding block",
+    "configurable block"
+   ],
+   "prefixes": [
+    "SLI",
+    "SLD"
+   ],
+   "valid_codes": 32,
+   "matches": [
+    {
+     "id": "sli-slide-block",
+     "generator": "sli-slide-block",
+     "pattern": "^(?P<type>SLI|SLD)-A(?P<rest>\\d{2,3}-B\\d{2}-C\\d{1,2}-T\\d{1,2}-L\\d{2,3}(?:-SS\\d{1,2}-M\\d{1,2}|-SQ\\d{1,2}-Y\\d{1,2}-G\\d{1,2}-M\\d{1,2}|-JD\\d{1,3}-Y\\d{1,3}-G\\d{1,3}-M\\d{1,2}|-TM\\d{1,2}-F\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SLI-A120-B50-C20-T10-L100",
+      "SLI-A120-B50-C20-T10-L100-SS15-M5",
+      "SLD-A120-B50-C20-T10-L100-JD40-Y12-G30-M8"
+     ],
+     "negative_examples": [
+      "SLI-A120-B50-C20-T10",
+      "SLI-A120-B50-C20-T10-L100-JQ15-F20-Y12-G50-M6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sli/slide-block",
+   "level": "Checked",
+   "sources_hash": "sha256:e967e0ee14b8bc860821afb5a467dab3315f19095989026dfe7049e450bae266"
+  },
+  {
+   "id": "misumi.strl.slide-plate",
+   "name": "MISUMI oil free slide plates (STRL, STRLU, STRLUP, STRLT)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide plate",
+    "Oil free slide plate",
+    "Bronze wear plate",
+    "STRL",
+    "STRLU",
+    "STRLUP",
+    "STRLT"
+   ],
+   "keywords": [
+    "slide plate",
+    "oil free plate",
+    "wear plate",
+    "bronze plate",
+    "solid lubricant"
+   ],
+   "prefixes": [
+    "STRL",
+    "STRLU",
+    "STRLUP",
+    "STRLT"
+   ],
+   "valid_codes": 129,
+   "matches": [
+    {
+     "id": "strl-slide-plate",
+     "generator": "strl-slide-plate",
+     "pattern": "^(?P<type>STRL|STRLU|STRLUP|STRLT)(?P<rest>\\d{2}-\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "STRLU30-150",
+      "STRLT20-60",
+      "STRL80-300",
+      "STRLUP20-100"
+     ],
+     "negative_examples": [
+      "STRL20",
+      "STRL20-100-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/strl/slide-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:6a56cec4a8dd72b70e698e0284833b84bbbc641933886f4a8151f4e03f19d330"
+  },
+  {
+   "id": "misumi.tbcf.configurable-rack",
+   "name": "MISUMI timing belt fittings, hole position configurable type (TBCF)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt rack",
+    "Hole position configurable belt fitting",
+    "TBCF"
+   ],
+   "keywords": [
+    "belt clamp",
+    "belt fitting",
+    "belt holder",
+    "open end belt",
+    "rack only",
+    "tapped"
+   ],
+   "prefixes": [
+    "TBCF"
+   ],
+   "valid_codes": 54,
+   "matches": [
+    {
+     "id": "configurable-rack",
+     "generator": "tbcf-rack",
+     "pattern": "^(?P<type>TBCF)-(?P<rest>(?:MXL|XL|L|H|S2M|S3M|S5M|S8M|MA3|MA5|MA8|T5|T10|AT5|AT10)\\d{3}-[468]H-[NM][345]-L\\d{1,3}-P\\d{1,2}(?:\\.5)?)$",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "TBCF-S5M250-4H-M4-L48-P31.5",
+      "TBCF-S5M150-6H-M4-L30-P22"
+     ],
+     "negative_examples": [
+      "TBCF-S5M250",
+      "TBCK-XL025",
+      "TBCF-S5M250-5H-M4-L48-P31"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/tbcf/configurable-rack",
+   "level": "Checked",
+   "sources_hash": "sha256:86e9e37935a4334f0c8a4162663c4dbf3df02f409b80fcfb3db654e2ddd34851"
+  },
+  {
+   "id": "misumi.tbck.overpressure-clamp",
+   "name": "MISUMI timing belt fittings, overpressure prevention type (TBCK)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt clamp",
+    "Overpressure prevention belt fitting",
+    "TBCK"
+   ],
+   "keywords": [
+    "belt clamp",
+    "belt fitting",
+    "belt holder",
+    "open end belt",
+    "rack",
+    "support plate"
+   ],
+   "prefixes": [
+    "TBCK"
+   ],
+   "valid_codes": 38,
+   "matches": [
+    {
+     "id": "overpressure-clamp",
+     "generator": "tbck-clamp",
+     "pattern": "^(?P<type>TBCK)-(?P<rest>(?:XL|L|H|S3M|S5M|S8M|MA3|MA5|MA8|T5|T10|AT5|AT10)\\d{3})$",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "TBCK-XL025",
+      "TBCK-AT10250"
+     ],
+     "negative_examples": [
+      "TBCK-XL",
+      "TBCS-XL025",
+      "TBCK-P5M100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/tbck/overpressure-clamp",
+   "level": "Checked",
+   "sources_hash": "sha256:cfffa9b830040241e8e5f93e27c79d0d2d7c0c5db93fa33d4cff7237778f04fe"
+  },
+  {
+   "id": "misumi.tfzb.ptfe-bushing",
+   "name": "MISUMI oil-free bushings, PTFE resin (TFZB straight and TFZF with shoulder)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Oil-free bushing",
+    "PTFE bushing",
+    "Plain bearing",
+    "Shouldered bushing"
+   ],
+   "keywords": [
+    "bushing",
+    "oil-free",
+    "ptfe",
+    "plain bearing",
+    "flanged bushing",
+    "sleeve bearing"
+   ],
+   "prefixes": [
+    "TFZF",
+    "TFZB"
+   ],
+   "valid_codes": 62,
+   "matches": [
+    {
+     "id": "straight",
+     "generator": "tfzb-straight",
+     "pattern": "^(?P<type>TFZB)(?P<d>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "TFZB3-3",
+      "TFZB20-30"
+     ],
+     "negative_examples": [
+      "TFZB12",
+      "TFZF12-15",
+      "SHBZ12-15"
+     ]
+    },
+    {
+     "id": "shoulder",
+     "generator": "tfzb-shoulder",
+     "pattern": "^(?P<type>TFZF)(?P<d>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "d_code": "{d}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "TFZF12-15",
+      "TFZF3-5"
+     ],
+     "negative_examples": [
+      "TFZF12",
+      "TFZB12-15",
+      "SHFZ12-15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/tfzb/ptfe-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:e9e6d86f03956f8718ba67cbc4db6a2772ed3d384ee05b576da3944627b50e87"
+  },
+  {
+   "id": "misumi.utw.slide-plate",
+   "name": "MISUMI oil free slide plates, 5 mm (UTW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slide plate",
+    "Oil free slide plate",
+    "Bronze wear plate",
+    "UTW"
+   ],
+   "keywords": [
+    "slide plate",
+    "oil free plate",
+    "wear plate",
+    "bronze plate",
+    "solid lubricant"
+   ],
+   "prefixes": [
+    "UTW"
+   ],
+   "valid_codes": 19,
+   "matches": [
+    {
+     "id": "utw-slide-plate",
+     "generator": "utw-slide-plate",
+     "pattern": "^(?P<type>UTW)(?P<rest>\\d{2,3}-\\d{2,3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "UTW75-100",
+      "UTW28-50"
+     ],
+     "negative_examples": [
+      "UTW75",
+      "UTW75-100-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/utw/slide-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:5b8fe7e29779720956b7589d9edcae6ae617bb532eb2681269ae8d64afcb2b48"
+  },
+  {
+   "id": "misumi.wgh.work-guide",
+   "name": "MISUMI work guides (straight WGH, L-shaped WGL, height adjusting WGDL, pedestal WGD)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Work guide",
+    "Locating block",
+    "Corner guide",
+    "Height adjusting block"
+   ],
+   "keywords": [
+    "work guide",
+    "guide block",
+    "workpiece guide",
+    "locating block",
+    "corner locator",
+    "lead-in",
+    "nest",
+    "fixture",
+    "pedestal"
+   ],
+   "prefixes": [
+    "WGDLJ",
+    "WGDLN",
+    "WGDLNE",
+    "WGLBC",
+    "WGLMC",
+    "WGLSC",
+    "WGLJC",
+    "WGLNC",
+    "WGLB",
+    "WGLM",
+    "WGLHB",
+    "WGLHM",
+    "WGLA",
+    "WGLS",
+    "WGLJ",
+    "WGLN",
+    "WGLNE",
+    "WGLPT",
+    "WGDB",
+    "WGDM",
+    "WGDHB",
+    "WGDHM",
+    "WGDS",
+    "WGDJ",
+    "WGDN",
+    "WGDNE",
+    "WGHBC",
+    "WGHMC",
+    "WGHSC",
+    "WGHJC",
+    "WGHNC",
+    "WGHB",
+    "WGHM",
+    "WGHHB",
+    "WGHHM",
+    "WGHA",
+    "WGHS",
+    "WGHJ",
+    "WGHN",
+    "WGHNE",
+    "WGHPT",
+    "WGNB",
+    "WGNM",
+    "WGNHB",
+    "WGNHM",
+    "WGNA",
+    "WGNS",
+    "WGNJ",
+    "WGNN",
+    "WGNNE"
+   ],
+   "valid_codes": 50,
+   "matches": [
+    {
+     "id": "wgh-straight",
+     "generator": "wgh-straight",
+     "pattern": "^(?P<type>WGH(?:[BMSJN]C|H[BM]|NE|PT|[BMASJN]))-(?P<rest>\\d{1,2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "WGHJ-40-10-20",
+      "WGHBC-17-6-10"
+     ],
+     "negative_examples": [
+      "WGHJ-40-10",
+      "WGLJ-40-10-20",
+      "WGHX-40-10-20"
+     ]
+    },
+    {
+     "id": "wgh-l-shaped",
+     "generator": "wgh-l-shaped",
+     "pattern": "^(?P<type>WGL(?:[BMSJN]C|H[BM]|NE|PT|[BMASJN]))-(?P<rest>\\d{1,2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "WGLMC-20-8-10",
+      "WGLPT-60-30-30"
+     ],
+     "negative_examples": [
+      "WGLMC-20-8",
+      "WGHMC-20-8-10"
+     ]
+    },
+    {
+     "id": "wgh-height-adjusting",
+     "generator": "wgh-height-adjusting",
+     "pattern": "^(?P<type>WGDL(?:NE|[JN]))-(?P<rest>\\d{1,2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "WGDLJ-20-10-3",
+      "WGDLNE-50-42-15"
+     ],
+     "negative_examples": [
+      "WGDLJ-20-10",
+      "WGDJ-20-10-3"
+     ]
+    },
+    {
+     "id": "wgh-pedestal",
+     "generator": "wgh-pedestal",
+     "pattern": "^(?P<type>WGD(?:H[BM]|NE|[BMSJN]))-(?P<rest>\\d{1,2}-\\d{1,2}-\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "after": "{rest}"
+     },
+     "examples": [
+      "WGDM-30-10-10",
+      "WGDNE-60-25-15"
+     ],
+     "negative_examples": [
+      "WGDM-30-10",
+      "WGDLJ-30-10-10",
+      "WGNJ-20-40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/wgh/work-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:2a6e12c5824a00708008ff15937b0c84c460bca25f03914ce725319f2fce2af4"
+  },
+  {
+   "id": "misumi.ws.idler-shaft",
+   "name": "MISUMI idler shafts (WS)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Idler shaft",
+    "Threaded idler shaft",
+    "WS"
+   ],
+   "keywords": [
+    "idler",
+    "stud",
+    "hexagon",
+    "bearing pin",
+    "timing belt",
+    "tensioner",
+    "M8",
+    "M10"
+   ],
+   "prefixes": [
+    "WS"
+   ],
+   "valid_codes": 6,
+   "matches": [
+    {
+     "id": "idler-shaft",
+     "generator": "ws-shaft",
+     "pattern": "^(?P<type>WS)(?P<rest>(?:010|112|116|122|216|222)S)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "code": "{rest}"
+     },
+     "examples": [
+      "WS222S",
+      "WS010S"
+     ],
+     "negative_examples": [
+      "WS222",
+      "WS210S",
+      "AWS222S"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ws/idler-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:612e4883149f2017bb845e895c7116dbc5ea9d1256bb0d484575a74b8a235dce"
   }
  ]
 }
