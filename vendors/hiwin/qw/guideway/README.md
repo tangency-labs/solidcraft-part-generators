@@ -43,6 +43,8 @@ clearance under the flange and the joint grooves are approximate.
 Not modeled: seals and scrapers (p.125), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape

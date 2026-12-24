@@ -2622,99 +2622,106 @@ verdict = "corrected"
 note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. QWW21 4.5 (by H2), QWW27 5.7 (by T)."
 
 [[holes]]
-codes = '(?:QWH17CAZAC|QWH21CAZ0H)'
-holes = 4
+codes = '(?:QWH17CAZAC)'
+holes = 8
 source = "S129"
 page = "129"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
+
+[[holes]]
+codes = '(?:QWH21CAZ0H)'
+holes = 10
+source = "S129"
+page = "129"
+note = "block only: 4 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:QWH27CAZAP|QWH35CAZAC|QWH27CAZAC\+ZZ|QWH35CAZ0C\+KK)'
-holes = 6
+holes = 12
 source = "S129"
 page = "129"
-note = "block only: 6 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWW17CCZAC'
-holes = 4
+holes = 8
 source = "S130"
 page = "130"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:QWW21CCZ0H|QWW27CCZAP|QWW35CCZAC|QWW21CCZAH\+DD)'
-holes = 6
+holes = 12
 source = "S130"
 page = "130"
-note = "block only: 6 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWH17CA2R310ZAC'
-holes = 24
+holes = 32
 source = "S129"
 page = "129"
-note = "one rail with 8 mounting holes in 2 rows (L 310, P 40, E 15, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 8 mounting holes in 2 rows (L 310, P 40, E 15, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWH21CA2R380ZAH'
-holes = 24
+holes = 36
 source = "S129"
 page = "129"
-note = "one rail with 8 mounting holes in 2 rows (L 380, P 50, E 15, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 8 mounting holes in 2 rows (L 380, P 50, E 15, standard E) plus 2 block(s) x 4; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWH27CA2R460Z0P'
-holes = 28
+holes = 40
 source = "S129"
 page = "129"
-note = "one rail with 8 mounting holes in 2 rows (L 460, P 60, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+note = "one rail with 8 mounting holes in 2 rows (L 460, P 60, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWH35CA2R760ZBSP'
-holes = 32
+holes = 44
 source = "S129"
 page = "129"
-note = "one rail with 10 mounting holes in 2 rows (L 760, P 80, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+note = "one rail with 10 mounting holes in 2 rows (L 760, P 80, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWW17CC1R190ZAC'
-holes = 14
+holes = 18
 source = "S130"
 page = "130"
-note = "one rail with 5 mounting holes in 2 rows (L 190, P 40, E 15, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+note = "one rail with 5 mounting holes in 2 rows (L 190, P 40, E 15, standard E) plus 1 block(s) x 4; plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWW21CC2R380ZAUP'
-holes = 28
+holes = 40
 source = "S130"
 page = "130"
-note = "one rail with 8 mounting holes in 2 rows (L 380, P 50, E 15, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+note = "one rail with 8 mounting holes in 2 rows (L 380, P 50, E 15, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWW27CC2R460ZAP'
-holes = 28
+holes = 40
 source = "S130"
 page = "130"
-note = "one rail with 8 mounting holes in 2 rows (L 460, P 60, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
+note = "one rail with 8 mounting holes in 2 rows (L 460, P 60, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'QWW35CC2R760ZAC'
-holes = 32
-source = "S130"
-page = "130"
-note = "one rail with 10 mounting holes in 2 rows (L 760, P 80, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
-
-[[holes]]
-codes = 'QWW27CC2R1600ZAPII\+KK\+RC'
-holes = 66
-source = "S130"
-page = "130"
-note = "one rail with 27 mounting holes in 2 rows (L 1600, P 60, E 20, standard E) plus 2 block(s) x 6; filled lube ports not counted"
-
-[[holes]]
-codes = 'QWW35CC3R1000Z0H\+ZZ'
 holes = 44
 source = "S130"
 page = "130"
-note = "one rail with 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E) plus 3 block(s) x 6; filled lube ports not counted"
+note = "one rail with 10 mounting holes in 2 rows (L 760, P 80, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
+
+[[holes]]
+codes = 'QWW27CC2R1600ZAPII\+KK\+RC'
+holes = 78
+source = "S130"
+page = "130"
+note = "one rail with 27 mounting holes in 2 rows (L 1600, P 60, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
+
+[[holes]]
+codes = 'QWW35CC3R1000Z0H\+ZZ'
+holes = 62
+source = "S130"
+page = "130"
+note = "one rail with 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E) plus 3 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face; the page draws one face), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
