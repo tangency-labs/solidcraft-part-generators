@@ -1,0 +1,64 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
+sources_hash = "sha256:f9c990b34783553df4fe72bd8cc4b928f5bdf3decc8e512061f8c4c92daac8d9"
+method = "The page was read first and typed into tables of my own, before the generator was opened. Then every value of data/, the design tables and the recipe rows was compared with that reading by a script (1347 comparisons, no difference), and 5855 combinations of type, size and length were compared with the printed ones. Each letter was followed from the drawing to the feature in the recipe that uses it, with its end and side. Holes were counted from the page. The code readers were read, not run. Not done: no SolidCraft build, no measured part, no test or repository gate was run; the generator is unbuilt and unproven, and no person has checked it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1694: all nine sizes agree: M, both pitches, B1, l, SR and the nut. The socket is in the end at x = 0, the round tip SR at the other end, and L includes the tip."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1694: all nine sizes agree. The two flats A by l1 are at the end without the round tip, as drawn; L includes the tip."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1695: all six sizes agree. E is the length from the shoulder to the top of the round tip, D the diameter of that end, t its two flats; the socket B1 by l is in the other end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1695: all nine sizes agree. L leaves out the head height H, as drawn. (l1) is the unthreaded part under the head, and fine and coarse thread have their own nut height T. The socket is drawn turned by 30 degrees to the hexagon of the head."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1695: all seven sizes agree. B2 is the knob, A its height; L leaves out A, as drawn. The socket B1 by l is in the knob's outer face, SR at the thread end."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1694, 1695: every printed length of every type and size is offered and no other one, compared as whole lists."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1695: M3 only with coarse thread and ANHNS only up to M12, as printed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1695: C1 is drawn on the rim of the knob's outer face only; the underside is sharp, and so it is modeled."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1694, 1695: thread kind, material, hardness and surface treatment agree for every type."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1694, 1695: the page gives no place for the nut. The place is chosen, marked approximate and named under not_guaranteed. No printed size of another feature is used for it."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1694 and 1695"
+note = "the tapped hole of the nut that comes with the screw, drawn plain; the screw has none: its hexagon sockets are not holes"
