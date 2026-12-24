@@ -1153,3 +1153,18 @@ catalog 2019 US, p.736.
 
 Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `GRFZ2H-100-50-1-X80Y25-N5` with
 `GRFZ2H-100-50-1-X80-Y25-N5`.
+
+## misumi.grpz.slide-plate
+
+`GRPZ{holes}-{A}-{B}-{T}-{screw}`, for example `GRPZ4H-150-100-10-Z6`. Source: MISUMI FA catalog 2019 US, p.734.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| holes | 2H, 3H, 2HA (lower left and upper right), 2HB (upper left and lower right), 4H, 6H | p.734 drawings |
+| A | whole mm; 2H, 2HA, 2HB: 50 to 150; 3H: 151 to 200; 4H: 80 to 150; 6H: 150 to 200; not below B | p.734 table |
+| B | whole mm; 2H, 3H: 28 to 80; 2HA, 2HB: 50 to 80; 4H: 50 to 100; 6H: 100 to 120 | p.734 table |
+| T | 5, 10 | p.734 table |
+| screw | T 5: P5 (3H, 6H: P6); T 10: P6 or Z6 (3H, 6H: P6 or Z8) | p.734 table |
+
+Refused: everything else; also 2HA and 2HB with B 81 to 100 and 6H with B 121 to 150, for which the page prints the row distance with a condition that
+contradicts itself. A code that lacks one hyphen is answered with the code it stands for: `GRPZ4H-150-10010-Z6` with `GRPZ4H-150-100-10-Z6`.
