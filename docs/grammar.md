@@ -1533,6 +1533,24 @@ Refused: any other No., L or D (the refusal names the printed list or range), a 
 
 Refused: any other d, L or D (the refusal names the printed list or range), a D on a type without F and an F type without D.
 
+## misumi.lpsta.locating-pin
+
+`{type}{tolerance}{D}-L{L}-E{E}-A{A}` with an optional `-MH`, or `{type}{tolerance}{D}-L{L}`, for example `LPSTAM6-L14.0-E2.5-A30` or
+`LPSQAM6-L14.0`. Source: MISUMI FA catalog 2019 US, p.1612 and p.1613.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | tapered tip: LPSTA, tapped LPSTTA; spherical tip: LPSQA, tapped LPSQTA; each also with G, B, S, H or C in front | type tables |
+| tolerance | M m6, P p6, G g6, H h7 | Tolerance Selection |
+| D | 1, 2, 3, 4, 5, 6, 8, 10; tapped types 5, 6, 8, 10 | size tables |
+| L | 0.1 mm steps; standard D 1: 3 to 10, D 2 and 3: 3 to 20, D 4: 3 to 25, D 5: 4 to 30, D 6, 8, 10: 5 to 40 mm; tapped D 5: 10 to 30, D 6: 10 to 40, D 8, 10: 15 to 40 mm | size tables |
+| E | tapered tip only, 0.1 mm steps, 0.5 to 10.0 mm, and D - 2 E tan A at least 0.73 mm | p.1612 |
+| A | tapered tip only: 15, 30, 45, 60 | p.1612 |
+| MH | tapped hole in the tapered tip: D 6, 8, 10, tip at least the thread + 2 mm, L + E at least 12 mm (D 6) or 14 mm | p.1612 alterations |
+
+Refused: any other value (the refusal names the list or the range that applies), and the printed alterations GDC, AC, DKM, DKP, DKG and DKH,
+which are not modeled.
+
 ## misumi.cmpa.centering-pin
 
 `{type}-D{D}-P{P}-L{L}-B{B}` with an optional `-NTP`, for example `CMPA-D5.0-P7.0-L9.0-B1.5`. Source: MISUMI FA catalog 2019 US, p.1634.

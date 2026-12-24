@@ -158,7 +158,7 @@ fn resolve(fields) {
     if tap != "none" { desc += " The tap drill of the thread is a chosen value."; }
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, order_code: order, shank_d: shank.to_float() / 10.0, head_d: head.to_float() / 10.0, shank_l: length.to_float() / 10.0, head_b: flange.to_float() / 10.0, tap_l: bore };
-    let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface"), thread: tap, description: desc };
+    let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface"), tap: tap, description: desc };
     #{ configuration: row, parameters: params, properties: props }
 }
 
