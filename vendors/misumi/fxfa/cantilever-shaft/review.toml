@@ -1,0 +1,61 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:1b7f9cb7ab521bff22f221413485d8d31d8327ece5c1aa3087447a84d203b9fc"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.934 and 935 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size tables were then transcribed from the page and compared with data/ by script (783 cells with the APC table, 0 differences), the type table by eye, and every recipe row with data/ by a second script (436 values, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "934 upper table: all 19 round and 16 compact rows agree: Y 12-60 to No. 18, 17-75 to No. 35, 20-75 for 40 and 50; F 5-100 to No. 10A, 10-150 above; m1 M4 for No. 6, 6A, 8 and 10 but M5 for 8A and 10A; n 4 to No. 20, 5 from No. 22. The second column headed D Tolerance is the groove diameter d with its limits, as the drawing shows. A equals the P.C.D. in every compact row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "934 upper tolerance table: the five g6 pairs agree: D 6, 8 and 10, 12 to 18, 20 to 30, 35 to 50."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "934: six types with material and surface treatment; FXFA, PFXFA, SFXFA have the round flange, FXEA, PFXEA, SFXEA the compact one."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "934: dashes for SFXFA as No. 35, 40 and 50 and for all three compact types as No. 6A, 8A and 10A; SFXEA is offered as No. 35, 40 and 50."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "934: T is the flange from its mount face, Y runs from the same mount face over flange and boss to the shoulder, F from the shoulder to the near groove wall, m between the groove walls, n from the near wall to the free end, so it contains m. Recipe: flange T, boss V to y_len, D over f_len, groove floor d over m, land of n - m."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "934: The counterbore d1 opens on the shaft side, h deep; from its floor to the mount face runs the bore d2 with the thread m1. Recipe: bore through the flange, counterbore from T - h to T, thread from the mount face over T - h. Round: four holes on the P.C.D. at top, bottom, left and right. Compact: two holes A apart along the long direction, the flats W left and right of them; the recipe has the holes on Z and the flats across Y."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "935: pilot 8 for D 6, 10 for D 8 to 30, 12 for D 35 to 50; it stands on the mount face away from the shaft, 5 long, with C0.5 at its free end. The recipe puts it from -5 to 0 with that chamfer. R0.5max at its foot has no exact size and is left out without being named under not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "935: YKC is a tolerance of +/-0.05, all types; APC applies to all types; SET adds a ring with no printed size and is refused. The alteration table is on 935, but refusals about it name only p.934."
+
+[[holes]]
+codes = '[PS]?FXFA.+'
+holes = 4
+source = "S1"
+page = "934"
+note = "four tapped and counterbored mounting holes in the round flange; the possible centering holes are mentioned in a note and not drawn"
+
+[[holes]]
+codes = '[PS]?FXEA.+'
+holes = 2
+source = "S1"
+page = "934"
+note = "two tapped and counterbored mounting holes in the compact flange; the possible centering holes are mentioned in a note and not drawn"
