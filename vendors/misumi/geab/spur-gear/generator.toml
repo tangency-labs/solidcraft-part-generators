@@ -1,0 +1,53 @@
+id = "misumi.geab.spur-gear"
+name = "MISUMI spur gears module 0.8 (GEAHB, GEAB and their BN, BB, BG and BS forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GEAB0.8-20-5-B-5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Spur gear", "Gear", "Pinion", "GEAHBN", "GEABN", "GEABS"]
+keywords = ["gear", "spur gear", "pinion", "module 0.8", "involute", "brass gear", "set screw"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "geab-spur-gear"
+generator  = "geab-spur-gear"
+pattern    = '^(?P<type>GEAH?B[NBGS]?)[ ]?0\.8-(?P<teeth>\d{1,3})-(?P<width>[57])-(?P<shape>[ABK])-(?P<bore>\d{1,2}(?:\.\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", teeth_code = "{teeth}", width_code = "{width}", shape = "{shape}", bore_code = "{bore}" }
+examples          = ["GEAB0.8-25-5-B-6", "GEAHB0.8-30-7-A-8", "GEABS0.8-15-7-K-5"]
+negative_examples = ["GEAB0.8-25-5-B", "GEAB1.5-20-15-B-8", "GEAB0.8-25-15-B-6"]
+
+[[declares.matches]]
+id         = "geab-spur-gear-default-shape"
+generator  = "geab-spur-gear"
+pattern    = '^(?P<type>GEAH?B[NBGS]?)[ ]?0\.8-(?P<teeth>\d{1,3})-(?P<width>[57])-(?P<bore>\d{1,2}(?:\.\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", teeth_code = "{teeth}", width_code = "{width}", bore_code = "{bore}" }
+examples          = ["GEAB0.8-20-5-5"]
+negative_examples = ["GEAB0.8-20-5"]
+
+[inputs]
+part_type = { choices = ["GEAHBN", "GEAHBB", "GEAHBG", "GEAHB", "GEAHBS", "GEABN", "GEABB", "GEABG", "GEAB", "GEABS"] }
+shape = { choices = ["A", "B", "K"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tooth flank is the involute of module 0.8 and 20 degrees without backlash, drawn as one three-point arc per flank; the page prints the module and the angle, not the flank.",
+  "Below the base circle (41 teeth and fewer) the flank is a straight radial line (appearance, approximate). Undercut, root fillet and backlash are not modeled, so the roots of a real gear differ and two models can overlap at the root.",
+  "Tooth, bore and hub chamfers and the run-out of the teeth into the hub of shape K are drawn on the page without sizes and are not modeled.",
+  "The position of the tapped hole relative to the teeth is not printed; a tooth is drawn centered on it.",
+  "The tap drill under the cosmetic thread is nominal minus pitch (approximate).",
+  "The tapped types with 51 teeth and more are not made: p.1475 leaves l2, the place of the tapped hole, empty.",
+  "With 13 teeth the page prints H 11.2, smaller than the tip diameter 12, while the drawing of shape K shows both equal; the printed H is used.",
+  "Alterations (KC90, KC120, TPC, DHL, DHR, WDH, LFC, LTC, KFC, KTC, QFC, QTC, ZFC, ZTC) are not modeled.",
+  "Tooth accuracy (JIS B 1702 class), tolerances, strength, material and surface treatment are stated as printed or left out and are never checked. The set screw is not modeled."
+]

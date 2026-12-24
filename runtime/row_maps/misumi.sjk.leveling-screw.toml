@@ -1,0 +1,59 @@
+# pp.1714 and 1715: one configuration row per printed size; NR rows are the same size with the wrench holes in the nut switched on.
+[[rows]]
+designs = ["sjk-screw-jack"]
+data = "jack.csv"
+match = '(?P<size>\d+)(NR)?'
+key = "{key}"
+find = "{size}"
+[rows.values]
+head_af = "B"
+thread_d = "M"
+bore_d = "d"
+thread_size = 'join("", "M", text(M), "x", text(pitch))'
+
+[[rows]]
+designs = ["sjk-socket-screw"]
+data = "socket.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+socket_af = "B"
+socket_l = "H1"
+cbore_l = "H"
+bore_d = "d"
+thread_size = 'join("", "M", text(M), "x", text(pitch))'
+
+[[rows]]
+designs = ["sjk-flat-screw"]
+data = "flat.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+wrench_af = "B"
+wrench_l = "T"
+bore_d = "d"
+washer_d = "D"
+washer_hole = "d1"
+washer_t = "t"
+thread_size = 'join("", "M", text(M), "x", text(pitch))'
+
+[[rows]]
+designs = ["sjk-hex-bolt"]
+data = "bolt.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+head_af = "B"
+head_t = "T"
+bore_d = "d"
+thread_size = 'join("", "M", text(M), "x", text(pitch))'
+
+[[rows]]
+designs = ["sjk-lock-nut"]
+data = "nut.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+nut_af = "B"
+nut_t = "T"
+thread_size = 'join("", "M", text(M), "x", text(pitch))'

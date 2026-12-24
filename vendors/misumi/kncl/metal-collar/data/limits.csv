@@ -1,0 +1,10 @@
+key,value,source,page,status
+l_min,10,S1,2325,published
+l_max,100,S1,2325,published
+vkc_d_min,6,S1,2325,published
+vkc_d_max,40,S1,2325,published
+vkc_v_min,3,S1,2325,published
+vkc_l_max,40,S1,2325,published
+vkc_v_small,5,S1,2325,published
+vkc_ratio_small,4,S1,2325,published
+vkc_ratio,3,S1,2325,published

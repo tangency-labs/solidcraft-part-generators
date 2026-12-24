@@ -1,0 +1,25 @@
+key,design,suffix,sizes,mode,sibling,material,surface,washer,source,page,status
+SJKB,sjk-screw-jack,,17|19|24|27,selectable,,1045 carbon steel,black oxide,,S1,1714,published
+SJKN,sjk-screw-jack,,17|19|24|27,selectable,,1045 carbon steel,electroless nickel plating,,S1,1714,published
+SJKS,sjk-screw-jack,,17|19|24|27,selectable,,304 stainless steel,,,S1,1714,published
+LVW,sjk-socket-screw,,12|16|20|24|30,selectable,LVFW,1045 carbon steel or equivalent,black oxide,,S1,1714,published
+LVWM,sjk-socket-screw,,12|16|20|24|30,selectable,LVFWM,1045 carbon steel or equivalent,electroless nickel plating,,S1,1714,published
+LVWS,sjk-socket-screw,,12|16|20|24|30,selectable,LVFWS,304 stainless steel,,,S1,1714,published
+LVFW,sjk-socket-screw,,12|16|20|24|30,configurable,,1045 carbon steel or equivalent,black oxide,,S1,1714,published
+LVFWM,sjk-socket-screw,,12|16|20|24|30,configurable,,1045 carbon steel or equivalent,electroless nickel plating,,S1,1714,published
+LVFWS,sjk-socket-screw,,12|16|20|24|30,configurable,,304 stainless steel,,,S1,1714,published
+LVGB,sjk-flat-screw,,12|16|20|24|30,selectable,,1045 carbon steel or equivalent,black oxide,"low carbon steel, trivalent chromate",S1,1714,published
+LVGM,sjk-flat-screw,,12|16|20|24|30,selectable,,1045 carbon steel or equivalent,electroless nickel plating,"low carbon steel, trivalent chromate",S1,1714,published
+LVGS,sjk-flat-screw,S,12|16|20|24|30,selectable,,304 stainless steel,,304 stainless steel,S1,1714,published
+LVB,sjk-hex-bolt,,8|10|12|16|20|24|30,selectable,LVFB,1045 carbon steel or equivalent,black oxide,,S1,1715,published
+LVBM,sjk-hex-bolt,,8|10|12|16|20|24|30,selectable,LVFBM,1045 carbon steel or equivalent,electroless nickel plating,,S1,1715,published
+LVBS,sjk-hex-bolt,,8|10|12|16|20|24|30,selectable,LVFBS,304 stainless steel,,,S1,1715,published
+LVFB,sjk-hex-bolt,,8|10|12|16|20|24|30,configurable,,1045 carbon steel or equivalent,black oxide,,S1,1715,published
+LVFBM,sjk-hex-bolt,,8|10|12|16|20|24|30,configurable,,1045 carbon steel or equivalent,electroless nickel plating,,S1,1715,published
+LVFBS,sjk-hex-bolt,,8|10|12|16|20|24|30,configurable,,304 stainless steel,,,S1,1715,published
+LLVBB,sjk-hex-bolt,T,8|10|12|16|20|24|30,configurable,,1045 carbon steel or equivalent,black oxide,,S1,1715,published
+LLVBM,sjk-hex-bolt,T,8|10|12|16|20|24|30,configurable,,1045 carbon steel or equivalent,electroless nickel plating,,S1,1715,published
+LLVBS,sjk-hex-bolt,T,8|10|12|16|20|24|30,configurable,,304 stainless steel,,,S1,1715,published
+LVN,sjk-lock-nut,,8|10|12|16|20|24|30,none,,1045 carbon steel,black oxide,,S1,1715,published
+LVNM,sjk-lock-nut,,8|10|12|16|20|24|30,none,,1045 carbon steel,electroless nickel plating,,S1,1715,published
+LVNS,sjk-lock-nut,,8|10|12|16|20|24|30,none,,304 stainless steel,,,S1,1715,published

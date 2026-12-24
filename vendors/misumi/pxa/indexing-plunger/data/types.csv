@@ -1,0 +1,44 @@
+key,design,rest,nut,material,surface,pin,knob,source,page,status
+PXA,fine,0,0,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S1,2019 US p.1764,published
+PXK,fine,0,1,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S1,2019 US p.1764,published
+PXYA,fine,1,0,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S1,2019 US p.1764,published
+PXYK,fine,1,1,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S1,2019 US p.1764,published
+SXPA,fine,0,0,303 stainless steel,none printed,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+SXPK,fine,0,1,303 stainless steel,none printed,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+SXYK,fine,1,1,303 stainless steel,none printed,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+PMXA,coarse,0,0,12L13 carbon steel,trivalent chromate,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+PMXK,coarse,0,1,12L13 carbon steel,trivalent chromate,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+PMXYA,coarse,1,0,12L13 carbon steel,trivalent chromate,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+PMXYK,coarse,1,1,12L13 carbon steel,trivalent chromate,303 stainless steel,nylon 6,S1,2019 US p.1764,published
+FPXA,flanged,0,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+FPXK,flanged,0,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+FPXY,flanged,1,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+FPXR,flanged,1,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTAB,tapped,0,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTAS,tapped,0,0,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTNB,tapped,0,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTNS,tapped,0,1,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTYB,tapped,1,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTYS,tapped,1,0,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTSB,tapped,1,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S1,2019 US p.1765,published
+PXTSS,tapped,1,1,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S1,2019 US p.1765,published
+PXSAN,short_aluminum,0,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1766,published
+PXSAS,short_aluminum,0,0,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1766,published
+PXSKN,short_aluminum,0,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1766,published
+PXSKS,short_aluminum,0,1,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1766,published
+PXRAN,short_aluminum,1,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1766,published
+PXRAS,short_aluminum,1,0,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1766,published
+PXRKN,short_aluminum,1,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1766,published
+PXRKS,short_aluminum,1,1,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1766,published
+PXSA,short_plastic,0,0,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S2,2019 US p.1766,published
+PXSK,short_plastic,0,1,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S2,2019 US p.1766,published
+PXRA,short_plastic,1,0,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S2,2019 US p.1766,published
+PXRK,short_plastic,1,1,12L13 carbon steel,black oxide,1045 carbon steel or equivalent,nylon 6,S2,2019 US p.1766,published
+PMXSB,compact,0,0,1045 carbon steel or equivalent,black oxide,303 stainless steel,nylon 6,S2,2019 US p.1767,published
+PMXSM,compact,0,0,1045 carbon steel or equivalent,electroless nickel plating,303 stainless steel,nylon 6,S2,2019 US p.1767,published
+PMXYSB,compact,1,0,1045 carbon steel or equivalent,black oxide,303 stainless steel,nylon 6,S2,2019 US p.1767,published
+PMXYSM,compact,1,0,1045 carbon steel or equivalent,electroless nickel plating,303 stainless steel,nylon 6,S2,2019 US p.1767,published
+PXAL,long,0,0,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1767,published
+PXKL,long,0,1,1213 carbon steel,black oxide,1045 carbon steel or equivalent,2017 aluminum alloy,S2,2019 US p.1767,published
+SXPAL,long,0,0,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1767,published
+SXPKL,long,0,1,303 stainless steel,none printed,440C stainless steel,2017 aluminum alloy,S2,2019 US p.1767,published

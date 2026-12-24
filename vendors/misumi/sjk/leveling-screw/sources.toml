@@ -1,0 +1,152 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = measured or scaled from the drawing; approximate = appearance or chosen.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "07b1d64300155d80bce3b66d527085d588350b7dcf66458402b81628c7202c2e"
+catalogue = "MISUMI FA catalog 2019 US: Screw Jacks / Leveling Screws, Leveling Bolts / Lock Nuts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1714.pdf"
+pages = "1714 (left page of the PDF) and 1715 (right page)"
+
+[[dimension]]
+id = 1
+item = "Screw jacks: B, M, pitch, d, (C), applicable screw and allowable loads of the four sizes, strokes 10, 20 and 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1714, Screw Jacks"
+status = "published"
+note = "data/jack.csv. The code carries B, not M."
+
+[[dimension]]
+id = 2
+item = "Screw jacks: range of L for each stroke"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1714, Screw Jacks"
+status = "published"
+note = "data/strokes.csv; the L cells are merged over the four sizes. The shortest L is S + 20: the nut S+10 and the head 10."
+
+[[dimension]]
+id = 3
+item = "Screw jacks: head height 10, nut height S+10, wrench holes 5.8 in diameter; NR: six more in the nut, (5) from its top face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1714, Screw Jacks and Alterations"
+status = "labelled"
+note = "data/drawing.csv. (5) is in parentheses, a reference value."
+
+[[dimension]]
+id = 4
+item = "Screw jacks: wrench holes 5 mm below the top face of the head"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "1714, Screw Jacks, front view"
+status = "derived"
+note = "The printed 10 is 13.50 pt and S+10 is 27.00 pt (S = 10), 1.35 pt per mm; the center lies 6.75 pt from the top face. Never checked."
+
+[[dimension]]
+id = 5
+item = "Screw jacks: threaded part below the head S + 10"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing; not a printed dimension"
+page = "1714, Screw Jacks, front view"
+status = "derived"
+note = "The hidden end of the screw lies 27.00 pt below the head: 20.0 mm against the printed 10, against S+10 and against L 40 of S = 10. For strokes 20 and 30 the result against the 10 (20 mm) is left out, because the screw would then leave the nut before the printed longest L; against S+10 and L it is S + 10. At the shortest L a longer screw would stand out of the base. Never checked."
+
+[[dimension]]
+id = 6
+item = "Screw jacks: diameter 5.8 of the NR holes in the nut, depth of all wrench holes"
+value = ""
+source = ["S1"]
+source_text = "not dimensioned"
+page = "1714, Alterations and photo"
+status = "derived"
+note = "The holes in the nut are drawn as large as those in the head (6.48 pt both). The photo shows them open into the bore. Never checked."
+
+[[dimension]]
+id = 7
+item = "Leveling screws with a hexagon socket: M, pitch, B, d, H1, H, applicable bolts, selectable and configurable L of the five sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1714, Leveling Screws, Standard Type"
+status = "published"
+note = "data/socket.csv; the selectable lengths are read by the position of each value. B is the width of the hexagon and the diameter of the counterbore from H1 to H."
+
+[[dimension]]
+id = 8
+item = "Leveling screws with wrench flats: M, pitch, B, d, T, applicable bolts, L, and the washer D, d1, t for LVGB / LVGM and for LVGS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1714, Leveling Screws, Large Holes for Adjustment with Wrench Flats"
+status = "published"
+note = "data/flat.csv; rows with S carry the stainless washers of LVGS. L is without T."
+
+[[dimension]]
+id = 9
+item = "Leveling bolts: M, pitch, d, T, B, applicable bolts, selectable and configurable L of the seven sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1715, Leveling Bolts, Standard Type"
+status = "published"
+note = "data/bolt.csv; T is merged over M12 to M20 and over M24 and M30. M30 prints no selectable L 60."
+
+[[dimension]]
+id = 10
+item = "Leveling bolts with a thick head: M, pitch, d, T, B, applicable bolts and the range of L of the seven sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1715, Leveling Bolts, Wrench Flats Thick Type"
+status = "published"
+note = "data/bolt.csv, the rows with T."
+
+[[dimension]]
+id = 11
+item = "Lock nuts: M, pitch, T, B of the seven sizes, collar height 2"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1715, Lock Nuts"
+status = "published"
+note = "data/nut.csv and data/drawing.csv. T is the hexagon alone; the collar has the diameter B."
+
+[[dimension]]
+id = 12
+item = "Lock nut type names"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1715, Lock Nuts"
+status = "published"
+note = "data/misprints.csv. The type table prints LVN, LVNM, LVNS and the example LVN20; the head of the size table prints LNV, LNVM, LVNS. LNV and LNVM are refused with the right code."
+
+[[dimension]]
+id = 13
+item = "Place of the loose washer; 0.002 mm between surfaces of the same printed B"
+value = ""
+source = ["S1"]
+source_text = "chosen"
+page = "1714 and 1715"
+status = "approximate"
+note = "data/drawing.csv. Appearance and a modeling allowance; the place of the washer is never checked."
+
+[[dimension]]
+id = 14
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1714 and 1715, the table beside each drawing"
+status = "published"
+note = "data/types.csv"

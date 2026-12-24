@@ -1,0 +1,116 @@
+id = "misumi.pxa.indexing-plunger"
+name = "MISUMI indexing plungers with knob: PXA, PMXA, FPXA, PXT, PXSA, PXSAN, PMXSB and PXAL types"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FPXK12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Indexing plunger", "Index plunger", "Index bolt"]
+keywords = ["indexing plunger", "plunger", "index bolt", "index pin", "spring plunger with knob", "flanged plunger", "locking pin"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fine"
+generator  = "pxa-fine"
+pattern    = '^(?P<type>PXA|PXK|SXPA|SXPK|PXYA|PXYK|SXYK)(?P<size>10|12|16)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXA10", "SXPK16"]
+negative_examples = ["PXA8", "SXYA10"]
+
+[[declares.matches]]
+id         = "coarse"
+generator  = "pxa-coarse"
+pattern    = '^(?P<type>PMXA|PMXK|PMXYA|PMXYK)(?P<size>6M|8M|10M|12M)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PMXA6M", "PMXK10M"]
+negative_examples = ["PMXA6", "PMXSB10"]
+
+[[declares.matches]]
+id         = "flanged"
+generator  = "pxa-flanged"
+pattern    = '^(?P<type>FPXA|FPXK|FPXY|FPXR)(?P<size>8L?|10L?|12L?|16L?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["FPXA8", "FPXR16L"]
+negative_examples = ["FPXA6", "PXA10"]
+
+[[declares.matches]]
+id         = "tapped"
+generator  = "pxa-tapped"
+pattern    = '^(?P<type>PXT[ANYS][BS])(?P<size>10|12|16)-(?P<stroke>(?<=10-)[58]|(?<=12-)(?:6|10)|(?<=16-)(?:7|12))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", stroke = "{stroke}" }
+examples          = ["PXTAB10-5", "PXTSS16-12"]
+negative_examples = ["PXTAB10", "PXTAB10-6"]
+
+[[declares.matches]]
+id         = "short-aluminum"
+generator  = "pxa-short-aluminum"
+pattern    = '^(?P<type>PX[SR][AK][NS])(?P<size>12|16)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXSAN16", "PXRKN12"]
+negative_examples = ["PXSAN10", "PXSA12"]
+
+[[declares.matches]]
+id         = "short-plastic"
+generator  = "pxa-short-plastic"
+pattern    = '^(?P<type>PX[SR][AK])(?P<size>12|16)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXSA16", "PXRK12"]
+negative_examples = ["PXSA10", "PXSAN12"]
+
+[[declares.matches]]
+id         = "compact"
+generator  = "pxa-compact"
+pattern    = '^(?P<type>PMXY?S[BM])(?P<size>8|10)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PMXSB10", "PMXYSM8"]
+negative_examples = ["PMXSB12", "PMXA10M"]
+
+[[declares.matches]]
+id         = "long"
+generator  = "pxa-long"
+pattern    = '^(?P<type>(?:PX|SXP)[AK]L)(?P<size>8L?|10L?|12L?|16L?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXAL8", "SXPKL16L"]
+negative_examples = ["PXAL6", "PXA10"]
+
+[inputs]
+part_type = { choices = ["PXA", "PXK", "PXYA", "PXYK", "SXPA", "SXPK", "SXYK", "PMXA", "PMXK", "PMXYA", "PMXYK", "FPXA", "FPXK", "FPXY", "FPXR", "PXTAB", "PXTAS", "PXTNB", "PXTNS", "PXTYB", "PXTYS", "PXTSB", "PXTSS", "PXSAN", "PXSAS", "PXSKN", "PXSKS", "PXRAN", "PXRAS", "PXRKN", "PXRKS", "PXSA", "PXSK", "PXRA", "PXRK", "PMXSB", "PMXSM", "PMXYSB", "PMXYSM", "PXAL", "PXKL", "SXPAL", "SXPKL"] }
+size = { choices = ["6M", "8M", "10M", "12M", "8", "8L", "10", "10L", "12", "12L", "16", "16L"] }
+stroke = { choices = ["5", "6", "7", "8", "10", "12"] }
+
+[guarantee]
+not_guaranteed = [
+  "Every plunger is drawn with the pin fully out and at its nominal length S (printed +0.5/0 on the FPX, PXT, PXSAN to PXRKS, PMXS, PMXYS, PXAL and PXKL types). On the types of p.1764 the page prints S as the minimum stroke. The spring and the inside of the body are not modeled, and the load and mass are never checked.",
+  "The knob is a plain stem with a plain rim of the printed diameter D. The height of the rim (with its domed top) and the diameter of the stem are scaled from the drawing (approximate). The flare between them, the dome and the knurl are not modeled.",
+  "Rest position types: the notch and tongue that hold the pin back are drawn without sizes and are not modeled. PMXYA and PMXYK: the hexagon L5 is drawn without its slots.",
+  "The end of the pin of the types of p.1764 and of PXSA, PXSK, PXRA and PXRK is drawn round or chamfered without a size; it is modeled flat. On the other types without tapped nose it is a ball end of the printed radius.",
+  "PXSAN to PXRKS, PXSA, PXSK, PXRA, PXRK, PMXSB, PMXSM, PMXYSB and PMXYSM: the page prints no threaded length. It is scaled from the drawing and rounded to the short side (approximate), so the real thread is likely longer.",
+  "PXT, PXSAN to PXRKS, PXSA to PXRK and long types: the neck under the upper hexagon is scaled from the drawing (approximate). On the other types the neck is drawn as wide as M.",
+  "PXT types: the depth of the M1 hole in the pin tip is scaled from the drawing (approximate) and its tap drill is chosen. Measure the hole before you choose a screw length.",
+  "The lock nut and the flange of the FPX types are adjustable. Their place on the thread is read from the drawing (approximate). Both bores are drawn plain at the size M; the flange has a tapped hole on the page.",
+  "FPX types: the corners of the flange are cut 4 mm as printed (4-C4); the drawing shows them smaller.",
+  "Where the printed limits of the pin diameter leave out B, the pin is drawn at their middle: B - 0.05 mm on PXA to SXYK and B - 0.03 mm on the types with -0.02/-0.04.",
+  "Chamfers, corner rounds, thread runouts and the thread helix are not modeled. Material, surface and hardness are stated as printed or left out and are never checked."
+]

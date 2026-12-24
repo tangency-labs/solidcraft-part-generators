@@ -1,0 +1,122 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed table or note; approximate = a choice inside a printed range.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2618d0ba0dfc431ee7f428ea0e4277fafd06ac7e3a42a8c46f450860363c3613"
+catalogue = "MISUMI FA catalog 2019 US: Metal Collars, Standard / Precision Grade with Fixed and Configurable L-Dimension"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2324_002.pdf"
+pages = "2324 (left page of the PDF) and 2325 (right page). The file without _002 differs in one word: it prints 420 where this one prints 440C or 420 stainless steel."
+
+[[dimension]]
+id = 1
+item = "The 35 types with their grade, material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2324 and 2325, type tables"
+status = "published"
+note = "data/types.csv. The material cell 304 Stainless Steel on p.2324 spans KNCLSS and the row NCLC / ACSC; it is stated as printed."
+
+[[dimension]]
+id = 2
+item = "V-D pairs with a selectable L: 62 pairs, V 3 to 25, L 10, 12, 15, 20, 25, 30 or 35"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2324, Selectable L-Dimension"
+status = "published"
+note = "data/sizes.csv column selectable, data/lengths.csv"
+
+[[dimension]]
+id = 3
+item = "V-D pairs with L in 0.1 mm steps: 97 pairs, L from 10 to 16 (V 2), 50 (V 3 to 6) or 100 (V 8 and larger)"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2324 and 2325, Configurable L-Dimension"
+status = "published"
+note = "data/sizes.csv. Both pages give the same pairs and lengths. D values in parentheses belong only to the V the note names; p.2324 prints (15) and (16) without a note and p.2325 prints them without parentheses, so they are offered for V 8, 10 and 12."
+
+[[dimension]]
+id = 4
+item = "Free V, D and L: V 2, 2.6 or 3 to 90 in 0.5 steps; D 4 to 20 in 0.5 steps and 21 to 100 in 1 mm steps; L 10 to 100 in 0.1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2325, Configurable Dimensions"
+status = "published"
+note = "data/bores.csv, data/diameters.csv, data/limits.csv"
+
+[[dimension]]
+id = 5
+item = "Largest D of the types with free dimensions: 100, 75 (FNCSK, FNCSKB, FNCSKM) or 50 (precision grade)"
+value = ""
+source = ["S1"]
+source_text = "printed footnotes"
+page = "2325, notes below Configurable Dimensions"
+status = "published"
+note = "data/types.csv column d_max; for the other types the largest D their table lists."
+
+[[dimension]]
+id = 6
+item = "Wall limits: (D-V)/2 at least 1 mm up to L 50 and at least 3 mm from L 50.5; for O1 tool steel V at most D-2, D-4, D-6, D-8 or D-10 by D"
+value = ""
+source = ["S1"]
+source_text = "printed notes"
+page = "2325, Machining Limits of Collar Thickness and Overall Length"
+status = "published"
+note = "data/walls.csv, all written as the least D-V. The first list names no material and is applied to every type with free dimensions; L 50.1 to 50.4 takes the limit printed from 50.5."
+
+[[dimension]]
+id = 7
+item = "V is the through bore, D the outside diameter, L the length between the end faces; V +0.3/+0.1, D 0/-0.2, L 0/-0.1 (standard) or +-0.01 (precision)"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2324 and 2325, Standard Grade and Precision Grade drawings"
+status = "labelled"
+note = "data/drawing.csv, data/types.csv. The nominal V lies outside its limits, so the middle of the limits is drawn."
+
+[[dimension]]
+id = 8
+item = "4-C: chamfer of the outer edge at both ends, C0.1 to 0.2 for D 16 and smaller, C0.5 or less above"
+value = ""
+source = ["S1"]
+source_text = "drawing label and the note beside it"
+page = "2324 and 2325, drawings"
+status = "labelled"
+note = "data/chamfers.csv columns c_min and c_max. The leader points at a corner of the side view's outline, which has four; the bore edges are drawn sharp."
+
+[[dimension]]
+id = 9
+item = "Chamfer drawn: 0.2 mm for D 16 and smaller, 0.5 mm above"
+value = "0.2 / 0.5"
+source = ["S1"]
+source_text = "a choice inside the printed range: its largest value"
+page = "2324 and 2325, note beside the drawings"
+status = "approximate"
+note = "data/chamfers.csv column drawn. The check accepts any chamfer inside the printed range."
+
+[[dimension]]
+id = 10
+item = "Part number forms <type><V>-<D>-<L> (p.2324) and <type>-V<V>-D<D>-L<L>[-VKC] (p.2325)"
+value = ""
+source = ["S1"]
+source_text = "printed examples"
+page = "2324 and 2325, Part Number Example and Part Number Alterations"
+status = "published"
+note = "src/catalogue.py"
+
+[[dimension]]
+id = 11
+item = "VKC changes the bore tolerance to H7: D 6 to 40, V 3 or more, L 40 or less, L at most V x 4 (V under 5) or V x 3, and D-V at least 3, 4, 5 or 6 by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2325, Alterations"
+status = "published"
+note = "data/vkc.csv, data/limits.csv. The page prints no limits for H7; the bore is drawn at V, the lower limit of an H hole."

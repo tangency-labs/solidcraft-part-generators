@@ -1,0 +1,9 @@
+key,rest,nut,material,surface,loads
+PXTAB,0,0,1213 carbon steel,black oxide,load
+PXTAS,0,0,303 stainless steel,none printed,load
+PXTNB,0,1,1213 carbon steel,black oxide,load
+PXTNS,0,1,303 stainless steel,none printed,load
+PXTYB,1,0,1213 carbon steel,black oxide,load
+PXTYS,1,0,303 stainless steel,none printed,load
+PXTSB,1,1,1213 carbon steel,black oxide,load
+PXTSS,1,1,303 stainless steel,none printed,load

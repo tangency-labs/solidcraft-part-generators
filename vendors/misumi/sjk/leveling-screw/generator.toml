@@ -1,0 +1,94 @@
+id = "misumi.sjk.leveling-screw"
+name = "MISUMI screw jacks (SJK), leveling screws (LVW, LVG), leveling bolts (LVB, LLVB) and lock nuts (LVN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SJKS24-10-NR"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Screw jack", "Leveling screw", "Leveling bolt", "Lock nut", "Fine thread lock nut", "Hollow set screw"]
+keywords = ["screw jack", "jack screw", "leveling screw", "leveling bolt", "height adjustment", "base plate", "lock nut", "fine thread"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "screw-jack"
+generator  = "sjk-screw-jack"
+pattern    = '^(?P<type>SJK[BNS])(?P<size>\d{2})-(?P<stroke>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{stroke}" }
+examples          = ["SJKB17-20", "SJKS24-10"]
+negative_examples = ["SJKB17", "SJKB17-20-SC"]
+
+[[declares.matches]]
+id         = "screw-jack-wrench-holes"
+generator  = "sjk-screw-jack"
+pattern    = '^(?P<type>SJK[BNS])(?P<size>\d{2})-(?P<stroke>\d{2})-(?P<alt>NR)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{stroke}", alt_code = "{alt}" }
+examples          = ["SJKS24-10-NR"]
+negative_examples = ["SJKS24-10", "SJKS24-NR"]
+
+[[declares.matches]]
+id         = "socket-screw"
+generator  = "sjk-socket-screw"
+pattern    = '^(?P<type>LVF?W[MS]?)(?P<size>\d{2})-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["LVW12-20", "LVFWS30-47"]
+negative_examples = ["LVW12", "LVW1220"]
+
+[[declares.matches]]
+id         = "wrench-flat-screw"
+generator  = "sjk-flat-screw"
+pattern    = '^(?P<type>LVG[BMS])(?P<size>\d{2})-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["LVGB20-40"]
+negative_examples = ["LVG20-40", "LVGB20"]
+
+[[declares.matches]]
+id         = "leveling-bolt"
+generator  = "sjk-hex-bolt"
+pattern    = '^(?P<type>LVF?B[MS]?|LLVB[BMS])(?P<size>\d{1,2})-(?P<length>\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["LVB12-15", "LVFB20-60", "LLVBM24-30"]
+negative_examples = ["LVB12", "LLVB24-30"]
+
+[[declares.matches]]
+id         = "lock-nut"
+generator  = "sjk-lock-nut"
+pattern    = '^(?P<type>LVN[MS]?)(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["LVN20", "LVNS8"]
+negative_examples = ["LNV20", "LVN20-10"]
+
+[inputs]
+part_type = { choices = ["SJKB", "SJKN", "SJKS", "LVW", "LVWM", "LVWS", "LVFW", "LVFWM", "LVFWS", "LVGB", "LVGM", "LVGS", "LVB", "LVBM", "LVBS", "LVFB", "LVFBM", "LVFBS", "LLVBB", "LLVBM", "LLVBS", "LVN", "LVNM", "LVNS"] }
+length = { min = 5, max = 120 }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic, on a cylinder at the printed M with the printed fine pitch. The chamfers of heads, nuts and thread ends are drawn on the page without a size and are left out.",
+  "Screw jacks are drawn at the shortest L the page prints for the stroke, with the head resting on the nut. L is a range and is not part of the code; turn or move the screw for another height.",
+  "Screw jacks: the length of the threaded part below the head is not printed. It is scaled from the drawing, which shows stroke 10: S + 10 mm, against the printed S+10 and L. For strokes 20 and 30 the same proportion to S+10 is taken; the page has no drawing of them.",
+  "Screw jacks: the depth of the wrench holes is not printed; they are drawn into the bore, as the photo shows them. Their distance of 5 mm from the top of the head is measured from the drawing. The holes that NR adds to the nut have no diameter of their own on the page; they are drawn 5.8 mm like those in the head, and their 5 mm from the top of the nut is a printed reference value.",
+  "Screw jacks and leveling bolts: the page draws a narrower neck between the head and the thread without a size. It is left out and the thread runs up to the head; a real part cannot be screwed in that far.",
+  "Leveling screws with a hexagon socket: the counterbore behind the socket has the printed diameter B, the same as the width of the hexagon. It is drawn 0.002 mm smaller, so that the two do not touch in a line.",
+  "Leveling screws with wrench flats: the corners of the wrench end are drawn at M; the page draws them at the root of the thread without a size. The loose washer is a second body 5 mm in front of the wrench end; the page gives no position.",
+  "Lock nuts: the collar has the printed diameter B, the same as the width across the flats. It is drawn 0.002 mm smaller, so that the two do not touch in a line.",
+  "The part number for lock nuts is LVN, as in the type table and the example of p.1715; the head of the size table prints LNV and LNVM.",
+  "Materials, surface treatments, applicable screws and allowable loads are printed values in the part properties; they are not modeled. The page calls the allowable loads theoretical reference values."
+]

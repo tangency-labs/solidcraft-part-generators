@@ -1,0 +1,8 @@
+key,rule,to,gap,source,page,status
+length-50,length,50,2,S1,2325,published
+length-100,length,100,6,S1,2325,published
+o1-10,o1,10,2,S1,2325,published
+o1-30,o1,30,4,S1,2325,published
+o1-60,o1,60,6,S1,2325,published
+o1-80,o1,80,8,S1,2325,published
+o1-100,o1,100,10,S1,2325,published

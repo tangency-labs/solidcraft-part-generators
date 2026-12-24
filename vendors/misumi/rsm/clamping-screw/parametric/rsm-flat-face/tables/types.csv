@@ -1,0 +1,7 @@
+key,name,material,surface,tip_material,sizes,near,page,group
+FSM,"clamping screw, angle type",4137 alloy steel,black oxide,52100 bearing steel,4|5|6|8|10|12|16,FSU,1716,angle
+FSU,"stainless clamping screw, angle type",302HQ stainless steel,none printed,440C stainless steel,4|5|6|8|10|12,FSM,1716,angle
+FSMB,"clamping screw, non-reverse type",4137 alloy steel,black oxide,52100 bearing steel,6|8|10|12|16,FSM,1717,limited
+FSUB,"stainless clamping screw, non-reverse type",304 stainless steel,none printed,440C stainless steel,6|8|10|12|16,FSU,1717,limited
+FSMG,"clamping screw, serration type",4137 alloy steel,black oxide,52100 bearing steel,6|8|10|12|16,FSM,1717,limited
+FSUG,"stainless clamping screw, serration type",304 stainless steel,none printed,440C stainless steel,6|8|10|12|16,FSU,1717,limited

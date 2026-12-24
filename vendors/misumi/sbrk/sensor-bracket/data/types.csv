@@ -1,0 +1,15 @@
+key,figure,base,form,material,surface,accessory,source,page,status
+SBRK,bracket,SBRK,SBRK4-<M>,6063 aluminum alloy,clear anodize,none,S1,2166,published
+DSB,flag-bracket,DSB,DSB<M>,1018 carbon steel or equivalent,black oxide,none,S1,2166,published
+DGSF,flag-rod,DGSF,DGSF<M>-<L>,1045 carbon steel or equivalent,none printed,none,S1,2166,published
+KDGSF,flag-rod,DGSF,KDGSF<M>-<L>,1045 carbon steel or equivalent,black oxide,none,S1,2166,published
+DGM,flag-rod,DGM,DGM<M>-<L>,1045 carbon steel or equivalent,none printed,none,S1,2166,published
+KDGM,flag-rod,DGM,KDGM<M>-<L>,1045 carbon steel or equivalent,black oxide,none,S1,2166,published
+DGMS,flag-rod,DGMS,DGMS<M>-<L>-<S>,1045 carbon steel or equivalent,none printed,none,S1,2166,published
+KDGMS,flag-rod,DGMS,KDGMS<M>-<L>-<S>,1045 carbon steel or equivalent,black oxide,none,S1,2166,published
+DSS,set-disc,DSS,DSS<D>-<d>,1045 carbon steel or equivalent,black oxide,set screw 2 pcs.,S1,2167,published
+DMG,set-disc,DMG,DMG<D>-<M>,1045 carbon steel or equivalent,black oxide,"set screw 2 pcs., brass ball 2 pcs.",S1,2167,published
+DMGFS,set-disc,DMGFS,DMGFS<D>-<M>,1045 carbon steel or equivalent,black oxide,"set screw 2 pcs., brass ball 2 pcs.",S1,2167,published
+DSG,slit-disc,DSG,DSG<D>-<d>,1045 carbon steel or equivalent,black oxide,hex socket head cap screw 1 pc.,S1,2167,published
+DMS,slit-disc,DMS,DMS<D>-<M>,1045 carbon steel or equivalent,black oxide,hex socket head cap screw 1 pc.,S1,2167,published
+DMSL,slit-disc,DMSL,DMSL<D>-<M>,1045 carbon steel or equivalent,black oxide,hex socket head cap screw 1 pc.,S1,2167,published

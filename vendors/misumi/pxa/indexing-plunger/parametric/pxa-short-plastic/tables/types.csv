@@ -1,0 +1,5 @@
+key,rest,nut,material,surface,loads
+PXSA,0,0,12L13 carbon steel,black oxide,load
+PXSK,0,1,12L13 carbon steel,black oxide,load
+PXRA,1,0,12L13 carbon steel,black oxide,load
+PXRK,1,1,12L13 carbon steel,black oxide,load

@@ -1,0 +1,50 @@
+id = "misumi.jpflat.locating-pin"
+name = "MISUMI flat head locating pins, press fit (JP, FP and their material forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JPDPC12-14.01-MH"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pin", "Locating pin", "Rest pin", "Flat head pin"]
+keywords = ["locating pin", "location pin", "rest pin", "flat head pin", "press fit pin", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jp"
+generator  = "jpflat-locating-pin"
+pattern    = '^(?P<type>GJP|BJP|SJP|HJP|CJP|JP)(?P<tol>DPA|DPC|DA|DC)(?P<d>[0-9]{1,2})-(?P<p>[0-9.]+)(?:-(?P<alt>MH|RC|CN))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tol_code = "{tol}", d_code = "{d}", p_code = "{p}", alt = "{alt}" }
+examples          = ["JPDA8-12", "SJPDPC10-14.01", "JPDPC12-14.01-MH"]
+negative_examples = ["JPDA8", "JPQSTA6-4.00"]
+
+[[declares.matches]]
+id         = "fp"
+generator  = "jpflat-locating-pin"
+pattern    = '^(?P<type>GFP|BFP|SFP|HFP|CFP|FP)(?P<tol>DPC|DC)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)(?:-(?P<alt>MH|RC|CN))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", tol_code = "{tol}", d_code = "{d}", p_code = "{p}", l_code = "{l}", b_code = "{b}", alt = "{alt}" }
+examples          = ["CFPDC12-P15.97-L12-B3.5", "BFPDC6-P8.00-L9-B5.0-CN"]
+negative_examples = ["CFPDC12-15.97", "FPQSTA6-P4.00-L10-B5.5"]
+
+[inputs]
+part_type = { choices = ["JP", "GJP", "BJP", "SJP", "HJP", "CJP", "FP", "GFP", "BFP", "SFP", "HFP", "CFP"] }
+
+[guarantee]
+not_guaranteed = [
+  "Not drawn, because the page prints no size for them: the relief at the shoulder, the center holes in both ends and the identification groove of the 440C/420 pins.",
+  "The insertion guide of the p6 pins (D -0.01/-0.03 over the printed length) is a tolerance step and is not drawn.",
+  "CN is printed as 0.5 or less: it is drawn as 0.5, the most the page allows.",
+  "The tap hole diameter of MH is the usual tap drill of the printed coarse thread (appearance, approximate). The hole ends flat at the thread depth; the drill point is not drawn.",
+  "D, P, L, B and C are drawn at their nominal values. Tolerances (D m6 or p6, P h6, L and B +0.3/0), concentricity and surface roughness are text and do not change the shape.",
+  "Only one alteration is made on a pin: the page shows no code with two.",
+  "Material, surface treatment, hardness and mass are not checked."
+]

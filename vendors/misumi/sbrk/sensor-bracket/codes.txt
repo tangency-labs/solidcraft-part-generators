@@ -1,0 +1,80 @@
+# Every bracket and disc of the page, every rod size at both ends of L. MISUMI 2019 US catalog p.2166 and p.2167.
+SBRK4-8
+SBRK4-12
+DSB10
+DSB12
+DSB16
+DSS25-8
+DSS30-10
+DSS40-12
+DSS40-16
+DSS50-12
+DSS50-16
+DMG25-8
+DMG30-8
+DMG30-10
+DMG40-12
+DMG40-16
+DMG50-12
+DMG50-16
+DMGFS40-12
+DMGFS50-12
+DMGFS50-16
+DSG40-12
+DSG40-16
+DSG50-12
+DSG50-16
+DMS40-12
+DMS40-16
+DMS50-12
+DMS50-16
+DMSL50-12
+DMSL50-16
+DGSF10-150
+DGMS16-300-100
+DGSF10-500
+KDGSF10-50
+DGSF12-500
+KDGSF12-50
+DGSF16-600
+KDGSF16-50
+DGM10-400
+KDGM10-50
+DGM12-400
+KDGM12-50
+DGM16-400
+KDGM16-50
+DGMS10-400-390
+KDGMS10-50-0
+DGMS12-400-390
+KDGMS12-50-0
+DGMS16-400-390
+KDGMS16-50-0
+DGSF16-255
+DGM12-105
+DGMS10-75-33
+!SBRK4-10  # M8 and M12 only
+!SBRK5-8  # No. 4 only
+!SBRK48  # the hyphen is missing
+!DSB8  # M10, M12 and M16 only
+!DGSF8-150  # M10, M12 and M16 only
+!DGSF10-505  # L ends at 500 for M10
+!DGSF16-605  # L ends at 600 for M16
+!DGSF10-45  # L starts at 50
+!DGSF10-152  # L in 5 mm steps
+!DGSF10-150-20  # DGSF has no S
+!DGM10-405  # L ends at 400
+!KDGM12-200-10  # KDGM has no S
+!DGMS16-300  # S is missing
+!DGMS16-300-291  # S ends at L - 10
+!DGMS10-100-2.5  # S in 1 mm steps
+!DGMS10-100-05  # no leading zero
+!DSS25-10  # d 8 only with D 25
+!DSS30-8  # d 10 only with D 30
+!DMG25-10  # M8 only with D 25
+!DMGFS40-16  # M12 only with D 40
+!DMGFS30-10  # D 40 and 50 only
+!DSG30-10  # counterbore of the clamp screw not printed and not scalable
+!DMS30-10  # counterbore of the clamp screw not printed and not scalable
+!DSG40-10  # d 12 and 16 with D 40
+!DMSL40-12  # D 50 only

@@ -1,0 +1,350 @@
+# The size tables of pp.1716 and 1717 (one PDF page), read by the printed text positions; header columns by their x position, because a
+# subscript or the script l may come out of the PDF as another glyph. The length lists are pinned in tests/test_misumi_rsm.py.
+
+[[table]]
+csv = "data/ball.csv"
+source = "S1"
+page = 1716
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+region = [40, 428, 332, 512]
+header_y = [497, 506]
+body_y = [428, 496]
+key_x = [88, 105]
+body_x = [215, 332]
+shared_distance = 2
+[table.columns]
+d1 = "d1"
+B = "B"
+S = "S"
+[table.header_x]
+d1 = [226, 229]
+B = [252, 255]
+S = [302, 305]
+
+[[table]]
+csv = "data/flat.csv"
+source = "S1"
+page = 1716
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+row_filter = {group = ["angle"]}
+region = [40, 308, 402, 382]
+header_y = [368, 377]
+body_y = [308, 366]
+key_x = [88, 105]
+body_x = [305, 402]
+shared_distance = 2
+[table.columns]
+d2 = "d2"
+B = "B"
+S = "S1"
+[table.header_x]
+d2 = [313, 316]
+B = [339, 342]
+S = [388.8, 391.5]
+
+[[table]]
+csv = "data/flat.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{M}"
+row_pattern = '\d+'
+key_header = "M"
+row_filter = {group = ["limited"]}
+region = [610, 475, 1032, 532]
+header_y = [519, 528]
+body_y = [475, 517]
+key_x = [660, 676]
+body_x = [935, 1032]
+shared_distance = 2
+[table.columns]
+d2 = "d2"
+B = "B"
+S = "S2"
+[table.header_x]
+d2 = [945, 948]
+B = [970, 973]
+S = [1018.4, 1021]
+
+[[table]]
+csv = "data/long-lock.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["6"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [226, 250]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d", "SR", "F", "l2"]
+[table.columns]
+B = "B"
+d = "d"
+SR = "SR"
+F = "F"
+l = "l"
+l2 = "l2"
+[table.header_x]
+B = [719.5, 722.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
+l = [897, 900]
+l2 = [925.8, 928.5]
+
+[[table]]
+csv = "data/long-lock.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["8"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [202, 226]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d", "SR", "F", "l2"]
+[table.columns]
+B = "B"
+d = "d"
+SR = "SR"
+F = "F"
+l = "l"
+l2 = "l2"
+[table.header_x]
+B = [719.5, 722.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
+l = [897, 900]
+l2 = [925.8, 928.5]
+
+[[table]]
+csv = "data/long-lock.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["10"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [178, 201.5]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d", "SR", "F", "l2"]
+[table.columns]
+B = "B"
+d = "d"
+SR = "SR"
+F = "F"
+l = "l"
+l2 = "l2"
+[table.header_x]
+B = [719.5, 722.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
+l = [897, 900]
+l2 = [925.8, 928.5]
+
+[[table]]
+csv = "data/long-lock-flat.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["6"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [226, 250]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+[table.columns]
+B = "B"
+d1 = "d1"
+h = "h"
+l = "l"
+l2 = "l2"
+cap_D = "cap_D"
+cap_S = "cap_S"
+[table.header_x]
+B = [719.5, 722.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+l = [897, 900]
+l2 = [925.8, 928.5]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
+
+[[table]]
+csv = "data/long-lock-flat.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["8"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [202, 226]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+[table.columns]
+B = "B"
+d1 = "d1"
+h = "h"
+l = "l"
+l2 = "l2"
+cap_D = "cap_D"
+cap_S = "cap_S"
+[table.header_x]
+B = [719.5, 722.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+l = [897, 900]
+l2 = [925.8, 928.5]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
+
+[[table]]
+csv = "data/long-lock-flat.csv"
+source = "S1"
+page = 1717
+pdf_page = 1
+key_template = "{L}"
+row_pattern = '\d+'
+key_header = "L"
+row_filter = {M = ["10"]}
+region = [612, 176, 1002, 261]
+header_y = [251, 261]
+body_y = [178, 201.5]
+key_x = [686, 702]
+body_x = [712, 1002]
+shared_distance = 14
+merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+[table.columns]
+B = "B"
+d1 = "d1"
+h = "h"
+l = "l"
+l2 = "l2"
+cap_D = "cap_D"
+cap_S = "cap_S"
+[table.header_x]
+B = [719.5, 722.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+l = [897, 900]
+l2 = [925.8, 928.5]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
+
+[[unchecked]]
+csv = "data/ball.csv"
+column = "M"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ball.csv"
+column = "l"
+reason = "one cell holds two values, 5 (2.5): the second belongs to the L marked with an asterisk and is a row of its own; pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/ball.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "M"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "group"
+reason = "names the printed table"
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "l"
+reason = "one cell holds two values, 5 (2.5); pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "lengths"
+reason = "a row of length cells; pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/long-lock.csv"
+column = "M"
+reason = "selects the block of rows of this comparison"
+
+[[unchecked]]
+csv = "data/long-lock.csv"
+column = "L"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/long-lock.csv"
+column = "types"
+reason = "dots in the Available Types columns; pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/long-lock-flat.csv"
+column = "M"
+reason = "selects the block of rows of this comparison"
+
+[[unchecked]]
+csv = "data/long-lock-flat.csv"
+column = "L"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/long-lock-flat.csv"
+column = "types"
+reason = "dots in the Available Types columns; pinned in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "neck_d"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "head_l"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "neck_l"
+reason = "not printed: scaled from the drawing, recomputed in tests/test_misumi_rsm.py"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "lengths measured on the drawing, not a printed table"

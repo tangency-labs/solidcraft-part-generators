@@ -1,0 +1,32 @@
+key,value,meaning,source,page,status
+sbrk_width,48,overall width of the foot,S1,2166,labelled
+sbrk_block,32,width of the block above the foot,S1,2166,labelled
+sbrk_height,25,overall height,S1,2166,labelled
+sbrk_axis,14,underside to the axis of the thread MxP,S1,2166,labelled
+sbrk_foot,5,thickness of the foot,S1,2166,labelled
+sbrk_pitch,40,distance of the two foot holes,S1,2166,labelled
+sbrk_hole,4.5,"diameter of the two foot holes, through",S1,2166,labelled
+sbrk_depth,8,depth of foot and block,S1,2166,labelled
+dsb_width,50,width of the foot and of the upright at its base,S1,2166,labelled
+dsb_pitch,30,distance of the two foot holes,S1,2166,labelled
+dsb_hole,9,diameter of the two foot holes,S1,2166,labelled
+dsb_height,75,overall height,S1,2166,labelled
+dsb_axis,60,underside to the axis of the thread M,S1,2166,labelled
+dsb_side,10,underside to where the sides start to taper,S1,2166,labelled
+dsb_plate,6,thickness of the upright,S1,2166,labelled
+dsb_depth,35,free end of the foot to the back of the upright,S1,2166,labelled
+dsb_hole_from_end,10,free end of the foot to the foot holes,S1,2166,labelled
+dsb_bend,3,inside radius of the bend,S1,2166,labelled
+dsb_bend_out,9,outside radius of the bend: R3 plus the plate of 6,S1,2166,derived
+dsb_top,15,radius of the round top about the thread axis: 75 - 60,S1,2166,derived
+rod_flat,10,length of the wrench flats along the rod,S1,2166,labelled
+dgsf_flat_gap,5,wrench flats to the start of the thread,S1,2166,labelled
+disc_width,14,overall width of every disc,S1,2167,labelled
+set_screw,8,M size of the two set screw holes,S1,2167,labelled
+disc_c,1,"C on the outside corners of DSS, DMG, DSG, DMS and DMSL, and on the bore of DSS and DSG",S1,2167,labelled
+dmgfs_flange,1.5,thickness of the thin flange,S1,2167,labelled
+dmgfs_step,3,"height of the flange above the body, per side",S1,2167,labelled
+dmgfs_screw,7,end face of the body to the set screw axis,S1,2167,labelled
+bore_low,0.1,lower limit of d above nominal,S1,2167,labelled
+bore_high,0.2,upper limit of d above nominal,S1,2167,labelled
+slit,1.5,width of the slit,S1,2167,labelled

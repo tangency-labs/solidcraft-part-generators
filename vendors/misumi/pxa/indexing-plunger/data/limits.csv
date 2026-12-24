@@ -1,0 +1,12 @@
+key,b_upper,b_lower,s_upper,s_lower,source,page,status
+fine,-0.02,-0.08,,,S1,2019 US p.1764,labelled
+coarse-4,0,-0.075,,,S1,2019 US p.1764 Tolerance table,published
+coarse-5,0,-0.075,,,S1,2019 US p.1764 Tolerance table,published
+coarse-6,0,-0.09,,,S1,2019 US p.1764 Tolerance table,published
+coarse-8,0,-0.09,,,S1,2019 US p.1764 Tolerance table,published
+flanged,-0.02,-0.04,0.5,0,S1,2019 US p.1765,labelled
+tapped,-0.02,-0.04,0.5,0,S1,2019 US p.1765,labelled
+short_aluminum,-0.02,-0.04,0.5,0,S2,2019 US p.1766,labelled
+short_plastic,-0.02,-0.04,,,S2,2019 US p.1766,labelled
+compact,0,-0.02,0.5,0,S2,2019 US p.1767,labelled
+long,-0.02,-0.04,0.5,0,S2,2019 US p.1767,labelled

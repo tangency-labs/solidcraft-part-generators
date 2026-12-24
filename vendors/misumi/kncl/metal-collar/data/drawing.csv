@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+V_upper,0.3,upper deviation of the bore V,S1,2324/2325,labelled
+V_lower,0.1,lower deviation of the bore V,S1,2324/2325,labelled
+D_upper,0,upper deviation of the outer diameter D,S1,2324/2325,labelled
+D_lower,-0.2,lower deviation of the outer diameter D,S1,2324/2325,labelled

@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "sjk-screw-jack"
+name = "MISUMI SJK screw jacks"
+license = "CC0-1.0"
+model = "sjk-screw-jack.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SJKB", "SJKN", "SJKS"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+alt_code = { type = "text", min = 1, max = 8, escape = "[A-Za-z]" }
+joined = { type = "text", min = 1, max = 8, escape = "[A-Za-z]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}][\-{alt_code}]'
+
+[[template]]    # a hyphen is missing before NR: refused, with the code it stands for
+pattern = '{part_type}{size_code}\-{length_code}{joined}'
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."17NR"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."19NR"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."24NR"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."27"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."27NR"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"

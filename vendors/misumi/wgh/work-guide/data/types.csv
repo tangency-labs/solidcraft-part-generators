@@ -1,0 +1,42 @@
+key,design,class,name,material,hardness,surface,partner,source,page,status
+WGHBC,straight,compact,"work guide, straight compact type",1045 carbon steel or equivalent,none printed,black oxide,WGHB,S1,1724,published
+WGHMC,straight,compact,"work guide, straight compact type",1045 carbon steel or equivalent,none printed,electroless nickel plating,WGHM,S1,1724,published
+WGHSC,straight,compact,"work guide, straight compact type",304 stainless steel,none printed,none printed,WGHS,S1,1724,published
+WGHJC,straight,compact,"work guide, straight compact type",polyacetal,none printed,none printed,WGHJ,S1,1724,published
+WGHNC,straight,compact,"work guide, straight compact type",MC nylon,none printed,none printed,WGHN,S1,1724,published
+WGHB,straight,standard,"work guide, straight type",1045 carbon steel or equivalent,none printed,black oxide,WGHBC,S1,1724,published
+WGHM,straight,standard,"work guide, straight type",1045 carbon steel or equivalent,none printed,electroless nickel plating,WGHMC,S1,1724,published
+WGHHB,straight,standard,"work guide, straight type",1045 carbon steel or equivalent,40 HRC or more,black oxide,,S1,1724,published
+WGHHM,straight,standard,"work guide, straight type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,,S1,1724,published
+WGHA,straight,standard,"work guide, straight type",2017 aluminum alloy,none printed,none printed,,S1,1724,published
+WGHS,straight,standard,"work guide, straight type",304 stainless steel,none printed,none printed,WGHSC,S1,1724,published
+WGHJ,straight,standard,"work guide, straight type",polyacetal,none printed,none printed,WGHJC,S1,1724,published
+WGHN,straight,standard,"work guide, straight type",MC nylon,none printed,none printed,WGHNC,S1,1724,published
+WGHNE,straight,standard,"work guide, straight type",conductive MC nylon R2,none printed,none printed,,S1,1724,published
+WGHPT,straight,standard,"work guide, straight type",PTFE,none printed,none printed,,S1,1724,published
+WGLBC,l-shaped,compact,"work guide, L-shaped compact type",1045 carbon steel or equivalent,none printed,black oxide,WGLB,S1,1724,published
+WGLMC,l-shaped,compact,"work guide, L-shaped compact type",1045 carbon steel or equivalent,none printed,electroless nickel plating,WGLM,S1,1724,published
+WGLSC,l-shaped,compact,"work guide, L-shaped compact type",304 stainless steel,none printed,none printed,WGLS,S1,1724,published
+WGLJC,l-shaped,compact,"work guide, L-shaped compact type",polyacetal,none printed,none printed,WGLJ,S1,1724,published
+WGLNC,l-shaped,compact,"work guide, L-shaped compact type",MC nylon,none printed,none printed,WGLN,S1,1724,published
+WGLB,l-shaped,standard,"work guide, L-shaped type",1045 carbon steel or equivalent,none printed,black oxide,WGLBC,S1,1724,published
+WGLM,l-shaped,standard,"work guide, L-shaped type",1045 carbon steel or equivalent,none printed,electroless nickel plating,WGLMC,S1,1724,published
+WGLHB,l-shaped,standard,"work guide, L-shaped type",1045 carbon steel or equivalent,40 HRC or more,black oxide,,S1,1724,published
+WGLHM,l-shaped,standard,"work guide, L-shaped type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,,S1,1724,published
+WGLA,l-shaped,standard,"work guide, L-shaped type",2017 aluminum alloy,none printed,none printed,,S1,1724,published
+WGLS,l-shaped,standard,"work guide, L-shaped type",304 stainless steel,none printed,none printed,WGLSC,S1,1724,published
+WGLJ,l-shaped,standard,"work guide, L-shaped type",polyacetal,none printed,none printed,WGLJC,S1,1724,published
+WGLN,l-shaped,standard,"work guide, L-shaped type",MC nylon,none printed,none printed,WGLNC,S1,1724,published
+WGLNE,l-shaped,standard,"work guide, L-shaped type",conductive MC nylon R2,none printed,none printed,,S1,1724,published
+WGLPT,l-shaped,standard,"work guide, L-shaped type",PTFE,none printed,none printed,,S1,1724,published
+WGDLJ,height-adjusting,,"work guide, height adjusting type",polyacetal,none printed,none printed,,S1,1725,published
+WGDLN,height-adjusting,,"work guide, height adjusting type",MC nylon,none printed,none printed,,S1,1725,published
+WGDLNE,height-adjusting,,"work guide, height adjusting type",conductive MC nylon R2,none printed,none printed,,S1,1725,published
+WGDB,pedestal,,"work guide, pedestal type",1045 carbon steel or equivalent,none printed,black oxide,,S1,1725,published
+WGDM,pedestal,,"work guide, pedestal type",1045 carbon steel or equivalent,none printed,electroless nickel plating,,S1,1725,published
+WGDHB,pedestal,,"work guide, pedestal type",1045 carbon steel or equivalent,40 HRC or more,black oxide,,S1,1725,published
+WGDHM,pedestal,,"work guide, pedestal type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,,S1,1725,published
+WGDS,pedestal,,"work guide, pedestal type",304 stainless steel,none printed,none printed,,S1,1725,published
+WGDJ,pedestal,,"work guide, pedestal type",polyacetal,none printed,none printed,,S1,1725,published
+WGDN,pedestal,,"work guide, pedestal type",MC nylon,none printed,none printed,,S1,1725,published
+WGDNE,pedestal,,"work guide, pedestal type",conductive MC nylon R2,none printed,none printed,,S1,1725,published

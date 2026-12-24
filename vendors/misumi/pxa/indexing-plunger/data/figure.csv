@@ -1,0 +1,139 @@
+key,value,unit,meaning,source,page,status
+fine_a_l,57.91,pt,"L, view without lock nut",S1,2019 US p.1764,measured
+fine_a_l1,24.28,pt,"L1, view without lock nut",S1,2019 US p.1764,measured
+fine_a_l2,7.81,pt,"L2, view without lock nut",S1,2019 US p.1764,measured
+fine_a_l3,21.81,pt,"L3, view without lock nut",S1,2019 US p.1764,measured
+fine_a_s,7.34,pt,"S, view without lock nut",S1,2019 US p.1764,measured
+fine_a_rim_h,4.55,pt,"knob: top to the underside of the knurled rim, view without lock nut",S1,2019 US p.1764,measured
+fine_a_d,28.49,pt,"D, view without lock nut",S1,2019 US p.1764,measured
+fine_a_d1,18.01,pt,"D1, view without lock nut",S1,2019 US p.1764,measured
+fine_a_size,14,pt,"M, view without lock nut",S1,2019 US p.1764,measured
+fine_a_b,8,pt,"B, view without lock nut",S1,2019 US p.1764,measured
+fine_a_stem_d,15.82,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1764,measured
+fine_k_l,55.85,pt,"L, view with lock nut",S1,2019 US p.1764,measured
+fine_k_l1,22.01,pt,"L1, view with lock nut",S1,2019 US p.1764,measured
+fine_k_l2,7.81,pt,"L2, view with lock nut",S1,2019 US p.1764,measured
+fine_k_l3,19.52,pt,"L3, view with lock nut",S1,2019 US p.1764,measured
+fine_k_l4,6,pt,"L4, view with lock nut",S1,2019 US p.1764,measured
+fine_k_s,7.55,pt,"S, view with lock nut",S1,2019 US p.1764,measured
+fine_k_nut_at,8.01,pt,"body face to the lock nut, view with lock nut",S1,2019 US p.1764,measured
+coarse_a_l,60.29,pt,"L, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_l1,26.74,pt,"L1, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_l2,7.02,pt,"L2, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_l3,23.77,pt,"L3, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_s,7.12,pt,"S, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_rim_h,5.73,pt,"knob: top to the underside of the knurled rim, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_d,24.95,pt,"D, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_d1,14.57,pt,"D1, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_size,13.07,pt,"M, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_b,8.91,pt,"B, view without lock nut",S1,2019 US p.1764,measured
+coarse_a_stem_d,13.07,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1764,measured
+coarse_k_l,60.29,pt,"L, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_l1,26.74,pt,"L1, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_l2,7.02,pt,"L2, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_l3,23.77,pt,"L3, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_l4,6,pt,"L4, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_s,7.12,pt,"S, view with lock nut",S1,2019 US p.1764,measured
+coarse_k_nut_at,12.68,pt,"body face to the lock nut, view with lock nut",S1,2019 US p.1764,measured
+flanged_a_l,48.84,pt,"L, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_l1,18.67,pt,"L1, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_l2,5.75,pt,"L2, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_l3,16.52,pt,"L3, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_s,5.03,pt,"S, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_flange_t,4.31,pt,"thickness of the flange (6), view without lock nut",S1,2019 US p.1765,measured
+flanged_a_rim_h,2.87,pt,"knob: top to the underside of the knurled rim, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_flange_at,10.05,pt,"body face to the flange, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_d,18.68,pt,"D, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_d1,15.76,pt,"D1, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_size,11.49,pt,"M, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_b,5.74,pt,"B, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_w,39.5,pt,"W, view without lock nut",S1,2019 US p.1765,measured
+flanged_a_stem_d,13.12,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1765,measured
+flanged_k_l,48.73,pt,"L, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_l1,18.63,pt,"L1, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_l2,5.74,pt,"L2, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_l3,16.49,pt,"L3, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_l4,5.74,pt,"L4, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_s,5.01,pt,"S, view with lock nut",S1,2019 US p.1765,measured
+flanged_k_flange_t,4.3,pt,"thickness of the flange (6), view with lock nut",S1,2019 US p.1765,measured
+flanged_k_nut_at,4.3,pt,"body face to the lock nut, view with lock nut",S1,2019 US p.1765,measured
+tapped_a_l,45.83,pt,"L, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_l1,17.18,pt,"L1, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_l2,4.6,pt,"L2, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_l3,14.75,pt,"L3, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_s,7.45,pt,"S, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_rim_h,3.69,pt,"knob: top to the underside of the knurled rim, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_tap_l,3.61,pt,"depth of the M1 hole, from the pin tip, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_d,16.59,pt,"D, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_d1,12.77,pt,"D1, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_size,9.21,pt,"M, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_b,4.61,pt,"B, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_stem_d,10.13,pt,"knob: width of its stem at the narrowest place, view without lock nut",S1,2019 US p.1765,measured
+tapped_a_neck_d,8.75,pt,"width of the neck under the upper hexagon, view without lock nut",S1,2019 US p.1765,measured
+tapped_k_l,45.82,pt,"L, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_l1,17.25,pt,"L1, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_l2,4.59,pt,"L2, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_l3,14.78,pt,"L3, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_l4,3.3,pt,"L4, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_s,7.35,pt,"S, view with lock nut",S1,2019 US p.1765,measured
+tapped_k_nut_at,6.66,pt,"body face to the lock nut, view with lock nut",S1,2019 US p.1765,measured
+short_aluminum_a_l,58.96,pt,"L, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_l1,11.34,pt,"L1, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_l2,5.67,pt,"L2, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_s,11.33,pt,"S, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_rim_h,5.67,pt,"knob: top to the underside of the knurled rim, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_thread_l,9.64,pt,"body face to the end of the threaded wall, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_d,23.81,pt,"D, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_d1,22.26,pt,"D1, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_size,13.6,pt,"M, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_b,6.8,pt,"B, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_stem_d,19.28,pt,"knob: width of its stem at the narrowest place, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_a_neck_d,11.34,pt,"width of the neck under the upper hexagon, view without lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_l,58.95,pt,"L, view with lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_l1,11.34,pt,"L1, view with lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_l2,5.67,pt,"L2, view with lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_l3,6.06,pt,"L3, view with lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_s,11.33,pt,"S, view with lock nut",S2,2019 US p.1766,measured
+short_aluminum_k_nut_at,1.79,pt,"body face to the lock nut, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_a_l,50.12,pt,"L, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_l1,9.43,pt,"L1, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_l2,6.38,pt,"L2, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_s,7.75,pt,"S, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_rim_h,6.68,pt,"knob: top to the underside of the knurled rim, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_thread_l,7.89,pt,"body face to the end of the threaded wall, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_d,26.53,pt,"D, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_d1,21.17,pt,"D1, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_size,12.98,pt,"M, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_b,6.28,pt,"B, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_stem_d,15.23,pt,"knob: width of its stem at the narrowest place, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_a_neck_d,10.93,pt,"width of the neck under the upper hexagon, view without lock nut",S2,2019 US p.1766,measured
+short_plastic_k_l,50.1,pt,"L, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_k_l1,10.08,pt,"L1, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_k_l2,6.79,pt,"L2, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_k_l3,6.86,pt,"L3, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_k_s,6.87,pt,"S, view with lock nut",S2,2019 US p.1766,measured
+short_plastic_k_nut_at,1.61,pt,"body face to the lock nut, view with lock nut",S2,2019 US p.1766,measured
+compact_a_l,51.45,pt,"L, view without lock nut",S2,2019 US p.1767,measured
+compact_a_l1,11.25,pt,"L1, view without lock nut",S2,2019 US p.1767,measured
+compact_a_s,11.26,pt,"S, view without lock nut",S2,2019 US p.1767,measured
+compact_a_rim_h,5.63,pt,"knob: top to the underside of the knurled rim, view without lock nut",S2,2019 US p.1767,measured
+compact_a_thread_l,9,pt,"body face to the end of the threaded wall, view without lock nut",S2,2019 US p.1767,measured
+long_a_l,72.17,pt,"L, view without lock nut",S2,2019 US p.1767,measured
+long_a_l1,30.4,pt,"L1, view without lock nut",S2,2019 US p.1767,measured
+long_a_l2,6.58,pt,"L2, view without lock nut",S2,2019 US p.1767,measured
+long_a_l3,26.93,pt,"L3, view without lock nut",S2,2019 US p.1767,measured
+long_a_s,11.49,pt,"S, view without lock nut",S2,2019 US p.1767,measured
+long_a_rim_h,5.26,pt,"knob: top to the underside of the knurled rim, view without lock nut",S2,2019 US p.1767,measured
+long_a_d,23.7,pt,"D, view without lock nut",S2,2019 US p.1767,measured
+long_a_d1,18.25,pt,"D1, view without lock nut",S2,2019 US p.1767,measured
+long_a_size,13.17,pt,"M, view without lock nut",S2,2019 US p.1767,measured
+long_a_b,6.58,pt,"B, view without lock nut",S2,2019 US p.1767,measured
+long_a_stem_d,14.48,pt,"knob: width of its stem at the narrowest place, view without lock nut",S2,2019 US p.1767,measured
+long_a_neck_d,12.5,pt,"width of the neck under the upper hexagon, view without lock nut",S2,2019 US p.1767,measured
+long_k_l,72.17,pt,"L, view with lock nut",S2,2019 US p.1767,measured
+long_k_l1,30.45,pt,"L1, view with lock nut",S2,2019 US p.1767,measured
+long_k_l2,6.53,pt,"L2, view with lock nut",S2,2019 US p.1767,measured
+long_k_l3,26.84,pt,"L3, view with lock nut",S2,2019 US p.1767,measured
+long_k_l4,4.7,pt,"L4, view with lock nut",S2,2019 US p.1767,measured
+long_k_s,11.49,pt,"S, view with lock nut",S2,2019 US p.1767,measured
+long_k_nut_at,9.48,pt,"body face to the lock nut, view with lock nut",S2,2019 US p.1767,measured

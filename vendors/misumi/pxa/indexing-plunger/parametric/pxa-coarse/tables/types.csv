@@ -1,0 +1,5 @@
+key,rest,nut,material,surface,loads
+PMXA,0,0,12L13 carbon steel,trivalent chromate,load
+PMXK,0,1,12L13 carbon steel,trivalent chromate,load
+PMXYA,1,0,12L13 carbon steel,trivalent chromate,load
+PMXYK,1,1,12L13 carbon steel,trivalent chromate,load

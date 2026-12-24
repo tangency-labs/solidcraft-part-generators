@@ -95,9 +95,16 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.sjk.leveling-screw':
+        # LNV and LNVM, the misprinted head of the lock nut table, are read only so that they reach their refusal, which names LVN.
+        return prefixes - set(generator.module('catalogue').NOT_OFFERED)
     if generator.id == 'misumi.lhbb.bushing-block':
         # The clamp-lever blocks are read only to be refused.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.pxa.indexing-plunger':
+        # SXYA, which the page prints as a dash, is read only so that it reaches its refusal, which names SXYK.
+        return prefixes - set(generator.module('catalogue').NOT_PRINTED)
 
     if generator.id == 'misumi.mts.lead-screw-nut':
         # The tapped, anti-backlash, renamed and unlisted left-hand types are read only so that they reach their refusal.

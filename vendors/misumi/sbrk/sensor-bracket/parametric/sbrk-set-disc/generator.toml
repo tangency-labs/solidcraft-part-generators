@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "sbrk-set-disc"
+name = "MISUMI DSS, DMG and DMGFS proximity sensor flags"
+license = "CC0-1.0"
+model = "sbrk-set-disc.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["DSS", "DMG", "DMGFS"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."DSS25-8"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DSS30-10"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DSS40-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DSS40-16"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DSS50-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DSS50-16"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG25-8"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG30-8"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG30-10"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG40-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG40-16"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG50-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMG50-16"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMGFS40-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMGFS50-12"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"
+
+[rows."DMGFS50-16"]
+source = "S1"
+page = "2019 US p.2167"
+status = "needs_review"
+note = "Printed sizes of data/; tap drills are nominal minus pitch"

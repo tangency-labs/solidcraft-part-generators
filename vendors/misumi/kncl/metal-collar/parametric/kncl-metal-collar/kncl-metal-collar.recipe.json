@@ -1,0 +1,20 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "NCLCH", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "v_code", "expression": "6", "unit": "text", "comment": "V as written in the code"}},
+{"command": "parameters.add", "params": {"name": "outer_code", "expression": "12", "unit": "text", "comment": "D as written in the code"}},
+{"command": "parameters.add", "params": {"name": "length_code", "expression": "25.5", "unit": "text", "comment": "L as written in the code"}},
+{"command": "parameters.add", "params": {"name": "alt_code", "expression": "NONE", "unit": "text", "comment": "Bore tolerance alteration VKC, or NONE"}},
+{"command": "parameters.add", "params": {"name": "inner_d", "expression": "6.2", "unit": "mm", "comment": "Bore: the middle of the printed limits V +0.1/+0.3, or V itself with VKC; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "12", "unit": "mm", "comment": "Outer diameter: D, the upper end of its printed limits; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "25.5", "unit": "mm", "comment": "Printed nominal length L; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "chamfer", "expression": "0.2", "unit": "mm", "comment": "Largest printed chamfer of the outer edges for this D; see sources.toml"}},
+{"command": "component.create", "params": {"name": "Metal collar"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "CollarProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, "inner_d/2"], [0, "outer_d/2-chamfer"], ["chamfer", "outer_d/2"], ["length-chamfer", "outer_d/2"], ["length", "outer_d/2-chamfer"], ["length", "inner_d/2"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "CollarProfile", "axis": "X", "angle": "360 deg", "name": "CollarRevolve", "body_name": "Collar"}},
+{"command": "config.configure", "params": {"params": ["chamfer"], "features": []}},
+{"command": "config.row", "params": {"name": "to-16", "values": {"param:chamfer": "0.2"}}},
+{"command": "config.row", "params": {"name": "over-16", "values": {"param:chamfer": "0.5"}}},
+{"command": "config.activate", "params": {"row": "to-16"}}
+]}

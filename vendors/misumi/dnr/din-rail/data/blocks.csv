@@ -1,0 +1,4 @@
+key,length,width,thick,chamfer,end,pitch,taps,rows,row_pitch,hole_span,source,page,status
+ETB3,75,16,6,3,7.5,15,3,1,0,60,S1,2179,labelled
+ETB6,120,16,6,3,7.5,15,6,1,0,105,S1,2179,labelled
+ETB12,120,30,6,3,7.5,15,6,2,14,105,S1,2179,labelled

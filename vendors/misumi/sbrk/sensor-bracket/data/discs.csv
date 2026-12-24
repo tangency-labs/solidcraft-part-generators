@@ -1,0 +1,17 @@
+key,part_type,D,size,C,step,source,page,status
+DSS25-8,DSS,25,8,1,0,S1,2167,published
+DSS30-10,DSS,30,10,1,0,S1,2167,published
+DSS40-12,DSS,40,12,1,0,S1,2167,published
+DSS40-16,DSS,40,16,1,0,S1,2167,published
+DSS50-12,DSS,50,12,1,0,S1,2167,published
+DSS50-16,DSS,50,16,1,0,S1,2167,published
+DMG25-8,DMG,25,8,1,0,S1,2167,published
+DMG30-8,DMG,30,8,1,0,S1,2167,published
+DMG30-10,DMG,30,10,1,0,S1,2167,published
+DMG40-12,DMG,40,12,1,0,S1,2167,published
+DMG40-16,DMG,40,16,1,0,S1,2167,published
+DMG50-12,DMG,50,12,1,0,S1,2167,published
+DMG50-16,DMG,50,16,1,0,S1,2167,published
+DMGFS40-12,DMGFS,40,12,0,3,S1,2167,published
+DMGFS50-12,DMGFS,50,12,0,3,S1,2167,published
+DMGFS50-16,DMGFS,50,16,0,3,S1,2167,published

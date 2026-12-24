@@ -1,0 +1,149 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; measured = read from the vector drawing; approximate = chosen, not printed.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only (text, tables and drawings); no MISUMI CAD, no other region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "02556cf1ef364dc7d5693a930214fb13d7c1ba56d702f6a17d053f6cb9e060ec"
+catalogue = "MISUMI FA catalog 2019 US: Indexing Plungers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1764_001.pdf"
+pages = "1764 (left page of the PDF) and 1765 (right page)"
+
+[[source]]
+id = "S2"
+sha256 = "83cf9363017ff3d85fb9dbb9fb82a27d2ab273ed5b5975659d5dfea958bcb19f"
+catalogue = "MISUMI FA catalog 2019 US: Indexing Plungers, short, compact and long types"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1766.pdf"
+pages = "1766 (left page of the PDF) and 1767 (right page)"
+
+[[dimension]]
+id = 1
+item = "PXA, PXK, PXYA, PXYK, SXPA, SXPK and SXYK sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1764 fine threaded types"
+status = "published"
+note = "data/fine.csv; S is the minimum stroke. SXYA is printed as a dash."
+
+[[dimension]]
+id = 2
+item = "PMXA, PMXK, PMXYA and PMXYK sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1764 coarse threaded types"
+status = "published"
+note = "data/coarse.csv; S is the minimum stroke"
+
+[[dimension]]
+id = 3
+item = "FPXA, FPXK, FPXY and FPXR sizes and loads by M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1765 flanged types"
+status = "published"
+note = "data/flanged.csv"
+
+[[dimension]]
+id = 4
+item = "PXT types: sizes and loads by M and S"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1765 tapped nose types"
+status = "published"
+note = "data/tapped.csv"
+
+[[dimension]]
+id = 5
+item = "PXSAN to PXRKS sizes and loads by M"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1766 short types, aluminum knob"
+status = "published"
+note = "data/short_aluminum.csv"
+
+[[dimension]]
+id = 6
+item = "PXSA, PXSK, PXRA and PXRK sizes and loads by M"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1766 short types, plastic knob"
+status = "published"
+note = "data/short_plastic.csv"
+
+[[dimension]]
+id = 7
+item = "PMXSB, PMXSM, PMXYSB and PMXYSM sizes and loads by M"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1767 compact types"
+status = "published"
+note = "data/compact.csv"
+
+[[dimension]]
+id = 8
+item = "PXAL, PXKL, SXPAL and SXPKL sizes and loads by M"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1767 long types"
+status = "published"
+note = "data/long.csv"
+
+[[dimension]]
+id = 9
+item = "Types, rest position, lock nut, materials and surfaces"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1764 to 1767, the tables beside the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 10
+item = "Limits of the pin diameter B and of the pin length S"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1764 to 1767 drawings, and the Tolerance table of p.1764"
+status = "labelled"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 11
+item = "Flange thickness, corner cuts and number of holes"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1765 flanged types, drawing"
+status = "labelled"
+note = "data/flange.csv; 6, 4-C4, 2-d Through"
+
+[[dimension]]
+id = 12
+item = "Drawing measurements for the sizes that are drawn but not printed"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing, scaled"
+page = "1764 to 1767 drawings"
+status = "measured"
+note = "data/figure.csv, in PDF points; each size is scaled against every printed length of the same direction in its figure and the smallest result is rounded down to 0.1 mm; never checked."
+
+[[dimension]]
+id = 13
+item = "Tap drill of the M1 hole of the PXT types"
+value = ""
+source = ["S1"]
+source_text = "a choice; not printed"
+page = "1765 (not printed)"
+status = "approximate"
+note = "data/chosen.csv; never checked"

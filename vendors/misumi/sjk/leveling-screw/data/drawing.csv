@@ -1,0 +1,11 @@
+key,value,meaning,source,page,status
+head_h,10,screw jack: height of the head,S1,1714,labelled
+nut_over,10,screw jack: the nut is the stroke S plus this high,S1,1714,labelled
+wrench_d,5.8,screw jack: diameter of the six wrench holes in the head,S1,1714,labelled
+wrench_x,5,screw jack: top face of the head to the centers of its wrench holes; measured from the drawing at 1.35 pt per mm (the printed 10 and S+10 and the printed (C) give the same scale),S1,1714,derived
+nr_d,5.8,"screw jack alteration NR: diameter of the wrench holes in the nut; drawn as large as the holes in the head, no number of its own",S1,1714,derived
+nr_x,5,screw jack alteration NR: top face of the nut to the centers of its wrench holes; printed as a reference value (5),S1,1714,labelled
+screw_over,10,screw jack: the threaded part below the head is the stroke S plus this long; scaled against the printed S+10 and L of the drawing of S = 10,S1,1714,derived
+collar_h,2,lock nut: height of the round collar,S1,1715,labelled
+washer_gap,5,leveling screw with wrench flats: distance from the wrench end to the loose washer; the page gives no position,S1,1714,approximate
+clearance,0.002,"chosen: how much smaller than the printed B the counterbore of the socket screw and the collar of the lock nut are drawn, so that they do not touch the flats of the hexagon of the same B in a line",S1,1714,approximate

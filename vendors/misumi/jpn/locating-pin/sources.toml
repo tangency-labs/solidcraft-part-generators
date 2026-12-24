@@ -1,0 +1,129 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed; derived = calculated from printed values.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "bcd08fcb26a0ed223d67ea97ad6c9baa44c2e3f7b9fe62ccd67d79469689827b"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins (Large Head) with Threaded Shank (added specifications printed in red)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1548_002.pdf"
+pages = "1548 (left page of the PDF) and 1549 (right page). The files without a suffix and with _001 are older."
+
+[[source]]
+id = "S2"
+sha256 = "3a354ac4ef81a221dc144e5057feac91e2c672b09ca6a3babc0cfa616cedd4c0"
+catalogue = "MISUMI FA catalog 2019 US: table with the coarse pitch of M3 to M20"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2428.pdf"
+pages = "2429 (right page). S1 points to p.4010 for the pitch; that page is not published as a file."
+
+[[dimension]]
+id = 1
+item = "Types, materials, surface treatments, hardness, shapes"
+value = ""
+source = ["S1"]
+source_text = "material table"
+page = "1548"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "Diamond shapes marked with a dash: HJPND, CJPND, BFPND, CFPNLD"
+value = ""
+source = ["S1"]
+source_text = "Available Types tables"
+page = "1549"
+status = "published"
+note = "data/types.csv, column diamond"
+
+[[dimension]]
+id = 3
+item = "P selectable: P values, L, B, ML and m by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1548"
+status = "published"
+note = "data/selectable.csv; L, B and m are merged cells"
+
+[[dimension]]
+id = 4
+item = "P configurable: P range, L, B, ML, m and W by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1548"
+status = "published"
+note = "data/configurable.csv; L, B and m are merged cells"
+
+[[dimension]]
+id = 5
+item = "P, L, B configurable: ranges by D, with the diamond limits in parentheses"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1548"
+status = "published"
+note = "data/free.csv"
+
+[[dimension]]
+id = 6
+item = "P, L, B, ML configurable: ranges by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1549"
+status = "published"
+note = "data/free_ml.csv"
+
+[[dimension]]
+id = 7
+item = "Taper 15 degrees to the axis, 60 degrees between the diamond flats (reference)"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "1548"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 8
+item = "Two pitches of incomplete thread are in ML when L is under two pitches"
+value = ""
+source = ["S1"]
+source_text = "note under the drawing"
+page = "1548"
+status = "published"
+note = "data/limits.csv, incomplete"
+
+[[dimension]]
+id = 9
+item = "Coarse pitch of M3 to M20"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2429"
+status = "published"
+note = "data/threads.csv"
+
+[[dimension]]
+id = 10
+item = "SC: flats 10 long from the shoulder, P-3 to P-1, at least D, round heads; the B 11 limit"
+value = ""
+source = ["S1"]
+source_text = "alteration table"
+page = "1549"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 11
+item = "Tip diameter: P less twice m times the tangent of 15 degrees"
+value = ""
+source = ["S1"]
+source_text = "calculated from the printed taper and m"
+page = "1548"
+status = "derived"
+note = "src/check.py"
