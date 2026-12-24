@@ -33,5 +33,5 @@ d_code = { choices = ["20", "30", "36", "38.1", "50"] }
 not_guaranteed = [
   "Every size is drawn at its nominal value. D is printed with the class h7 on pp.528, 532 and 536 and with H7 on p.540, although it is an outside diameter there too; d1 is printed with H7. The model carries no tolerance.",
   "The drawings show small edge breaks without sizes; the edges are modeled sharp.",
-  "Concentricity (0.01), material and surface treatment are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
+  "Concentricity (0.01 where the page prints it; its frame is empty for JIGLX20), material and surface treatment are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
 ]

@@ -42,7 +42,7 @@ length_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "20", "25"
 
 [guarantee]
 not_guaranteed = [
-  "The printed limits of d and D leave out the nominal values, so both are drawn at the middle of their limits. The limits of d hold after the bushing is pressed into a ring gauge; the page prints no bore for the loose bushing, which is larger. D is the diameter before press-fit.",
+  "The printed limits of d and D leave out the nominal values, so both are drawn at the middle of their limits. The limits of d hold after the bushing is pressed into a ring gauge; the page prints no bore for the loose bushing.",
   "L and the shoulder thickness T are drawn at their nominal values, the upper ends of their limits (L 0/-0.3 up to 10 mm, 0/-0.5 from 12 mm; T 0/-0.1 up to d 18, 0/-0.15 from d 20).",
   "From d 12 the page prints b, the edge of the bore at the first end, as a round (R0.4, R0.6, R0.8). It is drawn as a flat chamfer with the same legs. The far end of JZF is drawn round on the page, with a longer than c; it is modeled as a cone a long and c deep.",
   "JZB22-25 is refused: the L column of the page leaves it out and the Available Types table marks it.",
