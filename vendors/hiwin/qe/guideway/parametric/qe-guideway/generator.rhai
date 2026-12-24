@@ -146,6 +146,8 @@ fn catalog(code) {
     if kind == "assembly" && parse_int(count) > 4 { refuse("not_modelled", "p.108: more than four blocks per rail are not modeled"); }
     if special { refuse("invalid", "p.108: special E geometry requires a customer drawing"); }
     if kind != "block" {
+        // parse_int() reads 18 digits, not a longer run
+        if length.len() > 18 { refuse("invalid", "p.109: rail length must be 100–4000 mm"); }
         let length_mm = parse_int(length);
         if length_mm < 100 || length_mm > 4000 { refuse("invalid", "p.109: rail length must be 100–4000 mm"); }
         if material == "stainless steel" && length_mm > 2000 { refuse("invalid", "p.56 note 4: a stainless steel size 15 rail is at most 2000 mm long"); }

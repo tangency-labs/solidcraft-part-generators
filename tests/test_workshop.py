@@ -187,6 +187,32 @@ class Workshop(unittest.TestCase):
                     (self.pkg / name).unlink()
                 write(self.pkg, 'generator.toml', MANIFEST)
 
+    def test_a_package_adds_only_its_zip_to_the_release(self):
+        """A GitHub release holds at most 1000 files: listings and checksums of all packages share one file each."""
+        import hashlib
+        import importlib.machinery
+        import importlib.util
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        loader = importlib.machinery.SourceFileLoader('workshop_index', str(self.root / 'tools/workshop'))
+        spec = importlib.util.spec_from_loader('workshop_index', loader)
+        workshop = importlib.util.module_from_spec(spec)
+        loader.exec_module(workshop)
+        g = SimpleNamespace(manifest={'version': '0.1.0', 'declares': {'matches': [{'pattern': '^AB'}]}},
+                            codes=lambda: [SimpleNamespace(code='AB1', valid=True)])
+        lib = {'version': '1.2.3', 'repo': 'o/r', 'publisher': 'o', 'license': 'MIT', 'homepage': '', 'tags': []}
+        out = self.root / 'dist/workshop'
+        with patch.object(workshop, 'package_files', side_effect=[({'id': i, 'name': i}, {'part.sc': i.encode()}) for i in ('ab', 'cd')]), \
+                patch.multiple(workshop.provenance, sources=lambda g: {}, badge=lambda g: ('Checked', ''), sources_hash=lambda g: 'x'):
+            workshop.write_index(out, [workshop.build(g, self.pkg, out, lib, 0) for _ in range(2)])
+        zips = ['ab-0.1.0.zip', 'cd-0.1.0.zip']
+        self.assertEqual(sorted(p.name for p in out.iterdir()), sorted(['SHA256SUMS', 'index.json', *zips]))
+        digests = [hashlib.sha256((out / z).read_bytes()).hexdigest() for z in zips]
+        self.assertEqual((out / 'SHA256SUMS').read_text(), ''.join(f'{d}  {z}\n' for d, z in zip(digests, zips)))
+        listed = json.loads((out / 'index.json').read_text())['generators']
+        self.assertEqual([(x['release']['asset'], x['release']['sha256']) for x in listed], list(zip(zips, digests)))
+
     def test_release_package_files_checks_sources_and_limits(self):
         import importlib.machinery
         import importlib.util

@@ -129,6 +129,8 @@ fn block_or_set(code) {
     let rail_result = ();
     let length = 0.0;
     if assembled {
+        // parse_int() reads 18 digits, not a longer run
+        if pos > 18 { refuse("not_modelled", "Recipe supports at most two blocks per rail; p.45 count is otherwise valid"); }
         count = parse_int(tail.sub_string(0, pos));
         if count < 1 { refuse("invalid", "An assembly requires at least one block (p.45)"); }
         tail = tail.sub_string(pos);

@@ -19,6 +19,10 @@ fn nearest(wanted, offered) {
     }
     best
 }
+fn digits(text) {                       // the field also takes letters, which parse_int() cannot read
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
 fn resolve(fields) {
     let kind = fields.kind.to_string().to_upper();
     let size = fields.size.to_string();
@@ -33,9 +37,11 @@ fn resolve(fields) {
         if v.to_string() == stroke { found = true; }
     }
     if !found {
-        let near = nearest(stroke.parse_int(), offered);
         let text = name + ": stroke " + stroke + " is not offered for " + kind + size + " (2019 US catalog p.1760-1761); offered: ";
-        text += listed(offered) + "; did you mean " + kind + size + "-" + near + "?";
+        text += listed(offered);
+        if !digits(stroke) { bad(text); }
+        let near = nearest(stroke.parse_int(), offered);
+        text += "; did you mean " + kind + size + "-" + near + "?";
         bad(text);
     }
     let desc = "MISUMI " + kind + " spring plunger M" + size + ", stroke " + stroke + " mm, hexagon ball nose, pin drawn fully out, spring not drawn, 2019 US p.1760-1761. https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";

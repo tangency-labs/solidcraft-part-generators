@@ -75,7 +75,7 @@ fn resolve(fields) {
     if jis != "-" { desc += ", JIS " + jis; }
     desc += ". The cast contour, the bearing sections and the set screw placement are approximate.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, d_code: d };
+    let params = #{ part_type: typ, d_code: d, shape_revision: "2" };       // the newest shape (docs/designs.md "Shape revisions")
     let props = #{ part_number: number, jis_number: jis, set_screw: table("parts", key, "m1"), material: "Cast iron housing, 52100 bearing steel, NBR seals", description: desc };
     #{ configuration: key, parameters: params, properties: props }
 }

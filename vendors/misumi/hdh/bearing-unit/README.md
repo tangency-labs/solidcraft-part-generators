@@ -21,3 +21,15 @@ lies below it. HDTKP is centered on z = 0 and its adjusting lug points to +X.
 
 Checked: the printed sizes of each row, on the features of the built part. Not checked: the cast contour, the bearing
 sections and diameters, and the set screw placement, which are approximate. `generator.toml` lists them under `not_guaranteed`.
+
+## Shape revisions
+
+A saved unit never changes shape by itself; enter the code again for the newest shape (`docs/designs.md`, "Shape revisions").
+
+- **2** (0.2.0): HDH, HDF, HDMC and HDTKP 12, 15 and 17 have the bearing and housing diameters of size 20, and HDHCP 12 and 15 those of
+  size 17. The catalog prints one housing and one bearing width for all of them, so only the bore differs. Before, each bore was scaled on its
+  own, and the small sizes had a bearing that was too small: HDH12 had 29.5 mm outside diameter, now 47.1 mm. These diameters are
+  scaled from the drawing in both revisions, not printed. No printed size changed.
+  HDF25 to HDF50 have smaller bearing, inner ring and housing diameters: the catalog prints L twice on the front view, and the drawn height
+  gives a smaller scale than the drawn width. HDF25 had a bearing of 57.5 mm outside diameter, now 54.6 mm.
+- **1**: the shape as first released.

@@ -131,6 +131,9 @@ fn resolve(fields) {
  let special_rail = "NONE";
  let rail_mount = "R";
  if assembly {
+ let readable = digits.len() < 19;
+ // parse_int() reads 18 digits, not a longer run
+ require_modeled(readable, digits + " blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)");
  count = parse_int(digits);
  let rejected = count < 1;
  require_valid(!rejected, "block count must be positive (p.152)");

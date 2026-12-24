@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import registry
 from runtime.check import GAP
+from tests.shape_revision import number
 from tests import rhai_reader
 
 GEN = next(g for g in registry.generators() if g.id == 'misumi.hdh.bearing-unit')
@@ -50,17 +51,31 @@ def commands(design):
     return json.loads((GEN.dir / f'parametric/{design}/{design}.recipe.json').read_text())['commands']
 
 
+def largest(typ, d):
+    """The part with the largest bore of all sizes of the type with the same printed housing and bearing."""
+    housing = lambda part: {k: v for k, v in vars(part).items() if k not in ('key', 'd', 'code') and not k.startswith(('jis', 'mass'))}
+    return max((p for p in (GEN.parse(f'{typ}{size}') for size in TYPES[typ]) if housing(p) == housing(GEN.parse(f'{typ}{d}'))), key=lambda p: p.d)
+
+
 def row_of(typ, d):
     cmds = commands(DESIGN[typ])
     return cmds, next(c['params']['values'] for c in cmds if c['command'] == 'config.row' and c['params']['name'] == f'{typ}{d}')
 
 
+def numbers(cmds, given=()):
+    """Every parameter as a number: the values given (a configuration row), the rest from their own expressions, in the newest shape."""
+    env = {k[6:]: float(v) for k, v in dict(given).items() if k.startswith('param:')}
+    env['shape_revision'] = 2.0
+    for c in cmds:
+        if c['command'] == 'parameters.add' and c['params']['unit'] != 'text' and c['params']['name'] not in env:
+            env[c['params']['name']] = number(c['params']['expression'], env)
+    return env
+
+
 def evaluated(typ, d):
-    """The recipe's solid commands of one row, expressions worked out, suppressed features left out."""
+    """The recipe's solid commands of one row in the newest shape, expressions worked out, suppressed features left out."""
     cmds, row = row_of(typ, d)
-    env = {c['params']['name']: float(c['params']['expression']) for c in cmds
-           if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
-    env.update({k[6:]: float(v) for k, v in row.items() if k.startswith('param:')})
+    env = numbers(cmds, row)
 
     def value(x):
         if isinstance(x, list):
@@ -181,7 +196,9 @@ class Data(unittest.TestCase):
         drawing = list(csv.DictReader(open(data / 'drawing.csv')))
         for row in csv.DictReader(open(data / 'scaled.csv')):
             typ, d = row['key'].rstrip('0123456789'), row['key'][-2:]
-            part = GEN.parse(row['key'])
+            # sizes with the same printed housing and bearing share the values of the largest bore (shape revision 2)
+            part = largest(typ, int(d))
+            d = part.d
             figure = [r for r in drawing if r['figure'] == typ]
             drawn = {r['name']: float(r['pixels']) for r in figure if r['kind'] == 'drawn'}
 
@@ -317,8 +334,7 @@ class Recipes(unittest.TestCase):
         # One hole per printed M1 at the same place: each smaller one is suppressed before the next is cut over it.
         for design in set(DESIGN.values()):
             cmds = commands(design)
-            env = {c['params']['name']: float(c['params']['expression']) for c in cmds
-                   if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
+            env = numbers(cmds)
             value = lambda x: eval(x.replace(' mm', ''), {'__builtins__': {}}, env) if isinstance(x, str) else x
             off, holes, threads = set(), {}, {}
             for c in cmds:
