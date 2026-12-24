@@ -50,3 +50,10 @@ note = "No diameter printed for the center; changed from D less the pitch to the
 id = 9
 verdict = "agree"
 note = "Part number examples and lengths match."
+
+[[holes]]
+codes = 'R?MTS.*'
+holes = 0
+source = "S1"
+page = "826-827"
+note = "solid stepped threaded shaft; no tapping or other hole in the offered codes"

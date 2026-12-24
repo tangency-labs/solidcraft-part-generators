@@ -20,3 +20,17 @@ note = "M stud left, N at the right; L is the body only, stud lengths from its f
 id = 3
 verdict = "corrected"
 note = "Was 14.70 / 9.97 x N x 2 plus a point, scaled. The drill beyond the printed thread has no size, so it is left out (maintainer's decision): flat bore exactly N x 2 deep. L >= N x 3 + 2 keeps at least N + 2 of material."
+
+[[holes]]
+codes = "(NET|ETK|PET|SET)HS?[0-9]+-.+"
+holes = 1
+source = "S1"
+page = "2220"
+note = "one blind tap in one end; the other end is an outside thread"
+
+[[holes]]
+codes = "(NET|ETK|PET|SET)(LS?|PS?)[0-9]+-.+"
+holes = 0
+source = "S1"
+page = "2220"
+note = "outside threads on both ends, no holes; wrench flats add none"

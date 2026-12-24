@@ -40,3 +40,24 @@ note = "Eight teeth as the end view draws them. The diameter between them is app
 id = 7
 verdict = "agree"
 note = "The step is drawn at 0.507 of C with the larger bore on the left; C is the only axial length of that view. Which end has the 14 is not stated and is not checked."
+
+[[holes]]
+codes = 'CPF\d+-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+'
+holes = 7
+source = "S1"
+page = "1120"
+note = "two casing bores, the sleeve center bore, and four set screw taps (two per casing)"
+
+[[holes]]
+codes = 'CPF\d+-(?:(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+|(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?))'
+holes = 6
+source = "S1"
+page = "1120"
+note = "two casing bores, the sleeve center bore, and three set screw taps (only one in the casing with bore 4 mm or less)"
+
+[[holes]]
+codes = 'CPF\d+-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)'
+holes = 5
+source = "S1"
+page = "1120"
+note = "two casing bores, the sleeve center bore, and one set screw tap per casing since both bores are 4 mm or less"

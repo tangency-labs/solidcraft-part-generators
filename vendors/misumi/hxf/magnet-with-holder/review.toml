@@ -55,3 +55,45 @@ note = "pp.2480-2481: B ends at the front face for HXF, HXU, HX, HXD, HXK and HX
 id = 10
 verdict = "corrected"
 note = "No drill size is printed. The checker had it inside the holder's face areas, circle edges and volume; it now reads the hole off the part, holds it only under the thread size, and reports it as never checked."
+
+[[holes]]
+codes = '(HXF|HXU(M|S|MN|SN|MNH)?)\d+'
+holes = 2
+source = "S1"
+page = "2480"
+note = "the tapped hole through the back of the holder (one bore with the front pocket) and the bore of the brass ring, filled by the magnet"
+
+[[holes]]
+codes = 'HX(M|MN|SNS|MNH)?\d+|HXMN-S\d+'
+holes = 1
+source = "S1"
+page = "2480"
+note = "one tapped hole in the back of the holder, one bore with the front pocket the magnet fills (no brass ring)"
+
+[[holes]]
+codes = 'HXK\d+'
+holes = 1
+source = "S1"
+page = "2481"
+note = "one tapped hole in the back of the holder, one bore with the front pocket"
+
+[[holes]]
+codes = 'HXE\d+'
+holes = 2
+source = "S1"
+page = "2481"
+note = "the off center tapped hole and the magnet pocket, which is on another axis and so a second bore"
+
+[[holes]]
+codes = 'HXD\d+'
+holes = 1
+source = "S1"
+page = "2481"
+note = "no tapped hole: the magnet pocket of the holder, filled by the magnet; the drill dimple in its floor is not modeled"
+
+[[holes]]
+codes = 'HXGS?\d+'
+holes = 2
+source = "S1"
+page = "2481"
+note = "no tapped hole: the pocket of the holder and the bore of the brass ring, both filled"

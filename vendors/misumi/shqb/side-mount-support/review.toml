@@ -50,3 +50,31 @@ note = "p.2409 was not opened again in this review. The pitches 0.7, 1 and 1.25 
 id = 9
 verdict = "agree"
 note = "Vector strokes of the drawings: 2.12 past a 10.56 point thread (with slit), 1.84 past 9.22 (side slit and split), and the printed lengths in the drill's direction. The smallest scaling rounded down agrees in all rows; adding the thread depth and the bore D of the side views to the lengths changes none."
+
+[[holes]]
+codes = 'SHQ[BM]\d+-(HC)?[\d.]+'
+holes = 4
+source = "S1"
+page = "322"
+note = "shaft bore, two side mounting holes, one tapped set screw hole from the top"
+
+[[holes]]
+codes = 'SHY[BMSA]\d+-(HC)?[\d.]+'
+holes = 5
+source = "S1"
+page = "322"
+note = "shaft bore, two side mounting holes, clamp screw on both sides of the slit"
+
+[[holes]]
+codes = 'SHU[BMSA]\d+-(HC)?[\d.]+'
+holes = 5
+source = "S1"
+page = "323"
+note = "shaft bore, two side mounting holes, clamp screw cut into both sides of the side slit"
+
+[[holes]]
+codes = 'SHZ[BMSA]\d+-(HC)?[\d.]+'
+holes = 6
+source = "S1"
+page = "323"
+note = "split type: two side mounting holes, two counterbored holes in the cap and two tapped holes below; the shaft bore is split into two half walls"

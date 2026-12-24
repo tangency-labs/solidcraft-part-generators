@@ -27,8 +27,8 @@ class Holes(unittest.TestCase):
         found = [{"center": [0.0, -0.0, 22.5 * (i + 1)], "diameter": 8.1} for i in range(count)]
         return lambda *_: [{"holes": found, **extra}]
 
-    def row(self, code, measure):
-        rows = holes.add_row(Rows(), self.gen, code, "x.sc", ".", measure).rows
+    def row(self, code, measure, ver="0.70.0"):
+        rows = holes.add_row(Rows(), self.gen, code, "x.sc", ".", measure, ver).rows
         return [(label(r[0]), r[2], r[3], r[6]) for r in rows]
 
     def test_the_count_of_the_page_is_compared_with_the_part(self):
@@ -58,6 +58,21 @@ class Holes(unittest.TestCase):
         self.assertEqual(self.row("AB1", old)[0][:3], (GAP, "4", "-"))
         with self.assertRaises(SystemExit):
             self.row("AB1", broken)
+
+    def test_a_release_with_an_unreliable_list_is_a_gap(self):
+        self.review(ENTRY)
+        self.assertEqual(self.row("AB1", self.measured(3), "0.55.0")[0][:3], (GAP, "4", "-"))
+        self.assertEqual(self.row("AB1", self.measured(3), "0.57.0")[0][0], "FAIL")
+
+    def test_an_entry_may_name_the_first_release_it_is_compared_on(self):
+        self.review(ENTRY + 'since = "0.70"\n')
+        self.assertEqual(holes.problems(self.gen, []), [])
+        self.assertEqual(self.row("AB1", self.measured(3), "0.57.0")[0][:3], (GAP, "4", "-"))
+        self.assertEqual(self.row("AB1", self.measured(3), "0.70.0")[0][0], "FAIL")
+        self.assertEqual(self.row("AB1", self.measured(4), "0.71.2")[0][0], "PASS")
+        for bad in ('since = 0.70', 'since = "later"', 'since = ""'):
+            self.review(ENTRY + bad + "\n")
+            self.assertIn("since", holes.problems(self.gen, [])[0])
 
     def test_a_page_that_cannot_be_counted_is_a_gap_with_its_reason(self):
         self.review(ENTRY.replace("holes = 4", 'uncounted = "no view of the inside"').replace('note = "two in each leg"\n', ""))

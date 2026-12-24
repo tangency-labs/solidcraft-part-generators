@@ -22,16 +22,21 @@ What counts as one hole:
 - holes of parts that are not modeled (loose screws, nuts) are not counted.
 A part without holes has `holes = 0`. Where the page cannot be counted, `uncounted = "why, in one line"` stands in place of `holes`;
 the check then says "never checked" with that reason.
+Where an older SolidCraft release splits a stepped or grooved bore of the very same solid differently, `since = "0.70"` in the entry names
+the first release the count is compared on; before it the row is "never checked". Only with proof that both releases measure the same part.
 A generator from before this rule is named in tools/holes-exempt.toml; that list only gets shorter (tests/test_holes.py has its limit)."""
 import re
 import tomllib
 from pathlib import Path
 
+from . import sc
 from .check import GAP, run_measure
 
 COUNTED = {"codes": str, "holes": int, "source": str, "page": str, "note": str}
 UNCOUNTED = {"codes": str, "uncounted": str, "source": str, "page": str}
+OPTIONAL = {"since": str}
 NAME = "number of holes, counted on the page"
+SINCE = (0, 57)       # SolidCraft 0.55.0 lists fewer or more bores than the part has (slotted bores are missing)
 EXEMPT = Path(__file__).resolve().parent.parent / "tools" / "holes-exempt.toml"
 
 
@@ -55,7 +60,9 @@ def problems(gen, exempt=None):
     known = {s.get("id") for s in tomllib.loads((gen.dir / "sources.toml").read_text()).get("source", [])}
     for r in rows:
         fields = UNCOUNTED if "uncounted" in r else COUNTED
-        wrong = [f for f, kind in fields.items() if type(r.get(f)) is not kind or r[f] == ""] + sorted(set(r) - set(fields))
+        extra = {} if "uncounted" in r else OPTIONAL
+        wrong = [f for f, kind in fields.items() if type(r.get(f)) is not kind or r[f] == ""] + sorted(set(r) - set(fields) - set(extra))
+        wrong += [f for f in extra if f in r and not (type(r[f]) is str and re.fullmatch(r"\d+\.\d+", r[f]))]
         if wrong:
             return out + [f"review.toml [[holes]] {r.get('codes')!r}: missing, empty, of the wrong type or unknown: {', '.join(wrong)}"]
         if r["source"] not in known:
@@ -74,7 +81,7 @@ def problems(gen, exempt=None):
     return out
 
 
-def add_row(result, gen, code, host, out_dir, measure=run_measure):
+def add_row(result, gen, code, host, out_dir, measure=run_measure, ver=None):
     """Append the comparison to a spec check's rows. Nothing happens for a generator without counts."""
     rows = table(gen.dir) if hasattr(gen, "dir") else []      # tests use bare stand-ins without a folder
     if not rows or not hasattr(result, "rows"):
@@ -87,6 +94,14 @@ def add_row(result, gen, code, host, out_dir, measure=run_measure):
     source = f"{row['source']} p.{row['page']}"
     if "uncounted" in row:
         result.rows.append((GAP, NAME, "-", "-", "", source, row["uncounted"]))
+        return result
+    ver = ver or sc.VER
+    release = tuple(int(n) for n in re.findall(r"\d+", ver)[:2])
+    if release >= SINCE and "since" in row and release < tuple(int(n) for n in row["since"].split(".")):
+        result.rows.append((GAP, NAME, str(row["holes"]), "-", "", source, f"SolidCraft {ver} splits this bore differently in its hole list; compared from {row['since']}.0 on"))
+        return result
+    if release < SINCE:
+        result.rows.append((GAP, NAME, str(row["holes"]), "-", "", source, f"SolidCraft {ver} does not list holes reliably; compared from 0.57.0 on"))
         return result
     try:
         found = measure(str(host), [{"command": "inspect.holes", "params": {}}], str(out_dir), "holes")[0]

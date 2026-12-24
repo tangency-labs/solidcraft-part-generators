@@ -40,3 +40,31 @@ note = "The page prints M only; ISO coarse pitch and nominal less pitch, marked 
 id = 7
 verdict = "agree"
 note = "None of these is printed or dimensioned on the page."
+
+[[holes]]
+codes = 'CPDW\d+-.+'
+holes = 13
+source = "S1"
+page = "1096"
+note = "two hub bores, two disc bores, spacer bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes are filled and not counted"
+
+[[holes]]
+codes = 'CPDT\d+-.+'
+holes = 11
+source = "S1"
+page = "1096"
+note = "two hub bores, one disc bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes not counted"
+
+[[holes]]
+codes = 'CPDD\d+-.+'
+holes = 9
+source = "S1"
+page = "1096"
+note = "two hub bores, two disc bores, spacer bore, and one clamp screw per hub counted as clearance and tapped side; pin holes not counted"
+
+[[holes]]
+codes = 'CPDS\d+-.+'
+holes = 7
+source = "S1"
+page = "1096"
+note = "two hub bores, one disc bore, and one clamp screw per hub counted as clearance and tapped side; pin holes not counted"

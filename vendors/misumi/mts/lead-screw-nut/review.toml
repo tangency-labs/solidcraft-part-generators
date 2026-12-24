@@ -49,3 +49,31 @@ note = "Appearance only; not measured here against a printed value."
 
 # Refusals, read on the page: MTSER's S has no value in any table or note; MTBLR's set screws, wave spring and groove have no position or
 # size for their joint; MTSFR is named only as what MTRFR replaces for RoHS. All three are rightly refused.
+
+[[holes]]
+codes = 'MTSPFR10|MTSPFR12|MTSPFR14|MTSPFR16|MTSPFR20|MTSPFR22|MTSPFR25|MTSPFR28|MTSPFR32|MTSPFL14|MTSPFL16|MTSPFL20|MTSPFL22|MTSPFL25|MTSPFL28|MTSPFL32'
+holes = 5
+source = "S1"
+page = "836"
+note = "threaded bore plus four through holes in the round flange"
+
+[[holes]]
+codes = 'MTSPNR14|MTSPNR16|MTSPNR20|MTSPNR22|MTSPNR25|MTSPNR28|MTSPNR32'
+holes = 3
+source = "S1"
+page = "836"
+note = "threaded bore plus two through holes in the cut flange"
+
+[[holes]]
+codes = 'MTSQR14|MTSQR16|MTSQR20|MTSQR22|MTSQR25|MTSQR28|MTSQR32'
+holes = 1
+source = "S1"
+page = "836"
+note = "threaded bore only; the three curved flange openings are slots"
+
+[[holes]]
+codes = 'MTRFR10|MTRFR12|MTRFR14|MTRFR16|MTRFR20|MTRFR25|MTRFR28|MTRFR32|MTXFR16|MTXFR20'
+holes = 5
+source = "S1"
+page = "837"
+note = "threaded bore plus four through holes in the flange"

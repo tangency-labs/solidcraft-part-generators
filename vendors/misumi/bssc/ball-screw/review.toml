@@ -60,3 +60,10 @@ note = "3 - 0.5 and 4 - 0.7; not printed, shown as a GAP row."
 id = 11
 verdict = "agree"
 note = "p.771: order <No.>-<L>-<F>-<P>; NC, RLC, RNC, FC, SZC, KC, KLC, SC, SWC, SGC, TAS, each refused as printed and not modeled."
+
+[[holes]]
+codes = 'BSSCK?(0802|1004)-.*'
+holes = 7
+source = "S1"
+page = "770"
+note = "nut: screw bore, four flange mounting holes and one tapped oil inlet, plus the bore of the included collar, which the part carries as its own body; screw has none"

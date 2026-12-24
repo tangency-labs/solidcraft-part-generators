@@ -35,3 +35,24 @@ note = "p.1425 examples AGTF30GT5090 and AGTFW20-GT3090-4; the alteration table.
 id = 6
 verdict = "agree"
 note = "Neither a flange thickness nor the diameter of the opening beside a center bearing has a letter or a number on either page; both are marked appearance and are not checked."
+
+[[holes]]
+codes = 'AGTF40GT2060|AGTF40GT2090|AGTF30GT3060|AGTF30GT3090|AGTF20GT5090|AGTF24GT5090|AGTF28GT5090|AGTF28GT5120|AGTF30GT5090|AGTF30GT5120|BGTF20GT5090|BGTF24GT5090|BGTF28GT5090|BGTF28GT5120|BGTF30GT5090|BGTF30GT5120'
+holes = 2
+source = "S1"
+page = "1425"
+note = "body bore plus the bore of the one bearing"
+
+[[holes]]
+codes = 'AGTF20GT5120|AGTF24GT5120|BGTF20GT5120|BGTF24GT5120'
+holes = 3
+source = "S1"
+page = "1425"
+note = "body bore plus the bores of the two bearings side by side"
+
+[[holes]]
+codes = 'AGTFW30-GT2040-5|AGTFW30-GT2060-5|AGTFW30-GT2090-5|AGTFW20-GT3090-5|AGTFW20-GT3150-5|AGTFW24-GT3090-6|AGTFW24-GT3150-6|AGTFW30-GT3090-8|AGTFW30-GT3150-8|AGTFW20-GT5120-8|AGTFW20-GT5150-8|AGTFW30-GT5120-8|AGTFW30-GT5150-12|AGTFW32-GT5120-12|AGTFW32-GT5150-12|AGTFW36-GT5120-15|AGTFW36-GT5150-15|BGTFW20-GT5120-8|BGTFW20-GT5150-8|BGTFW30-GT5120-8|BGTFW30-GT5150-12|BGTFW32-GT5120-12|BGTFW32-GT5150-12|BGTFW36-GT5120-15|BGTFW36-GT5150-15'
+holes = 3
+source = "S1"
+page = "1424-1425"
+note = "both sides bearing type: through bore of the body plus the bores of the two bearings"

@@ -3,10 +3,17 @@ fn page() {
     "2019 US catalog p.2460"
 }
 
+fn digits(text) {
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
+
+// Digits with at most one dot. The size field also takes letters, which parse_float() cannot read.
 fn numeric(text) {
     let parts = text.split(".");
-    if parts.len() > 2 { return false; }
-    text != "."
+    if parts.len() > 2 || parts[0] == "" { return false; }
+    for part in parts { if !digits(part) { return false; } }
+    true
 }
 
 fn tnum(tbl, row, col) {

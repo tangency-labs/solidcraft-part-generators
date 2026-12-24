@@ -35,3 +35,31 @@ note = "A6N01-T5 and clear anodize on both pages; accessories hex socket head ca
 id = 6
 verdict = "agree"
 note = "Appearance, declared: the page draws the teeth but prints only h, no flank, land or position, and no assembled position of the support plate."
+
+[[holes]]
+codes = "TBCS-(MXL|XL|S2M|S3M|S5M|T5)[0-9]+"
+holes = 12
+source = "S1"
+page = "1450"
+note = "unit of two bodies: 6 holes in the toothed plate plus 6 in the support plate; loose screws and nuts not counted"
+
+[[holes]]
+codes = "TBCS-(L|H|S8M|T10)[0-9]+"
+holes = 16
+source = "S1"
+page = "1450"
+note = "unit of two bodies: 8 holes in the toothed plate plus 8 in the support plate; loose screws and nuts not counted"
+
+[[holes]]
+codes = "TBCR-(XL|L|S3M|S5M|S8M|T5)[0-9]+"
+holes = 4
+source = "S1"
+page = "1451"
+note = "one toothed plate with four mounting holes per the table"
+
+[[holes]]
+codes = "TBCR-(H|T10)[0-9]+"
+holes = 6
+source = "S1"
+page = "1451"
+note = "one toothed plate with six mounting holes per the table"

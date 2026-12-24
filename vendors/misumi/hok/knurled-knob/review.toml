@@ -65,3 +65,73 @@ note = "Coarse pitches of M3 to M10 as ISO; drills are nominal less pitch, appro
 id = 12
 verdict = "corrected"
 note = "p.3210: KC lists, M, b and t. The lower line of t ends where the walls meet the bore (measured in the enlarged key drawing), not at the top of the bore."
+
+[[holes]]
+codes = '(NOB|NOOS|NOBB|NOOSF|NOBA|NOOSA|NOBAB|NOOSAF|NKB|NKOS|NKBB|NKOSF|NKBA|NKOSA|NKBAB|NKOSAF)\d.*'
+holes = 0
+source = "S1"
+page = "3211"
+note = "threaded stud knobs, solid"
+
+[[holes]]
+codes = '(NOM|NOMS|NOMB|NOMA|NOMSA|NOMAB|NKM|NKMS|NKMB|NKMA|NKMSA|NKMAB)\d+(-\d+)?'
+holes = 1
+source = "S1"
+page = "3211"
+note = "one tapped center hole"
+
+[[holes]]
+codes = 'NKMS\d+-MC'
+holes = 2
+source = "S1"
+page = "3211"
+note = "tapped center hole plus one radial set screw tap in the hub"
+
+[[holes]]
+codes = 'HOKN?P\d+-\d+'
+holes = 3
+source = "S1"
+page = "3210"
+note = "shaft bore plus the clamp screw across the slit, clearance side and tapped side; handle joint filled by its screw"
+
+[[holes]]
+codes = 'HOK40|(HOK|HOKW|HOKS|HOKN|HOKNW|HOKNS)\d+-\d+'
+holes = 2
+source = "S1"
+page = "3210"
+note = "shaft bore and one radial set screw tap; the handle screw fills its hole in the wheel and handle"
+
+[[holes]]
+codes = '(HBK|HBKW|HBKS|HBKN|HBKNW|HBKNS)\d+-\d+'
+holes = 1
+source = "S1"
+page = "3210"
+note = "shaft bore only (no tap); the handle screw fills its hole in the wheel and handle"
+
+[[holes]]
+codes = 'H[OB]K[NWS]*\d+-HC\d+'
+holes = 3
+source = "S1"
+page = "3210"
+note = "H8 bore plus two radial set screw taps"
+
+[[holes]]
+codes = 'H[OB]K[NWS]*\d+-KC\d+'
+holes = 2
+source = "S1"
+page = "3210"
+note = "keyed bore plus one tap over the keyway; the keyway is not a hole"
+
+[[holes]]
+codes = '(HOK|HOKW|HOKS|HOKN|HOKNW|HOKNS)\d+-SC\d+'
+holes = 1
+source = "S1"
+page = "3210"
+note = "the set screw tap of the tapped type; the square hub hole is a hollow profile, not a bore"
+
+[[holes]]
+codes = '(HBK|HBKW|HBKN|HBKNW|HBKNS)\d+-SC\d+'
+holes = 0
+source = "S1"
+page = "3210"
+note = "square hub hole only (untapped type), a hollow profile, not a bore"

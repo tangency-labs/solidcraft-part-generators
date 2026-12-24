@@ -45,3 +45,24 @@ note = "p.2322 notes: L <= V x 8 and DWSSS L >= 2. V 0 is listed for every row, 
 id = 8
 verdict = "agree"
 note = "pp.2322 and 2323: materials, surface treatments, 55 HRC min for the two tool steel types, both part number forms and examples; grinding spacers are ordered more than one at a time."
+
+[[holes]]
+codes = '[DM]CL[BMS]-.+'
+holes = 1
+source = "S1"
+page = "2323"
+note = "one through bore; the central relief is part of that bore"
+
+[[holes]]
+codes = 'DWSS(?:S|B|M|KB|KM)-D[\d.]+-V(?!0-)[\d.]+-.+'
+holes = 1
+source = "S1"
+page = "2322"
+note = "one through bore"
+
+[[holes]]
+codes = 'DWSS(?:S|B|M|KB|KM)-D[\d.]+-V0-.+'
+holes = 0
+source = "S1"
+page = "2322"
+note = "the size V0 has no bore, a solid spacer"

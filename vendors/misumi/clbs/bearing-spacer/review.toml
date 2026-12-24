@@ -45,3 +45,10 @@ note = "p.1065: CLBS19-25.4 and CLBS19-25.4-LKC as printed; LKC 0/-0.02 for nega
 id = 8
 verdict = "agree"
 note = "p.1064 prints the note once, in the frame both rings share, and names no ring. Both rings carry C0.5 and both tables start at L 1.0, so reading it for both is right, but it is a reading, not a printed statement. 0.2 is the largest value allowed; the mouth is then d + 0.4, not the Dh of the table."
+
+[[holes]]
+codes = 'CLB[ST].*'
+holes = 1
+source = "S1"
+page = "1064-1065"
+note = "one through bore"

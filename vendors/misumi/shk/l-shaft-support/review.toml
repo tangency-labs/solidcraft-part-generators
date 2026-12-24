@@ -35,3 +35,31 @@ note = "p.315: the depths below the slit are not printed; they are the drawn len
 id = 6
 verdict = "corrected"
 note = "p.2409: M4x0.7, M6x1.0, M8x1.25. The slit type's left face area check took the tap drill from this table; it now uses the measured opening."
+
+[[holes]]
+codes = 'SHKL(B|M|S)T\d+'
+holes = 4
+source = "S1"
+page = "314"
+note = "shaft bore, two base holes, one tapped set screw hole from the top into the bore"
+
+[[holes]]
+codes = 'SHKS(B|M|S)T\d+'
+holes = 5
+source = "S1"
+page = "314"
+note = "shaft bore, two base holes, clamp screw on both sides of the slit (counterbored side and tapped side)"
+
+[[holes]]
+codes = 'SHKW(B|M|S)T\d+'
+holes = 5
+source = "S1"
+page = "315"
+note = "shaft bore, two base holes, clamp screw cut into both sides of the side slit"
+
+[[holes]]
+codes = 'SHKP(B|M|S)T\d+'
+holes = 6
+source = "S1"
+page = "315"
+note = "split type: two base holes, two counterbored holes in the cap and two tapped holes below; the shaft bore is split into two half walls"
