@@ -351,6 +351,23 @@ def build_design(pkg, force=False):
                 self.assertEqual(r.returncode, 1, r.stderr)
                 self.assertIn("DIFF  v.s.g AB-1: " + why, r.stdout)
 
+    def test_two_codes_with_one_file_name_are_refused(self):
+        write(self.root, f"{self.d}/codes.txt", "AB+1\nAB/1\n!AB-0\n")
+        for f in (self.root / self.d / "checks/0.57.0").glob("*.txt"):
+            f.unlink()
+        write(self.root, f"{self.d}/checks/0.57.0/AB_1.txt", "PASS  length\n1/1 passed\n")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("AB/1: same file name as AB+1", r.stdout)
+        self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+
+    def test_sample_takes_codes_from_the_whole_list(self):
+        from runtime.release_build import sample
+        self.assertEqual(sample(list(range(9)), 1), [4])
+        self.assertEqual(sample(list(range(9)), 3), [1, 4, 7])
+        self.assertEqual(sample([5], 3), [5])
+        self.assertEqual(sample([], 1), [])
+
     def test_jobs_below_one_is_refused(self):
         self.assertEqual(self.run_("--jobs", "0").returncode, 2)
 

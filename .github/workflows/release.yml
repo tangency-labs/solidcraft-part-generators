@@ -13,7 +13,7 @@ env:
   SC_VER: "0.57.0"
 jobs:
   release:
-    runs-on: ubuntu-latest   # 4 CPUs, free for a public repository; parts are built one per CPU (one at a time, 0.5.9 would take about 8 hours)
+    runs-on: ubuntu-24.04   # 4 CPUs, free for a public repository; parts are built one per CPU (one at a time, 0.5.9 would take about 8 hours)
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -42,9 +42,9 @@ jobs:
         run: |
           ls -l dist/*.zip
           n=$(find dist -type f | wc -l); echo "$n files"; [ "$n" -le 1000 ]
-      - name: Rehearsal, 50 parts built again one after another
+      - name: Rehearsal, one part of every generator built again alone
         if: github.event_name != 'push'
-        run: tools/release-compare dist/*-"${TAG#v}".zip --count 50
+        run: tools/release-compare dist/*-"${TAG#v}".zip
       - name: GitHub release
         if: github.event_name == 'push'
         run: |

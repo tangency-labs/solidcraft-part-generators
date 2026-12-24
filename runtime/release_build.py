@@ -47,6 +47,12 @@ def pack(g, gdir: Path, work: Path, jobs: int):
     _g, _codes = g, [c for c in g.codes() if c.valid]
     if not _codes:
         return
+    names: dict[str, str] = {}
+    for c in _codes:
+        other = names.setdefault(part_name(c), c.code)
+        if other != c.code:
+            yield False, f"{g.id} {c.code}: same file name as {other}, one of the two parts would be lost"
+            return
     work.mkdir(parents=True, exist_ok=True)
     try:
         for manifest in sorted(g.dir.glob("parametric/*/generator.toml")):
@@ -60,13 +66,11 @@ def pack(g, gdir: Path, work: Path, jobs: int):
         yield from pool.map(_pack, range(n), [str(gdir)] * n, [str(work)] * n)
 
 
-def sample(items: list, count: int) -> list:
-    """`count` items spread evenly over the list, first and last included; the same ones every time."""
-    if count >= len(items):
-        return list(items)
-    if count == 1:
-        return [items[0]]
-    return [items[round(k * (len(items) - 1) / (count - 1))] for k in range(count)]
+def sample(codes: list, count: int) -> list:
+    """`count` codes of one generator spread over its list, the middle one when it is a single code; the same ones every time."""
+    if count >= len(codes):
+        return list(codes)
+    return [codes[(2 * k + 1) * len(codes) // (2 * count)] for k in range(count)]
 
 
 def step_data(text: str) -> str:
@@ -92,7 +96,9 @@ def compare(g, c, packed_sc: bytes, packed_step: bytes, work: Path) -> list[str]
                 path, _ = g.insert(c.code, own, c.name, step)
             body = model.first_body(path, own)
             with contextlib.redirect_stdout(io.StringIO()) as buf:
-                model.spec_check(g, g.parse(c.code, **c.opts), path, own, body, c.code).print()
+                ok = model.spec_check(g, g.parse(c.code, **c.opts), path, own, body, c.code).print()
+            if not ok:
+                return [f"spec check fails ({label})"]
             measured = run_measure(str(path), [{"command": "inspect.measure", "params": {"summary": True}}], str(own), "compare")
             seen.append({"spec check": buf.getvalue(), "measured body": measured,
                          "STEP geometry": step_data(step.read_text(errors="replace"))})
