@@ -1,0 +1,84 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "15e7bd56ef6b5ae7a932b42c5f75b3f4a02c61a1"
+sources_hash = "sha256:0d67b2b5b46397220b3e791bcbfee7dfc449e4be1c540412d3b4b763c22cc7b6"
+method = "Rendered p.2830 (cited PDF) and enlarged every drawing and both part tables. Read the two ends of every letter and the side of every one-sided feature from the images before opening the generator, then compared every data cell. Measured the places of features without a number, and the slot positions and corner rounds, in the PDF paths. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "HPTTS8 and HPTTD8-45: every label agrees; 14 is bar top edge to the bar hole row, 50 right bar end to the stem hole line. The stem of HPTTD8-45 is drawn symmetric about the bar's middle."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "HPTPS8: every label agrees and both arms are drawn symmetric. The arm holes across the arm have no number either; the check now has a GAP row for them."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "HPTBS8 and SHPTBD8-45: 19.5 and 22 run from the foot underside to the lower arc center, 6 between centers. 4-R2 is followed; the end view of HPTBS8 draws the upright corners square (noted)."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "HPTGS8: every label agrees. No view shows the foot tab holes across the width; the check no longer takes the top tab's 19 for them and has a GAP row."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "T per part number (3.2/3, 4.5/4), mass, material, finish, screws, nuts and the set read against the tables."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Outside and inside arcs of the HPTBS8 side view are about the stated PDF sizes; appearance only."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The eight listed part numbers are offered, each with -SET; the refused forms are not on the page."
+
+[[holes]]
+codes = 'S?HPTTS8(-SET)?'
+holes = 4
+source = "S1"
+page = "2830"
+note = "four round holes in the T plate"
+
+[[holes]]
+codes = 'HPTTD8-45(-SET)?'
+holes = 8
+source = "S1"
+page = "2830"
+note = "eight round holes in the T plate"
+
+[[holes]]
+codes = 'HPTPS8(-SET)?'
+holes = 6
+source = "S1"
+page = "2830"
+note = "six round holes in the cross plate"
+
+[[holes]]
+codes = 'S?HPTBS8(-SET)?'
+holes = 1
+source = "S1"
+page = "2830"
+note = "one round hole in one leg; the elongated hole in the other leg is a slot"
+
+[[holes]]
+codes = 'SHPTBD8-45(-SET)?'
+holes = 2
+source = "S1"
+page = "2830"
+note = "two round holes in one leg; the two elongated holes in the other leg are slots"
+
+[[holes]]
+codes = 'HPTGS8(-SET)?'
+holes = 4
+source = "S1"
+page = "2830"
+note = "two round holes in each end tab of the diagonal brace"

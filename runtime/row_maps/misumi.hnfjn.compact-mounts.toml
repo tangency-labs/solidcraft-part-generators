@@ -1,0 +1,104 @@
+# MISUMI compact mounts, 2019 US pp.2930-2931. Printed cells come from the size tables; drawn and scaled ones from the drawing tables.
+[[rows]]
+designs = ["hnfjn-leveling-mount"]
+match = "HNFJN(?P<size>\\d+-\\d+)"
+data = "mounts.csv"
+key = "{key}"
+find = "{size}"
+codes = ["HNFJN{size}-20", "HNFJN{size}-30"]
+[rows.join.pad]
+data = "pad.csv"
+key = "{key}"
+find = "HNFJN"
+[rows.values]
+pad_d = 'D'
+thread_d = 'M'
+h = 'H_HNFJN'
+hex_l = 'l1'
+nut_l = 'l2'
+hex_af = 'B'
+rim_f = 'pad.rim_f'
+top_f = 'pad.top_f'
+cone_f = 'pad.cone_f'
+neck_f = 'pad.neck_f'
+neck_over = 'pad.neck_over'
+[rows.unchecked]
+thread_size = "M followed by the M column (thread_d); the checker reads the thread designation on the part"
+
+[[rows]]
+designs = ["hnfjn-leveling-mount"]
+match = "HNFJR(?P<size>\\d+-\\d+)"
+data = "mounts.csv"
+key = "{key}"
+find = "{size}"
+codes = ["HNFJR{size}-20", "HNFJR{size}-30"]
+[rows.join.pad]
+data = "pad.csv"
+key = "{key}"
+find = "HNFJR"
+[rows.values]
+pad_d = 'D'
+thread_d = 'M'
+h = 'H_HNFJR'
+hex_l = 'l1'
+nut_l = 'l2'
+hex_af = 'B'
+rim_f = 'pad.rim_f'
+top_f = 'pad.top_f'
+cone_f = 'pad.cone_f'
+neck_f = 'pad.neck_f'
+neck_over = 'pad.neck_over'
+[rows.unchecked]
+thread_size = "M followed by the M column (thread_d); the checker reads the thread designation on the part"
+
+[[rows]]
+designs = ["hnfjn-door-caster"]
+data = "door.csv"
+key = "{key}"
+[rows.values]
+plate_b = 'B'
+plate_t = 'T'
+hole_d = 'd'
+wheel_d = 'D'
+caster_h = 'H'
+
+[[rows]]
+designs = ["hnfjn-anchor-foot"]
+data = "anchor.csv"
+key = "{key}"
+[rows.join.drawn]
+data = "anchor-drawn.csv"
+key = "{key}"
+[rows.values]
+height = 'height'
+hole_x = 'hole_x'
+end_x = 'end_x'
+foot_w = 'foot_w'
+top_w = 'top_w'
+foot_t = 'foot_t'
+leg_t = 'leg_t'
+ledge = 'ledge'
+relief = 'relief'
+hole_d = 'hole_d'
+slot_w = 'slot_w'
+slot_lo = 'slot_lo'
+slot_len = 'slot_len'
+hole_gap = 'hole_gap'
+face_w = 'face_w'
+foot_hole = 'foot_hole'
+r_top = 'r_top'
+r_end = 'r_end'
+top_drop = 'drawn.top_drop'
+slope_z = 'drawn.slope_z'
+fil_u1 = 'drawn.fil_u1'
+fil_u2 = 'drawn.fil_u2'
+fil_z2 = 'drawn.fil_z2'
+fil_u3 = 'drawn.fil_u3'
+fil_z3 = 'drawn.fil_z3'
+end_u = 'drawn.end_u'
+end_z = 'drawn.end_z'
+back_z = 'drawn.back_z'
+back_mid_u = 'drawn.back_mid_u'
+back_mid_z = 'drawn.back_mid_z'
+flare_lo = 'drawn.flare_lo'
+flare_hi = 'drawn.flare_hi'

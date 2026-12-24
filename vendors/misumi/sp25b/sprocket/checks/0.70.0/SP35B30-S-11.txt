@@ -1,0 +1,25 @@
+== SP35B30-S-11
+PASS      one closed sprocket body                                 spec         1  got          1           [S1 2019 US p.1513]
+PASS      free face of the toothed plate at x = 0                  spec         0  got    -0.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      L overall length                                         spec        22  got    22.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Do/2 at the tooth tip on +Y                              spec        48  got    48.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Dp pitch circle through the centers of the roller seats  spec     91.12  got    91.1200  +-0.0001 [S1 2019 US p.1513]
+PASS      roller seats                                             spec        30  got         30           [S1 2019 US p.1513]
+PASS      teeth on the free face of the plate                      spec        30  got         30           [S1 2019 US p.1513] on the circle Do, at x = 0
+PASS      teeth on the hub-side face of the plate                  spec        30  got         30           [S1 2019 US p.1513] on the circle Do, at x = 4.3
+PASS      offset between tooth tip and keyway (+Y)                 spec         0  got     0.0000  +-0.5    [S1 2019 US p.1513] printed: within 0.5 mm
+PASS      D shaft bore                                             spec        11  got    11.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      H hub diameter                                           spec        53  got    53.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      Do outside diameter                                      spec        96  got    96.0000  +-0.0001 [S1 2019 US p.1513]
+PASS      diameters around the shaft axis                          spec         3  got          3           [S1 2019 US p.1513] no other step
+PASS      x of the free face of the plate                          spec         0  got     0.0000  +-0.0001 [S1 2019 US p.1513] faces -1 X
+PASS      x of the hub-side face of the plate                      spec       4.3  got     4.3000  +-0.0001 [S1 2019 US p.1513] faces +1 X
+PASS      x of the end of the hub                                  spec        22  got    22.0000  +-0.0001 [S1 2019 US p.1513] faces +1 X
+PASS      flat faces across the axis (x, side)                     spec [(0.0, -1), (4.3, 1), (22.0, 1)]  got [(0.0, -1), (4.3, 1), (22.0, 1)]           [S1 2019 US p.1513]
+PASS      H at the end of the hub (x = L)                          spec        53  got    53.0000  +-0.0001 [S1 2019 US p.1513] hub on the +X side
+PASS      no keyway (S)                                            spec         0  got          0           [S1 2019 US p.1513]
+PASS      no tapped holes (S)                                      spec         0  got          0           [S1 2019 US p.1513]
+GAP       tooth form: seat radius, flank and tip width             spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: not printed; the seat has the printed roller diameter, the flank angle is chosen
+GAP       taper of the tooth tips and round of the hub edge        spec not printed  got          -           [S1 2019 US p.1513] appearance, approximate; never checked: drawn without a size; not modeled
+PASS      number of holes, counted on the page                     spec         1  got          1           [S1 p.1512-1513] pilot bore only
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

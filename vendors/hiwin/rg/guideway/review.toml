@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "11d2c03e735819019eb6d48052e6b84c317edae3"
+date = "2026-12-24"
+commit = "a7203357d673368823df2e15476554977d37bcf6"
 sources_hash = "sha256:8055de943d6a2396fb38cfc14b15b34fb27e8775ca986b94ed2666ff000b3577"
-method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 and 1624. A third reading, by an AI reviewer who made none of those changes, took these three: the features of the letters were written down from the page images of pp.166, 168 and 171 before the data, recipes, reader or checker were opened; the caps and the p.171 end view were then measured on the page vectors, the 56 table cells of p.171 compared with data/rails-bottom.csv, and sizes followed through the tables, recipes and checker by reading them. The other rows and tables keep their verdicts. No geometry was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.166 and 168 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took row 1700 and the changed note of row 1623 and followed the values to the faces by calculation. No model was built. Version 0.2.3 added row 1701 and changed the center-hole text of rows 1605 and 1620: the AI reviewer of the p.168 audit measured the center row on the page vectors, changed data, recipes, reader and checker and recorded row 1701 itself; that change has not been read by anyone else. No geometry was built."
+method = "Two readings on the same day. The first read every row and table against rendered pp.152-157, 160, 161 and 165-170 and found drawn outlines that did not match; they were then corrected. This second reading, by a reviewer who made neither the generator nor those corrections, took the rows changed since the first (1603, 1605, 1615, 1616, 1620, 1621, 1622, 1699): pp.166 and 168 rendered and enlarged, 280 table cells typed from the images and compared by script, and the rail outline, slope and pockets measured from the vector strokes. The other 13 rows and the six other data tables are unchanged since the first reading, checked by script, and keep its verdicts. The second reading changed explanatory text in four rows and one note, no value; that new text has not been read by anyone else. No geometry was built. Version 0.2.0 changed row 1615 and added rows 1623 and 1624. A third reading, by an AI reviewer who made none of those changes, took these three: the features of the letters were written down from the page images of pp.166, 168 and 171 before the data, recipes, reader or checker were opened; the caps and the p.171 end view were then measured on the page vectors, the 56 table cells of p.171 compared with data/rails-bottom.csv, and sizes followed through the tables, recipes and checker by reading them. The other rows and tables keep their verdicts. No geometry was built. A later reading, by an AI reviewer who made neither the generator nor this change, wrote down the sides, letters and center-hole depths from pp.166 and 168 before opening the data, recipe or notes (it had earlier that day compared left and right in the recipes), then took row 1700 and the changed note of row 1623 and followed the values to the faces by calculation. No model was built. Version 0.2.3 added row 1701 and changed the center-hole text of rows 1605 and 1620: the AI reviewer of the p.168 audit measured the center row on the page vectors, changed data, recipes, reader and checker and recorded row 1701 itself; that change has not been read by anyone else. No geometry was built. After new rails got whole end holes, a further AI reviewer, who did not make that change, read pp.165, 166 and 171 again, worked out the number of holes from the printed L, P and hole diameter before opening the reader, corrected five hole counts and extended the note of row 1608; the rail holes of all other codes were compared by script. No geometry was built."
 
 [[row]]
 id = 1600
@@ -49,7 +49,7 @@ note = "p.166 and p.168 rail columns: WR, HR, D, h, d and bolt of all eight size
 [[row]]
 id = 1608
 verdict = "agree"
-note = "p.165 Table 2-9-29: P and Es of all eight sizes; all 73 printed standard and maximum standard lengths satisfy L = (n - 1)P + 2E. The text caps E at P/2 for nonstandard lengths and prints no minimum."
+note = "p.165 Table 2-9-29: P and Es of all eight sizes; all 73 printed standard and maximum standard lengths satisfy L = (n - 1)P + 2E. The text caps E at P/2 for nonstandard lengths and prints no minimum. Read again on p.165 for the whole end holes: no smallest E is printed in the text, the table, its notes or the figure, and the cap of P/2 is printed for non-standard lengths only. The standard lengths have E 20 (sizes 15 to 35), 22.5, 30 and 35; for sizes 15, 20 and 25 that is above P/2 = 15. Worked out by hand from the printed values, holes and E: RGR25 with 600 mm 20 and 15, 611 mm 20 and 20.5, 612 mm 21 and 6, 995 mm 33 and 17.5, 1000 mm (standard) 33 and 20, 1001 mm 33 and 20.5; RGR65 with 100 mm one hole only, two would have E 12.5 against D/2 = 13, and 102 mm 2 and 13.5. Every counterbore is whole, the closest 0.5 mm from the end (612 and 102 mm). src/catalogue.py gives the same and refuses the 100 mm rail. The note on a rail with one hole fewer quotes p.165 correctly. Open: a length that fits the standard E but is not in its size's column of the table (RGR15R1000, RGR25T100) gets that E of 20, above P/2 and without a note; with the most whole holes RGR15R1000 would have 34 and RGR25T100 4, both with E 5. Their hole counts below keep the standard E."
 
 [[row]]
 id = 1609
@@ -130,3 +130,474 @@ note = "pp.166 and 168 front views seen from the grease nipple end: the right ou
 id = 1701
 verdict = "corrected"
 note = "p.168 front view: under the center thread a 14 mm bore runs into the rail channel; the thread ends 5.8 mm down at size 35. Versions up to 0.2.2 cut the thread down to the channel, deeper than drawn. Scaled for the other sizes by the smallest of the printed heights. Second, independent AI reading of p.168 and its vector strokes, taken before looking at the correction: thread end at the mouth of the lower chamfer 5.469 pt down, the wider bore 13.2 pt open into the channel, size 35 scale; smallest scaling per size 2.320 (H2), 1.980, 2.762, 3.361 (H3), 5.800 (H1), 6.445 (H2 and H3), 7.734 (H2), 6.906 (H3), rounded down 2.3, 1.9, 2.7, 3.3, 5.8, 6.4, 7.7 and 6.9: all eight agree. Model, not_guaranteed and checker say the same."
+
+[[holes]]
+codes = '(?:RGH15CA|RGH15CA\+DD|RGH15CA\+KK|RGH15CA\+ZZ|RGH20CA|RGH20CA\+DD|RGH20CA\+KK|RGH20CA\+ZZ|RGH20HA|RGH20HA\+DD|RGH20HA\+KK|RGH20HA\+ZZ|RGH25CA|RGH25CA\+DD|RGH25CA\+DD/E2|RGH25CA\+E2|RGH25CA\+KK|RGH25CA\+ZZ|RGH25CAZ0H\+DD/E2|RGH25CAZ0H\+E2|RGH25CAZAP\+DD/E2|RGH25CAZAP\+E2|RGH25HA|RGH25HA\+DD|RGH25HA\+KK|RGH25HA\+ZZ|RGH30CA|RGH30CA\+DD|RGH30CA\+KK|RGH30CA\+ZZ|RGH30HA|RGH30HA\+DD|RGH30HA\+KK|RGH30HA\+ZZ|RGH35CA|RGH35CA\+DD|RGH35CA\+KK|RGH35CA\+ZZ|RGH35HA|RGH35HA\+DD|RGH35HA\+KK|RGH35HA\+ZZ|RGH45CA|RGH45CA\+DD|RGH45CA\+KK|RGH45CA\+ZZ|RGH45HA|RGH45HA\+DD|RGH45HA\+KK|RGH45HA\+ZZ|RGH55CA|RGH55CA\+DD|RGH55CA\+KK|RGH55CA\+ZZ|RGH55HA|RGH55HA\+DD|RGH55HA\+KK|RGH55HA\+ZZ|RGH65CA|RGH65CA\+DD|RGH65CA\+KK|RGH65CA\+ZZ|RGH65HA|RGH65HA\+DD|RGH65HA\+KK|RGH65HA\+ZZ)'
+holes = 12
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "block only: 6 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGH15CA1R340ZAP|RGH20CA1R340ZAP\+ZZ)'
+holes = 23
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 11 mounting holes (L 340, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH15CA3R340ZAP'
+holes = 47
+not_modeled = 6
+source = "S17"
+page = "166"
+note = "one rail with 11 mounting holes (L 340, P 30, E 20, standard E) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGH20CA3T1000ZAP|RGH20CA3T1000ZAP\+KK|RGH20HA3R1000ZAHV|RGH25CA3R1000ZBPII)'
+holes = 69
+not_modeled = 6
+source = "S17"
+page = "166"
+note = "one rail with 33 mounting holes (L 1000, P 30, E 20, standard E) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH20HA2R1000ZAH'
+holes = 57
+not_modeled = 4
+source = "S17"
+page = "166"
+note = "one rail with 33 mounting holes (L 1000, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA1R1035\.5Z0\+ZZ/E2\+RC'
+holes = 47
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 35 mounting holes (L 1035.5, P 30, E 7.75, equal ends, E<=P/2) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA1R1063\.5Z0UPIV\+ZZ/E2\+RC'
+holes = 48
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 36 mounting holes (L 1063.5, P 30, E 6.75, equal ends, E<=P/2) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA1R1105\.5ZB\+KK/E2\+RC'
+holes = 49
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 37 mounting holes (L 1105.5, P 30, E 12.75, equal ends, E<=P/2) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA1R160'
+holes = 17
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 5 mounting holes (L 160, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA1R4000'
+holes = 145
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGH25CA1R640Z0H|RGH25CA1T640ZAP)'
+holes = 33
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 21 mounting holes (L 640, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA2R1007\.5Z0HII\+ZZ/E2\+RC'
+holes = 58
+not_modeled = 4
+source = "S17"
+page = "166"
+note = "one rail with 34 mounting holes (L 1007.5, P 30, E 8.75, equal ends, E<=P/2) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA2R1077\.5ZBHII\+KK/E2\+RC'
+holes = 60
+not_modeled = 4
+source = "S17"
+page = "166"
+note = "one rail with 36 mounting holes (L 1077.5, P 30, E 13.75, equal ends, E<=P/2) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA3R1049\.5ZBPII\+KK/E2\+RC'
+holes = 71
+not_modeled = 6
+source = "S17"
+page = "166"
+note = "one rail with 35 mounting holes (L 1049.5, P 30, E 14.75, equal ends, E<=P/2) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA3R1119\.5Z0PII\+ZZ/E2\+RC'
+holes = 73
+not_modeled = 6
+source = "S17"
+page = "166"
+note = "one rail with 37 mounting holes (L 1119.5, P 30, counterbore D 11 (p.166): the most would be 38 holes, 37 x 30 = 1110, E (1119.5 - 1110)/2 = 4.75, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 37 holes, 36 x 30 = 1080, E (1119.5 - 1080)/2 = 19.75, end holes whole) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA4R1021\.5ZBSPIII\+KK/E2\+RC'
+holes = 82
+not_modeled = 8
+source = "S17"
+page = "166"
+note = "one rail with 34 mounting holes (L 1021.5, P 30, counterbore D 11 (p.166): the most would be 35 holes, 34 x 30 = 1020, E (1021.5 - 1020)/2 = 0.75, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 34 holes, 33 x 30 = 990, E (1021.5 - 990)/2 = 15.75, end holes whole) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA4R1091\.5Z0SPIV\+ZZ/E2\+RC'
+holes = 85
+not_modeled = 8
+source = "S17"
+page = "166"
+note = "one rail with 37 mounting holes (L 1091.5, P 30, E 5.75, equal ends, E<=P/2) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH25CA4R4000ZAP'
+holes = 181
+not_modeled = 8
+source = "S17"
+page = "166"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH30HA1R1000ZBP'
+holes = 37
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 25 mounting holes (L 1000, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH30HA4R2000ZBPX'
+holes = 98
+not_modeled = 8
+source = "S17"
+page = "166"
+note = "one rail with 50 mounting holes (L 2000, P 40, E 20, standard E) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH35CA2R840ZAUP'
+holes = 45
+not_modeled = 4
+source = "S17"
+page = "166"
+note = "one rail with 21 mounting holes (L 840, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH45CA1R570ZAP\+KK/E2\+RC'
+holes = 23
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 11 mounting holes (L 570, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH45CA4R1500ZBP'
+holes = 77
+not_modeled = 8
+source = "S17"
+page = "166"
+note = "one rail with 29 mounting holes (L 1500, P 52.5, E 15, equal ends, E<=P/2) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH45HA1R885ZBSP'
+holes = 29
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 17 mounting holes (L 885, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGH55CA1R780ZAP'
+holes = 25
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 13 mounting holes (L 780, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGH65HA1R1270ZAP|RGH65HA1T1270ZAP)'
+holes = 29
+not_modeled = 2
+source = "S17"
+page = "166"
+note = "one rail with 17 mounting holes (L 1270, P 75, E 35, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGR15R1000|RGR20R1000|RGR25R1000)'
+holes = 33
+source = "S17"
+page = "165"
+note = "rail only: 33 mounting holes (L 1000, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:RGR15R160|RGR15T160)'
+holes = 5
+source = "S17"
+page = "165"
+note = "rail only: 5 mounting holes (L 160, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:RGR20R640H\+RC|RGR20T640|RGR25T640)'
+holes = 21
+source = "S17"
+page = "165"
+note = "rail only: 21 mounting holes (L 640, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:RGR25R100|RGR25T100)'
+holes = 3
+source = "S17"
+page = "165"
+note = "rail only: 3 mounting holes (L 100, P 30, E 20, standard E)"
+
+[[holes]]
+codes = 'RGR25R1010'
+holes = 34
+source = "S17"
+page = "165"
+note = "rail only: 34 mounting holes (L 1010, P 30, E 10, equal ends, E<=P/2)"
+
+[[holes]]
+codes = '(?:RGR25R4000|RGR25T4000)'
+holes = 133
+source = "S17"
+page = "165"
+note = "rail only: 133 mounting holes (L 4000, P 30, E 20, standard E)"
+
+[[holes]]
+codes = 'RGR25R990'
+holes = 33
+source = "S17"
+page = "165"
+note = "rail only: 33 mounting holes (L 990, P 30, E 15, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'RGR25R995'
+holes = 33
+source = "S17"
+page = "165"
+note = "rail only: 33 mounting holes (L 995, P 30, counterbore D 11 (p.166): the most would be 34 holes, 33 x 30 = 990, E (995 - 990)/2 = 2.5, less than D/2 = 5.5, so the end holes would be open at the end faces; one fewer: 33 holes, 32 x 30 = 960, E (995 - 960)/2 = 17.5, end holes whole)"
+
+[[holes]]
+codes = '(?:RGR30R1000|RGR30T1000|RGR35R1000|RGR35R1000H|RGR35T1000H)'
+holes = 25
+source = "S17"
+page = "165"
+note = "rail only: 25 mounting holes (L 1000, P 40, E 20, standard E)"
+
+[[holes]]
+codes = 'RGR30R1020'
+holes = 26
+source = "S17"
+page = "165"
+note = "rail only: 26 mounting holes (L 1020, P 40, E 10, equal ends, E<=P/2)"
+
+[[holes]]
+codes = 'RGR45R1000'
+holes = 19
+source = "S17"
+page = "165"
+note = "rail only: 19 mounting holes (L 1000, P 52.5, counterbore D 20 (p.166): the most would be 20 holes, 19 x 52.5 = 997.5, E (1000 - 997.5)/2 = 1.25, less than D/2 = 10, so the end holes would be open at the end faces; one fewer: 19 holes, 18 x 52.5 = 945, E (1000 - 945)/2 = 27.5, end holes whole)"
+
+[[holes]]
+codes = '(?:RGR45R3982\.5|RGR45T3982\.5)'
+holes = 76
+source = "S17"
+page = "165"
+note = "rail only: 76 mounting holes (L 3982.5, P 52.5, E 22.5, standard E)"
+
+[[holes]]
+codes = 'RGR45R570P'
+holes = 11
+source = "S17"
+page = "165"
+note = "rail only: 11 mounting holes (L 570, P 52.5, E 22.5, standard E)"
+
+[[holes]]
+codes = 'RGR55R1000'
+holes = 17
+source = "S17"
+page = "165"
+note = "rail only: 17 mounting holes (L 1000, P 60, E 20, equal ends, E<=P/2)"
+
+[[holes]]
+codes = '(?:RGR55R780|RGR55T780)'
+holes = 13
+source = "S17"
+page = "165"
+note = "rail only: 13 mounting holes (L 780, P 60, E 30, standard E)"
+
+[[holes]]
+codes = 'RGR65R1000'
+holes = 13
+source = "S17"
+page = "165"
+note = "rail only: 13 mounting holes (L 1000, P 75, counterbore D 26 (p.166): the most would be 14 holes, 13 x 75 = 975, E (1000 - 975)/2 = 12.5, less than D/2 = 13, so the end holes would be open at the end faces; one fewer: 13 holes, 12 x 75 = 900, E (1000 - 900)/2 = 50, end holes whole)"
+
+[[holes]]
+codes = '(?:RGR65R1270P|RGR65T1270P)'
+holes = 17
+source = "S17"
+page = "165"
+note = "rail only: 17 mounting holes (L 1270, P 75, E 35, standard E)"
+
+[[holes]]
+codes = '(?:RGW15CC|RGW15CC\+DD|RGW15CC\+KK|RGW15CC\+ZZ|RGW20CC|RGW20CC\+DD|RGW20CC\+KK|RGW20CC\+ZZ|RGW20HC|RGW20HC\+DD|RGW20HC\+KK|RGW20HC\+ZZ|RGW25CC|RGW25CC\+DD|RGW25CC\+KK|RGW25CC\+ZZ|RGW25HC|RGW25HC\+DD|RGW25HC\+KK|RGW25HC\+ZZ|RGW30CC|RGW30CC\+DD|RGW30CC\+KK|RGW30CC\+ZZ|RGW30HC|RGW30HC\+DD|RGW30HC\+KK|RGW30HC\+ZZ|RGW35CC|RGW35CC\+DD|RGW35CC\+KK|RGW35CC\+ZZ|RGW35HC|RGW35HC\+DD|RGW35HC\+KK|RGW35HC\+ZZ|RGW45CC|RGW45CC\+DD|RGW45CC\+KK|RGW45CC\+ZZ|RGW45HC|RGW45HC\+DD|RGW45HC\+KK|RGW45HC\+ZZ|RGW55CC|RGW55CC\+DD|RGW55CC\+KK|RGW55CC\+ZZ|RGW55HC|RGW55HC\+DD|RGW55HC\+KK|RGW55HC\+ZZ|RGW65CC|RGW65CC\+DD|RGW65CC\+KK|RGW65CC\+ZZ|RGW65HC|RGW65HC\+DD|RGW65HC\+KK|RGW65HC\+ZZ)'
+holes = 12
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "block only: 6 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = '(?:RGW15CC1R160ZAP|RGW15CC1T160ZAP|RGW25CC1R160)'
+holes = 17
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 5 mounting holes (L 160, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW20HC2R820ZBP'
+holes = 51
+not_modeled = 4
+source = "S17"
+page = "168"
+note = "one rail with 27 mounting holes (L 820, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW25CC1R4000'
+holes = 145
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW25CC1R640ZAP\+DD'
+holes = 33
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 21 mounting holes (L 640, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW25CC2R640ZAH'
+holes = 45
+not_modeled = 4
+source = "S17"
+page = "168"
+note = "one rail with 21 mounting holes (L 640, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW25CC3R1000ZAPII'
+holes = 69
+not_modeled = 6
+source = "S17"
+page = "168"
+note = "one rail with 33 mounting holes (L 1000, P 30, E 20, standard E) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW30HC1R760ZAP'
+holes = 31
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 19 mounting holes (L 760, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW35CC1R840ZAP'
+holes = 33
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 21 mounting holes (L 840, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW35CC2R400'
+holes = 34
+not_modeled = 4
+source = "S17"
+page = "168"
+note = "one rail with 10 mounting holes (L 400, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW35CC2T1000ZAP'
+holes = 49
+not_modeled = 4
+source = "S17"
+page = "168"
+note = "one rail with 25 mounting holes (L 1000, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW35CC3R1000ZAP\+DD'
+holes = 61
+not_modeled = 6
+source = "S17"
+page = "168"
+note = "one rail with 25 mounting holes (L 1000, P 40, E 20, standard E) plus 3 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW45CC4T1500ZBP'
+holes = 77
+not_modeled = 8
+source = "S17"
+page = "168"
+note = "one rail with 29 mounting holes (L 1500, P 52.5, E 15, equal ends, E<=P/2) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW45HC1R1200ZAP'
+holes = 35
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 23 mounting holes (L 1200, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW55CC1R780ZAP'
+holes = 25
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 13 mounting holes (L 780, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW65HC1R1270ZAP'
+holes = 29
+not_modeled = 2
+source = "S17"
+page = "168"
+note = "one rail with 17 mounting holes (L 1270, P 75, E 35, standard E) plus 1 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW65HC4R1270ZAP'
+holes = 65
+not_modeled = 8
+source = "S17"
+page = "168"
+note = "one rail with 17 mounting holes (L 1270, P 75, E 35, standard E) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'RGW65HC4R2000ZBP'
+holes = 75
+not_modeled = 8
+source = "S17"
+page = "168"
+note = "one rail with 27 mounting holes (L 2000, P 75, E 25, equal ends, E<=P/2) plus 4 block(s) x 6; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.158; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown"

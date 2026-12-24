@@ -1,6 +1,6 @@
 # HIWIN RG roller type linear guideway
 
-`hiwin.rg.guideway` 0.2.2 builds catalog envelope models of RGR rails
+`hiwin.rg.guideway` 0.3.0 builds catalog envelope models of RGR rails
 (mounted from the top, R, or from the bottom, T),
 RGH-CA/HA square blocks and RGW-CC/HC flange blocks, alone or on a rail.
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), pp.152-171.
@@ -12,7 +12,11 @@ by a person. Not made, endorsed or checked by HIWIN.
 All 30 printed block rows and SS (default), ZZ, DD and KK lengths are
 represented by 120 configuration rows. Rail lengths span 100-4000 mm;
 nonstandard end distances follow p.165 (decimal lengths such as 3,982.5 mm
-stay). Assemblies support 1, 2, 3 and 4 blocks per rail. The ordered blocks,
+stay). Where the pitch would put an end hole into the end face (RGR25R995: 34
+holes, E 2.5 mm, counterbore 11 mm), a new rail gets one hole fewer (33 holes,
+E 17.5 mm) and its note says that E is above the P/2 of p.165. Rails already in
+a design keep their holes. RGR65 rails up to 101 mm are refused: they have no room for
+two whole holes from the top. Assemblies support 1, 2, 3 and 4 blocks per rail. The ordered blocks,
 the gap between them (the grease fitting length G plus 5 mm, so a fitting never
 reaches the next block) and a fitting G beyond each outer block must fit the
 rail, or the code is refused. E2, RC, preload, precision and matched-rail
@@ -52,6 +56,9 @@ depth l.
 End cap details, grease fitting shapes, port diameters and
 depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
+
+The two end-face lube ports are not cut as bores. The grease nipple fits at either end of the block (p.158); pp.166, 168 and 169 draw it at one end only. Side lube ports are cut on one side face only, the one the page draws.
+Drawn on pp.166-170 without a size and not modeled: the shallow recesses along the top face of the block, the two cross-recessed screws and the two small round marks above them on each end face, the slot low in each side of the end caps, and the tap drill with its point below the threads of RGH blocks.
 
 ## Shapes read from the drawings
 

@@ -154,4 +154,5 @@ PASS      Block 2 mounting depth l                                          spec
 PASS      Block 2 mounting depth l bore 2                                   spec         9  got     9.0000  +-0.005  [S15 p.57 table (1) EGH-SA/CA]
 GAP       Block mass kg (model steel volume mm3 shown)                      spec      0.25  got 34232.8713           [S15 p.57 table (1) EGH-SA/CA Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
 GAP       Block 2 mass kg (model steel volume mm3 shown)                    spec      0.25  got 34232.8713           [S15 p.57 table (1) EGH-SA/CA Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-152/152 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                              spec        20  got          -           [S15 p.57] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+152/152 passed, 4 declared gaps (GAP rows: shown, not counted)

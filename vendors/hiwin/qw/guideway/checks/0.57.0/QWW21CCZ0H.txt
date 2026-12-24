@@ -65,4 +65,5 @@ GAP       Tmax                                                      spec       4
 GAP       t1                                                        spec         2  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       t2                                                        spec         1  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       maximum protection projection length                      spec        63  got          -           [S126 p.126] DECLARED GAP: screw and lip projection not modeled
-56/56 passed, 10 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec        12  got         12           [S130 p.130] the page shows 14, 2 of them not modeled: block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image
+57/57 passed, 10 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+relief_depth,2,depth of the relief in the mounting face of the cast types,S1,2250,labelled
+head_depth,2,depth of the counterbore J of the cast types; printed in parentheses,S1,2250,labelled
+corner_c,1,C1 on the four corners of the flange outline A x B; slotted and compact types,S1,2250,labelled

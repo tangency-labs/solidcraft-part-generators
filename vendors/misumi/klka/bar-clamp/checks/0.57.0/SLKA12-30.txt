@@ -1,0 +1,44 @@
+== SLKA12-30
+PASS      closed bodies                                     spec      Main  got       Main           [S1 2019 US p.2274]
+PASS      E bore axis to the slit side face, -X             spec     -14.5  got   -14.5000  +-0.005  [S1 2019 US p.2274]
+PASS      A + P bore axis to the free end, +X               spec        41  got    41.0000  +-0.005  [S1 2019 US p.2274]
+PASS      B width, -Y face                                  spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.2274]
+PASS      B width, +Y face                                  spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.2274]
+PASS      B height, -Z face                                 spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.2274]
+PASS      B height, +Z face                                 spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.2274]
+PASS      D bore along Y through the origin                 spec        12  got    12.0000  +-0.005  [S1 2019 US p.2274]
+PASS      cylinders along Y                                 spec         1  got          1           [S1 2019 US p.2274]
+PASS      D1 outside of the arm                             spec        12  got    12.0000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: H from the bore axis, slit side, -X        spec       yes  got        yes           [S1 2019 US p.2274] tap, clearance hole and counterbore on one axis
+PASS      screw: d clearance hole                           spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: d1 counterbore                             spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: Z counterbore depth from the top face, +Z  spec     28.27  got    28.2743  +-0.02   [S1 2019 US p.2274] floor area at B / 2 - Z
+PASS      screw: M                                          spec        M4  got         M4           [S1 2019 US p.2274]
+PASS      screw: thread starts at the lower slit face       spec        -1  got    -1.0000  +-0.01   [S1 2019 US p.2274]
+PASS      screw: thread runs out at the bottom face, -Z     spec      -7.5  got    -7.5000  +-0.01   [S1 2019 US p.2274]
+PASS      threads in all                                    spec         1  got          1           [S1 2019 US p.2274]
+PASS      cylinders along Z                                 spec         3  got          3           [S1 2019 US p.2274]
+PASS      A shoulder on the arm side, +X                    spec     126.5  got   126.4797  +-0.02   [S1 2019 US p.2274] derived from B and the arm where it meets the block
+PASS      P free end face, sharp                            spec     113.1  got   113.0973  +-0.02   [S1 2019 US p.2274]
+PASS      W slit open at the slit side face, -X             spec       195  got   195.0000  +-0.02   [S1 2019 US p.2274] derived from B and W
+PASS      W upper slit face, half of it above the axis      spec     112.9  got   112.8545  +-0.02   [S1 2019 US p.2274] derived, less the clearance hole
+PASS      W lower slit face, half of it below the axis      spec     120.2  got   120.2058  +-0.02   [S1 2019 US p.2274] derived, less the tap
+PASS      top face area, +Z                                 spec     338.3  got   338.3214  +-0.02   [S1 2019 US p.2274] derived from A, E, B and d1
+PASS      bottom face area, -Z                              spec     373.9  got   373.9470  +-0.02   [S1 2019 US p.2274] derived from A, E, B and the tap
+PASS      side face area, -Y                                spec     252.3  got   252.3469  +-0.02   [S1 2019 US p.2274] derived from A, E, B, D and W
+PASS      side face area, +Y                                spec     252.3  got   252.3469  +-0.02   [S1 2019 US p.2274] derived from A, E, B, D and W
+PASS      volume                                            spec      6894  got  6894.3918  +-0.0689439 [S1 2019 US p.2274] derived from the printed letters: no other material or cut
+GAP       groove width at the shoulder                      spec       0.8  got     0.8000           [S1 2019 US p.2274] DECLARED GAP: drawn without a number, scaled from the drawing; never checked
+GAP       groove depth at the shoulder                      spec       0.4  got     0.4000           [S1 2019 US p.2274] DECLARED GAP: drawn without a number, scaled from the drawing; never checked
+GAP       tap drill of M4                                   spec       3.3  got     3.3000           [S1 2019 US p.2274, S2 p.2409] DECLARED GAP: not printed: thread size less the coarse pitch; never checked
+GAP       D tolerance H7                                    spec +0.018/0 mm, before the slit is cut  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       D1 tolerance g6                                   spec -0.006/-0.017 mm  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       A tolerance                                       spec  +-0.2 mm  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       arm perpendicular to the bore                     spec   0.05 mm  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       center hole at the free end                       spec may remain from 50 mm on  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface roughness                                 spec 1.6 / 6.3  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       material                                          spec 304 stainless steel  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface treatment                                 spec none printed  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       included screws                                   spec 1 x CB4-10  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+PASS      number of holes, counted on the page              spec         3  got          3           [S1 p.2274] the slit clamp bore and one clamp screw: counterbored hole and tapped hole in two walls; the optional centering hole in the arm end is not drawn
+30/30 passed, 12 declared gaps (GAP rows: shown, not counted)

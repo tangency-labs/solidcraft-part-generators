@@ -30,3 +30,10 @@ note = "p.1430: chloroprene rubber for back and tooth rubber, glass fiber cord, 
 id = 5
 verdict = "agree"
 note = "Appearance: the drawing shows teeth and the photo a loop; the straight strip is stated as a simplification in the row and in data/appearance.csv."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "1430"
+note = "belt without holes"

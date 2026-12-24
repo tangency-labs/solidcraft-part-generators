@@ -1,0 +1,120 @@
+[meta]
+clean_room = "Public MISUMI US catalog page only. No CAD, vendor images, logos or copied catalog text."
+edition_note = "2019 US is authoritative. No older or other-region source used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: Blind Brackets, Post-Assembly Insertion Blind Brackets and Free Angle Brackets for HFS5"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2704_001.pdf"
+sha256 = "b01dc49d38b689e6ed332d86d54f4227e73f795f778a71b3dbb1b69448f356dd"
+pages = "2704 (left half of the file) and 2705 (right half); PDF page index 0"
+
+[[dimension]]
+id = 1
+item = "Types, materials, surface treatments, masses, allowable loads and included screws"
+value = ""
+source = ["S1"]
+source_text = "drawing table"
+page = "2019 US p.2704 and 2705 tables"
+status = "published"
+note = "data/types.csv; types on the page that are not made, with the reason, in data/not-offered.csv"
+
+[[dimension]]
+id = 2
+item = "HBLBS5/SHBLBS5: legs 23, hole 15 from the heel on each leg, width 10, tongue 5.9 (2.95 each side of the center), thickness 5.5, 2-M4"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2019 US p.2704 Blind Brackets drawing"
+status = "labelled"
+note = "data/blind.csv row short and data/blind-thickness.csv row short"
+
+[[dimension]]
+id = 3
+item = "HBLBSL5/SHBLBSL5: legs 33, holes 15 and 15+10 from the heel on each leg, width 10, tongue 5.9, 4-M4"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2019 US p.2704 Long Type drawing"
+status = "labelled"
+note = "data/blind.csv row long"
+
+[[dimension]]
+id = 4
+item = "Blind brackets: tongue depth 1.6 (1.7 on the long type) of each tongue, inner radius 2.1 and 0.7, side flange length 15.3 and 25.3 from the leg end. Smallest value over the printed leg lengths (23, or 33, 15 and 10) of the same figure, which run along the measured axes, rounded down to 0.1"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "2019 US p.2704 both blind bracket drawings"
+status = "measured"
+note = "data/blind-scaled.csv"
+
+[[dimension]]
+id = 5
+item = "HBLBSL5: thickness 4.9, not printed on the long type drawing; scaled against its 33, 15 and 10"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "2019 US p.2704 Long Type drawing"
+status = "measured"
+note = "data/blind-thickness.csv row long"
+
+[[dimension]]
+id = 6
+item = "HBLPBS5: legs 23, holes 15, width 9 (4.5 to the hole), neck 5.5 wide up to 6 from the heel, sheet 2.3, 2-M4"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2019 US p.2704 Sheet Metal drawing"
+status = "labelled"
+note = "data/sheet.csv"
+
+[[dimension]]
+id = 7
+item = "HBLPBS5: bend radii 0.9 outside and 0.5 inside"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "2019 US p.2704 Sheet Metal drawing"
+status = "measured"
+note = "data/sheet-scaled.csv"
+
+[[dimension]]
+id = 8
+item = "HABLBS5 body: legs 27, width 6, end thickness 2, step block 5.8 high and 5.8 from the heel, 15 from each leg end, R1 inside and outside"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2019 US p.2704 HABLBS5 drawing"
+status = "labelled"
+note = "data/post.csv"
+
+[[dimension]]
+id = 9
+item = "HABLBS5 nuts: 7.8 wide, 5.8 top width, 15 long, 3 high, shoulder at 1.6, M4"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2019 US p.2704 HABLBS5 nut views"
+status = "labelled"
+note = "data/post.csv"
+
+[[dimension]]
+id = 10
+item = "HABLBS5: step slants 0.9, nut lower width 5.7 and nut chamfer 0.9"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "2019 US p.2704 HABLBS5 drawing"
+status = "measured"
+note = "data/post-scaled.csv"
+
+[[dimension]]
+id = 11
+item = "Not given by the page: tap drill 3.3, places of the loose nuts"
+value = ""
+source = ["S1"]
+source_text = "not on the page; chosen"
+page = "2019 US p.2704 and 2705"
+status = "approximate"
+note = "data/chosen.csv"

@@ -1,0 +1,33 @@
+== QEH35CA3R1000ZAP
+PASS      rail_length                                                      spec      1000  got  1000.0000  +-0.005  [S109 p.109]
+PASS      H                                                                spec        48  got    48.0000  +-0.005  [S116 p.116]
+PASS      H1                                                               spec        11  got    11.0000  +-0.005  [S116 p.116]
+PASS      WR                                                               spec        34  got    34.0000  +-0.005  [S116 p.116]
+PASS      HR                                                               spec      27.5  got    27.5000  +-0.005  [S116 p.116]
+PASS      D                                                                spec        14  got    14.0000  +-0.005  [S116 p.116]
+PASS      h                                                                spec        12  got    12.0000  +-0.005  [S116 p.116]
+PASS      d                                                                spec         9  got     9.0000  +-0.005  [S116 p.116]
+PASS      P                                                                spec        80  got    80.0000  +-0.005  [S116 p.116]
+PASS      E                                                                spec        20  got    20.0000  +-0.005  [S056 p.56]
+PASS      K2                                                               spec      6.25  got     6.2500  +-0.005  [S116 p.116]
+PASS      G                                                                spec        12  got    12.0000  +-0.005  [S116 p.116]
+PASS      H2                                                               spec       8.5  got     8.5000  +-0.005  [S116 p.116]
+PASS      H3                                                               spec       8.5  got     8.5000  +-0.005  [S116 p.116]
+GAP       rail_kg_m                                                        spec      6.14  got          -           [S116 p.116] DECLARED GAP: no cited material density.
+PASS      L1                                                               spec        83  got    83.0000  +-0.005  [S116 p.116]
+PASS      L                                                                spec       108  got   108.0000  +-0.005  [S114 p.114]
+PASS      L_max                                                            spec       112  got   112.0000  +-0.005  [S114 p.114]
+PASS      K1                                                               spec      21.3  got    21.3000  +-0.005  [S116 p.116]
+PASS      C                                                                spec        50  got    50.0000  +-0.005  [S116 p.116]
+PASS      N                                                                spec        18  got    18.0000  +-0.005  [S116 p.116]
+PASS      W                                                                spec        70  got    70.0000  +-0.005  [S116 p.116]
+PASS      B                                                                spec        50  got    50.0000  +-0.005  [S116 p.116]
+PASS      B1                                                               spec        10  got    10.0000  +-0.005  [S116 p.116]
+PASS      hole_d                                                           spec         8  got     8.0000  +-0.005  [S116 p.116]
+PASS      hole_depth                                                       spec        12  got    12.0000  +-0.005  [S116 p.116]
+PASS      T                                                                spec        10  got    10.0000  +-0.005  [S116 p.116] Left side seen from the grease nipple end (-X).
+GAP       block_kg                                                         spec      1.19  got          -           [S116 p.116] DECLARED GAP: no cited material density.
+PASS      side step depth, left side seen from the grease nipple end (-X)  spec       0.3  got     0.3000  +-0.005  [G99TE24-2410 pp.116-118, drawn-only]
+PASS      steps on the right side seen from the nipple end (+X)            spec         0  got          0           [G99TE24-2410 pp.116-118]
+PASS      number of holes, counted on the page                             spec        49  got         49           [S116 p.116] one rail with 13 mounting holes (L 1000, P 80, E 20, standard E) plus 3 block(s) x 4; plus per block 8 lube ports (2 in the top, 2 in each side face, 2 in the end faces under nipple and plug); the page draws one side face: the ports of the other face are counted as its mirror image; the open port in the end face is drawn in the M_R sketches of pp.116-118, at height H2
+29/29 passed, 2 declared gaps (GAP rows: shown, not counted)

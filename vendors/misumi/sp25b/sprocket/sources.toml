@@ -1,0 +1,139 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public MISUMI 2019 US catalog pages only; no CAD, logos or photos, nothing compared against MISUMI CAD, and no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d400d5601e56ba82932828d75e08d1193ce6a74b5569cffd590dedb14c181809"
+catalogue = "MISUMI FA catalog 2019 US: Sprockets / Chains, 25B Series and 35B Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1512.pdf"
+pages = "1512 (25B, left page of the PDF) and 1513 (35B, right page); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Dp, Do, H, L, script l and mass by type and number of teeth: SP25B 19 rows, SSP25B 14, SP35B 26, BSP35B 26, SSP35B 17"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1512 and 1513 size tables"
+status = "published"
+note = "data/sizes.csv; H, L, l and mass are merged cells, read by their ruled lines."
+
+[[dimension]]
+id = 2
+item = "Groove diameter GD for 9 to 13 teeth of the 35B types; a dash from 14 teeth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1513 size table, column GD, and the note on 13 teeth or less"
+status = "published"
+note = "data/sizes.csv GD, empty where the page prints a dash. The asterisks before H of BSP35B with 9 to 13 teeth have no footnote of their own; they mark the grooved sizes."
+
+[[dimension]]
+id = 3
+item = "Pilot bore S and the bores offered as N, by type and number of teeth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1512 and 1513 size tables, shaft bore columns and Available Types"
+status = "published"
+note = "data/sizes.csv s_bore and n_bores; empty s_bore = not offered. in_stock is the middle column of Available Types (SP35B36: an empty cell); a dash there still leaves the dot under N Spec. (Other than In Stock), so every listed bore is offered."
+
+[[dimension]]
+id = 4
+item = "Keyway b2 x t2 and set screw M by shaft bore: 10; 10K and 12; 14 to 17; 18 to 22; 24 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1512 and 1513 Shaft Bore Specifications"
+status = "published"
+note = "data/bores.csv, one row per bore of the size tables. 10K is a 10 mm bore with the 4 x 1.8 keyway (note on p.1513)."
+
+[[dimension]]
+id = 5
+item = "17 teeth with the 25 mm bore take M6 instead of M8"
+value = "6"
+source = ["S1"]
+source_text = "printed note"
+page = "1513 note below the size table; an asterisk at the bore 25 of BSP35B17"
+status = "published"
+note = "data/bore_exceptions.csv. The note names no type, so it holds for SP35B and BSP35B; SSP35B17 has no 25 mm bore."
+
+[[dimension]]
+id = 6
+item = "Width of the toothed plate 2.8 (25B) and 4.3 (35B); groove width 4.4 (35B); chain pitch 6.35 and 9.525 and roller diameter 3.3 and 5.08"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1512 and 1513 sprocket drawings and chain drawings"
+status = "labelled"
+note = "data/series.csv. The pitch is not used by the model; the tests compare Dp with it."
+
+[[dimension]]
+id = 7
+item = "Two tapped holes 120 degrees apart, one over the keyway, script l from the end of the hub"
+value = "120"
+source = ["S1"]
+source_text = "drawing label"
+page = "1512 and 1513 section and detail N"
+status = "labelled"
+note = "data/drawing.csv tap_angle. The section of the 25B drawing prints a capital L at the tapped hole; the table column is the script l. The detail shows the hub alone and names no viewing end, so the side the angle turns to is chosen and not verified."
+
+[[dimension]]
+id = 8
+item = "Offset between tooth tip and keyway: within 0.5 mm"
+value = "0.5"
+source = ["S1"]
+source_text = "printed note"
+page = "1512 and 1513 note beside the drawings"
+status = "published"
+note = "data/drawing.csv tip_offset; drawn at 0."
+
+[[dimension]]
+id = 9
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1512 and 1513 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 10
+item = "Declared conflict: Dp of 9 teeth is 27.5 for SP35B and 27.85 for BSP35B"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1513 size table"
+status = "published"
+note = "data/conflicts.csv. The pitch 9.525 gives 9.525 / sin(20 degrees) = 27.85 and every other row follows that relation, so 27.5 is a misprint. Both are made with 27.85; nothing else in the row depends on Dp."
+
+[[dimension]]
+id = 11
+item = "Bore of the tapped holes: tap drill, nominal less coarse pitch, M4 to M8; 4.8 for M6 with a 5 mm keyway"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; the page prints no tap drill. 6K5 is a choice: the 5.0 drill would just touch the walls of a 5 mm keyway. Never checked."
+
+[[dimension]]
+id = 12
+item = "Tooth form: seat of the printed roller diameter on Dp, straight flanks at 30 degrees to the center line of the gap, tips on Do"
+value = ""
+source = []
+source_text = "a choice; the tooth form is not printed"
+page = "not printed as dimensions"
+status = "approximate"
+note = "data/drawing.csv flank_angle; appearance only, never checked. The taper of the tips and the round of the hub edge are not modeled."

@@ -1,0 +1,19 @@
+key,stem,material,surface,alts,page
+NBLTS5,NBLTS5,6063-T5 aluminum alloy,Anodize except both sides and the screw holes,,2696
+HBLTS5,HBLTS5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBLTS5-4,HBLTS5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBLTSB5,HBLTSB5,A6N01SS-T5 aluminum alloy,Black anodize,SET|SEU|SEP,2696
+CHBLTS5,CHBLTS5,A6N01SS-T5 aluminum alloy,Clear coating (anodize + clear coating),C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBLTV5,HBLTV5,not printed,not printed,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBLTVB5,HBLTVB5,not printed,Black anodize,C|SET|SEU|SEP,2696
+HBKTST5,HBKTST5,A6N01SS-T5 aluminum alloy,"Anodize, perpendicularly machined (K 0.03)",SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBKTS5,HBKTS5,A6N01SS-T5 aluminum alloy,Anodize (perpendicularity K 0.06),C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBKTSB5,HBKTSB5,A6N01SS-T5 aluminum alloy,Black anodize (perpendicularity K 0.06),SET|SEU|SEP,2696
+HBLTH5,HBLTH5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBLTHB5,HBLTHB5,A6N01SS-T5 aluminum alloy,Black anodize,C|SET|SEU|SEP,2696
+HBLTSW5,HBLTSW5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP,2696
+HBLTVW5,HBLTVW5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP,2696
+HBLTF5,HBLTF5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBKUS5,HBKUS5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696
+HBKUSB5,HBKUSB5,A6N01SS-T5 aluminum alloy,Black anodize,SET|SEU|SEP,2696
+HBLUS5,HBLUS5,A6N01SS-T5 aluminum alloy,Anodize,C|SET|SST|SEU|SSU|SEP|SSP|SEC,2696

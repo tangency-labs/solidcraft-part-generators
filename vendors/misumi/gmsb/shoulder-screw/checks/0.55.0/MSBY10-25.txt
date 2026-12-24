@@ -1,0 +1,32 @@
+== MSBY10-25
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.2414]
+PASS      E: free end of the head at -E                    spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2414] x = 0 is the seat
+PASS      L + F: thread tip at +(L + F)                    spec        37  got    37.0000  +-0.002  [S1 2019 US p.2414]
+PASS      A: head diameter along Y                         spec        36  got    36.0000  +-0.002  [S1 2019 US p.2414]
+PASS      head centered in Y                               spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      A: head diameter along Z                         spec        36  got    36.0000  +-0.002  [S1 2019 US p.2414]
+PASS      head centered in Z                               spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      E: free end of the disk, x = -10 looking -X      spec      1018  got  1017.8760  +-0.0203575 [S1 2019 US p.2414] mm2
+PASS      2: shoulder side of the disk, x = -2 looking +X  spec     863.9  got   863.9380  +-0.0172788 [S1 2019 US p.2414] mm2
+PASS      seat: face of the collar, x = 0 looking +X       spec      75.4  got    75.3982  +-0.01   [S1 2019 US p.2414] mm2
+PASS      L: end face of the shoulder, x = 25 looking +X   spec     28.27  got    28.2743  +-0.01   [S1 2019 US p.2414] mm2
+PASS      L + F: tip of the thread, x = 37 looking +X      spec     50.27  got    50.2655  +-0.01   [S1 2019 US p.2414] mm2
+PASS      no other faces across the axis                   spec         5  got          5           [S1 2019 US p.2414]
+PASS      flat faces along the axis: their normals         spec        []  got         []           [S1 2019 US p.2414]
+PASS      cylinders along the axis                         spec         4  got          4           [S1 2019 US p.2414] A head, D shoulder, D + 4 collar, M thread
+PASS      A head diameter                                  spec        36  got    36.0000  +-0.002  [S1 2019 US p.2414] nominal
+PASS      D shoulder diameter                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.2414] nominal
+PASS      D + 4 collar diameter                            spec        14  got    14.0000  +-0.002  [S1 2019 US p.2414] nominal
+PASS      M thread diameter                                spec         8  got     8.0000  +-0.002  [S1 2019 US p.2414] nominal
+PASS      volume                                           spec 1.102e+04  got 11017.5654  +-0.0220351 [derived from the printed values] cosmetic threads
+PASS      one thread                                       spec         1  got          1           [S1 2019 US p.2414]
+PASS      thread M8 on the axis                            spec         1  got          1           [S1 2019 US p.2414] coarse pitch, as printed
+PASS      M8: ends at the tip, L + F                       spec        37  got    37.0000  +-0.01   [S1 2019 US p.2414]
+PASS      M8: lies on the F end, not on the shoulder       spec       yes  got        yes           [S1 2019 US p.2414]
+GAP       undercut between shoulder and thread             spec   no size  got          -           [S1 2019 US p.2414] never checked: drawn without a size and left out; the thread is drawn over all of F
+GAP       D limits e9                                      spec -0.025 / -0.061  got          -           [S1 2019 US p.2414] never checked: the model has the nominal diameter
+GAP       knurl of the disk                                spec   no size  got          -           [S1 2019 US p.2414] never checked: a plain disk of diameter A; the necks beside the shoulder have no size either
+GAP       limits of A and E                                spec  0 / -0.2  got          -           [S1 2019 US p.2414] never checked: drawn at the nominal value
+GAP       chamfers of head and thread tip, thread helix    spec   no size  got          -           [S1 2019 US p.2414] never checked: left out
+GAP       number of holes, counted on the page             spec         0  got          -           [S1 p.2414-2415] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 6 declared gaps (GAP rows: shown, not counted)

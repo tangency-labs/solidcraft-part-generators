@@ -1,0 +1,133 @@
+# Every size row once; L in turn the shortest, the longest offered and one between. The page's own examples come first.
+SMKB2.6-10
+TASC1-0.5-3.0
+SGP6A-45.0
+SGP6A-45.0-LKC
+WLM5
+WLHS4
+KWSB-B-D12.0-V5-X5.0-T3.0
+KWSB-A-D29-V10-T3.0-HH
+# SMKB, every No.; L of each tolerance group
+SMKB2-3
+SMKB2.6-3
+SMKB3-20
+SMKB4-30
+SMKB5-12
+SMKB6-3
+SMKB8-4
+SMKB10-30
+# TASC, every V and t
+TASC1-0.5-4.5
+TASC1-1-20.0
+TASC1.5-0.5-10.0
+TASC1.5-1-10.5
+TASC2-0.5-3.0
+TASC2-1-20.0
+TASC2.5-0.5-10.0
+TASC2.5-1-10.5
+TASC3-0.5-3.0
+TASC3-1-20.0
+TASC3.5-0.5-10.0
+TASC3.5-1-10.5
+TASC4-0.5-3.0
+TASC4-1-20.0
+TASC5-0.5-10.0
+TASC5-1-10.5
+# Hollow collars, every No. in every wall column, the types in turn
+SGP6A-6.0-LKC
+STPGB6A-80.0
+STPGH6A-45.5
+SGPBB8A-80.0
+STPG8A-45.5
+STPGHB8A-6.0
+SGP10A-45.5
+STPGB10A-10.0
+STPGH10A-150.0
+SGPBB15A-10.0
+STPG15A-150.0
+STPGHB15A-45.5-LKC
+SGP20A-150.0
+STPGB20A-45.5-LKC
+STPGH20A-10.0
+SGPBB25A-45.5-LKC
+STPG25A-20.0
+STPGHB25A-200.0
+SGP32A-20.0
+STPGB32A-200.0
+STPGH32A-45.5
+SGPBB40A-200.0
+STPG40A-45.5
+STPGHB40A-20.0
+# Slotted washers, every No. flat and with pilot
+WLM3
+WLS4
+WLS5
+WLS6
+WLM8
+WLS10
+WLM12
+WLHM4
+WLHS5
+WLHM6
+WLHS8
+WLHM10
+WLHS12
+# Shaped washers: every shape at the limits of its rule and at the ends of the ranges
+KWSC-A-D10.0-V4-T3.0
+KWSS-A-D50-V30-T10.0
+KWSM-A-D20.5-V14-T4.5
+KWSB-B-D10.0-V3-X4.0-T3.0
+KWSC-B-D12.0-V6-X5.0-T6.0
+KWSS-B-D50-V30-X24.0-T10.0
+KWSM-C-D10.0-V3-X8.0-T3.0
+KWSB-C-D50-V30-X48.0-T10.0
+KWSS-C-D20.5-V5-X12.3-T5.5
+KWSC-D-D14.0-V3-X5.0-T3.0
+KWSS-D-D30-V11-X16.0-T5.0
+KWSB-D-D50-V21-X23.0-T10.0
+KWSM-E-D14.5-V3-X4.0-T3.0
+KWSS-E-D30-V5-X11.0-T3.0
+KWSC-E-D50-V21-X13.0-T10.0
+# Refused
+!SMKB7-10  # No. not listed
+!SMKB2-12  # L not offered for this No.
+!SMKB10-4  # blank cell
+!SMKB3-30  # blank cell
+!SMKB310  # missing hyphen
+!TASC4.5-0.5-10  # V 4.5 is not listed
+!TASC1-0.8-10  # t not listed
+!TASC1-1-2.5  # L below the range
+!TASC1-1-10.2  # L off the step
+!TASC1-1-20.5  # L above the range
+!SGP50A-45  # No. not listed
+!SGP6A-5.5  # L below the range
+!SGP6A-80.5  # L above the range
+!STPG10A-45.2  # L off the step
+!SGP25A-19.5  # L below the range
+!SGP6A-45-UKC  # alteration not printed
+!WLM7  # No. not listed
+!WLHM3  # no pilot washer of No. 3
+!KWSB-F-D12-V5-T3  # shape not listed
+!KWSB-A-D29-V10-X5-T3  # shape A has no X
+!KWSB-B-D12-V5-T3  # X missing
+!KWSB-B-D9.5-V3-X4-T3  # D below the range
+!KWSB-B-D20.7-V5-X5-T3  # D off the step
+!KWSB-B-D21.5-V5-X5-T3  # D off the step
+!KWSB-B-D51-V5-X5-T3  # D above the range
+!KWSB-B-D20-V2-X5-T3  # V below the range
+!KWSB-B-D20-V5.5-X5-T3  # V off the step
+!KWSB-C-D50-V5-X48.1-T3  # X above the range
+!KWSB-B-D12-V5-X5-T2.9  # T below the range
+!KWSB-B-D12-V5-X5-T10.1  # T above the range
+!KWSB-A-D12-V7-T3  # (D-V)/2 below 3
+!KWSB-B-D20-V6-X4.9-T3  # X below V/2+2
+!KWSB-B-D20-V6-X9.1-T3  # X above D/2-1
+!KWSB-C-D20-V6-X9.9-T3  # X below V+4
+!KWSB-C-D20-V6-X18.1-T3  # X above D-2
+!KWSB-D-D20-V7-X10-T3  # V above D/2-4
+!KWSB-D-D30-V5-X6.9-T3  # X below V+2
+!KWSB-D-D30-V5-X22.1-T3  # X above D-V-3
+!KWSB-E-D20-V7-X5-T3  # V above D/2-4
+!KWSB-E-D30-V5-X11.1-T3  # X above (D-V)/2-1.5
+!KWSM-A-D29-V10-T3-HH  # HH is for KWSB and KWSC
+!KWSB-B-D12-V5-X5-T3-HH  # HH is for shape A

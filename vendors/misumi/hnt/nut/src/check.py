@@ -35,6 +35,9 @@ def check(part, design, out):
     if kind == 'hntu':
         from .hntu_check import check as spring_check
         return spring_check(part, design, out)
+    if kind == 'hnt6':
+        from .hnt6_check import check as six_check
+        return six_check(part, design, out)
     if kind == 'hntp':
         from .hntp_check import check as post_check
         return post_check(part, design, out)

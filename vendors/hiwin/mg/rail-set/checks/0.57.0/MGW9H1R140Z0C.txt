@@ -100,4 +100,5 @@ PASS      Block 1 seal lip end join             spec         0  got    -0.0000  
 PASS      Block 1 nipple count                  spec         0  got          0           [S4 p.89 table 2-4-19 (2)]
 GAP       Block 1 mass kg (volume mm3 shown)    spec     0.057  got  7580.5936           [S4 p.89 table 2-4-19 (2)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted; measured volume is diagnostic only, not kg.
 GAP       rail mass kg/m (volume mm3 shown)     spec      0.91  got 16883.5634           [S4 p.89 table 2-4-19 (2)] DECLARED GAP: Raceways are omitted from the envelope rail; measured volume is diagnostic only, not kg/m.
-99/99 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page  spec        11  got         11           [S4 p.89] one rail with 5 mounting holes (L 140, P 30, E 10, standard E) plus 1 block(s) x (4 mounting + 2): 2 open grease holes (one per end cap)
+100/100 passed, 2 declared gaps (GAP rows: shown, not counted)

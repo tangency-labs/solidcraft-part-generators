@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "bms-adjustable-plunger"
+name = "MISUMI load adjustable ball plungers (BPCF, NPCF)"
+license = "CC0-1.0"
+model = "bms-adjustable-plunger.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BPCF", "NPCF"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."A8"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M8, load adjustable; nuts drawn at the printed C"
+
+[rows."A10"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M10, load adjustable; nuts drawn at the printed C"
+
+[rows."A12"]
+source = "S1"
+page = "2019 US p.1748"
+status = "needs_review"
+note = "Printed row M12, load adjustable; nuts drawn at the printed C"

@@ -1,0 +1,32 @@
+== HBLFSR5
+PASS      closed bodies                                                   spec         1  got          1           [S1 2019 US p.2692]
+PASS      side face -X, your right                                        spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      side face +X, your left                                         spec        10  got    10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot tip, from the back of the upright                          spec        28  got    28.0000  +-0.005  [S1 2019 US p.2692]
+PASS      upright tip, over the underside of the foot                     spec        28  got    28.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot thickness: pocket floor at the printed height              spec       yes  got        yes           [S1 2019 US p.2692] z = 4
+PASS      foot: tip of the long tab under the mounting face               spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot slot wall, -X side, your right, from 11.7 to 22.3          spec       yes  got        yes           [S1 2019 US p.2692] slot width and both ends
+PASS      long tab of the foot, -X side, your right face                  spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      foot slot wall, +X side, your left, from 11.7 to 22.3           spec       yes  got        yes           [S1 2019 US p.2692] slot width and both ends
+PASS      long tab of the foot, +X side, your left face                   spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      foot: round slot ends                                           spec         1  got          1           [S1 2019 US p.2692]
+PASS      foot: axis of the round slot end, from the back of the upright  spec      22.3  got    22.3000  +-0.005  [S1 2019 US p.2692]
+PASS      foot: diameter of the round slot end                            spec       5.2  got     5.2000  +-0.005  [S1 2019 US p.2692]
+PASS      foot: tab face toward the tip, from the back of the upright     spec       yes  got        yes           [S1 2019 US p.2692] y = 11.7
+PASS      foot: nearer screw place inside the slot                        spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      upright: round slot ends                                        spec         1  got          1           [S1 2019 US p.2692]
+PASS      upright: long tab past the mounting face                        spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      side wall, -X side, your right: an inner face                   spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      side wall, +X side, your left: an inner face                    spec       yes  got        yes           [S1 2019 US p.2692]
+GAP       upright thickness                                               spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       upright: slot and tab sizes and places                          spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       side wall thickness                                             spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       free edge between the two tips                                  spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       long tab length                                                 spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       end tabs                                                        spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+PASS      M5 cover threads                                                spec         0  got          0           [S1 2019 US p.2692]
+PASS      cover holes in the side walls                                   spec         0  got          0           [S1 2019 US p.2692]
+GAP       mass at 2.70 g/cm3                                              spec        15  got    14.4024           [S1 2019 US p.2692] DECLARED GAP: walls are scaled from the figure and the casting reliefs are left out, so the mass is not expected to match
+PASS      number of holes, counted on the page                            spec         0  got          0           [S1 p.2692] each leg has one elongated screw slot, no round hole
+23/23 passed, 7 declared gaps (GAP rows: shown, not counted)

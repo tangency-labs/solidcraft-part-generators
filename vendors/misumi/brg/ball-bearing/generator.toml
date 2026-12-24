@@ -1,6 +1,6 @@
 id = "misumi.brg.ball-bearing"
 name = "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "B625ZZ"
@@ -45,5 +45,6 @@ not_guaranteed = [
   "Only d, D and B (and D1 and C for the flanged types) are printed here and checked. The corner radius r (min), the load ratings, the allowable speed, the relative dimensions Ds, dh and R and the mass are printed but not modeled; the radius r is not drawn at all.",
   "FL and MFL: B is the overall width with the flange included, as the catalog's installation drawing dimensions it. The flange is a plain disk of diameter D1 and thickness C at one face.",
   "Only the parts the 2019 US catalog prints in these tables are accepted. The stainless SB, SBR, SFL and SMFL types on the next page, the single shielded, rubber sealed and open types, the retaining ring types and the larger bearings are outside this generator.",
-  "Material (52100 bearing steel), the double shield and the JIS B 1514 Class 0 accuracy are stated in the part properties and are not modeled."
+  "Material (52100 bearing steel), the double shield and the JIS B 1514 Class 0 accuracy are stated in the part properties and are not modeled.",
+  "FL and MFL: the small relief groove in the outer surface beside the flange, drawn on p.1032 without a size, is not modeled.",
 ]

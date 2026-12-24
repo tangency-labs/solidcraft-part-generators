@@ -1,0 +1,476 @@
+# The T column of the two part tables of p.2830, one entry per size file. The key is the printed part number. Every other size is a drawing label.
+
+[[table]]
+csv = "data/tee.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+row_filter = { key = ["HPTTS8", "SHPTTS8"] }
+key_template = "{key}*"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 444, 540, 520]
+header_y = [500, 515]
+body_y = [445, 495]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[table]]
+csv = "data/tee.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+row_filter = { key = ["HPTTD8-45"] }
+key_template = "{key}"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 444, 540, 520]
+header_y = [500, 515]
+body_y = [445, 495]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[table]]
+csv = "data/cross.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+key_template = "{key}*"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 444, 540, 520]
+header_y = [500, 515]
+body_y = [445, 495]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[table]]
+csv = "data/angle.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+row_filter = { key = ["HPTBS8", "SHPTBS8"] }
+key_template = "{key}*"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 176, 540, 250]
+header_y = [228, 242]
+body_y = [178, 227]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[table]]
+csv = "data/angle.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+row_filter = { key = ["SHPTBD8-45"] }
+key_template = "{key}"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 176, 540, 250]
+header_y = [228, 242]
+body_y = [178, 227]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[table]]
+csv = "data/brace.csv"
+source = "S1"
+page = 2830
+pdf_page = 1
+key_template = "{key}*"
+row_pattern = 'S?HPT[A-Z]+8(?:-45)?\*?'
+key_header = "Part Number"
+region = [47, 176, 540, 250]
+header_y = [228, 242]
+body_y = [178, 227]
+body_x = [215, 232]                  # the T cells only, not the shared mass cells beside them
+shared_distance = 3
+[table.columns]
+"plate_t" = "T"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "bar_l"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "bar_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "total"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "stem_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "half"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "chamfer"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "bar_end"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "bar_side"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "bar_pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "stem_side"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "stem_cross"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "stem_end"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/tee.csv"
+column = "stem_pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "across"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "total"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "bar_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "arm_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "chamfer"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "end"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "first"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/cross.csv"
+column = "pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "upright"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "width"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "corner_r"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_at"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_side"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "slot_w"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "slot_pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "up_start"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "up_long"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "total"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "rise"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "width"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "chamfer"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "hole_d"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "hole_side"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "first_at"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/brace.csv"
+column = "pitch"
+reason = "printed as a drawing label, not a table cell; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "mass_g"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw_qty"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut_qty"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "set_screw"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "set_nut"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "alt_page"
+reason = "text or a cell shared by several rows; read by hand from the type and part tables"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "made for the refusals; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "design"
+reason = "made for the refusals; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "why"
+reason = "made for the refusals; pinned in tests/test_misumi_hptts8.py"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "meaning"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

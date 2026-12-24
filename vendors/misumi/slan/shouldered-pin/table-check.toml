@@ -1,0 +1,214 @@
+# Left page (p.1650) and right page (p.1651): one row per D. The letter l of l1 is a glyph of its own in the PDF, which pypdf reads as a small tilde.
+
+[[table]]
+csv = "data/threaded.csv"
+source = "S1"
+page = 1650
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+T?'
+key_header = "D"
+region = [195, 350, 560, 460]
+header_y = [440.5, 450]
+body_y = [350, 434]
+key_x = [195, 216]
+shared_distance = 60
+merged_columns = ["H"]
+anchors = ["E", "W"]
+[table.header_bands]
+"D" = [438, 439.5]
+[table.columns]
+"l1" = "˜"
+"H" = "H"
+"R" = "R"
+
+[[table]]
+csv = "data/flat.csv"
+source = "S1"
+page = 1651
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+T?'
+key_header = "Dg6"
+region = [785, 350, 1080, 460]
+header_y = [440.5, 450]
+body_y = [350, 434]
+key_x = [785, 806]
+shared_distance = 60
+merged_columns = ["H", "R"]
+anchors = ["˜", "d", "Applicable"]
+[table.header_bands]
+"Dg6" = [437, 438.5]
+[table.columns]
+"H" = "H"
+"R" = "R"
+
+[[unchecked]]
+csv = "data/angles.csv"
+column = "tan_half"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/angles.csv"
+column = "tip_b"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "D"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "set_screw"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/lands.csv"
+column = "D"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/lands.csv"
+column = "p_min"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/lands.csv"
+column = "p_max"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/lands.csv"
+column = "W"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "value"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "meaning"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/mc_sizes.csv"
+column = "M"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/thread_lengths.csv"
+column = "D"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/thread_lengths.csv"
+column = "fc_max_per_m"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "D"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "M"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "l_list"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "l_round_only"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "kind"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "dicoat"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/wrench.csv"
+column = "H"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/wrench.csv"
+column = "H1"
+reason = "Printed text, a list, a note or a drawing label, not a table cell of its own; transcribed and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "d"
+reason = "A hidden copy of the drawing's lettering lies over this column in the PDF text; read from the rendered page and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "L"
+reason = "A hidden copy of the drawing's lettering lies over this column in the PDF text; read from the rendered page and pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "p_min"
+reason = "The two ends are separate, overlapping runs in the PDF text (the new end is red), so the range cannot be read back; pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/threaded.csv"
+column = "p_max"
+reason = "The two ends are separate, overlapping runs in the PDF text (the new end is red), so the range cannot be read back; pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "p_min"
+reason = "The two ends are separate, overlapping runs in the PDF text (the new end is red), so the range cannot be read back; pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "p_max"
+reason = "The two ends are separate, overlapping runs in the PDF text (the new end is red), so the range cannot be read back; pinned in tests/test_misumi_slan.py."
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "l1"
+reason = "A hidden copy of the drawing's lettering lies over this column in the PDF text; read from the rendered page and pinned in tests/test_misumi_slan.py."

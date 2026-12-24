@@ -1,0 +1,33 @@
+HBLBCA5
+SHBLBCA5
+HBLBCB5
+SHBLBCB5
+HBLBCA6
+SHBLBCA6
+HBLBCB6
+SHBLBCB6
+HBL45TS5
+HBL45TS5-C
+HBL45TS5-SET
+HBL45TD5
+HBL45TD5-SSP
+HBL135TS5
+HBL135TS5-C
+HBL135TS5-SEU
+HBL135TD5
+HBL135TD5-SST
+!HBLCS5-B  # is not made: the wall of the casting
+!HBLCS6-B  # is not made: the wall of the casting
+!HBLCD5-S  # is not made: the wall of the casting
+!HBLCD6-S  # is not made: the wall of the casting
+!HBLBCA  # did you mean HBLBCA5 or HBLBCA6?
+!HBLBCA8  # is not in the tables of these catalog pages
+!HBLBCB5-SET  # no alteration is printed
+!HBL45TS  # did you mean HBL45TS5?
+!HBL45TS6  # is not in the tables of these catalog pages
+!HBL45TS5SET  # did you mean HBL45TS5-SET?
+!HBL45TD5-C  # C is not one printed alteration code
+!HBL45TS5-Z5  # Z5 is not one printed alteration code
+!HBL45TS5-C-SET  # C-SET is not one printed alteration code
+!HBL135TS5-Z5  # not their diameters or depth
+!HBL135TD5-Z5  # not their diameters or depth

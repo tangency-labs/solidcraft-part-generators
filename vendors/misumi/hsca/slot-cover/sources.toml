@@ -1,0 +1,156 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "820162fc8849db0fd0ea114c91cbd18f18c0aa5d9346569fd4cd11070548365e"
+catalogue = "MISUMI FA catalog 2019 US: Post-Assembly Clamps / Slot Covers; Slot Covers, Resin / Soft Resin / Rubber"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2902.pdf"
+pages = "2902 (left page of the PDF) and 2903 (right page); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "6b135c42d1c56aaab5bd375deb9e1bc7fc4191def4b4e4095b8758bb07b28437"
+catalogue = "MISUMI FA catalog 2019 US: Slot Covers, Aluminum / Low Profile; Non-Slip, Seal & Protection Covers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2904_001.pdf"
+pages = "2904 (left page of the PDF) and 2905 (right page); the newest edition of this file (_002 is not published)"
+
+[[dimension]]
+id = 1
+item = "HSCZ 6, 8 and 845: widths at the top, across the barbs, across the clip tips, of web and foot; heights of top wall, ledge, clip tips, foot and total"
+value = ""
+source = ["S2"]
+source_text = "drawing label"
+page = "2904 Slot Covers (Aluminum Low Profile)"
+status = "labelled"
+note = "data/printed.csv, figures Z6, Z8, Z845. The extension lines of 6.2, 7.9 and 8 end at the outer sides of the clip tips; the drawing shows that width at 7.6, 9.8 and 10.0 mm by the scale of its web. The printed number is taken where its lines end."
+
+[[dimension]]
+id = 2
+item = "HSCM 5, 6 and 8: widths of head, neck and foot; heights 1.55 of the head and in total"
+value = ""
+source = ["S2"]
+source_text = "drawing label"
+page = "2904 Slot Covers (Aluminum)"
+status = "labelled"
+note = "data/printed.csv, figures M5, M6, M8"
+
+[[dimension]]
+id = 3
+item = "HSCA and HSCL 5: 7.2, 6, 4.4, 0.8, 6 across; 0.7, 2.2, 2.5, 5.9 down"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2903 Slot Covers (Resin / Resin Soft)"
+status = "labelled"
+note = "data/printed.csv, figure A5; the same drawing stands for HSCAS5 and HSCLS5"
+
+[[dimension]]
+id = 4
+item = "HSCA and HSCL 6: 8, 5.2, 9 across; 0.7, 9 down"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2903 Slot Covers (Resin / Resin Soft)"
+status = "labelled"
+note = "data/printed.csv, figure A6. The extension lines of 5.2 stop just above the inner bumps, about 0.2 mm outside each face; by the scale of 8 and 9 the faces themselves are 5.2 apart, and no other pair of walls is."
+
+[[dimension]]
+id = 5
+item = "HSCB 5, 6 and 8: widths of head, neck and barb; heights of the head and in total"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2903 Slot Covers (Elastomer)"
+status = "labelled"
+note = "data/printed.csv, figures B5, B6, B8"
+
+[[dimension]]
+id = 6
+item = "HSCV 5 and 6: widths across the lips, of the neck at the foot and of the foot; heights 1 and 4"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2903 Slot Cover (Soft PVC)"
+status = "labelled"
+note = "data/printed.csv, figures V5, V6"
+
+[[dimension]]
+id = 7
+item = "HSCJ and HSCJF 5, 6 and 8: 8 x 6, 10 x 10 and 12 x 12 mm (width x height)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2902 Slot Covers (Sponge)"
+status = "labelled"
+note = "data/printed.csv, figures J5, J6, J8"
+
+[[dimension]]
+id = 8
+item = "Types, sizes, lengths, set types and code forms"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2902 Standard and Configurable Length (Sponge); 2903 Standard Length tables; 2904 Configurable Length (Aluminum)"
+status = "published"
+note = "data/types.csv; the lengths 2, 1.5, 2.7, 5 and 12 m are printed in meters"
+
+[[dimension]]
+id = 9
+item = "Colors per type, their letters, and the materials"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2902 and 2903 type and length tables; 2904 type table"
+status = "published"
+note = "data/colors.csv; R is red for HSCA and vermilion for HSCJ, which is another rubber"
+
+[[dimension]]
+id = 10
+item = "Lengths of the figures as drawn, in PDF points, between the ends of the extension lines"
+value = ""
+source = ["S1", "S2"]
+source_text = "vertex coordinates of the vector drawing"
+page = "2903 and 2904 drawings"
+status = "measured"
+note = "data/drawn.csv; the scale each scaled size is taken from. For 5.2 of HSCA 6 the length is the one between the bump faces, because its extension lines stop outside them."
+
+[[dimension]]
+id = 11
+item = "Sizes without a printed number, scaled from the drawing of the same size"
+value = ""
+source = ["S1", "S2"]
+source_text = "vertex coordinates of the vector drawing"
+page = "2903 and 2904 drawings"
+status = "derived"
+note = "data/scaled.csv: drawn length divided by the largest scale of all printed lengths of that figure in the same direction (the smallest result), rounded down to 0.1 mm. One exception: the channel of HSCV 6 is a half circle centered on the bottom face, as drawn, so its crown depth is the printed height less half of its scaled width. Never checked."
+
+[[dimension]]
+id = 12
+item = "Not modeled: HSCZ5"
+value = ""
+source = ["S2"]
+source_text = "drawing label against its own drawing"
+page = "2904 Slot Covers (Aluminum Low Profile)"
+status = "published"
+note = "data/not_modeled.csv. 4.1 stands at a width that is drawn 10.086 pt wide. The web 1, the foot 3 and the top wall 0.8 of the same figure are drawn at 1.68 pt per mm, which makes that width 6.0 mm; the sizes 6 and 8 print 8.1 and 10.1 for it, 0.1 mm more than their slot. It is the width that goes into the slot, so it is not guessed."
+
+[[dimension]]
+id = 13
+item = "Not modeled: HSCA, HSCL, HSCAS, HSCLS 8, HSCA845, HSCL845 and HSCV8"
+value = ""
+source = ["S1"]
+source_text = "drawing labels against each other"
+page = "2903 Slot Covers (Resin / Resin Soft) and (Soft PVC)"
+status = "published"
+note = "data/not_modeled.csv. HSCA8 draws 0.7 as 2.309 pt and 12.4 as 28.631 pt: 3.30 against 2.31 pt per mm, so the unprinted height of its upper clip rib is 2.8 or 4.0 mm. HSCV8 draws 1 as 2.264 pt and 8 as 16.985 pt: the foot is 1.0 or 1.5 mm high. The widths of HSCA8, HSCA845 (10, 11, 5.6) and their total height share one scale, which shows 0.7 as 1.0 mm; the widths of HSCV8 (15, 13, 10.6) share the scale of its 1, which shows 8 as 7.5 mm. No second number is printed for either, so neither is called a misprint."
+
+[[dimension]]
+id = 14
+item = "Not modeled: HSCG, HSCK, HSCD, HSCWF and their F types; HSDP and HSDPF"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing"
+page = "2902 Post-Assembly Clamps for Panel Holder; 2905 all drawings"
+status = "published"
+note = "data/not_modeled.csv. Outer sizes and a few radii are printed; the curves, walls and inner openings that make up these sections are not."

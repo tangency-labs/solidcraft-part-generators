@@ -1,0 +1,41 @@
+format = "solidcraft-generator/2"
+id = "pcwn-stainless-screw"
+name = "MISUMI SGKS stainless steel grub screw sets"
+license = "CC0-1.0"
+model = "pcwn-stainless-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SGKS"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 16, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing or out of place: always refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.1720"
+status = "needs_review"
+note = "Printed letters; socket depth and the small end of the pad cone are scaled from the drawing"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1720"
+status = "needs_review"
+note = "Printed letters; socket depth and the small end of the pad cone are scaled from the drawing"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1720"
+status = "needs_review"
+note = "Printed letters; socket depth and the small end of the pad cone are scaled from the drawing"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1720"
+status = "needs_review"
+note = "Printed letters; socket depth and the small end of the pad cone are scaled from the drawing"

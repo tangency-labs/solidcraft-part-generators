@@ -1,0 +1,9 @@
+[[rows]]
+designs = ["hbkts-thick"]
+data = "thick.csv"
+same = true
+
+[[rows]]
+designs = ["hbkts-ultra"]
+data = "ultra.csv"
+same = true

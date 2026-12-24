@@ -1,0 +1,39 @@
+== SGTS20-150
+PASS      closed bodies                                                              spec         2  got          2           [S1 2019 US p.1720]
+PASS      hexagon socket flats                                                       spec         6  got          6           [S1 2019 US p.1720]
+PASS      socket opens at the tool end, with a flat floor                            spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      B1 socket across flats                                                     spec        10  got    10.0000  +-0.002  [S1 2019 US p.1720]
+GAP       socket depth                                                               spec      10.5  got    10.5000           [S1 2019 US p.1720] DECLARED GAP: scaled from the drawing; never checked
+PASS      one thread                                                                 spec         1  got          1           [S1 2019 US p.1720]
+PASS      M20 coarse thread                                                          spec       yes  got        yes           [S1 2019 US p.1720] the thread reads M20
+PASS      the thread runs from the tool end to the cylinder's other end              spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      screw: B, end flange Z2 at x = 11.1                                        spec      15.5  got    15.5000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: b, neck at Z2 at x = 11.1                                           spec      14.4  got    14.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: b, end of the neck Z1 at x = 18                                     spec      14.4  got    14.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: M at the tool end at x = 155.6                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: circles with no printed size                                        spec         3  got          3           [S1 2019 US p.1720]
+PASS      screw: rim of the dome, between the same printed stations as drawn         spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: rim of the dome, station x                                          spec       7.5  got     7.5000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: rim of the dome, diameter b                                         spec      14.4  got    14.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: end flange, lower edge, between the same printed stations as drawn  spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: end flange, lower edge, station x                                   spec       7.5  got     7.5000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: end flange, lower edge, diameter B                                  spec      15.5  got    15.5000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: start of the thread, between the same printed stations as drawn     spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: start of the thread, station x                                      spec      21.5  got    21.5000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: start of the thread, diameter M                                     spec        20  got    20.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D, work face at x = 0                                                 spec        40  got    40.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D, top of the foot h1 at x = 9                                        spec        40  got    40.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: d, collar at h1 at x = 9                                              spec        28  got    28.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: d, top of the collar H1 at x = 16                                     spec        28  got    28.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: C, bore at the top H1 at x = 16                                       spec      15.6  got    15.6000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: C, end of the bore wall t below the top at x = 8                      spec      15.6  got    15.6000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: circles with no printed size                                          spec         0  got          0           [S1 2019 US p.1720]
+PASS      work face at x = 0                                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1720]
+PASS      L lowest point to tool end face, pad not included                          spec       150  got   150.0000  +-0.002  [S1 2019 US p.1720]
+PASS      e1 pad work face to the lowest point of the screw                          spec       5.6  got     5.6000  +-0.002  [S1 2019 US p.1720]
+GAP       cone at the bottom of the pad bore                                         spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn as about 120 degrees, without a size; never checked
+GAP       retaining ring and its groove, recesses, pad edge rounds and chamfers      spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn without a size, left out; never checked
+GAP       thread end chamfers, socket drill cone                                     spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn without a size, left out; never checked
+GAP       mass                                                                       spec     397 g  got          -           [S1 2019 US p.1720] DECLARED GAP: printed; no density is printed; never checked
+PASS      number of holes, counted on the page                                       spec         1  got          1           [S1 p.1720] the page shows 2, 1 of them not modeled: pad blind socket with cone bottom and the shallow round recess in the pad's bottom face; not modeled: the recess (no printed size); the retaining ring is not counted
+29/29 passed, 8 declared gaps (GAP rows: shown, not counted)

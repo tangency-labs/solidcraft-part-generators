@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "mpra-wide-compact"
+name = "MISUMI oil-free bushing pillow block, wide block compact"
+license = "CC0-1.0"
+model = "mpra-wide-compact.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MHCAS", "MHCAS-S", "MHCAW", "MHCAW-S"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]    # the reader checks the size itself, so that it can say why a code is refused
+pattern = '{part_type}{joined}'
+
+[rows."single-10"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."single-12"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."single-16"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."single-20"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."single-25"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."single-30"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-10"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-12"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-16"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-20"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-25"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"
+
+[rows."double-30"]
+source = "S2"
+page = "2019 US p.457"
+status = "needs_review"
+note = "Printed housing, holes and bushings; rings and seals omitted"

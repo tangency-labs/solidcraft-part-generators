@@ -1,0 +1,19 @@
+== WLM8
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2320]
+PASS      from X                                              spec    -14.95  got   -14.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to X                                                spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Y                                              spec    -14.95  got   -14.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to Y                                                spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Z                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2320]
+PASS      to Z                                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.2320]
+PASS      D, D1 and the slot ends (K along Y)                 spec       yes  got        yes           [S1 2019 US p.2320] printed r4.6 at (0, -5); r4.6 at (0, 5); r14.95 at (0, 0); found r4.6 at (0, -5); r4.6 at (0, 5); r14.95 at (0, 0)
+PASS      slot walls W apart, across X                        spec       yes  got        yes           [S1 2019 US p.2320] printed -4.6; 4.6; found -4.6; 4.6
+PASS      no flat wall across Y                               spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      faces across the axis (0, T and the pilot end)      spec       yes  got        yes           [S1 2019 US p.2320] printed 0; 3; found 0; 3
+PASS      C0.5 on D, back face, radial leg                    spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, back face, axial leg                     spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, radial leg              spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, axial leg               spec       yes  got        yes           [S1 2019 US p.2320]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
+GAP       number of holes, counted on the page                spec         0  got          -           [S1 p.2320] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

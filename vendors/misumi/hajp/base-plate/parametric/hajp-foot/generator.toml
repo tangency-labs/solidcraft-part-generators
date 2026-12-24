@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "hajp-foot"
+name = "MISUMI base plates HAJP 5, 6, 8: square plate, one thread, five holes"
+license = "CC0-1.0"
+model = "hajp-foot.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HAJP", "HAJPSS", "HAJPC", "HAJPCS", "HAJPD", "HAJPDS"] }
+size_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2921"
+status = "needs_review"
+note = "Printed outline, thickness, holes and threads; tap drills are not printed"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2921"
+status = "needs_review"
+note = "Printed outline, thickness, holes and threads; tap drills are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2921"
+status = "needs_review"
+note = "Printed outline, thickness, holes and threads; tap drills are not printed"

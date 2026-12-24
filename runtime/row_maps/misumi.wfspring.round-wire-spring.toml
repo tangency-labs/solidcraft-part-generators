@@ -1,0 +1,15 @@
+# One configuration row per printed size: D, L, d and the solid length as printed; the turns are a recipe expression.
+[[rows]]
+designs = ["wfspring-coil"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["{key}"]
+[rows.join.ends]
+data = "ends.csv"
+find = "{mark}"
+[rows.values]
+outer_d = 'D'
+length = 'L'
+wire = 'd'
+solid = 'solid'
+end_wires = 'ends.solid_wires_over_turns'

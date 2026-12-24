@@ -1,0 +1,34 @@
+== JLN12
+PASS      one closed nut body                             spec         1  got          1           [S1 2019 US p.1060]
+PASS      plain end face at x = 0                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1060] the side view has the chamfer on the other end
+PASS      B thickness                                     spec         4  got     4.0000  +-0.002  [S1 2019 US p.1060] end face to end face
+PASS      coaxial cylinders (bore and outside)            spec         2  got          2           [S1 2019 US p.1060]
+PASS      D1 outside diameter                             spec        22  got    22.0000  +-0.002  [S1 2019 US p.1060] the outside wall between the slots
+PASS      M nominal thread diameter (plain bore)          spec        12  got    12.0000  +-0.002  [S1 2019 US p.1060]
+PASS      no chamfer on the plain end: rim diameter       spec        22  got    22.0000  +-0.002  [S1 2019 US p.1060] the left outer edge is drawn sharp
+PASS      D2 rim diameter of the chamfered end            spec        17  got    17.0000  +-0.002  [S1 2019 US p.1060]
+PASS      30 degree outer chamfer, from the end face      spec        30  got    30.0000  +-0.01   [S1 2019 US p.1060] at x = B only
+PASS      T depth of the +Y slot, from D1                 spec         2  got     2.0000  +-0.002  [S1 2019 US p.1060]
+PASS      S width of the +Y slot                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1060]
+PASS      +Y slot centered on the axis                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1060]
+PASS      +Y slot runs from the plain end to the chamfer  spec       yes  got        yes           [S1 2019 US p.1060] floor corners at x = 0 and x = 3.6397
+PASS      T depth of the +Z slot, from D1                 spec         2  got     2.0000  +-0.002  [S1 2019 US p.1060]
+PASS      S width of the +Z slot                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1060]
+PASS      +Z slot centered on the axis                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1060]
+PASS      +Z slot runs from the plain end to the chamfer  spec       yes  got        yes           [S1 2019 US p.1060] floor corners at x = 0 and x = 3.6397
+PASS      T depth of the -Y slot, from D1                 spec         2  got     2.0000  +-0.002  [S1 2019 US p.1060]
+PASS      S width of the -Y slot                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1060]
+PASS      -Y slot centered on the axis                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1060]
+PASS      -Y slot runs from the plain end to the chamfer  spec       yes  got        yes           [S1 2019 US p.1060] floor corners at x = 0 and x = 3.6397
+PASS      T depth of the -Z slot, from D1                 spec         2  got     2.0000  +-0.002  [S1 2019 US p.1060]
+PASS      S width of the -Z slot                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1060]
+PASS      -Z slot centered on the axis                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1060]
+PASS      -Z slot runs from the plain end to the chamfer  spec       yes  got        yes           [S1 2019 US p.1060] floor corners at x = 0 and x = 3.6397
+PASS      d between the floors of the +Y and -Y slots     spec        18  got    18.0000  +-0.002  [S1 2019 US p.1060]
+PASS      d between the floors of the +Z and -Z slots     spec        18  got    18.0000  +-0.002  [S1 2019 US p.1060]
+PASS      volume of the nominal shape                     spec     879.2  got   879.2354  +-0.00879235 [S1 2019 US p.1060] derived from the printed values; mm3
+GAP       thread helix, pitch and core diameter           spec M12 x 1.0  got          -           [S1 2019 US p.1060] a plain bore at M; appearance, approximate; never checked
+GAP       bore chamfers                                   spec   no size  got          -           [S1 2019 US p.1060] drawn without a size, left out; never checked
+GAP       reference weight                                spec     6.4 g  got          -           [S1 2019 US p.1060] no density is printed and the thread is a plain bore; never checked
+PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.1060] threaded bore; rim notches are grooves
+29/29 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -203,3 +203,27 @@ row_filter = {size = "8"}
 [table.columns]
 screw_qty = "Qty"
 
+[[unchecked]]
+csv = "data/cover-taps.csv"
+column = "thread"
+reason = "label of the drawing, read by eye"
+
+[[unchecked]]
+csv = "data/cover-taps.csv"
+column = "sides"
+reason = "text of the option C row, read by eye"
+
+[[unchecked]]
+csv = "data/cover-taps.csv"
+column = "extent"
+reason = "read from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/cover-taps.csv"
+column = "pitch"
+reason = "not printed: coarse M5"
+
+[[unchecked]]
+csv = "data/cover-taps.csv"
+column = "drill"
+reason = "not printed: coarse M5"

@@ -1,0 +1,29 @@
+== AJSTSR6-15
+PASS      one closed bolt body                                                                   spec         1  got          1           [S1 2019 US p.1711]
+PASS      faces in the printed order from the head end to the tip                                spec       yes  got        yes           [S1 2019 US p.1711] each face square to the axis, with the side it faces
+PASS      collar face on the thread side at x = 0                                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.1711] L starts here; the tip is toward +X
+PASS      L collar face on the thread side to the tip                                            spec        15  got    15.0000  +-0.002  [S1 2019 US p.1711] chamfer included
+PASS      B collar length                                                                        spec       4.6  got     4.6000  +-0.002  [S1 2019 US p.1711]
+PASS      T collar to the head inner face                                                        spec      9.15  got     9.1500  +-0.05   [S1 2019 US p.1711] printed limits 9.1 to 9.2 mm; the middle is drawn
+PASS      C hexagon head length                                                                  spec        10  got    10.0000  +-0.002  [S1 2019 US p.1711]
+PASS      M thread cylinder at the collar                                                        spec         6  got     6.0000  +-0.002  [S1 2019 US p.1711]
+PASS      D collar diameter, thread side                                                         spec       8.6  got     8.5000  +-0.1    [S1 2019 US p.1711] printed limits 8.5 to 8.7 mm
+PASS      D collar diameter, neck side                                                           spec       8.6  got     8.5000  +-0.1    [S1 2019 US p.1711] printed limits 8.5 to 8.7 mm
+PASS      d neck diameter at the collar                                                          spec      5.35  got     5.3500  +-0.05   [S1 2019 US p.1711] printed limits 5.3 to 5.4 mm; the middle is drawn
+PASS      d neck diameter at the head inner face                                                 spec      5.35  got     5.3500  +-0.05   [S1 2019 US p.1711] printed limits 5.3 to 5.4 mm; the middle is drawn
+PASS      C1 tip chamfer, radial leg                                                             spec         1  got     1.0000  +-0.002  [S1 2019 US p.1711]
+PASS      C1 tip chamfer, axial leg                                                              spec         1  got     1.0000  +-0.002  [S1 2019 US p.1711]
+PASS      E hexagon head across the flats, a corner up                                           spec        10  got    10.0000  +-0.002  [S1 2019 US p.1711]
+PASS      hexagon head across the flats: the flats run from the head end to the head inner face  spec       yes  got        yes           [S1 2019 US p.1711]
+GAP       chamfer of the hexagon toward the neck                                                 spec   no size  got          -           [S1 2019 US p.1711] DECLARED GAP: drawn without a size, left out; never checked
+PASS      E1 hex socket across the flats, a corner up                                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.1711]
+PASS      hex socket across the flats: the flats run from the head end to the socket floor       spec       yes  got        yes           [S1 2019 US p.1711]
+PASS      l socket depth from the head end                                                       spec         4  got     4.0000  +-0.002  [S1 2019 US p.1711] the full hexagon
+GAP       cone below the hex socket                                                              spec   no size  got          -           [S1 2019 US p.1711] DECLARED GAP: drawn without a size, left out; never checked
+PASS      one thread on the bolt                                                                 spec         1  got          1           [S1 2019 US p.1711]
+PASS      thread M6 x 1, coarse                                                                  spec       yes  got        yes           [S1 2019 US p.1711] the thread reads M6
+PASS      the thread is on the tip side of the collar                                            spec       yes  got        yes           [S1 2019 US p.1711] from the collar to the chamfer of the tip
+GAP       thread run-out before the collar                                                       spec   no size  got          -           [S1 2019 US p.1711] DECLARED GAP: drawn without a size, so the thread is drawn up to the collar; never checked
+GAP       surface roughness 25 and 1.6                                                           spec   printed  got          -           [S1 2019 US p.1711] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page                                                   spec         0  got          0           [S1 p.1710-1711] solid bolt; hex sockets are not holes
+23/23 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -126,6 +126,22 @@ class TakeRecordsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.root / 'vendors/u/s/g/checks/1.2.3/B.txt').exists())
 
+    def test_parts_of_one_version_are_imported_together(self):
+        write(self.root, 'vendors/u/s/g/generator.toml', 'id = "u.s.g"\n')
+        write(self.root, 'parts/spec-checks-sc-1.2.3-part1/t/s/g/checks/1.2.3/A.txt', 'PASS\n')
+        write(self.root, 'parts/spec-checks-sc-1.2.3-part2/u/s/g/checks/1.2.3/B.txt', 'PASS\n')
+        result = run_tool(self.root, 'take-records', 'parts')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.root / self.gen / 'checks/1.2.3/A.txt').exists())
+        self.assertTrue((self.root / 'vendors/u/s/g/checks/1.2.3/B.txt').exists())
+
+    def test_a_generator_in_two_parts_is_refused(self):
+        for part in ('part1', 'part2'):
+            write(self.root, f'parts/spec-checks-sc-1.2.3-{part}/t/s/g/checks/1.2.3/A.txt', 'PASS\n')
+        result = run_tool(self.root, 'take-records', 'parts')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('duplicate generator/version', result.stderr)
+
     def test_only_with_nothing_to_import_refuses_without_regenerating(self):
         write(self.root, 'vendors/u/s/g/generator.toml', 'id = "u.s.g"\n')
         result = self.run_import('--only', 'u.s.g')

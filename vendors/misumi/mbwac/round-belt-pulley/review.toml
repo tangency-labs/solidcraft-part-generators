@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "d45861b46b8b0132944fbfee7c01a133e19c1a40"
+sources_hash = "sha256:ba4237239b33e982f6130ee74366da5495d95c1db8523a0ff46ac9bff6f025a6"
+method = "Rendered the spread of pp.1330-1331 and enlarged both side views and both size tables. Read every letter, the side of every one-sided feature and both tables from the images before opening data/, recipe, reader or checker. Then by script: 667 table cells against a second typing, no difference. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.1330 table: typed again from an enlarged crop; 348 cells of data/pulleys.csv compared by script, 0 differ."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1331 table: 319 cells of data/idlers.csv, 0 differ. The first column headed D is the bearing bore."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Type tables list MBWAC, MBWS, MBXAC and MBXS only; MBWA40 and MBXA40 stand only in the alteration examples."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1, 1.8 and 0.1 as drawn. The arc center side follows from D2 and R; the drawing's two lines are schematic and do not show it (noted)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Both alteration tables: R 1.1, 1.6, 2.1, 2.6 only."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Both part number examples."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "The side view is a section (the bore is drawn solid), so the set screw hole seen end-on is in the far wall: +Y, not toward the viewer. Recipe, checker and texts changed, with a test that failed before."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Centered as drawn, no number; never checked."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Not printed; appearance, never checked."
+
+[[holes]]
+codes = 'MBW(AC|S)\d+-.*'
+holes = 3
+source = "S1"
+page = "1330"
+note = "shaft bore and two tapped set screw holes in the hub"
+
+[[holes]]
+codes = 'MBX(AC|S)\d+-.*'
+holes = 2
+source = "S1"
+page = "1331"
+note = "idler: stepped bearing seat in the pulley and the bore of the pressed-in bearing; retaining ring not counted"

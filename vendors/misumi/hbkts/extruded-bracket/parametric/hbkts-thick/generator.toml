@@ -1,0 +1,110 @@
+format = "solidcraft-generator/2"
+id = "hbkts-thick"
+name = "MISUMI one-slot extruded brackets for 5 series: thick, tabbed, eccentric, double and unequal"
+license = "CC0-1.0"
+model = "hbkts-thick.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLTSW5", "HBLTHB5", "HBLTVB5", "CHBLTS5", "HBKTSB5", "HBKTST5", "HBLTSB5", "HBLTVW5", "NBLTS5", "HBLTF5", "HBLTH5", "HBKTS5", "HBLTV5", "HBLTS5"] }
+short = { type = "choice", values = ["HBLTSB", "CHBLTS", "HBLTVB", "HBKTST", "HBKTSB", "HBLTHB", "HBLTSW", "HBLTVW", "NBLTS", "HBLTS", "HBLTV", "HBKTS", "HBLTH", "HBLTF"] }    # a type without its series digit: refused
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{short}[\-{tail}]'
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."NBLTS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTS5-4"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTSB5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."CHBLTS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTV5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTVB5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBKTST5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBKTS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBKTSB5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTH5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTHB5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTSW5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTVW5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLTF5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"

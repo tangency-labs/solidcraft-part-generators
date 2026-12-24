@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "pbt-slotted"
+name = "MISUMI PDR and PDRCP cast iron pillow blocks"
+license = "CC0-1.0"
+model = "pbt-slotted.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PDR", "PDRCP"] }
+d_code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._\\-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."PDR12"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR15"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR17"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR20"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR25"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR30"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR35"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR40"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR45"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDR50"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP12"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP15"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP17"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP20"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP25"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."PDRCP30"]
+source = "S1"
+page = "2019 US p.1051"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"

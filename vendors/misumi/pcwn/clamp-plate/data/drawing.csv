@@ -1,0 +1,14 @@
+key,value,meaning,source,page,status
+A_upper,-0.1,clamp plate: upper deviation of A,S1,1721,labelled
+A_lower,-0.3,clamp plate: lower deviation of A,S1,1721,labelled
+L_upper,-0.1,clamp plate: upper deviation of L,S1,1721,labelled
+L_lower,-0.3,clamp plate: lower deviation of L,S1,1721,labelled
+T_upper,0.05,clamp plate: upper deviation of T,S1,1721,labelled
+T_lower,-0.05,clamp plate: lower deviation of T,S1,1721,labelled
+round_max,1,"clamp plate: 4-R1 or less on the edges of the work face, not on PCWJ",S1,1721,labelled
+round,1,"round drawn, the largest the label allows",S1,1721,approximate
+plate_T,12|15|20,"clamp plate: thicknesses T, every A",S1,1721,published
+cap_floor,1.5,SGTPP: floor of the cap under the pad,S1,1720,labelled
+flange_t,3,SGKS: thickness of the pad flange,S1,1720,labelled
+neck_l,2,"SGKG and SGKA: neck between pad and thread, printed (2)",S1,1721,labelled
+cone_angle,120,"full angle of the cone at the bottom of the pad cavities, drawn as 119 to 122 degrees in five of six views",S1,1720,measured

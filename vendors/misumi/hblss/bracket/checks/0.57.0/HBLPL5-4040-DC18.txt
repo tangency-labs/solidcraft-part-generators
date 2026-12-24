@@ -1,0 +1,33 @@
+== HBLPL5-4040-DC18
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.2701]
+PASS      end face, -X                                                    spec       -40  got   -40.0000  +-0.005  [S1 2019 US p.2701]
+PASS      end face, +X                                                    spec        40  got    40.0000  +-0.005  [S1 2019 US p.2701]
+PASS      side face, -Y                                                   spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.2701]
+PASS      side face, +Y                                                   spec        20  got    20.0000  +-0.005  [S1 2019 US p.2701]
+PASS      back, -Z                                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2701]
+PASS      front, +Z                                                       spec         9  got     9.0000  +-0.005  [S1 2019 US p.2701]
+PASS      C1 on the corner edges +X+Y and -X-Y                            spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      C1 on the corner edges +X-Y and -X+Y                            spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (-10, -10), 30 from the -X end: dia 5.5 with dia 9.5      spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (-10, -10), 30 from the -X end: counterbore in the front  spec         1  got          1           [S1 2019 US p.2701]
+PASS      Z1 at (-10, -10), 30 from the -X end: counterbore 5.5 deep      spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (-10, 10), 30 from the -X end: dia 5.5 with dia 9.5       spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (-10, 10), 30 from the -X end: counterbore in the front   spec         1  got          1           [S1 2019 US p.2701]
+PASS      Z1 at (-10, 10), 30 from the -X end: counterbore 5.5 deep       spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (10, -10), 30 from the +X end: dia 5.5 with dia 9.5       spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (10, -10), 30 from the +X end: counterbore in the front   spec         1  got          1           [S1 2019 US p.2701]
+PASS      Z1 at (10, -10), 30 from the +X end: counterbore 5.5 deep       spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (10, 10), 30 from the +X end: dia 5.5 with dia 9.5        spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z1 at (10, 10), 30 from the +X end: counterbore in the front    spec         1  got          1           [S1 2019 US p.2701]
+PASS      Z1 at (10, 10), 30 from the +X end: counterbore 5.5 deep        spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      Z2 at (-30, -10), 10 from the end: counterbore in the back      spec        -1  got         -1           [S1 2019 US p.2701]
+PASS      Z2 at (-30, 10), 10 from the end: counterbore in the back       spec        -1  got         -1           [S1 2019 US p.2701]
+PASS      Z2 at (30, -10), 10 from the end: counterbore in the back       spec        -1  got         -1           [S1 2019 US p.2701]
+PASS      Z2 at (30, 10), 10 from the end: counterbore in the back        spec        -1  got         -1           [S1 2019 US p.2701]
+GAP       Z2 hole diameter                                                spec       5.5  got     5.5000           [S1 2019 US p.2701] DECLARED GAP: printed at Z1 only; both have the same screw, M5, and are drawn alike; never checked
+GAP       Z2 counterbore diameter                                         spec       9.5  got     9.5000           [S1 2019 US p.2701] DECLARED GAP: printed at Z1 only; both have the same screw, M5, and are drawn alike; never checked
+GAP       Z2 counterbore depth                                            spec       5.5  got     5.5000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      DC center hole, diameter                                        spec        18  got    18.0000  +-0.005  [S1 2019 US p.2701]
+PASS      no other round face                                             spec        17  got         17           [S1 2019 US p.2701]
+PASS      number of holes, counted on the page                            spec         9  got          9           [S1 p.2701] eight counterbored screw holes plus the added DC through hole
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

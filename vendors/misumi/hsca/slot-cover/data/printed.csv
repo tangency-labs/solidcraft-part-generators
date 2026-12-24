@@ -1,0 +1,91 @@
+key,figure,name,value,ends_at,source,page,status
+Z6-width,Z6,width,8.1,outside faces of the two legs at the top,S2,2904,labelled
+Z6-barb_w,Z6,barb_w,8.5,outermost points of the two barbs,S2,2904,labelled
+Z6-web_t,Z6,web_t,1,the two faces of the center web,S2,2904,labelled
+Z6-head_t,Z6,head_t,0.7,top face to the underside of the top wall,S2,2904,labelled
+Z6-ledge_d,Z6,ledge_d,2.4,top face to the ledge above the barbs,S2,2904,labelled
+Z6-leg_d,Z6,leg_d,5.5,top face to the lowest point of the clip tips,S2,2904,labelled
+Z6-height,Z6,height,8.7,top face to the underside of the center foot,S2,2904,labelled
+Z6-foot_t,Z6,foot_t,1,upper to lower face of the center foot,S2,2904,labelled
+Z6-foot_w,Z6,foot_w,4,the two ends of the center foot,S2,2904,labelled
+Z6-tip_w,Z6,tip_w,6.2,outer sides of the two clip tips,S2,2904,labelled
+Z8-width,Z8,width,10.1,outside faces of the two legs at the top,S2,2904,labelled
+Z8-barb_w,Z8,barb_w,10.6,outermost points of the two barbs,S2,2904,labelled
+Z8-web_t,Z8,web_t,1,the two faces of the center web,S2,2904,labelled
+Z8-head_t,Z8,head_t,1,top face to the underside of the top wall,S2,2904,labelled
+Z8-ledge_d,Z8,ledge_d,5.9,top face to the ledge above the barbs,S2,2904,labelled
+Z8-leg_d,Z8,leg_d,8.3,top face to the lowest point of the clip tips,S2,2904,labelled
+Z8-height,Z8,height,12.2,top face to the underside of the center foot,S2,2904,labelled
+Z8-foot_t,Z8,foot_t,1,upper to lower face of the center foot,S2,2904,labelled
+Z8-foot_w,Z8,foot_w,5,the two ends of the center foot,S2,2904,labelled
+Z8-tip_w,Z8,tip_w,7.9,outer sides of the two clip tips,S2,2904,labelled
+Z845-width,Z845,width,10.1,outside faces of the two legs at the top,S2,2904,labelled
+Z845-barb_w,Z845,barb_w,10.6,outermost points of the two barbs,S2,2904,labelled
+Z845-web_t,Z845,web_t,1,the two faces of the center web,S2,2904,labelled
+Z845-head_t,Z845,head_t,1,top face to the underside of the top wall,S2,2904,labelled
+Z845-ledge_d,Z845,ledge_d,6.4,top face to the ledge above the barbs,S2,2904,labelled
+Z845-leg_d,Z845,leg_d,8.6,top face to the lowest point of the clip tips,S2,2904,labelled
+Z845-height,Z845,height,12.7,top face to the underside of the center foot,S2,2904,labelled
+Z845-foot_t,Z845,foot_t,1,upper to lower face of the center foot,S2,2904,labelled
+Z845-foot_w,Z845,foot_w,5,the two ends of the center foot,S2,2904,labelled
+Z845-tip_w,Z845,tip_w,8,outer sides of the two clip tips,S2,2904,labelled
+M5-width,M5,width,7,side faces of the head,S2,2904,labelled
+M5-head_t,M5,head_t,1.55,top face to the underside of the head,S2,2904,labelled
+M5-neck_w,M5,neck_w,6,side faces of the neck,S2,2904,labelled
+M5-foot_w,M5,foot_w,6.5,side faces of the wider foot,S2,2904,labelled
+M5-height,M5,height,4.75,top face to the bottom of the feet,S2,2904,labelled
+M6-width,M6,width,9,side faces of the head,S2,2904,labelled
+M6-head_t,M6,head_t,1.55,top face to the underside of the head,S2,2904,labelled
+M6-neck_w,M6,neck_w,8,side faces of the neck,S2,2904,labelled
+M6-foot_w,M6,foot_w,8.5,side faces of the wider foot,S2,2904,labelled
+M6-height,M6,height,4.75,top face to the bottom of the feet,S2,2904,labelled
+M8-width,M8,width,11,side faces of the head,S2,2904,labelled
+M8-head_t,M8,head_t,1.55,top face to the underside of the head,S2,2904,labelled
+M8-neck_w,M8,neck_w,10,side faces of the neck,S2,2904,labelled
+M8-foot_w,M8,foot_w,10.5,side faces of the wider foot,S2,2904,labelled
+M8-height,M8,height,8.25,top face to the bottom of the feet,S2,2904,labelled
+A5-width,A5,width,6,outside faces of the legs at the outer ledge,S1,2903,labelled
+A5-barb_w,A5,barb_w,7.2,outermost points of the two barbs,S1,2903,labelled
+A5-head_t,A5,head_t,0.7,top face to the underside of the top wall,S1,2903,labelled
+A5-ledge_d,A5,ledge_d,2.2,top face to the outer ledge,S1,2903,labelled
+A5-inner_ledge_d,A5,inner_ledge_d,2.5,top face to the inner ledge,S1,2903,labelled
+A5-inner_w,A5,inner_w,4.4,inside faces of the legs above the inner ledge,S1,2903,labelled
+A5-tip_w,A5,tip_w,6,outer sides of the leg tips,S1,2903,labelled
+A5-tip_t,A5,tip_t,0.8,outer to inner side of one leg tip,S1,2903,labelled
+A5-height,A5,height,5.9,top face to the leg tips,S1,2903,labelled
+A6-width,A6,width,8,outside faces of the legs at the top,S1,2903,labelled
+A6-bump_w,A6,bump_w,5.2,faces of the two inner bumps,S1,2903,labelled
+A6-head_t,A6,head_t,0.7,top face to the underside of the top wall,S1,2903,labelled
+A6-tip_w,A6,tip_w,9,outer sides of the leg tips,S1,2903,labelled
+A6-height,A6,height,9,top face to the leg tips,S1,2903,labelled
+B5-width,B5,width,10,side faces of the head,S1,2903,labelled
+B5-head_t,B5,head_t,1,top face to the underside of the head,S1,2903,labelled
+B5-neck_w,B5,neck_w,6,side faces of the neck,S1,2903,labelled
+B5-foot_w,B5,foot_w,7,side faces of the barb,S1,2903,labelled
+B5-height,B5,height,5.5,top face to the flat bottom,S1,2903,labelled
+B6-width,B6,width,13,side faces of the head,S1,2903,labelled
+B6-head_t,B6,head_t,1,top face to the underside of the head,S1,2903,labelled
+B6-neck_w,B6,neck_w,8,side faces of the neck,S1,2903,labelled
+B6-foot_w,B6,foot_w,9,side faces of the barb,S1,2903,labelled
+B6-height,B6,height,5.5,top face to the flat bottom,S1,2903,labelled
+B8-width,B8,width,16,side faces of the head,S1,2903,labelled
+B8-head_t,B8,head_t,1.5,top face to the underside of the head,S1,2903,labelled
+B8-neck_w,B8,neck_w,10,side faces of the neck,S1,2903,labelled
+B8-foot_w,B8,foot_w,11,side faces of the barb,S1,2903,labelled
+B8-height,B8,height,10,top face to the flat bottom,S1,2903,labelled
+V5-width,V5,width,11,tips of the two lips,S1,2903,labelled
+V5-head_t,V5,head_t,1,top face to the underside of the lips,S1,2903,labelled
+V5-neck_w,V5,neck_w,6.6,side faces of the neck where it meets the foot,S1,2903,labelled
+V5-foot_w,V5,foot_w,9,side faces of the foot,S1,2903,labelled
+V5-height,V5,height,4,top face to the bottom of the foot,S1,2903,labelled
+V6-width,V6,width,13,tips of the two lips,S1,2903,labelled
+V6-head_t,V6,head_t,1,top face to the underside of the lips,S1,2903,labelled
+V6-neck_w,V6,neck_w,8.6,side faces of the neck where it meets the foot,S1,2903,labelled
+V6-foot_w,V6,foot_w,11,side faces of the foot,S1,2903,labelled
+V6-height,V6,height,4,top face to the bottom of the foot,S1,2903,labelled
+J5-width,J5,width,8,side faces of the solid rectangle,S1,2902,labelled
+J5-height,J5,height,6,top face to bottom face of the solid rectangle,S1,2902,labelled
+J6-width,J6,width,10,side faces of the solid rectangle,S1,2902,labelled
+J6-height,J6,height,10,top face to bottom face of the solid rectangle,S1,2902,labelled
+J8-width,J8,width,12,side faces of the solid rectangle,S1,2902,labelled
+J8-height,J8,height,12,top face to bottom face of the solid rectangle,S1,2902,labelled

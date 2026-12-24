@@ -1,6 +1,6 @@
 id = "hiwin.ag.guideway"
 name = "HIWIN AG angle linear guideway"
-version = "0.1.10"
+version = "0.1.11"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "AG25H2R460/R460Z0PII"
@@ -38,4 +38,6 @@ not_guaranteed = ["The two half-round notches on the right block side wall in ea
   "H3 locates the other carriage side screw: AG20H follows printed 34; AG25 uses 39 with a printed-value conflict; AG30 uses inferred 50.8 from AG25 with a printed-value conflict.",
   "Bottom-mounted (T) rails, special (E) blocks and rails, dust protection and lubrication options, more than two blocks per rail, and rails per axis different from blocks per rail are refused.",
   "The chapter prints no block mass and no rail mass, so no mass is checked.",
+    "The second end-face lube port of each carriage is not cut as a bore.",
+    "Drawn on p.210 without a size and not modeled: the two cross-recessed screws in the end face of each cap, the plug opposite each grease nipple and the small chamfers at the mouths of the rail holes.",
 ]

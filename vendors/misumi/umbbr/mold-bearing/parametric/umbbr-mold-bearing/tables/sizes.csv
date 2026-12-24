@@ -1,0 +1,17 @@
+key,shape,bearing,tolerances,steel_urethane,stainless_urethane,steel_silicone
+3-12,A,W683ZZA,"D +-0.1 mm, B +-0.2 mm",yes,no,yes
+4-13,A,W684AX50ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+4-16,A,624ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+5-16,A,WBC5-13ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+5-20,A,625ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+6-20,A,696ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+6-28,A,626ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+8-28,A,608ZZ,"D +-0.1 mm, B +-0.2 mm",yes,yes,yes
+8-30,B,608ZZ,"D +-0.3 mm, B +-0.5 mm",yes,yes,yes
+10-30,B,6000ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+10-40,B,6200ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+15-40,B,6002ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+15-45,B,6202ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+20-45,B,6904ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+20-55,B,6204ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes
+25-65,B,6205ZZ,"D +-0.3 mm, B +-0.5 mm",yes,no,yes

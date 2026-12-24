@@ -1,0 +1,51 @@
+QHR20R580PM	p.94: the QH rail is ordered as HGR: insert HGR20R580PM with hiwin.hg.guideway (the same catalog rail)
+QHW15HAZAH	pp.103-106: this block/load/mounting combination is not listed
+QHH25CBZAH	pp.103-106: this block/load/mounting combination is not listed
+QHW25CAZBP	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+QHH10CAZAH	p.94: expected a QHH or QHW block with a listed size
+QHW35CAZAHM	p.94 note 4: stainless steel is available only for QH15/20/25
+QHW25CAZAH+KK/DD	p.94: choose one dust-protection option
+QHR25R1600H+E2	p.94: the QH rail is ordered as HGR: insert HGR25R1600H+E2 with hiwin.hg.guideway (the same catalog rail)
+QHR25R1600H+ZZ	p.94: the QH rail is ordered as HGR: insert HGR25R1600H+ZZ with hiwin.hg.guideway (the same catalog rail)
+QHW25CAZAH+RC	p.94: RC is a rail option, not an interchangeable block option
+QHW25CA2R1600ZAP+KK/RC	p.94: RC requires a separate +RC group
+QHR25R99H	p.94: the QH rail is ordered as HGR: insert HGR25R99H with hiwin.hg.guideway (the same catalog rail)
+QHR25R4001H	p.94: the QH rail is ordered as HGR: insert HGR25R4001H with hiwin.hg.guideway (the same catalog rail)
+QHR25R101C	p.94: the QH rail is ordered as HGR: insert HGR25R101C with hiwin.hg.guideway (the same catalog rail)
+QHR30R1600H	p.94: the QH rail is ordered as HGR: insert HGR30R1600H with hiwin.hg.guideway (the same catalog rail)
+QHR25T1600H	p.94: the QH rail is ordered as HGR: insert HGR25T1600H with hiwin.hg.guideway (the same catalog rail)
+QHR25R1600EH	p.94: the QH rail is ordered as HGR: insert HGR25R1600EH with hiwin.hg.guideway (the same catalog rail)
+QHW25CAEZAPM	p.94: special block or rail E has no printed dimensions; not modeled
+QHW25CA2R1600ZAPII	p.94 note 1: matched multi-rail axis sets are not modeled
+QHW25CAZAH+E2	p.94: E2 self-lubrication unit: chapter 2-5 prints no dimensions; not modeled
+QHR25R1600H+RC	p.94: the QH rail is ordered as HGR: insert HGR25R1600H+RC with hiwin.hg.guideway (the same catalog rail)
+QHH15CA1R340ZBC	p.101 tables 2-5-19/20: QH15 has no ZB entry
+QHH25CA5R1600ZAC	p.94: the design models at most 4 blocks per rail
+QHH45HA4R465ZAC	p.94: the ordered blocks with their grease nipples do not fit on the rail
+QHW25CAE2R1600EZAPMII+KK/E2+RC	p.94: special block or rail E has no printed dimensions; not modeled
+QHH25CA0R640ZAC	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+QHH25CA2R640C	p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+HGR25R640C	`HGR25R640C` is not a HIWIN QH guideway ordering code
+QHH20HBZAC	pp.103-106: this block/load/mounting combination is not listed
+QHR20R99C	p.94: the QH rail is ordered as HGR: insert HGR20R99C with hiwin.hg.guideway (the same catalog rail)
+HGR15R1600C	`HGR15R1600C` is not a HIWIN QH guideway ordering code
+HGR20R1600C	`HGR20R1600C` is not a HIWIN QH guideway ordering code
+HGR25R1600C	`HGR25R1600C` is not a HIWIN QH guideway ordering code
+HGR30R1640C	`HGR30R1640C` is not a HIWIN QH guideway ordering code
+HGR35R1640C	`HGR35R1640C` is not a HIWIN QH guideway ordering code
+HGR45R1620C	`HGR45R1620C` is not a HIWIN QH guideway ordering code
+HGR15R100C	`HGR15R100C` is not a HIWIN QH guideway ordering code
+HGR25R4000H	`HGR25R4000H` is not a HIWIN QH guideway ordering code
+HGR45R150C	`HGR45R150C` is not a HIWIN QH guideway ordering code
+HGR30R200P	`HGR30R200P` is not a HIWIN QH guideway ordering code
+HGR25R1600H+E2	`HGR25R1600H+E2` is not a HIWIN QH guideway ordering code
+HGR25R1600H+ZZ	`HGR25R1600H+ZZ` is not a HIWIN QH guideway ordering code
+HGR25R99H	`HGR25R99H` is not a HIWIN QH guideway ordering code
+HGR25R4001H	`HGR25R4001H` is not a HIWIN QH guideway ordering code
+HGR25R101C	`HGR25R101C` is not a HIWIN QH guideway ordering code
+HGR30R1600H	`HGR30R1600H` is not a HIWIN QH guideway ordering code
+HGR25T1600H	`HGR25T1600H` is not a HIWIN QH guideway ordering code
+HGR25R1600EH	`HGR25R1600EH` is not a HIWIN QH guideway ordering code
+HGR25R1600H+RC	`HGR25R1600H+RC` is not a HIWIN QH guideway ordering code
+QHH25CA2R640ZACV	p.94 note 1: matched multi-rail axis sets are not modeled
+QHH25CA2R640ZACI	p.94 note 1: a single rail has no symbol, so the numeral I is not a code

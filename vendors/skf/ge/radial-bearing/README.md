@@ -1,6 +1,6 @@
 # SKF GE radial spherical plain bearings
 
-Version 0.1.3: radial spherical plain bearings, metric sizes, from the SKF catalog "Spherical plain bearings and rod ends"
+Version 0.1.4: radial spherical plain bearings, metric sizes, from the SKF catalog "Spherical plain bearings and rod ends"
 (steel/steel GE .. E and GE .. ES, maintenance-free GE .. C and GE .. CJ2), as used in Voron printers. Every data row in `data/`
 cites its source in `sources.toml`. No SKF CAD or images are included.
 

@@ -1,0 +1,118 @@
+# Every row of the four recipes once, the types in turn, L in turn the shortest, the longest and one between.
+# strcb-stopper-bolt
+STRB3-10
+STRN4-60
+SSTRB5-40
+STRB6-20
+STRN8-60
+SSTRB10-50
+STRB12-35
+STRC4-60
+STRNC5-40
+SSTRC6-20
+STRC8-60
+STRNC10-50
+SSTRC12-35
+STRCB4-60
+STRCN5-40
+SSTRCB6-20
+STRCB8-60
+STRCN10-50
+SSTRCB12-35
+STRCC4-60
+STRNCC5-40
+SSTRCC6-20
+STRCC8-60
+STRNCC10-50
+SSTRCC12-35
+# strcb-stopper-screw
+STSCC4-40
+STSNCC5-30
+SSTSCC6-30
+STSCC8-60
+STSNCC10-50
+SSTSCC12-40
+# strcb-round-head
+STBB4-40
+STBBM5-20
+STBBS6-20
+SSTBB8-60
+STBB10-50
+STBBM12-40
+STBB16-80
+STBC4-20
+STBCM5-20
+SSTBC6-50
+STBC8-40
+STBCM10-30
+SSTBC12-80
+STCB4-25
+STCBM5-20
+SSTCB6-50
+STCB8-40
+STCBM10-30
+SSTCB12-80
+STCB16-70
+STCCM4-20
+SSTCC5-20
+STCCM6-30
+SSTCC8-25
+STCCM10-70
+SSTCC12-60
+# strcb-round-tip
+STBA4-15
+STBAM5-20
+STBAS6-30
+SSTBA8-25
+STBA10-80
+STBAM12-60
+STBA16-50
+STCA4-40
+STCAM5-20
+SSTCA6-20
+STCA8-80
+STCAM10-50
+SSTCA12-40
+STCA16-80
+# the printed examples and the 1 mm alteration LC, also at a listed step
+STSCC10-60
+STCB6-20
+STBA10-50
+STRB10-LC41
+STRB3-LC11
+SSTRCC12-LC79
+STRCN4-LC20
+# refused
+!STRCB3-20  # STRCB3-20: M3 is not listed for STRCB (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12; M3 is made with coarse thread only and only as STRB3 and STRN3; did you mean STRB3-20?
+!STRCN3-20  # STRCN3-20: M3 is not listed for STRCN (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12; M3 is made with coarse thread only and only as STRB3 and STRN3; did you mean STRN3-20?
+!SSTRB3-20  # SSTRB3-20: M3 is not listed for SSTRB (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12; M3 is made with coarse thread only and only as STRB3 and STRN3
+!STRC3-20  # STRC3-20: M3 is not listed for STRC (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12; M3 is made with coarse thread only and only as STRB3 and STRN3
+!STRCC3-20  # STRCC3-20: M3 is not listed for STRCC (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12; M3 is made with coarse thread only and only as STRB3 and STRN3
+!STRB16-40  # STRB16-40: M16 is not listed for STRB (2019 US catalog p.1697); listed: 3, 4, 5, 6, 8, 10, 12
+!STRB6-23  # STRB6-23: L 23 mm is not listed for STRB6 (2019 US catalog p.1697); listed: 20, 25, 30, 35, 40, 45, 50, 55, 60; a length between the listed ones is the alteration LC: did you mean STRB6-LC23?
+!STRB6-15  # STRB6-15: L 15 mm is not listed for STRB6 (2019 US catalog p.1697); listed: 20, 25, 30, 35, 40, 45, 50, 55, 60
+!STRB6-65  # STRB6-65: L 65 mm is not listed for STRB6 (2019 US catalog p.1697); listed: 20, 25, 30, 35, 40, 45, 50, 55, 60
+!STRB6-LC20  # STRB6-LC20: LC must be more than 20 and less than 60 mm for STRB6; did you mean STRB6-20?
+!STRB6-LC60  # STRB6-LC60: LC must be more than 20 and less than 60 mm for STRB6; did you mean STRB6-60?
+!STRB6-LC22.5  # STRB6-LC22.5: LC is a whole number of mm (1 mm steps), such as LC22 (2019 US catalog p.1697)
+!STRB6  # STRB6: L is missing (2019 US catalog p.1697); listed: 20, 25, 30, 35, 40, 45, 50, 55, 60, such as STRB6-20
+!STRB620  # STRB620: did you mean STRB6-20?
+!STSCC4-45  # STSCC4-45: L 45 mm is not listed for STSCC4 (2019 US catalog p.1697); listed: 20, 25, 30, 35, 40
+!STSCC10-55  # STSCC10-55: L 55 mm is not listed for STSCC10 (2019 US catalog p.1697); listed: 40, 45, 50, 60, 70
+!STSCC10-LC41  # STSCC10-LC41: the alteration LC is offered only for the stopper bolts (2019 US catalog p.1697)
+!STSCC3-20  # STSCC3-20: M3 is not listed for STSCC (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12
+!STSCC16-60  # STSCC16-60: M16 is not listed for STSCC (2019 US catalog p.1697); listed: 4, 5, 6, 8, 10, 12
+!STCB6-LC22  # STCB6-LC22: the alteration LC is offered only for the stopper bolts (2019 US catalog p.1697)
+!STCB6-60  # STCB6-60: L 60 mm is not listed for STCB6 (2019 US catalog p.1696); listed: 15, 20, 25, 30, 35, 40, 50
+!STCBM4-15  # STCBM4-15: L 15 mm is not listed for STCBM4 (2019 US catalog p.1696); listed: 20; listed for STCB (black oxide): did you mean STCB4-15?
+!STCBM16-50  # STCBM16-50: M16 is not listed for STCBM (2019 US catalog p.1696); listed: 4, 5, 6, 8, 10, 12; M16 is listed only for STCB, STBB, STCA and STBA; did you mean STCB16-50?
+!SSTBB16-50  # SSTBB16-50: M16 is not listed for SSTBB (2019 US catalog p.1696); listed: 4, 5, 6, 8, 10, 12; M16 is listed only for STCB, STBB, STCA and STBA; did you mean STBB16-50?
+!STBBS12-30  # STBBS12-30: L 30 mm is not listed for STBBS12 (2019 US catalog p.1696); listed: 40, 50, 60, 70, 80; listed for STBB (black oxide): did you mean STBB12-30?
+!STCC6-20  # STCC6-20: there is no STCC, the fine thread hex socket round head has no black oxide type (2019 US catalog p.1696); did you mean STCCM6-20?
+!STCCM16-50  # STCCM16-50: M16 is not listed for STCCM (2019 US catalog p.1696); listed: 4, 5, 6, 8, 10, 12
+!STCCM4-25  # STCCM4-25: L 25 mm is not listed for STCCM4 (2019 US catalog p.1696); listed: 20
+!STBC12-30  # STBC12-30: L 30 mm is not listed for STBC12 (2019 US catalog p.1696); listed: 40, 50, 60, 70, 80
+!STCAM4-15  # STCAM4-15: L 15 mm is not listed for STCAM4 (2019 US catalog p.1696); listed: 20; listed for STCA (black oxide): did you mean STCA4-15?
+!STBAS16-50  # STBAS16-50: M16 is not listed for STBAS (2019 US catalog p.1696); listed: 4, 5, 6, 8, 10, 12; M16 is listed only for STCB, STBB, STCA and STBA; did you mean STBA16-50?
+!STBA4-10  # STBA4-10: L 10 mm is not listed for STBA4 (2019 US catalog p.1696); listed: 15, 20, 25, 30, 35, 40
+!STBA8-25.5  # STBA8-25.5: L 25.5 mm is not listed for STBA8 (2019 US catalog p.1696); listed: 15, 20, 25, 30, 35, 40, 50, 60, 70, 80

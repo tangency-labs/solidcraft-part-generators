@@ -1,0 +1,62 @@
+key,name,value,source,page,status
+HRLFLJ2,lip under the connector cavity,2,S1,2910,derived
+HRLFLJ2,web above the connector cavity,2,S1,2910,derived
+HRLFLJ2,connector cavity width,14,S1,2910,derived
+HRLFLJ3,lip under the connector cavity,2,S1,2910,derived
+HRLFLJ3,web above the connector cavity,2,S1,2910,derived
+HRLFLJ3,connector cavity width,14,S1,2910,derived
+HRLFLJ3,small hollow width,2,S1,2910,derived
+HRLFLJ3,small hollow height,3,S1,2910,derived
+HRLCN5,width across the barbs,7.4,S1,2910,derived
+HRLCN5,barb point above the bottom face,2.9,S1,2910,derived
+HRLCN5,snap leg end above the bottom face,4.5,S1,2910,derived
+HRLCN5,"floor between the legs, thickness",0.8,S1,2910,derived
+HRLCN6,width across the barbs,10.2,S1,2910,derived
+HRLCN6,barb point above the bottom face,5.4,S1,2910,derived
+HRLCN6,snap leg end above the bottom face,7,S1,2910,derived
+HRLCN6,"floor between the legs, thickness",1,S1,2910,derived
+HRLCN8,width across the barbs,12.6,S1,2910,derived
+HRLCN8,barb point above the bottom face,4.5,S1,2910,derived
+HRLCN8,snap leg end above the bottom face,7.5,S1,2910,derived
+HRLCN8,"floor between the legs, thickness",1,S1,2910,derived
+HRLCS5,width across the barbs,6.8,S1,2911,derived
+HRLCS5,barb point above the bottom face,2.5,S1,2911,derived
+HRLCS5,snap leg end above the bottom face,4,S1,2911,derived
+HRLCS5,"floor between the legs, thickness",0.8,S1,2911,derived
+HRLCS5,"underside recess of the head, width",9,S1,2911,derived
+HRLCS5,"underside recess of the head, depth",0.3,S1,2911,derived
+HRLCS6,width across the barbs,8.8,S1,2911,derived
+HRLCS6,barb point above the bottom face,5,S1,2911,derived
+HRLCS6,snap leg end above the bottom face,6.5,S1,2911,derived
+HRLCS6,"floor between the legs, thickness",1,S1,2911,derived
+HRLCS6,"underside recess of the head, width",9,S1,2911,derived
+HRLCS6,"underside recess of the head, depth",0.3,S1,2911,derived
+HRLCS8,width across the barbs,10.6,S1,2911,derived
+HRLCS8,barb point above the bottom face,5,S1,2911,derived
+HRLCS8,snap leg end above the bottom face,6.5,S1,2911,derived
+HRLCS8,"floor between the legs, thickness",1,S1,2911,derived
+HRLCS8,"underside recess of the head, width",9.6,S1,2911,derived
+HRLCS8,"underside recess of the head, depth",0.3,S1,2911,derived
+HRLSP,outer corner radius,1,S1,2910,derived
+HRLSP,inner corner radius,0.5,S1,2910,derived
+HRLFL,"side slot diagonals, end from the right face",5.4,S2,2981,derived
+HRLFL,"rib rounds, radius",1,S2,2981,derived
+HFHRF5,side slot lip thickness,2,S2,2981,derived
+HFHRF5,core face from the bore axis,4,S2,2981,derived
+HFHRF5,bottom slot mouth,6,S2,2981,derived
+HFHRF5,bottom slot cavity width,12,S2,2981,derived
+HFHRF5,bottom slot depth,6,S2,2981,derived
+HFHRF5,rib height,4,S2,2981,derived
+HFHRF6,side slot lip thickness,2,S2,2981,derived
+HFHRF6,core face from the bore axis,6,S2,2981,derived
+HFHRF6,bottom slot mouth,8,S2,2981,derived
+HFHRF6,bottom slot cavity width,16.4,S2,2981,derived
+HFHRF6,bottom slot depth,9,S2,2981,derived
+HFHRF6,rib height,4,S2,2981,derived
+HFHRT6,side slot lip thickness,2,S2,2981,derived
+HFHRT6,core face from the bore axis,6,S2,2981,derived
+HFHRT6,bottom slot mouth,8,S2,2981,derived
+HFHRT6,bottom slot cavity width,16.6,S2,2981,derived
+HFHRT6,bottom slot depth,9,S2,2981,derived
+HFHRT6,rib height,4,S2,2981,derived
+HFHRT6,side slot cavity height,16.6,S2,2981,derived

@@ -1,0 +1,6 @@
+key,feature,from,to,plain_upper,plain_lower,nickel_upper,nickel_lower,source,page,status
+d2-3,bore,2,3,0.008,0.002,0.010,0,S1,1680,published
+d4-6,bore,4,6,0.012,0.004,0.012,0,S1,1680,published
+d8-10,bore,8,10,0.014,0.005,0.014,0.005,S1,1680,published
+d12-16,bore,12,16,0.017,0.006,0.017,0.006,S1,1680,published
+d20-25,bore,20,25,0.020,0.007,0.020,0.007,S1,1680,published

@@ -1,0 +1,86 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "38782071c3fd339776c7fc9ac43d506886feea39"
+sources_hash = "sha256:61518c12c5a1395baf8409221c55f0208a739625c228db922f2485fc4a6f7a98"
+method = "Read pp.2530 to 2533 (both cited PDFs, pinned sha256 match) with the figures and the blank cell enlarged; counted the holes and typed the four tables again before reading the data and recipe. 13 rows agree, 0 corrected. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "WL rows typed again from the page text and compared cell by cell (d, solid length, F, load, mark, L as printed): 194 rows, no difference."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "WF, the same comparison: 182 rows, no difference."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "WM, the same comparison: 182 rows, no difference; the footnote list matches the lengths in parentheses. WM6-70 prints F 20 and a load of 58.8 N, which agrees with 20 (2.9 N/mm), against 28 % = 19.6 in the footnote; F is not geometry and stays as printed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "WT, the same comparison: 130 rows, no difference; the footnote list matches the lengths in parentheses."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Enlarged crop: the D cell of the block is blank. The spring constant table has one D row between 4 and 6, the blocks run in that order, and the loads fit 1.0 N/mm."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Figures enlarged: D spans the outside of the coil, d one wire at the left edge, L end to end, F from the free top to the compressed top."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Both drawing labels match; from 55 the L tolerance is 2.5 for WF and WL and 2 for WT and WM."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Printed on both figures."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Both footnotes match; pp.2530 and 2531 explain no asterisk on WF or WL."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Appearance. All 688 sizes give at least one turn and a pitch larger than d, so the drawn coils do not touch."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Appearance: no hand is printed. The check fails the mirror image."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Examples and footnotes read as said; all 688 printed sizes read, and no other D-L of the four types with D 1 to 99 and L 1 to 200 does."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Both values are on the page as said. The next lengths print d 0.6 (WF5-45, same solid length) and 0.85 (WM5-45, same solid length), but no second printed value of the same wire contradicts 0.55 or 0.9, and either is a possible spring. Used as printed and named in not_guaranteed."
+
+[[holes]]
+codes = "W[FL][0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "2530 and 2531"
+note = "A coiled round wire compression spring; the drawing shows the wire coil only and no hole."
+
+[[holes]]
+codes = "W[TM][0-9]+-[0-9]+"
+holes = 0
+source = "S2"
+page = "2532 and 2533"
+note = "A coiled round wire compression spring; the drawing shows the wire coil only and no hole."

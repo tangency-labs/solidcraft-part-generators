@@ -95,4 +95,5 @@ PASS      Block 1 L centered span side 1                                    spec
 PASS      Block 1 L centered span side 2                                    spec      59.1  got    59.1000  +-0.005  [S15 p.59 table (3) EGW-SB/CB]
 PASS      Block 1 T1                                                        spec        10  got    10.0000  +-0.005  [S15 p.59 table (3) EGW-SB/CB]
 GAP       Block mass kg (model steel volume mm3 shown)                      spec      0.35  got 47351.7313           [S15 p.59 table (3) EGW-SB/CB Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-94/94 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                              spec        12  got          -           [S15 p.59] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+94/94 passed, 3 declared gaps (GAP rows: shown, not counted)

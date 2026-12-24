@@ -1,17 +1,18 @@
 == SHFZ6-10
-PASS      one closed bushing              spec         1  got          1           [S449 2019 US p.449]
-PASS      L overall length                spec       9.8  got     9.8000  +-0.1    [S449 2019 US p.449] Printed limits 9.7 to 9.9 mm.
-PASS      concentric axial surface count  spec       >=2  got          3           [S449 2019 US p.449]
-PASS      d bore diameter                 spec     6.026  got     6.0260  +-0.006  [S449 2019 US p.449] Printed limits 6.02 to 6.032 mm.
-PASS      D barrel diameter               spec     10.02  got    10.0235  +-0.0045 [S449 2019 US p.449] Printed limits 10.019 to 10.028 mm.
-PASS      N radial wall                   spec     1.999  got     1.9988  +-0.00525 [S449 2019 US p.449] Reference wall interval propagated from printed diameter fits.
-PASS      H flange diameter               spec        16  got    16.0000  +-0      [S449 2019 US p.449] Printed nominal H; no tolerance stated. Exact nominal check, not a fit guarantee.
-PASS      t flange thickness              spec      1.95  got     1.9500  +-0.05   [S449 2019 US p.449] Printed limits 1.9 to 2 mm.
-PASS      bore end rounds (2) left        spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
-PASS      bore end rounds (2) right       spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
-PASS      shoulder root round             spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
-PASS      flange outer chamfers (2)0      spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
-PASS      flange outer chamfers (2)1      spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
-PASS      inlet guide angle               spec        15  got    15.0000  +-0.005  [S449 2019 US p.449] Measured from exact model edges.
-PASS      inlet guide axial length        spec      1.75  got     1.7500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
-15/15 passed
+PASS      one closed bushing                    spec         1  got          1           [S449 2019 US p.449]
+PASS      L overall length                      spec       9.8  got     9.8000  +-0.1    [S449 2019 US p.449] Printed limits 9.7 to 9.9 mm.
+PASS      concentric axial surface count        spec       >=2  got          3           [S449 2019 US p.449]
+PASS      d bore diameter                       spec     6.026  got     6.0260  +-0.006  [S449 2019 US p.449] Printed limits 6.02 to 6.032 mm.
+PASS      D barrel diameter                     spec     10.02  got    10.0235  +-0.0045 [S449 2019 US p.449] Printed limits 10.019 to 10.028 mm.
+PASS      N radial wall                         spec     1.999  got     1.9988  +-0.00525 [S449 2019 US p.449] Reference wall interval propagated from printed diameter fits.
+PASS      H flange diameter                     spec        16  got    16.0000  +-0      [S449 2019 US p.449] Printed nominal H; no tolerance stated. Exact nominal check, not a fit guarantee.
+PASS      t flange thickness                    spec      1.95  got     1.9500  +-0.05   [S449 2019 US p.449] Printed limits 1.9 to 2 mm.
+PASS      bore end rounds (2) left              spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
+PASS      bore end rounds (2) right             spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
+PASS      shoulder root round                   spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
+PASS      flange outer chamfers (2)0            spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
+PASS      flange outer chamfers (2)1            spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from exact model edges.
+PASS      inlet guide angle                     spec        15  got    15.0000  +-0.005  [S449 2019 US p.449] Measured from exact model edges.
+PASS      inlet guide axial length              spec      1.75  got     1.7500  +-0.75   [S449 2019 US p.449] Measured from exact model edges.
+PASS      number of holes, counted on the page  spec         1  got          1           [S449 p.449] one shaft bore; graphite plugs fill their pockets
+16/16 passed

@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+nut_t,1.9,thickness of the front nut and of the rear nut of the load adjustable type,S1,1748,labelled
+front_nut_b,2,hexagon across flats of the front nut (ball side),S1,1748,labelled
+rear_nut_b,2.5,hexagon across flats of the rear nut,S1,1748,labelled
+nut_pitch,0.5,pitch of the M2 thread,S1,1748,labelled

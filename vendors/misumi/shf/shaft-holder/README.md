@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-`misumi.shf.shaft-holder` 0.1.4 models SHST T-shaped slit supports and SHWT
+`misumi.shf.shaft-holder` 0.1.5 models SHST T-shaped slit supports and SHWT
 side-slit supports from the MISUMI 2019 US catalog, pages 307–308.
 Catalog dimensions independently re-read by an AI review. Not made, endorsed or checked by MISUMI.
 
@@ -49,7 +49,9 @@ scale ratio and half-stroke uncertainty are reported for each requested size.
 
 Thread helix, thread minor diameter, hardware, surface roughness and
 manufacturing tolerances are not modeled. Nominal thread envelopes do not
-establish thread fit. Catalog schematics do not independently prove every
+establish thread fit. Blind holes end flat at the printed depth: pp.307 and 308 draw the pilot drill of the clamp
+taps running on below the thread to a cone tip, and p.307 draws the dowel hole with a cone tip, both without a size;
+p.308 notes that the pilot hole may go through. Catalog schematics do not independently prove every
 undimensioned profile feature.
 
 These printed types are refused as "valid type, not modeled", with their page: SHF (p.302), SHA (p.303),
@@ -69,6 +71,7 @@ Unlisted sizes, unavailable heights and external alterations are refused.
 
 ## Changes
 
+- **0.1.5:** the undrawn drill ends of the blind holes are stated. No accepted code or shape changed.
 - **0.1.4:** the refusal of the SHTB to SHTSN codes of p.306 names `misumi.shtb.set-screw-support`, which makes them. No accepted code or
   shape changed.
 - **0.1.2, corrected:** the slit of the SHST types with D 5 or larger ends inside the bore, as drawn on p.307. Before, it reached the

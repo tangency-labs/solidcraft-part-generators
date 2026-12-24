@@ -31,6 +31,7 @@ How a code is written:
 - Pilot bore depth is assumed as min(2.5 x M, total length). The printed through-hole threshold does not specify a blind pilot depth. The drill point is flat. Both are appearance only.
 - M2.6 has a pilot bore and no thread feature.
 - End chamfers C and the step relief R are printed as upper bounds only and are not modeled.
+- Centering holes in the end faces, which p.204 says the shafts may have, are not modeled: no size is printed.
 - General tolerances are on p.198, outside the supplied pages. D and stepped P g6 diameter tolerances are declared GAP rows; geometry is nominal.
 - FC/WFC depth is measured from each positive-Z planar face centroid to the nominal cylinder tangent. Stock datum rows verify the axis separately; selection uses the axial interval and plane normal, without filtering by the expected depth. Missing or ambiguous planes leave depth a declared GAP. Flat area, individual length and removed volume are checked separately.
 - The catalog draws one schematic per family, not to scale along the axis. The proof overlays the end view only. When SC = 0 or A = 0 cuts a flat into the section, the dimension rows check W or D - h respectively; the schematic circle omits the cut and cannot establish a drawing match.

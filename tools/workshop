@@ -13,7 +13,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from runtime import provenance, registry, model
+from runtime import design_picture, provenance, registry, model
 from runtime.fieldtemplate import load, prefixes
 from runtime.archive import source_epoch, write_zip
 
@@ -149,6 +149,9 @@ def package_files(g, folder):
     generator's sources, PROVENANCE.md and data tables as notes. The Workshop zip and the parts-library zip's
     Generators/<id>/ folder (tools/release) both hold exactly these."""
     m, files = validate(folder)
+    for name in files:
+        if name.endswith('.sc'):
+            files[name] = design_picture.compact(files[name])
     check_file(g.dir, g.dir / 'sources.toml')
     files['sources.toml'] = (g.dir / 'sources.toml').read_bytes()
     files['PROVENANCE.md'] = provenance.render(g).encode()

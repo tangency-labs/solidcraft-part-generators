@@ -1,0 +1,17 @@
+key,family,name,material,surface,column,source,page,status
+SMKB,smkb,"spacer",low carbon steel equivalent,trivalent chromate (black),d,S1,2321,published
+TASC,tasc,"thin-walled metal collar",304 stainless steel,none printed,t,S1,2321,published
+SGP,hollow,"hollow collar",SGP,none printed,sgp,S1,2321,published
+SGPBB,hollow,"hollow collar",SGP,black oxide,sgp,S1,2321,published
+STPG,hollow,"hollow collar",STPG370 (Sch40),none printed,stpg,S1,2321,published
+STPGB,hollow,"hollow collar",STPG370 (Sch40),black oxide,stpg,S1,2321,published
+STPGH,hollow,"hollow collar",STPG370 (Sch80),none printed,stpgh,S1,2321,published
+STPGHB,hollow,"hollow collar",STPG370 (Sch80),black oxide,stpgh,S1,2321,published
+WLM,flat,"slotted hole washer, flat",1045 carbon steel or equivalent,electroless nickel plating,-,S1,2320,published
+WLS,flat,"slotted hole washer, flat",304 stainless steel,none printed,-,S1,2320,published
+WLHM,pilot,"slotted hole washer with pilot",1045 carbon steel or equivalent,electroless nickel plating,-,S1,2320,published
+WLHS,pilot,"slotted hole washer with pilot",304 stainless steel,none printed,-,S1,2320,published
+KWSC,kws,"shaped metal washer",1045 carbon steel or equivalent,none printed,-,S1,2320,published
+KWSB,kws,"shaped metal washer",1045 carbon steel or equivalent,black oxide,-,S1,2320,published
+KWSM,kws,"shaped metal washer",1045 carbon steel or equivalent,electroless nickel plating,-,S1,2320,published
+KWSS,kws,"shaped metal washer",304 stainless steel,none printed,-,S1,2320,published

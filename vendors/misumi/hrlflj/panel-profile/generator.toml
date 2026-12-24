@@ -1,0 +1,62 @@
+id = "misumi.hrlflj.panel-profile"
+name = "MISUMI panel slide rails, rail connectors, sheet holders and sliding door extrusions"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFHRF6-3030-300"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Panel slide rail", "Slide rail connector", "Sheet holder", "Slide spacer", "Sliding door extrusion", "HRLFLJ", "HRLCN", "HRLCS", "HRLSP", "HRLFL", "HFHRF", "HFHRT"]
+keywords = ["slide rail", "panel rail", "sheet holder", "sliding door", "panel channel", "extrusion accessory", "spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "profile"
+generator  = "hrlflj-profile"
+pattern    = '^(?P<type>HRLFLJ[23]|HRLC[NS][568]|HRLFL)-(?P<length>\d{2,4})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{length}" }
+examples          = ["HRLFLJ3-1000", "HRLCN6-1000", "HRLCS5-500", "HRLFL-300"]
+negative_examples = ["HRLFLJ4-1000", "HRLCN7-500", "HRLFL"]
+
+[[declares.matches]]
+id         = "door-extrusion"
+generator  = "hrlflj-profile"
+pattern    = '^(?P<type>HFHRF5|HFHRF6|HFHRT6)-(?P<rest>(?:2020|3030)-\d{2,4}(?:\.5)?(?:-(?:LTP|RTP|TPW))?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["HFHRF6-3030-1200", "HFHRF6-3030-1500-TPW", "HFHRF5-2020-300.5"]
+negative_examples = ["HFHRF6-1200", "HFHRF6-3030"]
+
+[[declares.matches]]
+id         = "slide-spacer"
+generator  = "hrlflj-profile"
+pattern    = '^(?P<type>HRLSP)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["HRLSP"]
+negative_examples = ["HRLSP-SET", "HRLSP-500"]
+
+[inputs]
+part_type = { choices = ["HRLFLJ2", "HRLFLJ3", "HRLCN5", "HRLCN6", "HRLCN8", "HRLCS5", "HRLCS6", "HRLCS8", "HRLSP", "HRLFL", "HFHRF5", "HFHRF6", "HFHRT6"] }
+length = { min = 50, max = 4000 }
+alt = { choices = ["LTP", "RTP", "TPW"] }
+
+[guarantee]
+not_guaranteed = [
+  "Corner and edge rounds that the pages do not dimension are drawn sharp; only R1 on HFHRF5, R2 on HFHRF6 and HFHRT6 and R0.5 and R1 on HRLFL are drawn, and the slide spacer's rounds (1 and 0.5 mm) are read from its drawing.",
+  "HRLFLJ: the lower lip and the web over the connector slot (2 mm each), the slot width (14 mm) and the two small hollows of HRLFLJ3 are read from the drawing.",
+  "HRLCN and HRLCS: the snap legs, barbs and their angles, the floor between the legs and the underside recess of the HRLCS head are read from the drawing. HRLCS8's drawing shows the legs 9.0 mm apart where 8.8 is printed; 8.8 is drawn and its legs and head recess are scaled by 8.8/9.0.",
+  "HFHRF5, HFHRF6 and HFHRT6: lip thicknesses, core faces, diagonals, the small notches, the bottom slot's width and depth, the rib height and, for HFHRT6, the depth of the side slot cavity are read from the drawing. The page prints 4-R2 for HFHRT6 and draws two R2 corners; those two are drawn.",
+  "HRLFL: the end of the diagonals in the side slot and the rib's rounds are read from the drawing.",
+  "The tapped holes of LTP, RTP and TPW are the printed bore with a cosmetic M5 or M8 thread of the printed depth.",
+  "Material and surface treatment are stated as printed; the printed masses and sectional areas are not checked."
+]

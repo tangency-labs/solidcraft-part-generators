@@ -297,4 +297,5 @@ PASS      block 2: H1 above rail base                                        spe
 PASS      block 2: N left                                                    spec        10  got    10.0000  +-0.005  [S129 p.129]
 PASS      block 2: N right                                                   spec        10  got    10.0000  +-0.005  [S129 p.129]
 PASS      block 2: within the rail length                                    spec       yes  got        yes           [S120 p.120]
-277/277 passed, 21 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                               spec        40  got         40           [S129 p.129] the page shows 44, 4 of them not modeled: one rail with 8 mounting holes in 2 rows (L 460, P 60, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image
+278/278 passed, 21 declared gaps (GAP rows: shown, not counted)

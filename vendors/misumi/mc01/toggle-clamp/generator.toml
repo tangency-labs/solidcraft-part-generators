@@ -1,0 +1,75 @@
+id = "misumi.mc01.toggle-clamp"
+name = "MISUMI toggle clamps MC01, MC01H and MC04: horizontal and vertical handle"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MC01-4"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Toggle clamp", "Hold down clamp", "Horizontal toggle clamp", "Vertical toggle clamp", "MC01", "MC01H", "MC04"]
+keywords = ["toggle", "clamp", "hold down", "jig clamp", "fixture clamp", "quick clamp", "workholding"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "mc01-flange-clamp"
+generator  = "mc01-flange-clamp"
+pattern    = '^(?P<type>MC01)-(?P<no>S?[1-4]|2B|10)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC01-4", "MC01-S3", "MC01-10"]
+negative_examples = ["MC01-5", "MC01-S2B", "MC01-S10"]
+
+[[declares.matches]]
+id         = "mc01-high-arm-clamp"
+generator  = "mc01-flange-clamp"
+pattern    = '^(?P<type>MC01H)-(?P<no>[34])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC01H-3", "MC01H-4"]
+negative_examples = ["MC01H-S3", "MC01H-2"]
+
+[[declares.matches]]
+id         = "mc01-vertical-clamp"
+generator  = "mc01-flange-clamp"
+pattern    = '^(?P<type>MC04)-(?P<no>S?[678]|9)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC04-S8", "MC04-9"]
+negative_examples = ["MC04-2LS", "MC04-S9"]
+
+[[declares.matches]]
+id         = "mc01-straight-clamp"
+generator  = "mc01-straight-clamp"
+pattern    = '^(?P<type>MC04)-(?P<no>[1-4])LS$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC04-1LS", "MC04-4LS"]
+negative_examples = ["MC04-1", "MC04-5LS"]
+
+[inputs]
+part_type = { choices = ["MC01", "MC01H", "MC04"] }
+no_code = { choices = ["1", "S1", "2", "S2", "2B", "3", "S3", "4", "S4", "10", "6", "S6", "7", "S7", "8", "S8", "9"] }
+
+[guarantee]
+not_guaranteed = [
+  "The pivot holes of the side plates, uprights and arm are not drawn.",
+  "The whole linkage is appearance, approximate: the uprights, the pivot block and the handle grip are plain blocks, and link plates, pivot pins and nuts are not modeled. The clamp is shown closed; the open positions and their printed heights and reaches are not modeled.",
+  "The position of the spindle along the arm (except MC01-1, MC01-S1, MC04-7 and MC04-S7) and every size named in the column scaled of data/*.csv are readings of the drawing (appearance, approximate), never dimension-checked.",
+  "Heads and rubber pads of the spindle bolts are appearance, approximate. MC01-S3 and MC01-S4 are drawn without a rubber pad, as the page notes; the length of their stainless bolt is not printed.",
+  "The inner end of an arm slot is drawn pointed on several types; it is modeled round, beyond the printed straight length. The bends of the arms are not drawn.",
+  "The height of a bolt head or pad above the base is a reading of the drawing where no length is printed; never checked.",
+  "Slot lengths in parentheses are reference dimensions.",
+  "Stainless types share the drawing of the carbon steel types.",
+  "Handle lengths in parentheses are reference dimensions.",
+  "Corner rounds and bends of the base plates are not drawn.",
+  "Material, surface treatment, tightening force, weight and opening angles are stated as printed and are never checked."
+]

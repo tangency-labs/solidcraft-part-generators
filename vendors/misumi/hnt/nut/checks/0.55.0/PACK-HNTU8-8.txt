@@ -9,4 +9,5 @@ PASS      nominal thread hole M8                                   spec         
 PASS      hole center 0                                            spec         6  got     6.0000  +-0.005  [S6 2019 US p.2797; centered in drawing]
 PASS      hole center 1                                            spec         0  got     0.0000  +-0.005  [S6 2019 US p.2797; centered in drawing]
 GAP       side outline (volume shown, not an outline measurement)  spec         0  got  1553.0856           [S6 2019 US p.2797] DECLARED GAP: Drawn-only flanks require review. Small drawn detents, ball, spring and their recess are not modeled; mechanism is a declared GAP. No tuned values or drawing-match claim.
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                     spec         1  got          -           [S6 p.2797] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+9/9 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "slcb-stud-post"
+name = "MISUMI hexagonal posts, one end threaded, one end tapped"
+license = "CC0-1.0"
+model = "slcb-stud-post.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SLCG", "BSLCG", "PSLCG"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2208"
+status = "needs_review"
+note = "Printed B, M and thread length"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2208"
+status = "needs_review"
+note = "Printed B, M and thread length"
+
+[rows."5.5"]
+source = "S1"
+page = "2019 US p.2208"
+status = "needs_review"
+note = "Printed B, M and thread length"

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 **Declared source conflicts** (381 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
@@ -283,563 +283,563 @@ Sources hash: `sha256:ea0e03bdf820a24edf4a7b1a837753d66fe5fb84e898ab08cbe719f8e2
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 24305 of 24305 dimension rows match, over 552 codes.
+   - SolidCraft 0.70.0: 24848 of 24848 dimension rows match, over 552 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HFS5-2020-500` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-500.txt` |
-   | `HFS5-2020-1000-LTP-RTP` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-1000-LTP-RTP.txt` |
-   | `HFS5-2020-120-LTP-RTP-LCH` | - | 39/39 + 1 conflict | `checks/0.69.1/HFS5-2020-120-LTP-RTP-LCH.txt` |
-   | `HFS5-2020-300-TPW-RWV` | - | 40/40 + 1 conflict | `checks/0.69.1/HFS5-2020-300-TPW-RWV.txt` |
-   | `HFS5-2020-497.5-TPW-LEV-REH` | - | 48/48 + 1 conflict | `checks/0.69.1/HFS5-2020-497.5-TPW-LEV-REH.txt` |
-   | `HFS5-2020-300-LCV-FL-RCV-FR` | - | 37/37 + 1 conflict | `checks/0.69.1/HFS5-2020-300-LCV-FL-RCV-FR.txt` |
-   | `HFSB5-2020-750-LCH-RCH` | - | 37/37 + 1 conflict | `checks/0.69.1/HFSB5-2020-750-LCH-RCH.txt` |
-   | `HFSB5-2020-470-LCP-RCP` | - | 47/47 + 1 conflict | `checks/0.69.1/HFSB5-2020-470-LCP-RCP.txt` |
-   | `HFS5-2020-300-LEP-RCV-FR` | - | 46/46 + 1 conflict | `checks/0.69.1/HFS5-2020-300-LEP-RCV-FR.txt` |
-   | `KHFS5-2020-1000` | - | 29/29 + 1 conflict | `checks/0.69.1/KHFS5-2020-1000.txt` |
-   | `KHFSB5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/KHFSB5-2020-4000.txt` |
-   | `KHFSY5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/KHFSY5-2020-4000.txt` |
-   | `HFS5-2020-2100-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-2100-TPW.txt` |
-   | `HFS5-2020-4000-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-4000-TPW.txt` |
-   | `HFS6-3030-2100-RTP` | - | 37/37 + 1 conflict | `checks/0.69.1/HFS6-3030-2100-RTP.txt` |
-   | `HFS8-4040-4000-LTP-RTP` | - | 38/38 + 4 conflicts | `checks/0.69.1/HFS8-4040-4000-LTP-RTP.txt` |
-   | `HFS5-4040-2100-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-2100-TPW.txt` |
-   | `HFS6-606030-4000-TPW` | - | 60/60 + 1 conflict | `checks/0.69.1/HFS6-606030-4000-TPW.txt` |
-   | `EFS6-30300-2100-RTP` | - | 107/107 + 3 conflicts | `checks/0.69.1/EFS6-30300-2100-RTP.txt` |
-   | `HFS6-3030-4000-LTP` | - | 37/37 + 1 conflict | `checks/0.69.1/HFS6-3030-4000-LTP.txt` |
-   | `KCAF5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/KCAF5-2020-4000.txt` |
-   | `CAF5-2020-200-SC` | - | 29/29 + 1 conflict | `checks/0.69.1/CAF5-2020-200-SC.txt` |
-   | `HFS5-2040-500` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-500.txt` |
-   | `HFS5-2040-1000-LTP-RTP` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-1000-LTP-RTP.txt` |
-   | `HFS5-2040-120-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-120-TPW.txt` |
-   | `HFSB5-2040-497.5-RTP` | - | 40/40 + 1 conflict | `checks/0.69.1/HFSB5-2040-497.5-RTP.txt` |
-   | `CAF5-2040-200-SC` | - | 36/36 + 1 conflict | `checks/0.69.1/CAF5-2040-200-SC.txt` |
-   | `KHFS5-2040-1000` | - | 36/36 + 1 conflict | `checks/0.69.1/KHFS5-2040-1000.txt` |
-   | `KHFS5-2040-4000` | - | 35/35 + 1 conflict | `checks/0.69.1/KHFS5-2040-4000.txt` |
-   | `KHFSB5-2040-4000` | - | 35/35 + 1 conflict | `checks/0.69.1/KHFSB5-2040-4000.txt` |
-   | `KCAF5-2040-4000` | - | 35/35 + 1 conflict | `checks/0.69.1/KCAF5-2040-4000.txt` |
-   | `HFS5-4040-500` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-500.txt` |
-   | `HFS5-4040-1000-LTP-RTP` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-1000-LTP-RTP.txt` |
-   | `HFS5-4040-120-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-120-TPW.txt` |
-   | `HFSB5-4040-497.5-RTP` | - | 54/54 + 4 conflicts | `checks/0.69.1/HFSB5-4040-497.5-RTP.txt` |
-   | `CAF5-4040-200-SC` | - | 46/46 + 4 conflicts | `checks/0.69.1/CAF5-4040-200-SC.txt` |
-   | `KHFS5-4040-4000` | - | 45/45 + 4 conflicts | `checks/0.69.1/KHFS5-4040-4000.txt` |
-   | `KCAF5-4040-4000` | - | 45/45 + 4 conflicts | `checks/0.69.1/KCAF5-4040-4000.txt` |
-   | `HFS5-2060-500` | - | 48/48 | `checks/0.69.1/HFS5-2060-500.txt` |
-   | `HFS5-2060-1000-LTP-RTP` | - | 59/59 | `checks/0.69.1/HFS5-2060-1000-LTP-RTP.txt` |
-   | `HFS5-2060-120-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-120-TPW.txt` |
-   | `HFS5-2060-497.5-RTP` | - | 54/54 | `checks/0.69.1/HFS5-2060-497.5-RTP.txt` |
-   | `HFS5-2060-300-SC` | - | 48/48 | `checks/0.69.1/HFS5-2060-300-SC.txt` |
-   | `KHFS5-2060-4000` | - | 47/47 | `checks/0.69.1/KHFS5-2060-4000.txt` |
-   | `HFS5-2080-500` | - | 53/53 | `checks/0.69.1/HFS5-2080-500.txt` |
-   | `HFS5-2080-1000-LTP-RTP` | - | 67/67 | `checks/0.69.1/HFS5-2080-1000-LTP-RTP.txt` |
-   | `HFS5-2080-120-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-120-TPW.txt` |
-   | `HFS5-2080-497.5-RTP` | - | 61/61 | `checks/0.69.1/HFS5-2080-497.5-RTP.txt` |
-   | `HFS5-2080-300-SC` | - | 53/53 | `checks/0.69.1/HFS5-2080-300-SC.txt` |
-   | `KHFS5-2080-4000` | - | 52/52 | `checks/0.69.1/KHFS5-2080-4000.txt` |
-   | `HFS5-4060-500` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-500.txt` |
-   | `HFS5-4060-1000-LTP-RTP` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-1000-LTP-RTP.txt` |
-   | `HFS5-4060-120-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-120-TPW.txt` |
-   | `HFS5-4060-497.5-RTP` | - | 51/51 + 2 conflicts | `checks/0.69.1/HFS5-4060-497.5-RTP.txt` |
-   | `HFS5-4060-300-SC` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-300-SC.txt` |
-   | `KHFS5-4060-4000` | - | 42/42 + 2 conflicts | `checks/0.69.1/KHFS5-4060-4000.txt` |
-   | `HFS5-4080-500` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-500.txt` |
-   | `HFS5-4080-1000-LTP-RTP` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-1000-LTP-RTP.txt` |
-   | `HFS5-4080-120-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-120-TPW.txt` |
-   | `HFS5-4080-497.5-RTP` | - | 56/56 + 4 conflicts | `checks/0.69.1/HFS5-4080-497.5-RTP.txt` |
-   | `HFS5-4080-300-SC` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-300-SC.txt` |
-   | `KHFS5-4080-4000` | - | 47/47 + 4 conflicts | `checks/0.69.1/KHFS5-4080-4000.txt` |
-   | `HFS5-2525-500` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-500.txt` |
-   | `HFS5-2525-1000-LTP-RTP` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-1000-LTP-RTP.txt` |
-   | `HFS5-2525-120-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-120-TPW.txt` |
-   | `HFS5-2525-497.5-RTP` | - | 31/31 + 4 conflicts | `checks/0.69.1/HFS5-2525-497.5-RTP.txt` |
-   | `HFS5-2525-300-SC` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-300-SC.txt` |
-   | `HFSB5-2525-500-LTP` | - | 31/31 + 4 conflicts | `checks/0.69.1/HFSB5-2525-500-LTP.txt` |
-   | `KHFS5-2525-4000` | - | 28/28 + 4 conflicts | `checks/0.69.1/KHFS5-2525-4000.txt` |
-   | `KHFSB5-2525-4000` | - | 28/28 + 4 conflicts | `checks/0.69.1/KHFSB5-2525-4000.txt` |
-   | `HFS5-2550-500` | - | 40/40 | `checks/0.69.1/HFS5-2550-500.txt` |
-   | `HFS5-2550-1000-LTP-RTP` | - | 48/48 | `checks/0.69.1/HFS5-2550-1000-LTP-RTP.txt` |
-   | `HFS5-2550-120-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-120-TPW.txt` |
-   | `HFS5-2550-497.5-RTP` | - | 44/44 | `checks/0.69.1/HFS5-2550-497.5-RTP.txt` |
-   | `HFS5-2550-300-SC` | - | 40/40 | `checks/0.69.1/HFS5-2550-300-SC.txt` |
-   | `HFSB5-2550-500-LTP` | - | 44/44 | `checks/0.69.1/HFSB5-2550-500-LTP.txt` |
-   | `KHFS5-2550-4000` | - | 39/39 | `checks/0.69.1/KHFS5-2550-4000.txt` |
-   | `KHFSB5-2550-4000` | - | 39/39 | `checks/0.69.1/KHFSB5-2550-4000.txt` |
-   | `HFS5-2020-100` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-100.txt` |
-   | `HFS5-2020-150` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-150.txt` |
-   | `HFS5-2020-200` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-200.txt` |
-   | `HFS5-2020-250` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-250.txt` |
-   | `HFS5-2020-300` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-300.txt` |
-   | `HFS5-2020-350` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-350.txt` |
-   | `HFS5-2020-400` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-400.txt` |
-   | `HFS5-2020-450` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-450.txt` |
-   | `HFS5-2020-600` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-600.txt` |
-   | `HFS5-2020-700` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-700.txt` |
-   | `HFS5-2020-800` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-800.txt` |
-   | `HFS5-2020-900` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-900.txt` |
-   | `HFS5-2020-1000` | - | 29/29 + 1 conflict | `checks/0.69.1/HFS5-2020-1000.txt` |
-   | `HFS5-2020-1200` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-1200.txt` |
-   | `HFS5-2020-1500` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-1500.txt` |
-   | `HFS5-2020-2000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-2000.txt` |
-   | `HFS5-2020-2500` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-2500.txt` |
-   | `HFS5-2020-3000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-3000.txt` |
-   | `HFS5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFS5-2020-4000.txt` |
-   | `HFSB5-2020-100` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-100.txt` |
-   | `HFSB5-2020-150` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-150.txt` |
-   | `HFSB5-2020-200` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-200.txt` |
-   | `HFSB5-2020-250` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-250.txt` |
-   | `HFSB5-2020-300` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-300.txt` |
-   | `HFSB5-2020-350` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-350.txt` |
-   | `HFSB5-2020-400` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-400.txt` |
-   | `HFSB5-2020-450` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-450.txt` |
-   | `HFSB5-2020-500` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-500.txt` |
-   | `HFSB5-2020-600` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-600.txt` |
-   | `HFSB5-2020-700` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-700.txt` |
-   | `HFSB5-2020-800` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-800.txt` |
-   | `HFSB5-2020-900` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-900.txt` |
-   | `HFSB5-2020-1000` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSB5-2020-1000.txt` |
-   | `HFSB5-2020-1200` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-1200.txt` |
-   | `HFSB5-2020-1500` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-1500.txt` |
-   | `HFSB5-2020-2000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-2000.txt` |
-   | `HFSB5-2020-2500` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-2500.txt` |
-   | `HFSB5-2020-3000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-3000.txt` |
-   | `HFSB5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/HFSB5-2020-4000.txt` |
-   | `HFS5-2020-200-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-200-TPW.txt` |
-   | `HFS5-2020-300-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-300-TPW.txt` |
-   | `HFS5-2020-400-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-400-TPW.txt` |
-   | `HFS5-2020-500-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-500-TPW.txt` |
-   | `HFS5-2020-1000-TPW` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS5-2020-1000-TPW.txt` |
-   | `KHFS5-2020-4000` | - | 28/28 + 1 conflict | `checks/0.69.1/KHFS5-2020-4000.txt` |
-   | `HFS5-2060-100` | - | 48/48 | `checks/0.69.1/HFS5-2060-100.txt` |
-   | `HFS5-2060-150` | - | 48/48 | `checks/0.69.1/HFS5-2060-150.txt` |
-   | `HFS5-2060-200` | - | 48/48 | `checks/0.69.1/HFS5-2060-200.txt` |
-   | `HFS5-2060-250` | - | 48/48 | `checks/0.69.1/HFS5-2060-250.txt` |
-   | `HFS5-2060-300` | - | 48/48 | `checks/0.69.1/HFS5-2060-300.txt` |
-   | `HFS5-2060-350` | - | 48/48 | `checks/0.69.1/HFS5-2060-350.txt` |
-   | `HFS5-2060-400` | - | 48/48 | `checks/0.69.1/HFS5-2060-400.txt` |
-   | `HFS5-2060-450` | - | 48/48 | `checks/0.69.1/HFS5-2060-450.txt` |
-   | `HFS5-2060-600` | - | 48/48 | `checks/0.69.1/HFS5-2060-600.txt` |
-   | `HFS5-2060-700` | - | 48/48 | `checks/0.69.1/HFS5-2060-700.txt` |
-   | `HFS5-2060-800` | - | 48/48 | `checks/0.69.1/HFS5-2060-800.txt` |
-   | `HFS5-2060-900` | - | 48/48 | `checks/0.69.1/HFS5-2060-900.txt` |
-   | `HFS5-2060-1000` | - | 48/48 | `checks/0.69.1/HFS5-2060-1000.txt` |
-   | `HFS5-2060-1200` | - | 47/47 | `checks/0.69.1/HFS5-2060-1200.txt` |
-   | `HFS5-2060-1500` | - | 47/47 | `checks/0.69.1/HFS5-2060-1500.txt` |
-   | `HFS5-2060-2000` | - | 47/47 | `checks/0.69.1/HFS5-2060-2000.txt` |
-   | `HFS5-2060-2500` | - | 47/47 | `checks/0.69.1/HFS5-2060-2500.txt` |
-   | `HFS5-2060-3000` | - | 47/47 | `checks/0.69.1/HFS5-2060-3000.txt` |
-   | `HFS5-2060-4000` | - | 47/47 | `checks/0.69.1/HFS5-2060-4000.txt` |
-   | `HFS5-2060-200-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-200-TPW.txt` |
-   | `HFS5-2060-300-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-300-TPW.txt` |
-   | `HFS5-2060-400-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-400-TPW.txt` |
-   | `HFS5-2060-500-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-500-TPW.txt` |
-   | `HFS5-2060-1000-TPW` | - | 59/59 | `checks/0.69.1/HFS5-2060-1000-TPW.txt` |
-   | `HFS5-2080-100` | - | 53/53 | `checks/0.69.1/HFS5-2080-100.txt` |
-   | `HFS5-2080-150` | - | 53/53 | `checks/0.69.1/HFS5-2080-150.txt` |
-   | `HFS5-2080-200` | - | 53/53 | `checks/0.69.1/HFS5-2080-200.txt` |
-   | `HFS5-2080-250` | - | 53/53 | `checks/0.69.1/HFS5-2080-250.txt` |
-   | `HFS5-2080-300` | - | 53/53 | `checks/0.69.1/HFS5-2080-300.txt` |
-   | `HFS5-2080-350` | - | 53/53 | `checks/0.69.1/HFS5-2080-350.txt` |
-   | `HFS5-2080-400` | - | 53/53 | `checks/0.69.1/HFS5-2080-400.txt` |
-   | `HFS5-2080-450` | - | 53/53 | `checks/0.69.1/HFS5-2080-450.txt` |
-   | `HFS5-2080-600` | - | 53/53 | `checks/0.69.1/HFS5-2080-600.txt` |
-   | `HFS5-2080-700` | - | 53/53 | `checks/0.69.1/HFS5-2080-700.txt` |
-   | `HFS5-2080-800` | - | 53/53 | `checks/0.69.1/HFS5-2080-800.txt` |
-   | `HFS5-2080-900` | - | 53/53 | `checks/0.69.1/HFS5-2080-900.txt` |
-   | `HFS5-2080-1000` | - | 53/53 | `checks/0.69.1/HFS5-2080-1000.txt` |
-   | `HFS5-2080-1200` | - | 52/52 | `checks/0.69.1/HFS5-2080-1200.txt` |
-   | `HFS5-2080-1500` | - | 52/52 | `checks/0.69.1/HFS5-2080-1500.txt` |
-   | `HFS5-2080-2000` | - | 52/52 | `checks/0.69.1/HFS5-2080-2000.txt` |
-   | `HFS5-2080-2500` | - | 52/52 | `checks/0.69.1/HFS5-2080-2500.txt` |
-   | `HFS5-2080-3000` | - | 52/52 | `checks/0.69.1/HFS5-2080-3000.txt` |
-   | `HFS5-2080-4000` | - | 52/52 | `checks/0.69.1/HFS5-2080-4000.txt` |
-   | `HFS5-2080-200-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-200-TPW.txt` |
-   | `HFS5-2080-300-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-300-TPW.txt` |
-   | `HFS5-2080-400-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-400-TPW.txt` |
-   | `HFS5-2080-500-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-500-TPW.txt` |
-   | `HFS5-2080-1000-TPW` | - | 67/67 | `checks/0.69.1/HFS5-2080-1000-TPW.txt` |
-   | `HFS5-4060-100` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-100.txt` |
-   | `HFS5-4060-150` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-150.txt` |
-   | `HFS5-4060-200` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-200.txt` |
-   | `HFS5-4060-250` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-250.txt` |
-   | `HFS5-4060-300` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-300.txt` |
-   | `HFS5-4060-350` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-350.txt` |
-   | `HFS5-4060-400` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-400.txt` |
-   | `HFS5-4060-450` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-450.txt` |
-   | `HFS5-4060-600` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-600.txt` |
-   | `HFS5-4060-700` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-700.txt` |
-   | `HFS5-4060-800` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-800.txt` |
-   | `HFS5-4060-900` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-900.txt` |
-   | `HFS5-4060-1000` | - | 43/43 + 2 conflicts | `checks/0.69.1/HFS5-4060-1000.txt` |
-   | `HFS5-4060-1200` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-1200.txt` |
-   | `HFS5-4060-1500` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-1500.txt` |
-   | `HFS5-4060-2000` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-2000.txt` |
-   | `HFS5-4060-2500` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-2500.txt` |
-   | `HFS5-4060-3000` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-3000.txt` |
-   | `HFS5-4060-4000` | - | 42/42 + 2 conflicts | `checks/0.69.1/HFS5-4060-4000.txt` |
-   | `HFS5-4060-200-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-200-TPW.txt` |
-   | `HFS5-4060-300-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-300-TPW.txt` |
-   | `HFS5-4060-400-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-400-TPW.txt` |
-   | `HFS5-4060-500-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-500-TPW.txt` |
-   | `HFS5-4060-1000-TPW` | - | 57/57 + 2 conflicts | `checks/0.69.1/HFS5-4060-1000-TPW.txt` |
-   | `HFS5-4080-100` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-100.txt` |
-   | `HFS5-4080-150` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-150.txt` |
-   | `HFS5-4080-200` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-200.txt` |
-   | `HFS5-4080-250` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-250.txt` |
-   | `HFS5-4080-300` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-300.txt` |
-   | `HFS5-4080-350` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-350.txt` |
-   | `HFS5-4080-400` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-400.txt` |
-   | `HFS5-4080-450` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-450.txt` |
-   | `HFS5-4080-600` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-600.txt` |
-   | `HFS5-4080-700` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-700.txt` |
-   | `HFS5-4080-800` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-800.txt` |
-   | `HFS5-4080-900` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-900.txt` |
-   | `HFS5-4080-1000` | - | 48/48 + 4 conflicts | `checks/0.69.1/HFS5-4080-1000.txt` |
-   | `HFS5-4080-1200` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-1200.txt` |
-   | `HFS5-4080-1500` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-1500.txt` |
-   | `HFS5-4080-2000` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-2000.txt` |
-   | `HFS5-4080-2500` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-2500.txt` |
-   | `HFS5-4080-3000` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-3000.txt` |
-   | `HFS5-4080-4000` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS5-4080-4000.txt` |
-   | `HFS5-4080-200-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-200-TPW.txt` |
-   | `HFS5-4080-300-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-300-TPW.txt` |
-   | `HFS5-4080-400-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-400-TPW.txt` |
-   | `HFS5-4080-500-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-500-TPW.txt` |
-   | `HFS5-4080-1000-TPW` | - | 62/62 + 4 conflicts | `checks/0.69.1/HFS5-4080-1000-TPW.txt` |
-   | `HFS5-2525-50` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-50.txt` |
-   | `HFS5-2525-100` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-100.txt` |
-   | `HFS5-2525-150` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-150.txt` |
-   | `HFS5-2525-200` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-200.txt` |
-   | `HFS5-2525-250` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-250.txt` |
-   | `HFS5-2525-300` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-300.txt` |
-   | `HFS5-2525-350` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-350.txt` |
-   | `HFS5-2525-400` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-400.txt` |
-   | `HFS5-2525-450` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-450.txt` |
-   | `HFS5-2525-600` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-600.txt` |
-   | `HFS5-2525-700` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-700.txt` |
-   | `HFS5-2525-800` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-800.txt` |
-   | `HFS5-2525-900` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-900.txt` |
-   | `HFS5-2525-1000` | - | 29/29 + 4 conflicts | `checks/0.69.1/HFS5-2525-1000.txt` |
-   | `HFS5-2525-1200` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-1200.txt` |
-   | `HFS5-2525-1500` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-1500.txt` |
-   | `HFS5-2525-2000` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-2000.txt` |
-   | `HFS5-2525-2500` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-2500.txt` |
-   | `HFS5-2525-3000` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-3000.txt` |
-   | `HFS5-2525-4000` | - | 28/28 + 4 conflicts | `checks/0.69.1/HFS5-2525-4000.txt` |
-   | `HFS5-2525-200-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-200-TPW.txt` |
-   | `HFS5-2525-300-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-300-TPW.txt` |
-   | `HFS5-2525-400-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-400-TPW.txt` |
-   | `HFS5-2525-500-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-500-TPW.txt` |
-   | `HFS5-2525-1000-TPW` | - | 34/34 + 4 conflicts | `checks/0.69.1/HFS5-2525-1000-TPW.txt` |
-   | `HFS5-2550-50` | - | 40/40 | `checks/0.69.1/HFS5-2550-50.txt` |
-   | `HFS5-2550-100` | - | 40/40 | `checks/0.69.1/HFS5-2550-100.txt` |
-   | `HFS5-2550-150` | - | 40/40 | `checks/0.69.1/HFS5-2550-150.txt` |
-   | `HFS5-2550-200` | - | 40/40 | `checks/0.69.1/HFS5-2550-200.txt` |
-   | `HFS5-2550-250` | - | 40/40 | `checks/0.69.1/HFS5-2550-250.txt` |
-   | `HFS5-2550-300` | - | 40/40 | `checks/0.69.1/HFS5-2550-300.txt` |
-   | `HFS5-2550-350` | - | 40/40 | `checks/0.69.1/HFS5-2550-350.txt` |
-   | `HFS5-2550-400` | - | 40/40 | `checks/0.69.1/HFS5-2550-400.txt` |
-   | `HFS5-2550-450` | - | 40/40 | `checks/0.69.1/HFS5-2550-450.txt` |
-   | `HFS5-2550-600` | - | 40/40 | `checks/0.69.1/HFS5-2550-600.txt` |
-   | `HFS5-2550-700` | - | 40/40 | `checks/0.69.1/HFS5-2550-700.txt` |
-   | `HFS5-2550-800` | - | 40/40 | `checks/0.69.1/HFS5-2550-800.txt` |
-   | `HFS5-2550-900` | - | 40/40 | `checks/0.69.1/HFS5-2550-900.txt` |
-   | `HFS5-2550-1000` | - | 40/40 | `checks/0.69.1/HFS5-2550-1000.txt` |
-   | `HFS5-2550-1200` | - | 39/39 | `checks/0.69.1/HFS5-2550-1200.txt` |
-   | `HFS5-2550-1500` | - | 39/39 | `checks/0.69.1/HFS5-2550-1500.txt` |
-   | `HFS5-2550-2000` | - | 39/39 | `checks/0.69.1/HFS5-2550-2000.txt` |
-   | `HFS5-2550-2500` | - | 39/39 | `checks/0.69.1/HFS5-2550-2500.txt` |
-   | `HFS5-2550-3000` | - | 39/39 | `checks/0.69.1/HFS5-2550-3000.txt` |
-   | `HFS5-2550-4000` | - | 39/39 | `checks/0.69.1/HFS5-2550-4000.txt` |
-   | `HFS5-2550-200-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-200-TPW.txt` |
-   | `HFS5-2550-300-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-300-TPW.txt` |
-   | `HFS5-2550-400-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-400-TPW.txt` |
-   | `HFS5-2550-500-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-500-TPW.txt` |
-   | `HFS5-2550-1000-TPW` | - | 48/48 | `checks/0.69.1/HFS5-2550-1000-TPW.txt` |
-   | `HFS5-2040-100` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-100.txt` |
-   | `HFS5-2040-150` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-150.txt` |
-   | `HFS5-2040-200` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-200.txt` |
-   | `HFS5-2040-250` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-250.txt` |
-   | `HFS5-2040-300` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-300.txt` |
-   | `HFS5-2040-350` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-350.txt` |
-   | `HFS5-2040-400` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-400.txt` |
-   | `HFS5-2040-450` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-450.txt` |
-   | `HFS5-2040-600` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-600.txt` |
-   | `HFS5-2040-700` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-700.txt` |
-   | `HFS5-2040-800` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-800.txt` |
-   | `HFS5-2040-900` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-900.txt` |
-   | `HFS5-2040-1000` | - | 36/36 + 1 conflict | `checks/0.69.1/HFS5-2040-1000.txt` |
-   | `HFS5-2040-1200` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-1200.txt` |
-   | `HFS5-2040-1500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-1500.txt` |
-   | `HFS5-2040-2000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-2000.txt` |
-   | `HFS5-2040-2500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-2500.txt` |
-   | `HFS5-2040-3000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-3000.txt` |
-   | `HFS5-2040-4000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS5-2040-4000.txt` |
-   | `HFSB5-2040-100` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-100.txt` |
-   | `HFSB5-2040-150` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-150.txt` |
-   | `HFSB5-2040-200` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-200.txt` |
-   | `HFSB5-2040-250` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-250.txt` |
-   | `HFSB5-2040-300` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-300.txt` |
-   | `HFSB5-2040-350` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-350.txt` |
-   | `HFSB5-2040-400` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-400.txt` |
-   | `HFSB5-2040-450` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-450.txt` |
-   | `HFSB5-2040-500` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-500.txt` |
-   | `HFSB5-2040-600` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-600.txt` |
-   | `HFSB5-2040-700` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-700.txt` |
-   | `HFSB5-2040-800` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-800.txt` |
-   | `HFSB5-2040-900` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-900.txt` |
-   | `HFSB5-2040-1000` | - | 36/36 + 1 conflict | `checks/0.69.1/HFSB5-2040-1000.txt` |
-   | `HFSB5-2040-1200` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-1200.txt` |
-   | `HFSB5-2040-1500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-1500.txt` |
-   | `HFSB5-2040-2000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-2000.txt` |
-   | `HFSB5-2040-2500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-2500.txt` |
-   | `HFSB5-2040-3000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-3000.txt` |
-   | `HFSB5-2040-4000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB5-2040-4000.txt` |
-   | `HFS5-2040-200-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-200-TPW.txt` |
-   | `HFS5-2040-300-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-300-TPW.txt` |
-   | `HFS5-2040-400-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-400-TPW.txt` |
-   | `HFS5-2040-500-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-500-TPW.txt` |
-   | `HFS5-2040-1000-TPW` | - | 44/44 + 1 conflict | `checks/0.69.1/HFS5-2040-1000-TPW.txt` |
-   | `HFS5-4040-100` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-100.txt` |
-   | `HFS5-4040-150` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-150.txt` |
-   | `HFS5-4040-200` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-200.txt` |
-   | `HFS5-4040-250` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-250.txt` |
-   | `HFS5-4040-300` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-300.txt` |
-   | `HFS5-4040-350` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-350.txt` |
-   | `HFS5-4040-400` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-400.txt` |
-   | `HFS5-4040-450` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-450.txt` |
-   | `HFS5-4040-600` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-600.txt` |
-   | `HFS5-4040-700` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-700.txt` |
-   | `HFS5-4040-800` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-800.txt` |
-   | `HFS5-4040-900` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-900.txt` |
-   | `HFS5-4040-1000` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFS5-4040-1000.txt` |
-   | `HFS5-4040-1200` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-1200.txt` |
-   | `HFS5-4040-1500` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-1500.txt` |
-   | `HFS5-4040-2000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-2000.txt` |
-   | `HFS5-4040-2500` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-2500.txt` |
-   | `HFS5-4040-3000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-3000.txt` |
-   | `HFS5-4040-4000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFS5-4040-4000.txt` |
-   | `HFSB5-4040-100` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-100.txt` |
-   | `HFSB5-4040-150` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-150.txt` |
-   | `HFSB5-4040-200` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-200.txt` |
-   | `HFSB5-4040-250` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-250.txt` |
-   | `HFSB5-4040-300` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-300.txt` |
-   | `HFSB5-4040-350` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-350.txt` |
-   | `HFSB5-4040-400` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-400.txt` |
-   | `HFSB5-4040-450` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-450.txt` |
-   | `HFSB5-4040-500` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-500.txt` |
-   | `HFSB5-4040-600` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-600.txt` |
-   | `HFSB5-4040-700` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-700.txt` |
-   | `HFSB5-4040-800` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-800.txt` |
-   | `HFSB5-4040-900` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-900.txt` |
-   | `HFSB5-4040-1000` | - | 46/46 + 4 conflicts | `checks/0.69.1/HFSB5-4040-1000.txt` |
-   | `HFSB5-4040-1200` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-1200.txt` |
-   | `HFSB5-4040-1500` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-1500.txt` |
-   | `HFSB5-4040-2000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-2000.txt` |
-   | `HFSB5-4040-2500` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-2500.txt` |
-   | `HFSB5-4040-3000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-3000.txt` |
-   | `HFSB5-4040-4000` | - | 45/45 + 4 conflicts | `checks/0.69.1/HFSB5-4040-4000.txt` |
-   | `HFS5-4040-200-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-200-TPW.txt` |
-   | `HFS5-4040-300-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-300-TPW.txt` |
-   | `HFS5-4040-400-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-400-TPW.txt` |
-   | `HFS5-4040-500-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-500-TPW.txt` |
-   | `HFS5-4040-1000-TPW` | - | 60/60 + 4 conflicts | `checks/0.69.1/HFS5-4040-1000-TPW.txt` |
-   | `KHFSB5-4040-4000` | - | 45/45 + 4 conflicts | `checks/0.69.1/KHFSB5-4040-4000.txt` |
-   | `HFS30A5-20-500` | - | 31/31 | `checks/0.69.1/HFS30A5-20-500.txt` |
-   | `HFS30A5-20-50` | - | 31/31 | `checks/0.69.1/HFS30A5-20-50.txt` |
-   | `HFS30A5-20-300-LTP-RTP` | - | 36/36 | `checks/0.69.1/HFS30A5-20-300-LTP-RTP.txt` |
-   | `HFS30A5-20-1000-TPW` | - | 36/36 | `checks/0.69.1/HFS30A5-20-1000-TPW.txt` |
-   | `KHFS30A5-20-4000` | - | 30/30 | `checks/0.69.1/KHFS30A5-20-4000.txt` |
-   | `HFS45A5-20-500` | - | 28/28 + 3 conflicts | `checks/0.69.1/HFS45A5-20-500.txt` |
-   | `HFS45A5-20-250-TPW` | - | 34/34 + 2 conflicts | `checks/0.69.1/HFS45A5-20-250-TPW.txt` |
-   | `KHFS45A5-20-4000` | - | 28/28 + 2 conflicts | `checks/0.69.1/KHFS45A5-20-4000.txt` |
-   | `HFS60A5-20-500` | - | 30/30 | `checks/0.69.1/HFS60A5-20-500.txt` |
-   | `HFS60A5-20-4000` | - | 29/29 | `checks/0.69.1/HFS60A5-20-4000.txt` |
-   | `HFS60A5-20-400-LTP` | - | 32/32 | `checks/0.69.1/HFS60A5-20-400-LTP.txt` |
-   | `KHFS60A5-20-4000` | - | 29/29 | `checks/0.69.1/KHFS60A5-20-4000.txt` |
-   | `HFS5-404020-500` | - | 38/38 + 2 conflicts | `checks/0.69.1/HFS5-404020-500.txt` |
-   | `HFS5-404020-300-TPW` | - | 46/46 + 2 conflicts | `checks/0.69.1/HFS5-404020-300-TPW.txt` |
-   | `HFS5-404020-100-LTP-RTP` | - | 46/46 + 2 conflicts | `checks/0.69.1/HFS5-404020-100-LTP-RTP.txt` |
-   | `KHFS5-404020-4000` | - | 37/37 + 2 conflicts | `checks/0.69.1/KHFS5-404020-4000.txt` |
-   | `HFSR5-404020-500` | - | 39/39 | `checks/0.69.1/HFSR5-404020-500.txt` |
-   | `HFSR5-404020-300-TPW` | - | 47/47 | `checks/0.69.1/HFSR5-404020-300-TPW.txt` |
-   | `HFSR5-2020-500` | - | 29/29 + 5 conflicts | `checks/0.69.1/HFSR5-2020-500.txt` |
-   | `HFSR5-2020-50` | - | 29/29 + 5 conflicts | `checks/0.69.1/HFSR5-2020-50.txt` |
-   | `KHFSR5-2020-4000` | - | 29/29 + 4 conflicts | `checks/0.69.1/KHFSR5-2020-4000.txt` |
-   | `HFSR5-2020-500-LTP` | - | 32/32 + 4 conflicts | `checks/0.69.1/HFSR5-2020-500-LTP.txt` |
-   | `HFSR5-2020-500-TPW` | - | 35/35 + 4 conflicts | `checks/0.69.1/HFSR5-2020-500-TPW.txt` |
-   | `HFS6-3030-500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS6-3030-500.txt` |
-   | `HFS6-3030-50` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS6-3030-50.txt` |
-   | `HFS6-3030-1000` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS6-3030-1000.txt` |
-   | `HFS6-3030-497.5` | - | 35/35 + 1 conflict | `checks/0.69.1/HFS6-3030-497.5.txt` |
-   | `HFS6-3030-4000` | - | 34/34 + 1 conflict | `checks/0.69.1/HFS6-3030-4000.txt` |
-   | `HFSB6-3030-500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSB6-3030-500.txt` |
-   | `CAF6-3030-500` | - | 35/35 + 1 conflict | `checks/0.69.1/CAF6-3030-500.txt` |
-   | `HFSY6-3030-500` | - | 35/35 + 1 conflict | `checks/0.69.1/HFSY6-3030-500.txt` |
-   | `HFS6-3030-300-TPW` | - | 40/40 + 1 conflict | `checks/0.69.1/HFS6-3030-300-TPW.txt` |
-   | `HFS6-3030-50-TPW` | - | 40/40 + 1 conflict | `checks/0.69.1/HFS6-3030-50-TPW.txt` |
-   | `HFS6-3030-400-LTP` | - | 37/37 + 1 conflict | `checks/0.69.1/HFS6-3030-400-LTP.txt` |
-   | `HFS6-3030-400-RTP` | - | 37/37 + 1 conflict | `checks/0.69.1/HFS6-3030-400-RTP.txt` |
-   | `HFSB6-3030-1500-TPW` | - | 40/40 + 1 conflict | `checks/0.69.1/HFSB6-3030-1500-TPW.txt` |
-   | `KHFS6-3030-1000` | - | 35/35 + 1 conflict | `checks/0.69.1/KHFS6-3030-1000.txt` |
-   | `KHFS6-3030-4000` | - | 34/34 + 1 conflict | `checks/0.69.1/KHFS6-3030-4000.txt` |
-   | `KHFSB6-3030-4000` | - | 34/34 + 1 conflict | `checks/0.69.1/KHFSB6-3030-4000.txt` |
-   | `KCAF6-3030-4000` | - | 34/34 + 1 conflict | `checks/0.69.1/KCAF6-3030-4000.txt` |
-   | `KHFSY6-3030-4000` | - | 34/34 + 1 conflict | `checks/0.69.1/KHFSY6-3030-4000.txt` |
-   | `HFS6-3060-500` | - | 43/43 | `checks/0.69.1/HFS6-3060-500.txt` |
-   | `HFS6-3060-50` | - | 43/43 | `checks/0.69.1/HFS6-3060-50.txt` |
-   | `HFS6-3060-1000` | - | 43/43 | `checks/0.69.1/HFS6-3060-1000.txt` |
-   | `HFS6-3060-497.5` | - | 43/43 | `checks/0.69.1/HFS6-3060-497.5.txt` |
-   | `HFSB6-3060-500` | - | 43/43 | `checks/0.69.1/HFSB6-3060-500.txt` |
-   | `CAF6-3060-500` | - | 43/43 | `checks/0.69.1/CAF6-3060-500.txt` |
-   | `HFS6-3060-300-TPW` | - | 51/51 | `checks/0.69.1/HFS6-3060-300-TPW.txt` |
-   | `HFSB6-3060-1500-TPW` | - | 51/51 | `checks/0.69.1/HFSB6-3060-1500-TPW.txt` |
-   | `HFS6-3060-400-LTP` | - | 47/47 | `checks/0.69.1/HFS6-3060-400-LTP.txt` |
-   | `KHFS6-3060-1000` | - | 43/43 | `checks/0.69.1/KHFS6-3060-1000.txt` |
-   | `KHFS6-3060-4000` | - | 42/42 | `checks/0.69.1/KHFS6-3060-4000.txt` |
-   | `KHFSB6-3060-4000` | - | 42/42 | `checks/0.69.1/KHFSB6-3060-4000.txt` |
-   | `KCAF6-3060-4000` | - | 42/42 | `checks/0.69.1/KCAF6-3060-4000.txt` |
-   | `KHFSY6-3060-4000` | - | 42/42 | `checks/0.69.1/KHFSY6-3060-4000.txt` |
-   | `HFS6-3090-500` | - | 51/51 | `checks/0.69.1/HFS6-3090-500.txt` |
-   | `HFS6-3090-50` | - | 51/51 | `checks/0.69.1/HFS6-3090-50.txt` |
-   | `HFS6-3090-1000` | - | 51/51 | `checks/0.69.1/HFS6-3090-1000.txt` |
-   | `HFS6-3090-497.5-TPW` | - | 62/62 | `checks/0.69.1/HFS6-3090-497.5-TPW.txt` |
-   | `HFS6-3090-400-LTP-RTP` | - | 62/62 | `checks/0.69.1/HFS6-3090-400-LTP-RTP.txt` |
-   | `KHFS6-3090-4000` | - | 50/50 | `checks/0.69.1/KHFS6-3090-4000.txt` |
-   | `HFS6-30120-500` | - | 54/54 + 1 conflict | `checks/0.69.1/HFS6-30120-500.txt` |
-   | `HFS6-30120-1000` | - | 54/54 + 1 conflict | `checks/0.69.1/HFS6-30120-1000.txt` |
-   | `HFS6-30120-497.5` | - | 54/54 + 1 conflict | `checks/0.69.1/HFS6-30120-497.5.txt` |
-   | `HFS6-30120-300-TPW` | - | 68/68 + 1 conflict | `checks/0.69.1/HFS6-30120-300-TPW.txt` |
-   | `HFS6-30120-400-RTP` | - | 62/62 + 1 conflict | `checks/0.69.1/HFS6-30120-400-RTP.txt` |
-   | `KHFS6-30120-4000` | - | 53/53 + 1 conflict | `checks/0.69.1/KHFS6-30120-4000.txt` |
-   | `HFS6-6060-500` | - | 42/42 + 1 conflict | `checks/0.69.1/HFS6-6060-500.txt` |
-   | `HFS6-6060-50` | - | 42/42 + 1 conflict | `checks/0.69.1/HFS6-6060-50.txt` |
-   | `HFS6-6060-1000` | - | 42/42 + 1 conflict | `checks/0.69.1/HFS6-6060-1000.txt` |
-   | `HFS6-6060-497.5` | - | 42/42 + 1 conflict | `checks/0.69.1/HFS6-6060-497.5.txt` |
-   | `HFSB6-6060-500` | - | 42/42 + 1 conflict | `checks/0.69.1/HFSB6-6060-500.txt` |
-   | `CAF6-6060-500` | - | 42/42 + 1 conflict | `checks/0.69.1/CAF6-6060-500.txt` |
-   | `HFS6-6060-300-TPW` | - | 56/56 + 1 conflict | `checks/0.69.1/HFS6-6060-300-TPW.txt` |
-   | `HFSB6-6060-1500-TPW` | - | 56/56 + 1 conflict | `checks/0.69.1/HFSB6-6060-1500-TPW.txt` |
-   | `HFS6-6060-400-LTP` | - | 50/50 + 1 conflict | `checks/0.69.1/HFS6-6060-400-LTP.txt` |
-   | `KHFS6-6060-4000` | - | 41/41 + 1 conflict | `checks/0.69.1/KHFS6-6060-4000.txt` |
-   | `KHFSB6-6060-4000` | - | 41/41 + 1 conflict | `checks/0.69.1/KHFSB6-6060-4000.txt` |
-   | `KCAF6-6060-4000` | - | 41/41 + 1 conflict | `checks/0.69.1/KCAF6-6060-4000.txt` |
-   | `HFS6-6090-500` | - | 47/47 + 2 conflicts | `checks/0.69.1/HFS6-6090-500.txt` |
-   | `HFS6-6090-1000` | - | 47/47 + 2 conflicts | `checks/0.69.1/HFS6-6090-1000.txt` |
-   | `HFS6-6090-497.5-TPW` | - | 61/61 + 2 conflicts | `checks/0.69.1/HFS6-6090-497.5-TPW.txt` |
-   | `HFS6-6090-400-LTP-RTP` | - | 61/61 + 2 conflicts | `checks/0.69.1/HFS6-6090-400-LTP-RTP.txt` |
-   | `KHFS6-6090-4000` | - | 46/46 + 2 conflicts | `checks/0.69.1/KHFS6-6090-4000.txt` |
-   | `HFS6-60120-500` | - | 64/64 + 1 conflict | `checks/0.69.1/HFS6-60120-500.txt` |
-   | `HFS6-60120-50` | - | 64/64 + 1 conflict | `checks/0.69.1/HFS6-60120-50.txt` |
-   | `HFS6-60120-1000` | - | 64/64 + 1 conflict | `checks/0.69.1/HFS6-60120-1000.txt` |
-   | `HFS6-60120-497.5` | - | 64/64 + 1 conflict | `checks/0.69.1/HFS6-60120-497.5.txt` |
-   | `HFS6-60120-300-TPW` | - | 78/78 + 1 conflict | `checks/0.69.1/HFS6-60120-300-TPW.txt` |
-   | `HFS6-60120-400-RTP` | - | 72/72 + 1 conflict | `checks/0.69.1/HFS6-60120-400-RTP.txt` |
-   | `KHFS6-60120-4000` | - | 63/63 + 1 conflict | `checks/0.69.1/KHFS6-60120-4000.txt` |
-   | `HFS6-5050-500` | - | 42/42 | `checks/0.69.1/HFS6-5050-500.txt` |
-   | `HFS6-5050-1000` | - | 42/42 | `checks/0.69.1/HFS6-5050-1000.txt` |
-   | `HFS6-5050-497.5-TPW` | - | 56/56 | `checks/0.69.1/HFS6-5050-497.5-TPW.txt` |
-   | `HFS6-5050-400-LTP-RTP` | - | 56/56 | `checks/0.69.1/HFS6-5050-400-LTP-RTP.txt` |
-   | `KHFS6-5050-4000` | - | 41/41 | `checks/0.69.1/KHFS6-5050-4000.txt` |
-   | `HFSB6-5050-500` | - | 42/42 | `checks/0.69.1/HFSB6-5050-500.txt` |
-   | `KHFSB6-5050-4000` | - | 41/41 | `checks/0.69.1/KHFSB6-5050-4000.txt` |
-   | `HFS6-50100-500` | - | 64/64 | `checks/0.69.1/HFS6-50100-500.txt` |
-   | `HFS6-50100-1000-LTP-RTP` | - | 78/78 | `checks/0.69.1/HFS6-50100-1000-LTP-RTP.txt` |
-   | `HFS6-50100-300-TPW` | - | 78/78 | `checks/0.69.1/HFS6-50100-300-TPW.txt` |
-   | `KHFS6-50100-4000` | - | 63/63 | `checks/0.69.1/KHFS6-50100-4000.txt` |
-   | `KHFSB6-50100-4000` | - | 63/63 | `checks/0.69.1/KHFSB6-50100-4000.txt` |
-   | `HFSB6-50100-500` | - | 64/64 | `checks/0.69.1/HFSB6-50100-500.txt` |
-   | `HFS6-100100-500` | - | 43/43 + 5 conflicts | `checks/0.69.1/HFS6-100100-500.txt` |
-   | `HFS6-100100-497.5-TPW` | - | 58/58 + 4 conflicts | `checks/0.69.1/HFS6-100100-497.5-TPW.txt` |
-   | `HFS6-100100-1000-LTP-RTP` | - | 58/58 + 4 conflicts | `checks/0.69.1/HFS6-100100-1000-LTP-RTP.txt` |
-   | `KHFS6-100100-4000` | - | 43/43 + 4 conflicts | `checks/0.69.1/KHFS6-100100-4000.txt` |
-   | `HFSB6-100100-500` | - | 43/43 + 5 conflicts | `checks/0.69.1/HFSB6-100100-500.txt` |
-   | `KHFSB6-100100-4000` | - | 43/43 + 4 conflicts | `checks/0.69.1/KHFSB6-100100-4000.txt` |
-   | `HFS6-606030-500` | - | 49/49 + 1 conflict | `checks/0.69.1/HFS6-606030-500.txt` |
-   | `HFS6-606030-1000` | - | 49/49 + 1 conflict | `checks/0.69.1/HFS6-606030-1000.txt` |
-   | `HFS6-606030-497.5-TPW` | - | 60/60 + 1 conflict | `checks/0.69.1/HFS6-606030-497.5-TPW.txt` |
-   | `HFS6-606030-400-LTP-RTP` | - | 60/60 + 1 conflict | `checks/0.69.1/HFS6-606030-400-LTP-RTP.txt` |
-   | `KHFS6-606030-4000` | - | 48/48 + 1 conflict | `checks/0.69.1/KHFS6-606030-4000.txt` |
-   | `HFSP5-2020-500` | - | 28/28 | `checks/0.69.1/HFSP5-2020-500.txt` |
-   | `HFSP5-4020-500` | - | 35/35 | `checks/0.69.1/HFSP5-4020-500.txt` |
-   | `HFSP5-2040-500` | - | 35/35 | `checks/0.69.1/HFSP5-2040-500.txt` |
-   | `HFSP5-2525-500` | - | 31/31 | `checks/0.69.1/HFSP5-2525-500.txt` |
-   | `HFSP5-5025-500` | - | 38/38 | `checks/0.69.1/HFSP5-5025-500.txt` |
-   | `HFSP5-2550-500` | - | 38/38 | `checks/0.69.1/HFSP5-2550-500.txt` |
-   | `HFSP5-6020-500` | - | 46/46 | `checks/0.69.1/HFSP5-6020-500.txt` |
-   | `HFSP5-2060-500` | - | 46/46 | `checks/0.69.1/HFSP5-2060-500.txt` |
-   | `HFSP5-8020-500` | - | 51/51 | `checks/0.69.1/HFSP5-8020-500.txt` |
-   | `HFSP5-2080-500` | - | 51/51 | `checks/0.69.1/HFSP5-2080-500.txt` |
-   | `HFSP5-4040-500` | - | 48/48 | `checks/0.69.1/HFSP5-4040-500.txt` |
-   | `HFSP5-6040-500` | - | 43/43 | `checks/0.69.1/HFSP5-6040-500.txt` |
-   | `HFSP5-4060-500` | - | 43/43 | `checks/0.69.1/HFSP5-4060-500.txt` |
-   | `HFSP5-8040-500` | - | 50/50 | `checks/0.69.1/HFSP5-8040-500.txt` |
-   | `HFSP5-4080-500` | - | 50/50 | `checks/0.69.1/HFSP5-4080-500.txt` |
-   | `HFSP5-404020-500` | - | 38/38 | `checks/0.69.1/HFSP5-404020-500.txt` |
-   | `HFSP5-2020-100` | - | 28/28 | `checks/0.69.1/HFSP5-2020-100.txt` |
-   | `HFSP5-4040-3000` | - | 47/47 | `checks/0.69.1/HFSP5-4040-3000.txt` |
-   | `HFSP5-2020-1000-LTP-RTP` | - | 33/33 | `checks/0.69.1/HFSP5-2020-1000-LTP-RTP.txt` |
-   | `HFSP5-4020-300-TPW` | - | 43/43 | `checks/0.69.1/HFSP5-4020-300-TPW.txt` |
-   | `HFSP5-2525-300-TPW` | - | 36/36 | `checks/0.69.1/HFSP5-2525-300-TPW.txt` |
-   | `HFSP5-5025-400-LTP` | - | 42/42 | `checks/0.69.1/HFSP5-5025-400-LTP.txt` |
-   | `HFSP5-404020-497.5-RTP` | - | 42/42 | `checks/0.69.1/HFSP5-404020-497.5-RTP.txt` |
-   | `HFSP5-8040-800-LTP` | - | 58/58 | `checks/0.69.1/HFSP5-8040-800-LTP.txt` |
-   | `HFSP5-2040-300-TPW` | - | 43/43 | `checks/0.69.1/HFSP5-2040-300-TPW.txt` |
-   | `HFSP5-2550-300-TPW` | - | 46/46 | `checks/0.69.1/HFSP5-2550-300-TPW.txt` |
-   | `HFSP5-6020-300-TPW` | - | 57/57 | `checks/0.69.1/HFSP5-6020-300-TPW.txt` |
-   | `HFSP5-2060-300-TPW` | - | 57/57 | `checks/0.69.1/HFSP5-2060-300-TPW.txt` |
-   | `HFSP5-8020-300-TPW` | - | 65/65 | `checks/0.69.1/HFSP5-8020-300-TPW.txt` |
-   | `HFSP5-2080-300-TPW` | - | 65/65 | `checks/0.69.1/HFSP5-2080-300-TPW.txt` |
-   | `HFSP5-4040-300-TPW` | - | 62/62 | `checks/0.69.1/HFSP5-4040-300-TPW.txt` |
-   | `HFSP5-6040-300-TPW` | - | 57/57 | `checks/0.69.1/HFSP5-6040-300-TPW.txt` |
-   | `HFSP5-4060-300-TPW` | - | 57/57 | `checks/0.69.1/HFSP5-4060-300-TPW.txt` |
-   | `HFSP5-4080-300-TPW` | - | 64/64 | `checks/0.69.1/HFSP5-4080-300-TPW.txt` |
-   | `CAF8-4040-500` | - | 33/33 + 4 conflicts | `checks/0.69.1/CAF8-4040-500.txt` |
-   | `KCAF8-4040-4000` | - | 32/32 + 4 conflicts | `checks/0.69.1/KCAF8-4040-4000.txt` |
-   | `HFS8-4040-500` | - | 33/33 + 4 conflicts | `checks/0.69.1/HFS8-4040-500.txt` |
-   | `KHFS8-4040-4000` | - | 32/32 + 4 conflicts | `checks/0.69.1/KHFS8-4040-4000.txt` |
-   | `HFSB8-4040-500` | - | 33/33 + 4 conflicts | `checks/0.69.1/HFSB8-4040-500.txt` |
-   | `KHFSB8-4040-4000` | - | 32/32 + 4 conflicts | `checks/0.69.1/KHFSB8-4040-4000.txt` |
-   | `HFSY8-4040-500` | - | 33/33 + 4 conflicts | `checks/0.69.1/HFSY8-4040-500.txt` |
-   | `KHFSY8-4040-4000` | - | 32/32 + 4 conflicts | `checks/0.69.1/KHFSY8-4040-4000.txt` |
-   | `HFS8-4040-500-TPW` | - | 38/38 + 4 conflicts | `checks/0.69.1/HFS8-4040-500-TPW.txt` |
-   | `CAF8-4080-500` | - | 38/38 + 3 conflicts | `checks/0.69.1/CAF8-4080-500.txt` |
-   | `KCAF8-4080-4000` | - | 37/37 + 3 conflicts | `checks/0.69.1/KCAF8-4080-4000.txt` |
-   | `HFS8-4080-500` | - | 38/38 + 3 conflicts | `checks/0.69.1/HFS8-4080-500.txt` |
-   | `KHFS8-4080-4000` | - | 37/37 + 3 conflicts | `checks/0.69.1/KHFS8-4080-4000.txt` |
-   | `HFSB8-4080-500` | - | 38/38 + 3 conflicts | `checks/0.69.1/HFSB8-4080-500.txt` |
-   | `KHFSB8-4080-4000` | - | 37/37 + 3 conflicts | `checks/0.69.1/KHFSB8-4080-4000.txt` |
-   | `HFS8-4080-500-TPW` | - | 46/46 + 3 conflicts | `checks/0.69.1/HFS8-4080-500-TPW.txt` |
-   | `CAF8-8080-500` | - | 41/41 + 4 conflicts | `checks/0.69.1/CAF8-8080-500.txt` |
-   | `KCAF8-8080-4000` | - | 40/40 + 4 conflicts | `checks/0.69.1/KCAF8-8080-4000.txt` |
-   | `HFS8-8080-500` | - | 41/41 + 4 conflicts | `checks/0.69.1/HFS8-8080-500.txt` |
-   | `KHFS8-8080-4000` | - | 40/40 + 4 conflicts | `checks/0.69.1/KHFS8-8080-4000.txt` |
-   | `HFSB8-8080-500` | - | 41/41 + 4 conflicts | `checks/0.69.1/HFSB8-8080-500.txt` |
-   | `KHFSB8-8080-4000` | - | 40/40 + 4 conflicts | `checks/0.69.1/KHFSB8-8080-4000.txt` |
-   | `HFS8-8080-500-TPW` | - | 55/55 + 4 conflicts | `checks/0.69.1/HFS8-8080-500-TPW.txt` |
-   | `HFS8-40160-500` | - | 50/50 + 4 conflicts | `checks/0.69.1/HFS8-40160-500.txt` |
-   | `KHFS8-40160-4000` | - | 49/49 + 4 conflicts | `checks/0.69.1/KHFS8-40160-4000.txt` |
-   | `HFS8-40160-500-TPW` | - | 64/64 + 4 conflicts | `checks/0.69.1/HFS8-40160-500-TPW.txt` |
-   | `HFS8-80160-500` | - | 50/50 + 4 conflicts | `checks/0.69.1/HFS8-80160-500.txt` |
-   | `KHFS8-80160-4000` | - | 49/49 + 4 conflicts | `checks/0.69.1/KHFS8-80160-4000.txt` |
-   | `HFSB8-80160-500` | - | 50/50 + 4 conflicts | `checks/0.69.1/HFSB8-80160-500.txt` |
-   | `KHFSB8-80160-4000` | - | 49/49 + 4 conflicts | `checks/0.69.1/KHFSB8-80160-4000.txt` |
-   | `HFS8-80160-500-TPW` | - | 64/64 + 4 conflicts | `checks/0.69.1/HFS8-80160-500-TPW.txt` |
-   | `HFS8-808040-500` | - | 47/47 + 4 conflicts | `checks/0.69.1/HFS8-808040-500.txt` |
-   | `KHFS8-808040-4000` | - | 46/46 + 4 conflicts | `checks/0.69.1/KHFS8-808040-4000.txt` |
-   | `HFS8-808040-500-TPW` | - | 58/58 + 4 conflicts | `checks/0.69.1/HFS8-808040-500-TPW.txt` |
-   | `KHFS8-4040-1000` | - | 33/33 + 4 conflicts | `checks/0.69.1/KHFS8-4040-1000.txt` |
-   | `KHFS8-4080-1000` | - | 38/38 + 3 conflicts | `checks/0.69.1/KHFS8-4080-1000.txt` |
-   | `EFS6-30300-50` | - | 87/87 + 3 conflicts | `checks/0.69.1/EFS6-30300-50.txt` |
-   | `EFS6-30300-497.5` | - | 87/87 + 3 conflicts | `checks/0.69.1/EFS6-30300-497.5.txt` |
-   | `EFS6-30300-4000` | - | 86/86 + 3 conflicts | `checks/0.69.1/EFS6-30300-4000.txt` |
-   | `EFS6-30300-500-LTP` | - | 107/107 + 3 conflicts | `checks/0.69.1/EFS6-30300-500-LTP.txt` |
-   | `EFS6-30300-500-RTP` | - | 107/107 + 3 conflicts | `checks/0.69.1/EFS6-30300-500-RTP.txt` |
-   | `EFS6-30300-500-TPW` | - | 119/119 + 3 conflicts | `checks/0.69.1/EFS6-30300-500-TPW.txt` |
-   | `EFS6-30300-500-SC` | - | 87/87 + 3 conflicts | `checks/0.69.1/EFS6-30300-500-SC.txt` |
-   | `KEFS6-30300-4000` | - | 86/86 + 3 conflicts | `checks/0.69.1/KEFS6-30300-4000.txt` |
-   | `HFSY5-2020-500` | - | 29/29 + 1 conflict | `checks/0.69.1/HFSY5-2020-500.txt` |
+   | `HFS5-2020-500` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-500.txt` |
+   | `HFS5-2020-1000-LTP-RTP` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-1000-LTP-RTP.txt` |
+   | `HFS5-2020-120-LTP-RTP-LCH` | - | 40/40 + 1 conflict | `checks/0.70.0/HFS5-2020-120-LTP-RTP-LCH.txt` |
+   | `HFS5-2020-300-TPW-RWV` | - | 41/41 + 1 conflict | `checks/0.70.0/HFS5-2020-300-TPW-RWV.txt` |
+   | `HFS5-2020-497.5-TPW-LEV-REH` | - | 49/49 + 1 conflict | `checks/0.70.0/HFS5-2020-497.5-TPW-LEV-REH.txt` |
+   | `HFS5-2020-300-LCV-FL-RCV-FR` | - | 38/38 + 1 conflict | `checks/0.70.0/HFS5-2020-300-LCV-FL-RCV-FR.txt` |
+   | `HFSB5-2020-750-LCH-RCH` | - | 38/38 + 1 conflict | `checks/0.70.0/HFSB5-2020-750-LCH-RCH.txt` |
+   | `HFSB5-2020-470-LCP-RCP` | - | 48/48 + 1 conflict | `checks/0.70.0/HFSB5-2020-470-LCP-RCP.txt` |
+   | `HFS5-2020-300-LEP-RCV-FR` | - | 47/47 + 1 conflict | `checks/0.70.0/HFS5-2020-300-LEP-RCV-FR.txt` |
+   | `KHFS5-2020-1000` | - | 30/30 + 1 conflict | `checks/0.70.0/KHFS5-2020-1000.txt` |
+   | `KHFSB5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/KHFSB5-2020-4000.txt` |
+   | `KHFSY5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/KHFSY5-2020-4000.txt` |
+   | `HFS5-2020-2100-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-2100-TPW.txt` |
+   | `HFS5-2020-4000-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-4000-TPW.txt` |
+   | `HFS6-3030-2100-RTP` | - | 38/38 + 1 conflict | `checks/0.70.0/HFS6-3030-2100-RTP.txt` |
+   | `HFS8-4040-4000-LTP-RTP` | - | 39/39 + 4 conflicts | `checks/0.70.0/HFS8-4040-4000-LTP-RTP.txt` |
+   | `HFS5-4040-2100-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-2100-TPW.txt` |
+   | `HFS6-606030-4000-TPW` | - | 61/61 + 1 conflict | `checks/0.70.0/HFS6-606030-4000-TPW.txt` |
+   | `EFS6-30300-2100-RTP` | - | 107/107 + 3 conflicts | `checks/0.70.0/EFS6-30300-2100-RTP.txt` |
+   | `HFS6-3030-4000-LTP` | - | 38/38 + 1 conflict | `checks/0.70.0/HFS6-3030-4000-LTP.txt` |
+   | `KCAF5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/KCAF5-2020-4000.txt` |
+   | `CAF5-2020-200-SC` | - | 30/30 + 1 conflict | `checks/0.70.0/CAF5-2020-200-SC.txt` |
+   | `HFS5-2040-500` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-500.txt` |
+   | `HFS5-2040-1000-LTP-RTP` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-1000-LTP-RTP.txt` |
+   | `HFS5-2040-120-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-120-TPW.txt` |
+   | `HFSB5-2040-497.5-RTP` | - | 41/41 + 1 conflict | `checks/0.70.0/HFSB5-2040-497.5-RTP.txt` |
+   | `CAF5-2040-200-SC` | - | 37/37 + 1 conflict | `checks/0.70.0/CAF5-2040-200-SC.txt` |
+   | `KHFS5-2040-1000` | - | 37/37 + 1 conflict | `checks/0.70.0/KHFS5-2040-1000.txt` |
+   | `KHFS5-2040-4000` | - | 36/36 + 1 conflict | `checks/0.70.0/KHFS5-2040-4000.txt` |
+   | `KHFSB5-2040-4000` | - | 36/36 + 1 conflict | `checks/0.70.0/KHFSB5-2040-4000.txt` |
+   | `KCAF5-2040-4000` | - | 36/36 + 1 conflict | `checks/0.70.0/KCAF5-2040-4000.txt` |
+   | `HFS5-4040-500` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-500.txt` |
+   | `HFS5-4040-1000-LTP-RTP` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-1000-LTP-RTP.txt` |
+   | `HFS5-4040-120-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-120-TPW.txt` |
+   | `HFSB5-4040-497.5-RTP` | - | 55/55 + 4 conflicts | `checks/0.70.0/HFSB5-4040-497.5-RTP.txt` |
+   | `CAF5-4040-200-SC` | - | 47/47 + 4 conflicts | `checks/0.70.0/CAF5-4040-200-SC.txt` |
+   | `KHFS5-4040-4000` | - | 46/46 + 4 conflicts | `checks/0.70.0/KHFS5-4040-4000.txt` |
+   | `KCAF5-4040-4000` | - | 46/46 + 4 conflicts | `checks/0.70.0/KCAF5-4040-4000.txt` |
+   | `HFS5-2060-500` | - | 49/49 | `checks/0.70.0/HFS5-2060-500.txt` |
+   | `HFS5-2060-1000-LTP-RTP` | - | 60/60 | `checks/0.70.0/HFS5-2060-1000-LTP-RTP.txt` |
+   | `HFS5-2060-120-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-120-TPW.txt` |
+   | `HFS5-2060-497.5-RTP` | - | 55/55 | `checks/0.70.0/HFS5-2060-497.5-RTP.txt` |
+   | `HFS5-2060-300-SC` | - | 49/49 | `checks/0.70.0/HFS5-2060-300-SC.txt` |
+   | `KHFS5-2060-4000` | - | 48/48 | `checks/0.70.0/KHFS5-2060-4000.txt` |
+   | `HFS5-2080-500` | - | 54/54 | `checks/0.70.0/HFS5-2080-500.txt` |
+   | `HFS5-2080-1000-LTP-RTP` | - | 68/68 | `checks/0.70.0/HFS5-2080-1000-LTP-RTP.txt` |
+   | `HFS5-2080-120-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-120-TPW.txt` |
+   | `HFS5-2080-497.5-RTP` | - | 62/62 | `checks/0.70.0/HFS5-2080-497.5-RTP.txt` |
+   | `HFS5-2080-300-SC` | - | 54/54 | `checks/0.70.0/HFS5-2080-300-SC.txt` |
+   | `KHFS5-2080-4000` | - | 53/53 | `checks/0.70.0/KHFS5-2080-4000.txt` |
+   | `HFS5-4060-500` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-500.txt` |
+   | `HFS5-4060-1000-LTP-RTP` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-1000-LTP-RTP.txt` |
+   | `HFS5-4060-120-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-120-TPW.txt` |
+   | `HFS5-4060-497.5-RTP` | - | 52/52 + 2 conflicts | `checks/0.70.0/HFS5-4060-497.5-RTP.txt` |
+   | `HFS5-4060-300-SC` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-300-SC.txt` |
+   | `KHFS5-4060-4000` | - | 43/43 + 2 conflicts | `checks/0.70.0/KHFS5-4060-4000.txt` |
+   | `HFS5-4080-500` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-500.txt` |
+   | `HFS5-4080-1000-LTP-RTP` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-1000-LTP-RTP.txt` |
+   | `HFS5-4080-120-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-120-TPW.txt` |
+   | `HFS5-4080-497.5-RTP` | - | 57/57 + 4 conflicts | `checks/0.70.0/HFS5-4080-497.5-RTP.txt` |
+   | `HFS5-4080-300-SC` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-300-SC.txt` |
+   | `KHFS5-4080-4000` | - | 48/48 + 4 conflicts | `checks/0.70.0/KHFS5-4080-4000.txt` |
+   | `HFS5-2525-500` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-500.txt` |
+   | `HFS5-2525-1000-LTP-RTP` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-1000-LTP-RTP.txt` |
+   | `HFS5-2525-120-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-120-TPW.txt` |
+   | `HFS5-2525-497.5-RTP` | - | 32/32 + 4 conflicts | `checks/0.70.0/HFS5-2525-497.5-RTP.txt` |
+   | `HFS5-2525-300-SC` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-300-SC.txt` |
+   | `HFSB5-2525-500-LTP` | - | 32/32 + 4 conflicts | `checks/0.70.0/HFSB5-2525-500-LTP.txt` |
+   | `KHFS5-2525-4000` | - | 29/29 + 4 conflicts | `checks/0.70.0/KHFS5-2525-4000.txt` |
+   | `KHFSB5-2525-4000` | - | 29/29 + 4 conflicts | `checks/0.70.0/KHFSB5-2525-4000.txt` |
+   | `HFS5-2550-500` | - | 41/41 | `checks/0.70.0/HFS5-2550-500.txt` |
+   | `HFS5-2550-1000-LTP-RTP` | - | 49/49 | `checks/0.70.0/HFS5-2550-1000-LTP-RTP.txt` |
+   | `HFS5-2550-120-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-120-TPW.txt` |
+   | `HFS5-2550-497.5-RTP` | - | 45/45 | `checks/0.70.0/HFS5-2550-497.5-RTP.txt` |
+   | `HFS5-2550-300-SC` | - | 41/41 | `checks/0.70.0/HFS5-2550-300-SC.txt` |
+   | `HFSB5-2550-500-LTP` | - | 45/45 | `checks/0.70.0/HFSB5-2550-500-LTP.txt` |
+   | `KHFS5-2550-4000` | - | 40/40 | `checks/0.70.0/KHFS5-2550-4000.txt` |
+   | `KHFSB5-2550-4000` | - | 40/40 | `checks/0.70.0/KHFSB5-2550-4000.txt` |
+   | `HFS5-2020-100` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-100.txt` |
+   | `HFS5-2020-150` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-150.txt` |
+   | `HFS5-2020-200` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-200.txt` |
+   | `HFS5-2020-250` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-250.txt` |
+   | `HFS5-2020-300` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-300.txt` |
+   | `HFS5-2020-350` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-350.txt` |
+   | `HFS5-2020-400` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-400.txt` |
+   | `HFS5-2020-450` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-450.txt` |
+   | `HFS5-2020-600` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-600.txt` |
+   | `HFS5-2020-700` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-700.txt` |
+   | `HFS5-2020-800` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-800.txt` |
+   | `HFS5-2020-900` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-900.txt` |
+   | `HFS5-2020-1000` | - | 30/30 + 1 conflict | `checks/0.70.0/HFS5-2020-1000.txt` |
+   | `HFS5-2020-1200` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-1200.txt` |
+   | `HFS5-2020-1500` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-1500.txt` |
+   | `HFS5-2020-2000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-2000.txt` |
+   | `HFS5-2020-2500` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-2500.txt` |
+   | `HFS5-2020-3000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-3000.txt` |
+   | `HFS5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFS5-2020-4000.txt` |
+   | `HFSB5-2020-100` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-100.txt` |
+   | `HFSB5-2020-150` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-150.txt` |
+   | `HFSB5-2020-200` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-200.txt` |
+   | `HFSB5-2020-250` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-250.txt` |
+   | `HFSB5-2020-300` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-300.txt` |
+   | `HFSB5-2020-350` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-350.txt` |
+   | `HFSB5-2020-400` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-400.txt` |
+   | `HFSB5-2020-450` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-450.txt` |
+   | `HFSB5-2020-500` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-500.txt` |
+   | `HFSB5-2020-600` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-600.txt` |
+   | `HFSB5-2020-700` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-700.txt` |
+   | `HFSB5-2020-800` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-800.txt` |
+   | `HFSB5-2020-900` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-900.txt` |
+   | `HFSB5-2020-1000` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSB5-2020-1000.txt` |
+   | `HFSB5-2020-1200` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-1200.txt` |
+   | `HFSB5-2020-1500` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-1500.txt` |
+   | `HFSB5-2020-2000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-2000.txt` |
+   | `HFSB5-2020-2500` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-2500.txt` |
+   | `HFSB5-2020-3000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-3000.txt` |
+   | `HFSB5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/HFSB5-2020-4000.txt` |
+   | `HFS5-2020-200-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-200-TPW.txt` |
+   | `HFS5-2020-300-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-300-TPW.txt` |
+   | `HFS5-2020-400-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-400-TPW.txt` |
+   | `HFS5-2020-500-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-500-TPW.txt` |
+   | `HFS5-2020-1000-TPW` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS5-2020-1000-TPW.txt` |
+   | `KHFS5-2020-4000` | - | 29/29 + 1 conflict | `checks/0.70.0/KHFS5-2020-4000.txt` |
+   | `HFS5-2060-100` | - | 49/49 | `checks/0.70.0/HFS5-2060-100.txt` |
+   | `HFS5-2060-150` | - | 49/49 | `checks/0.70.0/HFS5-2060-150.txt` |
+   | `HFS5-2060-200` | - | 49/49 | `checks/0.70.0/HFS5-2060-200.txt` |
+   | `HFS5-2060-250` | - | 49/49 | `checks/0.70.0/HFS5-2060-250.txt` |
+   | `HFS5-2060-300` | - | 49/49 | `checks/0.70.0/HFS5-2060-300.txt` |
+   | `HFS5-2060-350` | - | 49/49 | `checks/0.70.0/HFS5-2060-350.txt` |
+   | `HFS5-2060-400` | - | 49/49 | `checks/0.70.0/HFS5-2060-400.txt` |
+   | `HFS5-2060-450` | - | 49/49 | `checks/0.70.0/HFS5-2060-450.txt` |
+   | `HFS5-2060-600` | - | 49/49 | `checks/0.70.0/HFS5-2060-600.txt` |
+   | `HFS5-2060-700` | - | 49/49 | `checks/0.70.0/HFS5-2060-700.txt` |
+   | `HFS5-2060-800` | - | 49/49 | `checks/0.70.0/HFS5-2060-800.txt` |
+   | `HFS5-2060-900` | - | 49/49 | `checks/0.70.0/HFS5-2060-900.txt` |
+   | `HFS5-2060-1000` | - | 49/49 | `checks/0.70.0/HFS5-2060-1000.txt` |
+   | `HFS5-2060-1200` | - | 48/48 | `checks/0.70.0/HFS5-2060-1200.txt` |
+   | `HFS5-2060-1500` | - | 48/48 | `checks/0.70.0/HFS5-2060-1500.txt` |
+   | `HFS5-2060-2000` | - | 48/48 | `checks/0.70.0/HFS5-2060-2000.txt` |
+   | `HFS5-2060-2500` | - | 48/48 | `checks/0.70.0/HFS5-2060-2500.txt` |
+   | `HFS5-2060-3000` | - | 48/48 | `checks/0.70.0/HFS5-2060-3000.txt` |
+   | `HFS5-2060-4000` | - | 48/48 | `checks/0.70.0/HFS5-2060-4000.txt` |
+   | `HFS5-2060-200-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-200-TPW.txt` |
+   | `HFS5-2060-300-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-300-TPW.txt` |
+   | `HFS5-2060-400-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-400-TPW.txt` |
+   | `HFS5-2060-500-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-500-TPW.txt` |
+   | `HFS5-2060-1000-TPW` | - | 60/60 | `checks/0.70.0/HFS5-2060-1000-TPW.txt` |
+   | `HFS5-2080-100` | - | 54/54 | `checks/0.70.0/HFS5-2080-100.txt` |
+   | `HFS5-2080-150` | - | 54/54 | `checks/0.70.0/HFS5-2080-150.txt` |
+   | `HFS5-2080-200` | - | 54/54 | `checks/0.70.0/HFS5-2080-200.txt` |
+   | `HFS5-2080-250` | - | 54/54 | `checks/0.70.0/HFS5-2080-250.txt` |
+   | `HFS5-2080-300` | - | 54/54 | `checks/0.70.0/HFS5-2080-300.txt` |
+   | `HFS5-2080-350` | - | 54/54 | `checks/0.70.0/HFS5-2080-350.txt` |
+   | `HFS5-2080-400` | - | 54/54 | `checks/0.70.0/HFS5-2080-400.txt` |
+   | `HFS5-2080-450` | - | 54/54 | `checks/0.70.0/HFS5-2080-450.txt` |
+   | `HFS5-2080-600` | - | 54/54 | `checks/0.70.0/HFS5-2080-600.txt` |
+   | `HFS5-2080-700` | - | 54/54 | `checks/0.70.0/HFS5-2080-700.txt` |
+   | `HFS5-2080-800` | - | 54/54 | `checks/0.70.0/HFS5-2080-800.txt` |
+   | `HFS5-2080-900` | - | 54/54 | `checks/0.70.0/HFS5-2080-900.txt` |
+   | `HFS5-2080-1000` | - | 54/54 | `checks/0.70.0/HFS5-2080-1000.txt` |
+   | `HFS5-2080-1200` | - | 53/53 | `checks/0.70.0/HFS5-2080-1200.txt` |
+   | `HFS5-2080-1500` | - | 53/53 | `checks/0.70.0/HFS5-2080-1500.txt` |
+   | `HFS5-2080-2000` | - | 53/53 | `checks/0.70.0/HFS5-2080-2000.txt` |
+   | `HFS5-2080-2500` | - | 53/53 | `checks/0.70.0/HFS5-2080-2500.txt` |
+   | `HFS5-2080-3000` | - | 53/53 | `checks/0.70.0/HFS5-2080-3000.txt` |
+   | `HFS5-2080-4000` | - | 53/53 | `checks/0.70.0/HFS5-2080-4000.txt` |
+   | `HFS5-2080-200-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-200-TPW.txt` |
+   | `HFS5-2080-300-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-300-TPW.txt` |
+   | `HFS5-2080-400-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-400-TPW.txt` |
+   | `HFS5-2080-500-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-500-TPW.txt` |
+   | `HFS5-2080-1000-TPW` | - | 68/68 | `checks/0.70.0/HFS5-2080-1000-TPW.txt` |
+   | `HFS5-4060-100` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-100.txt` |
+   | `HFS5-4060-150` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-150.txt` |
+   | `HFS5-4060-200` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-200.txt` |
+   | `HFS5-4060-250` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-250.txt` |
+   | `HFS5-4060-300` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-300.txt` |
+   | `HFS5-4060-350` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-350.txt` |
+   | `HFS5-4060-400` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-400.txt` |
+   | `HFS5-4060-450` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-450.txt` |
+   | `HFS5-4060-600` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-600.txt` |
+   | `HFS5-4060-700` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-700.txt` |
+   | `HFS5-4060-800` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-800.txt` |
+   | `HFS5-4060-900` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-900.txt` |
+   | `HFS5-4060-1000` | - | 44/44 + 2 conflicts | `checks/0.70.0/HFS5-4060-1000.txt` |
+   | `HFS5-4060-1200` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-1200.txt` |
+   | `HFS5-4060-1500` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-1500.txt` |
+   | `HFS5-4060-2000` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-2000.txt` |
+   | `HFS5-4060-2500` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-2500.txt` |
+   | `HFS5-4060-3000` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-3000.txt` |
+   | `HFS5-4060-4000` | - | 43/43 + 2 conflicts | `checks/0.70.0/HFS5-4060-4000.txt` |
+   | `HFS5-4060-200-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-200-TPW.txt` |
+   | `HFS5-4060-300-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-300-TPW.txt` |
+   | `HFS5-4060-400-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-400-TPW.txt` |
+   | `HFS5-4060-500-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-500-TPW.txt` |
+   | `HFS5-4060-1000-TPW` | - | 58/58 + 2 conflicts | `checks/0.70.0/HFS5-4060-1000-TPW.txt` |
+   | `HFS5-4080-100` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-100.txt` |
+   | `HFS5-4080-150` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-150.txt` |
+   | `HFS5-4080-200` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-200.txt` |
+   | `HFS5-4080-250` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-250.txt` |
+   | `HFS5-4080-300` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-300.txt` |
+   | `HFS5-4080-350` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-350.txt` |
+   | `HFS5-4080-400` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-400.txt` |
+   | `HFS5-4080-450` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-450.txt` |
+   | `HFS5-4080-600` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-600.txt` |
+   | `HFS5-4080-700` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-700.txt` |
+   | `HFS5-4080-800` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-800.txt` |
+   | `HFS5-4080-900` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-900.txt` |
+   | `HFS5-4080-1000` | - | 49/49 + 4 conflicts | `checks/0.70.0/HFS5-4080-1000.txt` |
+   | `HFS5-4080-1200` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-1200.txt` |
+   | `HFS5-4080-1500` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-1500.txt` |
+   | `HFS5-4080-2000` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-2000.txt` |
+   | `HFS5-4080-2500` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-2500.txt` |
+   | `HFS5-4080-3000` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-3000.txt` |
+   | `HFS5-4080-4000` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS5-4080-4000.txt` |
+   | `HFS5-4080-200-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-200-TPW.txt` |
+   | `HFS5-4080-300-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-300-TPW.txt` |
+   | `HFS5-4080-400-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-400-TPW.txt` |
+   | `HFS5-4080-500-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-500-TPW.txt` |
+   | `HFS5-4080-1000-TPW` | - | 63/63 + 4 conflicts | `checks/0.70.0/HFS5-4080-1000-TPW.txt` |
+   | `HFS5-2525-50` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-50.txt` |
+   | `HFS5-2525-100` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-100.txt` |
+   | `HFS5-2525-150` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-150.txt` |
+   | `HFS5-2525-200` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-200.txt` |
+   | `HFS5-2525-250` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-250.txt` |
+   | `HFS5-2525-300` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-300.txt` |
+   | `HFS5-2525-350` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-350.txt` |
+   | `HFS5-2525-400` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-400.txt` |
+   | `HFS5-2525-450` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-450.txt` |
+   | `HFS5-2525-600` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-600.txt` |
+   | `HFS5-2525-700` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-700.txt` |
+   | `HFS5-2525-800` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-800.txt` |
+   | `HFS5-2525-900` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-900.txt` |
+   | `HFS5-2525-1000` | - | 30/30 + 4 conflicts | `checks/0.70.0/HFS5-2525-1000.txt` |
+   | `HFS5-2525-1200` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-1200.txt` |
+   | `HFS5-2525-1500` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-1500.txt` |
+   | `HFS5-2525-2000` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-2000.txt` |
+   | `HFS5-2525-2500` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-2500.txt` |
+   | `HFS5-2525-3000` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-3000.txt` |
+   | `HFS5-2525-4000` | - | 29/29 + 4 conflicts | `checks/0.70.0/HFS5-2525-4000.txt` |
+   | `HFS5-2525-200-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-200-TPW.txt` |
+   | `HFS5-2525-300-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-300-TPW.txt` |
+   | `HFS5-2525-400-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-400-TPW.txt` |
+   | `HFS5-2525-500-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-500-TPW.txt` |
+   | `HFS5-2525-1000-TPW` | - | 35/35 + 4 conflicts | `checks/0.70.0/HFS5-2525-1000-TPW.txt` |
+   | `HFS5-2550-50` | - | 41/41 | `checks/0.70.0/HFS5-2550-50.txt` |
+   | `HFS5-2550-100` | - | 41/41 | `checks/0.70.0/HFS5-2550-100.txt` |
+   | `HFS5-2550-150` | - | 41/41 | `checks/0.70.0/HFS5-2550-150.txt` |
+   | `HFS5-2550-200` | - | 41/41 | `checks/0.70.0/HFS5-2550-200.txt` |
+   | `HFS5-2550-250` | - | 41/41 | `checks/0.70.0/HFS5-2550-250.txt` |
+   | `HFS5-2550-300` | - | 41/41 | `checks/0.70.0/HFS5-2550-300.txt` |
+   | `HFS5-2550-350` | - | 41/41 | `checks/0.70.0/HFS5-2550-350.txt` |
+   | `HFS5-2550-400` | - | 41/41 | `checks/0.70.0/HFS5-2550-400.txt` |
+   | `HFS5-2550-450` | - | 41/41 | `checks/0.70.0/HFS5-2550-450.txt` |
+   | `HFS5-2550-600` | - | 41/41 | `checks/0.70.0/HFS5-2550-600.txt` |
+   | `HFS5-2550-700` | - | 41/41 | `checks/0.70.0/HFS5-2550-700.txt` |
+   | `HFS5-2550-800` | - | 41/41 | `checks/0.70.0/HFS5-2550-800.txt` |
+   | `HFS5-2550-900` | - | 41/41 | `checks/0.70.0/HFS5-2550-900.txt` |
+   | `HFS5-2550-1000` | - | 41/41 | `checks/0.70.0/HFS5-2550-1000.txt` |
+   | `HFS5-2550-1200` | - | 40/40 | `checks/0.70.0/HFS5-2550-1200.txt` |
+   | `HFS5-2550-1500` | - | 40/40 | `checks/0.70.0/HFS5-2550-1500.txt` |
+   | `HFS5-2550-2000` | - | 40/40 | `checks/0.70.0/HFS5-2550-2000.txt` |
+   | `HFS5-2550-2500` | - | 40/40 | `checks/0.70.0/HFS5-2550-2500.txt` |
+   | `HFS5-2550-3000` | - | 40/40 | `checks/0.70.0/HFS5-2550-3000.txt` |
+   | `HFS5-2550-4000` | - | 40/40 | `checks/0.70.0/HFS5-2550-4000.txt` |
+   | `HFS5-2550-200-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-200-TPW.txt` |
+   | `HFS5-2550-300-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-300-TPW.txt` |
+   | `HFS5-2550-400-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-400-TPW.txt` |
+   | `HFS5-2550-500-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-500-TPW.txt` |
+   | `HFS5-2550-1000-TPW` | - | 49/49 | `checks/0.70.0/HFS5-2550-1000-TPW.txt` |
+   | `HFS5-2040-100` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-100.txt` |
+   | `HFS5-2040-150` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-150.txt` |
+   | `HFS5-2040-200` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-200.txt` |
+   | `HFS5-2040-250` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-250.txt` |
+   | `HFS5-2040-300` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-300.txt` |
+   | `HFS5-2040-350` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-350.txt` |
+   | `HFS5-2040-400` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-400.txt` |
+   | `HFS5-2040-450` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-450.txt` |
+   | `HFS5-2040-600` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-600.txt` |
+   | `HFS5-2040-700` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-700.txt` |
+   | `HFS5-2040-800` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-800.txt` |
+   | `HFS5-2040-900` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-900.txt` |
+   | `HFS5-2040-1000` | - | 37/37 + 1 conflict | `checks/0.70.0/HFS5-2040-1000.txt` |
+   | `HFS5-2040-1200` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-1200.txt` |
+   | `HFS5-2040-1500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-1500.txt` |
+   | `HFS5-2040-2000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-2000.txt` |
+   | `HFS5-2040-2500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-2500.txt` |
+   | `HFS5-2040-3000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-3000.txt` |
+   | `HFS5-2040-4000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS5-2040-4000.txt` |
+   | `HFSB5-2040-100` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-100.txt` |
+   | `HFSB5-2040-150` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-150.txt` |
+   | `HFSB5-2040-200` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-200.txt` |
+   | `HFSB5-2040-250` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-250.txt` |
+   | `HFSB5-2040-300` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-300.txt` |
+   | `HFSB5-2040-350` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-350.txt` |
+   | `HFSB5-2040-400` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-400.txt` |
+   | `HFSB5-2040-450` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-450.txt` |
+   | `HFSB5-2040-500` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-500.txt` |
+   | `HFSB5-2040-600` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-600.txt` |
+   | `HFSB5-2040-700` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-700.txt` |
+   | `HFSB5-2040-800` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-800.txt` |
+   | `HFSB5-2040-900` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-900.txt` |
+   | `HFSB5-2040-1000` | - | 37/37 + 1 conflict | `checks/0.70.0/HFSB5-2040-1000.txt` |
+   | `HFSB5-2040-1200` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-1200.txt` |
+   | `HFSB5-2040-1500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-1500.txt` |
+   | `HFSB5-2040-2000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-2000.txt` |
+   | `HFSB5-2040-2500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-2500.txt` |
+   | `HFSB5-2040-3000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-3000.txt` |
+   | `HFSB5-2040-4000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB5-2040-4000.txt` |
+   | `HFS5-2040-200-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-200-TPW.txt` |
+   | `HFS5-2040-300-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-300-TPW.txt` |
+   | `HFS5-2040-400-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-400-TPW.txt` |
+   | `HFS5-2040-500-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-500-TPW.txt` |
+   | `HFS5-2040-1000-TPW` | - | 45/45 + 1 conflict | `checks/0.70.0/HFS5-2040-1000-TPW.txt` |
+   | `HFS5-4040-100` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-100.txt` |
+   | `HFS5-4040-150` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-150.txt` |
+   | `HFS5-4040-200` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-200.txt` |
+   | `HFS5-4040-250` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-250.txt` |
+   | `HFS5-4040-300` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-300.txt` |
+   | `HFS5-4040-350` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-350.txt` |
+   | `HFS5-4040-400` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-400.txt` |
+   | `HFS5-4040-450` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-450.txt` |
+   | `HFS5-4040-600` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-600.txt` |
+   | `HFS5-4040-700` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-700.txt` |
+   | `HFS5-4040-800` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-800.txt` |
+   | `HFS5-4040-900` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-900.txt` |
+   | `HFS5-4040-1000` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFS5-4040-1000.txt` |
+   | `HFS5-4040-1200` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-1200.txt` |
+   | `HFS5-4040-1500` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-1500.txt` |
+   | `HFS5-4040-2000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-2000.txt` |
+   | `HFS5-4040-2500` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-2500.txt` |
+   | `HFS5-4040-3000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-3000.txt` |
+   | `HFS5-4040-4000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFS5-4040-4000.txt` |
+   | `HFSB5-4040-100` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-100.txt` |
+   | `HFSB5-4040-150` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-150.txt` |
+   | `HFSB5-4040-200` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-200.txt` |
+   | `HFSB5-4040-250` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-250.txt` |
+   | `HFSB5-4040-300` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-300.txt` |
+   | `HFSB5-4040-350` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-350.txt` |
+   | `HFSB5-4040-400` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-400.txt` |
+   | `HFSB5-4040-450` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-450.txt` |
+   | `HFSB5-4040-500` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-500.txt` |
+   | `HFSB5-4040-600` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-600.txt` |
+   | `HFSB5-4040-700` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-700.txt` |
+   | `HFSB5-4040-800` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-800.txt` |
+   | `HFSB5-4040-900` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-900.txt` |
+   | `HFSB5-4040-1000` | - | 47/47 + 4 conflicts | `checks/0.70.0/HFSB5-4040-1000.txt` |
+   | `HFSB5-4040-1200` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-1200.txt` |
+   | `HFSB5-4040-1500` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-1500.txt` |
+   | `HFSB5-4040-2000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-2000.txt` |
+   | `HFSB5-4040-2500` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-2500.txt` |
+   | `HFSB5-4040-3000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-3000.txt` |
+   | `HFSB5-4040-4000` | - | 46/46 + 4 conflicts | `checks/0.70.0/HFSB5-4040-4000.txt` |
+   | `HFS5-4040-200-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-200-TPW.txt` |
+   | `HFS5-4040-300-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-300-TPW.txt` |
+   | `HFS5-4040-400-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-400-TPW.txt` |
+   | `HFS5-4040-500-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-500-TPW.txt` |
+   | `HFS5-4040-1000-TPW` | - | 61/61 + 4 conflicts | `checks/0.70.0/HFS5-4040-1000-TPW.txt` |
+   | `KHFSB5-4040-4000` | - | 46/46 + 4 conflicts | `checks/0.70.0/KHFSB5-4040-4000.txt` |
+   | `HFS30A5-20-500` | - | 32/32 | `checks/0.70.0/HFS30A5-20-500.txt` |
+   | `HFS30A5-20-50` | - | 32/32 | `checks/0.70.0/HFS30A5-20-50.txt` |
+   | `HFS30A5-20-300-LTP-RTP` | - | 37/37 | `checks/0.70.0/HFS30A5-20-300-LTP-RTP.txt` |
+   | `HFS30A5-20-1000-TPW` | - | 37/37 | `checks/0.70.0/HFS30A5-20-1000-TPW.txt` |
+   | `KHFS30A5-20-4000` | - | 31/31 | `checks/0.70.0/KHFS30A5-20-4000.txt` |
+   | `HFS45A5-20-500` | - | 29/29 + 3 conflicts | `checks/0.70.0/HFS45A5-20-500.txt` |
+   | `HFS45A5-20-250-TPW` | - | 35/35 + 2 conflicts | `checks/0.70.0/HFS45A5-20-250-TPW.txt` |
+   | `KHFS45A5-20-4000` | - | 29/29 + 2 conflicts | `checks/0.70.0/KHFS45A5-20-4000.txt` |
+   | `HFS60A5-20-500` | - | 31/31 | `checks/0.70.0/HFS60A5-20-500.txt` |
+   | `HFS60A5-20-4000` | - | 30/30 | `checks/0.70.0/HFS60A5-20-4000.txt` |
+   | `HFS60A5-20-400-LTP` | - | 33/33 | `checks/0.70.0/HFS60A5-20-400-LTP.txt` |
+   | `KHFS60A5-20-4000` | - | 30/30 | `checks/0.70.0/KHFS60A5-20-4000.txt` |
+   | `HFS5-404020-500` | - | 39/39 + 2 conflicts | `checks/0.70.0/HFS5-404020-500.txt` |
+   | `HFS5-404020-300-TPW` | - | 47/47 + 2 conflicts | `checks/0.70.0/HFS5-404020-300-TPW.txt` |
+   | `HFS5-404020-100-LTP-RTP` | - | 47/47 + 2 conflicts | `checks/0.70.0/HFS5-404020-100-LTP-RTP.txt` |
+   | `KHFS5-404020-4000` | - | 38/38 + 2 conflicts | `checks/0.70.0/KHFS5-404020-4000.txt` |
+   | `HFSR5-404020-500` | - | 40/40 | `checks/0.70.0/HFSR5-404020-500.txt` |
+   | `HFSR5-404020-300-TPW` | - | 48/48 | `checks/0.70.0/HFSR5-404020-300-TPW.txt` |
+   | `HFSR5-2020-500` | - | 30/30 + 5 conflicts | `checks/0.70.0/HFSR5-2020-500.txt` |
+   | `HFSR5-2020-50` | - | 30/30 + 5 conflicts | `checks/0.70.0/HFSR5-2020-50.txt` |
+   | `KHFSR5-2020-4000` | - | 30/30 + 4 conflicts | `checks/0.70.0/KHFSR5-2020-4000.txt` |
+   | `HFSR5-2020-500-LTP` | - | 33/33 + 4 conflicts | `checks/0.70.0/HFSR5-2020-500-LTP.txt` |
+   | `HFSR5-2020-500-TPW` | - | 36/36 + 4 conflicts | `checks/0.70.0/HFSR5-2020-500-TPW.txt` |
+   | `HFS6-3030-500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS6-3030-500.txt` |
+   | `HFS6-3030-50` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS6-3030-50.txt` |
+   | `HFS6-3030-1000` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS6-3030-1000.txt` |
+   | `HFS6-3030-497.5` | - | 36/36 + 1 conflict | `checks/0.70.0/HFS6-3030-497.5.txt` |
+   | `HFS6-3030-4000` | - | 35/35 + 1 conflict | `checks/0.70.0/HFS6-3030-4000.txt` |
+   | `HFSB6-3030-500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSB6-3030-500.txt` |
+   | `CAF6-3030-500` | - | 36/36 + 1 conflict | `checks/0.70.0/CAF6-3030-500.txt` |
+   | `HFSY6-3030-500` | - | 36/36 + 1 conflict | `checks/0.70.0/HFSY6-3030-500.txt` |
+   | `HFS6-3030-300-TPW` | - | 41/41 + 1 conflict | `checks/0.70.0/HFS6-3030-300-TPW.txt` |
+   | `HFS6-3030-50-TPW` | - | 41/41 + 1 conflict | `checks/0.70.0/HFS6-3030-50-TPW.txt` |
+   | `HFS6-3030-400-LTP` | - | 38/38 + 1 conflict | `checks/0.70.0/HFS6-3030-400-LTP.txt` |
+   | `HFS6-3030-400-RTP` | - | 38/38 + 1 conflict | `checks/0.70.0/HFS6-3030-400-RTP.txt` |
+   | `HFSB6-3030-1500-TPW` | - | 41/41 + 1 conflict | `checks/0.70.0/HFSB6-3030-1500-TPW.txt` |
+   | `KHFS6-3030-1000` | - | 36/36 + 1 conflict | `checks/0.70.0/KHFS6-3030-1000.txt` |
+   | `KHFS6-3030-4000` | - | 35/35 + 1 conflict | `checks/0.70.0/KHFS6-3030-4000.txt` |
+   | `KHFSB6-3030-4000` | - | 35/35 + 1 conflict | `checks/0.70.0/KHFSB6-3030-4000.txt` |
+   | `KCAF6-3030-4000` | - | 35/35 + 1 conflict | `checks/0.70.0/KCAF6-3030-4000.txt` |
+   | `KHFSY6-3030-4000` | - | 35/35 + 1 conflict | `checks/0.70.0/KHFSY6-3030-4000.txt` |
+   | `HFS6-3060-500` | - | 44/44 | `checks/0.70.0/HFS6-3060-500.txt` |
+   | `HFS6-3060-50` | - | 44/44 | `checks/0.70.0/HFS6-3060-50.txt` |
+   | `HFS6-3060-1000` | - | 44/44 | `checks/0.70.0/HFS6-3060-1000.txt` |
+   | `HFS6-3060-497.5` | - | 44/44 | `checks/0.70.0/HFS6-3060-497.5.txt` |
+   | `HFSB6-3060-500` | - | 44/44 | `checks/0.70.0/HFSB6-3060-500.txt` |
+   | `CAF6-3060-500` | - | 44/44 | `checks/0.70.0/CAF6-3060-500.txt` |
+   | `HFS6-3060-300-TPW` | - | 52/52 | `checks/0.70.0/HFS6-3060-300-TPW.txt` |
+   | `HFSB6-3060-1500-TPW` | - | 52/52 | `checks/0.70.0/HFSB6-3060-1500-TPW.txt` |
+   | `HFS6-3060-400-LTP` | - | 48/48 | `checks/0.70.0/HFS6-3060-400-LTP.txt` |
+   | `KHFS6-3060-1000` | - | 44/44 | `checks/0.70.0/KHFS6-3060-1000.txt` |
+   | `KHFS6-3060-4000` | - | 43/43 | `checks/0.70.0/KHFS6-3060-4000.txt` |
+   | `KHFSB6-3060-4000` | - | 43/43 | `checks/0.70.0/KHFSB6-3060-4000.txt` |
+   | `KCAF6-3060-4000` | - | 43/43 | `checks/0.70.0/KCAF6-3060-4000.txt` |
+   | `KHFSY6-3060-4000` | - | 43/43 | `checks/0.70.0/KHFSY6-3060-4000.txt` |
+   | `HFS6-3090-500` | - | 52/52 | `checks/0.70.0/HFS6-3090-500.txt` |
+   | `HFS6-3090-50` | - | 52/52 | `checks/0.70.0/HFS6-3090-50.txt` |
+   | `HFS6-3090-1000` | - | 52/52 | `checks/0.70.0/HFS6-3090-1000.txt` |
+   | `HFS6-3090-497.5-TPW` | - | 63/63 | `checks/0.70.0/HFS6-3090-497.5-TPW.txt` |
+   | `HFS6-3090-400-LTP-RTP` | - | 63/63 | `checks/0.70.0/HFS6-3090-400-LTP-RTP.txt` |
+   | `KHFS6-3090-4000` | - | 51/51 | `checks/0.70.0/KHFS6-3090-4000.txt` |
+   | `HFS6-30120-500` | - | 55/55 + 1 conflict | `checks/0.70.0/HFS6-30120-500.txt` |
+   | `HFS6-30120-1000` | - | 55/55 + 1 conflict | `checks/0.70.0/HFS6-30120-1000.txt` |
+   | `HFS6-30120-497.5` | - | 55/55 + 1 conflict | `checks/0.70.0/HFS6-30120-497.5.txt` |
+   | `HFS6-30120-300-TPW` | - | 69/69 + 1 conflict | `checks/0.70.0/HFS6-30120-300-TPW.txt` |
+   | `HFS6-30120-400-RTP` | - | 63/63 + 1 conflict | `checks/0.70.0/HFS6-30120-400-RTP.txt` |
+   | `KHFS6-30120-4000` | - | 54/54 + 1 conflict | `checks/0.70.0/KHFS6-30120-4000.txt` |
+   | `HFS6-6060-500` | - | 43/43 + 1 conflict | `checks/0.70.0/HFS6-6060-500.txt` |
+   | `HFS6-6060-50` | - | 43/43 + 1 conflict | `checks/0.70.0/HFS6-6060-50.txt` |
+   | `HFS6-6060-1000` | - | 43/43 + 1 conflict | `checks/0.70.0/HFS6-6060-1000.txt` |
+   | `HFS6-6060-497.5` | - | 43/43 + 1 conflict | `checks/0.70.0/HFS6-6060-497.5.txt` |
+   | `HFSB6-6060-500` | - | 43/43 + 1 conflict | `checks/0.70.0/HFSB6-6060-500.txt` |
+   | `CAF6-6060-500` | - | 43/43 + 1 conflict | `checks/0.70.0/CAF6-6060-500.txt` |
+   | `HFS6-6060-300-TPW` | - | 57/57 + 1 conflict | `checks/0.70.0/HFS6-6060-300-TPW.txt` |
+   | `HFSB6-6060-1500-TPW` | - | 57/57 + 1 conflict | `checks/0.70.0/HFSB6-6060-1500-TPW.txt` |
+   | `HFS6-6060-400-LTP` | - | 51/51 + 1 conflict | `checks/0.70.0/HFS6-6060-400-LTP.txt` |
+   | `KHFS6-6060-4000` | - | 42/42 + 1 conflict | `checks/0.70.0/KHFS6-6060-4000.txt` |
+   | `KHFSB6-6060-4000` | - | 42/42 + 1 conflict | `checks/0.70.0/KHFSB6-6060-4000.txt` |
+   | `KCAF6-6060-4000` | - | 42/42 + 1 conflict | `checks/0.70.0/KCAF6-6060-4000.txt` |
+   | `HFS6-6090-500` | - | 48/48 + 2 conflicts | `checks/0.70.0/HFS6-6090-500.txt` |
+   | `HFS6-6090-1000` | - | 48/48 + 2 conflicts | `checks/0.70.0/HFS6-6090-1000.txt` |
+   | `HFS6-6090-497.5-TPW` | - | 62/62 + 2 conflicts | `checks/0.70.0/HFS6-6090-497.5-TPW.txt` |
+   | `HFS6-6090-400-LTP-RTP` | - | 62/62 + 2 conflicts | `checks/0.70.0/HFS6-6090-400-LTP-RTP.txt` |
+   | `KHFS6-6090-4000` | - | 47/47 + 2 conflicts | `checks/0.70.0/KHFS6-6090-4000.txt` |
+   | `HFS6-60120-500` | - | 65/65 + 1 conflict | `checks/0.70.0/HFS6-60120-500.txt` |
+   | `HFS6-60120-50` | - | 65/65 + 1 conflict | `checks/0.70.0/HFS6-60120-50.txt` |
+   | `HFS6-60120-1000` | - | 65/65 + 1 conflict | `checks/0.70.0/HFS6-60120-1000.txt` |
+   | `HFS6-60120-497.5` | - | 65/65 + 1 conflict | `checks/0.70.0/HFS6-60120-497.5.txt` |
+   | `HFS6-60120-300-TPW` | - | 79/79 + 1 conflict | `checks/0.70.0/HFS6-60120-300-TPW.txt` |
+   | `HFS6-60120-400-RTP` | - | 73/73 + 1 conflict | `checks/0.70.0/HFS6-60120-400-RTP.txt` |
+   | `KHFS6-60120-4000` | - | 64/64 + 1 conflict | `checks/0.70.0/KHFS6-60120-4000.txt` |
+   | `HFS6-5050-500` | - | 43/43 | `checks/0.70.0/HFS6-5050-500.txt` |
+   | `HFS6-5050-1000` | - | 43/43 | `checks/0.70.0/HFS6-5050-1000.txt` |
+   | `HFS6-5050-497.5-TPW` | - | 57/57 | `checks/0.70.0/HFS6-5050-497.5-TPW.txt` |
+   | `HFS6-5050-400-LTP-RTP` | - | 57/57 | `checks/0.70.0/HFS6-5050-400-LTP-RTP.txt` |
+   | `KHFS6-5050-4000` | - | 42/42 | `checks/0.70.0/KHFS6-5050-4000.txt` |
+   | `HFSB6-5050-500` | - | 43/43 | `checks/0.70.0/HFSB6-5050-500.txt` |
+   | `KHFSB6-5050-4000` | - | 42/42 | `checks/0.70.0/KHFSB6-5050-4000.txt` |
+   | `HFS6-50100-500` | - | 65/65 | `checks/0.70.0/HFS6-50100-500.txt` |
+   | `HFS6-50100-1000-LTP-RTP` | - | 79/79 | `checks/0.70.0/HFS6-50100-1000-LTP-RTP.txt` |
+   | `HFS6-50100-300-TPW` | - | 79/79 | `checks/0.70.0/HFS6-50100-300-TPW.txt` |
+   | `KHFS6-50100-4000` | - | 64/64 | `checks/0.70.0/KHFS6-50100-4000.txt` |
+   | `KHFSB6-50100-4000` | - | 64/64 | `checks/0.70.0/KHFSB6-50100-4000.txt` |
+   | `HFSB6-50100-500` | - | 65/65 | `checks/0.70.0/HFSB6-50100-500.txt` |
+   | `HFS6-100100-500` | - | 44/44 + 5 conflicts | `checks/0.70.0/HFS6-100100-500.txt` |
+   | `HFS6-100100-497.5-TPW` | - | 59/59 + 4 conflicts | `checks/0.70.0/HFS6-100100-497.5-TPW.txt` |
+   | `HFS6-100100-1000-LTP-RTP` | - | 59/59 + 4 conflicts | `checks/0.70.0/HFS6-100100-1000-LTP-RTP.txt` |
+   | `KHFS6-100100-4000` | - | 44/44 + 4 conflicts | `checks/0.70.0/KHFS6-100100-4000.txt` |
+   | `HFSB6-100100-500` | - | 44/44 + 5 conflicts | `checks/0.70.0/HFSB6-100100-500.txt` |
+   | `KHFSB6-100100-4000` | - | 44/44 + 4 conflicts | `checks/0.70.0/KHFSB6-100100-4000.txt` |
+   | `HFS6-606030-500` | - | 50/50 + 1 conflict | `checks/0.70.0/HFS6-606030-500.txt` |
+   | `HFS6-606030-1000` | - | 50/50 + 1 conflict | `checks/0.70.0/HFS6-606030-1000.txt` |
+   | `HFS6-606030-497.5-TPW` | - | 61/61 + 1 conflict | `checks/0.70.0/HFS6-606030-497.5-TPW.txt` |
+   | `HFS6-606030-400-LTP-RTP` | - | 61/61 + 1 conflict | `checks/0.70.0/HFS6-606030-400-LTP-RTP.txt` |
+   | `KHFS6-606030-4000` | - | 49/49 + 1 conflict | `checks/0.70.0/KHFS6-606030-4000.txt` |
+   | `HFSP5-2020-500` | - | 29/29 | `checks/0.70.0/HFSP5-2020-500.txt` |
+   | `HFSP5-4020-500` | - | 36/36 | `checks/0.70.0/HFSP5-4020-500.txt` |
+   | `HFSP5-2040-500` | - | 36/36 | `checks/0.70.0/HFSP5-2040-500.txt` |
+   | `HFSP5-2525-500` | - | 32/32 | `checks/0.70.0/HFSP5-2525-500.txt` |
+   | `HFSP5-5025-500` | - | 39/39 | `checks/0.70.0/HFSP5-5025-500.txt` |
+   | `HFSP5-2550-500` | - | 39/39 | `checks/0.70.0/HFSP5-2550-500.txt` |
+   | `HFSP5-6020-500` | - | 47/47 | `checks/0.70.0/HFSP5-6020-500.txt` |
+   | `HFSP5-2060-500` | - | 47/47 | `checks/0.70.0/HFSP5-2060-500.txt` |
+   | `HFSP5-8020-500` | - | 52/52 | `checks/0.70.0/HFSP5-8020-500.txt` |
+   | `HFSP5-2080-500` | - | 52/52 | `checks/0.70.0/HFSP5-2080-500.txt` |
+   | `HFSP5-4040-500` | - | 49/49 | `checks/0.70.0/HFSP5-4040-500.txt` |
+   | `HFSP5-6040-500` | - | 44/44 | `checks/0.70.0/HFSP5-6040-500.txt` |
+   | `HFSP5-4060-500` | - | 44/44 | `checks/0.70.0/HFSP5-4060-500.txt` |
+   | `HFSP5-8040-500` | - | 51/51 | `checks/0.70.0/HFSP5-8040-500.txt` |
+   | `HFSP5-4080-500` | - | 51/51 | `checks/0.70.0/HFSP5-4080-500.txt` |
+   | `HFSP5-404020-500` | - | 39/39 | `checks/0.70.0/HFSP5-404020-500.txt` |
+   | `HFSP5-2020-100` | - | 29/29 | `checks/0.70.0/HFSP5-2020-100.txt` |
+   | `HFSP5-4040-3000` | - | 48/48 | `checks/0.70.0/HFSP5-4040-3000.txt` |
+   | `HFSP5-2020-1000-LTP-RTP` | - | 34/34 | `checks/0.70.0/HFSP5-2020-1000-LTP-RTP.txt` |
+   | `HFSP5-4020-300-TPW` | - | 44/44 | `checks/0.70.0/HFSP5-4020-300-TPW.txt` |
+   | `HFSP5-2525-300-TPW` | - | 37/37 | `checks/0.70.0/HFSP5-2525-300-TPW.txt` |
+   | `HFSP5-5025-400-LTP` | - | 43/43 | `checks/0.70.0/HFSP5-5025-400-LTP.txt` |
+   | `HFSP5-404020-497.5-RTP` | - | 43/43 | `checks/0.70.0/HFSP5-404020-497.5-RTP.txt` |
+   | `HFSP5-8040-800-LTP` | - | 59/59 | `checks/0.70.0/HFSP5-8040-800-LTP.txt` |
+   | `HFSP5-2040-300-TPW` | - | 44/44 | `checks/0.70.0/HFSP5-2040-300-TPW.txt` |
+   | `HFSP5-2550-300-TPW` | - | 47/47 | `checks/0.70.0/HFSP5-2550-300-TPW.txt` |
+   | `HFSP5-6020-300-TPW` | - | 58/58 | `checks/0.70.0/HFSP5-6020-300-TPW.txt` |
+   | `HFSP5-2060-300-TPW` | - | 58/58 | `checks/0.70.0/HFSP5-2060-300-TPW.txt` |
+   | `HFSP5-8020-300-TPW` | - | 66/66 | `checks/0.70.0/HFSP5-8020-300-TPW.txt` |
+   | `HFSP5-2080-300-TPW` | - | 66/66 | `checks/0.70.0/HFSP5-2080-300-TPW.txt` |
+   | `HFSP5-4040-300-TPW` | - | 63/63 | `checks/0.70.0/HFSP5-4040-300-TPW.txt` |
+   | `HFSP5-6040-300-TPW` | - | 58/58 | `checks/0.70.0/HFSP5-6040-300-TPW.txt` |
+   | `HFSP5-4060-300-TPW` | - | 58/58 | `checks/0.70.0/HFSP5-4060-300-TPW.txt` |
+   | `HFSP5-4080-300-TPW` | - | 65/65 | `checks/0.70.0/HFSP5-4080-300-TPW.txt` |
+   | `CAF8-4040-500` | - | 34/34 + 4 conflicts | `checks/0.70.0/CAF8-4040-500.txt` |
+   | `KCAF8-4040-4000` | - | 33/33 + 4 conflicts | `checks/0.70.0/KCAF8-4040-4000.txt` |
+   | `HFS8-4040-500` | - | 34/34 + 4 conflicts | `checks/0.70.0/HFS8-4040-500.txt` |
+   | `KHFS8-4040-4000` | - | 33/33 + 4 conflicts | `checks/0.70.0/KHFS8-4040-4000.txt` |
+   | `HFSB8-4040-500` | - | 34/34 + 4 conflicts | `checks/0.70.0/HFSB8-4040-500.txt` |
+   | `KHFSB8-4040-4000` | - | 33/33 + 4 conflicts | `checks/0.70.0/KHFSB8-4040-4000.txt` |
+   | `HFSY8-4040-500` | - | 34/34 + 4 conflicts | `checks/0.70.0/HFSY8-4040-500.txt` |
+   | `KHFSY8-4040-4000` | - | 33/33 + 4 conflicts | `checks/0.70.0/KHFSY8-4040-4000.txt` |
+   | `HFS8-4040-500-TPW` | - | 39/39 + 4 conflicts | `checks/0.70.0/HFS8-4040-500-TPW.txt` |
+   | `CAF8-4080-500` | - | 39/39 + 3 conflicts | `checks/0.70.0/CAF8-4080-500.txt` |
+   | `KCAF8-4080-4000` | - | 38/38 + 3 conflicts | `checks/0.70.0/KCAF8-4080-4000.txt` |
+   | `HFS8-4080-500` | - | 39/39 + 3 conflicts | `checks/0.70.0/HFS8-4080-500.txt` |
+   | `KHFS8-4080-4000` | - | 38/38 + 3 conflicts | `checks/0.70.0/KHFS8-4080-4000.txt` |
+   | `HFSB8-4080-500` | - | 39/39 + 3 conflicts | `checks/0.70.0/HFSB8-4080-500.txt` |
+   | `KHFSB8-4080-4000` | - | 38/38 + 3 conflicts | `checks/0.70.0/KHFSB8-4080-4000.txt` |
+   | `HFS8-4080-500-TPW` | - | 47/47 + 3 conflicts | `checks/0.70.0/HFS8-4080-500-TPW.txt` |
+   | `CAF8-8080-500` | - | 42/42 + 4 conflicts | `checks/0.70.0/CAF8-8080-500.txt` |
+   | `KCAF8-8080-4000` | - | 41/41 + 4 conflicts | `checks/0.70.0/KCAF8-8080-4000.txt` |
+   | `HFS8-8080-500` | - | 42/42 + 4 conflicts | `checks/0.70.0/HFS8-8080-500.txt` |
+   | `KHFS8-8080-4000` | - | 41/41 + 4 conflicts | `checks/0.70.0/KHFS8-8080-4000.txt` |
+   | `HFSB8-8080-500` | - | 42/42 + 4 conflicts | `checks/0.70.0/HFSB8-8080-500.txt` |
+   | `KHFSB8-8080-4000` | - | 41/41 + 4 conflicts | `checks/0.70.0/KHFSB8-8080-4000.txt` |
+   | `HFS8-8080-500-TPW` | - | 56/56 + 4 conflicts | `checks/0.70.0/HFS8-8080-500-TPW.txt` |
+   | `HFS8-40160-500` | - | 51/51 + 4 conflicts | `checks/0.70.0/HFS8-40160-500.txt` |
+   | `KHFS8-40160-4000` | - | 50/50 + 4 conflicts | `checks/0.70.0/KHFS8-40160-4000.txt` |
+   | `HFS8-40160-500-TPW` | - | 65/65 + 4 conflicts | `checks/0.70.0/HFS8-40160-500-TPW.txt` |
+   | `HFS8-80160-500` | - | 51/51 + 4 conflicts | `checks/0.70.0/HFS8-80160-500.txt` |
+   | `KHFS8-80160-4000` | - | 50/50 + 4 conflicts | `checks/0.70.0/KHFS8-80160-4000.txt` |
+   | `HFSB8-80160-500` | - | 51/51 + 4 conflicts | `checks/0.70.0/HFSB8-80160-500.txt` |
+   | `KHFSB8-80160-4000` | - | 50/50 + 4 conflicts | `checks/0.70.0/KHFSB8-80160-4000.txt` |
+   | `HFS8-80160-500-TPW` | - | 65/65 + 4 conflicts | `checks/0.70.0/HFS8-80160-500-TPW.txt` |
+   | `HFS8-808040-500` | - | 48/48 + 4 conflicts | `checks/0.70.0/HFS8-808040-500.txt` |
+   | `KHFS8-808040-4000` | - | 47/47 + 4 conflicts | `checks/0.70.0/KHFS8-808040-4000.txt` |
+   | `HFS8-808040-500-TPW` | - | 59/59 + 4 conflicts | `checks/0.70.0/HFS8-808040-500-TPW.txt` |
+   | `KHFS8-4040-1000` | - | 34/34 + 4 conflicts | `checks/0.70.0/KHFS8-4040-1000.txt` |
+   | `KHFS8-4080-1000` | - | 39/39 + 3 conflicts | `checks/0.70.0/KHFS8-4080-1000.txt` |
+   | `EFS6-30300-50` | - | 87/87 + 3 conflicts | `checks/0.70.0/EFS6-30300-50.txt` |
+   | `EFS6-30300-497.5` | - | 87/87 + 3 conflicts | `checks/0.70.0/EFS6-30300-497.5.txt` |
+   | `EFS6-30300-4000` | - | 86/86 + 3 conflicts | `checks/0.70.0/EFS6-30300-4000.txt` |
+   | `EFS6-30300-500-LTP` | - | 107/107 + 3 conflicts | `checks/0.70.0/EFS6-30300-500-LTP.txt` |
+   | `EFS6-30300-500-RTP` | - | 107/107 + 3 conflicts | `checks/0.70.0/EFS6-30300-500-RTP.txt` |
+   | `EFS6-30300-500-TPW` | - | 119/119 + 3 conflicts | `checks/0.70.0/EFS6-30300-500-TPW.txt` |
+   | `EFS6-30300-500-SC` | - | 87/87 + 3 conflicts | `checks/0.70.0/EFS6-30300-500-SC.txt` |
+   | `KEFS6-30300-4000` | - | 86/86 + 3 conflicts | `checks/0.70.0/KEFS6-30300-4000.txt` |
+   | `HFSY5-2020-500` | - | 30/30 + 1 conflict | `checks/0.70.0/HFSY5-2020-500.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 213.
 

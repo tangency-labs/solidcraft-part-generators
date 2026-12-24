@@ -1,0 +1,35 @@
+# 2019 US p.1780-1781 and p.1790-1791
+MC01-1
+MC01-S1
+MC01-2
+MC01-S2
+MC01-2B
+MC01-3
+MC01-S3
+MC01-4
+MC01-S4
+MC01-10
+MC01H-3
+MC01H-4
+MC04-6
+MC04-S6
+MC04-7
+MC04-S7
+MC04-8
+MC04-S8
+MC04-9
+MC04-1LS
+MC04-2LS
+MC04-3LS
+MC04-4LS
+!MC01-5  # no No. 5 is printed
+!MC01-S10  # No. 10 has no stainless version
+!MC01-S2B  # No. 2B has no stainless version
+!MC01H-S3  # the high arm has no stainless version
+!MC01H-2  # the high arm starts at No. 3
+!MC04-1  # the long arm code ends in LS
+!MC04-S9  # No. 9 has no stainless version
+!MC04-S1LS  # long arm has no stainless version
+!MC04-5LS  # long arm is No. 1 to 4
+!MC04-5  # no No. 5 is printed
+!MC01-1LS  # the long arm is the MC04 type

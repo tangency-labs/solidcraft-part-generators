@@ -1,0 +1,103 @@
+# MISUMI oil-free bushing pillow blocks, 2019 US pp.456-457: every printed type and shaft size, and what is refused.
+MPRA6
+MPRA8
+MPRA10
+MPRA12
+MPRA13
+MPRA16
+MPRA20
+MPRA25
+MPRA30
+MPSA6
+MPSA8
+MPSA10
+MPSA12
+MPSA13
+MPSA16
+MPSA20
+MPSA25
+MPSA30
+MPCA6
+MPCA8
+MPCA10
+MPCA12
+MPCA13
+MPCA16
+MPCA20
+MPCA25
+MPCA30
+MPBA6
+MPBA8
+MPBA10
+MPBA12
+MPBA13
+MPBA16
+MPBA20
+MPBA25
+MPBA30
+MHCTS10
+MHCTS12
+MHCTS16
+MHCTS20
+MHCTS25
+MHCTS30
+MHCTS-S10
+MHCTS-S12
+MHCTS-S16
+MHCTS-S20
+MHCTS-S25
+MHCTS-S30
+MHCTW10
+MHCTW12
+MHCTW16
+MHCTW20
+MHCTW25
+MHCTW30
+MHCTW-S10
+MHCTW-S12
+MHCTW-S16
+MHCTW-S20
+MHCTW-S25
+MHCTW-S30
+MHCAS10
+MHCAS12
+MHCAS16
+MHCAS20
+MHCAS25
+MHCAS30
+MHCAS-S10
+MHCAS-S12
+MHCAS-S16
+MHCAS-S20
+MHCAS-S25
+MHCAS-S30
+MHCAW10
+MHCAW12
+MHCAW16
+MHCAW20
+MHCAW25
+MHCAW30
+MHCAW-S10
+MHCAW-S12
+MHCAW-S16
+MHCAW-S20
+MHCAW-S25
+MHCAW-S30
+!MPRA14  # MPRA14: shaft size 14 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!MPSA35  # MPSA35: shaft size 35 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!MPCA5  # MPCA5: shaft size 5 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!MPBA18  # MPBA18: shaft size 18 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!MHCTS6  # MHCTS6: shaft size 6 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+!MHCTW13  # MHCTW13: shaft size 13 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+!MHCAS8  # MHCAS8: shaft size 8 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+!MHCAW-S35  # MHCAW-S35: shaft size 35 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+!MPRA010  # MPRA010: did you mean MPRA10?
+!MPRA-S10  # MPRAS10: no sealed type of MPRA is printed (2019 US catalog p.456); MPRA10 is offered
+!MPBA16-S  # MPBA16-S: no sealed type of MPBA is printed (2019 US catalog p.456); MPBA16 is offered
+!MHCTS16-S  # MHCTS16-S: did you mean MHCTS-S16?
+!MHCTSS16  # MHCTSS16: did you mean MHCTS-S16?
+!MHCTW-S030  # MHCTW-S030: did you mean MHCTW-S30?
+!MHCAS20S  # MHCAS20S: did you mean MHCAS-S20?
+!MPRA10X  # `MPRA10X` is not a MISUMI oil-free bushing pillow block ordering code
+!MPBA16-20  # `MPBA16-20` is not a MISUMI oil-free bushing pillow block ordering code
+!MHCAW12.5  # `MHCAW12.5` is not a MISUMI oil-free bushing pillow block ordering code

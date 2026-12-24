@@ -1,0 +1,35 @@
+MGN12H2R3000	MGNR12 max single length is 2000 mm
+MGN7C1R700	MGNR7 max single length is 600 mm
+MGN12HE2R300Z0C	`MGN12HE2R300Z0C` is not a HIWIN MGN miniature rail sets ordering code
+MGN12H2R300EZ0C	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGN12H2R300Z0CII	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGN12H2R300Z0CI	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGN12H2R300Z0C+EL	`MGN12H2R300Z0C+EL` is not a HIWIN MGN miniature rail sets ordering code
+MGN12H4R100	blocks do not fit on rail (10 mm illustration spacing)
+MGN12H5R600	supported block count is one to four
+MGN12H2R300NONE	p.78 MGN set model-number grammar: unsupported suffix
+MGN12C0R300	supported block count is one to four
+MGN12C1R1	p.79 table 2-4-1: the shortest MGN rail is 30 mm
+MGN7C1R100	p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only
+MGN12C1R300Q	p.78 MGN set model-number grammar: unsupported suffix
+MGN7C1R29Z0C	p.79 table 2-4-1: the shortest MGN rail is 30 mm
+MGN9C1R195ZFH	p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P
+MGN12H2R300ZFPM	p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order Z0 or Z1 for H and P
+MGN12H2R300Z0CV	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol
+MGW5C1R110Z0CM	p.89 table 2-4-19 (2) has no dimensions for MGW5: the sizes are 2, 3, 7, 9, 12, 14 and 15
+MGW2H1R100Z0CM	p.89 table 2-4-19 (2) lists MGW2 with the standard block C only; order MGW2C1R100Z0CM
+MGW3C1R100Z1CM	p.78 note 7: preload Z1 is unavailable for MGW2 and MGW3; order MGW3C1R100Z0CM
+MGW3C1R100Z0C	p.85 note 6: MGWR3 is only supplied with stainless steel M; order MGW3C1R100Z0CM
+MGW14C1R150Z0CM	p.85 note 5: MGWR14 is only supplied with carbon steel; order MGW14C1R150Z0C
+MGW7C1R800Z0CM	p.85 table 2-4-15: MGWR7 in stainless steel (note 8) max single length is 600 mm; order MGW7C1R600Z0CM
+MGW14C1R1810Z0C	p.85 table 2-4-15: MGWR14 max single length is 1800 mm; order MGW14C1R1800Z0C
+MGW7C1R39Z0C	p.79 table 2-4-1: the shortest MGW rail is 40 mm; order MGW7C1R40Z0C
+MGW9C1R170ZFH	p.81 table 2-4-6: light clearance ZF is offered with normal accuracy C only; order MGW9C1R170Z0H
+MGW12H4R110Z0C	blocks do not fit on rail (10 mm illustration spacing); order MGW12H4R272Z0C
+MGW12H5R510Z0C	supported block count is one to four; order MGW12H4R510Z0C
+MGW12HE2R310Z0C	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol; order MGW12H2R310Z0C
+MGW12H2R310EZ0C	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol; order MGW12H2R310Z0C
+MGW12H2R310Z0CII	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol; order MGW12H2R310Z0C
+MGW12H2R310Z0C+EL	p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol; order MGW12H2R310Z0C
+MGW12H2R310Z2	p.78 MGW set model-number grammar: unsupported suffix
+MGW9C1R170Z0C	p.82 table 2-4-9 lists bolt caps for MGW12, MGW14 and MGW15 only

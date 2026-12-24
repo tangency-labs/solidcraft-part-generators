@@ -1,0 +1,37 @@
+# One row per printed block and H: the dimensions of pp.614, 610 and 618, the rail thread of alteration MC from pp.615, 611 and 619, and
+# the two end cap sizes scaled from the drawings.
+[[rows]]
+designs = ["sseb-miniature-guide"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["{block}{H}-{L_min}"]
+[rows.join.option]
+data = "options.csv"
+key = "{key}"
+find = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "{key}"
+[rows.values]
+asm_height = "H"
+block_width = "W"
+cap_length = "L1"
+body_length = "L2"
+block_k = "K"
+block_edge = "Cb"
+cap_width = "scaled.cap_width"
+cap_step = "scaled.cap_step"
+mount_b = "B"
+mount_c = 'C if C != "" else 0'
+mount_d = "thread(S)"
+mount_depth = 'S_depth if S_depth != "" else K + 1'
+mount_rows = '2 if C != "" else 1'
+rail_width = "W1"
+rail_height = "H1"
+rail_edge = "Ca"
+bore_d = "d1"
+cb_d = "d2"
+cb_depth = "h"
+pitch = "F"
+tap_d = "thread(option.MC)"

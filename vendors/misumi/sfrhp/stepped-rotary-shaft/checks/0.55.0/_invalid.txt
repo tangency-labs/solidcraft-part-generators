@@ -1,0 +1,44 @@
+SFRHP13-100-F10-P8	SFRHP13-100-F10-P8: D 13 mm is not offered in SFRHP (2019 US catalog p.870); offered: 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50; D 13 mm in the same material and finish: SFRP
+SSFRP16-100-F10-P8	SSFRP16-100-F10-P8: D 16 mm is not offered in SSFRP (2019 US catalog p.870); offered: 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50
+SSFRMHP6-100-F10-P4	SSFRMHP6-100-F10-P4: D 6 mm is not offered in SSFRMHP (2019 US catalog p.870); offered: 8, 10, 12, 15, 20, 25, 30, 35; D 6 mm in the same material and finish: SSFRHP, SSFRP
+SFRMHP40-100-F10-P20	SFRMHP40-100-F10-P20: D 40 mm is not offered in SFRMHP (2019 US catalog p.870); offered: 6, 8, 10, 12, 15, 20, 25, 30, 35; D 40 mm in the same material and finish: SFRHP, SFRP
+HFRP12-100-F10-P8	HFRP12-100-F10-P8: D 12 mm is not offered in HFRP (2019 US catalog p.870); offered: 15, 20, 25, 30, 35, 40, 50
+SFRHP7-100-F10-P5	SFRHP7-100-F10-P5: D 7 mm is not offered in SFRHP (2019 US catalog p.870); offered: 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50
+SFRHP6-498.1-F2-P4	SFRHP6-498.1-F2-P4: L 498.1 mm is outside the printed range 15 to 498 mm for D 6 mm (2019 US catalog p.870)
+SFRHP20-23.9-F10-P10	SFRHP20-23.9-F10-P10: L 23.9 mm is outside the printed range 24 to 998 mm for D 20 mm (2019 US catalog p.870)
+SFRHP35-39-F10-P20	SFRHP35-39-F10-P20: L 39 mm is outside the printed range 40 to 998 mm for D 35 mm (2019 US catalog p.870)
+SFRP12-898.1-F2-P8	SFRP12-898.1-F2-P8: L 898.1 mm is outside the printed range 15 to 898 mm for D 12 mm (2019 US catalog p.870)
+SFRHP25-200.55-F25-P15	SFRHP25-200.55-F25-P15: L 200.55 is not a length in 0.1 mm steps, such as 33 or 33.5 (2019 US catalog p.870)
+SFRHP25-200-F25-P25	SFRHP25-200-F25-P25: P 25 mm is outside the printed range 8 to 24 mm for D 25 mm (2019 US catalog p.870)
+SFRHP25-200-F25-P7	SFRHP25-200-F25-P7: P 7 mm is outside the printed range 8 to 24 mm for D 25 mm (2019 US catalog p.870)
+SFRP22-200-F25-P5	SFRP22-200-F25-P5: P 5 mm is outside the printed range 6 to 21 mm for D 22 mm (2019 US catalog p.870)
+SFRHP25-200-F025-P15	SFRHP25-200-F025-P15: F 025 is not a length in 0.1 mm steps, such as 33 or 33.5 (2019 US catalog p.870)
+SFRHP25-200-F1.9-P15	SFRHP25-200-F1.9-P15: F 1.9 mm is less than the printed 2 mm (2019 US catalog p.870)
+SFRHP25-200-F75.1-P15	SFRHP25-200-F75.1-P15: F 75.1 mm is over the printed P x 5 = 75 mm (2019 US catalog p.870)
+SFRHP6-498-F2.1-P4	SFRHP6-498-F2.1-P4: L + F is 500.1 mm, over the printed largest Y 500 mm (2019 US catalog p.870)
+SFRP15-990-F10.1-P10	SFRP15-990-F10.1-P10: L + F is 1000.1 mm, over the printed largest Y 1000 mm (2019 US catalog p.870)
+SSFRMGP10-200-F10-P5-SFC10-SG10-AG90	SSFRMGP10-200-F10-P5-SFC10-SG10-AG90: alteration SFC is printed but not modeled: the page prints no smallest distance from the shoulder and no limit against L (2019 US catalog p.871)
+SFRHP25-200-F25-P15-KC50-A10	SFRHP25-200-F25-P15-KC50-A10: alteration KC is printed but not modeled: the keyway sizes are on another page, p.853 (2019 US catalog p.871)
+SFRHP25-200-F25-P15-PKC10	SFRHP25-200-F25-P15-PKC10: alteration PKC is printed but not modeled: the keyway sizes are on another page, p.853 (2019 US catalog p.871)
+SFRHP25-200-F25-P15-FC10-G3	SFRHP25-200-F25-P15-FC10-G3: alteration FC is printed but not modeled: the page prints no smallest distance from the shoulder and no limit against L (2019 US catalog p.871)
+SFRHP25-200-F25-P15-PFC10-LC5	SFRHP25-200-F25-P15-PFC10-LC5: alteration PFC is printed but not modeled: the page prints no depth for a flat on P (2019 US catalog p.871)
+SFRHP25-200-F25-P15-TL10	SFRHP25-200-F25-P15-TL10: alteration TL is printed but not modeled: the groove sizes are on another page, p.853 (2019 US catalog p.871)
+SFRHP25-200-F25-P15-CD2	SFRHP25-200-F25-P15-CD2: alteration CD is printed but not modeled: the page does not say how a chamfer of 2 mm or more fits the shoulder (2019 US catalog p.871)
+SFRHP25-200-F25-P15-CP3	SFRHP25-200-F25-P15-CP3: alteration CP is printed but not modeled: the page prints no limit of the chamfer against F (2019 US catalog p.871)
+SFRHP25-200-F25-P15-LKC-CKC	SFRHP25-200-F25-P15-LKC-CKC: only one alteration in a code is modeled (2019 US catalog p.871)
+SFRHP25-200-F25-P15-NC	SFRHP25-200-F25-P15-NC: alteration NC is not printed; printed: LKC, CKC, UC, SC, KC, WKC, KZ, PKC, FC, WFC, SFC, PP, PV, PFC, TL, TR, TF, CD, CP (2019 US catalog p.871)
+SFRHP25-800-F25-P15-LKC	SFRHP25-800-F25-P15-LKC: LKC is printed for L less than 800 mm only (2019 US catalog p.871)
+SFRMHP25-200-F25-P15-CKC	SFRMHP25-200-F25-P15-CKC: CKC is not applicable to a D part of h9 (cold-drawn) (2019 US catalog p.871)
+SFRHP20-450.1-F25-P15-CKC	SFRHP20-450.1-F25-P15-CKC: CKC is printed for L up to 450 mm with D 20 mm (2019 US catalog p.871)
+SFRHP25-600.1-F25-P15-CKC	SFRHP25-600.1-F25-P15-CKC: CKC is printed for L up to 600 mm with D 25 mm (2019 US catalog p.871)
+SFRHP15-200-F25-P10-UC10	SFRHP15-200-F25-P10-UC10: UC is not applicable to D 13 mm or more (2019 US catalog p.871)
+SFRHP12-200-F25-P10-UC0	SFRHP12-200-F25-P10-UC0: UC 0 mm is less than the printed 1 mm (2019 US catalog p.871)
+SFRHP12-20-F10-P10-UC16	SFRHP12-20-F10-P10-UC16: UC 16 mm and the 5 mm groove do not fit in L 20 mm (2019 US catalog p.871)
+SFRHP12-20-F10-P10-SC11	SFRHP12-20-F10-P10-SC11: SC 11 mm and the 10 mm flats do not fit in L 20 mm (2019 US catalog p.871)
+SFRHP12-20-F10-P10-SC1.5	SFRHP12-20-F10-P10-SC1.5: SC needs a whole number of millimeters, such as SC10 (2019 US catalog p.871)
+SFRHP25200-F25-P15	SFRHP25200-F25-P15: did you mean SFRHP25-200-F25-P15?
+SFRHP25-200F25-P15	SFRHP25-200F25-P15: did you mean SFRHP25-200-F25-P15?
+SFRHP25-200-F25P15	SFRHP25-200-F25P15: did you mean SFRHP25-200-F25-P15?
+SFRHP12-20-F10-P10SC5	SFRHP12-20-F10-P10SC5: did you mean SFRHP12-20-F10-P10-SC5?
+SFRHP25-200-P15-F25	SFRHP25-200-P15-F25: did you mean SFRHP25-200-F25-P15?
+SFRHP25-200	`SFRHP25-200` is not a MISUMI rotary shafts with one stepped end ordering code

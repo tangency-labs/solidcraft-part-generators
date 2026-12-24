@@ -1,0 +1,38 @@
+SGMSB4-25	SGMSB4-25: L 25 of D4 is printed in parentheses, for GMSB only (2019 US catalog p.2414); listed: 10, 15, 20; the nearest offered code is GMSB4-25
+GMSB4-35	GMSB4-35: 35 mm is not a listed L of GMSB4 (2019 US catalog p.2414); listed: 10, 15, 20, 25, 30
+GMSB4.5-10	GMSB4.5: the page lists no D4.5 for GMSB; it is offered as D 4, 5, 6, 8, 10 (2019 US catalog p.2414)
+MSBH4-10	MSBH4-10: MSBH is printed as not available for D4 (2019 US catalog p.2414); the nearest offered code is SHMSB4-10
+MSBH4-25	MSBH4-25: MSBH is printed as not available for D4 (2019 US catalog p.2414); the nearest offered code is GMSB4-25
+SHMSB10-35	SHMSB10-35: SHMSB is printed as not available for D10 (2019 US catalog p.2414); the nearest offered code is MSBH10-35
+SHMSB6-30	SHMSB6-30: 30 mm is not a listed L of SHMSB6 (2019 US catalog p.2414); listed: 10, 15, 20, 25; the nearest offered code is SGMSB6-30
+GMSB6-12	GMSB6-12: 12 mm is not a listed L of GMSB6 (2019 US catalog p.2414); listed: 10, 15, 20, 25, 30, 35, 40
+GMSB6-10.5	GMSB6-10.5: 10.5 mm is not a listed L of GMSB6 (2019 US catalog p.2414); listed: 10, 15, 20, 25, 30, 35, 40
+LMSBG4.5-25	LMSBG4.5-25: L 25 of D4.5 has no asterisk, so it is not offered in g6 (2019 US catalog p.2415); listed: 10, 15, 20; the nearest offered code is FMSBG4.5-25-6
+LSMSBH8-30	LSMSBH8-30: L 30 of D8 has no asterisk, so it is not offered in h7 (2019 US catalog p.2415); listed: 10, 15, 20, 25; the nearest offered code is FSMSBH8-30-9
+LMSB4-25	LMSB4-25: 25 mm is not a listed L of LMSB4 (2019 US catalog p.2415); listed: 10, 15, 20; the nearest offered code is FMSB4-25-5
+LMSB7-10	LMSB7: the page lists no D7 for LMSB; it is offered as D 4, 4.5, 5, 5.5, 6, 6.5, 8, 10 (2019 US catalog p.2415)
+GDMSB6-9.9-F5-M4	GDMSB6-9.9-F5-M4: L must be 10 to 50 for D6 (2019 US catalog p.2414)
+GDMSB6-50.1-F5-M4	GDMSB6-50.1-F5-M4: L must be 10 to 50 for D6 (2019 US catalog p.2414)
+GDMSB6-30-F4.5-M4	GDMSB6-30-F4.5-M4: F must be 5 to 15 in 0.5 mm steps for D6 (2019 US catalog p.2414)
+GDMSB6-30-F12.3-M4	GDMSB6-30-F12.3-M4: F must be 5 to 15 in 0.5 mm steps for D6 (2019 US catalog p.2414)
+GDMSB6-30-F15.5-M4	GDMSB6-30-F15.5-M4: F must be 5 to 15 in 0.5 mm steps for D6 (2019 US catalog p.2414)
+GDMSB6-50-F9.5-M4	GDMSB6-50-F9.5-M4: L + F is 59.5 mm, more than the 59 mm printed for D6 (2019 US catalog p.2414)
+GDMSB8-30-F10-M4	GDMSB8-30-F10-M4: M4 is not offered for D8 (2019 US catalog p.2414); M is one of 5, 6, 8
+GDMSB7-30-F10-M4	GDMSB7: the page lists no D7 for GDMSB; it is offered as D 4, 4.5, 5, 5.5, 6, 6.5, 8, 10 (2019 US catalog p.2414)
+HDSMSB6.5-30-12-5	HDSMSB6.5-30-12-5: did you mean HDSMSB6.5-30-F12-M5?
+HDSMSB6.5-30F12-M5	HDSMSB6.5-30F12-M5: did you mean HDSMSB6.5-30-F12-M5?
+GDMSB6-30.55-F12-M4	GDMSB is ordered as GDMSB<D>-<L>-F<F>-M<M>; L takes 0.1 mm steps (2019 US catalog p.2414)
+FMSB4-20-8	FMSB4-20-8: F must be 3 to 7 in 1 mm steps for D4 (2019 US catalog p.2415)
+FMSB4-20-2	FMSB4-20-2: F must be 3 to 7 in 1 mm steps for D4 (2019 US catalog p.2415)
+FMSB4.5-30.5-4.5	FMSB4.5-30.5-4.5: F must be 3 to 9 in 1 mm steps for D4.5 (2019 US catalog p.2415)
+FMSB4.5-30.5-F4	FMSB4.5-30.5-F4: did you mean FMSB4.5-30.5-4?
+FMSB4-39-7	FMSB4-39-7: L + F is 46 mm, more than the 45 mm printed for D4 (2019 US catalog p.2415)
+FSMSBG6-40.5-5	FSMSBG6-40.5-5: L must be 10 to 40 for D6 (2019 US catalog p.2415)
+FMSB7-20-6	FMSB7: the page lists no D7 for FMSB; it is offered as D 4, 4.5, 5, 5.5, 6, 6.5, 8, 10 (2019 US catalog p.2415)
+GMSB1050	GMSB1050: did you mean GMSB10-50?
+LSMSB6.530	LSMSB6.530: did you mean LSMSB6.5-30?
+MSBY6-25	MSBY6-25: 25 mm is not a listed L of MSBY6 (2019 US catalog p.2414); listed: 15, 20
+MSBY8-20	MSBY8-20: 20 mm is not a listed L of MSBY8 (2019 US catalog p.2414); listed: 25, 30, 35, 40
+MSBY4-15	MSBY4: the page lists no D4 for MSBY; it is offered as D 6, 8, 10 (2019 US catalog p.2414)
+MSBY620	MSBY620: did you mean MSBY6-20?
+GMSB6	GMSB is ordered as GMSB<D>-<L> (2019 US catalog p.2414)

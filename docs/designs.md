@@ -128,7 +128,7 @@ generator needs its own code maker before it can be checked this way.
 ## Supported SolidCraft releases
 
 0.55.0 and newer: the first release with `generator.parse`, `generator.insert`, and configuration rules that name features.
-`generator.yml` checks every generator on each supported release nightly.
+`generator.yml` checks each generator on every supported release the night after it changes, and at least about once a week.
 
 The proof hook's `drawing(code)` may return `borrowed_drawing`, a dictionary
 with `vendor`, `drawn`, `requested`, and `page` (the printed source page).

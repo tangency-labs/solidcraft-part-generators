@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+chamfer,0.5,C0.5 chamfer leg: both rims of the flange and the free boss end,S1,834,labelled
+fillet,0.4,R0.4 at boss and flange,S1,834,labelled
+hole_angle,30,4-hole flange: from the axis parallel to the flats to a hole center on each side,S1,834,labelled

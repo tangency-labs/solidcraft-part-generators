@@ -1,0 +1,78 @@
+format = "solidcraft-generator/2"
+id = "stwn-c-ring-slot"
+name = "MISUMI STWN and STWS external retaining rings, No. 8 and less"
+license = "CC0-1.0"
+model = "stwn-c-ring-slot.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["STWN", "STWS"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."STWN3"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWN4"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWN5"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWN6"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWN7"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWN8"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWS4"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWS5"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWS6"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWS7"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"
+
+[rows."STWS8"]
+source = "S1"
+page = "2019 US p.2459"
+status = "needs_review"
+note = "Printed row of the table; unsized outlines are appearance"

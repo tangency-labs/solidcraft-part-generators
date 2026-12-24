@@ -1,0 +1,3 @@
+name,value,meaning,source,page,status
+bend_ro,1.3,outside bend radius of the angles,S2,2708,derived
+bend_ri,0.6,inside bend radius of the angles,S2,2708,derived

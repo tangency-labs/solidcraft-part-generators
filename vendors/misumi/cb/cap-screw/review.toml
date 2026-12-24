@@ -80,3 +80,24 @@ note = "Appearance. No page dimensions a socket depth for CB, FB, SFB or PACK-SF
 id = 15
 verdict = "agree"
 note = "pp.2389 and 2390: both flat head drawings print 45 degrees at the outer corner of the head and draw no rim. A, E, M and 45 degrees hold together only with a rim of E - (A - M)/2: 0.3 mm on FB4 and FB5, 0.2 mm on PACK-SFB2, 0 on SFB3 to SFB5 (A max.). The recipe draws that cone and rim; the socket opens at the head face."
+
+[[holes]]
+codes = 'CB\d.*'
+holes = 0
+source = "S1"
+page = "2378"
+note = "solid screw; the hex socket is not a hole"
+
+[[holes]]
+codes = '(?:BCB|FB)\d.*'
+holes = 0
+source = "S2"
+page = "2388–2389"
+note = "solid screw; the hex socket is not a hole"
+
+[[holes]]
+codes = '(?:PACK-)?SFB.*'
+holes = 0
+source = "S3"
+page = "2390"
+note = "solid screw; the hex socket is not a hole"

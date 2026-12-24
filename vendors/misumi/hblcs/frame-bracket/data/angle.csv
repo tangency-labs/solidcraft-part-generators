@@ -1,0 +1,5 @@
+key,arm,hole_at,arm_t,hole_d,flat,boss_at,core_d,width,edge,pitch,source,page,status
+45S,80,70,9,5.5,,12,4.2,14,,,S1,2702,labelled
+45D,80,70,9,5.5,,12,4.2,34,7,20,S1,2702,labelled
+135S,70,60,9,5.5,20,12,4.2,14,,,S1,2702,labelled
+135D,70,60,9,5.5,20,12,4.2,34,7,20,S1,2702,labelled

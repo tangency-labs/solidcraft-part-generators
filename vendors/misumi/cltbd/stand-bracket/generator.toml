@@ -1,0 +1,83 @@
+id = "misumi.cltbd.stand-bracket"
+name = "MISUMI side mounting brackets for stand posts: cast (CLTBD, CLPBD), slotted (CLN), compact (CLC), block (CLH)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CLTBD20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Stand bracket", "Side mounting bracket", "Post bracket", "Bracket for stands"]
+keywords = ["stand bracket", "side mounting", "post clamp", "post holder", "stand post", "strut clamp", "slit clamp", "wall bracket"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cltbd-cast"
+generator  = "cltbd-cast"
+pattern    = '^(?P<type>CLT[BM]D)(?P<d>20|25|30|35|40|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["CLTBD20", "CLTMD50"]
+negative_examples = ["CLTBD", "CLPBD20", "CLTBD45"]
+
+[[declares.matches]]
+id         = "cltbd-dowel"
+generator  = "cltbd-dowel"
+pattern    = '^(?P<type>CLP[BM]D)(?P<d>20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["CLPBD20", "CLPMD30"]
+negative_examples = ["CLPBD", "CLTBD20", "CLPBD35"]
+
+[[declares.matches]]
+id         = "cltbd-slotted"
+generator  = "cltbd-slotted"
+pattern    = '^(?P<type>CLN[BMAS])(?P<d>20|25|30|35|40|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["CLNB25", "CLNA20"]
+negative_examples = ["CLNB", "CLNNM20", "CLNB45"]
+
+[[declares.matches]]
+id         = "cltbd-compact"
+generator  = "cltbd-compact"
+pattern    = '^(?P<type>CLC(?:B|NM|BM|AM|S))(?P<d>20|25|30|35|40|50)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["CLCB20", "CLCNM50", "CLCS30"]
+negative_examples = ["CLCB", "CLCM20", "CLCB45"]
+
+[[declares.matches]]
+id         = "cltbd-block"
+generator  = "cltbd-block"
+pattern    = '^(?P<type>CLH(?:B|NM|BM|AM|S))(?P<d>10|12|15|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}" }
+examples          = ["CLHB10", "CLHBM30"]
+negative_examples = ["CLHB", "CLHM10", "CLHB35"]
+
+[inputs]
+part_type = { choices = ["CLTBD", "CLTMD", "CLPBD", "CLPMD", "CLNB", "CLNM", "CLNA", "CLNS", "CLCB", "CLCNM", "CLCBM", "CLCAM", "CLCS", "CLHB", "CLHNM", "CLHBM", "CLHAM", "CLHS"] }
+d_code = { choices = ["10", "12", "15", "20", "25", "30", "35", "40", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "Cast types: the page prints the relief in the mounting face 2 deep and no width. Its width at the face and at its floor is scaled from the drawing (data/cast-relief.csv, dowel-relief.csv), approximate, never checked. The figure draws the relief deeper than 2; the printed 2 is used.",
+  "Cast types: the 2 degree draft of L and T, the casting radii and the small corner cuts are drawn or noted without a size at each edge and are left out. A, B, L, E and T of a casting vary by the printed CT12 tolerance, up to +-3.5 mm.",
+  "Dowel hole types: the page prints no depth for the dowel holes P, and the side view does not show them apart from the mounting holes. They are modeled through the flange.",
+  "Block types: the depth of the threads M and of their drill has no number; both are scaled from the drawing (data/block-threads.csv), approximate, never checked. Each drill ends flat, without its point.",
+  "Threads MA and M are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. MA is drawn through the upper arm, from the slit to the outside.",
+  "Compact types: the figure is marked 2-MA, but it draws one clamp screw and the table includes one. One is modeled, on the middle of B.",
+  "Tolerances are not modeled: D is H7 before slitting, h +-0.1, F / 2 +-0.01 for the dowel holes, the bore parallel to the mounting face within 0.05.",
+  "The clamp screws and dowel pins that come with the part are not modeled. For the block types the table of included screws does not fit the printed thread MA, so their size is not stated.",
+  "Material, surface treatment and surface roughness are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]

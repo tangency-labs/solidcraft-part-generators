@@ -1,28 +1,4 @@
 # Generators from before the hole count ([[holes]] in review.toml, runtime/holes.py). This list only gets shorter: a new generator is
 # never added, and tools/lint asks for the line to be removed once the counts are there.
 exempt = [
-  "hiwin.ag.guideway",
-  "hiwin.crg.guideway",
-  "hiwin.eg.guideway",
-  "hiwin.hg.guideway",
-  "hiwin.mg.rail-set",
-  "hiwin.qe.guideway",
-  "hiwin.qh.guideway",
-  "hiwin.qw.guideway",
-  "hiwin.rg.guideway",
-  "hiwin.we.guideway",
-  "ldo.mgn.rail-set",
-  "misumi.brg.ball-bearing",
-  "misumi.cb.cap-screw",
-  "misumi.clbu.bearing-spacer",
-  "misumi.gbn.belt-2gt",
-  "misumi.gpa.timing-pulley",
-  "misumi.hfs.extrusion",
-  "misumi.hnt.nut",
-  "misumi.jln.lock-nut",
-  "misumi.lb.linear-bushing",
-  "misumi.lbnr.nut-washer-shim",
-  "misumi.lmu.linear-bushing",
-  "misumi.ofb.oil-free-bushing",
-  "skf.ge.radial-bearing",
 ]

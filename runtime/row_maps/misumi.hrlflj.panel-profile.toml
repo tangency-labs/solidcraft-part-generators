@@ -1,0 +1,12 @@
+# The rows switch one sketch on each; the only values are the length, the profile's number and the tap switches.
+# The sketches hold the vertices of data/outline.csv (tests/test_misumi_hrlflj.py compares them).
+[[rows]]
+designs = ["hrlflj-profile"]
+data = "profiles.csv"
+key = "{key}"
+[rows.unchecked]
+length = "the default cut length; 2000 where only that length is sold"
+kind = "the number of the row in data/profiles.csv"
+tap_l = "off in every row; the code switches it"
+tap_r = "off in every row; the code switches it"
+

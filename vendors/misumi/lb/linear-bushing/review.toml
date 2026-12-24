@@ -6625,3 +6625,24 @@ note = "p.379 single flange table, dr 50, Mass, Square Flange: page reads 2000 g
 id = 2096
 verdict = "agree"
 note = "p.379 single flange table, dr 50, Mass, Compact Flange: page reads 2037 g."
+
+[[holes]]
+codes = '(?:LMUF\-N|LMUW\-N|LMU\-N|LMUWMF|SLMUWS|LMUMF|LMUWF|LMUWM|LMUWR|SLMUS|SLMUT|SLMUW|LMUF|LMUM|LMUR|LMUT|LMUW|SLMU|LMU)(?![A-Z]).*'
+holes = 1
+source = "S1"
+page = "374–375"
+note = "one shaft bore; balls, seals and grooves add no holes"
+
+[[holes]]
+codes = '(?:LMKW|LMK)(?![A-Z]).*'
+holes = 1
+source = "S3"
+page = "376"
+note = "one shaft bore; square or compact body adds no holes"
+
+[[holes]]
+codes = '(?:SLHFR|SLHFS|LHFR|LHFS)(?![A-Z]).*'
+holes = 5
+source = "S10"
+page = "379"
+note = "shaft bore plus four counterbored flange mounting holes"

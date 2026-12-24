@@ -1,0 +1,53 @@
+id = "misumi.klka.bar-clamp"
+name = "MISUMI bar clamps for posts: arm type (KLKA, MKA, ALKA, SLKA) and post clamp type (BCLB, BCLM, BCLA, BCLS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MKA10-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bar clamp", "Bar clamp arm", "Post clamp with bar", "KLKA", "BCLB"]
+keywords = ["bar clamp", "post clamp", "strut clamp", "clamp arm", "stand", "slit clamp"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "arm"
+generator  = "arm"
+pattern    = '^(?P<type>KLKA|MKA|ALKA|SLKA)(?P<d>8|10|12|15|20|25|30|35)-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["MKA10-30", "KLKA35-90", "SLKA30-35"]
+negative_examples = ["MKA10", "KLKA13-30", "BCLB16-70"]
+
+[[declares.matches]]
+id         = "bar"
+generator  = "bar"
+pattern    = '^(?P<type>BCL[BMAS])(?P<d>6|8|10|12|13|15|16|20)-(?P<length>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["BCLB16-70", "BCLA8-25", "BCLS6-40"]
+negative_examples = ["BCLB16", "BCLB25-50", "BCLK16-70"]
+
+[inputs]
+part_type = { choices = ["KLKA", "MKA", "ALKA", "SLKA", "BCLB", "BCLM", "BCLA", "BCLS"] }
+d_code = { choices = ["6", "8", "10", "12", "13", "15", "16", "20", "25", "30", "35"] }
+length = { min = 12, max = 90 }
+
+[guarantee]
+not_guaranteed = [
+  "The groove around the arm where it meets the block (KLKA, MKA, ALKA, SLKA) is drawn on the page without a number. Its width and depth are scaled from the drawing and rounded down to 0.1 mm (appearance, approximate).",
+  "Threads M are cosmetic on bores of tap drill size (thread size less the coarse pitch of p.2409); the page prints the thread size only. The thread runs from the slit through the bottom face, as drawn.",
+  "Tolerances are not modeled; the part has the nominal sizes. D is H7 before the slit is cut. D1 is g6, so a real arm or bar is a few micrometers thinner than drawn. A of the arm types is +-0.2 mm.",
+  "D 12 H7 is printed as +0.015/0 for the bar types and as +0.018/0 for the arm types on the same page; each part carries the limits of its own table.",
+  "The center hole that may remain at the free end when P or L is 50 mm or more is not modeled.",
+  "The page prints no edge breaks other than C and C1 of the bar types; all other edges are sharp.",
+  "The clamp screws that come with the part are not modeled. The slit is drawn open at its printed width of 2 mm.",
+  "Material, surface treatment, surface roughness and perpendicularity are stated as printed or left out and never checked. The page prints no weight, so there is no mass check."
+]

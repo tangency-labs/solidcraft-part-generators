@@ -1,0 +1,17 @@
+== SMKB10-30
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2321]
+PASS      from X                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2321]
+PASS      to X                                                spec        30  got    30.0000  +-0.005  [S1 2019 US p.2321]
+PASS      from Y                                              spec      -6.1  got    -6.1000  +-0.005  [S1 2019 US p.2321]
+PASS      to Y                                                spec       6.1  got     6.1000  +-0.005  [S1 2019 US p.2321]
+PASS      from Z                                              spec      -6.1  got    -6.1000  +-0.005  [S1 2019 US p.2321]
+PASS      to Z                                                spec       6.1  got     6.1000  +-0.005  [S1 2019 US p.2321]
+PASS      bore and outside, both on the X axis                spec       yes  got        yes           [S1 2019 US p.2321] printed r5.1 at (0, 0); r6.1 at (0, 0); found r5.1 at (0, 0); r6.1 at (0, 0)
+PASS      two end faces                                       spec       yes  got        yes           [S1 2019 US p.2321] printed 0; 30; found 0; 30
+PASS      sharp outer edge, start end                         spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, start end                          spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp outer edge, far end                           spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, far end                            spec       yes  got        yes           [S1 2019 US p.2321]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
+GAP       number of holes, counted on the page                spec         1  got          -           [S1 p.2321] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

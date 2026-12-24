@@ -1,0 +1,19 @@
+key,form,only_b,not_b,threads_type,configurable_type,material,surface,page
+SLCB,small,,,,,303 stainless steel,none printed,2208
+BSLCB,small,5.5,,,,1018 carbon steel or equivalent or SUM,black oxide,2208
+PSLCB,small,5.5,,,,1018 carbon steel or equivalent or SUM,electroless nickel plating,2208
+LSBRK,selectable,,,LSBF,LSFB,1018 carbon steel or equivalent,black oxide,2209
+PLSBRK,selectable,,,PLSBF,PLSFB,1018 carbon steel or equivalent,electroless nickel plating,2209
+SLSBRK,selectable,,,SLSBF,SLSBFA,304 stainless steel,none printed,2209
+NLSFB,length,,,NLSBF,,1018 carbon steel or equivalent,none printed,2209
+LSFB,length,,,LSBF,,1018 carbon steel or equivalent,black oxide,2209
+PLSFB,length,,,PLSBF,,1018 carbon steel or equivalent,electroless nickel plating,2209
+BLSFB,length,,,BLSBF,,1018 carbon steel or equivalent,trivalent chromate (black),2209
+SLSBFA,length,,,SLSBF,,304 stainless steel,none printed,2209
+ALSFB,length,,5,ALSBF,,2011-T8 aluminum alloy,clear anodize,2209
+NLSBF,threads,,,,NLSFB,1018 carbon steel or equivalent,none printed,2209
+LSBF,threads,,,,LSFB,1018 carbon steel or equivalent,black oxide,2209
+PLSBF,threads,,,,PLSFB,1018 carbon steel or equivalent,electroless nickel plating,2209
+BLSBF,threads,,,,BLSFB,1018 carbon steel or equivalent,trivalent chromate (black),2209
+SLSBF,threads,,,,SLSBFA,304 stainless steel,none printed,2209
+ALSBF,threads,,5,,ALSFB,2011-T8 aluminum alloy,clear anodize,2209

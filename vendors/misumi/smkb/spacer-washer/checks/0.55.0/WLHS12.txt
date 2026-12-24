@@ -1,0 +1,21 @@
+== WLHS12
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2320]
+PASS      from X                                              spec    -22.95  got   -22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to X                                                spec     22.95  got    22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Y                                              spec    -22.95  got   -22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to Y                                                spec     22.95  got    22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Z                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2320]
+PASS      to Z                                                spec         8  got     8.0000  +-0.005  [S1 2019 US p.2320]
+PASS      D, D1 and the slot ends (K along Y)                 spec       yes  got        yes           [S1 2019 US p.2320] printed r7.1 at (0, -8); r7.1 at (0, 8); r17.975 at (0, 0); r22.95 at (0, 0); found r7.1 at (0, -8); r7.1 at (0, 8); r17.975 at (0, 0); r22.95 at (0, 0)
+PASS      slot walls W apart, across X                        spec       yes  got        yes           [S1 2019 US p.2320] printed -7.1; 7.1; found -7.1; 7.1
+PASS      no flat wall across Y                               spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      faces across the axis (0, T and the pilot end)      spec       yes  got        yes           [S1 2019 US p.2320] printed 0; 5; 8; found 0; 5; 8
+PASS      C0.5 on D, back face, radial leg                    spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, back face, axial leg                     spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, radial leg              spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, axial leg               spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      sharp root of the pilot D1                          spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      sharp end of the pilot D1                           spec       yes  got        yes           [S1 2019 US p.2320]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
+GAP       number of holes, counted on the page                spec         0  got          -           [S1 p.2320] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 2 declared gaps (GAP rows: shown, not counted)

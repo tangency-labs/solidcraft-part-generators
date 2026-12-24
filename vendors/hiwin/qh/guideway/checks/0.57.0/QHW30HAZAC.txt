@@ -23,4 +23,5 @@ PASS      block 1 end_seal_t                                                  sp
 PASS      block 1 mounting pattern centered along L1                          spec         0  got     0.0000  +-0.005  [S104 p.104] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
 PASS      block 1 steps on the right side seen from the nipple end (-Y)       spec         0  got          0           [S103 p.103]
 PASS      block 1 side ports on the right face seen from the nipple end (-Y)  spec        -Y  got         -Y           [S103 p.103]
-22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                spec         8  got          8           [S104 p.104] the page shows 10, 2 of them not modeled: block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.99; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

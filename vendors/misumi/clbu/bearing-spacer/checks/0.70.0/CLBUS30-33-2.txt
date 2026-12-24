@@ -1,0 +1,18 @@
+== CLBUS30-33-2
+PASS      one closed spacer body                spec         1  got          1           [S1 2019 US p.1064]
+PASS      L length                              spec      1.95  got     2.0000  +-0.05   [S1 2019 US p.1064] printed limits 1.9 to 2 mm; end face to end face
+PASS      D outer diameter (Y)                  spec      32.8  got    32.8000  +-0.1    [S1 2019 US p.1064] printed limits 32.7 to 32.9 mm
+PASS      D outer diameter (Z)                  spec      32.8  got    32.8000  +-0.1    [S1 2019 US p.1064] printed limits 32.7 to 32.9 mm
+PASS      coaxial cylinders (bore and outside)  spec         2  got          2           [S1 2019 US p.1064]
+PASS      d bore                                spec      30.2  got    30.2000  +-0.1    [S1 2019 US p.1064] printed limits 30.1 to 30.3 mm
+PASS      D outer diameter (cylinder)           spec      32.8  got    32.8000  +-0.1    [S1 2019 US p.1064] printed limits 32.7 to 32.9 mm
+PASS      C chamfer, start end, radial leg      spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      C chamfer, start end, axial leg       spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      no chamfer on the bore, start end     spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the bore reaches the end face
+PASS      C chamfer, far end, radial leg        spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      C chamfer, far end, axial leg         spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      no chamfer on the bore, far end       spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the bore reaches the end face
+GAP       (Ds) end face diameter                spec        32  got    32.4000           [S1 2019 US p.1064] DECLARED GAP: a reference dimension in parentheses; it is D less two 0.5 mm chamfers and leaves out the tolerance of D
+GAP       surface roughness 6.3 on the ends     spec   printed  got          -           [S1 2019 US p.1064] not geometry; never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.1064] one bore through the sleeve
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

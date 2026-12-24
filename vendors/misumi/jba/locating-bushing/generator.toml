@@ -1,0 +1,70 @@
+id = "misumi.jba.locating-bushing"
+name = "MISUMI bushings for locating pins, straight and flanged (JBA, JBAU, JBAF, JBH, JBHU, JBHF)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JBHFM25-P14.00-L20.0"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Locating pin bushing", "Bushing for locating pins", "Locating bushing", "Flanged locating bushing", "Locator bushing", "JBA", "JBAF", "JBH", "JBHF"]
+keywords = ["bushing", "locating bushing", "locating pin", "jig bushing", "press fit bushing", "flanged bushing", "bush"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jba-straight"
+generator  = "jba-straight"
+pattern    = '^(?P<type>JBA(?:M?[NC]?|UN?P?|UCP?|M))(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["JBAC12-10", "JBAUN8-8", "JBAMN5-5", "JBAUCP6-5"]
+negative_examples = ["JBAF10-P4.00-L8.5", "JBAX12-10", "JBA12"]
+
+[[declares.matches]]
+id         = "jba-straight-configurable"
+generator  = "jba-straight-configurable"
+pattern    = '^(?P<type>JBAF[BMSC]?[PH]?)(?P<rest>\d{1,2}-P\d{1,2}(?:\.\d{1,2})?-L\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["JBAF10-P4.00-L8.5", "JBAFSH12-P8.50-L20.0"]
+negative_examples = ["JBAF10-L8.5", "JBAFX10-P4.00-L8.5", "JBAC12-10"]
+
+[[declares.matches]]
+id         = "jba-flanged"
+generator  = "jba-flanged"
+pattern    = '^(?P<type>JBH(?:M?[NC]?|UN?P?|UCP?|M))(?P<rest>\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["JBH5-8", "JBHUN12-12", "JBHMC20-20"]
+negative_examples = ["JBHF25-P14.00-L20.0", "JBHX5-8", "JBH5"]
+
+[[declares.matches]]
+id         = "jba-flanged-configurable"
+generator  = "jba-flanged-configurable"
+pattern    = '^(?P<type>JBHF[BMSC]?[PH]?)(?P<rest>\d{1,2}-P\d{1,2}(?:\.\d{1,2})?-L\d{1,2}(?:\.\d)?(?:-(?:RC|TC\d)){0,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["JBHFM25-P14.00-L20.0", "JBHFM12-P8.00-L12.0-RC", "JBHF25-P14.00-L20.0-RC-TC3"]
+negative_examples = ["JBHUF12-P8.50-L10.0", "JBHF25-L20.0", "JBH5-8"]
+
+[inputs]
+part_type = { choices = ["JBA", "JBAM", "JBAN", "JBAMN", "JBAC", "JBAMC", "JBAUP", "JBAU", "JBAUNP", "JBAUN", "JBAUCP", "JBAUC", "JBAFP", "JBAF", "JBAFH", "JBAFBP", "JBAFB", "JBAFBH", "JBAFMP", "JBAFM", "JBAFMH", "JBAFSP", "JBAFS", "JBAFSH", "JBAFCP", "JBAFC", "JBAFCH", "JBH", "JBHM", "JBHN", "JBHMN", "JBHC", "JBHMC", "JBHUP", "JBHU", "JBHUNP", "JBHUN", "JBHUCP", "JBHUC", "JBHFP", "JBHF", "JBHFH", "JBHFBP", "JBHFB", "JBHFBH", "JBHFMP", "JBHFM", "JBHFMH", "JBHFSP", "JBHFS", "JBHFSH", "JBHFCP", "JBHFC", "JBHFCH"] }
+length = { min = 3, max = 60 }
+
+[guarantee]
+not_guaranteed = [
+  "Bore, outside diameter, guide part and groove are drawn at the middle of their printed limits; L, H, T and R are drawn at their nominal values. A real bushing may lie anywhere inside the printed limits.",
+  "Guide part length of the configurable types: the pages print 1 to 3 mm. It is drawn 1 mm long, a choice inside that range, and only the range is checked.",
+  "R of JBAF types with D 12 and P 8.00 or more: p.1681 prints only 2 mm or less where the wall is 2 mm or less, and the table's R 2.0 would leave no end face. It is drawn at 1.5 mm, a choice; only the printed limit is checked.",
+  "The undercut behind the flange of the stock flanged types (JBH, JBHU) is drawn on p.1682 without a size. It is left out: the corner between flange and barrel is sharp.",
+  "RC on JBHF types with D 12 and P 7.96 or more: the round R 2.0 is wider than the wall at the guide part and runs out into it, so the plain end is an edge and L comes out up to 0.02 mm short, inside the printed 0/-0.3.",
+  "Concentricity, surface roughness, material, surface treatment and hardness are stated as printed or left out and are never checked. The pages print no weight, so there is no mass check."
+]

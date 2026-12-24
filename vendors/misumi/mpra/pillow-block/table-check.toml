@@ -1,0 +1,431 @@
+# Four size tables on the 456-457 spread. Headers repeat (Single, Double), so the columns are located by the position of their header text.
+# Merged cells are read by the painted lines. A tolerance cell stands over two lines, the upper limit first.
+
+[[table]]
+csv = "data/flanged_sizes.csv"
+source = "S1"
+page = 456
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "d"
+region = [47, 383, 541, 484]
+header_y = [470.5, 477]
+body_y = [383, 463]
+key_x = [108, 125]
+shared_distance = 200
+merged_columns = ["L1", "T", "d1", "d2", "t"]
+[table.header_x]
+d_upper = [129.0, 130.4]
+D_lower = [184.0, 185.4]
+D = [167.1, 168.4]
+L = [222.1, 223.5]
+L1 = [248.1, 249.5]
+S = [276.8, 278.2]
+H = [304.1, 305.5]
+T = [331.8, 333.2]
+d1 = [357.7, 359.1]
+d2 = [385.1, 386.5]
+t = [414.6, 416.0]
+PCD = [436.0, 437.4]
+K = [468.8, 470.2]
+F = [496.4, 497.8]
+A = [523.6, 525.0]
+[table.columns]
+d_upper = "d_upper"
+D_lower = "D_lower"
+D = "D"
+L = "L"
+L1 = "L1"
+S = "S"
+H = "H"
+T = "T"
+d1 = "d1"
+d2 = "d2"
+t = "t"
+PCD = "PCD"
+K = "K"
+F = "F"
+A = "A"
+[table.value_templates]
+d_upper = "+{d_upper} +{d_lower}"
+D_lower = "0 {D_lower}"
+[table.rules]
+F = { empty_dash = "Š" }
+d_upper = { multiline = true }
+D_lower = { multiline = true }
+
+[[table]]
+csv = "data/tall_sizes.csv"
+source = "S1"
+page = 456
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "d"
+region = [47, 105, 541, 204]
+header_y = [192.5, 198.5]
+body_y = [105, 186]
+key_x = [108, 125]
+shared_distance = 200
+merged_columns = ["L", "L1", "L2", "ell", "S", "M1", "M2", "d1"]
+[table.header_x]
+d_upper = [134.8, 136.2]
+h = [176.0, 177.4]
+W = [206.0, 207.4]
+H = [237.5, 238.9]
+L = [268.7, 270.1]
+L1 = [298.1, 299.5]
+L2 = [329.0, 330.4]
+ell = [361.2, 362.6]
+S = [392.1, 393.5]
+M1 = [421.5, 422.9]
+M2 = [452.4, 453.8]
+d1 = [499.1, 500.5]
+[table.columns]
+d_upper = "d_upper"
+h = "h"
+W = "W"
+H = "H"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+ell = "ell"
+S = "S"
+M1 = "M1"
+M2 = "M2"
+d1 = "d1"
+[table.value_templates]
+d_upper = "+{d_upper} +{d_lower}"
+d1 = "{d1} x {t} (For {screw} Screws)"
+[table.rules]
+d_upper = { multiline = true }
+
+[[table]]
+csv = "data/tall_compact_sizes.csv"
+source = "S2"
+page = 457
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "dr"
+region = [605, 408, 1100, 490]
+header_y = [477, 487.5]
+body_y = [408, 470]
+key_x = [704, 722]
+anchors = ["d x t"]   # the cells d x t begin left of their header, so they are read together with M2
+[table.header_x]
+dr_upper = [726.3, 727.7]
+h = [749.9, 751.3]
+W = [769.2, 770.6]
+H = [789.9, 791.3]
+D = [810.0, 811.4]
+L_single = [824.5, 825.9]
+L_double = [843.7, 845.1]
+L1_single = [864.8, 866.2]
+L1_double = [884.0, 885.4]
+L2_single = [905.0, 906.4]
+L2_double = [924.3, 925.7]
+S_single = [945.3, 946.7]
+S_double = [964.6, 966.0]
+T = [991.5, 992.9]
+M1 = [1009.5, 1010.9]
+M2 = [1029.6, 1031.0]
+[table.columns]
+dr_upper = "dr_upper"
+h = "h"
+W = "W"
+H = "H"
+D = "D"
+L_single = "L_single"
+L_double = "L_double"
+L1_single = "L1_single"
+L1_double = "L1_double"
+L2_single = "L2_single"
+L2_double = "L2_double"
+S_single = "S_single"
+S_double = "S_double"
+T = "T"
+M1 = "M1"
+M2 = "M2"
+[table.value_templates]
+dr_upper = "+{dr_upper} {dr_lower}"
+M2 = "{M2} {d} x {t}"
+[table.rules]
+dr_upper = { multiline = true }
+
+[[table]]
+csv = "data/wide_compact_sizes.csv"
+source = "S2"
+page = 457
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "dr"
+region = [605, 119, 1105, 212]
+header_y = [199.5, 210]
+body_y = [119, 192]
+key_x = [704, 722]
+shared_distance = 200
+merged_columns = ["L1_single", "S_single", "S_double", "W2", "M", "d", "d1", "t", "A", "C"]
+[table.header_x]
+dr_upper = [727.8, 729.2]
+h = [752.8, 754.2]
+W = [771.2, 772.6]
+H = [791.1, 792.5]
+D = [810.4, 811.8]
+L_single = [824.1, 825.5]
+L_double = [842.5, 843.9]
+L1_single = [862.7, 864.1]
+L1_double = [881.2, 882.6]
+S_single = [901.4, 902.8]
+S_double = [919.8, 921.2]
+W1 = [943.3, 944.7]
+W2 = [961.8, 963.2]
+M = [981.9, 983.3]
+d = [1001.1, 1002.5]
+d1 = [1018.8, 1020.2]
+t = [1038.8, 1040.2]
+h1 = [1055.8, 1057.2]
+A = [1075.0, 1076.4]
+C = [1093.7, 1095.1]
+[table.columns]
+dr_upper = "dr_upper"
+h = "h"
+W = "W"
+H = "H"
+D = "D"
+L_single = "L_single"
+L_double = "L_double"
+L1_single = "L1_single"
+L1_double = "L1_double"
+S_single = "S_single"
+S_double = "S_double"
+W1 = "W1"
+W2 = "W2"
+M = "M"
+d = "d"
+d1 = "d1"
+t = "t"
+h1 = "h1"
+A = "A"
+C = "C"
+[table.value_templates]
+dr_upper = "+{dr_upper} {dr_lower}"
+[table.rules]
+dr_upper = { multiline = true }
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "d_lower"
+reason = "compared inside the joined tolerance cell"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "relief_upper"
+reason = "from the note below the front views, not a table cell; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "relief_lower"
+reason = "from the note below the front views, not a table cell; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flanged_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "key"
+reason = "a note or a drawing label, not a table cell; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "value"
+reason = "a note or a drawing label, not a table cell; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "meaning"
+reason = "a note or a drawing label, not a table cell; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/notes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "dr_lower"
+reason = "compared inside the joined tolerance cell"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "d"
+reason = "compared inside the joined counterbore cell"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "t"
+reason = "compared inside the joined counterbore cell"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "screw"
+reason = "one note For M4 Screws or For M6 Screws spans several rows; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_compact_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "d_lower"
+reason = "compared inside the joined tolerance cell"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "t"
+reason = "compared inside the joined counterbore cell"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "screw"
+reason = "compared inside the joined counterbore cell"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/tall_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "style"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "seal"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "temperature"
+reason = "printed in the type tables above the drawings, not in a size table; pinned in tests/test_misumi_mpra.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide_compact_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/wide_compact_sizes.csv"
+column = "dr_lower"
+reason = "compared inside the joined tolerance cell"
+
+[[unchecked]]
+csv = "data/wide_compact_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide_compact_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/wide_compact_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

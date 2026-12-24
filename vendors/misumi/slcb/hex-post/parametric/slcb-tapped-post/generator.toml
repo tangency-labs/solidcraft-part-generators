@@ -1,0 +1,640 @@
+format = "solidcraft-generator/2"
+id = "slcb-tapped-post"
+name = "MISUMI hexagonal posts, both ends tapped"
+license = "CC0-1.0"
+model = "slcb-tapped-post.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SLCB", "BSLCB", "PSLCB", "LSBRK", "PLSBRK", "SLSBRK", "NLSFB", "LSFB", "PLSFB", "BLSFB", "SLSBFA", "ALSFB", "NLSBF", "LSBF", "PLSBF", "BLSBF", "SLSBF", "ALSBF"] }
+absent_type = { type = "choice", values = ["NLSBRK", "BLSBRK", "ALSBRK", "SLSFB"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[[template]]    # a type name the page does not print: refused with the right one
+pattern = '{absent_type}{rest}'
+
+[rows."M2-N2"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M2-N2.6"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M2.6-N2"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M2.6-N2.6"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N3"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N3"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N3"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N3"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N3"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N3"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N4"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N5"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N6"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N8"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N10"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N12"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N16"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N20"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-N24"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M2-through"]
+source = "S1"
+page = "2019 US p.2208"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M2.6-through"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M3-through"]
+source = "S1"
+page = "2019 US pp.2208-2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M4-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M5-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M6-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M8-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M10-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M12-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M16-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M20-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"
+
+[rows."M24-through"]
+source = "S1"
+page = "2019 US p.2209"
+status = "needs_review"
+note = "Printed M and N; tap drills approximate; which bores and threads are on"

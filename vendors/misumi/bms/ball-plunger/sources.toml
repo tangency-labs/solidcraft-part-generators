@@ -1,0 +1,129 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "78e2012794f4336213a31c0ff62b001e3fc6b0f4f72afce559272babfcea5191"
+catalogue = "MISUMI FA catalog 2019 US: Ball Plungers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1748_002.pdf"
+pages = "1748 (left page of the PDF) and 1749 (right page); _002 is the newest edition of this file (_003 does not exist)"
+
+[[dimension]]
+id = 1
+item = "Stainless types: d and S for the metal and the plastic ball, L, l, B for M2 to M16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1748, table under Ball Plungers - Stainless Steel"
+status = "published"
+note = "data/stainless.csv. S 0.8 is one merged cell over M4, M5 and M6, for both balls. The plastic ball is a dash at M2 and M3."
+
+[[dimension]]
+id = 2
+item = "Stainless types: which type is sold in which M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1748, the asterisks at M and at the types, and the load cells"
+status = "published"
+note = "data/types.csv and data/refused.csv. Black asterisk (M3 to M16): BMS, BSX, NBSS. Red asterisk (M4 to M16): NBSM, NBSZ, NBSX. NBSS3 has the asterisk but no ball size, so it is refused."
+
+[[dimension]]
+id = 3
+item = "Roller types BPRM and BPRJ: d, S, L, l, B, h for M5 to M16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1748, table under Ball Plungers - Roller"
+status = "published"
+note = "data/roller.csv. l is merged: 2.5 over M6 and M8, 3 over M10, M12 and M16."
+
+[[dimension]]
+id = 4
+item = "Load adjustable types BPCF and NPCF: d, S, L, l, M2, C, X for M8, M10 and M12"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1748, table under Ball Plungers - Load Adjustable"
+status = "published"
+note = "data/adjustable.csv"
+
+[[dimension]]
+id = 5
+item = "Nuts of the load adjustable types: 1.9 thick each, hexagons 2 (front) and 2.5 (rear), M2 pitch 0.5"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1748, drawing of Ball Plungers - Load Adjustable"
+status = "labelled"
+note = "data/drawing.csv. The wider pair of hexagon lines in the section is in the nut next to the open end: that one is the 2.5."
+
+[[dimension]]
+id = 6
+item = "Plastic resin types: d, S, L, a for M6, M8 and M10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1749, table under Ball Plungers - Plastic Resin"
+status = "published"
+note = "data/resin.csv"
+
+[[dimension]]
+id = 7
+item = "Fine thread types BMPJ and BMSJ: pitch, d, S, L, l, B for M3 to M8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1749, table under Ball Plungers - Fine Thread"
+status = "published"
+note = "data/fine.csv. S 0.8 is one merged cell over M4, M5 and M6."
+
+[[dimension]]
+id = 8
+item = "Short type BPK: d, S, L, l, B for M3 to M8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1749, table under Ball Plungers - Short"
+status = "published"
+note = "data/short.csv. S 0.8 is one merged cell over M4 and M5. The loads are printed in parentheses."
+
+[[dimension]]
+id = 9
+item = "Loads, materials, surface treatment and temperature range"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1748 and 1749, size tables and type tables"
+status = "published"
+note = "Stated on the part, never checked."
+
+[[dimension]]
+id = 10
+item = "Slot depth of the plastic resin types: 0.2, 0.3 and 0.3 mm for M6, M8 and M10"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1749, drawing of Ball Plungers - Plastic Resin"
+status = "derived"
+note = "data/scaled.csv from data/figure.csv: the drawn depth against S and L of the same figure, the smallest result rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 11
+item = "Length of the h hole of the roller types: 0.5, 0.5, 0.9, 1.1, 1.7 and 1.8 mm for M5 to M16"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1748, drawing of Ball Plungers - Roller"
+status = "derived"
+note = "data/scaled.csv from data/figure.csv: socket floor to the end of the spring space against S, L and l, the smallest result rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 12
+item = "Drill of the M2 thread and outside of the nuts: M2 less the pitch 0.5"
+value = ""
+source = ["S1"]
+source_text = "calculated from the printed thread"
+page = "1748, table and drawing of Ball Plungers - Load Adjustable"
+status = "approximate"
+note = "Appearance only; never checked."

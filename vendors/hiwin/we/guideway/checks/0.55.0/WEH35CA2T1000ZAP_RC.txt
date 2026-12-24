@@ -272,4 +272,5 @@ GAP       L maximum                                                          spe
 GAP       bottom seals                                                       spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width                              spec         -  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: drawn-only; simplified to printed envelope
 GAP       mounting bolt                                                      spec     M6x20  got          -           [S1 printed p.73] DECLARED GAP: bolts are not part of the product model
-265/265 passed, 8 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec        50  got          -           [S1 p.73] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+265/265 passed, 9 declared gaps (GAP rows: shown, not counted)

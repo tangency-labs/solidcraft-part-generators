@@ -1,0 +1,111 @@
+CLTBD20
+CLTBD25
+CLTBD30
+CLTBD35
+CLTBD40
+CLTBD50
+CLTMD20
+CLTMD25
+CLTMD30
+CLTMD35
+CLTMD40
+CLTMD50
+CLPBD20
+CLPBD25
+CLPBD30
+CLPMD20
+CLPMD25
+CLPMD30
+CLNB20
+CLNB25
+CLNB30
+CLNB40
+CLNM20
+CLNM25
+CLNM30
+CLNM35
+CLNM40
+CLNM50
+CLNA20
+CLNA25
+CLNA50
+CLNS20
+CLNS25
+CLCB20
+CLCB25
+CLCB30
+CLCB35
+CLCB40
+CLCB50
+CLCNM20
+CLCNM25
+CLCNM30
+CLCNM35
+CLCNM40
+CLCNM50
+CLCBM20
+CLCBM25
+CLCBM30
+CLCBM35
+CLCBM40
+CLCBM50
+CLCAM20
+CLCAM25
+CLCAM30
+CLCAM35
+CLCAM40
+CLCAM50
+CLCS20
+CLCS25
+CLCS30
+CLHB10
+CLHB12
+CLHB15
+CLHNM10
+CLHNM12
+CLHNM15
+CLHBM10
+CLHBM12
+CLHBM15
+CLHBM20
+CLHBM25
+CLHBM30
+CLHAM10
+CLHAM12
+CLHAM15
+CLHAM20
+CLHAM25
+CLHAM30
+CLHS10
+CLHS12
+CLHS15
+CLHS20
+CLHS25
+CLHS30
+!CLTBD45  # CLTBD45: D 45 mm is not listed for CLTBD (2019 US catalog p.2250); listed: 20, 25, 30, 35, 40, 50
+!CLTBD10  # CLTBD10: D 10 mm is not listed for CLTBD (2019 US catalog p.2250); listed: 20, 25, 30, 35, 40, 50
+!CLPBD35  # CLPBD35: D 35 mm is not offered for CLPBD (2019 US catalog p.2250), only 20, 25, 30; offered in D 35: CLTBD, CLTMD
+!CLPMD50  # CLPMD50: D 50 mm is not offered for CLPMD (2019 US catalog p.2250), only 20, 25, 30; offered in D 50: CLTBD, CLTMD
+!CLNB35  # CLNB35: D 35 mm is not offered for CLNB (2019 US catalog p.2250), only 20, 25, 30, 40; offered in D 35: CLNM
+!CLNB50  # CLNB50: D 50 mm is not offered for CLNB (2019 US catalog p.2250), only 20, 25, 30, 40; offered in D 50: CLNM, CLNA
+!CLNA30  # CLNA30: D 30 mm is not offered for CLNA (2019 US catalog p.2250), only 20, 25, 50; offered in D 30: CLNB, CLNM
+!CLNS30  # CLNS30: D 30 mm is not offered for CLNS (2019 US catalog p.2250), only 20, 25; offered in D 30: CLNB, CLNM
+!CLCS35  # CLCS35: D 35 mm is not offered for CLCS (2019 US catalog p.2251), only 20, 25, 30; offered in D 35: CLCB, CLCNM, CLCBM, CLCAM
+!CLHB20  # CLHB20: the page contradicts itself: its part number example is CLHB20, but its note offers D 20 to 30 in CLHBM, CLHAM and CLHS only (2019 US catalog p.2251); offered in D 20: CLHBM, CLHAM, CLHS
+!CLHB25  # CLHB25: D 25 mm is not offered for CLHB (2019 US catalog p.2251), only 10, 12, 15; offered in D 25: CLHBM, CLHAM, CLHS
+!CLHNM30  # CLHNM30: D 30 mm is not offered for CLHNM (2019 US catalog p.2251), only 10, 12, 15; offered in D 30: CLHBM, CLHAM, CLHS
+!CLHB35  # CLHB35: D 35 mm is not listed for CLHB (2019 US catalog p.2251); listed: 10, 12, 15
+!CLHBM13  # CLHBM13: D 13 mm is not listed for CLHBM (2019 US catalog p.2251); listed: 10, 12, 15, 20, 25, 30
+!CLCB10  # CLCB10: D 10 mm is not listed for CLCB (2019 US catalog p.2251); listed: 20, 25, 30, 35, 40, 50
+!CLNNM20  # CLNNM is not a printed type: the nickel plated slotted type is written without the N; nearest: CLNM (2019 US catalog p.2250)
+!CLNAM20  # CLNAM is not a printed type: the clear anodized slotted type is written without the M; nearest: CLNA (2019 US catalog p.2250)
+!CLNBM20  # CLNBM is not a printed type: the slotted type is not printed in black anodize; nearest: CLNA (2019 US catalog p.2250)
+!CLCM20  # CLCM is not a printed type: the nickel plated compact type is written with N; nearest: CLCNM (2019 US catalog p.2251)
+!CLCA20  # CLCA is not a printed type: the clear anodized compact type is written with M; nearest: CLCAM (2019 US catalog p.2251)
+!CLHM10  # CLHM is not a printed type: the nickel plated block type is written with N; nearest: CLHNM (2019 US catalog p.2251)
+!CLHA10  # CLHA is not a printed type: the clear anodized block type is written with M; nearest: CLHAM (2019 US catalog p.2251)
+!CLTBD020  # CLTBD020: D 020 mm is not listed for CLTBD (2019 US catalog p.2250); listed: 20, 25, 30, 35, 40, 50
+!CLTBD20.0  # CLTBD20.0: expected a code like CLTBD20: the type and D, nothing else, as printed (2019 US catalog p.2250)
+!CLTBD20-45  # CLTBD20-45: expected a code like CLTBD20: the type and D, nothing else, as printed (2019 US catalog p.2250)
+!CLNB20A  # CLNB20A: expected a code like CLNB20: the type and D, nothing else, as printed (2019 US catalog p.2250)
+!CLTBDX20  # CLTBDX20: expected a code like CLTBD20: the type and D, nothing else, as printed (2019 US catalog p.2250)

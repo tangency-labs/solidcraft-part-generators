@@ -1,26 +1,27 @@
 == LMKW10H
-PASS      one closed body           spec         1  got          1           [S3 p.376]
-PASS      first end axial datum     spec         0  got    -0.0000  +-0.005  [S3 p.376] Recipe datum for the catalog length and groove probes
-PASS      outside center Y          spec         0  got     0.0000  +-0.005  [S3 p.376] Nominal sleeve datum; physical eccentricity remains a declared GAP.
-PASS      outside center Z          spec         0  got     0.0000  +-0.005  [S3 p.376] Nominal sleeve datum; physical eccentricity remains a declared GAP.
-PASS      simplified sleeve volume  spec      8114  got  8114.1160  +-0.002  [S3 p.376] Exact annular sleeve less two retaining grooves and outer end chamfers; excludes seals and rolling elements. Geometry consistency only; not a mass check.
-PASS      length0                   spec     54.85  got    55.0000  +-0.15   [S3 p.376] Printed nominal 55; deviations -0.3/+0 mm
-PASS      outer_d1                  spec     16.99  got    17.0000  +-0.0055 [S3 p.376] Printed nominal 17; deviations -0.011/+0 mm
-PASS      outer_d2                  spec     16.99  got    17.0000  +-0.0055 [S3 p.376] Printed nominal 17; deviations -0.011/+0 mm
-PASS      shaft bore                spec     9.995  got    10.0000  +-0.005  [S3 p.376] Printed nominal 10; deviations -0.01/+0 mm
-PASS      groove_d                  spec      16.2  got    16.2000  +-0.005  [S3 p.376]
-PASS      groove_w first            spec      1.15  got     1.1500  +-0.005  [S3 p.376] Printed nominal 1.15; deviations -0/+0 mm
-PASS      groove_w last             spec      1.15  got     1.1500  +-0.005  [S3 p.376] Printed nominal 1.15; deviations -0/+0 mm
-PASS      groove_span               spec     41.15  got    41.4000  +-0.25   [S3 p.376] Printed nominal 41.4; deviations -0.5/+0 mm
-PASS      groove_first_end_land     spec      5.65  got     5.6500  +-0.005  [S3 p.376] Nominal layout consistency: centered groove pair gives (L-B)/2-W; derived from printed dimensions, not an additional catalog tolerance.
-PASS      end_c first axial         spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
-PASS      end_c first radial        spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
-PASS      end_c last axial          spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
-PASS      end_c last radial         spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
-GAP       mass_g                    spec        52  got          -           [S3 p.376] DECLARED GAP: No cited density; rolling elements and seals omitted.
-GAP       dynamic_n                 spec       585  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
-GAP       static_n                  spec       867  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
-GAP       static_moment_nm          spec     10.99  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
-GAP       eccentricity_max          spec     0.015  got          -           [S3 p.376] DECLARED GAP: Physical bearing accuracy requires testing.
-GAP       ball_rows                 spec         6  got          -           [S3 p.376] DECLARED GAP: Rolling elements omitted.
-18/18 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S3 p.376]
+PASS      first end axial datum                 spec         0  got    -0.0000  +-0.005  [S3 p.376] Recipe datum for the catalog length and groove probes
+PASS      outside center Y                      spec         0  got     0.0000  +-0.005  [S3 p.376] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      outside center Z                      spec         0  got     0.0000  +-0.005  [S3 p.376] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      simplified sleeve volume              spec      8114  got  8114.1160  +-0.002  [S3 p.376] Exact annular sleeve less two retaining grooves and outer end chamfers; excludes seals and rolling elements. Geometry consistency only; not a mass check.
+PASS      length0                               spec     54.85  got    55.0000  +-0.15   [S3 p.376] Printed nominal 55; deviations -0.3/+0 mm
+PASS      outer_d1                              spec     16.99  got    17.0000  +-0.0055 [S3 p.376] Printed nominal 17; deviations -0.011/+0 mm
+PASS      outer_d2                              spec     16.99  got    17.0000  +-0.0055 [S3 p.376] Printed nominal 17; deviations -0.011/+0 mm
+PASS      shaft bore                            spec     9.995  got    10.0000  +-0.005  [S3 p.376] Printed nominal 10; deviations -0.01/+0 mm
+PASS      groove_d                              spec      16.2  got    16.2000  +-0.005  [S3 p.376]
+PASS      groove_w first                        spec      1.15  got     1.1500  +-0.005  [S3 p.376] Printed nominal 1.15; deviations -0/+0 mm
+PASS      groove_w last                         spec      1.15  got     1.1500  +-0.005  [S3 p.376] Printed nominal 1.15; deviations -0/+0 mm
+PASS      groove_span                           spec     41.15  got    41.4000  +-0.25   [S3 p.376] Printed nominal 41.4; deviations -0.5/+0 mm
+PASS      groove_first_end_land                 spec      5.65  got     5.6500  +-0.005  [S3 p.376] Nominal layout consistency: centered groove pair gives (L-B)/2-W; derived from printed dimensions, not an additional catalog tolerance.
+PASS      end_c first axial                     spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
+PASS      end_c first radial                    spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
+PASS      end_c last axial                      spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
+PASS      end_c last radial                     spec       0.2  got     0.2000  +-0.005  [S3 p.376] Independent native straight seam leg; both legs establish the chamfer angle.
+GAP       mass_g                                spec        52  got          -           [S3 p.376] DECLARED GAP: No cited density; rolling elements and seals omitted.
+GAP       dynamic_n                             spec       585  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
+GAP       static_n                              spec       867  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
+GAP       static_moment_nm                      spec     10.99  got          -           [S3 p.376] DECLARED GAP: Requires physical testing.
+GAP       eccentricity_max                      spec     0.015  got          -           [S3 p.376] DECLARED GAP: Physical bearing accuracy requires testing.
+GAP       ball_rows                             spec         6  got          -           [S3 p.376] DECLARED GAP: Rolling elements omitted.
+GAP       number of holes, counted on the page  spec         1  got          -           [S3 p.376] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 7 declared gaps (GAP rows: shown, not counted)

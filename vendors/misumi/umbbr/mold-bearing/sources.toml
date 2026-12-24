@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "02087d8806e0d31a0826e38bad7f8f4c6c68113dafabc616db3711969fe1a83f"
+catalogue = "MISUMI FA catalog 2019 US: Silicon Rubber / Urethane Mold Bearings, Crown Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1170.pdf"
+pages = "1170 (left page of the PDF) and 1171 (right page); no 2019_US_1171.pdf and no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "Shape A, 8 sizes d-D 3-12 to 8-28: d, D, B, D1, r (min.), R 5 and the bearing number"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1170 Shape A table"
+status = "published"
+note = "data/shape-a.csv; merged cells are read by the painted cell lines. D1 is the outside of the bearing, which is the bore of the tire. The bearing is as wide as the tire."
+
+[[dimension]]
+id = 2
+item = "Shape B, 8 sizes d-D 8-30 to 25-65: d, D, B, D1, B1, r (min.), R 15 or 20 and the bearing number"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1170 Shape B table"
+status = "published"
+note = "data/shape-b.csv. B is the width of the tire and B1 the width of the bearing, centered in it as drawn."
+
+[[dimension]]
+id = 3
+item = "Tolerances: D +-0.1 and B +-0.2 in shape A, D +-0.3 and B +-0.5 in shape B"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1170 drawings, Shape A and Shape B"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 4
+item = "Types: bearing steel, tire material, hardness and color"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1170 type table above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Available types: UMBBR, UMBWR and SUMBBR in all 16 sizes; UMSBR and UMSWR in the 8 sizes from 4-13 to 8-30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1171 table of available types"
+status = "published"
+note = "data/available.csv. It agrees with the note on p.1170 (only d 4 to 8 for the marked types). The Shape B table on p.1170 names UMSBR and UMSWR without a mark; the dashes on p.1171 say which sizes they have."
+
+[[dimension]]
+id = 6
+item = "Part number form <type><d>-<D>"
+value = ""
+source = ["S1"]
+source_text = "printed label"
+page = "1171 Part Number Example"
+status = "published"
+note = "The printed example is UMBBR25-65."
+
+[[dimension]]
+id = 7
+item = "Shape B: height of the tire's lip below D1 on both sides of the bearing, 0.7 to 2.2 mm by size"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "1170 Shape B drawing"
+status = "derived"
+note = "data/lip.csv. In the vector drawing the lip is 2.815 pt high ((65.60 - 59.97) / 2, the mean of 2.48 pt at the top of the section and 3.15 pt at the bottom), D is 77.84 pt, D1 65.60 pt and d 30.73 pt. The drawing is one schematic for all sizes, so the three printed diameters give different scales; the smallest result is taken and rounded down to 0.1 mm. Never checked."
+
+[[dimension]]
+id = 8
+item = "Inside of the bearing, edges of its outer ring, outer corners of the tire in shape B"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "1170 drawings"
+status = "approximate"
+note = "Left out. The bearing is a plain ring from d to D1, and the crown is one arc R from side face to side face, although both section drawings turn tighter near the side faces than in the middle."

@@ -1,0 +1,83 @@
+id = "misumi.pmxrb.indexing-plunger"
+name = "MISUMI indexing plungers: lever, switch lever, push button and plate mounted (PMXRB, PXVB, PMXSR, PMXPB, PXSP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PXVBK16-8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Indexing plunger", "Lever plunger", "PMXRB", "PXVB", "PMXSR", "PMXPB", "PXSP"]
+keywords = ["indexing plunger", "plunger", "index bolt", "lever plunger", "push button plunger", "plate mounted plunger", "locking pin"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "lever"
+generator  = "pmxrb-lever"
+pattern    = '^(?P<type>PMXR[BM])(?P<size>10|12)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PMXRB10", "PMXRM12"]
+negative_examples = ["PMXRB16", "PMXSR12"]
+
+[[declares.matches]]
+id         = "fine-lever"
+generator  = "pmxrb-fine-lever"
+pattern    = '^(?P<type>S?PXVBK?)(?P<size>16|20)-(?P<pin>6|8|10|12)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", pin = "{pin}" }
+examples          = ["PXVB16-8", "SPXVBK20-12"]
+negative_examples = ["PXVB16", "PXVB12-6"]
+
+[[declares.matches]]
+id         = "switch-lever"
+generator  = "pmxrb-switch-lever"
+pattern    = '^(?P<type>PM?XSR)(?P<size>12|16|20)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXSR12", "PMXSR20"]
+negative_examples = ["PXSR10", "PXSP6"]
+
+[[declares.matches]]
+id         = "push-button"
+generator  = "pmxrb-push-button"
+pattern    = '^(?P<type>PMXP[BM])(?P<size>10|12|16)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PMXPB10", "PMXPM16"]
+negative_examples = ["PMXPB20", "PMXRB10"]
+
+[[declares.matches]]
+id         = "plate-mounted"
+generator  = "pmxrb-plate-mounted"
+pattern    = '^(?P<type>PXSPL?)(?P<size>6)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["PXSP6", "PXSPL6"]
+negative_examples = ["PXSP8", "PXSR12"]
+
+[inputs]
+part_type = { choices = ["PMXRB", "PMXRM", "PXVB", "PXVBK", "SPXVB", "SPXVBK", "PMXSR", "PXSR", "PMXPB", "PMXPM", "PXSP", "PXSPL"] }
+size = { min = 6, max = 20 }
+
+[guarantee]
+not_guaranteed = [
+  "Every plunger is drawn with the pin fully out and at its nominal length S (printed +0.5/0 on the switch lever, push button and plate mounted types). The spring and the inside of the body are not modeled, and the load and mass are never checked.",
+  "PMXRB, PMXRM, PXVB, PXVBK, SPXVB and SPXVBK types: the page neither prints nor draws the width of the lever (the direction across both D and the pin axis). The lever is drawn as a plain bar of a chosen width, 5, 6, 8 and 10 mm for M10, M12, M16 and M20 (appearance, approximate). Only its reach D, height H and top L are printed and checked.",
+  "PMXRB, PMXRM, PXVB, PXVBK, SPXVB and SPXVBK types: the slanted split between body and lever, the lever neck and the grip contour are not modeled. The body wall runs straight at M up to the lever top, so near the top it is slightly fuller than the drawing.",
+  "The lock nut is adjustable. Its place on the thread is read from the drawing (approximate). Its bore is drawn plain at the size M.",
+  "PMXSR and PXSR: the threaded length, the neck, the stem, and the width and top of the fork are scaled from the drawing (approximate). The fork is drawn as a round post; its slot, cheeks and pivot pin are not modeled. The lever is drawn in one rest position, 15 degrees above the horizontal.",
+  "PMXPB and PMXPM: the threaded length, the neck, the height of the plastic body, the shaft, and the height of the button and its rim are scaled from the drawing (approximate). The button is drawn pressed, which is its position with the pin out.",
+  "PXSP and PXSPL: the round of the collar, the knob shaft, hub and rim thickness, and the height and length of the catch piece are scaled from the drawing (approximate). The hook of the catch piece, the finger under the knob hub, the cut plate corners and the collar screws are not modeled.",
+  "Where the printed limits of the pin diameter leave out B (-0.02/-0.04), the pin is drawn at their middle, B - 0.03 mm. L1 of the PXVB, PXVBK, SPXVB and SPXVBK types is drawn at its nominal value (printed +1.5/0).",
+  "Chamfers, corner rounds, the chamfered pin ends and the thread helix are not modeled. Material, surface and hardness are stated as printed or left out and are never checked."
+]

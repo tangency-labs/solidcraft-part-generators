@@ -1,0 +1,15 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "KWSB", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "code_rest", "expression": "-D-D30-V5-X12.0-T3.0", "unit": "text", "comment": "The code after the type, as printed"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "29.9", "unit": "mm", "comment": "D as drawn"}},
+{"command": "parameters.add", "params": {"name": "hole_d", "expression": "5", "unit": "mm", "comment": "V as drawn"}},
+{"command": "parameters.add", "params": {"name": "thickness", "expression": "3", "unit": "mm", "comment": "T"}},
+{"command": "parameters.add", "params": {"name": "hole_count", "expression": "2", "unit": "", "comment": "Holes of the shape"}},
+{"command": "parameters.add", "params": {"name": "x_size", "expression": "12", "unit": "mm", "comment": "X as ordered"}},
+{"command": "component.create", "params": {"name": "Washer"}},
+{"command": "solid.cylinder", "params": {"name": "Disc", "diameter": "outer_d", "height": "thickness", "base": [0, 0, 0], "axis": "Z", "operation": "new", "body_name": "Washer"}},
+{"command": "solid.cylinder", "params": {"name": "Hole1", "diameter": "hole_d", "height": "thickness+2", "base": ["-x_size/2", 0, -1], "axis": "Z", "operation": "cut", "targets": ["Washer"]}},
+{"command": "solid.cylinder", "params": {"name": "Hole2", "diameter": "hole_d", "height": "thickness+2", "base": ["x_size/2", 0, -1], "axis": "Z", "operation": "cut", "targets": ["Washer"]}},
+{"command": "config.configure", "params": {"params": ["part_type", "code_rest", "outer_d", "hole_d", "thickness", "hole_count", "x_size"], "features": []}},
+{"command": "config.row", "params": {"name": "D", "values": {"param:hole_count": "2"}}}
+]}

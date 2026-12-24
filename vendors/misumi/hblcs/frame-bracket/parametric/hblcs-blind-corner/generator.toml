@@ -1,0 +1,40 @@
+format = "solidcraft-generator/2"
+id = "hblcs-blind-corner"
+name = "MISUMI corner blind bracket for slot 6 and slot 8 extrusions"
+license = "CC0-1.0"
+model = "hblcs-blind-corner.sc"
+
+[parameters]
+stem = { type = "choice", values = ["SHBLBC", "HBLBC", "HBLCS", "HBLCD"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]    # a hyphen after the stem: refused, with the code it stands for
+pattern = '{stem}[\-{tail}]'
+
+[[template]]
+pattern = '{stem}{joined}'
+
+[rows."A5"]
+source = "S1"
+page = "2019 US p.2703"
+status = "needs_review"
+note = "Printed plate, leg section, lengths, hole place and thread; the leg on the middle of its edge as drawn; recess in the plate left out"
+
+[rows."B5"]
+source = "S1"
+page = "2019 US p.2703"
+status = "needs_review"
+note = "Printed plate, leg section, lengths, hole place and thread; the leg on the middle of its edge as drawn; recess in the plate left out"
+
+[rows."A6"]
+source = "S2"
+page = "2019 US p.2750"
+status = "needs_review"
+note = "Printed plate, leg section, lengths, hole place and thread; the leg on the middle of its edge as drawn; recess in the plate left out"
+
+[rows."B6"]
+source = "S2"
+page = "2019 US p.2750"
+status = "needs_review"
+note = "Printed plate, leg section, lengths, hole place and thread; the leg on the middle of its edge as drawn; recess in the plate left out"

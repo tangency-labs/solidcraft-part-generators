@@ -5,4 +5,5 @@ PASS      T height                                            spec         4  go
 PASS      M thread size (plain bore at the major diameter)    spec         5  got     5.0000  +-0.005  [S1 2019 US p.2429]
 GAP       (e) across corners                                  spec       9.2  got     9.2376           [S1 2019 US p.2429] DECLARED GAP: printed in parentheses as a reference; the nut is a regular hexagon of the printed B
 GAP       thread helix, chamfers, edge rounds and tolerances  spec not printed  got          -           [S1 2019 US p.2429] appearance, approximate; never checked
-4/4 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2429] threaded bore
+5/5 passed, 2 declared gaps (GAP rows: shown, not counted)

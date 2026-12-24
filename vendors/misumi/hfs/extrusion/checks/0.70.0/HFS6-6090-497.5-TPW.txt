@@ -1,0 +1,66 @@
+== HFS6-6090-497.5-TPW
+PASS      one closed body                                                                                        spec         1  got          1           [S36 p.577]
+PASS      overall width (Y)                                                                                      spec        60  got    60.0000  +-0.005  [S36 p.577 '60']
+PASS      overall height (Z)                                                                                     spec        90  got    90.0000  +-0.005  [S36 p.577 '90']
+PASS      length (X)                                                                                             spec     497.5  got   497.5000  +-0.005  [S36 p.577 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                       spec         8  got     8.0000  +-0.005  [S36 p.577 '8']
+PASS      slot cavity width                                                                                      spec      16.5  got    16.5000  +-0.005  [S36 p.577 '16.5']
+PASS      lip thickness                                                                                          spec         2  got     2.0000  +-0.005  [S36 p.577 '2']
+PASS      slot depth (outer face to floor)                                                                       spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 2 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 3 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 4 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 5 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 6 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 7 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 8 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 9 (outer face to floor)                                                               spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot depth, slot 10 (outer face to floor)                                                              spec         9  got     9.0000  +-0.005  [S36 p.577 depth '9']
+PASS      slot-floor center groove: two flank planes in the first slot                                           spec         2  got          2           [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor center groove depth                                                                         spec       0.3  got     0.3000  +-0.005  [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor center groove width                                                                         spec     1.039  got     1.0392  +-0.005  [S41 p.2729 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      chamber wall to outer face                                                                             spec         3  got     3.0000  +-0.005  [S41 p.2729 '3']
+PASS      wall behind the middle slot                                                                            spec         2  got     2.0000  +-0.005  [S41 p.2729 '2']
+PASS      web between a slot flank and the chamber flank                                                         spec         2  got     2.0000  +-0.005  [S41 p.2729 '2']
+PASS      cross-section area vs drawing                                                                          spec      1155  got  1155.1949  +-1.15519 [S36 p.577 drawing] area from the dimensions
+CONFLICT  cross-section area vs published 1147                                                                   spec      1147  got  1155.1949  +-3.441  [S36 p.577] SOURCE CONFLICT: the printed area 1147 mm2 (band 1143.6 to 1150.4) is not met: ours is 1155.20 mm2 (+8.20, +0.71 %; 4.75 above the band's upper edge, 7.70 above the printed rounding's 1147.5) with every printed dimension, the series values of data/series-common.csv and the cavity read from the vector outline of the drawing (it reproduces the drawn outline to 0.003 mm, both ways). The printed moments are met (+0.04 % and +0.48 %, inside the 1 % band) but the area sits on the same side of them: too much material. The only shared value that would close it is the series web: about 1.93 instead of the drawn 2.0 (1.95 gives 1151.41 here, 1.9 gives 1147.61), but 1.95 takes the 6060 to 966.79 (-0.43 %) and the 3060 to 589.79 (-0.37 %), both outside their bands, so no one value of the series fits every size and none is back-solved (RULING E). Declared, shown as CONFLICT (data/conflicts.csv)
+CONFLICT  mass per meter vs published 3.1 kg/m (consistency)                                                     spec       3.1  got     3.1225  +-0.005  [S36 p.577] SOURCE CONFLICT: At the pooled A6N01SS-T5 density 2.703 g/cm3, section mass 3.122492 kg/m differs from printed 3.1 by more than rounding 0.005. Pool uses surviving printed mass/area figures only. (data/conflicts.csv)
+PASS      moment of inertia (smaller), catalog section integration vs published (not a part measurement)         spec  5.26e+05  got 526230.4040  +-5260   [S36 p.577] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      moment of inertia (larger), catalog section integration vs published (not a part measurement)          spec  1.11e+06  got 1115334.5389  +-11100  [S36 p.577] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      catalog data consistency: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 194 values, each defined once and read by every profile that has it
+PASS      bore O4.2 at (26.6, 41.6)                                                                              spec       yes  got        yes           [S36 p.577]
+PASS      bore O4.2 at (26.6, -41.6)                                                                             spec       yes  got        yes           [S36 p.577]
+PASS      bore O4.2 at (-26.6, 41.6)                                                                             spec       yes  got        yes           [S36 p.577]
+PASS      bore O4.2 at (-26.6, -41.6)                                                                            spec       yes  got        yes           [S36 p.577]
+PASS      bore O6.8 at (15, 30)                                                                                  spec       yes  got        yes           [S36 p.577]
+PASS      bore O6.8 at (-15, 30)                                                                                 spec       yes  got        yes           [S36 p.577]
+PASS      bore O6.8 at (-15, -30)                                                                                spec       yes  got        yes           [S36 p.577]
+PASS      bore O6.8 at (15, -30)                                                                                 spec       yes  got        yes           [S36 p.577]
+PASS      bores O4.2 (count)                                                                                     spec         4  got          4           [S36 p.577]
+PASS      bores O6.8 (count)                                                                                     spec         4  got          4           [S36 p.577]
+PASS      outer corners R2 (count): the printed 4-R2                                                             spec       >=4  got          4           [S36 p.577] '4-R2'
+PASS      lip-tip and other rounds R0.3 (count; 20 are the slots' lip tips)                                      spec      >=36  got         36           [S36 p.577 drawing] measured; R0.3 printed on the page's slot detail
+PASS      arcs R1 of the outline and cavities (count)                                                            spec      >=12  got         12           [S36 p.577 drawing] R15 / R20 printed on the page, the others measured from the drawing
+PASS      rounds R2 of the outline and cavities (count, as built)                                                spec       >=4  got          4           [S36 p.577 drawing] measured from the drawing; the printed count is the row above
+PASS      arcs R3.4 of the outline and cavities (count)                                                          spec       >=4  got          4           [S36 p.577 drawing] R15 / R20 printed on the page, the others measured from the drawing
+PASS      tapped bore (15, 30): diameter of the M8 thread's hole = printed pilot bore                            spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tapped bore (-15, 30): diameter of the M8 thread's hole = printed pilot bore                           spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tapped bore (-15, -30): diameter of the M8 thread's hole = printed pilot bore                          spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tapped bore (15, -30): diameter of the M8 thread's hole = printed pilot bore                           spec       6.8  got     6.8000  +-0.005  [S1 drawing, S2 p.757] tap drill, not the nominal thread diameter
+PASS      tap L: M8 threads present                                                                              spec         4  got          4           [S2 p.757] 4 tapped hole(s) per end
+PASS      tap L: M8 on the bore at (15, 30)                                                                      spec         1  got          1           [S2 p.757]
+PASS      tap L: M8 on the bore at (-15, 30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap L: M8 on the bore at (-15, -30)                                                                    spec         1  got          1           [S2 p.757]
+PASS      tap L: M8 on the bore at (15, -30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap L: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      tap R: M8 threads present                                                                              spec         4  got          4           [S2 p.757] 4 tapped hole(s) per end
+PASS      tap R: M8 on the bore at (15, 30)                                                                      spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (-15, 30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (-15, -30)                                                                    spec         1  got          1           [S2 p.757]
+PASS      tap R: M8 on the bore at (15, -30)                                                                     spec         1  got          1           [S2 p.757]
+PASS      tap R: depth                                                                                           spec        24  got    24.0000  +-0.01   [S2 p.757 'M8 Depth 24']
+PASS      threads: none besides the requested end taps                                                           spec         8  got          8           [S2 p.757]
+PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
+PASS      part number metadata                                                                                   spec HFS6-6090-497.5-TPW  got HFS6-6090-497.5-TPW           [-]
+PASS      number of holes, counted on the page                                                                   spec         8  got          8           [S41 p.2729] four O4.2 corner holes plus four O6.8 core bores, round channels slit into a chamber, wall more than half round
+62/62 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)

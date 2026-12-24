@@ -1,0 +1,17 @@
+== SMKB6-3
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2321]
+PASS      from X                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2321]
+PASS      to X                                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.2321]
+PASS      from Y                                              spec      -3.9  got    -3.9000  +-0.005  [S1 2019 US p.2321]
+PASS      to Y                                                spec       3.9  got     3.9000  +-0.005  [S1 2019 US p.2321]
+PASS      from Z                                              spec      -3.9  got    -3.9000  +-0.005  [S1 2019 US p.2321]
+PASS      to Z                                                spec       3.9  got     3.9000  +-0.005  [S1 2019 US p.2321]
+PASS      bore and outside, both on the X axis                spec       yes  got        yes           [S1 2019 US p.2321] printed r3.1 at (0, 0); r3.9 at (0, 0); found r3.1 at (0, 0); r3.9 at (0, 0)
+PASS      two end faces                                       spec       yes  got        yes           [S1 2019 US p.2321] printed 0; 3; found 0; 3
+PASS      sharp outer edge, start end                         spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, start end                          spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp outer edge, far end                           spec       yes  got        yes           [S1 2019 US p.2321]
+PASS      sharp bore edge, far end                            spec       yes  got        yes           [S1 2019 US p.2321]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2321] the one through bore
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

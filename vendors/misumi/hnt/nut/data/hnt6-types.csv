@@ -1,0 +1,9 @@
+key,size,threads,material,surface,package_qty,accessory,source,page,status
+HNTAP6,tap,3|4|5|6,1010 carbon steel; 304 stainless steel leaf spring,trivalent chromate,1,none,S10,2760,labelled
+SHNTAP6,tap,3|4|5|6,304 stainless steel; 304 stainless steel leaf spring,none,1,none,S10,2760,labelled
+HNTAJ6,aj,3|4|5|6,1010 carbon steel; 301 stainless steel leaf spring,trivalent chromate,1,none,S10,2761,labelled
+PACK-HNTAJ6,aj,3|4|5|6,1010 carbon steel; 301 stainless steel leaf spring,trivalent chromate,100,none,S10,2761,labelled
+HNTR6,tr,3|4|5|6,1010 carbon steel,trivalent chromate,1,M4x6 set screw (1 pc.; not modeled),S10,2761,labelled
+HNTRSN6,tr,3|4|5|6,316 stainless steel (sintering),none,1,M4x6 set screw (1 pc.; not modeled),S10,2761,labelled
+HNTRZ6,tr,6,1010 carbon steel,trivalent chromate,1,M4x6 set screw (1 pc.; not modeled),S10,2761,labelled
+HNTRP6,trp,6,1010 carbon steel; 304 stainless steel leaf spring,trivalent chromate,1,M4x4 set screw (1 pc.; not modeled),S10,2761,labelled

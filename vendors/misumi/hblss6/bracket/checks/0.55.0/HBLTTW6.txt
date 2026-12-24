@@ -1,0 +1,48 @@
+== HBLTTW6
+PASS      one closed bracket body                                                              spec         1  got          1           [S2 2019 US p.2746]
+PASS      right side face, -X                                                                  spec       -40  got   -40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      left side face, +X                                                                   spec        40  got    40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot tip face, +Y                                                                    spec        85  got    85.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright tip face, +Z                                                                 spec        85  got    85.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot underside, -Z                                                                   spec         0  got     0.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright back, -Y                                                                     spec         0  got     0.0000  +-0.005  [S2 2019 US p.2746]
+PASS      mounting face under the foot at z = 0                                                spec       yes  got        yes           [S2 2019 US p.2746]
+PASS      mounting face behind the upright at y = 0                                            spec       yes  got        yes           [S2 2019 US p.2746]
+PASS      foot thickness: inner face at z = 9                                                  spec       yes  got        yes           [S2 2019 US p.2746]
+PASS      upright thickness: inner face at y = 9                                               spec       yes  got        yes           [S2 2019 US p.2746] drawn as thick as the foot
+PASS      foot hole count                                                                      spec         6  got          6           [S2 2019 US p.2746]
+PASS      foot hole 10 from the right side face, 45 from the upright back: across              spec        10  got    10.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 10 from the right side face, 45 from the upright back: along the leg       spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 40 from the right side face, 45 from the upright back: across              spec        40  got    40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 40 from the right side face, 45 from the upright back: along the leg       spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 70 from the right side face, 45 from the upright back: across              spec        70  got    70.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 70 from the right side face, 45 from the upright back: along the leg       spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 10 from the right side face, 75 from the upright back: across              spec        10  got    10.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 10 from the right side face, 75 from the upright back: along the leg       spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 40 from the right side face, 75 from the upright back: across              spec        40  got    40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 40 from the right side face, 75 from the upright back: along the leg       spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 70 from the right side face, 75 from the upright back: across              spec        70  got    70.0000  +-0.005  [S2 2019 US p.2746]
+PASS      foot hole 70 from the right side face, 75 from the upright back: along the leg       spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole count                                                                   spec         6  got          6           [S2 2019 US p.2746]
+PASS      upright hole 10 from the right side face, 45 from the foot underside: across         spec        10  got    10.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 10 from the right side face, 45 from the foot underside: along the leg  spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 40 from the right side face, 45 from the foot underside: across         spec        40  got    40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 40 from the right side face, 45 from the foot underside: along the leg  spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 70 from the right side face, 45 from the foot underside: across         spec        70  got    70.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 70 from the right side face, 45 from the foot underside: along the leg  spec        45  got    45.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 10 from the right side face, 75 from the foot underside: across         spec        10  got    10.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 10 from the right side face, 75 from the foot underside: along the leg  spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 40 from the right side face, 75 from the foot underside: across         spec        40  got    40.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 40 from the right side face, 75 from the foot underside: along the leg  spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 70 from the right side face, 75 from the foot underside: across         spec        70  got    70.0000  +-0.005  [S2 2019 US p.2746]
+PASS      upright hole 70 from the right side face, 75 from the foot underside: along the leg  spec        75  got    75.0000  +-0.005  [S2 2019 US p.2746]
+PASS      screw boss hole count                                                                spec         1  got          1           [S2 2019 US p.2746]
+PASS      screw boss hole from the upright back                                                spec        12  got    12.0000  +-0.005  [S2 2019 US p.2746]
+PASS      screw boss hole from the foot underside                                              spec        12  got    12.0000  +-0.005  [S2 2019 US p.2746]
+PASS      threads in the part                                                                  spec         0  got          0           [S2 2019 US p.2746]
+GAP       screw boss outside diameter                                                          spec not printed  got          -           [S2 2019 US p.2746] scaled from the drawing; never checked
+GAP       cavity walls                                                                         spec not printed  got          -           [S2 2019 US p.2746] scaled from the drawing; never checked
+GAP       diagonal wall                                                                        spec not printed  got          -           [S2 2019 US p.2746] scaled from the drawing; never checked
+GAP       mass at 2.70 g/cm3                                                                   spec       308  got   295.8064           [S2 2019 US p.2746] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
+GAP       number of holes, counted on the page                                                 spec        13  got          -           [S2 p.2746] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+41/41 passed, 5 declared gaps (GAP rows: shown, not counted)

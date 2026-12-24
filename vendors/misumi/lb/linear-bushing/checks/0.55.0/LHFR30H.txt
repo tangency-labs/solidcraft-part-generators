@@ -1,40 +1,41 @@
 == LHFR30H
-PASS      one closed body           spec         1  got          1           [S10 p.379]
-PASS      first end axial datum     spec         0  got    -0.0000  +-0.005  [S10 p.379]
-PASS      length0                   spec        64  got    64.0000  +-0.3    [S10 p.379]
-PASS      flange_h1                 spec        74  got    74.0000  +-0.005  [S10 p.379]
-PASS      flange_h2                 spec        74  got    74.0000  +-0.005  [S10 p.379]
-PASS      coaxial cylinder count    spec         3  got          3           [S10 p.379]
-PASS      shaft_d                   spec        30  got    30.0000  +-0.005  [S10 p.379]
-PASS      outer_d                   spec     44.99  got    45.0000  +-0.0095 [S10 p.379]
-PASS      flange_h rim diameter     spec        74  got    74.0000  +-0.005  [S10 p.379]
-PASS      mounting hole count       spec         4  got          4           [S10 p.379]
-PASS      hole 1 stepped cylinders  spec         2  got          2           [S10 p.379]
-PASS      mounting_d 1              spec       6.6  got     6.6000  +-0.005  [S10 p.379]
-PASS      counterbore_d 1           spec        11  got    11.0000  +-0.005  [S10 p.379]
-PASS      pitch_d 1                 spec        60  got    60.0000  +-0.005  [S10 p.379]
-PASS      hole axis pattern 1       spec         0  got     0.0000  +-0.005  [S10 p.379]
-PASS      hole 2 stepped cylinders  spec         2  got          2           [S10 p.379]
-PASS      mounting_d 2              spec       6.6  got     6.6000  +-0.005  [S10 p.379]
-PASS      counterbore_d 2           spec        11  got    11.0000  +-0.005  [S10 p.379]
-PASS      pitch_d 2                 spec        60  got    60.0000  +-0.005  [S10 p.379]
-PASS      hole axis pattern 2       spec         0  got     0.0000  +-0.005  [S10 p.379]
-PASS      hole 3 stepped cylinders  spec         2  got          2           [S10 p.379]
-PASS      mounting_d 3              spec       6.6  got     6.6000  +-0.005  [S10 p.379]
-PASS      counterbore_d 3           spec        11  got    11.0000  +-0.005  [S10 p.379]
-PASS      pitch_d 3                 spec        60  got    60.0000  +-0.005  [S10 p.379]
-PASS      hole axis pattern 3       spec         0  got     0.0000  +-0.005  [S10 p.379]
-PASS      hole 4 stepped cylinders  spec         2  got          2           [S10 p.379]
-PASS      mounting_d 4              spec       6.6  got     6.6000  +-0.005  [S10 p.379]
-PASS      counterbore_d 4           spec        11  got    11.0000  +-0.005  [S10 p.379]
-PASS      pitch_d 4                 spec        60  got    60.0000  +-0.005  [S10 p.379]
-PASS      hole axis pattern 4       spec         0  got     0.0000  +-0.005  [S10 p.379]
-PASS      flange_t                  spec        10  got    10.0000  +-0.005  [S10 p.379]
-PASS      counterbore_depth         spec       6.1  got     6.1000  +-0.005  [S10 p.379]
-GAP       eccentricity_max          spec     0.015  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-GAP       perpendicularity_max      spec     0.015  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-GAP       ball_rows                 spec         6  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-GAP       dynamic_n                 spec      1570  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-GAP       static_n                  spec      2740  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-GAP       round_mass_g              spec       470  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
-32/32 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S10 p.379]
+PASS      first end axial datum                 spec         0  got    -0.0000  +-0.005  [S10 p.379]
+PASS      length0                               spec        64  got    64.0000  +-0.3    [S10 p.379]
+PASS      flange_h1                             spec        74  got    74.0000  +-0.005  [S10 p.379]
+PASS      flange_h2                             spec        74  got    74.0000  +-0.005  [S10 p.379]
+PASS      coaxial cylinder count                spec         3  got          3           [S10 p.379]
+PASS      shaft_d                               spec        30  got    30.0000  +-0.005  [S10 p.379]
+PASS      outer_d                               spec     44.99  got    45.0000  +-0.0095 [S10 p.379]
+PASS      flange_h rim diameter                 spec        74  got    74.0000  +-0.005  [S10 p.379]
+PASS      mounting hole count                   spec         4  got          4           [S10 p.379]
+PASS      hole 1 stepped cylinders              spec         2  got          2           [S10 p.379]
+PASS      mounting_d 1                          spec       6.6  got     6.6000  +-0.005  [S10 p.379]
+PASS      counterbore_d 1                       spec        11  got    11.0000  +-0.005  [S10 p.379]
+PASS      pitch_d 1                             spec        60  got    60.0000  +-0.005  [S10 p.379]
+PASS      hole axis pattern 1                   spec         0  got     0.0000  +-0.005  [S10 p.379]
+PASS      hole 2 stepped cylinders              spec         2  got          2           [S10 p.379]
+PASS      mounting_d 2                          spec       6.6  got     6.6000  +-0.005  [S10 p.379]
+PASS      counterbore_d 2                       spec        11  got    11.0000  +-0.005  [S10 p.379]
+PASS      pitch_d 2                             spec        60  got    60.0000  +-0.005  [S10 p.379]
+PASS      hole axis pattern 2                   spec         0  got     0.0000  +-0.005  [S10 p.379]
+PASS      hole 3 stepped cylinders              spec         2  got          2           [S10 p.379]
+PASS      mounting_d 3                          spec       6.6  got     6.6000  +-0.005  [S10 p.379]
+PASS      counterbore_d 3                       spec        11  got    11.0000  +-0.005  [S10 p.379]
+PASS      pitch_d 3                             spec        60  got    60.0000  +-0.005  [S10 p.379]
+PASS      hole axis pattern 3                   spec         0  got     0.0000  +-0.005  [S10 p.379]
+PASS      hole 4 stepped cylinders              spec         2  got          2           [S10 p.379]
+PASS      mounting_d 4                          spec       6.6  got     6.6000  +-0.005  [S10 p.379]
+PASS      counterbore_d 4                       spec        11  got    11.0000  +-0.005  [S10 p.379]
+PASS      pitch_d 4                             spec        60  got    60.0000  +-0.005  [S10 p.379]
+PASS      hole axis pattern 4                   spec         0  got     0.0000  +-0.005  [S10 p.379]
+PASS      flange_t                              spec        10  got    10.0000  +-0.005  [S10 p.379]
+PASS      counterbore_depth                     spec       6.1  got     6.1000  +-0.005  [S10 p.379]
+GAP       eccentricity_max                      spec     0.015  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       perpendicularity_max                  spec     0.015  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       ball_rows                             spec         6  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       dynamic_n                             spec      1570  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       static_n                              spec      2740  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       round_mass_g                          spec       470  got          -           [S10 p.379] DECLARED GAP: Physical accuracy, load capacity and complete bearing mass require physical evidence; no cited density or internal bearing model.
+GAP       number of holes, counted on the page  spec         5  got          -           [S10 p.379] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+32/32 passed, 7 declared gaps (GAP rows: shown, not counted)

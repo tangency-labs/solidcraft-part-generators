@@ -1,0 +1,116 @@
+format = "solidcraft-generator/2"
+id = "sfrhp-shaft"
+name = "MISUMI rotary shafts with one stepped end"
+license = "CC0-1.0"
+model = "sfrhp-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NSFRMHP", "SFRMHP", "PSFRMHP", "SSFRMHP", "NSFRMGP", "SFRMGP", "PSFRMGP", "SSFRMGP", "NSFRHP", "SFRHP", "PSFRHP", "SSFRHP", "NSFRP", "SFRP", "PSFRP", "SSFRP", "HFRP"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 7, escape = "[0-9.]" }
+step_l_code = { type = "text", min = 1, max = 7, escape = "[0-9.]" }
+step_d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+alt = { type = "text", min = 1, max = 30, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{length_code}\-F{step_l_code}\-P{step_d_code}[\-{alt}]'
+
+[[template]]    # a hyphen is missing or the code is not complete: refused, with the code it stands for when there is one
+pattern = '{part_type}{joined}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."8"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."10"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."12"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."13"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."15"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."16"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."17"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."18"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."20"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."22"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."25"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."30"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."35"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."40"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"
+
+[rows."50"]
+source = "S1"
+page = "2019 US pp.870-871"
+status = "needs_review"
+note = "Printed D, wrench flats and slit cam groove; L, F and P come from the code"

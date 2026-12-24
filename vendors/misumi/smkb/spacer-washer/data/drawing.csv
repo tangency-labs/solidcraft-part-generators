@@ -1,0 +1,24 @@
+key,value,meaning,source,page,status
+tasc_D_upper,0,"upper deviation of D, TASC",S1,2321,labelled
+tasc_D_lower,-0.2,"lower deviation of D, TASC",S1,2321,labelled
+tasc_V_upper,0.3,"upper deviation of V, TASC",S1,2321,labelled
+tasc_V_lower,0.1,"lower deviation of V, TASC",S1,2321,labelled
+hollow_chamfer,0.5,"2-C0.5 on the outer and on the bore edges, hollow collars",S1,2321,labelled
+hollow_L_tol,0.2,"L plus and minus, hollow collars",S1,2321,labelled
+lkc_L_tol,0.05,"L plus and minus with LKC",S1,2321,labelled
+wl_D_upper,0,"upper deviation of D, slotted washers",S1,2320,labelled
+wl_D_lower,-0.2,"lower deviation of D, slotted washers",S1,2320,labelled
+wl_W_upper,0.3,"upper deviation of W",S1,2320,labelled
+wl_W_lower,0.1,"lower deviation of W",S1,2320,labelled
+wl_D1_upper,0,"upper deviation of D1",S1,2320,labelled
+wl_D1_lower,-0.1,"lower deviation of D1",S1,2320,labelled
+wl_T_tol,0.1,"T plus and minus, slotted washers",S1,2320,labelled
+wl_pilot_h,3,"pilot height, beyond T",S1,2320,labelled
+wl_pilot_h_tol,0.1,"pilot height plus and minus",S1,2320,labelled
+wl_chamfer,0.5,"2-C0.5, slotted washers",S1,2320,labelled
+kwsA_tol,0.3,"D and V plus and minus, shape A",S1,2320,labelled
+kws_D_upper,0,"upper deviation of D, shapes B D E",S1,2320,labelled
+kws_D_lower,-0.2,"lower deviation of D, shapes B D E",S1,2320,labelled
+kws_V_upper,0.3,"upper deviation of V, shapes B C",S1,2320,labelled
+kws_V_lower,0.1,"lower deviation of V, shapes B C",S1,2320,labelled
+kws_T_tol,0.1,"T plus and minus, KWS",S1,2320,labelled

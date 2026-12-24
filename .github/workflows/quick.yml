@@ -3,8 +3,8 @@ name: quick
 # design's model built from its recipe with one SolidCraft release and uploaded as a workflow artifact, so a reviewer can open
 # exactly the design a user would insert (models are never committed). The full spec check across every supported SolidCraft
 # release is not run on pull requests: a generator change arrives with its checks/<version>/ results already committed (run on
-# our own build machines; tools/lint and tools/build-index refuse a generator without them), and generator.yml runs the whole
-# matrix on main every night.
+# our own build machines; tools/lint and tools/build-index refuse a generator without them), and every night
+# generator.yml checks the changed generators and a seventh of the others on main.
 on:
   pull_request:
   workflow_dispatch:

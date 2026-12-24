@@ -1,0 +1,41 @@
+id = "misumi.wfspring.round-wire-spring"
+name = "MISUMI WF, WL, WT and WM round wire compression springs, outside diameter selectable"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WF13-60"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Compression spring", "Coil spring", "Round wire spring", "WF spring", "WL spring", "WT spring", "WM spring"]
+keywords = ["spring", "compression spring", "coil spring", "spring steel", "round wire", "outside diameter"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "spring"
+generator  = "wfspring-coil"
+pattern    = '^(?P<type>WF|WL|WT|WM)(?P<rest>\d{1,2}-\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["WF13-60", "WT13-60", "WL2-5", "WM27-100"]
+negative_examples = ["WF13", "WF13-60-LKC", "UL16-80", "WR13-60"]
+
+[inputs]
+part_type = { choices = ["WF", "WL", "WT", "WM"] }
+
+[guarantee]
+not_guaranteed = [
+  "The number of turns and the pitch are not printed. The turns drawn are appearance: printed solid length / d, less 1 for a length printed with an asterisk. The pages call the solid length a reference value that varies with the lot, so the real turns and pitch can differ. The check shows the turns and never counts them as a pass.",
+  "The figures show closed ends, but no dimension is printed for them. They are not modeled: the spring is one open helix with one pitch from end to end, so its ends are open wire and not flat seats.",
+  "The pages say that both ends of WT and WM springs with an asterisk are not ground. For WF and WL they print the asterisk without an explanation. No grinding is modeled on any size.",
+  "The pages print no hand; the figures look right-hand. A right-hand coil is drawn (appearance, approximate).",
+  "D, d and L are drawn at their printed nominal values. The tolerances of D (0/-0.5 to D 10, 0/-0.8 from D 12) and of L (+/-1.5 to L 50; from L 55 +/-2.5 for WF and WL, +/-2 for WT and WM) are not modeled. A real spring is never larger than D.",
+  "WL with D 5: the D cell of this block is blank on p.2530. It is read as 5 from its place between D 4 and D 6 and from the spring constant table of the same page, which lists D 5 for WL.",
+  "WF5-40 and WM5-50 are drawn with the wire diameter the page prints (0.55 and 0.9 mm), but in both rows d, the solid length and the spring constant do not fit together as they do in the neighboring rows. One of the printed values may be a misprint.",
+  "Spring constant, load, allowable deflection, solid length, material and the printed operation frequency are stated or left out and are never checked. The catalog prints no weight."
+]

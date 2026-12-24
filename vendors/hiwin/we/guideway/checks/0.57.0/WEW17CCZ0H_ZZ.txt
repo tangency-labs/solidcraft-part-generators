@@ -87,4 +87,5 @@ GAP       block kg                                                  spec      0.
 GAP       L maximum                                                 spec      55.6  got          -           [S1 G99TE24-2410 printed p.69] DECLARED GAP: screw head projection not modeled
 GAP       bottom seals                                              spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width                     spec         -  got          -           [S1 G99TE24-2410 printed p.74] DECLARED GAP: drawn-only; simplified to printed envelope
-84/84 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec        10  got         10           [S1 p.74] the page shows 12, 2 of them not modeled: block only: 6 mounting holes plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image
+85/85 passed, 4 declared gaps (GAP rows: shown, not counted)

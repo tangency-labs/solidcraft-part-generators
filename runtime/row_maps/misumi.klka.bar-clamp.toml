@@ -1,0 +1,74 @@
+# Row names are the printed D. `suppress:` cells switch the bores and threads of M and the second screw; tests/test_misumi_klka.py compares them
+# with M and S. The groove is scaled from the drawing (data/arm-drawn.csv); the test works it out again.
+[[rows]]
+designs = ["arm"]
+match = "(?P<size>30|35)"
+data = "arm-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["KLKA{D}-{P_list*}"]
+[rows.join.groove]
+data = "arm-groove.csv"
+key = "{D}"
+find = "{size}"
+[rows.values]
+bore_d = "D"
+arm_d = "D1"
+shoulder_x = "A"
+head_b = "B"
+tail_e = "E"
+screw_h = "H"
+screw_y = "S / 2"
+clear_d = "d"
+sink_d = "d1"
+sink_z = "Z"
+slit_w = "W"
+groove_w = "groove.groove_w"
+groove_depth = "groove.groove_depth"
+
+[[rows]]
+designs = ["arm"]
+match = "(?P<size>8|10|12|15|20|25)"
+data = "arm-sizes.csv"
+key = "{D}"
+find = "{size}"
+codes = ["KLKA{D}-{P_list*}"]
+[rows.join.groove]
+data = "arm-groove.csv"
+key = "{D}"
+find = "{size}"
+[rows.values]
+bore_d = "D"
+arm_d = "D1"
+shoulder_x = "A"
+head_b = "B"
+tail_e = "E"
+screw_h = "H"
+clear_d = "d"
+sink_d = "d1"
+sink_z = "Z"
+slit_w = "W"
+groove_w = "groove.groove_w"
+groove_depth = "groove.groove_depth"
+[rows.unchecked]
+screw_y = "0: one screw on the arm axis, S is a dash; compared by tests/test_misumi_klka.py"
+
+[[rows]]
+designs = ["bar"]
+data = "bar-sizes.csv"
+key = "{D}"
+codes = ["BCLB{D}-{L_list*}"]
+[rows.values]
+bore_d = "D"
+bar_d = "D1"
+shoulder_x = "G"
+head_b = "B"
+front_e = "E"
+edge_c = "C"
+screw_x = "H"
+clear_d = "d"
+sink_d = "d1"
+sink_z = "Z"
+slit_end = "J"
+slit_w = "slit"
+bar_c = "rod_c"

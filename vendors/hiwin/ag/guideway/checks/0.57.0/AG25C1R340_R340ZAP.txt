@@ -204,4 +204,5 @@ PASS      Block 1 Y carriage G                                         spec     
 PASS      Block 1 Y carriage nipple seat                               spec       128  got   128.0000  +-0.005  [S210 p.210]
 PASS      Block 1 Y carriage nipple height                             spec        30  got    30.0000  +-0.005  [S210 p.210]
 PASS      unique body names                                            spec         5  got          5           [S203 p.203]
-199/199 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted), 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec        34  got         34           [S210 p.210] the page shows 36, 2 of them not modeled: 1 X rail(s) x 6 and 1 Y rail(s) x 6 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 1 cross block(s) x 8 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)
+200/200 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted), 2 declared gaps (GAP rows: shown, not counted)

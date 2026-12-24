@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "mc01-straight-clamp"
+name = "MISUMI MC04 LS toggle clamps, long arm, straight base"
+license = "CC0-1.0"
+model = "mc01-straight-clamp.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MC04"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+
+[[template]]
+pattern = '{part_type}-{no_code}LS'
+
+[rows."MC04-1LS"]
+source = "S2"
+page = "2019 US p.1790"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/straight.csv, column scaled"
+
+[rows."MC04-2LS"]
+source = "S2"
+page = "2019 US p.1790"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/straight.csv, column scaled"
+
+[rows."MC04-3LS"]
+source = "S2"
+page = "2019 US p.1790"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/straight.csv, column scaled"
+
+[rows."MC04-4LS"]
+source = "S2"
+page = "2019 US p.1790"
+status = "needs_review"
+note = "Printed sizes of the drawing; drawing readings are named in data/straight.csv, column scaled"

@@ -134,4 +134,5 @@ PASS      bolt cap H 4                             spec       1.2  got     1.200
 PASS      bolt cap position 4                      spec       180  got   180.0000  +-0.005  [S4 p.85 Eq.2.4]
 PASS      bolt cap transverse center 4             spec         0  got    -0.0000  +-0.005  [S4 p.82 table 2-4-9; seated on rail mounting axis]
 PASS      bolt cap seat 4                          spec        10  got    10.0000  +-0.005  [S4 p.82 table 2-4-9; flush with the rail top]
-133/133 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec        12  got         12           [S4 p.88] one rail with 5 mounting holes (L 200, P 40, E 20, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 2): 2 lube bores (one per end cap, under nipple and plug); the end seal around the nipple, not drawn as a hole, splits off one more piece per block in the hole list
+134/134 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,31 @@
+== PCW16-15-75
+PASS      closed bodies                                   spec         1  got          1           [S1 2019 US p.1721]
+PASS      left end at x = 0                               spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      -Y long side at y = 0                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      mounting face at z = 0                          spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      L length                                        spec      74.8  got    74.8000  +-0.100001 [S1 2019 US p.1721] printed limits 74.7 to 74.9 mm
+PASS      A width                                         spec      15.8  got    15.8000  +-0.100001 [S1 2019 US p.1721] printed limits 15.7 to 15.9 mm
+PASS      T thickness                                     spec        15  got    15.0000  +-0.050001 [S1 2019 US p.1721] printed limits 14.95 to 15.05 mm
+PASS      upright bores: two holes and two counterbores   spec         4  got          4           [S1 2019 US p.1721]
+PASS      d through hole 6.6: two of them                 spec         2  got          2           [S1 2019 US p.1721]
+PASS      d1 counterbore 11: two of them                  spec         2  got          2           [S1 2019 US p.1721]
+PASS      X left end to the hole center                   spec         9  got     9.0000  +-0.002  [S1 2019 US p.1721]
+PASS      Y +Y long side to the left hole center          spec         8  got     8.0000  +-0.002  [S1 2019 US p.1721]
+PASS      X right end to the hole center                  spec         9  got     9.0000  +-0.002  [S1 2019 US p.1721]
+PASS      Y +Y long side to the right hole center         spec         8  got     8.0000  +-0.002  [S1 2019 US p.1721]
+PASS      X left end to the counterbore center            spec         9  got     9.0000  +-0.002  [S1 2019 US p.1721]
+PASS      Y +Y long side to the left counterbore center   spec         8  got     8.0000  +-0.002  [S1 2019 US p.1721]
+PASS      X right end to the counterbore center           spec         9  got     9.0000  +-0.002  [S1 2019 US p.1721]
+PASS      Y +Y long side to the right counterbore center  spec         8  got     8.0000  +-0.002  [S1 2019 US p.1721]
+PASS      two counterbore floors that face the work face  spec         2  got          2           [S1 2019 US p.1721]
+PASS      h work face to counterbore floor                spec         7  got     7.0000  +-0.002  [S1 2019 US p.1721]
+PASS      counterbores open on the work face (+Z)         spec       yes  got        yes           [S1 2019 US p.1721]
+PASS      through holes open on the mounting face (-Z)    spec       yes  got        yes           [S1 2019 US p.1721]
+PASS      four rounds                                     spec         4  got          4           [S1 2019 US p.1721]
+PASS      R1 or less on the -Y edge of the work face      spec       0.5  got     1.0000  +-0.500001 [S1 2019 US p.1721] any round up to R1; R1 is drawn
+PASS      R1 or less on the +Y edge of the work face      spec       0.5  got     1.0000  +-0.500001 [S1 2019 US p.1721] any round up to R1; R1 is drawn
+PASS      R1 or less on the left edge of the work face    spec       0.5  got     1.0000  +-0.500001 [S1 2019 US p.1721] any round up to R1; R1 is drawn
+PASS      R1 or less on the right edge of the work face   spec       0.5  got     1.0000  +-0.500001 [S1 2019 US p.1721] any round up to R1; R1 is drawn
+GAP       hardness, surface roughness and material        spec   no size  got          -           [S1 2019 US p.1721] DECLARED GAP: not geometry; never checked
+GAP       number of holes, counted on the page            spec         2  got          -           [S1 p.1721] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

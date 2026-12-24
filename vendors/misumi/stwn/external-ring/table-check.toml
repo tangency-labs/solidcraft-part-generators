@@ -1,0 +1,375 @@
+# The two tables of the right page (p.2459). Merged cells are bounded by the painted cell lines.
+
+[[table]]
+csv = "data/small.csv"
+source = "S1"
+page = 2459
+pdf_page = 1
+key_template = "{no}"
+row_filter = { type = "STWN" }
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [612, 236, 1108, 545]
+header_y = [528, 545]
+body_y = [484, 526]
+key_x = [664, 676]
+shared_distance = 200
+merged_columns = ["t", "b", "a", "d0", "m", "n", "t_tol"]
+anchors = ["+0.04", "0.06", "0.10"]
+[table.header_bands]
+"+0.04" = [518, 520]
+"0.06" = [486, 488]
+"0.10" = [508, 509]
+[table.header_x]
+t_tol = [774, 775.5]
+[table.rules.t_tol]
+strip_prefix = ["±"]
+[table.columns]
+"d3" = "d3"
+"t" = "t"
+"b" = "b"
+"a" = "a"
+"d0" = "d0"
+"d4" = "d4"
+"d1" = "d1"
+"d2" = "d2"
+"m" = "m"
+"n" = "n"
+"t_tol" = "Tolerance"
+
+[[table]]
+csv = "data/small.csv"
+source = "S1"
+page = 2459
+pdf_page = 1
+key_template = "{no}"
+row_filter = { type = "STWS" }
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [612, 236, 1108, 545]
+header_y = [528, 545]
+body_y = [449, 484]
+key_x = [664, 676]
+shared_distance = 200
+merged_columns = ["t", "b", "a", "d0", "m", "n", "t_tol", "d3_tol", "d2_tol"]
+anchors = ["0.10"]
+[table.header_bands]
+"0.10" = [469, 470.5]
+[table.header_x]
+d3_tol = [713, 715]
+t_tol = [774, 775.5]
+d2_tol = [985, 988]
+[table.rules.t_tol]
+strip_prefix = ["±"]
+[table.rules.d3_tol]
+strip_prefix = ["±"]
+[table.rules.d2_tol]
+strip_prefix = ["±"]
+[table.columns]
+"d3" = "d3"
+"t" = "t"
+"b" = "b"
+"a" = "a"
+"d0" = "d0"
+"d4" = "d4"
+"d1" = "d1"
+"d2" = "d2"
+"m" = "m"
+"n" = "n"
+"t_tol" = "Tolerance"
+"d3_tol" = "Tolerance"
+"d2_tol" = "Tolerance"
+
+[[table]]
+csv = "data/large.csv"
+source = "S1"
+page = 2459
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [612, 236, 1108, 545]
+header_y = [528, 545]
+body_y = [240, 449]
+key_x = [660, 680]
+shared_distance = 200
+merged_columns = ["t", "b", "a", "d0", "m", "n", "t_tol", "d3_tol"]
+anchors = ["0.21", "+0.14"]
+[table.header_bands]
+"0.21" = [330, 332]
+"+0.14" = [348, 350]
+[table.header_x]
+d3_tol = [713, 715]
+t_tol = [774, 775.5]
+[table.rules.t_tol]
+strip_prefix = ["±"]
+[table.rules.d3_tol]
+strip_prefix = ["±"]
+[table.columns]
+"d3" = "d3"
+"t" = "t"
+"b" = "b"
+"a" = "a"
+"d0" = "d0"
+"d4" = "d4"
+"d1" = "d1"
+"d2" = "d2"
+"m" = "m"
+"n" = "n"
+"t_tol" = "Tolerance"
+"d3_tol" = "Tolerance"
+
+[[table]]
+csv = "data/ering.csv"
+source = "S1"
+page = 2459
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [612, 60, 1108, 156]
+header_y = [134, 150]
+body_y = [62, 133]
+key_x = [660, 680]
+shared_distance = 200
+merged_columns = ["t", "m", "n", "t_tol", "D_tol"]
+anchors = ["0.09", "0.25", "0.075", "0.05"]
+[table.header_bands]
+"0.09" = [112, 113.5]
+"0.25" = [112, 113.5]
+"0.075" = [94, 96]
+"0.05" = [123, 124]
+[table.header_x]
+t_tol = [881, 882.5]
+D_tol = [769, 770]
+[table.rules.t_tol]
+strip_prefix = ["±"]
+[table.rules.D_tol]
+strip_prefix = ["±"]
+[table.columns]
+"d" = "d"
+"D" = "D"
+"H" = "H"
+"t" = "t"
+"m" = "m"
+"n" = "n"
+"d2" = "d^2"
+"d1_over" = "More than"
+"d1_to" = "or Less"
+"t_tol" = "Tolerance"
+"D_tol" = "Tolerance"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "key"
+reason = "the row key and its two parts"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "no"
+reason = "the row key and its two parts"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "type"
+reason = "the row key and its two parts"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "d2_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/large.csv"
+column = "m_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/small.csv"
+column = "m_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "d_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "H_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "d2_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/ering.csv"
+column = "m_tol"
+reason = "tolerance of two printed lines; not modeled, pinned in tests/test_misumi_stwn.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "finish"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes_text"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "printed in the type tables beside the drawings, or a list of the size keys"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "rule"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "scaled from the drawings, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "name"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "applies_to"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "value"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "note"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "source"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "page"
+reason = "appearance, not printed"
+
+[[unchecked]]
+csv = "data/appearance.csv"
+column = "status"
+reason = "appearance, not printed"

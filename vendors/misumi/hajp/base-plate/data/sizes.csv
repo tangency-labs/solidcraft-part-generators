@@ -1,0 +1,16 @@
+key,family,no,design,A,B,T,M1,M2,D,L1,L2,L3,L4,L5,L6,L7,L8,L9,mass,corner,source,page,status
+HAJP-5,HAJP,5,hajp-foot,75,,6,12,,5.5,8,30,27,,43,,,,,0.24,5.5,S1,2921,published
+HAJP-6,HAJP,6,hajp-foot,75,,6,12,,7,13,25,31,,43,,,,,0.24,7,S1,2921,published
+HAJP-8,HAJP,8,hajp-foot,100,,9,16,,9,20,45,25,,60,,,,,0.65,14,S1,2921,published
+HAJPC-5,HAJPC,5,hajp-foot-caster,135,75,6,12,,5.5,8,30,87,27,43,122,60,,,0.45,5.5,S1,2921,published
+HAJPC-2525,HAJPC,2525,hajp-foot-caster,135,75,6,12,,5.5,10.5,30,87,27,43,122,60,,,0.45,5.5,S1,2921,published
+HAJPC-54040,HAJPC,54040,hajp-corner-groups,100,125,9,16,6,5.5,8,20,20,107,82,11,10,36,54,0.82,,S1,2921,published
+HAJPC-6,HAJPC,6,hajp-foot-caster,135,75,6,12,,7,13,25,87,31,43,122,60,,,0.44,9,S1,2921,published
+HAJPC-8,HAJPC,8,hajp-foot-caster-8,166,125,9,16,6,9,20,45,86,45,60,120,61,36,54,1.03,14,S1,2921,published
+HAJPC-5050,HAJPC,5050,hajp-corner-groups,166,125,9,16,6,7,10,60,20,65,106,10,10,36,54,1.03,,S1,2921,published
+HAJPC-6060,HAJPC,6060,hajp-counterbored,125,,9,16,6,7,12,12,30,,98,17,8,36,54,1.03,,S1,2921,published
+HAJPC-8080,HAJPC,8080,hajp-ten-hole,150,,12,20,8,9,15,15,40,,115,9.5,9.5,63,63,2,,S1,2921,published
+HAJPC-9090,HAJPC,9090,hajp-ten-hole,165,,12,20,8,9,15,15,45,,130,14,14,63,63,2.5,,S1,2921,published
+HAJPD-5,HAJPD,5,hajp-diagonal,184,50,6,6,,5.5,154,20,10,40,56,112,11,28,25,0.53,,S1,2921,published
+HAJPD-6,HAJPD,6,hajp-diagonal,237,74,9,8,,7,193,30,20,50,55,129,16,42,37,0.9,,S1,2921,published
+HAJPD-8,HAJPD,8,hajp-diagonal,250,82,12,8,,9,193,40,20,55,55,144,20,42,41,2.1,,S1,2921,published

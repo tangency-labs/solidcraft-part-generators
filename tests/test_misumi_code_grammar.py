@@ -86,9 +86,19 @@ class Grammar(unittest.TestCase):
                 ('misumi.abg.angular-housing', 'ABGC7005R-100', 'ABGC7005-R-100'),
                 ('misumi.abg.angular-housing', 'ABGC7005-R100', 'ABGC7005-R-100'),
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
+                ('misumi.wfspring.round-wire-spring', 'WF1360', 'WF13-60'),
+
+                ('misumi.jba.locating-bushing', 'JBA1210', 'JBA12-10'),
+                ('misumi.jba.locating-bushing', 'JBHF12-P6.00L12.0', 'JBHF12-P6.00-L12.0'),
                 ('misumi.sntrc.nut', 'NTFL610', 'NTFL6-10'),
+                ('misumi.pcwn.clamp-plate', 'PCWN5020-100', 'PCWN50-20-100'),
+                ('misumi.pcwn.clamp-plate', 'CPWC50-275', 'CPWC50-2-75'),
+                ('misumi.pcwn.clamp-plate', 'SGKA12100', 'SGKA12-100'),
                 ('misumi.sntrc.nut', 'FRNT8-3010', 'FRNT8-30-10'),
                 ('misumi.clbu.bearing-spacer', 'CLBU10-17-26.3LKC', 'CLBU10-17-26.3-LKC'),
+                ('misumi.sfrhp.stepped-rotary-shaft', 'SFRHP25-200F25-P15', 'SFRHP25-200-F25-P15'),
+
+                ('misumi.hnfjn.compact-mounts', 'HFDANK6SET', 'HFDANK6-SET'),
                 ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
                 ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
                 ('misumi.afbd.idler', 'AFDF2640W', 'AFDF26-40W'),
@@ -96,6 +106,7 @@ class Grammar(unittest.TestCase):
                 ('misumi.fxca.cantilever-shaft', 'FXCA1212-F15-G6', 'FXCA12-12-F15-G6'),
 
                 ('misumi.tbc.belt-clamp', 'TBCSXL025', 'TBCS-XL025'),
+                ('misumi.kbyk.post-clamp', 'KBYMS15250', 'KBYMS15-250'),
 
                 ('misumi.agtf.toothed-idler', 'AGTFW30-GT20605', 'AGTFW30-GT2060-5'),
                 ('misumi.agtf.toothed-idler', 'AGTFW30GT2060-5', 'AGTFW30-GT2060-5'),
@@ -123,9 +134,13 @@ class Grammar(unittest.TestCase):
 
                 ('misumi.bssc.ball-screw', 'BSSC1004200', 'BSSC1004-200'),
                 ('misumi.bssc.ball-screw', 'BSSCK0802-200-F10P4.5', 'BSSCK0802-200-F10-P4.5'),
+                ('misumi.sseb.miniature-guide', 'SSEB10275', 'SSEB10-275'),
+                ('misumi.sseb.miniature-guide', 'SSE2BSL16-450MC', 'SSE2BSL16-450-MC'),
                 ('misumi.sselb.miniature-guide', 'SSELB10275', 'SSELB10-275'),
                 ('misumi.sselb.miniature-guide', 'SSELBMX10-275', 'SSELB-MX10-275'),
                 ('misumi.sselb.miniature-guide', 'SSEL2BL16-450MC', 'SSEL2BL16-450-MC'),
+                ('misumi.sp25b.sprocket', 'SP25B16N-10', 'SP25B16-N-10'),
+                ('misumi.sp25b.sprocket', 'SSP35B17-S11', 'SSP35B17-S-11'),
                 ('misumi.ofb.oil-free-bushing', 'MPTZ1020', 'MPTZ10-20'),
                 ('misumi.ofb.oil-free-bushing', 'MPBZ20A9', 'MPBZ20A-9'),
                 ('misumi.sfr.rotary-shaft', 'SFR560', 'SFR5-60'),
@@ -160,6 +175,11 @@ class Grammar(unittest.TestCase):
         for loose, meant in (('PLNM20', 'PLN20'), ('PLNY08', 'PLNY8'), ('PLN-Y8', 'PLNY8'), ('PLNY20X1.0', 'PLNY20')):
             with self.subTest(code=loose):
                 self.answers('misumi.pln.precision-lock-nut', loose, f'{loose}: did you mean {meant}?')
+
+    def test_a_mold_bearing_code_without_its_hyphen_is_answered(self):
+        for loose, meant in (('UMBBR2565', 'UMBBR25-65'), ('SUMBBR3X12', 'SUMBBR3-12'), ('UMSWR8-030', 'UMSWR8-30')):
+            with self.subTest(code=loose):
+                self.answers('misumi.umbbr.mold-bearing', loose, f'{loose}: did you mean {meant}?')
 
     def test_no_code_is_suggested_when_none_is_one_hyphen_away(self):
         for generator, code in (('misumi.hnt.nut', 'HNTT69'), ('misumi.hblfs.bracket', 'HBLFS6X'), ('misumi.scs.collar', 'SCS999'),

@@ -1,0 +1,3 @@
+key,D_tol,B_tol,meaning,source,page,status
+A,0.1,0.2,shape A: the bearing is as wide as the tire,S1,1170,labelled
+B,0.3,0.5,"shape B: the bearing is narrower than the tire (B1 less than B) and centered in it",S1,1170,labelled

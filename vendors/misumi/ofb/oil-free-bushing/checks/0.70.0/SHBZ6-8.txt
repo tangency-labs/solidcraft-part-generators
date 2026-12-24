@@ -1,0 +1,20 @@
+== SHBZ6-8
+PASS      one closed bushing                     spec         1  got          1           [S449 2019 US p.449]
+PASS      L overall length                       spec       7.8  got     7.8000  +-0.1    [S449 2019 US p.449] Printed limits 7.7 to 7.9 mm.
+PASS      concentric axial surface count         spec       >=2  got          2           [S449 2019 US p.449]
+PASS      d bore diameter                        spec     6.016  got     6.0160  +-0.006  [S449 2019 US p.449] Printed limits 6.01 to 6.022 mm.
+PASS      D barrel diameter                      spec     10.01  got    10.0105  +-0.0045 [S449 2019 US p.449] Printed limits 10.006 to 10.015 mm.
+PASS      N radial wall                          spec     1.997  got     1.9973  +-0.00525 [S449 2019 US p.449] Reference wall interval propagated from printed diameter fits.
+PASS      bore end rounds (2) left radial        spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      bore end rounds (2) left axial         spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      quarter round tangent agreement left   spec         0  got     0.0000  +-0.005  [S449 2019 US p.449]
+PASS      bore end rounds (2) right radial       spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      bore end rounds (2) right axial        spec      1.25  got     1.2500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      quarter round tangent agreement right  spec         0  got     0.0000  +-0.005  [S449 2019 US p.449]
+PASS      outside end chamfer radial             spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      outside end chamfer axial              spec       0.4  got     0.4000  +-0.1    [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      outside chamfer angle                  spec        45  got    45.0000  +-0.005  [S449 2019 US p.449]
+PASS      inlet guide axial length               spec      1.75  got     1.7500  +-0.75   [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      inlet guide angle                      spec        15  got    15.0000  +-0.005  [S449 2019 US p.449] Measured from end-specific tangent circles.
+PASS      number of holes, counted on the page   spec         1  got          1           [S449 p.449] one shaft bore; graphite plugs fill their pockets
+18/18 passed

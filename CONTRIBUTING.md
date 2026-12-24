@@ -163,12 +163,19 @@ for no data value. It also lists the rows no code of `codes.txt` builds, each wi
 `tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.70.0.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.71.0.
+Each night `tools/nightly-plan` chooses the generators: those that changed since the last nightly that passed (their own files, or shared
+code their spec check runs), plus the seventh of the others whose turn it is that day. A night that failed, was canceled or did not
+start is made up for by the next one. When `main` has not moved since a pass, the generated-files and held-part jobs are skipped and only
+the rotation runs. The summary of the **plan** job names every generator that is not checked, with the day it is next due, and every
+skipped job with its reason. The generators are split into jobs of about two hours each; when a job takes much longer, raise the
+seconds per code in `runtime/nightly.py`.
 A hand run checks every generator unless its `generators` input names folders
 (`gh workflow run generator.yml --ref <branch> -f generators="vendors/hiwin/crg/guideway"`); then
 import its records with `tools/take-records --only <id>`.
 Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
-`spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
+`spec-checks-sc-<version>`, or `spec-checks-sc-<version>-part<n>` when there are several jobs per version. An artifact holds only the
+generators its job checked, and a code that could not be built has no record in it. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
 and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
 check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
 it does not mean that a code failed the spec check.

@@ -1,0 +1,4 @@
+key,plate_t,bar_l,bar_w,total,stem_w,half,chamfer,hole_d,bar_end,bar_side,bar_pitch,stem_side,stem_cross,stem_end,stem_pitch,source,page,status
+HPTTS8,3.2,100,28,90,28,50,5,9,10,14,,,,10,30,S1,2830,labelled
+SHPTTS8,3,100,28,90,28,50,5,9,10,14,,,,10,30,S1,2830,labelled
+HPTTD8-45,3.2,225,88,180,88,,5,9,21.5,21.5,45,21.5,45,19,45,S1,2830,labelled

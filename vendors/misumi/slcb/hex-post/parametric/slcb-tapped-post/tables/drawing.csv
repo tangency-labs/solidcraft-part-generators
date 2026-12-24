@@ -1,0 +1,7 @@
+key,value
+tap_factor,2
+altered_factor,3
+root_max,1
+l_step,0.5
+lkc_step,0.1
+lvc_l_max,200

@@ -1,0 +1,230 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HBLBL5",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "25",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "14",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "height",
+    "expression": "20",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_d",
+    "expression": "9.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_x",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_z",
+    "expression": "10",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lower_wall",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Block bracket"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "length",
+    "width": "width",
+    "height": "height",
+    "corner": [
+     0,
+     "-(width/2)",
+     0
+    ],
+    "operation": "new",
+    "name": "Block",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bore_d",
+    "height": "length-wall+1",
+    "base": [
+     -1,
+     0,
+     "bore_z"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "HorizontalBore",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "length+2",
+    "base": [
+     -1,
+     0,
+     "bore_z"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "HorizontalHole",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bore_d",
+    "height": "height-lower_wall+1",
+    "base": [
+     "bore_x",
+     0,
+     "lower_wall"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "VerticalBore",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "height+2",
+    "base": [
+     "bore_x",
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "VerticalHole",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "length",
+     "width",
+     "height",
+     "bore_d",
+     "hole_d",
+     "bore_x",
+     "bore_z",
+     "wall",
+     "lower_wall"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLBL5",
+    "values": {
+     "param:length": "25",
+     "param:width": "14",
+     "param:height": "20",
+     "param:bore_d": "9.5",
+     "param:hole_d": "5.5",
+     "param:bore_x": "10",
+     "param:bore_z": "10",
+     "param:wall": "3",
+     "param:lower_wall": "3"
+    }
+   }
+  }
+ ]
+}

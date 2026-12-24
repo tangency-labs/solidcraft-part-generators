@@ -206,4 +206,5 @@ PASS      Block 1 T1                                                        spec
 PASS      Block 2 T1                                                        spec        13  got    13.0000  +-0.005  [S15 p.59 table (3) EGW-SB/CB]
 GAP       Block mass kg (model steel volume mm3 shown)                      spec      1.45  got 195649.3428           [S15 p.59 table (3) EGW-SB/CB Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
 GAP       Block 2 mass kg (model steel volume mm3 shown)                    spec      1.45  got 195649.3428           [S15 p.59 table (3) EGW-SB/CB Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-204/204 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                              spec        29  got          -           [S15 p.59] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+204/204 passed, 4 declared gaps (GAP rows: shown, not counted)

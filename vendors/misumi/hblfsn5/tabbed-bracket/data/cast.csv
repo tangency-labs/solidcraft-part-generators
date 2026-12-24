@@ -1,0 +1,10 @@
+key,width,leg_y,leg_z,foot_t,up_t_printed,hole_d,hole_x,foot_at1,foot_at2,up_at1,up_at2,tab_h,cover_at,source,page,status
+HBLFSNF5,20,20,30,4.5,4.5,5.2,0,10,,18,,1,12,S1,2692,labelled
+HBLFSN5,20,30,30,4.5,,5.3,0,10,18,18,,1,12,S1,2692,labelled
+HBLFSN5-4,20,30,30,4.5,,4.2,0,10,18,18,,1,12,S1,2692,labelled
+HBLFSNK5,20,30,30,4.5,,5.2,0,10,18,18,,1,12,S1,2693,labelled
+HBLFSNE5,20,30,30,4.5,,5.2,0,10,18,18,,1,12,S1,2693,labelled
+HBLFSSW5,20,38,45,5,,5.2,0,10,30,22,37,0.8,12,S2,2694,labelled
+HBLFSD5,40,30,30,4.5,,5.2,10,10,18,18,,1,12,S2,2694,labelled
+HBLFSDK5,40,30,30,4.5,,5.2,10,10,18,18,,1,12,S2,2694,labelled
+HBLFSDW5,40,38,45,5,,5.2,10,10,30,22,37,0.8,12,S2,2695,labelled

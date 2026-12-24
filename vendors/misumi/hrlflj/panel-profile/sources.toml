@@ -1,0 +1,104 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: Slide Rails for Aluminum Extrusions / Slide Rail Connectors / Slide Spacers; PVC Sheets / Sheet Holders"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2910.pdf"
+pages = "2910 (left page of the PDF) and 2911 (right page, the sheet holders HRLCS)"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalog 2019 US: Sliding Door Units; Sliding Door Extrusions / Slide Rails & Spacers / Mounting Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2980.pdf"
+pages = "2980 (left page of the PDF) and 2981 (right page, the extrusions and the aluminum slide rail)"
+
+[[dimension]]
+id = 1
+item = "HRLFLJ2 and HRLFLJ3: width 18 and 26, height 25, wall 2, panel groove 6, base 7, bottom slot 3, connector cavity 3; length 50 to 2000 mm in 1 mm; material and mass"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2910, Resin Slide Rails"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 2
+item = "HRLCN5, 6, 8: head 13 x 2.5, height 10, 12.5, 16, stem 1, 2, 2, bottom width 5, 7, 9; length, material, mass"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2910, Slide Rail Connectors"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 3
+item = "HRLSP: 6 x 12, wall 1, 2000 mm only; HRLSP-SET is a set of 30"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2910, Slide Spacers"
+status = "published"
+note = "data/profiles.csv; p.2981 prints the same drawing and length."
+
+[[dimension]]
+id = 4
+item = "HRLCS5, 6, 8: head width 13, 13, 14, head end 2, height 7.2, 9.7, 13.2, stem 1.5, 1.7, 1.7, bottom width 5, 7, 8.8; length, material, mass"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2911, Sheet Holders"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 5
+item = "HFHRF5-2020, HFHRF6-3030, HFHRT6-3030: widths, heights, walls, grooves, ribs, floors, slots, bore, corner radii; length 50 to 4000 mm in 0.5 mm, mass, sectional area, material"
+value = ""
+source = ["S2"]
+source_text = "drawing labels and printed table"
+page = "2981, Aluminum Extrusions for Sliding Door"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 6
+item = "HRLFL: section, radii R0.5 and R1; length 50 to 3000 mm in 1 mm, mass, sectional area, material"
+value = ""
+source = ["S2"]
+source_text = "drawing labels and printed table"
+page = "2981, Slide Rails"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 7
+item = "End tapping LTP, RTP, TPW for HFHRF and HFHRT: M5 depth 15 (HFHRF5), M8 depth 24 (HFHRF6, HFHRT6)"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2981, Part Number Alterations"
+status = "published"
+note = "data/profiles.csv"
+
+[[dimension]]
+id = 8
+item = "Every vertex of the sections: printed dimensions as printed; the rest (lips, webs, slot cavities, barbs, notches, diagonals, rib heights, spacer rounds) read from the vector outline of the same figure at its own scale against its printed lengths, the smallest result, rounded down to 0.1 mm"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing"
+page = "2910, 2911 and 2981"
+status = "approximate"
+note = "data/outline.csv, the sizes listed in data/scaled.csv. HRLCS8 draws 9.0 where 8.8 is printed, so its widths are scaled by 8.8/9.0."
+
+[[dimension]]
+id = 9
+item = "Which end is left: the pages are third angle, so the section as drawn is the view from the left end of the side view; drawing right is -Y"
+value = ""
+source = ["S2"]
+source_text = "drawing, third angle: the side view right of the HRLFL section shows the slot face, with the 8 mouth about its axis"
+page = "2981, Slide Rails"
+status = "derived"
+note = "data/outline.csv; decides which end LTP and RTP tap"

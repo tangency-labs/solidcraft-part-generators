@@ -1,0 +1,9 @@
+== LMU16
+PASS      one closed bushing body                            spec         1  got          1           [S1 2019 US p.375]
+PASS      D outside diameter (Y)                             spec        28  got    28.0000  +-0.005  [S1 2019 US p.375]
+PASS      D outside diameter (Z)                             spec        28  got    28.0000  +-0.005  [S1 2019 US p.375]
+PASS      L length                                           spec        37  got    37.0000  +-0.005  [S1 2019 US p.375]
+PASS      dr bore (shaft diameter)                           spec        16  got    16.0000  +-0.005  [S1 2019 US p.375] smallest cylinder
+GAP       balls, retainer, seals and retaining ring grooves  spec not modeled  got          -           [S1 2019 US p.375] appearance, approximate; never checked
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.375] one shaft bore; balls and seals add no holes
+6/6 passed, 1 declared gap (GAP rows: shown, not counted)

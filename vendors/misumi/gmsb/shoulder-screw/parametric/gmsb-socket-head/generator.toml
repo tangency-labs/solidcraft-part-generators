@@ -1,0 +1,270 @@
+format = "solidcraft-generator/2"
+id = "gmsb-socket-head"
+name = "MISUMI shoulder bolts and low head shoulder screws, hex socket head"
+license = "CC0-1.0"
+model = "gmsb-socket-head.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["GMSB", "SGMSB", "MSBH", "SHMSB", "GDMSB", "GDSMSB", "HDMSB", "HDSMSB", "LMSB", "LSMSB", "LMSBG", "LSMSBG", "LMSBH", "LSMSBH", "FMSB", "FSMSB", "FMSBG", "FSMSBG", "FMSBH", "FSMSBH"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."GMSB-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GMSB D4"
+
+[rows."GMSB-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GMSB D5"
+
+[rows."GMSB-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GMSB D6"
+
+[rows."GMSB-8"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GMSB D8"
+
+[rows."GMSB-10"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GMSB D10"
+
+[rows."GDMSB-4-3"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D4 with M3"
+
+[rows."GDMSB-4-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D4 with M4"
+
+[rows."GDMSB-4.5-3"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D4.5 with M3"
+
+[rows."GDMSB-4.5-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D4.5 with M4"
+
+[rows."GDMSB-5-3"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5 with M3"
+
+[rows."GDMSB-5-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5 with M4"
+
+[rows."GDMSB-5-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5 with M5"
+
+[rows."GDMSB-5.5-3"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5.5 with M3"
+
+[rows."GDMSB-5.5-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5.5 with M4"
+
+[rows."GDMSB-5.5-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D5.5 with M5"
+
+[rows."GDMSB-6-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6 with M4"
+
+[rows."GDMSB-6-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6 with M5"
+
+[rows."GDMSB-6-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6 with M6"
+
+[rows."GDMSB-6.5-4"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6.5 with M4"
+
+[rows."GDMSB-6.5-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6.5 with M5"
+
+[rows."GDMSB-6.5-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D6.5 with M6"
+
+[rows."GDMSB-8-5"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D8 with M5"
+
+[rows."GDMSB-8-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D8 with M6"
+
+[rows."GDMSB-8-8"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D8 with M8"
+
+[rows."GDMSB-10-6"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D10 with M6"
+
+[rows."GDMSB-10-8"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D10 with M8"
+
+[rows."GDMSB-10-10"]
+source = "S1"
+page = "2019 US p.2414"
+status = "needs_review"
+note = "Printed sizes of GDMSB D10 with M10"
+
+[rows."LMSB-4"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D4"
+
+[rows."LMSB-4.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D4.5"
+
+[rows."LMSB-5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D5"
+
+[rows."LMSB-5.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D5.5"
+
+[rows."LMSB-6"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D6"
+
+[rows."LMSB-6.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D6.5"
+
+[rows."LMSB-8"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D8"
+
+[rows."LMSB-10"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of LMSB D10"
+
+[rows."FMSB-4"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D4"
+
+[rows."FMSB-4.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D4.5"
+
+[rows."FMSB-5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D5"
+
+[rows."FMSB-5.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D5.5"
+
+[rows."FMSB-6"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D6"
+
+[rows."FMSB-6.5"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D6.5"
+
+[rows."FMSB-8"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D8"
+
+[rows."FMSB-10"]
+source = "S1"
+page = "2019 US p.2415"
+status = "needs_review"
+note = "Printed sizes of FMSB D10"

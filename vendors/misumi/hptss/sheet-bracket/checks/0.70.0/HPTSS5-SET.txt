@@ -1,0 +1,22 @@
+== HPTSS5-SET
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2706]
+PASS      back at z                                            spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2706]
+PASS      T plate thickness, front at z                        spec       2.3  got     2.3000  +-0.005  [S1 2019 US p.2706]
+PASS      left end                                             spec       -18  got   -18.0000  +-0.005  [S1 2019 US p.2706]
+PASS      right end                                            spec        18  got    18.0000  +-0.005  [S1 2019 US p.2706]
+PASS      lower long edge                                      spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2706]
+PASS      upper long edge                                      spec         9  got     9.0000  +-0.005  [S1 2019 US p.2706]
+PASS      4-R1.5 outline corners: count                        spec         4  got          4           [S1 2019 US p.2706]
+PASS      corner round left lower at (-16.5, -7.5)             spec       yes  got        yes           [S1 2019 US p.2706] nearest found (-16.5, -7.5)
+PASS      corner round left upper at (-16.5, 7.5)              spec       yes  got        yes           [S1 2019 US p.2706] nearest found (-16.5, 7.5)
+PASS      corner round right lower at (16.5, -7.5)             spec       yes  got        yes           [S1 2019 US p.2706] nearest found (16.5, -7.5)
+PASS      corner round right upper at (16.5, 7.5)              spec       yes  got        yes           [S1 2019 US p.2706] nearest found (16.5, 7.5)
+PASS      holes: count                                         spec         2  got          2           [S1 2019 US p.2706]
+PASS      hole 1 from the center line                          spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2706]
+PASS      hole 2 from the center line                          spec        10  got    10.0000  +-0.005  [S1 2019 US p.2706]
+PASS      holes in one row                                     spec         1  got          1           [S1 2019 US p.2706]
+GAP       hole row from the long edges                         spec not printed  got          -           [S1 2019 US p.2706] drawn in the middle without a number
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2706]
+GAP       mass                                                 spec      11 g  got          -           [S1 2019 US p.2706] one printed mass for steel and stainless steel, and no density on the page; never checked
+PASS      number of holes, counted on the page                 spec         2  got          2           [S1 p.2706] two round holes in the flat strip
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
