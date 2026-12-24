@@ -1,0 +1,47 @@
+[[rows]]
+designs = ["fxab-standard"]
+data = "standard.csv"
+[rows.join.cut]
+data = "undercut.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+shaft_d = "D"
+mount_d = "M"
+thread_m = "M"
+neck_len = "(cut.g_min + cut.g_max) / 2"
+neck_d = "(cut.f_min + cut.f_max) / 2"
+collar = "H"
+flats_w = "W"
+
+[[rows]]
+designs = ["fxab-stepped"]
+data = "stepped.csv"
+[rows.join.cut]
+data = "undercut.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+shaft_d = "D"
+mount_d = "M"
+thread_m = "M"
+neck_len = "(cut.g_min + cut.g_max) / 2"
+neck_d = "(cut.f_min + cut.f_max) / 2"
+collar = "H"
+flats_w = "W"
+boss = "V"
+
+[[rows]]
+designs = ["fxab-hex"]
+data = "hex.csv"
+[rows.join.cut]
+data = "undercut.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+shaft_d = "D"
+mount_d = "M"
+thread_m = "M"
+neck_len = "(cut.g_min + cut.g_max) / 2"
+neck_d = "(cut.f_min + cut.f_max) / 2"
+af = "B"

@@ -1022,3 +1022,18 @@ the page does not fix the shape). A code that lacks one hyphen is answered with 
 | options | YKC, WSC (not hex), each once | p.915 |
 
 Refused: SET (the ring has no printed dimensions), and every other alteration.
+
+## misumi.fxab.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXAB10-25-F18-MA5` or `PLXNAB12-15-F25-N12-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAB, PFXAB, SFXAB, PHFXAB, FXNAB, PFXNAB, SFXNAB; stepped FXBB, PFXBB, SFXBB; hex LXAB, PLXAB, SLXAB, LXNAB, PLXNAB, SLXNAB | pp.916-917 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), each once | p.917 |
+
+Refused: every other alteration.

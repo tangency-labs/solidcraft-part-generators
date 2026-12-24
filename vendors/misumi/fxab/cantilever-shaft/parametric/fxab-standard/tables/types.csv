@@ -1,0 +1,8 @@
+key,thread,material,surface
+FXAB,fixed,1045 carbon steel or equivalent,black oxide
+PFXAB,fixed,1045 carbon steel or equivalent,electroless nickel plating
+SFXAB,fixed,304 stainless steel,none
+PHFXAB,fixed,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating
+FXNAB,configurable,1045 carbon steel or equivalent,black oxide
+PFXNAB,configurable,1045 carbon steel or equivalent,electroless nickel plating
+SFXNAB,configurable,304 stainless steel,none
