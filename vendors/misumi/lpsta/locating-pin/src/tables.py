@@ -20,6 +20,6 @@ def tables(design):
         out["tips.csv"] = [["key", "e_max", "e_max_mh"]] + [
             [f"{d}-{a}", str(longest_tip(int(d), a, DRAWING["tip_min"])),
              str(longest_tip(int(d), a, TIP_TAPS[d]["size"] + DRAWING["tap_wall"]) if d in TIP_TAPS else 0)] for d in LIMITS for a in ANGLES]
-        out["tip-taps.csv"] = [["key", "thread", "shortest"]] + [
+        out["tip_taps.csv"] = [["key", "thread", "shortest"]] + [
             [k, f"{r['M']}, {r['l2']} mm deep", str(r["l2"] + DRAWING["tap_rest"])] for k, r in TIP_TAPS.items()]
     return out

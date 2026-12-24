@@ -101,7 +101,7 @@ fn tip_problem(size, length, tip, angle, tapping) {
     let depth = units(tip, 1);
     if depth < 5 || depth > last { return outside("E", tip, of, 5, last, 1, "0.1"); }
     if tapping == "" { return ""; }
-    if table("tip-taps", size, "thread") == () {
+    if table("tip_taps", size, "thread") == () {
         let why = "MH is not offered for D " + size;
         why += ": printed for D ";
         return why + table("lists", "MH", "items");
@@ -113,7 +113,7 @@ fn tip_problem(size, length, tip, angle, tapping) {
     }
     of += " with MH";
     if depth > last { return outside("E", tip, of, 5, last, 1, "0.1"); }
-    let shortest = num("tip-taps", size, "shortest");
+    let shortest = num("tip_taps", size, "shortest");
     if units(length, 1) + depth < 10 * shortest {
         let why = "MH needs L + E of " + shortest.to_string();
         return why + " mm or more for D " + size;
@@ -191,7 +191,7 @@ fn resolve(fields) {
     if read[5] != "" {
         order += "-MH";
         row += "-MH";
-        tip_tap = table("tip-taps", size, "thread");
+        tip_tap = table("tip_taps", size, "thread");
     }
     let number = whole(typ, order);
     let desc = "MISUMI " + number + " straight locating pin, tapered tip, 2019 US catalog p.1612.";
