@@ -132,8 +132,8 @@ fn hole_text(typ, size) {
     let cb = " counterbored d1 " + cell("sizes", size, "d1") + " x " + cell("sizes", size, "h");
     cb += " deep, d2 " + cell("sizes", size, "d2") + " mm";
     if typ == "SGRA" { return "Four holes" + cb + ", from the back"; }
-    let thread = cell("sizes", size, "M");
-    "Four M" + thread + " threads from the front, 2 x M deep; two holes" + cb + ", from the groove floor"
+    let screw = cell("sizes", size, "M");
+    "Four M" + screw + " threads from the front, 2 x M deep; two holes" + cb + ", from the groove floor"
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
