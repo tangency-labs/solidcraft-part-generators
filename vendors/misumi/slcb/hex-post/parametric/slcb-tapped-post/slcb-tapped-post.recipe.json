@@ -1,7 +1,7 @@
 {"commands": [
   {"command": "parameters.add", "params": {"name": "part_type", "expression": "LSBF", "unit": "text", "comment": "Ordering type"}},
-  {"command": "parameters.add", "params": {"name": "rest", "expression": "17-100-M10-N8", "unit": "text", "comment": "Ordering code after the type"}},
-  {"command": "parameters.add", "params": {"name": "b", "expression": "17", "unit": "mm", "comment": "B, across the flats"}},
+  {"command": "parameters.add", "params": {"name": "rest", "expression": "30-100-M10-N8", "unit": "text", "comment": "Ordering code after the type"}},
+  {"command": "parameters.add", "params": {"name": "b", "expression": "30", "unit": "mm", "comment": "B, across the flats"}},
   {"command": "parameters.add", "params": {"name": "length", "expression": "100", "unit": "mm", "comment": "L, end face to end face"}},
   {"command": "parameters.add", "params": {"name": "thread_m", "expression": "10", "unit": "mm", "comment": "M, thread of the left end"}},
   {"command": "parameters.add", "params": {"name": "thread_n", "expression": "8", "unit": "mm", "comment": "N, thread of the right end"}},
@@ -362,7 +362,7 @@
   {"command": "parameters.change", "params": {"name": "thread_n", "expression": "8"}},
   {"command": "parameters.change", "params": {"name": "drill_m", "expression": "8.5"}},
   {"command": "parameters.change", "params": {"name": "drill_n", "expression": "6.8"}},
-  {"command": "parameters.change", "params": {"name": "b", "expression": "17"}},
+  {"command": "parameters.change", "params": {"name": "b", "expression": "30"}},
   {"command": "timeline.suppress", "params": {"feature": "BoreThrough", "suppressed": true}},
   {"command": "timeline.suppress", "params": {"feature": "BoreM", "suppressed": false}},
   {"command": "timeline.suppress", "params": {"feature": "BoreN", "suppressed": false}},

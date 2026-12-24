@@ -332,6 +332,15 @@ class Shape(unittest.TestCase):
         shape[3][0]["end"] -= .5
         self.assertEqual(failures(part, shape), ["stud thread, left: ends at most 1 mm from the hexagon"])
 
+    def test_the_saved_post_takes_every_row(self):
+        """A row is switched to on the B the recipe ends with: a bore wider than that breaks the flats and loses the tapped face."""
+        for design, commands in COMMANDS.items():
+            final = {c["params"]["name"]: c["params"]["expression"] for c in commands if c["command"] in ("parameters.add", "parameters.change")}
+            drills = [float(v) for c in commands if c["command"] == "config.row"
+                      for k, v in c["params"]["values"].items() if k.startswith("param:drill_")]
+            self.assertLess(max(drills, default=0), float(final["b"]), design)
+            self.assertEqual(final["rest"].split("-")[0], final["b"], design)
+
     def test_every_thread_is_picked_on_a_wall_of_its_own_size(self):
         """Replays the recipe: at each solid.thread the picked point lies on the bore or stud that exists there, of that thread's drill."""
         for design, commands in COMMANDS.items():
