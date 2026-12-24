@@ -14,7 +14,7 @@ joined = { type = "text", min = 1, max = 8, escape = "[A-Za-z]" }
 [[template]]
 pattern = '{part_type}{size_code}[\-{length_code}][\-{alt_code}]'
 
-[[template]]    # a hyphen is missing before NR: refused, with the code it stands for
+[[template]]    # a space where the hyphen before NR belongs: refused, with the code it stands for
 pattern = '{part_type}{size_code}\-{length_code}{joined}'
 
 [rows."17"]

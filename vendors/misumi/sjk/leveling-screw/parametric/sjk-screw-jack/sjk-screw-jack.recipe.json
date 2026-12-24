@@ -11,7 +11,7 @@
 {"command": "parameters.add", "params": {"name": "head_h", "expression": "10", "unit": "mm", "comment": "Printed 10: height of the head"}},
 {"command": "parameters.add", "params": {"name": "wrench_d", "expression": "5.8", "unit": "mm", "comment": "Printed diameter 5.8 of the wrench holes in the head"}},
 {"command": "parameters.add", "params": {"name": "wrench_x", "expression": "5", "unit": "mm", "comment": "Measured from the drawing: top face of the head to the centers of its wrench holes"}},
-{"command": "parameters.add", "params": {"name": "nr_d", "expression": "5.8", "unit": "mm", "comment": "Wrench holes in the nut, drawn as large as those in the head"}},
+{"command": "parameters.add", "params": {"name": "nr_d", "expression": "5.8", "unit": "mm", "comment": "Scaled from the NR drawing: wrench holes in the nut"}},
 {"command": "parameters.add", "params": {"name": "nr_x", "expression": "5", "unit": "mm", "comment": "Printed (5): top face of the nut to the centers of its wrench holes"}},
 {"command": "parameters.add", "params": {"name": "nut_h", "expression": "stroke+10", "unit": "mm", "comment": "Printed S+10: height of the nut"}},
 {"command": "parameters.add", "params": {"name": "screw_l", "expression": "stroke+10", "unit": "mm", "comment": "Scaled from the drawing: threaded part below the head"}},

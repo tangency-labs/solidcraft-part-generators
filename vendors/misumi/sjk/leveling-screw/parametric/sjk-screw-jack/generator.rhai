@@ -118,15 +118,46 @@ fn refuse_joined(typ, size, stroke, alt) {      // SJKS24-10NR: the hyphen befor
     head += "-" + stroke;
     refuse("invalid", head + alt + ": did you mean " + head + "-" + alt + "?");
 }
+fn not_a_code(text) { refuse("invalid", "`" + text + "` is not a MISUMI SJK, LVW, LVG, LVB, LLVB and LVN leveling part ordering code"); }
+fn letters(text) {
+    if text == "" { return false; }
+    for c in text.to_upper().split("") { if c != "" && !("ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(c)) { return false; } }
+    true
+}
+fn leading_digits(text) {               // how many digits stand in front
+    let count = 0;
+    for c in text.split("") {
+        if c == "" { continue; }
+        if !digits(c) { return count; }
+        count += 1;
+    }
+    count
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
     let size = fields.size_code.to_string();
+    if !digits(size) { not_a_code(typ + size); }
     let stroke = "";
     if fields.length_code != () { stroke = fields.length_code.to_string(); }
-    if !digits(size) { refuse("invalid", "`" + typ + size + "` is not a MISUMI SJK, LVW, LVG, LVB, LLVB and LVN leveling part ordering code"); }
-    if fields.joined != () { refuse_joined(typ, size, stroke, fields.joined.to_upper()); }
     let alt = "";
-    if fields.alt_code != () { alt = fields.alt_code.to_upper(); }
+    if fields.alt_code != () { alt = fields.alt_code.to_string().to_upper(); }
+    if fields.joined != () {
+        let tail = fields.joined.to_string().to_upper();
+        if digits(stroke) && letters(tail) { refuse_joined(typ, size, stroke, tail); }
+        if digits(tail) { tail = "." + tail; }      // 12.5: the point was read as a separator
+        not_a_code(typ + size + "-" + stroke.to_upper() + tail);
+    }
+    let whole = typ + size;
+    if stroke != "" { whole += "-" + stroke.to_upper(); }
+    if alt != "" { whole += "-" + alt; }
+    if alt != "" && (!letters(alt) || !digits(stroke)) { not_a_code(whole); }
+    if stroke != "" && !digits(stroke) {     // a text field takes letters too: 10NR lacks its hyphen, NR alone lacks the stroke
+        let count = leading_digits(stroke);
+        alt = stroke.sub_string(count).to_upper();
+        stroke = stroke.sub_string(0, count);
+        if !letters(alt) { not_a_code(whole); }
+        if stroke != "" { refuse_joined(typ, size, stroke, alt); }
+    }
     let wrong = problem(typ, size, stroke, alt);
     if wrong != "" { refuse("invalid", wrong); }
 

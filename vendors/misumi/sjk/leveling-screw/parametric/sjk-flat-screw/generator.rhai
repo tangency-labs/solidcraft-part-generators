@@ -132,6 +132,10 @@ fn resolve(fields) {
     let length = "";
     if fields.length_code != () { length = fields.length_code.to_string(); }
     if !digits(size) { refuse("invalid", "`" + typ + size + "` is not a MISUMI SJK, LVW, LVG, LVB, LLVB and LVN leveling part ordering code"); }
+    for c in length.split("") {              // a text field takes letters too: LVW12-20NR is no code of this page
+        if c == "" || c == "." || digits(c) { continue; }
+        refuse("invalid", "`" + typ + size + "-" + length.to_upper() + "` is not a MISUMI SJK, LVW, LVG, LVB, LLVB and LVN leveling part ordering code");
+    }
     let wrong = problem(typ, size, length);
     if wrong != "" { refuse("invalid", wrong); }
 
