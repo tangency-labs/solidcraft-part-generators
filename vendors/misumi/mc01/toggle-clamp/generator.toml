@@ -18,12 +18,32 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "mc01-flange-clamp"
 generator  = "mc01-flange-clamp"
-pattern    = '^(?P<type>MC01(?=-(?:S?[1-4]|2B|10)$)|MC01H(?=-[34]$)|MC04(?=-(?:S?[678]|9)$))-(?P<no>S?[0-9]{1,2}B?)$'
+pattern    = '^(?P<type>MC01)-(?P<no>S?[1-4]|2B|10)$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", no_code = "{no}" }
-examples          = ["MC01-4", "MC01H-3", "MC04-S8"]
-negative_examples = ["MC01-5", "MC01H-S3", "MC04-2LS"]
+examples          = ["MC01-4", "MC01-S3", "MC01-10"]
+negative_examples = ["MC01-5", "MC01-S2B", "MC01-S10"]
+
+[[declares.matches]]
+id         = "mc01-high-arm-clamp"
+generator  = "mc01-flange-clamp"
+pattern    = '^(?P<type>MC01H)-(?P<no>[34])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC01H-3", "MC01H-4"]
+negative_examples = ["MC01H-S3", "MC01H-2"]
+
+[[declares.matches]]
+id         = "mc01-vertical-clamp"
+generator  = "mc01-flange-clamp"
+pattern    = '^(?P<type>MC04)-(?P<no>S?[678]|9)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", no_code = "{no}" }
+examples          = ["MC04-S8", "MC04-9"]
+negative_examples = ["MC04-2LS", "MC04-S9"]
 
 [[declares.matches]]
 id         = "mc01-straight-clamp"

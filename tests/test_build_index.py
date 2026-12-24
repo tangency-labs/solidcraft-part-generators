@@ -1,5 +1,5 @@
 """tools/build-index on a temporary repository holding small generator folders. No SolidCraft needed."""
-import json, tempfile, unittest
+import json, re, tempfile, tomllib, unittest
 from pathlib import Path
 import toolrepo
 from toolrepo import run_tool, write
@@ -276,6 +276,19 @@ class BuildIndex(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "index/catalog.json").read_text()),
                          {"schema": 1, "generators": []})
         self.assertEqual(self.run_("--check").stdout, "index/catalog.json and README.md generator table are up to date\n")
+
+
+class RepoPatterns(unittest.TestCase):
+    """Every match pattern in the repo must run in an engine without lookaround and backreferences."""
+
+    BANNED = re.compile(r"\(\?(?:[=!]|<[=!]|P=)|\\[1-9]|\\k<")
+
+    def test_no_pattern_uses_lookaround_or_backreference(self):
+        files = sorted((Path(__file__).resolve().parent.parent / "vendors").glob("*/*/*/generator.toml"))
+        self.assertGreater(len(files), 50)
+        bad = [f"{f.parent.name}: {m['id']}" for f in files
+               for m in tomllib.loads(f.read_text()).get("declares", {}).get("matches", []) if self.BANNED.search(m["pattern"])]
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":
