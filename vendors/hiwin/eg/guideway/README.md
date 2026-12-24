@@ -31,6 +31,8 @@ printed axis positions are dimension checks. Missing, duplicate or shifted
 port axes fail those checks. CI checks the listed codes and their refused examples. A declared GAP is a value that is shown and not matched.
 No manufacturer CAD or photographs are included. See `not_guaranteed` for what is not checked.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the newest shape
