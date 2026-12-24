@@ -20,4 +20,5 @@ PASS      bore under the thread (tap drill)             spec       6.8  got     
 PASS      one M8 thread                                 spec         1  got          1           [S1 2019 US p.2430]
 PASS      thread from                                   spec         0  got    -0.0000  +-0.01   [S1 2019 US p.2430]
 PASS      thread to                                     spec        30  got    30.0000  +-0.01   [S1 2019 US p.2430]
-21/21 passed
+PASS      number of holes, counted on the page          spec         1  got          1           [S1 p.2430] configurable length hex nut: the threaded bore
+22/22 passed

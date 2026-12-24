@@ -65,4 +65,5 @@ GAP       surface roughness                                             spec  6.
 GAP       material                                                      spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.305] DECLARED GAP: printed, stated or left out, not modeled or not checked
 GAP       surface treatment                                             spec electroless nickel plating  got          -           [S1 2019 US p.305] DECLARED GAP: printed, stated or left out, not modeled or not checked
 GAP       accessories                                                   spec 2 hex socket head cap screws (stainless steel)  got          -           [S1 2019 US p.305] DECLARED GAP: printed, stated or left out, not modeled or not checked
-53/53 passed, 13 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         6  got          6           [S1 p.305] wide split: two base holes, two counterbored cap holes and two tapped holes below; the shaft bore is split into two half walls
+54/54 passed, 13 declared gaps (GAP rows: shown, not counted)

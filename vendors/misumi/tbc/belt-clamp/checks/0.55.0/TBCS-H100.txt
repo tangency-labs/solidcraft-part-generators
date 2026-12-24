@@ -32,4 +32,5 @@ PASS      SupportPlate: d of hole 7                                spec       5.
 PASS      SupportPlate: volume with every hole through             spec   3.7e+04  got 36999.6682  +-3.69997 [S1 2019 US p.1450] derived from the values above; mm3
 GAP       teeth                                                    spec depth h 2.3  got          -           [S1 2019 US p.1450] not modeled: no tooth form is printed; flat at the tooth tips
 GAP       screws, nuts and assembled position                      spec     M5-20  got          -           [S1 2019 US p.1450] not drawn; the plates touch
-31/31 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                     spec        16  got          -           [S1 p.1450] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -14,4 +14,5 @@ PASS      C bore chamfer, far end, axial leg     spec       0.5  got     0.5000 
 PASS      no chamfer on the outside, far end     spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the outside cylinder reaches the end face
 GAP       (Dh) bore diameter at the end face     spec        19  got    19.2000           [S1 2019 US p.1064 and p.1065] DECLARED GAP: a reference dimension in parentheses; it is d plus two 0.5 mm chamfers and leaves out the tolerance of d
 GAP       surface roughness 6.3 on the ends      spec   printed  got          -           [S1 2019 US p.1064] not geometry; never checked
-13/13 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         1  got          1           [S1 p.1064-1065] one through bore
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

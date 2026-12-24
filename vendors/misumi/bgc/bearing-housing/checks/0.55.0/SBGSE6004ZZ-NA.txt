@@ -52,4 +52,5 @@ PASS      Bearing 2: bore at x = 52                                        spec 
 PASS      retaining ring beside the housing (NA)                           spec       yes  got        yes           [S1 2019 US p.971] where it lies is appearance
 GAP       retaining ring: thickness, diameters and opening                 spec not printed  got          -           [S1 2019 US p.971] appearance; never checked
 GAP       balls, cages, shields, seals and edge radii of the bearings      spec not printed  got          -           [S1 2019 US p.971] appearance; never checked
-50/50 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec         8  got          -           [S1 p.971] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+50/50 passed, 4 declared gaps (GAP rows: shown, not counted)

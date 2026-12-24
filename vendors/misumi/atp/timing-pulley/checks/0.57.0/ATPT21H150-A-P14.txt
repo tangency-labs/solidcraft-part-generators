@@ -28,4 +28,5 @@ PASS      x of tapped hole face 2 (W / 2)                                   spec
 PASS      angle between the two tapped holes                                spec       120  got   120.0000  +-0.1    [S1 2019 US p.1360]
 PASS      no keyway                                                         spec         0  got          0           [S1 2019 US p.1360]
 GAP       teeth, flange rim slant, shoulder end, drill of the tapped holes  spec not printed  got          -           [S1 2019 US p.1360] appearance, approximate; never checked
-28/28 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec         3  got          3           [S1 p.1360] shaft bore plus two tapped set screw holes (bore type with tap)
+29/29 passed, 1 declared gap (GAP rows: shown, not counted)

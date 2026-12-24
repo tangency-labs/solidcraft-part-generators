@@ -12,4 +12,5 @@ PASS      H flat depth                               spec       0.5  got     0.5
 PASS      FC distance from the end face to the flat  spec        30  got    30.0000  +-0.005  [S1 2019 US p.855] end face to the flat's first step face
 PASS      G flat length                              spec        30  got    30.0000  +-0.005  [S1 2019 US p.855] first step face to the second, or to the end face when the flat runs off the end
 GAP       end chamfer angle, flat end shape          spec not printed  got          -           [S1 2019 US p.854] appearance, approximate; never checked
-12/12 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page       spec         0  got          -           [S1 p.854-855] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

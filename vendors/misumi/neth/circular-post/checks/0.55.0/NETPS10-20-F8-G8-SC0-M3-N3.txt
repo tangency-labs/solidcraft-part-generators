@@ -22,4 +22,5 @@ PASS      flat at y = -W/2: l1 long                spec         8  got     8.000
 PASS      wrench flat at y = +W/2                  spec       yes  got        yes           [S1 2019 US p.2221]
 PASS      flat at y = +W/2: SC from the left face  spec         0  got     0.0000  +-0.001  [S1 2019 US p.2221]
 PASS      flat at y = +W/2: l1 long                spec         8  got     8.0000  +-0.001  [S1 2019 US p.2221]
-22/22 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec         0  got          -           [S1 p.2220] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

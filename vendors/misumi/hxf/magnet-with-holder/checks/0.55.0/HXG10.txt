@@ -43,4 +43,5 @@ PASS      Pole: volume                                  spec     100.5  got   10
 PASS      no thread                                     spec         0  got          0           [S1 2019 US p.2481]
 GAP       magnetization, N and S marking                spec   printed  got          -           [S1 2019 US p.2481] not modeled
 GAP       tolerances, materials, plating and forces     spec   printed  got          -           [S1 2019 US p.2481] nominal values only
-42/42 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page          spec         2  got          -           [S1 p.2481] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+42/42 passed, 3 declared gaps (GAP rows: shown, not counted)

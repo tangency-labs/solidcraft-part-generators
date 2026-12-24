@@ -85,4 +85,5 @@ PASS      threads in the part                                                   
 GAP       ball groove and return path                                                spec root (8.4)  got          -           [S1 2019 US p.770] a plain cylinder; no groove form is printed
 GAP       printed limits                                                             spec left journal -0.002/-0.01; bearing seat -0.002/-0.008; P 0/-0.009; barrel -0.007/-0.02  got          -           [S1 2019 US p.770] every size is nominal
 GAP       corner radii at the shoulders                                              spec R0.2 or less  got          -           [S1 2019 US p.770] drawn sharp
-79/79 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                       spec         7  got          7           [S1 p.770] nut: screw bore, four flange mounting holes and one tapped oil inlet, plus the bore of the included collar, which the part carries as its own body; screw has none
+80/80 passed, 7 declared gaps (GAP rows: shown, not counted)

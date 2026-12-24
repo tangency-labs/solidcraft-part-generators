@@ -24,4 +24,5 @@ PASS      no wrench flats                                                      s
 PASS      volume                                                               spec      5066  got  5066.3418  +-0.00506634 [derived from the printed values and the measured chamfer] cosmetic thread
 GAP       D g6 limits                                                          spec -0.007 / -0.02  got          -           [S1 2019 US p.276] the model has the nominal diameter
 GAP       d +-0.5, wall thickness deviation, LKC, surface roughness, material  spec   printed  got          -           [S1 2019 US p.276] not geometry of the model; never checked
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         1  got          -           [S1 p.276] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

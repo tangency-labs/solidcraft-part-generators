@@ -1,0 +1,12 @@
+== TBN550MXL-019
+PASS      one closed belt body                  spec         1  got          1           [S1 2019 US p.1434]
+PASS      length starts at x = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      thickness starts at y = 0             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      width starts at z = 0                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      L belt circumference length (X)       spec      1118  got  1117.6000  +-0.005  [S1 2019 US p.1434] straight strip of the printed length
+PASS      H total thickness (Y)                 spec      1.11  got     1.1100  +-0.005  [S1 2019 US p.1434]
+PASS      nominal width (Z)                     spec       4.8  got     4.8000  +-0.005  [S1 2019 US p.1434]
+PASS      length is the printed teeth x pitch   spec       yes  got        yes           [S1 2019 US p.1434] 550 teeth x pitch 2.032
+GAP       teeth, tooth profile and the loop     spec not modeled  got          -           [S1 2019 US p.1434] appearance, approximate; never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.1434-1435] endless toothed belt, no holes
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

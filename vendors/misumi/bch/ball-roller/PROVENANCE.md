@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -57,26 +57,26 @@ Sources hash: `sha256:1477ecfa7799868dd69a4d6c92c1a0c4c74fc9a22d7cf945e0a91d5994
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1018 of 1018 dimension rows match, over 15 codes.
+   - SolidCraft 0.70.0: 1033 of 1033 dimension rows match, over 15 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BCHG24` | - | 18/18 | `checks/0.69.1/BCHG24.txt` |
-   | `BCHO32` | - | 18/18 | `checks/0.69.1/BCHO32.txt` |
-   | `BCHT42` | - | 19/19 | `checks/0.69.1/BCHT42.txt` |
-   | `BCHW20` | - | 17/17 | `checks/0.69.1/BCHW20.txt` |
-   | `BCHW26` | - | 17/17 | `checks/0.69.1/BCHW26.txt` |
-   | `BCHY69` | - | 17/17 | `checks/0.69.1/BCHY69.txt` |
-   | `BCHC40` | - | 20/20 | `checks/0.69.1/BCHC40.txt` |
-   | `BCHE55` | - | 20/20 | `checks/0.69.1/BCHE55.txt` |
-   | `BCHH50` | - | 20/20 | `checks/0.69.1/BCHH50.txt` |
-   | `BUHL200` | - | 78/78 | `checks/0.69.1/BUHL200.txt` |
-   | `BUHL400` | - | 142/142 | `checks/0.69.1/BUHL400.txt` |
-   | `BUHL600` | - | 206/206 | `checks/0.69.1/BUHL600.txt` |
-   | `BUHA200` | - | 78/78 | `checks/0.69.1/BUHA200.txt` |
-   | `BUHA400` | - | 142/142 | `checks/0.69.1/BUHA400.txt` |
-   | `BUHA600` | - | 206/206 | `checks/0.69.1/BUHA600.txt` |
+   | `BCHG24` | - | 19/19 | `checks/0.70.0/BCHG24.txt` |
+   | `BCHO32` | - | 19/19 | `checks/0.70.0/BCHO32.txt` |
+   | `BCHT42` | - | 20/20 | `checks/0.70.0/BCHT42.txt` |
+   | `BCHW20` | - | 18/18 | `checks/0.70.0/BCHW20.txt` |
+   | `BCHW26` | - | 18/18 | `checks/0.70.0/BCHW26.txt` |
+   | `BCHY69` | - | 18/18 | `checks/0.70.0/BCHY69.txt` |
+   | `BCHC40` | - | 21/21 | `checks/0.70.0/BCHC40.txt` |
+   | `BCHE55` | - | 21/21 | `checks/0.70.0/BCHE55.txt` |
+   | `BCHH50` | - | 21/21 | `checks/0.70.0/BCHH50.txt` |
+   | `BUHL200` | - | 79/79 | `checks/0.70.0/BUHL200.txt` |
+   | `BUHL400` | - | 143/143 | `checks/0.70.0/BUHL400.txt` |
+   | `BUHL600` | - | 207/207 | `checks/0.70.0/BUHL600.txt` |
+   | `BUHA200` | - | 79/79 | `checks/0.70.0/BUHA200.txt` |
+   | `BUHA400` | - | 143/143 | `checks/0.70.0/BUHA400.txt` |
+   | `BUHA600` | - | 207/207 | `checks/0.70.0/BUHA600.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 

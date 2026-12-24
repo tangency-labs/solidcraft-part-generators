@@ -15,4 +15,5 @@ PASS      D screw diameter (Y)                             spec         4  got  
 PASS      F left step length                               spec         0  got     0.0000  +-1e-05  [S850 2019 US p.851] 0 where the page draws no left step
 PASS      S right step length                              spec         0  got     0.0000  +-1e-05  [S850 2019 US p.851] 0 where the page draws no right step
 PASS      nut centered on the threaded length              spec       yes  got        yes           [S850 2019 US p.851] its position is not dimensioned; on a short thread it reaches over the journals
-16/16 passed
+GAP       number of holes, counted on the page             spec         5  got          -           [S850 p.850-851] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

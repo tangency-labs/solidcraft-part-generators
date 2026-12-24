@@ -13,4 +13,5 @@ PASS      x of the near face of the body at S                           spec    
 PASS      x of the end of the threaded length, L1 from the body face    spec        40  got    40.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
 GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-12/12 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec         0  got          -           [S1 p.1760-1761] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 3 declared gaps (GAP rows: shown, not counted)

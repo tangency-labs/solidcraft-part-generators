@@ -50,71 +50,71 @@ Sources hash: `sha256:3186bb6759f24eea6ce6bd85db1e08c52c50041ac7789d6aa138fbc7f4
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 2316 of 2316 dimension rows match, over 60 codes.
+   - SolidCraft 0.70.0: 2376 of 2376 dimension rows match, over 60 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SHTBT815` | - | 32/32 | `checks/0.70.0/SHTBT815.txt` |
-   | `SHTBM815` | - | 32/32 | `checks/0.70.0/SHTBM815.txt` |
-   | `SHTBS815` | - | 32/32 | `checks/0.70.0/SHTBS815.txt` |
-   | `SHTBA815` | - | 32/32 | `checks/0.70.0/SHTBA815.txt` |
-   | `SHTBT1020` | - | 32/32 | `checks/0.70.0/SHTBT1020.txt` |
-   | `SHTBM1020` | - | 32/32 | `checks/0.70.0/SHTBM1020.txt` |
-   | `SHTBS1020` | - | 32/32 | `checks/0.70.0/SHTBS1020.txt` |
-   | `SHTBA1020` | - | 32/32 | `checks/0.70.0/SHTBA1020.txt` |
-   | `SHTBT1220` | - | 32/32 | `checks/0.70.0/SHTBT1220.txt` |
-   | `SHTBM1220` | - | 32/32 | `checks/0.70.0/SHTBM1220.txt` |
-   | `SHTBS1220` | - | 32/32 | `checks/0.70.0/SHTBS1220.txt` |
-   | `SHTBA1220` | - | 32/32 | `checks/0.70.0/SHTBA1220.txt` |
-   | `SHTBT1320` | - | 32/32 | `checks/0.70.0/SHTBT1320.txt` |
-   | `SHTBM1320` | - | 32/32 | `checks/0.70.0/SHTBM1320.txt` |
-   | `SHTBS1320` | - | 32/32 | `checks/0.70.0/SHTBS1320.txt` |
-   | `SHTBA1320` | - | 32/32 | `checks/0.70.0/SHTBA1320.txt` |
-   | `SHTBT1625` | - | 32/32 | `checks/0.70.0/SHTBT1625.txt` |
-   | `SHTBM1625` | - | 32/32 | `checks/0.70.0/SHTBM1625.txt` |
-   | `SHTBS1625` | - | 32/32 | `checks/0.70.0/SHTBS1625.txt` |
-   | `SHTBA1625` | - | 32/32 | `checks/0.70.0/SHTBA1625.txt` |
-   | `SHTBT2025` | - | 32/32 | `checks/0.70.0/SHTBT2025.txt` |
-   | `SHTBM2025` | - | 32/32 | `checks/0.70.0/SHTBM2025.txt` |
-   | `SHTBS2025` | - | 32/32 | `checks/0.70.0/SHTBS2025.txt` |
-   | `SHTBA2025` | - | 32/32 | `checks/0.70.0/SHTBA2025.txt` |
-   | `SHTBT2030` | - | 32/32 | `checks/0.70.0/SHTBT2030.txt` |
-   | `SHTBM2030` | - | 32/32 | `checks/0.70.0/SHTBM2030.txt` |
-   | `SHTBS2030` | - | 32/32 | `checks/0.70.0/SHTBS2030.txt` |
-   | `SHTBA2030` | - | 32/32 | `checks/0.70.0/SHTBA2030.txt` |
-   | `SHTBT2530` | - | 32/32 | `checks/0.70.0/SHTBT2530.txt` |
-   | `SHTBM2530` | - | 32/32 | `checks/0.70.0/SHTBM2530.txt` |
-   | `SHTBS2530` | - | 32/32 | `checks/0.70.0/SHTBS2530.txt` |
-   | `SHTBA2530` | - | 32/32 | `checks/0.70.0/SHTBA2530.txt` |
-   | `SHTBT3030` | - | 32/32 | `checks/0.70.0/SHTBT3030.txt` |
-   | `SHTBM3030` | - | 32/32 | `checks/0.70.0/SHTBM3030.txt` |
-   | `SHTBS3030` | - | 32/32 | `checks/0.70.0/SHTBS3030.txt` |
-   | `SHTBA3030` | - | 32/32 | `checks/0.70.0/SHTBA3030.txt` |
-   | `SHTCTN10` | - | 38/38 | `checks/0.70.0/SHTCTN10.txt` |
-   | `SHTCMN10` | - | 38/38 | `checks/0.70.0/SHTCMN10.txt` |
-   | `SHTCTN12` | - | 38/38 | `checks/0.70.0/SHTCTN12.txt` |
-   | `SHTCMN12` | - | 38/38 | `checks/0.70.0/SHTCMN12.txt` |
-   | `SHTCTN16` | - | 38/38 | `checks/0.70.0/SHTCTN16.txt` |
-   | `SHTCMN16` | - | 38/38 | `checks/0.70.0/SHTCMN16.txt` |
-   | `SHTCTN20` | - | 44/44 | `checks/0.70.0/SHTCTN20.txt` |
-   | `SHTCMN20` | - | 44/44 | `checks/0.70.0/SHTCMN20.txt` |
-   | `SHTCTN25` | - | 44/44 | `checks/0.70.0/SHTCTN25.txt` |
-   | `SHTCMN25` | - | 44/44 | `checks/0.70.0/SHTCMN25.txt` |
-   | `SHTCTN30` | - | 44/44 | `checks/0.70.0/SHTCTN30.txt` |
-   | `SHTCMN30` | - | 44/44 | `checks/0.70.0/SHTCMN30.txt` |
-   | `SHTDTN10` | - | 53/53 | `checks/0.70.0/SHTDTN10.txt` |
-   | `SHTDMN10` | - | 53/53 | `checks/0.70.0/SHTDMN10.txt` |
-   | `SHTDTN12` | - | 53/53 | `checks/0.70.0/SHTDTN12.txt` |
-   | `SHTDMN12` | - | 53/53 | `checks/0.70.0/SHTDMN12.txt` |
-   | `SHTDTN16` | - | 53/53 | `checks/0.70.0/SHTDTN16.txt` |
-   | `SHTDMN16` | - | 53/53 | `checks/0.70.0/SHTDMN16.txt` |
-   | `SHTDTN20` | - | 59/59 | `checks/0.70.0/SHTDTN20.txt` |
-   | `SHTDMN20` | - | 59/59 | `checks/0.70.0/SHTDMN20.txt` |
-   | `SHTDTN25` | - | 59/59 | `checks/0.70.0/SHTDTN25.txt` |
-   | `SHTDMN25` | - | 59/59 | `checks/0.70.0/SHTDMN25.txt` |
-   | `SHTDTN30` | - | 59/59 | `checks/0.70.0/SHTDTN30.txt` |
-   | `SHTDMN30` | - | 59/59 | `checks/0.70.0/SHTDMN30.txt` |
+   | `SHTBT815` | - | 33/33 | `checks/0.70.0/SHTBT815.txt` |
+   | `SHTBM815` | - | 33/33 | `checks/0.70.0/SHTBM815.txt` |
+   | `SHTBS815` | - | 33/33 | `checks/0.70.0/SHTBS815.txt` |
+   | `SHTBA815` | - | 33/33 | `checks/0.70.0/SHTBA815.txt` |
+   | `SHTBT1020` | - | 33/33 | `checks/0.70.0/SHTBT1020.txt` |
+   | `SHTBM1020` | - | 33/33 | `checks/0.70.0/SHTBM1020.txt` |
+   | `SHTBS1020` | - | 33/33 | `checks/0.70.0/SHTBS1020.txt` |
+   | `SHTBA1020` | - | 33/33 | `checks/0.70.0/SHTBA1020.txt` |
+   | `SHTBT1220` | - | 33/33 | `checks/0.70.0/SHTBT1220.txt` |
+   | `SHTBM1220` | - | 33/33 | `checks/0.70.0/SHTBM1220.txt` |
+   | `SHTBS1220` | - | 33/33 | `checks/0.70.0/SHTBS1220.txt` |
+   | `SHTBA1220` | - | 33/33 | `checks/0.70.0/SHTBA1220.txt` |
+   | `SHTBT1320` | - | 33/33 | `checks/0.70.0/SHTBT1320.txt` |
+   | `SHTBM1320` | - | 33/33 | `checks/0.70.0/SHTBM1320.txt` |
+   | `SHTBS1320` | - | 33/33 | `checks/0.70.0/SHTBS1320.txt` |
+   | `SHTBA1320` | - | 33/33 | `checks/0.70.0/SHTBA1320.txt` |
+   | `SHTBT1625` | - | 33/33 | `checks/0.70.0/SHTBT1625.txt` |
+   | `SHTBM1625` | - | 33/33 | `checks/0.70.0/SHTBM1625.txt` |
+   | `SHTBS1625` | - | 33/33 | `checks/0.70.0/SHTBS1625.txt` |
+   | `SHTBA1625` | - | 33/33 | `checks/0.70.0/SHTBA1625.txt` |
+   | `SHTBT2025` | - | 33/33 | `checks/0.70.0/SHTBT2025.txt` |
+   | `SHTBM2025` | - | 33/33 | `checks/0.70.0/SHTBM2025.txt` |
+   | `SHTBS2025` | - | 33/33 | `checks/0.70.0/SHTBS2025.txt` |
+   | `SHTBA2025` | - | 33/33 | `checks/0.70.0/SHTBA2025.txt` |
+   | `SHTBT2030` | - | 33/33 | `checks/0.70.0/SHTBT2030.txt` |
+   | `SHTBM2030` | - | 33/33 | `checks/0.70.0/SHTBM2030.txt` |
+   | `SHTBS2030` | - | 33/33 | `checks/0.70.0/SHTBS2030.txt` |
+   | `SHTBA2030` | - | 33/33 | `checks/0.70.0/SHTBA2030.txt` |
+   | `SHTBT2530` | - | 33/33 | `checks/0.70.0/SHTBT2530.txt` |
+   | `SHTBM2530` | - | 33/33 | `checks/0.70.0/SHTBM2530.txt` |
+   | `SHTBS2530` | - | 33/33 | `checks/0.70.0/SHTBS2530.txt` |
+   | `SHTBA2530` | - | 33/33 | `checks/0.70.0/SHTBA2530.txt` |
+   | `SHTBT3030` | - | 33/33 | `checks/0.70.0/SHTBT3030.txt` |
+   | `SHTBM3030` | - | 33/33 | `checks/0.70.0/SHTBM3030.txt` |
+   | `SHTBS3030` | - | 33/33 | `checks/0.70.0/SHTBS3030.txt` |
+   | `SHTBA3030` | - | 33/33 | `checks/0.70.0/SHTBA3030.txt` |
+   | `SHTCTN10` | - | 39/39 | `checks/0.70.0/SHTCTN10.txt` |
+   | `SHTCMN10` | - | 39/39 | `checks/0.70.0/SHTCMN10.txt` |
+   | `SHTCTN12` | - | 39/39 | `checks/0.70.0/SHTCTN12.txt` |
+   | `SHTCMN12` | - | 39/39 | `checks/0.70.0/SHTCMN12.txt` |
+   | `SHTCTN16` | - | 39/39 | `checks/0.70.0/SHTCTN16.txt` |
+   | `SHTCMN16` | - | 39/39 | `checks/0.70.0/SHTCMN16.txt` |
+   | `SHTCTN20` | - | 45/45 | `checks/0.70.0/SHTCTN20.txt` |
+   | `SHTCMN20` | - | 45/45 | `checks/0.70.0/SHTCMN20.txt` |
+   | `SHTCTN25` | - | 45/45 | `checks/0.70.0/SHTCTN25.txt` |
+   | `SHTCMN25` | - | 45/45 | `checks/0.70.0/SHTCMN25.txt` |
+   | `SHTCTN30` | - | 45/45 | `checks/0.70.0/SHTCTN30.txt` |
+   | `SHTCMN30` | - | 45/45 | `checks/0.70.0/SHTCMN30.txt` |
+   | `SHTDTN10` | - | 54/54 | `checks/0.70.0/SHTDTN10.txt` |
+   | `SHTDMN10` | - | 54/54 | `checks/0.70.0/SHTDMN10.txt` |
+   | `SHTDTN12` | - | 54/54 | `checks/0.70.0/SHTDTN12.txt` |
+   | `SHTDMN12` | - | 54/54 | `checks/0.70.0/SHTDMN12.txt` |
+   | `SHTDTN16` | - | 54/54 | `checks/0.70.0/SHTDTN16.txt` |
+   | `SHTDMN16` | - | 54/54 | `checks/0.70.0/SHTDMN16.txt` |
+   | `SHTDTN20` | - | 60/60 | `checks/0.70.0/SHTDTN20.txt` |
+   | `SHTDMN20` | - | 60/60 | `checks/0.70.0/SHTDMN20.txt` |
+   | `SHTDTN25` | - | 60/60 | `checks/0.70.0/SHTDTN25.txt` |
+   | `SHTDMN25` | - | 60/60 | `checks/0.70.0/SHTDMN25.txt` |
+   | `SHTDTN30` | - | 60/60 | `checks/0.70.0/SHTDTN30.txt` |
+   | `SHTDMN30` | - | 60/60 | `checks/0.70.0/SHTDMN30.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

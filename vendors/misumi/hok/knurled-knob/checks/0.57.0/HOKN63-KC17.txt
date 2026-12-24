@@ -22,4 +22,5 @@ PASS      threads in all                                     spec         1  got
 GAP       knurl                                              spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       edge chamfers and rounds                           spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       tap drill diameter                                 spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         2  got          2           [S1 p.3210] keyed bore plus one tap over the keyway (the keyway is not a hole); no handle
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

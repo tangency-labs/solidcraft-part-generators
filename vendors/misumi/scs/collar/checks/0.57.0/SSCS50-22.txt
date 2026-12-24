@@ -1,29 +1,30 @@
 == SSCS50-22
-PASS      D                                  spec     50.03  got    50.0300  +-0.0200001 [US332 2019 US p.332] Printed bounds 50.01 to 50.05 mm
-PASS      B                                  spec        22  got    22.0000  +-0.1    [US332 2019 US p.332] Printed bounds 21.9 to 22.1 mm
-PASS      D1                                 spec        85  got    85.0000  +-0.1    [US332 2019 US p.332] Printed bounds 84.9 to 85.1 mm
-PASS      d                                  spec        11  got    11.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 11.0 to 11.0 mm
-PASS      R                                  spec         9  got     9.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 9.0 to 9.0 mm
-PASS      W                                  spec         3  got     3.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 3.0 to 3.0 mm
-PASS      X                                  spec        32  got    32.0000  +-1e-07  [US332 2019 US p.332] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 32.0 to 32.0 mm
-PASS      Y                                  spec        16  got    16.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 16.0 to 16.0 mm
-PASS      Z                                  spec        28  got    28.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 28.0 to 28.0 mm
-PASS      screw axial position               spec        11  got    11.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 11.0 to 11.0 mm
-PASS      counterbore diameter               spec        18  got    18.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 18.0 to 18.0 mm
-PASS      chamfer outer bottom radial        spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer outer bottom axial         spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer outer top radial           spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer outer top axial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer bore bottom radial         spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer bore bottom axial          spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer bore top radial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      chamfer bore top axial             spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
-PASS      M clamp thread                     spec        10  got    10.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 10.0 to 10.0 mm
-GAP       perpendicularity                   spec      0.02  got          -           [US332 2019 US p.332] DECLARED GAP: Datum-based perpendicularity measurement is not implemented.
-GAP       included clamp screw count         spec   1 count  got          -           [US332 2019 US p.332] DECLARED GAP: Included screws are not modeled.
-GAP       surface roughness, marked faces    spec    6.3 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
-GAP       surface roughness, unmarked faces  spec     25 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
-PASS      inserted closed bodies             spec         1  got          1           [US332 2019 US p.332]
-PASS      slit walls clamp side              spec       yes  got        yes           [US332 2019 US p.332]
-PASS      slit walls relief side             spec       yes  got        yes           [US332 2019 US p.332]
-23/23 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      D                                     spec     50.03  got    50.0300  +-0.0200001 [US332 2019 US p.332] Printed bounds 50.01 to 50.05 mm
+PASS      B                                     spec        22  got    22.0000  +-0.1    [US332 2019 US p.332] Printed bounds 21.9 to 22.1 mm
+PASS      D1                                    spec        85  got    85.0000  +-0.1    [US332 2019 US p.332] Printed bounds 84.9 to 85.1 mm
+PASS      d                                     spec        11  got    11.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 11.0 to 11.0 mm
+PASS      R                                     spec         9  got     9.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 9.0 to 9.0 mm
+PASS      W                                     spec         3  got     3.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 3.0 to 3.0 mm
+PASS      X                                     spec        32  got    32.0000  +-1e-07  [US332 2019 US p.332] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 32.0 to 32.0 mm
+PASS      Y                                     spec        16  got    16.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 16.0 to 16.0 mm
+PASS      Z                                     spec        28  got    28.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 28.0 to 28.0 mm
+PASS      screw axial position                  spec        11  got    11.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 11.0 to 11.0 mm
+PASS      counterbore diameter                  spec        18  got    18.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 18.0 to 18.0 mm
+PASS      chamfer outer bottom radial           spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer bottom axial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top radial              spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top axial               spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom radial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom axial             spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top radial               spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top axial                spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      M clamp thread                        spec        10  got    10.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 10.0 to 10.0 mm
+GAP       perpendicularity                      spec      0.02  got          -           [US332 2019 US p.332] DECLARED GAP: Datum-based perpendicularity measurement is not implemented.
+GAP       included clamp screw count            spec   1 count  got          -           [US332 2019 US p.332] DECLARED GAP: Included screws are not modeled.
+GAP       surface roughness, marked faces       spec    6.3 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
+GAP       surface roughness, unmarked faces     spec     25 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
+PASS      inserted closed bodies                spec         1  got          1           [US332 2019 US p.332]
+PASS      slit walls clamp side                 spec       yes  got        yes           [US332 2019 US p.332]
+PASS      slit walls relief side                spec       yes  got        yes           [US332 2019 US p.332]
+PASS      number of holes, counted on the page  spec         3  got          3           [US332 p.332] shaft bore, plus the clamp screw across the slit as clearance side and tapped side
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

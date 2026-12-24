@@ -36,4 +36,5 @@ PASS      H3                                               spec      15.3  got  
 PASS      G                                                spec        13  got    13.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
 PASS      H2                                               spec        16  got    16.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
 GAP       block mass kg                                    spec      1.24  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
-32/32 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page             spec        10  got         10           [S145 p.145-148] the page shows 12, 2 of them not modeled: block alone: 4 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug
+33/33 passed, 5 declared gaps (GAP rows: shown, not counted)

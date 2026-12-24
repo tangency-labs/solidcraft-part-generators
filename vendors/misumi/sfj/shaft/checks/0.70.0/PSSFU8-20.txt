@@ -1,0 +1,15 @@
+== PSSFU8-20
+PASS      one closed shaft                      spec         1  got          1           [S202 p.202]
+PASS      Y diameter                            spec         8  got     8.0000  +-0.002  [S202 p.202] Manufactured h5 bounds -0.006 to 0 mm; nominal model
+PASS      Z diameter                            spec         8  got     8.0000  +-0.002  [S202 p.202] Manufactured h5 bounds -0.006 to 0 mm; nominal model
+PASS      nominal shaft volume                  spec      1005  got  1005.3096  +-0.00100531 [Derived from D and L, S202 p.202] Numerical integration allowance 1 ppm; end chamfers explicitly omitted.
+PASS      stock datum X                         spec         0  got     0.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Y                         spec        -4  got    -4.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Z                         spec        -4  got    -4.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+GAP       D h5 lower limit                      spec     7.994  got     8.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D h5 upper limit                      spec         8  got     8.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+PASS      L nominal geometry                    spec        20  got    20.0000  +-0.002  [S202 p.202]
+GAP       general L tolerance                   spec        20  got    20.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       end chamfer C maximum                 spec       0.5  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+PASS      number of holes, counted on the page  spec         0  got          0           [S202 p.202-203] straight solid shaft; flats, grooves and keyways only
+9/9 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -15,4 +15,5 @@ GAP       D g6 upper limit                       spec     39.99  got    40.0000 
 PASS      L nominal geometry                     spec       100  got   100.0000  +-0.002  [S202 p.202]
 GAP       general L tolerance                    spec       100  got   100.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
 GAP       end chamfer C maximum                  spec         1  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
-11/11 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         0  got          0           [S202 p.202-203] straight solid shaft; flats, grooves and keyways only
+12/12 passed, 5 declared gaps (GAP rows: shown, not counted)

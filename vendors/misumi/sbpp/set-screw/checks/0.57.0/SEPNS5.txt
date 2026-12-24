@@ -10,4 +10,5 @@ PASS      widest diameter (Z)                         spec       3.9  got     3.
 PASS      t thickness                                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.2410]
 PASS      first end face at x = 0                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2410]
 PASS      C less than the printed limit               spec       yes  got        yes           [S1 2019 US p.2410] measured 0.050000000000000044, printed C<0.1
-11/11 passed
+PASS      number of holes, counted on the page        spec         0  got          0           [S1 p.2410] hex socket only; the soft tip pad fills its pocket, and the crush pads are solid
+12/12 passed

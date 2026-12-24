@@ -73,4 +73,5 @@ GAP       surface roughness                                                    s
 GAP       material                                                             spec 304 stainless steel  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
 GAP       surface treatment                                                    spec none printed  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
 GAP       accessories                                                          spec 2 hex socket head cap screws (stainless steel)  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
-60/60 passed, 14 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         8  got          -           [S1 p.320] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+60/60 passed, 15 declared gaps (GAP rows: shown, not counted)

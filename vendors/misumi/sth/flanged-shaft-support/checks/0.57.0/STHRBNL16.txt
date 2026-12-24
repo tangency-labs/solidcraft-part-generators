@@ -67,4 +67,5 @@ GAP       support material                       spec 1018 carbon steel or equiv
 GAP       support surface                        spec Black oxide  got          -           [S296 p.296] DECLARED GAP: catalog ordering requirement; nominal geometry does not verify material composition or surface treatment.
 PASS      sleeve projection L1-T                 spec        42  got    42.0000  +-0.01   [S296 p.296] Derived from printed length and flange thickness; two 0.005 mm allowances.
 PASS      sleeve end from mounting face L1       spec        48  got    48.0000  +-0.005  [S296 p.296]
-62/62 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         9  got          9           [S294 p.294] long sleeve D16 and up: shaft bore, four flange holes, four set screw holes (two at each of two stations)
+63/63 passed, 6 declared gaps (GAP rows: shown, not counted)

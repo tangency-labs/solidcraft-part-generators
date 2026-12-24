@@ -1,0 +1,16 @@
+== RTWS14
+PASS      one closed body                                               spec         1  got          1           [S1 2019 US p.2460]
+PASS      d3 free outer diameter (X)                                    spec      15.1  got    15.1000  +-0.005  [S1 2019 US p.2460] the free ring, not the groove d2
+PASS      d3/2 outer radius above the center (+Y)                       spec      7.55  got     7.5500  +-0.005  [S1 2019 US p.2460]
+PASS      d3 outer cylinder on the ring axis                            spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      free diameter d3 stands proud of the groove diameter d2       spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      t thickness                                                   spec         1  got     1.0000  +-0.005  [S1 2019 US p.2460]
+PASS      b radial width opposite the opening (inner diameter d3 - 2b)  spec       yes  got        yes           [S1 2019 US p.2460] printed as approximate
+PASS      d0 ear holes                                                  spec         2  got          2           [S1 2019 US p.2460] d0 is printed as a minimum and modeled at it
+PASS      ear holes at the opening side (-Y), one left and one right    spec       yes  got        yes           [S1 2019 US p.2460]
+PASS      a radial width of the ears                                    spec       3.6  got     3.6000  +-0.005  [S1 2019 US p.2460] printed as approximate
+PASS      opening at -Y (the ring does not reach -d3/2)                 spec       yes  got        yes           [S1 2019 US p.2460]
+GAP       width of the opening                                          spec not printed  got          -           [S1 2019 US p.2460] scaled from the drawing (data/scaled.csv); never checked
+GAP       ear outline, hole position and taper of the band              spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
+PASS      number of holes, counted on the page                          spec         3  got          3           [S1 p.2460] internal retaining ring: the two lug holes, plus the round inner opening, which goes more than half way around
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

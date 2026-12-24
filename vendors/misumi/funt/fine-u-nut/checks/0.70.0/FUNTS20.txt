@@ -1,0 +1,32 @@
+== FUNTS20
+PASS      one closed nut                              spec         1  got          1           [S1 2019 US p.1061]
+PASS      seat face at x = 0                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      H overall height                            spec       7.7  got     7.7000  +-0.002  [S1 2019 US p.1061] seat face to the end of the clamp; printed +-0.5
+PASS      D outer diameter                            spec        32  got    32.0000  +-0.002  [S1 2019 US p.1061] printed 0/-0.5
+PASS      M nominal thread hole (M20 x 1.0)           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1061] plain hole at the printed thread size
+PASS      D1 seat face diameter                       spec        26  got    26.0000  +-0.002  [S1 2019 US p.1061] printed 0/-0.5
+PASS      the thread hole opens in the seat face      spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      30 degree chamfer, seat side                spec        30  got    30.0000  +-0.05   [S1 2019 US p.1061] degrees from the plane of the seat face, D1 to D
+PASS      h height of the main body                   spec         6  got     6.0000  +-0.002  [S1 2019 US p.1061] seat face to the step where the clamp starts
+PASS      the thread hole runs through the main body  spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      slots at 90 degrees                         spec         4  got          4           [S1 2019 US p.1061]
+PASS      T slot depth, +Y                            spec       1.8  got     1.8000  +-0.002  [S1 2019 US p.1061] from the crown of D to the slot bottom
+PASS      S slot width, +Y                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.1061] printed +-0.2
+PASS      the slot runs through the main body, +Y     spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      T slot depth, -Y                            spec       1.8  got     1.8000  +-0.002  [S1 2019 US p.1061] from the crown of D to the slot bottom
+PASS      S slot width, -Y                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.1061] printed +-0.2
+PASS      the slot runs through the main body, -Y     spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      T slot depth, +Z                            spec       1.8  got     1.8000  +-0.002  [S1 2019 US p.1061] from the crown of D to the slot bottom
+PASS      S slot width, +Z                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.1061] printed +-0.2
+PASS      the slot runs through the main body, +Z     spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      T slot depth, -Z                            spec       1.8  got     1.8000  +-0.002  [S1 2019 US p.1061] from the crown of D to the slot bottom
+PASS      S slot width, -Z                            spec         4  got     4.0000  +-0.002  [S1 2019 US p.1061] printed +-0.2
+PASS      the slot runs through the main body, -Z     spec       yes  got        yes           [S1 2019 US p.1061]
+PASS      d across the slot bottoms, Y                spec      28.4  got    28.4000  +-0.002  [S1 2019 US p.1061] printed 0/-0.5
+PASS      d across the slot bottoms, Z                spec      28.4  got    28.4000  +-0.002  [S1 2019 US p.1061] printed 0/-0.5
+GAP       clamp outer diameter                        spec        26  got    26.0000           [S1 2019 US p.1061] DECLARED GAP: drawn equal to D1 without a size (appearance, approximate)
+GAP       clamp opening                               spec        22  got    22.0000           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
+GAP       friction ring thickness                     spec    0.5667  got     0.5667           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
+GAP       perpendicularity of the seat face           spec  0.05 max  got          -           [S1 2019 US p.1061] a manufacturing tolerance; never checked
+PASS      number of holes, counted on the page        spec         1  got          1           [S1 p.1061] one threaded bore through nut body, clamp and friction ring, which the part draws as one body; the side notches are slots
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

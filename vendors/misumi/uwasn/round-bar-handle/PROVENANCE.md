@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -56,60 +56,60 @@ Sources hash: `sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af6
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1354 of 1354 dimension rows match, over 49 codes.
+   - SolidCraft 0.70.0: 1403 of 1403 dimension rows match, over 49 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `UGFN40` | - | 20/20 | `checks/0.69.1/UGFN40.txt` |
-   | `UGFN53` | - | 20/20 | `checks/0.69.1/UGFN53.txt` |
-   | `UGFN70` | - | 20/20 | `checks/0.69.1/UGFN70.txt` |
-   | `UWASN110` | - | 17/17 | `checks/0.69.1/UWASN110.txt` |
-   | `UWASN120` | - | 17/17 | `checks/0.69.1/UWASN120.txt` |
-   | `UWASN125` | - | 17/17 | `checks/0.69.1/UWASN125.txt` |
-   | `UWASN160` | - | 17/17 | `checks/0.69.1/UWASN160.txt` |
-   | `UWASN200` | - | 17/17 | `checks/0.69.1/UWASN200.txt` |
-   | `UWASN250` | - | 17/17 | `checks/0.69.1/UWASN250.txt` |
-   | `UWASNB110` | - | 17/17 | `checks/0.69.1/UWASNB110.txt` |
-   | `UWASNB120` | - | 17/17 | `checks/0.69.1/UWASNB120.txt` |
-   | `UWASNB125` | - | 17/17 | `checks/0.69.1/UWASNB125.txt` |
-   | `UWASNB160` | - | 17/17 | `checks/0.69.1/UWASNB160.txt` |
-   | `UWASNB200` | - | 17/17 | `checks/0.69.1/UWASNB200.txt` |
-   | `UWASNB250` | - | 17/17 | `checks/0.69.1/UWASNB250.txt` |
-   | `UWANSS110` | - | 17/17 | `checks/0.69.1/UWANSS110.txt` |
-   | `UWANSS120` | - | 17/17 | `checks/0.69.1/UWANSS120.txt` |
-   | `UWANSS125` | - | 17/17 | `checks/0.69.1/UWANSS125.txt` |
-   | `UWANSS160` | - | 17/17 | `checks/0.69.1/UWANSS160.txt` |
-   | `UWANSS200` | - | 17/17 | `checks/0.69.1/UWANSS200.txt` |
-   | `UWANSS250` | - | 17/17 | `checks/0.69.1/UWANSS250.txt` |
-   | `UWANG80` | - | 40/40 | `checks/0.69.1/UWANG80.txt` |
-   | `UWANG100` | - | 40/40 | `checks/0.69.1/UWANG100.txt` |
-   | `UWANG110` | - | 40/40 | `checks/0.69.1/UWANG110.txt` |
-   | `UWANG120` | - | 40/40 | `checks/0.69.1/UWANG120.txt` |
-   | `UWANG125` | - | 40/40 | `checks/0.69.1/UWANG125.txt` |
-   | `UWANG160` | - | 40/40 | `checks/0.69.1/UWANG160.txt` |
-   | `UWANG200` | - | 40/40 | `checks/0.69.1/UWANG200.txt` |
-   | `UWANG250` | - | 40/40 | `checks/0.69.1/UWANG250.txt` |
-   | `UWANSG80` | - | 40/40 | `checks/0.69.1/UWANSG80.txt` |
-   | `UWANSG100` | - | 40/40 | `checks/0.69.1/UWANSG100.txt` |
-   | `UWANSG110` | - | 40/40 | `checks/0.69.1/UWANSG110.txt` |
-   | `UWANSG120` | - | 40/40 | `checks/0.69.1/UWANSG120.txt` |
-   | `UWANSG125` | - | 40/40 | `checks/0.69.1/UWANSG125.txt` |
-   | `UWANSG160` | - | 40/40 | `checks/0.69.1/UWANSG160.txt` |
-   | `UWANSG200` | - | 40/40 | `checks/0.69.1/UWANSG200.txt` |
-   | `UWANSG250` | - | 40/40 | `checks/0.69.1/UWANSG250.txt` |
-   | `USAST110` | - | 29/29 | `checks/0.69.1/USAST110.txt` |
-   | `USAST120` | - | 29/29 | `checks/0.69.1/USAST120.txt` |
-   | `USAST125` | - | 29/29 | `checks/0.69.1/USAST125.txt` |
-   | `USAST160` | - | 29/29 | `checks/0.69.1/USAST160.txt` |
-   | `USAST200` | - | 29/29 | `checks/0.69.1/USAST200.txt` |
-   | `USAST250` | - | 29/29 | `checks/0.69.1/USAST250.txt` |
-   | `USASTS110` | - | 29/29 | `checks/0.69.1/USASTS110.txt` |
-   | `USASTS120` | - | 29/29 | `checks/0.69.1/USASTS120.txt` |
-   | `USASTS125` | - | 29/29 | `checks/0.69.1/USASTS125.txt` |
-   | `USASTS160` | - | 29/29 | `checks/0.69.1/USASTS160.txt` |
-   | `USASTS200` | - | 29/29 | `checks/0.69.1/USASTS200.txt` |
-   | `USASTS250` | - | 29/29 | `checks/0.69.1/USASTS250.txt` |
+   | `UGFN40` | - | 21/21 | `checks/0.70.0/UGFN40.txt` |
+   | `UGFN53` | - | 21/21 | `checks/0.70.0/UGFN53.txt` |
+   | `UGFN70` | - | 21/21 | `checks/0.70.0/UGFN70.txt` |
+   | `UWASN110` | - | 18/18 | `checks/0.70.0/UWASN110.txt` |
+   | `UWASN120` | - | 18/18 | `checks/0.70.0/UWASN120.txt` |
+   | `UWASN125` | - | 18/18 | `checks/0.70.0/UWASN125.txt` |
+   | `UWASN160` | - | 18/18 | `checks/0.70.0/UWASN160.txt` |
+   | `UWASN200` | - | 18/18 | `checks/0.70.0/UWASN200.txt` |
+   | `UWASN250` | - | 18/18 | `checks/0.70.0/UWASN250.txt` |
+   | `UWASNB110` | - | 18/18 | `checks/0.70.0/UWASNB110.txt` |
+   | `UWASNB120` | - | 18/18 | `checks/0.70.0/UWASNB120.txt` |
+   | `UWASNB125` | - | 18/18 | `checks/0.70.0/UWASNB125.txt` |
+   | `UWASNB160` | - | 18/18 | `checks/0.70.0/UWASNB160.txt` |
+   | `UWASNB200` | - | 18/18 | `checks/0.70.0/UWASNB200.txt` |
+   | `UWASNB250` | - | 18/18 | `checks/0.70.0/UWASNB250.txt` |
+   | `UWANSS110` | - | 18/18 | `checks/0.70.0/UWANSS110.txt` |
+   | `UWANSS120` | - | 18/18 | `checks/0.70.0/UWANSS120.txt` |
+   | `UWANSS125` | - | 18/18 | `checks/0.70.0/UWANSS125.txt` |
+   | `UWANSS160` | - | 18/18 | `checks/0.70.0/UWANSS160.txt` |
+   | `UWANSS200` | - | 18/18 | `checks/0.70.0/UWANSS200.txt` |
+   | `UWANSS250` | - | 18/18 | `checks/0.70.0/UWANSS250.txt` |
+   | `UWANG80` | - | 41/41 | `checks/0.70.0/UWANG80.txt` |
+   | `UWANG100` | - | 41/41 | `checks/0.70.0/UWANG100.txt` |
+   | `UWANG110` | - | 41/41 | `checks/0.70.0/UWANG110.txt` |
+   | `UWANG120` | - | 41/41 | `checks/0.70.0/UWANG120.txt` |
+   | `UWANG125` | - | 41/41 | `checks/0.70.0/UWANG125.txt` |
+   | `UWANG160` | - | 41/41 | `checks/0.70.0/UWANG160.txt` |
+   | `UWANG200` | - | 41/41 | `checks/0.70.0/UWANG200.txt` |
+   | `UWANG250` | - | 41/41 | `checks/0.70.0/UWANG250.txt` |
+   | `UWANSG80` | - | 41/41 | `checks/0.70.0/UWANSG80.txt` |
+   | `UWANSG100` | - | 41/41 | `checks/0.70.0/UWANSG100.txt` |
+   | `UWANSG110` | - | 41/41 | `checks/0.70.0/UWANSG110.txt` |
+   | `UWANSG120` | - | 41/41 | `checks/0.70.0/UWANSG120.txt` |
+   | `UWANSG125` | - | 41/41 | `checks/0.70.0/UWANSG125.txt` |
+   | `UWANSG160` | - | 41/41 | `checks/0.70.0/UWANSG160.txt` |
+   | `UWANSG200` | - | 41/41 | `checks/0.70.0/UWANSG200.txt` |
+   | `UWANSG250` | - | 41/41 | `checks/0.70.0/UWANSG250.txt` |
+   | `USAST110` | - | 30/30 | `checks/0.70.0/USAST110.txt` |
+   | `USAST120` | - | 30/30 | `checks/0.70.0/USAST120.txt` |
+   | `USAST125` | - | 30/30 | `checks/0.70.0/USAST125.txt` |
+   | `USAST160` | - | 30/30 | `checks/0.70.0/USAST160.txt` |
+   | `USAST200` | - | 30/30 | `checks/0.70.0/USAST200.txt` |
+   | `USAST250` | - | 30/30 | `checks/0.70.0/USAST250.txt` |
+   | `USASTS110` | - | 30/30 | `checks/0.70.0/USASTS110.txt` |
+   | `USASTS120` | - | 30/30 | `checks/0.70.0/USASTS120.txt` |
+   | `USASTS125` | - | 30/30 | `checks/0.70.0/USASTS125.txt` |
+   | `USASTS160` | - | 30/30 | `checks/0.70.0/USASTS160.txt` |
+   | `USASTS200` | - | 30/30 | `checks/0.70.0/USASTS200.txt` |
+   | `USASTS250` | - | 30/30 | `checks/0.70.0/USASTS250.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 

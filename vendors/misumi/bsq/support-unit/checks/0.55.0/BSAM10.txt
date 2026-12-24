@@ -29,4 +29,5 @@ PASS      threads in the part                                      spec         
 GAP       bearing, cover, collar and nut sizes                     spec not printed  got          -           [S1 2019 US p.796] appearance, approximate; never checked
 GAP       tolerances and finishes                                  spec h, B/2, dowel holes  got          -           [S1 2019 US p.796] nominal values only; never checked
 GAP       material and surface                                     spec 1045 carbon steel; electroless nickel plating  got          -           [S1 2019 US p.796] stated as printed; never checked
-27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                     spec        10  got          -           [S1 p.796] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -54,4 +54,5 @@ GAP       support unit corners, bearings, seals and screws               spec no
 GAP       frame screw holes for the support unit; No. 20A wrench relief  spec no size printed  got          -           [S1 2019 US p.811] left out; never checked
 GAP       collar and bearing nut                                         spec supplied loose  got          -           [S1 2019 US p.811] not modeled; never checked
 GAP       material and surface                                           spec 5052 aluminum alloy frame; 1045 carbon steel support unit; clear anodize, electroless nickel plating  got          -           [S1 2019 US p.811] stated as printed; never checked
-50/50 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                           spec        11  got          -           [S1 p.811] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+50/50 passed, 6 declared gaps (GAP rows: shown, not counted)

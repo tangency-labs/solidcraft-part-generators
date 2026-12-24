@@ -30,4 +30,5 @@ PASS      right end, set screw at F toward -Y, toward the viewer: thread runs th
 GAP       end chamfers                                                                               spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
 GAP       where along L the two bores meet                                                           spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
 GAP       thread helix and pitch                                                                     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
-28/28 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                       spec         5  got          -           [S1 p.1125] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 4 declared gaps (GAP rows: shown, not counted)

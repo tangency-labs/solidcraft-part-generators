@@ -35,4 +35,5 @@ GAP       edge chamfers and rounds                                              
 GAP       tap drill diameter                                                    spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       relief slot below the bore, clamp screw                               spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       handle screw, its hole and the gap to the rim                         spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-30/30 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.3210] the page shows 4, 1 of them not modeled: shaft bore plus the clamp screw across the slit, clearance side and tapped side, and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud
+31/31 passed, 6 declared gaps (GAP rows: shown, not counted)

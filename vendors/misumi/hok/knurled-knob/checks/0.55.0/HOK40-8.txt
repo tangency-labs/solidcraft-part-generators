@@ -25,4 +25,5 @@ GAP       edge chamfers and rounds                           spec not printed  g
 GAP       tap drill diameter                                 spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       drill point behind the bore depth Lr               spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       handle screw, its hole and the gap to the rim      spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-21/21 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page               spec         2  got          -           [S1 p.3210] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+21/21 passed, 6 declared gaps (GAP rows: shown, not counted)

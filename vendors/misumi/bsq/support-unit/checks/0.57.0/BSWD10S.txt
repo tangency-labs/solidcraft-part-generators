@@ -35,4 +35,5 @@ PASS      damper r about the axis                                          spec 
 GAP       bearing, cover, collar and nut sizes                             spec not printed  got          -           [S1 2019 US p.797] appearance, approximate; never checked
 GAP       tolerances and finishes                                          spec h, B/2, dowel holes  got          -           [S1 2019 US p.797] nominal values only; never checked
 GAP       material and surface                                             spec 1045 carbon steel; black oxide  got          -           [S1 2019 US p.797] stated as printed; never checked
-33/33 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         8  got          8           [S1 p.797] the page shows 10, 2 of them not modeled: housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, one oil seal, nut; the page lists and shows no cover screws; not modeled: the second oil seal and the nut's set screw hole; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+34/34 passed, 3 declared gaps (GAP rows: shown, not counted)

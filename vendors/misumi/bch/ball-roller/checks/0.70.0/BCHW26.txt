@@ -1,0 +1,22 @@
+== BCHW26
+PASS      closed bodies                                       spec Ball, Roller  got Ball, Roller           [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -x end           spec     7.725  got     7.7250  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +x end           spec      23.6  got    23.6000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -y end           spec    -7.938  got    -7.9375  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +y end           spec     7.938  got     7.9375  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -z end           spec    -7.938  got    -7.9375  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +z end           spec     7.938  got     7.9375  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -x end                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +x end                   spec      19.9  got    19.9000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -y end                   spec     -12.9  got   -12.9000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +y end                   spec      12.9  got    12.9000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -z end                   spec     -12.9  got   -12.9000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +z end                   spec      12.9  got    12.9000  +-0.002  [S1 2019 US p.1201]
+PASS      D, the body 25.8                                    spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      D1, the lip 17.5                                    spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      the opening the ball stands out of                  spec       yes  got        yes           [S1 2019 US p.1201] the circle of the ball in the lip face
+PASS      threads                                             spec         0  got          0           [S1 2019 US p.1201]
+GAP       sub balls, spacer, spring, rounded edges and seams  spec no size printed  got          -           [S1 2019 US p.1201] appearance, approximate; never checked
+GAP       material and allowable load                         spec 52100 bearing steel ball; low carbon steel body and frame; ASTM A228 spring; 78 N  got          -           [S1 2019 US p.1201] stated as printed; never checked
+PASS      number of holes, counted on the page                spec         0  got          0           [S1 p.1201] closed ball unit, press fit or threaded stud; the stud end has a slot, not a hole
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,17 @@
+== FWS-D18-V7-T7-WCV1
+PASS      one closed body                         spec         1  got          1           [S1 2019 US p.2310]
+PASS      from X                                  spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to X                                    spec         9  got     9.0000  +-0.005  [S1 2019 US p.2310]
+PASS      from Y                                  spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Y                                    spec         9  got     9.0000  +-0.005  [S1 2019 US p.2310]
+PASS      from Z                                  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Z                                    spec         7  got     7.0000  +-0.005  [S1 2019 US p.2310]
+PASS      volume of the nominal shape             spec      1488  got  1487.8059  +-0.0148781 [S1 2019 US p.2310] derived from the code's sizes; mm3
+PASS      outer diameter on the top face          spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the top face                    spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      chamfer depth in the hole, top face     spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      outer diameter on the bottom face       spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the bottom face                 spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      chamfer depth in the hole, bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      number of holes, counted on the page    spec         1  got          1           [S1 p.2310] closed washer: the bore; a keyway is part of the bore, flats are outside
+15/15 passed

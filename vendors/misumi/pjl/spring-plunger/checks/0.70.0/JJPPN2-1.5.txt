@@ -1,0 +1,28 @@
+== JJPPN2-1.5
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.1760-1761]
+PASS      x of the pin nose                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      overall length, pin fully out                          spec        34  got    34.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      D tip and pin head diameter                            spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: D tip and pin head                 spec      2.75  got     2.7500  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: pin rod under the spring           spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      H collar diameter                                      spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: H collar                           spec     19.75  got    19.7500  +-0.005  [S1 2019 US p.1760-1761]
+PASS      M sleeve diameter                                      spec         2  got     2.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: M sleeve                           spec      24.5  got    24.5000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      d boss diameter                                        spec       1.7  got     1.7000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: d boss                             spec      29.4  got    29.4000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      d1 pin tail (L2) diameter                              spec         1  got     1.0000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the middle of: d1 pin tail (L2)                   spec      31.9  got    31.9000  +-0.005  [S1 2019 US p.1760-1761]
+PASS      x of the pin nose at the near end                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the far end                                       spec        34  got    34.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the end of the pin head at m + B                  spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the near face of the collar at L1                 spec      19.5  got    19.5000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
+PASS      x of the far face of the collar                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the end of the sleeve                             spec        29  got    29.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      x of the end of the boss                               spec      29.8  got    29.8000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
+PASS      H - 0.5 collar flats faces                             spec         2  got          2           [S1 2019 US p.1760-1761]
+PASS      x of the middle of: H - 0.5 collar flats               spec     19.75  got    19.7500  +-0.005  [S1 2019 US p.1760-1761]
+GAP       pin rod under the spring diameter                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
+GAP       spring, chamfers, undimensioned nose ends and sockets  spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
+PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.1760-1761] no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -16,4 +16,5 @@ PASS      B across flats 4                                      spec         8  
 PASS      B across flats 5                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2860]
 PASS      C socket depth at least the printed minimum           spec       yes  got        yes           [S1 2019 US p.2860] measured 4.16, printed minimum 4.16
 GAP       thread helix, chamfers and head shape details         spec not printed  got          -           [S1 2019 US p.2860] appearance, approximate; never checked
-16/16 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2860-2861] solid screws; only hex sockets or cross recesses, which are not holes
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

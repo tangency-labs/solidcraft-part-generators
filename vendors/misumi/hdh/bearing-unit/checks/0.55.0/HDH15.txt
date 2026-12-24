@@ -26,4 +26,5 @@ GAP       balls, cage, seals and spherical seat                                 
 GAP       set screw position along the shaft and angle around it                      spec scaled or as drawn  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
 GAP       round housing diameter (HDF, HDMC) and cutout around the holes (HDHCP)      spec scaled from the drawing  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
 GAP       set screw thread form                                                       spec  cosmetic  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
-21/21 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                        spec         6  got          -           [S1 p.1052] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+21/21 passed, 7 declared gaps (GAP rows: shown, not counted)

@@ -67,4 +67,5 @@ GAP       mass                                                                  
 GAP       material                                                                     spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.315] DECLARED GAP: printed, not modeled or not compared
 GAP       surface treatment                                                            spec electroless nickel plating  got          -           [S1 2019 US p.315] DECLARED GAP: printed, not modeled or not compared
 GAP       accessories                                                                  spec 2 hex socket head cap screws (stainless steel)  got          -           [S1 2019 US p.315] DECLARED GAP: printed, not modeled or not compared
-55/55 passed, 13 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                         spec         6  got          6           [S1 p.315] split type: two base holes, two counterbored holes in the cap and two tapped holes below; the shaft bore is split into two half walls
+56/56 passed, 13 declared gaps (GAP rows: shown, not counted)

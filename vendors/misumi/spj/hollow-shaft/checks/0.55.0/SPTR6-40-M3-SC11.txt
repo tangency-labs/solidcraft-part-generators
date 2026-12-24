@@ -33,4 +33,5 @@ PASS      flat -Z area                                                         s
 GAP       volume                                                               spec         -  got          -           [S1 2019 US p.276] holds the tap drill, which is not printed; faces and edges are checked
 GAP       D g6 limits                                                          spec -0.004 / -0.012  got          -           [S1 2019 US p.276] the model has the nominal diameter
 GAP       d +-0.5, wall thickness deviation, LKC, surface roughness, material  spec   printed  got          -           [S1 2019 US p.276] not geometry of the model; never checked
-30/30 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         1  got          -           [S1 p.276] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+30/30 passed, 5 declared gaps (GAP rows: shown, not counted)

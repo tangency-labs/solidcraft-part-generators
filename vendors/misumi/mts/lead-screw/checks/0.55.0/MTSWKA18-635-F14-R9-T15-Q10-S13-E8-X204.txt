@@ -25,4 +25,5 @@ PASS      hand, pitch and extent of the thread         spec D 18 mm, pitch 4 mm,
 GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
 GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
 GAP       80 mm between the threads                    spec incomplete thread  got          -           [S1 2019 US p.826] no diameter is printed; drawn at D like the threads; in the description
-23/23 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page         spec         0  got          -           [S1 p.826-827] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 4 declared gaps (GAP rows: shown, not counted)

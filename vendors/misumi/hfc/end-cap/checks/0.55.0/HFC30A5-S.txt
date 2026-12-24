@@ -21,4 +21,5 @@ PASS      press-in pins 8 above the plate                              spec     
 PASS      press-in pins 7 above the plate                              spec         1  got          1           [S1 2019 US p.2721]
 GAP       press-in pin shape, diameter and place                       spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
 GAP       fit on HFS30A5-20, polyamide, color Light Gray               spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
-16/16 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec         0  got          -           [S1 p.2721] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 7 declared gaps (GAP rows: shown, not counted)

@@ -21,4 +21,5 @@ PASS      part number                                                          s
 PASS      screw size, pitch and hand of the thread                             spec d 14, pitch 3, right-hand  got d 14, pitch 3, right-hand           [S1 2019 US p.836] the solid is the same for either hand
 GAP       threaded hole diameter and thread form                               spec d - pitch = 11  got          -           [S1 2019 US p.836] a plain bore; appearance, approximate; never checked
 GAP       printed mass                                                         spec      98 g  got          -           [S1 2019 US p.836] no density is printed and the thread is a plain bore; never checked
-20/20 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         1  got          -           [S1 p.836] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 3 declared gaps (GAP rows: shown, not counted)

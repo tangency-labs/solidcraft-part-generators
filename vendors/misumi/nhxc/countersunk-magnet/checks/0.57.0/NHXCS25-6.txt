@@ -15,4 +15,5 @@ PASS      volume                                                                
 GAP       magnetization, N and S marking                                          spec   printed  got          -           [S1 2019 US p.2477] not modeled
 GAP       accessory flat head screw M6-15                                         spec   printed  got          -           [S1 2019 US p.2477] not modeled
 GAP       tolerances and nickel plating                                           spec   printed  got          -           [S1 2019 US p.2477] nominal values only
-13/13 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         1  got          1           [S1 p.2477] one countersunk through hole; the loose flat head screw is not counted
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

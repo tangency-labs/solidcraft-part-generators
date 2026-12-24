@@ -1,0 +1,12 @@
+FUNT6	FUNT6: M6 is not listed (2019 US catalog p.1061); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+FUNT14	FUNT14: M14 is not listed (2019 US catalog p.1061); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+FUNTC16	FUNTC16: M16 is not listed (2019 US catalog p.1061); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+FUNTS55	FUNTS55: M55 is not listed (2019 US catalog p.1061); listed: 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 45, 50
+FUNTM10	FUNTM10: did you mean FUNT10?
+FUNT08	FUNT08: did you mean FUNT8?
+FUNT-C-10	FUNTC-10: did you mean FUNTC10?
+FUNTS20X1.0	FUNTS20X1.0: did you mean FUNTS20?
+FUNT10X0.75	FUNT10X0.75: did you mean FUNT10?
+FUNTB10	`FUNTB10` is not a MISUMI FUNT, FUNTC and FUNTS fine U nuts ordering code
+FUNT10X1.0	`FUNT10X1.0` is not a MISUMI FUNT, FUNTC and FUNTS fine U nuts ordering code
+FUNT10-20	`FUNT10-20` is not a MISUMI FUNT, FUNTC and FUNTS fine U nuts ordering code

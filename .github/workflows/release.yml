@@ -6,13 +6,14 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:    # a rehearsal: builds, checks and packs everything the same way and publishes nothing
 permissions:
   contents: write
 env:
   SC_VER: "0.57.0"
 jobs:
   release:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04   # 4 CPUs, free for a public repository; parts are built one per CPU (one at a time, 0.5.9 would take about 8 hours)
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -30,9 +31,22 @@ jobs:
       - run: tools/lint
       - run: tools/provenance --check
       - run: tools/build-index --check
-      - run: tools/release --tag "${GITHUB_REF_NAME}" --commit "${GITHUB_SHA}"
-      - run: tools/workshop --tag "${GITHUB_REF_NAME}"
+      - name: Release tag
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          [ "${GITHUB_EVENT_NAME}" = push ] || tag="v$(python3 -c 'import tomllib;print(tomllib.load(open("library.toml","rb"))["version"])')"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - run: tools/release --tag "$TAG" --commit "${GITHUB_SHA}"
+      - run: tools/workshop --tag "$TAG"
+      - name: Release files fit GitHub's limit of 1000
+        run: |
+          ls -l dist/*.zip
+          n=$(find dist -type f | wc -l); echo "$n files"; [ "$n" -le 1000 ]
+      - name: Rehearsal, one part of every generator built again alone
+        if: github.event_name != 'push'
+        run: tools/release-compare dist/*-"${TAG#v}".zip
       - name: GitHub release
+        if: github.event_name == 'push'
         run: |
           ver="${GITHUB_REF_NAME#v}"
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')
@@ -42,6 +56,7 @@ jobs:
             $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Parts index pull request
+        if: github.event_name == 'push'
         # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step prints a notice with
         # what to run by hand, and the next release's index check refuses until it is done
         run: |

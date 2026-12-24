@@ -19,4 +19,5 @@ PASS      N thread, right: size                                spec        M5  g
 PASS      N thread, right: starts                              spec        45  got    45.0000  +-0.01   [S1 2019 US p.2220]
 PASS      N thread, right: ends                                spec        55  got    55.0000  +-0.01   [S1 2019 US p.2220]
 PASS      no wrench flats                                      spec         0  got          0           [S1 2019 US p.2220]
-19/19 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                 spec         1  got          -           [S1 p.2220] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

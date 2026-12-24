@@ -15,4 +15,5 @@ PASS      R1 top left corner                             spec         1  got    
 GAP       5.3 of the corner pins                         spec       5.3  got     5.3000           [S1 2019 US p.2721] DECLARED GAP: its extension lines end on the outer face, the figure draws 5.3 above the plate: the shorter reading is built
 GAP       press-in pin shape, diameter and place         spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
 GAP       fit on HFS5-2020, polyamide, color Light Gray  spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
-13/13 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page           spec         0  got          0           [S1 p.2721] pins show no dashed hidden bore; inner circles and solid lines read as pin tip and rib detail
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

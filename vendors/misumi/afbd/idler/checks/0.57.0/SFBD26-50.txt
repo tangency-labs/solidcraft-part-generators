@@ -19,4 +19,5 @@ PASS      S right: bearing to the right end face                          spec  
 GAP       retaining ring right of the bearing and its groove              spec    RTWS30  got          -           [S1 2019 US p.1428] not modeled: the page prints no size
 GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         2  got          2           [S1 p.1428] center bearing type: bearing seat through the body plus the bore of the one bearing
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,27 @@
+== BNR6
+PASS      one closed nut body                           spec         1  got          1           [S1 2019 US p.1063]
+PASS      plain back face at x                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1063] the collar is on the other end
+PASS      B thickness                                   spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.1063] plain back face to collar end face
+PASS      directions of the flats                       spec [45, 135, 225, 315]  got [45.0, 135.0, 225.0, 315.0]           [S1 2019 US p.1063] degrees from +Y toward +Z
+PASS      F across flats, 45 degrees                    spec        12  got    12.0000  +-0.005  [S1 2019 US p.1063]
+PASS      flat at 45 degrees from the axis              spec         6  got     6.0000  +-0.005  [S1 2019 US p.1063] half of F: the bore is in the middle
+PASS      F across flats, 135 degrees                   spec        12  got    12.0000  +-0.005  [S1 2019 US p.1063]
+PASS      flat at 135 degrees from the axis             spec         6  got     6.0000  +-0.005  [S1 2019 US p.1063] half of F: the bore is in the middle
+PASS      round walls about the axis                    spec         3  got          3           [S1 2019 US p.1063] bore, collar, round corners
+PASS      M bore                                        spec         6  got     6.0000  +-0.005  [S1 2019 US p.1063] printed thread M6 x 0.75; drawn as a plain bore at the major diameter
+PASS      d collar                                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1063]
+PASS      D over the rounded corners                    spec      14.5  got    14.5000  +-0.005  [S1 2019 US p.1063]
+PASS      D over the rounded corners (Y)                spec      14.5  got    14.5000  +-0.005  [S1 2019 US p.1063]
+PASS      D over the rounded corners (Z)                spec      14.5  got    14.5000  +-0.005  [S1 2019 US p.1063]
+PASS      S collar height                               spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.1063] shoulder to collar end face
+PASS      no chamfer on the collar edge                 spec         0  got    -0.0000  +-0.0005 [S1 2019 US p.1063] none is printed for the square nut
+PASS      m set-screw holes                             spec         1  got          1           [S1 2019 US p.1063]
+PASS      m set-screw hole 1, size                      spec         3  got     3.0000  +-0.005  [S1 2019 US p.1063] drawn as a plain hole at the major diameter
+PASS      m set-screw hole 1, C to the collar end face  spec         3  got     3.0000  +-0.005  [S1 2019 US p.1063]
+PASS      m set-screw hole 1, direction                 spec        90  got    90.0000  +-0.001  [S1 2019 US p.1063] degrees from +Y toward +Z: through a corner
+PASS      m set-screw hole 1, axis meets the nut axis   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1063]
+PASS      m set-screw hole 1, opens into the bore       spec         0  got          0           [S1 2019 US p.1063] no flat bottom between the outside and the bore
+GAP       bevel of the bore edge at the collar end      spec     drawn  got          -           [S1 2019 US p.1063] drawn on the square nut without a size; left out
+GAP       thread helix, set screw and set piece         spec M6 x 0.75  got          -           [S1 2019 US p.1063] not modeled; never checked
+PASS      number of holes, counted on the page          spec         2  got          2           [S1 p.1063] square nut: the threaded bore and one tapped set screw hole; the set screw and set piece are not counted
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

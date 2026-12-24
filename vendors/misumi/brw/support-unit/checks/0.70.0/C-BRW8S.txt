@@ -1,0 +1,37 @@
+== C-BRW8S
+PASS      closed bodies                                                                           spec Bearing, Collar, Cover, Housing, Nut, Seal  got Bearing, Collar, Cover, Housing, Nut, Seal           [S1 2019 US p.808]
+PASS      pilot end at x = 0                                                                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.808]
+PASS      L, pilot end to the far face of the flange                                              spec        23  got    23.0000  +-0.002  [S1 2019 US p.808]
+PASS      D pilot from x = 0 to F                                                                 spec       yes  got        yes           [S1 2019 US p.808]
+PASS      F, mounting face of the flange                                                          spec        14  got    14.0000  +-0.002  [S1 2019 US p.808]
+PASS      H flange                                                                                spec         9  got     9.0000  +-0.002  [S1 2019 US p.808]
+PASS      B width                                                                                 spec        35  got    35.0000  +-0.002  [S1 2019 US p.808]
+PASS      B/2 about the axis, width                                                               spec     -17.5  got   -17.5000  +-0.002  [S1 2019 US p.808]
+PASS      B height                                                                                spec        35  got    35.0000  +-0.002  [S1 2019 US p.808]
+PASS      B/2 about the axis, height                                                              spec     -17.5  got   -17.5000  +-0.002  [S1 2019 US p.808]
+PASS      A corners                                                                               spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y +, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y +, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y -, z +: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y -, z +: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y +, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y +, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y -, z -: d1 on the P.C.D. diagonal, from the mounting face to the counterbore  spec       yes  got        yes           [S1 2019 US p.808]
+PASS      hole at y -, z -: d2 counterbore ell deep in the face at L                              spec       yes  got        yes           [S1 2019 US p.808]
+PASS      T1, pilot end to the bearing face                                                       spec         4  got     4.0000  +-0.002  [S1 2019 US p.808]
+PASS      d bore of the bearing                                                                   spec         8  got     8.0000  +-0.002  [S1 2019 US p.808]
+PASS      d bore of the collar                                                                    spec         8  got     8.0000  +-0.002  [S1 2019 US p.808]
+PASS      oil seal shaft diameter                                                                 spec        10  got    10.0000  +-0.002  [S1 2019 US p.808]
+PASS      oil seal at the pilot end                                                               spec         0  got     0.0000  +-0.002  [S1 2019 US p.808]
+PASS      E, bearing face to the nut end                                                          spec        26  got    26.0000  +-0.002  [S1 2019 US p.808]
+PASS      L1, far face of the flange to the nut end                                               spec         7  got     7.0000  +-0.002  [S1 2019 US p.808]
+PASS      T nut across the flats, y                                                               spec        14  got    14.0000  +-0.002  [S1 2019 US p.808]
+PASS      T nut across the flats, z                                                               spec        14  got    14.0000  +-0.002  [S1 2019 US p.808]
+PASS      nut thread                                                                              spec      M8x1  got       M8x1           [S1 2019 US p.808]
+PASS      threads in the part                                                                     spec         1  got          1           [S1 2019 US p.808]
+GAP       nut bore, the tap drill of M8x1                                                         spec not printed  got          -           [S1 2019 US p.808] appearance, approximate; never checked
+GAP       bearing width, seal, cover, collar and nut sizes                                        spec not printed  got          -           [S1 2019 US p.808] appearance, approximate; never checked
+GAP       tolerances and finishes                                                                 spec    g6, H7  got          -           [S1 2019 US p.808] nominal values only; never checked
+GAP       material and surface                                                                    spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.808] stated as printed; never checked
+PASS      number of holes, counted on the page                                                    spec        10  got         10           [S1 p.808] the page shows 16, 6 of them not modeled: fixed side: housing bore and 4 mounting holes (5), cover bore (1), one bearing ring, one collar, one oil seal, bearing nut; not modeled: the 4 spanner holes of the flush cover, the nut's set screw hole and the bore of the second collar (the page lists 2 collars, the drawing shows one); the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+31/31 passed, 4 declared gaps (GAP rows: shown, not counted)

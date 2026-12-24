@@ -1,0 +1,8 @@
+TBOG-H100-100	TBOG-H100-100: the page prints no rubber tension for H100, only a dash, and nothing else on it shows that width in rubber, so it is not offered (2019 US catalog p.1445); it prints a rubber unit mass for H, but no rubber width
+TBO-S3M060-100	TBO-S3M060-100: TBO is not offered for S3M (2019 US catalog p.1445); offered: XL, L, H; did you mean HTBO-S3M060-100?
+LTBN-T5100-200	LTBN-T5100-200: LTBN is not offered for T5 (2019 US catalog p.1444); offered: L, H, T10
+TBO-L150-100	TBO-L150-100: L has no width 150 (2019 US catalog p.1445); listed: 050, 075, 100
+TBO-H100-44	TBO-H100-44: H takes 45 to 1574 teeth (2019 US catalog p.1445)
+TBOH100-1100	TBOH100-1100: did you mean TBO-H100-1100?
+HTBOG-S3M060-100	HTBOG-S3M060-100: the page prints no rubber tension for S3M060, only a dash, and nothing else on it shows that width in rubber, so it is not offered (2019 US catalog p.1445)
+PTBOG-P5M100-4001	PTBOG-P5M100-4001: P5M takes 50 to 4000 teeth (2019 US catalog p.1445)

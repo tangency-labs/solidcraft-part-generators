@@ -79,4 +79,5 @@ PASS      roller 4, hex S and H with stud L: +z end           spec        40  go
 PASS      roller 4, stud M                                    spec       yes  got        yes           [S1 2019 US p.1200]
 GAP       sub balls, spacer, spring, rounded edges and seams  spec no size printed  got          -           [S1 2019 US p.1200] appearance, approximate; never checked
 GAP       material and allowable load                         spec 6063 aluminum frame, clear anodized; 304 stainless rollers, 440C balls; 343 N  got          -           [S1 2019 US p.1200] stated as printed; never checked
-78/78 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         8  got          -           [S1 p.1200] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+78/78 passed, 3 declared gaps (GAP rows: shown, not counted)

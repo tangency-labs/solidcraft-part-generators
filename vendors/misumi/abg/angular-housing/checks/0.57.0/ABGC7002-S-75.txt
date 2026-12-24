@@ -111,4 +111,5 @@ PASS      Angular collar: collar: bore, face toward x = L (x 75.5, diameter 15) 
 PASS      Angular collar: no other circle                                                                   spec       yes  got        yes           [S1 2019 US p.1014-1015]
 GAP       S cover: depth of the recess in the inner face                                                    spec not printed  got          -           [S1 2019 US p.1014-1015] scaled from the drawing, approximate; never checked
 GAP       cover screw holes in the housing faces                                                            spec not printed  got          -           [S1 2019 US p.1014-1015] depth not printed; not modeled
-110/110 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                              spec        21  got         21           [S1 p.1014] the page shows 29, 8 of them not modeled: flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, N or S cover (4 counterbored screw holes and its stepped bore) 5, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled
+111/111 passed, 2 declared gaps (GAP rows: shown, not counted)

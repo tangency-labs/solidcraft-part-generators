@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -48,39 +48,39 @@ Sources hash: `sha256:74d3ac032fc58f933f86a2abb8c06fdd639233523e6af3cad404d78f83
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 349 of 349 dimension rows match, over 28 codes.
+   - SolidCraft 0.70.0: 377 of 377 dimension rows match, over 28 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `DCLS-D25.5-V12.5-H33.5-T10.7-L40.2` | - | 16/16 | `checks/0.69.1/DCLS-D25.5-V12.5-H33.5-T10.7-L40.2.txt` |
-   | `DCLB-D5-V2-H7-T1-L1` | - | 14/14 | `checks/0.69.1/DCLB-D5-V2-H7-T1-L1.txt` |
-   | `DCLM-D10-V8-H16-T20-L44` | - | 16/16 | `checks/0.69.1/DCLM-D10-V8-H16-T20-L44.txt` |
-   | `MCLB-D20-V2-H26-T1-L15` | - | 14/14 | `checks/0.69.1/MCLB-D20-V2-H26-T1-L15.txt` |
-   | `MCLM-D20.5-V8-H22.5-T10-L22` | - | 14/14 | `checks/0.69.1/MCLM-D20.5-V8-H22.5-T10-L22.txt` |
-   | `MCLS-D30-V28-H40-T20-L50` | - | 14/14 | `checks/0.69.1/MCLS-D30-V28-H40-T20-L50.txt` |
-   | `DCLB-D30.5-V6-H32.5-T2.5-L45.5` | - | 14/14 | `checks/0.69.1/DCLB-D30.5-V6-H32.5-T2.5-L45.5.txt` |
-   | `DCLM-D40-V36-H50-T20-L50` | - | 14/14 | `checks/0.69.1/DCLM-D40-V36-H50-T20-L50.txt` |
-   | `MCLB-D40.5-V10-H42.5-T1-L1` | - | 14/14 | `checks/0.69.1/MCLB-D40.5-V10-H42.5-T1-L1.txt` |
-   | `MCLS-D50-V44-H60-T20-L50` | - | 14/14 | `checks/0.69.1/MCLS-D50-V44-H60-T20-L50.txt` |
-   | `DCLS-D20-V8-H26-T10-L23` | - | 16/16 | `checks/0.69.1/DCLS-D20-V8-H26-T10-L23.txt` |
-   | `DCLB-D10-V8-H12-T12-L20` | - | 14/14 | `checks/0.69.1/DCLB-D10-V8-H12-T12-L20.txt` |
-   | `MCLM-D12-V10-H18-T2-L30` | - | 14/14 | `checks/0.69.1/MCLM-D12-V10-H18-T2-L30.txt` |
-   | `DWSSS-D35.5-V12.5-L58.4` | - | 11/11 | `checks/0.69.1/DWSSS-D35.5-V12.5-L58.4.txt` |
-   | `DWSSB-D4-V0-L1` | - | 9/9 | `checks/0.69.1/DWSSB-D4-V0-L1.txt` |
-   | `DWSSM-D4-V2-L16` | - | 11/11 | `checks/0.69.1/DWSSM-D4-V2-L16.txt` |
-   | `DWSSB-D10-V8-L40` | - | 11/11 | `checks/0.69.1/DWSSB-D10-V8-L40.txt` |
-   | `DWSSM-D10-V6-L48` | - | 11/11 | `checks/0.69.1/DWSSM-D10-V6-L48.txt` |
-   | `DWSSKB-D10.5-V2.6-L20.8` | - | 11/11 | `checks/0.69.1/DWSSKB-D10.5-V2.6-L20.8.txt` |
-   | `DWSSKM-D16-V3-L24` | - | 11/11 | `checks/0.69.1/DWSSKM-D16-V3-L24.txt` |
-   | `DWSSB-D15.5-V9.5-L76` | - | 11/11 | `checks/0.69.1/DWSSB-D15.5-V9.5-L76.txt` |
-   | `DWSSS-D20-V14-L100` | - | 11/11 | `checks/0.69.1/DWSSS-D20-V14-L100.txt` |
-   | `DWSSM-D20.5-V18.5-L50` | - | 11/11 | `checks/0.69.1/DWSSM-D20.5-V18.5-L50.txt` |
-   | `DWSSKB-D30-V24-L100` | - | 11/11 | `checks/0.69.1/DWSSKB-D30-V24-L100.txt` |
-   | `DWSSB-D39.5-V37.5-L50` | - | 11/11 | `checks/0.69.1/DWSSB-D39.5-V37.5-L50.txt` |
-   | `DWSSM-D40-V34-L100` | - | 11/11 | `checks/0.69.1/DWSSM-D40-V34-L100.txt` |
-   | `DWSSS-D50-V48-L2` | - | 11/11 | `checks/0.69.1/DWSSS-D50-V48-L2.txt` |
-   | `DWSSB-D30-V0-L100` | - | 9/9 | `checks/0.69.1/DWSSB-D30-V0-L100.txt` |
+   | `DCLS-D25.5-V12.5-H33.5-T10.7-L40.2` | - | 17/17 | `checks/0.70.0/DCLS-D25.5-V12.5-H33.5-T10.7-L40.2.txt` |
+   | `DCLB-D5-V2-H7-T1-L1` | - | 15/15 | `checks/0.70.0/DCLB-D5-V2-H7-T1-L1.txt` |
+   | `DCLM-D10-V8-H16-T20-L44` | - | 17/17 | `checks/0.70.0/DCLM-D10-V8-H16-T20-L44.txt` |
+   | `MCLB-D20-V2-H26-T1-L15` | - | 15/15 | `checks/0.70.0/MCLB-D20-V2-H26-T1-L15.txt` |
+   | `MCLM-D20.5-V8-H22.5-T10-L22` | - | 15/15 | `checks/0.70.0/MCLM-D20.5-V8-H22.5-T10-L22.txt` |
+   | `MCLS-D30-V28-H40-T20-L50` | - | 15/15 | `checks/0.70.0/MCLS-D30-V28-H40-T20-L50.txt` |
+   | `DCLB-D30.5-V6-H32.5-T2.5-L45.5` | - | 15/15 | `checks/0.70.0/DCLB-D30.5-V6-H32.5-T2.5-L45.5.txt` |
+   | `DCLM-D40-V36-H50-T20-L50` | - | 15/15 | `checks/0.70.0/DCLM-D40-V36-H50-T20-L50.txt` |
+   | `MCLB-D40.5-V10-H42.5-T1-L1` | - | 15/15 | `checks/0.70.0/MCLB-D40.5-V10-H42.5-T1-L1.txt` |
+   | `MCLS-D50-V44-H60-T20-L50` | - | 15/15 | `checks/0.70.0/MCLS-D50-V44-H60-T20-L50.txt` |
+   | `DCLS-D20-V8-H26-T10-L23` | - | 17/17 | `checks/0.70.0/DCLS-D20-V8-H26-T10-L23.txt` |
+   | `DCLB-D10-V8-H12-T12-L20` | - | 15/15 | `checks/0.70.0/DCLB-D10-V8-H12-T12-L20.txt` |
+   | `MCLM-D12-V10-H18-T2-L30` | - | 15/15 | `checks/0.70.0/MCLM-D12-V10-H18-T2-L30.txt` |
+   | `DWSSS-D35.5-V12.5-L58.4` | - | 12/12 | `checks/0.70.0/DWSSS-D35.5-V12.5-L58.4.txt` |
+   | `DWSSB-D4-V0-L1` | - | 10/10 | `checks/0.70.0/DWSSB-D4-V0-L1.txt` |
+   | `DWSSM-D4-V2-L16` | - | 12/12 | `checks/0.70.0/DWSSM-D4-V2-L16.txt` |
+   | `DWSSB-D10-V8-L40` | - | 12/12 | `checks/0.70.0/DWSSB-D10-V8-L40.txt` |
+   | `DWSSM-D10-V6-L48` | - | 12/12 | `checks/0.70.0/DWSSM-D10-V6-L48.txt` |
+   | `DWSSKB-D10.5-V2.6-L20.8` | - | 12/12 | `checks/0.70.0/DWSSKB-D10.5-V2.6-L20.8.txt` |
+   | `DWSSKM-D16-V3-L24` | - | 12/12 | `checks/0.70.0/DWSSKM-D16-V3-L24.txt` |
+   | `DWSSB-D15.5-V9.5-L76` | - | 12/12 | `checks/0.70.0/DWSSB-D15.5-V9.5-L76.txt` |
+   | `DWSSS-D20-V14-L100` | - | 12/12 | `checks/0.70.0/DWSSS-D20-V14-L100.txt` |
+   | `DWSSM-D20.5-V18.5-L50` | - | 12/12 | `checks/0.70.0/DWSSM-D20.5-V18.5-L50.txt` |
+   | `DWSSKB-D30-V24-L100` | - | 12/12 | `checks/0.70.0/DWSSKB-D30-V24-L100.txt` |
+   | `DWSSB-D39.5-V37.5-L50` | - | 12/12 | `checks/0.70.0/DWSSB-D39.5-V37.5-L50.txt` |
+   | `DWSSM-D40-V34-L100` | - | 12/12 | `checks/0.70.0/DWSSM-D40-V34-L100.txt` |
+   | `DWSSS-D50-V48-L2` | - | 12/12 | `checks/0.70.0/DWSSS-D50-V48-L2.txt` |
+   | `DWSSB-D30-V0-L100` | - | 10/10 | `checks/0.70.0/DWSSB-D30-V0-L100.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 32.
 

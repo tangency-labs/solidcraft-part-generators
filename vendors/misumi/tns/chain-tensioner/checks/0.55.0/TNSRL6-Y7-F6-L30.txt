@@ -35,4 +35,5 @@ PASS      pin diameters                                                         
 GAP       width of the ring groove and length of the pin end beyond it            spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
 GAP       height of the clamp screw axis in T                                     spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
 GAP       idler, retaining ring, clamp screw, nuts, washers, chamfers             spec not printed  got          -           [S1 2019 US p.1530] appearance, approximate or a separate item; never checked
-33/33 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                    spec         4  got          -           [S1 p.1530] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -62,4 +62,5 @@ PASS      relief arc on the right (+Y) side face            spec         1  got 
 PASS      web between the bore E and the relief arc         spec       4.5  got     4.5000  +-0.005  [S1, MISUMI 2019 US, p.822]
 GAP       nut recess diameter                               spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
 GAP       clamp screw clearance and tap drill               spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
-59/59 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page              spec        14  got         14           [S1 p.822] the page shows 20, 6 of them not modeled: main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; stop plate: shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes (5)
+60/60 passed, 4 declared gaps (GAP rows: shown, not counted)

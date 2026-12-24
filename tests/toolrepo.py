@@ -1,6 +1,7 @@
 """Helpers for the tool tests: a temporary repository holding copies of the tools under test, so that a tool's ROOT (the parent of
 tools/) is the temporary folder. No SolidCraft needed."""
 import os, shutil, subprocess, sys
+import concurrent.futures.process, multiprocessing.context, multiprocessing.queues, multiprocessing.synchronize  # noqa: F401  run_tool restores sys.modules after each run; a second copy of these cannot pickle
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent

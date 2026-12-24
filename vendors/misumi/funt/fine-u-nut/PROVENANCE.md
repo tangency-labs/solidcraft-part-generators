@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,47 +45,47 @@ Sources hash: `sha256:3397f07ba83cbf22a213c7ce7679ffb1f1de04cb5dada6a6382a551515
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 900 of 900 dimension rows match, over 36 codes.
+   - SolidCraft 0.70.0: 936 of 936 dimension rows match, over 36 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `FUNT8` | - | 25/25 | `checks/0.69.1/FUNT8.txt` |
-   | `FUNT10` | - | 25/25 | `checks/0.69.1/FUNT10.txt` |
-   | `FUNT12` | - | 25/25 | `checks/0.69.1/FUNT12.txt` |
-   | `FUNT15` | - | 25/25 | `checks/0.69.1/FUNT15.txt` |
-   | `FUNT17` | - | 25/25 | `checks/0.69.1/FUNT17.txt` |
-   | `FUNT20` | - | 25/25 | `checks/0.69.1/FUNT20.txt` |
-   | `FUNT25` | - | 25/25 | `checks/0.69.1/FUNT25.txt` |
-   | `FUNT30` | - | 25/25 | `checks/0.69.1/FUNT30.txt` |
-   | `FUNT35` | - | 25/25 | `checks/0.69.1/FUNT35.txt` |
-   | `FUNT40` | - | 25/25 | `checks/0.69.1/FUNT40.txt` |
-   | `FUNT45` | - | 25/25 | `checks/0.69.1/FUNT45.txt` |
-   | `FUNT50` | - | 25/25 | `checks/0.69.1/FUNT50.txt` |
-   | `FUNTC8` | - | 25/25 | `checks/0.69.1/FUNTC8.txt` |
-   | `FUNTC10` | - | 25/25 | `checks/0.69.1/FUNTC10.txt` |
-   | `FUNTC12` | - | 25/25 | `checks/0.69.1/FUNTC12.txt` |
-   | `FUNTC15` | - | 25/25 | `checks/0.69.1/FUNTC15.txt` |
-   | `FUNTC17` | - | 25/25 | `checks/0.69.1/FUNTC17.txt` |
-   | `FUNTC20` | - | 25/25 | `checks/0.69.1/FUNTC20.txt` |
-   | `FUNTC25` | - | 25/25 | `checks/0.69.1/FUNTC25.txt` |
-   | `FUNTC30` | - | 25/25 | `checks/0.69.1/FUNTC30.txt` |
-   | `FUNTC35` | - | 25/25 | `checks/0.69.1/FUNTC35.txt` |
-   | `FUNTC40` | - | 25/25 | `checks/0.69.1/FUNTC40.txt` |
-   | `FUNTC45` | - | 25/25 | `checks/0.69.1/FUNTC45.txt` |
-   | `FUNTC50` | - | 25/25 | `checks/0.69.1/FUNTC50.txt` |
-   | `FUNTS8` | - | 25/25 | `checks/0.69.1/FUNTS8.txt` |
-   | `FUNTS10` | - | 25/25 | `checks/0.69.1/FUNTS10.txt` |
-   | `FUNTS12` | - | 25/25 | `checks/0.69.1/FUNTS12.txt` |
-   | `FUNTS15` | - | 25/25 | `checks/0.69.1/FUNTS15.txt` |
-   | `FUNTS17` | - | 25/25 | `checks/0.69.1/FUNTS17.txt` |
-   | `FUNTS20` | - | 25/25 | `checks/0.69.1/FUNTS20.txt` |
-   | `FUNTS25` | - | 25/25 | `checks/0.69.1/FUNTS25.txt` |
-   | `FUNTS30` | - | 25/25 | `checks/0.69.1/FUNTS30.txt` |
-   | `FUNTS35` | - | 25/25 | `checks/0.69.1/FUNTS35.txt` |
-   | `FUNTS40` | - | 25/25 | `checks/0.69.1/FUNTS40.txt` |
-   | `FUNTS45` | - | 25/25 | `checks/0.69.1/FUNTS45.txt` |
-   | `FUNTS50` | - | 25/25 | `checks/0.69.1/FUNTS50.txt` |
+   | `FUNT8` | - | 26/26 | `checks/0.70.0/FUNT8.txt` |
+   | `FUNT10` | - | 26/26 | `checks/0.70.0/FUNT10.txt` |
+   | `FUNT12` | - | 26/26 | `checks/0.70.0/FUNT12.txt` |
+   | `FUNT15` | - | 26/26 | `checks/0.70.0/FUNT15.txt` |
+   | `FUNT17` | - | 26/26 | `checks/0.70.0/FUNT17.txt` |
+   | `FUNT20` | - | 26/26 | `checks/0.70.0/FUNT20.txt` |
+   | `FUNT25` | - | 26/26 | `checks/0.70.0/FUNT25.txt` |
+   | `FUNT30` | - | 26/26 | `checks/0.70.0/FUNT30.txt` |
+   | `FUNT35` | - | 26/26 | `checks/0.70.0/FUNT35.txt` |
+   | `FUNT40` | - | 26/26 | `checks/0.70.0/FUNT40.txt` |
+   | `FUNT45` | - | 26/26 | `checks/0.70.0/FUNT45.txt` |
+   | `FUNT50` | - | 26/26 | `checks/0.70.0/FUNT50.txt` |
+   | `FUNTC8` | - | 26/26 | `checks/0.70.0/FUNTC8.txt` |
+   | `FUNTC10` | - | 26/26 | `checks/0.70.0/FUNTC10.txt` |
+   | `FUNTC12` | - | 26/26 | `checks/0.70.0/FUNTC12.txt` |
+   | `FUNTC15` | - | 26/26 | `checks/0.70.0/FUNTC15.txt` |
+   | `FUNTC17` | - | 26/26 | `checks/0.70.0/FUNTC17.txt` |
+   | `FUNTC20` | - | 26/26 | `checks/0.70.0/FUNTC20.txt` |
+   | `FUNTC25` | - | 26/26 | `checks/0.70.0/FUNTC25.txt` |
+   | `FUNTC30` | - | 26/26 | `checks/0.70.0/FUNTC30.txt` |
+   | `FUNTC35` | - | 26/26 | `checks/0.70.0/FUNTC35.txt` |
+   | `FUNTC40` | - | 26/26 | `checks/0.70.0/FUNTC40.txt` |
+   | `FUNTC45` | - | 26/26 | `checks/0.70.0/FUNTC45.txt` |
+   | `FUNTC50` | - | 26/26 | `checks/0.70.0/FUNTC50.txt` |
+   | `FUNTS8` | - | 26/26 | `checks/0.70.0/FUNTS8.txt` |
+   | `FUNTS10` | - | 26/26 | `checks/0.70.0/FUNTS10.txt` |
+   | `FUNTS12` | - | 26/26 | `checks/0.70.0/FUNTS12.txt` |
+   | `FUNTS15` | - | 26/26 | `checks/0.70.0/FUNTS15.txt` |
+   | `FUNTS17` | - | 26/26 | `checks/0.70.0/FUNTS17.txt` |
+   | `FUNTS20` | - | 26/26 | `checks/0.70.0/FUNTS20.txt` |
+   | `FUNTS25` | - | 26/26 | `checks/0.70.0/FUNTS25.txt` |
+   | `FUNTS30` | - | 26/26 | `checks/0.70.0/FUNTS30.txt` |
+   | `FUNTS35` | - | 26/26 | `checks/0.70.0/FUNTS35.txt` |
+   | `FUNTS40` | - | 26/26 | `checks/0.70.0/FUNTS40.txt` |
+   | `FUNTS45` | - | 26/26 | `checks/0.70.0/FUNTS45.txt` |
+   | `FUNTS50` | - | 26/26 | `checks/0.70.0/FUNTS50.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

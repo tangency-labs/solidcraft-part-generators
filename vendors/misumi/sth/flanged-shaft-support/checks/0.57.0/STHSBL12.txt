@@ -54,4 +54,5 @@ GAP       support surface                        spec Black oxide  got          
 PASS      sleeve projection L1-T                 spec        24  got    24.0000  +-0.01   [S294 p.294] Derived from printed length and flange thickness; two 0.005 mm allowances.
 PASS      sleeve end from mounting face L1       spec        30  got    30.0000  +-0.005  [S294 p.294]
 PASS      square flange width K Y-Z              spec        28  got    28.0000  +-0.005  [S294 p.294] Opposite flats in the second printed K direction.
-49/49 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         7  got          7           [S294 p.294] long sleeve D12: shaft bore, four flange holes, two set screw holes
+50/50 passed, 6 declared gaps (GAP rows: shown, not counted)

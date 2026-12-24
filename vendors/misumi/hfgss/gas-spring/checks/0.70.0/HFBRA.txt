@@ -1,0 +1,26 @@
+== HFBRA
+PASS      closed bodies                                   spec   Bracket  got    Bracket           [S1 2019 US p.2560]
+PASS      Bracket: lowest x                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest x                              spec        15  got    15.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: lowest y                               spec       -14  got   -14.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest y                              spec        14  got    14.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: lowest z                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest z                              spec        26  got    26.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: left mounting hole                     spec       yes  got        yes           [S1 2019 US p.2560] radius 2.15 along x at -9, 5
+PASS      Bracket: left lower corner                      spec       yes  got        yes           [S1 2019 US p.2560] radius 5 along x at -9, 5
+PASS      Bracket: right mounting hole                    spec       yes  got        yes           [S1 2019 US p.2560] radius 2.15 along x at 9, 5
+PASS      Bracket: right lower corner                     spec       yes  got        yes           [S1 2019 US p.2560] radius 5 along x at 9, 5
+PASS      Bracket: top of the plate                       spec       yes  got        yes           [S1 2019 US p.2560] radius 5 along x at 0, 21
+PASS      Bracket: boss                                   spec       yes  got        yes           [S1 2019 US p.2560] radius 4 along x at 0, 21
+PASS      Bracket: pin                                    spec       yes  got        yes           [S1 2019 US p.2560] radius 3 along x at 0, 21
+PASS      Bracket: no other round face                    spec         0  got          0           [S1 2019 US p.2560]
+PASS      Bracket: mounting face                          spec       yes  got        yes           [S1 2019 US p.2560] x = 0
+PASS      Bracket: front of the lower plate               spec       yes  got        yes           [S1 2019 US p.2560] x = 1.5
+PASS      Bracket: back of the upper plate                spec       yes  got        yes           [S1 2019 US p.2560] x = 1
+PASS      Bracket: face of the boss                       spec       yes  got        yes           [S1 2019 US p.2560] x = 6
+PASS      Bracket: inner side of the ring                 spec       yes  got        yes           [S1 2019 US p.2560] x = 12.5
+PASS      Bracket: end of the pin                         spec       yes  got        yes           [S1 2019 US p.2560] x = 15
+PASS      Bracket: lower edge                             spec       yes  got        yes           [S1 2019 US p.2560] z = 0
+GAP       Bracket: retaining ring diameter and thickness  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+PASS      number of holes, counted on the page            spec         2  got          2           [S1 p.2560] two mounting holes in the plate; the hole under the riveted pin is filled
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

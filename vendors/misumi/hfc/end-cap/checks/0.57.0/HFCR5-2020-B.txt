@@ -15,4 +15,5 @@ PASS      R15 top left corner                            spec        15  got    
 PASS      press-in pins 7 above the plate                spec         3  got          3           [S1 2019 US p.2721]
 GAP       press-in pin shape, diameter and place         spec not printed  got          -           [S1 2019 US p.2721] appearance, approximate; never checked
 GAP       fit on HFSR5-2020, polyamide, color Black      spec   printed  got          -           [S1 2019 US p.2721] not geometry; never checked
-14/14 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page           spec         0  got          0           [S1 p.2721] the page shows 1, 1 of them not modeled: the page draws the middle pin has a hidden core bore; the two small pins are solid; not modeled: the pin bores
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

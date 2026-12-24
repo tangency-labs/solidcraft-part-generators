@@ -65,4 +65,5 @@ PASS      spacer: d2 slot wall Y-                                               
 GAP       width W of the spacer slots                                                 spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
 GAP       depth G of the spacer slots                                                 spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
 GAP       hub end chamfers, thread helix and pitch                                    spec not printed  got          -           [S1 2019 US p.1111] not modeled; never checked
-49/49 passed, 17 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                        spec         9  got          -           [S1 p.1111] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+49/49 passed, 18 declared gaps (GAP rows: shown, not counted)

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -56,57 +56,57 @@ Sources hash: `sha256:53a2d831efd97e6668deeb9c3985122230c0a1854949e769aa45a6bf78
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 3278 of 3278 dimension rows match, over 46 codes.
+   - SolidCraft 0.70.0: 3324 of 3324 dimension rows match, over 46 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SHPSNA5` | - | 71/71 | `checks/0.69.1/SHPSNA5.txt` |
-   | `SHPSNA6` | - | 71/71 | `checks/0.69.1/SHPSNA6.txt` |
-   | `SHPSNA8` | - | 71/71 | `checks/0.69.1/SHPSNA8.txt` |
-   | `SHHPSZ6` | - | 79/79 | `checks/0.69.1/SHHPSZ6.txt` |
-   | `SHHPSZ8` | - | 79/79 | `checks/0.69.1/SHHPSZ8.txt` |
-   | `SHHPSZ8-45` | - | 79/79 | `checks/0.69.1/SHHPSZ8-45.txt` |
-   | `HHPNL5` | - | 69/69 | `checks/0.69.1/HHPNL5.txt` |
-   | `HHPNL6` | - | 69/69 | `checks/0.69.1/HHPNL6.txt` |
-   | `HHPNL8` | - | 69/69 | `checks/0.69.1/HHPNL8.txt` |
-   | `HHPNR5` | - | 69/69 | `checks/0.69.1/HHPNR5.txt` |
-   | `HHPNR6` | - | 69/69 | `checks/0.69.1/HHPNR6.txt` |
-   | `HHPNR8` | - | 69/69 | `checks/0.69.1/HHPNR8.txt` |
-   | `HHPNLK5-25` | - | 71/71 | `checks/0.69.1/HHPNLK5-25.txt` |
-   | `HHPNLK6` | - | 71/71 | `checks/0.69.1/HHPNLK6.txt` |
-   | `HHPNLK8` | - | 71/71 | `checks/0.69.1/HHPNLK8.txt` |
-   | `HHPNLK8-45` | - | 71/71 | `checks/0.69.1/HHPNLK8-45.txt` |
-   | `HHPNLK-B5-25` | - | 71/71 | `checks/0.69.1/HHPNLK-B5-25.txt` |
-   | `HHPNLK-B6` | - | 71/71 | `checks/0.69.1/HHPNLK-B6.txt` |
-   | `HHPNLK-B8` | - | 71/71 | `checks/0.69.1/HHPNLK-B8.txt` |
-   | `HHPNLK-B8-45` | - | 71/71 | `checks/0.69.1/HHPNLK-B8-45.txt` |
-   | `HHPNLK-S5-25` | - | 71/71 | `checks/0.69.1/HHPNLK-S5-25.txt` |
-   | `HHPNLK-S6` | - | 71/71 | `checks/0.69.1/HHPNLK-S6.txt` |
-   | `HHPNLK-S8` | - | 71/71 | `checks/0.69.1/HHPNLK-S8.txt` |
-   | `HHPNLK-S8-45` | - | 71/71 | `checks/0.69.1/HHPNLK-S8-45.txt` |
-   | `HHPNRK5-25` | - | 71/71 | `checks/0.69.1/HHPNRK5-25.txt` |
-   | `HHPNRK6` | - | 71/71 | `checks/0.69.1/HHPNRK6.txt` |
-   | `HHPNRK8` | - | 71/71 | `checks/0.69.1/HHPNRK8.txt` |
-   | `HHPNRK8-45` | - | 71/71 | `checks/0.69.1/HHPNRK8-45.txt` |
-   | `HHPNRK-B5-25` | - | 71/71 | `checks/0.69.1/HHPNRK-B5-25.txt` |
-   | `HHPNRK-B6` | - | 71/71 | `checks/0.69.1/HHPNRK-B6.txt` |
-   | `HHPNRK-B8` | - | 71/71 | `checks/0.69.1/HHPNRK-B8.txt` |
-   | `HHPNRK-B8-45` | - | 71/71 | `checks/0.69.1/HHPNRK-B8-45.txt` |
-   | `HHPNRK-S5-25` | - | 71/71 | `checks/0.69.1/HHPNRK-S5-25.txt` |
-   | `HHPNRK-S6` | - | 71/71 | `checks/0.69.1/HHPNRK-S6.txt` |
-   | `HHPNRK-S8` | - | 71/71 | `checks/0.69.1/HHPNRK-S8.txt` |
-   | `HHPNRK-S8-45` | - | 71/71 | `checks/0.69.1/HHPNRK-S8-45.txt` |
-   | `HHPNDLK6-5` | - | 71/71 | `checks/0.69.1/HHPNDLK6-5.txt` |
-   | `HHPNDLK8-5` | - | 71/71 | `checks/0.69.1/HHPNDLK8-5.txt` |
-   | `HHPNDLK845-5` | - | 71/71 | `checks/0.69.1/HHPNDLK845-5.txt` |
-   | `HHPNDLK8-6` | - | 71/71 | `checks/0.69.1/HHPNDLK8-6.txt` |
-   | `HHPNDLK845-6` | - | 71/71 | `checks/0.69.1/HHPNDLK845-6.txt` |
-   | `HHPNDRK6-5` | - | 71/71 | `checks/0.69.1/HHPNDRK6-5.txt` |
-   | `HHPNDRK8-5` | - | 71/71 | `checks/0.69.1/HHPNDRK8-5.txt` |
-   | `HHPNDRK845-5` | - | 71/71 | `checks/0.69.1/HHPNDRK845-5.txt` |
-   | `HHPNDRK8-6` | - | 71/71 | `checks/0.69.1/HHPNDRK8-6.txt` |
-   | `HHPNDRK845-6` | - | 71/71 | `checks/0.69.1/HHPNDRK845-6.txt` |
+   | `SHPSNA5` | - | 72/72 | `checks/0.70.0/SHPSNA5.txt` |
+   | `SHPSNA6` | - | 72/72 | `checks/0.70.0/SHPSNA6.txt` |
+   | `SHPSNA8` | - | 72/72 | `checks/0.70.0/SHPSNA8.txt` |
+   | `SHHPSZ6` | - | 80/80 | `checks/0.70.0/SHHPSZ6.txt` |
+   | `SHHPSZ8` | - | 80/80 | `checks/0.70.0/SHHPSZ8.txt` |
+   | `SHHPSZ8-45` | - | 80/80 | `checks/0.70.0/SHHPSZ8-45.txt` |
+   | `HHPNL5` | - | 70/70 | `checks/0.70.0/HHPNL5.txt` |
+   | `HHPNL6` | - | 70/70 | `checks/0.70.0/HHPNL6.txt` |
+   | `HHPNL8` | - | 70/70 | `checks/0.70.0/HHPNL8.txt` |
+   | `HHPNR5` | - | 70/70 | `checks/0.70.0/HHPNR5.txt` |
+   | `HHPNR6` | - | 70/70 | `checks/0.70.0/HHPNR6.txt` |
+   | `HHPNR8` | - | 70/70 | `checks/0.70.0/HHPNR8.txt` |
+   | `HHPNLK5-25` | - | 72/72 | `checks/0.70.0/HHPNLK5-25.txt` |
+   | `HHPNLK6` | - | 72/72 | `checks/0.70.0/HHPNLK6.txt` |
+   | `HHPNLK8` | - | 72/72 | `checks/0.70.0/HHPNLK8.txt` |
+   | `HHPNLK8-45` | - | 72/72 | `checks/0.70.0/HHPNLK8-45.txt` |
+   | `HHPNLK-B5-25` | - | 72/72 | `checks/0.70.0/HHPNLK-B5-25.txt` |
+   | `HHPNLK-B6` | - | 72/72 | `checks/0.70.0/HHPNLK-B6.txt` |
+   | `HHPNLK-B8` | - | 72/72 | `checks/0.70.0/HHPNLK-B8.txt` |
+   | `HHPNLK-B8-45` | - | 72/72 | `checks/0.70.0/HHPNLK-B8-45.txt` |
+   | `HHPNLK-S5-25` | - | 72/72 | `checks/0.70.0/HHPNLK-S5-25.txt` |
+   | `HHPNLK-S6` | - | 72/72 | `checks/0.70.0/HHPNLK-S6.txt` |
+   | `HHPNLK-S8` | - | 72/72 | `checks/0.70.0/HHPNLK-S8.txt` |
+   | `HHPNLK-S8-45` | - | 72/72 | `checks/0.70.0/HHPNLK-S8-45.txt` |
+   | `HHPNRK5-25` | - | 72/72 | `checks/0.70.0/HHPNRK5-25.txt` |
+   | `HHPNRK6` | - | 72/72 | `checks/0.70.0/HHPNRK6.txt` |
+   | `HHPNRK8` | - | 72/72 | `checks/0.70.0/HHPNRK8.txt` |
+   | `HHPNRK8-45` | - | 72/72 | `checks/0.70.0/HHPNRK8-45.txt` |
+   | `HHPNRK-B5-25` | - | 72/72 | `checks/0.70.0/HHPNRK-B5-25.txt` |
+   | `HHPNRK-B6` | - | 72/72 | `checks/0.70.0/HHPNRK-B6.txt` |
+   | `HHPNRK-B8` | - | 72/72 | `checks/0.70.0/HHPNRK-B8.txt` |
+   | `HHPNRK-B8-45` | - | 72/72 | `checks/0.70.0/HHPNRK-B8-45.txt` |
+   | `HHPNRK-S5-25` | - | 72/72 | `checks/0.70.0/HHPNRK-S5-25.txt` |
+   | `HHPNRK-S6` | - | 72/72 | `checks/0.70.0/HHPNRK-S6.txt` |
+   | `HHPNRK-S8` | - | 72/72 | `checks/0.70.0/HHPNRK-S8.txt` |
+   | `HHPNRK-S8-45` | - | 72/72 | `checks/0.70.0/HHPNRK-S8-45.txt` |
+   | `HHPNDLK6-5` | - | 72/72 | `checks/0.70.0/HHPNDLK6-5.txt` |
+   | `HHPNDLK8-5` | - | 72/72 | `checks/0.70.0/HHPNDLK8-5.txt` |
+   | `HHPNDLK845-5` | - | 72/72 | `checks/0.70.0/HHPNDLK845-5.txt` |
+   | `HHPNDLK8-6` | - | 72/72 | `checks/0.70.0/HHPNDLK8-6.txt` |
+   | `HHPNDLK845-6` | - | 72/72 | `checks/0.70.0/HHPNDLK845-6.txt` |
+   | `HHPNDRK6-5` | - | 72/72 | `checks/0.70.0/HHPNDRK6-5.txt` |
+   | `HHPNDRK8-5` | - | 72/72 | `checks/0.70.0/HHPNDRK8-5.txt` |
+   | `HHPNDRK845-5` | - | 72/72 | `checks/0.70.0/HHPNDRK845-5.txt` |
+   | `HHPNDRK8-6` | - | 72/72 | `checks/0.70.0/HHPNDRK8-6.txt` |
+   | `HHPNDRK845-6` | - | 72/72 | `checks/0.70.0/HHPNDRK845-6.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 

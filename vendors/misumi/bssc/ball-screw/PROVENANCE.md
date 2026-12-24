@@ -55,33 +55,33 @@ Sources hash: `sha256:4d4cf4fe8a1ceee1f9845b8cd306ae23874dda15c0d6c71400f8029371
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 1670 of 1670 dimension rows match, over 22 codes.
+   - SolidCraft 0.70.0: 1692 of 1692 dimension rows match, over 22 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BSSC0802-100` | - | 75/75 | `checks/0.70.0/BSSC0802-100.txt` |
-   | `BSSC0802-101` | - | 75/75 | `checks/0.70.0/BSSC0802-101.txt` |
-   | `BSSC0802-200` | - | 75/75 | `checks/0.70.0/BSSC0802-200.txt` |
-   | `BSSC0802-277` | - | 75/75 | `checks/0.70.0/BSSC0802-277.txt` |
-   | `BSSC0802-400` | - | 75/75 | `checks/0.70.0/BSSC0802-400.txt` |
-   | `BSSC1004-150` | - | 79/79 | `checks/0.70.0/BSSC1004-150.txt` |
-   | `BSSC1004-151` | - | 79/79 | `checks/0.70.0/BSSC1004-151.txt` |
-   | `BSSC1004-200` | - | 79/79 | `checks/0.70.0/BSSC1004-200.txt` |
-   | `BSSC1004-333` | - | 79/79 | `checks/0.70.0/BSSC1004-333.txt` |
-   | `BSSC1004-600` | - | 79/79 | `checks/0.70.0/BSSC1004-600.txt` |
-   | `BSSCK0802-100-F8-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-100-F8-P4.txt` |
-   | `BSSCK0802-137-F9-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-137-F9-P4.txt` |
-   | `BSSCK0802-200-F10-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-200-F10-P4.txt` |
-   | `BSSCK0802-251-F11-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-251-F11-P4.txt` |
-   | `BSSCK0802-400-F12-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-400-F12-P4.txt` |
-   | `BSSCK0802-100-F8-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-100-F8-P4.5.txt` |
-   | `BSSCK0802-137-F9-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-137-F9-P4.5.txt` |
-   | `BSSCK0802-200-F10-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-200-F10-P4.5.txt` |
-   | `BSSCK0802-251-F11-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-251-F11-P4.5.txt` |
-   | `BSSCK0802-400-F12-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-400-F12-P4.5.txt` |
-   | `BSSCK0802-100-F13-P4.5` | - | 75/75 | `checks/0.70.0/BSSCK0802-100-F13-P4.5.txt` |
-   | `BSSCK0802-400-F8-P4` | - | 75/75 | `checks/0.70.0/BSSCK0802-400-F8-P4.txt` |
+   | `BSSC0802-100` | - | 76/76 | `checks/0.70.0/BSSC0802-100.txt` |
+   | `BSSC0802-101` | - | 76/76 | `checks/0.70.0/BSSC0802-101.txt` |
+   | `BSSC0802-200` | - | 76/76 | `checks/0.70.0/BSSC0802-200.txt` |
+   | `BSSC0802-277` | - | 76/76 | `checks/0.70.0/BSSC0802-277.txt` |
+   | `BSSC0802-400` | - | 76/76 | `checks/0.70.0/BSSC0802-400.txt` |
+   | `BSSC1004-150` | - | 80/80 | `checks/0.70.0/BSSC1004-150.txt` |
+   | `BSSC1004-151` | - | 80/80 | `checks/0.70.0/BSSC1004-151.txt` |
+   | `BSSC1004-200` | - | 80/80 | `checks/0.70.0/BSSC1004-200.txt` |
+   | `BSSC1004-333` | - | 80/80 | `checks/0.70.0/BSSC1004-333.txt` |
+   | `BSSC1004-600` | - | 80/80 | `checks/0.70.0/BSSC1004-600.txt` |
+   | `BSSCK0802-100-F8-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-100-F8-P4.txt` |
+   | `BSSCK0802-137-F9-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-137-F9-P4.txt` |
+   | `BSSCK0802-200-F10-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-200-F10-P4.txt` |
+   | `BSSCK0802-251-F11-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-251-F11-P4.txt` |
+   | `BSSCK0802-400-F12-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-400-F12-P4.txt` |
+   | `BSSCK0802-100-F8-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-100-F8-P4.5.txt` |
+   | `BSSCK0802-137-F9-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-137-F9-P4.5.txt` |
+   | `BSSCK0802-200-F10-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-200-F10-P4.5.txt` |
+   | `BSSCK0802-251-F11-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-251-F11-P4.5.txt` |
+   | `BSSCK0802-400-F12-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-400-F12-P4.5.txt` |
+   | `BSSCK0802-100-F13-P4.5` | - | 76/76 | `checks/0.70.0/BSSCK0802-100-F13-P4.5.txt` |
+   | `BSSCK0802-400-F8-P4` | - | 76/76 | `checks/0.70.0/BSSCK0802-400-F8-P4.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 

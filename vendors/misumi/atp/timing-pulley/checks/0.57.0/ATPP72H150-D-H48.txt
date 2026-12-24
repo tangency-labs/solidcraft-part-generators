@@ -26,4 +26,5 @@ PASS      plane faces across the axis (position, side)                      spec
 PASS      tapped holes                                                      spec         0  got          0           [S1 2019 US p.1360]
 PASS      no keyway                                                         spec         0  got          0           [S1 2019 US p.1360]
 GAP       teeth, flange rim slant, shoulder end, drill of the tapped holes  spec not printed  got          -           [S1 2019 US p.1360] appearance, approximate; never checked
-26/26 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec         1  got          1           [S1 p.1360] shaft bore only, this bore type has no tapped holes
+27/27 passed, 1 declared gap (GAP rows: shown, not counted)

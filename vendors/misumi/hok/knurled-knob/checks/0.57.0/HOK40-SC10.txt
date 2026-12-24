@@ -32,4 +32,5 @@ GAP       knurl                                              spec not printed  g
 GAP       edge chamfers and rounds                           spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       tap drill diameter                                 spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       handle screw, its hole and the gap to the rim      spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-29/29 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.3210] the page shows 2, 1 of them not modeled: the set screw tap of the tapped type (the square hub hole is a hollow profile), and the tapped hole for the handle's stud; not modeled: the tapped hole in the rim for the handle's stud
+30/30 passed, 4 declared gaps (GAP rows: shown, not counted)
