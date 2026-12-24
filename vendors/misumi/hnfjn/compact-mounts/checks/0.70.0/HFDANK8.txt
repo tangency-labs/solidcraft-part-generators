@@ -29,4 +29,5 @@ PASS      back face to the end of the floor face                                
 GAP       slope, its foot radius, back curve, chamfer lengths, width change height  spec not printed  got          -           [S1 2019 US p.2931] scaled from the drawing
 GAP       small edge chamfers                                                       spec   no size  got          -           [S1 2019 US p.2931] left out
 GAP       mass                                                                      spec     147 g  got          -           [S1 2019 US p.2931] not geometry
-27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                      spec         2  got          2           [S1 p.2931] the 14 through hole in the foot and the small through hole at the top; the long opening is a slot
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

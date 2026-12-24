@@ -40,4 +40,5 @@ GAP       set screw position along the shaft and turned position                
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       angle between the set screws                                                spec drawn 135 degrees, not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       shape of the slot ends                                                      spec no view from above; round ends assumed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
-33/33 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         4  got          4           [S1 p.1051] bearing seat, insert shaft bore and two set screw holes; base holes are slots and no grease fitting is drawn
+34/34 passed, 8 declared gaps (GAP rows: shown, not counted)

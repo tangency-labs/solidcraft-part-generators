@@ -22,4 +22,5 @@ GAP       D limits                                       spec h9 0/-0.036  got  
 GAP       P limits                                       spec h7 0/-0.012  got          -           [S1 2019 US p.870] P is drawn at its nominal size; never checked
 GAP       L tolerance                                    spec     +-0.5  got          -           [S1 2019 US p.870] L is drawn at its nominal value; never checked
 GAP       surface roughness, circularity, straightness   spec   printed  got          -           [S1 2019 US p.870] not geometry; never checked
-19/19 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page           spec         0  got          0           [S1 p.870-871] solid stepped shaft; flats, keyways and grooves are not holes
+20/20 passed, 4 declared gaps (GAP rows: shown, not counted)

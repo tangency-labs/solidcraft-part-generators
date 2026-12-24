@@ -21,4 +21,5 @@ PASS      r round at the bore, x = 0 side, axial               spec       0.1  g
 PASS      r round at the bore, x = B side, radial              spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
 PASS      r round at the bore, x = B side, axial               spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1170] printed as a minimum, drawn at it
 GAP       balls, cage, shields, ring lands                     spec not printed  got          -           [S1 2019 US p.1170] not modeled; never checked
-21/21 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         2  got          2           [S1 p.1170] bore of the molded tire that seats the bearing and the bore of the bearing inner ring
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

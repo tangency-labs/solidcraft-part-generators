@@ -20,4 +20,5 @@ GAP       pad outline and joint                           spec not dimensioned  
 GAP       swivel angle                                    spec    15 deg  got          -           [S1 2019 US p.2930] a motion range; drawn upright
 GAP       place of the loose nut                          spec no dimension  got          -           [S1 2019 US p.2930] appearance, approximate
 GAP       allowable load and mass                         spec     13 kN  got          -           [S1 2019 US p.2930] not geometry
-17/17 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.2930] the bore of the loose nut on the stud; the pad socket is not a hole
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)

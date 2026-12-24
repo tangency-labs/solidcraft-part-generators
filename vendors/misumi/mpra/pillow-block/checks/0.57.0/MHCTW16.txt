@@ -46,4 +46,5 @@ GAP       retaining rings, their grooves, graphite plugs                        
 GAP       small edge chamfers and rounds                                                                       spec   no size  got          -           [S2 2019 US p.457] left out; never checked
 GAP       step between the housing bore D and the bushing seat                                                 spec   no size  got          -           [S2 2019 US p.457] the bushing is drawn at D; never checked
 GAP       tap drills and thread helix                                                                          spec ISO coarse  got          -           [S2 2019 US p.457] cosmetic thread on a tap drill that is not printed; never checked
-41/41 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                 spec         7  got          7           [S2 p.457] double: housing bore, two bushing bores, two counterbored cross holes and two top taps; seals and rings not counted
+42/42 passed, 6 declared gaps (GAP rows: shown, not counted)

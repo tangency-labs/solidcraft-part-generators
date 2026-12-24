@@ -24,4 +24,5 @@ PASS      bearing outer diameter in the seat P                  spec        32  
 PASS      d bearing bore                                        spec        12  got    12.0000  +-0.005  [S1 2019 US p.1331]
 GAP       retaining ring left of the bearing and its groove     spec not printed  got          -           [S1 2019 US p.1331] drawn without a size; left out; never checked
 GAP       balls, cage, shields and edge radii of the bearing    spec not printed  got          -           [S1 2019 US p.1331] appearance, approximate; never checked
-22/22 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         2  got          2           [S1 p.1331] idler: stepped bearing seat in the pulley and the bore of the pressed-in bearing; retaining ring not counted
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

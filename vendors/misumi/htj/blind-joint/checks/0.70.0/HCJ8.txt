@@ -40,4 +40,5 @@ PASS      E strip width, side -1 Z                   spec       yes  got        
 GAP       tab bend radius                            spec not printed  got          -           [S1 2019 US p.2845] drawn sharp
 GAP       plate position on the bolt                 spec not printed  got          -           [S1 2019 US p.2845] drawn against the head; a chosen display position
 GAP       head outline, tip chamfer and thread form  spec not printed  got          -           [S1 2019 US p.2845] appearance, approximate; never checked
-38/38 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page       spec         1  got          1           [S1 p.2845] the one bore in the joint plate; the hex socket of the bolt is not a hole
+39/39 passed, 3 declared gaps (GAP rows: shown, not counted)

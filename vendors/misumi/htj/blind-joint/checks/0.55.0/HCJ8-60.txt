@@ -38,4 +38,5 @@ GAP       hole center from the leg's outer face                      spec      1
 GAP       bend radius                                                spec not printed  got          -           [S1 2019 US p.2845] drawn sharp
 GAP       plate position on the bolt                                 spec not printed  got          -           [S1 2019 US p.2845] drawn against the head; a chosen display position
 GAP       head outline, tip chamfer and thread form                  spec not printed  got          -           [S1 2019 US p.2845] appearance, approximate; never checked
-35/35 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         1  got          1           [S1 p.2845] the one bore in the joint plate; the hex socket of the bolt is not a hole
+36/36 passed, 4 declared gaps (GAP rows: shown, not counted)

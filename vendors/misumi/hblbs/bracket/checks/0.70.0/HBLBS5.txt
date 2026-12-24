@@ -38,4 +38,5 @@ GAP       tongue                                                  spec       1.6
 GAP       fillet                                                  spec       2.1  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       flange_len                                              spec      15.3  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       set screws, screws, nuts of the sets, tap drill         spec         -  got          -           [S1 2019 US p.2704] not modeled or not printed
-26/26 passed, 13 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         2  got          2           [S1 p.2704] one M4 tap in each leg
+27/27 passed, 13 declared gaps (GAP rows: shown, not counted)

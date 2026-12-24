@@ -23,4 +23,5 @@ PASS      r round at the bore, x = B side, axial               spec         1  g
 GAP       lip of the tire below D1, x = 0 side                 spec       2.2  got     2.2000           [S1 2019 US p.1170] DECLARED GAP: drawn without a size; scaled from the drawing
 GAP       lip of the tire below D1, x = B side                 spec       2.2  got     2.2000           [S1 2019 US p.1170] DECLARED GAP: drawn without a size; scaled from the drawing
 GAP       balls, cage, shields, ring lands                     spec not printed  got          -           [S1 2019 US p.1170] not modeled; never checked
-21/21 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         2  got          2           [S1 p.1170] bore of the molded tire that seats the bearing and the bore of the bearing inner ring
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

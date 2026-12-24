@@ -15,4 +15,5 @@ PASS      C0.5 on D, back face, axial leg                     spec       yes  go
 PASS      C0.5 on D, front face of D, radial leg              spec       yes  got        yes           [S1 2019 US p.2320]
 PASS      C0.5 on D, front face of D, axial leg               spec       yes  got        yes           [S1 2019 US p.2320]
 GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
-15/15 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         0  got          0           [S1 p.2320] the only opening is an elongated slot
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

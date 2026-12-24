@@ -25,4 +25,5 @@ GAP       screw boss outside diameter                                           
 GAP       cavity walls                                                                         spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
 GAP       diagonal wall                                                                        spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
 GAP       mass at 2.70 g/cm3                                                                   spec        44  got    48.3235           [S1 2019 US p.2742] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
-21/21 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                 spec         3  got          -           [S1 p.2742] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+21/21 passed, 6 declared gaps (GAP rows: shown, not counted)

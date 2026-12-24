@@ -28,4 +28,5 @@ PASS      stem end hole, column 1 at (0, 10)                   spec       yes  g
 PASS      stem next hole, column 1 at (0, 40)                  spec       yes  got        yes           [S1 2019 US p.2830] nearest found (0.0, 40.0)
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2830]
 GAP       mass                                                 spec     103 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
-28/28 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         4  got          4           [S1 p.2830] four round holes in the T plate
+29/29 passed, 1 declared gap (GAP rows: shown, not counted)

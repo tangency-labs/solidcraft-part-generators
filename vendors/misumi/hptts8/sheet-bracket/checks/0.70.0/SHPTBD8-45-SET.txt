@@ -32,4 +32,5 @@ PASS      foot hole right (x, distance from the upright's outside face) at (22.5
 PASS      openings along Z go through the plate: floors found                          spec         0  got          0           [S1 2019 US p.2830]
 GAP       bend radii, inside and outside                                               spec not printed  got [1.2, 2.4]           [S1 2019 US p.2830] scaled from the side view; never checked
 GAP       mass                                                                         spec     234 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
-29/29 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                         spec         2  got          2           [S1 p.2830] two round holes in one leg; the two elongated holes in the other leg are slots
+30/30 passed, 4 declared gaps (GAP rows: shown, not counted)

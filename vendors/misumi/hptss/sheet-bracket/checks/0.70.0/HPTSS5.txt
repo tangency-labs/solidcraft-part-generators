@@ -18,4 +18,5 @@ PASS      holes in one row                                     spec         1  g
 GAP       hole row from the long edges                         spec not printed  got          -           [S1 2019 US p.2706] drawn in the middle without a number
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2706]
 GAP       mass                                                 spec      11 g  got          -           [S1 2019 US p.2706] one printed mass for steel and stainless steel, and no density on the page; never checked
-17/17 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         2  got          2           [S1 p.2706] two round holes in the flat strip
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

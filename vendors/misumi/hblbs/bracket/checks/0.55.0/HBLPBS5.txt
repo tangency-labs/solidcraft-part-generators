@@ -34,4 +34,5 @@ PASS      threads in the part                                      spec         
 GAP       bend_out                                                 spec       0.9  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       bend_in                                                  spec       0.5  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       set screws, screws, nuts of the sets, tap drill          spec         -  got          -           [S1 2019 US p.2704] not modeled or not printed
-28/28 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         2  got          2           [S1 p.2704] one M4 tap in each leg of the sheet bracket
+29/29 passed, 7 declared gaps (GAP rows: shown, not counted)

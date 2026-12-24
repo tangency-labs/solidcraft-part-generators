@@ -36,4 +36,5 @@ GAP       balls, cage, seals and spherical seat                                 
 GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       through hole of the eccentric ring                                          spec left out, no size printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
-30/30 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         5  got          5           [S1 p.1050] housing bearing seat, two base holes, insert shaft bore and ring set screw hole; the eccentric ring's own seat bore (ring is one with the inner ring) and its through hole are not modeled
+31/31 passed, 7 declared gaps (GAP rows: shown, not counted)

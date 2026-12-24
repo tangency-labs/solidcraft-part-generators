@@ -27,4 +27,5 @@ PASS      openings along Z go through the plate: floors found    spec         0 
 PASS      openings along Y go through the plate: floors found    spec         0  got          0           [S1 2019 US p.2830]
 GAP       bend radii                                             spec not printed  got          -           [S1 2019 US p.2830] drawn sharp and modeled sharp
 GAP       mass                                                   spec     560 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
-25/25 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         4  got          4           [S1 p.2830] two round holes in each end tab of the diagonal brace
+26/26 passed, 3 declared gaps (GAP rows: shown, not counted)

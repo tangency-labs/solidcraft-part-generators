@@ -37,4 +37,5 @@ GAP       small edge chamfers and rounds                                        
 GAP       S length of the bushing                                                                                spec        15  got          -           [S1 2019 US p.456] stated, not drawn: no outside diameter is printed for the bushing; never checked
 GAP       openings of the bore ends beyond the bushing                                                           spec   no size  got          -           [S1 2019 US p.456] left out; never checked
 GAP       tap drills and thread helix                                                                            spec ISO coarse  got          -           [S1 2019 US p.456] cosmetic thread on a tap drill that is not printed; never checked
-33/33 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                                   spec         5  got          -           [S1 p.456] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 6 declared gaps (GAP rows: shown, not counted)

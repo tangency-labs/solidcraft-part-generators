@@ -28,4 +28,5 @@ GAP       Z2 hole diameter                                                spec  
 GAP       Z2 counterbore diameter                                         spec       9.5  got     9.5000           [S1 2019 US p.2701] DECLARED GAP: printed at Z1 only; both have the same screw, M5, and are drawn alike; never checked
 GAP       Z2 counterbore depth                                            spec       5.5  got     5.5000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
 PASS      no other round face                                             spec        16  got         16           [S1 2019 US p.2701]
-26/26 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         8  got          8           [S1 p.2701] eight counterbored screw holes, four from each face
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

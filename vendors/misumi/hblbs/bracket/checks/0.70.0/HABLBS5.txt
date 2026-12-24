@@ -73,4 +73,5 @@ GAP       slant                                                 spec       0.9  
 GAP       nut_low_w                                             spec       5.7  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       nut_chamfer                                           spec       0.9  got          -           [S1 2019 US p.2704] scaled from the drawing; never checked against a printed value
 GAP       set screws, screws, nuts of the sets, tap drill       spec         -  got          -           [S1 2019 US p.2704] not modeled or not printed
-68/68 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         2  got          2           [S1 p.2704] the angle body has none; each of the two included insertion nuts, part of the unit, has one M4 tap
+69/69 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -25,4 +25,5 @@ PASS      thread M6 x 1, coarse                                                 
 PASS      the thread is on the tip side of the collar                                            spec       yes  got        yes           [S1 2019 US p.1711] from the collar to the chamfer of the tip
 GAP       thread run-out before the collar                                                       spec   no size  got          -           [S1 2019 US p.1711] DECLARED GAP: drawn without a size, so the thread is drawn up to the collar; never checked
 GAP       surface roughness 25 and 1.6                                                           spec   printed  got          -           [S1 2019 US p.1711] DECLARED GAP: not geometry; never checked
-22/22 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                   spec         0  got          0           [S1 p.1710-1711] solid bolt; hex sockets are not holes
+23/23 passed, 4 declared gaps (GAP rows: shown, not counted)

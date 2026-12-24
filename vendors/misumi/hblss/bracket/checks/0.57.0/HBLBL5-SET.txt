@@ -25,4 +25,5 @@ PASS      horizontal dia 9.5 opens in the end face x = 0  spec        -1  got   
 PASS      vertical dia 9.5 opens in the top face          spec         1  got          1           [S1 2019 US p.2701]
 PASS      wall at the closed end                          spec         3  got     3.0000  +-0.005  [S1 2019 US p.2701]
 GAP       wall under the vertical bore                    spec         3  got     3.0000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
-25/25 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         2  got          2           [S1 p.2701] two crossing counterbored screw bores; each access opening belongs to the hole in the opposite wall
+26/26 passed, 1 declared gap (GAP rows: shown, not counted)

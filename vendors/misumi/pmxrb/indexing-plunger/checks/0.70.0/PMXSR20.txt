@@ -30,4 +30,5 @@ PASS      M lock nut bore on the body                         spec        20  go
 PASS      lock nut sits on the threaded body                  spec       yes  got        yes           [S1 2019 US p.1771]
 GAP       place of the lock nut along the thread              spec not printed  got          -           [S1 2019 US p.1771] adjustable; read from the drawing, never checked
 GAP       spring and inside of the body, spring load, mass    spec not printed  got          -           [S1 2019 US p.1771] not modeled; never checked
-24/24 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.1770-1771] the bore of the lock nut on the thread; the pin in the body is not an open bore
+25/25 passed, 7 declared gaps (GAP rows: shown, not counted)

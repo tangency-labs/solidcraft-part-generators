@@ -22,4 +22,5 @@ PASS      the stud rises above the leg                        spec       yes  go
 GAP       stud position, stud length and wheel trail          spec not printed  got          -           [S1 2019 US p.2930] scaled from the drawing
 GAP       swivel race, fork, axle and wheel width             spec not printed  got          -           [S1 2019 US p.2930] appearance, approximate
 GAP       caster load and mass                                spec     350 N  got          -           [S1 2019 US p.2930] not geometry
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         2  got          2           [S1 p.2930] two screw holes in the plate upright; the hole in its foot is filled by the caster stud, plate and caster are one solid
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

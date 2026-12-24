@@ -42,4 +42,5 @@ GAP       bar holes across the bar                             spec not printed 
 GAP       arm holes across the upright arm                     spec not printed  got          -           [S1 2019 US p.2830] drawn in the middle without a number
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2830]
 GAP       mass                                                 spec     135 g  got          -           [S1 2019 US p.2830] printed mass without a density on the page; never checked
-38/38 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         6  got          6           [S1 p.2830] six round holes in the cross plate
+39/39 passed, 5 declared gaps (GAP rows: shown, not counted)

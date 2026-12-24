@@ -19,4 +19,5 @@ PASS      upright holes over the underside: 10                               spe
 GAP       foot hole 1 from the far left end (+X)                             spec      11.9  got    11.9000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
 GAP       foot hole 2 from the far left end (+X)                             spec      31.8  got    31.8000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
 PASS      each foot hole nearer the far left end (+X) than its upright hole  spec       yes  got        yes           [S1 2019 US p.2700] as drawn
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                               spec         4  got          4           [S1 p.2700] alteration P drawing shows four holes, two in each leg
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -23,4 +23,5 @@ GAP       counterbore and access bore diameter                                  
 GAP       diagonal wall                                                                                    spec not printed  got          -           [S1 2019 US p.2743] scaled from the drawing; never checked
 GAP       cavity and tip rounds                                                                            spec not printed  got          -           [S1 2019 US p.2743] scaled from the drawing; never checked
 GAP       mass at 2.70 g/cm3                                                                               spec       100  got    59.5567           [S1 2019 US p.2743] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
-19/19 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                             spec         4  got          4           [S1 p.2743] two counterbored screw holes in each leg; the access openings in the slanted wall belong to them
+20/20 passed, 5 declared gaps (GAP rows: shown, not counted)

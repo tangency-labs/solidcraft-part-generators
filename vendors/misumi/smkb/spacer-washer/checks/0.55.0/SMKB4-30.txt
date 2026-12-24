@@ -13,4 +13,5 @@ PASS      sharp bore edge, start end                          spec       yes  go
 PASS      sharp outer edge, far end                           spec       yes  got        yes           [S1 2019 US p.2321]
 PASS      sharp bore edge, far end                            spec       yes  got        yes           [S1 2019 US p.2321]
 GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2321] not geometry; never checked
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2321] the one through bore
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -66,4 +66,5 @@ PASS      volume of the nominal shape                                         sp
 GAP       retaining rings, their grooves, graphite plugs                      spec   no size  got          -           [S2 2019 US p.457] left out; never checked
 GAP       small edge chamfers and rounds                                      spec   no size  got          -           [S2 2019 US p.457] left out; never checked
 GAP       tap drills and thread helix                                         spec ISO coarse  got          -           [S2 2019 US p.457] cosmetic thread on a tap drill that is not printed; never checked
-64/64 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                spec         7  got          -           [S2 p.457] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+64/64 passed, 4 declared gaps (GAP rows: shown, not counted)

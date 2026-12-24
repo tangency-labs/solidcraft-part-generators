@@ -26,4 +26,5 @@ GAP       screw boss outside diameter                                           
 GAP       cavity walls                                                                         spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
 GAP       diagonal wall                                                                        spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
 GAP       mass at 2.70 g/cm3                                                                   spec        62  got    57.6860           [S1 2019 US p.2742] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
-23/23 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                 spec         4  got          4           [S1 p.2742] three screw holes, two in the long leg, plus the round slotted screw channel of diameter 4.2
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

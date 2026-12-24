@@ -42,4 +42,5 @@ GAP       small edge chamfers and rounds                                        
 GAP       step between the housing bore D and the bushing seat                                                 spec   no size  got          -           [S2 2019 US p.457] the bushing is drawn at D; never checked
 GAP       tap drills and thread helix                                                                          spec ISO coarse  got          -           [S2 2019 US p.457] cosmetic thread on a tap drill that is not printed; never checked
 GAP       seals                                                                                                spec 0.3 thick  got          -           [S2 2019 US p.457] left out: no diameter is printed; never checked
-37/37 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                 spec         6  got          6           [S2 p.457] single: housing bore, bushing bore, two counterbored cross holes and two top taps; seals and rings not counted
+38/38 passed, 6 declared gaps (GAP rows: shown, not counted)

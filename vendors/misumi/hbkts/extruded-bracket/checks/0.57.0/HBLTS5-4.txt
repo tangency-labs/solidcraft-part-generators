@@ -21,4 +21,5 @@ GAP       ramps to the boss                                     spec not printed
 GAP       boss outside diameter                                 spec not printed  got          -           [S1 2019 US p.2696] scaled from the drawing; never checked
 GAP       boss slot opening                                     spec not printed  got          -           [S1 2019 US p.2696] scaled from the drawing; never checked
 GAP       mass at 2.70 g/cm3                                    spec        15  got    15.4896           [S1 2019 US p.2696] DECLARED GAP: unprinted walls, web and boss are scaled from the figure, so the mass is not expected to match
-18/18 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         3  got          3           [S1 p.2696] one screw hole in each leg, plus the round slotted screw channel of diameter 4.2 (HBLTH5 is printed on 2697)
+19/19 passed, 4 declared gaps (GAP rows: shown, not counted)

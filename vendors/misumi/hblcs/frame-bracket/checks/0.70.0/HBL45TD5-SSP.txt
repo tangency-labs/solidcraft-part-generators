@@ -31,4 +31,5 @@ GAP       screw boss: outside diameter                              spec not pri
 GAP       webs between the arms, the screw boss and the diagonal    spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
 GAP       small rounds in the pocket                                spec not printed  got          -           [S1 2019 US p.2702] scaled from the drawing, or left sharp; never checked
 GAP       mass at 2.7 g/cm3                                         spec       100  got    98.2815           [S1 2019 US p.2702] DECLARED GAP: the density is not printed, and parts of the shape are scaled or left out
-25/25 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec         5  got          5           [S1 p.2702] two screw holes in each end plus the closed round 4.2 core bore across the width
+26/26 passed, 7 declared gaps (GAP rows: shown, not counted)

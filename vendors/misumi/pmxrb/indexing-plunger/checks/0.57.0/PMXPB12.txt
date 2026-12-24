@@ -29,4 +29,5 @@ PASS      lock nut sits on the threaded body                         spec       
 GAP       place of the lock nut along the thread                     spec not printed  got          -           [S1 2019 US p.1771] adjustable; read from the drawing, never checked
 GAP       (D2) lock nut across corners                               spec      21.9  got    21.9393           [S1 2019 US p.1771] DECLARED GAP: a reference that follows from SW2
 GAP       spring and inside of the body, spring load, mass           spec not printed  got          -           [S1 2019 US p.1771] not modeled; never checked
-21/21 passed, 9 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         1  got          1           [S1 p.1770-1771] the bore of the lock nut on the thread; the pin in the body is not an open bore
+22/22 passed, 9 declared gaps (GAP rows: shown, not counted)

@@ -25,4 +25,5 @@ PASS      upright hole 40 from the right side face, 15 from the foot underside: 
 PASS      upright hole 70 from the right side face, 15 from the foot underside: across         spec        70  got    70.0000  +-0.005  [S2 2019 US p.2747]
 PASS      upright hole 70 from the right side face, 15 from the foot underside: along the leg  spec        15  got    15.0000  +-0.005  [S2 2019 US p.2747]
 GAP       mass at 2.70 g/cm3                                                                   spec        56  got    56.2828           [S2 2019 US p.2747] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
-25/25 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                 spec         6  got          -           [S2 p.2747] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)

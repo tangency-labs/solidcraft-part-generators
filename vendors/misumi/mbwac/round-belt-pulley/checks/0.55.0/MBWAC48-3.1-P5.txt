@@ -35,4 +35,5 @@ GAP       tap drill of M4                                                 spec  
 GAP       hub end chamfer                                                 spec not printed  got          -           [S1 2019 US p.1330] drawn without a size; left out; never checked
 GAP       angle between the set screws                                    spec not printed  got          -           [S1 2019 US p.1330] drawn on the center lines; never checked
 GAP       set screws                                                      spec not printed  got          -           [S1 2019 US p.1330] accessories; not modeled; never checked
-32/32 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         3  got          3           [S1 p.1330] shaft bore and two tapped set screw holes in the hub
+33/33 passed, 4 declared gaps (GAP rows: shown, not counted)

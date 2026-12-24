@@ -36,4 +36,5 @@ PASS      threads in the part                                                   
 GAP       tap drill of the threaded holes                                               spec not printed  got          -           [S1 2019 US p.2703] from the coarse pitch; never checked
 GAP       recess in the inner face of the plate                                         spec not printed  got          -           [S1 2019 US p.2703] drawn without a size, left out
 GAP       mass at 7.85 g/cm3                                                            spec        21  got    22.2813           [S1 2019 US p.2703] DECLARED GAP: the density is not printed, and parts of the shape are scaled or left out
-32/32 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                          spec         2  got          2           [S1 p.2703] two M4 taps in the two insertion tabs; the square recess in the corner block is not a hole
+33/33 passed, 5 declared gaps (GAP rows: shown, not counted)

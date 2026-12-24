@@ -23,4 +23,5 @@ PASS      lower end: hole from the inner corner                    spec      13.
 PASS      upper end: holes mirror those of the lower end           spec       yes  got        yes           [S1 2019 US p.2701] as drawn; the detail is printed for the lower end
 PASS      no other round face                                      spec         4  got          4           [S1 2019 US p.2701]
 GAP       slots and core holes of the extrusion                    spec not printed  got          -           [S1 2019 US p.2701] left out; never checked
-23/23 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         2  got          2           [S1 p.2701] one counterbored screw hole at each 45 degree end
+24/24 passed, 1 declared gap (GAP rows: shown, not counted)

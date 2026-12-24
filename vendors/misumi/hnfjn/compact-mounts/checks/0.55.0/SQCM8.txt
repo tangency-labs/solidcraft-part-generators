@@ -22,4 +22,5 @@ PASS      the stud rises above the leg                        spec       yes  go
 GAP       stud position, stud length and wheel trail          spec not printed  got          -           [S1 2019 US p.2930] scaled from the drawing
 GAP       swivel race, fork, axle and wheel width             spec not printed  got          -           [S1 2019 US p.2930] appearance, approximate
 GAP       caster load and mass                                spec     350 N  got          -           [S1 2019 US p.2930] not geometry
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         2  got          -           [S1 p.2930] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 4 declared gaps (GAP rows: shown, not counted)
