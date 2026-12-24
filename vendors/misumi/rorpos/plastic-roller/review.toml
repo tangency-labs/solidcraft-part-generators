@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:3c194569366ad0502bbbd3d064e53a2fad3d0a22dd72cc28afa0365e0b78b01d"
+method = "Pages 1152 and 1153 rendered at 5 times and read before the generator was opened; both size tables written down by the reader and every type and No. with L, and D, E and G at and beyond their limits, tried against the code reader in Python by script; all recipe rows compared by script; both recipes read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the press-fit types of the same page are not in this generator."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1152 Milled Type, Straight: 11 rows agree. L 15-100 only for No. 20, 20-50 for the seven sizes of D 30 and 40, 30-100 for 50, 60 and 80. No. 30-10 has dh 15 and 30-12 dh 18; 40-20 has D1 32. The dots on 1153 up to L100 for D 30 and 40 are named in not_guaranteed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1152 Double Flanged Type: four rows agree in F, D, L, E, G, D1, d, B, dh and bearing."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1152: E ends at the left end face and the inner side of the left flange, L runs from the left to the right flange, G from the inner side of the right flange to the right end face; F is across the flanges, D the thinner part between them. The recipe has E at x = 0, then L, then G, so left is left; total E + L + G."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1152: on both drawings B runs from the end face to the floor of the seat, on the flanged type from the outer face of the flange and independent of E and G. D1 ends at the outside of the bearing, d at its bore, dh at the hole between the bearings, in the plastic. Both ends carry one bearing, flush. The page names body and bearing; the generator the same, with no core, lining or bushing. The plain ring is named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1152 table: 7 straight and 5 flanged types; polypropylene has no flanged one; bearings steel or stainless steel as printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1153: RORPOS60-L75 and RORPOWF80-D60-L90-E10-G10. The letters are part of the code."
+
+[[holes]]
+codes = 'ROR.+'
+holes = 3
+source = "S1"
+page = "1152"
+note = "the stepped bore of the plastic body (D1, dh, D1), which the bearings fill at both ends, and the bore d of each of the two bearings"
