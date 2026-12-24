@@ -241,7 +241,7 @@ def long_flat(m):
     head_edges(m, body_end, rear, p.length, neck)
     m.volume("Head", math.pi / 4 * ((neck or 0) ** 2 * (rear - body_end) + p.tip_d ** 2 * p.h))
     m.gap("the ball and the shank inside the body", "drawn without a size, left out")
-    m.gap("the loose polyacetal cap", "its bore is not printed, left out")
+    m.gap("the loose polyacetal cap", "the diameter of its recess is not printed, left out")
     return m.finish()
 
 

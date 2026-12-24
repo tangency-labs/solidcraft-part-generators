@@ -69,7 +69,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "1717 lower table, Available Types columns"
 status = "published"
-note = "data/long-lock-flat.csv. h runs from the rear face of the head to its flat, where L ends. The cap is a separate part that comes with the screw; its bore is not printed and it is not modeled."
+note = "data/long-lock-flat.csv. h runs from the rear face of the head to its flat, where L ends. The cap is a separate part that comes with the screw; its recess is printed 3 mm deep without a diameter, so it is not modeled."
 
 [[dimension]]
 id = 7
