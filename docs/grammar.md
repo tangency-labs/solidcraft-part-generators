@@ -338,6 +338,22 @@ Refused: any D, d, L or T the page does not print (the refusal names the printed
 
 Refused: any D, d, T or L the page does not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it).
 
+## misumi.rorla.bearing-pipe-roller
+
+`{type}{D}[-T{T}]-{d}-L{L}` or `-LC{LC}`, for example `RORLA50-20-L300` or `RORLAU30-T3-8A-LC253`. Source: MISUMI FA catalog 2019 US, pp.1158-1159.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RORLA (aluminum alloy), RORLM (steel), RORLS (stainless steel); with a urethane lining RORLAK, RORLAU, RORLAG, RORLSU, RORLSG, RORLSH | p.1158 type table |
+| D | 20 to 80 on aluminum pipes, 20 to 50 on steel and stainless steel; 35 only for RORLM and RORLS | p.1159 availability tables |
+| d | the printed bores of D; 8A is the larger bearing of bore 8 for D 30, and 8 is not offered on steel and stainless steel there | p.1158 size table |
+| T | 3, 5 or 10; required for the urethane types, refused for the others | p.1158 size table |
+| L | 100, 150, 200 (D 20); 100 to 500 in 50 mm steps (D 30 to 80) | p.1158 size table |
+| LC | whole mm, 50 to 490, shorter than the longest L of D | p.1159 alteration |
+
+Refused: any D, d, T or L the pages do not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it),
+RORLAH and RORLA with D 35 (in the size table, but in no availability table).
+
 ## misumi.aroe.aluminum-roller
 
 `{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.

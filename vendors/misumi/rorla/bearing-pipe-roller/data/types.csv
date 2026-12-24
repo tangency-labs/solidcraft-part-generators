@@ -1,0 +1,11 @@
+key,prefix,column,lined,sizes,core,surface,hardness,source,page,status
+RORLA,A,aluminum,no,20|30|40|50|60|80,aluminum alloy,clear anodize,none printed,S1,1158-1159,published
+RORLAK,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A95,S1,1158-1159,published
+RORLAU,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A90,S1,1158-1159,published
+RORLAG,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A70,S1,1158-1159,published
+RORLAH,U,aluminum,yes,none,aluminum alloy,"urethane lining, natural color",Shore A50,S1,1158-1159,published
+RORLM,M,steel,no,20|30|35|40|50,steel,electroless nickel plating,none printed,S1,1158-1159,published
+RORLS,S,stainless,no,20|30|35|40|50,304 stainless steel,none printed,none printed,S1,1158-1159,published
+RORLSU,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A90,S1,1158-1159,published
+RORLSG,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A70,S1,1158-1159,published
+RORLSH,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A50,S1,1158-1159,published

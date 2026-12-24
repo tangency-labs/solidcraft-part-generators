@@ -1,0 +1,114 @@
+id = "misumi.rorla.bearing-pipe-roller"
+name = "MISUMI pipe rollers, bearing type (RORLA, RORLM, RORLS and the urethane types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RORLAU30-T3-8-L100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pipe roller with bearings", "Conveyor roller", "Urethane pipe roller", "Roller tube with bearings"]
+keywords = ["roller", "pipe roller", "bearing roller", "conveyor roller", "urethane roller", "idler roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rorla-plain"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLA|RORLM|RORLS)(?P<size>\d{2})-(?P<bore>\d{1,2})-L(?P<length>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["RORLA30-8-L100"]
+negative_examples = ["RORLA30-8A-L100", "RORLA30-8-LC253", "RORLA30-8-100", "RORLAU30-8-L100"]
+
+[[declares.matches]]
+id         = "rorla-plain-cut"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLA|RORLM|RORLS)(?P<size>\d{2})-(?P<bore>\d{1,2})-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", cut = "{cut}" }
+examples          = ["RORLA30-8-LC253"]
+negative_examples = ["RORLA30-8A-LC253", "RORLA30-8-L250", "RORLA30-8-100", "RORLAU30-8-L100"]
+
+[[declares.matches]]
+id         = "rorla-plain-8a"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLA|RORLM|RORLS)(?P<size>30)-(?P<bore>8)A-L(?P<length>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", wide = "A", length_mm = "{length}" }
+examples          = ["RORLA30-8A-L100"]
+negative_examples = ["RORLA30-8-L100", "RORLA30-8A-LC253", "RORLA30-8A-100", "RORLAU30-8A-L100"]
+
+[[declares.matches]]
+id         = "rorla-plain-8a-cut"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLA|RORLM|RORLS)(?P<size>30)-(?P<bore>8)A-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", wide = "A", cut = "{cut}" }
+examples          = ["RORLA30-8A-LC253"]
+negative_examples = ["RORLA30-8-LC253", "RORLA30-8A-L250", "RORLA30-8A-100", "RORLAU30-8A-L100"]
+
+[[declares.matches]]
+id         = "rorla-lined"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\d{1,2})-L(?P<length>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", lining = "{lining}" }
+examples          = ["RORLAU30-T3-8-L100"]
+negative_examples = ["RORLAU30-T3-8A-L100", "RORLAU30-T3-8-LC253", "RORLAU30-T3-8-100", "RORLA30-T3-8-L100"]
+
+[[declares.matches]]
+id         = "rorla-lined-cut"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\d{1,2})-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", cut = "{cut}", lining = "{lining}" }
+examples          = ["RORLAU30-T3-8-LC253"]
+negative_examples = ["RORLAU30-T3-8A-LC253", "RORLAU30-T3-8-L250", "RORLAU30-T3-8-100", "RORLA30-T3-8-L100"]
+
+[[declares.matches]]
+id         = "rorla-lined-8a"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>30)[- ]?T(?P<lining>3|5|10)-(?P<bore>8)A-L(?P<length>\d{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", wide = "A", length_mm = "{length}", lining = "{lining}" }
+examples          = ["RORLAU30-T3-8A-L100"]
+negative_examples = ["RORLAU30-T3-8-L100", "RORLAU30-T3-8A-LC253", "RORLAU30-T3-8A-100", "RORLA30-T3-8A-L100"]
+
+[[declares.matches]]
+id         = "rorla-lined-8a-cut"
+generator  = "rorla-pipe-roller"
+pattern    = '^(?P<type>RORLAK|RORLAU|RORLAG|RORLSU|RORLSG|RORLSH)(?P<size>30)[- ]?T(?P<lining>3|5|10)-(?P<bore>8)A-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", wide = "A", cut = "{cut}", lining = "{lining}" }
+examples          = ["RORLAU30-T3-8A-LC253"]
+negative_examples = ["RORLAU30-T3-8-LC253", "RORLAU30-T3-8A-L250", "RORLAU30-T3-8A-100", "RORLA30-T3-8A-L100"]
+
+[inputs]
+part_type = { choices = ["RORLA", "RORLM", "RORLS", "RORLAK", "RORLAU", "RORLAG", "RORLSU", "RORLSG", "RORLSH"] }
+length_mm = { min = 100, max = 500 }
+cut = { min = 50, max = 490 }
+lining = { min = 3, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "D, d, d1, D1, B, T and L are drawn at their nominal values. The printed tolerances (D1 H8, L 0/-0.2 or 0/-0.3 above 300 mm) are stated in the part properties or in the README and are not geometry; none is printed for D.",
+  "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii. The catalog refers to its bearing pages for those.",
+  "The catalog says that relief is added to the end faces so that they do not touch the inner ring of the bearing. It prints no size for it, so it is not drawn.",
+  "The catalog says that the inside d1 of the pipe is distorted to some extent, because it is not machined; a round inside of the printed diameter is drawn.",
+  "The bearings can be taken out and are held by tape for shipping. They are drawn in their seats, flush with the end faces, as on the page.",
+  "RORLAH is refused: the type and size tables name it, but the availability tables do not. RORLA with D 35 is refused for the same reason.",
+  "LC shortens a listed roller, so it must be shorter than the longest printed L of its D: at most 199 mm for D 20.",
+  "Edges are drawn sharp, as on the page. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

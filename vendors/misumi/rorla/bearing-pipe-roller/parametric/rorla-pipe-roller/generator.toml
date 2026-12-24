@@ -1,0 +1,618 @@
+format = "solidcraft-generator/2"
+id = "rorla-pipe-roller"
+name = "MISUMI RORLA pipe rollers, bearing type"
+license = "CC0-1.0"
+model = "rorla-pipe-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RORLA", "RORLAK", "RORLAU", "RORLAG", "RORLAH", "RORLM", "RORLS", "RORLSU", "RORLSG", "RORLSH"] }
+size = { type = "int", min = 1, max = 9999 }
+lining = { type = "int", min = 1, max = 99 }
+bore = { type = "int", min = 1, max = 9999 }
+wide = { type = "choice", values = ["A"] }
+length_mm = { type = "int", min = 1, max = 9999 }
+cut = { type = "int", min = 1, max = 9999 }
+bare = { type = "int", min = 1, max = 9999 }
+
+[[template]]
+pattern = '{part_type}{size}[-T{lining}]\-{bore}[{wide}]\-L{length_mm}'
+
+[[template]]    # L changed to LC: any length in 1 mm steps
+pattern = '{part_type}{size}[-T{lining}]\-{bore}[{wide}]\-LC{cut}'
+
+[[template]]    # the letter L is missing: refused, with the code it stands for
+pattern = '{part_type}{size}[-T{lining}]\-{bore}[{wide}]\-{bare}'
+
+[rows."A-20-6"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-20-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-30-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-30-8A"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-30-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-30-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-40-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-40-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-40-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-40-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-40-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-50-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-50-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-50-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-50-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-50-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-60-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-60-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-60-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-60-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-60-30"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-80-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-80-30"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."A-80-35"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-20-6"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-20-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-30-8A"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-30-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-30-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-35-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-35-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-35-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-40-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-40-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-40-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-40-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-40-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-50-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-50-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-50-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-50-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."M-50-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-20-6"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-20-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-30-8A"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-30-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-30-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-35-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-35-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-35-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-40-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-40-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-40-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-40-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-40-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-50-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-50-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-50-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-50-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."S-50-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-20-6"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-20-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-30-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-30-8A"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-30-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-30-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-40-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-40-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-40-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-40-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-40-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-50-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-50-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-50-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-50-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-50-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-60-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-60-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-60-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-60-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-60-30"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-80-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-80-30"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."U-80-35"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-20-6"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-20-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-30-8A"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-30-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-30-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-40-8"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-40-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-40-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-40-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-40-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-50-10"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-50-12"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-50-15"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-50-20"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
+
+[rows."V-50-25"]
+source = "S1"
+page = "2019 US p.1158"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; rows U and V have a lining"
