@@ -209,6 +209,8 @@ Sources hash: `sha256:8c8b6414e67cfd996a5c21e269d247b0bcd08dbd511b2316b95c0d305c
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+- The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 - The rail section and the block channel are the RG rail's, measured from the p.166 drawing and scaled, not printed; rollers, retainers and return paths are not modeled
 - The side step of the blocks (left side only, at T), the chamfers, the two shallow top grooves and the flange chamfer of QRW are measured from the size 35 end views on pp.199-201 and scaled with W and H; they and the grooves of the rail base are never dimension-checked
 - The thread depth and pocket diameter of the two center-row holes of QRW blocks are not printed: depth 2.7, 3.9, 4.1, 5.7 and 6.4 mm (sizes 20 to 45), the smaller of two scalings of the p.201 view (by H and by H2), and pocket 1.4 M; use the shorter screw and check it on the real block; neither value is dimension-checked. Thread helices and drill points are not modeled
