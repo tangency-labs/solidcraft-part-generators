@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "171391ebdddcdc80650fe69eedd4c08af94ea2c827a2b1407017989c4be9c540"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, NC Blocks - I-Shaped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1922.pdf"
+pages = "1922 (left page of the PDF, three holes) and 1923 (right page, four holes); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "The 40 specification numbers with series, A, B, selection hole, dowel hole and material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1922 and 1923 specification tables"
+status = "published"
+note = "data/specs.csv"
+
+[[dimension]]
+id = 2
+item = "Hole line to both edges of the front view: 12.5 (25 series), 10.0 (20 series)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1922 and 1923 front views"
+status = "labelled"
+note = "data/series.csv"
+
+[[dimension]]
+id = 3
+item = "Hole places: 9.0 from the bottom edge, then 15.00, 30.000 and 45.00 from the first dowel hole"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1922 and 1923 front views"
+status = "labelled"
+note = "data/drawing.csv; 45.00 on p.1923 only"
+
+[[dimension]]
+id = 4
+item = "Dowel hole limits: 8F7 +0.013/+0.028, 6F7 +0.010/+0.022"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1922 and 1923 dowel hole tables"
+status = "published"
+note = "data/dowels.csv; drawn at the middle of the limits"
+
+[[dimension]]
+id = 5
+item = "Selection holes: M10x1.5, M8x1.25, diameter 11 and 9 through"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1922 and 1923 hole selection tables"
+status = "published"
+note = "data/selection.csv"
+
+[[dimension]]
+id = 6
+item = "Tap drill of M10 and M8: 8.5 and 6.8 mm"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1922 and 1923 print the thread only"
+status = "approximate"
+note = "data/selection.csv; shown by the check, never counted as a pass"
+
+[[dimension]]
+id = 7
+item = "Materials and coatings: 4140 alloy steel with black oxide, 304 stainless steel"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1922 and 1923 material tables"
+status = "published"
+note = "data/materials.csv"
