@@ -1,0 +1,6 @@
+[[rows]]
+designs = ["cmg-pin"]
+data = "sizes.csv"
+[rows.values]
+pin_d = "D"
+hole_d = "d"

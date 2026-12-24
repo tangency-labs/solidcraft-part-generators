@@ -1,0 +1,62 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. This is the corrected edition _003 of the page."
+
+[[source]]
+id = "S1"
+sha256 = "a47ff93bbdd690b5ed952b6ea22d281bae584cfe5c3368624c27a49831e33837"
+catalogue = "MISUMI FA catalog 2019 US: Precision Pivot Pins, Cotter Pin"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0938_003.pdf"
+pages = "938 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "D, N, d, L1, the selectable L with their marks, and the L ranges by D"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "938 both tables"
+status = "published"
+note = "data/sizes.csv; merged cells read by their borders. The marks at D 3, L 16 and D 4, L 18 are for CMG."
+
+[[dimension]]
+id = 2
+item = "D tolerance g6 by D"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "938 tolerance table"
+status = "published"
+note = "data/sizes.csv D_upper, D_lower. It holds over L only."
+
+[[dimension]]
+id = 3
+item = "Types: material, hardness, surface treatment, L selectable or configurable"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "938 type table"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 4
+item = "Lengths: N from an end face to the axis of the hole, L between the near walls of the two holes, L1 = L + 2N + d over all"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "938 drawing"
+status = "published"
+note = "Both ends are the same."
+
+[[dimension]]
+id = 5
+item = "NC in place of N by D, for the configurable types; overall length L + NC x 2 + d"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "938 alteration table"
+status = "published"
+note = "data/sizes.csv nc."

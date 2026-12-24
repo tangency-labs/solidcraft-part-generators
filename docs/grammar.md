@@ -1191,3 +1191,16 @@ Refused: every other alteration.
 | options | YKC, APC, each once | p.935 |
 
 Refused: every other alteration.
+
+## misumi.cmg.pivot-pin
+
+`<type><D>-<L>`, for example `CMG8-30`; for the types with configurable L `<type><D>-<L>[-NC<N>]`, for example `CLGN15-120.3-NC3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | L selectable CMG, CMGH, SCMG; L configurable CLGN, CLGHN, PCLGN, PCLGHN, GCLGN, SCLGN, SCLGHN | p.938 |
+| D | selectable 3, 4, 5, 6, 8, 10, 12; configurable 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 25 | p.938 |
+| L | selectable: the lengths of the row; configurable: 0.1 mm steps in the range of the row, without a trailing zero | p.938 |
+| NC | configurable types only, once: one of the values of the row | p.938 |
+
+Refused: CMG3-16 and CMG4-18, which the page marks as not available; NC on the types with selectable L.
