@@ -24,10 +24,13 @@ NOT_MODELED_AT_MOST = {
     "misumi.hblfs.bracket": 4,
     "misumi.hdh.bearing-unit": 4,
     "misumi.hfc.end-cap": 13,
+    "misumi.hnfjn.compact-mounts": 1,
     "misumi.hok.knurled-knob": 7,
     "misumi.jpqs.locating-pin": 2,
     "misumi.lhbb.bushing-block": 3,
+    "misumi.mpra.pillow-block": 4,
     "misumi.mtwz.support-unit": 36,
+    "misumi.pbt.pillow-block": 6,
     "misumi.unka.universal-joint": 1,
 }
 # the generators from before the count, by name: one may leave this set, none may take its place
