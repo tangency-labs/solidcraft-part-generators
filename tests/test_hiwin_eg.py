@@ -168,7 +168,7 @@ class EgCatalogue(unittest.TestCase):
                 if c['command'] == 'config.row'}
         codes = {line.split('#')[0].strip() for line in (DIR / 'codes.txt').read_text().splitlines()}
         self.assertEqual({r for r in rows if not r.endswith('_H')},
-                         {c for c in codes if c and not c.startswith('!')} - {'EGR25R1001'})    # a length without a row of its own
+                         {c for c in codes if c and not c.startswith('!')} - {'EGR25R1025'})    # a length without a row of its own
 
     def test_check_never_echoes_an_unmeasured_dimension(self):
         import importlib

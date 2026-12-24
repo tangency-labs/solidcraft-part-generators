@@ -194,8 +194,15 @@ class EqualEndRails(unittest.TestCase):
                 for length in range(100, 150):
                     self.assertEqual(placed(name, parse(code.format(size, length)))[:2], expected(length, *printed)[:2], (name, size, length))
 
+    def test_codes_txt_builds_a_shortened_rail_of_each_design(self):
+        for series, codes in (('eg', ['EGR25R1025']), ('qw', ['QWH35CA1R171ZAC']), ('we', ['WER17R121C', 'WER17T121C'])):
+            catalogue, lines = module(f'hiwin.{series}.guideway', 'catalogue'), (rhai.ROOT / f'vendors/hiwin/{series}/guideway/codes.txt').read_text().split('\n')
+            for code in codes:
+                self.assertIn(code, lines)
+                self.assertTrue(placed(series, catalogue.parse(code))[2], code)
+
     def test_reader_and_checker_agree(self):
-        codes = {'eg': ['EGR25R1001', 'EGR15R100', 'EGR35R1205.5C', 'EGR20R1008', 'EGH20CA2R1005ZAH', 'EGW35SA1R970ZAC', 'EGR25R640', 'EGR30R1000'],
+        codes = {'eg': ['EGR25R1025', 'EGR15R100', 'EGR35R1205.5C', 'EGR20R1008', 'EGH20CA2R1005ZAH', 'EGW35SA1R970ZAC', 'EGR25R640', 'EGR30R1000'],
                  'qw': ['QWH35CA1R171ZAC', 'QWH35CA1R172ZAC', 'QWH17CA1R121ZAC', 'QWW27CC2R1207ZAP+KK', 'QWW21CC1R580ZAC'],
                  'we': ['WER17R121C', 'WER17T121C', 'WER17T125C', 'WER50R1610P+RC', 'WEW27CC2R1207ZAP', 'WEH35CA1T965ZAC', 'WER27R1000C', 'WEW17CC2R1000ZBUPII+KK+RC']}
         names = {'eg': ('rail_count', 'rail_end'), 'qw': ('hole_count', 'end_distance'), 'we': ('hole_count', 'end_distance')}
