@@ -7,8 +7,13 @@ packed, `runtime/model.py` builds it from the design's recipe with solidcraft-cl
 SolidCraft (the recipe must be there). Missing required files refuse the release,
 rather than silently omitting a family. The recipe itself is not shipped.
 
-Outputs in `dist/workshop/` are `<id>-<generator-version>.zip`, its `.zip.sha256`,
-`<id>.json`, and the repository `index.json`. Each zip contains one `<id>/` folder
+Outputs in `dist/workshop/` are one `<id>-<generator-version>.zip` per package, and
+for all packages together `index.json` (every listing, with the zip's link, size and
+SHA-256) and `SHA256SUMS` (check downloads with `sha256sum --ignore-missing -c SHA256SUMS`).
+Up to v0.5.9 each package also had its own `<id>.json` and `.zip.sha256`; they held
+the same data and used up the 1000 files a GitHub release can hold.
+
+Each zip contains one `<id>/` folder
 with the version-2 manifest, model, optional Rhai script and CSV tables. It also
 contains `sources.toml`, a freshly rendered provenance report and the original
 cited data under `provenance/data/`. Existing per-configuration source, page and
@@ -40,13 +45,13 @@ manifest/script/table byte caps, counts, parameter ranges, row statuses and page
 It uses the repository's Python template parser. It does not compile Rhai, evaluate
 the model, or prove engine equivalence; those remain engine validation tasks.
 The `quick` and `generator` workflows run the structural check and unit test; the
-release workflow attaches archives, digests and JSON manifests alongside the
+release workflow attaches the archives, `index.json` and `SHA256SUMS` alongside the
 existing parts-library artifacts.
 
 ## Listing choices and upstream dependencies
 
 RFC 0017 section 4.2 has a short listing separate from a package manifest.
-These JSON files are proposed listing submissions plus release metadata, not a
+The entries of `index.json` are proposed listing submissions plus release metadata, not a
 claim to match a finalized Workshop generator schema. They use `kind: generator`,
 `id` equal to the folder manifest id, `label` from its name, `licence` as in the RFC,
 and `min_host_version` as in upstream-plugins.md. `code.pattern` combines the

@@ -52,7 +52,7 @@ jobs:
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')
           tools/release --tag "${GITHUB_REF_NAME}" --notes dist/release-notes.md
           gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file dist/release-notes.md \
-            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/workshop/*.zip dist/workshop/*.sha256 dist/workshop/*.json \
+            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/workshop/*.zip dist/workshop/index.json dist/workshop/SHA256SUMS \
             $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Parts index pull request
