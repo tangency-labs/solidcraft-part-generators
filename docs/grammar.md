@@ -80,6 +80,17 @@ drawing on the page), and a hole written for the other side.
 Refused: 2GT and 3GT (S2M and S3M are not interchangeable with them), P2M to P8M codes (the S_M code is named, since the page says
 S_M fittings can be used with P_M belts) and any belt type or width not listed.
 
+## misumi.tbck.overpressure-clamp
+
+`TBCK-{belt type}{belt nominal width}`, for example `TBCK-XL025`. Source: MISUMI FA catalog 2019 US, p.1448.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| belt type | XL, L, H, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 | p.1448 table |
+| belt nominal width | three digits, as printed for the belt type | p.1448 table |
+
+Refused: any other belt type or width (the refusal names the printed list), and MA5100, MA5250, T10100 and T10200, whose printed numbers do not fit together.
+
 ## misumi.btg.belt-guide
 
 `BTG{nominal}-{L}` or `BTGZ{nominal}-{L}-P{P}-H{H}-K{K}`, for example `BTG150-300` or `BTGZ200A-1200-P160-H8-K5`. Source: MISUMI FA catalog 2019 US, p.1446.
