@@ -325,6 +325,32 @@ def build_design(pkg, force=False):
         self.assertEqual(r.stdout.count("REFUSED  v.s.g AB-"), 3, r.stdout)
         self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
 
+    def compare_(self, *args):
+        toolrepo.copy_tools(self.root, ["release-compare"])
+        return run_tool(self.root, "release-compare", *args)
+
+    def test_compare_finds_a_part_that_differs(self):
+        write(self.root, "runtime/check/__init__.py", "def run_measure(path, cmds, out, name):\n    return open(path).read()\n")
+        self.assertEqual(self.run_().returncode, 0)
+        zpath = self.root / "dist/parts-2.3.4.zip"
+        r = self.compare_(str(zpath))
+        self.assertEqual((r.returncode, r.stdout), (0, "SAME  v.s.g AB-1\n1 compared, 0 different\n"), r.stderr)
+        with zipfile.ZipFile(zpath) as z:
+            files = {n: z.read(n) for n in z.namelist()}
+        for ending, new, why in ((".sc", b"another part", "measured body"), (".step", b"DATA;other", "STEP geometry"),
+                                 (".sc", None, "not in the zip")):
+            with self.subTest(why=why):
+                with zipfile.ZipFile(self.root / "changed.zip", "w") as z:
+                    for n, data in files.items():
+                        if n.endswith("/AB-1" + ending):
+                            if new is None:
+                                continue
+                            data = new
+                        z.writestr(n, data)
+                r = self.compare_(str(self.root / "changed.zip"))
+                self.assertEqual(r.returncode, 1, r.stderr)
+                self.assertIn("DIFF  v.s.g AB-1: " + why, r.stdout)
+
     def test_jobs_below_one_is_refused(self):
         self.assertEqual(self.run_("--jobs", "0").returncode, 2)
 

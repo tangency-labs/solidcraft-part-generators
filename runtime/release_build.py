@@ -12,11 +12,16 @@ _g = None            # the generator the workers build, set before they are fork
 _codes: list = []
 
 
+def part_name(c) -> str:
+    """The file name of a code in the release, without its ending: the code, then the options it was ordered with."""
+    return sc.slug(c.code) + "".join(f" ({o})" for o in sorted(k for k, v in c.opts.items() if v is True))
+
+
 def _pack(i: int, gdir: str, work: str) -> tuple[bool, str]:
     """Build, check and copy code number i. -> (True, its PACK line) or (False, why it is refused)."""
     g, c = _g, _codes[i]
     opts = sorted(k for k, v in c.opts.items() if v is True)
-    fname = sc.slug(c.code) + "".join(f" ({o})" for o in opts)
+    fname = part_name(c)
     with tempfile.TemporaryDirectory(dir=work) as d:
         own = Path(d)
         try:
@@ -53,3 +58,42 @@ def pack(g, gdir: Path, work: Path, jobs: int):
     # A worker that dies raises BrokenProcessPool here: the release stops instead of leaving a part out.
     with ProcessPoolExecutor(min(jobs, n), mp_context=multiprocessing.get_context("fork")) as pool:
         yield from pool.map(_pack, range(n), [str(gdir)] * n, [str(work)] * n)
+
+
+def sample(items: list, count: int) -> list:
+    """`count` items spread evenly over the list, first and last included; the same ones every time."""
+    if count >= len(items):
+        return list(items)
+    if count == 1:
+        return [items[0]]
+    return [items[round(k * (len(items) - 1) / (count - 1))] for k in range(count)]
+
+
+def step_data(text: str) -> str:
+    """A STEP file without its header, which holds the time and the file name."""
+    return text[text.index("DATA;"):] if "DATA;" in text else text
+
+
+def compare(g, c, packed_sc: bytes, packed_step: bytes, work: Path) -> list[str]:
+    """Build one code again, alone, and name what differs from the packed files: the spec check's full text (dimensions and
+    hole count), the measured body (volume, box, faces) and the STEP geometry. Empty when all are the same."""
+    from .check import run_measure
+    seen = []
+    with tempfile.TemporaryDirectory(dir=work) as d:
+        for label in ("packed", "alone"):
+            own = Path(d) / label
+            own.mkdir()
+            step = own / (c.name + ".step")
+            if label == "packed":
+                path = own / (c.name + ".sc")
+                path.write_bytes(packed_sc)
+                step.write_bytes(packed_step)
+            else:
+                path, _ = g.insert(c.code, own, c.name, step)
+            body = model.first_body(path, own)
+            with contextlib.redirect_stdout(io.StringIO()) as buf:
+                model.spec_check(g, g.parse(c.code, **c.opts), path, own, body, c.code).print()
+            measured = run_measure(str(path), [{"command": "inspect.measure", "params": {"summary": True}}], str(own), "compare")
+            seen.append({"spec check": buf.getvalue(), "measured body": measured,
+                         "STEP geometry": step_data(step.read_text(errors="replace"))})
+    return [k for k in seen[0] if seen[0][k] != seen[1][k]]
