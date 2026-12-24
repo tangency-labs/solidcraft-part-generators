@@ -9,7 +9,7 @@ All size, type and rule values agree with the pages.
 
 - `vendors/misumi/fxhb/cantilever-shaft/generator.toml:58`: says the page mentions possible center holes. Pages 928 and 929 print no such note.
 - `vendors/misumi/sfmrps/tension-shaft/sources.toml:22` and `:32`: call the red print corrected values and names. Page 896 prints "Add. Spec. Printed in Red", and the L range of D 35 is not red.
-- FXKA, FXKB and SFMRPS: the refusals of alterations cite p.936 and p.896; the alterations are printed on p.937 and p.897 (`fn page()` in each `generator.rhai`, `PAGE` in `src/catalogue.py`).
+- FXAA, FXHA (standard and stepped), FXKA, FXKB and SFMRPS: the refusals of alterations cite p.914, 926, 936 and 896; the alterations are printed on p.915, 927, 937 and 897 (`fn page()` in each `generator.rhai`, `PAGE` or `PAGES` in `src/catalogue.py`).
 
 ## Worth a decision
 
