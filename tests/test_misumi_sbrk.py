@@ -51,7 +51,7 @@ def solve(code):
     given.update(reply['parameters'])
     names = {}
     for c in commands:
-        if c['command'] == 'parameters.add':
+        if c['command'] == 'parameters.add' and c['params'].get('unit') != 'text':
             names[c['params']['name']] = value(given.get(c['params']['name'], c['params']['expression']), names)
     return commands, names, {k[9:] for k, v in row.items() if k.startswith('suppress:') and v}
 
@@ -344,6 +344,20 @@ class Codes(unittest.TestCase):
         self.assertEqual({k for k in cat.FINITE if k not in finite}, {'DSG30-10', 'DMS30-10', 'DMS50-12', 'DMSL50-12'})
 
 
+class EditedParts(unittest.TestCase):
+    def test_every_code_reads_back_as_itself(self):
+        """Editing a part starts from fields(): the code must be the one it was inserted with, black oxide K included."""
+        for line in GEN.codes():
+            if not line.valid:
+                continue
+            with self.subTest(code=line.code):
+                design, message = rhai_reader.read(GEN.dir, line.code)
+                self.assertIsNotNone(design, message)
+                reply = READERS[design].parse(line.code)[0]
+                back = READERS[design].function('fields', [reply['configuration'], reply['parameters']])
+                self.assertEqual(back['part_type'] + back['rest'], line.code)
+
+
 class Recipes(unittest.TestCase):
     def test_static(self):
         for design in DESIGNS:
@@ -358,7 +372,7 @@ class Recipes(unittest.TestCase):
             raw, cylinders, seen = {}, {}, 0
             for c in commands:
                 p = c['params']
-                if c['command'] == 'parameters.add':
+                if c['command'] == 'parameters.add' and p.get('unit') != 'text':
                     raw[p['name']] = p['expression']
                 elif c['command'] == 'parameters.change':
                     raw.update(p['changes'])

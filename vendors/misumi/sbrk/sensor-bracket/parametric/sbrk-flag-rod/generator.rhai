@@ -81,7 +81,7 @@ fn resolve(fields) {
     let flat = 0;
     if base == "DGSF" { flat = length - whole("drawing", "dgsf_flat_gap", "value") - whole("drawing", "rod_flat", "value"); }
     if base == "DGMS" { flat = parse_int(parts[2]); }
-    let params = #{ length: length, tail: tail, thread_len: run, flat_x: flat };
+    let params = #{ part_type: typ, length: length, tail: tail, thread_len: run, flat_x: flat };
     let props = #{ part_number: code, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"),
                    description: description(code, typ) };
     #{ configuration: row, parameters: params, properties: props }
@@ -92,5 +92,5 @@ fn fields(configuration, parameters) {
     let rest = cell("rods", configuration, "M") + "-";
     rest += parameters.length.to_int().to_string();
     if base == "DGMS" { rest += "-" + parameters.flat_x.to_int().to_string(); }
-    #{ part_type: base, rest: rest }
+    #{ part_type: parameters.part_type.to_string(), rest: rest }
 }

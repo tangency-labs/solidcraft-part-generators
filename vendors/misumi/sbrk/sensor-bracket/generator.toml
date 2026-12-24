@@ -87,6 +87,7 @@ not_guaranteed = [
   "X, the depth of the slit beyond the bore, is measured from the wall of the bore as modeled: the bore d, or the tap drill of the M types.",
   "DSB: the round top (R 15 about the thread, from 75 - 60), the thickness of the foot (as the upright, 6) and the outside radius of the bend (3 + 6) follow from printed sizes and the drawing; they are not printed.",
   "SBRK: the two foot holes are drawn in the middle of the depth of 8; that place is not printed.",
+  "The rods are drawn at nominal D; the printed tolerance 0 to -0.2 is not modeled.",
   "Threads are cosmetic. The bore under a thread is nominal minus pitch, rounded to the usual drill (approximate).",
   "The end chamfers of the rods and the thread run-outs are drawn without sizes and are not modeled.",
   "Set screws, brass balls and clamp screws are accessories and are not modeled. Material and surface treatment are stated as printed and never checked."

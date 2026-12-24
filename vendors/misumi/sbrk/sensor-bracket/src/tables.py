@@ -20,5 +20,5 @@ def tables(design):
         out["drawing.csv"] = [["key", "value"]] + [[k, str(DRAWING[k])] for k in ("rod_flat", "dgsf_flat_gap")]
     else:
         out["parts.csv"] = [["key", "part_type", "made", "reason"]] + [
-            [key, r["part_type"], "yes" if made(r) else "no", "" if made(r) else REASON] for key, r in FINITE.items() if r["part_type"] in kinds]
+            [key, r["part_type"], "yes" if made(r) else "no", "" if made(r) else REASON + offered(r["part_type"])] for key, r in FINITE.items() if r["part_type"] in kinds]
     return out

@@ -1,4 +1,5 @@
 {"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "DGSF", "unit": "text", "comment": "Ordering type; K before it is black oxide"}},
 {"command": "parameters.add", "params": {"name": "rod_d", "expression": "10", "unit": "mm", "comment": "D of the pole; the outside diameter M of the threaded types"}},
 {"command": "parameters.add", "params": {"name": "length", "expression": "150", "unit": "mm", "comment": "L. Printed on p.2166; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "tail", "expression": "45", "unit": "mm", "comment": "Thread beyond L: 45 on DGSF, none on DGM and DGMS"}},
