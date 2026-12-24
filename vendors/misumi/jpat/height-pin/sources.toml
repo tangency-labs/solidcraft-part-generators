@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fab797aba4dc0213619abaa47942c5853ed0e93252651b9aac9900aea7a8e351"
+catalogue = "MISUMI FA catalog 2019 US: Height Adjusting Pins, Press-Fit / Counterbore (corrected edition _003)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1638_003.pdf"
+pages = "1639 (right page of the PDF); _003 is the newest edition of this file on the server (_004 does not exist)"
+
+[[dimension]]
+id = 1
+item = "d 3 to 12: the L range, D of the L configurable types, l, and the limits of d for m6 and p6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639, L Configurable and D & L Configurable under Press Fit Type"
+status = "published"
+note = "data/sizes.csv; both tables print the same L range, l and limits. The limits stand under the heading D Dimension Tolerance (D Tolerance); the type table calls them d Tolerance, and m6 and p6 of these values belong to d"
+
+[[dimension]]
+id = 2
+item = "D of the F types: 5 to 30 mm in 1 mm steps, d<D<5d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639, D & L Configurable"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Which feature each letter ends at: l shank end to the underside of the head, L underside to outer face, d shank, D head"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1639 drawing, side and end view"
+status = "labelled"
+note = "The shank is on the left in the side view, the head on the right"
+
+[[dimension]]
+id = 4
+item = "Chamfer 3-C0.5 or less on the shank end and both edges of the head"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "1639 drawing"
+status = "labelled"
+note = "data/drawing.csv; the largest chamfer is drawn"
+
+[[dimension]]
+id = 5
+item = "Chamfer drawn when D is d + 1"
+value = "0.25"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "1639 drawing"
+status = "approximate"
+note = "a choice inside the printed limit, so that a flat stays under the head"
+
+[[dimension]]
+id = 6
+item = "Types, tolerance grade of d, materials, surface treatments and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Part number forms <type><d>-<L> and <F type><d>-<L>-<D>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639 Part Number Example"
+status = "published"
+note = "JPAT8-15.00 and JPATF8-15.00-12"

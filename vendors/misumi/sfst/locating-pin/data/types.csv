@@ -1,0 +1,33 @@
+key,tip,group,D_min,material,hardness,source,page,status
+SFKT,flat,selectable,1,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SFKS,flat,selectable,1,304 stainless steel equivalent,none printed,S1,1617,published
+SPKT,sphere,selectable,1,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SPKS,sphere,selectable,1,304 stainless steel equivalent,none printed,S1,1617,published
+SXKT,tapered,selectable,1,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SXKS,tapered,selectable,1,304 stainless steel equivalent,none printed,S1,1617,published
+SFST,flat,configurable,1.0,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SFSS,flat,configurable,1.0,304 stainless steel equivalent,none printed,S1,1617,published
+SFSXC,flat,configurable,1.0,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SPST,sphere,configurable,1.0,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SPSS,sphere,configurable,1.0,304 stainless steel equivalent,none printed,S1,1617,published
+SPSXC,sphere,configurable,1.0,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SPSSG,sphere,configurable,1.0,"304 stainless steel equivalent, SR polished",none printed,S1,1617,published
+SPSDG,sphere,configurable,1.0,"H13 tool steel, SR polished",40 to 52 HRC min.,S1,1617,published
+STST,taper-r,configurable,1.0,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+STSS,taper-r,configurable,1.0,304 stainless steel equivalent,none printed,S1,1617,published
+STSXC,taper-r,configurable,1.0,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SXST,tapered,configurable,1.0,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SXSS,tapered,configurable,1.0,304 stainless steel equivalent,none printed,S1,1617,published
+SXSXC,tapered,configurable,1.0,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SFFPT,flat,tolerance,0.50,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SFPS,flat,tolerance,0.50,304 stainless steel equivalent,none printed,S1,1617,published
+SFPXC,flat,tolerance,1.01,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SPPT,sphere,tolerance,0.50,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SPPS,sphere,tolerance,0.50,304 stainless steel equivalent,none printed,S1,1617,published
+SPPXC,sphere,tolerance,1.01,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+STPT,taper-r,tolerance,1.01,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+STPS,taper-r,tolerance,1.01,304 stainless steel equivalent,none printed,S1,1617,published
+STPXC,taper-r,tolerance,1.01,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published
+SXFPT,tapered,tolerance,1.01,W1-9 tool steel equivalent,50 to 58 HRC min.,S1,1617,published
+SXFPS,tapered,tolerance,1.01,304 stainless steel equivalent,none printed,S1,1617,published
+SXFPXC,tapered,tolerance,1.01,440C or 420 stainless steel,50 to 55 HRC min.,S1,1617,published

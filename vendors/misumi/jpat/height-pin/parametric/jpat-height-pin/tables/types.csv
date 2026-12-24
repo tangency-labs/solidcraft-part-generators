@@ -1,0 +1,21 @@
+key,form,grade,material,surface,hardness
+JPAT,fixed,p6,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+JPAM,fixed,m6,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+JPATF,configurable,p6,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+JPAMF,configurable,m6,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+BJPAT,fixed,p6,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+BJPAM,fixed,m6,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+BJPATF,configurable,p6,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+BJPAMF,configurable,m6,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+HJPAT,fixed,p6,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+HJPAM,fixed,m6,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+HJPATF,configurable,p6,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+HJPAMF,configurable,m6,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+SJPAT,fixed,p6,304 stainless steel,none printed,none printed
+SJPAM,fixed,m6,304 stainless steel,none printed,none printed
+SJPATF,configurable,p6,304 stainless steel,none printed,none printed
+SJPAMF,configurable,m6,304 stainless steel,none printed,none printed
+CJPAT,fixed,p6,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."
+CJPAM,fixed,m6,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."
+CJPATF,configurable,p6,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."
+CJPAMF,configurable,m6,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."

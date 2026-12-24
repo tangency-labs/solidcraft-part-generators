@@ -1,0 +1,11 @@
+key,tip,group,D_min,material,hardness
+SPKT,sphere,selectable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SPKS,sphere,selectable,10,304 stainless steel equivalent,none printed
+SPST,sphere,configurable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+SPSS,sphere,configurable,10,304 stainless steel equivalent,none printed
+SPSXC,sphere,configurable,10,440C or 420 stainless steel,50 to 55 HRC min.
+SPSSG,sphere,configurable,10,"304 stainless steel equivalent, SR polished",none printed
+SPSDG,sphere,configurable,10,"H13 tool steel, SR polished",40 to 52 HRC min.
+SPPT,sphere,tolerance,50,W1-9 tool steel equivalent,50 to 58 HRC min.
+SPPS,sphere,tolerance,50,304 stainless steel equivalent,none printed
+SPPXC,sphere,tolerance,101,440C or 420 stainless steel,50 to 55 HRC min.

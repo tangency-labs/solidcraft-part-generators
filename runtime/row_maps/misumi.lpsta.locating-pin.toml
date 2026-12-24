@@ -1,0 +1,84 @@
+# Row names are the printed D: D6 a standard pin, T6 a tapped one, with -MH for the tap in the tip.
+
+[[rows]]
+designs = ["lpsta-taper", "lpsta-sphere"]
+match = '(?P<size>D(?P<n>[0-9]+))'
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+pin_d = "D"
+cham = "C"
+[rows.unchecked]
+tap_d = "no tap there in this row: the bore is suppressed"
+tap_l = "no tap there in this row: the bore is suppressed"
+mh_d = "no tap there in this row: the bore is suppressed"
+mh_l = "no tap there in this row: the bore is suppressed"
+
+[[rows]]
+designs = ["lpsta-taper", "lpsta-sphere"]
+match = '(?P<size>T(?P<n>[0-9]+))'
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.back]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+pin_d = "D"
+cham = "C"
+tap_d = "back.drill"
+tap_l = "l"
+[rows.unchecked]
+mh_d = "no tap there in this row: the bore is suppressed"
+mh_l = "no tap there in this row: the bore is suppressed"
+
+[[rows]]
+designs = ["lpsta-taper"]
+match = '(?P<size>D(?P<n>[0-9]+))-MH'
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.tip]
+data = "tip-taps.csv"
+key = "{key}"
+find = "{n}"
+[rows.join.tip_drill]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{tip.M}"
+[rows.values]
+pin_d = "D"
+cham = "C"
+mh_d = "tip_drill.drill"
+mh_l = "tip.l2"
+[rows.unchecked]
+tap_d = "no tap there in this row: the bore is suppressed"
+tap_l = "no tap there in this row: the bore is suppressed"
+
+[[rows]]
+designs = ["lpsta-taper"]
+match = '(?P<size>T(?P<n>[0-9]+))-MH'
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.back]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{M}"
+[rows.join.tip]
+data = "tip-taps.csv"
+key = "{key}"
+find = "{n}"
+[rows.join.tip_drill]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{tip.M}"
+[rows.values]
+pin_d = "D"
+cham = "C"
+tap_d = "back.drill"
+tap_l = "l"
+mh_d = "tip_drill.drill"
+mh_l = "tip.l2"

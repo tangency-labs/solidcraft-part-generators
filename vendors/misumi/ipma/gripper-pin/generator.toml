@@ -1,0 +1,57 @@
+id = "misumi.ipma.gripper-pin"
+name = "MISUMI locating pins for grippers, stepped, counterbored and tapped (IPMA, IPZA, IPTA and their S forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "IPZA4-D17.0-L15.0"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Gripper locating pin", "Locating pin for grippers", "Stepped pin", "Counterbored pin", "Tapped pin", "IPMA", "IPZA", "IPTA"]
+keywords = ["locating pin", "gripper pin", "gripper finger", "centering pin", "stepped pin", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stepped"
+generator  = "ipma-stepped"
+pattern    = '^(?P<type>[S]?IPMA)(?P<rest>[0-9]{1,2}-P[0-9]{1,2}(?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?-B[0-9]{1,2}(?:\.[0-9])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["IPMA8-P13.0-L9.0-B1.5", "SIPMA12-P32.0-L10.0-B10.0"]
+negative_examples = ["IPMA8-P13.0-L9.0", "IPZA4-D17.0-L7.0"]
+
+[[declares.matches]]
+id         = "counterbored"
+generator  = "ipma-counterbored"
+pattern    = '^(?P<type>[S]?IPZA)(?P<rest>[0-9]-D[0-9]{1,2}(?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["IPZA4-D17.0-L7.0"]
+negative_examples = ["IPZA4-D17.0", "IPTA4-D17.0-L7.0"]
+
+[[declares.matches]]
+id         = "tapped"
+generator  = "ipma-tapped"
+pattern    = '^(?P<type>[S]?IPTA)(?P<rest>[0-9]-D[0-9]{1,2}(?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["IPTA4-D17.0-L7.0"]
+negative_examples = ["IPTA4-D17.0", "IPZA4-D17.0-L7.0"]
+
+[inputs]
+part_type = { choices = ["IPMA", "SIPMA", "IPZA", "SIPZA", "IPTA", "SIPTA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore under the thread of the tapped pins is a chosen usual tap drill with a flat end at the printed depth Mx2; the page prints only the thread. For L below Mx4 the page says the tapped or pilot hole may go through: it is drawn through only when the pin is not longer than Mx2.",
+  "Drawn on the page without a size and left out: the relief groove between shank and head, and the center holes of the stepped pins.",
+  "All sizes are drawn at their nominal values; the shank D is printed m6, P and the outside D g6, L -0.1/-0.3 for the stepped pins and 0/-0.1 for the others.",
+  "Material, surface treatment, surface roughness, concentricity and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

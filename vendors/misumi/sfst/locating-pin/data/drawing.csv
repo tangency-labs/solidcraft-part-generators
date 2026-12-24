@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+tip_angle,30,included angle of the tapered and the taper R tip,S1,1617,labelled
+tan,0.267949192431,tangent of half the included angle,S1,1617,derived
+cc_min,1.5,smallest D with the alteration CC,S1,1617,published
+E_rest,1,the tapered type needs L of E plus this,S1,1617,published
+nose_rest,1,taper R: L minus this is at least D x 1.85 - R x 2.75,S1,1617,published
+nose_D,1.85,factor of D in that limit,S1,1617,published
+nose_R,2.75,factor of R in that limit,S1,1617,published

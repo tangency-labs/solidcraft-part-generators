@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+D_min,5,smallest D of the D and L configurable types,S1,1639,published
+D_max,30,largest D of the D and L configurable types,S1,1639,published
+D_factor,5,D is less than this many times d (printed d<D<5d),S1,1639,published
+chamfer,0.5,largest chamfer on the shank end and both head edges (printed 3-C0.5 or less),S1,1639,labelled
+chamfer_small,0.25,"chamfer drawn when D is d + 1: chosen inside the printed limit, 0.5 would leave no face under the head",S1,1639,approximate

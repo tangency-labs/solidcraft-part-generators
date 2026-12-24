@@ -1,0 +1,24 @@
+# Row names are the printed chamfer class, and for a tapped pin also its thread.
+[[rows]]
+designs = ["cmpa-centering-pin"]
+match = 'C[0-9.]+'
+data = "classes.csv"
+key = "{key}"
+[rows.values]
+cham = "C"
+[rows.unchecked]
+tap_d = "no tap in this row: the bore is suppressed"
+
+[[rows]]
+designs = ["cmpa-centering-pin"]
+match = '(?P<size>C[0-9.]+)-(?P<tap>M[0-9]+)'
+data = "classes.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.tapped]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{tap}"
+[rows.values]
+cham = "C"
+tap_d = "tapped.drill"

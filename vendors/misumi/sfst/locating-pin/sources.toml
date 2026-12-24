@@ -1,0 +1,119 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f70e176dc34e7403988d552dc3bcf387fbc448c3254ae7af95f3f2940ce8b5b4"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins, Small Diameter, Selectable Tip (corrected edition _002)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1616_002.pdf"
+pages = "1617 (right page of the PDF); _002 is the newest edition of this file on the server (_003 does not exist)"
+
+[[dimension]]
+id = 1
+item = "L selectable types: D 1, 1.5, 2, 3 with their lengths and E"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617, L Selectable"
+status = "published"
+note = "data/selectable.csv"
+
+[[dimension]]
+id = 2
+item = "L configurable and tolerance selectable types: ranges and steps of D, L and E"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617, L Configurable and L Configurable & Tolerance Selectable Type"
+status = "published"
+note = "data/ranges.csv"
+
+[[dimension]]
+id = 3
+item = "Smallest D of each tolerance type: 0.50, or 1.01 where the first row of the table is blank"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617, Available Types"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 4
+item = "Nose radius R 0.2 for D up to 2.00 and 0.4 above"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617"
+status = "published"
+note = "data/noses.csv"
+
+[[dimension]]
+id = 5
+item = "Limits L-1>=(Dx1.85)-(Rx2.75) for taper R, L>=E+1 and D>=E for the tapered types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617, notes under both tables"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Which feature each letter ends at: L back end to the end of the tip, E the tapered tip, SR D/2 the spherical tip, R the nose, 30 degrees the whole cone, C0.1 the back end and the tip of the flat type"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1617 drawing and Tip Shape Selection"
+status = "labelled"
+note = "data/chamfers.csv, data/drawing.csv. The arc of the 30 degrees is drawn from one side of the cone to the other"
+
+[[dimension]]
+id = 7
+item = "Tangent of half the included angle"
+value = "0.267949192431"
+source = ["S1"]
+source_text = "calculated"
+page = "1617"
+status = "derived"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "CC: chamfer 0.3 in place of 0.1, D 1.5 or more, not for the L selectable types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617 Part Number Alterations"
+status = "published"
+note = "data/chamfers.csv, data/drawing.csv"
+
+[[dimension]]
+id = 9
+item = "Limits of D: 0/-0.005, or by the letter P, Q, R or H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617"
+status = "published"
+note = "data/tolerances.csv"
+
+[[dimension]]
+id = 10
+item = "Types, materials and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 11
+item = "Part number forms"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1617 Part Number Example and Alterations"
+status = "published"
+note = "SPKS-D1-L5, SPST-D1.5-L8.5, SXST-D1.5-L5.0-E1.0, SPPTP-D0.55-L5.0, SXFPTP-D2.82-L5.0-E2.5, SFST-D2.0-L10-CC"
