@@ -10,6 +10,7 @@ HDH-depth_a1,HDH,printed,depth_a1,189,x,S1,1052,measured
 HDH-depth_a,HDH,printed,depth_a,261,x,S1,1052,measured
 HDH-center_z,HDH,printed,center_z,109,x,S1,1052,measured
 HDF-side_l,HDF,printed,side_l,607,xy,S1,1052,measured
+HDF-side_l-height,HDF,printed,side_l,640,y,S1,1052,measured
 HDF-pitch_l1,HDF,printed,pitch_l1,441,xy,S1,1052,measured
 HDF-D,HDF,printed,D,149,y,S1,1052,measured
 HDF-ring_b,HDF,printed,ring_b,207,x,S1,1052,measured
