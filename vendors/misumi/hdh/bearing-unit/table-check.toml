@@ -223,3 +223,38 @@ reason = "measured on the drawing, not a table cell"
 csv = "data/drawing.csv"
 column = "direction"
 reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "collar_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "insert_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "insert_w"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "screw_pos"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "boss_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "relief_d"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "key"
+reason = "scaled from the drawing, not a table cell; recomputed from data/drawing.csv in tests"
