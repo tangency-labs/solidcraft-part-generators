@@ -1,6 +1,6 @@
 id = "misumi.hblcr.corner-bracket"
 name = "MISUMI HBLCR5 three-way corner bracket (HFS5 series)"
-version = "0.1.2"
+version = "0.1.3"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLCR5-B"
@@ -30,7 +30,7 @@ part_type = { choices = ["HBLCR5-B", "HBLCR5-S"] }
 
 [guarantee]
 not_guaranteed = [
-  "The bracket is one solid block of the printed 19 x 18 x 19 mm outline. The hollow inside, the corner pocket, the ledges and the feet drawn on the front side are not modeled (appearance, approximate): a screw head that sits inside the real bracket meets solid material here.",
+  "The bracket is one solid block of the printed 19 x 18 x 19 mm outline. The hollow inside, the corner pocket, the ledges and the feet drawn on the front side are not modeled (appearance, approximate): a screw head that sits inside the real bracket meets solid material here. The outer edges that the page draws rounded, without a radius, are sharp.",
   "The printed 2-10 and 3-5.1 hole diameters and counts are modeled. Their positions (the center of a face) are not printed (appearance, approximate) and never dimension-checked.",
   "Hole depth is the wall of the casting, 2.3 mm, which the catalog draws but does not print: it is scaled from the drawing on p.2703 (2.35 to 2.9 mm where it shows; the wall behind the screw hole facing the open side is not drawn and is taken to be the same). Measure the bracket before relying on it for screw length.",
   "The polyamide cap (edges printed 30, 20 and 20 mm, 2 mm wall) and the three BCB5-15 button head screws are separate catalog items and are not modeled; their printed values are only recorded in data/.",
