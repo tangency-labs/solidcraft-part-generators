@@ -1,0 +1,19 @@
+# The four printed shims (p.1899).
+ACH602
+ACH605
+ACH610
+ACH620
+
+# Refused, with the words both readers give.
+!ACH6  # ACH6: this is the pack of seven shims, no single part; the pieces are ACH602, ACH605, ACH610 and ACH620 (2019 US catalog p.1899)
+!ACH6-KIT  # ACH6-KIT: this is the pack of seven shims, no single part; the pieces are ACH602, ACH605, ACH610 and ACH620 (2019 US catalog p.1899)
+!ACH601  # ACH601: specification 601 is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH60  # ACH60: specification 60 is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH0602  # ACH0602: specification 0602 is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH615  # ACH615: specification 615 is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH630  # ACH630: specification 630 is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH602-KIT  # ACH602-KIT: specification 602-KIT is not printed; the page has 602, 605, 610 and 620 (2019 US catalog p.1899)
+!ACH6O2  # `ACH6O2` is not a MISUMI ACH6 slotted shim ordering code
+!ACH602A  # `ACH602A` is not a MISUMI ACH6 slotted shim ordering code
+!ACH602-2  # `ACH602-2` is not a MISUMI ACH6 slotted shim ordering code
+!ACH6KIT  # `ACH6KIT` is not a MISUMI ACH6 slotted shim ordering code

@@ -1588,3 +1588,14 @@ size or selection the pages do not print.
 
 Refused: the locators with a resin guide (P, LP and RP numbers of pp.1931, 1933 and 1934, not completely dimensioned) and every number the pages do not
 print. `ARL-75R`, `ARL-075` and `ARL-295` are answered with the printed numbers.
+
+## misumi.ach6.slotted-shim
+
+`ACH{specification}`, for example `ACH610`. Source: MISUMI FA catalog 2019 US, p.1899.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ACH | p.1899 |
+| specification | 602 (0.25 mm), 605 (0.50 mm), 610 (1.00 mm), 620 (2.00 mm) | p.1899 table |
+
+Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the pieces) and every number the page does not print.
