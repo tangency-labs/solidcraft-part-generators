@@ -36,4 +36,5 @@ PASS      threads in the part                                                   
 GAP       bearing, cover, collar and nut sizes                                          spec not printed  got          -           [S1 2019 US p.797] appearance, approximate; never checked
 GAP       tolerances and finishes                                                       spec h, B/2, dowel holes  got          -           [S1 2019 US p.797] nominal values only; never checked
 GAP       material and surface                                                          spec 1045 carbon steel; black oxide  got          -           [S1 2019 US p.797] stated as printed; never checked
-34/34 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                          spec        11  got         11           [S1 p.797] the page shows 21, 10 of them not modeled: housing bore, 4 mounting holes and the round dowel hole (6, the elongated one is a slot), cover bore, one bearing ring, collar, one oil seal, nut; not modeled: the 4 cover screw holes, their 4 taps, the second oil seal and the nut's set screw hole; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+35/35 passed, 3 declared gaps (GAP rows: shown, not counted)

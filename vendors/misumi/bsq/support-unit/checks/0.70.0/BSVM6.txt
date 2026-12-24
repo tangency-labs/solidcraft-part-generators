@@ -1,0 +1,30 @@
+== BSVM6
+PASS      closed bodies                                                    spec Bearing, Collar, Cover, Housing, Nut  got Bearing, Collar, Cover, Housing, Nut           [S1 2019 US p.796]
+PASS      screw-side housing face at x = 0                                 spec         0  got    -0.0000  +-0.002  [S1 2019 US p.796]
+PASS      L housing along the axis                                         spec        20  got    20.0000  +-0.002  [S1 2019 US p.796]
+PASS      B width                                                          spec        42  got    42.0000  +-0.002  [S1 2019 US p.796]
+PASS      B/2 axis from the side face                                      spec       -21  got   -21.0000  +-0.002  [S1 2019 US p.796]
+PASS      h axis above the mounting face                                   spec       -11  got   -11.0000  +-0.002  [S1 2019 US p.796]
+PASS      H height                                                         spec        22  got    22.0000  +-0.002  [S1 2019 US p.796]
+PASS      B1 width of the top face                                         spec        42  got    42.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, -Y side                        spec        22  got    22.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, +Y side                        spec        22  got    22.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face from the screw-side face                            spec       3.5  got     3.5000  +-0.002  [S1 2019 US p.796] L3; BSQ L2
+PASS      d bore of the bearing                                            spec         6  got     6.0000  +-0.002  [S1 2019 US p.796]
+PASS      d bore of the collar                                             spec         6  got     6.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face to the nut end                                      spec      22.5  got    22.5000  +-0.002  [S1 2019 US p.796] L2; BSQ L1
+PASS      outer end of the cover                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut bore is the tap drill of M6x0.75                             spec       yes  got        yes           [S1 2019 US p.796] tap drill not printed
+PASS      T nut across the flats                                           spec        12  got    12.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut thread                                                       spec   M6x0.75  got    M6x0.75           [S1 2019 US p.796]
+PASS      mounting hole x 10, y +15: d1 through                            spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 10, y +15: d2 counterbore ell deep from the top  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 10, y -15: d1 through                            spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 10, y -15: d2 counterbore ell deep from the top  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      holes square to the mounting face                                spec         4  got          4           [S1 2019 US p.796]
+PASS      threads in the part                                              spec         1  got          1           [S1 2019 US p.796]
+GAP       bearing, cover, collar and nut sizes                             spec not printed  got          -           [S1 2019 US p.796] appearance, approximate; never checked
+GAP       tolerances and finishes                                          spec h, B/2, dowel holes  got          -           [S1 2019 US p.796] nominal values only; never checked
+GAP       material and surface                                             spec 1045 carbon steel; electroless nickel plating  got          -           [S1 2019 US p.796] stated as printed; never checked
+PASS      number of holes, counted on the page                             spec         7  got          7           [S1 p.796] the page shows 12, 5 of them not modeled: housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, nut; not modeled: the 4 cover face holes and the nut's set screw hole; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -33,4 +33,5 @@ GAP       nut bore, the tap drill of M12x1                                      
 GAP       bearing width, seal, cover, collar and nut sizes                                        spec not printed  got          -           [S1 2019 US p.808] appearance, approximate; never checked
 GAP       tolerances and finishes                                                                 spec    g6, H7  got          -           [S1 2019 US p.808] nominal values only; never checked
 GAP       material and surface                                                                    spec EN 1.1191 equivalent steel; black oxide  got          -           [S1 2019 US p.808] stated as printed; never checked
-30/30 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                    spec        14  got          -           [S1 p.808] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+30/30 passed, 5 declared gaps (GAP rows: shown, not counted)

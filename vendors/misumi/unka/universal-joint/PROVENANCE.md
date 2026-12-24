@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -44,21 +44,21 @@ Sources hash: `sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f3
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 240 of 240 dimension rows match, over 10 codes.
+   - SolidCraft 0.70.0: 250 of 250 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `UNKA10` | - | 24/24 | `checks/0.69.1/UNKA10.txt` |
-   | `UNKA12` | - | 24/24 | `checks/0.69.1/UNKA12.txt` |
-   | `UNKA14` | - | 24/24 | `checks/0.69.1/UNKA14.txt` |
-   | `UNKA16` | - | 24/24 | `checks/0.69.1/UNKA16.txt` |
-   | `UNKA20` | - | 24/24 | `checks/0.69.1/UNKA20.txt` |
-   | `UNKW10` | - | 24/24 | `checks/0.69.1/UNKW10.txt` |
-   | `UNKW12` | - | 24/24 | `checks/0.69.1/UNKW12.txt` |
-   | `UNKW14` | - | 24/24 | `checks/0.69.1/UNKW14.txt` |
-   | `UNKW16` | - | 24/24 | `checks/0.69.1/UNKW16.txt` |
-   | `UNKW20` | - | 24/24 | `checks/0.69.1/UNKW20.txt` |
+   | `UNKA10` | - | 25/25 | `checks/0.70.0/UNKA10.txt` |
+   | `UNKA12` | - | 25/25 | `checks/0.70.0/UNKA12.txt` |
+   | `UNKA14` | - | 25/25 | `checks/0.70.0/UNKA14.txt` |
+   | `UNKA16` | - | 25/25 | `checks/0.70.0/UNKA16.txt` |
+   | `UNKA20` | - | 25/25 | `checks/0.70.0/UNKA20.txt` |
+   | `UNKW10` | - | 25/25 | `checks/0.70.0/UNKW10.txt` |
+   | `UNKW12` | - | 25/25 | `checks/0.70.0/UNKW12.txt` |
+   | `UNKW14` | - | 25/25 | `checks/0.70.0/UNKW14.txt` |
+   | `UNKW16` | - | 25/25 | `checks/0.70.0/UNKW16.txt` |
+   | `UNKW20` | - | 25/25 | `checks/0.70.0/UNKW20.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 

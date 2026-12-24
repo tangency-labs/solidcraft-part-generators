@@ -1,0 +1,63 @@
+== MGCCU1
+PASS      closed bodies                                                        spec Catch body, Catch plate  got Catch body, Catch plate           [S1 2019 US p.3270]
+PASS      Catch body: lowest x                                                 spec     -31.6  got   -31.6000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: highest x                                                spec      31.6  got    31.6000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: lowest y                                                 spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: highest y                                                spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: lowest z                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: highest z                                                spec       5.3  got     5.3000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch body: left screw hole                                          spec       yes  got        yes           [S1 2019 US p.3270] radius 3.25 along z at -19, 0
+PASS      Catch body: right screw hole                                         spec       yes  got        yes           [S1 2019 US p.3270] radius 3.25 along z at 19, 0
+PASS      Catch body: left rounded end reaches the length                      spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: left screw recess, upper corner meets the recess wall    spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: left screw recess, lower corner meets the recess wall    spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: right rounded end reaches the length                     spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: right screw recess, upper corner meets the recess wall   spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: right screw recess, lower corner meets the recess wall   spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch body: no other round face                                      spec         0  got          0           [S1 2019 US p.3270]
+PASS      Catch body: back face                                                spec       yes  got        yes           [S1 2019 US p.3270] at 0
+PASS      Catch body: raised face                                              spec       yes  got        yes           [S1 2019 US p.3270] at 5.3
+PASS      Catch body: floor of the screw recesses                              spec       yes  got        yes           [S1 2019 US p.3270] at 2
+PASS      Catch body: left sloped face                                         spec       yes  got        yes           [S1 2019 US p.3270] at 7.78926
+PASS      Catch body: left screw hole, inner flat                              spec       yes  got        yes           [S1 2019 US p.3270] at -16.9
+PASS      Catch body: left screw hole, outer flat                              spec       yes  got        yes           [S1 2019 US p.3270] at -21.1
+PASS      Catch body: left recess wall                                         spec       yes  got        yes           [S1 2019 US p.3270] at -5.5
+PASS      Catch body: left recess end at the raised face                       spec       yes  got        yes           [S1 2019 US p.3270] at -14
+PASS      Catch body: right sloped face                                        spec       yes  got        yes           [S1 2019 US p.3270] at 7.78926
+PASS      Catch body: right screw hole, inner flat                             spec       yes  got        yes           [S1 2019 US p.3270] at 16.9
+PASS      Catch body: right screw hole, outer flat                             spec       yes  got        yes           [S1 2019 US p.3270] at 21.1
+PASS      Catch body: right recess wall                                        spec       yes  got        yes           [S1 2019 US p.3270] at 5.5
+PASS      Catch body: right recess end at the raised face                      spec       yes  got        yes           [S1 2019 US p.3270] at 14
+PASS      Catch plate: lowest x                                                spec     -31.6  got   -31.6000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: highest x                                               spec      31.6  got    31.6000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: lowest y                                                spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: highest y                                               spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: lowest z                                                spec       5.3  got     5.3000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: highest z                                               spec      10.6  got    10.6000  +-0.005  [S1 2019 US p.3270]
+PASS      Catch plate: left screw hole                                         spec       yes  got        yes           [S1 2019 US p.3270] radius 3.25 along z at -19, 0
+PASS      Catch plate: right screw hole                                        spec       yes  got        yes           [S1 2019 US p.3270] radius 3.25 along z at 19, 0
+PASS      Catch plate: left rounded end reaches the length                     spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: left screw recess, upper corner meets the recess wall   spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: left screw recess, lower corner meets the recess wall   spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: right rounded end reaches the length                    spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: right screw recess, upper corner meets the recess wall  spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: right screw recess, lower corner meets the recess wall  spec       yes  got        yes           [S1 2019 US p.3270]
+PASS      Catch plate: no other round face                                     spec         0  got          0           [S1 2019 US p.3270]
+PASS      Catch plate: back face                                               spec       yes  got        yes           [S1 2019 US p.3270] at 10.6
+PASS      Catch plate: raised face                                             spec       yes  got        yes           [S1 2019 US p.3270] at 5.3
+PASS      Catch plate: floor of the screw recesses                             spec       yes  got        yes           [S1 2019 US p.3270] at 8.6
+PASS      Catch plate: left sloped face                                        spec       yes  got        yes           [S1 2019 US p.3270] at -2.62918
+PASS      Catch plate: left screw hole, inner flat                             spec       yes  got        yes           [S1 2019 US p.3270] at -16.9
+PASS      Catch plate: left screw hole, outer flat                             spec       yes  got        yes           [S1 2019 US p.3270] at -21.1
+PASS      Catch plate: left recess wall                                        spec       yes  got        yes           [S1 2019 US p.3270] at -5.5
+PASS      Catch plate: left recess end at the raised face                      spec       yes  got        yes           [S1 2019 US p.3270] at -14
+PASS      Catch plate: right sloped face                                       spec       yes  got        yes           [S1 2019 US p.3270] at -2.62918
+PASS      Catch plate: right screw hole, inner flat                            spec       yes  got        yes           [S1 2019 US p.3270] at 16.9
+PASS      Catch plate: right screw hole, outer flat                            spec       yes  got        yes           [S1 2019 US p.3270] at 21.1
+PASS      Catch plate: right recess wall                                       spec       yes  got        yes           [S1 2019 US p.3270] at 5.5
+PASS      Catch plate: right recess end at the raised face                     spec       yes  got        yes           [S1 2019 US p.3270] at 14
+GAP       radius of the rounded ends                                           spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
+GAP       radius of the screw recess corners                                   spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
+GAP       corner rounds, magnet and plastic coat                               spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
+PASS      number of holes, counted on the page                                 spec         0  got          0           [S1 p.3270] body and catch plate have only elongated openings, which are slots
+58/58 passed, 3 declared gaps (GAP rows: shown, not counted)
