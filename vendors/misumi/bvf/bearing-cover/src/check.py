@@ -48,6 +48,16 @@ def rings(edges):
     return out
 
 
+def circles(edges):
+    """The three points of every circle or arc that lies square to the X axis."""
+    out = []
+    for edge in edges:
+        points = [edge.get(k) for k in ("start", "mid", "end")]
+        if all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points) and max(p[0] for p in points) - min(p[0] for p in points) < 1e-5:
+            out.append(points)
+    return out
+
+
 def walls(faces):
     """(diameter, y, z) of every round wall parallel to X."""
     return [(2 * c["radius"], *c["origin"][1:]) for c in hole_cylinders(faces) if abs(c["axis"][0]) > .999999]
@@ -62,7 +72,7 @@ class Reading:
 
     def __init__(self, rows, faces, edges, src):
         self.rows, self.src = rows, src
-        self.planes, self.walls, self.rings = flats(faces), walls(faces), rings(edges)
+        self.planes, self.walls, self.rings, self.circles = flats(faces), walls(faces), rings(edges), circles(edges)
 
     def faces_along_x(self, side, wanted):
         """Exactly these flat faces look that way: {letter: x}. A face too many is a face the page does not draw."""
@@ -80,8 +90,9 @@ class Reading:
         for x in ends:
             self.rows.num(f"{name}, where it ends at x = {x:g}", target, near([d for d, at in self.rings if abs(at - x) <= TOL], diameter), tolerance, self.src, note)
 
-    def holes(self, name, diameter, places, letter="P.C.D."):
-        """Round walls of this diameter stand at exactly these places."""
+    def holes(self, name, diameter, places, *ends, letter="P.C.D."):
+        """Round walls of this diameter stand at exactly these places, and each ends in a circle at every x of `ends`: a counterbore on the
+        wrong side, or as deep as its through hole should be, has its circles elsewhere."""
         got = [(y, z) for d, y, z in self.walls if abs(d - diameter) <= TOL and math.hypot(y, z) > TOL]
         spots = []
         for p in got:
@@ -90,6 +101,10 @@ class Reading:
         self.rows.eq(f"{name}: number", len(places), len(spots), self.src)
         self.rows.num(f"{letter} of {name}", 2 * math.hypot(*places[0]), near([2 * math.hypot(*p) for p in spots], 2 * math.hypot(*places[0])), TOL, self.src)
         self.rows.true(f"{name}: at the drawn places", len(spots) == len(places) and all(any(math.dist(p, q) <= TOL for q in spots) for p in places), self.src)
+        for x in ends:
+            open_there = sum(any(abs(c[0][0] - x) <= TOL and all(abs(math.dist(p[1:], place) - diameter / 2) <= TOL for p in c) for c in self.circles)
+                             for place in places)
+            self.rows.eq(f"{name}: circles at x = {x:g}", len(places), open_there, self.src)
 
 
 def never(rows, name, src, why):
@@ -121,8 +136,8 @@ def _cover(rows, part, main, src):
         main.wall("dh recess in the pilot", v["recess_d"], end, v["web_t"])
     main.wall("D2 flange", v["flange_d"], 0, t)
     main.wall("D pilot", v["pilot_d"], end, note=f"h7, printed 0/{v['pilot_lower']:g}; drawn at D")
-    main.holes("d4 through holes", v["hole_d"], part.hole_places)
-    main.holes("d3 counterbores", v["cbore_d"], part.hole_places)
+    main.holes("d4 through holes", v["hole_d"], part.hole_places, v["cbore_t"], t - v["groove_t"] if seal else t)      # sealed: they open into the gasket groove
+    main.holes("d3 counterbores", v["cbore_d"], part.hole_places, 0, v["cbore_t"])
     central_d = ("seat_d", "lip_d", "groove_in", "groove_out") if seal else ("bore_d",)
     _others(rows, main, [v[c] for c in ("flange_d", "pilot_d", "recess_d", "hole_d", "cbore_d", *central_d)], src)
 
@@ -134,7 +149,7 @@ def _gasket(rows, part, gasket, src):
     gasket.faces_along_x(1, {"1 gasket thickness, from the bottom of the groove": bottom + v["gasket_t"]})
     gasket.wall("d5 gasket inside", v["groove_in"], bottom, bottom + v["gasket_t"])
     gasket.wall("d6 ( ) gasket outside", v["gasket_out"], bottom, bottom + v["gasket_t"])
-    gasket.holes("d4 gasket holes", v["hole_d"], part.hole_places)
+    gasket.holes("d4 gasket holes", v["hole_d"], part.hole_places, bottom, bottom + v["gasket_t"])
 
 
 def _bore(rows, part, main, faces, src):
@@ -183,11 +198,11 @@ def _plate(rows, part, main, faces, src):
     else:
         rows.eq("flats around the flange", 0, around, src)
     _bore(rows, part, main, faces, src)
-    main.holes("d through holes", v["hole_d"], part.hole_places)
+    main.holes("d through holes", v["hole_d"], part.hole_places, 0 if part.plain else v["hole_d"], t)      # printed h (=d)
     if part.plain:
         rows.eq("NC no counterbores", 0, sum(abs(d - v["cbore_d"]) <= TOL and math.hypot(y, z) > TOL for d, y, z in main.walls), src)
     else:
-        main.holes("d1 counterbores", v["cbore_d"], part.hole_places)
+        main.holes("d1 counterbores", v["cbore_d"], part.hole_places, 0, v["hole_d"])
     _others(rows, main, [v[k] for k in ("flange_d", "bore_d", "hole_d")] + ([v["pilot_d"]] if part.pilot else []) + ([] if part.plain else [v["cbore_d"]]), src)
 
 

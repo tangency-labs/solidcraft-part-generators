@@ -82,6 +82,7 @@ fn resolve(fields) {
         loose(typ, rest);
     }
     let size = fields.size.to_string();
+    if size.len() != number_at(size, 0, 3).len() { loose(typ, size); }      // a text field takes letters too: 7NC
     let why = problem(typ, size, "", false, false);
     if why != "" { refuse("invalid", why); }
     let name = typ + size;
