@@ -213,6 +213,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)](vendors/misumi/uwasn/round-bar-handle/) | misumi.uwasn.round-bar-handle | 0.2.0 | Reviewed | 49 | USAST, USASTS, UWANG, UWANSG, UGFN, … |
 | [MISUMI WF, WL, WT and WM round wire compression springs, outside diameter selectable](vendors/misumi/wfspring/round-wire-spring/) | misumi.wfspring.round-wire-spring | 0.1.0 | Reviewed | 136 | WF, WL, WT, WM |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
+| [MISUMI metal collars, standard and precision grade (KNCL, NCL, ASC, FNCL, FAS and their material and finish forms)](vendors/misumi/kncl/metal-collar/) | misumi.kncl.metal-collar | 0.1.0 | Checked | 127 | NCLCH, ASH, NCLBH, ASC, NCLMH, … |
 
 <!-- generators:end -->
 

@@ -1,0 +1,17 @@
+== AASC5-15-50
+PASS      one closed collar body                              spec         1  got          1           [S1 2019 US p.2324]
+PASS      L length                                            spec        50  got    50.0000  +-0.010001 [S1 2019 US p.2324] printed limits 49.99 to 50.01 mm; end face to end face
+PASS      D across Y, drawn at its nominal value              spec        15  got    15.0000  +-0.005  [S1 2019 US p.2324]
+PASS      D across Z, drawn at its nominal value              spec        15  got    15.0000  +-0.005  [S1 2019 US p.2324]
+PASS      coaxial cylinders (bore and outside)                spec         2  got          2           [S1 2019 US p.2324]
+PASS      V bore                                              spec       5.2  got     5.2000  +-0.100001 [S1 2019 US p.2324] printed limits 5.1 to 5.3 mm
+PASS      D outer diameter                                    spec      14.9  got    15.0000  +-0.100001 [S1 2019 US p.2324] printed limits 14.8 to 15 mm
+PASS      C chamfer of the outer edge, start end, radial leg  spec      0.15  got     0.2000  +-0.050001 [S1 2019 US p.2324] printed C0.1 to C0.2
+PASS      C chamfer of the outer edge, start end, axial leg   spec      0.15  got     0.2000  +-0.050001 [S1 2019 US p.2324] printed C0.1 to C0.2
+PASS      bore edge on the start end face                     spec       yes  got        yes           [S1 2019 US p.2324] as drawn: the bore runs to the end face without a chamfer
+PASS      C chamfer of the outer edge, far end, radial leg    spec      0.15  got     0.2000  +-0.050001 [S1 2019 US p.2324] printed C0.1 to C0.2
+PASS      C chamfer of the outer edge, far end, axial leg     spec      0.15  got     0.2000  +-0.050001 [S1 2019 US p.2324] printed C0.1 to C0.2
+PASS      bore edge on the far end face                       spec       yes  got        yes           [S1 2019 US p.2324] as drawn: the bore runs to the end face without a chamfer
+GAP       surface roughness, hardness, material               spec   printed  got          -           [S1 2019 US p.2324] not geometry; never checked
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2324 and 2325] one bore V through the collar
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

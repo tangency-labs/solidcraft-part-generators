@@ -17022,6 +17022,139 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "misumi.kncl.metal-collar",
+   "name": "MISUMI metal collars, standard and precision grade (KNCL, NCL, ASC, FNCL, FAS and their material and finish forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Metal collar",
+    "Spacer",
+    "Spacer sleeve",
+    "KNCL",
+    "NCL",
+    "FNCL"
+   ],
+   "keywords": [
+    "collar",
+    "metal collar",
+    "spacer",
+    "sleeve",
+    "standoff",
+    "bushing spacer"
+   ],
+   "prefixes": [
+    "NCLCH",
+    "ASH",
+    "NCLBH",
+    "ASC",
+    "NCLMH",
+    "PASC",
+    "NCLSSH",
+    "SASCH",
+    "FNCLCH",
+    "FAS",
+    "FNCLBH",
+    "FASC",
+    "FNCLMH",
+    "FPASC",
+    "FNCSK",
+    "FASK",
+    "FNCSKB",
+    "FASKB",
+    "FNCSKM",
+    "FASKM",
+    "FNCLSH",
+    "FSASCH",
+    "KNCLB",
+    "KNCLM",
+    "KNCLSS",
+    "NCLC",
+    "ACSC",
+    "NCLB",
+    "ABSC",
+    "NCLM",
+    "AMSC",
+    "NCLA",
+    "AASC",
+    "NCLSS",
+    "SASC"
+   ],
+   "valid_codes": 127,
+   "matches": [
+    {
+     "id": "collar",
+     "generator": "kncl-metal-collar",
+     "pattern": "^(?P<type>KNCLSS|KNCLB|KNCLM|NCLSS|AASC|ABSC|ACSC|AMSC|NCLA|NCLB|NCLC|NCLM|SASC)(?P<v>\\d{1,2})-(?P<outer>\\d{1,2})-(?P<length>\\d{1,3}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "plain_type": "{type}",
+      "v_code": "{v}",
+      "outer_code": "{outer}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "KNCLB3-5-10",
+      "NCLB3-5-10.5",
+      "SASC30-60-100"
+     ],
+     "negative_examples": [
+      "NCLB3-5",
+      "NCLCH-V6-D12-L25.5",
+      "CLBU10-17-33.5"
+     ]
+    },
+    {
+     "id": "hardened-collar",
+     "generator": "kncl-metal-collar",
+     "pattern": "^(?P<type>FNCLBH|FNCLCH|FNCLMH|FNCLSH|FNCSKB|FNCSKM|FSASCH|NCLSSH|FASKB|FASKM|FNCSK|FPASC|NCLBH|NCLCH|NCLMH|SASCH|FASC|FASK|PASC|ASC|ASH|FAS)-V(?P<v>\\d{1,3}(?:\\.\\d)?)-D(?P<outer>\\d{1,3}(?:\\.\\d)?)-L(?P<length>\\d{1,3}(?:\\.\\d)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "hard_type": "{type}",
+      "v_code": "{v}",
+      "outer_code": "{outer}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "NCLCH-V6-D12-L25.5",
+      "FNCLCH-V10.5-D19.5-L50.5"
+     ],
+     "negative_examples": [
+      "NCLCH-V6-D12",
+      "NCLCH6-12-25.5",
+      "FNCLBH-V10.5-D30-L30.5-VKC"
+     ]
+    },
+    {
+     "id": "hardened-collar-altered",
+     "generator": "kncl-metal-collar",
+     "pattern": "^(?P<type>FNCLBH|FNCLCH|FNCLMH|FNCLSH|FNCSKB|FNCSKM|FSASCH|NCLSSH|FASKB|FASKM|FNCSK|FPASC|NCLBH|NCLCH|NCLMH|SASCH|FASC|FASK|PASC|ASC|ASH|FAS)-V(?P<v>\\d{1,3}(?:\\.\\d)?)-D(?P<outer>\\d{1,3}(?:\\.\\d)?)-L(?P<length>\\d{1,3}(?:\\.\\d)?)-(?P<alt>VKC)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "hard_type": "{type}",
+      "v_code": "{v}",
+      "outer_code": "{outer}",
+      "length_code": "{length}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "FNCLBH-V10.5-D30-L30.5-VKC"
+     ],
+     "negative_examples": [
+      "FNCLBH-V10.5-D30-L30.5",
+      "FNCLBH-V10.5-D30-L30.5-LKC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/kncl/metal-collar",
+   "level": "Checked",
+   "sources_hash": "sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4"
   }
  ]
 }
