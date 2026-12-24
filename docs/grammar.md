@@ -1124,3 +1124,15 @@ Refused: everything else; `JQ`, whose thread depth the page cuts off; two altera
 
 Refused: everything else, and holes whose counterbores would run into each other or out of the end. A code that lacks one hyphen is answered with
 the code it stands for: `GRRF20-20-5-175-E8.0F95.0-G160.0` with `GRRF20-20-5-175-E8.0-F95.0-G160.0`.
+
+## misumi.utw.slide-plate
+
+`UTW{W}-{L}`, for example `UTW75-100`. Source: MISUMI FA catalog 2019 US, p.735.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UTW (5 mm thick, countersunk) | p.735 |
+| W | 28, 38, 48, 75, 100 | p.735 table |
+| L | W 28 and 38: 50, 75, 100, 150; W 48 and 75: 75, 100, 125, 150; W 100: 100, 125, 150 | p.735 table |
+
+Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `UTW75100` with `UTW75-100`.

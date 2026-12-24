@@ -1,0 +1,28 @@
+# Every printed part.
+UTW28-50
+UTW28-75
+UTW28-100
+UTW28-150
+UTW38-50
+UTW38-75
+UTW38-100
+UTW38-150
+UTW48-75
+UTW48-100
+UTW48-125
+UTW48-150
+UTW75-75
+UTW75-100
+UTW75-125
+UTW75-150
+UTW100-100
+UTW100-125
+UTW100-150
+# Refused, with the reason.
+!UTW50-100  # W 50 is not printed
+!UTW28-125  # L 125 is not printed for W 28
+!UTW48-50  # L 50 is not printed for W 48
+!UTW100-75  # L 75 is not printed for W 100
+!UTW75100  # hyphen missing: UTW75-100
+!UTW75  # L is missing
+!UTW75-100-5  # there is one thickness
