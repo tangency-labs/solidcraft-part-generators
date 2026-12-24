@@ -86,12 +86,17 @@ def divide(a, b):
     return int(a / b) if isinstance(a, int) and isinstance(b, int) else a / b
 
 
+def remainder(a, b):
+    """Two whole numbers give a whole number, with the sign of the first."""
+    return a - b * divide(a, b) if isinstance(a, int) and isinstance(b, int) else math.fmod(a, b)
+
+
 def contains(item, whole):
     return any(equal(item, other) for other in whole) if isinstance(whole, list) else item in whole
 
 
 OPS = {'==': equal, '!=': lambda a, b: not equal(a, b), '<': compare(operator.lt), '>': compare(operator.gt), '<=': compare(operator.le),
-       '>=': compare(operator.ge), '+': add, '-': operator.sub, '*': operator.mul, '/': divide, '%': math.fmod, 'in': contains}
+       '>=': compare(operator.ge), '+': add, '-': operator.sub, '*': operator.mul, '/': divide, '%': remainder, 'in': contains}
 
 
 class Parser:
