@@ -1,0 +1,7 @@
+key,type,no,A,B,C,D,E,F,G,H,kg_per_m,source,page,status
+GDT40,GDT,40,7.4,2.4,20,10,,,,,0.16,S1,1533,published
+GDT50,GDT,50,8.8,2.8,20,10,,,,,0.16,S1,1533,published
+GDT60,GDT,60,11.8,3.5,25,10,,,,,0.36,S1,1533,published
+GDC40,GDC,40,5,7.4,25,30,8.3,13.2,11.7,13.4,0.58,S1,1533,published
+GDC50,GDC,50,6.4,8.8,30,35,10.7,16.5,14.5,16.2,0.8,S1,1533,published
+GDC60,GDC,60,7.4,11.8,35,40,12.5,19.8,18.5,20.5,1.04,S1,1533,published

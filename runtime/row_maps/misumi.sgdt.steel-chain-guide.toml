@@ -1,0 +1,17 @@
+# Row names are the chain numbers. L, the holes and their places come from the code reader.
+[[rows]]
+designs = ["sgdt-guide"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+bar_a = 'A'
+bar_h = 'H'
+hole_d = 'd1'
+cb_d = 'd2'
+cb_h = 'Z1'
+screw_m = 'M'
+pilot = 'tap.pilot'

@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "11946eee74891431dfbd367365ff28619bd253bc2ee8fcac450756c415f90a58"
+catalogue = "MISUMI FA catalog 2019 US: Metal Fittings for Timing Belts, Overpressure Prevention, Hole Position Configurable Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1448.pdf"
+pages = "1449 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "The sizes per belt type and belt width: W, A, B, T1, h, the ranges of L and P and the screw sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449 table"
+status = "published"
+note = "data/sizes.csv, 52 rows. Merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "One belt width that is refused"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449 table"
+status = "published"
+note = "data/withheld.csv. L150 is printed with W 3.1."
+
+[[dimension]]
+id = 3
+item = "Rack: a plate A x B with a toothed strip W wide in the middle. T1 is the whole thickness up to the tooth tips, h the height of the teeth over the shoulders on both sides"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1449, side view"
+status = "labelled"
+note = "So the shoulders are T1 - h thick. In the model the back is z = 0."
+
+[[dimension]]
+id = 4
+item = "Number of holes: 4H, 6H, 8H in two rows P apart; the columns stand L, L/2 or L/3 apart"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449, drawings and table"
+status = "published"
+note = "data/holes.csv. The pattern lies in the middle of A and B."
+
+[[dimension]]
+id = 5
+item = "Hole specification: N through hole d 3.5, 4.5, 5.5 for the screws 3, 4, 5; M tapped hole"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449, Hole Machining Details"
+status = "published"
+note = "data/screws.csv"
+
+[[dimension]]
+id = 6
+item = "Machining limits: A >= L + M(d) + 6; L, L/2 or L/3 >= M(d) + 3; B >= P + M(d) + 4; P >= W + M(d) + 1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449, Machining Limits"
+status = "published"
+note = "data/limits.csv. M(d) is read as the thread size of a tapped hole and as d of a through hole."
+
+[[dimension]]
+id = 7
+item = "L in steps of 1 mm, P in steps of 0.5 mm; with 8H L is a multiple of 3"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449, table and note"
+status = "published"
+note = "data/limits.csv (P_step). The rule for 8H is in both code readers."
+
+[[dimension]]
+id = 8
+item = "Part number TBCF-<belt type><belt nominal width>-<holes>-<hole specification><screw>-L<L>-P<P>; aluminum A6N01-T5, clear anodize"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1449, Part Number Example and Alterations"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai. The first example has a gap after TBCF where the second has a hyphen; both are read."
+
+[[dimension]]
+id = 9
+item = "Tap drill diameters"
+value = "2.5; 3.3; 4.2"
+source = ["S1"]
+source_text = "not printed"
+page = "1449"
+status = "approximate"
+note = "data/tap.csv. Not printed; the usual tap drills of the coarse thread, shown and never checked."

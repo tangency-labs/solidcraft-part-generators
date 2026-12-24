@@ -1,0 +1,51 @@
+id = "misumi.idp.idler-pin"
+name = "MISUMI idler pins (IDP, IDPS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "IDP6202S-20-50"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Idler pin", "Idler sprocket pin", "Bearing pin", "IDP", "IDPS"]
+keywords = ["idler", "sprocket", "bearing seat", "stepped sleeve", "6000ZZ", "6001ZZ", "6201ZZ", "6202ZZ", "6203ZZ", "6204ZZ"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "idler-pin"
+generator  = "idp-pin"
+pattern    = '^(?P<type>IDP)(?P<rest>(?:600[01]|620[1-4])[SW]-[123][02468]-[3-9][05])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["IDP6000S-16-35", "IDP6204W-30-90"]
+negative_examples = ["IDP6000S-16", "IDP6000-16-35", "IDP6205S-20-55"]
+
+[[declares.matches]]
+id         = "stainless-idler-pin"
+generator  = "idp-pin"
+pattern    = '^(?P<type>IDPS)(?P<rest>(?:600[01]|620[1-4])S-[123][02468]-[3-7][05])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["IDPS6000S-16-35"]
+negative_examples = ["IDPS6000W-16-45", "IDPS6000S-16"]
+
+[inputs]
+part_type = { choices = ["IDP", "IDPS"] }
+bearing = { choices = ["6000", "6001", "6201", "6202", "6203", "6204"] }
+kind = { choices = ["S", "W"] }
+length_a = { min = 12, max = 30 }
+screw_length = { min = 30, max = 90 }
+
+[guarantee]
+not_guaranteed = [
+  "Only the pin is modeled. The catalog delivers it with a socket head cap screw of length B, two flat washers, a spring washer and a nut; they are named on the part and not modeled, because the page does not print all their sizes.",
+  "The chamfers at both ends of the bore and on the outer edges are drawn without a size and left out.",
+  "Sizes are drawn at their nominal value. The page prints F 0/-0.1 mm and the fit f6 for V.",
+  "Material, surface treatment and the maximum load are stated and never checked."
+]

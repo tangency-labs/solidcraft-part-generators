@@ -1,0 +1,124 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b8216ce23c2e8abd8a1cb424d56e7d0d5e06432c313273d9e5144df6038e8abe"
+catalogue = "MISUMI FA catalog 2019 US: Idler Sprockets with Hub"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1526.pdf"
+pages = "1527 (right page of the PDF)"
+
+[[source]]
+id = "S2"
+sha256 = "cb3f3372924e2313db79b41ead8a363d55b953cd86439d7cc29784aa8cbda678"
+catalogue = "MISUMI FA catalog 2019 US: Idler Sprockets with Hub, Double Pitch"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1528.pdf"
+pages = "1528 (left page of the PDF, upper half)"
+
+[[source]]
+id = "S3"
+sha256 = "d400d5601e56ba82932828d75e08d1193ce6a74b5569cffd590dedb14c181809"
+catalogue = "MISUMI FA catalog 2019 US: Chains, 35B Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1512.pdf"
+pages = "1513 (right page of the PDF)"
+
+[[source]]
+id = "S4"
+sha256 = "2c76f5f4ab744f67582972b4122c1836c0ab55c058ca9b8f7a61fb5f8334260c"
+catalogue = "MISUMI FA catalog 2019 US: Chains, 40B Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1514.pdf"
+pages = "1514 (left page of the PDF)"
+
+[[source]]
+id = "S5"
+sha256 = "55bf6572f975020bda47629d89350fb2c6bb61690de72313d06166ecc7abe328"
+catalogue = "MISUMI FA catalog 2019 US: Chains, 60B Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1516.pdf"
+pages = "1516 (left page of the PDF)"
+
+[[source]]
+id = "S6"
+sha256 = "ac38efef85a3d252cbdd1eff66a1da60cd7f5332f87764308e1c830c18370d40"
+catalogue = "MISUMI FA catalog 2019 US: Small Conveyor Chains, Double Pitch Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1518.pdf"
+pages = "1519 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Single pitch, 42 sizes: d, Dp, Do, Dh, hub H and L, plate width T, bearing No., D1, b"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1527 table"
+status = "published"
+note = "data/sizes.csv. L and T are merged cells, read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Double pitch 2040, 2050, 2060, 8 sizes"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1528 table, Idler Sprockets with Hub - Double Pitch"
+status = "published"
+note = "data/sizes.csv, source S2."
+
+[[dimension]]
+id = 3
+item = "Groove on the hub of the sizes marked with an asterisk"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1527 table and note"
+status = "published"
+note = "data/sizes.csv (groove). No size of the groove is printed on these pages; left out."
+
+[[dimension]]
+id = 4
+item = "Sides: the toothed plate is at one end, the hub goes to the other; one bearing is flush with each end and the bore Dh joins the two seats"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1527 and 1528 drawings"
+status = "labelled"
+note = "In the model the plate end is x = 0 and the hub is toward +X."
+
+[[dimension]]
+id = 5
+item = "Types: DRCBW in every size, DRCSBW for 35, 40 and 50 only"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1527, Available Types; 1528 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Roller diameters 5.08 (35), 7.95 (40, 2040), 10.16 (50, 2050), 11.91 (60)"
+value = ""
+source = ["S3", "S4", "S5", "S6"]
+source_text = "printed table"
+page = "1513, 1514, 1516, 1519"
+status = "published"
+note = "data/rollers.csv, sources S3 to S6; used for the shape of the tooth gaps only. No chain is printed for 2060; it gets the roller of 60."
+
+[[dimension]]
+id = 7
+item = "Tooth form: 30 degree flanks"
+value = "30"
+source = ["S1"]
+source_text = "not printed"
+page = "1527"
+status = "approximate"
+note = "Chosen; the page prints no tooth form. Appearance only, never checked."
+
+[[dimension]]
+id = 8
+item = "Part number form <type><No.>-<No. of teeth> (DRCBW50-20, DRCBW2040-23)"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1527 and 1528, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

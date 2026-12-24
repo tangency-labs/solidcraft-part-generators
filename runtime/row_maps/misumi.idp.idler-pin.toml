@@ -1,0 +1,11 @@
+# Row names are the bearing No. and S or W. A comes from the code reader.
+[[rows]]
+designs = ["idp-pin"]
+data = "pins.csv"
+key = "{key}"
+[rows.values]
+over_a = 'over_a'
+seat_f = 'F'
+seat_v = 'V'
+body_d = 'D'
+bore_d = 'd'

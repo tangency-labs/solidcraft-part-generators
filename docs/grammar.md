@@ -95,6 +95,47 @@ example `MBXS30-1.6`. Source: MISUMI FA catalog 2019 US, pp.1330-1331.
 
 Refused: a size or bore that is not listed (with the printed list or range), DC on the larger radii, any other suffix, a bore on an idler, and the types
 MBWA and MBXA, which only the alteration examples print (the answer names the MBWAC or MBXAC code).
+## misumi.tbck.overpressure-clamp
+
+`TBCK-{belt type}{belt nominal width}`, for example `TBCK-XL025`. Source: MISUMI FA catalog 2019 US, p.1448.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| belt type | XL, L, H, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 | p.1448 table |
+| belt nominal width | three digits, as printed for the belt type | p.1448 table |
+
+Refused: any other belt type or width (the refusal names the printed list), and MA5100, MA5250, T10100 and T10200, whose printed numbers do not fit together.
+
+## misumi.tbcf.configurable-rack
+
+`TBCF-{belt type}{belt nominal width}-{holes}-{N|M}{screw}-L{L}-P{P}`, for example `TBCF-S5M250-4H-M4-L48-P31.5`. Source: MISUMI FA catalog 2019 US, p.1449.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| belt type, belt nominal width | as printed; 15 belt types | p.1449 table |
+| holes | 4H, 6H, 8H | p.1449 table |
+| N, M | through holes, tapped holes | p.1449 table |
+| screw | 3, 4, 5, as printed for the size | p.1449 table |
+| L | whole millimeters in the printed range; with 8H a multiple of 3 | p.1449 table and note |
+| P | steps of 0.5 mm in the printed range | p.1449 table |
+
+Refused: values outside the ranges or the printed machining limits, the size L150 (its W is printed as 3.1 mm) and the alterations AC and BC.
+
+## misumi.btg.belt-guide
+
+`BTG{nominal}-{L}` or `BTGZ{nominal}-{L}-P{P}-H{H}-K{K}`, for example `BTG150-300` or `BTGZ200A-1200-P160-H8-K5`. Source: MISUMI FA catalog 2019 US, p.1446.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | BTG without holes, BTGZ with one row of counterbored holes | p.1446 |
+| nominal | 100, 150, 150A, 200, 200A, 250, 250B, 300, 400, 500; 100 only for BTG | p.1446 size table and note |
+| L | 200 to 1800 mm in 10 mm steps | p.1446 |
+| P | 50 to 500 mm in 5 mm steps | p.1446 |
+| H | 2 to 10 holes; P x (H - 1) + 16 mm must fit in L | p.1446 |
+| K | 4, 5, 6 | p.1446 Details of Hole Dimensions |
+
+Refused: every other value (the refusal names the printed list or range), hole fields on BTG, and BTGZ without them. A code that lacks one hyphen is
+answered with the code it stands for: `BTG150300` with `BTG150-300`.
 
 ## misumi.cpf.set-screw-coupling
 
@@ -238,6 +279,18 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
+## misumi.drcbw.idler-sprocket
+
+`{type}{No.}-{teeth}`, for example `DRCBW50-20` or `DRCBW2040-23`. Source: MISUMI FA catalog 2019 US, pp.1527 and 1528.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | DRCBW (carbon steel), DRCSBW (stainless steel, only 35, 40 and 50) | pp.1527, 1528 |
+| No. | chain number 35, 40, 50, 60; double pitch 2040, 2050, 2060 | pp.1527, 1528 |
+| teeth | the numbers printed for the chain, 10 to 32 | pp.1527, 1528 |
+
+Refused: any other pair (the refusal names the printed list) and DRCSBW with 60 or double pitch. `DRCBW5020` is answered with `DRCBW50-20`.
+
 ## misumi.clbs.bearing-spacer
 
 `{type}{D}-{L}[-{alteration}]`, for example `CLBS19-25.4` or `CLBS19-25.4-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
@@ -270,6 +323,17 @@ FA catalog 2019 US, pp.2580 and 2581.
 
 Refused: any size outside these ranges (the refusal names the printed range), a missing or an unneeded color letter (the refusal names the right code), AZM10
 and AZS10.
+
+## misumi.ecrk.rubber-foot
+
+`{type}{No.}`, for example `ECRKC3225`. Source: MISUMI FA catalog 2019 US, p.1537.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ECRKC (with collar), ECRK (with washer) | p.1537 |
+| No. | ECRKC: 15, 20, 30, 3225, 3520; ECRK: 10, 15, 16, 18, 20, 24, 26, 30, 3225 | p.1537 tables |
+
+Refused: any other number (the refusal names the printed list), and `ECRK3617`, whose domed outside is drawn without a size.
 
 ## misumi.clbu.bearing-spacer
 
@@ -520,6 +584,17 @@ Source: MISUMI FA catalog 2019 US, p.1428.
 Refused: any W, D or Nominal the page does not print (the refusal names the printed list, and the right code when only the W at the end is too
 much), a size with a dash for the type, a bearing on both sides in another type than AFBD and AFDF, and the resin idlers TPBSN and TPCFN (not
 modeled). The B, M and S types come in nine sizes with one bearing: 9-25, 11-25, 11.5-25, 15-30, 16-40, 19-35, 19-45, 22-45 and 26-50.
+
+## misumi.sdrch.small-idler
+
+`SDRCH{No.}-{D}`, for example `SDRCH40-60`. Source: MISUMI FA catalog 2019 US, p.1528.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | chain number 35, 40, 50, 60 | p.1528 Small Idlers table |
+| D | 35: 30, 40, 50; 40: 40, 50, 60; 50: 50, 60, 70; 60: 60, 70 | p.1528 Small Idlers table |
+
+Refused: any other pair (the refusal names the printed list). `SDRCH4060` is answered with `SDRCH40-60`.
 
 ## misumi.bng.bearing-nut
 
@@ -965,6 +1040,28 @@ p.1506) or `{type}{module}{holes}-{L}[-K{k}-B{b}][-{alteration}]` (LRGEA types, 
 | L, A, B, C, K | whole mm; L 20 to 480 (280 for module 0.5 and 0.8 without holes) or 500 to 980; A, B, C 5 to 475; K 2 to 6 or 12; B 50 to 500 | p.1506 |
 | alteration | MC or WMC with M 3, 4 (module 1.0) or 4, 5, 6 (1.5 to 3.0) | alterations |
 
+## misumi.sgdt.steel-chain-guide
+
+`SGDT{No.}{hole machining}-{L}`, for example `SGDT50ST-500`. Source: MISUMI FA catalog 2019 US, p.1534.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | chain number 40, 50, 60 | p.1534 table |
+| hole machining | N (none), ST (side tapped), HT (back tapped), Z (side counterbored) | p.1534 table |
+| L | 300, 500, 1000; sets the number of holes and their places | p.1534 table and Mounting Holes |
+
+Refused: any other value (the refusal names the printed list) and a code without the hole machining. `SGDT50ST500` is answered with `SGDT50ST-500`.
+
+## misumi.rng.return-guide
+
+`RNG{No.}`, for example `RNG3`. Source: MISUMI FA catalog 2019 US, p.1522.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 3, 4, 5 | p.1522, Return Guides table |
+
+Refused: any other number (the refusal names the printed list) and `-SET`, the bracket set, which is not modeled.
+
 ## misumi.bgr.bearing-housing
 
 `{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with
@@ -1044,6 +1141,16 @@ Refused: an unlisted No. (with the near listed one where there is one, such as `
 | size | the sizes of the row; 15 and 25 are fine thread only (MSC); no fine thread 16 or 24 | pp.930-931 |
 | options | YKC, WSC (not hex), APC, each once | p.931 |
 
+## misumi.ws.idler-shaft
+
+`WS{No.}`, for example `WS222S`. Source: MISUMI FA catalog 2019 US, p.1429.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 010S, 112S, 116S, 122S, 216S, 222S | p.1429, Idler Shafts table |
+
+Refused: any other number; the refusal names the printed list.
+
 ## misumi.mtwz.support-unit
 
 `MTWZ[-{plate}]{Q}[-SET]` or `MTUZ{Q}`, for example `MTWZ15`, `MTWZ-CP15-SET` or `MTUZ10`. Source: MISUMI FA catalog 2019 US, pp.822
@@ -1070,6 +1177,21 @@ the fixed side), and a code with a missing or extra hyphen (the refusal names th
 | L | a length printed in the row of the type and D, from 5 to 80 | size tables |
 
 Refused: any D or L the page does not print (the refusal names the printed list), and MSTPCS6-10, whose thread depth the page leaves unclear.
+
+## misumi.idp.idler-pin
+
+`{type}{bearing No.}{S or W}-{A}-{B}`, for example `IDP6000S-16-35`. Source: MISUMI FA catalog 2019 US, p.1526.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | IDP (carbon steel), IDPS (stainless steel, only with S) | p.1526, Available Types |
+| bearing No. | 6000, 6001, 6201, 6202, 6203, 6204 | p.1526 table |
+| S or W | S (one bearing), W (two bearings) | p.1526 table |
+| A | the five or six values printed for the pin, from 12 to 30 | p.1526, A Selection |
+| B | screw length: the range printed for A, 10 mm wide, in 5 mm steps | p.1526, B Selection |
+
+Refused: any other value (the refusal names the printed list or range), a code without S or W, and IDPS with W. `IDP6000S16-35` is answered with
+`IDP6000S-16-35`.
 
 ## misumi.scsbr.bearing-fixing-collar
 
@@ -1428,6 +1550,18 @@ flats run).
 | L | whole mm, 30 to 200 | p.1530 Part Number table |
 
 Refused: any D, Y, F or L the page does not print (the refusal names the printed list or range), and the idler set THBS of p.1531 (not modeled).
+
+## misumi.gdt.chain-rail
+
+`{type}{No.}-{L}`, for example `GDT50-450`. Source: MISUMI FA catalog 2019 US, p.1533.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GDT (raised track), GDC (channel) | p.1533 type table |
+| No. | chain number 40, 50, 60 | p.1533 size table |
+| L | 450, 950, 2000 | p.1533 size table |
+
+Refused: any other number or length (the refusal names the printed list). `GDT50450` is answered with `GDT50-450`.
 
 ## misumi.ckz.caster
 

@@ -1,0 +1,45 @@
+# Every nominal without and, where offered, with holes; L, P and H at both ends of their ranges, K 4, 5 and 6.
+BTG100-200
+BTG150-300
+BTG150A-1800
+BTG200-1000
+BTG200A-210
+BTG250-600
+BTG250B-450
+BTG300-900
+BTG400-1200
+BTG500-1500
+BTGZ150-200-P50-H2-K4
+BTGZ150A-1800-P500-H4-K6
+BTGZ200-480-P55-H9-K5
+BTGZ200A-1200-P160-H8-K5
+BTGZ200A-300-P100-H3-K5
+BTGZ250-520-P500-H2-K6
+BTGZ250B-470-P50-H10-K4
+BTGZ300-1000-P105-H6-K5
+BTGZ400-1790-P195-H10-K6
+BTGZ500-900-P300-H3-K4
+# Not offered, or not written as printed.
+!BTG120-300  # BTG120-300: nominal 120 is not listed; listed: 100, 150, 150A, 200, 200A, 250, 250B, 300, 400, 500 (2019 US catalog p.1446)
+!BTG100A-300  # BTG100A-300: nominal 100A is not listed; listed: 100, 150, 150A, 200, 200A, 250, 250B, 300, 400, 500 (2019 US catalog p.1446)
+!BTG150-190  # BTG150-190: L 190 is not offered; offered: 200 to 1800 mm in 10 mm steps (2019 US catalog p.1446)
+!BTG150-1810  # BTG150-1810: L 1810 is not offered; offered: 200 to 1800 mm in 10 mm steps (2019 US catalog p.1446)
+!BTG150-305  # BTG150-305: L 305 is not offered; offered: 200 to 1800 mm in 10 mm steps (2019 US catalog p.1446)
+!BTG150-300-P100-H2-K5  # BTG150-300-P100-H2-K5: BTG has no holes (2019 US catalog p.1446); with holes the type is BTGZ
+!BTGZ100-300-P100-H2-K5  # BTGZ100-300-P100-H2-K5: nominal 100 is not available for BTGZ (2019 US catalog p.1446); without holes the code is BTG100-300
+!BTGZ100-300  # BTGZ100-300: nominal 100 is not available for BTGZ (2019 US catalog p.1446); without holes the code is BTG100-300
+!BTGZ200A-1200  # BTGZ200A-1200: BTGZ needs the holes, -P<pitch>-H<holes>-K<screw> (2019 US catalog p.1446); without holes the code is BTG200A-1200
+!BTGZ200A-1200-P45-H8-K5  # BTGZ200A-1200-P45-H8-K5: P 45 is not offered; offered: 50 to 500 mm in 5 mm steps (2019 US catalog p.1446)
+!BTGZ200A-1200-P162-H8-K5  # BTGZ200A-1200-P162-H8-K5: P 162 is not offered; offered: 50 to 500 mm in 5 mm steps (2019 US catalog p.1446)
+!BTGZ200A-1800-P505-H2-K5  # BTGZ200A-1800-P505-H2-K5: P 505 is not offered; offered: 50 to 500 mm in 5 mm steps (2019 US catalog p.1446)
+!BTGZ200A-1200-P160-H1-K5  # BTGZ200A-1200-P160-H1-K5: H 1 is not offered; offered: 2 to 10 (2019 US catalog p.1446)
+!BTGZ200A-1200-P100-H11-K5  # BTGZ200A-1200-P100-H11-K5: H 11 is not offered; offered: 2 to 10 (2019 US catalog p.1446)
+!BTGZ200A-1200-P160-H8-K3  # BTGZ200A-1200-P160-H8-K3: K 3 is not offered; offered: 4, 5, 6 (2019 US catalog p.1446)
+!BTGZ200A-1200-P160-H8-K8  # BTGZ200A-1200-P160-H8-K8: K 8 is not offered; offered: 4, 5, 6 (2019 US catalog p.1446)
+!BTGZ200A-1130-P160-H8-K5  # BTGZ200A-1130-P160-H8-K5: the hole row needs L 1136 mm or more, F 8 mm at both ends (2019 US catalog p.1446)
+!BTGZ150-210-P100-H3-K4  # BTGZ150-210-P100-H3-K4: the hole row needs L 216 mm or more, F 8 mm at both ends (2019 US catalog p.1446)
+!BTG150300  # BTG150300: did you mean BTG150-300?
+!BTGZ200A-1200-P160H8-K5  # BTGZ200A-1200-P160H8-K5: did you mean BTGZ200A-1200-P160-H8-K5?
+!BTGZ200A-1200-P160-H8  # `BTGZ200A-1200-P160-H8` is not a MISUMI timing belt guide ordering code; write BTG<nominal>-<L>, such as BTG150-300, or BTGZ<nominal>-<L>-P<pitch>-H<holes>-K<screw>, such as BTGZ200A-1200-P160-H8-K5
+!BTGZ200A-1200-H8-P160-K5  # `BTGZ200A-1200-H8-P160-K5` is not a MISUMI timing belt guide ordering code; write BTG<nominal>-<L>, such as BTG150-300, or BTGZ<nominal>-<L>-P<pitch>-H<holes>-K<screw>, such as BTGZ200A-1200-P160-H8-K5
+!BTGZ200A-1200-160-8-5  # `BTGZ200A-1200-160-8-5` is not a MISUMI timing belt guide ordering code; write BTG<nominal>-<L>, such as BTG150-300, or BTGZ<nominal>-<L>-P<pitch>-H<holes>-K<screw>, such as BTGZ200A-1200-P160-H8-K5

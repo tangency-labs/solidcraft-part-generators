@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e27431b39927e819d59502c98d4e03b3de741ead39269775de94dbdb65d8f941"
+catalogue = "MISUMI FA catalog 2019 US: Chain Guides, Steel"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1534.pdf"
+pages = "1534 (left page of the PDF); 2019_US_1534_001.pdf does not exist"
+
+[[dimension]]
+id = 1
+item = "Bar 40, 50, 60: width A and height H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534 table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Side counterbore Z: through hole d1, counterbore d2, depth Z1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534 table and drawing Z"
+status = "published"
+note = "data/sizes.csv. The drawing shows both circles in the front view, so the counterbore opens on the side the reader looks at."
+
+[[dimension]]
+id = 3
+item = "Tapped holes ST and HT: thread M, depth M x 1.5; with A = 6 the side tapped hole goes through"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534 table, drawings ST and HT, note"
+status = "published"
+note = "data/sizes.csv (M) and data/drawing.csv (thread_depth). M x 1.5 is 6 mm for M4, exactly the width A of No.40."
+
+[[dimension]]
+id = 4
+item = "Holes by L: 300: 2 holes, X 100, Y 100; 500: 3 holes, X 150, Y 100; 1000: 5 holes, X 200, Y 150"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534, Mounting Holes"
+status = "published"
+note = "data/lengths.csv. In every length X is left at the other end too."
+
+[[dimension]]
+id = 5
+item = "Both ends of the top are cut 15 mm long at 30 degrees to the top"
+value = "15; 30"
+source = ["S1"]
+source_text = "drawing label"
+page = "1534 drawings"
+status = "labelled"
+note = "data/drawing.csv. The slope drops 15 x tan 30 = 8.66 mm."
+
+[[dimension]]
+id = 6
+item = "The holes in the side (ST, Z) stand H/2 above the back"
+value = "H/2"
+source = ["S1"]
+source_text = "drawing label"
+page = "1534 end views ST and Z"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Hole machining N, ST, HT, Z"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534 table"
+status = "published"
+note = "data/machining.csv"
+
+[[dimension]]
+id = 8
+item = "Part number form SGDT<No.><hole machining>-<L> (SGDT50ST-500)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1534, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."
+
+[[dimension]]
+id = 9
+item = "Tap drill diameters"
+value = "3.3; 4.2; 5"
+source = ["S1"]
+source_text = "not printed"
+page = "1534"
+status = "approximate"
+note = "data/tap.csv. Not printed; the usual tap drills of the coarse thread, shown and never checked."

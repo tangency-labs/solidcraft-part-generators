@@ -1,0 +1,324 @@
+format = "solidcraft-generator/2"
+id = "tbcf-rack"
+name = "MISUMI belt fittings, hole position configurable type (TBCF)"
+license = "CC0-1.0"
+model = "tbcf-rack.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["TBCF"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."MXL025"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MXL037"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MXL050"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."XL025"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."XL031"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."XL037"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."XL050"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."L050"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."L075"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."L100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."H075"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."H100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."H150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."H200"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S2M040"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S2M060"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S2M100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S3M060"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S3M100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S3M150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S5M100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S5M150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S5M250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S8M150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S8M250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S8M300"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."S8M400"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA3070"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA3100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA3150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA5100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA5150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA5250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA8150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA8200"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA8250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."MA8400"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T5100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T5150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T5200"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T5250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10200"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10300"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10400"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."T10500"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."AT5100"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."AT5150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."AT10150"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."AT10200"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."AT10250"]
+source = "S1"
+page = "2019 US p.1449"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"

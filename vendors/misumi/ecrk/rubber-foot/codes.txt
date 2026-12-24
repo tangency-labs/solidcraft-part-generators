@@ -1,0 +1,27 @@
+# Every code the page offers, except the domed ECRK3617.
+ECRKC15
+ECRKC20
+ECRKC30
+ECRKC3225
+ECRKC3520
+ECRK10
+ECRK15
+ECRK16
+ECRK18
+ECRK20
+ECRK24
+ECRK26
+ECRK30
+ECRK3225
+# Not offered, or not written as printed.
+!ECRK3617  # ECRK3617: not modeled, its domed outside is drawn without a size (2019 US catalog p.1537)
+!ECRKC3617  # ECRKC3617: No. 3617 is not listed for ECRKC; listed: 15, 20, 30, 3225, 3520 (2019 US catalog p.1537); ECRK3617 is listed
+!ECRKC10  # ECRKC10: No. 10 is not listed for ECRKC; listed: 15, 20, 30, 3225, 3520 (2019 US catalog p.1537); ECRK10 is listed
+!ECRK3520  # ECRK3520: No. 3520 is not listed for ECRK; listed: 10, 15, 16, 18, 20, 24, 26, 30, 3225, 3617 (2019 US catalog p.1537); ECRKC3520 is listed
+!ECRK12  # ECRK12: No. 12 is not listed for ECRK; listed: 10, 15, 16, 18, 20, 24, 26, 30, 3225, 3617 (2019 US catalog p.1537)
+!ECRK32  # ECRK32: No. 32 is not listed for ECRK; listed: 10, 15, 16, 18, 20, 24, 26, 30, 3225, 3617 (2019 US catalog p.1537)
+!ECRKC40  # ECRKC40: No. 40 is not listed for ECRKC; listed: 15, 20, 30, 3225, 3520 (2019 US catalog p.1537)
+!ECRK015  # `ECRK015` is not a MISUMI electroconductive rubber foot ordering code; write ECRK<No.>, such as ECRK3225
+!ECRK15-24  # `ECRK15-24` is not a MISUMI electroconductive rubber foot ordering code; write ECRK<No.>, such as ECRK3225
+!ECRKCC15  # `ECRKCC15` is not a MISUMI electroconductive rubber foot ordering code; write ECRKC<No.>, such as ECRKC3225
+!ECRK3225C  # `ECRK3225C` is not a MISUMI electroconductive rubber foot ordering code; write ECRK<No.>, such as ECRK3225

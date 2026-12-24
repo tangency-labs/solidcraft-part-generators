@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f3594f323030be4440000fafc769c7e2abb1ccaa7f75a2877e53a9f1ee92e679"
+catalogue = "MISUMI FA catalog 2019 US: Aluminum Extrusions / Return Guides for Double Speed Chains"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1522.pdf"
+pages = "1522 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "The three sizes: A, B, C, D, E, M, r, R, F, G"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1522, RNG table"
+status = "published"
+note = "data/sizes.csv. D = R - r holds in every row. The drawing carries the values 25, R60 and 3 as examples of F, R and G; the table prints R 64 for RNG5."
+
+[[dimension]]
+id = 2
+item = "Shape: a quarter of a disk of the radius R, A wide. Its center lies G behind the flat back and G below the flat bottom"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1522, side view"
+status = "labelled"
+note = "In the model the back is x = 0 and the bottom z = 0, so the center is x = z = -G."
+
+[[dimension]]
+id = 3
+item = "Groove B wide in the middle of the rounded side, its bottom an arc of the radius r about the same center"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1522, both views"
+status = "labelled"
+note = "The groove runs from the back to the bottom."
+
+[[dimension]]
+id = 4
+item = "Two threads M from the flat back, C apart, E below the top edge of the back, F deep"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1522, both views"
+status = "labelled"
+note = "E starts at the top edge of the flat back, which is sqrt(R^2 - G^2) - G above the bottom."
+
+[[dimension]]
+id = 5
+item = "Part number RNG<No.>; the alteration SET adds a bracket set; ultra high molecular weight polyethylene"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1522, Part Number, Alterations and material"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai. SET is refused as not modeled."
+
+[[dimension]]
+id = 6
+item = "Tap drill diameters"
+value = "5; 6.8"
+source = ["S1"]
+source_text = "not printed"
+page = "1522"
+status = "approximate"
+note = "data/tap.csv. Not printed; the usual tap drills of the coarse thread, shown and never checked."
