@@ -214,7 +214,7 @@ def rail_recipe_distances(pdf, size):
               for p in commands[index+1]['params']['points']]
     points.append(points[0])
     spec = DRAWINGS['RGH', str(size)]
-    paths = selected_paths(page_paths(str(pdf), spec['page']), f'RGR{size}R1000')
+    paths = selected_paths(page_paths(str(pdf), spec['page']), f'RGR{size}R1020')
     scale = scales(paths, spec, rail['WR'], rail['HR'])
     x0, y0, x1, y1 = scale['bbox_pt']
     polys = [[((p[0]-(x0+x1)/2)/scale['scale_x'], (y1-p[1])/scale['scale_y'])
