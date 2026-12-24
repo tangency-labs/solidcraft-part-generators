@@ -70,6 +70,8 @@ reinforced caps and bolts are not modeled. Standard R-rail bolt caps use the pri
 The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
 their diameter and thickness have independent measured rows at every mounting station on rail checks.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+
 ## Checks and gaps
 
 `src/check.py` measures the inserted part (body bounds, cylinder walls, planar faces) against the printed rows in

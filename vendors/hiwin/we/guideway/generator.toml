@@ -1,6 +1,6 @@
 id = "hiwin.we.guideway"
 name = "HIWIN WE wide linear guideway: rail, block or rail with blocks"
-version = "0.2.2"
+version = "0.2.3"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "WEW27CC2R340ZAC"
@@ -77,4 +77,5 @@ not_guaranteed = [
   "Block positions along the rail are a display choice; one rail of a matched set is drawn.",
   "Block and rail masses are declared gaps: the catalog states no material density.",
   "Special (E) blocks and rails need a customer drawing and are refused.",
+  "The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.",
 ]
