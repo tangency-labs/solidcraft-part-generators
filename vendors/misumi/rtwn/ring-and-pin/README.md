@@ -1,6 +1,6 @@
 # MISUMI internal retaining rings, hair pins and cotter pins
 
-Version 0.1.0: from MISUMI's 2019 US catalog p.2460. Every data row in `data/` cites its source in `sources.toml`. No MISUMI CAD or
+Version 0.1.1: from MISUMI's 2019 US catalog p.2460. Every data row in `data/` cites its source in `sources.toml`. No MISUMI CAD or
 images are included.
 
 ## Codes
