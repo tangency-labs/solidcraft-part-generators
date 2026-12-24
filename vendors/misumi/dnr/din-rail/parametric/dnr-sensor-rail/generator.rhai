@@ -81,6 +81,10 @@ fn describe(number, typ) {
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
+    if kind(typ, "made") == "none" && kind(typ, "letter") != "none" {
+        let text = typ + ": the page shows this block from the front only and prints no thickness for it, so it is not made";
+        refuse("not_modelled", text + page(typ) + "; made: ETB6 and ETB12");
+    }
     if fields.joined != () { misread(typ, fields.joined.to_string().to_upper()); }
     let value = "NONE";
     let number = typ;

@@ -101,6 +101,10 @@ def parse(code: str, **opts) -> Part:
     if opts:
         raise ValueError("MISUMI rails, strip brackets and grounding blocks have no order options")
     text = code.strip().upper()
+    if m := SIZED.match(text) or ALONE.match(text) or OTHER.match(text):
+        kind = TYPES[m[1]]
+        if kind["made"] == "none" and kind["letter"] != "none":
+            raise ValueError(f"{m[1]}: the page shows this block from the front only and prints no thickness for it, so it is not made{_page(m[1])}; made: ETB6 and ETB12")
     if m := SIZED.match(text):
         typ, value = m[1], m[2]
         if TYPES[typ]["letter"] != "none":

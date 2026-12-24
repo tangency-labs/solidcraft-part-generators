@@ -114,7 +114,7 @@ note = "data/strips.csv column corner. The label names a chamfer; the corners ar
 
 [[dimension]]
 id = 11
-item = "Grounding blocks: 75 or 120 long, 16 or 30 wide, 6 thick; holes 15 apart, the first 7.5 from the end; 60 or 105 between the d holes; 14 between the rows of ETB12"
+item = "Grounding blocks ETB6 and ETB12: 120 long, 16 or 30 wide, 6 thick; holes 15 apart, the first 7.5 from the end; 105 between the d holes; 14 between the rows of ETB12"
 value = ""
 source = ["S1"]
 source_text = "drawing labels"
@@ -130,7 +130,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2179, Grounding Blocks, side views of ETB6 and ETB12"
 status = "labelled"
-note = "data/blocks.csv column chamfer. ETB3 has no side view; its front view shows the same two lines 3 mm inside the edges and its heading shares the note."
+note = "data/blocks.csv column chamfer. ETB3 has no side view and is not made."
 
 [[dimension]]
 id = 13

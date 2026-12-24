@@ -21,8 +21,8 @@ GEN = next(g for g in registry.generators() if g.id == ID)
 cat, checker = GEN.module('catalogue'), GEN.module('check')
 READERS = rhai_reader.readers(GEN.dir)
 DESIGNS = {'dnr-rail-27': ['DNR274'], 'dnr-rail-31': ['DNR314', 'DNR315'], 'dnr-sensor-rail': ['SERCC'], 'dnr-strip-bracket': ['EYST', 'EYSTE'],
-           'dnr-grounding-block': ['ETB3', 'ETB6'], 'dnr-grounding-block-double': ['ETB12']}
-SIZES = {**{t: ['1000'] for t in ('DNR274', 'DNR314', 'DNR315')}, 'SERCC': ['200', '300', '500'], **{t: ['4', '5', '6'] for t in ('ETB3', 'ETB6', 'ETB12')}}
+           'dnr-grounding-block': ['ETB6'], 'dnr-grounding-block-double': ['ETB12']}
+SIZES = {**{t: ['1000'] for t in ('DNR274', 'DNR314', 'DNR315')}, 'SERCC': ['200', '300', '500'], **{t: ['4', '5', '6'] for t in ('ETB6', 'ETB12')}}
 MADE = ['EYST', 'EYSTE'] + [f'{t}-{s}' for t, sizes in SIZES.items() for s in sizes]
 P2178, P2179 = ' (2019 US catalog p.2178)', ' (2019 US catalog p.2179)'
 
@@ -196,7 +196,7 @@ class Printed(unittest.TestCase):
             self.assertEqual(2 * end + count * between + (count - 1) * step, 200)
 
     def test_grounding_blocks(self):
-        for typ, length, width, taps, rows, span in (('ETB3', 75, 16, 3, 1, 60), ('ETB6', 120, 16, 6, 1, 105), ('ETB12', 120, 30, 6, 2, 105)):
+        for typ, length, width, taps, rows, span in (('ETB6', 120, 16, 6, 1, 105), ('ETB12', 120, 30, 6, 2, 105)):
             r = cat.BLOCKS[typ]
             self.assertEqual([r[k] for k in ('length', 'width', 'taps', 'rows', 'hole_span', 'thick', 'chamfer', 'end', 'pitch')],
                              [length, width, taps, rows, span, 6, 3, 7.5, 15])
@@ -226,26 +226,26 @@ class Shape(unittest.TestCase):
                 ('SERCC-300', {'slot_c': 9}, 'slots: largest error of a place along X'), ('SERCC-300', {'slot_w': 4}, 'slots: width across the round ends'),
                 ('EYST', {'hole_w': 6}, 'holes: diameter'), ('EYST', {'first': 9.5}, 'holes: largest error of a place along X'),
                 ('EYST', {'thick': 1}, 'height along Z, to'), ('EYSTE', {'corner': 2}, 'C corner chamfer, far +Y'),
-                ('EYSTE', {'slot_c': 12}, 'slots: largest error of a place along X'), ('ETB3-4', {'hole_d': 5.5}, 'd of the near hole, row 1'),
+                ('EYSTE', {'slot_c': 12}, 'slots: largest error of a place along X'), ('ETB6-4', {'hole_d': 5.5}, 'd of the near hole, row 1'),
                 ('ETB6-5', {'chamfer': 2}, 'C chamfer of the front face, +Y edge'), ('ETB12-6', {'row_pitch': 13}, 'M1 of row 1: thread'),
                 ('ETB12-6', {'pitch': 14}, 'M6 of row 2: thread'), ('ETB6-6', {'tap_d': 6}, 'M1 of row 1: bore on the thread axis'),
-                ('ETB3-6', {'thick': 7}, 'M2 of row 1: thread to')):
+                ('ETB6-6', {'thick': 7}, 'M2 of row 1: thread to')):
             self.assertIs(results(code, model(code, change))[name], False, (code, change))
 
     def test_swapped_letters_fail(self):
         self.assertTrue(failed(results('DNR314-1000', model('DNR314-1000', {'inner': 27, 'mount': 25, 'wall_t': 0.5}))))
         self.assertTrue(failed(results('SERCC-200', model('SERCC-200', {'width': 8, 'height': 15, 'lip_w': 2}))))
         self.assertTrue(failed(results('EYSTE', model('EYSTE', {'slot_c': 15}))))                       # 13 and 15 exchanged
-        self.assertTrue(failed(results('ETB3-4', model('ETB3-4', {'hole_d': 3.3, 'tap_d': 4.5}))))       # the d holes and the taps exchanged
+        self.assertTrue(failed(results('ETB6-4', model('ETB6-4', {'hole_d': 3.3, 'tap_d': 4.5}))))       # the d holes and the taps exchanged
 
     def test_another_type_of_the_page_fails(self):
-        for made, code in (('DNR314-1000', 'DNR274-1000'), ('DNR315-1000', 'DNR314-1000'), ('EYSTE', 'EYST'), ('EYST', 'EYSTE'), ('ETB6-4', 'ETB3-4'),
+        for made, code in (('DNR314-1000', 'DNR274-1000'), ('DNR315-1000', 'DNR314-1000'), ('EYSTE', 'EYST'), ('EYST', 'EYSTE'),
                            ('ETB12-4', 'ETB6-4'), ('ETB6-5', 'ETB6-4'), ('SERCC-300', 'SERCC-200')):
             self.assertTrue(failed(results(code, model(made))), (made, code))
 
     def test_a_missing_or_extra_feature_fails(self):
-        self.assertIn('M2 of row 1: thread', failed(results('ETB3-4', model('ETB3-4', off={'ThreadM4_2'}))))
-        self.assertIn('holes in all', failed(results('ETB3-4', model('ETB3-4', off={'HoleFar'}))))
+        self.assertIn('M2 of row 1: thread', failed(results('ETB6-4', model('ETB6-4', off={'ThreadM4_2'}))))
+        self.assertIn('holes in all', failed(results('ETB6-4', model('ETB6-4', off={'HoleFar'}))))
         self.assertIn('slots: number of round ends', failed(results('DNR274-1000', model('DNR274-1000', {'slot_count': 27}))))
         self.assertIn('holes: number', failed(results('EYST', model('EYST', off={'Holes'}))))
         measured, faces, threads = model('ETB6-4')
@@ -305,7 +305,7 @@ class Recipes(unittest.TestCase):
             self.assertEqual((values['tap_d'], values['hole_d']), (float(first['tap_d']), float(first['hole_d'])))
 
     def test_a_block_has_the_threads_of_its_size_only(self):
-        for typ, count in (('ETB3', 3), ('ETB6', 6), ('ETB12', 12)):
+        for typ, count in (('ETB6', 6), ('ETB12', 12)):
             for size in SIZES[typ]:
                 threads = model(f'{typ}-{size}')[2]
                 self.assertEqual([t['designation'] for t in threads], [f'M{size}'] * count)
@@ -403,7 +403,7 @@ class Package(unittest.TestCase):
     def test_each_design_makes_its_own_types(self):
         self.assertEqual({p.parent.name for p in GEN.dir.glob('parametric/*/generator.toml')}, set(DESIGNS))
         for design, types in DESIGNS.items():
-            self.assertEqual([k for k, r in cat.TYPES.items() if r['design'] == design], types)
+            self.assertEqual([k for k, r in cat.TYPES.items() if r['design'] == design and k != 'ETB3'], types)      # ETB3 is refused: no thickness is printed
 
     def test_the_designs_share_one_reader(self):
         self.assertEqual(len({p.read_text() for p in GEN.dir.glob('parametric/*/generator.rhai')}), 1)

@@ -127,7 +127,7 @@ class Grammar(unittest.TestCase):
                 ('misumi.shsp.bottom-mount-support', 'SHSPB1025', 'SHSPB10-25'),
                 ('misumi.shsp.bottom-mount-support', 'SHSWB20HC41.5', 'SHSWB20-HC41.5'),
 
-                ('misumi.dnr.din-rail', 'ETB34', 'ETB3-4'),
+                ('misumi.dnr.din-rail', 'ETB64', 'ETB6-4'),
                 ('misumi.dnr.din-rail', 'SERCC200', 'SERCC-200'),
 
                 ('misumi.hinge.leaf-hinge', 'HHPNLK845', 'HHPNLK8-45'),
