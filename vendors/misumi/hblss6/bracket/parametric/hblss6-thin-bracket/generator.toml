@@ -1,0 +1,58 @@
+format = "solidcraft-generator/2"
+id = "hblss6-thin-bracket"
+name = "MISUMI thin brackets for 6 series extrusions"
+license = "CC0-1.0"
+model = "hblss6-thin-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLSS6", "HBLSSB6", "HBLSD6", "HBLSDB6", "HBLST6", "HBLSP6", "HBLSTB6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLSS6"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSSB6"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSD6-50"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSD6"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSDB6"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSD6-P"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLST6"]
+source = "S2"
+page = "2019 US p.2747"
+status = "needs_review"
+note = "Printed outline and holes"

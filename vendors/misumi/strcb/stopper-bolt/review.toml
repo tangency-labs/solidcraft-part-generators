@@ -1,0 +1,61 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "88ce06426d3d9d5e24ec1e94530cc3b03e631e88"
+sources_hash = "sha256:c3d97101b110289ec0f588e7dd2626fa877de27d5c1bcde7ac476baaa4991d77"
+method = "Second agent rendered and enlarged the 2019 US pp.1696-1697 spread and read it before the writer's notes: every table, footnote and drawing. Compared data/, the recipes' letters, the reader's refusals and the check. The chamfer lines of the stopper bolt views were measured in the page's vector paths. No geometry was built. The cited file prints 440C or 420 stainless where the other copy of the spread prints 440C or equivalent; the cited file is followed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "7 rows M3 to M12: L ranges, both pitches (M8 fine 0.75 is printed), B, (C), H, (l), (r), l1, B1 and the type dots; M3 is STRB and STRN only."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "6 rows: lengths, fine pitch, B1, l and (d) match."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "7 rows M4 to M16 with the merged SR2 and (r) cells match."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "7 rows with the merged (r), Z and SR1 cells match; the 60 degrees is printed, taken from the axis."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "7 rows of T and T1 match; the two nut tables agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Every length of the two locating bolt L tables and the screw table matches, column by column."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Types, sizes, materials, surfaces and nuts match; the STBC nut footnote replaces the row's bright chromate for STBC only."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "The stopper bolt tip face is drawn steeper than 45 degrees: both legs are now scaled. The hex socket M12 axial leg is 1.1, not 1.0."
+
+[[holes]]
+codes = '(STR|SSTR|STS|SSTS)[A-Z]*\d+-(LC)?\d+'
+holes = 0
+source = "S1"
+page = "1697"
+note = "solid stopper bolt or screw; hex sockets are not holes"
+
+[[holes]]
+codes = '(STB|SSTB|STC|SSTC)[A-Z]*\d+-\d+'
+holes = 1
+source = "S1"
+page = "1696"
+note = "the bore of the included nut, drawn on the page and modeled as a second body; hex sockets are not holes"

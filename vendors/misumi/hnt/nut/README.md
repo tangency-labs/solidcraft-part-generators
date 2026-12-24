@@ -174,3 +174,21 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 - 1: as first released; the two long lower edges of the 6 series nut are rounded 0.72 mm.
 - 2 (0.6.0): those rounds are 1.0 mm (`SHNTE6`, `HNTE6`). The 8 series is unchanged.
+
+## Leaf spring, short and lock nuts of the 6 series (0.8.0)
+
+From 2019 US p.2760 (HNTAP6, SHNTAP6) and p.2761 (the others): leaf spring nuts HNTAP6 and SHNTAP6 (M3 to M6), short nuts
+HNTAJ6 and PACK-HNTAJ6 (M3 to M6, 10 long), lock nuts HNTR6 and HNTRSN6 (M3 to M6),
+HNTRZ6 (M6) and the lock nut with leaf spring HNTRP6 (M6). No default thread is
+printed, so a code without one is refused. Two designs: `hnt6-post-nut` and
+`hnt6-lock-nut`.
+
+All have section letters 11.5 wide, 7.8 neck, 5.5 to the shoulder and 6.3 overall,
+and are 17 long except HNTAJ6. A lock nut has the set screw axis 3.5 from the X = 0
+end and the thread axis 6.5 from the far end. The thread of the other nuts is on the
+drawn center line. Holes are plain nominal cylinders.
+
+The tip face width and the flank height are scaled from each drawn side view and are
+never checked. Corner rounds, the leaf spring, the loose set screw and coatings are
+not modeled.
+

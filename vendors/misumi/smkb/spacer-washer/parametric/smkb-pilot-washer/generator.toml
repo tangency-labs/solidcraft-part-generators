@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "smkb-pilot-washer"
+name = "MISUMI slotted hole washers with pilot WLHM and WLHS"
+license = "CC0-1.0"
+model = "smkb-pilot-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WLHM", "WLHS"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"

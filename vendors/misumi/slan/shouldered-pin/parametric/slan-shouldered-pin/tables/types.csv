@@ -1,0 +1,17 @@
+key,kind,shape,material,surface,dicoat
+SLANA,threaded,round,4137 alloy steel,none (hardened),0
+SLAND,threaded,diamond,4137 alloy steel,none (hardened),0
+TSLANA,threaded,round,SCM415 alloy steel (JIS),none (carburized; no carburizing on the threads),0
+TSLAND,threaded,diamond,SCM415 alloy steel (JIS),none (carburized; no carburizing on the threads),0
+R-SANA,threaded,round,4137 alloy steel,hard chrome plating,0
+R-SAND,threaded,diamond,4137 alloy steel,hard chrome plating,0
+D-SANA,threaded,round,D2 tool steel equivalent,Dicoat treated,1
+D-SAND,threaded,diamond,D2 tool steel equivalent,Dicoat treated,1
+SLATA,flat,round,4137 alloy steel,none (hardened),0
+SLATD,flat,diamond,4137 alloy steel,none (hardened),0
+TSLATA,flat,round,SCM415 alloy steel (JIS),none (carburized; no carburizing on the threads),0
+TSLATD,flat,diamond,SCM415 alloy steel (JIS),none (carburized; no carburizing on the threads),0
+R-SATA,flat,round,4137 alloy steel,hard chrome plating,0
+R-SATD,flat,diamond,4137 alloy steel,hard chrome plating,0
+D-SATA,flat,round,D2 tool steel equivalent,Dicoat treated,1
+D-SATD,flat,diamond,D2 tool steel equivalent,Dicoat treated,1

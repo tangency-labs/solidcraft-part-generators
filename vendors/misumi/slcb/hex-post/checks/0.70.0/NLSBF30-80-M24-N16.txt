@@ -1,0 +1,29 @@
+== NLSBF30-80-M24-N16
+PASS      closed bodies                                spec      Post  got       Post           [S1 2019 US p.2209]
+PASS      left end face                                spec        -0  got     0.0000  +-0.002  [S1 2019 US p.2209]
+PASS      L, right end face                            spec        80  got    80.0000  +-0.002  [S1 2019 US p.2209]
+PASS      flats along the post                         spec         6  got          6           [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y flat                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y +Z flat                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y +Z flat                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y flat                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y -Z flat                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y -Z flat                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.2209]
+PASS      (C) across the corners (Z)                   spec      34.6  got    34.6410  +-0.06   [S1 2019 US p.2209] printed reference, rounded; the corners are drawn sharp
+PASS      flat faces that look left, x                 spec 0.000, 48.000  got 0.000, 48.000           [S1 2019 US p.2209] end faces, bore floors and shoulders
+PASS      flat faces that look right, x                spec    80.000  got     80.000           [S1 2019 US p.2209] end faces, bore floors and shoulders
+PASS      bore for M 24 opens on the left end          spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      bore for M 16 opens on the right end         spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      bore for M ends at the printed thread depth  spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      right bore ends at the printed thread depth  spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      threads                                      spec         2  got          2           [S1 2019 US p.2209]
+PASS      M thread, left: size                         spec       M24  got        M24           [S1 2019 US p.2209]
+PASS      M thread, left: starts                       spec         0  got     0.0000  +-0.01   [S1 2019 US p.2209]
+PASS      M thread, left: ends                         spec        48  got    48.0000  +-0.01   [S1 2019 US p.2209]
+PASS      right thread: size                           spec       M16  got        M16           [S1 2019 US p.2209]
+PASS      right thread: starts                         spec        48  got    48.0000  +-0.01   [S1 2019 US p.2209]
+PASS      right thread: ends                           spec        80  got    80.0000  +-0.01   [S1 2019 US p.2209]
+GAP       tap drill diameter                           spec not printed  got          -           [S1 2019 US p.2209] never checked
+GAP       end chamfers of the hexagon                  spec not printed  got          -           [S1 2019 US p.2209] never checked
+PASS      number of holes, counted on the page         spec         1  got          1           [S1 p.2209] L equals the two printed thread depths together, so the two tapped holes meet: one hole
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "cltbd-cast"
+name = "MISUMI side mounting cast bracket for stands (CLTBD, CLTMD)"
+license = "CC0-1.0"
+model = "cltbd-cast.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CLTBD", "CLTMD"] }
+d_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA and W; relief width scaled"

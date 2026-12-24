@@ -1,0 +1,13 @@
+key,group,fit,bore_fit,material,surface,hardness,page,size_other,star_other
+JBA,JBA,p6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,1680,,
+JBAM,JBA,m6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,1680,,
+JBAN,JBA,p6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,1680,,
+JBAMN,JBA,m6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,1680,,
+JBAC,JBA,p6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,1680,,
+JBAMC,JBA,m6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,1680,,JBAC
+JBAUP,JBAU,p6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,1680,,
+JBAU,JBAU,m6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,1680,,
+JBAUNP,JBAU,p6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,1680,,
+JBAUN,JBAU,m6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,1680,,JBAUNP
+JBAUCP,JBAU,p6,plain,440C or 420 stainless steel,none printed,50 HRC min.,1680,,
+JBAUC,JBAU,m6,plain,440C or 420 stainless steel,none printed,50 HRC min.,1680,,

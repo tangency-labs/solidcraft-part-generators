@@ -1,0 +1,39 @@
+== HBLFSNF5-C
+PASS      closed bodies                                                      spec         1  got          1           [S1 2019 US p.2692]
+PASS      side face -X, your right                                           spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      side face +X, your left                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot tip, from the back of the upright                             spec        20  got    20.0000  +-0.005  [S1 2019 US p.2692]
+PASS      upright tip, over the underside of the foot                        spec        30  got    30.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot thickness: pocket floor at the printed height                 spec       yes  got        yes           [S1 2019 US p.2692] z = 4.5
+PASS      foot: number of holes                                              spec         1  got          1           [S1 2019 US p.2692]
+PASS      foot: hole at x 0, 10 from the corner, diameter                    spec       5.2  got     5.2000  +-0.005  [S1 2019 US p.2692]
+PASS      upright: number of holes                                           spec         1  got          1           [S1 2019 US p.2692]
+PASS      upright: hole at x 0, 18 from the corner, diameter                 spec       5.2  got     5.2000  +-0.005  [S1 2019 US p.2692]
+PASS      foot: lowest point past its mounting face                          spec        -1  got    -1.0000  +-0.005  [S1 2019 US p.2692]
+PASS      foot: tabs on the hole column x 0                                  spec       yes  got        yes           [S1 2019 US p.2692] flat tips at the printed height
+PASS      upright: lowest point past its mounting face                       spec        -1  got    -1.0000  +-0.005  [S1 2019 US p.2692]
+PASS      upright: tabs on the hole column x 0                               spec       yes  got        yes           [S1 2019 US p.2692] flat tips at the printed height
+PASS      side wall, -X side, your right: an inner face                      spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      side wall, +X side, your left: an inner face                       spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      no middle rib                                                      spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      free edge curved outward                                           spec       yes  got        yes           [S1 2019 US p.2692]
+PASS      upright thickness: pocket back at the printed depth                spec       yes  got        yes           [S1 2019 US p.2692]
+GAP       side wall thickness                                                spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       free edge between the two tips                                     spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       length and place of the tabs along the leg                         spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       tab width                                                          spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+PASS      M5 cover threads                                                   spec         2  got          2           [S1 2019 US p.2692]
+PASS      cover thread, -X side, your right                                  spec        M5  got         M5           [S1 2019 US p.2692]
+PASS      cover thread, -X side, your right: from the back of the upright    spec        12  got    12.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover thread, -X side, your right: over the underside of the foot  spec        12  got    12.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover thread, -X side, your right: starts at the side face         spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover thread, +X side, your left                                   spec        M5  got         M5           [S1 2019 US p.2692]
+PASS      cover thread, +X side, your left: from the back of the upright     spec        12  got    12.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover thread, +X side, your left: over the underside of the foot   spec        12  got    12.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover thread, +X side, your left: starts at the side face          spec        10  got    10.0000  +-0.005  [S1 2019 US p.2692]
+PASS      cover holes in the outer side walls only                           spec       yes  got        yes           [S1 2019 US p.2692]
+GAP       cover thread length (the wall is not printed)                      spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       cover tap drill                                                    spec not printed  got          -           [S1 2019 US p.2692] scaled from the drawing or chosen; never checked
+GAP       mass at 2.70 g/cm3                                                 spec        13  got    12.5235           [S1 2019 US p.2692] DECLARED GAP: walls are scaled from the figure and the casting reliefs are left out, so the mass is not expected to match
+PASS      number of holes, counted on the page                               spec         4  got          4           [S1 p.2692] one screw hole in each leg and one M5 tap in each side wall
+30/30 passed, 7 declared gaps (GAP rows: shown, not counted)

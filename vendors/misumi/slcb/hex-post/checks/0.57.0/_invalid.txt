@@ -1,0 +1,40 @@
+SLCB6-10	SLCB6-10: B 6 mm is not listed (2019 US catalog p.2208); listed: 4, 5, 5.5
+SLCB5-7	SLCB5-7: L 7 mm is not listed for B 5 (2019 US catalog p.2208); listed: 5, 6, 8, 9, 10, 15, 20
+SLCG5.5-19	SLCG5.5-19: L 19 mm is not listed for B 5.5 (2019 US catalog p.2208); listed: 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20
+BSLCB4-10	BSLCB4-10: B 4 and 5 are offered only as SLCB and SLCG (2019 US catalog p.2208); BSLCB has B 5.5 only
+PSLCG5-10	PSLCG5-10: B 4 and 5 are offered only as SLCB and SLCG (2019 US catalog p.2208); PSLCG has B 5.5 only
+SLCB5-10-LKC	SLCB5-10-LKC: no alteration is printed for SLCB (2019 US catalog p.2208)
+SLCB5.5-12-M3-N3	SLCB5.5-12-M3-N3: SLCB takes no M or N, its thread is M3 for B 5.5 (2019 US catalog p.2208)
+LSBRK13-100.5	LSBRK13-100.5: L 100.5 mm is not listed for B 13 (2019 US catalog p.2209); listed: 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 200; it is offered as LSFB13-100.5
+LSBRK6-60	LSBRK6-60: L 60 mm is not listed for B 6 (2019 US catalog p.2209); listed: 15, 20, 25, 30, 35, 40, 45, 50; it is offered as LSFB6-60
+SLSBRK5-20	SLSBRK5-20: B 5 mm is not listed (2019 US catalog p.2209); listed: 6, 7, 8, 10, 12, 13, 14, 17, 19
+PLSBRK24-100	PLSBRK24-100: B 24 mm is not listed (2019 US catalog p.2209); listed: 6, 7, 8, 10, 12, 13, 14, 17, 19
+LSBRK13-100-LKC	LSBRK13-100-LKC: LKC is not available for the types with selectable L (2019 US catalog p.2209); with configurable L it is LSFB
+SLSBRK8-50-LVC	SLSBRK8-50-LVC: LVC is not available for the types with selectable L (2019 US catalog p.2209); with configurable L it is SLSBFA
+LSFB6-7.5	LSFB6-7.5: L must be 8 to 100 mm in 0.5 mm steps, or 0.1 mm steps with LKC, for B 6 (2019 US catalog p.2209)
+LSFB6-100.5	LSFB6-100.5: L must be 8 to 100 mm in 0.5 mm steps, or 0.1 mm steps with LKC, for B 6 (2019 US catalog p.2209)
+LSFB6-42.3	LSFB6-42.3: L must be 8 to 100 mm in 0.5 mm steps, or 0.1 mm steps with LKC, for B 6 (2019 US catalog p.2209)
+LSFB6-42.35-LKC	LSFB6-42.35-LKC: L must be 8 to 100 mm in 0.5 mm steps, or 0.1 mm steps with LKC, for B 6 (2019 US catalog p.2209)
+LSFB9-50	LSFB9-50: B 9 mm is not listed (2019 US catalog p.2209); listed: 5, 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32
+ALSFB5-50	ALSFB5-50: B 5 is not available in aluminum alloy (2019 US catalog p.2209)
+LSFB6-48-M3-N3	LSFB6-48-M3-N3: LSFB takes no M or N, its thread is M3 for B 6 (2019 US catalog p.2209); with chosen threads it is LSBF
+LSFB10-250-LVC	LSFB10-250-LVC: LVC is offered only for L up to 200 mm (2019 US catalog p.2209)
+LSFB10-150-LKC-LVC	LSFB10-150-LKC-LVC: the page shows a code with one alteration only, not LKC-LVC (2019 US catalog p.2209)
+LSFB10-150-ZC	LSFB10-150-ZC: the alteration ZC is not printed for LSFB (2019 US catalog p.2209); printed: LKC, LVC
+LSBF10-200	LSBF10-200: M and N are both needed; the code is LSBF<B>-<L>-M<M>-N<N> (2019 US catalog p.2209); with a fixed thread it is LSFB
+LSBF10-200-M4	LSBF10-200-M4: M and N are both needed; the code is LSBF<B>-<L>-M<M>-N<N> (2019 US catalog p.2209); with a fixed thread it is LSFB
+LSBF6-14.5-M3-N3	LSBF6-14.5-M3-N3: L must be 15 to 100 mm in 0.5 mm steps, or 0.1 mm steps with LKC, for B 6 (2019 US catalog p.2209)
+LSBF6-15-M4-N4	LSBF6-15-M4-N4: L must be at least M x 2 + N x 2 = 16 mm (2019 US catalog p.2209)
+LSBF10-200-M10-N6	LSBF10-200-M10-N6: M 10 is not listed for B 10 (2019 US catalog p.2209); listed: 3, 4, 5, 6, 8
+LSBF17-100-M4-N3	LSBF17-100-M4-N3: N 3 is not listed for B 17 (2019 US catalog p.2209); listed: 4, 5, 6, 8, 10, 12
+ALSBF5-50-M2-N2	ALSBF5-50-M2-N2: B 5 is not available in aluminum alloy (2019 US catalog p.2209)
+LSBF5-50-MD2-ND2	LSBF5-50-MD2-ND2: MD and ND are not available for B 5 (2019 US catalog p.2209)
+LSBF10-29.5-MD4-ND6	LSBF10-29.5-MD4-ND6: L must be at least M x 3 + N x 3 = 30 mm, with MD or ND, (2019 US catalog p.2209)
+LSBF10-25.5-M4-ND6	LSBF10-25.5-M4-ND6: L must be at least M x 2 + N x 3 = 26 mm, with MD or ND, (2019 US catalog p.2209)
+LSBF10-25.5-MD6-N4	LSBF10-25.5-MD6-N4: L must be at least M x 3 + N x 2 = 26 mm, with MD or ND, (2019 US catalog p.2209)
+SLSFB10-100	SLSFB: the page has no type of this name (2019 US catalog p.2209); the stainless steel type with configurable L is printed as SLSBFA
+NLSBRK10-100	NLSBRK: the page has no type of this name (2019 US catalog p.2209); no carbon steel type without surface treatment is printed with selectable L; with configurable L it is NLSFB
+BLSBRK10-100	BLSBRK: the page has no type of this name (2019 US catalog p.2209); no trivalent chromate type is printed with selectable L; with configurable L it is BLSFB
+ALSBRK10-100	ALSBRK: the page has no type of this name (2019 US catalog p.2209); no aluminum type is printed with selectable L; with configurable L it is ALSFB
+LSFB648	LSFB648: did you mean LSFB6-48?
+LSBF10-200-M4N6	LSBF10-200-M4N6: did you mean LSBF10-200-M4-N6?

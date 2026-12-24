@@ -1,0 +1,6 @@
+key,lo,hi,step
+kws_D_low,100,205,5
+kws_D_high,210,500,10
+kws_V,30,300,10
+kws_X,40,480,1
+kws_T,30,100,1

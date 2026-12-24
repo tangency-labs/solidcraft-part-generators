@@ -1,0 +1,18 @@
+key,size_table,d_class,p_class,material,surface,D_list,source,page,status
+NSFRMHP,h9,h9,h7,1045 carbon steel or equivalent,none,6|8|10|12|15|20|25|30|35,S1,870,published
+SFRMHP,h9,h9,h7,1045 carbon steel or equivalent,black oxide,6|8|10|12|15|20|25|30|35,S1,870,published
+PSFRMHP,h9,h9,h7,1045 carbon steel or equivalent,electroless nickel plating,6|8|10|12|15|20|25|30|35,S1,870,published
+SSFRMHP,h9,h9,h7,304 stainless steel,none,8|10|12|15|20|25|30|35,S1,870,published
+NSFRMGP,h9,h9,g6,1045 carbon steel or equivalent,none,6|8|10|12|15|20|25|30|35,S1,870,published
+SFRMGP,h9,h9,g6,1045 carbon steel or equivalent,black oxide,6|8|10|12|15|20|25|30|35,S1,870,published
+PSFRMGP,h9,h9,g6,1045 carbon steel or equivalent,electroless nickel plating,6|8|10|12|15|20|25|30|35,S1,870,published
+SSFRMGP,h9,h9,g6,304 stainless steel,none,8|10|12|15|20|25|30|35,S1,870,published
+NSFRHP,h7,h7,h7,1045 carbon steel or equivalent,none,6|8|10|12|15|17|20|25|30|35|40|50,S1,870,published
+SFRHP,h7,h7,h7,1045 carbon steel or equivalent,black oxide,6|8|10|12|15|17|20|25|30|35|40|50,S1,870,published
+PSFRHP,h7,h7,h7,1045 carbon steel or equivalent,electroless nickel plating,6|8|10|12|15|17|20|25|30|35|40|50,S1,870,published
+SSFRHP,h7,h7,h7,304 stainless steel,none,6|8|10|12|15|17|20|25|30|35|40|50,S1,870,published
+NSFRP,g6,g6,g6,1045 carbon steel or equivalent,none,6|8|10|12|13|15|16|17|18|20|22|25|30|35|40|50,S1,870,published
+SFRP,g6,g6,g6,1045 carbon steel or equivalent,black oxide,6|8|10|12|13|15|16|17|18|20|22|25|30|35|40|50,S1,870,published
+PSFRP,g6,g6,g6,1045 carbon steel or equivalent,electroless nickel plating,6|8|10|12|13|15|16|17|18|20|22|25|30|35|40|50,S1,870,published
+SSFRP,g6,g6,g6,304 stainless steel,none,6|8|10|12|15|17|20|25|30|35|40|50,S1,870,published
+HFRP,g6,g6,g6,4137 alloy steel or equivalent,black oxide,15|20|25|30|35|40|50,S1,870,published

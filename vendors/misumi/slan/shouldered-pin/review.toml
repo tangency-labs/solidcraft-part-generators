@@ -1,0 +1,70 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "2fdf897ed57e6cc458be7630b89ae0e8e1ca2828"
+sources_hash = "sha256:8f84eceef314f2f75da9ce3bd38721ba4e11ef6ed1387a92e3b03f11b4de2fca"
+method = "Rendered the spread of pp.1650-1651 (cited PDF, pinned sha256 matches), enlarged the drawings, tables and alteration row, and read every letter, side and table before opening the generator. Then compared the data files, both code readers, the recipe and the checker against that reading. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.1650-1651 type tables: the 16 types, round or diamond, materials, hardness and surface treatments."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1650: D 6, 8, 10, 10T, 12, 16 with M = D, P ranges, B 2 to 30, L lists with the ( ) values, l1, H, R. The D heading says h7; the limits beside it and the drawing are g6."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.1651: P ranges, fixed L, l1, H, d, R and set screw size by D, merged cells followed. From the mounting end: a land of D (l1), a neck narrowing to d at the shank (l1), L, the 3 flange, B, E."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Both pages: W by D and P. Seen from the tip the lands face up and down, the flanks stand 30 degrees from vertical, and the one flange flat is on the left."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "A 30, 60, 90, 120; 30 not for tip B. E 1 to 10 for tip A. The flat end limit is judged with the page's printed tangents; tan 60 is computed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "B at most P x 4; flat end 0.73, 2 for Dicoat; B 5 and up for Dicoat on set screw types, a note printed on p.1651 only; KD H - P 2 or more."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Flange 3, H - 1 across one flat, 60 degrees, relief 0.5 to 1 long and 0.05 to 0.15 under P (reference)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "SC: H1 7, 8, 11, 13, 17 for H 9, 11, 13, 15, 19; two flats left and right seen from the tip. KC turns the diamond's flange flat to the top; KD cuts it on the left."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "FC: M up to M x 3 for D 6 to 10, M x 2.5 for D 12 and 16."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "MC: the page prints D/3 to below D, 3 or more, and no list. M7 and M14 were refused without a basis on the page and are now taken; other sizes are refused as not modeled."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "e of tip B = P/2/tan(A/2) + R - R/sin(A/2); the nose meets the taper tangentially."
+
+[[holes]]
+codes = '(R-|D-|T)?SLA[NT][AD].*|(R-|D-|T)?SA[NT][AD].*'
+holes = 2
+not_modeled = 2
+source = "S1"
+page = "1650-1651"
+note = "the conical center holes at both ends, drawn in every figure without a straight wall and without a size; not modeled: both center holes"

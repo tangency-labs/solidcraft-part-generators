@@ -1,0 +1,50 @@
+format = "solidcraft-generator/2"
+id = "strcb-stopper-screw"
+name = "MISUMI STSCC stopper screws"
+license = "CC0-1.0"
+model = "strcb-stopper-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["STSCC", "STSNCC", "SSTSCC"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+
+[rows."4F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."5F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."6F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."8F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."10F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."12F"]
+source = "S1"
+page = "2019 US p.1697"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"

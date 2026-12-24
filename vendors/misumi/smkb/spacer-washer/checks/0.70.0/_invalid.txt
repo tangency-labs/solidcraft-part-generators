@@ -1,0 +1,42 @@
+SMKB7-10	SMKB7-10: SMKB No. 7 is not listed (2019 US catalog p.2321); listed: 2, 2.6, 3, 4, 5, 6, 8, 10
+SMKB2-12	SMKB2-12: L 12 mm is not offered for SMKB2 (2019 US catalog p.2321); offered: 3, 4, 5, 8, 10
+SMKB10-4	SMKB10-4: L 4 mm is not offered for SMKB10 (2019 US catalog p.2321); offered: 5, 8, 10, 12, 15, 20, 30
+SMKB3-30	SMKB3-30: L 30 mm is not offered for SMKB3 (2019 US catalog p.2321); offered: 3, 4, 5, 8, 10, 12, 15, 20
+SMKB310	SMKB310: did you mean SMKB3-10?
+TASC4.5-0.5-10	TASC4.5-0.5-10: TASC V 4.5 is not listed (2019 US catalog p.2321); listed: 1, 1.5, 2, 2.5, 3, 3.5, 4, 5
+TASC1-0.8-10	TASC1-0.8-10: TASC t 0.8 is not listed (2019 US catalog p.2321); listed: 0.5, 1
+TASC1-1-2.5	TASC1-1-2.5: L 2.5 mm is not a TASC length: 3.0 to 20.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+TASC1-1-10.2	TASC1-1-10.2: L 10.2 mm is not a TASC length: 3.0 to 20.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+TASC1-1-20.5	TASC1-1-20.5: L 20.5 mm is not a TASC length: 3.0 to 20.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+SGP50A-45	SGP50A-45: SGP No. 50A is not listed (2019 US catalog p.2321); listed: 6A, 8A, 10A, 15A, 20A, 25A, 32A, 40A
+SGP6A-5.5	SGP6A-5.5: L 5.5 mm is not a length of SGP6A: 6.0 to 80.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+SGP6A-80.5	SGP6A-80.5: L 80.5 mm is not a length of SGP6A: 6.0 to 80.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+STPG10A-45.2	STPG10A-45.2: L 45.2 mm is not a length of STPG10A: 10.0 to 150.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+SGP25A-19.5	SGP25A-19.5: L 19.5 mm is not a length of SGP25A: 20.0 to 200.0 mm in 0.5 mm steps (2019 US catalog p.2321)
+SGP6A-45-UKC	SGP6A-45-UKC: alteration UKC is not printed; printed: LKC (2019 US catalog p.2321)
+WLM7	WLM7: WLM No. 7 is not listed (2019 US catalog p.2320); listed: 3, 4, 5, 6, 8, 10, 12
+WLHM3	WLHM3: WLHM No. 3 is not listed (2019 US catalog p.2320); listed: 4, 5, 6, 8, 10, 12; the washer without a pilot is WLM3
+KWSB-F-D12-V5-T3	KWSB-F-D12-V5-T3: shape F is not listed (2019 US catalog p.2320); listed: A, B, C, D, E
+KWSB-A-D29-V10-X5-T3	KWSB-A-D29-V10-X5-T3: shape A has no X (2019 US catalog p.2320); order KWSB-A-D29-V10-T3
+KWSB-B-D12-V5-T3	KWSB-B-D12-V5-T3: shape B is written KWSB-B-D<D>-V<V>-X<X>-T<T> (2019 US catalog p.2320)
+KWSB-B-D9.5-V3-X4-T3	KWSB-B-D9.5-V3-X4-T3: D 9.5 is not offered: 10.0 to 20.5 in 0.5 mm steps, or 21 to 50 in 1 mm steps; order 10 (2019 US catalog p.2320)
+KWSB-B-D20.7-V5-X5-T3	KWSB-B-D20.7-V5-X5-T3: D 20.7 is not offered: 10.0 to 20.5 in 0.5 mm steps, or 21 to 50 in 1 mm steps; order 20.5 or 21 (2019 US catalog p.2320)
+KWSB-B-D21.5-V5-X5-T3	KWSB-B-D21.5-V5-X5-T3: D 21.5 is not offered: 10.0 to 20.5 in 0.5 mm steps, or 21 to 50 in 1 mm steps; order 21 or 22 (2019 US catalog p.2320)
+KWSB-B-D51-V5-X5-T3	KWSB-B-D51-V5-X5-T3: D 51 is not offered: 10.0 to 20.5 in 0.5 mm steps, or 21 to 50 in 1 mm steps; order 50 (2019 US catalog p.2320)
+KWSB-B-D20-V2-X5-T3	KWSB-B-D20-V2-X5-T3: V 2 is not offered: 3 to 30 in 1 mm steps; order 3 (2019 US catalog p.2320)
+KWSB-B-D20-V5.5-X5-T3	KWSB-B-D20-V5.5-X5-T3: V 5.5 is not offered: 3 to 30 in 1 mm steps; order 5 or 6 (2019 US catalog p.2320)
+KWSB-C-D50-V5-X48.1-T3	KWSB-C-D50-V5-X48.1-T3: X 48.1 is outside the printed 4.0 to 48.0 mm (2019 US catalog p.2320)
+KWSB-B-D12-V5-X5-T2.9	KWSB-B-D12-V5-X5-T2.9: T 2.9 is outside the printed 3.0 to 10.0 mm (2019 US catalog p.2320)
+KWSB-B-D12-V5-X5-T10.1	KWSB-B-D12-V5-X5-T10.1: T 10.1 is outside the printed 3.0 to 10.0 mm (2019 US catalog p.2320)
+KWSB-A-D12-V7-T3	KWSB-A-D12-V7-T3: shape A needs (D-V)/2 of at least 3, so V at most 6 mm for D 12 (2019 US catalog p.2320)
+KWSB-B-D20-V6-X4.9-T3	KWSB-B-D20-V6-X4.9-T3: shape B needs X at least V/2+2 = 5 mm (2019 US catalog p.2320)
+KWSB-B-D20-V6-X9.1-T3	KWSB-B-D20-V6-X9.1-T3: shape B needs X at most D/2-1 = 9 mm (2019 US catalog p.2320)
+KWSB-C-D20-V6-X9.9-T3	KWSB-C-D20-V6-X9.9-T3: shape C needs X at least V+4 = 10 mm (2019 US catalog p.2320)
+KWSB-C-D20-V6-X18.1-T3	KWSB-C-D20-V6-X18.1-T3: shape C needs X at most D-2 = 18 mm (2019 US catalog p.2320)
+KWSB-D-D20-V7-X10-T3	KWSB-D-D20-V7-X10-T3: shape D needs V at most D/2-4 = 6 mm (2019 US catalog p.2320)
+KWSB-D-D30-V5-X6.9-T3	KWSB-D-D30-V5-X6.9-T3: shape D needs X at least V+2 = 7 mm (2019 US catalog p.2320)
+KWSB-D-D30-V5-X22.1-T3	KWSB-D-D30-V5-X22.1-T3: shape D needs X at most D-V-3 = 22 mm (2019 US catalog p.2320)
+KWSB-E-D20-V7-X5-T3	KWSB-E-D20-V7-X5-T3: shape E needs V at most D/2-4 = 6 mm (2019 US catalog p.2320)
+KWSB-E-D30-V5-X11.1-T3	KWSB-E-D30-V5-X11.1-T3: shape E needs X at most (D-V)/2-1.5 = 11 mm (2019 US catalog p.2320)
+KWSM-A-D29-V10-T3-HH	KWSM-A-D29-V10-T3-HH: HH is offered for KWSB and KWSC only (2019 US catalog p.2320)
+KWSB-B-D12-V5-X5-T3-HH	KWSB-B-D12-V5-X5-T3-HH: HH hardens the washer of shape A only (2019 US catalog p.2320)

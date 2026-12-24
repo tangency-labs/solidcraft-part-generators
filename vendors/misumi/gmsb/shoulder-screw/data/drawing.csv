@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+undercut_w,2.5,"largest width of the undercut under the head, from the seat",S1,2414,labelled
+collar_add,4,MSBY: collar diameter is D + 4,S1,2414,labelled
+collar_w,2,"MSBY: width of the collar, part of E",S1,2414,labelled
+head_lower,-0.2,MSBY: lower deviation of A and of E; the upper one is 0,S1,2414,labelled
+l_tol_listed,0.1,"plus and minus tolerance of L of GMSB, LMSB and FMSB types",S1,2414 and 2415,labelled
+l_tol_config,0.05,"plus and minus tolerance of L of GDMSB types, and of L + F when M = D",S1,2414,labelled
+f_high,3,FMSB types: F is at most M x 3 and at least M,S1,2415,labelled

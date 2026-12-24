@@ -1,0 +1,40 @@
+# Every number of the configuration rows against pp.2742, 2743, 2746 and 2747 (data/). A row with -P or -C is the bracket with that alteration.
+
+[[rows]]
+designs = ["hblss6-thin-bracket"]
+data = "thin.csv"
+same = true
+[rows.blank]
+hole_x2 = "HBLSS6 and HBLSP6 have one hole in each leg"
+hole_x3 = "only HBLST6 has three holes in each leg"
+tab_h = "only HBLSP6 has tabs"
+tab_at = "only HBLSP6 has tabs"
+tab_len = "only HBLSP6 has tabs"
+tab_w = "only HBLSP6 has tabs"
+
+[[rows]]
+designs = ["hblss6-flange-bracket"]
+data = "flange.csv"
+same = true
+[rows.blank]
+hole_x2 = "the one-slot brackets have one hole across the width"
+hole_x3 = "the one-slot brackets have one hole across the width"
+hole_x4 = "only HBLUF6 and HBLTFW6 have four holes across the width"
+foot_2 = "one row of holes in the foot"
+up_2 = "one row of holes in the upright"
+slot_in = "only HBLUT6 and HBLUF6 have slots in the diagonal"
+slot_out = "only HBLUT6 and HBLUF6 have slots in the diagonal"
+rib_h = "only HBLUT6 and HBLUF6 have slots in the diagonal"
+cap_r = "only HBLUT6 and HBLUF6 have slots in the diagonal"
+tap_len = "only the C alteration of p.2746 cuts threads"
+
+[[rows]]
+designs = ["hblss6-triangle-bracket"]
+data = "triangle.csv"
+same = true
+[rows.blank]
+cb_floor = "HBLDSW6 is drawn without counterbores in the legs"
+tab_w = "only HBLDSWT6 has tabs"
+tab_h = "only HBLDSWT6 has tabs"
+tab_in = "only HBLDSWT6 has tabs"
+tab_end = "only HBLDSWT6 has tabs"

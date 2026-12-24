@@ -1,0 +1,98 @@
+format = "solidcraft-generator/2"
+id = "strcb-round-tip"
+name = "MISUMI STCA and STBA round tip locating bolts"
+license = "CC0-1.0"
+model = "strcb-round-tip.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["STCA", "STCAM", "SSTCA", "STBA", "STBAM", "STBAS", "SSTBA"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+
+[rows."4C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."5C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."6C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."8C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."10C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."12C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."16C"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."4F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."5F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."6F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."8F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."10F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."12F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"
+
+[rows."16F"]
+source = "S1"
+page = "2019 US p.1696"
+status = "needs_review"
+note = "Printed row of the size table; the thread is cosmetic; unprinted chamfers are scaled from the drawing"

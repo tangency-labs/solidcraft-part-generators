@@ -1,0 +1,17 @@
+HAJP7	HAJP7: No. 7 is not listed for HAJP (2019 US catalog p.2921); listed: 5, 6, 8
+HAJP2525	HAJP2525: No. 2525 is not listed for HAJP (2019 US catalog p.2921); listed: 5, 6, 8; No. 2525 is HAJPC2525
+HAJPSS6060	HAJPSS6060: No. 6060 is not listed for HAJPSS (2019 US catalog p.2921); listed: 5, 6, 8; No. 6060 is HAJPCS6060
+HAJPC4040	HAJPC4040: No. 4040 is not listed for HAJPC (2019 US catalog p.2921); listed: 5, 6, 8, 2525, 54040, 5050, 6060, 8080, 9090
+HAJPD5050	HAJPD5050: No. 5050 is not listed for HAJPD (2019 US catalog p.2921); listed: 5, 6, 8; No. 5050 is HAJPC5050
+HAJPDS2525	HAJPDS2525: No. 2525 is not listed for HAJPDS (2019 US catalog p.2921); listed: 5, 6, 8; No. 2525 is HAJPCS2525
+HAJPC5040	HAJPC5040: did you mean HAJPC54040?
+HAJP8-45	HAJP8-45: did you mean HAJP8?
+HAJPC80-80	HAJPC80-80: did you mean HAJPC8080?
+HAJP05	HAJP05: did you mean HAJP5?
+HAJP-SS5	HAJPSS5: the type is written without a separator between its letters
+HAJPC-S8	HAJPCS8: the type is written without a separator between its letters
+HAJPS5	HAJPS5: the complete leveling mount unit of 2019 US catalog p.2920 is not modeled; its plate alone is HAJP5
+HAJPS6060	HAJPS6060: the complete leveling mount unit of 2019 US catalog p.2920 is not modeled; its plate alone is HAJPC6060
+HAJPSSS8	HAJPSSS8: the complete leveling mount unit of 2019 US catalog p.2920 is not modeled; its plate alone is HAJPSS8
+HAJP5-L30	`HAJP5-L30` is not a MISUMI HAJP, HAJPC and HAJPD base plate ordering code
+HAJPX5	`HAJPX5` is not a MISUMI HAJP, HAJPC and HAJPD base plate ordering code

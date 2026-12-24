@@ -1,0 +1,15 @@
+HBLTS	HBLTS: did you mean HBLTS5?
+HBKTS	HBKTS: did you mean HBKTS5?
+HBLTF-SET	HBLTF-SET: did you mean HBLTF5-SET?
+HBLTS54	HBLTS54: did you mean HBLTS5-4?
+HBLTS5C	HBLTS5C: did you mean HBLTS5-C?
+NBLTS5-4	NBLTS5-4: p.2696 prints the -4 form (4.5 holes for M4 screws) only for HBLTS5: did you mean HBLTS5-4?
+HBLTSB5-4	HBLTSB5-4: p.2696 prints the -4 form (4.5 holes for M4 screws) only for HBLTS5: did you mean HBLTS5-4?
+NBLTS5-SET	NBLTS5-SET: no alteration is printed for NBLTS5 (2019 US catalog p.2696)
+NBLTS5-C	NBLTS5-C: no alteration is printed for NBLTS5 (2019 US catalog p.2696)
+HBLTSB5-C	HBLTSB5-C: C is not one printed alteration code of HBLTSB5 (2019 US catalog p.2696); printed, one per part number: SET, SEU, SEP
+HBLTSB5-SST	HBLTSB5-SST: SST is not one printed alteration code of HBLTSB5 (2019 US catalog p.2696); printed, one per part number: SET, SEU, SEP
+HBKTST5-C	HBKTST5-C: C is not one printed alteration code of HBKTST5 (2019 US catalog p.2696); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP, SEC
+HBKUSB5-C	`HBKUSB5-C` is not a MISUMI one-slot extruded brackets for 5 series: thick, tabbed, eccentric, double and unequal ordering code
+HBLTSW5-SEC	HBLTSW5-SEC: SEC is not one printed alteration code of HBLTSW5 (2019 US catalog p.2696); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP
+HBLTS5-SET-C	HBLTS5-SET-C: SET-C is not one printed alteration code of HBLTS5 (2019 US catalog p.2696); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP, SEC

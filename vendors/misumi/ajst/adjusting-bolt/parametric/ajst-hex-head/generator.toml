@@ -1,0 +1,173 @@
+format = "solidcraft-generator/2"
+id = "ajst-hex-head"
+name = "MISUMI adjusting bolts with a hexagon head: AJST, AJSTC and AJSTR types"
+license = "CC0-1.0"
+model = "ajst-hex-head.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AJST", "AJSTM", "AJSTS", "AJSTF", "AJSTMF", "AJSTFS", "AJSTC", "AJSTCM", "AJSTCS", "AJSTCF", "AJSTCMF", "AJSTCFS", "AJSTR", "AJSTMR", "AJSTSR"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing or misplaced: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."AJST-3"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-4"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-5"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-6"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-8"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-10"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-12"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-16"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-4-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-5-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-6-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-8-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-10-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJST-12-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-4"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-5"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-6"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-8"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-4-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-5-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-6-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTC-8-fine"]
+source = "S1"
+page = "2019 US p.1710"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTR-4"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTR-5"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTR-6"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"
+
+[rows."AJSTR-8"]
+source = "S1"
+page = "2019 US p.1711"
+status = "needs_review"
+note = "Printed row of the size table; d and T at the middle of their limits, D nominal"

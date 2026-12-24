@@ -1,0 +1,26 @@
+== SQCM6
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2930]
+PASS      B plate width                                       spec        30  got    30.0000  +-0.01   [S1 2019 US p.2930]
+PASS      plate centered across (y)                           spec         0  got     0.0000  +-0.01   [S1 2019 US p.2930]
+PASS      150 leg bottom face to the top of the plate         spec       150  got   150.0000  +-0.01   [S1 2019 US p.2930]
+PASS      leg bottom face at z = 0                            spec         0  got     0.0000  +-0.01   [S1 2019 US p.2930]
+PASS      back face of the upright at x = 0                   spec         0  got     0.0000  +-0.01   [S1 2019 US p.2930]
+PASS      36 back face to the end of the leg                  spec        36  got    36.0000  +-0.01   [S1 2019 US p.2930]
+PASS      T leg thickness                                     spec         6  got     6.0000  +-0.01   [S1 2019 US p.2930]
+PASS      two holes of diameter d in the upright              spec         2  got          2           [S1 2019 US p.2930]
+PASS      15 top edge to the upper hole                       spec        15  got    15.0000  +-0.01   [S1 2019 US p.2930]
+PASS      35 upper hole to the lower hole                     spec        35  got    35.0000  +-0.01   [S1 2019 US p.2930]
+PASS      W side face to the hole axis                        spec        15  got    15.0000  +-0.01   [S1 2019 US p.2930]
+PASS      T upright thickness (length of a hole)              spec         6  got     6.0000  +-0.01   [S1 2019 US p.2930]
+PASS      D wheel diameter                                    spec        50  got    50.0000  +-0.01   [S1 2019 US p.2930]
+PASS      H leg bottom face to the wheel bottom               spec        68  got    68.0000  +-0.01   [S1 2019 US p.2930]
+PASS      wheel axle below the leg (H - D/2)                  spec       -43  got   -43.0000  +-0.01   [S1 2019 US p.2930]
+PASS      M8 stud diameter                                    spec         8  got     8.0000  +-0.01   [S1 2019 US p.2930]
+PASS      wheel trails the stud toward the upright side (-x)  spec       yes  got        yes           [S1 2019 US p.2930]
+PASS      one M8 thread on the stud                           spec    ['M8']  got     ['M8']           [S1 2019 US p.2930]
+PASS      the stud rises above the leg                        spec       yes  got        yes           [S1 2019 US p.2930]
+GAP       stud position, stud length and wheel trail          spec not printed  got          -           [S1 2019 US p.2930] scaled from the drawing
+GAP       swivel race, fork, axle and wheel width             spec not printed  got          -           [S1 2019 US p.2930] appearance, approximate
+GAP       caster load and mass                                spec     350 N  got          -           [S1 2019 US p.2930] not geometry
+PASS      number of holes, counted on the page                spec         2  got          2           [S1 p.2930] the page shows 3, 1 of them not modeled: two screw holes in the plate upright and the hole in its foot that takes the caster stud; not modeled: the foot hole (filled by the stud: plate and caster are one solid)
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

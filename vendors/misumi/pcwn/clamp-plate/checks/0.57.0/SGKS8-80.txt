@@ -1,0 +1,29 @@
+== SGKS8-80
+PASS      closed bodies                                                         spec         2  got          2           [S1 2019 US p.1720]
+PASS      hexagon socket flats                                                  spec         6  got          6           [S1 2019 US p.1720]
+PASS      socket opens at the tool end, with a flat floor                       spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      B socket across flats                                                 spec         4  got     4.0000  +-0.002  [S1 2019 US p.1720]
+GAP       socket depth                                                          spec       1.9  got     1.9000           [S1 2019 US p.1720] DECLARED GAP: scaled from the drawing; never checked
+PASS      one thread                                                            spec         1  got          1           [S1 2019 US p.1720]
+PASS      M8 coarse thread                                                      spec       yes  got        yes           [S1 2019 US p.1720] the thread reads M8
+PASS      the thread runs from the tool end to the cylinder's other end         spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      screw: M, start of the thread, neck 2 mm long at x = 10               spec         8  got     8.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: M at the tool end at x = 80                                    spec         8  got     8.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: d, start of the neck at x = 8                                  spec       5.2  got     5.2000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: d, end of the neck at x = 10                                   spec       5.2  got     5.2000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: circles with no printed size                                   spec         0  got          0           [S1 2019 US p.1720]
+PASS      pad: D, work face at x = 0                                            spec        16  got    16.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D, top of the flange 3 at x = 3                                  spec        16  got    16.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D1, boss on the flange 3 at x = 3                                spec        11  got    11.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D1, start of the cone L2 at x = 5                                spec        11  got    11.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: circles with no printed size                                     spec         1  got          1           [S1 2019 US p.1720]
+PASS      pad: cone end of the pad, between the same printed stations as drawn  spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       pad: cone end of the pad, station x                                   spec         8  got     8.0000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       pad: cone end of the pad, diameter                                    spec       5.3  got     5.3000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      work face at x = 0                                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1720]
+PASS      L work face to tool end face, pad included                            spec        80  got    80.0000  +-0.002  [S1 2019 US p.1720]
+PASS      end of the pad, where the neck starts                                 spec         8  got     8.0000  +-0.002  [S1 2019 US p.1720]
+GAP       joint of screw and pad inside the pad                                 spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: not shown on the page; the screw ends at the pad's end face; never checked
+GAP       thread end chamfers, socket drill cone                                spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn without a size, left out; never checked
+PASS      number of holes, counted on the page                                  spec         0  got          0           [S1 p.1720] screw with hex socket and a swaged pad; the drawing shows no bore in the pad
+22/22 passed, 5 declared gaps (GAP rows: shown, not counted)

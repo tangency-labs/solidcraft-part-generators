@@ -1,0 +1,6 @@
+key,screw,types,plain
+5,M5,HCJ,5
+6,M8,HCJ|SHCJ,6
+8,M12,HCJ,8
+8-45,M12,HCJ,845
+8-60,M12,HCJ,860

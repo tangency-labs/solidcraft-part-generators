@@ -1,0 +1,198 @@
+format = "solidcraft-generator/2"
+id = "jba-flanged-configurable"
+name = "MISUMI JBHF bushings for locating pins, flanged, configurable"
+license = "CC0-1.0"
+model = "jba-flanged-configurable.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JBHFP", "JBHF", "JBHFH", "JBHFBP", "JBHFB", "JBHFBH", "JBHFMP", "JBHFM", "JBHFMH", "JBHFSP", "JBHFS", "JBHFSH", "JBHFCP", "JBHFC", "JBHFCH", "JBHUFP", "JBHUF", "JBHUFBP", "JBHUFB", "JBHUFMP", "JBHUFM", "JBHUFCP", "JBHUFC"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."JBHF-5"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-6"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-7"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-8"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-9"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-10"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-11"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-12"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-13"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-14"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-15"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-16"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-17"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-18"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-19"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-20"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-21"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-22"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-23"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-24"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-25"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-26"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-27"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-28"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-29"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-30"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-31"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-32"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-33"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-34"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"
+
+[rows."JBHF-35"]
+source = "S2"
+page = "2019 US p.1683"
+status = "needs_review"
+note = "Printed D, H, T and R; P and L come from the code"

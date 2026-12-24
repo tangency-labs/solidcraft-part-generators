@@ -1,0 +1,15 @@
+UMSBR3-12	UMSBR3-12: this size is not offered with a bearing of 440C stainless steel (2019 US catalog p.1171); with 52100 bearing steel it is UMBBR3-12
+UMSWR10-30	UMSWR10-30: this size is not offered with a bearing of 440C stainless steel (2019 US catalog p.1171); with 52100 bearing steel it is UMBWR10-30
+UMSBR25-65	UMSBR25-65: this size is not offered with a bearing of 440C stainless steel (2019 US catalog p.1171); with 52100 bearing steel it is UMBBR25-65
+UMBBR7-28	UMBBR7-28: d 7 mm is not listed (2019 US catalog p.1170); listed: 3, 4, 5, 6, 8, 10, 15, 20, 25
+UMBBR8-29	UMBBR8-29: D 29 mm is not listed for d 8 mm (2019 US catalog p.1170); listed: 28, 30
+SUMBBR12-30	SUMBBR12-30: d 12 mm is not listed (2019 US catalog p.1170); listed: 3, 4, 5, 6, 8, 10, 15, 20, 25
+UMBBR25-60	UMBBR25-60: D 60 mm is not listed for d 25 mm (2019 US catalog p.1170); listed: 65
+UMBBR25	UMBBR25: the outer diameter D is missing; listed for d 25 mm: 65 (2019 US catalog p.1170)
+UMBBR65-25	UMBBR65-25: d 65 mm is not listed (2019 US catalog p.1170); listed: 3, 4, 5, 6, 8, 10, 15, 20, 25
+UMBBR2565	UMBBR2565: did you mean UMBBR25-65?
+UMBBR25X65	UMBBR25X65: did you mean UMBBR25-65?
+UMSWR8-030	UMSWR8-030: did you mean UMSWR8-30?
+UMSBR1040	UMSBR10-40: this size is not offered with a bearing of 440C stainless steel (2019 US catalog p.1171); with 52100 bearing steel it is UMBBR10-40
+UMBBR25-65-10	`UMBBR25-65-10` is not a MISUMI UMBBR, UMBWR, UMSBR, UMSWR and SUMBBR mold bearings ordering code
+UMBBRB10	`UMBBRB10` is not a MISUMI UMBBR, UMBWR, UMSBR, UMSWR and SUMBBR mold bearings ordering code

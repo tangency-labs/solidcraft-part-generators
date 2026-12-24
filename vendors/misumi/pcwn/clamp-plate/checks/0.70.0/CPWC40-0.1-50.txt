@@ -1,0 +1,24 @@
+== CPWC40-0.1-50
+PASS      closed bodies                                               spec         1  got          1           [S1 2019 US p.1721]
+PASS      left end at x = 0                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      -Y long side at y = 0                                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      mounting face at z = 0                                      spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      L length                                                    spec        50  got    50.0000  +-0.002  [S1 2019 US p.1721]
+PASS      A width                                                     spec        40  got    40.0000  +-0.002  [S1 2019 US p.1721]
+PASS      T thickness                                                 spec       0.1  got     0.1000  +-0.002  [S1 2019 US p.1721]
+PASS      round slot ends                                             spec         2  got          2           [S1 2019 US p.1721]
+PASS      R round slot end, diameter 12: two of them                  spec         2  got          2           [S1 2019 US p.1721]
+PASS      slot walls                                                  spec         4  got          4           [S1 2019 US p.1721]
+PASS      D left slot width                                           spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      b left end to the slot center line                          spec        13  got    13.0000  +-0.002  [S1 2019 US p.1721]
+PASS      b left end to the center of the round end                   spec        13  got    13.0000  +-0.002  [S1 2019 US p.1721]
+PASS      e closed +Y long side to the center of the left round end   spec        20  got    20.0000  +-0.002  [S1 2019 US p.1721]
+PASS      left slot opens at the -Y long side                         spec       yes  got        yes           [S1 2019 US p.1721] its walls run from the center of the round end to that side
+PASS      D right slot width                                          spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      b right end to the slot center line                         spec        13  got    13.0000  +-0.002  [S1 2019 US p.1721]
+PASS      b right end to the center of the round end                  spec        13  got    13.0000  +-0.002  [S1 2019 US p.1721]
+PASS      e closed +Y long side to the center of the right round end  spec        20  got    20.0000  +-0.002  [S1 2019 US p.1721]
+PASS      right slot opens at the -Y long side                        spec       yes  got        yes           [S1 2019 US p.1721] its walls run from the center of the round end to that side
+GAP       hardness, surface roughness and material                    spec   no size  got          -           [S1 2019 US p.1721] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page                        spec         0  got          0           [S1 p.1721] shim with two open-ended slots only
+21/21 passed, 1 declared gap (GAP rows: shown, not counted)

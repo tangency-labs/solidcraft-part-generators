@@ -1,0 +1,152 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Ray"
+date = "2026-12-23"
+commit = "6056b1e867f4a0fc0729c8f768d09ee936005d57"
+sources_hash = "sha256:f2860ecc0b2da489d62e6422e4fa870bf55b88725ce1f78af3e558f45c74ea4e"
+method = "Second reading: the 2019 US pp.1720 and 1721 rendered, cropped and read before the data, recipes and checker. No SolidCraft build or person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Own copy of the plate table: all eight A rows, T 12, 15, 20 and the lengths agree. Y is from the +Y long side of the plan view, h from the work face."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Limits of A, L and T agree. The side view rounds both long edges of the work face, the application sketch both ends: four edges."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Own copy of the shim table agrees. b from each end to the slot center line, e from the closed long side, slots open to the other side."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Own copy of the ball point table agrees; e from the pad's work face to the lowest point of the ball."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Own copy of the thrust point table agrees, both values of d and C. Z1 and Z2 from the tip, B the flange, b the neck, t from the top face of the SGTS pad."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1.5 is the floor of the cap."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Own copy of the stainless table agrees: L2 is the boss on the 3 flange, L1 ends at the neck."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Own copy of the rubber pad table agrees: t, then L1, then L2 in a chain from the work face."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Own copy of the flanged table agrees: D2 the neck, L3 the boss on the flange, four holes d1 on P."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Every mass of the page agrees, including the two jumps the note names."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Types, materials and surface treatments agree."
+
+[[row]]
+id = 12
+verdict = "corrected"
+note = "Three pad views added: the pad bore depths of SGBS and SGTP and the SGTPP cap wall are now scaled like every other unprinted size."
+
+[[row]]
+id = 13
+verdict = "corrected"
+note = "The scaled 10.7 mm is drawn; D2 is another letter and is not borrowed."
+
+[[row]]
+id = 14
+verdict = "corrected"
+note = "Was H1 - t - e1 and e2 plus that height: no depth is computed from other letters now. Each is scaled, rounded down."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "The cone is appearance. The SGBS ball now stands a little clear of it."
+
+[[row]]
+id = 16
+verdict = "corrected"
+note = "Was 1.5 plus h2. Scaled against the 1.5 floor, the only printed height of the view: 6.9 mm."
+
+[[holes]]
+codes = 'PCW[NJ]?\d+-\d+-\d+'
+holes = 2
+source = "S1"
+page = "1721"
+note = "two counterbored screw holes"
+
+[[holes]]
+codes = 'CPWC\d+-[\d.]+-\d+'
+holes = 0
+source = "S1"
+page = "1721"
+note = "shim with two open-ended slots only"
+
+[[holes]]
+codes = 'SGBSN?\d+-\d+'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1720"
+note = "pad ball socket bore and the shallow round recess in the pad's bottom face; not modeled: the recess (no printed size); the screw has only a slot or hex socket"
+
+[[holes]]
+codes = 'SGTS\d+-\d+'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1720"
+note = "pad blind socket with cone bottom and the shallow round recess in the pad's bottom face; not modeled: the recess (no printed size); the retaining ring is not counted"
+
+[[holes]]
+codes = 'SGTP\d+-\d+'
+holes = 1
+source = "S1"
+page = "1720"
+note = "pad blind socket with cone bottom; the retaining ring with its open bore is not modeled; the screw has only a hex socket"
+
+[[holes]]
+codes = 'SGTPP\d+-\d+'
+holes = 2
+source = "S1"
+page = "1720"
+note = "pad socket and the bore of the plastic cap that holds the pad (cap bore size not printed); the retaining ring with its bore is not modeled"
+
+[[holes]]
+codes = 'SGKS\d+-\d+'
+holes = 0
+source = "S1"
+page = "1720"
+note = "screw with hex socket and a swaged pad; the drawing shows no bore in the pad"
+
+[[holes]]
+codes = 'SGKG\d+-\d+'
+holes = 0
+source = "S1"
+page = "1721"
+note = "screw with hex socket, pad and rubber face; the drawing shows no bore in the pad"
+
+[[holes]]
+codes = 'SGKA\d+-\d+'
+holes = 4
+source = "S1"
+page = "1721"
+note = "four through holes in the pad flange; no other bore is drawn"

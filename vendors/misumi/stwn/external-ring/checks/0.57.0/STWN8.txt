@@ -1,0 +1,16 @@
+== STWN8
+PASS      one closed body                                                                   spec         1  got          1           [S1 2019 US p.2459]
+PASS      d3 free inner diameter on the ring axis                                           spec       yes  got        yes           [S1 2019 US p.2459] the free ring, not the groove d2
+PASS      free inner diameter is under the groove diameter d2                               spec       yes  got        yes           [S1 2019 US p.2459] the ring grips the groove
+PASS      t thickness (Z)                                                                   spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.2459]
+PASS      b radial width opposite the opening (+Y)                                          spec       1.6  got     1.6000  +-0.005  [S1 2019 US p.2459] printed as approximate
+PASS      a ears below the inner circle (-Y)                                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.2459] printed as approximate
+PASS      d0 ear hole ends                                                                  spec         2  got          2           [S1 2019 US p.2459] d0 is printed as a minimum and modeled at it
+PASS      ears at the opening (-Y), one left and one right                                  spec       yes  got        yes           [S1 2019 US p.2459]
+PASS      ring open at -Y: a jaw face left and one right of the opening, facing each other  spec       yes  got        yes           [S1 2019 US p.2459]
+PASS      d0 height of the slot across both ears                                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.2459] No. 8 or less
+GAP       width across both ears, length of the slot                                        spec not printed  got          -           [S1 2019 US p.2459] scaled from the drawing (data/scaled.csv); never checked
+GAP       opening between the jaws                                                          spec not printed  got          -           [S1 2019 US p.2459] drawn as one line; a chosen 0.1 mm slit stands for it; never checked
+GAP       height of the ear holes or slot, taper of the band, ear corners                   spec not printed  got          -           [S1 2019 US p.2459] appearance, approximate; never checked
+PASS      number of holes, counted on the page                                              spec         1  got          1           [S1 p.2459] the open middle of the C-ring (round wall far more than half way around); the elongated opening across the two jaws is a slot, not a hole
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

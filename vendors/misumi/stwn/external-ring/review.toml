@@ -1,0 +1,68 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "2e297412b2ea6f606736d3050b369d36db423e6f"
+sources_hash = "sha256:081edc3b7384c73164072b222a11487d78e18ae7a79185f8bd8b021207df1d87"
+method = "Rendered p.2459 of the spread (pinned sha256 matches), enlarged every figure and both tables, wrote down the feature each letter ends at and counted the holes before opening data/, the recipes or the checker; then compared every cell, the recipe geometry and the drawing ratios behind the scaled values."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2459: No. 8 and less, STWN3 to 8 and STWS4 to 8, merged cells followed to their ruled edges."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2459: No. 10 to 80, one block for both types. a is 4.5 at No. 23 and 4.2 at No. 24 as printed; d4 also steps up at No. 23, so nothing shows a misprint."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2459: all 11 E-ring sizes; d is the circle of the three lands, H is measured where the jaw faces meet it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2459: d4, d1, d2, m, n and tolerances of the C-rings."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2459: d1 class, d2, m, n and tolerances of the E-rings."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2459 type boxes: spring steel and 304 stainless steel-CSP, four hardness ranges, plating on NETW only."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2459: drawn opening, hole spacing, ear width, slot length and pocket diameter measured again against d3 and d0 (d for the pockets); ratios match."
+
+[[row]]
+id = 8
+verdict = "corrected"
+note = "p.2459: values as drawn. The note on the hole height said b or d3 would run the STWN3 slot into the inner circle; by d3 it does, by b under 0.02 mm of wall is left. Note reworded."
+
+[[holes]]
+codes = "STWN[3-8]|STWS[4-8]"
+holes = 1
+source = "S1"
+page = "2459"
+note = "the open middle of the C-ring (round wall far more than half way around); the elongated opening across the two jaws is a slot, not a hole"
+
+[[holes]]
+codes = "STW[NS](1[0-9]|2[0-689]|3[025]|4[05]|5[02]|60|80)"
+holes = 3
+source = "S1"
+page = "2459"
+note = "one round plier hole in each of the two jaws, plus the open middle of the C-ring (round wall far more than half way around)"
+
+[[holes]]
+codes = "NETWS?(1\\.[25]|2\\.5|[2-9])"
+holes = 0
+source = "S1"
+page = "2459"
+note = "open E-ring middle: the walls on the d circle (two side lands and the top tooth) total well under half a circle, and the reliefs between them are wider, so no round wall goes more than half way around"

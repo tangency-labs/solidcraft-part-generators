@@ -1,0 +1,86 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "9b1d23ba0196c7b7c4f270b0bcb28ba975d3fb11744aed8a90f541e9c23421e2"
+catalogue = "MISUMI FA catalog 2019 US: Bar & Bar Clamps, Arm"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2274.pdf"
+pages = "2274 (left page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Arm types, D 8 to 35: listed P, D1, A, B, E, H, M, d, d1, Z, S and W, the limits of D H7 and D1 g6, and the included screws"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawings"
+page = "2274 upper table and the drawings D8-25 and D30, 35"
+status = "labelled"
+note = "data/arm-sizes.csv. A, E and H start at the bore axis; P starts at the shoulder. S is printed for D 30 and 35 only, which have two screws. The counterbore opens at the top face, the thread M is below the slit."
+
+[[dimension]]
+id = 2
+item = "Bar types, D 6 to 20: listed L, B, D1, G, E, C, H, M, d, d1, Z, J, the limits of D H7 and D1 g6, and the included screws"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawing"
+page = "2274 lower table, Included Screws table and drawing"
+status = "labelled"
+note = "data/bar-sizes.csv. G, E, H and J start at the bore axis; L starts at the back face of the head. J is more than G, so the slit ends inside the bar."
+
+[[dimension]]
+id = 3
+item = "Slit width 2 mm and end chamfer C1 of the bar types, the same for every size"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2274 lower drawing"
+status = "labelled"
+note = "data/bar-sizes.csv, columns slit and rod_c."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments, screw finish and the sizes each type is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2274 type tables, the note SLKA (D <= 30) and the Available Types columns"
+status = "published"
+note = "data/types.csv. BCLA has a dash for D 6, 15 and 16."
+
+[[dimension]]
+id = 5
+item = "Drawn lengths of the arm figures, in PDF points"
+value = ""
+source = ["S1"]
+source_text = "drawing, vector strokes"
+page = "2274 drawings D8-25 and D30, 35"
+status = "measured"
+note = "data/arm-drawn.csv. The figures are to scale: D8-25 shows D 25 with P 30, D30, 35 shows D 30 with P 35."
+
+[[dimension]]
+id = 6
+item = "Width and depth of the groove at the shoulder of the arm types"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing; not a printed dimension"
+page = "2274 drawings D8-25 and D30, 35"
+status = "derived"
+note = "data/arm-groove.csv: the drawn groove times printed / drawn length, for every printed length of the same figure in the same direction; the smallest result, rounded down to 0.1 mm. smallest_w and smallest_depth name the letter that gives it."
+
+[[dimension]]
+id = 7
+item = "Coarse pitch and tap drill of M3 to M6"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv: thread size less the pitch."

@@ -1,0 +1,603 @@
+# The part tables of p.2700 and p.2701 where a row stands on its own. The merged cells of p.2700 and the drawing labels are typed from the page in
+# tests/test_misumi_hblss.py.
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2701
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBLBL5'
+key_header = "Type"
+region = [610, 565, 860, 602]
+header_y = [580, 602]
+body_y = [566, 578]
+row_filter = {key = "HBLBL5"}
+[table.columns]
+mass_g = "Mass"
+screw = "Screw"
+screw_qty = "Qty."
+load_n = "Allowable Load"
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2700
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBLST5'
+key_header = "Type"
+region = [45, 448, 290, 527]
+header_y = [510, 527]
+body_y = [449, 458]
+body_x = [88, 110]
+row_filter = {key = "HBLST5"}
+[table.columns]
+mass_g = "Mass"
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2700
+pdf_page = 1
+key_template = "{key}"
+row_pattern = 'HBLST5'
+key_header = "Type"
+region = [45, 448, 290, 527]
+header_y = [510, 527]
+body_y = [449, 458]
+body_x = [240, 265]
+row_filter = {key = "HBLST5"}
+[table.columns]
+load_n = "Allowable Load"
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2701
+pdf_page = 1
+key_template = "{stem}"
+row_pattern = 'HBLPL5'
+key_header = "Type"
+region = [610, 100, 840, 135]
+header_y = [112, 135]
+body_y = [100, 111]
+row_filter = {key = "HBLPL5-4040"}
+body_x = [645, 700]
+[table.columns]
+number = "Extrusions"
+
+[[table]]
+csv = "data/types.csv"
+source = "S1"
+page = 2701
+pdf_page = 1
+key_template = "{stem}"
+row_pattern = 'HBLPL5'
+key_header = "Type"
+region = [610, 100, 840, 135]
+header_y = [112, 135]
+body_y = [100, 111]
+row_filter = {key = "HBLPL5-4040"}
+body_x = [805, 850]
+[table.columns]
+mass_g = "Mass"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "kind"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "stem"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "shape"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut_qty"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "alts"
+reason = "words of the part tables and alteration dots; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "key"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "width"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "leg"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot_t"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "hole_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot_at"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "upright_at"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "upright_1"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "upright_2"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "upright_3"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "last_to_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot_1"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot_2"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "foot_3"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/angle.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "key"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "length"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "width"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "height"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "bore_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "hole_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "from_closed_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "from_open_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "from_top"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "from_side"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "wall"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/block.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "key"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "width"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "depth"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "from_inner"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "from_tip"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "floor"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "hole_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "cb_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "l_min"
+reason = "one merged cell, 100 to 500, for the three struts; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "l_max"
+reason = "one merged cell, 100 to 500, for the three struts; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/strut.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "key"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "length"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "width"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "thick"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "corner_c"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "outer_from_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "inner_from_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "row_from_side"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "hole_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "cb_d"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "cb_depth"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "dc_min"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "dc_max"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "dc_from_end"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "dc_from_side"
+reason = "a drawing label, not a table cell; pinned in tests/test_misumi_hblss.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "shape"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "drawn_low"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "drawn_high"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "what"
+reason = "measured from the drawing, not printed"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "words of the alteration tables, not numbers"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "what"
+reason = "words of the alteration tables, not numbers"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "key"
+reason = "the reason of a refusal, not a printed value"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "why"
+reason = "the reason of a refusal, not a printed value"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/refused.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "key"
+reason = "the code meant by a misspelling, not a printed value"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "meant"
+reason = "the code meant by a misspelling, not a printed value"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/near.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "key"
+reason = "the reason of a refusal, not a printed value"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "why"
+reason = "the reason of a refusal, not a printed value"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_made.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

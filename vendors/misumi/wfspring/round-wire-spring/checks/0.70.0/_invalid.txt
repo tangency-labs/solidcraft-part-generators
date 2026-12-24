@@ -1,0 +1,16 @@
+WT12-40	WT12-40: D 12 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF12-40, WL12-40, WM12-40
+WT14-40	WT14-40: D 14 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF14-40, WL14-40, WM14-40
+WT20-40	WT20-40: D 20 mm is not offered as WT (2019 US catalog p.2533); offered: 3, 4, 5, 6, 8, 10, 13, 16, 18, 22, 27; this size in other types: WF20-40, WL20-40, WM20-40
+WF2-10	WF2-10: D 2 mm is not offered as WF (2019 US catalog p.2531); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27; this size in other types: WL2-10
+WM2-10	WM2-10: D 2 mm is not offered as WM (2019 US catalog p.2532); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27; this size in other types: WL2-10
+WF11-40	WF11-40: D 11 mm is not offered as WF (2019 US catalog p.2531); offered: 3, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 27
+WL16-100	WL16-100: L 100 mm is not listed for D 16 mm (2019 US catalog p.2530); listed: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90
+WF13-75	WF13-75: L 75 mm is not listed for D 13 mm (2019 US catalog p.2531); listed: 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90
+WT13-90	WT13-90: L 90 mm is not listed for D 13 mm (2019 US catalog p.2533); listed: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80; this size in other types: WF13-90, WL13-90, WM13-90
+WM27-25	WM27-25: L 25 mm is not listed for D 27 mm (2019 US catalog p.2532); listed: 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
+WL27-25	WL27-25: L 25 mm is not listed for D 27 mm (2019 US catalog p.2530); listed: 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
+WF13-60-LKC	WF13-60-LKC: LKC is not a printed option (2019 US catalog pp.2530 to 2533); without it: WF13-60
+WF1360	WF1360: did you mean WF13-60?
+WL210	WL210: did you mean WL2-10?
+WF13	`WF13` is not a MISUMI WF, WL, WT and WM round wire spring ordering code
+WT13-060	`WT13-060` is not a MISUMI WF, WL, WT and WM round wire spring ordering code

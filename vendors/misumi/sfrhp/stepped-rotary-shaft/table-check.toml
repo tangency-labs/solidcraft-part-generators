@@ -1,0 +1,389 @@
+# The three ordering tables on the left page (p.870), one below the other. The key is D. The printed P ranges ("3 <= P < D")
+# have no rule that reads them; they are pinned in the tests.
+# D 17 and D 18 are left out: their L cells are stored as three pieces in the wrong order (24.0, 998.0, dash), which no rule reads. They were
+# read on the rendered page and are pinned in the tests.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 870
+pdf_page = 1
+key_template = "{D}"
+row_filter = { size_table = "h9", D = ["6", "8", "10", "12", "15", "20", "25", "30", "35"] }
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [170, 303, 545, 380]
+header_y = [370, 379]
+body_y = [303, 370]
+key_x = [192, 212]
+shared_distance = 60
+merged_columns = ["y_max"]
+anchors = ["F", "P"]
+[table.columns]
+"l_min" = "L"
+"l_max" = "L"
+"y_max" = "max."
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 870
+pdf_page = 1
+key_template = "{D}"
+row_filter = { size_table = "h7", D = ["6", "8", "10", "12", "15", "20", "25", "30", "35", "40", "50"] }
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [170, 190, 545, 288]
+header_y = [278, 287]
+body_y = [190, 275]
+key_x = [192, 212]
+shared_distance = 60
+merged_columns = ["y_max"]
+anchors = ["F", "P"]
+[table.columns]
+"l_min" = "L"
+"l_max" = "L"
+"y_max" = "max."
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S1"
+page = 870
+pdf_page = 1
+key_template = "{D}"
+row_filter = { size_table = "g6", D = ["6", "8", "10", "12", "13", "15", "16", "20", "22", "25", "30", "35", "40", "50"] }
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [170, 49, 545, 176]
+header_y = [165, 175]
+body_y = [49, 163]
+key_x = [192, 212]
+shared_distance = 60
+merged_columns = ["y_max"]
+anchors = ["F", "P"]
+[table.columns]
+"l_min" = "L"
+"l_max" = "L"
+"y_max" = "max."
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "key"
+reason = "names of printed alterations and why they are not modeled"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "modeled"
+reason = "names of printed alterations and why they are not modeled"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "reason"
+reason = "names of printed alterations and why they are not modeled"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/alterations.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed as a drawing label or a note, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label or a note, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed as a drawing label or a note, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "key"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "above"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "up_to"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "h9_upper"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "h9_lower"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "h7_upper"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "h7_lower"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "g6_upper"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "g6_lower"
+reason = "two printed limits in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "key"
+reason = "a small table with two D in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "D"
+reason = "a small table with two D in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "W"
+reason = "a small table with two D in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "l2"
+reason = "a small table with two D in one cell, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/flats.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "key"
+reason = "four rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "D"
+reason = "four rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "d"
+reason = "four rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "l1"
+reason = "four rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/grooves.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "key"
+reason = "five rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "over"
+reason = "five rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "up_to"
+reason = "five rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "tolerance"
+reason = "five rows, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "key"
+reason = "the size table and D, which are the row filter and the row key"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "size_table"
+reason = "which of the three printed tables the row is in"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "p_min"
+reason = "printed as a condition (3 to less than D), pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "size_table"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "d_class"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "p_class"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "D_list"
+reason = "printed in the type table and in notes, pinned in tests/test_misumi_sfrhp.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

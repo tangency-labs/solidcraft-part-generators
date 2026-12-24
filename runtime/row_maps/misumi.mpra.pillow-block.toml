@@ -1,0 +1,176 @@
+# Every number of the configuration rows against the size tables of pp.456-457. Rows of the compact blocks are named by style and dr.
+
+[[rows]]
+designs = ["mpra-round"]
+data = "flanged_sizes.csv"
+key = "{key}"
+codes = ["MPRA{key}"]
+[rows.values]
+shaft_d = "key"
+boss_d = "D"
+relief_d = "D + mid(relief_lower, relief_upper)"
+length = "L"
+fit_l = "L1"
+flange_d = "H"
+flange_t = "T"
+hole_d = "d1"
+cbore_d = "d2"
+cbore_t = "t"
+pcd = "PCD"
+
+[[rows]]
+designs = ["mpra-square"]
+data = "flanged_sizes.csv"
+key = "{key}"
+codes = ["MPSA{key}"]
+[rows.values]
+shaft_d = "key"
+boss_d = "D"
+relief_d = "D + mid(relief_lower, relief_upper)"
+length = "L"
+fit_l = "L1"
+flange_d = "H"
+flange_t = "T"
+hole_d = "d1"
+cbore_d = "d2"
+cbore_t = "t"
+pcd = "PCD"
+square_k = "K"
+
+[[rows]]
+designs = ["mpra-compact"]
+data = "flanged_sizes.csv"
+key = "{key}"
+codes = ["MPCA{key}"]
+[rows.values]
+shaft_d = "key"
+boss_d = "D"
+relief_d = "D + mid(relief_lower, relief_upper)"
+length = "L"
+fit_l = "L1"
+flange_d = "H"
+flange_t = "T"
+hole_d = "d1"
+cbore_d = "d2"
+cbore_t = "t"
+pitch_a = "A"
+pitch_f = '0 if F == "" else F'
+
+[[rows]]
+designs = ["mpra-tall"]
+data = "tall_sizes.csv"
+key = "{key}"
+codes = ["MPBA{key}"]
+[rows.values]
+shaft_d = "key"
+h = "h"
+width = "W"
+height = "H"
+length = "L"
+pitch_top = "L1"
+pitch_side = "L2"
+side_z = "ell"
+top_tap_d = '2.5 if M1 == "M3" else 3.3 if M1 == "M4" else 4.2 if M1 == "M5" else 5.0 if M1 == "M6" else 6.8 if M1 == "M8" else 8.5'
+side_tap_d = '2.5 if M2 == "M3" else 3.3 if M2 == "M4" else 4.2 if M2 == "M5" else 5.0 if M2 == "M6" else 6.8 if M2 == "M8" else 8.5'
+cbore_d = "d1"
+cbore_t = "t"
+
+[[rows]]
+designs = ["mpra-tall-compact"]
+match = "single-(?P<size>\\d+)"
+data = "tall_compact_sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["MHCTS{key}"]
+[rows.values]
+shaft_d = "key"
+h = "h"
+width = "W"
+height = "H"
+length = "L_single"
+pitch_top = "L1_single"
+pitch_side = "L2_single"
+side_z = "T"
+top_tap_d = '2.5 if M1 == "M3" else 3.3 if M1 == "M4" else 4.2 if M1 == "M5" else 5.0 if M1 == "M6" else 6.8 if M1 == "M8" else 8.5'
+side_tap_d = '2.5 if M2 == "M3" else 3.3 if M2 == "M4" else 4.2 if M2 == "M5" else 5.0 if M2 == "M6" else 6.8 if M2 == "M8" else 8.5'
+cbore_d = "d"
+cbore_t = "t"
+housing_d = "D"
+bush_l = "S_single"
+bush_x = "0 - S_single / 2"
+
+[[rows]]
+designs = ["mpra-wide-compact"]
+match = "single-(?P<size>\\d+)"
+data = "wide_compact_sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["MHCAS{key}"]
+[rows.values]
+shaft_d = "key"
+h = "h"
+width = "W"
+height = "H"
+length = "L_single"
+pitch = "L1_single"
+pitch_w = "W1"
+housing_d = "D"
+bush_l = "S_single"
+bush_x = "0 - S_single / 2"
+tap_d = '2.5 if M == "M3" else 3.3 if M == "M4" else 4.2 if M == "M5" else 5.0 if M == "M6" else 6.8 if M == "M8" else 8.5'
+tap_l = "t"
+drill_d = "d"
+cbore_d = "d1"
+cbore_z = "h1"
+recess_w = "A"
+chamfer = "C"
+
+[[rows]]
+designs = ["mpra-tall-compact"]
+match = "double-(?P<size>\\d+)"
+data = "tall_compact_sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["MHCTW{key}"]
+[rows.values]
+shaft_d = "key"
+h = "h"
+width = "W"
+height = "H"
+length = "L_double"
+pitch_top = "L1_double"
+pitch_side = "L2_double"
+side_z = "T"
+top_tap_d = '2.5 if M1 == "M3" else 3.3 if M1 == "M4" else 4.2 if M1 == "M5" else 5.0 if M1 == "M6" else 6.8 if M1 == "M8" else 8.5'
+side_tap_d = '2.5 if M2 == "M3" else 3.3 if M2 == "M4" else 4.2 if M2 == "M5" else 5.0 if M2 == "M6" else 6.8 if M2 == "M8" else 8.5'
+cbore_d = "d"
+cbore_t = "t"
+housing_d = "D"
+bush_l = "S_double / 2"
+bush_x = "0 - S_double / 2"
+
+[[rows]]
+designs = ["mpra-wide-compact"]
+match = "double-(?P<size>\\d+)"
+data = "wide_compact_sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["MHCAW{key}"]
+[rows.values]
+shaft_d = "key"
+h = "h"
+width = "W"
+height = "H"
+length = "L_double"
+pitch = "L1_double"
+pitch_w = "W1"
+housing_d = "D"
+bush_l = "S_double / 2"
+bush_x = "0 - S_double / 2"
+tap_d = '2.5 if M == "M3" else 3.3 if M == "M4" else 4.2 if M == "M5" else 5.0 if M == "M6" else 6.8 if M == "M8" else 8.5'
+tap_l = "t"
+drill_d = "d"
+cbore_d = "d1"
+cbore_z = "h1"
+recess_w = "A"
+chamfer = "C"

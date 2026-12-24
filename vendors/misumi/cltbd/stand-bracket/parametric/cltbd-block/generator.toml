@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "cltbd-block"
+name = "MISUMI non-flanged side mounting bracket for stands (CLHB, CLHNM, CLHBM, CLHAM, CLHS)"
+license = "CC0-1.0"
+model = "cltbd-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CLHB", "CLHNM", "CLHBM", "CLHAM", "CLHS"] }
+d_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+unlisted_type = { type = "choice", values = ["CLHM", "CLHA"] }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[[template]]    # a type the page does not print: refused, with the nearest type
+pattern = '{unlisted_type}{d_code}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2251"
+status = "needs_review"
+note = "Printed A, B, D, h, H, E, M, S1, S2, d, d1, Z, MA and slit 2; depth of M scaled"

@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "htj-torx-bit"
+name = "MISUMI HTJXL Torx bits for tapping joints"
+license = "CC0-1.0"
+model = "htj-torx-bit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HTJXL", "HTJ"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed L, E, F and (B); tip length, groove size and lobe form are scaled or appearance"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2844"
+status = "needs_review"
+note = "Printed L, E, F and (B); tip length, groove size and lobe form are scaled or appearance"

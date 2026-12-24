@@ -1,0 +1,494 @@
+# The two size tables of the spread: anti-rotation types (p.2270, left half) and square-bore types (p.2271, right half).
+# Cells that cover several rows are bounded by the painted cell lines.
+
+[[table]]
+csv = "data/parallel_sizes.csv"
+source = "S1"
+page = 2270
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '(10|12|15|20|25)'
+key_header = "D"
+region = [130, 402, 550, 472]
+header_y = [453, 455]
+body_y = [403, 446]
+key_x = [138, 160]
+shared_distance = 30
+merged_columns = ["B", "C", "S", "M", "P", "E", "F", "d1", "H", "D2"]
+anchors = ["L"]
+[table.columns]
+"D1" = "D1"
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"S" = "S"
+"M" = "M"
+"P" = "P"
+"E" = "E"
+"F" = "F"
+"d1" = "d1"
+"H" = "H"
+"D2" = "D2"
+[table.header_bands]
+"D" = [449, 451]
+[table.value_templates]
+"M" = "M{M}"
+[table.rules."B".by_key."15"]          # printed "*22 (25)": 22, and 25 in stainless steel
+literal_prefix = "*"
+literal_suffix = "(25)"
+
+# The 25 of that cell, on its own.
+[[table]]
+csv = "data/parallel_sizes.csv"
+source = "S1"
+page = 2270
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '15'
+row_filter = { key = "15" }
+key_header = "D"
+region = [130, 402, 550, 472]
+header_y = [453, 455]
+body_y = [403, 446]
+key_x = [138, 160]
+shared_distance = 30
+anchors = ["A", "C"]
+[table.columns]
+"B_stainless" = "B"
+[table.header_bands]
+"D" = [449, 451]
+[table.rules."B_stainless"]
+literal_prefix = "*22 ("
+literal_suffix = ")"
+
+[[table]]
+csv = "data/square_sizes.csv"
+source = "S1"
+page = 2271
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '(10|12|15|20|25)'
+key_header = "D"
+region = [695, 318, 1120, 408]
+header_y = [394, 395]
+body_y = [320, 385]
+key_x = [697, 712]
+shared_distance = 30
+merged_columns = ["D_upper", "D1_upper", "B", "C", "E", "M", "d"]
+[table.columns]
+"D_upper" = "D8"
+"D1" = "D1"
+"D1_upper" = "H7"
+"A" = "A"
+"B" = "B"
+"C" = "C"
+"E" = "E"
+"F" = "F"
+"H" = "H"
+"S" = "S"
+"M" = "(Coarse)"
+"d" = "d"
+[table.header_bands]
+"D" = [390, 391]
+"@D_upper" = [389, 390]
+"@D1_upper" = [393, 394]
+"(Coarse)" = [391, 392]
+[table.header_x]
+"D_upper" = [719, 720]
+"D1" = [770, 772]
+"D1_upper" = [774, 775]
+[table.value_templates]
+"D_upper" = "+{D_upper}+{D_lower}"
+"D1_upper" = "+{D1_upper}{D1_lower}"
+"M" = "M{M}"
+[table.rules."D_upper"]
+multiline = true
+[table.rules."D1_upper"]
+multiline = true
+[table.rules."S"]
+empty_dash = "\u0160"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "key"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "name"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "material"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/components.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "key"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "figure"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "direction"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "letter"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "kind"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "points"
+reason = "measured on the drawing of the page, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "key"
+reason = "dots of the table Available Types, not numbers; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "KBYKS"
+reason = "dots of the table Available Types, not numbers; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "KBYMS"
+reason = "dots of the table Available Types, not numbers; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "KBYSS"
+reason = "dots of the table Available Types, not numbers; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lengths.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "key"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "bore_depth"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "piece_l"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "neck_d"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "neck_h"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/parallel_sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/parallel_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "key"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "post"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "material"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "surface"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "post_material"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "post_surface"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/parallel_types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_scaled.csv"
+column = "key"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/square_scaled.csv"
+column = "W"
+reason = "worked out from data/drawn.csv, not printed"
+
+[[unchecked]]
+csv = "data/square_scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "D_lower"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "D1_lower"
+reason = "compared together with its neighbor in the same cell"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "screws"
+reason = "from the printed note: one screw where S = 0; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "key"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "right_bore"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "material"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "surface"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "accessories"
+reason = "words of the type and parts tables; pinned in tests/test_misumi_kbyk.py"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/square_types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "pitch and tap drill for the thread size, from p.2409; not a cell of these tables"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "pitch and tap drill for the thread size, from p.2409; not a cell of these tables"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pilot"
+reason = "pitch and tap drill for the thread size, from p.2409; not a cell of these tables"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

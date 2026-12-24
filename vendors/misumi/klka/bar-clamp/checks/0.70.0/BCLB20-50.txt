@@ -1,0 +1,43 @@
+== BCLB20-50
+PASS      closed bodies                                     spec      Main  got       Main           [S1 2019 US p.2274]
+PASS      E bore axis to the front face, -X                 spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.2274]
+PASS      G + L bore axis to the free end, +X               spec        71  got    71.0000  +-0.005  [S1 2019 US p.2274]
+PASS      B width, -Y face                                  spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2274]
+PASS      B width, +Y face                                  spec        15  got    15.0000  +-0.005  [S1 2019 US p.2274]
+PASS      B height, -Z face                                 spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2274]
+PASS      B height, +Z face                                 spec        15  got    15.0000  +-0.005  [S1 2019 US p.2274]
+PASS      D bore along Y through the origin                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2274]
+PASS      cylinders along Y                                 spec         1  got          1           [S1 2019 US p.2274]
+PASS      D1 outside of the bar                             spec        20  got    20.0000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: H from the bore axis, bar side, +X         spec       yes  got        yes           [S1 2019 US p.2274] tap, clearance hole and counterbore on one axis
+PASS      screw: d clearance hole                           spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: d1 counterbore                             spec        11  got    11.0000  +-0.005  [S1 2019 US p.2274]
+PASS      screw: Z counterbore depth from the top face, +Z  spec     60.82  got    60.8212  +-0.02   [S1 2019 US p.2274] floor area at B / 2 - Z
+PASS      screw: M                                          spec        M6  got         M6           [S1 2019 US p.2274]
+PASS      screw: thread starts at the lower slit face       spec        -1  got    -1.0000  +-0.01   [S1 2019 US p.2274]
+PASS      screw: thread runs out at the bottom face, -Z     spec       -15  got   -15.0000  +-0.01   [S1 2019 US p.2274]
+PASS      threads in all                                    spec         1  got          1           [S1 2019 US p.2274]
+PASS      cylinders along Z                                 spec         3  got          3           [S1 2019 US p.2274]
+PASS      E and C: front face above the saddle              spec     89.98  got    89.9758  +-0.02   [S1 2019 US p.2274] derived from B, C, D and E: the saddle is open to the front
+PASS      E and C: front face below the saddle              spec     89.98  got    89.9758  +-0.02   [S1 2019 US p.2274] derived from B, C, D and E: the saddle is open to the front
+PASS      G back face of the head, +X                       spec     565.8  got   565.7740  +-0.02   [S1 2019 US p.2274] derived from B, D1 and the slit
+PASS      L free end face inside C1                         spec     254.5  got   254.4690  +-0.02   [S1 2019 US p.2274]
+PASS      C1 chamfer at the free end, along the bar         spec         1  got     1.0000  +-0.005  [S1 2019 US p.2274]
+PASS      J closed end of the slit, inside the bar          spec     39.93  got    39.9332  +-0.02   [S1 2019 US p.2274] end wall area at J from the bore axis
+PASS      2 mm upper slit face, half of it above the axis   spec     575.9  got   575.8883  +-0.02   [S1 2019 US p.2274] derived, less the clearance hole
+PASS      2 mm lower slit face, half of it below the axis   spec     590.5  got   590.4653  +-0.02   [S1 2019 US p.2274] derived, less the tap
+PASS      top face area behind C, +Z                        spec       565  got   564.9668  +-0.02   [S1 2019 US p.2274] derived from G, E, C, B and d1
+PASS      bottom face area behind C, -Z                     spec     640.4  got   640.3650  +-0.02   [S1 2019 US p.2274] derived from G, E, C, B and the tap
+PASS      side face area behind C, -Y                       spec     460.9  got   460.9204  +-0.02   [S1 2019 US p.2274] derived from G, E, C, B, D and the slit
+PASS      side face area behind C, +Y                       spec     460.9  got   460.9204  +-0.02   [S1 2019 US p.2274] derived from G, E, C, B, D and the slit
+PASS      volume                                            spec 2.827e+04  got 28271.6832  +-0.282717 [S1 2019 US p.2274] derived from the printed letters: no other material or cut
+GAP       tap drill of M6                                   spec         5  got     5.0000           [S1 2019 US p.2274, S2 p.2409] DECLARED GAP: not printed: thread size less the coarse pitch; never checked
+GAP       D tolerance H7                                    spec +0.021/0 mm, before the slit is cut  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       D1 tolerance g6                                   spec -0.007/-0.02 mm  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       center hole at the free end                       spec may remain from 50 mm on  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface roughness                                 spec 1.6 / 6.3  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       material                                          spec 1018 carbon steel or equivalent  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       surface treatment                                 spec black oxide  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+GAP       included screws                                   spec 1 x M6-20  got          -           [S1 2019 US p.2274] DECLARED GAP: printed or stated, not modeled; never checked
+PASS      number of holes, counted on the page              spec         3  got          3           [S1 p.2274] the open end seat (a little more than half a circle of wall, in two jaws) and one clamp screw: counterbored hole and tapped hole in two walls
+33/33 passed, 8 declared gaps (GAP rows: shown, not counted)

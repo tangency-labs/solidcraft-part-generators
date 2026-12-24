@@ -1,0 +1,105 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "c3fa4efaca3c8e2376f028f61e7dd9f4f71280c5"
+sources_hash = "sha256:cebb46d77d053ea4510d392f5c092aaa0b90d2e85199f1b1037ca5b4580d0521"
+method = "Rendered pp.2700 and 2701 (one PDF, sha256 equal to sources.toml), enlarged every view and table, followed the extension lines and compared with data/, src/check.py and the thin bracket reader; read the line coordinates of the HBLST5-P foot holes, the 4020 hole axes and the 2040 front view. No geometry was built. The author's note on letters and features had been seen before the page."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Widths 14, 34, 54 with chains 7-7, 7-20-7, 7-20-20-7; legs 20, foot 3, holes dia 5.5; 15 is the foot hole from the back of the upright, 10 the upright hole from the underside."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "22, 20, 12 from the far left end, 10 and 10 as recorded. The foot holes are drawn about 12 and 32 from that end: the checker now fails them on the other side of their upright holes."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "25 x 20 x 14; 10 from the open end and 15 from the closed end to the vertical bore, 10 from the top to the horizontal one, 7 from the side face, 3 at the closed end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "L on both outer legs, 13.9 from the inner corner (2020, 2040), 14.36 from the outer tip (4020; 14.36 mm in the line coordinates at both ends), floor 3, dia 5.5 and 9.5."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "80 x 40 x 9, C1, holes at 10 and 30 from each end and 10 from each side; Z1 the inner four from the front, Z2 the outer four from the back; DC 10 to 20 at 40, 20."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "Masses, loads, screws, quantities, materials, finishes and alteration dots agree with the tables. The footnote that black parts take black HCBMTB screws was not carried; the description of a black set now says it. C and SEC stay refused: no table explains them."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Each scaled size is named as not guaranteed and is a gap row. HBLSP5 stays refused: the depth of its tabs is printed, their width and place are not."
+
+[[holes]]
+codes = 'HBLSSB?5(-SET|-SST|-SEU)?'
+holes = 2
+source = "S1"
+page = "2700"
+note = "one round hole in each leg"
+
+[[holes]]
+codes = 'HBLSDB?5(-SSU|-SEP)?'
+holes = 4
+source = "S1"
+page = "2700"
+note = "two round holes in each leg"
+
+[[holes]]
+codes = 'HBLST5(-SSP)?'
+holes = 6
+source = "S1"
+page = "2700"
+note = "three round holes in each leg"
+
+[[holes]]
+codes = 'HBLST5-P'
+holes = 4
+source = "S1"
+page = "2700"
+note = "alteration P drawing shows four holes, two in each leg"
+
+[[holes]]
+codes = 'HBLBL5(-SET)?'
+holes = 2
+source = "S1"
+page = "2701"
+note = "two crossing counterbored screw bores; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HFBL5-(2020|4020)-\d+(-(SET|SSP|SEU))?'
+holes = 2
+source = "S1"
+page = "2701"
+note = "one counterbored screw hole at each 45 degree end"
+
+[[holes]]
+codes = 'HFBL5-2040-\d+(-SSP)?'
+holes = 4
+source = "S1"
+page = "2701"
+note = "two counterbored screw holes side by side at each 45 degree end"
+
+[[holes]]
+codes = 'HBLPL5-4040'
+holes = 8
+source = "S1"
+page = "2701"
+note = "eight counterbored screw holes, four from each face"
+
+[[holes]]
+codes = 'HBLPL5-4040-DC\d+'
+holes = 9
+source = "S1"
+page = "2701"
+note = "eight counterbored screw holes plus the added DC through hole"

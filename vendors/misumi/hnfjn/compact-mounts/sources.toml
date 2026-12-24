@@ -1,0 +1,112 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e90e74be30906e08261d722bb65e3cd7db29b0909fc1a7c87ba0fd4dd3444224"
+catalogue = "MISUMI FA catalog 2019 US: Leveling Mounts for Aluminum Extrusions, Caster Kits for Doors, Anchors for Aluminum Extrusions"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2930_001.pdf"
+pages = "2930 (left page of the PDF) and 2931 (right page)"
+
+[[dimension]]
+id = 1
+item = "HNFJN and HNFJR: D, M, the selectable A, H of both types, l1, l2, B, extrusion size, allowable load and mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2930 table, Rotary Type"
+status = "published"
+note = "data/mounts.csv"
+
+[[dimension]]
+id = 2
+item = "HNFJN and HNFJR: the ends of H, A, l1, l2, B and D; swivel 7 and 15 degrees; material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2930 drawings and the note beside them"
+status = "labelled"
+note = "data/types.csv; the mount is drawn upright"
+
+[[dimension]]
+id = 3
+item = "SQCM: B, W, T, d, wheel D, caster H, extrusion size, load, mass, screws and nuts"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2930 tables, Caster Kits for Doors"
+status = "published"
+note = "data/door.csv"
+
+[[dimension]]
+id = 4
+item = "SQCM plate: 150 overall, 15 to the upper hole, 35 between the holes, 36 leg, stud M8"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2930 drawing"
+status = "labelled"
+note = "data/drawing.csv; the M8 pitch 1.25 is the coarse pitch"
+
+[[dimension]]
+id = 5
+item = "HFDANK6 and HFDANK8: heights, depths, widths, thicknesses, holes, slot, recess width and the R5 corners"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2931 drawings HFDANK6 and HFDANK8"
+status = "labelled"
+note = "data/anchor.csv"
+
+[[dimension]]
+id = 6
+item = "HFDANK: masses, extrusion series, screws, and the SET and SST alterations"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2931 tables and Part Number Alterations"
+status = "published"
+note = "data/anchor.csv"
+
+[[dimension]]
+id = 7
+item = "HFDANK: top chamfer drop, slope end and its foot radius, end chamfer, back curve, and the heights of the width change (HFDANK6)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2931 drawings, measured from the vector outline"
+status = "derived"
+note = "data/anchor-drawn.csv; each against the largest scale of the printed lengths of the same figure in that direction, rounded down to 0.1 mm; never checked. HFDANK8 does not change width: its two heights only place vertices on a straight side"
+
+[[dimension]]
+id = 8
+item = "SQCM: stud position and length, wheel trail and width, neck, race, fork and axle"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2930 drawing, measured from the vector outline"
+status = "derived"
+note = "data/drawing.csv; appearance, never checked"
+
+[[dimension]]
+id = 9
+item = "HNFJN and HNFJR: pad outline proportions and the place of the loose nut"
+value = ""
+source = ["S1"]
+source_text = "proportions of the generic drawing"
+page = "2930 drawings"
+status = "approximate"
+note = "data/pad.csv; appearance, never checked"
+
+[[dimension]]
+id = 10
+item = "HFSANK and HFSANKW are not modeled"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2931 isometric drawings"
+status = "published"
+note = "data/types.csv gives the reason the code is refused with"

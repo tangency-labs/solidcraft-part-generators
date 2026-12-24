@@ -1,0 +1,20 @@
+== KWSC-E-D50-V21-X13.0-T10.0
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2320]
+PASS      from X                                              spec    -24.95  got   -24.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to X                                                spec     24.95  got    24.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Y                                              spec    -24.95  got   -24.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to Y                                                spec     24.95  got    24.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Z                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2320]
+PASS      to Z                                                spec        10  got    10.0000  +-0.005  [S1 2019 US p.2320]
+PASS      D and the V holes or slot end, with their places    spec       yes  got        yes           [S1 2019 US p.2320] printed r10.5 at (-13, 0); r24.95 at (0, 0); found r10.5 at (-13, 0); r24.95 at (0, 0)
+PASS      flat walls across X (slot sides or flats)           spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      no flat wall across Y                               spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      faces across the axis                               spec       yes  got        yes           [S1 2019 US p.2320] printed 0; 10; found 0; 10
+PASS      sharp edge of D, back face                          spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      sharp edge of V, back face                          spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      sharp edge of D, front face                         spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      sharp edge of V, front face                         spec       yes  got        yes           [S1 2019 US p.2320]
+GAP       chamfers C0.5 or less                               spec C0.5 or less  got          0           [S1 2019 US p.2320] drawn sharp, which the printed limit allows
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2320] one off-center through hole
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

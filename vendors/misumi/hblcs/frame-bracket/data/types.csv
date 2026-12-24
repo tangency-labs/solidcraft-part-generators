@@ -1,0 +1,13 @@
+key,design,config,stem,material,surface,mass_g,screw,screw_qty,nut,nut_qty,load_n,alts,source,page,status
+HBLBCA5,hblcs-blind-corner,A5,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,21,M4 x 5,2,,,196,,S1,2703,published
+SHBLBCA5,hblcs-blind-corner,A5,SHBLBC,CF-8 stainless steel cast,None,21,M4 x 5,2,,,196,,S1,2703,published
+HBLBCB5,hblcs-blind-corner,B5,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,26,M4 x 5,4,,,620,,S1,2703,published
+SHBLBCB5,hblcs-blind-corner,B5,SHBLBC,CF-8 stainless steel cast,None,26,M4 x 5,4,,,620,,S1,2703,published
+HBLBCA6,hblcs-blind-corner,A6,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,53,M6 x 8,2,,,500,,S2,2750,published
+SHBLBCA6,hblcs-blind-corner,A6,SHBLBC,CF-8 stainless steel cast,None,53,M6 x 8,2,,,500,,S2,2750,published
+HBLBCB6,hblcs-blind-corner,B6,HBLBC,1045 carbon steel or equivalent,Trivalent chromate,71,M6 x 8,4,,,1000,,S2,2750,published
+SHBLBCB6,hblcs-blind-corner,B6,SHBLBC,CF-8 stainless steel cast,None,71,M6 x 8,4,,,1000,,S2,2750,published
+HBL45TS5,hblcs-angle-45,S,HBL45T,A6N01SS-T5 aluminum alloy,Clear anodize,41,CBM5-14,2,HNTT5-5,2,833,C|SET|SST|SEU|SSU|SEP|SSP,S1,2702,published
+HBL45TD5,hblcs-angle-45,D,HBL45T,A6N01SS-T5 aluminum alloy,Clear anodize,100,CBM5-14,4,HNTT5-5,4,1470,SET|SST|SEU|SSU|SEP|SSP,S1,2702,published
+HBL135TS5,hblcs-angle-135,S,HBL135T,A6N01SS-T5 aluminum alloy,Clear anodize,48,CBM5-14,2,HNTT5-5,2,833,C|SET|SST|SEU|SSU|SEP|SSP,S1,2702,published
+HBL135TD5,hblcs-angle-135,D,HBL135T,A6N01SS-T5 aluminum alloy,Clear anodize,118,CBM5-14,4,HNTT5-5,4,1470,SET|SST|SEU|SSU|SEP|SSP,S1,2702,published

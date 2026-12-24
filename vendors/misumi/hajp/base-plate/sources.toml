@@ -1,0 +1,123 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e5498ca54b6682643fcc0d8e8a05dc39d1124c1a197217a33838217009f7aef3"
+catalogue = "MISUMI FA catalog 2019 US: Adjuster Pad Unit / Caster Plate Unit, Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2920_003.pdf"
+pages = "2920 (left page of the PDF) and 2921 (right page). The newest edition, _003, is used; its p.2921 has the same drawings and the same table as the first edition. No _001, _002 or _004 is served."
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[source]]
+id = "S2431"
+sha256 = "feeb89413f48f2c2f50127218654d6cf58d35e1a8f33513b20c8a4bb6692bfb5"
+catalogue = "MISUMI FA 2019 US round nuts with side holes: M x pitch coarse, M10 to M30"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2430.pdf"
+pages = "2431"
+
+[[dimension]]
+id = 1
+item = "Sizes by type and No.: A, B, T, M1, M2, D, L1 to L9 and the mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2921 size table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their painted lines. B has a dash where the drawing is a square A by A. The asterisk of 8* is a note mark (used for 8-45 extrusions too), not part of the code."
+
+[[dimension]]
+id = 2
+item = "Corner hole at (L1, L1): 14 on HAJP 8 and HAJPC 8, 9 on HAJPC 6, D on the others"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2921 drawings: (14 for No. 8 only), (9 for No. 6 only), 14 Through"
+status = "labelled"
+note = "data/sizes.csv, column corner; empty for the layouts without that hole."
+
+[[dimension]]
+id = 3
+item = "Counterbored holes of HAJPC 6060: 9 through, 14 counterbore 4 deep, 42 from the right edge and 42 from the top edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2921 drawing HAJPC 6060"
+status = "labelled"
+note = "data/drawing.csv. Both circles are solid lines, so the counterbore is on the drawn face."
+
+[[dimension]]
+id = 4
+item = "M12 thread of HAJPD on the center line, L9 above the bottom edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2921 drawing HAJPD"
+status = "labelled"
+note = "data/drawing.csv. The heading of that drawing prints HAJPC 5, 6, 8 above HAJPDS 5, 6, 8; the size table, the material table and p.2920 print HAJPD."
+
+[[dimension]]
+id = 5
+item = "Types, materials, surface treatments and the No. offered for each"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2921 material table and size table"
+status = "published"
+note = "data/types.csv; the column wider names the type of the same material that has more sizes."
+
+[[dimension]]
+id = 6
+item = "Complete leveling mount units and the plate inside"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2920 Adjuster Pad Unit"
+status = "published"
+note = "data/units.csv; used for refusals only."
+
+[[dimension]]
+id = 7
+item = "HAJPD outline: height of the tips and angle of the slanted ends"
+value = ""
+source = ["S1"]
+source_text = "derivation"
+page = "2921 drawing HAJPD and size table"
+status = "derived"
+note = "Tip height = sqrt(L2^2 - ((A - L1)/2)^2) = 13.2, 20.4 and 28.1 mm for No. 5, 6 and 8. No angle is printed; the drawing shows 45 degrees."
+
+[[dimension]]
+id = 8
+item = "HAJPD d holes: places along the long slanted edge"
+value = ""
+source = ["S1"]
+source_text = "derivation"
+page = "2921 drawing HAJPD and size table"
+status = "derived"
+note = "The chain L3, L4, L3 starts at the tip. Its last extension line stands where the line of the holes meets the top edge: on the drawing both lie 10.1 mm (L3 = 10 at its scale) beyond the upper hole. The distance from the slanted edge follows: 8.7, 13.8 and 19.7 mm."
+
+[[dimension]]
+id = 9
+item = "Coarse pitch and tap drill of M6, M8 and M12"
+value = ""
+source = ["S2409"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; tap drill = nominal minus pitch, to 0.1 mm. p.2921 prints neither."
+
+[[dimension]]
+id = 10
+item = "Coarse pitch and tap drill of M16 and M20"
+value = ""
+source = ["S2431"]
+source_text = "printed table"
+page = "2431, M x Pitch Coarse column"
+status = "derived"
+note = "data/threads.csv; tap drill = nominal minus pitch."

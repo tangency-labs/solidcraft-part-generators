@@ -1,0 +1,126 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "11b1fe8b76defaa6e6a924207a03b46cf805f537765acad6974e41d9de496d8a"
+catalogue = "MISUMI FA catalog 2019 US: Post Clamps, Anti-Rotation Parallel Taps and Square-Round / Square-Square Perpendicular"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2270.pdf"
+pages = "2270 (left page of the PDF) and 2271 (right page); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Anti-rotation clamps and posts, D 10 to 25: D1, A, B, C, S, M, P, E, F, d1, H and D2"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2270 table and drawings"
+status = "published"
+note = "data/parallel_sizes.csv. B_stainless is the 25 in parentheses of D 15 and its footnote: B = 25 for KBYS in 304 stainless steel. The footnote names KBYS, the clamp of the set KBYSS: the type table pairs the set KBYSS with the clamp KBYS, and the note under it says that a set is one clamp of this page and one post. The set gets the same B."
+
+[[dimension]]
+id = 2
+item = "Post lengths L offered per type and D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2270 table Available Types"
+status = "published"
+note = "data/lengths.csv: the dots. It agrees with the conditions printed beside L in the size table (100 and 150 up to D 20, 250 and 300 from D 12)."
+
+[[dimension]]
+id = 3
+item = "Part number form <type><D> and <type><D>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2270 and 2271 Part Number Example"
+status = "published"
+note = "KBYMS15-250, KBYK20, ALQD20, SLQQD10. The heading of the example on p.2270 names the last field P; it is the post length L (250 is no value of P)."
+
+[[dimension]]
+id = 4
+item = "Tapped holes 2-M with the thread M x 2 deep; one flat on the post over its whole length"
+value = "2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2270 drawings"
+status = "labelled"
+note = "data/drawing.csv (thread_factor)"
+
+[[dimension]]
+id = 5
+item = "Depth of the d1 bore, length of the clamp piece, diameter and height of the neck under the knurled head"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2270 Post Clamps front view"
+status = "derived"
+note = "data/parallel_scaled.csv, from the drawn lengths in data/drawn.csv (PDF points, vector lines). The view is drawn at D 15; A and P are drawn 2 mm short. Per size: against every printed length of the same direction (up and down B, S, H; left to right A, P, E, F, d1, D2, M x 2) the smallest result, readings taken to 0.01 mm, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 6
+item = "Square-bore clamps, D 10 to 25: limits of D, D1 and its limits, A, B, C, E, F, H, S, M and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2271 table and drawings"
+status = "published"
+note = "data/square_sizes.csv. S is a dash for D 10 and 12, and the note below the drawings says S = 0 and one screw: screws is 1. The D8 limits leave out the nominal value, so the bore is drawn at their middle."
+
+[[dimension]]
+id = 7
+item = "Width of the left slit"
+value = "2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2271 upper views"
+status = "labelled"
+note = "data/drawing.csv (slit_left)"
+
+[[dimension]]
+id = 8
+item = "Width W of the right slit: marked W, without a number and without a column in the table"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2271 lower view, Square - Round Perpendicular"
+status = "derived"
+note = "data/square_scaled.csv, from data/drawn.csv. The view is drawn at D 20, where W is as wide as the 2 mm slit. Per size: against B, C, S and the 2 mm slit the smallest result, readings taken to 0.01 mm, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 9
+item = "Which side of each slit has the thread M and which the clearance hole d"
+value = ""
+source = ["S1"]
+source_text = "drawn, with the labels 2x2-M and 2x2-d"
+page = "2271 upper and lower views"
+status = "labelled"
+note = "Left end: M above, d below in the upper view. The lower view is seen from below (third angle): its left holes are the plain d circles. Its right end has d at the upper edge, the front of the upper view, where the d circles are drawn too."
+
+[[dimension]]
+id = 10
+item = "Types, materials, surface treatments, accessories, materials of the knurled screw and the clamp piece"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2270 and 2271 type tables, 2270 parts table"
+status = "published"
+note = "data/parallel_types.csv, data/square_types.csv, data/components.csv"
+
+[[dimension]]
+id = 11
+item = "Coarse pitch of M5 and M6, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"

@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance or scaled, not printed by MISUMI.
+
+[meta]
+clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text and printed dimension tables). No MISUMI CAD, logos or photos were used and nothing was compared against MISUMI CAD."
+
+[[source]]
+id = "S1"
+sha256 = "0eea5e21663051bb28300e9e3a9f7e8ce38189d3a9fd1a755932bb55f2a49fd4"
+catalogue = "MISUMI FA catalog 2019 US: Blind Joint Components"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2844_001.pdf"
+pages = "2844 (left page of the PDF) and 2845 (right page)"
+
+[[dimension]]
+id = 1
+item = "Screw bolts M5, M8, M12: M x P, L, A, E, B, (C), d and (e)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2845 (A) Screw table and drawings"
+status = "labelled"
+note = "data/screws.csv; (C) and (e) are printed reference values"
+
+[[dimension]]
+id = 2
+item = "Joint plates 5, 6, 8, 8-45: N, A, B, E, L, T, t, K"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2845 (B) Joint Plate table and drawing"
+status = "labelled"
+note = "data/plates.csv"
+
+[[dimension]]
+id = 3
+item = "Joint plate for 8-60: hole 12.3, length 34.5, width 18, bent leg 10 wide, 12 high, 10 above the base, 2 thick"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2845 Joint Plate for 8-60 views"
+status = "labelled"
+note = "data/angle_plate.csv"
+
+[[dimension]]
+id = 4
+item = "Which screw and plate each No. uses, which types are offered per No., and the applicable extrusions"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2845 Available Types and Screw Joints tables"
+status = "published"
+note = "data/sets.csv; SHCJ for No.6 only"
+
+[[dimension]]
+id = 5
+item = "Torx bits HTJXL25 and HTJXL40: drive, (B), L, E, F"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2844 Torx Bit table and drawing"
+status = "labelled"
+note = "data/bits.csv; (B) is a printed reference value"
+
+[[dimension]]
+id = 6
+item = "Materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2844 and 2845"
+status = "labelled"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Hole position of the 8-60 plate, lobed tip length, groove width and bottom diameters of the bits"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2844 and 2845 drawings"
+status = "approximate"
+note = "data/scaled.csv: the smallest scaling against the printed lengths of the same figure, rounded down to 0.1 mm; never checked"
+
+[[dimension]]
+id = 8
+item = "Head outlines, lobe form and the groove arc's start"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2844 and 2845 drawings"
+status = "approximate"
+note = "data/appearance.csv: drawn without a size; appearance only, never checked"

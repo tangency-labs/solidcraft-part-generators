@@ -1,0 +1,30 @@
+== BLSBF12-25-M8-N4
+PASS      closed bodies                                spec      Post  got       Post           [S1 2019 US p.2209]
+PASS      left end face                                spec        -0  got     0.0000  +-0.002  [S1 2019 US p.2209]
+PASS      L, right end face                            spec        25  got    25.0000  +-0.002  [S1 2019 US p.2209]
+PASS      flats along the post                         spec         6  got          6           [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y flat                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y +Z flat                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y +Z flat                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y flat                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the -Y -Z flat                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      B/2, axis to the +Y -Z flat                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.2209]
+PASS      (C) across the corners (Z)                   spec      13.9  got    13.8564  +-0.06   [S1 2019 US p.2209] printed reference, rounded; the corners are drawn sharp
+PASS      flat faces that look left, x                 spec 0.000, 16.000  got 0.000, 16.000           [S1 2019 US p.2209] end faces, bore floors and shoulders
+PASS      flat faces that look right, x                spec 17.000, 25.000  got 17.000, 25.000           [S1 2019 US p.2209] end faces, bore floors and shoulders
+PASS      bore for M 8 opens on the left end           spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      bore for M 4 opens on the right end          spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      bore for M ends at the printed thread depth  spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      right bore ends at the printed thread depth  spec       yes  got        yes           [S1 2019 US p.2209]
+PASS      threads                                      spec         2  got          2           [S1 2019 US p.2209]
+PASS      M thread, left: size                         spec        M8  got         M8           [S1 2019 US p.2209]
+PASS      M thread, left: starts                       spec         0  got     0.0000  +-0.01   [S1 2019 US p.2209]
+PASS      M thread, left: ends                         spec        16  got    16.0000  +-0.01   [S1 2019 US p.2209]
+PASS      right thread: size                           spec        M4  got         M4           [S1 2019 US p.2209]
+PASS      right thread: starts                         spec        17  got    17.0000  +-0.01   [S1 2019 US p.2209]
+PASS      right thread: ends                           spec        25  got    25.0000  +-0.01   [S1 2019 US p.2209]
+GAP       tap drill diameter                           spec not printed  got          -           [S1 2019 US p.2209] never checked
+GAP       drill beyond the thread depth                spec not printed  got          -           [S1 2019 US p.2209] never checked
+GAP       end chamfers of the hexagon                  spec not printed  got          -           [S1 2019 US p.2209] never checked
+GAP       number of holes, counted on the page         spec         2  got          -           [S1 p.2209] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

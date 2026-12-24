@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another series or another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "5dd5fe71b2d9e91570c7fb9011d1abf13cd9f17283c3e65cec577f650b389a81"
+catalogue = "MISUMI FA catalog 2019 US: Brackets, HFS8-45 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2830.pdf"
+pages = "2830 (left page of the PDF; the right page, 2831, has the nuts and stoppers and is not used)"
+
+[[dimension]]
+id = 1
+item = "HPTTS8 and HPTTD8-45: bar, stem, chamfer, holes and hole positions"
+value = "100/225, 28/88, 90/180, C5, 4 or 8 of dia 9, 50, 14/21.5, 10/21.5, 45, 30, 19"
+source = ["S1"]
+source_text = "drawing label"
+page = "2830"
+status = "labelled"
+note = "data/tee.csv. The stem of HPTTD8-45 has no position along the bar and is drawn in the middle."
+
+[[dimension]]
+id = 2
+item = "HPTPS8: arms, chamfer, holes and hole positions"
+value = "100, 150, 28, 28, C5, 6 of dia 9, 10, 25"
+source = ["S1"]
+source_text = "drawing label"
+page = "2830"
+status = "labelled"
+note = "data/cross.csv. The place of each arm along the other and of the holes across the bar and across the upright arm are drawn in the middle without a number."
+
+[[dimension]]
+id = 3
+item = "HPTBS8 and SHPTBD8-45: legs, width, corner radius, round holes and slots"
+value = "40/45, 35/85, R2, dia 9, 25, 17.5, 45, slot 9 wide, 19.5/22, 6"
+source = ["S1"]
+source_text = "drawing label"
+page = "2830"
+status = "labelled"
+note = "data/angle.csv. Slot positions are to the arc centers, from the outside face of the foot. 4-R2 counts two corners on each leg; the end view of HPTBS8 draws the upright corners square."
+
+[[dimension]]
+id = 4
+item = "HPTGS8: overall sizes, bend points, width, chamfer and holes"
+value = "275, 200, 38, C5, 4 of dia 9, 19, 17.5, 40"
+source = ["S1"]
+source_text = "drawing label"
+page = "2830"
+status = "labelled"
+note = "data/brace.csv. The bend points lie on the lower right skin. 19 is drawn in the view of the top tab; no view shows the foot tab holes across the width."
+
+[[dimension]]
+id = 5
+item = "Plate thickness T, mass, material, surface treatment, applicable screws and nuts, and the set"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2830"
+status = "published"
+note = "T is the plate_t column of each size table: 3.2 or 3, and 4.5 or 4. The rest is in data/types.csv."
+
+[[dimension]]
+id = 6
+item = "Bend radii of HPTBS8, SHPTBS8 and SHPTBD8-45, outside and inside"
+value = "2.4, 1.2"
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "2830"
+status = "measured"
+note = "data/scaled.csv. Arc sizes of the side views in PDF points (outside 1.2, inside 0.59 across and 0.60 up), divided by the scale of every printed length of the same figure in that direction; the smallest results are 2.42 and 1.21 mm, rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 7
+item = "Part numbers that are not listed"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2830"
+status = "published"
+note = "data/refused.csv."

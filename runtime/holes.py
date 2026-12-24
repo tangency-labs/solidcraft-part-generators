@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXEMPT = ROOT / "tools" / "holes-exempt.toml"
 
 
-LEFT_OUT = re.compile(r"\b(not (modeled|drawn|cut)|left out)\b")
+LEFT_OUT = re.compile(r"\b(not (modeled|drawn|cut)|left out)\b", re.I)
 
 
 def newest_release():

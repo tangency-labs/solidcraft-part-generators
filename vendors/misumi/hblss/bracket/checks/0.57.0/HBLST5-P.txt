@@ -1,0 +1,23 @@
+== HBLST5-P
+PASS      one closed body                                                    spec         1  got          1           [S1 2019 US p.2700]
+PASS      far left end face, +X                                              spec        27  got    27.0000  +-0.005  [S1 2019 US p.2700]
+PASS      near right end face, -X                                            spec       -27  got   -27.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot tip, +Y                                                       spec        20  got    20.0000  +-0.005  [S1 2019 US p.2700]
+PASS      back of the upright, -Y                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2700]
+PASS      upright tip, +Z                                                    spec        20  got    20.0000  +-0.005  [S1 2019 US p.2700]
+PASS      underside of the foot, -Z                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot thickness 3: inner face over the underside                    spec       yes  got        yes           [S1 2019 US p.2700]
+GAP       upright thickness                                                  spec         3  got     3.0000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      foot holes of dia 5.5                                              spec         2  got          2           [S1 2019 US p.2700]
+PASS      upright holes of dia 5.5                                           spec         2  got          2           [S1 2019 US p.2700]
+PASS      no other round face                                                spec         4  got          4           [S1 2019 US p.2700]
+PASS      upright hole 1 from the far left end (+X)                          spec        22  got    22.0000  +-0.005  [S1 2019 US p.2700]
+PASS      upright hole 2 from the far left end (+X)                          spec        42  got    42.0000  +-0.005  [S1 2019 US p.2700]
+PASS      last upright hole from the near right end (-X)                     spec        12  got    12.0000  +-0.005  [S1 2019 US p.2700]
+PASS      foot holes from the back of the upright: 10                        spec       yes  got        yes           [S1 2019 US p.2700] found [10.0, 10.0]
+PASS      upright holes over the underside: 10                               spec       yes  got        yes           [S1 2019 US p.2700] found [10.0, 10.0]
+GAP       foot hole 1 from the far left end (+X)                             spec      11.9  got    11.9000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       foot hole 2 from the far left end (+X)                             spec      31.8  got    31.8000           [S1 2019 US p.2700] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      each foot hole nearer the far left end (+X) than its upright hole  spec       yes  got        yes           [S1 2019 US p.2700] as drawn
+PASS      number of holes, counted on the page                               spec         4  got          4           [S1 p.2700] alteration P drawing shows four holes, two in each leg
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

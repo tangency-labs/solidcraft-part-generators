@@ -1,0 +1,30 @@
+== HFBL5-2040-500-SSP
+PASS      one closed body                                          spec         1  got          1           [S1 2019 US p.2701]
+PASS      side face, -X                                            spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.2701]
+PASS      side face, +X                                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.2701]
+PASS      upper cut face                                           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2701]
+PASS      outer tip of the lower end: L                            spec       500  got   500.0000  +-0.005  [S1 2019 US p.2701]
+PASS      lower cut face                                           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2701]
+PASS      outer tip of the upper end: L                            spec       500  got   500.0000  +-0.005  [S1 2019 US p.2701]
+PASS      faces at 45 degrees                                      spec         2  got          2           [S1 2019 US p.2701]
+PASS      long face through both outer tips                        spec     353.6  got   353.5534  +-0.005  [S1 2019 US p.2701] the long edge is sqrt(2) L
+PASS      depth of the bar                                         spec        20  got    20.0000  +-0.005  [S1 2019 US p.2701] from the extrusion number
+PASS      lower end: holes of dia 5.5                              spec         2  got          2           [S1 2019 US p.2701]
+PASS      lower end: a dia 9.5 counterbore on each hole            spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      lower end: the counterbores open away from the cut face  spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      lower end: counterbore floor 3 from the cut face         spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      lower end: one hole on each side of the center line      spec       yes  got        yes           [S1 2019 US p.2701]
+GAP       lower end: distance between the holes                    spec      19.8  got    19.8000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      upper end: holes of dia 5.5                              spec         2  got          2           [S1 2019 US p.2701]
+PASS      upper end: a dia 9.5 counterbore on each hole            spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      upper end: the counterbores open away from the cut face  spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      upper end: counterbore floor 3 from the cut face         spec       yes  got        yes           [S1 2019 US p.2701]
+PASS      upper end: one hole on each side of the center line      spec       yes  got        yes           [S1 2019 US p.2701]
+GAP       upper end: distance between the holes                    spec      19.8  got    19.8000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      lower end: hole from the inner corner (1)                spec      13.9  got    13.9000  +-0.005  [S1 2019 US p.2701]
+PASS      lower end: hole from the inner corner (2)                spec      13.9  got    13.9000  +-0.005  [S1 2019 US p.2701]
+PASS      upper end: holes mirror those of the lower end           spec       yes  got        yes           [S1 2019 US p.2701] as drawn; the detail is printed for the lower end
+PASS      no other round face                                      spec         8  got          8           [S1 2019 US p.2701]
+GAP       slots and core holes of the extrusion                    spec not printed  got          -           [S1 2019 US p.2701] left out; never checked
+PASS      number of holes, counted on the page                     spec         4  got          4           [S1 p.2701] two counterbored screw holes side by side at each 45 degree end
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

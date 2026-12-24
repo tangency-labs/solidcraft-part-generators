@@ -1,0 +1,47 @@
+# Tapped posts: one row per pair of threads, and one per thread for the posts that are open from end to end. B, L and the depths come from the
+# code reader. Stud posts: one row per B.
+
+[[rows]]
+designs = ["slcb-tapped-post"]
+match = "M(?P<m>[0-9.]+)-N(?P<n>[0-9.]+)"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["LSBF5-100-M{m}-N{n}", "LSBF13-100-M{m}-N{n}", "LSBF19-200-M{m}-N{n}", "LSBF30-200-M{m}-N{n}"]
+[rows.join.other]
+data = "tap.csv"
+key = "{key}"
+find = "{n}"
+[rows.values]
+thread_m = "key"
+thread_n = "other.key"
+drill_m = "drill"
+drill_n = "other.drill"
+
+[[rows]]
+designs = ["slcb-tapped-post"]
+match = "M(?P<m>[0-9.]+)-through"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["SLCB4-5", "SLCB5-5", "LSFB6-8", "LSFB7-10", "LSFB8-15", "LSFB14-25", "LSFB17-40", "LSFB24-50", "LSFB30-60", "LSFB32-75", "LSBF8-24-M6-N6", "LSBF17-48-M12-N12"]
+[rows.values]
+thread_m = "key"
+thread_n = "key"
+drill_m = "drill"
+drill_n = "drill"
+
+[[rows]]
+designs = ["slcb-stud-post"]
+data = "small.csv"
+key = "{key}"
+codes = ["SLCG{key}-10"]
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+b = "key"
+thread_m = "M"
+thread_len = "depth"
+drill_m = "tap.drill"

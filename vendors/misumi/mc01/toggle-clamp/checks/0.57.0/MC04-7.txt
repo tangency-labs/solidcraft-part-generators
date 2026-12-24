@@ -1,0 +1,29 @@
+== MC04-7
+PASS      closed bodies                                spec Main, Spindle  got Main, Spindle           [S2 2019 US p.1791]
+PASS      underside of the base                        spec         0  got     0.0000  +-0.005  [S2 2019 US p.1791]
+PASS      handle top height                            spec       111  got   111.0000  +-0.005  [S2 2019 US p.1791]
+GAP       arm tip, reach ahead of the base edge        spec     -50.3  got      -50.3           [S2 2019 US p.1791] read from the drawing, not printed; never checked
+PASS      base depth, lowest y                         spec       -22  got   -22.0000  +-0.005  [S2 2019 US p.1791]
+PASS      base depth, highest y                        spec        22  got    22.0000  +-0.005  [S2 2019 US p.1791]
+PASS      base edge on the arm side                    spec       yes  got        yes           [S2 2019 US p.1791] x = -16.5
+PASS      base edge on the far side                    spec       yes  got        yes           [S2 2019 US p.1791] x = 16.5
+PASS      base top face, plate thickness               spec       yes  got        yes           [S2 2019 US p.1791] z = 3
+PASS      base hole, near row, arm side                spec       yes  got        yes           [S2 2019 US p.1791] center -9, -15, radius 3.1
+PASS      base hole, near row, handle side             spec       yes  got        yes           [S2 2019 US p.1791] center 9, -15, radius 3.1
+PASS      base hole, far row, arm side                 spec       yes  got        yes           [S2 2019 US p.1791] center -9, 15, radius 3.1
+PASS      base hole, far row, handle side              spec       yes  got        yes           [S2 2019 US p.1791] center 9, 15, radius 3.1
+PASS      arm underside at its printed height          spec       yes  got        yes           [S2 2019 US p.1791] z = 21.5
+PASS      arm top face, thickness above the underside  spec       yes  got        yes           [S2 2019 US p.1791] z = 34.5
+GAP       arm tip end face                             spec       yes  got        yes           [S2 2019 US p.1791] read from the drawing, not printed; never checked
+GAP       arm width, near side                         spec       yes  got        yes           [S2 2019 US p.1791] read from the drawing, not printed; never checked
+GAP       arm width, far side                          spec       yes  got        yes           [S2 2019 US p.1791] read from the drawing, not printed; never checked
+PASS      arm hole for the spindle                     spec       yes  got        yes           [S2 2019 US p.1791] diameter 6.3 at x = -44.4
+PASS      spindle axis                                 spec       yes  got        yes           [S2 2019 US p.1791] x = -44.4, y = 0
+PASS      spindle stud top                             spec      43.9  got    43.9000  +-0.005  [S2 2019 US p.1791]
+GAP       spindle head or pad bottom above the base    spec         0  got -8.88178e-16           [S2 2019 US p.1791] read from the drawing, not printed; never checked
+PASS      one thread M6 x 1 on the spindle             spec       yes  got        yes           [S2 2019 US p.1791] the thread reads M6
+GAP       uprights, pivot block and handle grip        spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
+GAP       spindle head or rubber pad                   spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
+GAP       plate corners and bends                      spec not printed  got          -           [S2 2019 US p.1791] appearance, approximate; never checked
+PASS      number of holes, counted on the page         spec         5  got          5           [S2 p.1791] four round base holes and the spindle bore in the arm end (size not printed); pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes
+19/19 passed, 8 declared gaps (GAP rows: shown, not counted)

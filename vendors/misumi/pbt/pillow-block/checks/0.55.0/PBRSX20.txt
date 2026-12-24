@@ -1,0 +1,40 @@
+== PBRSX20
+PASS      closed bodies                                                               spec Bearing, Housing  got Bearing, Housing           [S1 2019 US p.1050]
+PASS      L overall length: y from                                                    spec       -50  got   -50.0000  +-0.005  [S1 2019 US p.1050]
+PASS      L overall length: y to                                                      spec        50  got    50.0000  +-0.005  [S1 2019 US p.1050]
+PASS      base to H1 housing top: z from                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      base to H1 housing top: z to                                                spec      53.5  got    53.5000  +-0.005  [S1 2019 US p.1050]
+PASS      t foot thickness: upright corner edges                                      spec         4  got          4           [S1 2019 US p.1050]
+PASS      t foot thickness: lower end                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      t foot thickness: upper end                                                 spec         8  got     8.0000  +-0.005  [S1 2019 US p.1050] the corner that is farthest off
+PASS      A foot depth along the shaft: x from                                        spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1050]
+PASS      A foot depth along the shaft: x to                                          spec        10  got    10.0000  +-0.005  [S1 2019 US p.1050]
+PASS      D bearing bore                                                              spec        20  got    20.0000  +-0.005  [S1 2019 US p.1050] the smallest cylinder along the shaft
+PASS      bore axis: y                                                                spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      H base to the shaft axis                                                    spec        28  got    28.0000  +-0.005  [S1 2019 US p.1050]
+PASS      bearing center in the middle of the foot                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1050] the middle of the outer ring
+PASS      B inner ring width                                                          spec      24.5  got    24.5000  +-0.005  [S1 2019 US p.1050]
+PASS      S bearing center to the inner ring end away from the collar (-x)            spec         6  got     6.0000  +-0.005  [S1 2019 US p.1050]
+PASS      B - S bearing center to the collar end (+x)                                 spec      18.5  got    18.5000  +-0.005  [S1 2019 US p.1050]
+PASS      housing bore around the bearing, on the shaft axis                          spec         1  got          1           [S1 2019 US p.1050]
+PASS      set screws                                                                  spec         1  got          1           [S1 2019 US p.1050]
+PASS      set screw thread M5x0.8                                                     spec       yes  got        yes           [S1 2019 US p.1050] M5
+PASS      set screws in the collar (+x of the bearing center)                         spec       yes  got        yes           [S1 2019 US p.1050]
+PASS      set screws straight up (away from the base, or toward an ear)               spec         1  got          1           [S1 2019 US p.1050]
+PASS      other threads                                                               spec         0  got          0           [S1 2019 US p.1050]
+PASS      2-d holes                                                                   spec         2  got          2           [S1 2019 US p.1050]
+PASS      d hole at y -: diameter                                                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.1050]
+PASS      L1/2 hole at y -: y                                                         spec       -40  got   -40.0000  +-0.005  [S1 2019 US p.1050]
+PASS      hole at y -: x                                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1050]
+PASS      d hole at y +: diameter                                                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.1050]
+PASS      L1/2 hole at y +: y                                                         spec        40  got    40.0000  +-0.005  [S1 2019 US p.1050]
+PASS      hole at y +: x                                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1050]
+GAP       cast contour, fillets, recesses and grease nipple                           spec not printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       housing depth and width, pad width, raised housing diameter and ear width   spec scaled from the drawing  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       bearing outside diameter, outer ring width and inner ring outside diameter  spec scaled from the drawing  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       balls, cage, seals and spherical seat                                       spec not printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       through hole of the eccentric ring                                          spec left out, no size printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
+GAP       number of holes, counted on the page                                        spec         5  got          -           [S1 p.1050] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+30/30 passed, 8 declared gaps (GAP rows: shown, not counted)

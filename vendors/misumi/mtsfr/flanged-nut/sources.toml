@@ -1,0 +1,136 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d030c26239d509db70afde76e9440036a585f86e12bd8a97c38d6efa7cf6f979"
+catalogue = "MISUMI FA catalog 2019 US: Nuts for Lead Screws - Flanged"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0834.pdf"
+pages = "834 (left half of the PDF) and 835 (right half); no later edition of this file (_001 to _003) is published"
+
+[[source]]
+id = "S2"
+sha256 = "750636b3302738cae4e65a5f6771a98a5e73467a486a7556b555e71019baf676"
+catalogue = "MISUMI FA catalog 2019 US: Nuts for Lead Screws (Compliant with RoHS)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0836.pdf"
+pages = "837 (right half of the PDF); no later edition of this file (_001 to _003) is published"
+
+[[dimension]]
+id = 1
+item = "P, D, L1, D1, T, P.C.D. and K of MTSNR and MTSNL, d 8 to 50, columns Standard"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "835 table, Compact Flanged, 2-Hole"
+status = "published"
+note = "data/two_hole.csv. d 8 is dashed for MTSNL. The columns Compact of this table belong to MTSPNR (mass table of p.834) and are not used."
+
+[[dimension]]
+id = 2
+item = "P, D, L1, D1, T, P.C.D., K and W of MTSGR and MTSGL, d 10 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "835 table, Compact Flanged, 4-Hole"
+status = "published"
+note = "data/four_hole.csv"
+
+[[dimension]]
+id = 3
+item = "P, D, L1, D1, T, P.C.D., K and W1 of MTSCR, d 14 to 32 without 18"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "835 table, Square Flanged"
+status = "published"
+note = "data/square.csv"
+
+[[dimension]]
+id = 4
+item = "Mass of every type and size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "834 table, Mass (g), Standard"
+status = "published"
+note = "Column mass of the size tables. Stated in the part description, never checked: no density is printed."
+
+[[dimension]]
+id = 5
+item = "C0.5 on both rims of the flange (2-C0.5) and on the rim of the free boss end, R0.4 between boss and flange"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "834 side view"
+status = "labelled"
+note = "data/drawing.csv. No chamfer is drawn on the threaded hole."
+
+[[dimension]]
+id = 6
+item = "2-hole flange: the two flats are D apart, left and right; one hole at the top and one at the bottom"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "834 front view, 2-Hole"
+status = "labelled"
+note = "D is dimensioned across the flats of this front view and across the boss in the side view."
+
+[[dimension]]
+id = 7
+item = "4-hole flange: the two flats are W apart, left and right; the holes lie 30 degrees each side of the vertical axis, two at the top and two at the bottom"
+value = "30"
+source = ["S1"]
+source_text = "drawing label"
+page = "834 front view, 4-Hole"
+status = "labelled"
+note = "data/drawing.csv. The vertical axis is the one parallel to the flats."
+
+[[dimension]]
+id = 8
+item = "Square flange: W1 between opposite sides, standing on a corner; a hole in each corner, at the top, bottom, left and right"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "834 front view, Square Flange"
+status = "labelled"
+note = "D1 of the side view, whose section runs through the holes, is the width across two opposite corners."
+
+[[dimension]]
+id = 9
+item = "Square flange: form of the corners, modeled as arcs of the D1 circle"
+value = ""
+source = ["S1"]
+source_text = "drawing, not labeled"
+page = "834 front view, Square Flange"
+status = "approximate"
+note = "Appearance only. The page draws rounder corners and prints no radius. A corner round that touches both sides and ends at D1 would lie up to 0.6 mm inside these corners."
+
+[[dimension]]
+id = 10
+item = "Threaded hole, modeled as a plain bore at d minus the pitch"
+value = ""
+source = ["S1"]
+source_text = "drawing, not labeled"
+page = "834 side view"
+status = "approximate"
+note = "Appearance only: no minor diameter and no thread form are printed. Never checked."
+
+[[dimension]]
+id = 11
+item = "P, L1, D1, T, P.C.D. and K of the round flange types MTSFR and MTSFL, d 8 to 50, columns Standard"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "834 table, Round Flanged"
+status = "published"
+note = "data/round.csv; used for the refusals only. This table has no column D, so the pilot of the round flange types has no printed size and they are not modeled. d 8 is dashed for MTSFL."
+
+[[dimension]]
+id = 12
+item = "MTRFR is the RoHS compliant version of MTSFR; its sizes and its D"
+value = ""
+source = ["S2"]
+source_text = "printed note and table"
+page = "837 note and table, Flanged"
+status = "published"
+note = "data/round_near.csv; used only to name MTRFR in the refusal of MTSFR."

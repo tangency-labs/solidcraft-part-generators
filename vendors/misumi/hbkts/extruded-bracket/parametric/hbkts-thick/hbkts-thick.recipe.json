@@ -1,0 +1,1042 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "NBLTS5",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_len",
+    "expression": "35",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_len",
+    "expression": "35",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_t",
+    "expression": "5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "14",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_x",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_1",
+    "expression": "25",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "at_2",
+    "expression": "25",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_at",
+    "expression": "12",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "core_d",
+    "expression": "4.2",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "9.4",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ramp",
+    "expression": "16.9",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dq",
+    "expression": "2.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_w",
+    "expression": "6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_h",
+    "expression": "1",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "0.4",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_l",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_c",
+    "expression": "0.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_k",
+    "expression": "2.6",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Extruded bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "ProfileSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "foot_len",
+      0
+     ],
+     [
+      "foot_len",
+      "leg_t"
+     ],
+     [
+      "leg_t",
+      "leg_t"
+     ],
+     [
+      "leg_t",
+      "up_len"
+     ],
+     [
+      0,
+      "up_len"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "name": "Profile",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "RampSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "ramp",
+      "leg_t"
+     ],
+     [
+      "ramp-dq",
+      "leg_t+dq"
+     ],
+     [
+      "boss_at",
+      "boss_at"
+     ],
+     [
+      "leg_t+dq",
+      "ramp-dq"
+     ],
+     [
+      "leg_t",
+      "ramp"
+     ],
+     [
+      "leg_t-1",
+      "ramp"
+     ],
+     [
+      "leg_t-1",
+      "leg_t-1"
+     ],
+     [
+      "ramp",
+      "leg_t-1"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "name": "Ramps",
+    "operation": "add",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "boss_d",
+    "height": "width",
+    "base": [
+     "-(width/2)",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "add",
+    "name": "Boss"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "TabSection",
+    "offset": "-(tab_w/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "foot_len",
+      0.5
+     ],
+     [
+      "foot_len",
+      "-rib_h"
+     ],
+     [
+      "foot_len-tab_c",
+      "-tab_h"
+     ],
+     [
+      "foot_len-tab_l+tab_c",
+      "-tab_h"
+     ],
+     [
+      "foot_len-tab_l",
+      "-rib_h"
+     ],
+     [
+      "tab_k",
+      "-rib_h"
+     ],
+     [
+      "tab_k-tab_c",
+      "-tab_h"
+     ],
+     [
+      0.2,
+      "-tab_h"
+     ],
+     [
+      "-tab_h",
+      0.2
+     ],
+     [
+      "-tab_h",
+      "tab_k-tab_c"
+     ],
+     [
+      "-rib_h",
+      "tab_k"
+     ],
+     [
+      "-rib_h",
+      "up_len-tab_l"
+     ],
+     [
+      "-tab_h",
+      "up_len-tab_l+tab_c"
+     ],
+     [
+      "-tab_h",
+      "up_len-tab_c"
+     ],
+     [
+      "-rib_h",
+      "up_len"
+     ],
+     [
+      0.5,
+      "up_len"
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "tab_w",
+    "name": "Tabs",
+    "operation": "add",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "BossSlotSection",
+    "offset": "-(width/2)-1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "boss_at",
+      "boss_at"
+     ],
+     [
+      "boss_at+7.7274066",
+      "boss_at+2.0705524"
+     ],
+     [
+      "boss_at+2.0705524",
+      "boss_at+7.7274066"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width+2",
+    "name": "BossSlot",
+    "operation": "cut",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "core_d",
+    "height": "width+2",
+    "base": [
+     "-(width/2)-1",
+     "boss_at",
+     "boss_at"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "BossHole",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     "hole_x",
+     "at_1",
+     -2
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FootHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     "hole_x",
+     -2,
+     "at_1"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UprightHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     "hole_x",
+     "at_2",
+     -2
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "FootHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "leg_t+3",
+    "base": [
+     "hole_x",
+     -2,
+     "at_2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UprightHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "foot_len",
+     "up_len",
+     "leg_t",
+     "width",
+     "hole_d",
+     "hole_x",
+     "at_1",
+     "at_2",
+     "boss_at",
+     "core_d",
+     "boss_d",
+     "ramp",
+     "dq",
+     "tab_w",
+     "tab_h",
+     "rib_h",
+     "tab_l",
+     "tab_c",
+     "tab_k"
+    ],
+    "features": [
+     "Tabs",
+     "FootHole2",
+     "UprightHole2"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "NBLTS5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.9",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTS5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.9",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTS5-4",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "4.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.9",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTSB5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.9",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "CHBLTS5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.9",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTV5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "19",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "17.1",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTVB5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "19",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "17.1",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBKTST5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "17",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": false,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBKTS5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "17",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": false,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBKTSB5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "17",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": false,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTH5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "12",
+     "param:hole_d": "5.5",
+     "param:hole_x": "1",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.8",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTHB5",
+    "values": {
+     "param:foot_len": "35",
+     "param:up_len": "35",
+     "param:leg_t": "5",
+     "param:width": "12",
+     "param:hole_d": "5.5",
+     "param:hole_x": "1",
+     "param:at_1": "25",
+     "param:at_2": "25",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "16.8",
+     "param:dq": "2.6",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTSW5",
+    "values": {
+     "param:foot_len": "57",
+     "param:up_len": "57",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "30",
+     "param:at_2": "50",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "21.5",
+     "param:dq": "5",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTVW5",
+    "values": {
+     "param:foot_len": "57",
+     "param:up_len": "57",
+     "param:leg_t": "5",
+     "param:width": "19",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "30",
+     "param:at_2": "50",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "21.5",
+     "param:dq": "5",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": false,
+     "suppress:UprightHole2": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HBLTF5",
+    "values": {
+     "param:foot_len": "37",
+     "param:up_len": "57",
+     "param:leg_t": "5",
+     "param:width": "14",
+     "param:hole_d": "5.5",
+     "param:hole_x": "0",
+     "param:at_1": "30",
+     "param:at_2": "50",
+     "param:boss_at": "12",
+     "param:core_d": "4.2",
+     "param:boss_d": "9.4",
+     "param:ramp": "21.8",
+     "param:dq": "5",
+     "param:tab_w": "6",
+     "param:tab_h": "1",
+     "param:rib_h": "0.4",
+     "param:tab_l": "3",
+     "param:tab_c": "0.6",
+     "param:tab_k": "2.6",
+     "suppress:Tabs": true,
+     "suppress:FootHole2": true,
+     "suppress:UprightHole2": false
+    }
+   }
+  }
+ ]
+}

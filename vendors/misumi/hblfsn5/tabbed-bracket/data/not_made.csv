@@ -1,0 +1,7 @@
+key,why,source,page,status
+HBLFSL5,the page prints dia 5.2 (isometric view) and dia 5.3 (side view) for the same screw holes,S1,2692,published
+HBLFSLB5,the page prints dia 5.2 (isometric view) and dia 5.3 (side view) for the same screw holes,S1,2692,published
+HBLFSLM5,the page prints dia 5.2 (isometric view) and dia 5.3 (side view) for the same screw holes,S1,2692,published
+HBLFSNT5,"its cover is printed 33 long in its own views and 32 when mounted, and its wall thickness is not printed",S1,2693,published
+HBLFUD5,"its back is hollow in the side view, and no view prints or shows how wide that hollow is; no depth is printed for its M5 threads either",S2,2695,published
+HABL5,"it is a set of two plates and a screw, and the page does not print the hooks, the bends and how the parts sit in each other",S2,2694,published

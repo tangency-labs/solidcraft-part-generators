@@ -1,0 +1,116 @@
+[[source]]
+id = "S1"
+sha256 = "5a7763275e5bc5157743b6c86e47e494d34a00440af4781105db76660fc5085f"
+catalogue = "MISUMI FA catalog 2019 US: Pillow Blocks, Cast Housings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1050_002.pdf"
+pages = "1050 (left page of the PDF) and 1051 (right page)"
+
+[[dimension]]
+id = 1
+item = "PBT, PBR, PBRS, PBRSX: H, L, L1, A, d, t, H1, B, S of D 10 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1050 pillow block table"
+status = "published"
+note = "data/pillow.csv; merged cells read by their ruled lines; PBRSX has its own t and H1 (_sx) and no D 30"
+
+[[dimension]]
+id = 2
+item = "HBT, HBR, HBRS, HBRSX: L, L1, t, A2, A1, d, W, A, B, S of D 8 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1050 diamond flange table"
+status = "published"
+note = "data/diamond.csv; D 8 is for HBR only"
+
+[[dimension]]
+id = 3
+item = "Set screw thread M of the set screw types and of the eccentric ring types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1050 Set Screw Detailed Dimensions"
+status = "published"
+note = "data/screws.csv"
+
+[[dimension]]
+id = 4
+item = "PDR and PDB: JIS number, H, L, L1, A, d1, d, M, l, t, H1, B, S, M1 of D 12 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1051 first table"
+status = "published"
+note = "data/pdr-pdb.csv; columns that differ end in _pdr or _pdb"
+
+[[dimension]]
+id = 5
+item = "PDRCP: H, L, L1, A, d1, d, t, H1, B, S, M1 of D 12 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1051 second table"
+status = "published"
+note = "data/pdrcp.csv"
+
+[[dimension]]
+id = 6
+item = "Types, the D each is offered in, and materials"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1050 and 1051 type and material tables"
+status = "published"
+note = "data/types.csv; elsewhere names the type that has the D"
+
+[[dimension]]
+id = 7
+item = "Which feature each letter is: S the bearing center to the inner ring end away from the collar, B to the outer end of the eccentric ring, A of the flanges from the mounting face to the collar end, W the round flange, d1 the slot length along L, l the full thread from the base"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1050 and 1051 drawings"
+status = "labelled"
+note = "A = A2 + B - S holds in every flange row"
+
+[[dimension]]
+id = 8
+item = "Two set screws at 120 degrees (PBT, HBT); one set screw (eccentric ring types); two set screws (PDR, PDB, PDRCP)"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1050 and 1051 drawings"
+status = "labelled"
+note = "the first screw points up as drawn; no angle is printed on p.1051"
+
+[[dimension]]
+id = 9
+item = "Printed lengths of each drawing and the features it draws without a size, in PDF points"
+value = ""
+source = ["S1"]
+source_text = "measured on the drawing"
+page = "1050 and 1051 drawings"
+status = "measured"
+note = "data/drawing.csv; x across, y up, z along the shaft"
+
+[[dimension]]
+id = 10
+item = "Bearing outside diameter, inner ring outside diameter, outer ring width, set screw position, housing depth and width, pad width, raised housing diameter, ear width"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1050 and 1051 drawings"
+status = "approximate"
+note = "data/scaled.csv: appearance, never checked; both ring diameters are D plus twice the thickness drawn outside the bore"
+
+[[dimension]]
+id = 11
+item = "Part number form <type><D>; no alteration is printed"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1050 and 1051 Part Number Example"
+status = "published"
+note = ""

@@ -1,0 +1,30 @@
+== HPTGS5-SET
+PASS      one closed bracket body                                spec         1  got          1           [S2 2019 US p.2708]
+PASS      left side                                              spec        -9  got    -9.0000  +-0.005  [S2 2019 US p.2708]
+PASS      right side                                             spec         9  got     9.0000  +-0.005  [S2 2019 US p.2708]
+PASS      foot tab end                                           spec         0  got     0.0000  +-0.005  [S2 2019 US p.2708]
+PASS      top tab outside face                                   spec       135  got   135.0000  +-0.005  [S2 2019 US p.2708]
+PASS      foot tab underside                                     spec         0  got    -0.0000  +-0.005  [S2 2019 US p.2708]
+PASS      top tab end                                            spec       135  got   135.0000  +-0.005  [S2 2019 US p.2708]
+PASS      T of the foot tab: top face at z                       spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      T of the top tab: inside face at y                     spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      slope, lower face between the two printed bend points  spec       yes  got        yes           [S2 2019 US p.2708] 100 from the right face and 100 from the underside, at 45 degrees
+PASS      slope, upper face one T above                          spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      foot tab end edge between its chamfers                 spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      top tab end edge between its chamfers                  spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      C3 foot tab, left                                      spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      C3 top tab, left                                       spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      C3 foot tab, right                                     spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      C3 top tab, right                                      spec       yes  got        yes           [S2 2019 US p.2708]
+PASS      foot tab holes: count                                  spec         2  got          2           [S2 2019 US p.2708]
+PASS      foot tab hole near the bend at (0, 28)                 spec       yes  got        yes           [S2 2019 US p.2708] nearest found (0.0, 28.0)
+PASS      foot tab hole far from the bend at (0, 8)              spec       yes  got        yes           [S2 2019 US p.2708] nearest found (0.0, 8.0)
+PASS      top tab holes: count                                   spec         2  got          2           [S2 2019 US p.2708]
+PASS      top tab hole near the bend at (0, 107)                 spec       yes  got        yes           [S2 2019 US p.2708] nearest found (0.0, 107.0)
+PASS      top tab hole far from the bend at (0, 127)             spec       yes  got        yes           [S2 2019 US p.2708] nearest found (0.0, 127.0)
+PASS      openings along Z go through the plate: floors found    spec         0  got          0           [S2 2019 US p.2708]
+PASS      openings along Y go through the plate: floors found    spec         0  got          0           [S2 2019 US p.2708]
+GAP       bend radii                                             spec not printed  got          -           [S2 2019 US p.2708] drawn sharp and modeled sharp
+GAP       mass                                                   spec      64 g  got          -           [S2 2019 US p.2708] one printed mass for steel and stainless steel, and no density on the page; never checked
+PASS      number of holes, counted on the page                   spec         4  got          4           [S2 p.2708] two round holes in each end tab of the diagonal brace
+26/26 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,18 @@
+== JBAFS15-P10.50-L18.2
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.1681]
+PASS      entry end face at x = 0                                         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1681]
+PASS      L, end face to end face                                         spec     18.05  got    18.2000  +-0.15   [S1 2019 US p.1681] printed limits 17.9 to 18.2 mm
+PASS      P bore                                                          spec      10.5  got    10.5050  +-0.005  [S1 2019 US p.1681] printed limits 10.5 to 10.51 mm
+PASS      R at the entry end                                              spec         2  got     2.0000  +-0.005  [S1 2019 US p.1681] bore round at the entry end
+PASS      R is a full quarter round, from the bore to the entry end face  spec       yes  got        yes           [S1 2019 US p.1681]
+PASS      D outside diameter, up to the guide part                        spec     15.01  got    15.0125  +-0.0055 [S1 2019 US p.1681] printed limits 15.007 to 15.018 mm
+PASS      guide part diameter at the plain end                            spec     14.96  got    14.9600  +-0.01   [S1 2019 US p.1681] printed limits 14.95 to 14.97 mm
+PASS      guide part length                                               spec         2  got     1.0000  +-1.003  [S1 2019 US p.1681] printed range 1 to 3 mm
+GAP       guide part length as drawn                                      spec         1  got     1.0000           [S1 2019 US p.1681] DECLARED GAP: a choice inside the printed range
+PASS      the bore edge at the plain end is sharp                         spec       yes  got        yes           [S1 2019 US p.1681]
+PASS      cylinder diameters                                              spec         3  got          3           [S1 2019 US p.1681]
+PASS      circular edges, so nothing extra                                spec         7  got          7           [S1 2019 US p.1681]
+GAP       material, surface treatment and hardness                        spec 304 stainless steel  got          -           [S1 2019 US p.1681] not modeled; never checked
+GAP       surface roughness and concentricity                             spec   printed  got          -           [S1 2019 US p.1681] not modeled; never checked
+GAP       number of holes, counted on the page                            spec         1  got          -           [S1 p.1680, 1681] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 4 declared gaps (GAP rows: shown, not counted)

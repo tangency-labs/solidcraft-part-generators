@@ -1,0 +1,63 @@
+# Every printed code of HNFJN, HNFJR, SQCM and HFDANK (2019 US pp.2930-2931).
+HNFJN28-8-20
+HNFJN28-8-50
+HNFJN28-8-100
+HNFJN38-12-30
+HNFJN38-12-80
+HNFJN38-12-100
+HNFJN48-8-20
+HNFJN48-8-50
+HNFJN48-8-100
+HNFJN48-12-30
+HNFJN48-12-80
+HNFJN48-12-100
+HNFJN58-8-20
+HNFJN58-8-50
+HNFJN58-8-100
+HNFJN58-12-30
+HNFJN58-12-80
+HNFJN58-12-100
+HNFJR28-8-20
+HNFJR28-8-50
+HNFJR28-8-100
+HNFJR38-12-30
+HNFJR38-12-80
+HNFJR38-12-100
+HNFJR48-8-20
+HNFJR48-8-50
+HNFJR48-8-100
+HNFJR48-12-30
+HNFJR48-12-80
+HNFJR48-12-100
+HNFJR58-8-20
+HNFJR58-8-50
+HNFJR58-8-100
+HNFJR58-12-30
+HNFJR58-12-80
+HNFJR58-12-100
+SQCM6
+SQCM8
+HFDANK6
+HFDANK8
+HFDANK6-SET
+HFDANK6-SST
+HFDANK8-SET
+HFDANK8-SST
+!HNFJN30-8-50  # D 30 is not listed
+!HNFJN28  # M and A are missing
+!HNFJN28-12-50  # M12 is not listed for D 28
+!HNFJN38-8-50  # M8 is not listed for D 38
+!HNFJR28-8  # A is missing
+!HNFJN28-8-30  # A 30 goes with M12 only, and D 28 has none
+!HNFJN48-8-30  # A 30 is printed for M12
+!HNFJR58-12-50  # A 50 is printed for M8
+!HNFJN28-8-50-X  # not the printed form
+!SQCM5  # No. 5 is not listed
+!SQCM6-SET  # no alteration is printed for SQCM
+!HFDANK5  # No. 5 is not listed
+!HFDANK6-ABC  # not a printed alteration
+!HFDANK6SET  # the hyphen is missing
+!HFSANK6  # drawn only as an isometric sketch
+!HFSANK8-SST  # drawn only as an isometric sketch
+!HFSANKW6  # drawn only as an isometric sketch
+!HFSANKW8-SET  # drawn only as an isometric sketch

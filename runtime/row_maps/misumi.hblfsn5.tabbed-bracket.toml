@@ -1,0 +1,66 @@
+# The scaled sizes are in their own data files, joined by the row name.
+
+[[rows]]
+designs = ["hblfsn5-cast-bracket"]
+data = "cast.csv"
+same = true
+[rows.join.scaled]
+data = "cast_scaled.csv"
+[rows.values]
+up_t = "scaled.up_t"
+rib = "scaled.rib"
+mid_rib = "scaled.mid_rib"
+toe_h = "scaled.toe_h"
+top_t = "scaled.top_t"
+curve_y = "scaled.curve_y"
+curve_z = "scaled.curve_z"
+ft1_a = "scaled.ft1_a"
+ft1_b = "scaled.ft1_b"
+ft2_a = "scaled.ft2_a"
+ft2_b = "scaled.ft2_b"
+ft3_a = "scaled.ft3_a"
+ft3_b = "scaled.ft3_b"
+ft4_a = "scaled.ft4_a"
+ft4_b = "scaled.ft4_b"
+ut1_a = "scaled.ut1_a"
+ut1_b = "scaled.ut1_b"
+ut2_a = "scaled.ut2_a"
+ut2_b = "scaled.ut2_b"
+tab_w = "scaled.tab_w"
+tap_d = "scaled.tap_d"
+[rows.blank]
+foot_at2 = "HBLFSNF5 has one hole in the foot"
+up_at2 = "only the 45 x 38 brackets have a second hole up the upright"
+mid_rib = "only HBLFSDW5 has a middle rib"
+"curve_*" = "straight free edge"
+"ft1_*" = "no tabs under the foot"
+"ft2_*" = "no tabs under the foot"
+"ft3_*" = "only the 45 x 38 brackets have tabs at a second foot hole"
+"ft4_*" = "only the 45 x 38 brackets have tabs at a second foot hole"
+"ut*" = "no tabs behind the upright"
+
+[[rows]]
+designs = ["hblfsn5-nut-fixing-bracket"]
+data = "nut_fixing.csv"
+same = true
+[rows.join.scaled]
+data = "nut_fixing_scaled.csv"
+[rows.values]
+up_t = "scaled.up_t"
+rib = "scaled.rib"
+toe_h = "scaled.toe_h"
+top_t = "scaled.top_t"
+tab_in = "scaled.tab_in"
+up_in = "scaled.up_in"
+up_out = "scaled.up_out"
+up_tab_h = "scaled.up_tab_h"
+up_tab_in = "scaled.up_tab_in"
+end_x1 = "scaled.end_x1"
+end_x2 = "scaled.end_x2"
+foot_end_h = "scaled.foot_end_h"
+foot_end_a = "scaled.foot_end_a"
+foot_end_b = "scaled.foot_end_b"
+up_end_h = "scaled.up_end_h"
+up_end_a = "scaled.up_end_a"
+up_end_b = "scaled.up_end_b"
+tap_d = "scaled.tap_d"

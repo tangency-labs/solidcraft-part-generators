@@ -1,0 +1,10 @@
+key,value,meaning,source,page,status
+chamfer,1,C1 on the thread tip of every type and on the outer rim of the knobs (head end),S1,1710 and 1711,labelled
+D_upper,0.2,upper deviation of the collar diameter D,S1,1710 and 1711,labelled
+D_lower,0,lower deviation of the collar diameter D,S1,1710 and 1711,labelled
+d_upper,-0.1,upper deviation of the neck diameter d,S1,1710 and 1711,labelled
+d_lower,-0.2,lower deviation of the neck diameter d,S1,1710 and 1711,labelled
+T_upper,0.2,upper deviation of the neck length T,S1,1710 and 1711,labelled
+T_lower,0.1,lower deviation of the neck length T,S1,1710 and 1711,labelled
+shoulder_AJKTN,1,length of the shoulder between the neck and the knob of AJKTN,S1,1711,labelled
+shoulder_AJSTK,5,length of the shoulder between the neck and the knob of AJSTK,S1,1711,labelled

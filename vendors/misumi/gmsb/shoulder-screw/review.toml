@@ -1,0 +1,64 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "a7aed1d8afe3469aede4ea02e777d7669e32e196"
+sources_hash = "sha256:13b2ffac4b6b60a90c9e95e1e04e6314b4233543a6183c5561d3424c089e28f2"
+method = "Read the cited PDF (pp.2414 and 2415, pinned sha256 matches) with every figure and table enlarged before the recipe, checker and data; counted the holes first; typed the size tables again and compared them with data/ and the configuration rows of both recipes. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Both size tables' A, B, C, E, F, M x P, T and limits for GMSB to SHMSB match cell by cell; g6 and h7 change between D6 and D8. Head left, thread right; hex flats left and right in the end view."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Listed L by D match; 25 and 30 of D4 and D5 are in parentheses (GMSB only); MSBH not in D4 and SHMSB not in D10, as printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "A, B, C, E, T, limits and L + F of the configurable bolts match; the g6 and h7 limits change between D6 and D6.5 here."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "L and F ranges, steps, the M of each D and the pitch of each M match."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Low head table matches cell by cell, including C 2.2 and E 2.5 at D5.5 and C 2 at D6."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Listed L and the asterisks match column by column."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Configurable low head table, L ranges and L + F match. M <= F <= M x 3 in 1 mm steps: the page does not say where the steps start, so D4 (M2.5) offers whole millimeters 3 to 7; 2.5 to 7.5 in half offsets is left out."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "MSBY table and drawing match: L 15 and 20 for D6, 25 to 40 for D8 and D10; the collar 2 wide is inside E, the neck beside it is inside L and has no size."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "Tolerances, materials, hardness, strength classes and grooves match. The low head mark is printed as 1 for g6, 2 for h7 and 0 for e9 and drawn as one small ring; the page does not say stamped or counted, so 'dots' and 'no dot' became 'identification mark 0, 1, 2'."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "2.5 max is the undercut's width from the seat; T is the diameter where its corner radius reaches the seat; L is +/-0.05 on the configurable bolts and 0.1 on the others."
+
+[[holes]]
+codes = '[A-Z]+[0-9.]+-[0-9.]+(-F[0-9.]+-M[0-9]+|-[0-9]+)?'
+holes = 0
+source = "S1"
+page = "2414-2415"
+note = "solid screws: the only recess in any view is the hexagon socket in the head (MSBY has none), and the identification mark is a stamp, not a bore"

@@ -1,0 +1,16 @@
+HRLSP-SET	HRLSP-SET: HRLSP-SET is a set of 30 pieces, not one part; insert HRLSP (2019 US catalog p.2910)
+HRLSP-2000	HRLSP-2000: HRLSP is sold 2000 mm long only; did you mean HRLSP (2019 US catalog p.2910)?
+HRLFLJ2	HRLFLJ2: a length L in mm is missing, such as HRLFLJ2-1000 (2019 US catalog p.2910)
+HRLFLJ2-49	HRLFLJ2-49: L 49 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2910)
+HRLFLJ3-2001	HRLFLJ3-2001: L 2001 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2910)
+HRLCN6-100.5	HRLCN6-100.5: L 100.5 is not a length in 1 mm steps (2019 US catalog p.2910)
+HRLCS8-2001	HRLCS8-2001: L 2001 mm is outside the printed range 50 to 2000 mm (2019 US catalog p.2911)
+HRLFL-3001	HRLFL-3001: L 3001 mm is outside the printed range 50 to 3000 mm (2019 US catalog p.2981)
+HRLFLJ21000	HRLFLJ21000: did you mean HRLFLJ2-1000?
+HRLFL-300-TPW	HRLFL-300-TPW: TPW is not offered; end tapping is printed for HFHRF and HFHRT only (2019 US catalog p.2981)
+HFHRF5-1000	HFHRF5-1000: the part number is HFHRF5-2020; did you mean HFHRF5-2020-1000 (2019 US catalog p.2981)?
+HFHRF6-2020-500	HFHRF6-2020-500: the part number is HFHRF6-3030; did you mean HFHRF6-3030-500 (2019 US catalog p.2981)?
+HFHRF6-3030-49.5	HFHRF6-3030-49.5: L 49.5 mm is outside the printed range 50 to 4000 mm (2019 US catalog p.2981)
+HFHRF6-3030-500.3	HFHRF6-3030-500.3: L 500.3 is not a length in 0.5 mm steps (2019 US catalog p.2981)
+HFHRF6-3030-500-LTP-RTP	HFHRF6-3030-500-LTP-RTP: tapping on both ends is ordered as TPW (2019 US catalog p.2981)
+HFHRT6-3030-500-LCH	HFHRT6-3030-500-LCH: alteration LCH is not printed; printed: LTP, RTP, TPW (2019 US catalog p.2981)

@@ -1,0 +1,29 @@
+MBWA40-2.6-P8-DC	MBWA40-2.6-P8-DC: no table lists the type MBWA, only an alteration example prints it (2019 US catalog p.1330); did you mean MBWAC40-2.6-P8-DC?
+MBWA301.6-P5	MBWA301.6-P5: no table lists the type MBWA, only an alteration example prints it (2019 US catalog p.1330)
+MBWS30-1.5-P5	MBWS30-1.5-P5: R 1.5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1330)
+MBWS30-1.60-P5	MBWS30-1.60-P5: write R as 1.6, as printed (2019 US catalog p.1330)
+MBWAC35-1.6-P5	MBWAC35-1.6-P5: P.D. 35 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1330)
+MBWAC50-1.6-P5	MBWAC50-1.6-P5: P.D. 50 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1330); P.D. 50 is listed for R 2.6, 3.1, 4.1
+MBWAC030-1.6-P5	MBWAC030-1.6-P5: write P.D. as 30, as printed (2019 US catalog p.1330)
+MBWAC30-1.6-P4	MBWAC30-1.6-P4: bore P4 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+MBWAC30-1.6-P13	MBWAC30-1.6-P13: bore P13 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+MBWAC45-2.1-P19	MBWAC45-2.1-P19: bore P19 is not offered for P.D. 45 with R 2.1; offered: P5 to P18 in 1 mm steps (2019 US catalog p.1330)
+MBWAC30-1.6-P5.5	MBWAC30-1.6-P5.5: bore P5.5 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+MBWAC30-1.6-P05	MBWAC30-1.6-P05: write the bore as P5, as printed (2019 US catalog p.1330)
+MBWAC30-1.6	MBWAC30-1.6: the bore is missing, P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+MBWAC30-1.6-5	MBWAC30-1.6-5: write the bore with a P, P5 (2019 US catalog p.1330)
+MBWAC60-4.1-P8-DC	MBWAC60-4.1-P8-DC: DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1330); without it the code is MBWAC60-4.1-P8
+MBWS38-3.1-P8-DC	MBWS38-3.1-P8-DC: DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1330); without it the code is MBWS38-3.1-P8
+MBWAC30-1.6-P5-LKC	MBWAC30-1.6-P5-LKC: alteration LKC is not printed; printed: DC (2019 US catalog p.1330)
+MBWS30-1.6P5	MBWS30-1.6P5: did you mean MBWS30-1.6-P5?
+MBWAC40-2.6-P8DC	MBWAC40-2.6-P8DC: did you mean MBWAC40-2.6-P8-DC?
+MBWAC30-P5	`MBWAC30-P5` is not a MISUMI round belt idlers, double groove (MBXAC, MBXS) ordering code
+MBXA40-2.6-DC	MBXA40-2.6-DC: no table lists the type MBXA, only an alteration example prints it (2019 US catalog p.1331); did you mean MBXAC40-2.6-DC?
+MBXS30-1.5	MBXS30-1.5: R 1.5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1331)
+MBXS15-1.6	MBXS15-1.6: P.D. 15 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1331); P.D. 15 is listed for R 1.1
+MBXAC100-5	MBXAC100-5: R 5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1331)
+MBXS30-1.6-P6	MBXS30-1.6-P6: an idler has no bore code, its bearing sets the bore (2019 US catalog p.1331); did you mean MBXS30-1.6?
+MBXAC50-4.1-DC	MBXAC50-4.1-DC: DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1331); without it the code is MBXAC50-4.1
+MBXAC40-2.6-WDC	MBXAC40-2.6-WDC: alteration WDC is not printed; printed: DC (2019 US catalog p.1331)
+MBXS301.6	MBXS301.6: did you mean MBXS30-1.6?
+MBXAC30	`MBXAC30` is not a MISUMI round belt idler ordering code; write MBXAC<P.D.>-<R>, such as MBXAC30-1.6

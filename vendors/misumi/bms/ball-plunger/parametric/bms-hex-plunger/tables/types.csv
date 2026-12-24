@@ -1,0 +1,14 @@
+key,row,name,material,ball,spring,surface,sizes,page,drawn
+BMS,M,"stainless steel ball plunger, ultra light load, metal ball",304 stainless steel or equivalent,440C stainless steel,631J1 stainless steel,none printed,3|4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+BSM,M,"stainless steel ball plunger, light load, metal ball",304 stainless steel or equivalent,440C stainless steel,631J1 stainless steel,none printed,2|3|4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+BSZF,M,"stainless steel ball plunger, heavy load, metal ball",304 stainless steel or equivalent,440C stainless steel,631J1 stainless steel,none printed,2|3|4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+BSX,M,"stainless steel ball plunger, extra heavy load, metal ball",304 stainless steel or equivalent,440C stainless steel,631J1 stainless steel,none printed,3|4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+NBSS,P,"stainless steel ball plunger, ultra light load, plastic ball",304 stainless steel or equivalent,polyacetal,631J1 stainless steel,none printed,4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+NBSM,P,"stainless steel ball plunger, light load, plastic ball",304 stainless steel or equivalent,polyacetal,631J1 stainless steel,none printed,4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+NBSZ,P,"stainless steel ball plunger, heavy load, plastic ball",304 stainless steel or equivalent,polyacetal,631J1 stainless steel,none printed,4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+NBSX,P,"stainless steel ball plunger, extra heavy load, plastic ball",304 stainless steel or equivalent,polyacetal,631J1 stainless steel,none printed,4|5|6|8|10|12|16,1748,The body with its hex socket and the ball.
+BPRM,R,"ball plunger, roller type, metal ball",302HQ stainless steel,440C stainless steel,631J1 stainless steel,none printed,5|6|8|10|12|16,1748,"The body with its hex socket and the h hole (length scaled from the drawing), and the ball."
+BPRJ,R,"ball plunger, roller type, plastic ball",302HQ stainless steel,polyacetal,631J1 stainless steel,none printed,5|6|8|10|12|16,1748,"The body with its hex socket and the h hole (length scaled from the drawing), and the ball."
+BMPJ,F,"fine thread ball plunger, light load",1045 carbon steel or equivalent,52100 bearing steel,JIS SWP-B,black oxide,3|4|5|6|8,1749,The body with its hex socket and the ball.
+BMSJ,F,"fine thread ball plunger, heavy load",1045 carbon steel or equivalent,52100 bearing steel,JIS SWP-B,black oxide,3|4|5|6|8,1749,The body with its hex socket and the ball.
+BPK,K,short ball plunger,302HQ stainless steel,440C stainless steel,304 stainless steel WPB,none printed,3|4|5|6|8,1749,The body with its hex socket and the ball.

@@ -1,0 +1,18 @@
+key,value,meaning,source,page,status
+door_height,150,leg bottom face to the top of the plate,S1,2930,labelled
+door_edge,15,top of the plate to the upper hole axis,S1,2930,labelled
+door_pitch,35,upper hole axis to the lower hole axis,S1,2930,labelled
+door_leg,36,back face of the plate to the end of the leg,S1,2930,labelled
+door_stud,8,stud thread M8,S1,2930,labelled
+stud_x,20.5,"stud axis from the back face of the plate, scaled from the drawing",S1,2930,derived
+stud_len,32.1,"stud top above the bottom face of the leg, scaled from the drawing",S1,2930,derived
+trail,21.4,"wheel axle behind the stud axis, scaled from the drawing",S1,2930,derived
+wheel_w,19.9,"wheel width, scaled from the drawing",S1,2930,derived
+neck_d,18.4,"neck below the leg, diameter, scaled from the drawing",S1,2930,derived
+neck_h,6.4,"neck height, scaled from the drawing",S1,2930,derived
+race_d,32.1,"swivel race diameter, scaled from the drawing",S1,2930,derived
+race_h,4.6,"swivel race height, scaled from the drawing",S1,2930,derived
+fork_w,35,"fork width outside, scaled from the drawing",S1,2930,derived
+fork_in,25.5,"fork width inside, scaled from the drawing",S1,2930,derived
+axle_d,9.2,"axle diameter, scaled from the drawing",S1,2930,derived
+stud_pitch,1.25,"M8 coarse pitch, the standard coarse thread",S1,2930,labelled

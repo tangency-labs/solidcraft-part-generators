@@ -1,0 +1,144 @@
+format = "solidcraft-generator/2"
+id = "cbsw-support-unit"
+name = "MISUMI C-BSW and C-BUN square support units"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["C-BSW", "C-BUN", "CBSW", "CBUN"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."C-BSW6"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 6 of C-BSW"
+
+[rows."C-BSW8S"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 8S of C-BSW"
+
+[rows."C-BSW8"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 8 of C-BSW"
+
+[rows."C-BSW10S"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 10S of C-BSW"
+
+[rows."C-BSW10"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 10 of C-BSW"
+
+[rows."C-BSW12"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 12 of C-BSW"
+
+[rows."C-BSW15S"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 15S of C-BSW"
+
+[rows."C-BSW15"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 15 of C-BSW"
+
+[rows."C-BSW20"]
+source = "S1"
+page = "2019 US p.804"
+status = "needs_review"
+note = "Printed row 20 of C-BSW"
+
+[rows."C-BSW6-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 6 of C-BSW with row 6 of C-BUN"
+
+[rows."C-BSW10S-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 10S of C-BSW with row 10 of C-BUN"
+
+[rows."C-BSW10-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 10 of C-BSW with row 10 of C-BUN"
+
+[rows."C-BSW12-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 12 of C-BSW with row 12 of C-BUN"
+
+[rows."C-BSW15S-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 15S of C-BSW with row 15 of C-BUN"
+
+[rows."C-BSW15-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 15 of C-BSW with row 15 of C-BUN"
+
+[rows."C-BSW20-SET"]
+source = "S1"
+page = "2019 US pp.804-805"
+status = "needs_review"
+note = "Printed row 20 of C-BSW with row 20 of C-BUN"
+
+[rows."C-BUN6"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 6 of C-BUN"
+
+[rows."C-BUN8"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 8 of C-BUN"
+
+[rows."C-BUN10"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 10 of C-BUN"
+
+[rows."C-BUN12"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 12 of C-BUN"
+
+[rows."C-BUN15"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 15 of C-BUN"
+
+[rows."C-BUN20"]
+source = "S1"
+page = "2019 US p.805"
+status = "needs_review"
+note = "Printed row 20 of C-BUN"

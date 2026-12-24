@@ -1,0 +1,114 @@
+format = "solidcraft-generator/2"
+id = "hsca-cover"
+name = "MISUMI slot covers HSCZ, HSCM, HSCA, HSCL, HSCB, HSCV and HSCJ"
+license = "CC0-1.0"
+model = "hsca-cover.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HSCZ", "HSCM", "HSCA", "HSCAS", "HSCL", "HSCLS", "HSCB", "HSCV", "HSCJ", "HSCJF", "HSCG", "HSCGF", "HSCK", "HSCKF", "HSCD", "HSCDF", "HSCWF", "HSDP", "HSDPF"] }
+size_code = { type = "choice", values = ["5", "6", "8", "845"] }
+second = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+third = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # HSCZ6-100, HSCA5-B, HSCAS5-S-SET5, HSCJF5-R-500: second is the length of an aluminum cover, else the color
+pattern = '{part_type}{size_code}[\-{second}][\-{third}]'
+
+[[template]]    # any other size, a missing hyphen or one too many: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."Z6"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."Z8"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."Z845"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."M5"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."M6"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."M8"]
+source = "S2"
+page = "2019 US p.2904"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."A5"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."A6"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."B5"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."B6"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."B8"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."V5"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."V6"]
+source = "S1"
+page = "2019 US p.2903"
+status = "needs_review"
+note = "Printed widths, heights and wall sizes of the section; the sizes without a printed number are scaled from the same drawing"
+
+[rows."J5"]
+source = "S1"
+page = "2019 US p.2902"
+status = "needs_review"
+note = "Printed width and height of the solid rectangle"
+
+[rows."J6"]
+source = "S1"
+page = "2019 US p.2902"
+status = "needs_review"
+note = "Printed width and height of the solid rectangle"
+
+[rows."J8"]
+source = "S1"
+page = "2019 US p.2902"
+status = "needs_review"
+note = "Printed width and height of the solid rectangle"

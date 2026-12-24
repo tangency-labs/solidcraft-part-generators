@@ -1,0 +1,9 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,set_nut,alt_page,source,page,status
+HPTTS8,tee,T plate with 4 holes,low carbon steel,bright chromate plating,103,M8-15,4,M8,4,CBM,HNTT,2830,S1,2830,published
+SHPTTS8,tee,T plate with 4 holes,304 stainless steel,none printed,103,M8-15,4,M8,4,SCB,HNTTSN,2830,S1,2830,published
+HPTTD8-45,tee,wide T plate with 8 holes,low carbon steel,bright chromate plating,633,M8-15,8,M8,8,CBM,HNTT,2830,S1,2830,published
+HPTPS8,cross,cross plate with 6 holes,low carbon steel,bright chromate plating,135,M8-15,6,M8,6,CBM,HNTT,2830,S1,2830,published
+HPTBS8,angle,"bent angle, 1 hole and 1 slot",low carbon steel,bright chromate plating,83,M8-15,2,M8,2,CBM,HNTT,2830,S1,2830,published
+SHPTBS8,angle,"bent angle, 1 hole and 1 slot",304 stainless steel,none printed,83,M8-15,2,M8,2,SCB,HNTTSN,2830,S1,2830,published
+SHPTBD8-45,angle,"bent angle, 2 holes and 2 slots",304 stainless steel,none printed,234,M8-15,4,M8,4,SCB,HNTTSN,2830,S1,2830,published
+HPTGS8,brace,diagonal brace with 4 holes,low carbon steel,bright chromate plating,560,M8-15,4,M8,4,CBM,HNTT,2830,S1,2830,published

@@ -1,0 +1,31 @@
+key,block,letter,points,meaning,source,page,status
+SSEB-cap_width,SSEB,cap_width,54.36,"width of the end cap, end view",S1,614,measured
+SSEB-cap_step,SSEB,cap_step,0.61,"top face of the metal block down to the top of the end cap, end view",S1,614,measured
+SSEB-W,SSEB,W,55.17,"the printed letter W, end or side view",S1,614,measured
+SSEB-W1,SSEB,W1,24.53,"the printed letter W1, end or side view",S1,614,measured
+SSEB-W2,SSEB,W2,15.32,"the printed letter W2, end or side view",S1,614,measured
+SSEB-B,SSEB,B,40.87,"the printed letter B, end or side view",S1,614,measured
+SSEB-H,SSEB,H,26.56,"the printed letter H, end or side view",S1,614,measured
+SSEB-K,SSEB,K,20.43,"the printed letter K, end or side view",S1,614,measured
+SSEB-H1,SSEB,H1,15.32,"the printed letter H1, end or side view",S1,614,measured
+SSEB-h,SSEB,h,9.19,"the printed letter h, end or side view",S1,614,measured
+SSEBS-cap_width,SSEBS,cap_width,54.64,"width of the end cap, end view",S2,610,measured
+SSEBS-cap_step,SSEBS,cap_step,0.62,"top face of the metal block down to the top of the end cap, end view",S2,610,measured
+SSEBS-W,SSEBS,W,55.46,"the printed letter W, end or side view",S2,610,measured
+SSEBS-W1,SSEBS,W1,24.64,"the printed letter W1, end or side view",S2,610,measured
+SSEBS-W2,SSEBS,W2,15.41,"the printed letter W2, end or side view",S2,610,measured
+SSEBS-B,SSEBS,B,41.08,"the printed letter B, end or side view",S2,610,measured
+SSEBS-H,SSEBS,H,26.71,"the printed letter H, end or side view",S2,610,measured
+SSEBS-K,SSEBS,K,20.54,"the printed letter K, end or side view",S2,610,measured
+SSEBS-H1,SSEBS,H1,15.41,"the printed letter H1, end or side view",S2,610,measured
+SSEBS-h,SSEBS,h,9.24,"the printed letter h, end or side view",S2,610,measured
+SSEBM-cap_width,SSEBM,cap_width,54.70,"width of the end cap, end view",S3,618,measured
+SSEBM-cap_step,SSEBM,cap_step,0.61,"top face of the metal block down to the top of the end cap, end view",S3,618,measured
+SSEBM-W,SSEBM,W,78.14,"the printed letter W, end or side view",S3,618,measured
+SSEBM-W1,SSEBM,W1,24.68,"the printed letter W1, end or side view",S3,618,measured
+SSEBM-W2,SSEBM,W2,26.73,"the printed letter W2, end or side view",S3,618,measured
+SSEBM-B,SSEBM,B,63.74,"the printed letter B, end or side view",S3,618,measured
+SSEBM-H,SSEBM,H,26.73,"the printed letter H, end or side view",S3,618,measured
+SSEBM-K,SSEBM,K,20.56,"the printed letter K, end or side view",S3,618,measured
+SSEBM-H1,SSEBM,H1,15.43,"the printed letter H1, end or side view",S3,618,measured
+SSEBM-h,SSEBM,h,9.26,"the printed letter h, end or side view",S3,618,measured

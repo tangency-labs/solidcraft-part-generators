@@ -1,0 +1,102 @@
+id = "misumi.hajp.base-plate"
+name = "MISUMI base plates for leveling mounts and casters (HAJP, HAJPC, HAJPD and stainless types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HAJPC6060"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Base plate", "Leveling mount plate", "Caster plate", "HAJP", "HAJPC", "HAJPD"]
+keywords = ["base plate", "foot plate", "leveling mount", "leveling foot", "caster", "caster plate", "extrusion", "frame"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hajp-foot"
+generator  = "hajp-foot"
+pattern    = '^(?P<type>HAJP(?:SS)?)(?P<no>[568])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJP5", "HAJPSS8"]
+negative_examples = ["HAJP2525", "HAJPS5"]
+
+[[declares.matches]]
+id         = "hajp-foot-caster"
+generator  = "hajp-foot-caster"
+pattern    = '^(?P<type>HAJPCS?)(?P<no>2525|5|6)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPC5", "HAJPCS2525"]
+negative_examples = ["HAJPC7", "HAJPC8"]
+
+[[declares.matches]]
+id         = "hajp-foot-caster-8"
+generator  = "hajp-foot-caster-8"
+pattern    = '^(?P<type>HAJPCS?)(?P<no>8)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPC8"]
+negative_examples = ["HAJPC8-45", "HAJPC80"]
+
+[[declares.matches]]
+id         = "hajp-corner-groups"
+generator  = "hajp-corner-groups"
+pattern    = '^(?P<type>HAJPCS?)(?P<no>54040|5050)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPC54040", "HAJPCS5050"]
+negative_examples = ["HAJPC5040", "HAJPD5050"]
+
+[[declares.matches]]
+id         = "hajp-counterbored"
+generator  = "hajp-counterbored"
+pattern    = '^(?P<type>HAJPCS?)(?P<no>6060)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPC6060"]
+negative_examples = ["HAJP6060", "HAJPC606"]
+
+[[declares.matches]]
+id         = "hajp-ten-hole"
+generator  = "hajp-ten-hole"
+pattern    = '^(?P<type>HAJPCS?)(?P<no>8080|9090)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPC8080", "HAJPCS9090"]
+negative_examples = ["HAJPC4040", "HAJPD8080"]
+
+[[declares.matches]]
+id         = "hajp-diagonal"
+generator  = "hajp-diagonal"
+pattern    = '^(?P<type>HAJPDS?)(?P<no>[568])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{no}" }
+examples          = ["HAJPD5", "HAJPDS8"]
+negative_examples = ["HAJPD2525", "HAJPDSS5"]
+
+[inputs]
+part_type = { choices = ["HAJP", "HAJPSS", "HAJPC", "HAJPCS", "HAJPD", "HAJPDS"] }
+size_code = { choices = ["5", "6", "8", "2525", "54040", "5050", "6060", "8080", "9090"] }
+
+[guarantee]
+not_guaranteed = [
+  "HAJPD and HAJPDS: the page prints no angle for the slanted ends. The outline follows from the printed A, B, L1, L2 and L6, which gives 41.4 to 44.6 degrees at the short edge and 44.8 to 45.6 degrees at the long edge; the drawing shows 45 degrees.",
+  "HAJPD and HAJPDS: the distance of the four d holes from the slanted edge is not printed. It follows from L3 + L4 + L3, read as reaching from the tip to where the line of the holes meets the top edge: 8.7, 13.8 and 19.7 mm for No. 5, 6 and 8. On the drawing it measures about 10 mm for No. 5. A real plate may differ by about 1.5 mm.",
+  "HAJPD and HAJPDS: the top edge, the bottom edge, the M1 threads and the M12 thread are centered as drawn; the page prints no dimension that says so.",
+  "The threads are cosmetic, with the coarse pitch, on a tap drill of the nominal size less the pitch (appearance, approximate). p.2921 prints neither pitch nor tap drill.",
+  "HAJPC6060 and HAJPCS6060: the counterbores open at the drawn face (+Z). The page does not say which face lies against the extrusion.",
+  "Edge chamfers, corner rounds, countersinks at the threads and tolerances are not printed and not drawn.",
+  "Mass, material and surface treatment are stated as printed and never checked. The printed 1.03 kg of HAJPC8 and HAJPC5050 is one cell shared with HAJPC6060 and is too low for their larger size; the printed 0.53 kg of HAJPD5 and 2.1 kg of HAJPD8 are higher than their printed dimensions give (they would fit a 9 mm No. 5 and a 16 mm No. 8 plate; the printed T is drawn, so measure the thickness if it matters).",
+  "Not modeled: the complete units HAJPS, HAJPSSS, HCHPS, HCHPSS, HDHPS, HDHPSS, HAJCHP and HAJCHPS of p.2920 (plate with leveling mount, caster, screws and nuts)."
+]

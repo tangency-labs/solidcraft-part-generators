@@ -1,0 +1,54 @@
+HSCZ5-100	HSCZ5-100: HSCZ5 is not modeled: the page prints 4.1 for the width over the slot but draws it about 6 mm wide next to its other sizes, and that is a fit size (2019 US catalog p.2904)
+HSCA8-B	HSCA8-B: HSCA8 is not modeled: the printed heights 0.7 and 12.4 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read (2019 US catalog p.2903)
+HSCAS8-S-SET5	HSCAS8-S-SET5: HSCAS8 is not modeled: the printed heights 0.7 and 12.4 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read (2019 US catalog p.2903)
+HSCL845-S	HSCL845-S: HSCL845 is not modeled: the printed heights 0.7 and 12.9 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read (2019 US catalog p.2903)
+HSCLS8-B-SET5	HSCLS8-B-SET5: HSCLS8 is not modeled: the printed heights 0.7 and 12.4 of its drawing do not share one scale, so the unprinted heights of its clip ribs cannot be read (2019 US catalog p.2903)
+HSCV8-S	HSCV8-S: HSCV8 is not modeled: the printed heights 1 and 8 of its drawing do not share one scale, so the unprinted height of its foot cannot be read (2019 US catalog p.2903)
+HSCG6-B-12	HSCG6-B-12: HSCG is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCGF845-S-1520	HSCGF845-S-1520: HSCGF is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCK5-B-12	HSCK5-B-12: HSCK is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCKF8-S-500	HSCKF8-S-500: HSCKF is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCD6-S-12	HSCD6-S-12: HSCD is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCDF5-S-50	HSCDF5-S-50: HSCDF is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSCWF6-S-2000	HSCWF6-S-2000: HSCWF is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2905)
+HSDP5-6-12	HSDP5-6-12: HSDP is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2902)
+HSDPF8-845-1000	HSDPF8-845-1000: HSDPF is not modeled: the page prints outer sizes, but not the curves, walls and openings of the section (2019 US catalog p.2902)
+HSCZ7-100	HSCZ7-100: size 7 is not listed for HSCZ (2019 US catalog p.2904); listed: 5, 6, 8, 845
+HSCM845-100	HSCM845-100: size 845 is not listed for HSCM (2019 US catalog p.2904); listed: 5, 6, 8; HSCM8 is for the 8-45 series too
+HSCAS845-B-SET5	HSCAS845-B-SET5: size 845 is not listed for HSCAS (2019 US catalog p.2903); listed: 5, 6, 8
+HSCB845-S	HSCB845-S: size 845 is not listed for HSCB (2019 US catalog p.2903); listed: 5, 6, 8; HSCB8 is for the 8-45 series too
+HSCJ845-B-12	HSCJ845-B-12: size 845 is not listed for HSCJ (2019 US catalog p.2902); listed: 5, 6, 8; HSCJ8 is for the 8-45 series too
+HSCZ6-49	HSCZ6-49: length 49 mm is outside the printed range 50 to 2500 mm (2019 US catalog p.2904)
+HSCZ6-2501	HSCZ6-2501: length 2501 mm is outside the printed range 50 to 2500 mm (2019 US catalog p.2904)
+HSCM5-4001	HSCM5-4001: length 4001 mm is outside the printed range 50 to 4000 mm (2019 US catalog p.2904)
+HSCJF5-B-99	HSCJF5-B-99: length 99 mm is outside the printed range 100 to 3000 mm (2019 US catalog p.2902)
+HSCJF5-B-3001	HSCJF5-B-3001: length 3001 mm is outside the printed range 100 to 3000 mm (2019 US catalog p.2902)
+HSCZ6-100.5	HSCZ6-100.5: length 100.5 is not a whole number of millimeters (2019 US catalog p.2904)
+HSCM6-0100	HSCM6-0100: length 0100 is not a whole number of millimeters (2019 US catalog p.2904)
+HSCZ6-S	HSCZ6-S: length S is not a whole number of millimeters (2019 US catalog p.2904)
+HSCL5-Y	HSCL5-Y: color Y is not printed for HSCL (2019 US catalog p.2903); printed: B (black), S (light gray)
+HSCAS5-R-SET5	HSCAS5-R-SET5: color R is not printed for HSCAS (2019 US catalog p.2903); printed: B (black), S (light gray)
+HSCB5-B	HSCB5-B: color B is not printed for HSCB (2019 US catalog p.2903); printed: S (light gray)
+HSCV6-R	HSCV6-R: color R is not printed for HSCV (2019 US catalog p.2903); printed: B (black), S (light gray)
+HSCJ6-S-12	HSCJ6-S-12: color S is not printed for HSCJ (2019 US catalog p.2902); printed: B (black), R (vermilion)
+HSCA5-G	HSCA5-G: color G is not printed for HSCA (2019 US catalog p.2903); printed: B (black), S (light gray), Y (yellow), R (red)
+HSCA5-B-SET5	HSCA5-B-SET5: SET5 is not printed for HSCA, only SET100 (2019 US catalog p.2903); SET5 is HSCAS5-B-SET5
+HSCA5-Y-SET5	HSCA5-Y-SET5: SET5 is not printed for HSCA, only SET100 (2019 US catalog p.2903)
+HSCAS5-B-SET100	HSCAS5-B-SET100: SET100 is not printed for HSCAS, only SET5 (2019 US catalog p.2903); SET100 is HSCA5-B-SET100
+HSCL6-S-2000	HSCL6-S-2000: 2000 is not printed for HSCL, only SET100 (2019 US catalog p.2903)
+HSCB5-S-SET100	HSCB5-S-SET100: SET100 is not printed for HSCB (2019 US catalog p.2903); write HSCB5-S
+HSCJ6-B-500	HSCJ6-B-500: HSCJ is printed in one length, 12 m (2019 US catalog p.2902); cut to 500 mm it is HSCJF6-B-500
+HSCJ6-B-5	HSCJ6-B-5: HSCJ is printed in one length, 12 m (2019 US catalog p.2902)
+HSCJF5-R-12	HSCJF5-R-12: length 12 mm is outside the printed range 100 to 3000 mm (2019 US catalog p.2902); the 12 m length is HSCJ5-R-12
+HSCA5	HSCA5: HSCA codes are written like HSCA5-B (2019 US catalog p.2903)
+HSCJ6-12	HSCJ6-12: HSCJ codes are written like HSCJ6-B-12 (2019 US catalog p.2902)
+HSCAS5-S	HSCAS5-S: HSCAS codes are written like HSCAS5-B-SET5 (2019 US catalog p.2903)
+HSCZ6-S-100	HSCZ6-S-100: HSCZ codes are written like HSCZ6-100 (2019 US catalog p.2904)
+HSCZ6	HSCZ6: HSCZ codes are written like HSCZ6-100 (2019 US catalog p.2904)
+HSCZ6100	HSCZ6100: did you mean HSCZ6-100?
+HSCZ845100	HSCZ845100: did you mean HSCZ845-100?
+HSCA5B	HSCA5B: did you mean HSCA5-B?
+HSCA5-BSET100	HSCA5-BSET100: did you mean HSCA5-B-SET100?
+HSCAS5-SSET5	HSCAS5-SSET5: did you mean HSCAS5-S-SET5?
+HSCJ6B-12	HSCJ6B-12: did you mean HSCJ6-B-12?
+HSCJF5-R500	HSCJF5-R500: did you mean HSCJF5-R-500?

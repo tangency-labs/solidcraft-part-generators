@@ -1,0 +1,13 @@
+key,design,thread,nut,material,surface,cap,source,page,status
+PMXRB,lever,coarse,1,1045 carbon steel or equivalent,black oxide,1045 carbon steel lever,S1,2019 US p.1770,published
+PMXRM,lever,coarse,1,1045 carbon steel or equivalent,electroless nickel plating,1045 carbon steel lever,S1,2019 US p.1770,published
+PXVB,fine,fine,0,12L13 carbon steel,black oxide,nylon 6 lever cap,S1,2019 US p.1770,published
+PXVBK,fine,fine,1,12L13 carbon steel,black oxide,nylon 6 lever cap,S1,2019 US p.1770,published
+SPXVB,fine,fine,0,303 stainless steel,none printed,nylon 6 lever cap,S1,2019 US p.1770,published
+SPXVBK,fine,fine,1,303 stainless steel,none printed,nylon 6 lever cap,S1,2019 US p.1770,published
+PMXSR,switch,coarse,1,1018 carbon steel or equivalent,black oxide,1045 carbon steel lever,S1,2019 US p.1771,published
+PXSR,switch,fine,1,1018 carbon steel or equivalent,black oxide,1045 carbon steel lever,S1,2019 US p.1771,published
+PMXPB,push,coarse,1,1045 carbon steel or equivalent,black oxide,nylon 6 button,S1,2019 US p.1771,published
+PMXPM,push,coarse,1,1045 carbon steel or equivalent,electroless nickel plating,nylon 6 button,S1,2019 US p.1771,published
+PXSP,plate,none,0,1045 carbon steel or equivalent,black oxide,polyacetal knob,S1,2019 US p.1771,published
+PXSPL,plate,none,0,1045 carbon steel or equivalent,black oxide,polyacetal knob,S1,2019 US p.1771,published

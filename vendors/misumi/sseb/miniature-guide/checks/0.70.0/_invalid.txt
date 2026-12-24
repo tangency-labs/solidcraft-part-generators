@@ -1,0 +1,54 @@
+SEB10-275	SEB: carbon steel type that the newest file of p.614 no longer prints (2019 US catalog p.614); the same dimensions in stainless steel: SSEB10-275
+SEBSZ13-95	SEBSZ: carbon steel type that the newest file of p.610 no longer prints (2019 US catalog p.610); the same dimensions in stainless steel: SSEBSZ13-95
+SE2BML16-450-MC	SE2BML: carbon steel type that the newest file of p.618 no longer prints (2019 US catalog p.618); the same dimensions in stainless steel: SSE2BML16-450-MC
+SE2BL10-75	SE2BL: carbon steel type of the first file of p.614; the newest file still prints SE2BL once, in the place of SSEBV (2019 US catalog p.614); the same dimensions in stainless steel: SSE2BL10-75
+SEB9-55	SEB: carbon steel type that the newest file of p.614 no longer prints (2019 US catalog p.614); the same dimensions in stainless steel: SSEB
+RSEB16-270	RSEB: type with low temperature black chrome plating, not modeled (2019 US catalog p.609); the same dimensions in stainless steel without plating: SSEB16-270
+RSE2BL10-75	RSE2BL: type with low temperature black chrome plating, not modeled (2019 US catalog p.609); the same dimensions in stainless steel without plating: SSE2BL10-75
+SSEBSV10-75	SSEBSV10-75: the precision grade V is printed for the standard blocks only (2019 US catalog p.610); the high grade type is SSEBS; order SSEBS10-75
+SSE2BMLV13-121	SSE2BMLV13-121: the precision grade V is printed for the standard blocks only (2019 US catalog p.618); the high grade type is SSE2BML; order SSE2BML13-121
+SSEB9-55	SSEB9-55: H 9 is not printed for the standard blocks (2019 US catalog p.614); printed: 6, 8, 10, 13, 16, 20
+SSEBS6-40	SSEBS6-40: H 6 is not printed for the short blocks (2019 US catalog p.610); printed: 8, 10, 13, 16
+SSEBM6-40	SSEBM6-40: H 6 is not printed for the wide blocks (2019 US catalog p.618); printed: 8, 10, 13, 16, 20
+SSEBS20-160	SSEBS20-160: H 20 is not printed for the short blocks (2019 US catalog p.610); printed: 8, 10, 13, 16
+SSEBV6-40	SSEBV6-40: H 6 is printed for the high grade types only (2019 US catalog p.614); the high grade type is SSEB
+SSE2BLZ6-70	SSE2BLZ6-70: H 6 is printed for the high grade types only (2019 US catalog p.614); the high grade type is SSE2BL
+SSEB-MX6-40	SSEB-MX6-40: the lubrication unit MX is not printed for the standard blocks of H 6 (2019 US catalog p.614); without it: SSEB6-40
+SSEB-MX8-55	SSEB-MX8-55: the lubrication unit MX is not printed for the standard blocks of H 8 (2019 US catalog p.614); without it: SSEB8-55
+SSEBS-MX8-55	SSEBS-MX8-55: the lubrication unit MX is not printed for the short blocks of H 8 (2019 US catalog p.610); without it: SSEBS8-55
+SSEBM-MX10-75	SSEBM-MX10-75: the lubrication unit MX is not printed for the wide blocks of H 10 (2019 US catalog p.618); without it: SSEBM10-75
+SSEB-MX10L-275	SSEB-MX10L-275: the greases L, G are not offered with the lubrication unit MX (2019 US catalog p.608)
+SSEBS-MX13G-95	SSEBS-MX13G-95: the greases L, G are not offered with the lubrication unit MX (2019 US catalog p.608)
+SSEB-MX10-81	SSEB-MX10-81: L 81 mm is not a selectable length: 35 to 355 mm in steps of the hole pitch 20 mm (2019 US catalog p.614); order SSEBL-MX10-81
+SSEB10H-75	SSEB10H-75: grease H is not printed; printed: L, G (2019 US catalog p.608)
+SSEB10-75.5	SSEB10-75.5: L 75.5 is not a whole number of mm (2019 US catalog p.608)
+SSEB10-15	SSEB10-15: L 15 mm is outside the printed range 35 to 355 mm for H 10 with 1 block (2019 US catalog p.614)
+SSEBZ8-145	SSEBZ8-145: L 145 mm is outside the printed range 40 to 130 mm for H 8 with 1 block (2019 US catalog p.614)
+SSEBL8-145	SSEBL8-145: L 145 mm is outside the printed range 40 to 130 mm for H 8 with 1 block (2019 US catalog p.614); order SSEB8-145
+SSEBS8-145	SSEBS8-145: L 145 mm is outside the printed range 40 to 130 mm for H 8 with 1 block (2019 US catalog p.610)
+SSEB8-280	SSEB8-280: L 280 mm is outside the printed range 40 to 265 mm for H 8 with 1 block (2019 US catalog p.614)
+SSEB10-375	SSEB10-375: L 375 mm is outside the printed range 35 to 355 mm for H 10 with 1 block (2019 US catalog p.614)
+SSEB13-745	SSEB13-745: L 745 mm is outside the printed range 45 to 720 mm for H 13 with 1 block (2019 US catalog p.614)
+SSE2B10-55	SSE2B10-55: L 55 mm is outside the printed range 75 to 355 mm for H 10 with 2 blocks (2019 US catalog p.614)
+SSE2BM10-75	SSE2BM10-75: L 75 mm is outside the printed range 95 to 275 mm for H 10 with 2 blocks (2019 US catalog p.618)
+SSEB10-60	SSEB10-60: L 60 mm is not a selectable length: 35 to 355 mm in steps of the hole pitch 20 mm (2019 US catalog p.614); order SSEBL10-60
+SSEB6-26	SSEB6-26: L 26 mm is not a selectable length: 25 to 100 mm in steps of the hole pitch 15 mm (2019 US catalog p.614)
+SSEBL6-26	SSEBL6-26: L 26 mm is not in the table of rails cut to length (2019 US catalog p.608)
+SSEBL6-25	SSEBL6-25: L 25 mm is not in the table of rails cut to length (2019 US catalog p.608); order SSEB6-25
+SSEBL8-130	SSEBL8-130: L 130 mm is not in the table of rails cut to length (2019 US catalog p.608); order SSEB8-130
+SSEBS10-120-B3	SSEBS10-120-B3: L 120 mm is not a selectable length: 95 to 275 mm in steps of the hole pitch 20 mm (2019 US catalog p.611); order SSEBSL10-120-B3
+SSEB10-75-WC	SSEB10-75-WC: alteration WC is not modeled: 2 rails matched in height, ordered in quantities of 2 (2019 US catalog p.615)
+SSEBS10-75-WC	SSEBS10-75-WC: alteration WC is not printed; printed: MC, RLC, LLC, B3, B4 (2019 US catalog p.611)
+SSEBM10-75-XX	SSEBM10-75-XX: alteration XX is not printed; printed: MC, RLC, LLC, B3, B4 (2019 US catalog p.619)
+SSEBL10-75-LLC	SSEBL10-75-LLC: LLC is printed for the selectable lengths only (2019 US catalog p.615); the selectable type is SSEB
+SSEB8-55-RLC	SSEB8-55-RLC: RLC is not printed for H 8 (2019 US catalog p.615)
+SSEBM20-160-LLC	SSEBM20-160-LLC: LLC is not printed for H 20 (2019 US catalog p.619)
+SSEB10-35-LLC	SSEB10-35-LLC: LLC is not applicable to L 35 of H 10 (2019 US catalog p.615)
+SSEBS13-45-RLC	SSEBS13-45-RLC: RLC is not applicable to L 45 of H 13 (2019 US catalog p.611)
+SSE2B10-215-B3	SSE2B10-215-B3: B3 is printed for the 1-block types only (2019 US catalog p.615)
+SSEB6-100-B4	SSEB6-100-B4: B4 is not printed for H 6 (2019 US catalog p.615)
+SSEB10-95-B3	SSEB10-95-B3: L 95 mm is outside the printed range 115 to 355 mm for H 10 with 3 blocks (2019 US catalog p.615)
+SSEBM8-100-B4	SSEBM8-100-B4: L 100 mm is outside the printed range 115 to 130 mm for H 8 with 4 blocks (2019 US catalog p.619)
+SSEB10275	SSEB10275: did you mean SSEB10-275?
+SSEB-L10-56	SSEB-L10-56: did you mean SSEBL10-56?
+SSEBM10-275B3	SSEBM10-275B3: did you mean SSEBM10-275-B3?
