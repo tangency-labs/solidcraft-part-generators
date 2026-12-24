@@ -1543,3 +1543,16 @@ Refused: every other number.
 
 Refused: 215 to 218, 225 to 228, 221, 222, 366, 367, 406, 407, 411 and 412, which are printed without a size the solid needs (the refusal names it), and every
 number the pages do not print.
+
+## misumi.alb.l-wide-block
+
+`ALB{specification}`, for example `ALB110M`; the pages write `ALB 110M`. Source: MISUMI FA catalog 2019 US, pp.1892 to 1894.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ALB | p.1892 |
+| specification, three holes | 100M to 103M, 570M to 573M | p.1892 tables |
+| specification, four holes, standard | 115M, 116M, 415M, 416M, 531M, 532M | p.1893 tables |
+| specification, four holes, opposite | 110M to 113M, 410M to 413M, 521M to 524M | p.1894 tables |
+
+Refused: the inch blocks 100 to 103, 110 to 113, 115 and 116 (the refusal names the metric block). Other ALB numbers are not read.
