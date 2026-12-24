@@ -1,6 +1,6 @@
 """Spec check of an inserted rubber foot against MISUMI 2019 US p.1537, read from data/ (never the design's tables).
 
-The axis is X. x = 0 is the narrow end D1, where the large hole d1 opens; the wide end D, which goes against the equipment, is at x = H.
+The axis is X. x = 0 is the narrow end, where the large hole d1 opens; the wide end D, which goes against the equipment, is at x = H.
 """
 import math
 
@@ -55,10 +55,16 @@ def evaluate(part, measurement, faces, edges):
         rows.eq("D and D1 are equal: straight outside from end to end", places(0, part.H), found.get(round(part.D, 3)), src)
     else:
         rows.eq("D at the wide end x = H", places(part.H), found.get(round(part.D, 3)), src)
-        rows.eq("D1 at the narrow end x = 0", places(0), found.get(round(part.D1, 3)), src)
-    rows.eq("d1 large hole, h deep from the narrow end", places(0, part.h), found.get(round(part.d1, 3)), src)
-    rows.eq("d hole from h to the wide end", places(part.h, part.H), found.get(round(part.d, 3)), src)
+        faces_d = [d for d, at in found.items() if at == places(0) and d > part.d1 + TOL]
+        at_edge = faces_d[0] + (part.D - faces_d[0]) * part.edge_x / part.H if len(faces_d) == 1 else None
+        rows.num("D1 on the slanted side, where the rounded edge starts", part.D1, at_edge, TOL, src)
+    floor = part.h - part.washer_t
+    rows.eq("d1 large hole from the narrow end to " + ("the near side of the washer" if part.washer_t else "h"), places(0, floor), found.get(round(part.d1, 3)), src)
+    rows.eq("d hole from there to the wide end", places(floor, part.H), found.get(round(part.d, 3)), src)
     rows.eq("cylinders: d, d1" + (" and the outside" if straight else ""), places(part.d, part.d1, *([part.D] if straight else [])), cylinders(faces), src)
+    for name, value in (("place of D1 from the narrow face", part.edge_x), ("thickness of the washer inside h", part.washer_t)):
+        if value:
+            rows.rows.append((GAP, name, f"{value:g}", "-", "", src, "not printed; scaled from the section drawing, rounded down to 0.1 mm; never checked"))
     for name, why in (("rounded edge at the narrow end", "drawn without a size; left out"),
                       ("collar" if part.type == "ECRKC" else "washer", "flange and wall drawn without a size; not a separate body")):
         rows.rows.append((GAP, name, "not printed", "-", "", src, why + "; never checked"))

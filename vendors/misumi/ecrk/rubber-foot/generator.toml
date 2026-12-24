@@ -42,6 +42,7 @@ size = { choices = ["10", "15", "16", "18", "20", "24", "26", "30", "3225", "352
 [guarantee]
 not_guaranteed = [
   "The collar of ECRKC and the washer of ECRK are drawn without a size for their flange and wall, so they are not a separate body: the bore d goes straight through the rubber.",
-  "The rounded edge at the narrow end is drawn without a size and left out. The outside is a straight cone from D to D1, D1 at the narrow face; the page does not say where along the rounded edge D1 is measured.",
+  "The rounded edge at the narrow end is drawn without a size and left out. The outside is one straight cone through D at the wide end and D1 where the rounded edge starts, carried on to the narrow face. How far behind the face that is, is not printed: it is scaled from the drawing and rounded down to 0.1 mm.",
+  "ECRK 15 to 3225: h ends at the far side of the washer, so the large hole stops one washer thickness before h. That thickness is not printed: it is scaled from the drawing and rounded down to 0.1 mm.",
   "No tolerances are printed, only that d is on the plus side; every size is drawn at its nominal value. The material and the allowable load are stated and never checked."
 ]
