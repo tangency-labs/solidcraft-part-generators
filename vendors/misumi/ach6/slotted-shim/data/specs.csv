@@ -1,0 +1,5 @@
+key,spec,A,finish,pack_quantity,source,page,status
+ACH602,602,0.25,none,2,S1,1899,published
+ACH605,605,0.50,yellow zinc dichromate,3,S1,1899,published
+ACH610,610,1.00,black oxide,1,S1,1899,published
+ACH620,620,2.00,none,1,S1,1899,published

@@ -1,0 +1,49 @@
+# Every specification number whose solid is printed completely, pp.1924 to 1926.
+ANL-060
+ANL-061
+ANL-062
+ANL-063
+ANL-064
+ANL-065
+ANL-066
+ANL-067
+ANL-100
+ANL-101
+ANL-102
+ANL-103
+ANL-104
+ANL-105
+ANL-106
+ANL-107
+ANL-211
+ANL-212
+ANL-311
+ANL-312
+ANL-364
+ANL-365
+ANL-404
+ANL-405
+
+# Printed, refused because a size of the solid is missing.
+!ANL-215  # ANL-215: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-216  # ANL-216: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-217  # ANL-217: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-218  # ANL-218: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-221  # ANL-221: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-222  # ANL-222: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-225  # ANL-225: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-226  # ANL-226: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-227  # ANL-227: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-228  # ANL-228: not made: the upright leg starts at 25.0, over the dowel hole at 30.000, and the page prints no depth for that hole (2019 US catalog p.1924)
+!ANL-366  # ANL-366: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-367  # ANL-367: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-406  # ANL-406: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-407  # ANL-407: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-411  # ANL-411: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+!ANL-412  # ANL-412: not made: the page prints no height for the short leg (2019 US catalog p.1925)
+
+# Refused, with the words both readers give.
+!ANL-60  # ANL-60: specification 60 is not printed (2019 US catalog pp.1924-1926); did you mean ANL-060?
+!ANL-068  # ANL-068: specification 068 is not printed (2019 US catalog pp.1924-1926)
+!ANL-213  # ANL-213: specification 213 is not printed (2019 US catalog pp.1924-1926)
+!ANL-1O4  # `ANL-1O4` is not a MISUMI ANL NC block ordering code

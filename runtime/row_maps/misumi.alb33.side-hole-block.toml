@@ -1,0 +1,61 @@
+# One configuration row per hole count and pair of selection holes. W, T, A, B and the dowel holes come from the code reader.
+
+[[rows]]
+designs = ["alb33-hs-block"]
+match = "(?P<n>[34])-(?P<base>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
+data = "holes.csv"
+key = "{key}"
+find = "{n}"
+codes = ["ALB{n}{n}HS25-T15-A100-B100-{base}-D8F-{up}-DA8H"]
+[rows.join.low]
+data = "selection.csv"
+key = "{key}"
+find = "{base}"
+[rows.join.high]
+data = "selection.csv"
+key = "{key}"
+find = "{up}"
+[rows.values]
+top = "top"
+base_sel_d = "low.diameter"
+up_sel_d = "high.diameter"
+"suppress:BaseSelection2" = "n != 4"
+"suppress:UpSelection2" = "n != 4"
+"suppress:BaseM10First" = "low.thread != 'M10'"
+"suppress:BaseM10Second" = "low.thread != 'M10' or n != 4"
+"suppress:BaseM8First" = "low.thread != 'M8'"
+"suppress:BaseM8Second" = "low.thread != 'M8' or n != 4"
+"suppress:UpM10First" = "high.thread != 'M10'"
+"suppress:UpM10Second" = "high.thread != 'M10' or n != 4"
+"suppress:UpM8First" = "high.thread != 'M8'"
+"suppress:UpM8Second" = "high.thread != 'M8' or n != 4"
+
+[[rows]]
+designs = ["alb33-vs-block"]
+match = "(?P<n>[34])-(?P<base>[MN][0-9]+)-(?P<up>[MN]A[0-9]+)"
+data = "holes.csv"
+key = "{key}"
+find = "{n}"
+codes = ["ALB{n}{n}VS25-T15-A100-B100-{base}-D8F-{up}-DA8H"]
+[rows.join.low]
+data = "selection.csv"
+key = "{key}"
+find = "{base}"
+[rows.join.high]
+data = "selection.csv"
+key = "{key}"
+find = "{up}"
+[rows.values]
+top = "top"
+base_sel_d = "low.diameter"
+up_sel_d = "high.diameter"
+"suppress:BaseSelection2" = "n != 4"
+"suppress:UpSelection2" = "n != 4"
+"suppress:BaseM10First" = "low.thread != 'M10'"
+"suppress:BaseM10Second" = "low.thread != 'M10' or n != 4"
+"suppress:BaseM8First" = "low.thread != 'M8'"
+"suppress:BaseM8Second" = "low.thread != 'M8' or n != 4"
+"suppress:UpM10First" = "high.thread != 'M10'"
+"suppress:UpM10Second" = "high.thread != 'M10' or n != 4"
+"suppress:UpM8First" = "high.thread != 'M8'"
+"suppress:UpM8Second" = "high.thread != 'M8' or n != 4"

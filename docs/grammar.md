@@ -2508,3 +2508,107 @@ Refused: any other B, D, L or W (the refusal names the printed list or range), a
 | tapped | M 3: D 10 to 20, M 4: D 10 to 32, M 5: D 12 to 32 mm; L 3 to 30 mm | p.1634 |
 
 P, D, L and B in 0.1 mm steps. Refused: any other value; the refusal names the printed list or range.
+## misumi.ani.nc-block
+
+`ANI-{specification}`, for example `ANI-084`. Source: MISUMI FA catalog 2019 US, pp.1922 and 1923.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANI | p.1922 |
+| specification, 3 holes | 080 to 083, 120 to 123 (25 series); 206 to 209, 216 to 219 (20 series) | p.1922 table |
+| specification, 4 holes | 084 to 087, 126 to 129 (25 series); 201 to 204, 211 to 214, 384 to 387, 426 to 429 (20 series) | p.1923 table |
+
+Refused: every other number. `ANI-80` is answered with `ANI-080`.
+
+## misumi.anr.nc-block
+
+`ANR-{specification}`, for example `ANR-140`. Source: MISUMI FA catalog 2019 US, pp.1927 to 1930.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANR | p.1927 |
+| specification, holes through the thickness | 130 to 137, 600 to 607 (three holes); 140 to 147, 301 to 308, 440 to 447 (four holes) | pp.1927 and 1929 tables |
+| specification, side holes | 230 to 233, 320 to 323 (three holes); 240 to 243, 311 to 314, 540 to 543 (four holes) | pp.1928 and 1930 tables |
+
+Refused: every other number.
+
+## misumi.anl.nc-block
+
+`ANL-{specification}`, for example `ANL-104`. Source: MISUMI FA catalog 2019 US, pp.1924 to 1926.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANL | p.1924 |
+| specification, holes through the short leg | 060 to 063, 100 to 103 (three holes); 066, 067, 106, 107 (four holes) | pp.1924 and 1925 tables |
+| specification, one hole under the upright leg | 064, 065, 104, 105, 211, 212, 311, 312, 364, 365, 404, 405 | p.1926 table |
+
+Refused: 215 to 218, 225 to 228, 221, 222, 366, 367, 406, 407, 411 and 412, which are printed without a size the solid needs (the refusal names it), and every
+number the pages do not print.
+
+## misumi.alb.l-wide-block
+
+`ALB{specification}`, for example `ALB110M`; the pages write `ALB 110M`. Source: MISUMI FA catalog 2019 US, pp.1892 to 1894.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ALB | p.1892 |
+| specification, three holes | 100M to 103M, 570M to 573M | p.1892 tables |
+| specification, four holes, standard | 115M, 116M, 415M, 416M, 531M, 532M | p.1893 tables |
+| specification, four holes, opposite | 110M to 113M, 410M to 413M, 521M to 524M | p.1894 tables |
+
+Refused: the inch blocks 100 to 103, 110 to 113, 115 and 116 (the refusal names the metric block). Other ALB numbers are not read.
+
+## misumi.alb33.side-hole-block
+
+`{type}{W}-T{T}-A{A}-B{B}-{hole}-{dowel}-{hole A}-{dowel A}`, for example `SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F`. Source: MISUMI FA catalog 2019 US, pp.1895 to 1898.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | A-36 steel: ALB33HS, ALB33VS, ALB44HS, ALB44VS; 303/304 stainless steel: SALB33HS, SALB33VS, SALB44HS, SALB44VS | pp.1895 to 1898 type tables |
+| W | 20, 25 | configurable tables |
+| T | 10 to 20, 1 mm steps | configurable tables |
+| A | 65 to 120 (33 types), 80 to 120 (44 types), 1 mm steps | configurable tables |
+| B | 33HS 50 to 120; 33VS and 44HS 65 to 120; 44VS 80 to 120, or 85 to 120 with N9 or N11; 1 mm steps | configurable tables, footnote of p.1898 |
+| hole, dowel (base) | N9, N11, M8, M10; D6F, D6H, D8F, D8H | Selection (1) |
+| hole A, dowel A (upright leg) | NA9, NA11, MA8, MA10; DA6F, DA6H, DA8F, DA8H | Selection (2) |
+
+Refused: B 50 of the 33VS types and B 65 of the 44VS types (printed, but the last base hole would lie under the upright leg without a printed depth), and every
+size or selection the pages do not print.
+
+## misumi.arl.rough-locator
+
+`ARL-{specification}`, for example `ARL-075R` or `ARL-151RH`. Source: MISUMI FA catalog 2019 US, pp.1932, 1935 and 1936.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ARL | p.1932 |
+| specification, L bent toward the foot | 075R to 250R and 076R to 251R in steps of 25 | p.1932 table |
+| specification, L bent away from the foot | 075L to 250L and 076L to 251L in steps of 25 | p.1935 table |
+| specification, straight | 145, 170, 195, 220, 245, 270, 298, 320 and 146, 171, 196, 221, 246, 271, 299, 321 | p.1936 table |
+| H at the end | case hardened, with every number above | the same tables |
+
+Refused: the locators with a resin guide (P, LP and RP numbers of pp.1931, 1933 and 1934, not completely dimensioned) and every number the pages do not
+print. `ARL-75R`, `ARL-075` and `ARL-295` are answered with the printed numbers.
+
+## misumi.ach6.slotted-shim
+
+`ACH{specification}`, for example `ACH610`. Source: MISUMI FA catalog 2019 US, p.1899.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ACH | p.1899 |
+| specification | 602 (0.25 mm), 605 (0.50 mm), 610 (1.00 mm), 620 (2.00 mm) | p.1899 table |
+
+Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the pieces) and every number the page does not print.
+
+## misumi.hpsc.sensor-cam
+
+`{type}{D}-{P}`, with `-{Z}` for HPSCZ and HPSCWZ, for example `HPSC40-6.35` or `HPSCZ50-9.5-180`. Source: MISUMI FA catalog 2019 US, p.2168.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HPSCN, HPSCWN (solid), HPSC, HPSCW (slit), HPSCZ, HPSCWZ (open sector) | p.2168 type table |
+| D, P | 28: 5, 6, 8. 32: 3, 4, 5, 6, 6.35, 8. 40: 3, 4, 5, 6, 6.35, 8, 9.5, 10, 12. 45: 5, 6, 8, 10, 12, 15. 50: 4, 5, 6, 6.35, 8, 9.5, 10, 12, 15. 60: 6, 6.35, 8, 9.5, 10, 12, 15 | p.2168 size table |
+| Z | 10 to 350 in whole degrees, HPSCZ and HPSCWZ only | p.2168 size table |
+
+Refused: the alterations SC, PC and NC, an angle on the other types, and every size the page does not print.

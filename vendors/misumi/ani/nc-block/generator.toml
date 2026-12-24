@@ -1,0 +1,37 @@
+id = "misumi.ani.nc-block"
+name = "MISUMI I-shaped NC blocks (ANI)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ANI-084"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["NC block", "I-shaped NC block", "Locator block", "ANI"]
+keywords = ["nc block", "locator block", "tooling block", "fixture", "naams", "dowel block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "ani-nc-block"
+generator  = "ani-nc-block"
+pattern    = '^(?P<type>ANI)-?(?P<spec>[0-9]{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ANI-080", "ANI-427"]
+negative_examples = ["ANI-80", "ANR-130", "ANI-0800"]
+
+[inputs]
+part_type = { choices = ["ANI"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the dowel holes (8F7 +0.013 to +0.028, 6F7 +0.010 to +0.022) leave out the nominal size, so every dowel hole is drawn at the middle of its limits.",
+  "The threads are cosmetic, on a tap drill of 8.5 mm (M10) or 6.8 mm (M8). The page prints the thread and its pitch, not the tap drill.",
+  "Hole chamfers, edge breaks and the part number marking are not dimensioned and not drawn.",
+  "The general tolerances, surface roughness, material and coating are stated as printed or left out and never checked. The page prints no weight."
+]

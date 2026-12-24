@@ -1,0 +1,204 @@
+format = "solidcraft-generator/2"
+id = "alb33-vs-block"
+name = "MISUMI ALB33VS and ALB44VS configurable L blocks"
+license = "CC0-1.0"
+model = "alb33-vs-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ALB33VS", "SALB33VS", "ALB44VS", "SALB44VS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."3-N9-NA9"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N9-NA11"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N9-MA8"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N9-MA10"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N11-NA9"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N11-NA11"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N11-MA8"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-N11-MA10"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M8-NA9"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M8-NA11"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M8-MA8"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M8-MA10"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M10-NA9"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M10-NA11"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M10-MA8"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."3-M10-MA10"]
+source = "S2"
+page = "2019 US p.1896"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N9-NA9"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N9-NA11"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N9-MA8"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N9-MA10"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N11-NA9"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N11-NA11"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N11-MA8"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-N11-MA10"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M8-NA9"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M8-NA11"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M8-MA8"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M8-MA10"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M10-NA9"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M10-NA11"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M10-MA8"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"
+
+[rows."4-M10-MA10"]
+source = "S3"
+page = "2019 US p.1898"
+status = "needs_review"
+note = "Printed hole places and selection; W, T, A, B and the dowel holes follow the code; the tap drill is not printed"

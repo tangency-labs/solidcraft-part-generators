@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+arm,35.0,"along the bent end, from the start of the bend at its inner face to the end face",S2;S3;S4,1932 and 1935-1936,labelled
+angle,60.0,"bent end to the horizontal, degrees",S2;S3;S4,1932 and 1935-1936,labelled
+bend_r,25.0,inner radius of the bend; its center lies at the upper end of A,S2;S3;S4,1932 and 1935-1936,labelled
+foot_r,10.0,inner radius between the upright and the foot,S2;S3,1932 and 1935,labelled
+foot,100,inner face of the upright to the end of the foot,S2;S3,1932 and 1935,labelled
+slot,60.0,"slot S x 60.0, read as the distance of its two end radius centers, as drawn",S2;S3;S4,1932 and 1935-1936,labelled
+slot_middle,45.0,"middle of the slot to the end of the foot, or to the lower end of the straight locator",S2;S3;S4,1932 and 1935-1936,labelled

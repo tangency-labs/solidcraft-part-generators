@@ -1,0 +1,90 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "030844ff9e14861c9e9670339cd9de4f38d100e2a4b9a5866bda59e47e36fb77"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, Rough Locator - L-Shape Inside with resin guide"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1930.pdf"
+pages = "1931 (right page of the PDF), only for the numbers that are refused; no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "c0d17b35dc2400ecb5ea8dbcd11ee60777be0ef5ba5d8a1a19a0e7de2485826c"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, Rough Locator - L-Shape Inside; I-Shape with resin guide"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1932.pdf"
+pages = "1932 (left page) and 1933 (right page, only for the numbers that are refused); no later edition is published"
+
+[[source]]
+id = "S3"
+sha256 = "f3e476aff95bc505846ee2e311340eee0001a90df9e7231ca1ea7ece89959616"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, Rough Locator - L-Shape Outside"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1934.pdf"
+pages = "1934 (left page, only for the numbers that are refused) and 1935 (right page); no later edition is published"
+
+[[source]]
+id = "S4"
+sha256 = "2b0f9db5d25e9f5b5c0a14dd1bb2a9e6f4e939022235350611e0407af40e0e38"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, Rough Locator - I-Shape"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1936.pdf"
+pages = "1936 (left page); no later edition is published"
+
+[[dimension]]
+id = 1
+item = "The 96 specifications with shape, size, A and case hardening"
+value = ""
+source = ["S2", "S3", "S4"]
+source_text = "printed table"
+page = "1932, 1935 and 1936 tables"
+status = "published"
+note = "data/specs.csv; p.1936 prints 298 and 299 under A 295.0"
+
+[[dimension]]
+id = 2
+item = "The 24 specifications with a resin guide that are refused"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table and drawing"
+page = "1931, 1933 and 1934"
+status = "published"
+note = "data/refused.csv; the countersinks and the wear plate are not completely dimensioned"
+
+[[dimension]]
+id = 3
+item = "T, W and S of the two bar sizes"
+value = ""
+source = ["S2", "S3", "S4"]
+source_text = "printed table"
+page = "1932, 1935 and 1936 tables"
+status = "published"
+note = "data/sizes.csv; T and S are limits, drawn at the middle"
+
+[[dimension]]
+id = 4
+item = "Bent end 35.0 at 60.0 degrees, R25.0; foot 100 with R10.0"
+value = ""
+source = ["S2", "S3", "S4"]
+source_text = "drawing label"
+page = "1932, 1935 and 1936 front views"
+status = "labelled"
+note = "data/drawing.csv; A ends at the center of R25.0; it starts at the top of the foot on p.1932 and at its bottom on p.1935"
+
+[[dimension]]
+id = 5
+item = "Slot S x 60.0, its middle 45.0 from the end, W/2 from the edge"
+value = ""
+source = ["S2", "S3", "S4"]
+source_text = "drawing label"
+page = "1932, 1935 and 1936 top or side views"
+status = "labelled"
+note = "data/drawing.csv; 60.0 is read between the centers of the slot ends, where the drawings show it to scale"
+
+[[dimension]]
+id = 6
+item = "Material A-36 steel; H: case hardened 58-62 Rc, 1.0-1.5 mm deep"
+value = ""
+source = ["S2", "S3", "S4"]
+source_text = "printed table"
+page = "1932, 1935 and 1936 material tables"
+status = "published"
+note = "data/finishes.csv"

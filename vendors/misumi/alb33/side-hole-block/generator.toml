@@ -1,0 +1,49 @@
+id = "misumi.alb33.side-hole-block"
+name = "MISUMI configurable L blocks with side holes (ALB33, ALB44)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ALB44HS25-T17-A80-B100-M10-D8F-MA8-DA8F"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["L block", "Configurable L block", "Locator block", "ALB33", "ALB44"]
+keywords = ["l block", "locator block", "tooling block", "fixture", "naams", "dowel block", "side hole block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "alb33-hs-block"
+generator  = "alb33-hs-block"
+pattern    = '^(?P<type>S?ALB(?:33|44)HS)(?P<rest>(?:20|25)-T[12][0-9]-A[0-9]{2,3}-B[0-9]{2,3}-[MN][0-9]{1,2}-D[68][FH]-[MN]A[0-9]{1,2}-DA[68][FH])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F", "ALB44HS25-T17-A80-B100-M10-D8F-MA8-DA8F"]
+negative_examples = ["SALB33VS25-T17-A74-B65-M8-D8F-MA8-DA8F", "ALB33HS25", "ALB110M"]
+
+[[declares.matches]]
+id         = "alb33-vs-block"
+generator  = "alb33-vs-block"
+pattern    = '^(?P<type>S?ALB(?:33|44)VS)(?P<rest>(?:20|25)-T[12][0-9]-A[0-9]{2,3}-B[0-9]{2,3}-[MN][0-9]{1,2}-D[68][FH]-[MN]A[0-9]{1,2}-DA[68][FH])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SALB33VS25-T17-A74-B65-M8-D8F-MA8-DA8F"]
+negative_examples = ["SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F", "ALB44VS25-T17-A80-B90"]
+
+[inputs]
+part_type = { choices = ["ALB33HS", "SALB33HS", "ALB33VS", "SALB33VS", "ALB44HS", "SALB44HS", "ALB44VS", "SALB44VS"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the dowel holes are 6F7 +0.010 to +0.022, 6H6 0 to +0.008, 8F7 +0.013 to +0.028 and 8H6 0 to +0.009; every dowel hole is drawn at the middle of its limits.",
+  "The threads are cosmetic, on a tap drill of 8.5 mm (M10) or 6.8 mm (M8). The pages print the thread and its pitch, not the tap drill.",
+  "ALB33VS and SALB33VS with B 50, ALB44VS and SALB44VS with B 65: the pages print these lengths, but the last hole of the base would then lie under the upright leg, and neither its depth nor its shape there is printed. These codes are refused, among them the printed example SALB44VS25-T17-A80-B65-M10-D8F-MA8-DA8F.",
+  "ALB44 types: the page counts the base holes from the second dowel hole, 40.0 from the toe. A selection hole at 55 from the toe, beyond it, is part of the row.",
+  "The inner corner is printed as R 0.50 max. and drawn sharp. Hole chamfers and edge breaks are not dimensioned and not drawn.",
+  "The general tolerances, surface roughness, material and coating are stated as printed or left out and never checked. The pages print no weight."
+]

@@ -1,0 +1,59 @@
+id = "misumi.arl.rough-locator"
+name = "MISUMI rough locators (ARL), L-shaped and straight"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ARL-100R"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Rough locator", "Bent locator", "Locator bracket", "ARL"]
+keywords = ["rough locator", "locator", "part guide", "tooling", "fixture", "naams", "slotted bracket"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "arl-inside-locator"
+generator  = "arl-inside-locator"
+pattern    = '^(?P<type>ARL)-?(?P<spec>[0-9]{3}RH?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ARL-075R", "ARL-151RH"]
+negative_examples = ["ARL-075L", "ARL-075RP"]
+
+[[declares.matches]]
+id         = "arl-outside-locator"
+generator  = "arl-outside-locator"
+pattern    = '^(?P<type>ARL)-?(?P<spec>[0-9]{3}LH?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ARL-075L", "ARL-251LH"]
+negative_examples = ["ARL-075R", "ARL-075LP"]
+
+[[declares.matches]]
+id         = "arl-straight-locator"
+generator  = "arl-straight-locator"
+pattern    = '^(?P<type>ARL)-?(?P<spec>[0-9]{3}H?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ARL-146H", "ARL-321"]
+negative_examples = ["ARL-075R", "ARL-145P"]
+
+[inputs]
+part_type = { choices = ["ARL"] }
+
+[guarantee]
+not_guaranteed = [
+  "T and S are printed as limits (T 9.0 to 10.0 and S 10.5 to 11.0 mm, or T 6.0 to 7.0 and S 9.0 to 9.5 mm); both are drawn at the middle. A real bar may lie anywhere inside them, and the outer faces move with it.",
+  "The slot is printed S x 60.0. The page does not say where the 60.0 ends; on all three drawings it is the distance between the centers of the two round ends, so the slot is about 71 mm long overall. Measure a real part if the ends matter.",
+  "ARL-298 and ARL-299 (and their H forms) have A 295.0: the page prints these numbers under that length, where every other number is the length itself or one more.",
+  "The straight part of the bent end, 22.5 mm at the inner face, follows from 35.0, R25.0 and 60.0 degrees, read as the dimension lines show: from the start of the bend at the inner face, along the bent end, to its end face.",
+  "Case hardening (58-62 Rc, 1.0-1.5 mm deep), material and the general tolerances (1.5 mm for bending, 0.3 mm for machining) are stated as printed or left out and never checked. Edge breaks are not on the page and not drawn. The page prints no weight.",
+  "Not made: the locators with a resin guide (numbers with P, LP and RP, pp.1931, 1933 and 1934), whose countersinks and wear plate are not completely dimensioned."
+]
