@@ -1,0 +1,71 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:85111feca027647342e059a52ab744aaf74fdbf92c3a202ae014b05eba0ee57a"
+method = "Page 1154 rendered at 4 times and read before the generator was opened; both tables written down by the reader and every type, D, d, L (5 mm steps), T and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1154: D 20 to 50, 16 pairs of D and d, L, T 3, B 8 (10 for D 50) and M3, M3, M3, M4, M4, M5 agree. There is no d 20 for D 35 and 40 and no d 20 or 25 for D 50, unlike the plain rollers; the data has it right."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1154: D 40 to 100, 15 pairs of D and d; L 30 to 50 and T 5 only for D 40, L 30 to 100 and T 5 or 10 from D 50; B 10 with M5 up to D 60, B 12 with M6 for D 80 and 100."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1154: D ends at the outside of the lining, T between the outside of the lining and the outside of the core. The core is D - 2T from end to end; no step is drawn on it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1154: holes at one end: bare end B at the left, lining L to the right end face, core L + B; the lining is flush with the core at the right. Holes at both ends: B, L, B with the core L + 2B. In the recipe the bare end is at x = 0, and the far bare end is 0 for the ROEK types."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1154: 2-M at the bare end for ROEK, 4-M for RON and ROEN; B/2 from the end face of the core to the hole axis, one hole up and one toward the viewer at each bare end, through one wall into the bore. The holes are in the bare core and never in the lining."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1154 relief drawing: d x 2 from each end face of the core, d + 1 between, measured on the total L + 2B. For the ROEK types the drawing gives no rule; using L + B is named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1154: L +2/0 is the lining, (L+B) and (L+2B) 0/-0.2 the core, D +-0.2, d H7."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1154 table: 8 + 5 + 4 types; RONGS has a type with holes at one end and none with both ends in the second group, as in the data. RONSS, RONSA and RONTS have only the selectable L."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1154: the text names types of 1144, both examples are types of this page. Accepting the six Shore A90 types in natural color is a sensible reading; it changes no geometry."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Not printed on 1154, marked approximate and named in not_guaranteed."
+
+[[holes]]
+codes = '(RON|ROEN).+'
+holes = 6
+source = "S1"
+page = "1154"
+note = "the core bore, with its relief, the lining bore that the core fills, and four tapped holes: two at each bare end, each through one wall of the core"
+
+[[holes]]
+codes = 'ROEK.+'
+holes = 4
+source = "S1"
+page = "1154"
+note = "the core bore, with its relief, the lining bore that the core fills, and two tapped holes at the one bare end, each through one wall of the core"

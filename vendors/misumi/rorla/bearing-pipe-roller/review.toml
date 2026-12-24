@@ -1,0 +1,71 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:5900c0cedc70742863be271468d097e4b0420a9df3681d8f7745bdc73b7680ed"
+method = "Pages 1158 and 1159 (file _001) rendered at 4 to 7 times and read before the generator was opened; the 27 rows with their merged cells written down by the reader from the cell lines and every type, D, T, d, L and six LC values tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command; the first edition of the file looked at for its notes. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the bearing pages 1018 and 1028 were not opened."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1158: 27 rows with bearing, D1, B and three values of d1 agree cell by cell. The plain number is steel and the bracketed one stainless steel, in the order of the heading. D 30 with d 8 has a dash for steel and stainless; so have D 60 and 80."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1158: the cited edition prints 8A (B608ZZ, 22, 7) under D 30, inside the merged aluminum d1 15, and no limit. The first edition of the file limits 8A to steel and stainless steel in a footnote. Following the later edition is right for the cited page, but the doubt is only in sources.toml; it should also be in not_guaranteed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1158 and 1159: D 20 with 100, 150, 200; the others 100 to 500 in 50 mm steps. In the urethane tables of 1159 each of the three type names stands over three of the nine L columns. Read by the letter, RORLAU would end at L200; the size table gives every length to every type, so all three types share all nine columns. This reading is right and not stated anywhere in the generator."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1159: RORLA has no row D 35 and no urethane type has one, the last also by note *1 on 1158; RORLAH stands in the type and size tables and in no availability table. Refusing both is the careful reading and named in not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1158: D ends at the outside of the pipe, T lies outside it, and the note prints D+2T. The recipe cuts the lining from D to D + 2T."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1158: a bearing with ball, inner and outer ring at each end, flush with the end face, outside D1, bore d, width B; the pipe has the seat D1 over B and d1 between. Both ends are the same. The generator calls them pipe and bearing, as the page does; the bearing is one plain ring and that is named. No bushing and no end cap is drawn or modeled."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1158: D1 H8 (not H7 as on the short rollers), L 0/-0.2, 0/-0.3 over 300. The relief on the end faces is printed without a size, left out and named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1158 table: 10 types; RORLAK A95, RORLAU A90, RORLAG A70, RORLAH A50 on aluminum, RORLSU A90, RORLSG A70, RORLSH A50 on 304 stainless; bearings steel for all."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1159: 50 to 490, not 499 as on 1157; the data has the right one. The bound below the longest L of the D is named in not_guaranteed."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1159: RORLA50-20-L300 and RORLA50-20-LC151, the box shows T between the part number and d."
+
+[[holes]]
+codes = 'RORL[AMS][0-9].+'
+holes = 3
+source = "S1"
+page = "1158"
+note = "the stepped bore of the pipe (D1, d1, D1), which the bearings fill at both ends, and the bore d of each of the two bearings"
+
+[[holes]]
+codes = 'RORL(A[KUG]|S[UGH]).+'
+holes = 4
+source = "S1"
+page = "1158"
+note = "the stepped bore of the pipe, the bore d of each of the two bearings and the bore of the lining that the pipe fills"
