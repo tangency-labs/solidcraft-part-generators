@@ -35,6 +35,8 @@ rails are not built from HIWIN's table.
   are appearance, approximate.
 - Not modeled: ball grooves, chamfers, screws, recirculation, masses (not printed).
 
+LDO's sheets show no lubrication port; the bore in each carriage end face is an addition of this model.
+
 ## Not covered
 
 Refused as not modeled: SLR7H (Voron 0.2), SLR15C, MGN7 and MGN15, whose dimensions are not on the two cited drawings, and the

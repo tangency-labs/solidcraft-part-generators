@@ -1,6 +1,6 @@
 id = "ldo.mgn.rail-set"
 name = "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)"
-version = "0.2.2"
+version = "0.2.3"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SLR9H-1R-450"
@@ -48,5 +48,6 @@ not_guaranteed = [
   "The longest rail built (1200 mm for size 9, 2000 mm for size 12) is a limit of this generator: LDO prints no maximum length.",
   "Ball raceways, chamfers, screws, the rail profile grooves and recirculation are not modeled. Thread holes are nominal cylinders without helices.",
   "Masses are not printed and are not modeled.",
-  "LDO's size 7 and 15 rails, wide SLRW rails, two or more carriages and accessories are outside this design."
+  "LDO's size 7 and 15 rails, wide SLRW rails, two or more carriages and accessories are outside this design.",
+  "LDO's sheets show no lubrication port; the bore in each carriage end face is an addition of this model."
 ]
