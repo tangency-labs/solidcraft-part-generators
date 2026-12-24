@@ -123,7 +123,7 @@ source = ["S1", "S2"]
 source_text = "vertex coordinates of the vector drawing"
 page = "2903 and 2904 drawings"
 status = "derived"
-note = "data/scaled.csv: drawn length divided by the largest scale of all printed lengths of that figure in the same direction (the smallest result), rounded down to 0.1 mm. Never checked."
+note = "data/scaled.csv: drawn length divided by the largest scale of all printed lengths of that figure in the same direction (the smallest result), rounded down to 0.1 mm. One exception: the channel of HSCV 6 is a half circle centered on the bottom face, as drawn, so its crown depth is the printed height less half of its scaled width. Never checked."
 
 [[dimension]]
 id = 12

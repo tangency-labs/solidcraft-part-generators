@@ -33,12 +33,15 @@ class Section:
     """The outline in one end face: straight pieces between 2D points."""
 
     def __init__(self, edges, z):
-        self.lines, self.ends = [], []
+        self.lines, self.ends, self.arcs = [], [], []
         for edge in edges:
             points = [edge.get(k) for k in ("start", "mid", "end")]
             if not all(isinstance(p, (list, tuple)) and len(p) == 3 and abs(p[2] - z) < TOL for p in points):
                 continue
-            chain = arc_points(*[(p[0], p[1]) for p in points])
+            a, m, b = [(p[0], p[1]) for p in points]
+            chain = arc_points(a, m, b)
+            if len(chain) > 2:
+                self.arcs.append((a, m, b))
             self.lines += list(zip(chain, chain[1:]))
             self.ends += [chain[0], chain[-1]]
 
@@ -174,6 +177,14 @@ def soft_pvc(t):
     t.wide("width of the foot", "foot_w", t.outer(-p["height"] + STEP), "side faces")
     t.rows.eq("the channel opens to the slot side only", (2, 4), (len(t.s.down(0)), len(t.s.across(-p["height"] + STEP))), t.src,
               "walls crossed on the center line and just above the bottom")
+    arch(t)
+
+
+def arch(t):
+    """The channel of HSCV is drawn open: its arch rises at most half its chord above its ends, so it closes no round bore."""
+    found = [(a, m, b) for a, m, b in t.s.arcs if abs(m[0]) < FIT and m[1] < -t.p["head_t"] and abs(a[0] + b[0]) < FIT]
+    a, m, b = found[0] if len(found) == 1 else ((0, 0), (0, 1), (0, 0))
+    t.rows.true("channel arch at most half a circle", m[1] - a[1] <= abs(a[0] - b[0]) / 2 + TOL, t.src)
 
 
 def sponge(t):

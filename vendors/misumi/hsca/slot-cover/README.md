@@ -42,7 +42,8 @@ The cover lies along the Z axis, one end at z = 0. The outside face is at y = 0,
 - **Printed and checked:** every number on the drawing of the size, measured where its extension lines end, on the left and on the right side
   on its own; the length; the outside face up and the channel open to the slot side only.
 - **Scaled from the drawing, never checked:** the sizes without a number (`data/scaled.csv`). Each is taken from the drawing of its own size,
-  against every printed length in the same direction (`data/drawn.csv`), smallest result, rounded down to 0.1 mm.
+  against every printed length in the same direction (`data/drawn.csv`), smallest result, rounded down to 0.1 mm. The channel
+  of HSCV6 is a half circle on the bottom face, so its depth follows from its scaled width; no HSCV channel closes a round bore.
 - **Clip tips of HSCZ:** the extension lines of 6.2, 7.9 and 8 end at the outer sides of the tips, so they are drawn there; the
   drawing shows the tips 1.5 to 2 mm further apart.
 - **Left out:** small roundings, the notch in the channel of HSCM, the slight lean of the clip legs of HSCZ and HSCA5, the undercuts below the lips

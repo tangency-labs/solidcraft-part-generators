@@ -50,7 +50,7 @@ Data tables (every row cites a source id and page):
 - `data/scaled.csv`: 66 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e3e3af2d33fd1e1121d594b91e02c1875b733797606287dffd1e064528c6ba65` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +59,7 @@ Sources hash: `sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 54.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (11 rows agree, 3 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (10 rows agree, 4 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -67,7 +67,7 @@ Sources hash: `sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Sizes without a printed number are scaled from the drawing of the same size, against every printed length of that drawing in the same direction, smallest result, rounded down to 0.1 mm; they are listed as declared gaps and never checked. HSCZ: thickness of the clip legs and tips, rounding of the top edges. HSCM: height of the wider foot, the channel (mouth, width, depth, rounding), rounding of the top edges. HSCB: height of the barb and of its upright side, width of the flat bottom, rounding of the top edges.
-- Scaled in the same way. HSCA and HSCL 5: width between the legs below the inner ledge, rounding of the top edges. HSCA and HSCL 6: height and width of the outer barbs, width between the legs, heights of the inner bumps, height and radius of the round inner ribs, rounding of the top edges. HSCV: width of the flat top, middle of the lip curve, thickness of the lips at their tips, width of the neck under the lips, height of the foot, the channel.
+- Scaled in the same way. HSCA and HSCL 5: width between the legs below the inner ledge, rounding of the top edges. HSCA and HSCL 6: height and width of the outer barbs, width between the legs, heights of the inner bumps, height and radius of the round inner ribs, rounding of the top edges. HSCV: width of the flat top, middle of the lip curve, thickness of the lips at their tips, width of the neck under the lips, height of the foot, the channel. The channel of HSCV 6 is a half circle centered on the bottom face, its depth following from its scaled width.
 - HSCZ 6, 8 and 845: the extension lines of 6.2, 7.9 and 8 end at the outer sides of the clip tips, and the tips are drawn there. The drawing itself shows them about 1.5 to 2 mm further apart. This concerns only the ends of the clips inside the slot.
 - Left out: small roundings of barbs, tips and feet, the small notch in the channel of HSCM, the slight outward lean of the clip legs of HSCZ and HSCA5, and the small undercuts below the lips of HSCV.
 - The covers are drawn as they are printed, not as they look pressed into a slot. No tolerance is printed. The resin covers get about 0.5 percent longer or shorter when the temperature changes by 20 degrees C.
@@ -80,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hsca.slot-cover",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e"
+  "sources_hash": "sha256:e3e3af2d33fd1e1121d594b91e02c1875b733797606287dffd1e064528c6ba65"
 }
 ```
 

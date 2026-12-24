@@ -64,4 +64,4 @@ V6-edge_t,V6,edge_t,0.1,thickness of the lips at their tips,y,0.416,V6-y-1,S1,29
 V6-neck_top_w,V6,neck_top_w,8.1,width of the neck at the underside of the lips,x,18.552,V6-x-13,S1,2903,derived
 V6-foot_d,V6,foot_d,3.0,top face to the top of the foot or barb,y,6.789,V6-y-1,S1,2903,derived
 V6-arch_w,V6,arch_w,4.5,width of the channel at its mouth,x,10.408,V6-x-13,S1,2903,derived
-V6-arch_d,V6,arch_d,1.6,top face to the crown of the channel,y,3.847,V6-y-1,S1,2903,derived
+V6-arch_d,V6,arch_d,1.75,"top face to the crown of the channel: a half circle on the bottom face, so the height less half of arch_w",y,3.847,V6-arch_w,S1,2903,derived

@@ -169,6 +169,10 @@ class Data(unittest.TestCase):
         """drawn length / the largest scale of the same figure and direction; a rounding takes the smaller of its two directions."""
         drawn = cat._load('drawn.csv')
         for key, row in cat.SCALED.items():
+            if row['scaled_by'] == 'V6-arch_w':            # a half circle on the bottom face: not measured in its own direction
+                half = float(cat.SCALED['V6-arch_w']['value']) / 2
+                self.assertEqual(float(row['value']), PRINTED['V6']['height'] - half, key)
+                continue
             scales = {k: float(d['drawn_pt']) / float(d['value']) for k, d in drawn.items()
                       if (d['figure'], d['direction']) == (row['figure'], row['direction'])}
             largest = max(scales, key=scales.get)
@@ -207,6 +211,17 @@ class Shape(unittest.TestCase):
             names = {r['name'] for t in (cat.PRINTED, cat.SCALED) for r in t.values() if r['figure'] == figure}
             self.assertEqual({k[6:] for k in row_of(figure) if k.startswith('param:')}, names)
             self.assertEqual(sum(v is False for k, v in row_of(figure).items() if k.startswith('suppress:Cover')), 1)
+
+    def test_no_channel_arch_goes_past_half_a_circle(self):
+        """p.2903 draws no round bore: HSCV5 is flatter than half a circle and HSCV6 is half, so the rise never passes half the chord."""
+        for figure in ('V5', 'V6'):
+            (a, m, b), = [c for c in outline(figure) if abs(c[1][0]) < 1e-9 and abs(c[0][0] + c[2][0]) < 1e-9 and c[0][1] < c[1][1] < -1.5]
+            rise, half = m[1] - a[1], abs(a[0] - b[0]) / 2
+            with self.subTest(figure=figure):
+                self.assertLessEqual(rise, half)
+        self.assertEqual((rise, half, a[1]), (2.25, 2.25, -4))
+        bad = failed(CODES['V6'], outline('V6', arch_d=1.6))
+        self.assertEqual(bad, ['channel arch at most half a circle'])
 
     def test_every_wrong_printed_size_fails_on_its_own_row(self):
         for figure, sizes in PRINTED.items():

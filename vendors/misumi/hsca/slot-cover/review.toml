@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-23"
-commit = "5aa0017956be6033097c88b8935f246f55dda903"
-sources_hash = "sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e"
-method = "Rendered the cited spreads pp.2902-2903 and pp.2904-2905 (pinned sha256 matches), enlarged every drawing, counted the holes, then read the extension line ends from the PDF paths. Compared data/, readers, recipe outlines and checker afterwards; fitted each drawn section against the slot of its extrusion series. No geometry was built in SolidCraft."
+commit = "0ca1eee0e6b9d5e4639a9c765d820eda8757f70d"
+sources_hash = "sha256:e3e3af2d33fd1e1121d594b91e02c1875b733797606287dffd1e064528c6ba65"
+method = "Rendered the cited spreads pp.2902-2903 and pp.2904-2905 (pinned sha256 matches), enlarged every drawing, counted the holes, then read the extension line ends from the PDF paths. Compared data/, readers, recipe outlines and checker afterwards; fitted each drawn section against the slot of its extrusion series. No geometry was built by this reader in SolidCraft."
 
 [[row]]
 id = 1
@@ -58,8 +58,8 @@ note = "Drawn lengths compared per figure; the HSCA 6 value for 5.2 is taken bet
 
 [[row]]
 id = 11
-verdict = "agree"
-note = "data/scaled.csv is recomputed from data/drawn.csv by the test: largest scale of the direction, rounded down to 0.1 mm."
+verdict = "corrected"
+note = "p.2903: the HSCV 6 channel is drawn as a half circle on the bottom face. Scaling its width and depth apart made it about 188 degrees, a round bore the page does not draw; the depth now follows from the width. The other scaled sizes are recomputed by the test from data/drawn.csv."
 
 [[row]]
 id = 12
