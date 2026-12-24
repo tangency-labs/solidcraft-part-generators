@@ -1064,3 +1064,18 @@ Refused: SET, FW, MM and YC, and APC on 8A or when the hole goes through, and ev
 | options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.929 |
 
 Refused: the page's example FXHB20-17-F25-MA10 (its t is 22, the table asks for 25), and every other alteration.
+
+## misumi.fxac.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXAC12-25-F22-MA8` or `LXNAC10-30-F50-N10-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAC, PFXAC, SFXAC, PHFXAC (D from 6), FXNAC, PFXNAC, SFXNAC; stepped FXBC, PFXBC, SFXBC; hex LXAC, PLXAC, SLXAC, LXNAC | pp.918-919 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the sizes of the row; `MSC` in place of `MA` for fine thread; 15 and 25 are fine thread only, no fine thread 16 or 24 | tables |
+| options | YKC, WSC (not hex), each once | p.919 |
+
+Refused: every other alteration.
