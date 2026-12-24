@@ -315,7 +315,9 @@ class Common(unittest.TestCase):
         for line in GEN.codes():
             if line.valid:
                 with self.subTest(code=line.code):
-                    self.assertTrue(failed(line.code, mirrored(built(line.code))))
+                    pin = GEN.parse(line.code)
+                    same_ends = (pin.tip_l, pin.angle) == (pin.chamfer, 45) and not (pin.thread or pin.tip_thread)
+                    self.assertEqual(bool(failed(line.code, mirrored(built(line.code)))), not same_ends)
 
     def test_both_readers_agree_on_garbled_codes(self):
         rng = random.Random(1612)
