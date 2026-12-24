@@ -53,7 +53,7 @@ source = ["S1"]
 source_text = "drawing label"
 page = "2903 Slot Covers (Resin / Resin Soft)"
 status = "labelled"
-note = "data/printed.csv, figure A6. The extension lines of 5.2 stop just above the inner bumps; by the scale of the drawing 5.2 is exactly the distance between the faces of the bumps."
+note = "data/printed.csv, figure A6. The extension lines of 5.2 stop just above the inner bumps, about 0.2 mm outside each face; by the scale of 8 and 9 the faces themselves are 5.2 apart, and no other pair of walls is."
 
 [[dimension]]
 id = 5
@@ -113,7 +113,7 @@ source = ["S1", "S2"]
 source_text = "vertex coordinates of the vector drawing"
 page = "2903 and 2904 drawings"
 status = "measured"
-note = "data/drawn.csv; the scale each scaled size is taken from"
+note = "data/drawn.csv; the scale each scaled size is taken from. For 5.2 of HSCA 6 the length is the one between the bump faces, because its extension lines stop outside them."
 
 [[dimension]]
 id = 11
@@ -143,7 +143,7 @@ source = ["S1"]
 source_text = "drawing labels against each other"
 page = "2903 Slot Covers (Resin / Resin Soft) and (Soft PVC)"
 status = "published"
-note = "data/not_modeled.csv. HSCA8 draws 0.7 as 2.309 pt and 12.4 as 28.631 pt: 3.30 against 2.31 pt per mm, so the unprinted height of its upper clip rib is 2.8 or 4.0 mm. HSCV8 draws 1 as 2.264 pt and 8 as 16.985 pt: the foot is 1.0 or 1.5 mm high."
+note = "data/not_modeled.csv. HSCA8 draws 0.7 as 2.309 pt and 12.4 as 28.631 pt: 3.30 against 2.31 pt per mm, so the unprinted height of its upper clip rib is 2.8 or 4.0 mm. HSCV8 draws 1 as 2.264 pt and 8 as 16.985 pt: the foot is 1.0 or 1.5 mm high. The widths of HSCA8, HSCA845 (10, 11, 5.6) and their total height share one scale, which shows 0.7 as 1.0 mm; the widths of HSCV8 (15, 13, 10.6) share the scale of its 1, which shows 8 as 7.5 mm. No second number is printed for either, so neither is called a misprint."
 
 [[dimension]]
 id = 14

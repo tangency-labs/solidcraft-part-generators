@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -50,7 +50,7 @@ Data tables (every row cites a source id and page):
 - `data/scaled.csv`: 66 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:8120200f4360a9326a3b98fb6978b25b27dc4e209199722b531df9e37cfcb61f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +59,7 @@ Sources hash: `sha256:8120200f4360a9326a3b98fb6978b25b27dc4e209199722b531df9e37c
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 54.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-23 (11 rows agree, 3 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -80,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hsca.slot-cover",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8120200f4360a9326a3b98fb6978b25b27dc4e209199722b531df9e37cfcb61f"
+  "sources_hash": "sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e"
 }
 ```
 
