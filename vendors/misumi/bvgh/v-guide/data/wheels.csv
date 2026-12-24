@@ -1,0 +1,10 @@
+key,part_type,no,A,B,d,D,mdw_inside,mdw_outside,G,H,K,radial_load,thrust_load,seal,source,page,status
+BVGH1,BVGH,1,19.557,7.874,4.762,15.848,7.924,11.861,1.0,0.5,0.229,1220,252,metal shield,S1,724,published
+BVGH2,BVGH,2,30.733,11.099,9.525,25.399,12.700,18.236,1.4,0.7,0.229,2650,625,metal shield,S1,724,published
+BVGH3,BVGH,3,45.718,15.874,11.999,38.099,19.049,26.974,2.0,1.0,0.229,5900,1701,metal shield,S1,724,published
+BVGHS1,BVGHS,1,19.557,7.874,4.762,15.848,7.924,11.861,1.0,0.5,0.229,1220,252,nitrile rubber,S1,724,published
+BVGHS2,BVGHS,2,30.733,11.099,9.525,25.399,12.700,18.236,1.4,0.7,0.229,2650,625,nitrile rubber metal shield,S1,724,published
+BVGHS3,BVGHS,3,45.718,15.874,11.999,38.099,19.049,26.974,2.0,1.0,0.229,5900,1701,nitrile rubber metal shield,S1,724,published
+BVGHT1,BVGHT,1,19.557,7.874,4.762,15.848,7.924,11.861,0.508,0.254,0.229,1013,209,metal shield,S1,724,published
+BVGHT2,BVGHT,2,30.733,11.099,9.525,25.399,12.700,18.236,0.762,0.381,0.229,2200,519,metal shield,S1,724,published
+BVGHT3,BVGHT,3,45.718,15.874,11.999,38.099,19.049,26.974,0.889,0.432,0.229,4897,1412,metal shield,S1,724,published

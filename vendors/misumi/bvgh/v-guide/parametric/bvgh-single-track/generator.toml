@@ -1,0 +1,35 @@
+format = "solidcraft-generator/2"
+id = "bvgh-single-track"
+name = "MISUMI BVGTNL and BVGTNSL 90 degree V-guide single-sided tracks"
+license = "CC0-1.0"
+model = "bvgh-single-track.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVGTNL", "BVGTNSL"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+length_code = { type = "text", min = 1, max = 12, escape = "[0-9A-Za-z.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{no_code}\-{length_code}'
+
+[[template]]    # a part is missing or a hyphen is: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."1"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed E, F, G, J, MD, D, B1, N, P; round nose scaled from the drawing"
+
+[rows."2"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed E, F, G, J, MD, D, B1, N, P; round nose scaled from the drawing"
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed E, F, G, J, MD, D, B1, N, P; round nose scaled from the drawing"

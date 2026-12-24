@@ -1,0 +1,29 @@
+format = "solidcraft-generator/2"
+id = "bvgh-double-track"
+name = "MISUMI BVGUR and BVGURS 90 degree V-guide double-sided tracks"
+license = "CC0-1.0"
+model = "bvgh-double-track.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVGUR", "BVGURS"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+length_code = { type = "text", min = 1, max = 12, escape = "[0-9A-Za-z.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{no_code}\-{length_code}'
+
+[[template]]    # a part is missing or a hyphen is: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed W1, (W), T, N, P, d; round edges follow from W and W1"
+
+[rows."44"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed W1, (W), T, N, P, d; round edges follow from W and W1"

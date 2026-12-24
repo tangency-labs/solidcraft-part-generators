@@ -1,0 +1,4 @@
+key,l_min,l_max,wheel,fixed_bushing,adjusting_bushing,screw,d1,d2
+25,90,1740,BVGH1,BVGBS1-C,BVGBS1-E,CB3-22,M5,M3
+25L,90,1740,BVGH1,BVGBS1-C,BVGBS1-E,CB3-22,M5,M3
+44,90,1740,BVGH2,BVGBS2-C,BVGBS2-E,CB6-25,M6,M6

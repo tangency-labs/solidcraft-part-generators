@@ -1,0 +1,53 @@
+format = "solidcraft-generator/2"
+id = "bvgh-bushing"
+name = "MISUMI BVGBS 90 degree V-guide bushings"
+license = "CC0-1.0"
+model = "bvgh-bushing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVGBS"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+spec_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{no_code}\-{spec_code}'
+
+[[template]]    # a part is missing or a hyphen is: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."1-C"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
+
+[rows."1-E"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
+
+[rows."2-C"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
+
+[rows."2-E"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
+
+[rows."3-C"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
+
+[rows."3-E"]
+source = "S1"
+page = "2019 US p.725"
+status = "needs_review"
+note = "Printed L, D, B, d, l1 and X; chamfers not printed and left out"
