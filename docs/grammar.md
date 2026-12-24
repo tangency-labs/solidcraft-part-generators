@@ -1556,3 +1556,20 @@ number the pages do not print.
 | specification, four holes, opposite | 110M to 113M, 410M to 413M, 521M to 524M | p.1894 tables |
 
 Refused: the inch blocks 100 to 103, 110 to 113, 115 and 116 (the refusal names the metric block). Other ALB numbers are not read.
+
+## misumi.alb33.side-hole-block
+
+`{type}{W}-T{T}-A{A}-B{B}-{hole}-{dowel}-{hole A}-{dowel A}`, for example `SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F`. Source: MISUMI FA catalog 2019 US, pp.1895 to 1898.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | A-36 steel: ALB33HS, ALB33VS, ALB44HS, ALB44VS; 303/304 stainless steel: SALB33HS, SALB33VS, SALB44HS, SALB44VS | pp.1895 to 1898 type tables |
+| W | 20, 25 | configurable tables |
+| T | 10 to 20, 1 mm steps | configurable tables |
+| A | 65 to 120 (33 types), 80 to 120 (44 types), 1 mm steps | configurable tables |
+| B | 33HS 50 to 120; 33VS and 44HS 65 to 120; 44VS 80 to 120, or 85 to 120 with N9 or N11; 1 mm steps | configurable tables, footnote of p.1898 |
+| hole, dowel (base) | N9, N11, M8, M10; D6F, D6H, D8F, D8H | Selection (1) |
+| hole A, dowel A (upright leg) | NA9, NA11, MA8, MA10; DA6F, DA6H, DA8F, DA8H | Selection (2) |
+
+Refused: B 50 of the 33VS types and B 65 of the 44VS types (printed, but the last base hole would lie under the upright leg without a printed depth), and every
+size or selection the pages do not print.

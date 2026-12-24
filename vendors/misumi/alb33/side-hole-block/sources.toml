@@ -1,0 +1,93 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0ee180f2014c05e1c0cceedf39d0e245d02162e3366a8583f8bdece4fc97ebfb"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, L Blocks - Configurable 3H3"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1894.pdf"
+pages = "1895 (right page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "5d2dffb9c9038446f41ea7ed4666bd390b14d0ea9c80aaf9d8c8cf37d2e4cd60"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, L Blocks - Configurable 3V3 and 4H4"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1896.pdf"
+pages = "1896 (left page) and 1897 (right page); no later edition is published"
+
+[[source]]
+id = "S3"
+sha256 = "84554420bd12257e0ba594901eee9a4668b88f691acf81f69ed6b0015f7e4bf0"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, L Blocks - Configurable 4V4"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1898.pdf"
+pages = "1898 (left page); no later edition is published"
+
+[[dimension]]
+id = 1
+item = "Types, materials, coatings, and the ranges of W, T, A and B"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1895 to 1898 configurable tables"
+status = "published"
+note = "data/types.csv; b_open is the single printed length whose last base hole would lie under the upright leg, n_b_min the least B with a through hole (footnote of p.1898)"
+
+[[dimension]]
+id = 2
+item = "Selection holes N9, N11, M8, M10 and NA9, NA11, MA8, MA10"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1895 to 1898 Selection (1) and (2)"
+status = "published"
+note = "data/selection.csv; M8 x 1.25 and M10 x 1.5"
+
+[[dimension]]
+id = 3
+item = "Dowel hole limits: 6F7 +0.010/+0.022, 6H6 0/+0.008, 8F7 +0.013/+0.028, 8H6 0/+0.009"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1895 to 1898 D (DA) Dowel Hole tables"
+status = "published"
+note = "data/dowels.csv; drawn at the middle of the limits"
+
+[[dimension]]
+id = 4
+item = "Hole places of the base from the toe, first dowel hole of the upright leg from the top"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1895 to 1898 front, top and side views"
+status = "labelled"
+note = "data/holes.csv; four holes: the page counts from the second dowel hole, 40.0 from the toe"
+
+[[dimension]]
+id = 5
+item = "Leg of 20.0 with its hole line at 10.0, hole pitch 15.00, 30.000, 45.00, chamfer 1.5 x 45 degrees"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1895 to 1898 drawings and the A1, A2, B1, B2 columns"
+status = "labelled"
+note = "data/drawing.csv; A2 = A less 50 (p.1895), A less 65 (p.1897), B2 = B less 20 (p.1896), B less 50 (p.1898)"
+
+[[dimension]]
+id = 6
+item = "Tap drill of M10 and M8: 8.5 and 6.8 mm"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1895 to 1898 print the thread only"
+status = "approximate"
+note = "data/selection.csv; shown by the check, never counted as a pass"
+
+[[dimension]]
+id = 7
+item = "Inner corner R 0.50 max."
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1895 to 1898 front views"
+status = "labelled"
+note = "a largest value only; the corner is drawn sharp"
