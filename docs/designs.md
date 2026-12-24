@@ -33,6 +33,11 @@ The code reader is SolidCraft's: `generator.toml` holds the code template (field
 SolidCraft's sandbox, with the tables in `tables/` as its only data. `solidcraft-cli` runs it with the `generator.parse`
 command (the reading alone) and `generator.insert` (the reading, then the part, inserted into the open design).
 
+**A wrong code gets a sentence.** `parse_float()` and `parse_int()` stop the script on text that is not a number, and the user then sees a
+raw script error. The template does not prevent it: a text field with `escape = "[0-9]"` takes letters too, and `parse_int()` also fails on
+19 digits or more. Check the digits (and the length, before `parse_int()`) first, and refuse with the values the catalog lists.
+`tests/test_raw_script_errors.py` looks for a parse call without a check in front of it and tries damaged forms of the listed codes.
+
 **Several designs.** A design covers every shape its configuration table can drive: one sketch per profile, features suppressed
 or not by rules, dimensions set by parameters. A shape that needs a different topology, one that no row of the design can reach,
 is a second design folder next to the first, with its own recipe, code template and code reader. For one ordering code exactly
