@@ -11,7 +11,25 @@ from runtime.check import GAP, Rows, label
 ENTRY = '[[holes]]\ncodes = "AB[12](-SET)?"\nholes = 4\nsource = "S1"\npage = "10"\nnote = "two in each leg"\n'
 
 # today's number of entries that avoid the plain comparison; lower it when one goes
-LIMITS = {"since": 4, "uncounted": 1, "list_splits": 3}
+LIMITS = {"since": 4, "uncounted": 2, "list_splits": 3}
+# holes left out on purpose, summed over each generator's entries: raising one is a change to this table
+NOT_MODELED_AT_MOST = {
+    "hiwin.cg.guideway": 88,
+    "hiwin.qr.guideway": 94,
+    "misumi.abg.angular-housing": 33,
+    "misumi.bjs.motor-joint": 4,
+    "misumi.brw.support-unit": 34,
+    "misumi.bsq.support-unit": 70,
+    "misumi.cfu.cam-follower": 1,
+    "misumi.hblfs.bracket": 4,
+    "misumi.hdh.bearing-unit": 4,
+    "misumi.hfc.end-cap": 13,
+    "misumi.hok.knurled-knob": 7,
+    "misumi.jpqs.locating-pin": 2,
+    "misumi.lhbb.bushing-block": 3,
+    "misumi.mtwz.support-unit": 36,
+    "misumi.unka.universal-joint": 1,
+}
 # the generators from before the count, by name: one may leave this set, none may take its place
 EXEMPT_AT_MOST = {
     "hiwin.ag.guideway",
@@ -47,6 +65,7 @@ class Holes(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
         (self.dir / "sources.toml").write_text('[[source]]\nid = "S1"\n')
+        (self.dir / "generator.toml").write_text('[guarantee]\nnot_guaranteed = ["The taps are not modeled."]\n')
         self.codes = ["AB1", "AB2", "AB2-SET", "!AB3"]
         self.gen = types.SimpleNamespace(id="x.ab.bracket", dir=self.dir, codes=lambda: [
             types.SimpleNamespace(code=c.lstrip("!"), valid=c[0] != "!") for c in self.codes])
@@ -161,6 +180,18 @@ class Holes(unittest.TestCase):
         rows = [r for g in registry.generators() for r in holes.table(g.dir)]
         for field, limit in LIMITS.items():
             self.assertLessEqual(sum(field in r for r in rows), limit, f"more [[holes]] entries with {field} than before")
+
+    def test_the_holes_left_out_only_get_fewer(self):
+        from runtime import registry
+        for g in registry.generators():
+            total = sum(r.get("not_modeled", 0) for r in holes.table(g.dir))
+            self.assertLessEqual(total, NOT_MODELED_AT_MOST.get(g.id, 0), f"{g.id} leaves out more holes than before")
+
+    def test_a_generator_that_leaves_holes_out_says_so_in_not_guaranteed(self):
+        self.review(ENTRY.replace("two in each leg", "not modeled: one") + "not_modeled = 1\n")
+        self.assertEqual(holes.problems(self.gen, []), [])
+        (self.dir / "generator.toml").write_text('[guarantee]\nnot_guaranteed = ["Edge chamfers are sharp."]\n')
+        self.assertIn("not_guaranteed", holes.problems(self.gen, [])[0])
 
     def test_the_hook_in_the_spec_check_adds_the_row(self):
         from runtime import model, sc

@@ -20,10 +20,11 @@ What counts as one hole:
 - a round channel with a slot along its side is one hole when its round wall goes more than half way around, and none when it is flatter;
 - slots, hexagon sockets and keyways are not holes;
 - holes of parts that are not modeled (loose screws, nuts) are not counted.
-A part without holes has `holes = 0`. `holes` is always what the page shows. Where the part leaves some of them out on purpose,
+A part without holes has `holes = 0`. `holes` is what the page shows; what cannot be counted from it is named in the note. Where the part leaves some of them out on purpose,
 `not_modeled` says how many, the note says which, and the generator's not_guaranteed or README names them. Where SolidCraft's hole list
 shows one hole as several pieces (a groove splits a bore), `list_splits` says how many extra pieces, and the note says which. The check
-expects holes - not_modeled + list_splits.
+expects holes - not_modeled + list_splits. `not_modeled` is only for holes the part does not have, never for one it has and the list leaves
+out, and the generator's not_guaranteed then names something as not modeled, not drawn or left out.
 `uncounted = "why, in one line"` stands in place of `holes` where the page cannot be counted, or where it can but SolidCraft's hole list
 leaves a bore out; the reason then names the page's number and the row of the check that measures that bore. The check says "never
 checked" with the reason.
@@ -45,6 +46,9 @@ NAME = "number of holes, counted on the page"
 SINCE = (0, 57)       # SolidCraft 0.55.0 lists fewer or more bores than the part has (slotted bores are missing)
 ROOT = Path(__file__).resolve().parent.parent
 EXEMPT = ROOT / "tools" / "holes-exempt.toml"
+
+
+LEFT_OUT = re.compile(r"\b(not (modeled|drawn|cut)|left out)\b")
 
 
 def newest_release():
@@ -96,6 +100,10 @@ def problems(gen, exempt=None):
             re.compile(r["codes"])
         except re.error as ex:
             return out + [f"review.toml [[holes]] {r['codes']!r}: {ex}"]
+    if any("not_modeled" in r for r in rows):
+        texts = tomllib.loads((gen.dir / "generator.toml").read_text()).get("guarantee", {}).get("not_guaranteed", [])
+        if not any(LEFT_OUT.search(t) for t in texts):
+            out.append("review.toml [[holes]] uses not_modeled, but not_guaranteed in generator.toml names nothing as not modeled, not drawn or left out")
     used = set()
     for code in (c.code for c in gen.codes() if c.valid):
         hits = rows_for(rows, code)
