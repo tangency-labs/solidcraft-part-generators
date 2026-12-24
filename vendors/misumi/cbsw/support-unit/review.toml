@@ -77,18 +77,20 @@ verdict = "agree"
 note = "Chosen; the page prints no length between the units."
 
 [[holes]]
-codes = "C-BSW(6|8S|8)"
-holes = 7
+codes = 'C-BSW(6|8S|8)'
+holes = 11
+not_modeled = 4
 source = "S1"
 page = "804"
-note = "2 counterbored mounting holes, stepped shaft bore, cover, seal and bearing pair bores, nut thread; page also shows, not modeled: 2 spanner holes in the flush cover, the set screw hole and a second bearing ring"
+note = "2 counterbored mounting holes, stepped shaft bore, cover, seal and bearing pair bores, nut thread, 2 spanner holes in the flush cover, the set screw hole and a second bearing ring; not modeled: the 2 spanner holes, the set screw hole and the second bearing ring; the bores of the 2 collars the page lists are not in this number"
 
 [[holes]]
-codes = "C-BSW(10S|10|12|15S|15|20)"
-holes = 7
+codes = 'C-BSW(10S|10|12|15S|15|20)'
+holes = 18
+not_modeled = 11
 source = "S1"
 page = "804"
-note = "2 mounting holes, shaft bore, cover, seal and bearing pair bores, nut thread; page also shows, not modeled: 4 cover screw holes and their 4 taps, the second seal, the set screw hole, a second bearing ring"
+note = "2 mounting holes, shaft bore, cover, seal and bearing pair bores, nut thread, 4 cover screw holes and their 4 taps, the second seal, the set screw hole and a second bearing ring; not modeled: the 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the second bearing ring; the bores of the 2 collars the page lists are not in this number"
 
 [[holes]]
 codes = "C-BUN(6|8|10|12|15|20)"
@@ -98,8 +100,17 @@ page = "805"
 note = "housing: 2 mounting holes and the bearing bore; bearing bore; the retaining ring is not a hole"
 
 [[holes]]
-codes = "C-BSW(6|10S|10|12|15S|15|20)-SET"
-holes = 11
+codes = 'C-BSW6-SET'
+holes = 15
+not_modeled = 4
 source = "S1"
 page = "804-805"
-note = "the fixed unit (7) and its support unit (4), with the same parts left out"
+note = "the fixed unit No. 6 (11) and its support unit (4); not modeled: the 2 spanner holes, the set screw hole and the second bearing ring; the bores of the 2 collars the page lists are not in this number"
+
+[[holes]]
+codes = 'C-BSW(10S|10|12|15S|15|20)-SET'
+holes = 22
+not_modeled = 11
+source = "S1"
+page = "804-805"
+note = "the fixed unit (18) and its support unit (4); not modeled: the 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the second bearing ring; the bores of the 2 collars the page lists are not in this number"
