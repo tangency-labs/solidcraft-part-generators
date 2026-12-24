@@ -40,6 +40,7 @@ part_type = { choices = ["FXFA", "PFXFA", "SFXFA", "FXEA", "PFXEA", "SFXEA"] }
 
 [guarantee]
 not_guaranteed = [
+  "The R0.5 (max.) at the foot of the pilot has no exact size and is left out.",
   "The threads are cosmetic: no helix is cut.",
   "Chamfers, R0.2 and R1max at the two steps and the relief groove have no complete printed size and are left out.",
   "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",

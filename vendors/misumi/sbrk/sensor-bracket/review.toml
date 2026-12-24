@@ -37,16 +37,6 @@ verdict = "agree"
 note = "2167: all 16 offered pairs of D with d or M agree. 14 is the overall width, on DMGFS with the flange in it; 1.5 is the flange, 3 its height above the body, 7 runs from the end away from the flange to the set screw axis. C1 on the bore is printed for DSS only and no C for DMGFS. The page marks DMG and DMGFS yellow with the words not applicable and does not say for what; the size tables offer both, so they are accepted."
 
 [[row]]
-id = 7
-verdict = "agree"
-note = "2167: all 12 rows agree. A runs from the disc axis toward the open side of the slit, X from the bore wall to the closed end, Y from the middle of the slit to the floor of the counterbore. The head is on the right and the M1 thread on the left with the slit opening down; the recipe has the same sides."
-
-[[row]]
-id = 8
-verdict = "disagree"
-note = "2167: one result for each size now, and the arithmetic against D, A and d or M is right, but a printed size of the same direction is still left out: M1. Drawn in all three figures: outside of the M1 thread 5.21 to 5.22 pt, passage on exactly the same two lines, counterbore 7.79 pt. With M1 the smallest results are counterbore 7.4 and passage 5.0 for every D 40 (M5) and 8.9 and 6.0 for every D 50 (M6). data/scaled.csv has more for DSG40-12, DSG40-16, DMS40-12, DMS40-16, DSG50-16, DMS50-16 and DMSL50-16; only DSG50-12 stays 8.9 and 6.0. A passage as wide as the thread leaves no clearance for the screw, so the figure gives no usable passage for any size. Also, by the usual head sizes of socket head cap screws (8.5 for M5, 10 for M6; not on this page) the present counterbores of DMS40-12 (7.9) and DSG50-12 (8.9) do not take the head of the screw supplied with the disc. README lines 18 and 19 still list DMS 50-12 and DMSL 50-12 as made."
-
-[[row]]
 id = 9
 verdict = "agree"
 note = "2167: +0.1 to +0.2 on d of DSS and DSG; drawn at d + 0.15, which not_guaranteed says."
@@ -113,24 +103,3 @@ holes = 3
 source = "S1"
 page = "2167"
 note = "the tapped through bore and two tapped set screw holes in the body, one on each side of it"
-
-[[holes]]
-codes = 'DSG[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the plain through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"
-
-[[holes]]
-codes = 'DMS[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the tapped through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"
-
-[[holes]]
-codes = 'DMSL[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the tapped through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"

@@ -1,6 +1,6 @@
 // MISUMI cantilever shafts, threaded pilot, with tapped end, standard collar, 2019 US catalog p.922.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.922)" }
+fn page() { " (2019 US catalog pp.922-923)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

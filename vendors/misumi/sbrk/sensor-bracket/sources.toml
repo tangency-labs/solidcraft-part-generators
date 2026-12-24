@@ -86,26 +86,6 @@ status = "published"
 note = "data/discs.csv, data/drawing.csv. No C is printed for DMGFS."
 
 [[dimension]]
-id = 7
-item = "DSG, DMS and DMSL: D with d or M; M1, A, X, Y; slit 1.5; width 14"
-value = ""
-source = ["S1"]
-source_text = "printed table and drawing labels"
-page = "2167"
-status = "published"
-note = "data/slits.csv, data/drawing.csv"
-
-[[dimension]]
-id = 8
-item = "DSG, DMS and DMSL: diameter of the counterbore and of the passage of the clamp screw"
-value = ""
-source = ["S1"]
-source_text = "scaled from the drawing"
-page = "2167"
-status = "derived"
-note = "data/scaled.csv. Scaled for every size against D, A and the bore d or M of the same figure, the smallest result, rounded down to 0.1 mm. Where the passage comes out smaller than the clamp screw (D 30: 4.3 for M5; DMS50-12 and DMSL50-12: 5.2 for M6) the size is refused."
-
-[[dimension]]
 id = 9
 item = "Limits of the bore d, +0.1 to +0.2"
 value = ""
@@ -117,7 +97,7 @@ note = "data/drawing.csv bore_low and bore_high; drawn at the middle"
 
 [[dimension]]
 id = 10
-item = "Tap drills of M5, M6, M8, M10, M12"
+item = "Tap drills of M8, M10, M12"
 value = ""
 source = ["S2409"]
 source_text = "printed table"
@@ -137,7 +117,7 @@ note = "data/threads.csv; nominal minus pitch 2"
 
 [[dimension]]
 id = 12
-item = "Place of the set screws and the clamp screw in the width of the discs without a printed size, place of the foot holes of SBRK in its depth, end chamfers of the rods"
+item = "Place of the set screws in the width of the discs without a printed size, place of the foot holes of SBRK in its depth, end chamfers of the rods"
 value = ""
 source = []
 source_text = "drawing"

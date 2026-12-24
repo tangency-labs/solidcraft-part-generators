@@ -23,10 +23,9 @@ rod_flat,10,length of the wrench flats along the rod,S1,2166,labelled
 dgsf_flat_gap,5,wrench flats to the start of the thread,S1,2166,labelled
 disc_width,14,overall width of every disc,S1,2167,labelled
 set_screw,8,M size of the two set screw holes,S1,2167,labelled
-disc_c,1,"C on the outside corners of DSS, DMG, DSG, DMS and DMSL, and on the bore of DSS and DSG",S1,2167,labelled
+disc_c,1,"C on the outside corners of DSS and DMG, and on the bore of DSS",S1,2167,labelled
 dmgfs_flange,1.5,thickness of the thin flange,S1,2167,labelled
 dmgfs_step,3,"height of the flange above the body, per side",S1,2167,labelled
 dmgfs_screw,7,end face of the body to the set screw axis,S1,2167,labelled
 bore_low,0.1,lower limit of d above nominal,S1,2167,labelled
 bore_high,0.2,upper limit of d above nominal,S1,2167,labelled
-slit,1.5,width of the slit,S1,2167,labelled

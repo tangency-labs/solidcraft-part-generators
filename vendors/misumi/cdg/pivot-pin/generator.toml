@@ -40,6 +40,7 @@ part_type = { choices = ["CDG", "CDGH", "SCDG", "CCG", "CCGH", "PCCG", "PCCGH", 
 
 [guarantee]
 not_guaranteed = [
+  "The page prints no step for NC: 0.1 mm is assumed.",
   "The end chamfers are printed as C0.5 or less, without a size, and are left out: the ends are square.",
   "The identification grooves on the end of the types that are not hardened have no printed size and are left out.",
   "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",

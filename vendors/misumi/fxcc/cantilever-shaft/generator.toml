@@ -50,6 +50,8 @@ part_type = { choices = ["FXCC", "PFXCC", "SFXCC", "FXNCC", "PFXNCC", "SFXNCC", 
 
 [guarantee]
 not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
+  "No. 5A of the standard type is refused: the page prints flats W 17 on a collar H 13.",
   "The threads are cosmetic: no helix is cut.",
   "The thread undercuts have the middle of the printed g and f ranges; their radius r is left out.",
   "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",

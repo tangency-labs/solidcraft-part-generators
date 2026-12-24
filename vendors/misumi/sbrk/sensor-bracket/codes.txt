@@ -20,14 +20,6 @@ DMG50-16
 DMGFS40-12
 DMGFS50-12
 DMGFS50-16
-DSG40-12
-DSG40-16
-DSG50-12
-DSG50-16
-DMS40-12
-DMS40-16
-DMS50-16
-DMSL50-16
 DGSF10-150
 DGMS16-300-100
 DGSF10-500
@@ -72,9 +64,3 @@ DGMS10-75-33
 !DMG25-10  # M8 only with D 25
 !DMGFS40-16  # M12 only with D 40
 !DMGFS30-10  # D 40 and 50 only
-!DSG30-10  # counterbore of the clamp screw not printed and not scalable
-!DMS30-10  # counterbore of the clamp screw not printed and not scalable
-!DMS50-12  # scaled, the passage is smaller than the M6 clamp screw
-!DMSL50-12  # scaled, the passage is smaller than the M6 clamp screw
-!DSG40-10  # d 12 and 16 with D 40
-!DMSL40-12  # D 50 only

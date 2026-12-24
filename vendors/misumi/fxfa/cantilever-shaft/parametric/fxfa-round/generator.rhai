@@ -1,6 +1,6 @@
 // MISUMI flanged cantilever shafts, with retaining ring groove, round flange, 2019 US catalog p.934.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.934)" }
+fn page() { " (2019 US catalog pp.934-935)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

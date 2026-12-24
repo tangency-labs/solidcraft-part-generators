@@ -1,11 +1,11 @@
-"""MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS, DSG, DMS, DMSL): code parser and dimensions.
+"""MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS): code parser and dimensions.
 
 Sources (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.2166 (brackets and rods) and p.2167
 (discs); S2409 and S2431, the coarse pitches behind the tap drills. Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from runtime.table import read_csv, num
@@ -22,13 +22,9 @@ TYPES = _load("types.csv")
 BRACKETS = _load("brackets.csv")
 RODS = _load("rods.csv")
 DISCS = _load("discs.csv")
-SLITS = _load("slits.csv")
-SCALED = _load("scaled.csv")
 THREADS = _load("threads.csv")
 DRAWING = {k: r["value"] for k, r in _load("drawing.csv").items()}
-FINITE = {**BRACKETS, **DISCS, **SLITS}
-REASON = ("no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is "
-          "smaller than its clamp screw (2019 US catalog p.2167); made: ")
+FINITE = {**BRACKETS, **DISCS}
 
 # SolidCraft takes one separator between the type and the size, and ignores case. A run of separators or one at an end is no code.
 CODE = re.compile(r"^(" + "|".join(sorted(TYPES, key=len, reverse=True)) + r")[ \-_/.]?([A-Z0-9.-]{1,40})$", re.I)
@@ -41,7 +37,7 @@ class Part:
     code: str
     part_type: str
     base: str              # the type without the K of black oxide
-    figure: str            # bracket, flag-bracket, flag-rod, set-disc or slit-disc
+    figure: str            # bracket, flag-bracket, flag-rod or set-disc
     row: str               # configuration row of the design
     size: dict             # the printed row
     material: str
@@ -51,15 +47,10 @@ class Part:
     source: str
     length: int = 0        # L of the rods
     flat_x: int = 0        # start of the wrench flats of the rods, from the end away from the thread; S on DGMS
-    scaled: dict = field(default_factory=dict)
-
-
-def made(row):
-    return row.get("made", "yes") == "yes"
 
 
 def offered(typ):
-    return ", ".join(k for k, r in FINITE.items() if r["part_type"] == typ and made(r))
+    return ", ".join(k for k, r in FINITE.items() if r["part_type"] == typ)
 
 
 def rod_problem(typ, rest):
@@ -85,7 +76,7 @@ def problem(typ, rest):
     row = FINITE.get(typ + rest)
     if row is None or row["part_type"] != typ:
         return f"{typ}{rest}: not in the table of {typ} (2019 US catalog p.{TYPES[typ]['page']}); offered: {offered(typ)}"
-    return "" if made(row) else f"{typ}{rest}: {REASON}{offered(typ)}"
+    return ""
 
 
 def parse(code: str, **opts) -> Part:
@@ -112,8 +103,6 @@ def parse(code: str, **opts) -> Part:
             out.flat_x = parts[2]
     else:
         out.size = FINITE[out.row]
-        if out.figure == "slit-disc":
-            out.scaled = SCALED[out.row]
     return out
 
 
@@ -130,5 +119,5 @@ def extent(part):
 
 if __name__ == "__main__":
     import sys
-    for c in sys.argv[1:] or ["SBRK4-8", "DSB12", "DGSF10-150", "DGMS16-300-100", "DMG30-10", "DMSL50-12"]:
+    for c in sys.argv[1:] or ["SBRK4-8", "DSB12", "DGSF10-150", "DGMS16-300-100", "DMG30-10"]:
         print(parse(c))

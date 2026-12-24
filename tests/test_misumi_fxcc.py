@@ -213,8 +213,8 @@ class Codes(unittest.TestCase):
         for code, words in (
                 ('FXCC12-20F30-G6-MA8', 'did you mean FXCC12-20-F30-G6-MA8?'),
                 ('LXCC12A-20-F30-G6-MA8', 'did you mean LXCC12?'),
-                ('FXCC12-61-F30-G6-MA8', 'Y must be 2 to 60 for FXCC12 (2019 US catalog p.924)'),
-                ('FXCC7-20-F30-G6-MA8', 'No. 7 is not listed for FXCC (2019 US catalog p.924)'),
+                ('FXCC12-61-F30-G6-MA8', 'Y must be 2 to 60 for FXCC12 (2019 US catalog pp.924-925)'),
+                ('FXCC7-20-F30-G6-MA8', 'No. 7 is not listed for FXCC (2019 US catalog pp.924-925)'),
                 ('LXCC12-20-F30-G6-MA8-WSC', 'WSC applies to the standard and stepped types only'),
                 ('FXCC12-20-F30-G6-N20-MA8', 'did you mean FXNCC12-20-F30-G6-N20-MA8?'),
                 ('FXNCC12-20-F30-G6-MA8', 'needs the thread length, -N<N> after'),

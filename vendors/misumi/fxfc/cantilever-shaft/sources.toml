@@ -79,7 +79,7 @@ source = ["S1"]
 source_text = "printed tables and drawings"
 page = "935 undercut tables"
 status = "published"
-note = "data/thread.csv. No fine pitch is printed for M4, M5, M16 and M24."
+note = "data/thread.csv. No fine pitch is printed for M4, M5 and M24, and no undercut for fine M16."
 
 [[dimension]]
 id = 8

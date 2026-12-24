@@ -1,5 +1,5 @@
 id = "misumi.sbrk.sensor-bracket"
-name = "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS, DSG, DMS, DMSL)"
+name = "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -65,30 +65,19 @@ params     = { part_type = "{type}", rest = "{rest}" }
 examples          = ["DSS25-8", "DMG30-10", "DMGFS50-16"]
 negative_examples = ["DMG30", "DSS60-16"]
 
-[[declares.matches]]
-id         = "sbrk-slit-disc"
-generator  = "sbrk-slit-disc"
-pattern    = '^(?P<type>DSG|DMSL|DMS)(?P<rest>[45]0-1[26])$'
-flags      = "i"
-confidence = "exact"
-params     = { part_type = "{type}", rest = "{rest}" }
-examples          = ["DSG40-12", "DMS50-16", "DMSL50-16"]
-negative_examples = ["DSG30-10", "DMS40"]
-
 [inputs]
-part_type = { choices = ["SBRK", "DSB", "DGSF", "KDGSF", "DGM", "KDGM", "DGMS", "KDGMS", "DSS", "DMG", "DMGFS", "DSG", "DMS", "DMSL"] }
+part_type = { choices = ["SBRK", "DSB", "DGSF", "KDGSF", "DGM", "KDGM", "DGMS", "KDGMS", "DSS", "DMG", "DMGFS"] }
 length = { min = 50, max = 600 }
 
 [guarantee]
 not_guaranteed = [
-  "DSG, DMS and DMSL: no diameter is printed for the counterbore and the passage of the clamp screw. They are scaled from the drawing (counterbore 7.9 to 11.8 mm, passage 5.2 to 7.9 mm, the smallest result for each size) and never checked. D 30, DMS50-12 and DMSL50-12 are not made for that reason.",
-  "The bore d of DSS and DSG is drawn at d + 0.15, the middle of the printed limits +0.1 to +0.2. D is drawn at its nominal value; its tolerance 0.1 is not modeled.",
-  "DSS, DMG and the slit discs: the set screws and the clamp screw are drawn in the middle of the width of 14; that place is not printed and never checked.",
-  "X, the depth of the slit beyond the bore, is measured from the wall of the bore as modeled: the bore d, or the tap drill of the M types.",
+  "The slit discs DSG, DMS and DMSL of p.2167 are not made: the page prints no diameter for the counterbore and the passage of their clamp screw, and the drawing shows the passage as wide as the screw.",
+  "The bore d of DSS is drawn at d + 0.15, the middle of the printed limits +0.1 to +0.2. D is drawn at its nominal value; its tolerance 0.1 is not modeled.",
+  "DSS and DMG: the set screws are drawn in the middle of the width of 14; that place is not printed and never checked.",
   "DSB: the round top (R 15 about the thread, from 75 - 60), the thickness of the foot (as the upright, 6) and the outside radius of the bend (3 + 6) follow from printed sizes and the drawing; they are not printed.",
   "SBRK: the two foot holes are drawn in the middle of the depth of 8; that place is not printed.",
   "The rods are drawn at nominal D; the printed tolerance 0 to -0.2 is not modeled.",
   "Threads are cosmetic. The bore under a thread is nominal minus pitch, rounded to the usual drill (approximate).",
   "The end chamfers of the rods and the thread run-outs are drawn without sizes and are not modeled.",
-  "Set screws, brass balls and clamp screws are accessories and are not modeled. Material and surface treatment are stated as printed and never checked."
+  "Set screws and brass balls are accessories and are not modeled. Material and surface treatment are stated as printed and never checked."
 ]
