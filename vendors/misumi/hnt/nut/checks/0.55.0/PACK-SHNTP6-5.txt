@@ -13,4 +13,5 @@ PASS      tip face at Z = 0 looks away from the neck                            
 PASS      neck face at Z = T looks toward +Z                                      spec      True  got       True           [S10 2019 US p.2760]
 PASS      shoulder faces at Z = E look toward the neck, one each side             spec         2  got          2           [S10 2019 US p.2760]
 GAP       side outline, never checked (volume shown, not an outline measurement)  spec         0  got   996.1323           [S10 2019 US p.2760] DECLARED GAP: The tip face width and the flank height are scaled from the drawing: never checked. Small drawn detents, ball, spring and their recess are not modeled. No drawing-match claim.
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                    spec         1  got          -           [S10 p.2760] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

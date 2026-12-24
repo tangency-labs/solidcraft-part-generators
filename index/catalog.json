@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.10",
+   "version": "0.1.11",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -138,7 +138,7 @@
   {
    "id": "hiwin.crg.guideway",
    "name": "HIWIN CRG roller guideway: rail, block or rail with blocks",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -222,7 +222,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.4",
+   "version": "0.2.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -327,7 +327,7 @@
   {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -433,7 +433,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -519,7 +519,7 @@
   {
    "id": "hiwin.qe.guideway",
    "name": "HIWIN QE quiet low-profile guideway",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -562,7 +562,7 @@
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -676,7 +676,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.4",
+   "version": "0.2.5",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -735,7 +735,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -846,7 +846,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -938,7 +938,7 @@
   {
    "id": "ldo.mgn.rail-set",
    "name": "LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)",
-   "version": "0.2.2",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "LDO Motors",
@@ -1695,7 +1695,7 @@
   {
    "id": "misumi.bgb.bearing-housing",
    "name": "MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2288,7 +2288,7 @@
   {
    "id": "misumi.brg.ball-bearing",
    "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2679,7 +2679,7 @@
   {
    "id": "misumi.cb.cap-screw",
    "name": "MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws",
-   "version": "0.1.6",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4609,7 +4609,7 @@
   {
    "id": "misumi.hblcr.corner-bracket",
    "name": "MISUMI HBLCR5 three-way corner bracket (HFS5 series)",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4662,7 +4662,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -5078,7 +5078,7 @@
   {
    "id": "misumi.hfc.end-cap",
    "name": "MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -6240,7 +6240,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.7.0",
+   "version": "0.7.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -7225,7 +7225,7 @@
   {
    "id": "misumi.lb.linear-bushing",
    "name": "MISUMI US straight and flanged linear bushings",
-   "version": "0.1.7",
+   "version": "0.1.8",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -7930,7 +7930,7 @@
   {
    "id": "misumi.lmu.linear-bushing",
    "name": "MISUMI LMU single and LMUW double standard linear bushings",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8987,7 +8987,7 @@
   {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI US oil-free bushings",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -10182,7 +10182,7 @@
   {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
-   "version": "0.1.5",
+   "version": "0.1.6",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -10578,7 +10578,7 @@
   {
    "id": "misumi.shf.shaft-holder",
    "name": "MISUMI shaft holders",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -12512,7 +12512,7 @@
   {
    "id": "skf.ge.radial-bearing",
    "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "SKF",

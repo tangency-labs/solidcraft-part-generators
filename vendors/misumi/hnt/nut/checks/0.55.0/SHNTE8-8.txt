@@ -13,4 +13,5 @@ PASS      back round, left                                 spec     1.001  got  
 PASS      back round, right                                spec     1.001  got     1.0007  +-0.005  [S6 2019 US p.2797] measured from the drawing, not printed (data/shnte-outline.csv)
 GAP       nut width 17.2 (fused into the stopper)          spec      17.2  got  1977.9497           [S6 2019 US p.2797] DECLARED GAP: The printed width is the plateau the stopper surrounds; the stopper fuses to it, so no face of that width is left to measure. No tuned value.
 GAP       stopper thickness and side outline (drawn-only)  spec         0  got  1977.9497           [S6 2019 US p.2797] DECLARED GAP: The page prints no stopper thickness; it is drawn from crest_z to the printed shoulder (data/shnte-outline.csv). Flank and rounds are drawn-only; no drawing-match claim. No mass is printed.
-12/12 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page             spec         1  got          -           [S6 p.2797] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 3 declared gaps (GAP rows: shown, not counted)

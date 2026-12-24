@@ -95,4 +95,5 @@ PASS      Block 1 nipple width                  spec         4  got     4.0000  
 PASS      Block 1 nipple H2                     spec       3.2  got     3.2000  +-0.005  [S4 p.89 table 2-4-19 (2)]
 GAP       Block 1 mass kg (volume mm3 shown)    spec      0.11  got 14041.8053           [S4 p.89 table 2-4-19 (2)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted; measured volume is diagnostic only, not kg.
 GAP       rail mass kg/m (volume mm3 shown)     spec      1.98  got 39308.9437           [S4 p.89 table 2-4-19 (2)] DECLARED GAP: Raceways are omitted from the envelope rail; measured volume is diagnostic only, not kg/m.
-94/94 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page  spec        11  got          -           [S4 p.89] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+94/94 passed, 3 declared gaps (GAP rows: shown, not counted)

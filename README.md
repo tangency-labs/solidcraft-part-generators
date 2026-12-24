@@ -58,19 +58,19 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 | Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
 |------|----|---------|-------|-------------|------------------------|
-| [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.10 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
+| [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.11 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN CG ball guideway: rail, block or rail with blocks](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.1 | Reviewed | 82 | CGH, CGL, CGW, CGR |
-| [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.1 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
-| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.4 | Reviewed | 22 | EGH, EGW, EGR |
-| [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.1 | Reviewed | 98 | HGH, HGL, HGW, HGR |
-| [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.2.0 | Reviewed | 26 | MGN7, MGN9, MGN12, MGN15, MGW |
-| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.2 | Reviewed | 185 | QEH, QEW |
-| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.2 | Reviewed | 101 | QH |
+| [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.2 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
+| [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.2.5 | Reviewed | 22 | EGH, EGW, EGR |
+| [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.2 | Reviewed | 98 | HGH, HGL, HGW, HGR |
+| [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.2.1 | Reviewed | 26 | MGN7, MGN9, MGN12, MGN15, MGW |
+| [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.3 | Reviewed | 185 | QEH, QEW |
+| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.3 | Reviewed | 101 | QH |
 | [HIWIN QR roller guideway: block or rail with blocks](vendors/hiwin/qr/guideway/) | hiwin.qr.guideway | 0.1.1 | Reviewed | 62 | QRH, QRL, QRW |
-| [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.4 | Reviewed | 21 | QWH, QWW |
-| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.3 | Reviewed | 207 | RGH, RGW, RGR |
-| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.2 | Reviewed | 45 | WER, WEH, WEW |
-| [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.2 | Reviewed | 16 | SLR, LDO |
+| [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.2.5 | Reviewed | 21 | QWH, QWW |
+| [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.2.4 | Reviewed | 207 | RGH, RGW, RGR |
+| [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.2.3 | Reviewed | 45 | WER, WEH, WEW |
+| [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.4 | Reviewed | 16 | SLR, LDO |
 | [MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing](vendors/misumi/abg/angular-housing/) | misumi.abg.angular-housing | 0.1.0 | Reviewed | 108 | ABGC, ABGCB |
 | [MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)](vendors/misumi/afbd/idler/) | misumi.afbd.idler | 0.1.0 | Reviewed | 92 | AFBD, BFBD, MFBD, SFBD, AFDF, … |
 | [MISUMI toothed idlers with bearings for 2GT, 3GT and 5GT belts (AGTF, BGTF, AGTFW, BGTFW)](vendors/misumi/agtf/toothed-idler/) | misumi.agtf.toothed-idler | 0.1.0 | Reviewed | 45 | AGTF, BGTF, AGTFW, BGTFW |
@@ -78,18 +78,18 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI H type timing pulleys (12.7 mm pitch), ATP, ATPA and ATPT families](vendors/misumi/atp/timing-pulley/) | misumi.atp.timing-pulley | 0.1.0 | Reviewed | 93 | ATPA, ATPB, ATPK, ATPN, ATPT, … |
 | [MISUMI counterbored urethane bumpers (AZF, AZA, AZE and ZVULF types) and their collars (AZC, AZM, AZS)](vendors/misumi/azf/counterbored-bumper/) | misumi.azf.counterbored-bumper | 0.1.0 | Reviewed | 91 | AZFS, AZFH, AZFM, AZFL, AZFY, … |
 | [MISUMI ball rollers and ball roller units (BCHG to BCHH, BUHL, BUHA)](vendors/misumi/bch/ball-roller/) | misumi.bch.ball-roller | 0.1.0 | Reviewed | 15 | BCHC, BCHE, BCHW, BCHY, BCHG, … |
-| [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.1 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |
+| [MISUMI bearings with housings: bottom mount (BGBK, BGBF, BGBW, BGBWF, BGBWT) and L-shaped (BGLK, BGLF)](vendors/misumi/bgb/bearing-housing/) | misumi.bgb.bearing-housing | 0.1.2 | Reviewed | 105 | BGBWB, BGBW, BGBWA, BGBWSA, BGBWS, … |
 | [MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)](vendors/misumi/bgc/bearing-housing/) | misumi.bgc.bearing-housing | 0.1.1 | Reviewed | 73 | BGREB, BGRE, SBGRE, BGSEB, BGSE, … |
 | [MISUMI bearings with housings, standard with pilot, retained: round (BGRR, BARR), square (BGSR, BASR), compact (BGCR, BACR)](vendors/misumi/bgr/bearing-housing/) | misumi.bgr.bearing-housing | 0.1.0 | Reviewed | 62 | BGRRB, BGRR, BARR, SBARR, SBGRR, … |
 | [MISUMI motor joint units for AC servo motors (BJS, BJSM)](vendors/misumi/bjs/motor-joint/) | misumi.bjs.motor-joint | 0.1.0 | Reviewed | 16 | BJSM, BJS |
 | [MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)](vendors/misumi/bnf/nut-bracket/) | misumi.bnf.nut-bracket | 0.1.0 | Reviewed | 84 | BNFB, BNFM, BNFR, BNFA |
 | [MISUMI bearing lock nuts, square and hexagon (BNG, BNR, BNCM and BNSC, with their C and S types)](vendors/misumi/bng/bearing-nut/) | misumi.bng.bearing-nut | 0.1.0 | Reviewed | 57 | BNCM, BNCMS, BNSC, BNSCC, BNSCS, … |
-| [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Reviewed | 15 | B, BR, FL, MFL |
+| [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.1 | Reviewed | 15 | B, BR, FL, MFL |
 | [MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)](vendors/misumi/brw/support-unit/) | misumi.brw.support-unit | 0.1.1 | Reviewed | 45 | C-BRW, CBRW, C-BUR, CBUR, BUR, … |
 | [MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)](vendors/misumi/bsq/support-unit/) | misumi.bsq.support-unit | 0.1.1 | Reviewed | 66 | BSQ, BSQM, BSV, BSVM, BSA, … |
 | [MISUMI compact-nut rolled ball screws (BSSC and BSSCK, shaft 8 lead 2 and shaft 10 lead 4)](vendors/misumi/bssc/ball-screw/) | misumi.bssc.ball-screw | 0.1.0 | Reviewed | 22 | BSSCK, BSSC |
 | [MISUMI door catches: MGCC and MGCCU magnetic catches, JMCG resin catches](vendors/misumi/catch/door-catch/) | misumi.catch.door-catch | 0.1.0 | Reviewed | 8 | JMCG, MGCC, MGCCU |
-| [MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws](vendors/misumi/cb/cap-screw/) | misumi.cb.cap-screw | 0.1.6 | Reviewed | 68 | BCB, CB, FB, SFB, PACK-SFB, … |
+| [MISUMI CB socket head, BCB button head and FB/SFB flat head cap screws](vendors/misumi/cb/cap-screw/) | misumi.cb.cap-screw | 0.1.7 | Reviewed | 68 | BCB, CB, FB, SFB, PACK-SFB, … |
 | [MISUMI cover screws (CBBT, FCBBS, FGUTM, FGUTS, FRNCS, GUTBG and GUTBT)](vendors/misumi/cbbt/cover-screw/) | misumi.cbbt.cover-screw | 0.1.0 | Reviewed | 100 | CBBT, FCBBS, FRNCS, FGUTM, FGUTS, … |
 | [MISUMI fulcrum pins (shoulder screws), standard and configurable](vendors/misumi/cbd/fulcrum-pin/) | misumi.cbd.fulcrum-pin | 0.1.0 | Reviewed | 99 | CBDBW, FCBDBW, CBDBWH, FCBDBWH, CBDW, … |
 | [MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)](vendors/misumi/cbss/low-head-screw/) | misumi.cbss.low-head-screw | 0.1.0 | Reviewed | 71 | CBSS, CBSM, CBSA, CBSR, CBSTS, … |
@@ -110,28 +110,28 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide](vendors/misumi/gbn/belt-2gt/) | misumi.gbn.belt-2gt | 0.1.3 | Reviewed | 10 | GBN |
 | [MISUMI spur gears module 1.5 (GEAHB, GEAB, GEAKB and their BB, BG and S forms)](vendors/misumi/geahb/spur-gear/) | misumi.geahb.spur-gear | 0.1.0 | Reviewed | 66 | GEAHB, GEAHBB, GEAHBG, GEAHS, GEAB, … |
 | [MISUMI GPA 2GT (GT2) high torque timing pulleys, A shape](vendors/misumi/gpa/timing-pulley/) | misumi.gpa.timing-pulley | 0.1.4 | Reviewed | 84 | GPA |
-| [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.2 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
-| [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.2.2 | Reviewed | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
+| [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.3 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
+| [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.2.3 | Reviewed | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
 | [MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)](vendors/misumi/hblts845/extruded-bracket/) | misumi.hblts845.extruded-bracket | 0.1.1 | Reviewed | 11 | HBLTSW8, HBLTS845, NBLTD8, HBLUD8, HBLTD8, … |
 | [MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)](vendors/misumi/hdh/bearing-unit/) | misumi.hdh.bearing-unit | 0.1.1 | Reviewed | 46 | HDH, HDHCP, HDMC, HDF, HDTKP |
 | [MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws](vendors/misumi/hfbcm/extrusion-screw/) | misumi.hfbcm.extrusion-screw | 0.1.0 | Reviewed | 92 | HBCBM, SBCB, HFBCM, SHFBS, HFBMB, … |
-| [MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)](vendors/misumi/hfc/end-cap/) | misumi.hfc.end-cap | 0.1.1 | Reviewed | 24 | HFC5, HFCR5, HFC30A5, HFC45A5, HFC60A5 |
+| [MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)](vendors/misumi/hfc/end-cap/) | misumi.hfc.end-cap | 0.1.2 | Reviewed | 24 | HFC5, HFCR5, HFC30A5, HFC45A5, HFC60A5 |
 | [MISUMI gas springs HFGSS and FRGSS, and HFGSS brackets](vendors/misumi/hfgss/gas-spring/) | misumi.hfgss.gas-spring | 0.1.0 | Reviewed | 29 | FRGSSA, FRGSSB, HFBRA, HFBRB, HFGSSA, … |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.4 | Reviewed | 552 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF](vendors/misumi/hhsoy/hinge/) | misumi.hhsoy.hinge | 0.1.0 | Reviewed | 22 | HHPTF, HHPTFB, HHSD, HHSOY, HHSP, … |
 | [MISUMI hinges for aluminum extrusions: SHPSNA, SHHPSZ and detachable HHPNL/R, HHPNLK/RK, HHPNDLK/DRK](vendors/misumi/hinge/leaf-hinge/) | misumi.hinge.leaf-hinge | 0.1.0 | Reviewed | 46 | HHPNL, HHPNR, HHPNLK, HHPNLK-B, HHPNLK-S, … |
-| [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.7.0 | Reviewed | 187 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
+| [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.7.1 | Reviewed | 187 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI knurled handwheels and knurled knobs (HOK, HBK, HOKP, NOB, NKB, NOBA, NKBA and their types)](vendors/misumi/hok/knurled-knob/) | misumi.hok.knurled-knob | 0.1.0 | Reviewed | 176 | HOK, HBK, HOKW, HBKW, HOKS, … |
 | [MISUMI magnets with holders (HXF, HXU, HX, HXG, HXD, HXK, HXE)](vendors/misumi/hxf/magnet-with-holder/) | misumi.hxf.magnet-with-holder | 0.1.0 | Reviewed | 129 | HXD, HXK, HXGS, HXE, HXF, … |
 | [MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)](vendors/misumi/hxn/round-magnet/) | misumi.hxn.round-magnet | 0.1.0 | Reviewed | 70 | HXNN, HXN, HXNH, HXMS, HXNJ, … |
 | [MISUMI lock nuts for bearings (JLN and JLNS)](vendors/misumi/jln/lock-nut/) | misumi.jln.lock-nut | 0.1.0 | Reviewed | 22 | JLNK, JLNSK, JLN, JLNS |
 | [MISUMI locating pins, spherical small head, tapped shank (JPQS, FPQS and their material forms)](vendors/misumi/jpqs/locating-pin/) | misumi.jpqs.locating-pin | 0.1.0 | Reviewed | 103 | JPQS, SJPQS, GJPQS, CJPQS, FPQS, … |
 | [MISUMI perpendicular post clamps (KSBC, KSLC, KLTTS and their materials)](vendors/misumi/ksbc/post-clamp/) | misumi.ksbc.post-clamp | 0.1.0 | Reviewed | 92 | KSBC, MSBC, ASBC, SSBC, KSLC, … |
-| [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.7 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
+| [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.8 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)](vendors/misumi/lhbb/bushing-block/) | misumi.lhbb.bushing-block | 0.1.0 | Reviewed | 53 | LHSSC, LHSLC, LHSSWC, LHSLWC, LHBBW, … |
 | [MISUMI US compact and double flanged linear bushings](vendors/misumi/lhrk/flanged-bushing/) | misumi.lhrk.flanged-bushing | 0.1.0 | Reviewed | 67 | LHZCW, LHFCW-N, LHFCW, LHFCWF, LHFCWR, … |
-| [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.1 | Reviewed | 8 | LMU, LMUW |
+| [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.2 | Reviewed | 8 | LMU, LMUW |
 | [MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)](vendors/misumi/mfj/oldham-coupling/) | misumi.mfj.oldham-coupling | 0.2.0 | Reviewed | 76 | MFJC, MFJCLK, MFJCRK, MFJCWK, MFJCGWK, … |
 | [MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH](vendors/misumi/mssr/slide-screw/) | misumi.mssr.slide-screw | 0.1.0 | Reviewed | 78 | MSSRW, MSSRN, MSSRH, MSSRA, MSSR |
 | [MISUMI dowel pins (MSV, MSTP, MST, THS and MTT types)](vendors/misumi/msv/dowel-pin/) | misumi.msv.dowel-pin | 0.1.0 | Reviewed | 69 | THS, THSS, MSTP, MSTPC, MSTPCS, … |
@@ -141,7 +141,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI circular posts, thread length and diameter configurable (NETH, NETL, NETPS, PETP, SETH types)](vendors/misumi/neth/circular-post/) | misumi.neth.circular-post | 0.1.0 | Reviewed | 67 | NETL, NETLS, ETKL, ETKLS, PETL, … |
 | [MISUMI countersunk neodymium magnets (NHXCC, NHXCS)](vendors/misumi/nhxc/countersunk-magnet/) | misumi.nhxc.countersunk-magnet | 0.1.0 | Reviewed | 48 | NHXCC, NHXCCH, NHXCS, NHXCSH |
 | [MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)](vendors/misumi/nmm/plastic-knob/) | misumi.nmm.plastic-knob | 0.1.0 | Reviewed | 69 | NWGMC, NTM, NTLF, NKPM, NKPF, … |
-| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.4 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
+| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.5 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI micro spring pins and spring plungers, JJPPN and PJ types](vendors/misumi/pjl/spring-plunger/) | misumi.pjl.spring-plunger | 0.1.0 | Reviewed | 42 | JJPPN, PJLH, PJLR, PJHR, PJLTP, … |
 | [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 | [MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)](vendors/misumi/rgea/rack-gear/) | misumi.rgea.rack-gear | 0.1.0 | Reviewed | 90 | RGEA, RGEAR, RGEAS, RGEAB, RGEAM, … |
@@ -153,9 +153,9 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI D cut compact shaft collars (slit and split)](vendors/misumi/sdsj/d-cut-collar/) | misumi.sdsj.d-cut-collar | 0.1.0 | Reviewed | 42 | SDSJ, PSDSJ, SSCDSJ, SDNJ, PSDNJ, … |
 | [MISUMI cable carriers with slit](vendors/misumi/se/cable-carrier/) | misumi.se.cable-carrier | 0.1.0 | Reviewed | 43 | SE045F, SZ045F, SE08F, SZ08F, SE14F, … |
 | [MISUMI US stepped shafts and shafts with retaining ring grooves](vendors/misumi/sfa/stepped-shaft/) | misumi.sfa.stepped-shaft | 0.1.2 | Reviewed | 197 | SFAH, SSFAH, PSFAH, PSSFAH, RSFAH, … |
-| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.5 | Reviewed | 207 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
+| [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.6 | Reviewed | 207 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.3 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
-| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.4 | Reviewed | 89 | SHST, SHWT |
+| [MISUMI shaft holders](vendors/misumi/shf/shaft-holder/) | misumi.shf.shaft-holder | 0.1.5 | Reviewed | 89 | SHST, SHWT |
 | [MISUMI L-shaped cast shaft supports (SHKL, SHKS, SHKW, SHKP)](vendors/misumi/shk/l-shaft-support/) | misumi.shk.shaft-support | 0.1.0 | Reviewed | 84 | SHKWBT, SHKWMT, SHKWST, SHKWB, SHKWM, … |
 | [MISUMI compact shaft supports (SHMT, SHMW, SHMP)](vendors/misumi/shmtb/compact-shaft-support/) | misumi.shmtb.compact-shaft-support | 0.1.0 | Reviewed | 68 | SHMTB, SHMTBN, SHMTM, SHMTMN, SHMTS, … |
 | [MISUMI side mount shaft supports: standard (SHQ), with slit (SHY), side slit (SHU) and split (SHZ)](vendors/misumi/shqb/side-mount-support/) | misumi.shqb.side-mount-support | 0.1.0 | Reviewed | 48 | SHUB, SHUM, SHUS, SHUA, SHUK, … |
@@ -174,7 +174,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI UL and UTT stainless round wire springs](vendors/misumi/ul/round-wire-spring/) | misumi.ul.round-wire-spring | 0.1.0 | Reviewed | 60 | UL, UTT |
 | [MISUMI universal joints, single and double (UNKA, UNKW)](vendors/misumi/unka/universal-joint/) | misumi.unka.universal-joint | 0.1.0 | Reviewed | 10 | UNKA, UNKW, CSC |
 | [MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)](vendors/misumi/uwasn/round-bar-handle/) | misumi.uwasn.round-bar-handle | 0.2.0 | Reviewed | 49 | USAST, USASTS, UWANG, UWANSG, UGFN, … |
-| [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.3 | Reviewed | 11 | GE |
+| [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
 
 <!-- generators:end -->
 

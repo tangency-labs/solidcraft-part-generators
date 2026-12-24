@@ -1655,3 +1655,136 @@ note = "p.446 MPKZ size 40, row read across: d 40 (.025 to .050); D 50 (.009 to 
 id = "thrust-flange-sizes:MPKZ:50"
 verdict = "agree"
 note = "p.446 MPKZ size 50, row read across: d 50 (.025 to .050); D 62 (.011 to .030); flange outside 94; flange thickness 10; counterbore depth 5.2; hole 9; counterbore 14; hole circle 78; L 30, 35, 40, 45. All match. The flange thickness limits are printed garbled on this drawing (03-0.03) and read as 0/-0.03, as printed clearly for MPGZ on the same page."
+
+[[holes]]
+codes = 'MPBZ\d.*'
+holes = 1
+source = "S442"
+page = "442"
+note = "one shaft bore"
+
+[[holes]]
+codes = 'MPBZU.*'
+holes = 1
+source = "S443"
+page = "443"
+note = "one shaft bore"
+
+[[holes]]
+codes = 'SH(?:BZ|BR|FZ)\d.*'
+holes = 1
+source = "S449"
+page = "449"
+note = "one shaft bore; graphite plugs fill their pockets"
+
+[[holes]]
+codes = 'MPGZ.*'
+holes = 1
+source = "S446"
+page = "446"
+note = "one shaft bore"
+
+[[holes]]
+codes = 'MPKZ(?:6|8|10|12)(?!\d).*'
+holes = 3
+source = "S446"
+page = "446"
+note = "shaft bore plus two counterbored mounting holes"
+
+[[holes]]
+codes = 'MPKZ(?!(?:6|8|10|12)(?!\d))\d.*'
+holes = 5
+source = "S446"
+page = "446"
+note = "shaft bore plus four counterbored mounting holes"
+
+[[holes]]
+codes = 'MPTZ(?:6|8|10|12|13)(?!\d).*'
+holes = 3
+source = "S447"
+page = "447"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'MPTZ(?!(?:6|8|10|12|13)(?!\d))\d.*'
+holes = 5
+source = "S447"
+page = "447"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'MPTNZ(?:6|8|10|12|13)(?!\d).*'
+holes = 3
+source = "S447"
+page = "447"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'MPTNZ(?!(?:6|8|10|12|13)(?!\d))\d.*'
+holes = 5
+source = "S447"
+page = "447"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'MPTP(?:6|8|10|12|13)(?!\d).*'
+holes = 3
+source = "S447"
+page = "447"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'MPTP(?!(?:6|8|10|12|13)(?!\d))\d.*'
+holes = 5
+source = "S447"
+page = "447"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'MPTNP(?:6|8|10|12|13)(?!\d).*'
+holes = 3
+source = "S447"
+page = "447"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'MPTNP(?!(?:6|8|10|12|13)(?!\d))\d.*'
+holes = 5
+source = "S447"
+page = "447"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'SHTZ(?:6|8|10|12)(?!\d).*'
+holes = 3
+source = "S450"
+page = "450"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'SHTZ(?!(?:6|8|10|12)(?!\d))\d.*'
+holes = 5
+source = "S450"
+page = "450"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'SHTNZ(?:6|8|10|12)(?!\d).*'
+holes = 3
+source = "S450"
+page = "450"
+note = "shaft bore plus two counterbored flange holes"
+
+[[holes]]
+codes = 'SHTNZ(?!(?:6|8|10|12)(?!\d))\d.*'
+holes = 5
+source = "S450"
+page = "450"
+note = "shaft bore plus four counterbored flange holes"
+
+[[holes]]
+codes = 'MPTSZ.*'
+holes = 5
+source = "S447"
+page = "447"
+note = "shaft bore plus four flange holes in the square flange"

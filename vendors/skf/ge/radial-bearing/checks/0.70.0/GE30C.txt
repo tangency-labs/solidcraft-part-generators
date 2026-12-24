@@ -1,0 +1,13 @@
+== GE30C
+PASS      two closed bodies (inner ring, outer ring)  spec         2  got          2           [S1 SKF catalog p.132]
+PASS      D outside diameter (Y)                      spec        47  got    47.0000  +-0.005  [S1 SKF catalog p.132] outer ring
+PASS      D outside diameter (Z)                      spec        47  got    47.0000  +-0.005  [S1 SKF catalog p.132] outer ring
+PASS      B inner ring width                          spec        22  got    22.0000  +-0.005  [S1 SKF catalog p.132] inner ring is the widest part
+PASS      d bore                                      spec        30  got    30.0000  +-0.005  [S1 SKF catalog p.132] smallest cylinder
+PASS      D outside cylinder present                  spec       yes  got        yes           [S1 SKF catalog p.132] printed 47; cylinders found at diameters 30, 47
+PASS      C outer ring face                           spec       yes  got        yes           [S1 SKF catalog p.132] printed C 18, ring centered on B 22; 1 planar face(s) at x = 2
+PASS      C outer ring other face                     spec       yes  got        yes           [S1 SKF catalog p.132] printed C 18, ring centered on B 22; 1 planar face(s) at x = 20
+PASS      dk sphere diameter                          spec      40.7  got    40.7000  +-0.005  [S1 SKF catalog p.133] largest diameter of the inner ring
+GAP       edge chamfers, radii, groove and seals      spec not modeled  got          -           [S1 SKF catalog p.132] never checked
+PASS      number of holes, counted on the page        spec         1  got          1           [S1 p.132] shaft bore only
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

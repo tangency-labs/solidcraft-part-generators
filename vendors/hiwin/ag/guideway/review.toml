@@ -655,3 +655,75 @@ note = "p.209 Table 2-12-15: pitch 60, 60, 80 and end distance 20, 20, 20; maxim
 id = 130
 verdict = "agree"
 note = "p.210: both 2x2-hole front views draw two small half-round notches in the right side wall of the block; neither 2x5-hole view does. On an enlarged rendering the notch centers are about 4.5 pt apart, the mouth about 1.3 pt high and the depth about 0.5 pt, which at 0.891 pt/mm is the recorded 5.0, 1.45 and 0.55 mm. Not printed; not modeled and declared in not_guaranteed."
+
+[[holes]]
+codes = '(?:AG20H2R1000/R1000Z0PII|AG25H2R1000/R1000ZBPII)'
+holes = 212
+not_modeled = 8
+source = "S210"
+page = "210"
+note = "2 X rail(s) x 17 and 2 Y rail(s) x 17 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 4 cross block(s) x 20 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG25C2R1000/R1000ZAPII'
+holes = 164
+not_modeled = 8
+source = "S210"
+page = "210"
+note = "2 X rail(s) x 17 and 2 Y rail(s) x 17 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 4 cross block(s) x 8 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG30C2R1000/R1000Z0PII'
+holes = 148
+not_modeled = 8
+source = "S210"
+page = "210"
+note = "2 X rail(s) x 13 and 2 Y rail(s) x 13 mounting holes (L=(n-1)P+2E, P 80, E 20) plus 4 cross block(s) x 8 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG30H2R1000/R1000Z0PII'
+holes = 196
+not_modeled = 8
+source = "S210"
+page = "210"
+note = "2 X rail(s) x 13 and 2 Y rail(s) x 13 mounting holes (L=(n-1)P+2E, P 80, E 20) plus 4 cross block(s) x 20 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG20H1R220/R280Z0P'
+holes = 45
+not_modeled = 2
+source = "S210"
+page = "210"
+note = "1 X rail(s) x 4 and 1 Y rail(s) x 5 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 1 cross block(s) x 20 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG25C1R340/R340ZAP'
+holes = 36
+not_modeled = 2
+source = "S210"
+page = "210"
+note = "1 X rail(s) x 6 and 1 Y rail(s) x 6 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 1 cross block(s) x 8 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG25H1R640/R460ZBP'
+holes = 55
+not_modeled = 2
+source = "S210"
+page = "210"
+note = "1 X rail(s) x 11 and 1 Y rail(s) x 8 mounting holes (L=(n-1)P+2E, P 60, E 20) plus 1 cross block(s) x 20 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG30C1R440/R600Z0P'
+holes = 38
+not_modeled = 2
+source = "S210"
+page = "210"
+note = "1 X rail(s) x 6 and 1 Y rail(s) x 8 mounting holes (L=(n-1)P+2E, P 80, E 20) plus 1 cross block(s) x 8 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"
+
+[[holes]]
+codes = 'AG30H1R760/R760Z0P'
+holes = 56
+not_modeled = 2
+source = "S210"
+page = "210"
+note = "1 X rail(s) x 10 and 1 Y rail(s) x 10 mounting holes (L=(n-1)P+2E, P 80, E 20) plus 1 cross block(s) x 20 side face tapped holes; plus per cross block 14 lube ports (8 side at K2/H3, 4 top at K1, 2 end at H2), filled by plugs or screws; nipples and screws not counted; not modeled: the second end-face port of each carriage (two per cross block)"

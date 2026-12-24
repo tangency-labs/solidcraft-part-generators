@@ -1,0 +1,13 @@
+C-MUBZ5-10	`C-MUBZ5-10` is not a MISUMI US bronze oil-free bushings ordering code
+MDZB10-20	`MDZB10-20` is not a MISUMI US bronze oil-free bushings ordering code
+MPBZ6-11	MPBZ6: L must be one of 8|9|10|12|15|16|19|20 mm (2019 US p.442)
+MPTZ10-20-TAP	`MPTZ10-20-TAP` is not a MISUMI US bronze oil-free bushings ordering code
+SHTZ13-25	SHTZ13: size not listed on 2019 US p.450
+SHTZ16-25-T	`SHTZ16-25-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPGZ7-10	MPGZ7: size not listed on 2019 US p.446
+MPGZ16-20-T	`MPGZ16-20-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPTP6-20	MPTP6: L must be one of 15 mm (2019 US p.447)
+MPTNP35-50	MPTNP35: size not listed on 2019 US p.447
+MPTP12-25-T	`MPTP12-25-T` is not a MISUMI US bronze oil-free bushings ordering code
+MPTZ1020	MPTZ1020: did you mean MPTZ10-20?
+MPBZ20A9	MPBZ20A9: did you mean MPBZ20A-9?

@@ -61,4 +61,5 @@ GAP       Tmax                                                      spec       7
 GAP       t1                                                        spec         2  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       t2                                                        spec       1.5  got          -           [S125 p.125] DECLARED GAP: accessory feature not modeled
 GAP       maximum protection projection length                      spec       111  got          -           [S126 p.126] DECLARED GAP: screw and lip projection not modeled
-52/52 passed, 10 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                      spec        12  got          -           [S129 p.129] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+52/52 passed, 11 declared gaps (GAP rows: shown, not counted)

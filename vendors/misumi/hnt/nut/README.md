@@ -86,7 +86,8 @@ scale (x/y ratio 1.00). None is back-solved except HNTA8's existing tip round. T
 from `crest_z` (where the flank meets the full width) to the printed shoulder, 3.41 (6) and 3.15 (8) against the standalone
 HNST's printed 3.9 and 3.6: two different drawings, the printed HNST labels win for HNST. The printed nut width is the plateau the
 stopper fuses to, so its check is a declared gap. The thread is a nominal cylindrical hole. HNST's clip tabs, notches and bowed
-side are drawn but not dimensioned and are not modeled. No mass is printed for any of these parts.
+side are drawn but not dimensioned and are not modeled. The same goes for the rounded outer corners of the SHNTE and HNTE stopper
+and the small nib at the middle of each of its two end sides: that stopper has square corners and no nibs. No mass is printed for any of these parts.
 
 **Not modeled.** SHNST6 and SHNST8 (metal stoppers) are one isometric sheet clip with three overall sizes (14 x 7 x 6.3 and
 17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8

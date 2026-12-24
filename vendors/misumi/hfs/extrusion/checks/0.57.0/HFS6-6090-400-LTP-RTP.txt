@@ -62,4 +62,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         8  got          8           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS6-6090-400-LTP-RTP  got HFS6-6090-400-LTP-RTP           [-]
-61/61 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         8  got          8           [S41 p.2729] four O4.2 corner holes plus four O6.8 core bores, round channels slit into a chamber, wall more than half round
+62/62 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)

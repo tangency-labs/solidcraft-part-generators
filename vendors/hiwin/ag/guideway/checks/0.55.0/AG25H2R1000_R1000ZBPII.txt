@@ -1077,4 +1077,5 @@ PASS      Block 4 Y carriage G                                         spec     
 PASS      Block 4 Y carriage nipple seat                               spec     522.2  got   522.2000  +-0.005  [S210 p.210]
 PASS      Block 4 Y carriage nipple height                             spec        30  got    30.0000  +-0.005  [S210 p.210]
 PASS      unique body names                                            spec        16  got         16           [S203 p.203]
-1060/1060 passed, 16 declared source conflicts (CONFLICT rows: shown, not counted), 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec       204  got          -           [S210 p.210] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+1060/1060 passed, 16 declared source conflicts (CONFLICT rows: shown, not counted), 3 declared gaps (GAP rows: shown, not counted)

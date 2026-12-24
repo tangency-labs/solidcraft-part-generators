@@ -9,4 +9,5 @@ PASS      nominal thread hole M3                                   spec         
 PASS      hole center 0                                            spec         5  got     5.0000  +-0.005  [S5 2019 US p.2757; centered in drawing]
 PASS      hole center 1                                            spec         0  got     0.0000  +-0.005  [S5 2019 US p.2757; centered in drawing]
 GAP       side outline (volume shown, not an outline measurement)  spec         0  got  1228.4767           [S5 2019 US p.2757] DECLARED GAP: Drawn-only flanks require review. Small drawn detents, ball, spring and their recess are not modeled; mechanism is a declared GAP. No tuned values or drawing-match claim.
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         1  got          1           [S5 p.2757] the page shows 2, 1 of them not modeled: one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

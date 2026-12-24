@@ -745,3 +745,113 @@ note = "p.2800: not printed; re-measured from the vector outline (half the flat 
 id = 148
 verdict = "agree"
 note = "p.2800: not printed; re-measured from the vector outline (tip face to the widest point of the flank): 4.631 mm against T (4.669 against E), rounded down to 4.6. The checker does not count it."
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTT|HNTTSS|HNTTZ)5(?:-\d+)?'
+holes = 1
+source = "S7"
+page = "2710"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTT|HNTTSS|HNTTZ)6(?:-\d+)?'
+holes = 1
+source = "S1"
+page = "2756"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTT|HNTTSS|HNTTZ)8(?:-\d+)?'
+holes = 1
+source = "S2"
+page = "2796"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?HNST6(?:-\d+)?'
+holes = 0
+source = "S1"
+page = "2756"
+note = "square open stopper frame with small notches, no round hole"
+
+[[holes]]
+codes = '(?:PACK-)?HNST8(?:-\d+)?'
+holes = 0
+source = "S2"
+page = "2796"
+note = "square open stopper frame with small notches, no round hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:S?HNTE)6(?:-\d+)?'
+holes = 1
+source = "S5"
+page = "2757"
+note = "one tapped hole in the nut with its stopper frame"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTU|HNTUV|HNTUZ|SHNTU)6(?:-\d+)?'
+holes = 2
+not_modeled = 1
+source = "S5"
+page = "2757"
+note = "one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket"
+
+[[holes]]
+codes = '(?:PACK-)?(?:S?HNTE)8(?:-\d+)?'
+holes = 1
+source = "S6"
+page = "2797"
+note = "one tapped hole in the nut with its stopper frame"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTU|HNTUV|HNTUZ|SHNTU)8(?:-\d+)?'
+holes = 2
+not_modeled = 1
+source = "S6"
+page = "2797"
+note = "one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTA|HNTAV|HNTAZ|HNTASS|HNTASN)5(?:-\d+)?'
+holes = 1
+source = "S8"
+page = "2714"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTA|HNTAV|HNTAZ|HNTASS|HNTASN)6(?:-\d+)?'
+holes = 1
+source = "S3"
+page = "2759"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTA|HNTAV|HNTAZ|HNTASS|HNTASN)8(?:-\d+)?'
+holes = 1
+source = "S4"
+page = "2799"
+note = "one tapped hole"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)5(?:-\d+)?'
+holes = 2
+not_modeled = 1
+source = "S9"
+page = "2716"
+note = "one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)6(?:-\d+)?'
+holes = 2
+not_modeled = 1
+source = "S10"
+page = "2760"
+note = "one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket"
+
+[[holes]]
+codes = '(?:PACK-)?(?:HNTP|HNTPV|HNTPZ|SHNTP)8(?:-\d+)?'
+holes = 2
+not_modeled = 1
+source = "S11"
+page = "2800"
+note = "one tapped through hole and the blind spring and ball pocket in the back face; not modeled: the pocket"

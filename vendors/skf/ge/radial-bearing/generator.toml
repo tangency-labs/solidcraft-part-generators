@@ -1,6 +1,6 @@
 id = "skf.ge.radial-bearing"
 name = "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2"
-version = "0.1.3"
+version = "0.1.4"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "GE5E"
@@ -31,7 +31,7 @@ size = { choices = ["4", "5", "6", "8", "10", "12", "15", "17", "20", "25", "30"
 
 [guarantee]
 not_guaranteed = [
-  "The inner ring and the outer ring are two plain revolved bodies: the lubrication groove and hole, the split or the sintered liner of the outer ring, the seals, the edge chamfers and the corner radii r1 and r2 printed on the drawing are not modeled.",
+  "The inner ring and the outer ring are two plain revolved bodies: the lubrication holes of both rings, the lubrication groove, the split or the sintered liner of the outer ring, the seals, the edge chamfers and the corner radii r1 and r2 printed on the drawing are not modeled.",
   "The angle of tilt, the basic load ratings and the mass are printed and stored in data/bearings.csv, but are not modeled and not checked.",
   "The catalog prints no GE 5 C: the 5 mm bore is printed only for the steel/steel GE 5 E (5 x 14 x 6 x 4), which has the same outline as the maintenance-free GE 6 C apart from the bore. A GE5C code is refused.",
   "Only the sizes the SKF catalog prints on p.104 (GE .. E, GE .. ES) and p.132 (GE .. C, GE .. CJ2) are accepted. The larger GE .. ES sizes (d 45 to 200, pp.106 and 108), the sealed ES-2RS and ES-2LS versions, the heavy-duty GEH series and the ESL multi-groove version are refused as not modeled. Everything else (rod ends, angular contact and thrust spherical plain bearings) is outside this generator.",

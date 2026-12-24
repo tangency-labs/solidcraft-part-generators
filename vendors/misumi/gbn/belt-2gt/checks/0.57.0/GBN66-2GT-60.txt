@@ -5,4 +5,5 @@ PASS      H total thickness (Y)                                spec      1.38  g
 PASS      nominal width (Z)                                    spec         6  got     6.0000  +-0.005  [S1 2019 US p.1430]
 PASS      length is a whole number of pitches (printed teeth)  spec       yes  got        yes           [S1 2019 US p.1430] 33 teeth x pitch 2
 GAP       tooth profile, tooth height h and the loop           spec not printed as a shape  got          -           [S1 2019 US p.1430] appearance, approximate; never checked
-5/5 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.1430] belt without holes
+6/6 passed, 1 declared gap (GAP rows: shown, not counted)

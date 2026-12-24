@@ -115,4 +115,5 @@ PASS      Block 1 seal lip end length              spec       0.3  got     0.300
 PASS      Block 1 seal lip end join                spec         0  got     0.0000  +-0.005  [S4 p.88 table 2-4-19 (1), note 3; lip adjoining the L envelope]
 GAP       Block 1 mass kg (volume mm3 shown)       spec     0.015  got  1873.9041           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.
 GAP       rail mass kg/m (volume mm3 shown)        spec      0.22  got  3057.7756           [S4 p.88 table 2-4-19 (1)] DECLARED GAP: Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.
-114/114 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec        13  got          -           [S4 p.88] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+114/114 passed, 3 declared gaps (GAP rows: shown, not counted)

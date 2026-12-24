@@ -47,4 +47,5 @@ PASS      tap R: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-404020-100-LTP-RTP  got HFS5-404020-100-LTP-RTP           [-]
-46/46 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         2  got          2           [S33 p.2689] two closed core bores along the length
+47/47 passed, 2 declared source conflicts (CONFLICT rows: shown, not counted)

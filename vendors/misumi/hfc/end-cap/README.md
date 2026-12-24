@@ -1,6 +1,6 @@
 # MISUMI press-in extrusion end caps, 5 series
 
-`misumi.hfc.end-cap` 0.1.1: the polyamide caps that close the cut end of a 5 series aluminum extrusion. Source: MISUMI FA catalog 2019 US,
+`misumi.hfc.end-cap` 0.1.2: the polyamide caps that close the cut end of a 5 series aluminum extrusion. Source: MISUMI FA catalog 2019 US,
 p.2721. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
@@ -26,4 +26,5 @@ The plate lies from z = 0 (the outer face) to its thickness, the pins point to +
 - **Approximate:** the pins' diameters and places (scaled from the drawing). On `HFC5-2020` the printed 5.3 reads two ways, so the shorter
   reading is built: corner pins 2.8 above the plate, center pin 2.4.
 - **Not checked:** the reference heights (23.29) and (23.73) and the places on the slanted arm that follow from them, color and material.
-- **Left out:** the rounds of the outer face, the pocket and ribs on the pin side, pin splits and barbs.
+- **Left out:** the rounds of the outer face, the pocket and ribs on the pin side, the bores, splits,
+  barbs, tapers and narrowed tips of the pins, and the recesses around the pins of the angled caps.

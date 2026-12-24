@@ -487,7 +487,7 @@ holes = 12
 not_modeled = 2
 source = "S145"
 page = "145-148"
-note = "block alone: 4 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "block alone: 4 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW15CCZ0H|CGW20CCZAC|CGW20HCZ0C\+DD|CGW25CCZAP\+DD\+CS|CGW25HCZ0P|CGW30CCZAP|CGW30HCZ0H|CGW35CCZAC|CGW35HCZ0C\+DD|CGW45CCZAP\+DD\+CS|CGW45HCZ0P'
@@ -495,7 +495,7 @@ holes = 14
 not_modeled = 2
 source = "S145"
 page = "145-148"
-note = "block alone: 6 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "block alone: 6 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGR15R100H'
@@ -531,7 +531,7 @@ holes = 14
 not_modeled = 2
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 2 mounting holes plus 1 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 2 mounting holes plus 1 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW45HA1R255ZBSPIII'
@@ -539,7 +539,7 @@ holes = 15
 not_modeled = 2
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 3 mounting holes plus 1 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 3 mounting holes plus 1 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW15CC1R100ZAUP|CGW30CC1R120ZBH\+DD'
@@ -547,7 +547,7 @@ holes = 16
 not_modeled = 2
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 2 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 2 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW15CA2R160ZAUP\+CS'
@@ -555,7 +555,7 @@ holes = 27
 not_modeled = 4
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 3 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 3 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGH20HA2R220ZBSPIII\+CS|CGL30CA2R280Z0H\+DD\+CS|CGW35CA2R280ZBH\+DD\+CS'
@@ -563,7 +563,7 @@ holes = 28
 not_modeled = 4
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 4 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 4 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW30CC2R280ZAP\+CS|CGW45CC2R360Z0C\+DD\+CS'
@@ -571,7 +571,7 @@ holes = 32
 not_modeled = 4
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 4 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 4 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGL30CA3T360ZAUP|CGW20CA3R280Z0C\+DD'
@@ -579,7 +579,7 @@ holes = 41
 not_modeled = 6
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 5 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 5 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW35CA3T440ZAP'
@@ -587,7 +587,7 @@ holes = 42
 not_modeled = 6
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 6 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 6 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGH35HA3R520ZBH\+DD'
@@ -595,7 +595,7 @@ holes = 43
 not_modeled = 6
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 7 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 7 mounting holes plus 3 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW20CA4R400ZBSPIII\+CS'
@@ -603,7 +603,7 @@ holes = 55
 not_modeled = 8
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 7 mounting holes plus 4 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 7 mounting holes plus 4 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW45CC3T570ZBSPIII'
@@ -611,7 +611,7 @@ holes = 48
 not_modeled = 6
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 6 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 6 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW25HC3R400Z0H\+DD'
@@ -619,7 +619,7 @@ holes = 49
 not_modeled = 6
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 7 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 7 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGH35HA4R680ZAP\+CS|CGL45HA4R885Z0C\+DD\+CS|CGW45HA4R885Z0H\+DD\+CS'
@@ -627,7 +627,7 @@ holes = 57
 not_modeled = 8
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 9 mounting holes plus 4 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 9 mounting holes plus 4 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW15CC4R340ZBH\+DD\+CS'
@@ -635,7 +635,7 @@ holes = 62
 not_modeled = 8
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 6 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 6 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGW25HC4R520ZAUP\+CS'
@@ -643,7 +643,7 @@ holes = 65
 not_modeled = 8
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 9 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 9 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
 
 [[holes]]
 codes = 'CGH25CA2R1600ZAPII\+DD\+CS'
@@ -651,4 +651,4 @@ holes = 51
 not_modeled = 4
 source = "S144"
 page = "144, 145-148"
-note = "one rail with 27 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
+note = "one rail with 27 mounting holes plus 2 block(s) with 4 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"

@@ -1,34 +1,35 @@
 == LMUM40G
-PASS      one closed body           spec         1  got          1           [S1 p.375]
-PASS      first end axial datum     spec         0  got    -0.0000  +-0.005  [S1 p.375] Recipe datum for the catalog length and groove probes
-PASS      outside center Y          spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
-PASS      outside center Z          spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
-PASS      simplified sleeve volume  spec 1.243e+05  got 124325.8735  +-0.002  [S1 p.375] Exact annular sleeve less two retaining grooves and outer end rounds; excludes seals and rolling elements. Geometry consistency only; not a mass check.
-PASS      length0                   spec        80  got    80.0000  +-0.005  [S1 p.375] Printed nominal 80 mm; printed deviations -0.3/+0 mm describe the manufactured part and are not checked against the nominal model
-PASS      outer_d1                  spec        60  got    60.0000  +-0.005  [S1 p.375] Printed nominal 60 mm; printed deviations -0.03/+0 mm describe the manufactured part and are not checked against the nominal model
-PASS      outer_d2                  spec        60  got    60.0000  +-0.005  [S1 p.375] Printed nominal 60 mm; printed deviations -0.03/+0 mm describe the manufactured part and are not checked against the nominal model
-PASS      shaft bore                spec        40  got    40.0000  +-0.005  [S1 p.375] Printed nominal 40 mm; printed deviations -0.012/+0 mm describe the manufactured part and are not checked against the nominal model
-PASS      groove_d                  spec        57  got    57.0000  +-0.005  [S1 p.375]
-PASS      groove_w first            spec       2.1  got     2.1000  +-0.005  [S1 p.375]
-PASS      groove_w last             spec       2.1  got     2.1000  +-0.005  [S1 p.375]
-PASS      groove_span               spec      56.3  got    56.3000  +-0.005  [S1 p.375] Printed nominal 56.3 mm; printed deviations -0.5/+0 mm describe the manufactured part and are not checked against the nominal model
-PASS      groove_first_end_land     spec      9.75  got     9.7500  +-0.005  [S1 p.375] Nominal layout consistency: centered groove pair gives axial land (L-B)/2-W; derived from printed dimensions, not an additional catalog tolerance. Measured as the shortest distance between the end face and the groove wall, so it includes the radial gap left by an end round deeper than the groove.
-PASS      end_r first               spec       1.5  got     1.5000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples.
-PASS      end_r last                spec       1.5  got     1.5000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples.
-PASS      end_r                     spec       1.5  got     1.5000  +-0.005  [S1 p.375] Both end rounds checked independently above.
-GAP       mass_g                    spec       654  got          -           [S1 p.375] DECLARED GAP: No cited material density; internal rolling elements and seals are omitted.
-GAP       dynamic_n                 spec      2160  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
-GAP       static_n                  spec      4020  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
-GAP       eccentricity_max          spec      .020  got          -           [S1 p.375] DECLARED GAP: Physical bearing accuracy is not established by the nominal sleeve and bore.
-GAP       ball_rows                 spec         6  got          -           [S1 p.375] DECLARED GAP: Internal rolling elements are not modeled.
-GAP       finish                    spec Electroless nickel plating  got          -           [S1 p.375] DECLARED GAP: Surface treatment requires material certification.
-GAP       outer_material            spec 52100 bearing steel  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       hardness_min_hrc          spec        58  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       balls_material            spec 440C stainless steel equivalent  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       retainer_material         spec Plastic (Duracon M9 equivalent)  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       ambient_min_c             spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       ambient_max_c             spec        80  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       seal_material             spec Nitrile rubber  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       seal_min_c                spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-GAP       seal_max_c                spec       120  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
-17/17 passed, 15 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S1 p.375]
+PASS      first end axial datum                 spec         0  got    -0.0000  +-0.005  [S1 p.375] Recipe datum for the catalog length and groove probes
+PASS      outside center Y                      spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      outside center Z                      spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      simplified sleeve volume              spec 1.243e+05  got 124325.8735  +-0.002  [S1 p.375] Exact annular sleeve less two retaining grooves and outer end rounds; excludes seals and rolling elements. Geometry consistency only; not a mass check.
+PASS      length0                               spec        80  got    80.0000  +-0.005  [S1 p.375] Printed nominal 80 mm; printed deviations -0.3/+0 mm describe the manufactured part and are not checked against the nominal model
+PASS      outer_d1                              spec        60  got    60.0000  +-0.005  [S1 p.375] Printed nominal 60 mm; printed deviations -0.03/+0 mm describe the manufactured part and are not checked against the nominal model
+PASS      outer_d2                              spec        60  got    60.0000  +-0.005  [S1 p.375] Printed nominal 60 mm; printed deviations -0.03/+0 mm describe the manufactured part and are not checked against the nominal model
+PASS      shaft bore                            spec        40  got    40.0000  +-0.005  [S1 p.375] Printed nominal 40 mm; printed deviations -0.012/+0 mm describe the manufactured part and are not checked against the nominal model
+PASS      groove_d                              spec        57  got    57.0000  +-0.005  [S1 p.375]
+PASS      groove_w first                        spec       2.1  got     2.1000  +-0.005  [S1 p.375]
+PASS      groove_w last                         spec       2.1  got     2.1000  +-0.005  [S1 p.375]
+PASS      groove_span                           spec      56.3  got    56.3000  +-0.005  [S1 p.375] Printed nominal 56.3 mm; printed deviations -0.5/+0 mm describe the manufactured part and are not checked against the nominal model
+PASS      groove_first_end_land                 spec      9.75  got     9.7500  +-0.005  [S1 p.375] Nominal layout consistency: centered groove pair gives axial land (L-B)/2-W; derived from printed dimensions, not an additional catalog tolerance. Measured as the shortest distance between the end face and the groove wall, so it includes the radial gap left by an end round deeper than the groove.
+PASS      end_r first                           spec       1.5  got     1.5000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples.
+PASS      end_r last                            spec       1.5  got     1.5000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples.
+PASS      end_r                                 spec       1.5  got     1.5000  +-0.005  [S1 p.375] Both end rounds checked independently above.
+GAP       mass_g                                spec       654  got          -           [S1 p.375] DECLARED GAP: No cited material density; internal rolling elements and seals are omitted.
+GAP       dynamic_n                             spec      2160  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
+GAP       static_n                              spec      4020  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
+GAP       eccentricity_max                      spec      .020  got          -           [S1 p.375] DECLARED GAP: Physical bearing accuracy is not established by the nominal sleeve and bore.
+GAP       ball_rows                             spec         6  got          -           [S1 p.375] DECLARED GAP: Internal rolling elements are not modeled.
+GAP       finish                                spec Electroless nickel plating  got          -           [S1 p.375] DECLARED GAP: Surface treatment requires material certification.
+GAP       outer_material                        spec 52100 bearing steel  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       hardness_min_hrc                      spec        58  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       balls_material                        spec 440C stainless steel equivalent  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       retainer_material                     spec Plastic (Duracon M9 equivalent)  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       ambient_min_c                         spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       ambient_max_c                         spec        80  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_material                         spec Nitrile rubber  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_min_c                            spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_max_c                            spec       120  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.374–375] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 16 declared gaps (GAP rows: shown, not counted)

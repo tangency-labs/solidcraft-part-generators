@@ -134,4 +134,5 @@ PASS      bolt cap H 4                             spec       1.2  got     1.200
 PASS      bolt cap position 4                      spec       180  got   180.0000  +-0.005  [S4 p.85 Eq.2.4]
 PASS      bolt cap transverse center 4             spec         0  got    -0.0000  +-0.005  [S4 p.82 table 2-4-9; seated on rail mounting axis]
 PASS      bolt cap seat 4                          spec        10  got    10.0000  +-0.005  [S4 p.82 table 2-4-9; flush with the rail top]
-133/133 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec        12  got          -           [S4 p.88] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+133/133 passed, 3 declared gaps (GAP rows: shown, not counted)

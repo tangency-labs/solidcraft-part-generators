@@ -39,4 +39,5 @@ PASS      wrench L: diameter                                                    
 PASS      wrench L: hole count                                                                                   spec         1  got          1           [S3 p.759 rows]
 PASS      wrench L: hole 1 position                                                                              spec        10  got    10.0000  +-0.005  [S3 p.759 H/J/K from the end]
 PASS      part number metadata                                                                                   spec HFS5-2020-120-LTP-RTP-LCH  got HFS5-2020-120-LTP-RTP-LCH           [-]
-39/39 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+GAP       number of holes, counted on the page                                                                   spec         3  got          -           [S3 p.2-759] SolidCraft 0.57.0 splits this bore differently in its hole list; compared from 0.70.0 on
+39/39 passed, 1 declared source conflict (CONFLICT rows: shown, not counted), 1 declared gap (GAP rows: shown, not counted)

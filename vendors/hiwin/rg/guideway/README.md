@@ -53,6 +53,9 @@ End cap details, grease fitting shapes, port diameters and
 depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
 
+The two end-face lube ports are not cut as bores. The grease nipple fits at either end of the block (p.158); pp.166, 168 and 169 draw it at one end only. Side lube ports are cut on one side face only, the one the page draws.
+Drawn on pp.166-170 without a size and not modeled: the shallow recesses along the top face of the block, the two cross-recessed screws and the two small round marks above them on each end face, the slot low in each side of the end caps, and the tap drill with its point below the threads of RGH blocks.
+
 ## Shapes read from the drawings
 
 The end views on pp.166 and 168 are drawn to scale as size 35. These shapes

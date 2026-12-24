@@ -1,6 +1,6 @@
 id = "hiwin.qh.guideway"
 name = "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks"
-version = "0.2.2"
+version = "0.2.3"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "QHH25CA2R640ZAC"
@@ -45,4 +45,7 @@ not_guaranteed = [
   "Several blocks are spaced evenly with an illustrative gap.",
   "Masses are declared GAPs: the catalog chapter states no density.",
   "N (block overhang beyond the rail side) is a declared GAP for standalone blocks, which have no rail; it is measured on assemblies.",
+  "The two end-face lube ports are not cut as bores. The grease nipple fits at either end of the block (p.99); pp.103-106 draw it at one end only.",
+  "Side lube ports are cut on one side face only, the one the page draws.",
+  "The drill point at the bottom of the QHH mounting holes and the small recess opposite the grease nipple (top view p.103, small M_Y sketches pp.103-106), drawn without a size, are not modeled.",
 ]

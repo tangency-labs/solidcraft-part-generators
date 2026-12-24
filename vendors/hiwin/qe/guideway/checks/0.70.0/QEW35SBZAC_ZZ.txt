@@ -1,0 +1,23 @@
+== QEW35SBZAC+ZZ
+PASS      H                                                                spec        48  got    48.0000  +-0.005  [S118 p.118]
+PASS      H1                                                               spec        11  got    11.0000  +-0.005  [S118 p.118]
+PASS      K2                                                               spec      6.25  got     6.2500  +-0.005  [S118 p.118]
+PASS      G                                                                spec        12  got    12.0000  +-0.005  [S118 p.118]
+PASS      H2                                                               spec       8.5  got     8.5000  +-0.005  [S118 p.118]
+PASS      H3                                                               spec       8.5  got     8.5000  +-0.005  [S118 p.118]
+PASS      L1                                                               spec        51  got    51.0000  +-0.005  [S118 p.118]
+PASS      L                                                                spec        79  got    79.0000  +-0.005  [S114 p.114]
+PASS      L_max                                                            spec        85  got    85.0000  +-0.005  [S114 p.114]
+PASS      K1                                                               spec      30.3  got    30.3000  +-0.005  [S118 p.118]
+PASS      N                                                                spec        33  got    33.0000  +-0.005  [S118 p.118] Outer block sides against centered printed WR (no rail body).
+PASS      W                                                                spec       100  got   100.0000  +-0.005  [S118 p.118]
+PASS      B                                                                spec        82  got    82.0000  +-0.005  [S118 p.118]
+PASS      B1                                                               spec         9  got     9.0000  +-0.005  [S118 p.118]
+PASS      hole_d                                                           spec         9  got     9.0000  +-0.005  [S118 p.118]
+PASS      T                                                                spec        10  got    10.0000  +-0.005  [S118 p.118] Left side seen from the grease nipple end (-X).
+PASS      T1                                                               spec        13  got    13.0000  +-0.005  [S118 p.118]
+GAP       block_kg                                                         spec      0.77  got          -           [S118 p.118] DECLARED GAP: no cited material density.
+PASS      side step depth, left side seen from the grease nipple end (-X)  spec       0.5  got     0.5000  +-0.005  [G99TE24-2410 pp.116-118, drawn-only]
+PASS      steps on the right side seen from the nipple end (+X)            spec         0  got          0           [G99TE24-2410 pp.116-118]
+PASS      number of holes, counted on the page                             spec        10  got         10           [S118 p.118] block only: 2 mounting holes plus per block 8 lube ports (2 in the top, 2 in each side face, 2 in the end faces under nipple and plug); end cap screws are fitted, not counted; the page draws one side face: the ports of the other face are counted as its mirror image; in the end faces the page draws only the fittings: these two bores per block are an addition of the model
+20/20 passed, 1 declared gap (GAP rows: shown, not counted)

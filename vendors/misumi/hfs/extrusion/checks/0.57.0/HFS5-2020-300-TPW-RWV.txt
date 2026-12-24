@@ -40,4 +40,5 @@ PASS      wrench R: hole count                                                  
 PASS      wrench R: hole 1 position                                                                              spec       270  got   270.0000  +-0.005  [S3 p.759 H/J/K from the end]
 PASS      wrench R: hole 2 position                                                                              spec       290  got   290.0000  +-0.005  [S3 p.759 H/J/K from the end]
 PASS      part number metadata                                                                                   spec HFS5-2020-300-TPW-RWV  got HFS5-2020-300-TPW-RWV           [-]
-40/40 passed, 1 declared source conflict (CONFLICT rows: shown, not counted)
+GAP       number of holes, counted on the page                                                                   spec         5  got          -           [S3 p.2-759] SolidCraft 0.57.0 splits this bore differently in its hole list; compared from 0.70.0 on
+40/40 passed, 1 declared source conflict (CONFLICT rows: shown, not counted), 1 declared gap (GAP rows: shown, not counted)

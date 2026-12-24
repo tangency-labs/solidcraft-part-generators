@@ -24,7 +24,8 @@ def floor_depth(faces, top, centres):
 def check(part, design, out):
     """Check what the LDO drawing prints, and values derived from printed ones only.
 
-    H1, the lubrication ports, the seal lips and the end-region lengths are appearance and are never checked. E is
+    From shape revision 2 the carriage end faces have no bore; revision 1 has one in each.
+    H1, the bores of revision 1, the seal lips and the end-region lengths are appearance and are never checked. E is
     appearance too (LDO prints no value): like the hole count, it is checked against this generator's own rule, equal ends.
     """
     commands = [{'command':'inspect.measure','params':{}},
@@ -162,12 +163,14 @@ def check(part, design, out):
         # Deduplicate within each body: opposite end bores are coaxial but
         # belong to separate solids and must each be checked.
         lube = []
+        bores = 0 if part.shape_revision >= 2 else 1     # LDO's sheets show no port
+        note = 'no port is shown' if bores == 0 else 'appearance port present (not printed)'
         for side, measured in zip(('start', 'end'), result[3*i+3:3*i+5]):
             end_bores = [h for h in hole_cylinders(measured['faces'])
                          if abs(h['axis'][0]) > .999]
-            rows.eq(name+' lubrication '+side+' axis count', 1, len(end_bores), 'appearance port present (not printed)')
+            rows.eq(name+' lubrication '+side+' axis count', bores, len(end_bores), note)
             lube.extend(end_bores)
-        rows.eq(name+' lubrication axis count',2,len(lube),'appearance ports present (not printed)')
+        rows.eq(name+' lubrication axis count',2*bores,len(lube),note)
         # The printed overall length L is measured over the two seal lip bodies (appearance, inside L).
         lips = [bodies.get(f'Seal lip {i+1} {side}', {}).get('bbox') for side in ('start','end')]
         rows.num(name+' L', part.block['L'],

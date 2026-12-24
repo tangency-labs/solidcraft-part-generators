@@ -16,7 +16,7 @@ drawn and is taken to be the same. Measure the bracket before choosing a screw l
 where the real casting is hollow.
 
 Appearance, approximate (never dimension-checked): hole positions (face centers), and the solid block itself, which stands
-in for the hollow casting.
+in for the hollow casting. The page draws outer edges rounded without a radius; the block has sharp edges.
 
 Left out, with the reason:
 

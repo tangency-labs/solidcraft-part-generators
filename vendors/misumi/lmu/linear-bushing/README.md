@@ -26,6 +26,7 @@ The 8 mm long bearing the Voron printers call LM8LUU (8 x 15 x 45) is MISUMI's d
 - Printed and checked: dr, D and L.
 - Appearance (never checked): the balls, the retainer, the seals and the retaining ring grooves are not drawn.
 - Not modeled: the printed groove position B, width W and diameter D1, the tolerances, the load ratings and the mass.
+- Not modeled either: the rounds r at both ends, printed in parentheses as 0.3 to 1.5 mm by size. The ends of the part are sharp.
 
 ## Left out
 
@@ -34,6 +35,7 @@ long and housed bushings and the ball splines. The 2019 US catalog is the newest
 
 ## Changes
 
+- **0.1.2:** says that the printed end rounds r are not modeled. No part changed.
 - **0.1.1, changed:** codes with an L, G or H suffix (for example `LMU12L`) moved to `misumi.lb.linear-bushing`;
   the plain `LMU<d>` and `LMUW<d>` codes stay here and build unchanged.
 
