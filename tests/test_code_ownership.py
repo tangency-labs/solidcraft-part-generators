@@ -44,6 +44,9 @@ EXPECTED_CLASHES = {
                      "SFRP16-15-F2-P4", "PSFRP17-998-F2-P16", "SSFRP20-998-F2-P5", "SSFRP35-40-F2-P34", "NSFRP50-40-F2-P16",
                      "SFRHP25-200-F25-P15", "SFRP6-25-F6-P3-SC0", "NSFRP8-25-F6-P7-SC3", "NSFRP13-25-F6-P4-SC3",
                      "SFRP16-25-F6-P4-SC0", "NSFRP22-34-F6-P6-SC3", "SFRP30-34-F6-P8-SC0")},
+    **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
+       "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
+       for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
 }
 
 
