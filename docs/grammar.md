@@ -1506,3 +1506,16 @@ Stock: `{type}{d}-{L}`, for example `JBAC12-10` or `JBH5-8`. Configurable: `{typ
 P is written with two decimals and L of a configurable type with one; `JBAF10-P4-L8.5` is read as `JBAF10-P4.00-L8.5`. Refused with the type that is
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
+
+## misumi.jphu.height-pin
+
+`{type}{No.}-{L}` or `{Z type}{No.}-{L}-{D}`, for example `JPHU3-10.00` or `JPHUZ5-10.00-20`. Source: MISUMI FA catalog 2019 US, p.1639.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPHU, BJPHU, HJPHU, SJPHU, CJPHU; with D in the code: JPHUZ, BJPHUZ, HJPHUZ, SJPHUZ, CJPHUZ | p.1639 material table |
+| No. | 3, 4, 5, 6, 8 | p.1639 size tables |
+| L | 0.01 mm steps: 6 to 15, 7 to 20, 8 to 20, 9 to 25, 11 to 30 mm for the No. in the same order | p.1639 size tables |
+| D | Z types only, 1 mm steps: 10 to 15, 12 to 20, 15 to 20, 15 to 25, 18 to 30 mm | p.1639 D & L Configurable |
+
+Refused: any other No., L or D (the refusal names the printed list or range), a D on a type without Z and a Z type without D.
