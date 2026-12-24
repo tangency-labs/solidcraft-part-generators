@@ -275,7 +275,7 @@ Sources hash: `sha256:6760a53c701d38e96e684aa2d1ed2671c208e5e3a1f6ddff6e0b20191a
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 2475 of 2475 dimension rows match, over 213 codes.
+   - SolidCraft 0.70.0: 2501 of 2501 dimension rows match, over 213 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -467,32 +467,32 @@ Sources hash: `sha256:6760a53c701d38e96e684aa2d1ed2671c208e5e3a1f6ddff6e0b20191a
    | `PACK-SHNTP8-5` | - | 14/14 | `checks/0.70.0/PACK-SHNTP8-5.txt` |
    | `PACK-SHNTP8-6` | - | 14/14 | `checks/0.70.0/PACK-SHNTP8-6.txt` |
    | `PACK-SHNTP8-8` | - | 14/14 | `checks/0.70.0/PACK-SHNTP8-8.txt` |
-   | `HNTAP6-3` | - | 13/13 | `checks/0.70.0/HNTAP6-3.txt` |
-   | `HNTAP6-4` | - | 13/13 | `checks/0.70.0/HNTAP6-4.txt` |
-   | `HNTAP6-5` | - | 13/13 | `checks/0.70.0/HNTAP6-5.txt` |
-   | `HNTAP6-6` | - | 13/13 | `checks/0.70.0/HNTAP6-6.txt` |
-   | `SHNTAP6-3` | - | 13/13 | `checks/0.70.0/SHNTAP6-3.txt` |
-   | `SHNTAP6-4` | - | 13/13 | `checks/0.70.0/SHNTAP6-4.txt` |
-   | `SHNTAP6-5` | - | 13/13 | `checks/0.70.0/SHNTAP6-5.txt` |
-   | `SHNTAP6-6` | - | 13/13 | `checks/0.70.0/SHNTAP6-6.txt` |
-   | `HNTAJ6-3` | - | 13/13 | `checks/0.70.0/HNTAJ6-3.txt` |
-   | `HNTAJ6-4` | - | 13/13 | `checks/0.70.0/HNTAJ6-4.txt` |
-   | `HNTAJ6-5` | - | 13/13 | `checks/0.70.0/HNTAJ6-5.txt` |
-   | `HNTAJ6-6` | - | 13/13 | `checks/0.70.0/HNTAJ6-6.txt` |
-   | `PACK-HNTAJ6-3` | - | 13/13 | `checks/0.70.0/PACK-HNTAJ6-3.txt` |
-   | `PACK-HNTAJ6-4` | - | 13/13 | `checks/0.70.0/PACK-HNTAJ6-4.txt` |
-   | `PACK-HNTAJ6-5` | - | 13/13 | `checks/0.70.0/PACK-HNTAJ6-5.txt` |
-   | `PACK-HNTAJ6-6` | - | 13/13 | `checks/0.70.0/PACK-HNTAJ6-6.txt` |
-   | `HNTR6-3` | - | 16/16 | `checks/0.70.0/HNTR6-3.txt` |
-   | `HNTR6-4` | - | 16/16 | `checks/0.70.0/HNTR6-4.txt` |
-   | `HNTR6-5` | - | 16/16 | `checks/0.70.0/HNTR6-5.txt` |
-   | `HNTR6-6` | - | 16/16 | `checks/0.70.0/HNTR6-6.txt` |
-   | `HNTRSN6-3` | - | 16/16 | `checks/0.70.0/HNTRSN6-3.txt` |
-   | `HNTRSN6-4` | - | 16/16 | `checks/0.70.0/HNTRSN6-4.txt` |
-   | `HNTRSN6-5` | - | 16/16 | `checks/0.70.0/HNTRSN6-5.txt` |
-   | `HNTRSN6-6` | - | 16/16 | `checks/0.70.0/HNTRSN6-6.txt` |
-   | `HNTRZ6-6` | - | 16/16 | `checks/0.70.0/HNTRZ6-6.txt` |
-   | `HNTRP6-6` | - | 16/16 | `checks/0.70.0/HNTRP6-6.txt` |
+   | `HNTAP6-3` | - | 14/14 | `checks/0.70.0/HNTAP6-3.txt` |
+   | `HNTAP6-4` | - | 14/14 | `checks/0.70.0/HNTAP6-4.txt` |
+   | `HNTAP6-5` | - | 14/14 | `checks/0.70.0/HNTAP6-5.txt` |
+   | `HNTAP6-6` | - | 14/14 | `checks/0.70.0/HNTAP6-6.txt` |
+   | `SHNTAP6-3` | - | 14/14 | `checks/0.70.0/SHNTAP6-3.txt` |
+   | `SHNTAP6-4` | - | 14/14 | `checks/0.70.0/SHNTAP6-4.txt` |
+   | `SHNTAP6-5` | - | 14/14 | `checks/0.70.0/SHNTAP6-5.txt` |
+   | `SHNTAP6-6` | - | 14/14 | `checks/0.70.0/SHNTAP6-6.txt` |
+   | `HNTAJ6-3` | - | 14/14 | `checks/0.70.0/HNTAJ6-3.txt` |
+   | `HNTAJ6-4` | - | 14/14 | `checks/0.70.0/HNTAJ6-4.txt` |
+   | `HNTAJ6-5` | - | 14/14 | `checks/0.70.0/HNTAJ6-5.txt` |
+   | `HNTAJ6-6` | - | 14/14 | `checks/0.70.0/HNTAJ6-6.txt` |
+   | `PACK-HNTAJ6-3` | - | 14/14 | `checks/0.70.0/PACK-HNTAJ6-3.txt` |
+   | `PACK-HNTAJ6-4` | - | 14/14 | `checks/0.70.0/PACK-HNTAJ6-4.txt` |
+   | `PACK-HNTAJ6-5` | - | 14/14 | `checks/0.70.0/PACK-HNTAJ6-5.txt` |
+   | `PACK-HNTAJ6-6` | - | 14/14 | `checks/0.70.0/PACK-HNTAJ6-6.txt` |
+   | `HNTR6-3` | - | 17/17 | `checks/0.70.0/HNTR6-3.txt` |
+   | `HNTR6-4` | - | 17/17 | `checks/0.70.0/HNTR6-4.txt` |
+   | `HNTR6-5` | - | 17/17 | `checks/0.70.0/HNTR6-5.txt` |
+   | `HNTR6-6` | - | 17/17 | `checks/0.70.0/HNTR6-6.txt` |
+   | `HNTRSN6-3` | - | 17/17 | `checks/0.70.0/HNTRSN6-3.txt` |
+   | `HNTRSN6-4` | - | 17/17 | `checks/0.70.0/HNTRSN6-4.txt` |
+   | `HNTRSN6-5` | - | 17/17 | `checks/0.70.0/HNTRSN6-5.txt` |
+   | `HNTRSN6-6` | - | 17/17 | `checks/0.70.0/HNTRSN6-6.txt` |
+   | `HNTRZ6-6` | - | 17/17 | `checks/0.70.0/HNTRZ6-6.txt` |
+   | `HNTRP6-6` | - | 17/17 | `checks/0.70.0/HNTRP6-6.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 83.
 
