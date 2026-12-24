@@ -119,8 +119,9 @@ fn check_length(typ, size, length) {
         shown += n;
     }
     let text = typ + size + "-" + length + ": L " + length + " mm is not listed for No. " + size;
-    text += " (" + page() + "); listed: " + shown + "; did you mean ";
-    refuse("invalid", text + either(typ + size + "-", nearest("lengths", listed, length)) + "?");
+    text += " (" + page() + "); listed: " + shown;
+    if !numeric(length) { refuse("invalid", text); }
+    refuse("invalid", text + "; did you mean " + either(typ + size + "-", nearest("lengths", listed, length)) + "?");
 }
 
 fn resolve(fields) {
