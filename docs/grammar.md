@@ -969,3 +969,14 @@ which the L column leaves out and the Available Types table marks.
 | No. | 8, 10, 12, 17, 21, 23 | p.465 table |
 
 Refused: any other number; the refusal names the printed list.
+
+## misumi.jfma.flanged-bushing
+
+`{type}{d}`, for example `JFRA10`. Source: MISUMI FA catalog 2019 US, p.465.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JFMA (round flange), JFRA (compact flange) | p.465 |
+| d | 6, 8, 10, 12, 16 | p.465 table |
+
+Refused: any other d; the refusal names the printed list.

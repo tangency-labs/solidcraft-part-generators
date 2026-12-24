@@ -1,0 +1,12 @@
+# Every configuration row holds the printed row of its d (p.465); the parameters carry the column names of data/sizes.csv.
+[[rows]]
+designs = ["jfma-flanged-bushing"]
+match = "(?P<shape>round|compact)-(?P<n>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{n}"
+same = true
+[rows.values]
+inner_drawn = 'inner_d + (inner_upper + inner_lower) / 2'
+[rows.blank]
+hole_f = "d 6 to 12 have two holes in the compact flange and no F; the four-hole features are off in these rows"
