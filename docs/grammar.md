@@ -269,6 +269,20 @@ and AZS10.
 Refused: any d, D or L the page does not print (the refusal names the printed list or range), and a size with a dash or an empty
 cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-spacer`.
 
+## misumi.rols.roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROKS20-8-30` or `ROUS20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, pp.1142 and 1143.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight without a lining: ROLB, ROLM, ROLS, ROLA; straight with a lining: ROKS, ROKA, ROUS, ROUA, ROGS, ROGA, ROHS, ROHA, ROMS, ROMA, ROSS, ROSA, ROJA, ROTS, ROTA, RONA; crowned: ROCS, ROCA, ROCUS, ROCUA, ROCGS, ROCGA, ROCHS, ROCHA, ROCSS; L in 1 mm steps: ROFUS, ROFUA, ROFGA, ROFHS, ROFHA, ROFSS, ROFCUA (crowned) | p.1142 |
+| D, d | the 29 printed pairs, D 20 to 80; D 60 and 80 not for ROSS, ROSA, ROJA, ROCSS, RONA and ROFSS | p.1142 size tables |
+| L | the printed list for D, 15 to 100; for the types in 1 mm steps the printed range, such as 16 to 49 for D 20 | p.1142 size tables |
+| alteration | MC (not with silicone rubber or NBR) or UDC (natural color urethane of Shore A90) | p.1143 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list or range, and the code of the type that has the length), two alterations in one
+code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`.
+
 ## misumi.funt.fine-u-nut
 
 `{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.
