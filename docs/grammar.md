@@ -1135,3 +1135,18 @@ Refused: the alterations FC, WFC, SC, TA and TB.
 | option | YKC, once | p.937 |
 
 Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SET, SC and MTC.
+
+## misumi.fxkb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC]`, for example `FXKB20A-20-F12-G8-MA10` or `FXNKB12-15-F21-G5-N14-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXKB, PFXKB, SFXKB, FXNKB, PFXNKB, SFXNKB; stepped FXLB, PFXLB, SFXLB, FXNLB, PFXNLB, SFXNLB | p.936 |
+| No. | 6, 8, 10, 12, 13, 15, 16, 18, 20, 20A, 22, 22A, 25, 25A, 30, 30A | p.936 |
+| Y, F, G | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | p.936 |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | p.936 |
+| size | the MA sizes of the row | p.936 |
+| option | YKC, once | p.937 |
+
+Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SC and MTC.
