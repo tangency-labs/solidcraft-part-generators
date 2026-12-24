@@ -65,10 +65,11 @@ note = "the bore of the loose nut on the stud; the pad socket is not a hole"
 
 [[holes]]
 codes = 'SQCM[68]'
-holes = 2
+holes = 3
+not_modeled = 1
 source = "S1"
 page = "2930"
-note = "two screw holes in the plate upright; the hole in its foot is filled by the caster stud, plate and caster are one solid"
+note = "two screw holes in the plate upright and the hole in its foot that takes the caster stud; not modeled: the foot hole (filled by the stud: plate and caster are one solid)"
 
 [[holes]]
 codes = 'HFDANK[68](-SET|-SST)?'
