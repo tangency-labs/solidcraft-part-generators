@@ -1,0 +1,6 @@
+key,fields,form,text,refused
+SS,SS|M,SS<mm>-M<size>,one thread in the front end,
+SQ,SQ|Y|G|M,SQ<mm>-Y<mm>-G<mm>-M<size>,four threads in the front end,
+JD,JD|Y|G|M,JD<mm>-Y<mm>-G<mm>-M<size>,two threads in the top,
+JQ,JQ|F|Y|G|M,JQ<mm>-F<mm>-Y<mm>-G<mm>-M<size>,four threads in the top,the page cuts off the depth of its four threads
+TM,TM|F,TM<mm>-F<mm>,two grooves in the bottom,

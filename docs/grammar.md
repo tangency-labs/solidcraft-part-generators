@@ -1780,3 +1780,145 @@ Refused: any other d; the refusal names the printed list.
 | D | 20 and 30 (series 20 and 26); 30, 36 and 38.1 (series 30); 30, 36 and 50 (series 45) | the table of the series |
 
 Refused: any other series or D (the refusal names the printed list), and a code without D.
+## misumi.sgcb.gib-cover
+
+`SGCB{B}-{A}-{T}[-ZC]`, for example `SGCB40-50-5` or `SGCB50-60-9-ZC`. Source: MISUMI FA catalog 2019 US, p.737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| B | 40, 50, 60, 80 | p.737 table |
+| A | B 40: 40, 50; B 50: 50, 60; B 60: 60, 80, 100; B 80: 80, 100, 120 | p.737 table |
+| T | 5, 9, 12 | p.737 table |
+| ZC | counterbored mounting holes; not with T 5 | p.737 Part Number Alterations |
+
+Refused: everything else, with the printed list. A code that lacks one hyphen is answered with the code it stands for: `SGCB40-509` with `SGCB40-50-9`.
+
+## misumi.sgra.gib
+
+`{type}{B}-{A}-{S}[-SC{depth}|-NC]`, for example `SGRA40-50-12` or `SGRA80-100-25-SC10`. Source: MISUMI FA catalog 2019 US, p.737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SGRA (counterbored from the back), SGRB (threads in the grooved face, two counterbored holes in the groove) | p.737 drawings |
+| B | 40, 50, 60, 80 | p.737 table |
+| A | B 40: 40, 50; B 50: 50, 60; B 60: 60, 80, 100; B 80: 80, 100, 120 | p.737 table |
+| S | B 40: 12; B 50 and 60: 15, 20; B 80: 20, 25 | p.737 table |
+| SC | groove depth in whole mm: 1 to 21 for B 50 and 60, 1 to 28 for B 80, not for B 40 | p.737 Part Number Alterations |
+| NC | two dowel holes | p.737 Part Number Alterations |
+
+Refused: everything else, and SC with NC in one code. A code that lacks one hyphen is answered with the code it stands for: `SGRA50-6015` with `SGRA50-60-15`.
+
+## misumi.sgrmz.gib
+
+`SGRMZ{B}-{T}-{A}`, for example `SGRMZ20-15-120`. Source: MISUMI FA catalog 2019 US, p.731.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SGRMZ | p.731 |
+| B, T | 15 with 10, 20 with 15, 25 with 20, 30 with 25 | p.731 table |
+| A | B 15: 40, 60, 80, 100, 120; B 20: 60, 80, 100, 120, 150, 200; B 25 and 30: 80, 100, 120, 150, 200 | p.731 table |
+
+Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `SGRMZ20-15120` with `SGRMZ20-15-120`.
+
+## misumi.grr.l-gib
+
+`{type}{B}-{A}-{S}[-SC{depth}]`, for example `GRR20-100-10` or `GRR20-100-8-SC5`. Source: MISUMI FA catalog 2019 US, p.729.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRR, GRRN (dowel holes), GRRM, GRRMN (dowel holes), GRMZ (not B 12.5), GRRP (not B 12.5, nor 15-150, 25-250, 30-300) | p.729 table |
+| B | 12.5, 15, 20, 25, 30 | p.729 table |
+| A | B 12.5: 30, 40, 60, 80, 100, 120; B 15: 40, 60, 80, 100, 120, 150; B 20: 60, 80, 100, 120, 150, 200; B 25: 80, 100, 120, 150, 200, 250; B 30: 80, 100, 120, 150, 200, 300 | p.729 table |
+| S | B 12.5 and 15: 5; B 20: 8, 10; B 25: 10, 12, 15; B 30: 12, 15, 20 | p.729 table |
+| SC | relief depth in whole mm, 1 to T - 2 (8, 8, 13, 18, 23 for B 12.5 to 30) | p.729 Part Number Alterations |
+
+Refused: everything else, and `GRRMG`, whose oil groove the page does not place for every A; the answer names the same part as `GRRM`. A code that
+lacks one hyphen is answered with the code it stands for: `GRR20-1008` with `GRR20-100-8`.
+
+## misumi.strl.slide-plate
+
+`{type}{W}-{L}`, for example `STRLU30-150`. Source: MISUMI FA catalog 2019 US, p.733.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | STRL (10 thick, counterbored), STRLU (5, countersunk), STRLUP (5, counterbored, W 20 only), STRLT (3, countersunk, W 20 and 30 with L 30 to 60) | p.733 |
+| W | 20, 30, 40, 50, 60, 80 | p.733 table |
+| L | W 20 and 30: 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300; W 40, 50, 60 and 80: from L = W, without the other values below 60 | p.733 table |
+
+Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `STRLU30150` with `STRLU30-150`.
+
+## misumi.sli.slide-block
+
+`{type}-A{A}-B{B}-C{C}-T{T}-L{L}[-{alteration}]`, for example `SLI-A120-B50-C20-T10-L100-SS15-M5`. Source: MISUMI FA catalog 2019 US, p.732.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SLI (steel), SLD (hardened, nickel plated) | p.732 |
+| A, B, C, T, L | 50 to 150, 20 to 80, 5 to 60, 5 to 15, 50 to 150, in 1 mm steps; B - T 5 to 60, A - 2C 20 or more, L 100 or less when C is over 15 | p.732 table and Machining Conditions |
+| SS{n}-M{m} | one thread in the end | p.732 Part Number Alterations |
+| SQ{n}-Y{n}-G{n}-M{m} | four threads in the end | p.732 Part Number Alterations |
+| JD{n}-Y{n}-G{n}-M{m} | two threads in the top | p.732 Part Number Alterations |
+| TM{n}-F{n} | two grooves in the bottom; TM and F 2 or more, TM + F at most A/2 - 2 | p.732 Part Number Alterations |
+| M | 3, 4, 5, 6, 8, 10 | p.732 Part Number Alterations |
+
+Refused: everything else; `JQ`, whose thread depth the page cuts off; two alterations in one code; holes that leave less than the printed wall of
+0.8 mm (M3 to M5) or 1 mm (M6 to M10). A code that lacks one hyphen is answered with the code it stands for: `SLI-A120-B50-C20-T10L100` with
+`SLI-A120-B50-C20-T10-L100`.
+
+## misumi.grrf.l-gib
+
+`{type}{B}-{T}-{S}-{A}-E{n}-F{n}[-G{n}[-H{n}]]`, for example `GRRF20-20-5-175-E8.0-F95.0-G160.0`. Source: MISUMI FA catalog 2019 US, p.730.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRRF, GRRMF (hardened, nickel plated), GRMZF (bronze) | p.730 |
+| B, T, S | B 15: T 10, 15, S 5; B 20: T 15, 20, S 5, 8, 10; B 25: T 20, 25, S 8, 10, 15; B 30: T 25, 30, S 10, 15 | p.730 table and note |
+| A | whole mm; B 15: 40 to 120; B 20: 60 to 200; B 25: 80 to 250; B 30: 100 to 250, GRMZF to 300; GRMZF without 96 to 99, 126 to 129, 166 to 169, 196 to 199, 251 to 254 | p.730 tables |
+| E, F, G, H | hole axes from the left end in 0.5 mm steps, inside the printed range; how many there are follows from B and A | p.730 table |
+
+Refused: everything else, and holes whose counterbores would run into each other or out of the end. A code that lacks one hyphen is answered with
+the code it stands for: `GRRF20-20-5-175-E8.0F95.0-G160.0` with `GRRF20-20-5-175-E8.0-F95.0-G160.0`.
+
+## misumi.utw.slide-plate
+
+`UTW{W}-{L}`, for example `UTW75-100`. Source: MISUMI FA catalog 2019 US, p.735.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | UTW (5 mm thick, countersunk) | p.735 |
+| W | 28, 38, 48, 75, 100 | p.735 table |
+| L | W 28 and 38: 50, 75, 100, 150; W 48 and 75: 75, 100, 125, 150; W 100: 100, 125, 150 | p.735 table |
+
+Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `UTW75100` with `UTW75-100`.
+
+## misumi.grfz.slide-plate
+
+`GRFZ-{A}-{B}-{T}` and `GRFZ{n}H-{A}-{B}-{T}-X{X}-Y{Y}-{screw}`, for example `GRFZ-150-50-1` and `GRFZ2H-100-50-1-X80-Y25-N5`. Source: MISUMI FA
+catalog 2019 US, p.736.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRFZ (no holes), GRFZ2H, GRFZ4H, GRFZ6H | p.736 |
+| A, B | whole mm; A 40 to 500, B 40 to 80 (T 1) or 40 to 100 (T 2.5), A not below B | p.736 tables |
+| T | 1, 2.5 | p.736 tables |
+| X | whole mm, hole to hole; 9 to 491 (6H: 245) and d + 5 to A - d - 5 (6H: A/2 - d/2 - 2.5) | p.736 table and notes |
+| Y | whole mm; 2H: lower edge to the holes, 5 to 95 and d/2 + 2.5 to B - d/2 - 2.5; 4H, 6H: row to row, 9 to 90 and d + 5 to B - d - 5 | p.736 table and notes |
+| screw | N3, N4, N5, N6, N8; P3 with T 2.5 (its d1 counts in the rules) | p.736 table and Hole Machining Details |
+
+Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `GRFZ2H-100-50-1-X80Y25-N5` with
+`GRFZ2H-100-50-1-X80-Y25-N5`.
+
+## misumi.grpz.slide-plate
+
+`GRPZ{holes}-{A}-{B}-{T}-{screw}`, for example `GRPZ4H-150-100-10-Z6`. Source: MISUMI FA catalog 2019 US, p.734.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| holes | 2H, 3H, 2HA (lower left and upper right), 2HB (upper left and lower right), 4H, 6H | p.734 drawings |
+| A | whole mm; 2H, 2HA, 2HB: 50 to 150; 3H: 151 to 200; 4H: 80 to 150; 6H: 150 to 200; not below B | p.734 table |
+| B | whole mm; 2H, 3H: 28 to 80; 2HA, 2HB: 50 to 80; 4H: 50 to 100; 6H: 100 to 120 | p.734 table |
+| T | 5, 10 | p.734 table |
+| screw | T 5: P5 (3H, 6H: P6); T 10: P6 or Z6 (3H, 6H: P6 or Z8) | p.734 table |
+
+Refused: everything else; also 2HA and 2HB with B 81 to 100 and 6H with B 121 to 150, for which the page prints the row distance with a condition that
+contradicts itself. A code that lacks one hyphen is answered with the code it stands for: `GRPZ4H-150-10010-Z6` with `GRPZ4H-150-100-10-Z6`.

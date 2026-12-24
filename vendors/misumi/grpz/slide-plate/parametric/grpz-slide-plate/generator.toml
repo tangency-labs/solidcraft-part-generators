@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "grpz-slide-plate"
+name = "MISUMI configurable slide plate"
+license = "CC0-1.0"
+model = "grpz-slide-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["GRPZ2H", "GRPZ3H", "GRPZ2HA", "GRPZ2HB", "GRPZ4H", "GRPZ6H"] }
+tail = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}-{tail}'
+
+[rows."2H-P5"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2H-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2H-Z6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."3H-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."3H-Z8"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HA-P5"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HA-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HA-Z6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HB-P5"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HB-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."2HB-Z6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."4H-P5"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."4H-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."4H-Z6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."6H-P6"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"
+
+[rows."6H-Z8"]
+source = "S1"
+page = "2019 US p.734"
+status = "needs_review"
+note = "Printed d, d1 and h of the screw hole; sizes and places come from the code"

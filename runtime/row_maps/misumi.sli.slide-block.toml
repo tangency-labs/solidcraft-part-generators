@@ -1,0 +1,28 @@
+# One row per alteration and thread size, one for TM and one for the plain block. All sizes come from the code reader.
+
+[[rows]]
+designs = ["sli-slide-block"]
+match = "(?:SS|SQ|JD)-M(?P<m>[0-9]+)"
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.join.groove]
+data = "drawing.csv"
+key = "{key}"
+find = "groove_depth"
+[rows.values]
+groove_h = "groove.value"
+tap_d = "drill"
+tap_h = "key * 2"
+
+[[rows]]
+designs = ["sli-slide-block"]
+match = "PLAIN|TM"
+data = "drawing.csv"
+key = "{key}"
+find = "groove_depth"
+[rows.values]
+groove_h = "value"
+[rows.unchecked]
+tap_d = "this row has no thread"
+tap_h = "this row has no thread"

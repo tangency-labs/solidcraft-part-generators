@@ -1,0 +1,5 @@
+key,thick,head,W,L,material,page
+STRL,10,counterbore,20|30|40|50|60|80,,"C86300 bronze, special solid lubricant embedded",733
+STRLU,5,countersink,20|30|40|50|60|80,,"C86300 bronze, special solid lubricant embedded",733
+STRLUP,5,counterbore,20,,"C86300 bronze, special solid lubricant embedded",733
+STRLT,3,countersink,20|30,30|40|50|60,"C86300 bronze, special solid lubricant embedded",733

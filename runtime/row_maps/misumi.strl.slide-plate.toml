@@ -1,0 +1,18 @@
+# One row per type, W and number of holes. L and the places of the holes come from the code reader.
+
+[[rows]]
+designs = ["strl-slide-plate"]
+match = "(?P<type>[A-Z]+)-(?P<w>[0-9]+)-[0-9]+"
+data = "holes.csv"
+key = "{key}"
+find = "{type}-{w}"
+[rows.join.plate]
+data = "types.csv"
+key = "{key}"
+find = "{type}"
+[rows.values]
+plate_w = "w"
+thick = "plate.thick"
+hole_d = "d"
+head_d = "d1"
+head_h = "t"

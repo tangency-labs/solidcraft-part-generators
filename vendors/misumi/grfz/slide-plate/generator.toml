@@ -1,0 +1,51 @@
+id = "misumi.grfz.slide-plate"
+name = "MISUMI multi-layer slide plates (GRFZ, GRFZ2H, GRFZ4H, GRFZ6H)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GRFZ4H-150-80-2.5-X120-Y67-P3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide plate", "Oil free slide plate", "Multi-layer slide plate", "GRFZ", "GRFZ2H", "GRFZ4H", "GRFZ6H"]
+keywords = ["slide plate", "oil free plate", "wear plate", "ptfe plate", "configurable plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "grfz-slide-plate-plain"
+generator  = "grfz-slide-plate"
+pattern    = '^(?P<type>GRFZ)-(?P<rest>\d{2,3}-\d{2,3}-(?:1|2\.5))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["GRFZ-150-50-1", "GRFZ-500-100-2.5"]
+negative_examples = ["GRFZ-150-50", "GRFZ2H-100-50-1"]
+
+[[declares.matches]]
+id         = "grfz-slide-plate-holes"
+generator  = "grfz-slide-plate"
+pattern    = '^(?P<type>GRFZ[246]H)-(?P<rest>\d{2,3}-\d{2,3}-(?:1|2\.5)-X\d{1,3}-Y\d{1,2}-(?:N[34568]|P3))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["GRFZ2H-100-50-1-X80-Y25-N5", "GRFZ6H-150-80-2.5-X60-Y50-P3"]
+negative_examples = ["GRFZ2H-100-50-1", "GRFZ-100-50-1-X80-Y25-N5"]
+
+[inputs]
+part_type = { choices = ["GRFZ", "GRFZ2H", "GRFZ4H", "GRFZ6H"] }
+length = { min = 40, max = 500 }
+width = { min = 40, max = 100 }
+thickness = { choices = ["1", "2.5"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of T (-0.13 to -0.03) leave out the nominal value, so it is drawn at the middle, T - 0.08 mm.",
+  "The page prints the distance between the holes, not their distance from the ends. The holes are centered in A, and the two rows of 4H and 6H in B, as drawn.",
+  "The plate is one body. The page names its polymer, bronze and back metal layers, but not their thickness, nor on which side the countersinks are.",
+  "Edges and corners are drawn sharp, as the page shows them.",
+  "Tolerances of A and B (+/-1.0), surface roughness and material are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]
