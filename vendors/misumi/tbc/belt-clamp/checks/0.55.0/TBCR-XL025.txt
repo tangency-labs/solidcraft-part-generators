@@ -12,4 +12,5 @@ PASS      Plate: d of hole 2                                spec       4.5  got 
 PASS      Plate: d of hole 3                                spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.1451]
 PASS      Plate: volume with every hole through             spec      4802  got  4802.2965  +-0.48023 [S1 2019 US p.1451] derived from the values above; mm3
 GAP       teeth                                             spec depth h 1.25  got          -           [S1 2019 US p.1451] not modeled: no tooth form is printed; flat at the tooth tips
-12/12 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page              spec         4  got          -           [S1 p.1451] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

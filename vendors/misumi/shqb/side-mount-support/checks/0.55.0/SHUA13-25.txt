@@ -35,4 +35,5 @@ GAP       surface roughness                                                     
 GAP       material                                                                                 spec aluminum alloy 6000 series  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
 GAP       surface treatment                                                                        spec clear anodize  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
 GAP       accessories                                                                              spec 1 hex socket head cap screw (stainless steel)  got          -           [S1 2019 US p.323] DECLARED GAP: printed, stated or left out, not modeled
-30/30 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                     spec         5  got          -           [S1 p.323] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+30/30 passed, 7 declared gaps (GAP rows: shown, not counted)

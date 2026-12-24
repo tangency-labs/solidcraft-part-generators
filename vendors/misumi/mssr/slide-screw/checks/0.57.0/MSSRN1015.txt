@@ -9,4 +9,5 @@ PASS      H flange at the right (+X) end                   spec        33  got  
 PASS      T flange thickness                               spec         5  got     5.0000  +-1e-05  [S850 2019 US p.851]
 PASS      R0.2 between nut body and flange                 spec       0.2  got     0.2000  +-1e-05  [S850 2019 US p.851]
 PASS      4-d holes on P, 30 degrees from the H direction  spec       yes  got        yes           [S850 2019 US p.851] expected (-6.000, -10.392) (-6.000, 10.392) (6.000, -10.392) (6.000, 10.392); got (-6.000, -10.392) (-6.000, 10.392) (6.000, -10.392) (6.000, 10.392)
-10/10 passed
+PASS      number of holes, counted on the page             spec         5  got          5           [S850 p.850-851] resin nut: threaded bore and four flange through holes; the screw shaft has none (possible centering dimples on machined ends not counted)
+11/11 passed

@@ -22,4 +22,5 @@ PASS      Bracket: inner side of the ring                 spec       yes  got   
 PASS      Bracket: end of the pin                         spec       yes  got        yes           [S1 2019 US p.2560] x = 15
 PASS      Bracket: lower edge                             spec       yes  got        yes           [S1 2019 US p.2560] z = 0
 GAP       Bracket: retaining ring diameter and thickness  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
-22/22 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         2  got          2           [S1 p.2560] two mounting holes in the plate; the hole under the riveted pin is filled
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

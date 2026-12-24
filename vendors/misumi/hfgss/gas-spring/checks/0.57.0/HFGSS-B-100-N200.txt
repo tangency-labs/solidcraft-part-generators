@@ -52,4 +52,5 @@ GAP       Cylinder end tip: thread bore diameter           spec not printed  got
 GAP       Cylinder end tip: socket shank diameter          spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
 GAP       Cylinder end tip: neck diameter                  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
 GAP       Cylinder end tip: flange diameter and thickness  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
-45/45 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page             spec         2  got          2           [S1 p.2560] one tapped bore in each of the two tips; the spring studs that fill them are not modeled; ball joints are fused
+46/46 passed, 8 declared gaps (GAP rows: shown, not counted)

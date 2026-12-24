@@ -19,4 +19,5 @@ GAP       D g6 upper limit                                   spec     4.996  got
 PASS      L nominal geometry                                 spec       100  got   100.0000  +-0.002  [S202 p.202]
 GAP       general L tolerance                                spec       100  got   100.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
 GAP       end chamfer C maximum                              spec       0.2  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
-14/14 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page               spec         0  got          -           [S202 p.202-203] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 7 declared gaps (GAP rows: shown, not counted)

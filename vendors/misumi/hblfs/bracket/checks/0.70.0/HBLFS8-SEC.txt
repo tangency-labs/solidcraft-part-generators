@@ -1,0 +1,22 @@
+== HBLFS8-SEC
+PASS      one closed casting                    spec         1  got          1           [S3 2019 US p.2777]
+PASS      width                                 spec        30  got    30.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base leg                              spec        43  got    43.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright leg                           spec        43  got    43.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base tab projection                   spec         2  got     2.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright tab projection                spec         2  got     2.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright mounting hole diameter        spec       8.2  got     8.2000  +-0.005  [S3 2019 US p.2777]
+PASS      upright hole from heel                spec        30  got    30.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright width half left               spec        15  got    15.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright width half right              spec        15  got    15.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base mounting hole diameter           spec       8.2  got     8.2000  +-0.005  [S3 2019 US p.2777]
+PASS      base hole from heel                   spec        30  got    30.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base width half left                  spec        15  got    15.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base width half right                 spec        15  got    15.0000  +-0.005  [S3 2019 US p.2777]
+PASS      base toe thickness                    spec         9  got     9.0000  +-0.005  [S3 2019 US p.2777]
+PASS      upright toe thickness                 spec         9  got     9.0000  +-0.005  [S3 2019 US p.2777]
+PASS      rib thickness left                    spec       4.4  got     4.4000  +-0.005  [S3 2019 US p.2777] measured from the drawing, not printed (data/casting.csv)
+PASS      rib thickness right                   spec       4.4  got     4.4000  +-0.005  [S3 2019 US p.2777] measured from the drawing, not printed (data/casting.csv)
+PASS      cover taps explicitly omitted         spec       yes  got        yes           [S3 2019 US p.2777] No optional tap requested
+PASS      number of holes, counted on the page  spec         2  got          2           [S3 p.2777] one screw hole in each leg
+20/20 passed

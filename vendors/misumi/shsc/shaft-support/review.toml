@@ -45,3 +45,45 @@ note = "pp.318-319: <type><D>-<H>; HC in 0.1 mm steps, H min < HC < H max. p.319
 id = 8
 verdict = "agree"
 note = "p.2409, column MxP (coarse): 4x0.7, 6x1.0, 8x1.25. The tap drill size is derived from them and never counted as checked."
+
+[[holes]]
+codes = 'SH(SC|BM|SB|SA)\d+-(HC)?[\d.]+'
+holes = 4
+source = "S1"
+page = "318"
+note = "shaft bore, two tapped holes in the bottom face, one tapped set screw hole from the top"
+
+[[holes]]
+codes = 'SH(SCN|BMN)(1\d|2\d)-(HC)?[\d.]+'
+holes = 4
+source = "S1"
+page = "318"
+note = "wide type up to D25: shaft bore, two bottom tapped holes, one set screw hole"
+
+[[holes]]
+codes = 'SH(SCN|BMN)(3\d|40)-(HC)?[\d.]+'
+holes = 7
+source = "S1"
+page = "318"
+note = "wide type D30 and up: shaft bore, four bottom tapped holes, two set screw holes"
+
+[[holes]]
+codes = 'SHSB[BMSAK]\d+-(HC)?[\d.]+'
+holes = 5
+source = "S1"
+page = "319"
+note = "shaft bore, two bottom tapped holes, clamp screw on both sides of the slit (counterbored side and tapped side)"
+
+[[holes]]
+codes = 'SHSB[BMS]N([89]|1\d|2\d)-(HC)?[\d.]+'
+holes = 5
+source = "S1"
+page = "319"
+note = "wide slit up to D25: shaft bore, two bottom tapped holes, clamp screw on both sides of the slit"
+
+[[holes]]
+codes = 'SHSB[BMS]N(3\d|40)-(HC)?[\d.]+'
+holes = 9
+source = "S1"
+page = "319"
+note = "wide slit D30 and up: shaft bore, four bottom tapped holes, two clamp screws each on both sides of the slit"

@@ -53,7 +53,7 @@
   {
    "id": "hiwin.cg.guideway",
    "name": "HIWIN CG ball guideway: rail, block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -609,7 +609,7 @@
   {
    "id": "hiwin.qr.guideway",
    "name": "HIWIN QR roller guideway: block or rail with blocks",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -1837,7 +1837,7 @@
   {
    "id": "misumi.bgc.bearing-housing",
    "name": "MISUMI bearings with housings: thrust types (BGCS, BGCT) and short double bearing types (BGRE, BGSE, BGCE)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2370,7 +2370,7 @@
   {
    "id": "misumi.brw.support-unit",
    "name": "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2441,7 +2441,7 @@
   {
    "id": "misumi.bsq.support-unit",
    "name": "MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3260,7 +3260,7 @@
   {
    "id": "misumi.cfu.cam-follower",
    "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -3708,7 +3708,7 @@
   {
    "id": "misumi.cpj.jaw-coupling",
    "name": "MISUMI jaw couplings, set screw (CPJ, CPJK)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4787,7 +4787,7 @@
   {
    "id": "misumi.hdh.bearing-unit",
    "name": "MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -5078,7 +5078,7 @@
   {
    "id": "misumi.hfc.end-cap",
    "name": "MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8583,7 +8583,7 @@
   {
    "id": "misumi.mtwz.support-unit",
    "name": "MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -9309,7 +9309,7 @@
   {
    "id": "misumi.rtwn.ring-and-pin",
    "name": "MISUMI internal retaining rings, hair pins and cotter pins",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

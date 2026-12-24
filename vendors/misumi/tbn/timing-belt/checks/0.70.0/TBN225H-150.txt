@@ -1,0 +1,12 @@
+== TBN225H-150
+PASS      one closed belt body                  spec         1  got          1           [S1 2019 US p.1435]
+PASS      length starts at x = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      thickness starts at y = 0             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      width starts at z = 0                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1435]
+PASS      L belt circumference length (X)       spec     571.5  got   571.5000  +-0.005  [S1 2019 US p.1435] straight strip of the printed length
+PASS      H total thickness (Y)                 spec      4.59  got     4.5900  +-0.005  [S1 2019 US p.1435]
+PASS      nominal width (Z)                     spec      38.1  got    38.1000  +-0.005  [S1 2019 US p.1435]
+PASS      length is the printed teeth x pitch   spec       yes  got        yes           [S1 2019 US p.1435] 45 teeth x pitch 12.7
+GAP       teeth, tooth profile and the loop     spec not modeled  got          -           [S1 2019 US p.1435] appearance, approximate; never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.1434-1435] endless toothed belt, no holes
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

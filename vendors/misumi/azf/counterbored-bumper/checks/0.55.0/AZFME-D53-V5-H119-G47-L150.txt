@@ -14,4 +14,5 @@ PASS      G counterbore, open at x = L                       spec        47  got
 PASS      H from the V end to the counterbore floor          spec       119  got   119.0000  +-0.002  [S1 2019 US p.2580] the material under the counterbore, not its depth; printed limits 118.5 to 119.5 mm, drawn at the nominal value
 PASS      volume of the nominal shape                        spec 2.748e+05  got 274807.6758  +-2.74808 [S1 2019 US p.2580] derived from the printed values; mm3
 GAP       hardness                                           spec Shore A70  got          -           [S1 2019 US p.2580] a property of the material, not of the shape; never checked
-14/14 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page               spec         1  got          -           [S1 p.2580] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

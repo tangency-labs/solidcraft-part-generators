@@ -28,4 +28,5 @@ GAP       yokes, cross pins and middle body                                     
 GAP       set pins, snap pins, set screws, grooves, chamfers                       spec no size printed  got          -           [S1 2019 US p.1130] left out; never checked
 GAP       angle between the shafts                                                 spec 0 degrees  got          -           [S1 2019 US p.1130] drawn straight; never checked
 GAP       material                                                                 spec SCM415 alloy steel (carburized)  got          -           [S1 2019 US p.1130] stated as printed; never checked
-24/24 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                     spec         6  got          -           [S1 p.1130] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 6 declared gaps (GAP rows: shown, not counted)

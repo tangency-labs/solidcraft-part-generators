@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -43,100 +43,100 @@ Sources hash: `sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 623 of 623 dimension rows match, over 89 codes.
+   - SolidCraft 0.70.0: 712 of 712 dimension rows match, over 89 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TBO-XL025-30` | - | 7/7 | `checks/0.69.1/TBO-XL025-30.txt` |
-   | `TBO-XL037-30` | - | 7/7 | `checks/0.69.1/TBO-XL037-30.txt` |
-   | `TBOG-XL037-100` | - | 7/7 | `checks/0.69.1/TBOG-XL037-100.txt` |
-   | `TBO-XL050-30` | - | 7/7 | `checks/0.69.1/TBO-XL050-30.txt` |
-   | `TBOG-XL050-100` | - | 7/7 | `checks/0.69.1/TBOG-XL050-100.txt` |
-   | `TBO-L050-30` | - | 7/7 | `checks/0.69.1/TBO-L050-30.txt` |
-   | `TBOG-L050-100` | - | 7/7 | `checks/0.69.1/TBOG-L050-100.txt` |
-   | `LTBJ-L050-1049` | - | 7/7 | `checks/0.69.1/LTBJ-L050-1049.txt` |
-   | `TBO-L075-30` | - | 7/7 | `checks/0.69.1/TBO-L075-30.txt` |
-   | `TBOG-L075-100` | - | 7/7 | `checks/0.69.1/TBOG-L075-100.txt` |
-   | `LTBJ-L075-1049` | - | 7/7 | `checks/0.69.1/LTBJ-L075-1049.txt` |
-   | `TBO-L100-30` | - | 7/7 | `checks/0.69.1/TBO-L100-30.txt` |
-   | `LTBJ-L100-1049` | - | 7/7 | `checks/0.69.1/LTBJ-L100-1049.txt` |
-   | `LTBJ-L150-1049` | - | 7/7 | `checks/0.69.1/LTBJ-L150-1049.txt` |
-   | `TBO-H075-45` | - | 7/7 | `checks/0.69.1/TBO-H075-45.txt` |
-   | `LTBJ-H075-787` | - | 7/7 | `checks/0.69.1/LTBJ-H075-787.txt` |
-   | `TBO-H100-45` | - | 7/7 | `checks/0.69.1/TBO-H100-45.txt` |
-   | `LTBJ-H100-787` | - | 7/7 | `checks/0.69.1/LTBJ-H100-787.txt` |
-   | `TBO-H150-45` | - | 7/7 | `checks/0.69.1/TBO-H150-45.txt` |
-   | `LTBJ-H150-787` | - | 7/7 | `checks/0.69.1/LTBJ-H150-787.txt` |
-   | `TBO-H200-45` | - | 7/7 | `checks/0.69.1/TBO-H200-45.txt` |
-   | `LTBJ-H200-787` | - | 7/7 | `checks/0.69.1/LTBJ-H200-787.txt` |
-   | `HTBO-S3M060-40` | - | 7/7 | `checks/0.69.1/HTBO-S3M060-40.txt` |
-   | `HTBO-S3M100-40` | - | 7/7 | `checks/0.69.1/HTBO-S3M100-40.txt` |
-   | `HTBO-S3M150-40` | - | 7/7 | `checks/0.69.1/HTBO-S3M150-40.txt` |
-   | `HTBO-S5M100-50` | - | 7/7 | `checks/0.69.1/HTBO-S5M100-50.txt` |
-   | `HTBOG-S5M100-100` | - | 7/7 | `checks/0.69.1/HTBOG-S5M100-100.txt` |
-   | `LTBJ-S5M100-2000` | - | 7/7 | `checks/0.69.1/LTBJ-S5M100-2000.txt` |
-   | `HTBO-S5M150-50` | - | 7/7 | `checks/0.69.1/HTBO-S5M150-50.txt` |
-   | `HTBOG-S5M150-100` | - | 7/7 | `checks/0.69.1/HTBOG-S5M150-100.txt` |
-   | `LTBJ-S5M150-2000` | - | 7/7 | `checks/0.69.1/LTBJ-S5M150-2000.txt` |
-   | `HTBO-S5M250-50` | - | 7/7 | `checks/0.69.1/HTBO-S5M250-50.txt` |
-   | `LTBJ-S5M250-2000` | - | 7/7 | `checks/0.69.1/LTBJ-S5M250-2000.txt` |
-   | `HTBO-S8M150-60` | - | 7/7 | `checks/0.69.1/HTBO-S8M150-60.txt` |
-   | `LTBJ-S8M150-1250` | - | 7/7 | `checks/0.69.1/LTBJ-S8M150-1250.txt` |
-   | `HTBO-S8M250-60` | - | 7/7 | `checks/0.69.1/HTBO-S8M250-60.txt` |
-   | `HTBOG-S8M250-100` | - | 7/7 | `checks/0.69.1/HTBOG-S8M250-100.txt` |
-   | `LTBJ-S8M250-1250` | - | 7/7 | `checks/0.69.1/LTBJ-S8M250-1250.txt` |
-   | `HTBO-S8M300-60` | - | 7/7 | `checks/0.69.1/HTBO-S8M300-60.txt` |
-   | `LTBJ-S8M300-1250` | - | 7/7 | `checks/0.69.1/LTBJ-S8M300-1250.txt` |
-   | `HTBO-S8M400-60` | - | 7/7 | `checks/0.69.1/HTBO-S8M400-60.txt` |
-   | `LTBJ-S8M400-1250` | - | 7/7 | `checks/0.69.1/LTBJ-S8M400-1250.txt` |
-   | `PTBOG-P5M100-100` | - | 7/7 | `checks/0.69.1/PTBOG-P5M100-100.txt` |
-   | `PTBOG-P5M150-100` | - | 7/7 | `checks/0.69.1/PTBOG-P5M150-100.txt` |
-   | `PTBOG-P5M250-100` | - | 7/7 | `checks/0.69.1/PTBOG-P5M250-100.txt` |
-   | `PTBOG-P8M150-100` | - | 7/7 | `checks/0.69.1/PTBOG-P8M150-100.txt` |
-   | `PTBOG-P8M250-100` | - | 7/7 | `checks/0.69.1/PTBOG-P8M250-100.txt` |
-   | `TTBO-T5100-40` | - | 7/7 | `checks/0.69.1/TTBO-T5100-40.txt` |
-   | `LTBJ-T5100-2000` | - | 7/7 | `checks/0.69.1/LTBJ-T5100-2000.txt` |
-   | `TTBO-T5150-40` | - | 7/7 | `checks/0.69.1/TTBO-T5150-40.txt` |
-   | `LTBJ-T5150-2000` | - | 7/7 | `checks/0.69.1/LTBJ-T5150-2000.txt` |
-   | `TTBO-T5200-40` | - | 7/7 | `checks/0.69.1/TTBO-T5200-40.txt` |
-   | `LTBJ-T5200-2000` | - | 7/7 | `checks/0.69.1/LTBJ-T5200-2000.txt` |
-   | `TTBO-T5250-40` | - | 7/7 | `checks/0.69.1/TTBO-T5250-40.txt` |
-   | `LTBJ-T5250-2000` | - | 7/7 | `checks/0.69.1/LTBJ-T5250-2000.txt` |
-   | `TTBO-T10150-40` | - | 7/7 | `checks/0.69.1/TTBO-T10150-40.txt` |
-   | `LTBJ-T10150-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10150-1000.txt` |
-   | `TTBO-T10200-40` | - | 7/7 | `checks/0.69.1/TTBO-T10200-40.txt` |
-   | `LTBJ-T10200-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10200-1000.txt` |
-   | `TTBO-T10250-40` | - | 7/7 | `checks/0.69.1/TTBO-T10250-40.txt` |
-   | `LTBJ-T10250-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10250-1000.txt` |
-   | `TTBO-T10300-40` | - | 7/7 | `checks/0.69.1/TTBO-T10300-40.txt` |
-   | `LTBJ-T10300-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10300-1000.txt` |
-   | `TTBO-T10400-40` | - | 7/7 | `checks/0.69.1/TTBO-T10400-40.txt` |
-   | `LTBJ-T10400-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10400-1000.txt` |
-   | `TTBO-T10500-40` | - | 7/7 | `checks/0.69.1/TTBO-T10500-40.txt` |
-   | `LTBJ-T10500-1000` | - | 7/7 | `checks/0.69.1/LTBJ-T10500-1000.txt` |
-   | `TTBO-AT5100-40` | - | 7/7 | `checks/0.69.1/TTBO-AT5100-40.txt` |
-   | `LTBJ-AT5100-2000` | - | 7/7 | `checks/0.69.1/LTBJ-AT5100-2000.txt` |
-   | `TTBO-AT5150-40` | - | 7/7 | `checks/0.69.1/TTBO-AT5150-40.txt` |
-   | `LTBJ-AT5150-2000` | - | 7/7 | `checks/0.69.1/LTBJ-AT5150-2000.txt` |
-   | `TTBO-AT10150-40` | - | 7/7 | `checks/0.69.1/TTBO-AT10150-40.txt` |
-   | `LTBJ-AT10150-1000` | - | 7/7 | `checks/0.69.1/LTBJ-AT10150-1000.txt` |
-   | `TTBO-AT10200-40` | - | 7/7 | `checks/0.69.1/TTBO-AT10200-40.txt` |
-   | `LTBJ-AT10200-1000` | - | 7/7 | `checks/0.69.1/LTBJ-AT10200-1000.txt` |
-   | `TTBO-AT10250-40` | - | 7/7 | `checks/0.69.1/TTBO-AT10250-40.txt` |
-   | `LTBJ-AT10250-1000` | - | 7/7 | `checks/0.69.1/LTBJ-AT10250-1000.txt` |
-   | `LTBN-L050-74` | - | 7/7 | `checks/0.69.1/LTBN-L050-74.txt` |
-   | `LTBN-H200-787` | - | 7/7 | `checks/0.69.1/LTBN-H200-787.txt` |
-   | `LTBN-T10500-500` | - | 7/7 | `checks/0.69.1/LTBN-T10500-500.txt` |
-   | `LTBR-T5100-140` | - | 7/7 | `checks/0.69.1/LTBR-T5100-140.txt` |
-   | `LTBR-T10150-300` | - | 7/7 | `checks/0.69.1/LTBR-T10150-300.txt` |
-   | `TBO-H100-1100` | - | 7/7 | `checks/0.69.1/TBO-H100-1100.txt` |
-   | `HTBOG-S5M100-500` | - | 7/7 | `checks/0.69.1/HTBOG-S5M100-500.txt` |
-   | `TTBO-AT5150-1200` | - | 7/7 | `checks/0.69.1/TTBO-AT5150-1200.txt` |
-   | `LTBJ-AT5150-800` | - | 7/7 | `checks/0.69.1/LTBJ-AT5150-800.txt` |
-   | `LTBR-T10200-300` | - | 7/7 | `checks/0.69.1/LTBR-T10200-300.txt` |
-   | `TBO-XL050-3937` | - | 7/7 | `checks/0.69.1/TBO-XL050-3937.txt` |
-   | `HTBO-S3M060-6666` | - | 7/7 | `checks/0.69.1/HTBO-S3M060-6666.txt` |
+   | `TBO-XL025-30` | - | 8/8 | `checks/0.70.0/TBO-XL025-30.txt` |
+   | `TBO-XL037-30` | - | 8/8 | `checks/0.70.0/TBO-XL037-30.txt` |
+   | `TBOG-XL037-100` | - | 8/8 | `checks/0.70.0/TBOG-XL037-100.txt` |
+   | `TBO-XL050-30` | - | 8/8 | `checks/0.70.0/TBO-XL050-30.txt` |
+   | `TBOG-XL050-100` | - | 8/8 | `checks/0.70.0/TBOG-XL050-100.txt` |
+   | `TBO-L050-30` | - | 8/8 | `checks/0.70.0/TBO-L050-30.txt` |
+   | `TBOG-L050-100` | - | 8/8 | `checks/0.70.0/TBOG-L050-100.txt` |
+   | `LTBJ-L050-1049` | - | 8/8 | `checks/0.70.0/LTBJ-L050-1049.txt` |
+   | `TBO-L075-30` | - | 8/8 | `checks/0.70.0/TBO-L075-30.txt` |
+   | `TBOG-L075-100` | - | 8/8 | `checks/0.70.0/TBOG-L075-100.txt` |
+   | `LTBJ-L075-1049` | - | 8/8 | `checks/0.70.0/LTBJ-L075-1049.txt` |
+   | `TBO-L100-30` | - | 8/8 | `checks/0.70.0/TBO-L100-30.txt` |
+   | `LTBJ-L100-1049` | - | 8/8 | `checks/0.70.0/LTBJ-L100-1049.txt` |
+   | `LTBJ-L150-1049` | - | 8/8 | `checks/0.70.0/LTBJ-L150-1049.txt` |
+   | `TBO-H075-45` | - | 8/8 | `checks/0.70.0/TBO-H075-45.txt` |
+   | `LTBJ-H075-787` | - | 8/8 | `checks/0.70.0/LTBJ-H075-787.txt` |
+   | `TBO-H100-45` | - | 8/8 | `checks/0.70.0/TBO-H100-45.txt` |
+   | `LTBJ-H100-787` | - | 8/8 | `checks/0.70.0/LTBJ-H100-787.txt` |
+   | `TBO-H150-45` | - | 8/8 | `checks/0.70.0/TBO-H150-45.txt` |
+   | `LTBJ-H150-787` | - | 8/8 | `checks/0.70.0/LTBJ-H150-787.txt` |
+   | `TBO-H200-45` | - | 8/8 | `checks/0.70.0/TBO-H200-45.txt` |
+   | `LTBJ-H200-787` | - | 8/8 | `checks/0.70.0/LTBJ-H200-787.txt` |
+   | `HTBO-S3M060-40` | - | 8/8 | `checks/0.70.0/HTBO-S3M060-40.txt` |
+   | `HTBO-S3M100-40` | - | 8/8 | `checks/0.70.0/HTBO-S3M100-40.txt` |
+   | `HTBO-S3M150-40` | - | 8/8 | `checks/0.70.0/HTBO-S3M150-40.txt` |
+   | `HTBO-S5M100-50` | - | 8/8 | `checks/0.70.0/HTBO-S5M100-50.txt` |
+   | `HTBOG-S5M100-100` | - | 8/8 | `checks/0.70.0/HTBOG-S5M100-100.txt` |
+   | `LTBJ-S5M100-2000` | - | 8/8 | `checks/0.70.0/LTBJ-S5M100-2000.txt` |
+   | `HTBO-S5M150-50` | - | 8/8 | `checks/0.70.0/HTBO-S5M150-50.txt` |
+   | `HTBOG-S5M150-100` | - | 8/8 | `checks/0.70.0/HTBOG-S5M150-100.txt` |
+   | `LTBJ-S5M150-2000` | - | 8/8 | `checks/0.70.0/LTBJ-S5M150-2000.txt` |
+   | `HTBO-S5M250-50` | - | 8/8 | `checks/0.70.0/HTBO-S5M250-50.txt` |
+   | `LTBJ-S5M250-2000` | - | 8/8 | `checks/0.70.0/LTBJ-S5M250-2000.txt` |
+   | `HTBO-S8M150-60` | - | 8/8 | `checks/0.70.0/HTBO-S8M150-60.txt` |
+   | `LTBJ-S8M150-1250` | - | 8/8 | `checks/0.70.0/LTBJ-S8M150-1250.txt` |
+   | `HTBO-S8M250-60` | - | 8/8 | `checks/0.70.0/HTBO-S8M250-60.txt` |
+   | `HTBOG-S8M250-100` | - | 8/8 | `checks/0.70.0/HTBOG-S8M250-100.txt` |
+   | `LTBJ-S8M250-1250` | - | 8/8 | `checks/0.70.0/LTBJ-S8M250-1250.txt` |
+   | `HTBO-S8M300-60` | - | 8/8 | `checks/0.70.0/HTBO-S8M300-60.txt` |
+   | `LTBJ-S8M300-1250` | - | 8/8 | `checks/0.70.0/LTBJ-S8M300-1250.txt` |
+   | `HTBO-S8M400-60` | - | 8/8 | `checks/0.70.0/HTBO-S8M400-60.txt` |
+   | `LTBJ-S8M400-1250` | - | 8/8 | `checks/0.70.0/LTBJ-S8M400-1250.txt` |
+   | `PTBOG-P5M100-100` | - | 8/8 | `checks/0.70.0/PTBOG-P5M100-100.txt` |
+   | `PTBOG-P5M150-100` | - | 8/8 | `checks/0.70.0/PTBOG-P5M150-100.txt` |
+   | `PTBOG-P5M250-100` | - | 8/8 | `checks/0.70.0/PTBOG-P5M250-100.txt` |
+   | `PTBOG-P8M150-100` | - | 8/8 | `checks/0.70.0/PTBOG-P8M150-100.txt` |
+   | `PTBOG-P8M250-100` | - | 8/8 | `checks/0.70.0/PTBOG-P8M250-100.txt` |
+   | `TTBO-T5100-40` | - | 8/8 | `checks/0.70.0/TTBO-T5100-40.txt` |
+   | `LTBJ-T5100-2000` | - | 8/8 | `checks/0.70.0/LTBJ-T5100-2000.txt` |
+   | `TTBO-T5150-40` | - | 8/8 | `checks/0.70.0/TTBO-T5150-40.txt` |
+   | `LTBJ-T5150-2000` | - | 8/8 | `checks/0.70.0/LTBJ-T5150-2000.txt` |
+   | `TTBO-T5200-40` | - | 8/8 | `checks/0.70.0/TTBO-T5200-40.txt` |
+   | `LTBJ-T5200-2000` | - | 8/8 | `checks/0.70.0/LTBJ-T5200-2000.txt` |
+   | `TTBO-T5250-40` | - | 8/8 | `checks/0.70.0/TTBO-T5250-40.txt` |
+   | `LTBJ-T5250-2000` | - | 8/8 | `checks/0.70.0/LTBJ-T5250-2000.txt` |
+   | `TTBO-T10150-40` | - | 8/8 | `checks/0.70.0/TTBO-T10150-40.txt` |
+   | `LTBJ-T10150-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10150-1000.txt` |
+   | `TTBO-T10200-40` | - | 8/8 | `checks/0.70.0/TTBO-T10200-40.txt` |
+   | `LTBJ-T10200-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10200-1000.txt` |
+   | `TTBO-T10250-40` | - | 8/8 | `checks/0.70.0/TTBO-T10250-40.txt` |
+   | `LTBJ-T10250-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10250-1000.txt` |
+   | `TTBO-T10300-40` | - | 8/8 | `checks/0.70.0/TTBO-T10300-40.txt` |
+   | `LTBJ-T10300-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10300-1000.txt` |
+   | `TTBO-T10400-40` | - | 8/8 | `checks/0.70.0/TTBO-T10400-40.txt` |
+   | `LTBJ-T10400-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10400-1000.txt` |
+   | `TTBO-T10500-40` | - | 8/8 | `checks/0.70.0/TTBO-T10500-40.txt` |
+   | `LTBJ-T10500-1000` | - | 8/8 | `checks/0.70.0/LTBJ-T10500-1000.txt` |
+   | `TTBO-AT5100-40` | - | 8/8 | `checks/0.70.0/TTBO-AT5100-40.txt` |
+   | `LTBJ-AT5100-2000` | - | 8/8 | `checks/0.70.0/LTBJ-AT5100-2000.txt` |
+   | `TTBO-AT5150-40` | - | 8/8 | `checks/0.70.0/TTBO-AT5150-40.txt` |
+   | `LTBJ-AT5150-2000` | - | 8/8 | `checks/0.70.0/LTBJ-AT5150-2000.txt` |
+   | `TTBO-AT10150-40` | - | 8/8 | `checks/0.70.0/TTBO-AT10150-40.txt` |
+   | `LTBJ-AT10150-1000` | - | 8/8 | `checks/0.70.0/LTBJ-AT10150-1000.txt` |
+   | `TTBO-AT10200-40` | - | 8/8 | `checks/0.70.0/TTBO-AT10200-40.txt` |
+   | `LTBJ-AT10200-1000` | - | 8/8 | `checks/0.70.0/LTBJ-AT10200-1000.txt` |
+   | `TTBO-AT10250-40` | - | 8/8 | `checks/0.70.0/TTBO-AT10250-40.txt` |
+   | `LTBJ-AT10250-1000` | - | 8/8 | `checks/0.70.0/LTBJ-AT10250-1000.txt` |
+   | `LTBN-L050-74` | - | 8/8 | `checks/0.70.0/LTBN-L050-74.txt` |
+   | `LTBN-H200-787` | - | 8/8 | `checks/0.70.0/LTBN-H200-787.txt` |
+   | `LTBN-T10500-500` | - | 8/8 | `checks/0.70.0/LTBN-T10500-500.txt` |
+   | `LTBR-T5100-140` | - | 8/8 | `checks/0.70.0/LTBR-T5100-140.txt` |
+   | `LTBR-T10150-300` | - | 8/8 | `checks/0.70.0/LTBR-T10150-300.txt` |
+   | `TBO-H100-1100` | - | 8/8 | `checks/0.70.0/TBO-H100-1100.txt` |
+   | `HTBOG-S5M100-500` | - | 8/8 | `checks/0.70.0/HTBOG-S5M100-500.txt` |
+   | `TTBO-AT5150-1200` | - | 8/8 | `checks/0.70.0/TTBO-AT5150-1200.txt` |
+   | `LTBJ-AT5150-800` | - | 8/8 | `checks/0.70.0/LTBJ-AT5150-800.txt` |
+   | `LTBR-T10200-300` | - | 8/8 | `checks/0.70.0/LTBR-T10200-300.txt` |
+   | `TBO-XL050-3937` | - | 8/8 | `checks/0.70.0/TBO-XL050-3937.txt` |
+   | `HTBO-S3M060-6666` | - | 8/8 | `checks/0.70.0/HTBO-S3M060-6666.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 

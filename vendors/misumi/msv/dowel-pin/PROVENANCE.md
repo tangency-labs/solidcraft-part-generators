@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,80 +52,80 @@ Sources hash: `sha256:08c6644932e798bc9d725d969050b657049e739b3de27f16060cd094e3
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1152 of 1152 dimension rows match, over 69 codes.
+   - SolidCraft 0.70.0: 1221 of 1221 dimension rows match, over 69 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `MSV2-6` | - | 12/12 | `checks/0.69.1/MSV2-6.txt` |
-   | `MSV3-30` | - | 12/12 | `checks/0.69.1/MSV3-30.txt` |
-   | `MSV4-20` | - | 12/12 | `checks/0.69.1/MSV4-20.txt` |
-   | `MSV5-10` | - | 12/12 | `checks/0.69.1/MSV5-10.txt` |
-   | `MSV6-30` | - | 12/12 | `checks/0.69.1/MSV6-30.txt` |
-   | `MSV8-30` | - | 12/12 | `checks/0.69.1/MSV8-30.txt` |
-   | `MSV10-30` | - | 12/12 | `checks/0.69.1/MSV10-30.txt` |
-   | `MSVC1-10` | - | 12/12 | `checks/0.69.1/MSVC1-10.txt` |
-   | `MSVC1.5-8` | - | 12/12 | `checks/0.69.1/MSVC1.5-8.txt` |
-   | `MSVC2-5` | - | 12/12 | `checks/0.69.1/MSVC2-5.txt` |
-   | `MSVC3-30` | - | 12/12 | `checks/0.69.1/MSVC3-30.txt` |
-   | `MSVC4-20` | - | 12/12 | `checks/0.69.1/MSVC4-20.txt` |
-   | `MSVC5-10` | - | 12/12 | `checks/0.69.1/MSVC5-10.txt` |
-   | `MSVC6-30` | - | 12/12 | `checks/0.69.1/MSVC6-30.txt` |
-   | `MSVC8-30` | - | 12/12 | `checks/0.69.1/MSVC8-30.txt` |
-   | `MSVC10-30` | - | 12/12 | `checks/0.69.1/MSVC10-30.txt` |
-   | `MSTP5-30` | - | 18/18 | `checks/0.69.1/MSTP5-30.txt` |
-   | `MSTP6-30` | - | 18/18 | `checks/0.69.1/MSTP6-30.txt` |
-   | `MSTP6-10` | - | 18/18 | `checks/0.69.1/MSTP6-10.txt` |
-   | `MSTP8-15` | - | 18/18 | `checks/0.69.1/MSTP8-15.txt` |
-   | `MSTP10-80` | - | 18/18 | `checks/0.69.1/MSTP10-80.txt` |
-   | `MSTP12-50` | - | 18/18 | `checks/0.69.1/MSTP12-50.txt` |
-   | `MSTP13-40` | - | 18/18 | `checks/0.69.1/MSTP13-40.txt` |
-   | `MSTP16-70` | - | 18/18 | `checks/0.69.1/MSTP16-70.txt` |
-   | `MSTPC5-15` | - | 18/18 | `checks/0.69.1/MSTPC5-15.txt` |
-   | `MSTPC6-15` | - | 18/18 | `checks/0.69.1/MSTPC6-15.txt` |
-   | `MSTPC8-40` | - | 18/18 | `checks/0.69.1/MSTPC8-40.txt` |
-   | `MSTPC10-40` | - | 18/18 | `checks/0.69.1/MSTPC10-40.txt` |
-   | `MSTPC12-30` | - | 18/18 | `checks/0.69.1/MSTPC12-30.txt` |
-   | `MSTPC13-60` | - | 18/18 | `checks/0.69.1/MSTPC13-60.txt` |
-   | `MSTPCS5-20` | - | 18/18 | `checks/0.69.1/MSTPCS5-20.txt` |
-   | `MSTPCS6-15` | - | 18/18 | `checks/0.69.1/MSTPCS6-15.txt` |
-   | `MSTPCS8-50` | - | 18/18 | `checks/0.69.1/MSTPCS8-50.txt` |
-   | `MST5-20` | - | 18/18 | `checks/0.69.1/MST5-20.txt` |
-   | `MST6-15` | - | 18/18 | `checks/0.69.1/MST6-15.txt` |
-   | `MST6-10` | - | 18/18 | `checks/0.69.1/MST6-10.txt` |
-   | `MST8-80` | - | 18/18 | `checks/0.69.1/MST8-80.txt` |
-   | `MST10-40` | - | 18/18 | `checks/0.69.1/MST10-40.txt` |
-   | `MST12-20` | - | 18/18 | `checks/0.69.1/MST12-20.txt` |
-   | `MST13-80` | - | 18/18 | `checks/0.69.1/MST13-80.txt` |
-   | `MST16-60` | - | 18/18 | `checks/0.69.1/MST16-60.txt` |
-   | `MST20-50` | - | 18/18 | `checks/0.69.1/MST20-50.txt` |
-   | `MSTM5-30` | - | 18/18 | `checks/0.69.1/MSTM5-30.txt` |
-   | `MSTM6-30` | - | 18/18 | `checks/0.69.1/MSTM6-30.txt` |
-   | `MSTM6-10` | - | 18/18 | `checks/0.69.1/MSTM6-10.txt` |
-   | `MSTM8-15` | - | 18/18 | `checks/0.69.1/MSTM8-15.txt` |
-   | `MSTM10-80` | - | 18/18 | `checks/0.69.1/MSTM10-80.txt` |
-   | `MSTM12-50` | - | 18/18 | `checks/0.69.1/MSTM12-50.txt` |
-   | `MSTM13-40` | - | 18/18 | `checks/0.69.1/MSTM13-40.txt` |
-   | `MSTM16-80` | - | 18/18 | `checks/0.69.1/MSTM16-80.txt` |
-   | `MSTM20-70` | - | 18/18 | `checks/0.69.1/MSTM20-70.txt` |
-   | `MSTMS5-10` | - | 18/18 | `checks/0.69.1/MSTMS5-10.txt` |
-   | `MSTMS6-30` | - | 18/18 | `checks/0.69.1/MSTMS6-30.txt` |
-   | `MSTMS6-10` | - | 18/18 | `checks/0.69.1/MSTMS6-10.txt` |
-   | `MSTMS8-30` | - | 18/18 | `checks/0.69.1/MSTMS8-30.txt` |
-   | `MSTMS10-20` | - | 18/18 | `checks/0.69.1/MSTMS10-20.txt` |
-   | `THS6-35` | - | 20/20 | `checks/0.69.1/THS6-35.txt` |
-   | `THS8-25` | - | 20/20 | `checks/0.69.1/THS8-25.txt` |
-   | `THS10-20` | - | 20/20 | `checks/0.69.1/THS10-20.txt` |
-   | `THS12-45` | - | 20/20 | `checks/0.69.1/THS12-45.txt` |
-   | `THSS6-25` | - | 20/20 | `checks/0.69.1/THSS6-25.txt` |
-   | `THSS8-15` | - | 20/20 | `checks/0.69.1/THSS8-15.txt` |
-   | `THSS10-40` | - | 20/20 | `checks/0.69.1/THSS10-40.txt` |
-   | `THSS12-35` | - | 20/20 | `checks/0.69.1/THSS12-35.txt` |
-   | `MTT8-30` | - | 16/16 | `checks/0.69.1/MTT8-30.txt` |
-   | `MTT10-50` | - | 16/16 | `checks/0.69.1/MTT10-50.txt` |
-   | `MTT12-50` | - | 16/16 | `checks/0.69.1/MTT12-50.txt` |
-   | `MTT13-50` | - | 16/16 | `checks/0.69.1/MTT13-50.txt` |
-   | `MTT16-70` | - | 16/16 | `checks/0.69.1/MTT16-70.txt` |
+   | `MSV2-6` | - | 13/13 | `checks/0.70.0/MSV2-6.txt` |
+   | `MSV3-30` | - | 13/13 | `checks/0.70.0/MSV3-30.txt` |
+   | `MSV4-20` | - | 13/13 | `checks/0.70.0/MSV4-20.txt` |
+   | `MSV5-10` | - | 13/13 | `checks/0.70.0/MSV5-10.txt` |
+   | `MSV6-30` | - | 13/13 | `checks/0.70.0/MSV6-30.txt` |
+   | `MSV8-30` | - | 13/13 | `checks/0.70.0/MSV8-30.txt` |
+   | `MSV10-30` | - | 13/13 | `checks/0.70.0/MSV10-30.txt` |
+   | `MSVC1-10` | - | 13/13 | `checks/0.70.0/MSVC1-10.txt` |
+   | `MSVC1.5-8` | - | 13/13 | `checks/0.70.0/MSVC1.5-8.txt` |
+   | `MSVC2-5` | - | 13/13 | `checks/0.70.0/MSVC2-5.txt` |
+   | `MSVC3-30` | - | 13/13 | `checks/0.70.0/MSVC3-30.txt` |
+   | `MSVC4-20` | - | 13/13 | `checks/0.70.0/MSVC4-20.txt` |
+   | `MSVC5-10` | - | 13/13 | `checks/0.70.0/MSVC5-10.txt` |
+   | `MSVC6-30` | - | 13/13 | `checks/0.70.0/MSVC6-30.txt` |
+   | `MSVC8-30` | - | 13/13 | `checks/0.70.0/MSVC8-30.txt` |
+   | `MSVC10-30` | - | 13/13 | `checks/0.70.0/MSVC10-30.txt` |
+   | `MSTP5-30` | - | 19/19 | `checks/0.70.0/MSTP5-30.txt` |
+   | `MSTP6-30` | - | 19/19 | `checks/0.70.0/MSTP6-30.txt` |
+   | `MSTP6-10` | - | 19/19 | `checks/0.70.0/MSTP6-10.txt` |
+   | `MSTP8-15` | - | 19/19 | `checks/0.70.0/MSTP8-15.txt` |
+   | `MSTP10-80` | - | 19/19 | `checks/0.70.0/MSTP10-80.txt` |
+   | `MSTP12-50` | - | 19/19 | `checks/0.70.0/MSTP12-50.txt` |
+   | `MSTP13-40` | - | 19/19 | `checks/0.70.0/MSTP13-40.txt` |
+   | `MSTP16-70` | - | 19/19 | `checks/0.70.0/MSTP16-70.txt` |
+   | `MSTPC5-15` | - | 19/19 | `checks/0.70.0/MSTPC5-15.txt` |
+   | `MSTPC6-15` | - | 19/19 | `checks/0.70.0/MSTPC6-15.txt` |
+   | `MSTPC8-40` | - | 19/19 | `checks/0.70.0/MSTPC8-40.txt` |
+   | `MSTPC10-40` | - | 19/19 | `checks/0.70.0/MSTPC10-40.txt` |
+   | `MSTPC12-30` | - | 19/19 | `checks/0.70.0/MSTPC12-30.txt` |
+   | `MSTPC13-60` | - | 19/19 | `checks/0.70.0/MSTPC13-60.txt` |
+   | `MSTPCS5-20` | - | 19/19 | `checks/0.70.0/MSTPCS5-20.txt` |
+   | `MSTPCS6-15` | - | 19/19 | `checks/0.70.0/MSTPCS6-15.txt` |
+   | `MSTPCS8-50` | - | 19/19 | `checks/0.70.0/MSTPCS8-50.txt` |
+   | `MST5-20` | - | 19/19 | `checks/0.70.0/MST5-20.txt` |
+   | `MST6-15` | - | 19/19 | `checks/0.70.0/MST6-15.txt` |
+   | `MST6-10` | - | 19/19 | `checks/0.70.0/MST6-10.txt` |
+   | `MST8-80` | - | 19/19 | `checks/0.70.0/MST8-80.txt` |
+   | `MST10-40` | - | 19/19 | `checks/0.70.0/MST10-40.txt` |
+   | `MST12-20` | - | 19/19 | `checks/0.70.0/MST12-20.txt` |
+   | `MST13-80` | - | 19/19 | `checks/0.70.0/MST13-80.txt` |
+   | `MST16-60` | - | 19/19 | `checks/0.70.0/MST16-60.txt` |
+   | `MST20-50` | - | 19/19 | `checks/0.70.0/MST20-50.txt` |
+   | `MSTM5-30` | - | 19/19 | `checks/0.70.0/MSTM5-30.txt` |
+   | `MSTM6-30` | - | 19/19 | `checks/0.70.0/MSTM6-30.txt` |
+   | `MSTM6-10` | - | 19/19 | `checks/0.70.0/MSTM6-10.txt` |
+   | `MSTM8-15` | - | 19/19 | `checks/0.70.0/MSTM8-15.txt` |
+   | `MSTM10-80` | - | 19/19 | `checks/0.70.0/MSTM10-80.txt` |
+   | `MSTM12-50` | - | 19/19 | `checks/0.70.0/MSTM12-50.txt` |
+   | `MSTM13-40` | - | 19/19 | `checks/0.70.0/MSTM13-40.txt` |
+   | `MSTM16-80` | - | 19/19 | `checks/0.70.0/MSTM16-80.txt` |
+   | `MSTM20-70` | - | 19/19 | `checks/0.70.0/MSTM20-70.txt` |
+   | `MSTMS5-10` | - | 19/19 | `checks/0.70.0/MSTMS5-10.txt` |
+   | `MSTMS6-30` | - | 19/19 | `checks/0.70.0/MSTMS6-30.txt` |
+   | `MSTMS6-10` | - | 19/19 | `checks/0.70.0/MSTMS6-10.txt` |
+   | `MSTMS8-30` | - | 19/19 | `checks/0.70.0/MSTMS8-30.txt` |
+   | `MSTMS10-20` | - | 19/19 | `checks/0.70.0/MSTMS10-20.txt` |
+   | `THS6-35` | - | 21/21 | `checks/0.70.0/THS6-35.txt` |
+   | `THS8-25` | - | 21/21 | `checks/0.70.0/THS8-25.txt` |
+   | `THS10-20` | - | 21/21 | `checks/0.70.0/THS10-20.txt` |
+   | `THS12-45` | - | 21/21 | `checks/0.70.0/THS12-45.txt` |
+   | `THSS6-25` | - | 21/21 | `checks/0.70.0/THSS6-25.txt` |
+   | `THSS8-15` | - | 21/21 | `checks/0.70.0/THSS8-15.txt` |
+   | `THSS10-40` | - | 21/21 | `checks/0.70.0/THSS10-40.txt` |
+   | `THSS12-35` | - | 21/21 | `checks/0.70.0/THSS12-35.txt` |
+   | `MTT8-30` | - | 17/17 | `checks/0.70.0/MTT8-30.txt` |
+   | `MTT10-50` | - | 17/17 | `checks/0.70.0/MTT10-50.txt` |
+   | `MTT12-50` | - | 17/17 | `checks/0.70.0/MTT12-50.txt` |
+   | `MTT13-50` | - | 17/17 | `checks/0.70.0/MTT13-50.txt` |
+   | `MTT16-70` | - | 17/17 | `checks/0.70.0/MTT16-70.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

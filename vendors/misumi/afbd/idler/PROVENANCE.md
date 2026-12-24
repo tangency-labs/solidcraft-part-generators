@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,103 +52,103 @@ Sources hash: `sha256:cd673a84490aad49c4f52974fd7d1c5d48d972c08322e838d1225f93ac
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1942 of 1942 dimension rows match, over 92 codes.
+   - SolidCraft 0.70.0: 2034 of 2034 dimension rows match, over 92 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AFBD9-20` | - | 17/17 | `checks/0.69.1/AFBD9-20.txt` |
-   | `AFDF9-20` | - | 20/20 | `checks/0.69.1/AFDF9-20.txt` |
-   | `AFBD9-25` | - | 17/17 | `checks/0.69.1/AFBD9-25.txt` |
-   | `AFDF9-25` | - | 20/20 | `checks/0.69.1/AFDF9-25.txt` |
-   | `AFBD10-25` | - | 17/17 | `checks/0.69.1/AFBD10-25.txt` |
-   | `AFDF10-25` | - | 20/20 | `checks/0.69.1/AFDF10-25.txt` |
-   | `AFBD11-25` | - | 17/17 | `checks/0.69.1/AFBD11-25.txt` |
-   | `AFDF11-25` | - | 20/20 | `checks/0.69.1/AFDF11-25.txt` |
-   | `AFBD11.5-25` | - | 17/17 | `checks/0.69.1/AFBD11.5-25.txt` |
-   | `AFDF11.5-25` | - | 20/20 | `checks/0.69.1/AFDF11.5-25.txt` |
-   | `AFBD14-30` | - | 17/17 | `checks/0.69.1/AFBD14-30.txt` |
-   | `AFDF14-30` | - | 20/20 | `checks/0.69.1/AFDF14-30.txt` |
-   | `AFBD15-30` | - | 17/17 | `checks/0.69.1/AFBD15-30.txt` |
-   | `AFDF15-30` | - | 20/20 | `checks/0.69.1/AFDF15-30.txt` |
-   | `AFBD16-40` | - | 17/17 | `checks/0.69.1/AFBD16-40.txt` |
-   | `AFDF16-40` | - | 20/20 | `checks/0.69.1/AFDF16-40.txt` |
-   | `AFBD19-30` | - | 17/17 | `checks/0.69.1/AFBD19-30.txt` |
-   | `AFDF19-30` | - | 20/20 | `checks/0.69.1/AFDF19-30.txt` |
-   | `AFBD19-35` | - | 17/17 | `checks/0.69.1/AFBD19-35.txt` |
-   | `AFDF19-35` | - | 20/20 | `checks/0.69.1/AFDF19-35.txt` |
-   | `AFBD19-45` | - | 17/17 | `checks/0.69.1/AFBD19-45.txt` |
-   | `AFDF19-45` | - | 20/20 | `checks/0.69.1/AFDF19-45.txt` |
-   | `AFBD22-35` | - | 17/17 | `checks/0.69.1/AFBD22-35.txt` |
-   | `AFDF22-35` | - | 20/20 | `checks/0.69.1/AFDF22-35.txt` |
-   | `AFBD22-45` | - | 17/17 | `checks/0.69.1/AFBD22-45.txt` |
-   | `AFDF22-45` | - | 20/20 | `checks/0.69.1/AFDF22-45.txt` |
-   | `AFBD26-40` | - | 17/17 | `checks/0.69.1/AFBD26-40.txt` |
-   | `AFDF26-40` | - | 20/20 | `checks/0.69.1/AFDF26-40.txt` |
-   | `AFBD26-45` | - | 17/17 | `checks/0.69.1/AFBD26-45.txt` |
-   | `AFDF26-45` | - | 20/20 | `checks/0.69.1/AFDF26-45.txt` |
-   | `AFBD26-50` | - | 17/17 | `checks/0.69.1/AFBD26-50.txt` |
-   | `AFDF26-50` | - | 20/20 | `checks/0.69.1/AFDF26-50.txt` |
-   | `AFBD9-15` | - | 22/22 | `checks/0.69.1/AFBD9-15.txt` |
-   | `AFDF9-15` | - | 25/25 | `checks/0.69.1/AFDF9-15.txt` |
-   | `AFBD9-20W` | - | 22/22 | `checks/0.69.1/AFBD9-20W.txt` |
-   | `AFDF9-20W` | - | 25/25 | `checks/0.69.1/AFDF9-20W.txt` |
-   | `AFBD11-15` | - | 22/22 | `checks/0.69.1/AFBD11-15.txt` |
-   | `AFDF11-15` | - | 25/25 | `checks/0.69.1/AFDF11-15.txt` |
-   | `AFBD11-20` | - | 22/22 | `checks/0.69.1/AFBD11-20.txt` |
-   | `AFDF11-20` | - | 25/25 | `checks/0.69.1/AFDF11-20.txt` |
-   | `AFBD11.5-15` | - | 22/22 | `checks/0.69.1/AFBD11.5-15.txt` |
-   | `AFDF11.5-15` | - | 25/25 | `checks/0.69.1/AFDF11.5-15.txt` |
-   | `AFBD11.5-20` | - | 22/22 | `checks/0.69.1/AFBD11.5-20.txt` |
-   | `AFDF11.5-20` | - | 25/25 | `checks/0.69.1/AFDF11.5-20.txt` |
-   | `AFBD15-20` | - | 22/22 | `checks/0.69.1/AFBD15-20.txt` |
-   | `AFDF15-20` | - | 25/25 | `checks/0.69.1/AFDF15-20.txt` |
-   | `AFBD15-25` | - | 22/22 | `checks/0.69.1/AFBD15-25.txt` |
-   | `AFDF15-25` | - | 25/25 | `checks/0.69.1/AFDF15-25.txt` |
-   | `AFBD19-25` | - | 22/22 | `checks/0.69.1/AFBD19-25.txt` |
-   | `AFDF19-25` | - | 25/25 | `checks/0.69.1/AFDF19-25.txt` |
-   | `AFBD19-30W` | - | 22/22 | `checks/0.69.1/AFBD19-30W.txt` |
-   | `AFDF19-30W` | - | 25/25 | `checks/0.69.1/AFDF19-30W.txt` |
-   | `AFBD22-25` | - | 22/22 | `checks/0.69.1/AFBD22-25.txt` |
-   | `AFDF22-25` | - | 25/25 | `checks/0.69.1/AFDF22-25.txt` |
-   | `AFBD22-35W` | - | 22/22 | `checks/0.69.1/AFBD22-35W.txt` |
-   | `AFDF22-35W` | - | 25/25 | `checks/0.69.1/AFDF22-35W.txt` |
-   | `AFBD26-40W` | - | 22/22 | `checks/0.69.1/AFBD26-40W.txt` |
-   | `AFDF26-40W` | - | 25/25 | `checks/0.69.1/AFDF26-40W.txt` |
-   | `AFBD26-45W` | - | 22/22 | `checks/0.69.1/AFBD26-45W.txt` |
-   | `AFDF26-45W` | - | 25/25 | `checks/0.69.1/AFDF26-45W.txt` |
-   | `AFBD27-60` | - | 22/22 | `checks/0.69.1/AFBD27-60.txt` |
-   | `AFDF27-60` | - | 25/25 | `checks/0.69.1/AFDF27-60.txt` |
-   | `AFBD32-45` | - | 22/22 | `checks/0.69.1/AFBD32-45.txt` |
-   | `AFDF32-45` | - | 25/25 | `checks/0.69.1/AFDF32-45.txt` |
-   | `AFBD32-65` | - | 22/22 | `checks/0.69.1/AFBD32-65.txt` |
-   | `AFDF32-65` | - | 25/25 | `checks/0.69.1/AFDF32-65.txt` |
-   | `AFBD37-55` | - | 22/22 | `checks/0.69.1/AFBD37-55.txt` |
-   | `AFDF37-55` | - | 25/25 | `checks/0.69.1/AFDF37-55.txt` |
-   | `AFBD37-65` | - | 22/22 | `checks/0.69.1/AFBD37-65.txt` |
-   | `AFDF37-65` | - | 25/25 | `checks/0.69.1/AFDF37-65.txt` |
-   | `AFBD45-70` | - | 22/22 | `checks/0.69.1/AFBD45-70.txt` |
-   | `AFDF45-70` | - | 25/25 | `checks/0.69.1/AFDF45-70.txt` |
-   | `AFBD49-60` | - | 22/22 | `checks/0.69.1/AFBD49-60.txt` |
-   | `AFDF49-60` | - | 25/25 | `checks/0.69.1/AFDF49-60.txt` |
-   | `AFBD49-70` | - | 22/22 | `checks/0.69.1/AFBD49-70.txt` |
-   | `AFDF49-70` | - | 25/25 | `checks/0.69.1/AFDF49-70.txt` |
-   | `AFBD58-60` | - | 22/22 | `checks/0.69.1/AFBD58-60.txt` |
-   | `AFDF58-60` | - | 25/25 | `checks/0.69.1/AFDF58-60.txt` |
-   | `AFBD59-70` | - | 22/22 | `checks/0.69.1/AFBD59-70.txt` |
-   | `AFDF59-70` | - | 25/25 | `checks/0.69.1/AFDF59-70.txt` |
-   | `BFBD9-25` | - | 17/17 | `checks/0.69.1/BFBD9-25.txt` |
-   | `BFBD26-50` | - | 17/17 | `checks/0.69.1/BFBD26-50.txt` |
-   | `MFBD9-25` | - | 17/17 | `checks/0.69.1/MFBD9-25.txt` |
-   | `MFBD26-50` | - | 17/17 | `checks/0.69.1/MFBD26-50.txt` |
-   | `SFBD9-25` | - | 17/17 | `checks/0.69.1/SFBD9-25.txt` |
-   | `SFBD26-50` | - | 17/17 | `checks/0.69.1/SFBD26-50.txt` |
-   | `BFDF9-25` | - | 20/20 | `checks/0.69.1/BFDF9-25.txt` |
-   | `BFDF26-50` | - | 20/20 | `checks/0.69.1/BFDF26-50.txt` |
-   | `MFDF9-25` | - | 20/20 | `checks/0.69.1/MFDF9-25.txt` |
-   | `MFDF26-50` | - | 20/20 | `checks/0.69.1/MFDF26-50.txt` |
-   | `SFDF9-25` | - | 20/20 | `checks/0.69.1/SFDF9-25.txt` |
-   | `SFDF26-50` | - | 20/20 | `checks/0.69.1/SFDF26-50.txt` |
+   | `AFBD9-20` | - | 18/18 | `checks/0.70.0/AFBD9-20.txt` |
+   | `AFDF9-20` | - | 21/21 | `checks/0.70.0/AFDF9-20.txt` |
+   | `AFBD9-25` | - | 18/18 | `checks/0.70.0/AFBD9-25.txt` |
+   | `AFDF9-25` | - | 21/21 | `checks/0.70.0/AFDF9-25.txt` |
+   | `AFBD10-25` | - | 18/18 | `checks/0.70.0/AFBD10-25.txt` |
+   | `AFDF10-25` | - | 21/21 | `checks/0.70.0/AFDF10-25.txt` |
+   | `AFBD11-25` | - | 18/18 | `checks/0.70.0/AFBD11-25.txt` |
+   | `AFDF11-25` | - | 21/21 | `checks/0.70.0/AFDF11-25.txt` |
+   | `AFBD11.5-25` | - | 18/18 | `checks/0.70.0/AFBD11.5-25.txt` |
+   | `AFDF11.5-25` | - | 21/21 | `checks/0.70.0/AFDF11.5-25.txt` |
+   | `AFBD14-30` | - | 18/18 | `checks/0.70.0/AFBD14-30.txt` |
+   | `AFDF14-30` | - | 21/21 | `checks/0.70.0/AFDF14-30.txt` |
+   | `AFBD15-30` | - | 18/18 | `checks/0.70.0/AFBD15-30.txt` |
+   | `AFDF15-30` | - | 21/21 | `checks/0.70.0/AFDF15-30.txt` |
+   | `AFBD16-40` | - | 18/18 | `checks/0.70.0/AFBD16-40.txt` |
+   | `AFDF16-40` | - | 21/21 | `checks/0.70.0/AFDF16-40.txt` |
+   | `AFBD19-30` | - | 18/18 | `checks/0.70.0/AFBD19-30.txt` |
+   | `AFDF19-30` | - | 21/21 | `checks/0.70.0/AFDF19-30.txt` |
+   | `AFBD19-35` | - | 18/18 | `checks/0.70.0/AFBD19-35.txt` |
+   | `AFDF19-35` | - | 21/21 | `checks/0.70.0/AFDF19-35.txt` |
+   | `AFBD19-45` | - | 18/18 | `checks/0.70.0/AFBD19-45.txt` |
+   | `AFDF19-45` | - | 21/21 | `checks/0.70.0/AFDF19-45.txt` |
+   | `AFBD22-35` | - | 18/18 | `checks/0.70.0/AFBD22-35.txt` |
+   | `AFDF22-35` | - | 21/21 | `checks/0.70.0/AFDF22-35.txt` |
+   | `AFBD22-45` | - | 18/18 | `checks/0.70.0/AFBD22-45.txt` |
+   | `AFDF22-45` | - | 21/21 | `checks/0.70.0/AFDF22-45.txt` |
+   | `AFBD26-40` | - | 18/18 | `checks/0.70.0/AFBD26-40.txt` |
+   | `AFDF26-40` | - | 21/21 | `checks/0.70.0/AFDF26-40.txt` |
+   | `AFBD26-45` | - | 18/18 | `checks/0.70.0/AFBD26-45.txt` |
+   | `AFDF26-45` | - | 21/21 | `checks/0.70.0/AFDF26-45.txt` |
+   | `AFBD26-50` | - | 18/18 | `checks/0.70.0/AFBD26-50.txt` |
+   | `AFDF26-50` | - | 21/21 | `checks/0.70.0/AFDF26-50.txt` |
+   | `AFBD9-15` | - | 23/23 | `checks/0.70.0/AFBD9-15.txt` |
+   | `AFDF9-15` | - | 26/26 | `checks/0.70.0/AFDF9-15.txt` |
+   | `AFBD9-20W` | - | 23/23 | `checks/0.70.0/AFBD9-20W.txt` |
+   | `AFDF9-20W` | - | 26/26 | `checks/0.70.0/AFDF9-20W.txt` |
+   | `AFBD11-15` | - | 23/23 | `checks/0.70.0/AFBD11-15.txt` |
+   | `AFDF11-15` | - | 26/26 | `checks/0.70.0/AFDF11-15.txt` |
+   | `AFBD11-20` | - | 23/23 | `checks/0.70.0/AFBD11-20.txt` |
+   | `AFDF11-20` | - | 26/26 | `checks/0.70.0/AFDF11-20.txt` |
+   | `AFBD11.5-15` | - | 23/23 | `checks/0.70.0/AFBD11.5-15.txt` |
+   | `AFDF11.5-15` | - | 26/26 | `checks/0.70.0/AFDF11.5-15.txt` |
+   | `AFBD11.5-20` | - | 23/23 | `checks/0.70.0/AFBD11.5-20.txt` |
+   | `AFDF11.5-20` | - | 26/26 | `checks/0.70.0/AFDF11.5-20.txt` |
+   | `AFBD15-20` | - | 23/23 | `checks/0.70.0/AFBD15-20.txt` |
+   | `AFDF15-20` | - | 26/26 | `checks/0.70.0/AFDF15-20.txt` |
+   | `AFBD15-25` | - | 23/23 | `checks/0.70.0/AFBD15-25.txt` |
+   | `AFDF15-25` | - | 26/26 | `checks/0.70.0/AFDF15-25.txt` |
+   | `AFBD19-25` | - | 23/23 | `checks/0.70.0/AFBD19-25.txt` |
+   | `AFDF19-25` | - | 26/26 | `checks/0.70.0/AFDF19-25.txt` |
+   | `AFBD19-30W` | - | 23/23 | `checks/0.70.0/AFBD19-30W.txt` |
+   | `AFDF19-30W` | - | 26/26 | `checks/0.70.0/AFDF19-30W.txt` |
+   | `AFBD22-25` | - | 23/23 | `checks/0.70.0/AFBD22-25.txt` |
+   | `AFDF22-25` | - | 26/26 | `checks/0.70.0/AFDF22-25.txt` |
+   | `AFBD22-35W` | - | 23/23 | `checks/0.70.0/AFBD22-35W.txt` |
+   | `AFDF22-35W` | - | 26/26 | `checks/0.70.0/AFDF22-35W.txt` |
+   | `AFBD26-40W` | - | 23/23 | `checks/0.70.0/AFBD26-40W.txt` |
+   | `AFDF26-40W` | - | 26/26 | `checks/0.70.0/AFDF26-40W.txt` |
+   | `AFBD26-45W` | - | 23/23 | `checks/0.70.0/AFBD26-45W.txt` |
+   | `AFDF26-45W` | - | 26/26 | `checks/0.70.0/AFDF26-45W.txt` |
+   | `AFBD27-60` | - | 23/23 | `checks/0.70.0/AFBD27-60.txt` |
+   | `AFDF27-60` | - | 26/26 | `checks/0.70.0/AFDF27-60.txt` |
+   | `AFBD32-45` | - | 23/23 | `checks/0.70.0/AFBD32-45.txt` |
+   | `AFDF32-45` | - | 26/26 | `checks/0.70.0/AFDF32-45.txt` |
+   | `AFBD32-65` | - | 23/23 | `checks/0.70.0/AFBD32-65.txt` |
+   | `AFDF32-65` | - | 26/26 | `checks/0.70.0/AFDF32-65.txt` |
+   | `AFBD37-55` | - | 23/23 | `checks/0.70.0/AFBD37-55.txt` |
+   | `AFDF37-55` | - | 26/26 | `checks/0.70.0/AFDF37-55.txt` |
+   | `AFBD37-65` | - | 23/23 | `checks/0.70.0/AFBD37-65.txt` |
+   | `AFDF37-65` | - | 26/26 | `checks/0.70.0/AFDF37-65.txt` |
+   | `AFBD45-70` | - | 23/23 | `checks/0.70.0/AFBD45-70.txt` |
+   | `AFDF45-70` | - | 26/26 | `checks/0.70.0/AFDF45-70.txt` |
+   | `AFBD49-60` | - | 23/23 | `checks/0.70.0/AFBD49-60.txt` |
+   | `AFDF49-60` | - | 26/26 | `checks/0.70.0/AFDF49-60.txt` |
+   | `AFBD49-70` | - | 23/23 | `checks/0.70.0/AFBD49-70.txt` |
+   | `AFDF49-70` | - | 26/26 | `checks/0.70.0/AFDF49-70.txt` |
+   | `AFBD58-60` | - | 23/23 | `checks/0.70.0/AFBD58-60.txt` |
+   | `AFDF58-60` | - | 26/26 | `checks/0.70.0/AFDF58-60.txt` |
+   | `AFBD59-70` | - | 23/23 | `checks/0.70.0/AFBD59-70.txt` |
+   | `AFDF59-70` | - | 26/26 | `checks/0.70.0/AFDF59-70.txt` |
+   | `BFBD9-25` | - | 18/18 | `checks/0.70.0/BFBD9-25.txt` |
+   | `BFBD26-50` | - | 18/18 | `checks/0.70.0/BFBD26-50.txt` |
+   | `MFBD9-25` | - | 18/18 | `checks/0.70.0/MFBD9-25.txt` |
+   | `MFBD26-50` | - | 18/18 | `checks/0.70.0/MFBD26-50.txt` |
+   | `SFBD9-25` | - | 18/18 | `checks/0.70.0/SFBD9-25.txt` |
+   | `SFBD26-50` | - | 18/18 | `checks/0.70.0/SFBD26-50.txt` |
+   | `BFDF9-25` | - | 21/21 | `checks/0.70.0/BFDF9-25.txt` |
+   | `BFDF26-50` | - | 21/21 | `checks/0.70.0/BFDF26-50.txt` |
+   | `MFDF9-25` | - | 21/21 | `checks/0.70.0/MFDF9-25.txt` |
+   | `MFDF26-50` | - | 21/21 | `checks/0.70.0/MFDF26-50.txt` |
+   | `SFDF9-25` | - | 21/21 | `checks/0.70.0/SFDF9-25.txt` |
+   | `SFDF26-50` | - | 21/21 | `checks/0.70.0/SFDF26-50.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 

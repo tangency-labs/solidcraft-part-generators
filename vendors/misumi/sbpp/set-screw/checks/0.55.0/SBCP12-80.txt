@@ -19,4 +19,5 @@ PASS      B across flats 5                                          spec        
 PASS      hex socket opens at the socket end face, not at the tip   spec       yes  got        yes           [S1 2019 US p.2410]
 PASS      C socket depth                                            spec         8  got     8.0000  +-0.005  [S1 2019 US p.2410] printed C (Min.); the model sits at it
 GAP       thread pitch and helix, chamfers, pad seat                spec not printed  got          -           [S1 2019 US p.2410] not modeled; never checked
-19/19 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                      spec         0  got          -           [S1 p.2410] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

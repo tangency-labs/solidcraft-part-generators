@@ -26,4 +26,5 @@ GAP       balls, cage, seals and spherical seat                                 
 GAP       set screw position along the shaft and angle around it                      spec scaled or as drawn  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
 GAP       round housing diameter (HDF, HDMC) and cutout around the holes (HDHCP)      spec scaled from the drawing  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
 GAP       set screw thread form                                                       spec  cosmetic  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
-21/21 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         6  got          6           [S1 p.1052] compact housing with no grease fitting: bearing seat, two flange holes, plus the bearing insert: shaft bore and two set screw holes
+22/22 passed, 6 declared gaps (GAP rows: shown, not counted)

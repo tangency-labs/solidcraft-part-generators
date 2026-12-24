@@ -22,4 +22,5 @@ PASS      hex socket opens at the head's top face and has a flat floor          
 PASS      C hexagon depth at least the printed minimum                                           spec       yes  got        yes           [S1 2019 US p.2400] measured 2.5999999999999996, printed minimum 2.6, to the flat floor
 GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2400] drawn without a number; never checked
 GAP       diameter of the flat top of the button head                                            spec not printed  got          -           [S1 2019 US p.2400] scaled from the drawing; never checked
-21/21 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                   spec         0  got          0           [S1 p.2400-2401] solid captive screws; only hex head sockets, which are not holes
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -15,4 +15,5 @@ GAP       left M2.6 pilot bore depth and point       spec       6.5  got     6.5
 GAP       left M2.6 thread                           spec       2.6  got     0.0000           [S1204 p.204] DECLARED GAP: M2.6 is not an ISO 261 preferred size; the pilot bore is modeled without a thread feature.
 PASS      thread feature count                       spec         0  got          0           [S1204 p.204]
 PASS      nominal tapped shaft volume                spec      1941  got  1940.9820  +-0.00194098 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
-10/10 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page       spec         1  got          -           [S1204 p.204] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 7 declared gaps (GAP rows: shown, not counted)

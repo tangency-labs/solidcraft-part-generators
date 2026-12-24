@@ -1,0 +1,15 @@
+== PSFJ40-50
+PASS      one closed shaft                      spec         1  got          1           [S202 p.202]
+PASS      Y diameter                            spec        40  got    40.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.025 to -0.009 mm; nominal model
+PASS      Z diameter                            spec        40  got    40.0000  +-0.002  [S202 p.202] Manufactured g6 bounds -0.025 to -0.009 mm; nominal model
+PASS      nominal shaft volume                  spec 6.283e+04  got 62831.8531  +-0.0628319 [Derived from D and L, S202 p.202] Numerical integration allowance 1 ppm; end chamfers explicitly omitted.
+PASS      stock datum X                         spec         0  got     0.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Y                         spec       -20  got   -20.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+PASS      stock datum Z                         spec       -20  got   -20.0000  +-0.002  [Recipe convention: start face X=0, center Y=Z=0]
+GAP       D g6 lower limit                      spec     39.98  got    40.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D g6 upper limit                      spec     39.99  got    40.0000           [S202 p.202] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+PASS      L nominal geometry                    spec        50  got    50.0000  +-0.002  [S202 p.202]
+GAP       general L tolerance                   spec        50  got    50.0000           [S202 p.202 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       end chamfer C maximum                 spec         1  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+PASS      number of holes, counted on the page  spec         0  got          0           [S202 p.202-203] straight solid shaft; flats, grooves and keyways only
+9/9 passed, 4 declared gaps (GAP rows: shown, not counted)

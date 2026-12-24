@@ -41,6 +41,7 @@ class NewGenerator(unittest.TestCase):
             f'{base}: missing PROVENANCE.md',
             f'{base}: missing preview.png',
             f'{base}: missing checks/',
+            f'{base}: review.toml has no [[holes]]: the second reader counts the holes on the page (runtime/holes.py says how)',
             f'{base}/parametric/example.series.family: no recipe example.series.family.recipe.json (the source the model is built from)',
         ])
         import subprocess

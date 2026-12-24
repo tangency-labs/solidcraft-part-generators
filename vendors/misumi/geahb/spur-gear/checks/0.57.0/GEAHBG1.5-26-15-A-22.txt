@@ -1,15 +1,16 @@
 == GEAHBG1.5-26-15-A-22
-PASS      one closed gear body                 spec         1  got          1           [S1 2019 US p.1480]
-PASS      toothed zone starts at x = 0         spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1480]
-PASS      B face width (shape A)               spec        15  got    15.0000  +-1e-05  [S1 2019 US p.1480]
-PASS      teeth on the x = 0 face              spec        26  got         26           [S1 2019 US p.1480]
-PASS      tooth thickness on the tip circle D  spec     1.086  got     1.0857  +-0.005  [S1 2019 US p.1480] involute, no backlash
-PASS      a tooth is centered on +Y            spec       yes  got        yes           [S1 2019 US p.1480] the page leaves the position open
-PASS      tooth flanks on the x = 0 face       spec        52  got         52           [S1 2019 US p.1480]
-PASS      flank distance from the involute     spec         0  got     0.0013  +-0.025  [S1 2019 US p.1480] module 1.5, 20 degrees
-PASS      G root diameter                      spec     35.25  got    35.2500  +-0.0001 [S1 2019 US p.1480]
-PASS      D tip diameter                       spec        42  got    42.0000  +-0.0001 [S1 2019 US p.1480]
-PASS      P bore                               spec        22  got    22.0000  +-0.0001 [S1 2019 US p.1480]
-PASS      no keyway                            spec         0  got          0           [S1 2019 US p.1480]
-PASS      no tapped hole                       spec         0  got          0           [S1 2019 US p.1480]
-13/13 passed
+PASS      one closed gear body                  spec         1  got          1           [S1 2019 US p.1480]
+PASS      toothed zone starts at x = 0          spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      B face width (shape A)                spec        15  got    15.0000  +-1e-05  [S1 2019 US p.1480]
+PASS      teeth on the x = 0 face               spec        26  got         26           [S1 2019 US p.1480]
+PASS      tooth thickness on the tip circle D   spec     1.086  got     1.0857  +-0.005  [S1 2019 US p.1480] involute, no backlash
+PASS      a tooth is centered on +Y             spec       yes  got        yes           [S1 2019 US p.1480] the page leaves the position open
+PASS      tooth flanks on the x = 0 face        spec        52  got         52           [S1 2019 US p.1480]
+PASS      flank distance from the involute      spec         0  got     0.0013  +-0.025  [S1 2019 US p.1480] module 1.5, 20 degrees
+PASS      G root diameter                       spec     35.25  got    35.2500  +-0.0001 [S1 2019 US p.1480]
+PASS      D tip diameter                        spec        42  got    42.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      P bore                                spec        22  got    22.0000  +-0.0001 [S1 2019 US p.1480]
+PASS      no keyway                             spec         0  got          0           [S1 2019 US p.1480]
+PASS      no tapped hole                        spec         0  got          0           [S1 2019 US p.1480]
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.1480] shaft bore only, no tapped hole in this type and shape
+14/14 passed

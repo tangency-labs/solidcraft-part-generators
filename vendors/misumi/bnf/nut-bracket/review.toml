@@ -40,3 +40,17 @@ note = "BNFB black oxide, BNFM electroless nickel, BNFR low temperature black ch
 id = 7
 verdict = "agree"
 note = "The example prints BNFB802S with no H; the hyphen and H are this library's form and are said to be."
+
+[[holes]]
+codes = "BNF[BMRA]802R-[0-9]+"
+holes = 7
+source = "S1"
+page = "810"
+note = "two nut screw taps (page footnote), four top mounting taps and the nut bore, which is open at the bottom"
+
+[[holes]]
+codes = "BNF[BMRA](?!802R-)[0-9]+[XSCR]-[0-9]+"
+holes = 9
+source = "S1"
+page = "810"
+note = "four nut screw taps on the face, four top mounting taps and the nut bore, which is open at the bottom"

@@ -40,3 +40,17 @@ note = "p.1116: D 14, 20, 30, 40 take BL (blue, 80), WH (white, 92), RD (red, 98
 id = 7
 verdict = "agree"
 note = "No jaw or spider radius, angle or tap drill is printed. They are appearance and the checker lists them as never checked."
+
+[[holes]]
+codes = 'CPJ\d+-(?:BL|WH|RD)-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+|CPJK\d+-(?:BL|WH|RD)-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+|CPJ\d+-(?:BL|WH|RD)-(?:(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)-(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+|(?:LDC|RDC)?(?!(?:3(?:\.\d+)?|4(?:\.0+)?)(?:-|$))[\d.]+-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?))'
+holes = 6
+source = "S1"
+page = "1116"
+note = "two hub bores and four set screw taps (four unless both bores are 4 mm or less); keyways are not holes; no spider hole: p.1116 shows the spider only from the side, and the part models no center opening (not_guaranteed)"
+
+[[holes]]
+codes = 'CPJ\d+-(?:BL|WH|RD)-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)-(?:LDC|RDC)?(?:3(?:\.\d+)?|4(?:\.0+)?)'
+holes = 4
+source = "S1"
+page = "1116"
+note = "two hub bores and one set screw tap per hub since both bores are 4 mm or less; no spider hole: p.1116 shows the spider only from the side, and the part models no center opening (not_guaranteed)"

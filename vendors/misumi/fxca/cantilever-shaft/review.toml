@@ -35,3 +35,10 @@ note = "Vector extension lines: F ends and n starts at the collar-side wall of t
 id = 6
 verdict = "agree"
 note = "Flats over Y, or 15 from the thread-side face when Y is 17 or more; stepped: H collar 5 long from the thread-side face, flats into V only when W is less than V. WSC four flats, round and stepped only. Hex: corners top and bottom in the end view, one face toward the viewer of the side view, as the flats of the round collar."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "920-921"
+note = "solid pin with outside threads, grooves and wrench flats only; the possible centering holes are not drawn"

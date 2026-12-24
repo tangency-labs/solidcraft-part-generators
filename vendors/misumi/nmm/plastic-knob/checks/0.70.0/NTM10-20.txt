@@ -1,0 +1,17 @@
+== NTM10-20
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.3220]
+PASS      H face of the head (-X) to the mounting face              spec        23  got    23.0000  +-0.002  [S1 2019 US p.3220]
+PASS      L stud beyond the mounting face (+X)                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.3220]
+PASS      d boss diameter at the mounting face                      spec        22  got    22.0000  +-0.002  [S1 2019 US p.3220]
+PASS      D head diameter (the lobes)                               spec        49  got    49.0000  +-0.002  [S1 2019 US p.3220]
+PASS      S boss, mounting face to the back of the head (-X)        spec        14  got    14.0000  +-0.002  [S1 2019 US p.3220]
+PASS      lobe notches                                              spec         3  got          3           [S1 2019 US p.3220]
+GAP       notch radius (appearance, approximate)                    spec     37.73  got    37.7300           [S1 2019 US p.3220] DECLARED GAP: the page prints no size for the lobe outline
+PASS      notch directions from +Y (drawing up) toward +Z, degrees  spec [60.0, 180.0, 300.0]  got [60.0, 180.0, 300.0]           [the front view]
+GAP       diameter at the notch bottoms (appearance, approximate)   spec     32.34  got    32.3400           [S1 2019 US p.3220] DECLARED GAP: the page prints no size for the lobe outline
+PASS      one thread                                                spec         1  got          1           [S1 2019 US p.3220]
+PASS      M10 stud on the +X side                                   spec       yes  got        yes           [S1 2019 US p.3220]
+PASS      M10 thread from x                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.3220]
+PASS      M10 thread to x                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.3220]
+PASS      number of holes, counted on the page                      spec         0  got          0           [S1 p.3220-3221] molded knob with an embedded stud, no hole
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

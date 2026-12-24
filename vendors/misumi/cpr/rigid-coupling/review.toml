@@ -35,3 +35,17 @@ note = "Counterbores removed: the t scaling (4.5 mm on D16 to D32) is narrower t
 id = 6
 verdict = "agree"
 note = "Coarse tap drill of the printed M: M minus the coarse pitch. Not printed, marked approximate."
+
+[[holes]]
+codes = 'CPRS?\d+-\d+-\d+'
+holes = 5
+source = "S1"
+page = "1125"
+note = "one through shaft bore (both diameters) and four tapped set screw holes, two at each end"
+
+[[holes]]
+codes = 'CPRS?C\d+-\d+-\d+'
+holes = 4
+source = "S1"
+page = "1125"
+note = "two clamp screws each counted as clearance side and tapped side; the slit and groove cut the shaft bore into two walls, neither more than half way around"

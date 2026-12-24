@@ -29,4 +29,5 @@ PASS      M1 set-screw hole 2, axis meets the nut axis  spec         0  got     
 PASS      M1 set-screw hole 2, opens into the bore      spec         0  got          0           [S1 2019 US p.1063] no flat bottom between the outside and the bore
 GAP       bevel of the bore edge at the collar end      spec     drawn  got          -           [S1 2019 US p.1063] none drawn
 GAP       thread helix, set screw and set piece         spec  M8 x 1.0  got          -           [S1 2019 US p.1063] not modeled; never checked
-28/28 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page          spec         3  got          3           [S1 p.1063] hexagon set screw nut: the threaded bore and two tapped set screw holes
+29/29 passed, 2 declared gaps (GAP rows: shown, not counted)

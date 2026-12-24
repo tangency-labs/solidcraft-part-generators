@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,27 +45,27 @@ Sources hash: `sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 800 of 800 dimension rows match, over 16 codes.
+   - SolidCraft 0.70.0: 816 of 816 dimension rows match, over 16 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BJS8A` | - | 50/50 | `checks/0.69.1/BJS8A.txt` |
-   | `BJS8B` | - | 50/50 | `checks/0.69.1/BJS8B.txt` |
-   | `BJS10A` | - | 50/50 | `checks/0.69.1/BJS10A.txt` |
-   | `BJS10B` | - | 50/50 | `checks/0.69.1/BJS10B.txt` |
-   | `BJS12A` | - | 50/50 | `checks/0.69.1/BJS12A.txt` |
-   | `BJS12B` | - | 50/50 | `checks/0.69.1/BJS12B.txt` |
-   | `BJS12C` | - | 50/50 | `checks/0.69.1/BJS12C.txt` |
-   | `BJS15A` | - | 50/50 | `checks/0.69.1/BJS15A.txt` |
-   | `BJS20A` | - | 50/50 | `checks/0.69.1/BJS20A.txt` |
-   | `BJS20B` | - | 50/50 | `checks/0.69.1/BJS20B.txt` |
-   | `BJSM10B` | - | 50/50 | `checks/0.69.1/BJSM10B.txt` |
-   | `BJSM12B` | - | 50/50 | `checks/0.69.1/BJSM12B.txt` |
-   | `BJSM12C` | - | 50/50 | `checks/0.69.1/BJSM12C.txt` |
-   | `BJSM15A` | - | 50/50 | `checks/0.69.1/BJSM15A.txt` |
-   | `BJSM20A` | - | 50/50 | `checks/0.69.1/BJSM20A.txt` |
-   | `BJSM20B` | - | 50/50 | `checks/0.69.1/BJSM20B.txt` |
+   | `BJS8A` | - | 51/51 | `checks/0.70.0/BJS8A.txt` |
+   | `BJS8B` | - | 51/51 | `checks/0.70.0/BJS8B.txt` |
+   | `BJS10A` | - | 51/51 | `checks/0.70.0/BJS10A.txt` |
+   | `BJS10B` | - | 51/51 | `checks/0.70.0/BJS10B.txt` |
+   | `BJS12A` | - | 51/51 | `checks/0.70.0/BJS12A.txt` |
+   | `BJS12B` | - | 51/51 | `checks/0.70.0/BJS12B.txt` |
+   | `BJS12C` | - | 51/51 | `checks/0.70.0/BJS12C.txt` |
+   | `BJS15A` | - | 51/51 | `checks/0.70.0/BJS15A.txt` |
+   | `BJS20A` | - | 51/51 | `checks/0.70.0/BJS20A.txt` |
+   | `BJS20B` | - | 51/51 | `checks/0.70.0/BJS20B.txt` |
+   | `BJSM10B` | - | 51/51 | `checks/0.70.0/BJSM10B.txt` |
+   | `BJSM12B` | - | 51/51 | `checks/0.70.0/BJSM12B.txt` |
+   | `BJSM12C` | - | 51/51 | `checks/0.70.0/BJSM12C.txt` |
+   | `BJSM15A` | - | 51/51 | `checks/0.70.0/BJSM15A.txt` |
+   | `BJSM20A` | - | 51/51 | `checks/0.70.0/BJSM20A.txt` |
+   | `BJSM20B` | - | 51/51 | `checks/0.70.0/BJSM20B.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

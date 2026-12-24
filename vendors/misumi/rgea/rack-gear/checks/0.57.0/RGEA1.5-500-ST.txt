@@ -24,4 +24,5 @@ GAP       tap drills, and the position of bottom and end holes across the width 
 PASS      cylinder faces along X (one per hole and diameter)                     spec         0  got          0           [S1504 2019 US p.1505]
 PASS      cylinder faces along Y (one per hole and diameter)                     spec         3  got          3           [S1504 2019 US p.1505]
 PASS      cylinder faces along Z (one per hole and diameter)                     spec         0  got          0           [S1504 2019 US p.1505]
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                   spec         3  got          3           [S1504 p.1505] 3 mounting holes
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

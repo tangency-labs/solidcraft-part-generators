@@ -30,4 +30,5 @@ PASS      sleeve: K over the teeth (Z)                                  spec    
 PASS      sleeve: H bore                                                spec       yes  got        yes           [S1 2019 US p.1120] diameter 6: [(5.999999999999999, 13.500000000000021)]
 GAP       tooth outline and depth                                       spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
 GAP       thread helix and pitch, edge chamfers                         spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
-29/29 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         5  got          5           [S1 p.1120] two casing bores, the sleeve center bore, and one set screw tap per casing since both bores are 4 mm or less
+30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

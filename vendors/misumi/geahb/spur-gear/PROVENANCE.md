@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -51,77 +51,77 @@ Sources hash: `sha256:be1fd2b49dd9b5a1b0a223a4104c9f0ce60350050e4de5212970293f7f
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1099 of 1099 dimension rows match, over 66 codes.
+   - SolidCraft 0.70.0: 1165 of 1165 dimension rows match, over 66 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GEAHB1.5-12-15-A-12` | - | 13/13 | `checks/0.69.1/GEAHB1.5-12-15-A-12.txt` |
-   | `GEAHBB1.5-13-15-A-6` | - | 13/13 | `checks/0.69.1/GEAHBB1.5-13-15-A-6.txt` |
-   | `GEAHBG1.5-14-15-A-8` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-14-15-A-8.txt` |
-   | `GEAHB1.5-15-15-B-6` | - | 15/15 | `checks/0.69.1/GEAHB1.5-15-15-B-6.txt` |
-   | `GEAB1.5-16-15-B-6` | - | 19/19 | `checks/0.69.1/GEAB1.5-16-15-B-6.txt` |
-   | `GEABB1.5-17-15-B-12` | - | 19/19 | `checks/0.69.1/GEABB1.5-17-15-B-12.txt` |
-   | `GEABG1.5-18-15-B-6` | - | 19/19 | `checks/0.69.1/GEABG1.5-18-15-B-6.txt` |
-   | `GEAS1.5-19-15-B-15` | - | 19/19 | `checks/0.69.1/GEAS1.5-19-15-B-15.txt` |
-   | `GEAKB1.5-20-15-A-8N` | - | 14/14 | `checks/0.69.1/GEAKB1.5-20-15-A-8N.txt` |
-   | `GEAKBB1.5-21-15-A-12N` | - | 14/14 | `checks/0.69.1/GEAKBB1.5-21-15-A-12N.txt` |
-   | `GEAKBG1.5-22-15-B-8N` | - | 20/20 | `checks/0.69.1/GEAKBG1.5-22-15-B-8N.txt` |
-   | `GEAKS1.5-23-15-B-13N` | - | 20/20 | `checks/0.69.1/GEAKS1.5-23-15-B-13N.txt` |
-   | `GEAHB1.5-24-15-A-20` | - | 13/13 | `checks/0.69.1/GEAHB1.5-24-15-A-20.txt` |
-   | `GEAHBB1.5-25-15-A-6` | - | 13/13 | `checks/0.69.1/GEAHBB1.5-25-15-A-6.txt` |
-   | `GEAHBG1.5-26-15-A-22` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-26-15-A-22.txt` |
-   | `GEAHS1.5-27-15-B-6` | - | 15/15 | `checks/0.69.1/GEAHS1.5-27-15-B-6.txt` |
-   | `GEAB1.5-28-15-B-6` | - | 19/19 | `checks/0.69.1/GEAB1.5-28-15-B-6.txt` |
-   | `GEABB1.5-29-15-B-24` | - | 19/19 | `checks/0.69.1/GEABB1.5-29-15-B-24.txt` |
-   | `GEABG1.5-30-15-B-6` | - | 19/19 | `checks/0.69.1/GEABG1.5-30-15-B-6.txt` |
-   | `GEAB1.5-32-15-B-28` | - | 19/19 | `checks/0.69.1/GEAB1.5-32-15-B-28.txt` |
-   | `GEAKB1.5-34-15-A-8N` | - | 14/14 | `checks/0.69.1/GEAKB1.5-34-15-A-8N.txt` |
-   | `GEAKBB1.5-35-15-A-24N` | - | 14/14 | `checks/0.69.1/GEAKBB1.5-35-15-A-24N.txt` |
-   | `GEAKBG1.5-36-15-B-8N` | - | 20/20 | `checks/0.69.1/GEAKBG1.5-36-15-B-8N.txt` |
-   | `GEAKS1.5-38-15-B-30N` | - | 20/20 | `checks/0.69.1/GEAKS1.5-38-15-B-30N.txt` |
-   | `GEAHB1.5-40-15-A-33` | - | 13/13 | `checks/0.69.1/GEAHB1.5-40-15-A-33.txt` |
-   | `GEAHBB1.5-42-15-A-8` | - | 13/13 | `checks/0.69.1/GEAHBB1.5-42-15-A-8.txt` |
-   | `GEAHBG1.5-44-15-A-33` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-44-15-A-33.txt` |
-   | `GEAHS1.5-45-15-B-8` | - | 15/15 | `checks/0.69.1/GEAHS1.5-45-15-B-8.txt` |
-   | `GEAB1.5-46-15-B-8` | - | 19/19 | `checks/0.69.1/GEAB1.5-46-15-B-8.txt` |
-   | `GEABB1.5-48-15-B-38` | - | 19/19 | `checks/0.69.1/GEABB1.5-48-15-B-38.txt` |
-   | `GEABG1.5-50-15-B-8` | - | 19/19 | `checks/0.69.1/GEABG1.5-50-15-B-8.txt` |
-   | `GEAS1.5-52-15-B-38` | - | 19/19 | `checks/0.69.1/GEAS1.5-52-15-B-38.txt` |
-   | `GEAKB1.5-54-15-A-12N` | - | 14/14 | `checks/0.69.1/GEAKB1.5-54-15-A-12N.txt` |
-   | `GEAKBB1.5-55-15-A-33N` | - | 14/14 | `checks/0.69.1/GEAKBB1.5-55-15-A-33N.txt` |
-   | `GEAKBG1.5-56-15-B-12N` | - | 20/20 | `checks/0.69.1/GEAKBG1.5-56-15-B-12N.txt` |
-   | `GEAKS1.5-58-15-B-33N` | - | 20/20 | `checks/0.69.1/GEAKS1.5-58-15-B-33N.txt` |
-   | `GEAHB1.5-60-15-A-43` | - | 13/13 | `checks/0.69.1/GEAHB1.5-60-15-A-43.txt` |
-   | `GEAHBB1.5-62-15-A-12` | - | 13/13 | `checks/0.69.1/GEAHBB1.5-62-15-A-12.txt` |
-   | `GEAHBG1.5-64-15-A-43` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-64-15-A-43.txt` |
-   | `GEAHS1.5-65-15-B-12` | - | 15/15 | `checks/0.69.1/GEAHS1.5-65-15-B-12.txt` |
-   | `GEAB1.5-66-15-B-12` | - | 19/19 | `checks/0.69.1/GEAB1.5-66-15-B-12.txt` |
-   | `GEABB1.5-68-15-B-43` | - | 19/19 | `checks/0.69.1/GEABB1.5-68-15-B-43.txt` |
-   | `GEABG1.5-70-15-B-12` | - | 19/19 | `checks/0.69.1/GEABG1.5-70-15-B-12.txt` |
-   | `GEAS1.5-72-15-B-50` | - | 19/19 | `checks/0.69.1/GEAS1.5-72-15-B-50.txt` |
-   | `GEAKB1.5-75-15-A-12N` | - | 14/14 | `checks/0.69.1/GEAKB1.5-75-15-A-12N.txt` |
-   | `GEAKBB1.5-80-15-A-44N` | - | 14/14 | `checks/0.69.1/GEAKBB1.5-80-15-A-44N.txt` |
-   | `GEAKBG1.5-84-15-B-12N` | - | 20/20 | `checks/0.69.1/GEAKBG1.5-84-15-B-12N.txt` |
-   | `GEAKS1.5-85-15-B-44N` | - | 20/20 | `checks/0.69.1/GEAKS1.5-85-15-B-44N.txt` |
-   | `GEAHB1.5-90-15-A-50` | - | 13/13 | `checks/0.69.1/GEAHB1.5-90-15-A-50.txt` |
-   | `GEAHBB1.5-95-15-A-12` | - | 13/13 | `checks/0.69.1/GEAHBB1.5-95-15-A-12.txt` |
-   | `GEAHBG1.5-100-15-A-50` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-100-15-A-50.txt` |
-   | `GEAHS1.5-120-15-B-12` | - | 15/15 | `checks/0.69.1/GEAHS1.5-120-15-B-12.txt` |
-   | `GEAB1.5-20-15-B-8` | - | 19/19 | `checks/0.69.1/GEAB1.5-20-15-B-8.txt` |
-   | `GEAKBG1.5-30-15-A-10N` | - | 14/14 | `checks/0.69.1/GEAKBG1.5-30-15-A-10N.txt` |
-   | `GEAS1.5-12-15-K-8` | - | 19/19 | `checks/0.69.1/GEAS1.5-12-15-K-8.txt` |
-   | `GEAB1.5-20-15-8` | - | 19/19 | `checks/0.69.1/GEAB1.5-20-15-8.txt` |
-   | `GEAHB1.5-12-15-6` | - | 15/15 | `checks/0.69.1/GEAHB1.5-12-15-6.txt` |
-   | `GEAHB1.5-20-15-B-6.35` | - | 15/15 | `checks/0.69.1/GEAHB1.5-20-15-B-6.35.txt` |
-   | `GEAKB1.5-20-15-B-10K` | - | 20/20 | `checks/0.69.1/GEAKB1.5-20-15-B-10K.txt` |
-   | `GEAKBB1.5-40-15-30N` | - | 20/20 | `checks/0.69.1/GEAKBB1.5-40-15-30N.txt` |
-   | `GEAHBG1.5-120-15-A-54` | - | 13/13 | `checks/0.69.1/GEAHBG1.5-120-15-A-54.txt` |
-   | `GEAKS1.5-120-15-B-47N` | - | 20/20 | `checks/0.69.1/GEAKS1.5-120-15-B-47N.txt` |
-   | `GEAB1.5-14-15-B-6` | - | 19/19 | `checks/0.69.1/GEAB1.5-14-15-B-6.txt` |
-   | `GEAKB1.5-14-15-B-8N` | - | 20/20 | `checks/0.69.1/GEAKB1.5-14-15-B-8N.txt` |
-   | `GEAKB1.5-12-15-8N` | - | 20/20 | `checks/0.69.1/GEAKB1.5-12-15-8N.txt` |
-   | `GEAKBG1.5-13-15-K-8N` | - | 20/20 | `checks/0.69.1/GEAKBG1.5-13-15-K-8N.txt` |
+   | `GEAHB1.5-12-15-A-12` | - | 14/14 | `checks/0.70.0/GEAHB1.5-12-15-A-12.txt` |
+   | `GEAHBB1.5-13-15-A-6` | - | 14/14 | `checks/0.70.0/GEAHBB1.5-13-15-A-6.txt` |
+   | `GEAHBG1.5-14-15-A-8` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-14-15-A-8.txt` |
+   | `GEAHB1.5-15-15-B-6` | - | 16/16 | `checks/0.70.0/GEAHB1.5-15-15-B-6.txt` |
+   | `GEAB1.5-16-15-B-6` | - | 20/20 | `checks/0.70.0/GEAB1.5-16-15-B-6.txt` |
+   | `GEABB1.5-17-15-B-12` | - | 20/20 | `checks/0.70.0/GEABB1.5-17-15-B-12.txt` |
+   | `GEABG1.5-18-15-B-6` | - | 20/20 | `checks/0.70.0/GEABG1.5-18-15-B-6.txt` |
+   | `GEAS1.5-19-15-B-15` | - | 20/20 | `checks/0.70.0/GEAS1.5-19-15-B-15.txt` |
+   | `GEAKB1.5-20-15-A-8N` | - | 15/15 | `checks/0.70.0/GEAKB1.5-20-15-A-8N.txt` |
+   | `GEAKBB1.5-21-15-A-12N` | - | 15/15 | `checks/0.70.0/GEAKBB1.5-21-15-A-12N.txt` |
+   | `GEAKBG1.5-22-15-B-8N` | - | 21/21 | `checks/0.70.0/GEAKBG1.5-22-15-B-8N.txt` |
+   | `GEAKS1.5-23-15-B-13N` | - | 21/21 | `checks/0.70.0/GEAKS1.5-23-15-B-13N.txt` |
+   | `GEAHB1.5-24-15-A-20` | - | 14/14 | `checks/0.70.0/GEAHB1.5-24-15-A-20.txt` |
+   | `GEAHBB1.5-25-15-A-6` | - | 14/14 | `checks/0.70.0/GEAHBB1.5-25-15-A-6.txt` |
+   | `GEAHBG1.5-26-15-A-22` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-26-15-A-22.txt` |
+   | `GEAHS1.5-27-15-B-6` | - | 16/16 | `checks/0.70.0/GEAHS1.5-27-15-B-6.txt` |
+   | `GEAB1.5-28-15-B-6` | - | 20/20 | `checks/0.70.0/GEAB1.5-28-15-B-6.txt` |
+   | `GEABB1.5-29-15-B-24` | - | 20/20 | `checks/0.70.0/GEABB1.5-29-15-B-24.txt` |
+   | `GEABG1.5-30-15-B-6` | - | 20/20 | `checks/0.70.0/GEABG1.5-30-15-B-6.txt` |
+   | `GEAB1.5-32-15-B-28` | - | 20/20 | `checks/0.70.0/GEAB1.5-32-15-B-28.txt` |
+   | `GEAKB1.5-34-15-A-8N` | - | 15/15 | `checks/0.70.0/GEAKB1.5-34-15-A-8N.txt` |
+   | `GEAKBB1.5-35-15-A-24N` | - | 15/15 | `checks/0.70.0/GEAKBB1.5-35-15-A-24N.txt` |
+   | `GEAKBG1.5-36-15-B-8N` | - | 21/21 | `checks/0.70.0/GEAKBG1.5-36-15-B-8N.txt` |
+   | `GEAKS1.5-38-15-B-30N` | - | 21/21 | `checks/0.70.0/GEAKS1.5-38-15-B-30N.txt` |
+   | `GEAHB1.5-40-15-A-33` | - | 14/14 | `checks/0.70.0/GEAHB1.5-40-15-A-33.txt` |
+   | `GEAHBB1.5-42-15-A-8` | - | 14/14 | `checks/0.70.0/GEAHBB1.5-42-15-A-8.txt` |
+   | `GEAHBG1.5-44-15-A-33` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-44-15-A-33.txt` |
+   | `GEAHS1.5-45-15-B-8` | - | 16/16 | `checks/0.70.0/GEAHS1.5-45-15-B-8.txt` |
+   | `GEAB1.5-46-15-B-8` | - | 20/20 | `checks/0.70.0/GEAB1.5-46-15-B-8.txt` |
+   | `GEABB1.5-48-15-B-38` | - | 20/20 | `checks/0.70.0/GEABB1.5-48-15-B-38.txt` |
+   | `GEABG1.5-50-15-B-8` | - | 20/20 | `checks/0.70.0/GEABG1.5-50-15-B-8.txt` |
+   | `GEAS1.5-52-15-B-38` | - | 20/20 | `checks/0.70.0/GEAS1.5-52-15-B-38.txt` |
+   | `GEAKB1.5-54-15-A-12N` | - | 15/15 | `checks/0.70.0/GEAKB1.5-54-15-A-12N.txt` |
+   | `GEAKBB1.5-55-15-A-33N` | - | 15/15 | `checks/0.70.0/GEAKBB1.5-55-15-A-33N.txt` |
+   | `GEAKBG1.5-56-15-B-12N` | - | 21/21 | `checks/0.70.0/GEAKBG1.5-56-15-B-12N.txt` |
+   | `GEAKS1.5-58-15-B-33N` | - | 21/21 | `checks/0.70.0/GEAKS1.5-58-15-B-33N.txt` |
+   | `GEAHB1.5-60-15-A-43` | - | 14/14 | `checks/0.70.0/GEAHB1.5-60-15-A-43.txt` |
+   | `GEAHBB1.5-62-15-A-12` | - | 14/14 | `checks/0.70.0/GEAHBB1.5-62-15-A-12.txt` |
+   | `GEAHBG1.5-64-15-A-43` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-64-15-A-43.txt` |
+   | `GEAHS1.5-65-15-B-12` | - | 16/16 | `checks/0.70.0/GEAHS1.5-65-15-B-12.txt` |
+   | `GEAB1.5-66-15-B-12` | - | 20/20 | `checks/0.70.0/GEAB1.5-66-15-B-12.txt` |
+   | `GEABB1.5-68-15-B-43` | - | 20/20 | `checks/0.70.0/GEABB1.5-68-15-B-43.txt` |
+   | `GEABG1.5-70-15-B-12` | - | 20/20 | `checks/0.70.0/GEABG1.5-70-15-B-12.txt` |
+   | `GEAS1.5-72-15-B-50` | - | 20/20 | `checks/0.70.0/GEAS1.5-72-15-B-50.txt` |
+   | `GEAKB1.5-75-15-A-12N` | - | 15/15 | `checks/0.70.0/GEAKB1.5-75-15-A-12N.txt` |
+   | `GEAKBB1.5-80-15-A-44N` | - | 15/15 | `checks/0.70.0/GEAKBB1.5-80-15-A-44N.txt` |
+   | `GEAKBG1.5-84-15-B-12N` | - | 21/21 | `checks/0.70.0/GEAKBG1.5-84-15-B-12N.txt` |
+   | `GEAKS1.5-85-15-B-44N` | - | 21/21 | `checks/0.70.0/GEAKS1.5-85-15-B-44N.txt` |
+   | `GEAHB1.5-90-15-A-50` | - | 14/14 | `checks/0.70.0/GEAHB1.5-90-15-A-50.txt` |
+   | `GEAHBB1.5-95-15-A-12` | - | 14/14 | `checks/0.70.0/GEAHBB1.5-95-15-A-12.txt` |
+   | `GEAHBG1.5-100-15-A-50` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-100-15-A-50.txt` |
+   | `GEAHS1.5-120-15-B-12` | - | 16/16 | `checks/0.70.0/GEAHS1.5-120-15-B-12.txt` |
+   | `GEAB1.5-20-15-B-8` | - | 20/20 | `checks/0.70.0/GEAB1.5-20-15-B-8.txt` |
+   | `GEAKBG1.5-30-15-A-10N` | - | 15/15 | `checks/0.70.0/GEAKBG1.5-30-15-A-10N.txt` |
+   | `GEAS1.5-12-15-K-8` | - | 20/20 | `checks/0.70.0/GEAS1.5-12-15-K-8.txt` |
+   | `GEAB1.5-20-15-8` | - | 20/20 | `checks/0.70.0/GEAB1.5-20-15-8.txt` |
+   | `GEAHB1.5-12-15-6` | - | 16/16 | `checks/0.70.0/GEAHB1.5-12-15-6.txt` |
+   | `GEAHB1.5-20-15-B-6.35` | - | 16/16 | `checks/0.70.0/GEAHB1.5-20-15-B-6.35.txt` |
+   | `GEAKB1.5-20-15-B-10K` | - | 21/21 | `checks/0.70.0/GEAKB1.5-20-15-B-10K.txt` |
+   | `GEAKBB1.5-40-15-30N` | - | 21/21 | `checks/0.70.0/GEAKBB1.5-40-15-30N.txt` |
+   | `GEAHBG1.5-120-15-A-54` | - | 14/14 | `checks/0.70.0/GEAHBG1.5-120-15-A-54.txt` |
+   | `GEAKS1.5-120-15-B-47N` | - | 21/21 | `checks/0.70.0/GEAKS1.5-120-15-B-47N.txt` |
+   | `GEAB1.5-14-15-B-6` | - | 20/20 | `checks/0.70.0/GEAB1.5-14-15-B-6.txt` |
+   | `GEAKB1.5-14-15-B-8N` | - | 21/21 | `checks/0.70.0/GEAKB1.5-14-15-B-8N.txt` |
+   | `GEAKB1.5-12-15-8N` | - | 21/21 | `checks/0.70.0/GEAKB1.5-12-15-8N.txt` |
+   | `GEAKBG1.5-13-15-K-8N` | - | 21/21 | `checks/0.70.0/GEAKBG1.5-13-15-K-8N.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 

@@ -19,4 +19,5 @@ PASS      B across flats 4                                      spec         2  
 PASS      B across flats 5                                      spec         2  got     2.0000  +-0.005  [S1 2019 US p.2394]
 GAP       (e) thread run-out                                    spec printed maximum  got          -           [S1 2019 US p.2394] not modeled; never checked
 GAP       thread helix and tip chamfer                          spec not sized  got          -           [S1 2019 US p.2394] not modeled; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2394-2395] solid screws; only hex or hexalobular head sockets, which are not holes
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

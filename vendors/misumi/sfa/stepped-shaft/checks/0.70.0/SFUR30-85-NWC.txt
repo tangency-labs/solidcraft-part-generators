@@ -1,0 +1,28 @@
+== SFUR30-85-NWC
+PASS      one closed shaft                         spec         1  got          1           [S272 US p.272]
+PASS      D diameter (Y)                           spec        30  got    30.0000  +-0.002  [S272 US p.272] nominal model
+PASS      D diameter (Z)                           spec        30  got    30.0000  +-0.002  [S272 US p.272] nominal model
+PASS      shaft axis Y                             spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      shaft axis Z                             spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      overall length                           spec        90  got    90.0000  +-0.002  [S272 US p.272] L + N
+PASS      left end                                 spec        -5  got    -5.0000  +-0.002  [recipe convention: L starts at x = 0]
+PASS      N left, end face to inner groove wall    spec         5  got     5.0000  +-0.002  [S272 US p.272]
+PASS      M left groove width                      spec      1.65  got     1.6500  +-0.002  [S272 US p.272] inner wall to outer wall
+PASS      d left groove root diameter              spec      28.6  got    28.6000  +-0.002  [S272 US p.272] inner edge of the inner wall
+PASS      d left groove root diameter, outer wall  spec      28.6  got    28.6000  +-0.002  [S272 US p.272]
+PASS      left end face area                       spec     706.9  got   706.8583  +-0.01   [S272 US p.272]
+GAP       M left upper limit                       spec      1.79  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       M left lower limit                       spec      1.65  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d left upper limit                       spec      28.6  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+GAP       d left lower limit                       spec     28.39  got          -           [S272 US p.272] DECLARED GAP: the model has the nominal groove
+PASS      right end face area                      spec     706.9  got   706.8583  +-0.01   [S272 US p.272] NWC: no groove at this end
+PASS      groove walls                             spec         2  got          2           [S272 US p.272]
+PASS      L nominal                                spec        85  got    85.0000  +-0.002  [S272 US p.272]
+GAP       general L tolerance                      spec        85  got    85.0000           [S272 US p.272 referring to p.198] DECLARED GAP: not modeled
+PASS      threads                                  spec         0  got          0           [S272 US p.272]
+PASS      volume                                   spec 6.351e+04  got 63510.9350  +-0.0635109 [derived from the printed lengths and diameters] pilot bores included; no chamfer or corner radius
+GAP       D h5 upper limit                         spec        30  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       D h5 lower limit                         spec     29.99  got    30.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       end chamfer C, at most                   spec         1  got          -           [S272 US p.272] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
+PASS      number of holes, counted on the page     spec         0  got          0           [S272 p.272] solid shaft with retaining ring grooves only
+18/18 passed, 8 declared gaps (GAP rows: shown, not counted)

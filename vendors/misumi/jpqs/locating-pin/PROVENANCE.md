@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -51,114 +51,114 @@ Sources hash: `sha256:e8b8e49e955cee1e100f682af27fd4a8969f5eb61313fd1a1467dfc422
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1997 of 1997 dimension rows match, over 103 codes.
+   - SolidCraft 0.70.0: 2100 of 2100 dimension rows match, over 103 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `JPQSTA6-4.00` | - | 18/18 | `checks/0.69.1/JPQSTA6-4.00.txt` |
-   | `FPQSTA6-P4.00-L10-B5.5` | - | 18/18 | `checks/0.69.1/FPQSTA6-P4.00-L10-B5.5.txt` |
-   | `FPQSTA6-P4.00-L10-B5.5-RC` | - | 18/18 | `checks/0.69.1/FPQSTA6-P4.00-L10-B5.5-RC.txt` |
-   | `FPQSTA6-4.00-10-B5.5-RC` | - | 18/18 | `checks/0.69.1/FPQSTA6-4.00-10-B5.5-RC.txt` |
-   | `JPQSTB6-4` | - | 18/18 | `checks/0.69.1/JPQSTB6-4.txt` |
-   | `JPQSTB6-5` | - | 18/18 | `checks/0.69.1/JPQSTB6-5.txt` |
-   | `JPQSTB8-6` | - | 18/18 | `checks/0.69.1/JPQSTB8-6.txt` |
-   | `JPQSTB10-8` | - | 18/18 | `checks/0.69.1/JPQSTB10-8.txt` |
-   | `SJPQSTB13-10` | - | 18/18 | `checks/0.69.1/SJPQSTB13-10.txt` |
-   | `SJPQSTB16-10` | - | 18/18 | `checks/0.69.1/SJPQSTB16-10.txt` |
-   | `JPQSTA5-3.00` | - | 18/18 | `checks/0.69.1/JPQSTA5-3.00.txt` |
-   | `JPQSTD5-5.00` | - | 21/21 | `checks/0.69.1/JPQSTD5-5.00.txt` |
-   | `GJPQSTA6-4.00` | - | 18/18 | `checks/0.69.1/GJPQSTA6-4.00.txt` |
-   | `JPQSTD6-6.00` | - | 21/21 | `checks/0.69.1/JPQSTD6-6.00.txt` |
-   | `SJPQSTA6T-4.00` | - | 18/18 | `checks/0.69.1/SJPQSTA6T-4.00.txt` |
-   | `JPQSTD6T-6.00` | - | 21/21 | `checks/0.69.1/JPQSTD6T-6.00.txt` |
-   | `CJPQSTA8-6.00` | - | 18/18 | `checks/0.69.1/CJPQSTA8-6.00.txt` |
-   | `JPQSTD8-8.00` | - | 21/21 | `checks/0.69.1/JPQSTD8-8.00.txt` |
-   | `JPQSTA8T-6.00` | - | 18/18 | `checks/0.69.1/JPQSTA8T-6.00.txt` |
-   | `JPQSTD8T-8.00` | - | 21/21 | `checks/0.69.1/JPQSTD8T-8.00.txt` |
-   | `GJPQSTA10-7.00` | - | 18/18 | `checks/0.69.1/GJPQSTA10-7.00.txt` |
-   | `JPQSTD10-10.00` | - | 21/21 | `checks/0.69.1/JPQSTD10-10.00.txt` |
-   | `SJPQSTA12-7.00` | - | 18/18 | `checks/0.69.1/SJPQSTA12-7.00.txt` |
-   | `JPQSTD12-12.00` | - | 21/21 | `checks/0.69.1/JPQSTD12-12.00.txt` |
-   | `CJPQSTA13-8.00` | - | 18/18 | `checks/0.69.1/CJPQSTA13-8.00.txt` |
-   | `JPQSTD13-13.00` | - | 21/21 | `checks/0.69.1/JPQSTD13-13.00.txt` |
-   | `JPQSTA16-10.00` | - | 18/18 | `checks/0.69.1/JPQSTA16-10.00.txt` |
-   | `JPQSTD16-16.00` | - | 21/21 | `checks/0.69.1/JPQSTD16-16.00.txt` |
-   | `GJPQSTA20-13.00` | - | 18/18 | `checks/0.69.1/GJPQSTA20-13.00.txt` |
-   | `JPQSTD20-20.00` | - | 21/21 | `checks/0.69.1/JPQSTD20-20.00.txt` |
-   | `FPQSTA5-P3.00-L8-B2` | - | 18/18 | `checks/0.69.1/FPQSTA5-P3.00-L8-B2.txt` |
-   | `FPQSTD5-P5.00-L8-B10` | - | 21/21 | `checks/0.69.1/FPQSTD5-P5.00-L8-B10.txt` |
-   | `FPQSTA5-P3.00-L10-B15` | - | 18/18 | `checks/0.69.1/FPQSTA5-P3.00-L10-B15.txt` |
-   | `GFPQSTA6-P4.00-L8-B2` | - | 18/18 | `checks/0.69.1/GFPQSTA6-P4.00-L8-B2.txt` |
-   | `GFPQSTD6-P6.00-L9-B15` | - | 21/21 | `checks/0.69.1/GFPQSTD6-P6.00-L9-B15.txt` |
-   | `GFPQSTA6-P4.00-L17-B15` | - | 18/18 | `checks/0.69.1/GFPQSTA6-P4.00-L17-B15.txt` |
-   | `SFPQSTA6T-P4.00-L8-B2` | - | 18/18 | `checks/0.69.1/SFPQSTA6T-P4.00-L8-B2.txt` |
-   | `SFPQSTD6T-P6.00-L9-B15` | - | 21/21 | `checks/0.69.1/SFPQSTD6T-P6.00-L9-B15.txt` |
-   | `SFPQSTA6T-P4.00-L17-B15` | - | 18/18 | `checks/0.69.1/SFPQSTA6T-P4.00-L17-B15.txt` |
-   | `CFPQSTA8-P6.00-L11-B2` | - | 18/18 | `checks/0.69.1/CFPQSTA8-P6.00-L11-B2.txt` |
-   | `CFPQSTD8-P8.00-L12-B15` | - | 21/21 | `checks/0.69.1/CFPQSTD8-P8.00-L12-B15.txt` |
-   | `CFPQSTA8-P6.00-L21-B30` | - | 18/18 | `checks/0.69.1/CFPQSTA8-P6.00-L21-B30.txt` |
-   | `FPQSTA8T-P6.00-L11-B2` | - | 18/18 | `checks/0.69.1/FPQSTA8T-P6.00-L11-B2.txt` |
-   | `FPQSTD8T-P8.00-L12-B15` | - | 21/21 | `checks/0.69.1/FPQSTD8T-P8.00-L12-B15.txt` |
-   | `FPQSTA8T-P6.00-L21-B30` | - | 18/18 | `checks/0.69.1/FPQSTA8T-P6.00-L21-B30.txt` |
-   | `GFPQSTA10-P7.00-L11-B3` | - | 18/18 | `checks/0.69.1/GFPQSTA10-P7.00-L11-B3.txt` |
-   | `GFPQSTD10-P10.00-L12-B25` | - | 21/21 | `checks/0.69.1/GFPQSTD10-P10.00-L12-B25.txt` |
-   | `GFPQSTA10-P7.00-L23-B30` | - | 18/18 | `checks/0.69.1/GFPQSTA10-P7.00-L23-B30.txt` |
-   | `SFPQSTA10T-P7.00-L8-B3` | - | 18/18 | `checks/0.69.1/SFPQSTA10T-P7.00-L8-B3.txt` |
-   | `SFPQSTD10T-P10.00-L12-B25` | - | 21/21 | `checks/0.69.1/SFPQSTD10T-P10.00-L12-B25.txt` |
-   | `SFPQSTA10T-P7.00-L23-B30` | - | 18/18 | `checks/0.69.1/SFPQSTA10T-P7.00-L23-B30.txt` |
-   | `CFPQSTA12-P7.00-L12-B3` | - | 18/18 | `checks/0.69.1/CFPQSTA12-P7.00-L12-B3.txt` |
-   | `CFPQSTD12-P12.00-L12-B25` | - | 21/21 | `checks/0.69.1/CFPQSTD12-P12.00-L12-B25.txt` |
-   | `CFPQSTA12-P7.00-L24-B30` | - | 18/18 | `checks/0.69.1/CFPQSTA12-P7.00-L24-B30.txt` |
-   | `FPQSTA12T-P7.00-L8-B3` | - | 18/18 | `checks/0.69.1/FPQSTA12T-P7.00-L8-B3.txt` |
-   | `FPQSTD12T-P12.00-L12-B25` | - | 21/21 | `checks/0.69.1/FPQSTD12T-P12.00-L12-B25.txt` |
-   | `FPQSTA12T-P7.00-L18-B30` | - | 18/18 | `checks/0.69.1/FPQSTA12T-P7.00-L18-B30.txt` |
-   | `GFPQSTA13-P8.00-L13-B5` | - | 18/18 | `checks/0.69.1/GFPQSTA13-P8.00-L13-B5.txt` |
-   | `GFPQSTD13-P13.00-L14-B25` | - | 21/21 | `checks/0.69.1/GFPQSTD13-P13.00-L14-B25.txt` |
-   | `GFPQSTA13-P8.00-L26-B30` | - | 18/18 | `checks/0.69.1/GFPQSTA13-P8.00-L26-B30.txt` |
-   | `SFPQSTA13T-P8.00-L10-B5` | - | 18/18 | `checks/0.69.1/SFPQSTA13T-P8.00-L10-B5.txt` |
-   | `SFPQSTD13T-P13.00-L14-B25` | - | 21/21 | `checks/0.69.1/SFPQSTD13T-P13.00-L14-B25.txt` |
-   | `SFPQSTA13T-P8.00-L20-B30` | - | 18/18 | `checks/0.69.1/SFPQSTA13T-P8.00-L20-B30.txt` |
-   | `CFPQSTA16-P10.00-L16-B5` | - | 18/18 | `checks/0.69.1/CFPQSTA16-P10.00-L16-B5.txt` |
-   | `CFPQSTD16-P16.00-L16-B30` | - | 21/21 | `checks/0.69.1/CFPQSTD16-P16.00-L16-B30.txt` |
-   | `CFPQSTA16-P10.00-L32-B30` | - | 18/18 | `checks/0.69.1/CFPQSTA16-P10.00-L32-B30.txt` |
-   | `FPQSTA16T-P10.00-L10-B5` | - | 18/18 | `checks/0.69.1/FPQSTA16T-P10.00-L10-B5.txt` |
-   | `FPQSTD16T-P16.00-L14-B30` | - | 21/21 | `checks/0.69.1/FPQSTD16T-P16.00-L14-B30.txt` |
-   | `FPQSTA16T-P10.00-L24-B30` | - | 18/18 | `checks/0.69.1/FPQSTA16T-P10.00-L24-B30.txt` |
-   | `GFPQSTA20-P13.00-L20-B5` | - | 18/18 | `checks/0.69.1/GFPQSTA20-P13.00-L20-B5.txt` |
-   | `GFPQSTD20-P20.00-L20-B30` | - | 21/21 | `checks/0.69.1/GFPQSTD20-P20.00-L20-B30.txt` |
-   | `GFPQSTA20-P13.00-L40-B30` | - | 18/18 | `checks/0.69.1/GFPQSTA20-P13.00-L40-B30.txt` |
-   | `SFPQSTA20T-P13.00-L12-B5` | - | 18/18 | `checks/0.69.1/SFPQSTA20T-P13.00-L12-B5.txt` |
-   | `SFPQSTD20T-P20.00-L18-B30` | - | 21/21 | `checks/0.69.1/SFPQSTD20T-P20.00-L18-B30.txt` |
-   | `SFPQSTA20T-P13.00-L30-B30` | - | 18/18 | `checks/0.69.1/SFPQSTA20T-P13.00-L30-B30.txt` |
-   | `JPQSTA5-3.00-RC` | - | 18/18 | `checks/0.69.1/JPQSTA5-3.00-RC.txt` |
-   | `JPQSTD5-3.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD5-3.00-RC.txt` |
-   | `JPQSTD6-4.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD6-4.00-RC.txt` |
-   | `JPQSTA6T-4.00-RC` | - | 18/18 | `checks/0.69.1/JPQSTA6T-4.00-RC.txt` |
-   | `JPQSTD6T-4.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD6T-4.00-RC.txt` |
-   | `JPQSTA8-6.00-RC` | - | 18/18 | `checks/0.69.1/JPQSTA8-6.00-RC.txt` |
-   | `JPQSTA8-6.00-LAC` | - | 20/20 | `checks/0.69.1/JPQSTA8-6.00-LAC.txt` |
-   | `JPQSTD8-6.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD8-6.00-RC.txt` |
-   | `JPQSTA8T-6.00-RC` | - | 18/18 | `checks/0.69.1/JPQSTA8T-6.00-RC.txt` |
-   | `JPQSTA8T-6.00-LAC` | - | 20/20 | `checks/0.69.1/JPQSTA8T-6.00-LAC.txt` |
-   | `JPQSTD8T-6.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD8T-6.00-RC.txt` |
-   | `JPQSTD10-10.00-LAC` | - | 23/23 | `checks/0.69.1/JPQSTD10-10.00-LAC.txt` |
-   | `JPQSTA13-8.00-RC` | - | 18/18 | `checks/0.69.1/JPQSTA13-8.00-RC.txt` |
-   | `JPQSTA13-8.00-LAC` | - | 20/20 | `checks/0.69.1/JPQSTA13-8.00-LAC.txt` |
-   | `JPQSTD13-8.00-RC` | - | 21/21 | `checks/0.69.1/JPQSTD13-8.00-RC.txt` |
-   | `JPQSTD13-8.00-LAC` | - | 23/23 | `checks/0.69.1/JPQSTD13-8.00-LAC.txt` |
-   | `FPQSTD10T-P10.00-L23-B10-LAC` | - | 23/23 | `checks/0.69.1/FPQSTD10T-P10.00-L23-B10-LAC.txt` |
-   | `FPQSTA13-P8.00-L26-B10-RC` | - | 18/18 | `checks/0.69.1/FPQSTA13-P8.00-L26-B10-RC.txt` |
-   | `FPQSTA13-P8.00-L26-B10-LAC` | - | 20/20 | `checks/0.69.1/FPQSTA13-P8.00-L26-B10-LAC.txt` |
-   | `FPQSTD13-P8.00-L26-B10-RC` | - | 21/21 | `checks/0.69.1/FPQSTD13-P8.00-L26-B10-RC.txt` |
-   | `FPQSTD13-P8.00-L26-B10-LAC` | - | 23/23 | `checks/0.69.1/FPQSTD13-P8.00-L26-B10-LAC.txt` |
-   | `FPQSTA13T-P8.00-L20-B10-RC` | - | 18/18 | `checks/0.69.1/FPQSTA13T-P8.00-L20-B10-RC.txt` |
-   | `FPQSTA13T-P8.00-L20-B10-LAC` | - | 20/20 | `checks/0.69.1/FPQSTA13T-P8.00-L20-B10-LAC.txt` |
-   | `FPQSTD13T-P8.00-L20-B10-RC` | - | 21/21 | `checks/0.69.1/FPQSTD13T-P8.00-L20-B10-RC.txt` |
-   | `FPQSTD13T-P8.00-L20-B10-LAC` | - | 23/23 | `checks/0.69.1/FPQSTD13T-P8.00-L20-B10-LAC.txt` |
-   | `JPQSTD20-16.00-LAC` | - | 23/23 | `checks/0.69.1/JPQSTD20-16.00-LAC.txt` |
-   | `FPQSTA20-P20.00-L20-B10-LAC` | - | 20/20 | `checks/0.69.1/FPQSTA20-P20.00-L20-B10-LAC.txt` |
-   | `FPQSTA16-P16.00-L16-B5-LAC` | - | 20/20 | `checks/0.69.1/FPQSTA16-P16.00-L16-B5-LAC.txt` |
+   | `JPQSTA6-4.00` | - | 19/19 | `checks/0.70.0/JPQSTA6-4.00.txt` |
+   | `FPQSTA6-P4.00-L10-B5.5` | - | 19/19 | `checks/0.70.0/FPQSTA6-P4.00-L10-B5.5.txt` |
+   | `FPQSTA6-P4.00-L10-B5.5-RC` | - | 19/19 | `checks/0.70.0/FPQSTA6-P4.00-L10-B5.5-RC.txt` |
+   | `FPQSTA6-4.00-10-B5.5-RC` | - | 19/19 | `checks/0.70.0/FPQSTA6-4.00-10-B5.5-RC.txt` |
+   | `JPQSTB6-4` | - | 19/19 | `checks/0.70.0/JPQSTB6-4.txt` |
+   | `JPQSTB6-5` | - | 19/19 | `checks/0.70.0/JPQSTB6-5.txt` |
+   | `JPQSTB8-6` | - | 19/19 | `checks/0.70.0/JPQSTB8-6.txt` |
+   | `JPQSTB10-8` | - | 19/19 | `checks/0.70.0/JPQSTB10-8.txt` |
+   | `SJPQSTB13-10` | - | 19/19 | `checks/0.70.0/SJPQSTB13-10.txt` |
+   | `SJPQSTB16-10` | - | 19/19 | `checks/0.70.0/SJPQSTB16-10.txt` |
+   | `JPQSTA5-3.00` | - | 19/19 | `checks/0.70.0/JPQSTA5-3.00.txt` |
+   | `JPQSTD5-5.00` | - | 22/22 | `checks/0.70.0/JPQSTD5-5.00.txt` |
+   | `GJPQSTA6-4.00` | - | 19/19 | `checks/0.70.0/GJPQSTA6-4.00.txt` |
+   | `JPQSTD6-6.00` | - | 22/22 | `checks/0.70.0/JPQSTD6-6.00.txt` |
+   | `SJPQSTA6T-4.00` | - | 19/19 | `checks/0.70.0/SJPQSTA6T-4.00.txt` |
+   | `JPQSTD6T-6.00` | - | 22/22 | `checks/0.70.0/JPQSTD6T-6.00.txt` |
+   | `CJPQSTA8-6.00` | - | 19/19 | `checks/0.70.0/CJPQSTA8-6.00.txt` |
+   | `JPQSTD8-8.00` | - | 22/22 | `checks/0.70.0/JPQSTD8-8.00.txt` |
+   | `JPQSTA8T-6.00` | - | 19/19 | `checks/0.70.0/JPQSTA8T-6.00.txt` |
+   | `JPQSTD8T-8.00` | - | 22/22 | `checks/0.70.0/JPQSTD8T-8.00.txt` |
+   | `GJPQSTA10-7.00` | - | 19/19 | `checks/0.70.0/GJPQSTA10-7.00.txt` |
+   | `JPQSTD10-10.00` | - | 22/22 | `checks/0.70.0/JPQSTD10-10.00.txt` |
+   | `SJPQSTA12-7.00` | - | 19/19 | `checks/0.70.0/SJPQSTA12-7.00.txt` |
+   | `JPQSTD12-12.00` | - | 22/22 | `checks/0.70.0/JPQSTD12-12.00.txt` |
+   | `CJPQSTA13-8.00` | - | 19/19 | `checks/0.70.0/CJPQSTA13-8.00.txt` |
+   | `JPQSTD13-13.00` | - | 22/22 | `checks/0.70.0/JPQSTD13-13.00.txt` |
+   | `JPQSTA16-10.00` | - | 19/19 | `checks/0.70.0/JPQSTA16-10.00.txt` |
+   | `JPQSTD16-16.00` | - | 22/22 | `checks/0.70.0/JPQSTD16-16.00.txt` |
+   | `GJPQSTA20-13.00` | - | 19/19 | `checks/0.70.0/GJPQSTA20-13.00.txt` |
+   | `JPQSTD20-20.00` | - | 22/22 | `checks/0.70.0/JPQSTD20-20.00.txt` |
+   | `FPQSTA5-P3.00-L8-B2` | - | 19/19 | `checks/0.70.0/FPQSTA5-P3.00-L8-B2.txt` |
+   | `FPQSTD5-P5.00-L8-B10` | - | 22/22 | `checks/0.70.0/FPQSTD5-P5.00-L8-B10.txt` |
+   | `FPQSTA5-P3.00-L10-B15` | - | 19/19 | `checks/0.70.0/FPQSTA5-P3.00-L10-B15.txt` |
+   | `GFPQSTA6-P4.00-L8-B2` | - | 19/19 | `checks/0.70.0/GFPQSTA6-P4.00-L8-B2.txt` |
+   | `GFPQSTD6-P6.00-L9-B15` | - | 22/22 | `checks/0.70.0/GFPQSTD6-P6.00-L9-B15.txt` |
+   | `GFPQSTA6-P4.00-L17-B15` | - | 19/19 | `checks/0.70.0/GFPQSTA6-P4.00-L17-B15.txt` |
+   | `SFPQSTA6T-P4.00-L8-B2` | - | 19/19 | `checks/0.70.0/SFPQSTA6T-P4.00-L8-B2.txt` |
+   | `SFPQSTD6T-P6.00-L9-B15` | - | 22/22 | `checks/0.70.0/SFPQSTD6T-P6.00-L9-B15.txt` |
+   | `SFPQSTA6T-P4.00-L17-B15` | - | 19/19 | `checks/0.70.0/SFPQSTA6T-P4.00-L17-B15.txt` |
+   | `CFPQSTA8-P6.00-L11-B2` | - | 19/19 | `checks/0.70.0/CFPQSTA8-P6.00-L11-B2.txt` |
+   | `CFPQSTD8-P8.00-L12-B15` | - | 22/22 | `checks/0.70.0/CFPQSTD8-P8.00-L12-B15.txt` |
+   | `CFPQSTA8-P6.00-L21-B30` | - | 19/19 | `checks/0.70.0/CFPQSTA8-P6.00-L21-B30.txt` |
+   | `FPQSTA8T-P6.00-L11-B2` | - | 19/19 | `checks/0.70.0/FPQSTA8T-P6.00-L11-B2.txt` |
+   | `FPQSTD8T-P8.00-L12-B15` | - | 22/22 | `checks/0.70.0/FPQSTD8T-P8.00-L12-B15.txt` |
+   | `FPQSTA8T-P6.00-L21-B30` | - | 19/19 | `checks/0.70.0/FPQSTA8T-P6.00-L21-B30.txt` |
+   | `GFPQSTA10-P7.00-L11-B3` | - | 19/19 | `checks/0.70.0/GFPQSTA10-P7.00-L11-B3.txt` |
+   | `GFPQSTD10-P10.00-L12-B25` | - | 22/22 | `checks/0.70.0/GFPQSTD10-P10.00-L12-B25.txt` |
+   | `GFPQSTA10-P7.00-L23-B30` | - | 19/19 | `checks/0.70.0/GFPQSTA10-P7.00-L23-B30.txt` |
+   | `SFPQSTA10T-P7.00-L8-B3` | - | 19/19 | `checks/0.70.0/SFPQSTA10T-P7.00-L8-B3.txt` |
+   | `SFPQSTD10T-P10.00-L12-B25` | - | 22/22 | `checks/0.70.0/SFPQSTD10T-P10.00-L12-B25.txt` |
+   | `SFPQSTA10T-P7.00-L23-B30` | - | 19/19 | `checks/0.70.0/SFPQSTA10T-P7.00-L23-B30.txt` |
+   | `CFPQSTA12-P7.00-L12-B3` | - | 19/19 | `checks/0.70.0/CFPQSTA12-P7.00-L12-B3.txt` |
+   | `CFPQSTD12-P12.00-L12-B25` | - | 22/22 | `checks/0.70.0/CFPQSTD12-P12.00-L12-B25.txt` |
+   | `CFPQSTA12-P7.00-L24-B30` | - | 19/19 | `checks/0.70.0/CFPQSTA12-P7.00-L24-B30.txt` |
+   | `FPQSTA12T-P7.00-L8-B3` | - | 19/19 | `checks/0.70.0/FPQSTA12T-P7.00-L8-B3.txt` |
+   | `FPQSTD12T-P12.00-L12-B25` | - | 22/22 | `checks/0.70.0/FPQSTD12T-P12.00-L12-B25.txt` |
+   | `FPQSTA12T-P7.00-L18-B30` | - | 19/19 | `checks/0.70.0/FPQSTA12T-P7.00-L18-B30.txt` |
+   | `GFPQSTA13-P8.00-L13-B5` | - | 19/19 | `checks/0.70.0/GFPQSTA13-P8.00-L13-B5.txt` |
+   | `GFPQSTD13-P13.00-L14-B25` | - | 22/22 | `checks/0.70.0/GFPQSTD13-P13.00-L14-B25.txt` |
+   | `GFPQSTA13-P8.00-L26-B30` | - | 19/19 | `checks/0.70.0/GFPQSTA13-P8.00-L26-B30.txt` |
+   | `SFPQSTA13T-P8.00-L10-B5` | - | 19/19 | `checks/0.70.0/SFPQSTA13T-P8.00-L10-B5.txt` |
+   | `SFPQSTD13T-P13.00-L14-B25` | - | 22/22 | `checks/0.70.0/SFPQSTD13T-P13.00-L14-B25.txt` |
+   | `SFPQSTA13T-P8.00-L20-B30` | - | 19/19 | `checks/0.70.0/SFPQSTA13T-P8.00-L20-B30.txt` |
+   | `CFPQSTA16-P10.00-L16-B5` | - | 19/19 | `checks/0.70.0/CFPQSTA16-P10.00-L16-B5.txt` |
+   | `CFPQSTD16-P16.00-L16-B30` | - | 22/22 | `checks/0.70.0/CFPQSTD16-P16.00-L16-B30.txt` |
+   | `CFPQSTA16-P10.00-L32-B30` | - | 19/19 | `checks/0.70.0/CFPQSTA16-P10.00-L32-B30.txt` |
+   | `FPQSTA16T-P10.00-L10-B5` | - | 19/19 | `checks/0.70.0/FPQSTA16T-P10.00-L10-B5.txt` |
+   | `FPQSTD16T-P16.00-L14-B30` | - | 22/22 | `checks/0.70.0/FPQSTD16T-P16.00-L14-B30.txt` |
+   | `FPQSTA16T-P10.00-L24-B30` | - | 19/19 | `checks/0.70.0/FPQSTA16T-P10.00-L24-B30.txt` |
+   | `GFPQSTA20-P13.00-L20-B5` | - | 19/19 | `checks/0.70.0/GFPQSTA20-P13.00-L20-B5.txt` |
+   | `GFPQSTD20-P20.00-L20-B30` | - | 22/22 | `checks/0.70.0/GFPQSTD20-P20.00-L20-B30.txt` |
+   | `GFPQSTA20-P13.00-L40-B30` | - | 19/19 | `checks/0.70.0/GFPQSTA20-P13.00-L40-B30.txt` |
+   | `SFPQSTA20T-P13.00-L12-B5` | - | 19/19 | `checks/0.70.0/SFPQSTA20T-P13.00-L12-B5.txt` |
+   | `SFPQSTD20T-P20.00-L18-B30` | - | 22/22 | `checks/0.70.0/SFPQSTD20T-P20.00-L18-B30.txt` |
+   | `SFPQSTA20T-P13.00-L30-B30` | - | 19/19 | `checks/0.70.0/SFPQSTA20T-P13.00-L30-B30.txt` |
+   | `JPQSTA5-3.00-RC` | - | 19/19 | `checks/0.70.0/JPQSTA5-3.00-RC.txt` |
+   | `JPQSTD5-3.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD5-3.00-RC.txt` |
+   | `JPQSTD6-4.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD6-4.00-RC.txt` |
+   | `JPQSTA6T-4.00-RC` | - | 19/19 | `checks/0.70.0/JPQSTA6T-4.00-RC.txt` |
+   | `JPQSTD6T-4.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD6T-4.00-RC.txt` |
+   | `JPQSTA8-6.00-RC` | - | 19/19 | `checks/0.70.0/JPQSTA8-6.00-RC.txt` |
+   | `JPQSTA8-6.00-LAC` | - | 21/21 | `checks/0.70.0/JPQSTA8-6.00-LAC.txt` |
+   | `JPQSTD8-6.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD8-6.00-RC.txt` |
+   | `JPQSTA8T-6.00-RC` | - | 19/19 | `checks/0.70.0/JPQSTA8T-6.00-RC.txt` |
+   | `JPQSTA8T-6.00-LAC` | - | 21/21 | `checks/0.70.0/JPQSTA8T-6.00-LAC.txt` |
+   | `JPQSTD8T-6.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD8T-6.00-RC.txt` |
+   | `JPQSTD10-10.00-LAC` | - | 24/24 | `checks/0.70.0/JPQSTD10-10.00-LAC.txt` |
+   | `JPQSTA13-8.00-RC` | - | 19/19 | `checks/0.70.0/JPQSTA13-8.00-RC.txt` |
+   | `JPQSTA13-8.00-LAC` | - | 21/21 | `checks/0.70.0/JPQSTA13-8.00-LAC.txt` |
+   | `JPQSTD13-8.00-RC` | - | 22/22 | `checks/0.70.0/JPQSTD13-8.00-RC.txt` |
+   | `JPQSTD13-8.00-LAC` | - | 24/24 | `checks/0.70.0/JPQSTD13-8.00-LAC.txt` |
+   | `FPQSTD10T-P10.00-L23-B10-LAC` | - | 24/24 | `checks/0.70.0/FPQSTD10T-P10.00-L23-B10-LAC.txt` |
+   | `FPQSTA13-P8.00-L26-B10-RC` | - | 19/19 | `checks/0.70.0/FPQSTA13-P8.00-L26-B10-RC.txt` |
+   | `FPQSTA13-P8.00-L26-B10-LAC` | - | 21/21 | `checks/0.70.0/FPQSTA13-P8.00-L26-B10-LAC.txt` |
+   | `FPQSTD13-P8.00-L26-B10-RC` | - | 22/22 | `checks/0.70.0/FPQSTD13-P8.00-L26-B10-RC.txt` |
+   | `FPQSTD13-P8.00-L26-B10-LAC` | - | 24/24 | `checks/0.70.0/FPQSTD13-P8.00-L26-B10-LAC.txt` |
+   | `FPQSTA13T-P8.00-L20-B10-RC` | - | 19/19 | `checks/0.70.0/FPQSTA13T-P8.00-L20-B10-RC.txt` |
+   | `FPQSTA13T-P8.00-L20-B10-LAC` | - | 21/21 | `checks/0.70.0/FPQSTA13T-P8.00-L20-B10-LAC.txt` |
+   | `FPQSTD13T-P8.00-L20-B10-RC` | - | 22/22 | `checks/0.70.0/FPQSTD13T-P8.00-L20-B10-RC.txt` |
+   | `FPQSTD13T-P8.00-L20-B10-LAC` | - | 24/24 | `checks/0.70.0/FPQSTD13T-P8.00-L20-B10-LAC.txt` |
+   | `JPQSTD20-16.00-LAC` | - | 24/24 | `checks/0.70.0/JPQSTD20-16.00-LAC.txt` |
+   | `FPQSTA20-P20.00-L20-B10-LAC` | - | 21/21 | `checks/0.70.0/FPQSTA20-P20.00-L20-B10-LAC.txt` |
+   | `FPQSTA16-P16.00-L16-B5-LAC` | - | 21/21 | `checks/0.70.0/FPQSTA16-P16.00-L16-B5-LAC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
 

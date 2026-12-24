@@ -35,4 +35,5 @@ PASS      Ring: volume                                                  spec    
 PASS      no thread                                                     spec         0  got          0           [S1 2019 US p.2481]
 GAP       magnetization, N and S marking                                spec   printed  got          -           [S1 2019 US p.2481] not modeled
 GAP       tolerances, materials, plating and forces                     spec   printed  got          -           [S1 2019 US p.2481] nominal values only
-34/34 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         2  got          2           [S1 p.2481] no tapped hole: the pocket of the holder and the bore of the brass ring, both filled
+35/35 passed, 2 declared gaps (GAP rows: shown, not counted)

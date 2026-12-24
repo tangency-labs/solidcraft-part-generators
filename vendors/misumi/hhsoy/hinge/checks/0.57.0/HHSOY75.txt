@@ -75,4 +75,5 @@ PASS      Pin: lower end                                         spec         0 
 PASS      Pin: upper end                                         spec        75  got    75.0000  +-0.005  [S1 2019 US p.3260] level with the leaves, as drawn
 GAP       springs, friction parts, bushings, screw heads         spec         -  got          -           [S1 2019 US p.3260] not modeled
 GAP       mass, load and torque values                           spec         -  got          -           [S1 2019 US p.3260] no density is printed; stated as printed, never checked
-55/55 passed, 21 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         9  got          9           [S1 p.3260] two screw holes in each leaf plus five knuckle bores, filled by the pin
+56/56 passed, 21 declared gaps (GAP rows: shown, not counted)

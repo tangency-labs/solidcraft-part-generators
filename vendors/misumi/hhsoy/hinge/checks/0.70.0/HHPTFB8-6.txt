@@ -1,0 +1,67 @@
+== HHPTFB8-6
+PASS      closed bodies                                                      spec Left leaf, Right leaf  got Left leaf, Right leaf           [S1 2019 US p.3261]
+PASS      W overall width, open flat                                         spec        59  got    59.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: left x                                                  spec     -29.5  got   -29.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: right x                                                 spec         9  got     9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: lower y                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: upper y                                                 spec        60  got    60.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: lowest z                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: highest z                                               spec      18.5  got    18.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: upright face at x = -9 (leaf cut back, web or upright)  spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: face of the leaf at z = 0                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: face of the leaf at z = 3.5                             spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: knuckle radius around the axis                          spec         9  got     9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: ends of its knuckles along the axis                     spec         4  got          4           [S1 2019 US p.3261] which leaf has which knuckle
+PASS      Left leaf: knuckle end 1                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261] level with the leaf
+GAP       Left leaf: knuckle end 2 inside the length                         spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+GAP       Left leaf: knuckle end 3 inside the length                         spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      Left leaf: knuckle end 4                                           spec        60  got    60.0000  +-0.005  [S1 2019 US p.3261] level with the leaf
+PASS      Left leaf: hole walls                                              spec         4  got          4           [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, across from the hinge axis                      spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Left leaf: hole 1, height                                          spec        10  got    10.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, through diameter                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, lower face of the leaf                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, counterbore diameter                            spec        11  got    11.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, counterbore opens at the front face             spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 1, counterbore depth                               spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.3261] 3.5 - 2
+PASS      Left leaf: hole 2, across from the hinge axis                      spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Left leaf: hole 2, height                                          spec        50  got    50.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 2, through diameter                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 2, lower face of the leaf                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 2, counterbore diameter                            spec        11  got    11.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 2, counterbore opens at the front face             spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Left leaf: hole 2, counterbore depth                               spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.3261] 3.5 - 2
+GAP       Left leaf: volume (it depends on the scaled lengths)               spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      Right leaf: left x                                                 spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: right x                                                spec      29.5  got    29.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: lower y                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: upper y                                                spec        60  got    60.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: lowest z                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: highest z                                              spec      18.5  got    18.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: upright face at x = 9 (leaf cut back, web or upright)  spec         9  got     9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: face of the leaf at z = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: face of the leaf at z = 3.5                            spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: knuckle radius around the axis                         spec         9  got     9.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: ends of its knuckles along the axis                    spec         2  got          2           [S1 2019 US p.3261] which leaf has which knuckle
+GAP       Right leaf: knuckle end 1 inside the length                        spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+GAP       Right leaf: knuckle end 2 inside the length                        spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+PASS      Right leaf: hole walls                                             spec         4  got          4           [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, across from the hinge axis                     spec        21  got    21.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Right leaf: hole 1, height                                         spec        10  got    10.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, through diameter                               spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, lower face of the leaf                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, counterbore diameter                           spec        11  got    11.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, counterbore opens at the front face            spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 1, counterbore depth                              spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.3261] 3.5 - 2
+PASS      Right leaf: hole 2, across from the hinge axis                     spec        21  got    21.0000  +-0.005  [S1 2019 US p.3261] with its side
+PASS      Right leaf: hole 2, height                                         spec        50  got    50.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 2, through diameter                               spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 2, lower face of the leaf                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 2, counterbore diameter                           spec        11  got    11.0000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 2, counterbore opens at the front face            spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.3261]
+PASS      Right leaf: hole 2, counterbore depth                              spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.3261] 3.5 - 2
+GAP       Right leaf: volume (it depends on the scaled lengths)              spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
+GAP       springs, friction parts, bushings, screw heads                     spec         -  got          -           [S1 2019 US p.3261] not modeled
+GAP       mass, load and torque values                                       spec         -  got          -           [S1 2019 US p.3261] no density is printed; stated as printed, never checked
+PASS      number of holes, counted on the page                               spec         4  got          4           [S1 p.3261] two counterbored screw holes in each leaf; the hex socket of the torque screw is not a hole
+57/57 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -19,4 +19,5 @@ PASS      B across flats 4                                         spec         
 PASS      B across flats 5                                         spec         8  got     8.0000  +-0.005  [S1 2019 US p.2860]
 GAP       socket depth                                             spec not printed  got          -           [S1 2019 US p.2860] appearance, approximate; never checked
 GAP       thread helix, chamfers and head shape details            spec not printed  got          -           [S1 2019 US p.2860] appearance, approximate; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         0  got          0           [S1 p.2860-2861] solid screws; only hex sockets or cross recesses, which are not holes
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -63,4 +63,5 @@ GAP       surface roughness                                           spec 1.6 /
 GAP       material                                                    spec 304 stainless steel  got          -           [S1 2019 US p.311] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       surface treatment                                           spec none printed  got          -           [S1 2019 US p.311] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       accessories                                                 spec none printed  got          -           [S1 2019 US p.311] DECLARED GAP: printed or stated, not modeled; never checked
-54/54 passed, 10 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         6  got          6           [S1 p.311] split with dowels: two mounting holes each through cap and base and two blind dowel holes; the shaft bore is split into two half walls
+55/55 passed, 10 declared gaps (GAP rows: shown, not counted)

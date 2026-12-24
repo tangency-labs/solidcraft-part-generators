@@ -35,3 +35,24 @@ note = "pp.380 and 381 end views: D+6 is across the two flats; the arcs are conc
 id = 6
 verdict = "agree"
 note = "p.380 section: single types, d1 and depth t open to the free end face, d runs on to the flange face toward the sleeve. p.381: LHF?W open to the free end face, the detail view of LHZ?W to the flange face toward the sleeve. p.381 end views: closed round counterbores; 2 holes on the long axis at dr 3 to 13, 4 (F by A) at 16 to 50. p.380: 2 holes at 6 to 12, 4 at 16. Round and square have 4 holes on P.C.D., the square ones toward the corners."
+
+[[holes]]
+codes = '(LHRKM?|LHSKM?|S?LH[FZ][RS]W(-N|MF|[FRMS])?)\d+[LGH]?'
+holes = 5
+source = "S1"
+page = "380-381"
+note = "round or square flange: shaft bore through the ball cylinder, four mounting holes"
+
+[[holes]]
+codes = '(LHCKM?|S?LH[FZ]CW(-N|MF|[FRMS])?)([3-9]|1[0-3])[LGH]?'
+holes = 3
+source = "S1"
+page = "380-381"
+note = "compact flange up to dr13: shaft bore, two mounting holes"
+
+[[holes]]
+codes = '(LHCKM?|S?LH[FZ]CW(-N|MF|[FRMS])?)(1[6-9]|[2-5]\d)[LGH]?'
+holes = 5
+source = "S1"
+page = "380-381"
+note = "compact flange dr16 and up: shaft bore, four mounting holes"

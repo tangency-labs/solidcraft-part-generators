@@ -38,4 +38,5 @@ GAP       static_n                                                              
 GAP       compact_mass_g                                                             spec        46  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
 GAP       material                                                                   spec 52100 Bearing Steel Equivalent  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
 GAP       surface                                                                    spec      None  got          -           [S1 p.380] DECLARED GAP: not geometry; never checked
-31/31 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                       spec         3  got          3           [S1 p.380-381] compact flange up to dr13: shaft bore, two mounting holes
+32/32 passed, 8 declared gaps (GAP rows: shown, not counted)

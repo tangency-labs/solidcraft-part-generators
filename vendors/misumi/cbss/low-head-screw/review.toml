@@ -50,3 +50,10 @@ note = "p.2395: the lobe outline is not dimensioned and 30 degrees is a choice i
 id = 9
 verdict = "agree"
 note = "p.2394 and p.2395 type tables and notes, including Note 1 (CBSTS tensile strength 400 N/mm2) and CBSM not RoHS compliant."
+
+[[holes]]
+codes = '.*'
+holes = 0
+source = "S1"
+page = "2394-2395"
+note = "solid screws; only hex or hexalobular head sockets, which are not holes"

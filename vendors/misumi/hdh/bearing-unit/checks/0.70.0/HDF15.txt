@@ -1,0 +1,34 @@
+== HDF15
+PASS      closed bodies                                                               spec Bearing, Housing  got Bearing, Housing           [S1 2019 US p.1052]
+PASS      L square side: x from                                                       spec       -43  got   -43.0000  +-0.005  [S1 2019 US p.1052]
+PASS      L square side: x to                                                         spec        43  got    43.0000  +-0.005  [S1 2019 US p.1052]
+PASS      L square side: y from                                                       spec       -43  got   -43.0000  +-0.005  [S1 2019 US p.1052]
+PASS      L square side: y to                                                         spec        43  got    43.0000  +-0.005  [S1 2019 US p.1052]
+PASS      mounting face to A1 housing front: z from                                   spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1052]
+PASS      mounting face to A1 housing front: z to                                     spec      25.5  got    25.5000  +-0.005  [S1 2019 US p.1052]
+PASS      t flange front face                                                         spec        12  got    12.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: number of holes                                                 spec         4  got          4           [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 1 x                                                        spec       -32  got   -32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 1 y                                                        spec       -32  got   -32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 2 x                                                        spec       -32  got   -32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 2 y                                                        spec        32  got    32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 3 x                                                        spec        32  got    32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 3 y                                                        spec       -32  got   -32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 4 x                                                        spec        32  got    32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      4-d1 on L1: hole 4 y                                                        spec        32  got    32.0000  +-0.005  [S1 2019 US p.1052]
+PASS      D bearing bore: one cylinder of diameter 15                                 spec         1  got          1           [S1 2019 US p.1052]
+PASS      A2 mounting face to bearing center                                          spec        15  got    15.0000  +-0.005  [S1 2019 US p.1052] the middle of the outer ring
+PASS      B inner ring width                                                          spec        31  got    31.0000  +-0.005  [S1 2019 US p.1052]
+PASS      S bearing center to the inner ring end away from the collar (-Z)            spec      12.7  got    12.7000  +-0.005  [S1 2019 US p.1052]
+PASS      B - S bearing center to the collar end (+Z)                                 spec      18.3  got    18.3000  +-0.005  [S1 2019 US p.1052]
+PASS      A mounting face to the collar end                                           spec      33.3  got    33.3000  +-0.005  [S1 2019 US p.1052]
+PASS      2-M1 set screw holes (M6)                                                   spec         2  got          2           [S1 2019 US p.1052] tap drill cylinders square to the shaft
+PASS      set screws on the collar side (+Z of the bearing center)                    spec       yes  got        yes           [S1 2019 US p.1052]
+GAP       cast contour, fillets, recesses and grease nipple                           spec not printed  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+GAP       bearing outside diameter, outer ring width and inner ring outside diameter  spec scaled from the drawing  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+GAP       balls, cage, seals and spherical seat                                       spec not printed  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+GAP       set screw position along the shaft and angle around it                      spec scaled or as drawn  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+GAP       round housing diameter (HDF, HDMC) and cutout around the holes (HDHCP)      spec scaled from the drawing  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+GAP       set screw thread form                                                       spec  cosmetic  got          -           [S1 2019 US p.1052] appearance, approximate; never checked
+PASS      number of holes, counted on the page                                        spec         8  got          8           [S1 p.1052] the page shows 9, 1 of them not modeled: housing bearing seat, four flange holes, plus the bearing insert: shaft bore and two set screw holes; not modeled: the grease nipple hole
+26/26 passed, 6 declared gaps (GAP rows: shown, not counted)

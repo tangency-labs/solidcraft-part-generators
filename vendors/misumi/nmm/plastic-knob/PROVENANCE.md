@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -62,80 +62,80 @@ Sources hash: `sha256:63730b49c9a1bca82df71ac544dffafc9e6d7bdce8f5140e3cc3d40f17
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 915 of 915 dimension rows match, over 69 codes.
+   - SolidCraft 0.70.0: 984 of 984 dimension rows match, over 69 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `NMM5-17` | - | 11/11 | `checks/0.69.1/NMM5-17.txt` |
-   | `NMM6-21` | - | 11/11 | `checks/0.69.1/NMM6-21.txt` |
-   | `NMM6-25` | - | 11/11 | `checks/0.69.1/NMM6-25.txt` |
-   | `NMM8-33` | - | 11/11 | `checks/0.69.1/NMM8-33.txt` |
-   | `NMF5-17` | - | 13/13 | `checks/0.69.1/NMF5-17.txt` |
-   | `NMF6-21` | - | 13/13 | `checks/0.69.1/NMF6-21.txt` |
-   | `NMF6-25` | - | 13/13 | `checks/0.69.1/NMF6-25.txt` |
-   | `NMF8-33` | - | 13/13 | `checks/0.69.1/NMF8-33.txt` |
-   | `NWGMC3-10` | - | 13/13 | `checks/0.69.1/NWGMC3-10.txt` |
-   | `NWGMC4-15` | - | 13/13 | `checks/0.69.1/NWGMC4-15.txt` |
-   | `NWGMC5-10` | - | 13/13 | `checks/0.69.1/NWGMC5-10.txt` |
-   | `NWGM4-30` | - | 14/14 | `checks/0.69.1/NWGM4-30.txt` |
-   | `NWGM5-30` | - | 14/14 | `checks/0.69.1/NWGM5-30.txt` |
-   | `NWGM6-40` | - | 14/14 | `checks/0.69.1/NWGM6-40.txt` |
-   | `NWGM8-50` | - | 14/14 | `checks/0.69.1/NWGM8-50.txt` |
-   | `NWGM8-65` | - | 14/14 | `checks/0.69.1/NWGM8-65.txt` |
-   | `NWGF4-30` | - | 16/16 | `checks/0.69.1/NWGF4-30.txt` |
-   | `NWGF5-30` | - | 16/16 | `checks/0.69.1/NWGF5-30.txt` |
-   | `NWGF6-40` | - | 16/16 | `checks/0.69.1/NWGF6-40.txt` |
-   | `NWGF8-50` | - | 16/16 | `checks/0.69.1/NWGF8-50.txt` |
-   | `NWGF8-65` | - | 16/16 | `checks/0.69.1/NWGF8-65.txt` |
-   | `NTM5-10` | - | 12/12 | `checks/0.69.1/NTM5-10.txt` |
-   | `NTM6-20` | - | 12/12 | `checks/0.69.1/NTM6-20.txt` |
-   | `NTM8-30` | - | 12/12 | `checks/0.69.1/NTM8-30.txt` |
-   | `NTM10-20` | - | 12/12 | `checks/0.69.1/NTM10-20.txt` |
-   | `NTLF5` | - | 14/14 | `checks/0.69.1/NTLF5.txt` |
-   | `NTLF6` | - | 14/14 | `checks/0.69.1/NTLF6.txt` |
-   | `NTLF8` | - | 14/14 | `checks/0.69.1/NTLF8.txt` |
-   | `NTLF10` | - | 14/14 | `checks/0.69.1/NTLF10.txt` |
-   | `NKPM5-B` | - | 12/12 | `checks/0.69.1/NKPM5-B.txt` |
-   | `NKPM6-R` | - | 12/12 | `checks/0.69.1/NKPM6-R.txt` |
-   | `NKPM8-B` | - | 12/12 | `checks/0.69.1/NKPM8-B.txt` |
-   | `NKPM10-R` | - | 12/12 | `checks/0.69.1/NKPM10-R.txt` |
-   | `NKPM12-B` | - | 12/12 | `checks/0.69.1/NKPM12-B.txt` |
-   | `NKPF5-R` | - | 14/14 | `checks/0.69.1/NKPF5-R.txt` |
-   | `NKPF6-B` | - | 14/14 | `checks/0.69.1/NKPF6-B.txt` |
-   | `NKPF8-R` | - | 14/14 | `checks/0.69.1/NKPF8-R.txt` |
-   | `NKPF10-B` | - | 14/14 | `checks/0.69.1/NKPF10-B.txt` |
-   | `NKPF12-R` | - | 14/14 | `checks/0.69.1/NKPF12-R.txt` |
-   | `NCRM6-10` | - | 12/12 | `checks/0.69.1/NCRM6-10.txt` |
-   | `NCRM8-30` | - | 12/12 | `checks/0.69.1/NCRM8-30.txt` |
-   | `NCRM10-35` | - | 12/12 | `checks/0.69.1/NCRM10-35.txt` |
-   | `NCRM12-40` | - | 12/12 | `checks/0.69.1/NCRM12-40.txt` |
-   | `NCRF6` | - | 14/14 | `checks/0.69.1/NCRF6.txt` |
-   | `NCRF8` | - | 14/14 | `checks/0.69.1/NCRF8.txt` |
-   | `NCRF10` | - | 14/14 | `checks/0.69.1/NCRF10.txt` |
-   | `NCRF12` | - | 14/14 | `checks/0.69.1/NCRF12.txt` |
-   | `NPEM5-10` | - | 12/12 | `checks/0.69.1/NPEM5-10.txt` |
-   | `NPEM6-30` | - | 12/12 | `checks/0.69.1/NPEM6-30.txt` |
-   | `NPEM8-40` | - | 12/12 | `checks/0.69.1/NPEM8-40.txt` |
-   | `NPEM10-30` | - | 12/12 | `checks/0.69.1/NPEM10-30.txt` |
-   | `NPEF5` | - | 13/13 | `checks/0.69.1/NPEF5.txt` |
-   | `NPEF6` | - | 13/13 | `checks/0.69.1/NPEF6.txt` |
-   | `NPEF8` | - | 13/13 | `checks/0.69.1/NPEF8.txt` |
-   | `NPEF10` | - | 13/13 | `checks/0.69.1/NPEF10.txt` |
-   | `NHM5-10` | - | 13/13 | `checks/0.69.1/NHM5-10.txt` |
-   | `NHM6-15` | - | 13/13 | `checks/0.69.1/NHM6-15.txt` |
-   | `NHM8-50` | - | 13/13 | `checks/0.69.1/NHM8-50.txt` |
-   | `NHM10-40` | - | 13/13 | `checks/0.69.1/NHM10-40.txt` |
-   | `NHM12-30` | - | 13/13 | `checks/0.69.1/NHM12-30.txt` |
-   | `NHMS6-20` | - | 13/13 | `checks/0.69.1/NHMS6-20.txt` |
-   | `NHMS8-40` | - | 13/13 | `checks/0.69.1/NHMS8-40.txt` |
-   | `NHMS10-30` | - | 13/13 | `checks/0.69.1/NHMS10-30.txt` |
-   | `NHMS12-50` | - | 13/13 | `checks/0.69.1/NHMS12-50.txt` |
-   | `NHF5` | - | 15/15 | `checks/0.69.1/NHF5.txt` |
-   | `NHF6` | - | 15/15 | `checks/0.69.1/NHF6.txt` |
-   | `NHF8` | - | 15/15 | `checks/0.69.1/NHF8.txt` |
-   | `NHF10` | - | 15/15 | `checks/0.69.1/NHF10.txt` |
-   | `NHF12` | - | 15/15 | `checks/0.69.1/NHF12.txt` |
+   | `NMM5-17` | - | 12/12 | `checks/0.70.0/NMM5-17.txt` |
+   | `NMM6-21` | - | 12/12 | `checks/0.70.0/NMM6-21.txt` |
+   | `NMM6-25` | - | 12/12 | `checks/0.70.0/NMM6-25.txt` |
+   | `NMM8-33` | - | 12/12 | `checks/0.70.0/NMM8-33.txt` |
+   | `NMF5-17` | - | 14/14 | `checks/0.70.0/NMF5-17.txt` |
+   | `NMF6-21` | - | 14/14 | `checks/0.70.0/NMF6-21.txt` |
+   | `NMF6-25` | - | 14/14 | `checks/0.70.0/NMF6-25.txt` |
+   | `NMF8-33` | - | 14/14 | `checks/0.70.0/NMF8-33.txt` |
+   | `NWGMC3-10` | - | 14/14 | `checks/0.70.0/NWGMC3-10.txt` |
+   | `NWGMC4-15` | - | 14/14 | `checks/0.70.0/NWGMC4-15.txt` |
+   | `NWGMC5-10` | - | 14/14 | `checks/0.70.0/NWGMC5-10.txt` |
+   | `NWGM4-30` | - | 15/15 | `checks/0.70.0/NWGM4-30.txt` |
+   | `NWGM5-30` | - | 15/15 | `checks/0.70.0/NWGM5-30.txt` |
+   | `NWGM6-40` | - | 15/15 | `checks/0.70.0/NWGM6-40.txt` |
+   | `NWGM8-50` | - | 15/15 | `checks/0.70.0/NWGM8-50.txt` |
+   | `NWGM8-65` | - | 15/15 | `checks/0.70.0/NWGM8-65.txt` |
+   | `NWGF4-30` | - | 17/17 | `checks/0.70.0/NWGF4-30.txt` |
+   | `NWGF5-30` | - | 17/17 | `checks/0.70.0/NWGF5-30.txt` |
+   | `NWGF6-40` | - | 17/17 | `checks/0.70.0/NWGF6-40.txt` |
+   | `NWGF8-50` | - | 17/17 | `checks/0.70.0/NWGF8-50.txt` |
+   | `NWGF8-65` | - | 17/17 | `checks/0.70.0/NWGF8-65.txt` |
+   | `NTM5-10` | - | 13/13 | `checks/0.70.0/NTM5-10.txt` |
+   | `NTM6-20` | - | 13/13 | `checks/0.70.0/NTM6-20.txt` |
+   | `NTM8-30` | - | 13/13 | `checks/0.70.0/NTM8-30.txt` |
+   | `NTM10-20` | - | 13/13 | `checks/0.70.0/NTM10-20.txt` |
+   | `NTLF5` | - | 15/15 | `checks/0.70.0/NTLF5.txt` |
+   | `NTLF6` | - | 15/15 | `checks/0.70.0/NTLF6.txt` |
+   | `NTLF8` | - | 15/15 | `checks/0.70.0/NTLF8.txt` |
+   | `NTLF10` | - | 15/15 | `checks/0.70.0/NTLF10.txt` |
+   | `NKPM5-B` | - | 13/13 | `checks/0.70.0/NKPM5-B.txt` |
+   | `NKPM6-R` | - | 13/13 | `checks/0.70.0/NKPM6-R.txt` |
+   | `NKPM8-B` | - | 13/13 | `checks/0.70.0/NKPM8-B.txt` |
+   | `NKPM10-R` | - | 13/13 | `checks/0.70.0/NKPM10-R.txt` |
+   | `NKPM12-B` | - | 13/13 | `checks/0.70.0/NKPM12-B.txt` |
+   | `NKPF5-R` | - | 15/15 | `checks/0.70.0/NKPF5-R.txt` |
+   | `NKPF6-B` | - | 15/15 | `checks/0.70.0/NKPF6-B.txt` |
+   | `NKPF8-R` | - | 15/15 | `checks/0.70.0/NKPF8-R.txt` |
+   | `NKPF10-B` | - | 15/15 | `checks/0.70.0/NKPF10-B.txt` |
+   | `NKPF12-R` | - | 15/15 | `checks/0.70.0/NKPF12-R.txt` |
+   | `NCRM6-10` | - | 13/13 | `checks/0.70.0/NCRM6-10.txt` |
+   | `NCRM8-30` | - | 13/13 | `checks/0.70.0/NCRM8-30.txt` |
+   | `NCRM10-35` | - | 13/13 | `checks/0.70.0/NCRM10-35.txt` |
+   | `NCRM12-40` | - | 13/13 | `checks/0.70.0/NCRM12-40.txt` |
+   | `NCRF6` | - | 15/15 | `checks/0.70.0/NCRF6.txt` |
+   | `NCRF8` | - | 15/15 | `checks/0.70.0/NCRF8.txt` |
+   | `NCRF10` | - | 15/15 | `checks/0.70.0/NCRF10.txt` |
+   | `NCRF12` | - | 15/15 | `checks/0.70.0/NCRF12.txt` |
+   | `NPEM5-10` | - | 13/13 | `checks/0.70.0/NPEM5-10.txt` |
+   | `NPEM6-30` | - | 13/13 | `checks/0.70.0/NPEM6-30.txt` |
+   | `NPEM8-40` | - | 13/13 | `checks/0.70.0/NPEM8-40.txt` |
+   | `NPEM10-30` | - | 13/13 | `checks/0.70.0/NPEM10-30.txt` |
+   | `NPEF5` | - | 14/14 | `checks/0.70.0/NPEF5.txt` |
+   | `NPEF6` | - | 14/14 | `checks/0.70.0/NPEF6.txt` |
+   | `NPEF8` | - | 14/14 | `checks/0.70.0/NPEF8.txt` |
+   | `NPEF10` | - | 14/14 | `checks/0.70.0/NPEF10.txt` |
+   | `NHM5-10` | - | 14/14 | `checks/0.70.0/NHM5-10.txt` |
+   | `NHM6-15` | - | 14/14 | `checks/0.70.0/NHM6-15.txt` |
+   | `NHM8-50` | - | 14/14 | `checks/0.70.0/NHM8-50.txt` |
+   | `NHM10-40` | - | 14/14 | `checks/0.70.0/NHM10-40.txt` |
+   | `NHM12-30` | - | 14/14 | `checks/0.70.0/NHM12-30.txt` |
+   | `NHMS6-20` | - | 14/14 | `checks/0.70.0/NHMS6-20.txt` |
+   | `NHMS8-40` | - | 14/14 | `checks/0.70.0/NHMS8-40.txt` |
+   | `NHMS10-30` | - | 14/14 | `checks/0.70.0/NHMS10-30.txt` |
+   | `NHMS12-50` | - | 14/14 | `checks/0.70.0/NHMS12-50.txt` |
+   | `NHF5` | - | 16/16 | `checks/0.70.0/NHF5.txt` |
+   | `NHF6` | - | 16/16 | `checks/0.70.0/NHF6.txt` |
+   | `NHF8` | - | 16/16 | `checks/0.70.0/NHF8.txt` |
+   | `NHF10` | - | 16/16 | `checks/0.70.0/NHF10.txt` |
+   | `NHF12` | - | 16/16 | `checks/0.70.0/NHF12.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 

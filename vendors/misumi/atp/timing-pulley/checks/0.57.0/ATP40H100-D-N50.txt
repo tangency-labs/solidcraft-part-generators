@@ -31,4 +31,5 @@ PASS      b keyway width                                                    spec
 PASS      middle of the keyway                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1360]
 PASS      angle of the tapped hole over the keyway                          spec         0  got     0.0000  +-0.1    [S1 2019 US p.1360]
 GAP       teeth, flange rim slant, shoulder end, drill of the tapped holes  spec not printed  got          -           [S1 2019 US p.1360] appearance, approximate; never checked
-31/31 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec         3  got          3           [S1 p.1360] shaft bore plus two tapped set screw holes (bore type with tap)
+32/32 passed, 1 declared gap (GAP rows: shown, not counted)

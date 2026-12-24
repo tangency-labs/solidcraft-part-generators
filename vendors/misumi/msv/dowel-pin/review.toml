@@ -25,3 +25,17 @@ note = "The l2 (tapped, left) end is drawn at 32.0 degrees on MST and 26.6 on TH
 id = 4
 verdict = "agree"
 note = "Usual coarse-thread drills; not printed, listed as appearance."
+
+[[holes]]
+codes = 'MSVC?\d.*'
+holes = 0
+source = "S1"
+page = "2450"
+note = "solid straight pins with chamfered ends"
+
+[[holes]]
+codes = '(?!MSVC?\d).*'
+holes = 1
+source = "S1"
+page = "2450-2451"
+note = "one tapped hole in the end; on THS and THSS the coaxial through bore is part of the same hole; air vent flat and ID mark not counted"

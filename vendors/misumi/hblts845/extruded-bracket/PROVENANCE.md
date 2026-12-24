@@ -51,22 +51,22 @@ Sources hash: `sha256:35a2b3a8d9ad02092d12740ae2a8831e30144f3933f5f9e86b1d634afd
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 206 of 206 dimension rows match, over 11 codes.
+   - SolidCraft 0.70.0: 217 of 217 dimension rows match, over 11 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HBLTSW8` | - | 16/16 | `checks/0.70.0/HBLTSW8.txt` |
-   | `HBLDSWT8-45` | - | 31/31 | `checks/0.70.0/HBLDSWT8-45.txt` |
-   | `HBLDSWT8-45-SET` | - | 31/31 | `checks/0.70.0/HBLDSWT8-45-SET.txt` |
-   | `HBLTS845-6L` | - | 16/16 | `checks/0.70.0/HBLTS845-6L.txt` |
-   | `HBLTS845-6R` | - | 16/16 | `checks/0.70.0/HBLTS845-6R.txt` |
-   | `NBLTD8-45` | - | 16/16 | `checks/0.70.0/NBLTD8-45.txt` |
-   | `NBLTD8-45-SEC` | - | 16/16 | `checks/0.70.0/NBLTD8-45-SEC.txt` |
-   | `HBLTD8-45` | - | 16/16 | `checks/0.70.0/HBLTD8-45.txt` |
-   | `HBLTD8-45-C` | - | 16/16 | `checks/0.70.0/HBLTD8-45-C.txt` |
-   | `HBLUD8-45` | - | 16/16 | `checks/0.70.0/HBLUD8-45.txt` |
-   | `HBLUD8-45-C` | - | 16/16 | `checks/0.70.0/HBLUD8-45-C.txt` |
+   | `HBLTSW8` | - | 17/17 | `checks/0.70.0/HBLTSW8.txt` |
+   | `HBLDSWT8-45` | - | 32/32 | `checks/0.70.0/HBLDSWT8-45.txt` |
+   | `HBLDSWT8-45-SET` | - | 32/32 | `checks/0.70.0/HBLDSWT8-45-SET.txt` |
+   | `HBLTS845-6L` | - | 17/17 | `checks/0.70.0/HBLTS845-6L.txt` |
+   | `HBLTS845-6R` | - | 17/17 | `checks/0.70.0/HBLTS845-6R.txt` |
+   | `NBLTD8-45` | - | 17/17 | `checks/0.70.0/NBLTD8-45.txt` |
+   | `NBLTD8-45-SEC` | - | 17/17 | `checks/0.70.0/NBLTD8-45-SEC.txt` |
+   | `HBLTD8-45` | - | 17/17 | `checks/0.70.0/HBLTD8-45.txt` |
+   | `HBLTD8-45-C` | - | 17/17 | `checks/0.70.0/HBLTD8-45-C.txt` |
+   | `HBLUD8-45` | - | 17/17 | `checks/0.70.0/HBLUD8-45.txt` |
+   | `HBLUD8-45-C` | - | 17/17 | `checks/0.70.0/HBLUD8-45-C.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

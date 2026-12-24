@@ -80,3 +80,192 @@ note = "No dimension printed; marked approximate."
 id = 15
 verdict = "agree"
 note = "Illustration; fits every shortest rail, also with the cut ends."
+
+[[holes]]
+codes = 'SSELB6-40|SSELBL6-41|SSELB6-40-MC'
+holes = 5
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 2 tapped holes each plus 3 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB8-40|SSELB10-55|SSELB13-70|SSELB16-110|SSELB20-160|SSELBL10-67|SSELBLV16-111|SSELBLZ20-161|SSELB10-55-LLC|SSELB10-55-RLC'
+holes = 7
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 3 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELBL10-68|SSELBL16-128|SSELBV10-75|SSELBZ13-95|SSELB10L-75|SSELB10G-75|SSELB8-55-MC|SSELB10-75-MC|SSELB13-95-MC|SSELB20-220-MC|SSELB13-95-LLC|SSELB13-95-RLC'
+holes = 8
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 4 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB6-100'
+holes = 9
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 2 tapped holes each plus 7 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2B6-70'
+holes = 9
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 2 tapped holes each plus 5 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2B16-150|SSEL2B20-220|SSEL2B16-150-LLC|SSEL2B16-150-RLC'
+holes = 12
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 4 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB6-85-B3'
+holes = 12
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 2 tapped holes each plus 6 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB8-130|SSELBL8-129'
+holes = 13
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 9 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2B10-95|SSEL2B13-120|SSEL2BZ20-280|SSEL2BLV10-100|SSEL2BLZ13-121'
+holes = 13
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 5 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2B8-85'
+holes = 14
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 6 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2BV8-100'
+holes = 15
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 7 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB20-700|SSELBL20-699'
+holes = 16
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 12 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2BL-MX16-333'
+holes = 17
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 9 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB20-280-B3'
+holes = 17
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 4 tapped holes each plus 5 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB10-275|SSELB-MX10-275'
+holes = 18
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 14 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB16-230-B3'
+holes = 18
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 4 tapped holes each plus 6 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2B13-270'
+holes = 19
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 11 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB13-170-B3'
+holes = 19
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 4 tapped holes each plus 7 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSEL2BL16-450|SSEL2BL16-450-MC'
+holes = 20
+source = "S1"
+page = "620, 608"
+note = "2 block(s) with 4 tapped holes each plus 12 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB8-115-B3'
+holes = 20
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 4 tapped holes each plus 8 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB16-670'
+holes = 21
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 17 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB20-340-B4'
+holes = 22
+source = "S1"
+page = "620, 608"
+note = "4 block(s) with 4 tapped holes each plus 6 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB13-470|SSELBL13-469'
+holes = 23
+source = "S1"
+page = "620, 608"
+note = "1 block(s) with 4 tapped holes each plus 19 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB10-215-B3'
+holes = 23
+source = "S1"
+page = "620, 608"
+note = "3 block(s) with 4 tapped holes each plus 11 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB16-270-B4'
+holes = 23
+source = "S1"
+page = "620, 608"
+note = "4 block(s) with 4 tapped holes each plus 7 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELBZ13-220-B4'
+holes = 25
+source = "S1"
+page = "620, 608"
+note = "4 block(s) with 4 tapped holes each plus 9 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"
+
+[[holes]]
+codes = 'SSELB10-195-B4'
+holes = 26
+source = "S1"
+page = "620, 608"
+note = "4 block(s) with 4 tapped holes each plus 10 rail mounting holes (counterbored, tapped with MC); end cap screws not counted"

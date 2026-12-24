@@ -29,6 +29,32 @@ Every generator page (PROVENANCE.md) carries a **Verified by** line built from t
 dimension row against the cited pages (cell by cell, <date>); not reviewed by a person". A page never implies a person checked it
 unless `reviewer_kind = "person"`.
 
+## Counting the holes
+
+A recipe and its check are often written from one reading of the drawing. If that reading takes a circle for a bore, the recipe drills it
+and the check asks for it, so the check passes. That happened: `HBLDSWT8-45` was merged with four bores the page does not show.
+
+So the reviewer counts the holes on the page **before opening the recipe or the check**, and writes the number to `review.toml`:
+
+```toml
+[[holes]]
+codes = "HBLDSWT8-45(-SET)?"         # a regular expression for the whole code; every valid code of codes.txt matches one entry
+holes = 4
+source = "S1"
+page = "2820"
+note = "two counterbored screw holes in each leg"
+```
+
+`tools/check` asks SolidCraft for the holes of the finished part (`inspect.holes`) and compares the two numbers; `runtime/holes.py` says
+what counts as one hole. A part without holes has `holes = 0`; for a page that cannot be counted write `uncounted = "why, in one line"` in place of
+`holes`, and the check reports it as never checked.
+`holes` is what the page shows; what cannot be counted from it is named in the note. `not_modeled` says how many of them the part leaves out on purpose (the note says which, and
+not_guaranteed or the README names them), and `list_splits` how many extra pieces SolidCraft's hole list makes of one split hole; the check
+expects holes - not_modeled + list_splits. `uncounted` also covers a page that can be counted while the hole list leaves a bore out: the
+reason then names the page's number and the row that measures the bore.
+SolidCraft 0.55.0 does not list holes reliably, so the numbers are compared from 0.57.0 on. `tools/lint` wants the counts of every new generator. The generators from before are in
+`tools/holes-exempt.toml`, which only gets shorter. If the numbers differ, look at the page again: never change the count to fit the part.
+
 ## Values no code builds
 
 `tools/check` measures only what the codes in `codes.txt` build. The other rows of a design are read by `tools/row-check`, which runs on

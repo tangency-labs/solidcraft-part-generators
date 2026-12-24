@@ -14,4 +14,5 @@ PASS      top face edge angle within 20 to 42 degrees           spec       yes  
 GAP       dome height and width                                 spec scaled from the drawing  got          -           [S1 2019 US p.2395] never checked
 GAP       hexalobular recess diameter and outline               spec not printed  got          -           [S1 2019 US p.2395] diameter scaled, outline appearance; never checked
 GAP       thread helix and tip chamfer                          spec not sized  got          -           [S1 2019 US p.2395] not modeled; never checked
-12/12 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2394-2395] solid screws; only hex or hexalobular head sockets, which are not holes
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

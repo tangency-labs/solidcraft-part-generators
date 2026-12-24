@@ -1,0 +1,20 @@
+== CGR45T465H
+PASS      body count                                spec         1  got          1           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every expected body is present            spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      every body is closed                      spec       yes  got        yes           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail length                               spec       465  got   465.0000  +-0.005  [ordering code]
+PASS      WR                                        spec        45  got    45.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      HR                                        spec     39.85  got    39.8500  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail base datum                           spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail cylindrical surface count            spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail S thread hole count                  spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      S thread                                  spec        12  got    12.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E first (S thread)                        spec      22.5  got    22.5000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      E last (S thread)                         spec      22.5  got    22.5000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      P (S thread, worst step)                  spec       105  got   105.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      rail holes on the center line (S thread)  spec         0  got     0.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+PASS      tapped hole ends                          spec         5  got          5           [S145, G99TE24-2410 (2024), printed p.145]
+PASS      h thread depth from the base              spec        24  got    24.0000  +-0.005  [S145, G99TE24-2410 (2024), printed p.145]
+GAP       rail mass kg/m                            spec     11.51  got          -           [S145, G99TE24-2410 (2024), printed p.145] DECLARED GAP: the catalog states no density
+PASS      number of holes, counted on the page      spec         5  got          5           [S144 p.144] rail alone: 5 mounting holes, (length - 2 x end distance) / pitch + 1; counterbored (R) or blind tapped from below (T)
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

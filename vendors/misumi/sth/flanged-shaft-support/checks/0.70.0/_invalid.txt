@@ -1,0 +1,37 @@
+SSTHRN10	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHRN12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHRN13	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHRNL12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHSN10	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHSN12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+SSTHSN13	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHRBNL12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHRNL12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHSBNL12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+STHSNL12	d1-gap: p.296 prints a blank merged d1 cell for thick sizes 10, 12, and 13; mounting hole geometry cannot be modeled (S296; data/conflicts.csv)
+E-STHRB6	not sold on MISUMI US (2019 US catalog); US standard code: STHRB6
+STHRL50	long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)
+STHRB7	size not listed in 2019 US p.294
+STHWRB10	valid type, not modeled
+ATHR3	type/size not available in 2019 US p.294 Available Types table
+ATHR8M	6061 aluminum not available for 8M or 10M (US p.294)
+STHRB12-MB-MB	ordering rule: only one MB accessory alteration is available (US p.295)
+STHRBT3	tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)
+STHRNA13	type/size not available in 2019 US p.296 Available Types table; aluminum only starred *2 sizes; long sleeve only *1 sizes
+STHRBN8M	size not listed in 2019 US p.296
+SSTHSNL12	type/size not available in 2019 US p.296 Available Types table
+STHR-20	STHR-20: did you mean STHR20?
+STHR-20-MB	STHR-20-MB: did you mean STHR20-MB?
+STHS-20	STHS-20: did you mean STHS20?
+STHRBN-15	STHRBN-15: did you mean STHRBN15?
+STHSBN-15	STHSBN-15: did you mean STHSBN15?
+STHR-7	size not listed in 2019 US p.294
+ATHS8M	6061 aluminum not available for 8M or 10M (US p.294)
+STHSBL50	long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)
+STHRBNL8	long sleeve only for starred sizes 12, 16, 20, 25, 30, 35, 40, 50 (US p.296)
+STHSNL8	long sleeve only for starred sizes 12, 16, 20, 25, 30, 35, 40, 50 (US p.296)
+STHRBN15-MB-MB	ordering rule: only one MB accessory alteration is available (US p.297)
+STHRB12T	ordering rule: type followed by catalog size; alterations not modeled
+STHRBK12	valid type, not modeled
+SSTHRB12	unknown shaft-support type
+C-STHRB12	not sold on MISUMI US (2019 US catalog)

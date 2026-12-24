@@ -13,4 +13,5 @@ PASS      chamfer depth in the hole, top face     spec       yes  got        yes
 PASS      outer diameter on the bottom face       spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      hole on the bottom face                 spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      chamfer depth in the hole, bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
-14/14 passed
+PASS      number of holes, counted on the page    spec         1  got          1           [S1 p.2310] closed washer: the bore; a keyway is part of the bore, flats are outside
+15/15 passed

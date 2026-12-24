@@ -1,0 +1,32 @@
+== HFBRB
+PASS      closed bodies                              spec   Bracket  got    Bracket           [S1 2019 US p.2560]
+PASS      Bracket: lowest x                          spec       -35  got   -35.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest x                         spec        35  got    35.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: lowest y                          spec       -13  got   -13.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest y                         spec        17  got    17.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: lowest z                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: highest z                         spec        29  got    29.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Bracket: left mounting hole                spec       yes  got        yes           [S1 2019 US p.2560] radius 3.2 along z at -25.5, 0
+PASS      Bracket: right mounting hole               spec       yes  got        yes           [S1 2019 US p.2560] radius 3.2 along z at 25.5, 0
+PASS      Bracket: pin                               spec       yes  got        yes           [S1 2019 US p.2560] radius 3 along y at 0, 20
+PASS      Bracket: top of the walls                  spec       yes  got        yes           [S1 2019 US p.2560] radius 9 along y at 0, 20
+PASS      Bracket: screw head                        spec       yes  got        yes           [S1 2019 US p.2560] radius 6.5 along y at 0, 20
+PASS      Bracket: no other round face               spec         0  got          0           [S1 2019 US p.2560]
+PASS      Bracket: outer face of the head-side wall  spec       yes  got        yes           [S1 2019 US p.2560] y = -9
+PASS      Bracket: inner face of the head-side wall  spec       yes  got        yes           [S1 2019 US p.2560] y = -6.5
+PASS      Bracket: inner face of the nut-side wall   spec       yes  got        yes           [S1 2019 US p.2560] y = 6.5
+PASS      Bracket: outer face of the nut-side wall   spec       yes  got        yes           [S1 2019 US p.2560] y = 9
+PASS      Bracket: head-side spacer                  spec       yes  got        yes           [S1 2019 US p.2560] y = -3.5
+PASS      Bracket: nut-side spacer                   spec       yes  got        yes           [S1 2019 US p.2560] y = 3.5
+PASS      Bracket: under the nut                     spec       yes  got        yes           [S1 2019 US p.2560] y = 11.5
+PASS      Bracket: face of the screw head            spec       yes  got        yes           [S1 2019 US p.2560] y = -13
+PASS      Bracket: end of the pin                    spec       yes  got        yes           [S1 2019 US p.2560] y = 17
+PASS      Bracket: mounting face                     spec       yes  got        yes           [S1 2019 US p.2560] z = 0
+PASS      Bracket: top of the plate                  spec       yes  got        yes           [S1 2019 US p.2560] z = 2.5
+PASS      Bracket: left side of the screw slot       spec       yes  got        yes           [S1 2019 US p.2560] x = -0.6
+PASS      Bracket: right side of the screw slot      spec       yes  got        yes           [S1 2019 US p.2560] x = 0.6
+GAP       Bracket: spacer diameter                   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Bracket: washer diameter                   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Bracket: nut height and screw slot depth   spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+PASS      number of holes, counted on the page       spec         2  got          2           [S1 p.2560] two mounting holes in the base; the holes in the side walls are filled by the slotted pin screw
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

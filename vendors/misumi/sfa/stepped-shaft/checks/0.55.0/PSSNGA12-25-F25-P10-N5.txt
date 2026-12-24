@@ -26,4 +26,5 @@ PASS      volume                                  spec      4618  got  4617.7485
 GAP       D f8 upper limit                        spec     11.98  got    12.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       D f8 lower limit                        spec     11.96  got    12.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       end chamfer C, at most                  spec       0.5  got          -           [S254 US p.254] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
-17/17 passed, 10 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page    spec         1  got          -           [S254 p.254] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 11 declared gaps (GAP rows: shown, not counted)

@@ -40,4 +40,5 @@ PASS      right pedestal screw countersink, underside      spec       yes  got  
 PASS      right pedestal screw hole, top                   spec       yes  got        yes           [S1 2019 US p.3241]
 PASS      right pedestal mounting countersink, top         spec       yes  got        yes           [S1 2019 US p.3241] countersink angle not printed
 PASS      right pedestal mounting hole, underside          spec       yes  got        yes           [S1 2019 US p.3241]
-40/40 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page             spec         6  got          -           [S1 p.3241] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+40/40 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -39,4 +39,5 @@ GAP       surface roughness, unmarked faces     spec     25 um  got          -  
 PASS      inserted closed bodies                spec         2  got          2           [US334 2019 US p.334]
 PASS      slit walls clamp side                 spec       yes  got        yes           [US334 2019 US p.334]
 PASS      slit walls relief side                spec       yes  got        yes           [US334 2019 US p.334]
-37/37 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page  spec         4  got          4           [US334 p.334] two clamp screws each counted as clearance side and tapped side; the shaft bore is cut into two half rings, neither more than half way around
+38/38 passed, 3 declared gaps (GAP rows: shown, not counted)

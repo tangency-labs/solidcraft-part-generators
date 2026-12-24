@@ -13,4 +13,5 @@ PASS      one thread                                          spec         1  go
 PASS      M8 stud on the +X side                              spec       yes  got        yes           [S1 2019 US p.3220]
 PASS      M8 thread from x                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.3220]
 PASS      M8 thread to x                                      spec        25  got    25.0000  +-0.002  [S1 2019 US p.3220]
-14/14 passed
+PASS      number of holes, counted on the page                spec         0  got          0           [S1 p.3220-3221] molded knob with an embedded stud, no hole
+15/15 passed

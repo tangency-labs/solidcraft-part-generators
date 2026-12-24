@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,25 +45,25 @@ Sources hash: `sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 435 of 435 dimension rows match, over 14 codes.
+   - SolidCraft 0.70.0: 449 of 449 dimension rows match, over 14 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CPF16-3-4` | - | 29/29 | `checks/0.69.1/CPF16-3-4.txt` |
-   | `CPF16-3-8` | - | 30/30 | `checks/0.69.1/CPF16-3-8.txt` |
-   | `CPF16-4-6` | - | 30/30 | `checks/0.69.1/CPF16-4-6.txt` |
-   | `CPF16-5-8` | - | 31/31 | `checks/0.69.1/CPF16-5-8.txt` |
-   | `CPF16-6.35-8` | - | 31/31 | `checks/0.69.1/CPF16-6.35-8.txt` |
-   | `CPF16-LDC3.5-RDC4.1` | - | 30/30 | `checks/0.69.1/CPF16-LDC3.5-RDC4.1.txt` |
-   | `CPF20-5-5` | - | 31/31 | `checks/0.69.1/CPF20-5-5.txt` |
-   | `CPF20-10-10` | - | 31/31 | `checks/0.69.1/CPF20-10-10.txt` |
-   | `CPF20-6.35-8` | - | 31/31 | `checks/0.69.1/CPF20-6.35-8.txt` |
-   | `CPF25-6-12` | - | 31/31 | `checks/0.69.1/CPF25-6-12.txt` |
-   | `CPF25-LDC7.6-RDC9.1` | - | 31/31 | `checks/0.69.1/CPF25-LDC7.6-RDC9.1.txt` |
-   | `CPF32-8-8` | - | 33/33 | `checks/0.69.1/CPF32-8-8.txt` |
-   | `CPF32-12-14` | - | 33/33 | `checks/0.69.1/CPF32-12-14.txt` |
-   | `CPF32-8-RDC13.5` | - | 33/33 | `checks/0.69.1/CPF32-8-RDC13.5.txt` |
+   | `CPF16-3-4` | - | 30/30 | `checks/0.70.0/CPF16-3-4.txt` |
+   | `CPF16-3-8` | - | 31/31 | `checks/0.70.0/CPF16-3-8.txt` |
+   | `CPF16-4-6` | - | 31/31 | `checks/0.70.0/CPF16-4-6.txt` |
+   | `CPF16-5-8` | - | 32/32 | `checks/0.70.0/CPF16-5-8.txt` |
+   | `CPF16-6.35-8` | - | 32/32 | `checks/0.70.0/CPF16-6.35-8.txt` |
+   | `CPF16-LDC3.5-RDC4.1` | - | 31/31 | `checks/0.70.0/CPF16-LDC3.5-RDC4.1.txt` |
+   | `CPF20-5-5` | - | 32/32 | `checks/0.70.0/CPF20-5-5.txt` |
+   | `CPF20-10-10` | - | 32/32 | `checks/0.70.0/CPF20-10-10.txt` |
+   | `CPF20-6.35-8` | - | 32/32 | `checks/0.70.0/CPF20-6.35-8.txt` |
+   | `CPF25-6-12` | - | 32/32 | `checks/0.70.0/CPF25-6-12.txt` |
+   | `CPF25-LDC7.6-RDC9.1` | - | 32/32 | `checks/0.70.0/CPF25-LDC7.6-RDC9.1.txt` |
+   | `CPF32-8-8` | - | 34/34 | `checks/0.70.0/CPF32-8-8.txt` |
+   | `CPF32-12-14` | - | 34/34 | `checks/0.70.0/CPF32-12-14.txt` |
+   | `CPF32-8-RDC13.5` | - | 34/34 | `checks/0.70.0/CPF32-8-RDC13.5.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 

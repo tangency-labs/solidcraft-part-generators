@@ -20,4 +20,5 @@ PASS      one tapped hole                                 spec         1  got   
 PASS      M4 thread                                       spec       yes  got        yes           [S1 2019 US p.1480]
 PASS      thread ends at the hub surface (+Y)             spec         8  got     7.9999  +-0.5    [S1 2019 US p.1480]
 PASS      thread starts at the bore or keyway             spec       5.4  got     5.3999  +-0.5    [S1 2019 US p.1480]
-20/20 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page            spec         2  got          -           [S1 p.1480] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

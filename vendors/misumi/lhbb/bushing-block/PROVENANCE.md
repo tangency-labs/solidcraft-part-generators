@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -55,64 +55,64 @@ Sources hash: `sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 4707 of 4707 dimension rows match, over 53 codes.
+   - SolidCraft 0.70.0: 4760 of 4760 dimension rows match, over 53 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `LHBBW6` | - | 87/87 | `checks/0.69.1/LHBBW6.txt` |
-   | `LHBBW8` | - | 87/87 | `checks/0.69.1/LHBBW8.txt` |
-   | `LHBBW10` | - | 87/87 | `checks/0.69.1/LHBBW10.txt` |
-   | `LHBBW12` | - | 87/87 | `checks/0.69.1/LHBBW12.txt` |
-   | `LHBBW13` | - | 87/87 | `checks/0.69.1/LHBBW13.txt` |
-   | `LHBBW16` | - | 87/87 | `checks/0.69.1/LHBBW16.txt` |
-   | `LHBBW20` | - | 87/87 | `checks/0.69.1/LHBBW20.txt` |
-   | `LHBBW25` | - | 87/87 | `checks/0.69.1/LHBBW25.txt` |
-   | `LHBBW30` | - | 87/87 | `checks/0.69.1/LHBBW30.txt` |
-   | `LHBBW35` | - | 87/87 | `checks/0.69.1/LHBBW35.txt` |
-   | `LHBBW40` | - | 87/87 | `checks/0.69.1/LHBBW40.txt` |
-   | `LHBBW50` | - | 87/87 | `checks/0.69.1/LHBBW50.txt` |
-   | `LHBBWF6` | - | 87/87 | `checks/0.69.1/LHBBWF6.txt` |
-   | `LHBBWF8` | - | 87/87 | `checks/0.69.1/LHBBWF8.txt` |
-   | `LHBBWF10` | - | 87/87 | `checks/0.69.1/LHBBWF10.txt` |
-   | `LHBBWF12` | - | 87/87 | `checks/0.69.1/LHBBWF12.txt` |
-   | `LHBBWF13` | - | 87/87 | `checks/0.69.1/LHBBWF13.txt` |
-   | `LHBBWF16` | - | 87/87 | `checks/0.69.1/LHBBWF16.txt` |
-   | `LHBBWF20` | - | 87/87 | `checks/0.69.1/LHBBWF20.txt` |
-   | `LHBBWF25` | - | 87/87 | `checks/0.69.1/LHBBWF25.txt` |
-   | `LHBBWF30` | - | 87/87 | `checks/0.69.1/LHBBWF30.txt` |
-   | `SLHBBW6` | - | 87/87 | `checks/0.69.1/SLHBBW6.txt` |
-   | `SLHBBW8` | - | 87/87 | `checks/0.69.1/SLHBBW8.txt` |
-   | `SLHBBW10` | - | 87/87 | `checks/0.69.1/SLHBBW10.txt` |
-   | `SLHBBW12` | - | 87/87 | `checks/0.69.1/SLHBBW12.txt` |
-   | `SLHBBW13` | - | 87/87 | `checks/0.69.1/SLHBBW13.txt` |
-   | `SLHBBW16` | - | 87/87 | `checks/0.69.1/SLHBBW16.txt` |
-   | `SLHBBW20` | - | 87/87 | `checks/0.69.1/SLHBBW20.txt` |
-   | `SLHBBW25` | - | 87/87 | `checks/0.69.1/SLHBBW25.txt` |
-   | `SLHBBW30` | - | 87/87 | `checks/0.69.1/SLHBBW30.txt` |
-   | `SLHBBWF6` | - | 87/87 | `checks/0.69.1/SLHBBWF6.txt` |
-   | `SLHBBWF8` | - | 87/87 | `checks/0.69.1/SLHBBWF8.txt` |
-   | `SLHBBWF10` | - | 87/87 | `checks/0.69.1/SLHBBWF10.txt` |
-   | `SLHBBWF12` | - | 87/87 | `checks/0.69.1/SLHBBWF12.txt` |
-   | `SLHBBWF13` | - | 87/87 | `checks/0.69.1/SLHBBWF13.txt` |
-   | `SLHBBWF16` | - | 87/87 | `checks/0.69.1/SLHBBWF16.txt` |
-   | `SLHBBWF20` | - | 87/87 | `checks/0.69.1/SLHBBWF20.txt` |
-   | `SLHBBWF25` | - | 87/87 | `checks/0.69.1/SLHBBWF25.txt` |
-   | `SLHBBWF30` | - | 87/87 | `checks/0.69.1/SLHBBWF30.txt` |
-   | `LHBBS16` | - | 87/87 | `checks/0.69.1/LHBBS16.txt` |
-   | `LHBBS20` | - | 87/87 | `checks/0.69.1/LHBBS20.txt` |
-   | `LHBBS25` | - | 87/87 | `checks/0.69.1/LHBBS25.txt` |
-   | `LHBBS30` | - | 87/87 | `checks/0.69.1/LHBBS30.txt` |
-   | `LHBBL10` | - | 99/99 | `checks/0.69.1/LHBBL10.txt` |
-   | `LHBBL12` | - | 99/99 | `checks/0.69.1/LHBBL12.txt` |
-   | `LHBBL13` | - | 99/99 | `checks/0.69.1/LHBBL13.txt` |
-   | `LHBBL16` | - | 99/99 | `checks/0.69.1/LHBBL16.txt` |
-   | `LHBBL20` | - | 99/99 | `checks/0.69.1/LHBBL20.txt` |
-   | `LHBBL25` | - | 99/99 | `checks/0.69.1/LHBBL25.txt` |
-   | `LHBBL30` | - | 99/99 | `checks/0.69.1/LHBBL30.txt` |
-   | `LHBBW12L` | - | 87/87 | `checks/0.69.1/LHBBW12L.txt` |
-   | `LHBBW16G` | - | 87/87 | `checks/0.69.1/LHBBW16G.txt` |
-   | `LHBBL20H` | - | 99/99 | `checks/0.69.1/LHBBL20H.txt` |
+   | `LHBBW6` | - | 88/88 | `checks/0.70.0/LHBBW6.txt` |
+   | `LHBBW8` | - | 88/88 | `checks/0.70.0/LHBBW8.txt` |
+   | `LHBBW10` | - | 88/88 | `checks/0.70.0/LHBBW10.txt` |
+   | `LHBBW12` | - | 88/88 | `checks/0.70.0/LHBBW12.txt` |
+   | `LHBBW13` | - | 88/88 | `checks/0.70.0/LHBBW13.txt` |
+   | `LHBBW16` | - | 88/88 | `checks/0.70.0/LHBBW16.txt` |
+   | `LHBBW20` | - | 88/88 | `checks/0.70.0/LHBBW20.txt` |
+   | `LHBBW25` | - | 88/88 | `checks/0.70.0/LHBBW25.txt` |
+   | `LHBBW30` | - | 88/88 | `checks/0.70.0/LHBBW30.txt` |
+   | `LHBBW35` | - | 88/88 | `checks/0.70.0/LHBBW35.txt` |
+   | `LHBBW40` | - | 88/88 | `checks/0.70.0/LHBBW40.txt` |
+   | `LHBBW50` | - | 88/88 | `checks/0.70.0/LHBBW50.txt` |
+   | `LHBBWF6` | - | 88/88 | `checks/0.70.0/LHBBWF6.txt` |
+   | `LHBBWF8` | - | 88/88 | `checks/0.70.0/LHBBWF8.txt` |
+   | `LHBBWF10` | - | 88/88 | `checks/0.70.0/LHBBWF10.txt` |
+   | `LHBBWF12` | - | 88/88 | `checks/0.70.0/LHBBWF12.txt` |
+   | `LHBBWF13` | - | 88/88 | `checks/0.70.0/LHBBWF13.txt` |
+   | `LHBBWF16` | - | 88/88 | `checks/0.70.0/LHBBWF16.txt` |
+   | `LHBBWF20` | - | 88/88 | `checks/0.70.0/LHBBWF20.txt` |
+   | `LHBBWF25` | - | 88/88 | `checks/0.70.0/LHBBWF25.txt` |
+   | `LHBBWF30` | - | 88/88 | `checks/0.70.0/LHBBWF30.txt` |
+   | `SLHBBW6` | - | 88/88 | `checks/0.70.0/SLHBBW6.txt` |
+   | `SLHBBW8` | - | 88/88 | `checks/0.70.0/SLHBBW8.txt` |
+   | `SLHBBW10` | - | 88/88 | `checks/0.70.0/SLHBBW10.txt` |
+   | `SLHBBW12` | - | 88/88 | `checks/0.70.0/SLHBBW12.txt` |
+   | `SLHBBW13` | - | 88/88 | `checks/0.70.0/SLHBBW13.txt` |
+   | `SLHBBW16` | - | 88/88 | `checks/0.70.0/SLHBBW16.txt` |
+   | `SLHBBW20` | - | 88/88 | `checks/0.70.0/SLHBBW20.txt` |
+   | `SLHBBW25` | - | 88/88 | `checks/0.70.0/SLHBBW25.txt` |
+   | `SLHBBW30` | - | 88/88 | `checks/0.70.0/SLHBBW30.txt` |
+   | `SLHBBWF6` | - | 88/88 | `checks/0.70.0/SLHBBWF6.txt` |
+   | `SLHBBWF8` | - | 88/88 | `checks/0.70.0/SLHBBWF8.txt` |
+   | `SLHBBWF10` | - | 88/88 | `checks/0.70.0/SLHBBWF10.txt` |
+   | `SLHBBWF12` | - | 88/88 | `checks/0.70.0/SLHBBWF12.txt` |
+   | `SLHBBWF13` | - | 88/88 | `checks/0.70.0/SLHBBWF13.txt` |
+   | `SLHBBWF16` | - | 88/88 | `checks/0.70.0/SLHBBWF16.txt` |
+   | `SLHBBWF20` | - | 88/88 | `checks/0.70.0/SLHBBWF20.txt` |
+   | `SLHBBWF25` | - | 88/88 | `checks/0.70.0/SLHBBWF25.txt` |
+   | `SLHBBWF30` | - | 88/88 | `checks/0.70.0/SLHBBWF30.txt` |
+   | `LHBBS16` | - | 88/88 | `checks/0.70.0/LHBBS16.txt` |
+   | `LHBBS20` | - | 88/88 | `checks/0.70.0/LHBBS20.txt` |
+   | `LHBBS25` | - | 88/88 | `checks/0.70.0/LHBBS25.txt` |
+   | `LHBBS30` | - | 88/88 | `checks/0.70.0/LHBBS30.txt` |
+   | `LHBBL10` | - | 100/100 | `checks/0.70.0/LHBBL10.txt` |
+   | `LHBBL12` | - | 100/100 | `checks/0.70.0/LHBBL12.txt` |
+   | `LHBBL13` | - | 100/100 | `checks/0.70.0/LHBBL13.txt` |
+   | `LHBBL16` | - | 100/100 | `checks/0.70.0/LHBBL16.txt` |
+   | `LHBBL20` | - | 100/100 | `checks/0.70.0/LHBBL20.txt` |
+   | `LHBBL25` | - | 100/100 | `checks/0.70.0/LHBBL25.txt` |
+   | `LHBBL30` | - | 100/100 | `checks/0.70.0/LHBBL30.txt` |
+   | `LHBBW12L` | - | 88/88 | `checks/0.70.0/LHBBW12L.txt` |
+   | `LHBBW16G` | - | 88/88 | `checks/0.70.0/LHBBW16G.txt` |
+   | `LHBBL20H` | - | 100/100 | `checks/0.70.0/LHBBL20H.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 

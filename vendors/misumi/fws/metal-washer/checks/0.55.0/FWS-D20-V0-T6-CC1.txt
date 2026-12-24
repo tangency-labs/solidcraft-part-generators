@@ -11,4 +11,5 @@ PASS      outer diameter on the top face                 spec       yes  got    
 PASS      chamfer depth on the outer diameter, top face  spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      outer diameter on the bottom face              spec       yes  got        yes           [S1 2019 US p.2310]
 PASS      no hole                                        spec       yes  got        yes           [S1 2019 US p.2310] V0 is no hole machining
-12/12 passed
+GAP       number of holes, counted on the page           spec         0  got          -           [S1 p.2310] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -23,4 +23,5 @@ PASS      counterbore hole 2: d1 from the floor to the back face              sp
 PASS      counterbore hole 2: d2 from the front face, Z1 deep                 spec [0.0, 3.5]  got [-0.0, 3.5]           [S1504 2019 US p.1505]
 PASS      counterbore hole 3: d1 from the floor to the back face              spec [3.5, 10.0]  got [3.5, 10.0]           [S1504 2019 US p.1505] x = 429.755, z = h/2
 PASS      counterbore hole 3: d2 from the front face, Z1 deep                 spec [0.0, 3.5]  got [-0.0, 3.5]           [S1504 2019 US p.1505]
-23/23 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                spec         3  got          -           [S1504 p.1505] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

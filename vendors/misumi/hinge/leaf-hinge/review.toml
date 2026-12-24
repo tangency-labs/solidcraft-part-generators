@@ -55,3 +55,38 @@ note = "Seen as drawn parts below the lower knuckle and a pin above it, with no 
 id = 10
 verdict = "agree"
 note = "Materials, finishes, bushings, loads and masses as printed. The page offers SHHPSZ6-SET as its example and also says SET is not available for No.5, 6 and 8; the code is refused either way."
+
+[[holes]]
+codes = "SHPSNA[568]"
+holes = 6
+source = "S1"
+page = "2940"
+note = "two round screw holes in one leaf plus four knuckle bores filled by the pin; the other leaf has slots"
+
+[[holes]]
+codes = "SHHPSZ(6|8|8-45)"
+holes = 7
+source = "S1"
+page = "2940"
+note = "two countersunk screw holes in each leaf plus three knuckle bores filled by the shaft"
+
+[[holes]]
+codes = "HHPN[LR][568]"
+holes = 5
+source = "S1"
+page = "2941"
+note = "two countersunk screw holes in each leaf plus the pin socket bore of one knuckle; the pin is one solid with the other half"
+
+[[holes]]
+codes = "HHPN[LR]K(-[BS])?(5-25|6|8|8-45)"
+holes = 5
+source = "S1"
+page = "2941"
+note = "two counterbored screw holes in each leaf plus the pin socket bore of one knuckle; the pin is one solid with the other half"
+
+[[holes]]
+codes = "HHPND[LR]K(6|8|845)-[56]"
+holes = 5
+source = "S1"
+page = "2941"
+note = "two counterbored screw holes in each leaf plus the pin socket bore of one knuckle; the pin is one solid with the other half"

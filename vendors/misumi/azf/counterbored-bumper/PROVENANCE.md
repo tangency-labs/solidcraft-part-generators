@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -57,102 +57,102 @@ Sources hash: `sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a4
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1296 of 1296 dimension rows match, over 91 codes.
+   - SolidCraft 0.70.0: 1387 of 1387 dimension rows match, over 91 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AZFS-D22-V5-H10-G10-L38-N` | - | 14/14 | `checks/0.69.1/AZFS-D22-V5-H10-G10-L38-N.txt` |
-   | `ZVULFH-D22-V5-H10-G10-L38` | - | 14/14 | `checks/0.69.1/ZVULFH-D22-V5-H10-G10-L38.txt` |
-   | `AZC4A` | - | 15/15 | `checks/0.69.1/AZC4A.txt` |
-   | `AZFS-D8-V2-H3-G3-L6-N` | - | 14/14 | `checks/0.69.1/AZFS-D8-V2-H3-G3-L6-N.txt` |
-   | `AZFH-D15-V10-H5-G11-L6-B` | - | 14/14 | `checks/0.69.1/AZFH-D15-V10-H5-G11-L6-B.txt` |
-   | `AZFM-D11-V2-H49-G5-L80-N` | - | 14/14 | `checks/0.69.1/AZFM-D11-V2-H49-G5-L80-N.txt` |
-   | `AZFL-D11-V2-H50-G7-L80-B` | - | 14/14 | `checks/0.69.1/AZFL-D11-V2-H50-G7-L80-B.txt` |
-   | `AZFY-D15-V3-H79-G4-L80-N` | - | 14/14 | `checks/0.69.1/AZFY-D15-V3-H79-G4-L80-N.txt` |
-   | `AZFHE-D10-V3-H4-G4-L80` | - | 14/14 | `checks/0.69.1/AZFHE-D10-V3-H4-G4-L80.txt` |
-   | `AZFME-D16-V2-H3-G3-L6` | - | 14/14 | `checks/0.69.1/AZFME-D16-V2-H3-G3-L6.txt` |
-   | `AZFLE-D30-V16-H5-G26-L6` | - | 14/14 | `checks/0.69.1/AZFLE-D30-V16-H5-G26-L6.txt` |
-   | `AZFAN-D23-V2-H49-G17-L80` | - | 14/14 | `checks/0.69.1/AZFAN-D23-V2-H49-G17-L80.txt` |
-   | `AZAH-D23-V2-H50-G19-L80-B` | - | 14/14 | `checks/0.69.1/AZAH-D23-V2-H50-G19-L80-B.txt` |
-   | `AZAM-D30-V3-H79-G4-L80-N` | - | 14/14 | `checks/0.69.1/AZAM-D30-V3-H79-G4-L80-N.txt` |
-   | `AZEFH-D16-V3-H4-G10-L80` | - | 14/14 | `checks/0.69.1/AZEFH-D16-V3-H4-G10-L80.txt` |
-   | `AZEFM-D31-V5-H5-G6-L10` | - | 14/14 | `checks/0.69.1/AZEFM-D31-V5-H5-G6-L10.txt` |
-   | `AZFHH-D45-V25-H9-G41-L10` | - | 14/14 | `checks/0.69.1/AZFHH-D45-V25-H9-G41-L10.txt` |
-   | `AZFS-D38-V5-H119-G32-L150-N` | - | 14/14 | `checks/0.69.1/AZFS-D38-V5-H119-G32-L150-N.txt` |
-   | `AZFH-D38-V5-H120-G34-L150-B` | - | 14/14 | `checks/0.69.1/AZFH-D38-V5-H120-G34-L150-B.txt` |
-   | `AZFM-D45-V6-H149-G7-L150-N` | - | 14/14 | `checks/0.69.1/AZFM-D45-V6-H149-G7-L150-N.txt` |
-   | `AZFL-D31-V6-H6-G25-L150-B` | - | 14/14 | `checks/0.69.1/AZFL-D31-V6-H6-G25-L150-B.txt` |
-   | `AZFY-D46-V5-H5-G6-L25-N` | - | 14/14 | `checks/0.69.1/AZFY-D46-V5-H5-G6-L25-N.txt` |
-   | `AZFHE-D60-V30-H24-G56-L25` | - | 14/14 | `checks/0.69.1/AZFHE-D60-V30-H24-G56-L25.txt` |
-   | `AZFME-D53-V5-H119-G47-L150` | - | 14/14 | `checks/0.69.1/AZFME-D53-V5-H119-G47-L150.txt` |
-   | `AZFLE-D53-V5-H120-G49-L150` | - | 14/14 | `checks/0.69.1/AZFLE-D53-V5-H120-G49-L150.txt` |
-   | `AZFAN-D60-V6-H149-G7-L150` | - | 14/14 | `checks/0.69.1/AZFAN-D60-V6-H149-G7-L150.txt` |
-   | `AZAH-D46-V6-H6-G40-L150-B` | - | 14/14 | `checks/0.69.1/AZAH-D46-V6-H6-G40-L150-B.txt` |
-   | `AZAM-D61-V5-H5-G6-L25-N` | - | 14/14 | `checks/0.69.1/AZAM-D61-V5-H5-G6-L25-N.txt` |
-   | `AZEFH-D80-V70-H24-G76-L25` | - | 14/14 | `checks/0.69.1/AZEFH-D80-V70-H24-G76-L25.txt` |
-   | `AZEFM-D70-V5-H169-G64-L200` | - | 14/14 | `checks/0.69.1/AZEFM-D70-V5-H169-G64-L200.txt` |
-   | `AZFHH-D70-V5-H170-G66-L200` | - | 14/14 | `checks/0.69.1/AZFHH-D70-V5-H170-G66-L200.txt` |
-   | `AZFS-D80-V6-H199-G7-L200-N` | - | 14/14 | `checks/0.69.1/AZFS-D80-V6-H199-G7-L200-N.txt` |
-   | `AZFH-D61-V6-H6-G55-L200-B` | - | 14/14 | `checks/0.69.1/AZFH-D61-V6-H6-G55-L200-B.txt` |
-   | `AZFM-D85-V5-H5-G6-L25-N` | - | 14/14 | `checks/0.69.1/AZFM-D85-V5-H5-G6-L25-N.txt` |
-   | `AZFL-D100-V70-H24-G90-L25-B` | - | 14/14 | `checks/0.69.1/AZFL-D100-V70-H24-G90-L25-B.txt` |
-   | `AZFY-D90-V5-H169-G84-L200-N` | - | 14/14 | `checks/0.69.1/AZFY-D90-V5-H169-G84-L200-N.txt` |
-   | `AZFHE-D90-V5-H170-G86-L200` | - | 14/14 | `checks/0.69.1/AZFHE-D90-V5-H170-G86-L200.txt` |
-   | `AZFME-D100-V6-H199-G7-L200` | - | 14/14 | `checks/0.69.1/AZFME-D100-V6-H199-G7-L200.txt` |
-   | `AZFLE-D85-V6-H6-G79-L200` | - | 14/14 | `checks/0.69.1/AZFLE-D85-V6-H6-G79-L200.txt` |
-   | `AZFS-D24-V5-H8-G14-L40-N` | - | 14/14 | `checks/0.69.1/AZFS-D24-V5-H8-G14-L40-N.txt` |
-   | `AZFS-D24-V5-H8-G14-L40-B` | - | 14/14 | `checks/0.69.1/AZFS-D24-V5-H8-G14-L40-B.txt` |
-   | `AZFH-D25-V6-H9-G15-L41-N` | - | 14/14 | `checks/0.69.1/AZFH-D25-V6-H9-G15-L41-N.txt` |
-   | `AZFH-D25-V6-H9-G15-L41-B` | - | 14/14 | `checks/0.69.1/AZFH-D25-V6-H9-G15-L41-B.txt` |
-   | `AZFM-D26-V7-H10-G16-L42-N` | - | 14/14 | `checks/0.69.1/AZFM-D26-V7-H10-G16-L42-N.txt` |
-   | `AZFM-D26-V7-H10-G16-L42-B` | - | 14/14 | `checks/0.69.1/AZFM-D26-V7-H10-G16-L42-B.txt` |
-   | `AZFL-D27-V8-H11-G17-L43-N` | - | 14/14 | `checks/0.69.1/AZFL-D27-V8-H11-G17-L43-N.txt` |
-   | `AZFL-D27-V8-H11-G17-L43-B` | - | 14/14 | `checks/0.69.1/AZFL-D27-V8-H11-G17-L43-B.txt` |
-   | `AZFY-D28-V9-H12-G14-L44-N` | - | 14/14 | `checks/0.69.1/AZFY-D28-V9-H12-G14-L44-N.txt` |
-   | `AZFY-D28-V9-H12-G14-L44-B` | - | 14/14 | `checks/0.69.1/AZFY-D28-V9-H12-G14-L44-B.txt` |
-   | `AZFHE-D29-V5-H13-G15-L45` | - | 14/14 | `checks/0.69.1/AZFHE-D29-V5-H13-G15-L45.txt` |
-   | `AZFME-D30-V6-H14-G16-L46` | - | 14/14 | `checks/0.69.1/AZFME-D30-V6-H14-G16-L46.txt` |
-   | `AZFLE-D31-V7-H15-G17-L47` | - | 14/14 | `checks/0.69.1/AZFLE-D31-V7-H15-G17-L47.txt` |
-   | `AZFAN-D32-V8-H16-G14-L48` | - | 14/14 | `checks/0.69.1/AZFAN-D32-V8-H16-G14-L48.txt` |
-   | `AZAH-D33-V9-H17-G15-L40-N` | - | 14/14 | `checks/0.69.1/AZAH-D33-V9-H17-G15-L40-N.txt` |
-   | `AZAH-D33-V9-H17-G15-L40-B` | - | 14/14 | `checks/0.69.1/AZAH-D33-V9-H17-G15-L40-B.txt` |
-   | `AZAM-D34-V5-H18-G16-L41-N` | - | 14/14 | `checks/0.69.1/AZAM-D34-V5-H18-G16-L41-N.txt` |
-   | `AZAM-D34-V5-H18-G16-L41-B` | - | 14/14 | `checks/0.69.1/AZAM-D34-V5-H18-G16-L41-B.txt` |
-   | `ZVULFH-D35-V6-H19-G17-L42` | - | 14/14 | `checks/0.69.1/ZVULFH-D35-V6-H19-G17-L42.txt` |
-   | `ZVULFM-D36-V7-H20-G14-L43` | - | 14/14 | `checks/0.69.1/ZVULFM-D36-V7-H20-G14-L43.txt` |
-   | `AZEFH-D37-V8-H21-G15-L44` | - | 14/14 | `checks/0.69.1/AZEFH-D37-V8-H21-G15-L44.txt` |
-   | `AZEFM-D38-V9-H22-G16-L45` | - | 14/14 | `checks/0.69.1/AZEFM-D38-V9-H22-G16-L45.txt` |
-   | `AZFHH-D39-V5-H23-G17-L46` | - | 14/14 | `checks/0.69.1/AZFHH-D39-V5-H23-G17-L46.txt` |
-   | `AZFM-D40-V10-H15-G22-L60-N` | - | 14/14 | `checks/0.69.1/AZFM-D40-V10-H15-G22-L60-N.txt` |
-   | `AZFM-D40-V10-H45-G22-L60-N` | - | 14/14 | `checks/0.69.1/AZFM-D40-V10-H45-G22-L60-N.txt` |
-   | `AZFH-D30-V6-H10-G26-L40-B` | - | 14/14 | `checks/0.69.1/AZFH-D30-V6-H10-G26-L40-B.txt` |
-   | `AZFH-D30-V6-H9-G24-L40-B` | - | 14/14 | `checks/0.69.1/AZFH-D30-V6-H9-G24-L40-B.txt` |
-   | `AZFL-D16-V2-H50-G10-L80-N` | - | 14/14 | `checks/0.69.1/AZFL-D16-V2-H50-G10-L80-N.txt` |
-   | `AZFL-D16-V3-H51-G10-L80-N` | - | 14/14 | `checks/0.69.1/AZFL-D16-V3-H51-G10-L80-N.txt` |
-   | `ZVULFM-D80-V70-H20-G76-L50` | - | 14/14 | `checks/0.69.1/ZVULFM-D80-V70-H20-G76-L50.txt` |
-   | `AZAM-D100-V70-H100-G90-L130-B` | - | 14/14 | `checks/0.69.1/AZAM-D100-V70-H100-G90-L130-B.txt` |
-   | `AZC3` | - | 15/15 | `checks/0.69.1/AZC3.txt` |
-   | `AZC4` | - | 15/15 | `checks/0.69.1/AZC4.txt` |
-   | `AZC5` | - | 15/15 | `checks/0.69.1/AZC5.txt` |
-   | `AZC6` | - | 15/15 | `checks/0.69.1/AZC6.txt` |
-   | `AZC8` | - | 15/15 | `checks/0.69.1/AZC8.txt` |
-   | `AZC8A` | - | 15/15 | `checks/0.69.1/AZC8A.txt` |
-   | `AZC10` | - | 15/15 | `checks/0.69.1/AZC10.txt` |
-   | `AZM3` | - | 15/15 | `checks/0.69.1/AZM3.txt` |
-   | `AZM4` | - | 15/15 | `checks/0.69.1/AZM4.txt` |
-   | `AZM4A` | - | 15/15 | `checks/0.69.1/AZM4A.txt` |
-   | `AZM5` | - | 15/15 | `checks/0.69.1/AZM5.txt` |
-   | `AZM6` | - | 15/15 | `checks/0.69.1/AZM6.txt` |
-   | `AZM8` | - | 15/15 | `checks/0.69.1/AZM8.txt` |
-   | `AZM8A` | - | 15/15 | `checks/0.69.1/AZM8A.txt` |
-   | `AZS3` | - | 15/15 | `checks/0.69.1/AZS3.txt` |
-   | `AZS4` | - | 15/15 | `checks/0.69.1/AZS4.txt` |
-   | `AZS4A` | - | 15/15 | `checks/0.69.1/AZS4A.txt` |
-   | `AZS5` | - | 15/15 | `checks/0.69.1/AZS5.txt` |
-   | `AZS6` | - | 15/15 | `checks/0.69.1/AZS6.txt` |
-   | `AZS8` | - | 15/15 | `checks/0.69.1/AZS8.txt` |
-   | `AZS8A` | - | 15/15 | `checks/0.69.1/AZS8A.txt` |
+   | `AZFS-D22-V5-H10-G10-L38-N` | - | 15/15 | `checks/0.70.0/AZFS-D22-V5-H10-G10-L38-N.txt` |
+   | `ZVULFH-D22-V5-H10-G10-L38` | - | 15/15 | `checks/0.70.0/ZVULFH-D22-V5-H10-G10-L38.txt` |
+   | `AZC4A` | - | 16/16 | `checks/0.70.0/AZC4A.txt` |
+   | `AZFS-D8-V2-H3-G3-L6-N` | - | 15/15 | `checks/0.70.0/AZFS-D8-V2-H3-G3-L6-N.txt` |
+   | `AZFH-D15-V10-H5-G11-L6-B` | - | 15/15 | `checks/0.70.0/AZFH-D15-V10-H5-G11-L6-B.txt` |
+   | `AZFM-D11-V2-H49-G5-L80-N` | - | 15/15 | `checks/0.70.0/AZFM-D11-V2-H49-G5-L80-N.txt` |
+   | `AZFL-D11-V2-H50-G7-L80-B` | - | 15/15 | `checks/0.70.0/AZFL-D11-V2-H50-G7-L80-B.txt` |
+   | `AZFY-D15-V3-H79-G4-L80-N` | - | 15/15 | `checks/0.70.0/AZFY-D15-V3-H79-G4-L80-N.txt` |
+   | `AZFHE-D10-V3-H4-G4-L80` | - | 15/15 | `checks/0.70.0/AZFHE-D10-V3-H4-G4-L80.txt` |
+   | `AZFME-D16-V2-H3-G3-L6` | - | 15/15 | `checks/0.70.0/AZFME-D16-V2-H3-G3-L6.txt` |
+   | `AZFLE-D30-V16-H5-G26-L6` | - | 15/15 | `checks/0.70.0/AZFLE-D30-V16-H5-G26-L6.txt` |
+   | `AZFAN-D23-V2-H49-G17-L80` | - | 15/15 | `checks/0.70.0/AZFAN-D23-V2-H49-G17-L80.txt` |
+   | `AZAH-D23-V2-H50-G19-L80-B` | - | 15/15 | `checks/0.70.0/AZAH-D23-V2-H50-G19-L80-B.txt` |
+   | `AZAM-D30-V3-H79-G4-L80-N` | - | 15/15 | `checks/0.70.0/AZAM-D30-V3-H79-G4-L80-N.txt` |
+   | `AZEFH-D16-V3-H4-G10-L80` | - | 15/15 | `checks/0.70.0/AZEFH-D16-V3-H4-G10-L80.txt` |
+   | `AZEFM-D31-V5-H5-G6-L10` | - | 15/15 | `checks/0.70.0/AZEFM-D31-V5-H5-G6-L10.txt` |
+   | `AZFHH-D45-V25-H9-G41-L10` | - | 15/15 | `checks/0.70.0/AZFHH-D45-V25-H9-G41-L10.txt` |
+   | `AZFS-D38-V5-H119-G32-L150-N` | - | 15/15 | `checks/0.70.0/AZFS-D38-V5-H119-G32-L150-N.txt` |
+   | `AZFH-D38-V5-H120-G34-L150-B` | - | 15/15 | `checks/0.70.0/AZFH-D38-V5-H120-G34-L150-B.txt` |
+   | `AZFM-D45-V6-H149-G7-L150-N` | - | 15/15 | `checks/0.70.0/AZFM-D45-V6-H149-G7-L150-N.txt` |
+   | `AZFL-D31-V6-H6-G25-L150-B` | - | 15/15 | `checks/0.70.0/AZFL-D31-V6-H6-G25-L150-B.txt` |
+   | `AZFY-D46-V5-H5-G6-L25-N` | - | 15/15 | `checks/0.70.0/AZFY-D46-V5-H5-G6-L25-N.txt` |
+   | `AZFHE-D60-V30-H24-G56-L25` | - | 15/15 | `checks/0.70.0/AZFHE-D60-V30-H24-G56-L25.txt` |
+   | `AZFME-D53-V5-H119-G47-L150` | - | 15/15 | `checks/0.70.0/AZFME-D53-V5-H119-G47-L150.txt` |
+   | `AZFLE-D53-V5-H120-G49-L150` | - | 15/15 | `checks/0.70.0/AZFLE-D53-V5-H120-G49-L150.txt` |
+   | `AZFAN-D60-V6-H149-G7-L150` | - | 15/15 | `checks/0.70.0/AZFAN-D60-V6-H149-G7-L150.txt` |
+   | `AZAH-D46-V6-H6-G40-L150-B` | - | 15/15 | `checks/0.70.0/AZAH-D46-V6-H6-G40-L150-B.txt` |
+   | `AZAM-D61-V5-H5-G6-L25-N` | - | 15/15 | `checks/0.70.0/AZAM-D61-V5-H5-G6-L25-N.txt` |
+   | `AZEFH-D80-V70-H24-G76-L25` | - | 15/15 | `checks/0.70.0/AZEFH-D80-V70-H24-G76-L25.txt` |
+   | `AZEFM-D70-V5-H169-G64-L200` | - | 15/15 | `checks/0.70.0/AZEFM-D70-V5-H169-G64-L200.txt` |
+   | `AZFHH-D70-V5-H170-G66-L200` | - | 15/15 | `checks/0.70.0/AZFHH-D70-V5-H170-G66-L200.txt` |
+   | `AZFS-D80-V6-H199-G7-L200-N` | - | 15/15 | `checks/0.70.0/AZFS-D80-V6-H199-G7-L200-N.txt` |
+   | `AZFH-D61-V6-H6-G55-L200-B` | - | 15/15 | `checks/0.70.0/AZFH-D61-V6-H6-G55-L200-B.txt` |
+   | `AZFM-D85-V5-H5-G6-L25-N` | - | 15/15 | `checks/0.70.0/AZFM-D85-V5-H5-G6-L25-N.txt` |
+   | `AZFL-D100-V70-H24-G90-L25-B` | - | 15/15 | `checks/0.70.0/AZFL-D100-V70-H24-G90-L25-B.txt` |
+   | `AZFY-D90-V5-H169-G84-L200-N` | - | 15/15 | `checks/0.70.0/AZFY-D90-V5-H169-G84-L200-N.txt` |
+   | `AZFHE-D90-V5-H170-G86-L200` | - | 15/15 | `checks/0.70.0/AZFHE-D90-V5-H170-G86-L200.txt` |
+   | `AZFME-D100-V6-H199-G7-L200` | - | 15/15 | `checks/0.70.0/AZFME-D100-V6-H199-G7-L200.txt` |
+   | `AZFLE-D85-V6-H6-G79-L200` | - | 15/15 | `checks/0.70.0/AZFLE-D85-V6-H6-G79-L200.txt` |
+   | `AZFS-D24-V5-H8-G14-L40-N` | - | 15/15 | `checks/0.70.0/AZFS-D24-V5-H8-G14-L40-N.txt` |
+   | `AZFS-D24-V5-H8-G14-L40-B` | - | 15/15 | `checks/0.70.0/AZFS-D24-V5-H8-G14-L40-B.txt` |
+   | `AZFH-D25-V6-H9-G15-L41-N` | - | 15/15 | `checks/0.70.0/AZFH-D25-V6-H9-G15-L41-N.txt` |
+   | `AZFH-D25-V6-H9-G15-L41-B` | - | 15/15 | `checks/0.70.0/AZFH-D25-V6-H9-G15-L41-B.txt` |
+   | `AZFM-D26-V7-H10-G16-L42-N` | - | 15/15 | `checks/0.70.0/AZFM-D26-V7-H10-G16-L42-N.txt` |
+   | `AZFM-D26-V7-H10-G16-L42-B` | - | 15/15 | `checks/0.70.0/AZFM-D26-V7-H10-G16-L42-B.txt` |
+   | `AZFL-D27-V8-H11-G17-L43-N` | - | 15/15 | `checks/0.70.0/AZFL-D27-V8-H11-G17-L43-N.txt` |
+   | `AZFL-D27-V8-H11-G17-L43-B` | - | 15/15 | `checks/0.70.0/AZFL-D27-V8-H11-G17-L43-B.txt` |
+   | `AZFY-D28-V9-H12-G14-L44-N` | - | 15/15 | `checks/0.70.0/AZFY-D28-V9-H12-G14-L44-N.txt` |
+   | `AZFY-D28-V9-H12-G14-L44-B` | - | 15/15 | `checks/0.70.0/AZFY-D28-V9-H12-G14-L44-B.txt` |
+   | `AZFHE-D29-V5-H13-G15-L45` | - | 15/15 | `checks/0.70.0/AZFHE-D29-V5-H13-G15-L45.txt` |
+   | `AZFME-D30-V6-H14-G16-L46` | - | 15/15 | `checks/0.70.0/AZFME-D30-V6-H14-G16-L46.txt` |
+   | `AZFLE-D31-V7-H15-G17-L47` | - | 15/15 | `checks/0.70.0/AZFLE-D31-V7-H15-G17-L47.txt` |
+   | `AZFAN-D32-V8-H16-G14-L48` | - | 15/15 | `checks/0.70.0/AZFAN-D32-V8-H16-G14-L48.txt` |
+   | `AZAH-D33-V9-H17-G15-L40-N` | - | 15/15 | `checks/0.70.0/AZAH-D33-V9-H17-G15-L40-N.txt` |
+   | `AZAH-D33-V9-H17-G15-L40-B` | - | 15/15 | `checks/0.70.0/AZAH-D33-V9-H17-G15-L40-B.txt` |
+   | `AZAM-D34-V5-H18-G16-L41-N` | - | 15/15 | `checks/0.70.0/AZAM-D34-V5-H18-G16-L41-N.txt` |
+   | `AZAM-D34-V5-H18-G16-L41-B` | - | 15/15 | `checks/0.70.0/AZAM-D34-V5-H18-G16-L41-B.txt` |
+   | `ZVULFH-D35-V6-H19-G17-L42` | - | 15/15 | `checks/0.70.0/ZVULFH-D35-V6-H19-G17-L42.txt` |
+   | `ZVULFM-D36-V7-H20-G14-L43` | - | 15/15 | `checks/0.70.0/ZVULFM-D36-V7-H20-G14-L43.txt` |
+   | `AZEFH-D37-V8-H21-G15-L44` | - | 15/15 | `checks/0.70.0/AZEFH-D37-V8-H21-G15-L44.txt` |
+   | `AZEFM-D38-V9-H22-G16-L45` | - | 15/15 | `checks/0.70.0/AZEFM-D38-V9-H22-G16-L45.txt` |
+   | `AZFHH-D39-V5-H23-G17-L46` | - | 15/15 | `checks/0.70.0/AZFHH-D39-V5-H23-G17-L46.txt` |
+   | `AZFM-D40-V10-H15-G22-L60-N` | - | 15/15 | `checks/0.70.0/AZFM-D40-V10-H15-G22-L60-N.txt` |
+   | `AZFM-D40-V10-H45-G22-L60-N` | - | 15/15 | `checks/0.70.0/AZFM-D40-V10-H45-G22-L60-N.txt` |
+   | `AZFH-D30-V6-H10-G26-L40-B` | - | 15/15 | `checks/0.70.0/AZFH-D30-V6-H10-G26-L40-B.txt` |
+   | `AZFH-D30-V6-H9-G24-L40-B` | - | 15/15 | `checks/0.70.0/AZFH-D30-V6-H9-G24-L40-B.txt` |
+   | `AZFL-D16-V2-H50-G10-L80-N` | - | 15/15 | `checks/0.70.0/AZFL-D16-V2-H50-G10-L80-N.txt` |
+   | `AZFL-D16-V3-H51-G10-L80-N` | - | 15/15 | `checks/0.70.0/AZFL-D16-V3-H51-G10-L80-N.txt` |
+   | `ZVULFM-D80-V70-H20-G76-L50` | - | 15/15 | `checks/0.70.0/ZVULFM-D80-V70-H20-G76-L50.txt` |
+   | `AZAM-D100-V70-H100-G90-L130-B` | - | 15/15 | `checks/0.70.0/AZAM-D100-V70-H100-G90-L130-B.txt` |
+   | `AZC3` | - | 16/16 | `checks/0.70.0/AZC3.txt` |
+   | `AZC4` | - | 16/16 | `checks/0.70.0/AZC4.txt` |
+   | `AZC5` | - | 16/16 | `checks/0.70.0/AZC5.txt` |
+   | `AZC6` | - | 16/16 | `checks/0.70.0/AZC6.txt` |
+   | `AZC8` | - | 16/16 | `checks/0.70.0/AZC8.txt` |
+   | `AZC8A` | - | 16/16 | `checks/0.70.0/AZC8A.txt` |
+   | `AZC10` | - | 16/16 | `checks/0.70.0/AZC10.txt` |
+   | `AZM3` | - | 16/16 | `checks/0.70.0/AZM3.txt` |
+   | `AZM4` | - | 16/16 | `checks/0.70.0/AZM4.txt` |
+   | `AZM4A` | - | 16/16 | `checks/0.70.0/AZM4A.txt` |
+   | `AZM5` | - | 16/16 | `checks/0.70.0/AZM5.txt` |
+   | `AZM6` | - | 16/16 | `checks/0.70.0/AZM6.txt` |
+   | `AZM8` | - | 16/16 | `checks/0.70.0/AZM8.txt` |
+   | `AZM8A` | - | 16/16 | `checks/0.70.0/AZM8A.txt` |
+   | `AZS3` | - | 16/16 | `checks/0.70.0/AZS3.txt` |
+   | `AZS4` | - | 16/16 | `checks/0.70.0/AZS4.txt` |
+   | `AZS4A` | - | 16/16 | `checks/0.70.0/AZS4A.txt` |
+   | `AZS5` | - | 16/16 | `checks/0.70.0/AZS5.txt` |
+   | `AZS6` | - | 16/16 | `checks/0.70.0/AZS6.txt` |
+   | `AZS8` | - | 16/16 | `checks/0.70.0/AZS8.txt` |
+   | `AZS8A` | - | 16/16 | `checks/0.70.0/AZS8A.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 35.
 

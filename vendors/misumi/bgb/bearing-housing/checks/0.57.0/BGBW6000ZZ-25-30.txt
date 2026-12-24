@@ -43,4 +43,5 @@ PASS      Bearing 2: bore d 10                                       spec       
 PASS      Bearing 2: shaft height h                                  spec        30  got    30.0000  +-0.005  [S1 2019 US p.1005]
 PASS      Bearing 2: place in its seat                               spec        17  got    17.0000  +-0.005  [S1 2019 US p.1005]
 GAP       balls, cage, shields, seals and edge radii of the bearing  spec not printed  got          -           [S1 2019 US p.1005] appearance, approximate; never checked
-43/43 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         7  got          7           [S1 p.1005] one housing bore right through, four tapped holes in the bottom, plus the bores of the two bearing bodies
+44/44 passed, 1 declared gap (GAP rows: shown, not counted)

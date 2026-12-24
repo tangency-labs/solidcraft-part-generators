@@ -22,4 +22,5 @@ GAP       angle between the set screws (deg)           spec 90 as drawn  got    
 GAP       tap drill of M4 (mm)                         spec       3.3  got          -           [S1 2019 US p.330] not printed; appearance, approximate; never checked
 GAP       set screw length (mm)                        spec         3  got          -           [S1 2019 US p.330] the screws are accessories and are not modeled; never checked
 GAP       surface roughness and perpendicularity 0.02  spec   printed  got          -           [S1 2019 US p.330] not shape; never checked
-19/19 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page         spec         3  got          -           [S1 p.330-331] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 5 declared gaps (GAP rows: shown, not counted)

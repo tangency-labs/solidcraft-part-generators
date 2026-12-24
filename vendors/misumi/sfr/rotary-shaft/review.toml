@@ -40,3 +40,10 @@ note = "p.855: FC runs from the left end face to the near edge of the flat, G fr
 id = 7
 verdict = "agree"
 note = "p.894: D starts at 6 for the four D-cut types."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "854-855"
+note = "straight solid shaft; set screw flats are not holes"
