@@ -183,6 +183,18 @@ fn numbered(t, name, p, l, b) {         // the part number as the page writes it
     if t.alt != "" { text += "-" + t.alt; }
     text
 }
+fn diameter_offered(given, t, name, listed, page) {
+    let part = t.typ + t.tol;
+    if !listed_in(listed.split(", "), t.d) {
+        let said = "D " + t.d + " is not listed for " + part;
+        refused(given, said + "; listed: " + listed, page);
+    }
+    if name != "selectable" { return; }
+    let missing = table("types", t.typ, "no_d").to_string();
+    if !listed_in(missing.split("|"), t.d) { return; }
+    let said = "D " + t.d + " is not available for " + part;
+    refused(given, said + ": the page prints a dash", "1587");
+}
 fn resolve(fields) {
     let t = read_texts(fields);
     let given = given_code(t);
@@ -190,15 +202,7 @@ fn resolve(fields) {
     let page = "1586";
     if name == "free" { page = "1587"; }
     let listed = table("series", name, "items").to_string();
-    if !listed_in(listed.split(", "), t.d) {
-        refused(given, "D " + t.d + " is not listed for " + t.typ + t.tol + "; listed: " + listed, page);
-    }
-    if name == "selectable" {
-        let missing = table("types", t.typ, "no_d").to_string();
-        if listed_in(missing.split("|"), t.d) {
-            refused(given, "D " + t.d + " is not available for " + t.typ + t.tol + ": the page prints a dash", "1587");
-        }
-    }
+    diameter_offered(given, t, name, listed, page);
     let p = 0;
     let l = 0;
     let b = 0;
