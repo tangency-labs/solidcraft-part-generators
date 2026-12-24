@@ -1,0 +1,38 @@
+id = "misumi.anr.nc-block"
+name = "MISUMI rectangular NC blocks (ANR)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ANR-140"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["NC block", "Rectangular NC block", "Locator block", "ANR"]
+keywords = ["nc block", "locator block", "tooling block", "fixture", "naams", "dowel block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "anr-nc-block"
+generator  = "anr-nc-block"
+pattern    = '^(?P<type>ANR)-?(?P<spec>[0-9]{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ANR-140", "ANR-541"]
+negative_examples = ["ANR-14", "ANI-080", "ANR-1400"]
+
+[inputs]
+part_type = { choices = ["ANR"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the dowel holes (8F7 +0.013 to +0.028, 6F7 +0.010 to +0.022) leave out the nominal size, so every dowel hole is drawn at the middle of its limits.",
+  "The threads are cosmetic, on a tap drill of 8.5 mm (M10) or 6.8 mm (M8). The pages print the thread and its pitch, not the tap drill.",
+  "Side hole blocks: the dowel bores and the threads end at the printed depth of 25.0 or 20.0 mm with a flat floor. The pages draw a drill point below every bore and a deeper tap drill without a size; both are left out, so keep a few millimeters of clearance behind the holes.",
+  "Hole chamfers, edge breaks and the part number marking are not dimensioned and not drawn.",
+  "The general tolerances, surface roughness, material and coating are stated as printed or left out and never checked. The pages print no weight."
+]

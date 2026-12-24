@@ -1518,3 +1518,15 @@ size of its grooves is not printed), the JBHUF types (only in an older edition o
 | specification, 4 holes | 084 to 087, 126 to 129 (25 series); 201 to 204, 211 to 214, 384 to 387, 426 to 429 (20 series) | p.1923 table |
 
 Refused: every other number. `ANI-80` is answered with `ANI-080`.
+
+## misumi.anr.nc-block
+
+`ANR-{specification}`, for example `ANR-140`. Source: MISUMI FA catalog 2019 US, pp.1927 to 1930.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANR | p.1927 |
+| specification, holes through the thickness | 130 to 137, 600 to 607 (three holes); 140 to 147, 301 to 308, 440 to 447 (four holes) | pp.1927 and 1929 tables |
+| specification, side holes | 230 to 233, 320 to 323 (three holes); 240 to 243, 311 to 314, 540 to 543 (four holes) | pp.1928 and 1930 tables |
+
+Refused: every other number.
