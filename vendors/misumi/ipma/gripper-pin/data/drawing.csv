@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+shank_c,0.5,stepped: chamfer on the shank end (left),S1,1634,labelled
+head_c,0.2,stepped: chamfer on the outer edge of the head (right),S1,1634,labelled
+left_c,1,counterbored and tapped: chamfer on the left end,S1,1634,labelled
+right_c,0.2,counterbored and tapped: chamfer on the right end,S1,1634,labelled
+tap_factor,2,depth of the thread in thread diameters (printed Mx2),S1,1634,labelled

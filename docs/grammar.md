@@ -1597,3 +1597,17 @@ FA catalog 2019 US, p.1640.
 | W | 1 mm steps; D 10: 8 to 9, D 12: 8 to 11, D 16: 11 to 15, D 20: 11 to 19 mm | p.1640 |
 
 Refused: any other B, D, L or W (the refusal names the printed list or range), a W on a type without flats and JPHUW without a W.
+
+## misumi.ipma.gripper-pin
+
+`{type}{D}-P{P}-L{L}-B{B}`, `{type}{No.}-D{D}-L{L}` or `{type}{M}-D{D}-L{L}`, for example `IPMA8-P13.0-L9.0-B1.5`, `IPZA4-D17.0-L7.0` or
+`IPTA4-D17.0-L7.0`. Source: MISUMI FA catalog 2019 US, p.1634.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | stepped IPMA, SIPMA; counterbored IPZA, SIPZA; tapped IPTA, SIPTA | p.1634 type table |
+| stepped | D 5, 6, 8, 10, 12 with P 6 to 15, 7 to 20, 10 to 20, 12 to 25, 16 to 32 mm in the same order; L 5 to 10, B 1 to 10 mm | p.1634 |
+| counterbored | No. 3: D 10 to 15, L 5 to 30; No. 4: D 10 to 32, L 6 to 30; No. 5: D 12 to 32, L 7 to 30 mm | p.1634 |
+| tapped | M 3: D 10 to 20, M 4: D 10 to 32, M 5: D 12 to 32 mm; L 3 to 30 mm | p.1634 |
+
+P, D, L and B in 0.1 mm steps. Refused: any other value; the refusal names the printed list or range.

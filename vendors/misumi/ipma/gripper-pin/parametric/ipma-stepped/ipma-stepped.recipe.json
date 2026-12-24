@@ -1,0 +1,22 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "IPMA", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "order_code", "expression": "8-P13.0-L9.0-B1.5", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "13", "unit": "mm", "comment": "Printed P, the head; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "9", "unit": "mm", "comment": "Printed L, shank end to the underside of the head"}},
+{"command": "parameters.add", "params": {"name": "head_b", "expression": "1.5", "unit": "mm", "comment": "Printed B, the head"}},
+{"command": "parameters.add", "params": {"name": "shank_d", "expression": "8", "unit": "mm", "comment": "Printed D, the shank"}},
+{"command": "parameters.add", "params": {"name": "cham_l", "expression": "0.5", "unit": "mm", "comment": "Printed chamfer on the shank end"}},
+{"command": "parameters.add", "params": {"name": "cham_r", "expression": "0.2", "unit": "mm", "comment": "Printed chamfer on the outer edge of the head"}},
+{"command": "component.create", "params": {"name": "Locating pin for grippers"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "PinProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "shank_d/2-cham_l"], ["cham_l", "shank_d/2"], ["length", "shank_d/2"], ["length", "outer_d/2"], ["length+head_b-cham_r", "outer_d/2"], ["length+head_b", "outer_d/2-cham_r"], ["length+head_b", 0]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "PinProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "PinRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["shank_d"], "features": []}},
+{"command": "config.row", "params": {"name": "5", "values": {"param:shank_d": "5"}}},
+{"command": "config.row", "params": {"name": "6", "values": {"param:shank_d": "6"}}},
+{"command": "config.row", "params": {"name": "8", "values": {"param:shank_d": "8"}}},
+{"command": "config.row", "params": {"name": "10", "values": {"param:shank_d": "10"}}},
+{"command": "config.row", "params": {"name": "12", "values": {"param:shank_d": "12"}}},
+{"command": "config.activate", "params": {"row": "8"}}
+]}
