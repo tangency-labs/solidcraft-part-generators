@@ -1079,3 +1079,18 @@ Refused: the page's example FXHB20-17-F25-MA10 (its t is 22, the table asks for 
 | options | YKC, WSC (not hex), each once | p.919 |
 
 Refused: every other alteration.
+
+## misumi.fxcb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXCB8-15-F25-G5-MA4` or `PFXNCB10-27-F10-G5-N10-MA5`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCB, PFXCB, SFXCB, FXNCB, PFXNCB, SFXNCB; stepped FXDB, PFXDB, SFXDB; hex LXCB, PLXCB, SLXCB | pp.922-923 |
+| No. | the rows of the type's table that show no dash for the type | tables |
+| Y, F, G | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), each once | p.923 |
+
+Refused: every other alteration.
