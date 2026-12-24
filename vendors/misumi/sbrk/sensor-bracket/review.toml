@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
-sources_hash = "sha256:460de15f00d0473eb08aae15ed243750e59a66598e8b79a6b7895e62d3fe897b"
-method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. The scaled diameters measured again from the lines of the PDF drawing. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:ad5a0b5564efb12a3fb116596a963d46dfe3e442a5470e7a96c9ffe80a022911"
+method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. Second pass, after the scaled diameters of row 8 were corrected: the lines of the three slit disc figures measured again in the PDF drawing, one by one, and set against every size printed in the same direction; rows 4 and 10 brought up to date because their files changed. Not checked: nothing was built or run by this reader, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
 
 [[row]]
 id = 1
@@ -24,7 +24,7 @@ note = "2166: none of the three is printed. Measured in the figure: top arc abou
 [[row]]
 id = 4
 verdict = "agree"
-note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The printed tolerance of D, 0 to -0.2, is not in the notes or under not_guaranteed; the rod is drawn at nominal D."
+note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The rod is drawn at nominal D; the printed tolerance 0 to -0.2 is named under not_guaranteed."
 
 [[row]]
 id = 5
@@ -44,7 +44,7 @@ note = "2167: all 12 rows agree. A runs from the disc axis toward the open side 
 [[row]]
 id = 8
 verdict = "disagree"
-note = "2167: not printed, and marked as scaled, but not the smallest result. Only D and A were used; the bore d or M is printed in the same direction of the same figure and gives less for 7 of the 10 made codes. Drawn: counterbore 7.79 pt, passage 5.21 pt, bore d 10.40 pt, outside of M 11.83 pt. Counterbore and passage would be DSG40-12 and DSG50-12 8.9 and 6.0; DMS40-12, DMS50-12 and DMSL50-12 7.9 and 5.2; DMS50-16 and DMSL50-16 10.5 and 7.0. With 5.2 the passage is smaller than the M6 screw of DMS50-12 and DMSL50-12, the reason D 30 is refused. DSG40-16, DMS40-16 (9.5 and 6.4) and DSG50-16 (11.8 and 7.9) agree."
+note = "2167: one result for each size now, and the arithmetic against D, A and d or M is right, but a printed size of the same direction is still left out: M1. Drawn in all three figures: outside of the M1 thread 5.21 to 5.22 pt, passage on exactly the same two lines, counterbore 7.79 pt. With M1 the smallest results are counterbore 7.4 and passage 5.0 for every D 40 (M5) and 8.9 and 6.0 for every D 50 (M6). data/scaled.csv has more for DSG40-12, DSG40-16, DMS40-12, DMS40-16, DSG50-16, DMS50-16 and DMSL50-16; only DSG50-12 stays 8.9 and 6.0. A passage as wide as the thread leaves no clearance for the screw, so the figure gives no usable passage for any size. Also, by the usual head sizes of socket head cap screws (8.5 for M5, 10 for M6; not on this page) the present counterbores of DMS40-12 (7.9) and DSG50-12 (8.9) do not take the head of the screw supplied with the disc. README lines 18 and 19 still list DMS 50-12 and DMSL 50-12 as made."
 
 [[row]]
 id = 9
@@ -54,7 +54,7 @@ note = "2167: +0.1 to +0.2 on d of DSS and DSG; drawn at d + 0.15, which not_gua
 [[row]]
 id = 10
 verdict = "agree"
-note = "2409: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree. The cited file is not the newest: 2019_US_2408_001.pdf exists and prints the same pitches."
+note = "2409, now cited from the newer file 2019_US_2408_001.pdf: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree."
 
 [[row]]
 id = 11
