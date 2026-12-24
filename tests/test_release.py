@@ -303,6 +303,31 @@ def build_design(pkg, force=False):
         self.assertIn("REFUSED  v.s.g AB-1: catalog size unavailable", r.stdout)
         self.assertEqual(r.stderr, "1 code(s) failed: no release written\n")
 
+    def test_parts_built_side_by_side_match_one_at_a_time(self):
+        codes = [f"AB-{n}" for n in range(1, 8)]
+        write(self.root, f"{self.d}/codes.txt", "\n".join(codes) + "\n!AB-0\n")
+        for c in codes:
+            write(self.root, f"{self.d}/checks/0.57.0/{c}.txt", "PASS  length\n1/1 passed\n")
+        packed = []
+        for jobs in ("1", "3"):
+            r = self.run_("--jobs", jobs, "--out", "packed" + jobs)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual([l.split()[1] for l in r.stdout.splitlines() if l.startswith("PACK")], codes)
+            packed.append((self.root / f"packed{jobs}/parts-2.3.4.zip").read_bytes())
+        self.assertEqual(*packed)
+
+    def test_every_failing_part_is_reported_when_built_side_by_side(self):
+        write(self.root, f"{self.d}/codes.txt", "AB-1\nAB-2\nAB-3\n!AB-0\n")
+        for n in (2, 3):
+            write(self.root, f"{self.d}/checks/0.57.0/AB-{n}.txt", "PASS  length\n1/1 passed\n")
+        r = self.run_("--jobs", "2", CHECK_FAIL="1")
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout.count("REFUSED  v.s.g AB-"), 3, r.stdout)
+        self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+
+    def test_jobs_below_one_is_refused(self):
+        self.assertEqual(self.run_("--jobs", "0").returncode, 2)
+
     def test_no_dry_run_option(self):
         r = self.run_("--dry-run")
         self.assertEqual(r.returncode, 2)
