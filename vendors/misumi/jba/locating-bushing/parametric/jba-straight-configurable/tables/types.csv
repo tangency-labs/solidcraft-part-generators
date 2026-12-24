@@ -1,0 +1,16 @@
+key,group,fit,bore_fit,material,surface,hardness,page
+JBAFP,JBAF,p6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,1681
+JBAF,JBAF,m6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,1681
+JBAFH,JBAF,h7,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,1681
+JBAFBP,JBAF,p6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,1681
+JBAFB,JBAF,m6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,1681
+JBAFBH,JBAF,h7,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,1681
+JBAFMP,JBAF,p6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,1681
+JBAFM,JBAF,m6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,1681
+JBAFMH,JBAF,h7,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,1681
+JBAFSP,JBAF,p6,P,304 stainless steel,none printed,none printed,1681
+JBAFS,JBAF,m6,P,304 stainless steel,none printed,none printed,1681
+JBAFSH,JBAF,h7,P,304 stainless steel,none printed,none printed,1681
+JBAFCP,JBAF,p6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,1681
+JBAFC,JBAF,m6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,1681
+JBAFCH,JBAF,h7,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,1681

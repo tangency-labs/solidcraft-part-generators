@@ -144,6 +144,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.slcb.hex-post':
         # Type names the page does not print are read only so that they reach their refusal, which names the right type.
         return prefixes - set(generator.module('catalogue').NOT_PRINTED)
+
+    if generator.id == 'misumi.jba.locating-bushing':
+        # The JBHUF types of an older edition of the page are read only to be refused.
+        return prefixes - set(generator.module('catalogue').NOT_OFFERED)
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
         return prefixes - {'CSC'}
