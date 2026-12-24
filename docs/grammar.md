@@ -380,6 +380,21 @@ Refused: any D, d, T or L the page does not print (an L that is not listed is an
 Refused: any D, d, T or L the pages do not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it),
 RORLAH and RORLA with D 35 (in the size table, but in no availability table).
 
+## misumi.rorpos.plastic-roller
+
+Straight `{type}{No.}-L{L}`, for example `RORPOS60-L75` or `RORPOS30-10-L30`; double flanged `{type}{No.}-D{D}-L{L}-E{E}-G{G}`, for example `RORPOWF80-D60-L90-E10-G10`. Source: MISUMI FA catalog
+2019 US, pp.1152 and 1153.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight: RORPOS, RORPHS, RORPES, RORPJS, RORPSS, RORPQS, RORMCS; double flanged: RORPOWF, RORPHWF, RORPEWF, RORPJWF, RORMCWF | p.1152 |
+| No. | straight: 20, 30, 30-10, 30-12, 40, 40-12, 40-15, 40-20, 50, 60, 80; double flanged: 40, 50, 60, 80 | p.1152 size tables |
+| L | straight: 15 to 100 (No. 20), 20 to 50 (No. 30 and 40), 30 to 100 (No. 50 to 80); double flanged: 20 to 50 (No. 40), 40 to 100 | p.1152 size tables |
+| D | double flanged only: 30 to 35, 35 to 45, 40 to 55, 40 to 75 for No. 40, 50, 60, 80 | p.1152 size table |
+| E, G | double flanged only: 5 to 10 (No. 40 and 50), 5 to 20 (No. 60 and 80) | p.1152 size table |
+
+All lengths in 1 mm steps. Refused: any No. or value outside the printed range, and a code without its letters (the refusal names the code with them).
+
 ## misumi.aroe.aluminum-roller
 
 `{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.
