@@ -24,7 +24,7 @@ note = "2166: none of the three is printed. Measured in the figure: top arc abou
 [[row]]
 id = 4
 verdict = "agree"
-note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The printed tolerance of D, 0 to -0.2, is not in the notes or under not_guaranteed; the rod is drawn at nominal D."
+note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The printed tolerance of D, 0 to -0.2, is not in the notes or under not_guaranteed; the rod is drawn at nominal D. The six types and the L and S ranges agree. Seen in the code reader, not run: fields() in sbrk-flag-rod gives the base type back, so a KDGSF, KDGM or KDGMS rod reads back as DGSF, DGM or DGMS and loses its black oxide."
 
 [[row]]
 id = 5
@@ -54,7 +54,7 @@ note = "2167: +0.1 to +0.2 on d of DSS and DSG; drawn at d + 0.15, which not_gua
 [[row]]
 id = 10
 verdict = "agree"
-note = "2409: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree. The cited file is not the newest: 2019_US_2408_001.pdf exists and prints the same pitches."
+note = "2409: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree. The cited file is not the newest edition, which docs/review.md asks for: 2019_US_2408_001.pdf exists and prints the same pitches."
 
 [[row]]
 id = 11
