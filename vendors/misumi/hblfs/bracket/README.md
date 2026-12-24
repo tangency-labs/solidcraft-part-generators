@@ -11,7 +11,10 @@ share geometry; B is black cathodic electrodeposition coating, not anodizing.
 The material is ADC12. The printed mass is in `data/sizes.csv` but is not compared with the model: no vendor page gives a
 density for it. The modeled casting omits the unmodeled reliefs, so it has more volume than the real casting.
 
-backside reliefs: not modeled (no drawing on the US page)
+Backside reliefs: not modeled. The side views draw them with hidden lines (shallow recesses in both back faces of the HBLFS6,
+deeper pockets around the holes of the HBLFS8) but print no size for them, so the back faces of the part are flat apart from the tabs.
+The page also draws the mounting holes with a slight taper and the tabs with sloped sides and rounded tips, without a size:
+the part has straight holes and square tabs.
 
 `data/casting.csv` records drawn-only rib, tab, curve and round measurements,
 the two side scales and half-stroke uncertainty. These are measured, not printed,
@@ -62,3 +65,5 @@ A part saved in a design keeps the shape it was inserted with, also after a link
 
 Version 0.2.2 removes the mass comparison: its ADC12 density came from a standard that is not a vendor page and whose cited
 address does not print it. No part or accepted code changed.
+
+Version 0.2.3 corrects the statement about the backside reliefs: the pages do draw them, without a size. No part or accepted code changed.
