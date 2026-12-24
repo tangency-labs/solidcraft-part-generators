@@ -63,11 +63,17 @@ fn suggest(rest) {                      // names every real code with one more h
     if names != "" { names += " or "; }
     refuse("invalid", "JIGLX" + rest + ": did you mean " + names + last + "?");
 }
+fn digits(text) {                       // a text field takes letters too
+    for c in text.split("") {
+        if c != "" && !"0123456789".contains(c) { return false; }
+    }
+    true
+}
 fn resolve(fields) {
     if fields.joined != () { suggest(fields.joined.to_upper()); }
     let series = fields.series.to_string();
     let head = fields.d_code.to_string();
-    if !plain(head) { suggest(series + "-" + head); }
+    if !plain(head) || !digits(series) { suggest(series + "-" + head); }
     let wrong = problem(series, head);
     if wrong != "" { refuse("invalid", wrong); }
 
