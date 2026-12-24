@@ -25,6 +25,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Pillow, for the small pictures in the packed designs (runtime/design_picture.py; HPND license)
+        run: python3 -m pip install pillow==13.0.0
       - name: Parts index lists the previous release
         run: tools/release --check-index
         env: { GH_TOKEN: "${{ github.token }}" }
