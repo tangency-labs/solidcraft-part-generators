@@ -15,6 +15,7 @@ block), the third is the mounting (A from the top, B from the bottom, i.e. throu
 holes (2-MxL / 2-M in the drawings, C printed as "-"), the long C blocks four (4-MxL / 4-M).
 """
 from __future__ import annotations
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,20 +112,33 @@ def block_step(kind: str, size: str, L: float, count: int, length: float) -> flo
         gap = min(gap, max(room, 0.0) / (count - 1))
     return L + gap
 
-def holes_for(length: float, P: float, Es: float, diameter: float) -> tuple[int, float]:
+def _mm(value: float) -> str:
+    """A length in a message, to 0.001 mm, without a trailing .0; generator.rhai shown() writes the same."""
+    return str(math.floor(value * 1000.0 + 0.5) / 1000.0).removesuffix(".0")
+
+
+def whole_holes(diameter: float, pitch: float, count: int, end: float) -> tuple[int, float, str]:
+    """Holes, E and note of a rail whose end holes are whole.
+
+    p.56 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the
+    end face, the rail gets one hole fewer and says so. Every length from 100 mm has room for two whole holes.
+    """
+    if end > diameter / 2:
+        return count, end, ""
+    half = pitch / 2
+    return count - 1, end + half, (f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(end + half)} mm, above the "
+                                   f"{_mm(half)} mm (P/2) that p.56 gives for a non-standard rail; ask HIWIN for another E")
+
+
+def holes_for(length: float, P: float, Es: float, diameter: float) -> tuple[int, float, str]:
     """Symmetric Eq.2.2 placement, p.56; Es describes standard lengths only.
 
-    Choose the unique positive E <= P/2. Refuse geometry with a counterbore
-    crossing the end face rather than inventing a minimum from standard Es.
+    Choose the unique positive E <= P/2, or one hole fewer where a counterbore
+    would cross the end face (whole_holes).
     """
-    from math import ceil
-    n = ceil(length / P)
+    n = math.ceil(length / P)
     E = (length - (n - 1) * P) / 2
-    if E <= diameter / 2:
-        raise NotModelled(f"rail end distance {E:g} mm cannot contain the printed "
-                          f"counterbore D={diameter:g} mm (pp.56-59); "
-                          "an end-breaking mounting hole is not modeled")
-    return n, E
+    return whole_holes(diameter, P, n, E)
 
 def _size(size):
     if size not in RAILS:
@@ -184,8 +198,9 @@ def parse(code: str) -> EgSet:
         mat = _material(m["mat"], size, None)
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"], r["D"])
+        n, E, note = holes_for(length, r["P"], r["Es"], r["D"])
         notes = ["E: special rail (non-standard), modeled as standard"] if m["erail"] else []
+        notes += [note] if note else []
         return EgSet(code=code, kind="rail", series="EGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=(m["prec"] or "").upper() or None,
                      material=mat, options=_options(m["opt"]), block=None, rail=r, notes=notes)
@@ -198,14 +213,14 @@ def parse(code: str) -> EgSet:
         mat = _material(m["mat"], size, m["load"].upper())
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"], r["D"])
+        n, E, note = holes_for(length, r["P"], r["Es"], r["D"])
         nb = int(m["n"])
         if nb < 1:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
         block_step(m["kind"].upper(), size, b["L"], nb, length)
         if nb > 2:
             raise NotModelled("Recipe supports at most two blocks per rail; p.45 count is otherwise valid")
-        notes = []
+        notes = [note] if note else []
         if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
         if m["eblock"]: notes.append("E: special block, modeled as standard")
         return EgSet(code=code, kind="set", series="EG" + m["kind"].upper(), size=size, load=m["load"].upper(),

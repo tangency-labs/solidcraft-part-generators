@@ -101,6 +101,23 @@ fn read_code(code) {
 }
 
 // Equal end distances, S1 p.72 Eq.2.3. From 100 mm up every layout has two or more stations.
+// The pitch would leave an end hole open at the end face: one hole fewer, with a note (p.72 limits E to P/2, but prints no smallest E).
+// Every length from 100 mm has room for two whole holes. src/catalogue.py does the same with the same words.
+fn shown(value) {
+    let whole = (value * 1000.0 + 0.5).floor();
+    let text = (whole / 1000.0).to_string();
+    if text.ends_with(".0") { text = text.sub_string(0, text.len() - 2); }
+    text
+}
+fn whole_holes(diameter, pitch, count, ending) {
+    if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+    let half = pitch / 2.0;
+    let farther = ending + half;
+    let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+    note += " mm, above the " + shown(half);
+    note += " mm (P/2) that p.72 gives for a non-standard rail; ask HIWIN for another E";
+    #{ count: count - 1, ending: farther, note: note }
+}
 fn rail_layout(key, rail_length) {
     let pitch_value = table("rails", key, "hole_pitch");
     let end_value = table("rails", key, "standard_end");
@@ -114,10 +131,7 @@ fn rail_layout(key, rail_length) {
         let hole_span = (count - 1) * pitch_value;
         end_gap = (rail_length - hole_span) / 2.0;
     }
-    if end_gap * 2.0 <= table("rails", key, "fit_d") * 1.0 {
-        refuse("not_modelled", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
-    }
-    #{ count: count, end_gap: end_gap }
+    whole_holes(table("rails", key, "fit_d") * 1.0, pitch_value * 1.0, count, end_gap)
 }
 
 fn block_parameters(model_code) {
@@ -167,14 +181,14 @@ fn rail_parameters(part, total_l, total_max, params) {
         params[column] = table("rails", rail_key, column).to_string();
     }
     params.rail_length = rail_length.to_string();
-    params.end_distance = layout.end_gap.to_string();
+    params.end_distance = layout.ending.to_string();
     params.hole_count = layout.count.to_string();
     params.block_count = count.to_string();
     let block_y = (rail_length - (count - 1) * block_pitch) / 2.0;
     params.block_pitch = block_pitch.to_string();
     params.block_y = block_y.to_string();
     let blocks = if count == 1 { "1" } else { "n" };
-    #{ params: params, variant: part.mounting + blocks }
+    #{ params: params, variant: part.mounting + blocks, note: layout.note }
 }
 
 fn center_note(model) {
@@ -203,11 +217,13 @@ fn resolve(fields) {
     params.code_tail = tail;
     params.total_l = total_l.to_string();
     let variant = "block";
+    let props = #{ part_number: ordering_code };
     let description = "HIWIN WE block, S1 pp.62,69,73-74.";
     if part.assembly {
         let rail = rail_parameters(part, total_l, total_max, params);
         params = rail.params;
         variant = rail.variant;
+        if rail.note != "" { props.rail_end_note = rail.note; }
         description = "HIWIN WE rail with blocks, S1 pp.62,69,72-75. One rail; block spacing is a display choice. Rectangular rail section.";
     } else {
         params.block_y = "0";
@@ -218,7 +234,8 @@ fn resolve(fields) {
     if options.protection == "ZZ" || options.protection == "KK" {
         configuration += "_scraper";
     }
-    #{ configuration: configuration, parameters: params, properties: #{ part_number: ordering_code, description: description } }
+    props.description = description;
+    #{ configuration: configuration, parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {

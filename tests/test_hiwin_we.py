@@ -13,7 +13,7 @@ SPEC = importlib.util.spec_from_file_location(
 PKG = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = PKG
 SPEC.loader.exec_module(PKG)
-from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout, rail_holes_fit
+from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout, end_hole_diameter
 from hiwin_we_test.tables import tables
 
 
@@ -574,8 +574,7 @@ class RailReaderRules(unittest.TestCase):
             self.assertLessEqual(set(re.findall(r'refuse\("([^"]*)"', reader)), {'invalid', 'not_modelled'})
             for rule in ('this design accepts standalone WER rails', 'expected WER<size>', 'WE sizes are',
                          'rail mounting must be R', 'use the rail design matching', 'rail options allow RC only',
-                         'special E rails', 'interchangeable rails support accuracy', 'rail length must be',
-                         'selected equal-end layout intersects'):
+                         'special E rails', 'interchangeable rails support accuracy', 'rail length must be'):
                 self.assertIn(rule, reader)
             self.assertIn('configuration.to_string()', reader)
 
@@ -593,4 +592,4 @@ class AllRailLengths(unittest.TestCase):
                         count = (length - 1) // pitch + 1
                         end = (length - (count - 1) * pitch) / 2
                     self.assertEqual((count, end), rail_layout(size, length))
-                    self.assertEqual(end * 2 > float(fit_d), rail_holes_fit(size, end, mounting))
+                    self.assertEqual(float(fit_d), end_hole_diameter(size, mounting))

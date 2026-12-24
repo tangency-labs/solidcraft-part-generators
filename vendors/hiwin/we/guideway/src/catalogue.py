@@ -1,4 +1,5 @@
 """Independent WE ordering-code reader, using printed catalogue tables only."""
+import math
 import csv
 import re
 from dataclasses import dataclass
@@ -35,6 +36,7 @@ class Part:
     length: int = 0
     stations: int = 0
     end: float = 0
+    note: str = ''
 
 
 def matched_rails(symbol):
@@ -75,17 +77,29 @@ def rail_layout(size, length):
     return count, end
 
 
-def rail_holes_fit(size, end, mounting):
-    """Strictly contain nominal holes within the selected equal-end envelope.
+def _mm(value: float) -> str:
+    """A length in a message, to 0.001 mm, without a trailing .0; generator.rhai shown() writes the same."""
+    return str(math.floor(value * 1000.0 + 0.5) / 1000.0).removesuffix(".0")
 
-    This is a geometric fit condition, not a new catalog minimum E. A layout
-    that fails needs a custom end arrangement agreed with the manufacturer.
+
+def whole_holes(diameter: float, pitch: float, count: int, end: float) -> tuple[int, float, str]:
+    """Holes, E and note of a rail whose end holes are whole.
+
+    p.72 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the
+    end face, the rail gets one hole fewer and says so. Every length from 100 mm has room for two whole holes.
     """
+    if end > diameter / 2:
+        return count, end, ""
+    half = pitch / 2
+    return count - 1, end + half, (f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(end + half)} mm, above the "
+                                   f"{_mm(half)} mm (P/2) that p.72 gives for a non-standard rail; ask HIWIN for another E")
+
+
+def end_hole_diameter(size, mounting):
+    """The widest hole at the rail end: the counterbore from the top (p.73), the thread from the bottom (p.75)."""
     if mounting == 'R':
-        diameter = float(BLOCKS['WEH' + str(size) + 'CA']['D'])
-    else:
-        diameter = float(re.match(r'M([0-9.]+)', BOTTOM[size]['S'])[1])
-    return end > diameter / 2
+        return float(BLOCKS['WEH' + str(size) + 'CA']['D'])
+    return float(re.match(r'M([0-9.]+)', BOTTOM[size]['S'])[1])
 
 
 def parse(code, **opts):
@@ -128,9 +142,10 @@ def parse(code, **opts):
     if length_text and (len(length_text) > 4 or length_text.startswith('0')):
         raise ValueError('pp.63,72: rail length must be 100 to 4000 mm, without leading zeros')
     length = int(length_text or 0)
-    stations, end = rail_layout(size, length) if length else (0, 0)
-    if length and not rail_holes_fit(size, end, fields['rail_mount']):
-        raise ValueError('pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement')
+    stations, end, note = 0, 0, ''
+    if length:
+        mounting = fields['rail_mount']
+        stations, end, note = whole_holes(end_hole_diameter(size, mounting), int(LENGTHS[size]['P']), *rail_layout(size, length))
     # Match the recipe reader before converting user-controlled decimal text.
     # Even the shortest block cannot fit 1000 times on a 4000 mm rail.
     if kind == 'assembly' and len(fields['count']) > 3:
@@ -146,4 +161,4 @@ def parse(code, **opts):
         spec['length_page'] = '69'
     if kind == 'assembly' and int(fields['count']) * float(spec['L_max']) > length:
         raise ValueError('p.69: maximum protected block envelopes cannot fit on this rail length')
-    return Part(code, kind, size, spec, fields, options, length, stations, end)
+    return Part(code, kind, size, spec, fields, options, length, stations, end, note)

@@ -10,7 +10,8 @@ SolidCraft constructs geometry from the parameterized recipe.
 The rail reader accepts R top-mounted rails with catalog lengths, C/H/P
 precision and the EG15 stainless option. Hole count and symmetric end distance
 follow p.56 Eq.2.2 with E <= P/2. Es applies to standard lengths only.
-End-breaking counterbores are not modeled and receive an explicit refusal.
+Where the pitch would put an end counterbore into the end face, the rail gets
+one hole fewer and a note with its E, which is then above the P/2 of p.56.
 Special rails and accessories require separate geometry and are refused.
 
 The block and assembly reader accepts the p.45 ordering fields for all five

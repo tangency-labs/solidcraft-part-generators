@@ -92,8 +92,7 @@ class EgCatalogue(unittest.TestCase):
                 eg.parse(invalid)
         # Nonstandard ends follow E <= P/2, not the standard Es minimum.
         self.assertEqual(eg.parse('EGR15R180').end_distance, 30)
-        with self.assertRaisesRegex(eg.NotModelled, 'counterbore'):
-            eg.parse('EGR15R181')
+        self.assertEqual((eg.parse('EGR15R181').holes, eg.parse('EGR15R181').end_distance), (3, 30.5))      # 4 holes would leave E = 0.5
         self.assertEqual(eg.parse('EGR15R1980M').rail_length, 1980)
         self.assertEqual(eg.parse('EGR15R2000M').end_distance, 10)
         self.assertEqual(eg.parse('EGW20SA1R500').end_distance, 10)
@@ -102,14 +101,12 @@ class EgCatalogue(unittest.TestCase):
             for length in range(100, 4001):
                 count = __import__('math').ceil(length/rail['P'])
                 end = (length-(count-1)*rail['P'])/2
-                if end <= rail['D']/2:
-                    with self.assertRaises(eg.NotModelled):
-                        eg.parse(f'EGR{size}R{length}')
-                else:
-                    part = eg.parse(f'EGR{size}R{length}')
-                    self.assertEqual(part.holes, count)
-                    self.assertEqual(part.end_distance, end)
-                    self.assertLessEqual(end, rail['P']/2)
+                if end <= rail['D']/2:                  # tests/test_rail_end_holes.py: one hole fewer
+                    count, end = count-1, end+rail['P']/2
+                part = eg.parse(f'EGR{size}R{length}')
+                self.assertEqual(part.holes, count)
+                self.assertEqual(part.end_distance, end)
+                self.assertLessEqual(end, (rail['P']+rail['D'])/2)
         with self.assertRaisesRegex(eg.CodeError, 'maximum 2000'):
             eg.parse('EGR15R2001M')
 
@@ -120,10 +117,7 @@ class EgCatalogue(unittest.TestCase):
         bounds = tomllib.loads((design / 'generator.toml').read_text())['parameters']
         for size in eg.SIZES:
             for length in range(100, 4001):
-                try:
-                    part = eg.parse(f'EGR{size}R{length}')
-                except eg.NotModelled:
-                    continue
+                part = eg.parse(f'EGR{size}R{length}')
                 values = {'rail_length': part.rail_length,
                           'rail_end': part.end_distance, 'rail_count': part.holes}
                 for key, value in values.items():
@@ -174,7 +168,7 @@ class EgCatalogue(unittest.TestCase):
                 if c['command'] == 'config.row'}
         codes = {line.split('#')[0].strip() for line in (DIR / 'codes.txt').read_text().splitlines()}
         self.assertEqual({r for r in rows if not r.endswith('_H')},
-                         {c for c in codes if c and not c.startswith('!')})
+                         {c for c in codes if c and not c.startswith('!')} - {'EGR25R1001'})    # a length without a row of its own
 
     def test_check_never_echoes_an_unmeasured_dimension(self):
         import importlib

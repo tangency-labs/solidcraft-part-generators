@@ -66,7 +66,7 @@ class EveryRailGenerator(unittest.TestCase):
                 parts = self.accepted(lambda length: mgw.parse(f'MGW{size}C1R{length}Z0C{steel[size]}'), range(30, 700))
                 self.whole('MGW', rail['D'], [(length, part.end_distance) for length, part in parts])
 
-    def test_rails_that_refused_cut_ends_before(self):
+    def test_square_and_wide_rails(self):
         qe, qw, we = module('hiwin.qe.guideway', 'guideway'), module('hiwin.qw.guideway', 'catalogue'), module('hiwin.we.guideway', 'catalogue')
         for key in ('QEH15CA', 'QEH20CA', 'QEH25CA', 'QEH30CA', 'QEH35CA'):
             hole, pitch = float(qe.BLOCKS[key]['D']), float(qe.BLOCKS[key]['P'])
@@ -78,7 +78,7 @@ class EveryRailGenerator(unittest.TestCase):
             holes = {'R': float(we.BLOCKS[f'WEH{size}CA']['D']), 'T': float(re.match(r'M([0-9.]+)', we.BOTTOM[size]['S'])[1])}
             for mount, hole in holes.items():
                 parts = self.accepted(lambda length: we.parse(f'WER{size}{mount}{length}C'), range(100, 700))
-                self.whole(f'WER{size}{mount}', hole, [(length, we.rail_layout(size, length)[1]) for length, _ in parts])
+                self.whole(f'WER{size}{mount}', hole, [(length, part.end) for length, part in parts])
 
     def test_rails_with_the_printed_end_distance_only(self):
         for folder, name in (('hiwin.cg.guideway', 'guideway'), ('hiwin.crg.guideway', 'guideway'), ('hiwin.qh.guideway', 'catalogue'),
@@ -140,6 +140,75 @@ class RollerGuideway(unittest.TestCase):
                 for mount in 'RT':
                     part = rg.parse(f'RGR{size}{mount}{length:g}')
                     self.assertEqual((part.end_distance, part.notes), (rg.RAILS[size]['Es'], []))
+
+
+# Printed: pitch P, standard E, widest hole at the end (counterbore D from the top, thread from the bottom).
+# EG pp.56-59, QW pp.128-130, WE pp.72-75.
+EQUAL_ENDS = {
+    'eg': (56, 'EGR{}R{}', {'15': (60, 20, 6), '20': (60, 20, 9.5), '25': (60, 20, 11), '30': (80, 20, 11), '35': (80, 20, 14)}),
+    'qw': (128, 'QWH{}CA1R{}ZAC', {'17': (40, 15, 7.5), '21': (50, 15, 7.5), '27': (60, 20, 7.5), '35': (80, 20, 11)}),
+    'we top': (72, 'WER{}R{}C', {'17': (40, 15, 7.5), '21': (50, 15, 7.5), '27': (60, 20, 7.5), '35': (80, 20, 11), '50': (80, 20, 14)}),
+    'we bottom': (72, 'WER{}T{}C', {'17': (40, 15, 4), '21': (50, 15, 4), '27': (60, 20, 5), '35': (80, 20, 6), '50': (80, 20, 8)}),
+}
+
+
+def expected(length, pitch, standard, hole):
+    """(holes, E, one hole fewer) from the printed numbers alone."""
+    if (length - 2 * standard) % pitch == 0:
+        return (length - 2 * standard) // pitch + 1, standard, False
+    count = math.ceil(length / pitch)
+    end = (length - (count - 1) * pitch) / 2
+    return (count, end, False) if end > hole / 2 else (count - 1, end + pitch / 2, True)
+
+
+def placed(name, part):
+    """(holes, E, note) the checker reads."""
+    if name == 'eg':
+        return part.holes, part.end_distance, ''.join(part.notes)
+    return part.rail_layout() if name == 'qw' else (part.stations, part.end, part.note)
+
+
+class EqualEndRails(unittest.TestCase):
+    """EG, QW and WE: every length from 100 to 4000 mm is accepted, with whole holes, and only the cut ones lose a hole."""
+    def test_every_length(self):
+        for name, (page, code, sizes) in EQUAL_ENDS.items():
+            parse = module(f'hiwin.{name[:2]}.guideway', 'catalogue').parse
+            for size, (pitch, standard, hole) in sizes.items():
+                fewer = 0
+                for length in range(150, 4001):
+                    count, end, short = expected(length, pitch, standard, hole)
+                    got = placed(name, parse(code.format(size, length)))
+                    self.assertEqual(got[:2], (count, end), (name, size, length))
+                    self.assertGreater(end, hole / 2)
+                    self.assertGreaterEqual(count, 2)
+                    self.assertEqual((count - 1) * pitch + 2 * end, length)
+                    note = f'E = {end:g} mm, above the {pitch / 2:g} mm (P/2) that p.{page} gives'
+                    self.assertEqual((bool(got[2]), note in got[2]), (short, short), (name, size, length))
+                    fewer += short
+                self.assertGreater(fewer, 0, (name, size))
+
+    def test_short_rails(self):
+        for name, code in (('eg', 'EGR{}R{}'), ('we top', 'WER{}R{}C'), ('we bottom', 'WER{}T{}C')):
+            parse = module(f'hiwin.{name[:2]}.guideway', 'catalogue').parse
+            for size, printed in EQUAL_ENDS[name][2].items():
+                for length in range(100, 150):
+                    self.assertEqual(placed(name, parse(code.format(size, length)))[:2], expected(length, *printed)[:2], (name, size, length))
+
+    def test_reader_and_checker_agree(self):
+        codes = {'eg': ['EGR25R1001', 'EGR15R100', 'EGR35R1205.5C', 'EGR20R1008', 'EGH20CA2R1005ZAH', 'EGW35SA1R970ZAC', 'EGR25R640', 'EGR30R1000'],
+                 'qw': ['QWH35CA1R171ZAC', 'QWH35CA1R172ZAC', 'QWH17CA1R121ZAC', 'QWW27CC2R1207ZAP+KK', 'QWW21CC1R580ZAC'],
+                 'we': ['WER17R121C', 'WER17T121C', 'WER17T125C', 'WER50R1610P+RC', 'WEW27CC2R1207ZAP', 'WEH35CA1T965ZAC', 'WER27R1000C', 'WEW17CC2R1000ZBUPII+KK+RC']}
+        names = {'eg': ('rail_count', 'rail_end'), 'qw': ('hole_count', 'end_distance'), 'we': ('hole_count', 'end_distance')}
+        for series, some in codes.items():
+            parse = module(f'hiwin.{series}.guideway', 'catalogue').parse
+            for code in some:
+                with self.subTest(code=code):
+                    holes, end, note = placed(series, parse(code))
+                    got, refusal = rhai.read(rhai.ROOT / f'vendors/hiwin/{series}/guideway', code)
+                    self.assertIsNone(refusal)
+                    count, ending = (got['parameters'][key].removesuffix(' mm') for key in names[series])
+                    self.assertEqual((int(count), float(ending)), (holes, end))
+                    self.assertEqual(got['properties'].get('rail_end_note', ''), note)
 
 
 class CodeReaders(unittest.TestCase):

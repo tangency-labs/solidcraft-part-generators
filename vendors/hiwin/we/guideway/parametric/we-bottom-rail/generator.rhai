@@ -46,6 +46,24 @@ fn validate_rail(code, mounting) {
     }
 }
 
+// The pitch would leave an end hole open at the end face: one hole fewer, with a note (p.72 limits E to P/2, but prints no smallest E).
+// Every length from 100 mm has room for two whole holes. src/catalogue.py does the same with the same words.
+fn shown(value) {
+    let whole = (value * 1000.0 + 0.5).floor();
+    let text = (whole / 1000.0).to_string();
+    if text.ends_with(".0") { text = text.sub_string(0, text.len() - 2); }
+    text
+}
+fn whole_holes(diameter, pitch, count, ending) {
+    if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+    let half = pitch / 2.0;
+    let farther = ending + half;
+    let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+    note += " mm, above the " + shown(half);
+    note += " mm (P/2) that p.72 gives for a non-standard rail; ask HIWIN for another E";
+    #{ count: count - 1, ending: farther, note: note }
+}
+
 // Equal-end rail lengths, S1 p.72 Eq.2.3.
 fn resolve(fields) {
     let tail = fields.code_tail.to_upper();
@@ -69,11 +87,10 @@ fn resolve(fields) {
         let hole_span = (count - 1) * pitch_value;
         end_distance = (rail_length - hole_span) / 2.0;
     }
-    if end_distance * 2.0 <= table("bottom_rail_codes", configuration, "fit_d") * 1.0 {
-        refuse("not_modelled", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
-    }
-    let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: end_distance.to_string(), hole_count: count.to_string() };
+    let placed = whole_holes(table("bottom_rail_codes", configuration, "fit_d") * 1.0, pitch_value * 1.0, count, end_distance);
+    let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: placed.ending.to_string(), hole_count: placed.count.to_string() };
     let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };
+    if placed.note != "" { props.rail_end_note = placed.note; }
     #{ configuration: configuration.to_string(), parameters: params, properties: props }
 }
 

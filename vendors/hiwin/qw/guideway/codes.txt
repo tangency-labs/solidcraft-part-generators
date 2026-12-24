@@ -35,4 +35,5 @@ QWW35CC3R1000Z0H+ZZ
 !QWH17CA0R310ZAC  # p.120 number of blocks per rail must be positive
 !WER21R130P  # p.120: a WER rail is made by hiwin.we.guideway
 !QWR27R220H  # p.120: the rail's ordering code is WER; a WER rail is made by hiwin.we.guideway
-!QWH35CA1R171ZAC  # p.128: this length leaves the end hole breaking out of the rail; a custom E is needed
+# one hole fewer: at the pitch alone the end holes would be open at the end face
+QWH35CA1R171ZAC

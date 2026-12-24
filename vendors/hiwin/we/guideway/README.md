@@ -18,8 +18,8 @@ designs and runs the checks.
   from the bottom (p.75).
 - Blocks sold alone take preload Z0 or ZA and accuracy C, H or P. Rails sold alone have no preload field and take
   accuracy C, H or P. ZB, SP and UP belong to rails with blocks.
-- Rail length is 100 to 4000 mm with equal end distances (p.72, Eq.2.3). A length whose end hole would break out of the
-  end face is refused.
+- Rail length is 100 to 4000 mm with equal end distances (p.72, Eq.2.3). Where an end hole would touch or cross
+  the end face, the rail gets one hole fewer and a note with its E, which is then above the P/2 of p.72.
 - Input choices list the family-wide values on p.62; the reader enforces these part-specific restrictions.
   `SS` names standard protection (no suffix in the ordering code, p.68); `NONE` means no rail option.
 - The roman numeral counts matched rails (none for one rail). One rail is drawn.
