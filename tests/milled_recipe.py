@@ -1,6 +1,7 @@
 """What SolidCraft would measure on a milled part, worked out from its recipe without a CAD kernel.
 
-For designs made of polygons extruded from the XY plane, boxes, and cylinders and cones along X, Y or Z. Every surface of every step is
+For designs made of polygons extruded from the XY plane, boxes, cylinders and cones along X, Y or Z, and plates that are one YZ or XZ polygon
+with rounded corners, extruded, or two of them intersected. Every surface of every step is
 sampled: where one side of it is material and the other is not, the finished part has a face there. Any other command that makes geometry
 raises, so nothing is passed over. The volume is exact as long as the holes do not meet each other.
 """
@@ -59,6 +60,68 @@ class Prism:
         return [self.low, self.high] if k == 2 else [p[k] for p in self.points]
 
 
+class Profile:
+    """A closed polygon in YZ (axis X) or XZ (axis Y), extruded along that axis. A rounded corner stands between a flat top and an upright side."""
+
+    def __init__(self, k, points, low, high):
+        self.k, self.points, self.low, self.high, self.rounded = k, points, low, high, []
+
+    def round_off(self, index, r):
+        """The corner point `index`, with two sides that go left or right and down."""
+        (u, z), others = self.points[index], [self.points[index - 1], self.points[(index + 1) % len(self.points)]]
+        side = next(p for p in others if abs(p[1] - z) < 1e-9)
+        down = next(p for p in others if abs(p[0] - u) < 1e-9)
+        assert down[1] < z
+        self.rounded.append((u + math.copysign(r, side[0] - u), z - r, r, math.copysign(1, u - side[0])))
+
+    def place(self, along, u, z):
+        return (along, u, z) if self.k == 0 else (u, along, z)
+
+    def section(self, z):
+        """The interval of its own coordinate at this height."""
+        cuts = sorted(u1 + (z - z1) * (u2 - u1) / (z2 - z1) for (u1, z1), (u2, z2) in zip(self.points, self.points[1:] + self.points[:1])
+                      if (z1 > z) != (z2 > z))
+        if not cuts:
+            return None
+        low, high = cuts[0], cuts[-1]
+        for u, middle, r, side in self.rounded:
+            if z > middle:
+                reach = u + side * math.sqrt(max(0.0, r * r - (z - middle) ** 2))
+                low, high = (low, min(high, reach)) if side > 0 else (max(low, reach), high)
+        return low, high
+
+    def holds(self, p):
+        inside = self.section(p[2])
+        return self.low < p[self.k] < self.high and inside is not None and inside[0] < p[1 - self.k] < inside[1]
+
+    def surfaces(self):
+        alongs = [self.low + h * (self.high - self.low) for h in GRID]
+        for (u1, z1), (u2, z2) in zip(self.points, self.points[1:] + self.points[:1]):
+            size = math.hypot(u2 - u1, z2 - z1)
+            yield self.place(0.0, (z2 - z1) / size, (u1 - u2) / size), [self.place(a, u1 + s * (u2 - u1), z1 + s * (z2 - z1)) for s in GRID for a in alongs]
+        us, zs = zip(*self.points)
+        flat = [(min(us) + u * (max(us) - min(us)), min(zs) + v * (max(zs) - min(zs))) for u in GRID for v in GRID]
+        for a in (self.low, self.high):
+            yield self.place(1.0, 0.0, 0.0), [self.place(a, u, z) for u, z in flat if self.holds(self.place((self.low + self.high) / 2, u, z))]
+
+    def arcs(self):
+        """(center, radius, points just inside, points just outside) of each rounded corner."""
+        for u, z, r, side in self.rounded:
+            spots = [(a, angle) for a in (self.low + h * (self.high - self.low) for h in GRID) for angle in ANGLES if angle < math.pi / 2]
+            yield self.place(0.0, u, z), r, *([self.place(a, u + side * (r + off) * math.cos(t), z + (r + off) * math.sin(t)) for a, t in spots]
+                                              for off in (-EPS, EPS))
+
+    def stations(self, k):
+        return [self.low, self.high] if k == self.k else [p[0 if k == 1 - self.k else 1] for p in self.points]
+
+
+def after(inside, adds, held):
+    """Whether a point is material after a step: `adds` is True for new material, False for a cut, None for an intersection."""
+    if adds is None:
+        return inside and held
+    return adds if held else inside
+
+
 class Round:
     """A cylinder or cone from `base` along axis `k`; the diameter runs from d0 to d1."""
 
@@ -102,14 +165,21 @@ class Part:
         at = lambda v: number(v, names)
         off = {k[9:] for k, v in row.items() if k.startswith('suppress:') and v}
         self.steps, self.rounds, self.threads, self.body = [], {}, [], None
-        points = None
+        points = plane = None
         for c in commands:
             kind, p = c['command'], c['params']
             if kind == 'sketch.line':
                 if not p.get('closed'):
                     raise ValueError('an open sketch')
                 points = [(at(x), at(y)) for x, y in p['points']]
-            elif kind.startswith('sketch.') and kind not in ('sketch.create', 'sketch.finish') or kind == 'sketch.create' and p['plane'] != 'XY':
+                fillets = []
+            elif kind == 'sketch.create':
+                plane, offset = p['plane'], at(p.get('offset', 0))
+                if plane == 'XY' and offset:
+                    raise ValueError('not evaluated here: a sketch off its plane')
+            elif kind == 'sketch.fillet' and plane != 'XY':
+                fillets = [(int(re.fullmatch(r'l([0-9]+)[.]end', name)[1]), at(p['radius'])) for name in p['points']]
+            elif kind.startswith('sketch.') and kind != 'sketch.finish':
                 raise ValueError('not evaluated here: ' + kind)
             if not kind.startswith('solid.') or p['name'] in off:
                 continue
@@ -118,8 +188,13 @@ class Part:
             if kind == 'solid.thread':
                 self.threads.append((p, at(p['length'])))
                 continue
-            if kind == 'solid.extrude':
+            if kind == 'solid.extrude' and plane == 'XY':
                 shape = Prism(points, 0.0, at(p['distance']))
+            elif kind == 'solid.extrude':                            # the second coordinate of an XZ sketch points down
+                shape = Profile(1 if plane == 'XZ' else 0, [(u, v if plane == 'YZ' else -v) for u, v in points],
+                                offset, offset + at(p['distance']))
+                for index, r in fillets:
+                    shape.round_off(index % len(points), r)
             elif kind == 'solid.box':
                 low = [at(v) for v in p['corner']]
                 high = [a + at(p[side]) for a, side in zip(low, ('length', 'width', 'height'))]
@@ -129,13 +204,12 @@ class Part:
                               at(p.get('top_diameter', p['diameter'])))
                 self.rounds[p['name']] = shape
             self.body = p.get('body_name', self.body)
-            self.steps.append((p['operation'] != 'cut', shape))
+            self.steps.append(({'cut': False, 'intersect': None}.get(p['operation'], True), shape))
 
     def solid(self, p):
         inside = False
         for adds, shape in self.steps:
-            if shape.holds(p):
-                inside = adds
+            inside = after(inside, adds, shape.holds(p))
         return inside
 
     def faces(self):
@@ -151,6 +225,11 @@ class Part:
                     if exposed:
                         out.append({'surface_type': 'plane', 'plane_normal': [side * n for n in normal],
                                     'centroid': [sum(v) / len(exposed) for v in zip(*exposed)]})
+            if isinstance(shape, Profile):
+                for center, radius, within, beyond in shape.arcs():
+                    if any(self.solid(a) != self.solid(b) for a, b in zip(within, beyond)):
+                        out.append({'surface_type': 'cylinder', 'cylinder': {
+                            'radius': radius, 'origin': list(center), 'axis': [1.0 if i == shape.k else 0.0 for i in range(3)]}})
             if isinstance(shape, Round):
                 walls = 0
                 for along, angle in shape.wall():
@@ -169,7 +248,21 @@ class Part:
         return [min(min(s.stations(k)) for s in solids) for k in range(3)], [max(max(s.stations(k)) for s in solids) for k in range(3)]
 
     def volume(self):
-        return self._prisms() - self._holes()
+        return (self._plate() if any(isinstance(s, Profile) for _, s in self.steps) else self._prisms()) - self._holes()
+
+    def _plate(self):
+        """One YZ and one XZ profile intersected, in slices: 4000 between the heights where a side or an arc begins."""
+        bodies = [s for _, s in self.steps if not isinstance(s, Round)]
+        if sorted(type(s).__name__ + str(getattr(s, 'k', '')) for s in bodies) != ['Profile0', 'Profile1'] or [a for a, _ in self.steps[:2]] != [True, None]:
+            raise ValueError('not evaluated here: more than two crossed profiles')
+        ends = sorted({z for s in bodies for z in s.stations(2)} | {middle for s in bodies for _, middle, _, _ in s.rounded})
+        total = 0.0
+        for low, high in zip(ends, ends[1:]):
+            step = (high - low) / 4000
+            for i in range(4000):
+                (a, b), (c, d) = (s.section(low + (i + .5) * step) for s in bodies)
+                total += (b - a) * (d - c) * step
+        return total
 
     def _prisms(self):
         """The part before its holes: added prisms less the boxes cut from them, by slices in z and strips in y."""
@@ -197,7 +290,7 @@ class Part:
         groups = {}
         for s in self.rounds.values():
             groups.setdefault((s.k, *(round(s.base[i], 6) for i in s.others)), []).append(s)
-        prisms = [(adds, s) for adds, s in self.steps if isinstance(s, Prism)]
+        prisms = [(adds, s) for adds, s in self.steps if not isinstance(s, Round)]
         total = 0.0
         for (k, *_), rounds in groups.items():
             ends = {e for s in rounds for e in (s.base[k], s.base[k] + s.height)} | {e for _, s in prisms for e in s.stations(k)}
@@ -207,11 +300,29 @@ class Part:
                 middle[k] = (low + high) / 2
                 inside = False
                 for adds, s in prisms:
-                    if s.holds(middle):
-                        inside = adds
+                    inside = after(inside, adds, s.holds(middle))
                 if inside:
                     total += _widest(rounds, k, low, high)
         return total
+
+    def circles(self):
+        """The circular edges of the holes along Z, as model.edges gives them: where a hole meets a flat face, a step or a cone."""
+        low, high = (v[2] for v in self.box())
+        groups = {}
+        for s in self.rounds.values():
+            if s.k == 2:
+                groups.setdefault(tuple(round(v, 6) for v in s.base[:2]), []).append(s)
+        out = []
+        for (x, y), rounds in groups.items():
+            ends = sorted({low, high} | {z for s in rounds for z in (s.base[2], s.base[2] + s.height) if low < z < high})
+            for z in ends:
+                sides = [_radius(rounds, z + off) if low < z + off < high else None for off in (-EPS, EPS)]
+                sides = [r for r in sides if r]
+                if len(sides) == 2 and abs(sides[0] - sides[1]) < 1e-9:
+                    continue                                          # one smooth wall
+                for r in {round(r, 3) for r in sides}:
+                    out.append({'start': [x + r, y, z], 'mid': [x - r, y, z], 'end': [x + r, y, z]})
+        return out
 
     def reply(self):
         """-> (inspect.measure, model.faces, model.threads) as the checks read them."""
@@ -229,6 +340,11 @@ class Part:
             threads.append({'designation': p['designation'], 'axis': axis, 'axis_point': point, 'start': start, 'end': start + length})
         body = {'name': self.body, 'closed': True, 'bbox': {'min': low, 'max': high}, 'volume_mm3': self.volume()}
         return {'bodies': [body]}, self.faces(), threads
+
+
+def _radius(rounds, z):
+    """The radius of the widest of these coaxial rounds along Z at a height, 0 where there is none."""
+    return max((s.radius(z - s.base[2]) for s in rounds if s.base[2] < z < s.base[2] + s.height), default=0.0)
 
 
 def _widest(rounds, k, low, high):
@@ -290,11 +406,15 @@ def solidcraft(rhai_reader, generator, code):
 
 def built(rhai_reader, generator, code):
     """The reply for a code: its design's recipe with the row and the values the code reader gives."""
+    return part(rhai_reader, generator, code).reply()
+
+
+def part(rhai_reader, generator, code):
     design, message = rhai_reader.read(generator.dir, code)
     assert design, message
     reply = rhai_reader.readers(generator.dir)[design].parse(code)[0]
     recipe = generator.dir / f'parametric/{design}/{design}.recipe.json'
-    return Part(recipe, reply['configuration'], reply['parameters']).reply()
+    return Part(recipe, reply['configuration'], reply['parameters'])
 
 
 def thread_picks(recipe):

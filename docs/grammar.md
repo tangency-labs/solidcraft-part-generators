@@ -1080,3 +1080,15 @@ Refused: everything else. A code that lacks one hyphen is answered with the code
 
 Refused: everything else, and `GRRMG`, whose oil groove the page does not place for every A; the answer names the same part as `GRRM`. A code that
 lacks one hyphen is answered with the code it stands for: `GRR20-1008` with `GRR20-100-8`.
+
+## misumi.strl.slide-plate
+
+`{type}{W}-{L}`, for example `STRLU30-150`. Source: MISUMI FA catalog 2019 US, p.733.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | STRL (10 thick, counterbored), STRLU (5, countersunk), STRLUP (5, counterbored, W 20 only), STRLT (3, countersunk, W 20 and 30 with L 30 to 60) | p.733 |
+| W | 20, 30, 40, 50, 60, 80 | p.733 table |
+| L | W 20 and 30: 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300; W 40, 50, 60 and 80: from L = W, without the other values below 60 | p.733 table |
+
+Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `STRLU30150` with `STRLU30-150`.

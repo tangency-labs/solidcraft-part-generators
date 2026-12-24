@@ -1,0 +1,40 @@
+id = "misumi.strl.slide-plate"
+name = "MISUMI oil free slide plates (STRL, STRLU, STRLUP, STRLT)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STRLU30-150"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide plate", "Oil free slide plate", "Bronze wear plate", "STRL", "STRLU", "STRLUP", "STRLT"]
+keywords = ["slide plate", "oil free plate", "wear plate", "bronze plate", "solid lubricant"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "strl-slide-plate"
+generator  = "strl-slide-plate"
+pattern    = '^(?P<type>STRL|STRLU|STRLUP|STRLT)(?P<rest>\d{2}-\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["STRLU30-150", "STRLT20-60", "STRL80-300", "STRLUP20-100"]
+negative_examples = ["STRL20", "STRL20-100-5"]
+
+[inputs]
+part_type = { choices = ["STRL", "STRLU", "STRLUP", "STRLT"] }
+width = { min = 20, max = 80 }
+length = { min = 30, max = 300 }
+
+[guarantee]
+not_guaranteed = [
+  "The plugs of solid lubricant are drawn on the page without sizes or places, so they are left out: the sliding faces are plain.",
+  "The included screws are not part of the model.",
+  "A single row of holes is centered in W, and a single hole in the middle of the plate, as the page draws them without a number.",
+  "The upright corners of the plate are drawn sharp, as the plan views show them.",
+  "The thickness tolerance +/-0.025, surface roughness and material are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

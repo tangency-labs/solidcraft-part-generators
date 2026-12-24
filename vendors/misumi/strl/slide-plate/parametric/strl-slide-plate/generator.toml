@@ -1,0 +1,403 @@
+format = "solidcraft-generator/2"
+id = "strl-slide-plate"
+name = "MISUMI oil free slide plate"
+license = "CC0-1.0"
+model = "strl-slide-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["STRL", "STRLU", "STRLUP", "STRLT"] }
+lead = { type = "choice", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+tail = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{lead}{tail}'
+
+[rows."STRL-20-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-20-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-20-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-20-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-20-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-30-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-30-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-30-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-30-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-30-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-40-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-40-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-40-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-40-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-40-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-50-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-50-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-50-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-50-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-50-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-60-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-60-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-60-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-60-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-80-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-80-6"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-80-8"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRL-80-10"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-20-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-20-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-20-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-20-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-20-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-30-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-30-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-30-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-30-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-30-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-40-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-40-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-40-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-40-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-40-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-50-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-50-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-50-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-50-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-50-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-60-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-60-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-60-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-60-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-80-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-80-6"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-80-8"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLU-80-10"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLUP-20-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLUP-20-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLUP-20-3"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLUP-20-4"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLUP-20-5"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLT-20-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLT-20-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLT-30-1"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
+
+[rows."STRLT-30-2"]
+source = "S1"
+page = "2019 US p.733"
+status = "needs_review"
+note = "Printed W, thickness, d, d1, t and number of holes"
