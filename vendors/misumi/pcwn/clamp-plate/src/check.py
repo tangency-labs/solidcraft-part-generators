@@ -81,6 +81,14 @@ def ring_rows(rows, body, circles, printed, unprinted, src):
     rows.eq(f"{body}: circles with no printed size", len(unprinted), len(left), src)
     if len(left) != len(unprinted):
         return [None] * len(unprinted)
+    # circles at one station differ in measured x by noise only: among those, the smaller diameter comes first
+    stations = []
+    for circle in sorted(left, key=lambda c: c[1]):
+        if stations and circle[1] - stations[-1][0][1] < BAND:
+            stations[-1].append(circle)
+        else:
+            stations.append([circle])
+    left = [circle for station in stations for circle in sorted(station)]
     order = sorted(range(len(unprinted)), key=lambda i: unprinted[i][1:3])
     found = [None] * len(unprinted)
     for i, circle in zip(order, left):

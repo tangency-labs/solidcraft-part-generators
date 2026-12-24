@@ -466,6 +466,23 @@ class Shape(unittest.TestCase):
         self.assertEqual(failed('SGTP10-50', made('SGTP10-50', cap=1)), {'closed bodies'})
         self.assertIn('P, twice the axis to the +Z hole center', failed('SGKA12-100', made('SGKA12-100', pcd=21)))
 
+    def test_two_circles_at_one_station_are_told_apart_by_diameter(self):
+        """The rim of the dome and the flange's lower edge share a station; a measured x differs by noise either way."""
+        for code in ('SGTS12-70', 'SGTP12-80', 'SGTS20-150'):
+            names = values_of(GEN.parse(code).design, GEN.parse(code).size, {})
+            station = names['screw_x'] + names['dome_h']
+            for radius in (names['neck_d'] / 2, names['end_d'] / 2):
+                for noise in (-1e-9, 1e-9):
+                    bodies, threads = made(code)
+                    moved = 0
+                    for edge in bodies['Screw'].edges:
+                        if abs(edge['start'][0] - station) < 1e-6 and abs(math.hypot(*edge['start'][1:]) - radius) < 1e-6:
+                            for key in ('start', 'mid', 'end'):
+                                edge[key][0] += noise
+                            moved += 1
+                    self.assertTrue(moved, (code, radius))
+                    self.assertEqual(failed(code, (bodies, threads)), set(), (code, radius, noise))
+
     def test_a_wrong_thread_or_an_extra_step_fails(self):
         for code in (c for d, c in ONE.items() if d not in cat.PLATES):
             bodies, threads = made(code)
