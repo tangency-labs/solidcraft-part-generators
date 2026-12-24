@@ -171,7 +171,7 @@ def _check_options(text, typ, shape, got, page):
         if option == "WSC" and shape == "hex":
             raise ValueError(f"{text}: WSC applies to the standard and stepped types only{page}")
         if option in seen:
-            raise ValueError(f"{text}: duplicate {option}")
+            raise ValueError(f"{text}: duplicate {option}{page}")
         seen.append(option)
 
 
