@@ -210,6 +210,11 @@ class Recipe(unittest.TestCase):
         for code in codes()[0]:
             self.assertEqual(failures(code), [], code)
 
+    def test_the_spider_has_no_center_opening(self):
+        # p.1116 shows the spider only from the side: no bore and no hidden line of one.
+        cylinders = [c['params'] for c in RECIPE if c['command'] == 'solid.cylinder' and c['params'].get('targets') == ['Spider']]
+        self.assertEqual([p['name'] for p in cylinders], [])
+
     def test_threads_are_picked_on_an_existing_wall_and_defaults_return(self):
         values, off, holes, defaults = {}, set(), {}, {}
         for command in RECIPE:

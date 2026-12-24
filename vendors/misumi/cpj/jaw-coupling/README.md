@@ -23,3 +23,4 @@ The shaft runs along X; the d1 hub starts at x = 0. In the front view -Y is towa
 - **From the views, checked:** the number of set screws and the side each one and each keyway is on, as far as the views agree.
 - **Printed, not verified:** C on D 14 to 30, where the view draws the letter on another distance.
 - **Approximate:** the jaws, the spider, the tap drill. See `not_guaranteed` in `generator.toml`.
+- **Not shown:** the page shows the spider only from the side; whether it has a center opening is not shown and none is modeled.
