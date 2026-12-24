@@ -130,8 +130,8 @@ def evaluate(part, measurement, edges, faces=(), threads=()):
     if stepped:
         letter(rows, "L shank end to the underside of the head", L, span(left, "underside of the head, outer edge"), src)
         letter(rows, "B underside of the head to its outer face", part.head_b, span("underside of the head, outer edge", right), src)
-        letter(rows, "D shank diameter", part.shank_d, twice("shank at the head"), src, "nominal; the printed m6 limits lie above it")
-        letter(rows, "P head diameter", D, twice("underside of the head, outer edge"), src, "nominal; the printed g6 limits lie below it")
+        letter(rows, "D shank diameter", part.shank_d, twice(wall), src, "nominal; the printed m6 limits lie above it")
+        letter(rows, "P head diameter", D, twice(end_wall), src, "nominal; the printed g6 limits lie below it")
     else:
         letter(rows, "L end face to end face", L, span(left, right), src)
         letter(rows, "D outside diameter", D, twice(wall), src, "nominal; the printed g6 limits lie below it")
