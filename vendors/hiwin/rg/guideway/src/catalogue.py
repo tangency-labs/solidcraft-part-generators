@@ -19,7 +19,7 @@ times three rows (the two flank rows at B apart and one row on the rail axis). R
 rail axis C1 apart.
 """
 from __future__ import annotations
-import re
+import math, re
 from dataclasses import dataclass
 from pathlib import Path
 from runtime.table import read_csv, num
@@ -146,6 +146,30 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
     n = int((length - 1e-9) // P) + 1
     return n, (length - (n - 1) * P) / 2
 
+def _mm(value: float) -> str:
+    """A length in a message, to 0.001 mm, without a trailing .0; generator.rhai shown() writes the same."""
+    return str(math.floor(value * 1000.0 + 0.5) / 1000.0).removesuffix(".0")
+
+def end_hole_diameter(rail: dict, mount: str) -> float:
+    """Widest printed diameter of a mounting hole: the counterbore D of R (p.166, 168), the nominal thread S of T (p.171)."""
+    return rail["D"] if mount == "R" else rail["tap"]
+
+def rail_holes(size: str, mount: str, length: float) -> tuple[int, float, list[str]]:
+    """Holes, E and notes of a rail whose end holes are whole.
+
+    S17 p.165 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the
+    end face, the rail gets one hole fewer and says so: E is then above P/2, as on the printed standard lengths of sizes 15 to 25.
+    """
+    rail = RAILS[size]
+    count, E = holes_for(length, rail["P"], rail["Es"])
+    if E > end_hole_diameter(rail, mount) / 2:
+        return count, E, []
+    if count <= 2:
+        raise NotModelled(f"p.165: a {_mm(length)} mm rail of size {size} has no room for two whole mounting holes; order a longer rail")
+    half = rail["P"] / 2
+    return count - 1, E + half, [f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(E + half)} mm, above the "
+                                 f"{_mm(half)} mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E"]
+
 def _size(size):
     if size not in RAILS:
         raise CodeError(f"RG size {size}: catalog sizes are {', '.join(SIZES)} (p.152-153)")
@@ -231,8 +255,7 @@ def parse(code: str) -> RgSet:
             raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P"), "a rail ordered alone (interchangeable rail)")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
-        notes = []
+        n, E, notes = rail_holes(size, rm, length)
         return RgSet(code=code, kind="rail", series="RGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=prec, dust=None,
                      options=m["opt"], block=None, rail=r, notes=notes)
@@ -249,7 +272,7 @@ def parse(code: str) -> RgSet:
             raise NotModelled(SPECIAL_RAIL)
         prec = _precision(m["prec"], ("H", "P", "SP", "UP"), "a rail with blocks (non-interchangeable set)")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
+        n, E, notes = rail_holes(size, rm, length)
         if m['rails']:
             _numeral(m, c)
         nb = int(m["n"])
@@ -258,7 +281,6 @@ def parse(code: str) -> RgSet:
         if nb > MAX_BLOCKS:
             raise NotModelled(f"{nb} blocks on one rail is not modeled: the designs cover 1 to {MAX_BLOCKS} blocks (p.152)")
         _fit("RG" + m["kind"].upper(), size, m["load"].upper(), nb, b["L"], length)
-        notes = []
         return RgSet(code=code, kind="set", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=(m["preload"] or "").upper() or None, precision=prec, dust=dust,

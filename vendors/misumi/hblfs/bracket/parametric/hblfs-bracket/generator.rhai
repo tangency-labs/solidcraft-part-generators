@@ -28,8 +28,9 @@ fn resolve(fields) {
     }
     if fields.tail != () { missing_hyphen(typ, size, fields.tail.to_upper()); }
     let alts = [];
+    let cover = "0";                         // option C: M5 taps for a cover in both side walls
     if fields.alts != () { alts = fields.alts.to_upper().split("-"); }
-    if alts.len() > 0 && alts[0] == "C" { alts.remove(0); }
+    if alts.len() > 0 && alts[0] == "C" { alts.remove(0); cover = "1"; }
     if alts.len() > 0 {
         let key = size.to_string() + "-" + alts[0];
         let finishes = table("accessories", key, "finishes");
@@ -46,11 +47,13 @@ fn resolve(fields) {
     let pn = typ;
     if alt_s != "" { pn += "-" + alt_s; }
     let surface = table("types", typ, "surface");
-    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; optional cover taps and accessories not modeled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; accessories not modeled.";
+    if cover == "1" { desc += " Option C: an M5 cover tap through each side wall, as drawn; its depth, pitch and bore are not printed (coarse thread, bore approximate)."; }
+    desc += " Not made, endorsed or checked by MISUMI.";
     let alt_p = alt_s;
     if alt_p == "" { alt_p = "NONE"; }      // SolidCraft refuses an empty parameter value
     // shape_revision: the newest shape (docs/designs.md "Shape revisions"); a part saved before it has none and keeps the recipe's 1
-    let params = #{ part_type: typ, alts: alt_p, shape_revision: "2" };
+    let params = #{ part_type: typ, alts: alt_p, cover: cover, shape_revision: "3" };
     let props = #{ part_number: pn, material: "ADC12", surface: surface, description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }

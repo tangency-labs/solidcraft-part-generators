@@ -17,6 +17,6 @@ PASS      base toe thickness                    spec         9  got     9.0000  
 PASS      upright toe thickness                 spec         9  got     9.0000  +-0.005  [S3 2019 US p.2777]
 PASS      rib thickness left                    spec       4.4  got     4.4000  +-0.005  [S3 2019 US p.2777] measured from the drawing, not printed (data/casting.csv)
 PASS      rib thickness right                   spec       4.4  got     4.4000  +-0.005  [S3 2019 US p.2777] measured from the drawing, not printed (data/casting.csv)
-PASS      cover taps explicitly omitted         spec       yes  got        yes           [S3 2019 US p.2777] No optional tap requested
+PASS      cover taps (option C not ordered)     spec         0  got          0           [S3 2019 US p.2777]
 PASS      number of holes, counted on the page  spec         2  got          2           [S3 p.2777] one screw hole in each leg
 20/20 passed

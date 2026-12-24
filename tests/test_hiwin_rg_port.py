@@ -521,16 +521,18 @@ class RGRailGrammarProperties(unittest.TestCase):
         for size in rg.SIZES:
             r = rg.RAILS[size]
             for length in range(100, 4000, 13):
+                if (size, length) == ('65', 100):    # no room for two whole holes
+                    continue
                 part = rg.parse(f'RGR{size}R{length}P+RC')
                 self.assertAlmostEqual((part.holes-1)*r['P']+2*part.end_distance, length)
                 standard = (length-2*r['Es'])/r['P']
                 if standard >= 1 and math.isclose(standard, round(standard), abs_tol=1e-9):
                     self.assertEqual(part.end_distance, r['Es'])
                 else:
-                    self.assertGreater(part.end_distance, 0)
-                    self.assertLessEqual(part.end_distance, r['P']/2)
+                    self.assertGreater(part.end_distance, r['D']/2)
+                    self.assertLessEqual(part.end_distance, r['P']/2 + (r['D']/2 if part.notes else 0))
                 count += 1
-        self.assertEqual(count, 2400)
+        self.assertEqual(count, 2399)
 
     def test_500_invalid_lengths(self):
         for length in range(4001, 4501):
@@ -1274,9 +1276,10 @@ class RGReviewCitations(unittest.TestCase):
         self.assertNotIn('I-IV', grammar['item'])
 
     def test_nonstandard_end_distance_has_no_invented_minimum(self):
-        # S17 p.165 caps nonstandard E at P/2, but prints no minimum.
-        part = rg.parse('RGR25R601')
-        self.assertEqual((part.holes, part.end_distance), (21, 0.5))
+        # S17 p.165 caps nonstandard E at P/2, but prints no minimum: only an end hole that would run into the end face costs a hole.
+        for code, holes, end in (('RGR25R612', 21, 6.0), ('RGR25R611', 20, 20.5), ('RGR25R601', 20, 15.5)):
+            part = rg.parse(code)
+            self.assertEqual((part.holes, part.end_distance), (holes, end))
 
 class RGSideStep(unittest.TestCase):
     @classmethod
