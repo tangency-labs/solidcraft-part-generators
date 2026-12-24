@@ -53,6 +53,8 @@ End cap details, grease fitting shapes, port diameters and
 depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+
 ## Shapes read from the drawings
 
 The end views on pp.166 and 168 are drawn to scale as size 35. These shapes
