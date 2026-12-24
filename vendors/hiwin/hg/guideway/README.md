@@ -38,6 +38,8 @@ projection, and H2/H3 from the top to the fitting and side-port axes. Port
 diameters and depths and fitting shape are appearance, approximate. Checks cover the retained catalog tables and static recipe contracts. Geometry
 validation runs in CI; no full drawing compliance is claimed.
 
+The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+
 ## Shape revisions
 
 A part saved in a design keeps the shape it was inserted with, also after a link update; insert the code again for the

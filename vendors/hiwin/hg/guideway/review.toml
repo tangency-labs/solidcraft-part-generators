@@ -103,94 +103,94 @@ note = "p.34 Table 2-1-20 and p.213 table (1): all 15 rows by 8 columns read; th
 
 [[holes]]
 codes = '(?:HGH15CA2R820Z0C\+ZZ|HGH20HA2R820Z0C\+ZZ)'
-holes = 22
+holes = 30
 source = "S7"
 page = "38"
-note = "one rail with 14 mounting holes (L 820, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 14 mounting holes (L 820, P 60, E 20, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH15CA4T940ZBPM\+DD|HGH20HA4T940ZBP\+DD)'
-holes = 32
+holes = 48
 source = "S7"
 page = "38"
-note = "one rail with 16 mounting holes (L 940, P 60, E 20, standard E) plus 4 block(s) x 4; filled lube ports not counted"
+note = "one rail with 16 mounting holes (L 940, P 60, E 20, standard E) plus 4 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGH15CA56R4000Z0C'
-holes = 291
+holes = 515
 source = "S7"
 page = "38"
-note = "one rail with 67 mounting holes (L 4000, P 60, E 20, standard E) plus 56 block(s) x 4; filled lube ports not counted"
+note = "one rail with 67 mounting holes (L 4000, P 60, E 20, standard E) plus 56 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH15CAZ0\+E2|HGH20CA|HGH20HAZA\+KK|HGH25CA|HGH25HA|HGH30CA|HGH30HA|HGH35CA|HGH35HA|HGH45CA|HGH45HA|HGH55CA|HGH55HA|HGH65CA|HGH65HA)'
-holes = 4
+holes = 8
 source = "S7"
 page = "38"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH20CA1R1000ZBSP|HGH20CA1T1000ZAUP)'
-holes = 21
+holes = 25
 source = "S7"
 page = "38"
-note = "one rail with 17 mounting holes (L 1000, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+note = "one rail with 17 mounting holes (L 1000, P 60, E 20, standard E) plus 1 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH25CA2R1060Z0UP\+SE|HGH25HA2R1060Z0UP\+SE)'
-holes = 26
+holes = 34
 source = "S7"
 page = "38"
-note = "one rail with 18 mounting holes (L 1060, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 18 mounting holes (L 1060, P 60, E 20, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH25CA4T1180ZBC\+ZZ|HGH25HA4T1180ZBC\+ZZ)'
-holes = 36
-source = "S7"
-page = "38"
-note = "one rail with 20 mounting holes (L 1180, P 60, E 20, standard E) plus 4 block(s) x 4; filled lube ports not counted"
-
-[[holes]]
-codes = '(?:HGH30CA2R1080Z0C\+ZZ|HGH35CA2R1080Z0C\+ZZ|HGH35HA2R1080Z0C\+ZZ)'
-holes = 22
-source = "S7"
-page = "38"
-note = "one rail with 14 mounting holes (L 1080, P 80, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
-
-[[holes]]
-codes = '(?:HGH30CA4T2840ZBUP\+SE|HGH30HA4T2840ZBUP\+SE)'
 holes = 52
 source = "S7"
 page = "38"
-note = "one rail with 36 mounting holes (L 2840, P 80, E 20, standard E) plus 4 block(s) x 4; filled lube ports not counted"
+note = "one rail with 20 mounting holes (L 1180, P 60, E 20, standard E) plus 4 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
+
+[[holes]]
+codes = '(?:HGH30CA2R1080Z0C\+ZZ|HGH35CA2R1080Z0C\+ZZ|HGH35HA2R1080Z0C\+ZZ)'
+holes = 30
+source = "S7"
+page = "38"
+note = "one rail with 14 mounting holes (L 1080, P 80, E 20, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
+
+[[holes]]
+codes = '(?:HGH30CA4T2840ZBUP\+SE|HGH30HA4T2840ZBUP\+SE)'
+holes = 68
+source = "S7"
+page = "38"
+note = "one rail with 36 mounting holes (L 2840, P 80, E 20, standard E) plus 4 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGH30HA2R2680Z0P\+DD'
-holes = 42
+holes = 50
 source = "S7"
 page = "38"
-note = "one rail with 34 mounting holes (L 2680, P 80, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 34 mounting holes (L 2680, P 80, E 20, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGH35CA4T1240ZBP\+DD|HGH35HA4T1240ZBP\+DD)'
-holes = 32
+holes = 48
 source = "S7"
 page = "38"
-note = "one rail with 16 mounting holes (L 1240, P 80, E 20, standard E) plus 4 block(s) x 4; filled lube ports not counted"
+note = "one rail with 16 mounting holes (L 1240, P 80, E 20, standard E) plus 4 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGH65HA1R1270'
-holes = 13
+holes = 17
 source = "S7"
 page = "38"
-note = "one rail with 9 mounting holes (L 1270, P 150, E 35, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+note = "one rail with 9 mounting holes (L 1270, P 150, E 35, standard E) plus 1 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGL15CA|HGL25CA|HGL25HA|HGL30CA|HGL30HA|HGL35CA|HGL35HA|HGL45CA|HGL45HA|HGL55CA|HGL55HA)'
-holes = 4
+holes = 8
 source = "S7"
 page = "39"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGR15R160M'
@@ -215,49 +215,49 @@ note = "rail only: 11 mounting holes (L 640, P 60, E 20, standard E)"
 
 [[holes]]
 codes = '(?:HGW15CA|HGW20CA|HGW20HA|HGW25CA|HGW25HA|HGW30CA|HGW30HA|HGW35CA|HGW35HA|HGW45CA|HGW45HA|HGW55CA|HGW55HA|HGW65CA|HGW65HA)'
-holes = 4
+holes = 8
 source = "S7"
 page = "40"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGW15CB|HGW20CB|HGW20HB|HGW25CB|HGW25HB|HGW30CB|HGW30HB|HGW35CB|HGW35HB|HGW45CB|HGW45HB|HGW55CB|HGW55HB|HGW65CB|HGW65HB)'
-holes = 4
+holes = 8
 source = "S7"
 page = "41"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = '(?:HGW15CC|HGW20CC|HGW20HC|HGW25CC|HGW25HC|HGW30CC|HGW30HC|HGW35CC|HGW35HC|HGW45CC|HGW45HC|HGW55CC|HGW55HC|HGW65CC|HGW65HC)'
-holes = 4
+holes = 8
 source = "S7"
 page = "42"
-note = "block only: 4 mounting holes; lube ports hold a nipple or plug and end cap screws are fitted, not counted"
+note = "block only: 4 mounting holes plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; end cap screws are fitted, not counted; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGW20HB2R820ZBC'
-holes = 22
+holes = 30
 source = "S7"
 page = "41"
-note = "one rail with 14 mounting holes (L 820, P 60, E 20, standard E) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 14 mounting holes (L 820, P 60, E 20, standard E) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGW25CC1R640ZAP'
-holes = 15
+holes = 19
 source = "S7"
 page = "42"
-note = "one rail with 11 mounting holes (L 640, P 60, E 20, standard E) plus 1 block(s) x 4; filled lube ports not counted"
+note = "one rail with 11 mounting holes (L 640, P 60, E 20, standard E) plus 1 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGW30CA1R445ZAH'
-holes = 10
+holes = 14
 source = "S7"
 page = "40"
-note = "one rail with 6 mounting holes (L 445, P 80, E 22.5, equal ends, E<=P/2) plus 1 block(s) x 4; filled lube ports not counted"
+note = "one rail with 6 mounting holes (L 445, P 80, E 22.5, equal ends, E<=P/2) plus 1 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
 
 [[holes]]
 codes = 'HGH25CA2R179Z0C'
-holes = 11
+holes = 19
 source = "S7"
 page = "38"
-note = "one rail with 3 mounting holes (L 179, P 60, E 29.5, equal ends, E<=P/2) plus 2 block(s) x 4; filled lube ports not counted"
+note = "one rail with 3 mounting holes (L 179, P 60, E 29.5, equal ends, E<=P/2) plus 2 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; the two end-face lube ports under the grease nipple and the end plug are not cut"
