@@ -1110,3 +1110,17 @@ Refused: everything else. A code that lacks its hyphen is answered with the code
 Refused: everything else; `JQ`, whose thread depth the page cuts off; two alterations in one code; holes that leave less than the printed wall of
 0.8 mm (M3 to M5) or 1 mm (M6 to M10). A code that lacks one hyphen is answered with the code it stands for: `SLI-A120-B50-C20-T10L100` with
 `SLI-A120-B50-C20-T10-L100`.
+
+## misumi.grrf.l-gib
+
+`{type}{B}-{T}-{S}-{A}-E{n}-F{n}[-G{n}[-H{n}]]`, for example `GRRF20-20-5-175-E8.0-F95.0-G160.0`. Source: MISUMI FA catalog 2019 US, p.730.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRRF, GRRMF (hardened, nickel plated), GRMZF (bronze) | p.730 |
+| B, T, S | B 15: T 10, 15, S 5; B 20: T 15, 20, S 5, 8, 10; B 25: T 20, 25, S 8, 10, 15; B 30: T 25, 30, S 10, 15 | p.730 table and note |
+| A | whole mm; B 15: 40 to 120; B 20: 60 to 200; B 25: 80 to 250; B 30: 100 to 250, GRMZF to 300; GRMZF without 96 to 99, 126 to 129, 166 to 169, 196 to 199, 251 to 254 | p.730 tables |
+| E, F, G, H | hole axes from the left end in 0.5 mm steps, inside the printed range; how many there are follows from B and A | p.730 table |
+
+Refused: everything else, and holes whose counterbores would run into each other or out of the end. A code that lacks one hyphen is answered with
+the code it stands for: `GRRF20-20-5-175-E8.0F95.0-G160.0` with `GRRF20-20-5-175-E8.0-F95.0-G160.0`.

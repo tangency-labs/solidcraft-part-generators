@@ -1,0 +1,4 @@
+key,value
+corner_max,0.5
+fit_lower,0.02
+fit_upper,0.05
