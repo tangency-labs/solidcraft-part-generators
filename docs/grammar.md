@@ -1519,3 +1519,16 @@ size of its grooves is not printed), the JBHUF types (only in an older edition o
 | D | Z types only, 1 mm steps: 10 to 15, 12 to 20, 15 to 20, 15 to 25, 18 to 30 mm | p.1639 D & L Configurable |
 
 Refused: any other No., L or D (the refusal names the printed list or range), a D on a type without Z and a Z type without D.
+
+## misumi.jpat.height-pin
+
+`{type}{d}-{L}` or `{F type}{d}-{L}-{D}`, for example `JPAT8-15.00` or `JPATF8-15.00-12`. Source: MISUMI FA catalog 2019 US, p.1639.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPAT (d p6), JPAM (d m6); with D in the code: JPATF, JPAMF; each also with B, H, S or C in front | p.1639 type table |
+| d | 3, 4, 5, 6, 8, 10, 12 | p.1639 size tables |
+| L | 0.01 mm steps: d 3 to 5: 2 to 10 mm; d 6 and 8: 5 to 30 mm; d 10 and 12: 10 to 50 mm | p.1639 size tables |
+| D | F types only, 1 mm steps, 5 to 30 mm and d < D < 5d | p.1639 D & L Configurable |
+
+Refused: any other d, L or D (the refusal names the printed list or range), a D on a type without F and an F type without D.
