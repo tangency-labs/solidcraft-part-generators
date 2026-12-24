@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "cmpa-centering-pin"
+name = "MISUMI flanged centering pins"
+license = "CC0-1.0"
+model = "cmpa-centering-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CMPA", "BCMPA", "SCMPA"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."C0.2"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.2-M3"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.5"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.5-M3"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.5-M4"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.5-M5"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C0.5-M6"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C1"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C1-M4"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C1-M5"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C1-M6"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
+
+[rows."C1-M8"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed C and, for NTP, the thread; D, P, L and B come from the code"
