@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -74,33 +74,33 @@ Sources hash: `sha256:1045e32ffff9c997dfe4658bf645b5e691a9f43ab33f9987ce20db2a65
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 2388 of 2388 dimension rows match, over 22 codes.
+   - SolidCraft 0.70.0: 2410 of 2410 dimension rows match, over 22 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `EGH15SA1R280ZAC` | - | 87/87 | `checks/0.69.1/EGH15SA1R280ZAC.txt` |
-   | `EGH15CA1R280ZBP` | - | 96/96 | `checks/0.69.1/EGH15CA1R280ZBP.txt` |
-   | `EGH20CA2R1000ZAH` | - | 242/242 | `checks/0.69.1/EGH20CA2R1000ZAH.txt` |
-   | `EGH25SA2R460ZBP` | - | 152/152 | `checks/0.69.1/EGH25SA2R460ZBP.txt` |
-   | `EGH30CA1R640Z0C` | - | 120/120 | `checks/0.69.1/EGH30CA1R640Z0C.txt` |
-   | `EGH35CA1R840ZAP` | - | 144/144 | `checks/0.69.1/EGH35CA1R840ZAP.txt` |
-   | `EGW15CB1R160` | - | 77/77 | `checks/0.69.1/EGW15CB1R160.txt` |
-   | `EGW20SA1R220ZAC` | - | 81/81 | `checks/0.69.1/EGW20SA1R220ZAC.txt` |
-   | `EGW25CA2R640ZAP` | - | 198/198 | `checks/0.69.1/EGW25CA2R640ZAP.txt` |
-   | `EGW25SB1R340` | - | 94/94 | `checks/0.69.1/EGW25SB1R340.txt` |
-   | `EGW30CA1R760ZAH` | - | 138/138 | `checks/0.69.1/EGW30CA1R760ZAH.txt` |
-   | `EGW35CB2R1000ZBH` | - | 204/204 | `checks/0.69.1/EGW35CB2R1000ZBH.txt` |
-   | `EGW35SA` | - | 41/41 | `checks/0.69.1/EGW35SA.txt` |
-   | `EGW15CBZAP` | - | 45/45 | `checks/0.69.1/EGW15CBZAP.txt` |
-   | `EGH20CA` | - | 48/48 | `checks/0.69.1/EGH20CA.txt` |
-   | `EGR15R160` | - | 30/30 | `checks/0.69.1/EGR15R160.txt` |
-   | `EGR20R1000` | - | 142/142 | `checks/0.69.1/EGR20R1000.txt` |
-   | `EGR25R640` | - | 94/94 | `checks/0.69.1/EGR25R640.txt` |
-   | `EGR30R1000` | - | 110/110 | `checks/0.69.1/EGR30R1000.txt` |
-   | `EGR35R840` | - | 94/94 | `checks/0.69.1/EGR35R840.txt` |
-   | `EGR15R160M` | - | 30/30 | `checks/0.69.1/EGR15R160M.txt` |
-   | `EGW20SA1R500` | - | 121/121 | `checks/0.69.1/EGW20SA1R500.txt` |
+   | `EGH15SA1R280ZAC` | - | 88/88 | `checks/0.70.0/EGH15SA1R280ZAC.txt` |
+   | `EGH15CA1R280ZBP` | - | 97/97 | `checks/0.70.0/EGH15CA1R280ZBP.txt` |
+   | `EGH20CA2R1000ZAH` | - | 243/243 | `checks/0.70.0/EGH20CA2R1000ZAH.txt` |
+   | `EGH25SA2R460ZBP` | - | 153/153 | `checks/0.70.0/EGH25SA2R460ZBP.txt` |
+   | `EGH30CA1R640Z0C` | - | 121/121 | `checks/0.70.0/EGH30CA1R640Z0C.txt` |
+   | `EGH35CA1R840ZAP` | - | 145/145 | `checks/0.70.0/EGH35CA1R840ZAP.txt` |
+   | `EGW15CB1R160` | - | 78/78 | `checks/0.70.0/EGW15CB1R160.txt` |
+   | `EGW20SA1R220ZAC` | - | 82/82 | `checks/0.70.0/EGW20SA1R220ZAC.txt` |
+   | `EGW25CA2R640ZAP` | - | 199/199 | `checks/0.70.0/EGW25CA2R640ZAP.txt` |
+   | `EGW25SB1R340` | - | 95/95 | `checks/0.70.0/EGW25SB1R340.txt` |
+   | `EGW30CA1R760ZAH` | - | 139/139 | `checks/0.70.0/EGW30CA1R760ZAH.txt` |
+   | `EGW35CB2R1000ZBH` | - | 205/205 | `checks/0.70.0/EGW35CB2R1000ZBH.txt` |
+   | `EGW35SA` | - | 42/42 | `checks/0.70.0/EGW35SA.txt` |
+   | `EGW15CBZAP` | - | 46/46 | `checks/0.70.0/EGW15CBZAP.txt` |
+   | `EGH20CA` | - | 49/49 | `checks/0.70.0/EGH20CA.txt` |
+   | `EGR15R160` | - | 31/31 | `checks/0.70.0/EGR15R160.txt` |
+   | `EGR20R1000` | - | 143/143 | `checks/0.70.0/EGR20R1000.txt` |
+   | `EGR25R640` | - | 95/95 | `checks/0.70.0/EGR25R640.txt` |
+   | `EGR30R1000` | - | 111/111 | `checks/0.70.0/EGR30R1000.txt` |
+   | `EGR35R840` | - | 95/95 | `checks/0.70.0/EGR35R840.txt` |
+   | `EGR15R160M` | - | 31/31 | `checks/0.70.0/EGR15R160M.txt` |
+   | `EGW20SA1R500` | - | 122/122 | `checks/0.70.0/EGW20SA1R500.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 

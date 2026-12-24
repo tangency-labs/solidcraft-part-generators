@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,79 +59,79 @@ Sources hash: `sha256:edb1ee8988fe665ec3720acadcccbbad058e486ac3ba8652a65cae1a0b
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1103 of 1103 dimension rows match, over 68 codes.
+   - SolidCraft 0.70.0: 1171 of 1171 dimension rows match, over 68 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CB2-4` | - | 15/15 | `checks/0.69.1/CB2-4.txt` |
-   | `CB2-8` | - | 15/15 | `checks/0.69.1/CB2-8.txt` |
-   | `CB2-10` | - | 15/15 | `checks/0.69.1/CB2-10.txt` |
-   | `CB2-15` | - | 15/15 | `checks/0.69.1/CB2-15.txt` |
-   | `CB3-5` | - | 15/15 | `checks/0.69.1/CB3-5.txt` |
-   | `CB3-8` | - | 15/15 | `checks/0.69.1/CB3-8.txt` |
-   | `CB3-12` | - | 15/15 | `checks/0.69.1/CB3-12.txt` |
-   | `CB3-16` | - | 15/15 | `checks/0.69.1/CB3-16.txt` |
-   | `CB3-20` | - | 15/15 | `checks/0.69.1/CB3-20.txt` |
-   | `CB3-25` | - | 15/15 | `checks/0.69.1/CB3-25.txt` |
-   | `CB3-30` | - | 15/15 | `checks/0.69.1/CB3-30.txt` |
-   | `CB3-40` | - | 15/15 | `checks/0.69.1/CB3-40.txt` |
-   | `CB3-50` | - | 15/15 | `checks/0.69.1/CB3-50.txt` |
-   | `CB3-55` | - | 15/15 | `checks/0.69.1/CB3-55.txt` |
-   | `CB4-5` | - | 15/15 | `checks/0.69.1/CB4-5.txt` |
-   | `CB4-20` | - | 15/15 | `checks/0.69.1/CB4-20.txt` |
-   | `CB4-60` | - | 15/15 | `checks/0.69.1/CB4-60.txt` |
-   | `CB5-5` | - | 15/15 | `checks/0.69.1/CB5-5.txt` |
-   | `CB5-25` | - | 15/15 | `checks/0.69.1/CB5-25.txt` |
-   | `CB5-40` | - | 15/15 | `checks/0.69.1/CB5-40.txt` |
-   | `CB5-80` | - | 15/15 | `checks/0.69.1/CB5-80.txt` |
-   | `CB6-6` | - | 15/15 | `checks/0.69.1/CB6-6.txt` |
-   | `CB6-35` | - | 15/15 | `checks/0.69.1/CB6-35.txt` |
-   | `CB6-95` | - | 15/15 | `checks/0.69.1/CB6-95.txt` |
-   | `CB8-8` | - | 15/15 | `checks/0.69.1/CB8-8.txt` |
-   | `CB8-30` | - | 15/15 | `checks/0.69.1/CB8-30.txt` |
-   | `CB8-75` | - | 15/15 | `checks/0.69.1/CB8-75.txt` |
-   | `BCB3-4` | - | 16/16 | `checks/0.69.1/BCB3-4.txt` |
-   | `BCB3-6` | - | 16/16 | `checks/0.69.1/BCB3-6.txt` |
-   | `BCB3-8` | - | 16/16 | `checks/0.69.1/BCB3-8.txt` |
-   | `BCB3-10` | - | 16/16 | `checks/0.69.1/BCB3-10.txt` |
-   | `BCB3-12` | - | 16/16 | `checks/0.69.1/BCB3-12.txt` |
-   | `BCB3-25` | - | 16/16 | `checks/0.69.1/BCB3-25.txt` |
-   | `BCB4-6` | - | 16/16 | `checks/0.69.1/BCB4-6.txt` |
-   | `BCB4-8` | - | 16/16 | `checks/0.69.1/BCB4-8.txt` |
-   | `BCB4-15` | - | 16/16 | `checks/0.69.1/BCB4-15.txt` |
-   | `BCB4-30` | - | 16/16 | `checks/0.69.1/BCB4-30.txt` |
-   | `BCB5-6` | - | 16/16 | `checks/0.69.1/BCB5-6.txt` |
-   | `BCB5-10` | - | 16/16 | `checks/0.69.1/BCB5-10.txt` |
-   | `BCB5-15` | - | 16/16 | `checks/0.69.1/BCB5-15.txt` |
-   | `BCB5-30` | - | 16/16 | `checks/0.69.1/BCB5-30.txt` |
-   | `BCB6-8` | - | 16/16 | `checks/0.69.1/BCB6-8.txt` |
-   | `BCB6-20` | - | 16/16 | `checks/0.69.1/BCB6-20.txt` |
-   | `BCB6-35` | - | 16/16 | `checks/0.69.1/BCB6-35.txt` |
-   | `BCB8-10` | - | 16/16 | `checks/0.69.1/BCB8-10.txt` |
-   | `BCB8-30` | - | 16/16 | `checks/0.69.1/BCB8-30.txt` |
-   | `BCB8-50` | - | 16/16 | `checks/0.69.1/BCB8-50.txt` |
-   | `FB4-10` | - | 18/18 | `checks/0.69.1/FB4-10.txt` |
-   | `FB4-25` | - | 18/18 | `checks/0.69.1/FB4-25.txt` |
-   | `FB4-35` | - | 18/18 | `checks/0.69.1/FB4-35.txt` |
-   | `FB5-10` | - | 18/18 | `checks/0.69.1/FB5-10.txt` |
-   | `FB5-20` | - | 18/18 | `checks/0.69.1/FB5-20.txt` |
-   | `FB5-40` | - | 18/18 | `checks/0.69.1/FB5-40.txt` |
-   | `SFB3-5` | - | 18/18 | `checks/0.69.1/SFB3-5.txt` |
-   | `SFB3-6` | - | 18/18 | `checks/0.69.1/SFB3-6.txt` |
-   | `SFB3-8` | - | 18/18 | `checks/0.69.1/SFB3-8.txt` |
-   | `SFB3-10` | - | 18/18 | `checks/0.69.1/SFB3-10.txt` |
-   | `SFB3-12` | - | 18/18 | `checks/0.69.1/SFB3-12.txt` |
-   | `SFB3-30` | - | 18/18 | `checks/0.69.1/SFB3-30.txt` |
-   | `SFB4-8` | - | 18/18 | `checks/0.69.1/SFB4-8.txt` |
-   | `SFB4-15` | - | 18/18 | `checks/0.69.1/SFB4-15.txt` |
-   | `SFB4-30` | - | 18/18 | `checks/0.69.1/SFB4-30.txt` |
-   | `SFB5-8` | - | 18/18 | `checks/0.69.1/SFB5-8.txt` |
-   | `SFB5-15` | - | 18/18 | `checks/0.69.1/SFB5-15.txt` |
-   | `SFB5-30` | - | 18/18 | `checks/0.69.1/SFB5-30.txt` |
-   | `PACK-SFB2-4` | - | 18/18 | `checks/0.69.1/PACK-SFB2-4.txt` |
-   | `PACK-SFB2-5` | - | 18/18 | `checks/0.69.1/PACK-SFB2-5.txt` |
-   | `PACK-SFB2-6` | - | 18/18 | `checks/0.69.1/PACK-SFB2-6.txt` |
+   | `CB2-4` | - | 16/16 | `checks/0.70.0/CB2-4.txt` |
+   | `CB2-8` | - | 16/16 | `checks/0.70.0/CB2-8.txt` |
+   | `CB2-10` | - | 16/16 | `checks/0.70.0/CB2-10.txt` |
+   | `CB2-15` | - | 16/16 | `checks/0.70.0/CB2-15.txt` |
+   | `CB3-5` | - | 16/16 | `checks/0.70.0/CB3-5.txt` |
+   | `CB3-8` | - | 16/16 | `checks/0.70.0/CB3-8.txt` |
+   | `CB3-12` | - | 16/16 | `checks/0.70.0/CB3-12.txt` |
+   | `CB3-16` | - | 16/16 | `checks/0.70.0/CB3-16.txt` |
+   | `CB3-20` | - | 16/16 | `checks/0.70.0/CB3-20.txt` |
+   | `CB3-25` | - | 16/16 | `checks/0.70.0/CB3-25.txt` |
+   | `CB3-30` | - | 16/16 | `checks/0.70.0/CB3-30.txt` |
+   | `CB3-40` | - | 16/16 | `checks/0.70.0/CB3-40.txt` |
+   | `CB3-50` | - | 16/16 | `checks/0.70.0/CB3-50.txt` |
+   | `CB3-55` | - | 16/16 | `checks/0.70.0/CB3-55.txt` |
+   | `CB4-5` | - | 16/16 | `checks/0.70.0/CB4-5.txt` |
+   | `CB4-20` | - | 16/16 | `checks/0.70.0/CB4-20.txt` |
+   | `CB4-60` | - | 16/16 | `checks/0.70.0/CB4-60.txt` |
+   | `CB5-5` | - | 16/16 | `checks/0.70.0/CB5-5.txt` |
+   | `CB5-25` | - | 16/16 | `checks/0.70.0/CB5-25.txt` |
+   | `CB5-40` | - | 16/16 | `checks/0.70.0/CB5-40.txt` |
+   | `CB5-80` | - | 16/16 | `checks/0.70.0/CB5-80.txt` |
+   | `CB6-6` | - | 16/16 | `checks/0.70.0/CB6-6.txt` |
+   | `CB6-35` | - | 16/16 | `checks/0.70.0/CB6-35.txt` |
+   | `CB6-95` | - | 16/16 | `checks/0.70.0/CB6-95.txt` |
+   | `CB8-8` | - | 16/16 | `checks/0.70.0/CB8-8.txt` |
+   | `CB8-30` | - | 16/16 | `checks/0.70.0/CB8-30.txt` |
+   | `CB8-75` | - | 16/16 | `checks/0.70.0/CB8-75.txt` |
+   | `BCB3-4` | - | 17/17 | `checks/0.70.0/BCB3-4.txt` |
+   | `BCB3-6` | - | 17/17 | `checks/0.70.0/BCB3-6.txt` |
+   | `BCB3-8` | - | 17/17 | `checks/0.70.0/BCB3-8.txt` |
+   | `BCB3-10` | - | 17/17 | `checks/0.70.0/BCB3-10.txt` |
+   | `BCB3-12` | - | 17/17 | `checks/0.70.0/BCB3-12.txt` |
+   | `BCB3-25` | - | 17/17 | `checks/0.70.0/BCB3-25.txt` |
+   | `BCB4-6` | - | 17/17 | `checks/0.70.0/BCB4-6.txt` |
+   | `BCB4-8` | - | 17/17 | `checks/0.70.0/BCB4-8.txt` |
+   | `BCB4-15` | - | 17/17 | `checks/0.70.0/BCB4-15.txt` |
+   | `BCB4-30` | - | 17/17 | `checks/0.70.0/BCB4-30.txt` |
+   | `BCB5-6` | - | 17/17 | `checks/0.70.0/BCB5-6.txt` |
+   | `BCB5-10` | - | 17/17 | `checks/0.70.0/BCB5-10.txt` |
+   | `BCB5-15` | - | 17/17 | `checks/0.70.0/BCB5-15.txt` |
+   | `BCB5-30` | - | 17/17 | `checks/0.70.0/BCB5-30.txt` |
+   | `BCB6-8` | - | 17/17 | `checks/0.70.0/BCB6-8.txt` |
+   | `BCB6-20` | - | 17/17 | `checks/0.70.0/BCB6-20.txt` |
+   | `BCB6-35` | - | 17/17 | `checks/0.70.0/BCB6-35.txt` |
+   | `BCB8-10` | - | 17/17 | `checks/0.70.0/BCB8-10.txt` |
+   | `BCB8-30` | - | 17/17 | `checks/0.70.0/BCB8-30.txt` |
+   | `BCB8-50` | - | 17/17 | `checks/0.70.0/BCB8-50.txt` |
+   | `FB4-10` | - | 19/19 | `checks/0.70.0/FB4-10.txt` |
+   | `FB4-25` | - | 19/19 | `checks/0.70.0/FB4-25.txt` |
+   | `FB4-35` | - | 19/19 | `checks/0.70.0/FB4-35.txt` |
+   | `FB5-10` | - | 19/19 | `checks/0.70.0/FB5-10.txt` |
+   | `FB5-20` | - | 19/19 | `checks/0.70.0/FB5-20.txt` |
+   | `FB5-40` | - | 19/19 | `checks/0.70.0/FB5-40.txt` |
+   | `SFB3-5` | - | 19/19 | `checks/0.70.0/SFB3-5.txt` |
+   | `SFB3-6` | - | 19/19 | `checks/0.70.0/SFB3-6.txt` |
+   | `SFB3-8` | - | 19/19 | `checks/0.70.0/SFB3-8.txt` |
+   | `SFB3-10` | - | 19/19 | `checks/0.70.0/SFB3-10.txt` |
+   | `SFB3-12` | - | 19/19 | `checks/0.70.0/SFB3-12.txt` |
+   | `SFB3-30` | - | 19/19 | `checks/0.70.0/SFB3-30.txt` |
+   | `SFB4-8` | - | 19/19 | `checks/0.70.0/SFB4-8.txt` |
+   | `SFB4-15` | - | 19/19 | `checks/0.70.0/SFB4-15.txt` |
+   | `SFB4-30` | - | 19/19 | `checks/0.70.0/SFB4-30.txt` |
+   | `SFB5-8` | - | 19/19 | `checks/0.70.0/SFB5-8.txt` |
+   | `SFB5-15` | - | 19/19 | `checks/0.70.0/SFB5-15.txt` |
+   | `SFB5-30` | - | 19/19 | `checks/0.70.0/SFB5-30.txt` |
+   | `PACK-SFB2-4` | - | 19/19 | `checks/0.70.0/PACK-SFB2-4.txt` |
+   | `PACK-SFB2-5` | - | 19/19 | `checks/0.70.0/PACK-SFB2-5.txt` |
+   | `PACK-SFB2-6` | - | 19/19 | `checks/0.70.0/PACK-SFB2-6.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.
 
