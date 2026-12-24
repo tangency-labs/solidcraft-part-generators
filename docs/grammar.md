@@ -1109,3 +1109,15 @@ Refused: every other alteration.
 | options | YKC, WSC (not hex), each once | p.925 |
 
 Refused: No. 5A of the standard type (printed with W 17 and H 13), and every other alteration.
+
+## misumi.sfmrps.tension-shaft
+
+Push `<type><D>-<L>-F<F>`, for example `SFMRPS20-250-F30`; pull `<type><D>-<L>-F<F>-T<T>`, for example `SFMRPL12-300-F15-T7`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | push NSFMRPS, SFMRPS, PSFMRPS, SSFMRPS (D from 8); pull NSFMRPL, SFMRPL, PSFMRPL, SSFMRPL (D from 8) | p.896 |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | p.896 |
+| L, F, T | 0.1 mm steps in the range of the row, without a trailing zero; L + 2F at most the printed (Y); T only for the pull types | p.896 |
+
+Refused: the alterations FC, WFC, SC, TA and TB.
