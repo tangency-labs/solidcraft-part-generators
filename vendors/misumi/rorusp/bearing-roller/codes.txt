@@ -1,0 +1,65 @@
+# RORUSP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORUSP25-20
+RORUSP30-50
+RORUSP35-40
+RORUSP40-25
+RORUSP50-50
+# RORUAP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORUAP25-20
+RORUAP30-50
+RORUAP35-40
+RORUAP40-25
+RORUAP50-50
+# RORMSP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORMSP25-20
+RORMSP30-50
+RORMSP35-40
+RORMSP40-25
+RORMSP50-50
+# RORMAP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORMAP25-20
+RORMAP30-50
+RORMAP35-40
+RORMAP40-25
+RORMAP50-50
+# RORSSP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORSSP25-20
+RORSSP30-50
+RORSSP35-40
+RORSSP40-25
+RORSSP50-50
+# RORSAP: every size at least once; the types in turn, L in turn the shortest, the longest and one between.
+RORSAP25-20
+RORSAP30-50
+RORSAP35-40
+RORSAP40-25
+RORSAP50-50
+# The catalog's own part number examples (2019 US p.1156), and each alteration on every kind of cover it is printed for.
+RORUSP25-30
+RORUSP25-30-UDC
+RORUAP50-50-UDC
+RORUSP25-30-SB
+RORUAP30-20-SB
+RORMSP35-40-SB
+RORMAP50-25-SB
+RORUSP40-30
+# Refused, with the reason both readers give.
+!RORUSP20-30  # RORUSP20-30: D 20 is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+!RORUSP60-50  # RORUSP60-50: D 60 is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+!RORSSP45-30  # RORSSP45-30: D 45 is not offered for RORSSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+!RORUSP25-27  # RORUSP25-27: L 27 mm is not listed for RORUSP25 (2019 US catalog p.1156); listed: 20, 25, 30, 40, 50
+!RORUSP35-20  # RORUSP35-20: L 20 mm is not listed for RORUSP35 (2019 US catalog p.1156); listed: 25, 30, 40, 50
+!RORUAP50-100  # RORUAP50-100: L 100 mm is not listed for RORUAP50 (2019 US catalog p.1156); listed: 25, 30, 40, 50
+!RORUSP25-15  # RORUSP25-15: L 15 mm is not listed for RORUSP25 (2019 US catalog p.1156); listed: 20, 25, 30, 40, 50
+!RORMSP25-30-UDC  # RORMSP25-30-UDC: UDC is not offered for RORMSP (2019 US catalog p.1156); it changes a urethane cover of Shore A90
+!RORSAP25-30-UDC  # RORSAP25-30-UDC: UDC is not offered for RORSAP (2019 US catalog p.1156); it changes a urethane cover of Shore A90
+!RORSSP25-30-SB  # RORSSP25-30-SB: SB is not offered for RORSSP (2019 US catalog p.1156); the page excludes the chloroprene rubber sponge
+!RORUSP25-30-UDC-SB  # RORUSP25-30-UDC-SB: alteration UDC-SB is not printed (2019 US catalog p.1156); printed, one per code: UDC, SB
+!RORUSP25-30-MC  # RORUSP25-30-MC: alteration MC is not printed (2019 US catalog p.1156); printed, one per code: UDC, SB
+!RORUSP25A-30  # RORUSP25A-30: D 25A is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+!RORUSP2530  # RORUSP2530: did you mean RORUSP25-30?
+!RORUAP5050-SB  # RORUAP5050-SB: did you mean RORUAP50-50-SB?
+!RORUSP25-30SB  # RORUSP25-30SB: did you mean RORUSP25-30-SB?
+!RORSSP25-30SB  # `RORSSP25-30SB` is not a MISUMI RORUSP press-fit rollers with bearings ordering code
+!RORUSP25  # `RORUSP25` is not a MISUMI RORUSP press-fit rollers with bearings ordering code
+!RORUSP25-030  # `RORUSP25-030` is not a MISUMI RORUSP press-fit rollers with bearings ordering code

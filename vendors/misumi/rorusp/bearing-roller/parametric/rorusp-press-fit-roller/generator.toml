@@ -1,0 +1,53 @@
+format = "solidcraft-generator/2"
+id = "rorusp-press-fit-roller"
+name = "MISUMI RORUSP press-fit rollers with bearings"
+license = "CC0-1.0"
+model = "rorusp-press-fit-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RORUSP", "RORUAP", "RORMSP", "RORMAP", "RORSSP", "RORSAP"] }
+size = { type = "int", min = 1, max = 9999 }
+wide = { type = "choice", values = ["A"] }
+length_mm = { type = "int", min = 1, max = 9999 }
+alt = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9-]" }
+glued = { type = "choice", values = ["UDC", "SB"] }
+run = { type = "int", min = 1, max = 9999999999 }
+
+[[template]]
+pattern = '{part_type}{size}[{wide}]\-{length_mm}[\-{alt}]'
+
+[[template]]    # the hyphen before the alteration is missing: refused, with the code it stands for
+pattern = '{part_type}{size}[{wide}]\-{length_mm}{glued}'
+
+[[template]]    # the hyphen before L is missing: refused, with the codes it can stand for
+pattern = '{part_type}{run}[\-{alt}]'
+
+[rows."U-25"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B; core under the cover D - 6"
+
+[rows."U-30"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B; core under the cover D - 6"
+
+[rows."U-35"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B; core under the cover D - 6"
+
+[rows."U-40"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B; core under the cover D - 6"
+
+[rows."U-50"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D, d, D1, dh and B; core under the cover D - 6"

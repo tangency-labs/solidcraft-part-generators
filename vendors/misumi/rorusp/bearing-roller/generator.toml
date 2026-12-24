@@ -1,0 +1,49 @@
+id = "misumi.rorusp.bearing-roller"
+name = "MISUMI press-fit rollers with bearings (RORUSP, RORUAP, RORMSP, RORMAP, RORSSP, RORSAP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RORUSP40-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Press-fit roller with bearings", "Urethane roller with bearings", "Foam urethane roller", "Rubber sponge roller"]
+keywords = ["roller", "bearing roller", "press-fit roller", "urethane roller", "foam roller", "sponge roller", "idler roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rorusp-press-fit-roller"
+generator  = "rorusp-press-fit-roller"
+pattern    = '^(?P<type>RORUSP|RORUAP|RORMSP|RORMAP|RORSSP|RORSAP)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}" }
+examples          = ["RORUSP40-30"]
+negative_examples = ["RORUSP40-30-SB", "RORUSP4030", "ROUSP40-30"]
+
+[[declares.matches]]
+id         = "rorusp-press-fit-roller-altered"
+generator  = "rorusp-press-fit-roller"
+pattern    = '^(?P<type>RORUSP|RORUAP|RORMSP|RORMAP|RORSSP|RORSAP)(?P<size>\d{2})-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["RORUSP40-30-SB"]
+negative_examples = ["RORUSP40-30", "RORUSP4030-SB", "ROUSP40-30-SB"]
+
+[inputs]
+part_type = { choices = ["RORUSP", "RORUAP", "RORMSP", "RORMAP", "RORSSP", "RORSAP"] }
+length_mm = { min = 20, max = 50 }
+alt = { choices = ["UDC", "SB"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d, D1, dh, B and L are drawn at their nominal values. The printed tolerances (D +-0.2, D1 H7, L +-0.3) are stated in the part properties or in the README and are not geometry.",
+  "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii.",
+  "The press fit is not drawn: the core and the cover share the diameter D - 6.",
+  "Edges are drawn sharp, as on the page. Hardness, color, material and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

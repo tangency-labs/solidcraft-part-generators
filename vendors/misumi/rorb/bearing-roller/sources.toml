@@ -1,0 +1,129 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b04341d720951622f8ec90922db3df282a879183b02c45884286e390e94d11aa"
+catalogue = "MISUMI FA catalog 2019 US: Rollers, Bearing Type (L=15-100)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1148.pdf"
+pages = "1148 (left page of the PDF) and 1149 (right page); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "D, L, d, D1, dh, B and the bearing of the 9 sizes, L selectable"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1148 table L Selectable"
+status = "published"
+note = "data/sizes.csv, rows full. d follows from the No.; it is not part of the code."
+
+[[dimension]]
+id = 2
+item = "L 60 to 100 only with No. 50 for the silicone rubber, heat resistant urethane, NBR and crowned types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1149 availability tables"
+status = "published"
+note = "data/sizes.csv, rows short: a dash or no line for the longer L. The availability tables join 35 with 35A, 40 with 40A and 50 with 50A; the size table keeps the A sizes at L 50 or less."
+
+[[dimension]]
+id = 3
+item = "D, L range, d, D1, dh, B and the bearing of the 8 sizes, L in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1148 table L Configurable"
+status = "published"
+note = "data/sizes.csv, rows configurable. Its merged cell gives dh 18 for No. 35A, where the other table has 15; each type is drawn with its own table. dh fits nothing."
+
+[[dimension]]
+id = 4
+item = "No. 20 only without a lining; no A sizes for RORUP"
+value = ""
+source = ["S1"]
+source_text = "printed note and table"
+page = "1148 notes below the table; 1149 availability tables"
+status = "published"
+note = "data/types.csv column sizes"
+
+[[dimension]]
+id = 5
+item = "Lining thickness 3 mm, crowned type: 3 mm at mid-length"
+value = "3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1148 drawings, lined rollers"
+status = "labelled"
+note = "data/drawing.csv; the core under the lining is a straight cylinder of D - 6, as drawn."
+
+[[dimension]]
+id = 6
+item = "Crown: the outside is 0.3 mm lower at both ends than at mid-length, on the radius"
+value = "0.3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1148 drawing Crowned"
+status = "labelled"
+note = "data/drawing.csv; the extension lines run from the highest line of the outside and from the corner of the end face."
+
+[[dimension]]
+id = 7
+item = "Core with a seat D1 of depth B at both ends and the hole dh between them, a bearing in each, flush with the end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1148 drawings"
+status = "labelled"
+note = "One of the four drawings marks the left seat B1; the tables have one B, so both seats are B deep. The bearing is drawn as a plain ring d x D1 x B."
+
+[[dimension]]
+id = 8
+item = "Tolerances D +-0.2 (straight), D1 H7, L 0/-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1148 drawings"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 9
+item = "Types, core materials, surface treatments, linings, bearing material and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1148 type table"
+status = "published"
+note = "data/types.csv; pair names the type of the same table line with the other choice of L."
+
+[[dimension]]
+id = 10
+item = "UDC: the urethane Shore A90 lining becomes antistatic"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1149 Alterations"
+status = "published"
+note = "data/alterations.csv; accepted for the natural color urethane of Shore A90, not for the heat resistant one."
+
+[[dimension]]
+id = 11
+item = "SB: stainless steel bearings, not for RORUZ"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1149 Alterations"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 12
+item = "Part number form <type><No.>-<L>[-UDC or -SB]"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1149 Part Number Example and Part Number Alterations"
+status = "published"
+note = "ROFRSS40-38 and RORNS40-50-SB. The box shows (UDC, SB); the example has one, so one per code is accepted."

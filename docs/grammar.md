@@ -343,6 +343,146 @@ Source: MISUMI FA catalog 2019 US, pp.1714 and 1715.
 
 Refused: any size or length the page does not print (the refusal names the printed list or range, and the length configurable type where it has
 that length), a length on a lock nut, and LNV and LNVM, which only the head of the lock nut size table prints (the refusal names LVN and LVNM).
+## misumi.rols.roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROKS20-8-30` or `ROUS20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, pp.1142 and 1143.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight without a lining: ROLB, ROLM, ROLS, ROLA; straight with a lining: ROKS, ROKA, ROUS, ROUA, ROGS, ROGA, ROHS, ROHA, ROMS, ROMA, ROSS, ROSA, ROJA, ROTS, ROTA, RONA; crowned: ROCS, ROCA, ROCUS, ROCUA, ROCGS, ROCGA, ROCHS, ROCHA, ROCSS; L in 1 mm steps: ROFUS, ROFUA, ROFGA, ROFHS, ROFHA, ROFSS, ROFCUA (crowned) | p.1142 |
+| D, d | the 29 printed pairs, D 20 to 80; D 60 and 80 not for ROSS, ROSA, ROJA, ROCSS, RONA and ROFSS | p.1142 size tables |
+| L | the printed list for D, 15 to 100; for the types in 1 mm steps the printed range, such as 16 to 49 for D 20 | p.1142 size tables |
+| alteration | MC (not with silicone rubber or NBR) or UDC (natural color urethane of Shore A90) | p.1143 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list or range, and the code of the type that has the length), two alterations in one
+code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`.
+
+## misumi.rolsn.tapped-roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROLAN30-8-30` or `ROUSN50-12-50-UDC`. Source: MISUMI FA catalog 2019 US, p.1144.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight: ROLSN, ROLAN, ROUSN, ROUAN, ROGSN, ROGAN, ROHSN, ROHAN; crowned: ROCSN, ROCAN, ROCUSN, ROCUAN | p.1144 type table |
+| D, d | the 29 printed pairs, D 20 to 80 | p.1144 size table |
+| L | the printed list for D, 15 to 100 | p.1144 size table |
+| alteration | UDC, with ROUSN, ROUAN, ROCUSN and ROCUAN | p.1144 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
+`misumi.rols.roller`.
+
+## misumi.rorb.bearing-roller
+
+`{type}{No.}-{L}[-{alteration}]`, for example `ROFRSS40-38` or `RORNS40-50-SB`. Source: MISUMI FA catalog 2019 US, pp.1148 and 1149.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight without a lining: RORB, RORM, RORS, RORA; straight with a lining: RORKS, RORKA, RORUS, RORUZ, RORUA, RORUP, RORGS, RORGA, RORHS, RORHA, RORSS, RORSA, RORJS, RORJA, RORWS, RORTS, RORTA, RORNS, RORNA; crowned: ROCRB, ROCRM, ROCRS, ROCRA, ROCRUS, ROCRUA, ROCRGS, ROCRGA, ROCRHS, ROCRSS; L in 1 mm steps: ROFRUS, ROFRUA, ROFRGA, ROFRHA, ROFRSS, ROFRTS | p.1148 |
+| No. | 25, 30, 35A, 35, 40A, 40, 50A, 50; 20 only without a lining; no A sizes for RORUP | p.1148 size tables |
+| L | the printed list for the No., 15 to 100; the A sizes up to 50; above 50 only No. 50 for the silicone rubber, heat resistant urethane, NBR and crowned types; for the types in 1 mm steps the printed range, such as 21 to 49 for No. 25 | p.1148 size tables, p.1149 availability tables |
+| alteration | UDC (natural color urethane of Shore A90) or SB (not RORUZ) | p.1149 |
+
+Refused: any No. or L the pages do not print (the refusal names the printed list or range, and the code of the type that has the length), two alterations in one code.
+
+## misumi.rousp.press-fit-roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ROUSP, ROUAP (urethane), ROMAP (foam urethane), ROSAP (chloroprene rubber sponge) | p.1155 type table |
+| D, d | the 20 printed pairs, D 20 to 50; ROSAP only D 25, 30 and 50 | p.1155 size table |
+| L | the printed list for D, 15 to 50 | p.1155 size table |
+| alteration | MC (not with ROSAP) or UDC (ROUSP and ROUAP) | p.1155 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list), two alterations in one code.
+
+## misumi.rorusp.bearing-roller
+
+`{type}{D}-{L}[-{alteration}]`, for example `RORUSP25-30` or `RORUSP25-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1156.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RORUSP, RORUAP (urethane), RORMSP, RORMAP (foam urethane), RORSSP, RORSAP (chloroprene rubber sponge) | p.1156 type table |
+| D | 25, 30, 35, 40 or 50; the bearing bore d follows from it | p.1156 size table |
+| L | 20 (D 25 and 30), 25, 30, 40, 50 | p.1156 size table |
+| alteration | UDC (RORUSP and RORUAP) or SB (not with the rubber sponge) | p.1156 |
+
+Refused: any D or L the page does not print (the refusal names the printed list), two alterations in one code.
+
+## misumi.ronus.set-screw-roller
+
+`{type}{D}-{d}-{L}[-T{T}][-{alteration}]`, for example `RONSS20-8-30`, `ROEKUA50-15-80-T10` or `ROEKUS50-15-80-T10-UDC`. Source: MISUMI FA catalog 2019 US, p.1154.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | holes at both ends, lining 3 mm: RONUS, RONUA, RONGS, RONGA, RONHA, RONSS, RONSA, RONTS; T selectable, holes at one end: ROEKUS, ROEKUA, ROEKGS, ROEKGA, ROEKHA; at both ends: ROENUS, ROENUA, ROENGA, ROENHA | p.1154 type table |
+| D, d | the printed pairs: 16 with D 20 to 50, or 15 with D 40 to 100 where T is selectable | p.1154 size tables |
+| L | the length of the lining: the printed list for D, 15 to 100; or 10 mm steps, 30 to 50 (D 40) or 30 to 100 | p.1154 size tables |
+| T | 5 (D 40) or 5 and 10; required for the types with selectable T, refused for the others | p.1154 |
+| alteration | UDC, with RONUS, RONUA, ROEKUS, ROEKUA, ROENUS and ROENUA | p.1154 |
+
+Refused: any D, d, L or T the page does not print (the refusal names the printed list), a missing T (the refusal names the codes with it).
+
+## misumi.rolla.pipe-roller
+
+`{type}{D}[-T{T}]-{d}-L{L}` or `-LC{LC}`, for example `ROLLA30-8-L100` or `ROLAU30-T3-8-LC253`. Source: MISUMI FA catalog 2019 US, p.1157.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ROLLA (aluminum alloy), ROLLM (steel), ROLLS (stainless steel); with a urethane lining ROLAU, ROLAG | p.1157 type table |
+| D, d | the 17 printed pairs, D 20 to 80; ROLLM and ROLLS only D 20 to 50 | p.1157 size table |
+| T | 3, 5 or 10; required for ROLAU and ROLAG, refused for the others | p.1157 size table |
+| L | 100, 150, 200 (D 20); 100 to 500 in 50 mm steps (D 30 to 80) | p.1157 size table |
+| LC | whole mm, 50 to 499, shorter than the longest L of D | p.1157 alteration |
+
+Refused: any D, d, T or L the page does not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it).
+
+## misumi.rorla.bearing-pipe-roller
+
+`{type}{D}[-T{T}]-{d}-L{L}` or `-LC{LC}`, for example `RORLA50-20-L300` or `RORLAU30-T3-8A-LC253`. Source: MISUMI FA catalog 2019 US, pp.1158-1159.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RORLA (aluminum alloy), RORLM (steel), RORLS (stainless steel); with a urethane lining RORLAK, RORLAU, RORLAG, RORLSU, RORLSG, RORLSH | p.1158 type table |
+| D | 20 to 80 on aluminum pipes, 20 to 50 on steel and stainless steel; 35 only for RORLM and RORLS | p.1159 availability tables |
+| d | the printed bores of D; 8A is the larger bearing of bore 8 for D 30, and 8 is not offered on steel and stainless steel there | p.1158 size table |
+| T | 3, 5 or 10; required for the urethane types, refused for the others | p.1158 size table |
+| L | 100, 150, 200 (D 20); 100 to 500 in 50 mm steps (D 30 to 80) | p.1158 size table |
+| LC | whole mm, 50 to 490, shorter than the longest L of D | p.1159 alteration |
+
+Refused: any D, d, T or L the pages do not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it),
+RORLAH and RORLA with D 35 (in the size table, but in no availability table).
+
+## misumi.rorpos.plastic-roller
+
+Straight `{type}{No.}-L{L}`, for example `RORPOS60-L75` or `RORPOS30-10-L30`; double flanged `{type}{No.}-D{D}-L{L}-E{E}-G{G}`, for example `RORPOWF80-D60-L90-E10-G10`. Source: MISUMI FA catalog
+2019 US, pp.1152 and 1153.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight: RORPOS, RORPHS, RORPES, RORPJS, RORPSS, RORPQS, RORMCS; double flanged: RORPOWF, RORPHWF, RORPEWF, RORPJWF, RORMCWF | p.1152 |
+| No. | straight: 20, 30, 30-10, 30-12, 40, 40-12, 40-15, 40-20, 50, 60, 80; double flanged: 40, 50, 60, 80 | p.1152 size tables |
+| L | straight: 15 to 100 (No. 20), 20 to 50 (No. 30 and 40), 30 to 100 (No. 50 to 80); double flanged: 20 to 50 (No. 40), 40 to 100 | p.1152 size tables |
+| D | double flanged only: 30 to 35, 35 to 45, 40 to 55, 40 to 75 for No. 40, 50, 60, 80 | p.1152 size table |
+| E, G | double flanged only: 5 to 10 (No. 40 and 50), 5 to 20 (No. 60 and 80) | p.1152 size table |
+
+All lengths in 1 mm steps. Refused: any No. or value outside the printed range, and a code without its letters (the refusal names the code with them).
+
+## misumi.aroe.aluminum-roller
+
+`{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | AROE (aluminum alloy, clear anodize) | p.1156 |
+| D | 30, 40, 50, 60 | p.1156 size table |
+| L | whole mm, 50 to 300 | p.1156 size table |
+| d | whole mm, 19 to 55 and at most D - 5: the seat at both ends | p.1156 size table |
+| B | whole mm, 4 to 15: the depth of each seat | p.1156 size table |
+| P | whole mm, 15 to 53 and at most d - 2: the bore between the seats | p.1156 size table |
+
+Refused: any value outside its printed range or limit; a code without the letters B and P (the refusal names the code with them).
 
 ## misumi.funt.fine-u-nut
 

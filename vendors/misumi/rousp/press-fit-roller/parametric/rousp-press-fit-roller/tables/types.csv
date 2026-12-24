@@ -1,0 +1,5 @@
+key,shape,lined,lengths,sizes,pair,core,surface,hardness,page
+ROUSP,straight,yes,selectable,20|25|30|35|40|50,none,304 stainless steel,"press-fit urethane, natural color",Shore A90,1155
+ROUAP,straight,yes,selectable,20|25|30|35|40|50,none,aluminum alloy,"press-fit urethane, natural color",Shore A90,1155
+ROMAP,straight,yes,selectable,20|25|30|35|40|50,none,aluminum alloy,"press-fit foam urethane, green",Shore A65,1155
+ROSAP,straight,yes,selectable,25|30|50,none,aluminum alloy,press-fit chloroprene rubber sponge,Shore A25,1155

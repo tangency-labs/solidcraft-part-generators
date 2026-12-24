@@ -1,0 +1,91 @@
+id = "misumi.rols.roller"
+name = "MISUMI rollers, straight and crowned (ROLS, ROUS, ROCS and 33 other types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ROUS50-12-30-MC"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Roller", "Conveyor roller", "Urethane roller", "Crowned roller"]
+keywords = ["roller", "conveyor roller", "urethane roller", "rubber roller", "crowned roller", "lined roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rols-straight-roller"
+generator  = "rols-straight-roller"
+pattern    = '^(?P<type>ROFUS|ROFUA|ROFGA|ROFHS|ROFHA|ROFSS|ROLB|ROLM|ROLS|ROLA|ROKS|ROKA|ROUS|ROUA|ROGS|ROGA|ROHS|ROHA|ROMS|ROMA|ROSS|ROSA|ROJA|ROTS|ROTA|RONA)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROKS20-8-30", "ROLB80-30-100", "ROFUS50-12-73"]
+negative_examples = ["ROKS20-8", "ROCS20-8-30", "ROUSN20-8-30"]
+
+[[declares.matches]]
+id         = "rols-straight-roller-altered"
+generator  = "rols-straight-roller"
+pattern    = '^(?P<type>ROFUS|ROFUA|ROFGA|ROFHS|ROFHA|ROFSS|ROLB|ROLM|ROLS|ROLA|ROKS|ROKA|ROUS|ROUA|ROGS|ROGA|ROHS|ROHA|ROMS|ROMA|ROSS|ROSA|ROJA|ROTS|ROTA|RONA)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>MC|UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROUS20-8-30-UDC", "ROLS50-12-100-MC"]
+negative_examples = ["ROUS20-8-30", "ROUS20-8-30-XX", "ROCUS20-8-30-UDC"]
+
+[[declares.matches]]
+id         = "rols-crowned-core"
+generator  = "rols-crowned-core"
+pattern    = '^(?P<type>ROCS|ROCA)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROCS20-8-30", "ROCA80-30-100"]
+negative_examples = ["ROCS20-8", "ROCSS20-8-30", "ROCSN20-8-30"]
+
+[[declares.matches]]
+id         = "rols-crowned-core-altered"
+generator  = "rols-crowned-core"
+pattern    = '^(?P<type>ROCS|ROCA)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>MC|UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCS20-8-30-MC"]
+negative_examples = ["ROCS20-8-30", "ROCS20-8-30-XX", "ROCUS20-8-30-MC"]
+
+[[declares.matches]]
+id         = "rols-crowned-lined"
+generator  = "rols-crowned-lined"
+pattern    = '^(?P<type>ROFCUA|ROCUS|ROCUA|ROCGS|ROCGA|ROCHS|ROCHA|ROCSS)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROCUS20-8-30", "ROFCUA80-30-99"]
+negative_examples = ["ROCUS20-8", "ROCS20-8-30", "ROCUSN20-8-30"]
+
+[[declares.matches]]
+id         = "rols-crowned-lined-altered"
+generator  = "rols-crowned-lined"
+pattern    = '^(?P<type>ROFCUA|ROCUS|ROCUA|ROCGS|ROCGA|ROCHS|ROCHA|ROCSS)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>MC|UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCUS20-8-30-UDC", "ROCGA50-12-100-MC"]
+negative_examples = ["ROCUS20-8-30", "ROCUS20-8-30-XX", "ROCS20-8-30-MC"]
+
+[inputs]
+part_type = { choices = ["ROLB", "ROLM", "ROLS", "ROLA", "ROKS", "ROKA", "ROUS", "ROUA", "ROGS", "ROGA", "ROHS", "ROHA", "ROMS", "ROMA", "ROSS", "ROSA", "ROJA", "ROTS", "ROTA", "RONA", "ROCS", "ROCA", "ROCUS", "ROCUA", "ROCGS", "ROCGA", "ROCHS", "ROCHA", "ROCSS", "ROFUS", "ROFUA", "ROFGA", "ROFHS", "ROFHA", "ROFSS", "ROFCUA"] }
+length_mm = { min = 15, max = 100 }
+alt = { choices = ["MC", "UDC"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d and L are drawn at their nominal values. The printed tolerances (D +-0.2, d H7, L 0/-0.2) are stated in the part properties or in the README and are not geometry.",
+  "The crown is drawn as one circular arc through the full D at mid-length and 0.3 mm less on the radius at both ends. The catalog prints the 0.3 and draws a curve, but gives no radius and no name for it.",
+  "A roller longer than 4 x d is drawn with the relief of diameter d + 1 between the two H7 lengths of 2 x d. The catalog says that there is no relief in some cases and does not say which, so a real roller may have a plain bore.",
+  "Tap drill diameters are not printed. The usual drill for the coarse thread is drawn (M3 2.5, M4 3.3, M5 4.2); it is never checked.",
+  "Edges are drawn sharp, as on the page: no chamfer is printed.",
+  "The lining is a body of its own with the printed thickness. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

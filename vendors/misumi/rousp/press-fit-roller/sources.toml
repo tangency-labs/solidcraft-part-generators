@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "50f9409b57db757df9df91be8e7f55088815d82486b5ea06051252c6870f6847"
+catalogue = "MISUMI FA catalog 2019 US: Rollers, Straight Type with Set Screw Holes / Press-Fit Straight Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1154.pdf"
+pages = "1155 (right page of the PDF); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "Outer diameter D, bore d and length L of the 20 pairs of D and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1155 size table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "ROSAP (chloroprene rubber sponge) is offered in the sizes in brackets only: D 25, 30 and 50"
+value = ""
+source = ["S1"]
+source_text = "printed note and table"
+page = "1155 size table and the note in it"
+status = "published"
+note = "data/types.csv column sizes"
+
+[[dimension]]
+id = 3
+item = "Thickness of the cover 3 mm"
+value = "3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1155 drawing"
+status = "labelled"
+note = "data/drawing.csv; the core under the cover is D - 6."
+
+[[dimension]]
+id = 4
+item = "Bore relief: d H7 over a length of 2 x d at each end, d + 1 between them"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1155 relief drawing and the note on L and d x 3"
+status = "labelled"
+note = "data/drawing.csv; drawn when L is longer than 4 x d. The page says that there may be no relief in some cases."
+
+[[dimension]]
+id = 5
+item = "Tolerances D +-0.2, d H7, L +-0.3"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1155 drawing"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 6
+item = "Types, core and cover materials, hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1155 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "MC: two tapped holes at 90 degrees, M3 for D 20 to 30, M4 for D 35 and 40, M5 for D 50; clearance hole M + 1 through the cover"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1155 Alterations, Tapping"
+status = "published"
+note = "data/sizes.csv column tap and data/drawing.csv. This drawing shows the holes at mid-length without a dimension; p.1143 prints L/2 for the same alteration. It names the cover Urethane, so ROSAP is refused."
+
+[[dimension]]
+id = 8
+item = "UDC: the urethane Shore A90 cover becomes antistatic, not for ROMAP"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1155 Alterations, Change to Antistatic Urethane"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 9
+item = "Tap drill diameters M3 2.5, M4 3.3, M5 4.2"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "1155 Tapping table"
+status = "approximate"
+note = "data/drills.csv; appearance, approximate."

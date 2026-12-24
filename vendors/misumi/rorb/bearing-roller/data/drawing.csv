@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+lining,3,thickness of the lining; at mid-length on a crowned roller,S1,1148,labelled
+crown,0.3,"how much lower a crowned roller is at both ends, on the radius",S1,1148,labelled
+l_tolerance,0/-0.2 mm,tolerance of L,S1,1148,labelled
+d_tolerance,+-0.2 mm,"tolerance of D, straight types",S1,1148,labelled

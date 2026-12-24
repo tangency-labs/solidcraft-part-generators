@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "786b401225b590dc343ca32d9777f9bfc79aef27404b6820bbf59ef66c46ea4c"
+catalogue = "MISUMI FA catalog 2019 US: Plastic Rollers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1152.pdf"
+pages = "1152 (left page of the PDF) and 1153 (right page); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "D, L range, D1, d, B, dh and the bearing of the 11 straight sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1152 table Milled Type, Straight"
+status = "published"
+note = "data/sizes.csv, rows S. The availability tables on p.1153 have dots up to L 100 for No. 30 and 40, where this table ends at 50; this table is followed."
+
+[[dimension]]
+id = 2
+item = "F, the ranges of D, L, E and G, D1, d, B, dh and the bearing of the 4 double flanged sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1152 table Double Flanged Type"
+status = "published"
+note = "data/sizes.csv, rows F; No. 40 has L 20 to 50, although p.1153 has dots up to 100."
+
+[[dimension]]
+id = 3
+item = "Order of the flanges: E at one end, L between the flanges, G at the other end"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1152 drawing Double Flanged Type"
+status = "labelled"
+note = "E, L and G are one chain of dimensions from end face to end face, so the roller is E + L + G long. E is drawn at x = 0, the left end of the drawing."
+
+[[dimension]]
+id = 4
+item = "A seat D1 of depth B at both ends, measured from the end faces, and the hole dh between them, a bearing in each"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1152 drawings Straight Type and Double Flanged Type"
+status = "labelled"
+note = "The bearing is flush with the end face and drawn as a plain ring d x D1 x B."
+
+[[dimension]]
+id = 5
+item = "Types, plastic and bearing material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1152 table Milled Type"
+status = "published"
+note = "data/types.csv; polypropylene has no flanged type."
+
+[[dimension]]
+id = 6
+item = "Part number forms <type><No.>-L<L> and <type><No.>-D<D>-L<L>-E<E>-G<G>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1153 Part Number Example"
+status = "published"
+note = "RORPOS60-L75 and RORPOWF80-D60-L90-E10-G10."
