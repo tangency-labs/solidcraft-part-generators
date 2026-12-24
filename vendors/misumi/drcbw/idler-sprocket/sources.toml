@@ -95,13 +95,13 @@ note = "data/types.csv"
 
 [[dimension]]
 id = 6
-item = "Roller diameters 5.08 (35), 7.95 (40, 2040), 10.16 (50, 2050), 11.91 (60)"
+item = "Roller diameters 5.08 (35), 7.92 (40), 7.95 (2040), 10.16 (50, 2050), 11.91 (60)"
 value = ""
 source = ["S3", "S4", "S5", "S6"]
 source_text = "printed table"
 page = "1513, 1514, 1516, 1519"
 status = "published"
-note = "data/rollers.csv, sources S3 to S6; used for the shape of the tooth gaps only. No chain is printed for 2060; it gets the roller of 60."
+note = "data/rollers.csv, sources S3 to S6; used for the shape of the tooth gaps only. The 7.95 on 1514 is the inner width of the chain, not its roller. No chain is printed for 2060; it gets the roller of 60."
 
 [[dimension]]
 id = 7

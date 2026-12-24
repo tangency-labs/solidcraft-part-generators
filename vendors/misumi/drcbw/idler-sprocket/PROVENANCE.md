@@ -34,7 +34,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Groove on the hub of the sizes marked with an asterisk |  | S1 | 1527 table and note | published |
 | 4 | Sides: the toothed plate is at one end, the hub goes to the other; one bearing is flush with each end and the bore Dh joins the two seats |  | S1;S2 | 1527 and 1528 drawings | labelled |
 | 5 | Types: DRCBW in every size, DRCSBW for 35, 40 and 50 only |  | S1;S2 | 1527, Available Types; 1528 type table | published |
-| 6 | Roller diameters 5.08 (35), 7.95 (40, 2040), 10.16 (50, 2050), 11.91 (60) |  | S3;S4;S5;S6 | 1513, 1514, 1516, 1519 | published |
+| 6 | Roller diameters 5.08 (35), 7.92 (40), 7.95 (2040), 10.16 (50, 2050), 11.91 (60) |  | S3;S4;S5;S6 | 1513, 1514, 1516, 1519 | published |
 | 7 | Tooth form: 30 degree flanks | 30 | S1 | 1527 | approximate |
 | 8 | Part number form <type><No.>-<No. of teeth> (DRCBW50-20, DRCBW2040-23) |  | S1;S2 | 1527 and 1528, Part Number Example | published |
 
@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 50 rows
 - `data/types.csv`: 2 rows
 
-Sources hash: `sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77e3d139` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:415f6286fc287b65e7e1166429071a4ef934dd92def42ee1f87bd13c0aceac48` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -140,14 +140,14 @@ Sources hash: `sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 6.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- The tooth form is appearance only. Each gap is a roller seat on Dp with the roller diameter the catalog prints for the chain, and two straight flanks at a chosen 30 degrees; the rounded sides of the teeth are drawn without a size and left out.
+- The tooth form is appearance only. Each gap is a roller seat on Dp with the roller diameter the catalog prints for the chain (no 2060 chain is printed: 2060 gets the roller of 60), and two straight flanks at a chosen 30 degrees; the rounded sides of the teeth are drawn without a size and left out.
 - The hubs of 35-10, 35-12, 35-13, 40-10, 40-11, 40-12 and 50-12 have a groove. These pages do not print its size, so it is left out.
 - The two bearings are plain rings with the printed bore, outside diameter and width: balls, shields and edge radii are left out. The fillet between plate and hub is drawn without a size and left out.
 - No tolerances are printed; every size is drawn at its nominal value. Material and surface treatment are stated and never checked.
@@ -159,7 +159,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.drcbw.idler-sprocket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77e3d139"
+  "sources_hash": "sha256:415f6286fc287b65e7e1166429071a4ef934dd92def42ee1f87bd13c0aceac48"
 }
 ```
 
