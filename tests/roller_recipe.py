@@ -368,3 +368,59 @@ class Coded:
             self.assertEqual(self.same(code), (strict, None))
         for code in (f'{kind}--{rest}', strict.replace('-', '.'), strict + '.5', strict + '-'):
             self.assertIsNone(self.same_or_unread(code), code)
+
+
+class WithBearings:
+    """Tests of the families coded <type><size>-<L>[-<alteration>] with a bearing in each end. LINED: a straight lined code of No. 40 and L 30."""
+
+    def test_a_design_reads_back_as_its_code(self):
+        for line in self.gen.codes():
+            if line.valid:
+                design, _ = rhai_reader.read(self.gen.dir, line.code)
+                reader = rhai_reader.readers(self.gen.dir)[design]
+                reply = reader.parse(line.code)[0]
+                again = reader.call('fields', reply['configuration'], reply['parameters'])
+                code = f"{again['part_type']}{again['size']}{again.get('wide', '')}-{again['length_mm']}" + (f"-{again['alt']}" if 'alt' in again else '')
+                self.assertEqual(code, line.code)
+
+    def test_a_wrong_dimension_fails(self):
+        """One wall moved at a time: D 40, core 34, dh 24, D1 28, d 12, B 8, L 30."""
+        code = self.LINED
+        self.assertEqual(self.failed(code), set())
+        for (body, old, new), row in {('Core', 12, 11): 'core: dh between the bearings', ('Core', 14, 14.2): 'core: D1 seats of the bearings',
+                                      ('Core', 17, 16.5): 'core diameter under the lining, D - 2 x 3', ('BearingStart', 6, 7): 'bearing at x = 0: d bore',
+                                      ('BearingEnd', 6, 7): 'bearing at the far end: d bore', ('BearingEnd', 14, 13): 'bearing at the far end: D1 in the core',
+                                      ('Lining', 17, 16.5): 'lining thickness at the middle', ('Lining', 20, 20.1): 'D outside diameter of the straight roller'}.items():
+            self.assertIn(row, self.failed(code, lambda m: switch(m, body, old, new)))
+
+        def shorter(m):
+            m['bodies']['Core']['steps'][0][1] -= 1
+        self.assertIn('core: L to the other end face', self.failed(code, shorter))
+
+    def test_each_end_has_its_seat_and_its_bearing(self):
+        code = self.LINED
+
+        def one_seat(m):
+            m['bodies']['Core']['cuts'] = [c for c in m['bodies']['Core']['cuts'] if not (c[2] == 14 and c[0] > 15)]
+        found = self.failed(code, one_seat)
+        self.assertTrue({'core: D1 opens in the end face at x = 30', 'core: seat B deep, to x = 22'} <= found)
+        self.assertNotIn('core: seat B deep, to x = 8', found)
+
+        def deeper(m):
+            next(c for c in m['bodies']['Core']['cuts'] if c[2] == 14 and c[0] < 15)[1] += 2
+        self.assertIn('core: seat B deep, to x = 8', self.failed(code, deeper))
+
+        def pushed_in(m):
+            for step in m['bodies']['BearingEnd']['steps'] + m['bodies']['BearingEnd']['cuts']:
+                step[0] -= 2
+                step[1] -= 2
+        self.assertTrue({'bearing at the far end: starts at', 'bearing at the far end: ends at'} <= self.failed(code, pushed_in))
+        self.assertTrue(self.failed(code, lambda m: m['bodies'].pop('BearingStart')))
+
+    def test_a_loose_code_is_read_as_one_part(self):
+        strict = self.LINED
+        kind, rest = re.fullmatch(r'([A-Z]+)(.*)', strict).groups()
+        for code in (strict.lower(), f'{kind}-{rest}', f'{kind} {rest}', f' {strict} '):
+            self.assertEqual(self.same(code), (strict, None))
+        for code in (f'{kind}--{rest}', strict.replace('-', '.'), strict + '.5', strict + '-', strict.replace('-', '--')):
+            self.assertIsNone(self.same_or_unread(code), code)

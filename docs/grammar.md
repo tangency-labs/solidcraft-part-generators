@@ -310,6 +310,19 @@ Refused: any D, d or L the page does not print (the refusal names the printed li
 
 Refused: any D, d or L the page does not print (the refusal names the printed list), two alterations in one code.
 
+## misumi.rorusp.bearing-roller
+
+`{type}{D}-{L}[-{alteration}]`, for example `RORUSP25-30` or `RORUSP25-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1156.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RORUSP, RORUAP (urethane), RORMSP, RORMAP (foam urethane), RORSSP, RORSAP (chloroprene rubber sponge) | p.1156 type table |
+| D | 25, 30, 35, 40 or 50; the bearing bore d follows from it | p.1156 size table |
+| L | 20 (D 25 and 30), 25, 30, 40, 50 | p.1156 size table |
+| alteration | UDC (RORUSP and RORUAP) or SB (not with the rubber sponge) | p.1156 |
+
+Refused: any D or L the page does not print (the refusal names the printed list), two alterations in one code.
+
 ## misumi.ronus.set-screw-roller
 
 `{type}{D}-{d}-{L}[-T{T}][-{alteration}]`, for example `RONSS20-8-30`, `ROEKUA50-15-80-T10` or `ROEKUS50-15-80-T10-UDC`. Source: MISUMI FA catalog 2019 US, p.1154.
