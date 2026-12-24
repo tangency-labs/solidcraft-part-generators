@@ -1,0 +1,563 @@
+format = "solidcraft-generator/2"
+id = "rolla-pipe-roller"
+name = "MISUMI ROLLA pipe rollers, straight type"
+license = "CC0-1.0"
+model = "rolla-pipe-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ROLLA", "ROLAU", "ROLAG", "ROLLM", "ROLLS"] }
+size = { type = "int", min = 1, max = 9999 }
+lining = { type = "int", min = 1, max = 99 }
+bore = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+cut = { type = "int", min = 1, max = 9999 }
+bare = { type = "int", min = 1, max = 9999 }
+
+[[template]]
+pattern = '{part_type}{size}[-T{lining}]\-{bore}\-L{length_mm}'
+
+[[template]]    # L changed to LC: any length in 1 mm steps
+pattern = '{part_type}{size}[-T{lining}]\-{bore}\-LC{cut}'
+
+[[template]]    # the letter L is missing: refused, with the code it stands for
+pattern = '{part_type}{size}[-T{lining}]\-{bore}\-{bare}'
+
+[rows."A-20-6"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-20-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-30-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-30-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-30-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-40-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-40-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-40-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-50-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-50-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-50-25"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-60-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-60-25"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-60-30"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-80-25"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-80-30"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."A-80-35"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-20-6"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-20-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-30-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-30-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-30-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-40-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-40-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-40-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-50-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-50-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."M-50-25"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-20-6"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-20-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-30-8"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-30-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-30-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-40-12"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-40-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-40-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-50-15"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-50-20"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."S-50-25"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-6-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-6-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-6-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-8-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-8-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-20-8-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-8-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-8-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-8-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-10-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-10-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-10-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-12-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-12-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-30-12-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-12-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-12-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-12-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-15-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-15-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-15-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-20-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-20-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-40-20-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-15-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-15-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-15-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-20-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-20-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-20-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-25-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-25-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-50-25-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-20-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-20-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-20-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-25-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-25-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-25-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-30-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-30-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-60-30-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-25-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-25-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-25-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-30-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-30-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-30-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-35-3"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-35-5"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"
+
+[rows."U-80-35-10"]
+source = "S1"
+page = "2019 US p.1157"
+status = "needs_review"
+note = "Printed D, d, d1 of the pipe material, D1 and B; outside of the lining D + 2T"

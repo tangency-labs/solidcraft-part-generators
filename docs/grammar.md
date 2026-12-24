@@ -324,6 +324,20 @@ Refused: any D, d or L the page does not print (the refusal names the printed li
 
 Refused: any D, d, L or T the page does not print (the refusal names the printed list), a missing T (the refusal names the codes with it).
 
+## misumi.rolla.pipe-roller
+
+`{type}{D}[-T{T}]-{d}-L{L}` or `-LC{LC}`, for example `ROLLA30-8-L100` or `ROLAU30-T3-8-LC253`. Source: MISUMI FA catalog 2019 US, p.1157.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ROLLA (aluminum alloy), ROLLM (steel), ROLLS (stainless steel); with a urethane lining ROLAU, ROLAG | p.1157 type table |
+| D, d | the 17 printed pairs, D 20 to 80; ROLLM and ROLLS only D 20 to 50 | p.1157 size table |
+| T | 3, 5 or 10; required for ROLAU and ROLAG, refused for the others | p.1157 size table |
+| L | 100, 150, 200 (D 20); 100 to 500 in 50 mm steps (D 30 to 80) | p.1157 size table |
+| LC | whole mm, 50 to 499, shorter than the longest L of D | p.1157 alteration |
+
+Refused: any D, d, T or L the page does not print (an L that is not listed is answered with the LC code), a missing T, a length without its letter (the refusal names the code with it).
+
 ## misumi.aroe.aluminum-roller
 
 `{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.
