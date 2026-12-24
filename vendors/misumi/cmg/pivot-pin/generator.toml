@@ -1,0 +1,48 @@
+id = "misumi.cmg.pivot-pin"
+name = "MISUMI precision pivot pins, cotter pin"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CLGN15-120.3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pivot pin", "Precision pivot pin", "Cotter pin type", "CMG", "CLGN"]
+keywords = ["pivot pin", "precision pivot pin", "fulcrum pin", "hinge pin", "clevis pin", "cotter pin hole", "cross drilled pin"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cmg-selectable"
+generator  = "cmg-pin"
+pattern    = '^(?P<type>CMG|CMGH|SCMG)(?P<rest>\d+-\d+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CMG8-30", "SCMG10-25"]
+negative_examples = ["CMG8", "CMG8-30-NC3", "CLGN15-120.3"]
+
+[[declares.matches]]
+id         = "cmg-configurable"
+generator  = "cmg-pin"
+pattern    = '^(?P<type>CLGN|CLGHN|PCLGN|PCLGHN|GCLGN|SCLGN|SCLGHN)(?P<rest>\d+-\d+(?:\.\d)?(?:-NC\d(?:\.\d)?)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CLGN15-120.3", "CLGN15-120.3-NC3"]
+negative_examples = ["CLGN15", "CLGN15-120.3-LKC", "CMG8-30"]
+
+[inputs]
+part_type = { choices = ["CMG", "CMGH", "SCMG", "CLGN", "CLGHN", "PCLGN", "PCLGHN", "GCLGN", "SCLGN", "SCLGHN"] }
+
+[guarantee]
+not_guaranteed = [
+  "The end chamfers are printed as C0.5 or less, without a size, and are left out: the ends are square.",
+  "The identification grooves on the end of the types that are not hardened have no printed size and are left out.",
+  "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The two cotter pins that come with the pin are not included.",
+  "Tolerances, hardness, plating thickness, surface finish, material and mass are stated or left out and never checked."
+]

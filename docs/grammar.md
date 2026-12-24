@@ -1922,3 +1922,211 @@ Refused: everything else. A code that lacks one hyphen is answered with the code
 
 Refused: everything else; also 2HA and 2HB with B 81 to 100 and 6H with B 121 to 150, for which the page prints the row distance with a condition that
 contradicts itself. A code that lacks one hyphen is answered with the code it stands for: `GRPZ4H-150-10010-Z6` with `GRPZ4H-150-100-10-Z6`.
+## misumi.fxaa.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>][-YKC][-WSC]`, for example `FXAA10-25-F18` or `PLXNAA12-15-F25-N12`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAA, PFXAA, SFXAA, HFXAA (D from 6), FXNAA, PFXNAA, SFXNAA; stepped FXBA, PFXBA, SFXBA, PHFXBA (D from 6); hex LXAA, PLXAA, SLXAA, LXNAA, PLXNAA, SLXNAA | pp.914-915 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| options | YKC, WSC (not hex), each once | p.915 |
+
+Refused: SET (the ring has no printed dimensions), and every other alteration.
+
+## misumi.fxab.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXAB10-25-F18-MA5` or `PLXNAB12-15-F25-N12-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAB, PFXAB, SFXAB, PHFXAB, FXNAB, PFXNAB, SFXNAB; stepped FXBB, PFXBB, SFXBB; hex LXAB, PLXAB, SLXAB, LXNAB, PLXNAB, SLXNAB | pp.916-917 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), each once | p.917 |
+
+Refused: every other alteration.
+
+## misumi.fxha.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-YKC][-WSC][-APC]`, for example `FXHA12-5-F15` or `PLXHA10-20-F35`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXHA, PFXHA, SFXHA; stepped FXJA, PFXJA, SFXJA; hex LXHA, PLXHA | pp.926-927 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.927 |
+
+Refused: SET, FW, MM and YC, and APC on 8A or when the hole goes through, and every other alteration.
+
+## misumi.fxhb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-MA<size>[-YKC][-WSC][-APC]`, for example `FXJB12-24-F18-MA6` or `FXHB25-50-F32-MA10-YKC-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXHB, PFXHB, SFXHB, PHFXHB; stepped FXJB, PFXJB, SFXJB; hex LXHB, PLXHB, SLXHB | pp.928-929 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row, and Y + F - MA x 2 at least the printed t | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), APC (not where the alteration table names another tapped hole), each once | p.929 |
+
+Refused: the page's example FXHB20-17-F25-MA10 (its t is 22, the table asks for 25), and every other alteration.
+
+## misumi.fxac.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXAC12-25-F22-MA8` or `LXNAC10-30-F50-N10-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXAC, PFXAC, SFXAC, PHFXAC (D from 6), FXNAC, PFXNAC, SFXNAC; stepped FXBC, PFXBC, SFXBC; hex LXAC, PLXAC, SLXAC, LXNAC | pp.918-919 |
+| No. | the rows of the type's table | tables |
+| Y, F | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the sizes of the row; `MSC` in place of `MA` for fine thread; 15 and 25 are fine thread only, no fine thread 16 or 24 | tables |
+| options | YKC, WSC (not hex), each once | p.919 |
+
+Refused: every other alteration.
+
+## misumi.fxcb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXCB8-15-F25-G5-MA4` or `PFXNCB10-27-F10-G5-N10-MA5`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCB, PFXCB, SFXCB, FXNCB, PFXNCB, SFXNCB; stepped FXDB, PFXDB, SFXDB; hex LXCB, PLXCB, SLXCB | pp.922-923 |
+| No. | the rows of the type's table that show no dash for the type | tables |
+| Y, F, G | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the MA sizes of the row | tables |
+| options | YKC, WSC (not hex), each once | p.923 |
+
+Refused: every other alteration.
+
+## misumi.fxcc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC][-WSC]`, for example `FXCC8-15-F25-G5-MA5` or `PFXNCC10-27-F10-G5-N10-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXCC, PFXCC, SFXCC, FXNCC, PFXNCC, SFXNCC; stepped FXDC, PFXDC, SFXDC; hex LXCC, PLXCC, SLXCC | pp.924-925 |
+| No. | the rows of the type's table that show no dash for the type | tables |
+| Y, F, G | whole mm in the range of the row | tables |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | tables |
+| size | the sizes of the row; `MSC` in place of `MA` for fine thread; 15 and 25 are fine thread only, no fine thread 16 or 24 | tables |
+| options | YKC, WSC (not hex), each once | p.925 |
+
+Refused: No. 5A of the standard type (printed with W 17 and H 13), and every other alteration.
+
+## misumi.sfmrps.tension-shaft
+
+Push `<type><D>-<L>-F<F>`, for example `SFMRPS20-250-F30`; pull `<type><D>-<L>-F<F>-T<T>`, for example `SFMRPL12-300-F15-T7`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | push NSFMRPS, SFMRPS, PSFMRPS, SSFMRPS (D from 8); pull NSFMRPL, SFMRPL, PSFMRPL, SSFMRPL (D from 8) | p.896 |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | p.896 |
+| L, F, T | 0.1 mm steps in the range of the row, without a trailing zero; L + 2F at most the printed (Y); T only for the pull types | p.896 |
+
+Refused: the alterations FC, WFC, SC, TA and TB.
+
+## misumi.fxka.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>][-YKC]`, for example `FXKA20A-20-F12-G8` or `PFXNLA12-15-F21-G5-N14`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXKA, PFXKA, SFXKA, FXNKA, PFXNKA, SFXNKA; stepped FXLA, PFXLA, SFXLA, FXNLA, PFXNLA, SFXNLA | p.936 |
+| No. | 6, 8, 10, 12, 13, 15, 16, 18, 20, 20A, 22, 22A, 25, 25A, 30, 30A | p.936 |
+| Y, F, G | whole mm in the range of the row | p.936 |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | p.936 |
+| option | YKC, once | p.937 |
+
+Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SET, SC and MTC.
+
+## misumi.fxkb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>]-MA<size>[-YKC]`, for example `FXKB20A-20-F12-G8-MA10` or `FXNKB12-15-F21-G5-N14-MA6`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXKB, PFXKB, SFXKB, FXNKB, PFXNKB, SFXNKB; stepped FXLB, PFXLB, SFXLB, FXNLB, PFXNLB, SFXNLB | p.936 |
+| No. | 6, 8, 10, 12, 13, 15, 16, 18, 20, 20A, 22, 22A, 25, 25A, 30, 30A | p.936 |
+| Y, F, G | whole mm in the range of the row, and Y + F at least the Table 1 value of MA | p.936 |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | p.936 |
+| size | the MA sizes of the row | p.936 |
+| option | YKC, once | p.937 |
+
+Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SC and MTC.
+
+## misumi.fxfa.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>[-YKC][-APC]`, for example `FXFA12-27-F35` or `SFXEA20-30-F45-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | round flange FXFA, PFXFA, SFXFA; compact flange FXEA, PFXEA, SFXEA | p.934 |
+| No. | 6, 6A, 8, 8A, 10, 10A, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50; the compact types without the A sizes; SFXFA up to 30 | p.934 |
+| Y, F | whole mm in the range of the row; Y counts from the mount face of the flange | p.934 |
+| options | YKC, APC, each once | p.935 |
+
+Refused: the alteration SET, and every other alteration.
+
+## misumi.fxfb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-M<size>[-YKC][-APC]`, for example `FXFB10-30-F40-M4` or `SFXEB20-30-F45-M10-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | round flange FXFB, PFXFB, SFXFB; compact flange FXEB, PFXEB, SFXEB | p.934 |
+| No. | 6, 6A, 8, 8A, 10, 10A, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50; the compact types without the A sizes; SFXFB up to 30 | p.934 |
+| Y, F | whole mm in the range of the row; Y counts from the mount face of the flange | p.934 |
+| size | the M sizes of the row; M x 2 less than Y + F | p.934 |
+| options | YKC, APC, each once | p.935 |
+
+Refused: every other alteration.
+
+## misumi.fxfc.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-M<size> or -MSC<size>[-YKC][-APC]`, for example `PFXFC10-20-F40-MSC10-APC` or `FXFC20-30-F45-M12`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | round flange FXFC, PFXFC, SFXFC | p.935 |
+| No. | 6, 6A, 8, 8A, 10, 10A, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50; SFXFC up to 30 | p.935 |
+| Y, F | whole mm in the range of the row; Y counts from the mount face of the flange | p.935 |
+| size | the M sizes of the row; `MSC` in place of `M` for fine thread; 15 and 25 are fine thread only, no fine thread 4, 5, 16 or 24 | p.935 |
+| options | YKC, APC, each once | p.935 |
+
+Refused: every other alteration.
+
+## misumi.cmg.pivot-pin
+
+`<type><D>-<L>`, for example `CMG8-30`; for the types with configurable L `<type><D>-<L>[-NC<N>]`, for example `CLGN15-120.3-NC3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | L selectable CMG, CMGH, SCMG; L configurable CLGN, CLGHN, PCLGN, PCLGHN, GCLGN, SCLGN, SCLGHN | p.938 |
+| D | selectable 3, 4, 5, 6, 8, 10, 12; configurable 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 25 | p.938 |
+| L | selectable: the lengths of the row; configurable: 0.1 mm steps in the range of the row, without a trailing zero | p.938 |
+| NC | configurable types only, once: one of the values of the row | p.938 |
+
+Refused: CMG3-16 and CMG4-18, which the page marks as not available; NC on the types with selectable L.
+
+## misumi.cdg.pivot-pin
+
+`<type><D>-<L>`, for example `CDG8-30`; for the types with configurable L `<type><D>-<L>[-NC<N>]`, for example `CCG15-120.3-NC3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | L selectable CDG, CDGH, SCDG; L configurable CCG, CCGH, PCCG, PCCGH, GCCG, SCCG, SCCGH, GSCCGH | p.939 |
+| D | selectable 3, 4, 5, 6, 8, 10, 12; configurable 2, 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 25 | p.939 |
+| L | selectable: the lengths of the row; configurable: 0.1 mm steps in the range of the row, without a trailing zero | p.939 |
+| NC | configurable types only, once: 0.1 mm steps in the range of the row | p.939 |
+
+Refused: NC on the types with selectable L.

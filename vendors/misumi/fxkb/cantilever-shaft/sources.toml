@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. This is the corrected edition _001 of the page; no _002 or _003 is published."
+
+[[source]]
+id = "S1"
+sha256 = "de3b6db9264b809e52b24d3c912519180135f2f8f4ebfc2c5e747f09fe87ae38"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (For Tension), Bolt Fixing, standard and stepped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0936_001.pdf"
+pages = "936 (left page of the PDF) and 937 (right page)"
+
+[[dimension]]
+id = 1
+item = "D, M, P, N, the MA sizes, V, B, (C), and the Y, F, G and N ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 lower table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their borders. (C) is a reference value. No. 17 is left out: the page prints B 22 with (C) 27.5."
+
+[[dimension]]
+id = 2
+item = "D tolerance g6 by D"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 tolerance table"
+status = "published"
+note = "data/sizes.csv D_upper, D_lower."
+
+[[dimension]]
+id = 3
+item = "Types: material, surface treatment, thread length fixed or configurable"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 type table"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 4
+item = "Lengths: N the thread from its end face to the pilot, G the plain pilot up to the hexagon, Y from that face of the hexagon to the shoulder, F from the shoulder to the end face"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 drawings"
+status = "published"
+note = "Both drawings show the same extension lines."
+
+[[dimension]]
+id = 5
+item = "Stepped: the boss V is 3 long and stands on the shaft side of the hexagon, inside Y"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 stepped drawing"
+status = "published"
+note = "data/rules.csv boss_length."
+
+[[dimension]]
+id = 6
+item = "Tapped hole MA in the end face, MA x 2 deep"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 drawings"
+status = "published"
+note = "data/rules.csv end_tap_factor. Dashed in the side view."
+
+[[dimension]]
+id = 7
+item = "Least Y + F for each MA"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "936 Table 1"
+status = "published"
+note = "data/table1.csv."
+
+[[dimension]]
+id = 8
+item = "Alterations YKC, SC, MTC"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "937 alteration table"
+status = "published"
+note = "YKC is a tolerance only; the others are refused."
+
+[[dimension]]
+id = 9
+item = "Tap drill bores: nominal diameter minus the coarse pitch, as a drill size; flat bottoms"
+value = "M3 2.5, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5, M12 10.2, M16 14, M20 17.5"
+source = []
+source_text = "not printed"
+page = ""
+status = "approximate"
+note = "Appearance only; the threads themselves are printed."

@@ -1,0 +1,29 @@
+[[rows]]
+designs = ["fxcb-standard"]
+data = "standard.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+collar = "H"
+flats_w = "W"
+
+[[rows]]
+designs = ["fxcb-stepped"]
+data = "stepped.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+collar = "H"
+flats_w = "W"
+boss = "V"
+
+[[rows]]
+designs = ["fxcb-hex"]
+data = "hex.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+af = "B"

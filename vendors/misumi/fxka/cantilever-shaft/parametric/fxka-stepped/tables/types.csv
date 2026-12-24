@@ -1,0 +1,7 @@
+key,thread,material,surface
+FXLA,fixed,1045 carbon steel or equivalent,black oxide
+PFXLA,fixed,1045 carbon steel or equivalent,electroless nickel plating
+SFXLA,fixed,304 stainless steel,none
+FXNLA,configurable,1045 carbon steel or equivalent,black oxide
+PFXNLA,configurable,1045 carbon steel or equivalent,electroless nickel plating
+SFXNLA,configurable,304 stainless steel,none

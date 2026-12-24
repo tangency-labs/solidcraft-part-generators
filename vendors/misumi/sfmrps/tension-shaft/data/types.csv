@@ -1,0 +1,9 @@
+key,design,material,surface,d_least,source,page,status
+NSFMRPS,sfmrps-push,1045 carbon steel or equivalent,none,6,S1,896,published
+SFMRPS,sfmrps-push,1045 carbon steel or equivalent,black oxide,6,S1,896,published
+PSFMRPS,sfmrps-push,1045 carbon steel or equivalent,electroless nickel plating,6,S1,896,published
+SSFMRPS,sfmrps-push,304 stainless steel,none,8,S1,896,published
+NSFMRPL,sfmrps-pull,1045 carbon steel or equivalent,none,6,S1,896,published
+SFMRPL,sfmrps-pull,1045 carbon steel or equivalent,black oxide,6,S1,896,published
+PSFMRPL,sfmrps-pull,1045 carbon steel or equivalent,electroless nickel plating,6,S1,896,published
+SSFMRPL,sfmrps-pull,304 stainless steel,none,8,S1,896,published
