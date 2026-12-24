@@ -3,11 +3,70 @@ from pathlib import Path
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 from runtime import holes
 from runtime.check import GAP, Rows, label
 
 ENTRY = '[[holes]]\ncodes = "AB[12](-SET)?"\nholes = 4\nsource = "S1"\npage = "10"\nnote = "two in each leg"\n'
+
+# today's number of entries that avoid the plain comparison; lower it when one goes
+LIMITS = {"since": 12, "uncounted": 3, "list_splits": 10}
+# holes left out on purpose, summed over each generator's entries: raising one is a change to this table
+NOT_MODELED_AT_MOST = {
+    "hiwin.ag.guideway": 42,
+    "hiwin.cg.guideway": 88,
+    "hiwin.crg.guideway": 148,
+    "hiwin.eg.guideway": 80,
+    "hiwin.hg.guideway": 372,
+    "hiwin.qh.guideway": 140,
+    "hiwin.qr.guideway": 94,
+    "hiwin.qw.guideway": 50,
+    "hiwin.rg.guideway": 352,
+    "hiwin.we.guideway": 50,
+    "misumi.abg.angular-housing": 33,
+    "misumi.bjs.motor-joint": 4,
+    "misumi.brw.support-unit": 34,
+    "misumi.bsq.support-unit": 70,
+    "misumi.cfu.cam-follower": 1,
+    "misumi.hblfs.bracket": 4,
+    "misumi.hdh.bearing-unit": 4,
+    "misumi.hfc.end-cap": 13,
+    "misumi.hnt.nut": 5,
+    "misumi.hok.knurled-knob": 7,
+    "misumi.jpqs.locating-pin": 2,
+    "misumi.lhbb.bushing-block": 3,
+    "misumi.mtwz.support-unit": 36,
+    "misumi.unka.universal-joint": 1,
+    "skf.ge.radial-bearing": 4,
+}
+# the generators from before the count, by name: one may leave this set, none may take its place
+EXEMPT_AT_MOST = {
+    "hiwin.ag.guideway",
+    "hiwin.crg.guideway",
+    "hiwin.eg.guideway",
+    "hiwin.hg.guideway",
+    "hiwin.mg.rail-set",
+    "hiwin.qe.guideway",
+    "hiwin.qh.guideway",
+    "hiwin.qw.guideway",
+    "hiwin.rg.guideway",
+    "hiwin.we.guideway",
+    "ldo.mgn.rail-set",
+    "misumi.brg.ball-bearing",
+    "misumi.cb.cap-screw",
+    "misumi.clbu.bearing-spacer",
+    "misumi.gbn.belt-2gt",
+    "misumi.gpa.timing-pulley",
+    "misumi.hfs.extrusion",
+    "misumi.hnt.nut",
+    "misumi.jln.lock-nut",
+    "misumi.lb.linear-bushing",
+    "misumi.lbnr.nut-washer-shim",
+    "misumi.lmu.linear-bushing",
+    "misumi.ofb.oil-free-bushing",
+    "skf.ge.radial-bearing",
+}
 
 
 class Holes(unittest.TestCase):
@@ -16,6 +75,7 @@ class Holes(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
         (self.dir / "sources.toml").write_text('[[source]]\nid = "S1"\n')
+        (self.dir / "generator.toml").write_text('[guarantee]\nnot_guaranteed = ["The taps are not modeled."]\n')
         self.codes = ["AB1", "AB2", "AB2-SET", "!AB3"]
         self.gen = types.SimpleNamespace(id="x.ab.bracket", dir=self.dir, codes=lambda: [
             types.SimpleNamespace(code=c.lstrip("!"), valid=c[0] != "!") for c in self.codes])
@@ -97,12 +157,71 @@ class Holes(unittest.TestCase):
             self.review(text)
             self.assertTrue(any(wrong in p for p in holes.problems(self.gen, [])), (wrong, holes.problems(self.gen, [])))
 
+    def test_holes_the_part_leaves_out_are_taken_from_the_page_count(self):
+        self.review(ENTRY.replace('"two in each leg"', '"two in each leg; not modeled: one tap"') + "not_modeled = 1\n")
+        self.assertEqual(holes.problems(self.gen, []), [])
+        self.assertEqual(self.row("AB1", self.measured(3)),
+                         [("PASS", "3", "3", "the page shows 4, 1 of them not modeled: two in each leg; not modeled: one tap")])
+        self.assertEqual(self.row("AB1", self.measured(4))[0][0], "FAIL")
+        for bad in ("not_modeled = 0", "not_modeled = 5", 'not_modeled = "1"', "not_modeled = true"):
+            self.review(ENTRY.replace("two in each leg", "not modeled: one") + bad + "\n")
+            self.assertIn("not_modeled", holes.problems(self.gen, [])[0], bad)
+        self.review(ENTRY + "not_modeled = 1\n")
+        self.assertIn("note says which", holes.problems(self.gen, [])[0])
+
+    def test_a_split_bore_adds_pieces_to_the_list(self):
+        self.review(ENTRY.replace("two in each leg", "one bore is split by its groove") + "list_splits = 1\n")
+        self.assertEqual(holes.problems(self.gen, []), [])
+        self.assertEqual(self.row("AB1", self.measured(5))[0][:3], ("PASS", "5", "5"))
+        self.assertEqual(self.row("AB1", self.measured(4))[0][0], "FAIL")
+        for text in (ENTRY.replace("two in each leg", "split") + "list_splits = 0\n", ENTRY + "list_splits = 1\n"):
+            self.review(text)
+            self.assertIn("list_splits", holes.problems(self.gen, [])[0])
+
+    def test_since_names_no_release_newer_than_the_ones_checked(self):
+        major, minor = holes.newest_release()
+        self.review(ENTRY + f'since = "{major}.{minor}"\n')
+        self.assertEqual(holes.problems(self.gen, []), [])
+        self.review(ENTRY + f'since = "{major}.{minor + 1}"\n')
+        self.assertIn("newer than", holes.problems(self.gen, [])[0])
+
+    def test_the_ways_around_a_count_only_get_fewer(self):
+        from runtime import registry
+        rows = [r for g in registry.generators() for r in holes.table(g.dir)]
+        for field, limit in LIMITS.items():
+            self.assertLessEqual(sum(field in r for r in rows), limit, f"more [[holes]] entries with {field} than before")
+
+    def test_the_holes_left_out_only_get_fewer(self):
+        from runtime import registry
+        for g in registry.generators():
+            total = sum(r.get("not_modeled", 0) for r in holes.table(g.dir))
+            self.assertLessEqual(total, NOT_MODELED_AT_MOST.get(g.id, 0), f"{g.id} leaves out more holes than before")
+
+    def test_a_generator_that_leaves_holes_out_says_so_in_not_guaranteed(self):
+        self.review(ENTRY.replace("two in each leg", "not modeled: one") + "not_modeled = 1\n")
+        self.assertEqual(holes.problems(self.gen, []), [])
+        (self.dir / "generator.toml").write_text('[guarantee]\nnot_guaranteed = ["Edge chamfers are sharp."]\n')
+        self.assertIn("not_guaranteed", holes.problems(self.gen, [])[0])
+
+    def test_the_hook_in_the_spec_check_adds_the_row(self):
+        from runtime import model, sc
+        self.review(ENTRY)
+        checker = types.SimpleNamespace(run_measure=None)
+        self.gen.manifest = {"entry": {"check": "check:evaluate"}}
+        self.gen.module = lambda name: checker
+        self.gen.check = lambda *_: Rows()
+        measured = [{"holes": [{"center": [0, 0, 0], "diameter": 8.0}] * 4}]
+        # holes.add_row takes the measuring as a default argument: stand in for it there, and keep the rest of the path real
+        with mock.patch.object(holes.add_row, "__defaults__", (lambda *_: measured, None)), mock.patch.object(sc, "VER", "0.70.0"):
+            result = model.spec_check(self.gen, None, self.dir / "x.sc", self.dir, "Body", "AB1")
+        self.assertEqual([(label(r[0]), r[1]) for r in result.rows], [("PASS", holes.NAME)])
+
     def test_the_exempt_list_names_only_generators_that_exist(self):
         import tomllib
         from runtime import registry
         listed = tomllib.loads(holes.EXEMPT.read_text())["exempt"]
         self.assertEqual(listed, sorted(set(listed)))
-        self.assertLessEqual(len(listed), 24, "a new generator needs its holes counted; this list only gets shorter")
+        self.assertEqual(set(listed) - EXEMPT_AT_MOST, set(), "a new generator needs its holes counted; this list only gets shorter")
         self.assertEqual(set(listed) - {g.id for g in registry.generators()}, set())
 
 

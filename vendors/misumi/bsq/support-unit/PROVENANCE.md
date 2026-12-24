@@ -134,7 +134,7 @@ Sources hash: `sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Bearings are one plain ring with bore d; the outer diameter, width and every inside detail are appearance, approximate. The page prints no bearing size.
-- Cover, collar, nut outer diameter and nut length, oil seal section and screw heads are appearance, approximate. The second oil seal (in the cover) and the nut's set screw and set piece are not drawn. BSWD prints no T, so its nut has no flats.
+- Cover, collar, nut outer diameter and nut length, oil seal section and screw heads are appearance, approximate. The second oil seal (in the cover) and the nut's set screw, its hole and its set piece are not drawn. BSWD prints no T, so its nut has no flats.
 - The diameter of the screw heads and their places on the cover are appearance, approximate; only BSA draws them, 2 mm proud as its note says. The heads of BSV, BSWG and BSWD are left out.
 - Cover screws of the round flush covers (No. 6, 8 and 8S) and BSQ, their holes, edge chamfers and the chamfered damper corners are not drawn.
 - The cover screws of BSV 10S to 20, BSA and BSWG 1022 to 25, their 4 holes in the cover and the 4 taps in the housing behind them are not drawn; the page prints no size for them. BSA has plain screw heads on a solid cover.

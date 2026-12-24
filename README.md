@@ -85,7 +85,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI ball screw nut brackets, block type (BNFB, BNFM, BNFR, BNFA)](vendors/misumi/bnf/nut-bracket/) | misumi.bnf.nut-bracket | 0.1.0 | Reviewed | 84 | BNFB, BNFM, BNFR, BNFA |
 | [MISUMI bearing lock nuts, square and hexagon (BNG, BNR, BNCM and BNSC, with their C and S types)](vendors/misumi/bng/bearing-nut/) | misumi.bng.bearing-nut | 0.1.0 | Reviewed | 57 | BNCM, BNCMS, BNSC, BNSCC, BNSCS, … |
 | [MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange](vendors/misumi/brg/ball-bearing/) | misumi.brg.ball-bearing | 0.1.0 | Reviewed | 15 | B, BR, FL, MFL |
-| [MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)](vendors/misumi/brw/support-unit/) | misumi.brw.support-unit | 0.1.0 | Reviewed | 45 | C-BRW, CBRW, C-BUR, CBUR, BUR, … |
+| [MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)](vendors/misumi/brw/support-unit/) | misumi.brw.support-unit | 0.1.1 | Reviewed | 45 | C-BRW, CBRW, C-BUR, CBUR, BUR, … |
 | [MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)](vendors/misumi/bsq/support-unit/) | misumi.bsq.support-unit | 0.1.1 | Reviewed | 66 | BSQ, BSQM, BSV, BSVM, BSA, … |
 | [MISUMI compact-nut rolled ball screws (BSSC and BSSCK, shaft 8 lead 2 and shaft 10 lead 4)](vendors/misumi/bssc/ball-screw/) | misumi.bssc.ball-screw | 0.1.0 | Reviewed | 22 | BSSCK, BSSC |
 | [MISUMI door catches: MGCC and MGCCU magnetic catches, JMCG resin catches](vendors/misumi/catch/door-catch/) | misumi.catch.door-catch | 0.1.0 | Reviewed | 8 | JMCG, MGCC, MGCCU |
@@ -93,7 +93,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI cover screws (CBBT, FCBBS, FGUTM, FGUTS, FRNCS, GUTBG and GUTBT)](vendors/misumi/cbbt/cover-screw/) | misumi.cbbt.cover-screw | 0.1.0 | Reviewed | 100 | CBBT, FCBBS, FRNCS, FGUTM, FGUTS, … |
 | [MISUMI fulcrum pins (shoulder screws), standard and configurable](vendors/misumi/cbd/fulcrum-pin/) | misumi.cbd.fulcrum-pin | 0.1.0 | Reviewed | 99 | CBDBW, FCBDBW, CBDBWH, FCBDBWH, CBDW, … |
 | [MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)](vendors/misumi/cbss/low-head-screw/) | misumi.cbss.low-head-screw | 0.1.0 | Reviewed | 71 | CBSS, CBSM, CBSA, CBSR, CBSTS, … |
-| [MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)](vendors/misumi/cfu/cam-follower/) | misumi.cfu.cam-follower | 0.1.0 | Reviewed | 18 | CFUR, CFURS, CFURC, CFU, CFUS, … |
+| [MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)](vendors/misumi/cfu/cam-follower/) | misumi.cfu.cam-follower | 0.1.1 | Reviewed | 18 | CFUR, CFURS, CFURC, CFU, CFUS, … |
 | [MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)](vendors/misumi/ckz/caster/) | misumi.ckz.caster | 0.1.0 | Reviewed | 47 | CKZJ, CKZK, CGZJ, CSTUN, CSTUNS, … |
 | [MISUMI bearing spacers for the outer ring (CLBS and CLBT, with their B, M and S types)](vendors/misumi/clbs/bearing-spacer/) | misumi.clbs.bearing-spacer | 0.1.0 | Reviewed | 62 | CLBS, CLBSB, CLBSM, CLBSS, CLBT, … |
 | [MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)](vendors/misumi/clbu/bearing-spacer/) | misumi.clbu.bearing-spacer | 0.1.1 | Reviewed | 76 | CLBU, CLBUB, CLBUM, CLBUS, CLBP, … |
@@ -120,7 +120,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.4 | Reviewed | 552 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF](vendors/misumi/hhsoy/hinge/) | misumi.hhsoy.hinge | 0.1.0 | Reviewed | 22 | HHPTF, HHPTFB, HHSD, HHSOY, HHSP, … |
 | [MISUMI hinges for aluminum extrusions: SHPSNA, SHHPSZ and detachable HHPNL/R, HHPNLK/RK, HHPNDLK/DRK](vendors/misumi/hinge/leaf-hinge/) | misumi.hinge.leaf-hinge | 0.1.0 | Reviewed | 46 | HHPNL, HHPNR, HHPNLK, HHPNLK-B, HHPNLK-S, … |
-| [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.7.0 | Reviewed | 187 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
+| [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.7.1 | Reviewed | 187 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI knurled handwheels and knurled knobs (HOK, HBK, HOKP, NOB, NKB, NOBA, NKBA and their types)](vendors/misumi/hok/knurled-knob/) | misumi.hok.knurled-knob | 0.1.0 | Reviewed | 176 | HOK, HBK, HOKW, HBKW, HOKS, … |
 | [MISUMI magnets with holders (HXF, HXU, HX, HXG, HXD, HXK, HXE)](vendors/misumi/hxf/magnet-with-holder/) | misumi.hxf.magnet-with-holder | 0.1.0 | Reviewed | 129 | HXD, HXK, HXGS, HXE, HXF, … |
 | [MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)](vendors/misumi/hxn/round-magnet/) | misumi.hxn.round-magnet | 0.1.0 | Reviewed | 70 | HXNN, HXN, HXNH, HXMS, HXNJ, … |
@@ -137,7 +137,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI dowel pins (MSV, MSTP, MST, THS and MTT types)](vendors/misumi/msv/dowel-pin/) | misumi.msv.dowel-pin | 0.1.0 | Reviewed | 69 | THS, THSS, MSTP, MSTPC, MSTPCS, … |
 | [MISUMI lead screws with stepped ends (MTSRK, MTSLK, MTSWK and MTSYK, with their finishes)](vendors/misumi/mts/lead-screw/) | misumi.mts.lead-screw | 0.1.0 | Reviewed | 94 | MTSRK, MTSBRK, RMTSRK, MTSTRK, MTSLK, … |
 | [MISUMI brass lead screw nuts (MTSPF, MTSPN, MTSQ, MTRF and MTXF)](vendors/misumi/mts/lead-screw-nut/) | misumi.mts.lead-screw-nut | 0.1.0 | Reviewed | 40 | MTSPFR, MTSPFL, MTSPNR, MTSQR, MTRFR, … |
-| [MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)](vendors/misumi/mtwz/support-unit/) | misumi.mtwz.support-unit | 0.1.0 | Reviewed | 32 | MTUZ, MTWZ |
+| [MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)](vendors/misumi/mtwz/support-unit/) | misumi.mtwz.support-unit | 0.1.1 | Reviewed | 32 | MTUZ, MTWZ |
 | [MISUMI circular posts, thread length and diameter configurable (NETH, NETL, NETPS, PETP, SETH types)](vendors/misumi/neth/circular-post/) | misumi.neth.circular-post | 0.1.0 | Reviewed | 67 | NETL, NETLS, ETKL, ETKLS, PETL, … |
 | [MISUMI countersunk neodymium magnets (NHXCC, NHXCS)](vendors/misumi/nhxc/countersunk-magnet/) | misumi.nhxc.countersunk-magnet | 0.1.0 | Reviewed | 48 | NHXCC, NHXCCH, NHXCS, NHXCSH |
 | [MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)](vendors/misumi/nmm/plastic-knob/) | misumi.nmm.plastic-knob | 0.1.0 | Reviewed | 69 | NWGMC, NTM, NTLF, NKPM, NKPF, … |
@@ -174,7 +174,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI UL and UTT stainless round wire springs](vendors/misumi/ul/round-wire-spring/) | misumi.ul.round-wire-spring | 0.1.0 | Reviewed | 60 | UL, UTT |
 | [MISUMI universal joints, single and double (UNKA, UNKW)](vendors/misumi/unka/universal-joint/) | misumi.unka.universal-joint | 0.1.0 | Reviewed | 10 | UNKA, UNKW, CSC |
 | [MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)](vendors/misumi/uwasn/round-bar-handle/) | misumi.uwasn.round-bar-handle | 0.2.0 | Reviewed | 49 | USAST, USASTS, UWANG, UWANSG, UGFN, … |
-| [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.3 | Reviewed | 11 | GE |
+| [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
 
 <!-- generators:end -->
 

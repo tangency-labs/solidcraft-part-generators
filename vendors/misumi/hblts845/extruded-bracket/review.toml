@@ -75,8 +75,8 @@ page = "2821"
 note = "two round screw holes in each leg plus the slotted round 4.2 screw channel"
 
 [[holes]]
-codes = "(HBLTD8-45|HBLUD8-45)-C"
+codes = '(HBLTD8-45|HBLUD8-45)-C'
 holes = 5
 source = "S1"
 page = "2821"
-note = "four screw holes plus the slotted round 4.2 screw channel; the M5 cover taps are in the two ends of that channel and are not drawn"
+note = "four screw holes plus the slotted round 4.2 screw channel; the M5 cover taps are the two ends of that channel, on its axis, so they add no hole"

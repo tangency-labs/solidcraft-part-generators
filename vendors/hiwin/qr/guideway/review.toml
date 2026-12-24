@@ -408,133 +408,152 @@ note = "Appearance share of an end view, checked by eye."
 
 [[holes]]
 codes = 'QRH20CAZAP|QRH25CAZ0H|QRH25HAZAP\+DD|QRH30CAZ0H\+ZZ|QRH30HAZAP\+KK|QRH35CAZ0P|QRH35HAZAP|QRH45CAZ0H|QRH45HAZAP\+DD|QRL20CAZ0H\+ZZ|QRL25CAZAP\+KK|QRL25HAZ0P|QRL30CAZAP|QRL30HAZ0H|QRL35CAZAP\+DD|QRL35HAZ0H\+ZZ|QRL45CAZAP\+KK|QRL45HAZ0P|QRW20CCZAP|QRW25CCZ0H|QRW25HCZAP\+DD|QRW30CCZ0H\+ZZ|QRW30HCZAP\+KK|QRW35CCZ0P|QRW35HCZAP|QRW45CCZ0H|QRW45HCZAP\+DD'
-holes = 12
+holes = 14
+not_modeled = 2
 source = "S199"
 page = "199-201"
-note = "block alone: 6 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "block alone: 6 tapped mounting holes in the top, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH25CA1T100ZAP|QRH20CA1R100Z0H\+ZZ|QRW25CC1R100ZBH\+ZZ|QRH20CA1R100Z0H'
-holes = 15
+holes = 17
+not_modeled = 2
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 3 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 3 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL30HA1R160ZBSPIII\+DD|QRH35HA1T160Z0H\+KK|QRW35CC1T160ZAP\+DD|QRW30HC1R160Z0H\+KK'
-holes = 16
+holes = 18
+not_modeled = 2
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 4 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 4 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRW45HC1R255ZAUP'
-holes = 17
+holes = 19
+not_modeled = 2
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 5 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 5 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL20CA2R190ZBH\+ZZ|QRW20CC2R190ZBSPIII'
-holes = 30
+holes = 34
+not_modeled = 4
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 6 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 6 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL45CA2R360ZAUP'
-holes = 31
+holes = 35
+not_modeled = 4
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 7 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 7 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRW25CC2R250ZAUP\+DD|QRW35CC2R320ZBH\+KK'
-holes = 32
+holes = 36
+not_modeled = 4
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 8 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 8 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH45HA2T465ZAP\+DD|QRL25HA2R280Z0H\+KK|QRW45HC2T465Z0H\+ZZ'
-holes = 33
+holes = 37
+not_modeled = 4
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 9 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 9 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH20CA3T310Z0H\+ZZ|QRW20CC3R310Z0H\+ZZ'
-holes = 46
+holes = 52
+not_modeled = 6
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 10 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 10 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH25CA3R340ZBSPIII|QRW30HC3T440ZAP'
-holes = 47
+holes = 53
+not_modeled = 6
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 11 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 11 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL30HA3R480ZAUP\+DD|QRW25CC3T370Z0H\+KK'
-holes = 48
+holes = 54
+not_modeled = 6
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 12 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 12 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH35HA3R520ZBH\+KK|QRW45HC3R675ZBSPIII\+DD'
-holes = 49
+holes = 55
+not_modeled = 6
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 13 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 13 mounting holes plus 3 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL45CA4T675ZAP|QRL20CA4R400Z0H\+ZZ|QRW20CC4T400ZAP\+DD'
-holes = 61
+holes = 69
+not_modeled = 8
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 13 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 13 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRW35CC4R560ZAUP'
-holes = 62
+holes = 70
+not_modeled = 8
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 14 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 14 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRW30HC4R600ZBH\+ZZ'
-holes = 63
+holes = 71
+not_modeled = 8
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 15 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 15 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH45HA4R885ZBSPIII\+DD|QRW45HC4R885Z0H\+KK'
-holes = 65
+holes = 73
+not_modeled = 8
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 17 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 17 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRL25HA4T550Z0H\+KK'
-holes = 66
+holes = 74
+not_modeled = 8
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 18 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 18 mounting holes plus 4 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH25CA2R1600ZAPII\+DD'
-holes = 77
+holes = 81
+not_modeled = 4
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 53 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 53 mounting holes plus 2 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"
 
 [[holes]]
 codes = 'QRH45CA1R3930Z0H'
-holes = 87
+holes = 89
+not_modeled = 2
 source = "S165"
 page = "165, 199-201"
-note = "one rail with 75 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; the two end-face ports under the grease nipple and end plug are not cut as bores"
+note = "one rail with 75 mounting holes plus 1 block(s) with 6 tapped holes each, plus 6 lube port taps per block (2 in the top, 2 in each side face), filled on the page by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug"

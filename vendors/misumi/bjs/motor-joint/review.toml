@@ -43,7 +43,8 @@ note = "Agreed: W1 70 = D1 70 with the bore axis above H2 leaves the motor wall 
 
 [[holes]]
 codes = 'BJSM?\d+[ABC]'
-holes = 11
+holes = 15
+not_modeled = 4
 source = "S1"
 page = "811"
-note = "main body: four base holes, four motor face taps, motor pilot bore and support unit seat bore; support unit: one shaft bore; collar, nut and installed screws not counted"
+note = "main body: four base holes, four motor face taps, motor pilot bore and support unit seat bore; support unit: one shaft bore; collar, nut and installed screws not counted; not modeled: the 4 screw holes in the frame for the support unit; the support unit's own screw holes are not in this number, since the page draws only its screws"

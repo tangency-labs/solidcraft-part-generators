@@ -46,25 +46,25 @@ codes = 'CPDW\d+-.+'
 holes = 13
 source = "S1"
 page = "1096"
-note = "two hub bores, two disc bores, spacer bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes are filled and not counted"
+note = "two hub bores, two disc bores, spacer bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes are not in this number: the page does not show how many the parts have or where they end"
 
 [[holes]]
 codes = 'CPDT\d+-.+'
 holes = 11
 source = "S1"
 page = "1096"
-note = "two hub bores, one disc bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes not counted"
+note = "two hub bores, one disc bore, and two clamp screws per hub each counted as clearance and tapped side; pin holes are not in this number: the page does not show how many the parts have or where they end"
 
 [[holes]]
 codes = 'CPDD\d+-.+'
 holes = 9
 source = "S1"
 page = "1096"
-note = "two hub bores, two disc bores, spacer bore, and one clamp screw per hub counted as clearance and tapped side; pin holes not counted"
+note = "two hub bores, two disc bores, spacer bore, and one clamp screw per hub counted as clearance and tapped side; pin holes are not in this number: the page does not show how many the parts have or where they end"
 
 [[holes]]
 codes = 'CPDS\d+-.+'
 holes = 7
 source = "S1"
 page = "1096"
-note = "two hub bores, one disc bore, and one clamp screw per hub counted as clearance and tapped side; pin holes not counted"
+note = "two hub bores, one disc bore, and one clamp screw per hub counted as clearance and tapped side; pin holes are not in this number: the page does not show how many the parts have or where they end"
