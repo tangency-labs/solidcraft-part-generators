@@ -1,4 +1,4 @@
-# Every geometry parameter of a row is a printed cell of the type's table (data/) or a scaled value (data/scaled.csv).
+# Every geometry parameter of a row is a printed cell of the type's table (data/) or a scaled value of shape revision 1 (data/scaled_1.csv); tests/test_misumi_hdh_shape_revision.py compares revision 2 with data/scaled.csv.
 
 [[rows]]
 designs = ["diamond"]
@@ -8,7 +8,7 @@ key = "{key}"
 find = "{d}"
 same = true
 [rows.join.sc]
-data = "scaled.csv"
+data = "scaled_1.csv"
 key = "{key}"
 find = "HDH{d}"
 [rows.values]
@@ -27,7 +27,7 @@ key = "{key}"
 find = "{d}"
 same = true
 [rows.join.sc]
-data = "scaled.csv"
+data = "scaled_1.csv"
 key = "{key}"
 find = "HDHCP{d}"
 [rows.values]
@@ -46,7 +46,7 @@ key = "{key}"
 find = "{d}"
 same = true
 [rows.join.sc]
-data = "scaled.csv"
+data = "scaled_1.csv"
 key = "{key}"
 find = "HDF{d}"
 [rows.values]
@@ -66,7 +66,7 @@ key = "{key}"
 find = "{d}"
 same = true
 [rows.join.sc]
-data = "scaled.csv"
+data = "scaled_1.csv"
 key = "{key}"
 find = "HDMC{d}"
 [rows.values]
@@ -85,7 +85,7 @@ key = "{key}"
 find = "{d}"
 same = true
 [rows.join.sc]
-data = "scaled.csv"
+data = "scaled_1.csv"
 key = "{key}"
 find = "HDTKP{d}"
 [rows.values]

@@ -1,6 +1,6 @@
 # MISUMI miniature linear guides with standard, short and wide blocks
 
-`misumi.sseb.miniature-guide` 0.1.0: a stainless steel rail with 1 to 4 blocks. Source: MISUMI FA catalog 2019 US, pp.614 and 615 (standard
+`misumi.sseb.miniature-guide` 0.1.1: a stainless steel rail with 1 to 4 blocks. Source: MISUMI FA catalog 2019 US, pp.614 and 615 (standard
 blocks), 610 and 611 (short), 618 and 619 (wide), and pp.608 and 609 (rails cut to length, greases, plated types). Every data row in `data/`
 cites its page. Not made, endorsed or checked by MISUMI. The guides with long blocks are `misumi.sselb.miniature-guide`.
 

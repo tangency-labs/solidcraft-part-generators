@@ -1,6 +1,6 @@
 # MISUMI bottom mount shaft supports, machined
 
-`misumi.shsc.shaft-support` 0.1.0: rectangular shaft supports with mounting taps in the bottom face, clamping the shaft with a set screw or a
+`misumi.shsc.shaft-support` 0.1.1: rectangular shaft supports with mounting taps in the bottom face, clamping the shaft with a set screw or a
 slit. Source: MISUMI FA catalog 2019 US, pp.318-319; the thread pitch is from p.2409. Every data row in `data/` cites its page. Not made,
 endorsed or checked by MISUMI.
 

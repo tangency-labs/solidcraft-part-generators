@@ -1,6 +1,6 @@
 # MISUMI micro spring pins and spring plungers (JJPPN, PJLTP, PJHTP, PJLH, PJLR, PJHR)
 
-Version 0.1.0, from MISUMI's 2019 US catalog, p.1760 and p.1761. Every data row in `data/` cites its source in `sources.toml`. No MISUMI
+Version 0.1.1, from MISUMI's 2019 US catalog, p.1760 and p.1761. Every data row in `data/` cites its source in `sources.toml`. No MISUMI
 CAD or images are included.
 
 ## Codes
