@@ -103,31 +103,35 @@ note = "None of these has a printed size."
 
 [[holes]]
 codes = '(MPRA|MPSA)\d+'
-holes = 5
+holes = 6
+not_modeled = 1
 source = "S1"
 page = "456"
-note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+note = "shaft bore through the bushing, the bushing seat in the housing and four counterbored flange holes; not modeled: the bushing seat in the housing (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPCA(6|8|10|12|13)'
-holes = 3
+holes = 4
+not_modeled = 1
 source = "S1"
 page = "456"
-note = "shaft bore and two counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+note = "shaft bore through the bushing, the bushing seat in the housing and two counterbored flange holes; not modeled: the bushing seat in the housing (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPCA(16|20|25|30)'
-holes = 5
+holes = 6
+not_modeled = 1
 source = "S1"
 page = "456"
-note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+note = "shaft bore through the bushing, the bushing seat in the housing and four counterbored flange holes; not modeled: the bushing seat in the housing (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MPBA\d+'
-holes = 5
+holes = 6
+not_modeled = 1
 source = "S1"
 page = "456"
-note = "shaft bore, two counterbored cross holes and two tapped holes in the top; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+note = "shaft bore through the bushing, the bushing seat in the housing, two counterbored cross holes and two tapped holes in the top; not modeled: the bushing seat in the housing (housing and bushing are one body)"
 
 [[holes]]
 codes = 'MHCTS(-S)?\d+'
