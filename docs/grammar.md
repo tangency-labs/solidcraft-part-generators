@@ -1533,6 +1533,21 @@ Refused: any other No., L or D (the refusal names the printed list or range), a 
 
 Refused: any other d, L or D (the refusal names the printed list or range), a D on a type without F and an F type without D.
 
+## misumi.cmpa.centering-pin
+
+`{type}-D{D}-P{P}-L{L}-B{B}` with an optional `-NTP`, for example `CMPA-D5.0-P7.0-L9.0-B1.5`. Source: MISUMI FA catalog 2019 US, p.1634.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CMPA, BCMPA, SCMPA | p.1634 type table |
+| P | 3.0 to 40.0 mm; it sets the size class (up to 10.0, 25.0, 40.0) | p.1634 size table |
+| D | 2.0, 9.0 or 15.0 mm for the class, up to P - 1 | p.1634 size table and its note |
+| L | 5.0 to 20.0 mm, at most 5 times D | p.1634 size table and its note |
+| B | 1.0, 1.5 or 2.0 mm for the class, up to 20.0 mm and at most 5 times P | p.1634 size table and its note |
+| NTP | tap in the head, D 6.0 mm or more; M3 to M8 follow from D | p.1634 Part Number Alterations |
+
+All sizes in 0.1 mm steps. Refused: any size outside its range (the refusal names the range that applies) and NTP below D 6.0.
+
 ## misumi.lpsta.locating-pin
 
 `{type}{tolerance}{D}-L{L}-E{E}-A{A}` with an optional `-MH`, or `{type}{tolerance}{D}-L{L}`, for example `LPSTAM6-L14.0-E2.5-A30` or
@@ -1550,18 +1565,3 @@ Refused: any other d, L or D (the refusal names the printed list or range), a D 
 
 Refused: any other value (the refusal names the list or the range that applies), and the printed alterations GDC, AC, DKM, DKP, DKG and DKH,
 which are not modeled.
-
-## misumi.cmpa.centering-pin
-
-`{type}-D{D}-P{P}-L{L}-B{B}` with an optional `-NTP`, for example `CMPA-D5.0-P7.0-L9.0-B1.5`. Source: MISUMI FA catalog 2019 US, p.1634.
-
-| Field | Allowed values | Source |
-| --- | --- | --- |
-| type | CMPA, BCMPA, SCMPA | p.1634 type table |
-| P | 3.0 to 40.0 mm; it sets the size class (up to 10.0, 25.0, 40.0) | p.1634 size table |
-| D | 2.0, 9.0 or 15.0 mm for the class, up to P - 1 | p.1634 size table and its note |
-| L | 5.0 to 20.0 mm, at most 5 times D | p.1634 size table and its note |
-| B | 1.0, 1.5 or 2.0 mm for the class, up to 20.0 mm and at most 5 times P | p.1634 size table and its note |
-| NTP | tap in the head, D 6.0 mm or more; M3 to M8 follow from D | p.1634 Part Number Alterations |
-
-All sizes in 0.1 mm steps. Refused: any size outside its range (the refusal names the range that applies) and NTP below D 6.0.
