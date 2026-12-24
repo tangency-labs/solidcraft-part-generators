@@ -104,6 +104,14 @@ def built(code, change=None):
             ball = (at(p['center'][0]), at(p['radius']))
             if p['operation'] == 'cut':
                 bodies['Main']['seat'] = ball
+            elif p['operation'] == 'intersect':              # the round end: the sphere starts where it meets the outside of the head
+                head = bodies[p['targets'][0]]
+                tip, r = max(x for x, _ in head['profile']), max(r for _, r in head['profile'])
+                assert abs(ball[0] + ball[1] - tip) < 1e-9 and min(math.hypot(x - ball[0], q) for x, q in head['profile'] if q) < ball[1]
+                start = ball[0] + math.sqrt(ball[1] ** 2 - r * r)
+                assert head['profile'][-1] == (tip, r) and all(math.hypot(x - ball[0], q) < ball[1] + 1e-9 for x, q in head['profile'][:-1])
+                head['profile'][-1] = (start, r)
+                head['arc'] = [ball[0] + math.sqrt(ball[1] ** 2 - r * r / 4), r / 2]
             else:
                 bodies[p['body_name']] = {'sphere': ball}
         elif kind == 'solid.cylinder':
