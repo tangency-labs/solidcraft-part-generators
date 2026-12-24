@@ -243,9 +243,18 @@ class Part:
         return out
 
     def box(self):
-        """Every box and extrusion that adds material counts, whole."""
-        solids = [s for adds, s in self.steps if adds]
-        return [min(min(s.stations(k)) for s in solids) for k in range(3)], [max(max(s.stations(k)) for s in solids) for k in range(3)]
+        """Every box and extrusion that adds material counts, whole; an intersection trims what is there."""
+        low, high = [math.inf] * 3, [-math.inf] * 3
+        for adds, shape in self.steps:
+            if adds is False:
+                continue
+            for k in range(3):
+                first, last = min(shape.stations(k)), max(shape.stations(k))
+                if adds is None:
+                    low[k], high[k] = max(low[k], first), min(high[k], last)
+                else:
+                    low[k], high[k] = min(low[k], first), max(high[k], last)
+        return low, high
 
     def volume(self):
         return (self._plate() if any(isinstance(s, Profile) for _, s in self.steps) else self._prisms()) - self._holes()
