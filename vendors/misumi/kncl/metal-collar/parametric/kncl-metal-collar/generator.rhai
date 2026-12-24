@@ -215,7 +215,8 @@ fn misread(typ, text) {                 // not written as the page prints it: na
     if read.len() == 4 {
         let wrong = problem(typ, read, read[3]);
         if wrong != "" { refuse("invalid", wrong); }
-        refuse("invalid", typ + rest + ": did you mean " + code_of(typ, read, read[3]) + "?");
+        let right = code_of(typ, read, read[3]);
+        refuse("invalid", typ + rest + ": did you mean " + right + "?");
     }
     let names = "";
     let last = "";
