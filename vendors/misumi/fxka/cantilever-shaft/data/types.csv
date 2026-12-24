@@ -1,0 +1,13 @@
+key,design,thread,material,surface,source,page,status
+FXKA,fxka-standard,fixed,1045 carbon steel or equivalent,black oxide,S1,936,published
+PFXKA,fxka-standard,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,936,published
+SFXKA,fxka-standard,fixed,304 stainless steel,none,S1,936,published
+FXNKA,fxka-standard,configurable,1045 carbon steel or equivalent,black oxide,S1,936,published
+PFXNKA,fxka-standard,configurable,1045 carbon steel or equivalent,electroless nickel plating,S1,936,published
+SFXNKA,fxka-standard,configurable,304 stainless steel,none,S1,936,published
+FXLA,fxka-stepped,fixed,1045 carbon steel or equivalent,black oxide,S1,936,published
+PFXLA,fxka-stepped,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,936,published
+SFXLA,fxka-stepped,fixed,304 stainless steel,none,S1,936,published
+FXNLA,fxka-stepped,configurable,1045 carbon steel or equivalent,black oxide,S1,936,published
+PFXNLA,fxka-stepped,configurable,1045 carbon steel or equivalent,electroless nickel plating,S1,936,published
+SFXNLA,fxka-stepped,configurable,304 stainless steel,none,S1,936,published

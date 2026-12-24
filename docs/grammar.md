@@ -1121,3 +1121,17 @@ Push `<type><D>-<L>-F<F>`, for example `SFMRPS20-250-F30`; pull `<type><D>-<L>-F
 | L, F, T | 0.1 mm steps in the range of the row, without a trailing zero; L + 2F at most the printed (Y); T only for the pull types | p.896 |
 
 Refused: the alterations FC, WFC, SC, TA and TB.
+
+## misumi.fxka.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-G<G>[-N<N>][-YKC]`, for example `FXKA20A-20-F12-G8` or `PFXNLA12-15-F21-G5-N14`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | standard FXKA, PFXKA, SFXKA, FXNKA, PFXNKA, SFXNKA; stepped FXLA, PFXLA, SFXLA, FXNLA, PFXNLA, SFXNLA | p.936 |
+| No. | 6, 8, 10, 12, 13, 15, 16, 18, 20, 20A, 22, 22A, 25, 25A, 30, 30A | p.936 |
+| Y, F, G | whole mm in the range of the row | p.936 |
+| N | whole mm; required by the thread length configurable types (N in the type) and refused by the others | p.936 |
+| option | YKC, once | p.937 |
+
+Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SET, SC and MTC.
