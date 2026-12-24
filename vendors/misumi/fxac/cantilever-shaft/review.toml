@@ -1,0 +1,64 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
+sources_hash = "sha256:88d9e46bd2f2f7e15e6cbf772609019ed0c52cbd87a1bb7dc22b56a84cab7567"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.918 and 919 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 910 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used. The recipe's 41 end thread variants were compared by eye with the undercut and pitch tables."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "918 upper table: all 26 rows agree: Y 2-30, 2-60, 4-60; F 3-50, 5-100, 10-100; MA by painted cells, No. 15 and 16 with 6 8 10 12 (15), No. 17 and 18 without 6."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "918 lower table: all 26 rows agree: Y 7-30 and 7-60; here No. 15 to 18 share one MA cell 8 10 12 (15)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "919: all 20 rows agree: F 5-75 and 10-75, Y 4-60 from No. 20, MA of No. 15 to 18 8 10 12 (15); B 24 for No. 18 to 22A."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "918 and 919: 14 types. PHFXAC is 4137 with electroless nickel from D 6, fixed thread only; hex has the configurable thread only as LXNAC."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "918 and 919: M x 1.5, or N, from the thread end face to the mount-side collar face, undercut inside it, as in the recipe."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "919: the nine coarse rows used for M agree; the middle of g and f and the missing r are named under not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "918 and 919: Y collar face to first shoulder, F to the second shoulder, MA x 1.5 from there to the free end face with the undercut inside it. The figure for D = MA shows no undercut and F ending where the thread begins; the reader leaves the undercut out exactly when the size equals D."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "919: coarse and fine undercut rows and the 11 fine pitches agree (0.35; 0.5; 0.5; 0.75; 1.0 for M8 to M20 with M15; 1.5 for M25 and M30). No fine M16 or M24 is listed and both are refused; M15 and M25 only as MSC."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "918: 15 from the mount-side face when Y is 17 or more, H flange 5 long on the mount side. As on 914, the length of the flats for W less than V and Y 7 to 16 is not printed; the design uses the whole Y. It would be good to name that under not_guaranteed."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "919: WSC second pair of flats at the same W, standard and stepped only; YKC Y tolerance +/-0.05; the printed example FXAC10-53-F30-MSC10-WSC is taken. (YKC / WSC): the generator also takes both together, which the page neither shows nor excludes."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "918-919"
+note = "solid pin with outside threads at both ends and wrench flats only, in all three shapes; the possible centering holes are mentioned in a note and not drawn"
