@@ -1281,9 +1281,11 @@ class RGReviewCitations(unittest.TestCase):
         self.assertNotIn('I-IV', grammar['item'])
 
     def test_nonstandard_end_distance_has_no_invented_minimum(self):
-        # S17 p.165 caps nonstandard E at P/2, but prints no minimum.
-        part = rg.parse('RGR25R601')
-        self.assertEqual((part.holes, part.end_distance), (21, 0.5))
+        # S17 p.165 caps nonstandard E at P/2, but prints no minimum: only an end hole that would run into the end face is refused.
+        part = rg.parse('RGR25R612')
+        self.assertEqual((part.holes, part.end_distance), (21, 6.0))
+        with self.assertRaisesRegex(ValueError, 'runs into the end face'):
+            rg.parse('RGR25R611')
 
 class RGSideStep(unittest.TestCase):
     @classmethod

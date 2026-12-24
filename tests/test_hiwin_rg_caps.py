@@ -4,6 +4,7 @@ No geometry is built. The recipe's own boxes, cylinders and patterns are
 evaluated for every configuration row and handed to the real checker as the
 bodies, faces and edges that SolidCraft would list.
 """
+import re
 import csv
 import json
 import math
@@ -222,6 +223,8 @@ class BottomRail(unittest.TestCase):
             self.assertLess(rail['hT'], rail['HR'])
 
     def test_reader_and_checker_agree_on_every_code(self):
+        def mount(row):                      # a row keeps the length it was released with, also one that is refused as an order now
+            return re.search(r'\d([RT])\d', row)[1]
         codes = [f'RGR{size}T{length}' for size in RAILS for length in ('145', '1020', '1497.5', '3960')]
         codes += [f'{stem}{n}T{length}ZAP' for stem in ('RGH25CA', 'RGW45CC', 'RGH65HA', 'RGW15CC')
                   for n in (1, 2, 3, 4) for length in ('1500', '3959.5')]
@@ -235,9 +238,9 @@ class BottomRail(unittest.TestCase):
                 self.assertEqual((values['rail_tap'], values['rail_tap_depth']), (part.rail['tap'], part.rail['hT']))
                 self.assertEqual((values['rail_length'], values['rail_holes']), (part.rail_length, part.holes))
                 self.assertAlmostEqual(values['rail_end'], part.end_distance)
-                self.assertEqual(parse(answer['configuration']).rail_mount, 'T')
+                self.assertEqual(mount(answer['configuration']), 'T')
                 top = read(ROOT, code.replace('T', 'R', 1))[0]
-                self.assertEqual(parse(top['configuration']).rail_mount, 'R')
+                self.assertEqual(mount(top['configuration']), 'R')
 
     def test_rules_of_the_top_mounted_rail_still_apply(self):
         for code in ('RGR20T60', 'RGR20T4500', 'RGR20T640E', 'RGR20T640SP', 'RGR20T640+ZZ', 'RGH25CA1T640ZAPI',
