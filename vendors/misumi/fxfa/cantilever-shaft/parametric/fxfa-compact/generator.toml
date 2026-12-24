@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "fxfa-compact"
+name = "MISUMI flanged cantilever shaft, with retaining ring groove, compact flange"
+license = "CC0-1.0"
+model = "fxfa-compact.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FXEA", "PFXEA", "SFXEA"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes, shaft and groove; chamfers and reliefs are not printed"
