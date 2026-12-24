@@ -39,4 +39,5 @@ not_guaranteed = ["The two half-round notches on the right block side wall in ea
   "Bottom-mounted (T) rails, special (E) blocks and rails, dust protection and lubrication options, more than two blocks per rail, and rails per axis different from blocks per rail are refused.",
   "The chapter prints no block mass and no rail mass, so no mass is checked.",
     "The second end-face lube port of each carriage is not cut as a bore.",
+    "Drawn on p.210 without a size and not modeled: the two cross-recessed screws in the end face of each cap, the plug opposite each grease nipple and the small chamfers at the mouths of the rail holes.",
 ]

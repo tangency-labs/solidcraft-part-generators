@@ -122,6 +122,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Block spacing is an approximate illustration choice: a gap of the grease fitting length G plus 5 mm, less on a short rail
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
 - Side lube ports are cut on one side face only, the one the page draws.
+- Drawn on pp.57-59 without a size and not modeled: the two shallow recesses along the top face of EGW blocks (EGH blocks have theirs), the tap drill below the threads of EGH blocks, and the chamfers at the mouths of the threads and the rail holes.
 
 ## Stamp stored on a placed part
 

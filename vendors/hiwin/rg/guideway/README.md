@@ -54,6 +54,7 @@ depths and the block spacing are appearance, approximate. Seals, roller
 block raceways and thread helices are not modeled.
 
 The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+Drawn on pp.166-170 without a size and not modeled: the shallow recesses along the top face of the block, the two cross-recessed screws and the two small round marks above them on each end face, the slot low in each side of the end caps, and the tap drill with its point below the threads of RGH blocks.
 
 ## Shapes read from the drawings
 

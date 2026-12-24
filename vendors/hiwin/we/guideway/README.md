@@ -71,6 +71,7 @@ The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
 their diameter and thickness have independent measured rows at every mounting station on rail checks.
 
 The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
+Drawn on pp.73-75 without a size and not modeled: the two screws in each end face, the two small round recesses above them (sizes 27, 35 and 50), the plug opposite the grease nipple, the relief along the rail base, the chamfers at the mouths of the rail holes, and the tap drill with its point beyond the thread depth h of WER-T rails.
 
 ## Checks and gaps
 

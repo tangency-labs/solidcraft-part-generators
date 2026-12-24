@@ -91,6 +91,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Masses are not printed and are not modeled.
 - LDO's size 7 and 15 rails, wide SLRW rails, two or more carriages and accessories are outside this design.
 - LDO's sheets show no lubrication port and the carriage end faces have none from shape revision 2; a part saved before keeps a bore in each end face, an addition of the earlier model.
+- Drawn on LDO's sheets without a size and not modeled: the shallow recess along the middle of the carriage top, the small groove in one side wall of the carriage, the small notch in the rail base and the laser engraving on the carriage.
 
 ## Stamp stored on a placed part
 

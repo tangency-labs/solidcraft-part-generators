@@ -1,6 +1,6 @@
 id = "misumi.lb.linear-bushing"
 name = "MISUMI US straight and flanged linear bushings"
-version = "0.1.7"
+version = "0.1.8"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "SLMU12"
@@ -24,7 +24,7 @@ negative_examples = ["E-LB12DUU", "LMU", "LMU12-TAP"]
 [inputs]
 type = { choices = ["LHFS", "SLHFS", "LHFR", "SLHFR", "LMK", "LMKW", "LMUT", "SLMUT", "LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }
 [guarantee]
-not_guaranteed = ["Balls, retainer, seals and lubrication are not modeled.", "Compact flanged, pilot and center flanged types are not modeled and are refused.", "The undimensioned edge rounds of the round and square flanges and the small relief groove on the body at the flange root (p.379) are not modeled.", "Dimensions are nominal: the printed tolerance bands are not modeled, and load ratings and accuracy need physical testing.", "Mass is not compared: no density is printed. No drawing overlay is published and no drawing match is claimed."]
+not_guaranteed = ["Balls, retainer, seals and lubrication are not modeled.", "Compact flanged, pilot and center flanged types are not modeled and are refused.", "The undimensioned edge rounds of the round and square flanges and the small relief groove on the body at the flange root (p.379) are not modeled.", "Dimensions are nominal: the printed tolerance bands are not modeled, and load ratings and accuracy need physical testing.", "Mass is not compared: no density is printed. No drawing overlay is published and no drawing match is claimed.", "The rounds at the free end of the sleeve of the round and square flange types, drawn on p.379 without a size, are not modeled."]
 
 [[declares.matches]]
 id = "short"

@@ -93,6 +93,7 @@ scrapers, seal lips and the ball train are not modeled. Installation, seal and
 O-ring tables (pp.99-102) are recorded in `data/` for reference.
 
 The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores. Side lube ports are cut on one side face only, the one the page draws.
+The drill point at the bottom of the QHH mounting holes and the plug opposite the grease nipple, drawn on pp.103-106 without a size, are not modeled.
 
 ## Changes
 
