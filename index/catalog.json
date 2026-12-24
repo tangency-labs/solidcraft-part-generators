@@ -6258,8 +6258,8 @@
     }
    ],
    "path": "vendors/misumi/hdh/bearing-unit",
-   "level": "Checked",
-   "sources_hash": "sha256:b31b703fee07e47e2df4357e8b825b8641de95f3ba34348b9ee71856a1bd6eaa"
+   "level": "Reviewed",
+   "sources_hash": "sha256:298bfb8956ef2edd74cfac6156f9b2ff78780ef1386d80eb8470b8b8e11d4934"
   },
   {
    "id": "misumi.hfbcm.extrusion-screw",
@@ -12289,7 +12289,7 @@
   {
    "id": "misumi.pjl.spring-plunger",
    "name": "MISUMI micro spring pins and spring plungers, JJPPN and PJ types",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -12694,7 +12694,7 @@
   {
    "id": "misumi.rtwn.ring-and-pin",
    "name": "MISUMI internal retaining rings, hair pins and cotter pins",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -14558,7 +14558,7 @@
   {
    "id": "misumi.shsc.shaft-support",
    "name": "MISUMI bottom mount shaft supports (SHSC, SHSB)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
