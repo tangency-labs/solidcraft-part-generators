@@ -1,0 +1,91 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "5aa0017956be6033097c88b8935f246f55dda903"
+sources_hash = "sha256:49eaedf55de18642a5264b8eb7c4fa5d0ef176d4fd3e512190169f6cb4b4e36e"
+method = "Rendered the cited spreads pp.2902-2903 and pp.2904-2905 (pinned sha256 matches), enlarged every drawing, counted the holes, then read the extension line ends from the PDF paths. Compared data/, readers, recipe outlines and checker afterwards; fitted each drawn section against the slot of its extrusion series. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2904: every number of HSCZ 6, 8 and 845 read with its two ends. The extension lines of 6.2, 7.9 and 8 sit on the outermost points of the two clip tips in the PDF paths. All sections are the same left and right."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2904: head, neck and foot widths and the two heights of HSCM 5, 6 and 8."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.2903: nine numbers of the HFS5 resin section; 0.7 ends at the underside of the top wall."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "p.2903: the values agree. The extension lines of 5.2 are about 0.2 mm outside each bump face; the note now says so. 0.7 ends at the underside of the top wall."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.2903: widths and heights of HSCB 5, 6 and 8."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2903: widths and heights of HSCV 5 and 6."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2902: the three sponge rectangles."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "pp.2902 to 2904: every cell of the type, size, length and set tables against data/types.csv."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "pp.2902 to 2904: color letters, color names and materials per type."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "Drawn lengths compared per figure; the HSCA 6 value for 5.2 is taken between the bump faces, not between its extension lines, and the note now says so."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "data/scaled.csv is recomputed from data/drawn.csv by the test: largest scale of the direction, rounded down to 0.1 mm."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "p.2904: 4.1 of HSCZ5 is drawn about 6.0 mm wide. 6.1 is likely, but no second number is printed for this width, so it stays refused."
+
+[[row]]
+id = 13
+verdict = "corrected"
+note = "p.2903: the printed heights do conflict in scale. The note now says which number stands apart; no second number for the same feature exists, so the types stay refused."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "pp.2902 and 2905: outer sizes and radii only; the inner sections are not dimensioned."
+
+[[holes]]
+codes = "HSC((A|L)(5|6)-[BSYR](-SET100)?|(AS|LS)(5|6)-[BS]-SET5|B(5|6|8)-S|V(5|6)-[BS]|J(5|6|8)-[BR]-12|JF(5|6|8)-[BR]-\\d+)"
+holes = 0
+source = "S1"
+page = "2902-2903"
+note = "Resin, elastomer, PVC and sponge strips: open channels and grooves only; the HSCV5 and HSCV6 arches reach half a circle at most, and no drilled hole is drawn."
+
+[[holes]]
+codes = "HSC(Z(6|8|845)|M(5|6|8))-\\d+"
+holes = 0
+source = "S2"
+page = "2904"
+note = "Aluminum extrusions cut to length: open channels and clip legs only, no hollow round bore and no drilled hole."

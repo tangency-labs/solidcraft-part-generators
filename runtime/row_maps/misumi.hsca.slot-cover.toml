@@ -1,0 +1,8 @@
+# One configuration row per drawn section. SECTIONS joins the printed sizes (data/printed.csv) with the ones scaled from the same drawing
+# (data/scaled.csv); every recipe parameter has the name of its size.
+[[rows]]
+designs = ["hsca-cover"]
+data = "python:catalogue.SECTIONS"
+same = true
+[rows.blank]
+"*" = "a size of another section: its features are off in this row (tests/test_misumi_hsca.py checks that a row sets every size of its own section)"

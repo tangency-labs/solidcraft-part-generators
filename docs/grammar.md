@@ -297,6 +297,22 @@ cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-s
 Refused: any other No. (the refusal names the printed list and, where there is one, the type that has it) and the complete leveling mount units `HAJPS` and
 `HAJPSSS` of p.2920 (the refusal names the plate inside). `HAJP05`, `HAJP-SS5`, `HAJP8-45` and `HAJPC5040` are answered with the code they stand for.
 
+## misumi.hsca.slot-cover
+
+`{HSCZ|HSCM}{size}-{L}`, `{type}{size}-{color}[-{set}]`, `{HSCJ|HSCJF}{size}-{color}-{L}`, for example `HSCZ6-100`, `HSCA5-B`,
+`HSCAS5-S-SET5` or `HSCJF5-R-500`. Source: MISUMI FA catalog 2019 US, pp.2902 to 2904.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HSCZ, HSCM (aluminum), HSCA, HSCAS (resin), HSCL, HSCLS (soft resin), HSCB (elastomer), HSCV (soft PVC), HSCJ, HSCJF (sponge) | pp.2902 to 2904 |
+| size | HSCZ 6, 8, 845; HSCM, HSCB, HSCJ, HSCJF 5, 6, 8; the others 5, 6 | drawings and length tables |
+| color | HSCA B, S, Y, R; HSCAS, HSCL, HSCLS, HSCV B, S; HSCB S; HSCJ, HSCJF B, R; none for the aluminum types | length tables |
+| set | HSCA, HSCL: none or SET100; HSCAS, HSCLS: always SET5 | p.2903 set tables |
+| L | HSCZ 50 to 2500, HSCM 50 to 4000, HSCJF 100 to 3000, 1 mm steps; HSCJ always 12 (meters) | length tables |
+
+Refused: every size, color, set and length the page does not print, and with its own reason what is printed but not modeled: HSCZ5, HSCV8, sizes 8
+and 845 of the resin types, HSCG, HSCK, HSCD, HSCWF, HSDP and their F types.
+
 ## misumi.funt.fine-u-nut
 
 `{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.

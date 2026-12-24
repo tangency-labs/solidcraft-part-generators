@@ -158,6 +158,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hptts8.sheet-bracket':
         # The forms p.2830 does not list are read only so that they reach their refusal, which names the listed part.
         return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.hsca.slot-cover':
+        # The seal and protection covers and the panel clamps of the same pages are read only so that they reach their "not modeled" refusal.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
     return prefixes
 
 
