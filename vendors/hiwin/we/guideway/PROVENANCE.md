@@ -567,6 +567,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Block and rail masses are declared gaps: the catalog states no material density.
 - Special (E) blocks and rails need a customer drawing and are refused.
 - The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+- The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 
 ## Stamp stored on a placed part
 
