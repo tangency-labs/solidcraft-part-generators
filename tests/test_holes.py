@@ -21,7 +21,6 @@ NOT_MODELED_AT_MOST = {
     "misumi.brw.support-unit": 34,
     "misumi.bsq.support-unit": 70,
     "misumi.cfu.cam-follower": 1,
-    "misumi.hblfs.bracket": 4,
     "misumi.hdh.bearing-unit": 4,
     "misumi.hfc.end-cap": 13,
     "misumi.hok.knurled-knob": 7,
