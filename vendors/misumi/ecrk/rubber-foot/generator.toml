@@ -1,0 +1,47 @@
+id = "misumi.ecrk.rubber-foot"
+name = "MISUMI electroconductive rubber feet (ECRK, ECRKC)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ECRKC3225"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Rubber foot", "Electroconductive rubber foot", "ECRK", "ECRKC"]
+keywords = ["rubber feet", "bumper foot", "conductive", "ESD", "antistatic", "NBR", "equipment foot"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rubber-foot-with-collar"
+generator  = "ecrk-foot"
+pattern    = '^(?P<type>ECRKC)(?P<rest>15|20|30|3225|3520)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["ECRKC3225", "ECRKC15"]
+negative_examples = ["ECRKC10", "ECRKC"]
+
+[[declares.matches]]
+id         = "rubber-foot"
+generator  = "ecrk-foot"
+pattern    = '^(?P<type>ECRK)(?P<rest>10|15|16|18|20|24|26|30|3225)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["ECRK10", "ECRK3225"]
+negative_examples = ["ECRK3617", "ECRK3520"]
+
+[inputs]
+part_type = { choices = ["ECRK", "ECRKC"] }
+size = { choices = ["10", "15", "16", "18", "20", "24", "26", "30", "3225", "3520"] }
+
+[guarantee]
+not_guaranteed = [
+  "The collar of ECRKC and the washer of ECRK are drawn without a size for their flange and wall, so they are not a separate body: the bore d goes straight through the rubber.",
+  "The rounded edge at the narrow end is drawn without a size and left out. The outside is a straight cone from D to D1, D1 at the narrow face; the page does not say where along the rounded edge D1 is measured.",
+  "No tolerances are printed, only that d is on the plus side; every size is drawn at its nominal value. The material and the allowable load are stated and never checked."
+]

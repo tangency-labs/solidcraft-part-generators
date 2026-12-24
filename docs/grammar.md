@@ -283,6 +283,17 @@ FA catalog 2019 US, pp.2580 and 2581.
 Refused: any size outside these ranges (the refusal names the printed range), a missing or an unneeded color letter (the refusal names the right code), AZM10
 and AZS10.
 
+## misumi.ecrk.rubber-foot
+
+`{type}{No.}`, for example `ECRKC3225`. Source: MISUMI FA catalog 2019 US, p.1537.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ECRKC (with collar), ECRK (with washer) | p.1537 |
+| No. | ECRKC: 15, 20, 30, 3225, 3520; ECRK: 10, 15, 16, 18, 20, 24, 26, 30, 3225 | p.1537 tables |
+
+Refused: any other number (the refusal names the printed list), and `ECRK3617`, whose domed outside is drawn without a size.
+
 ## misumi.clbu.bearing-spacer
 
 `{type}{d}-{D}-{L}[-{alteration}]`, for example `CLBU10-17-33.5` or `CLBU10-17-26.3-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
