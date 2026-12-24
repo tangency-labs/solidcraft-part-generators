@@ -1,11 +1,63 @@
 """Small file-only fixtures for each recipe reference rule."""
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import re
 import tempfile
 import unittest
 from runtime.recipe_static import check, check_entries, reader_keys
+
+
+def turned_arcs(commands):
+    """(row, feature) where a three point arc of a used sketch winds the other way than it was drawn.
+    Arcs whose points are references or need functions this does not know are not judged."""
+    functions = {'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos, 'tan': math.tan}
+    declared = {c['params']['name']: c['params']['expression'] for c in commands if c['command'] == 'parameters.add'}
+
+    def values(row):
+        given = dict(declared)
+        given.update({k.removeprefix('param:'): v for k, v in row.items() if k.startswith('param:')})
+        known = dict(functions)
+        for _ in range(4):
+            for name, expression in given.items():
+                try:
+                    known[name] = float(eval(str(expression).replace('^', '**'), {'__builtins__': {}}, known))
+                except Exception:
+                    pass
+        return known
+
+    def turn(arc, known):
+        try:
+            a, t, b = [[float(eval(str(v).replace('^', '**'), {'__builtins__': {}}, known)) for v in point]
+                       for point in (arc['start'], arc['through'], arc['end'])]
+        except Exception:
+            return 0
+        cross = (t[0] - a[0]) * (b[1] - a[1]) - (t[1] - a[1]) * (b[0] - a[0])
+        return 0 if abs(cross) < 1e-9 else math.copysign(1, cross)
+
+    arcs, pending, feature_arcs = {}, [], {}
+    for command in commands:
+        name, p = command['command'], command['params']
+        if name == 'sketch.create':
+            pending = []
+        elif name == 'sketch.arc.three_point' and all(isinstance(p.get(k), list) for k in ('start', 'through', 'end')):
+            pending.append(p)
+        elif name.startswith('solid.') and pending and p.get('name'):
+            feature_arcs[p['name']], pending = pending, []
+    drawn = values({})
+    wrong = []
+    for command in commands:
+        if command['command'] != 'config.row':
+            continue
+        row = command['params']['values']
+        known = values(row)
+        for feature, arcs in feature_arcs.items():
+            if row.get('suppress:' + feature):
+                continue
+            if any(turn(arc, drawn) * turn(arc, known) < 0 for arc in arcs):
+                wrong.append((command['params']['name'], feature))
+    return wrong
 
 
 class RecipeStatic(unittest.TestCase):
@@ -62,6 +114,14 @@ class RecipeStatic(unittest.TestCase):
                 found = re.findall(r'^\s*(?:private\s+)?fn\s+(\w+)\s*\(([^)]*)\)', script.read_text(), re.M)
                 counts = Counter((name, len([a for a in args.split(',') if a.strip()])) for name, args in found)
                 self.assertEqual([key for key, n in counts.items() if n > 1], [])
+
+    def test_a_row_keeps_the_winding_of_every_arc_it_uses(self):
+        """An arc drawn through three points keeps the direction it was drawn in: a row that puts the through
+        point on the other side of the chord gets the rest of the circle instead."""
+        root = Path(__file__).resolve().parent.parent
+        for recipe in sorted(root.glob('vendors/*/*/*/parametric/*/*.recipe.json')):
+            with self.subTest(recipe=str(recipe.relative_to(root))):
+                self.assertEqual(turned_arcs(json.loads(recipe.read_text())['commands']), [])
 
     def test_activated_row_exists(self):
         self.commands[-1]['params']['row'] = 'missing'
