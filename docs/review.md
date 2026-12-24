@@ -47,7 +47,11 @@ note = "two counterbored screw holes in each leg"
 
 `tools/check` asks SolidCraft for the holes of the finished part (`inspect.holes`) and compares the two numbers; `runtime/holes.py` says
 what counts as one hole. A part without holes has `holes = 0`; for a page that cannot be counted write `uncounted = "why, in one line"` in place of
-`holes`, and the check reports it as never checked. SolidCraft 0.55.0 does not list holes reliably, so the numbers are compared from 0.57.0 on. `tools/lint` wants the counts of every new generator. The generators from before are in
+`holes`, and the check reports it as never checked.
+`holes` is always what the page shows: `not_modeled` says how many of them the part leaves out on purpose (the note says which, and
+not_guaranteed or the README names them), and `list_splits` how many extra pieces SolidCraft's hole list makes of one split hole; the check
+expects holes - not_modeled + list_splits. `uncounted` also covers a page that can be counted while the hole list leaves a bore out: the
+reason then names the page's number and the row that measures the bore. SolidCraft 0.55.0 does not list holes reliably, so the numbers are compared from 0.57.0 on. `tools/lint` wants the counts of every new generator. The generators from before are in
 `tools/holes-exempt.toml`, which only gets shorter. If the numbers differ, look at the page again: never change the count to fit the part.
 
 ## Values no code builds

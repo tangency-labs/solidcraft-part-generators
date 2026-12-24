@@ -52,11 +52,12 @@ verdict = "corrected"
 note = "The corners of radius 5 at the inner end of the MGCCU screw recess have no printed radius and were a formula of two printed sizes without a mention in not_guaranteed. Now their own row in data/appearance.csv (5.10 pt at 1.0205 pt per mm on the drawn curves) and named as not guaranteed. The MGCCU end set of 2.0 agrees with the drawn arc."
 
 [[holes]]
-codes = "MGCC[1-4]"
-holes = 2
+codes = 'MGCC[1-4]'
+holes = 4
+not_modeled = 2
 source = "S1"
 page = "3270"
-note = "one round hole in each ear; the two plate through holes are modeled as one cone each from 3.5 to 6.7, which the part count does not see"
+note = "one round hole in each ear and two countersunk plate through holes; not modeled: a straight bore in the two plate holes, which are each one countersink cone from 6.7 to 3.5 that the hole list does not show"
 
 [[holes]]
 codes = "MGCCU1"

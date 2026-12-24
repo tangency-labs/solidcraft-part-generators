@@ -41,9 +41,9 @@ q = { choices = ["8", "10", "12", "15"] }
 [guarantee]
 not_guaranteed = [
   "Bearings are plain rings of the printed outer diameter, width and bore; balls, seals and the difference between inner and outer ring are not modeled",
-  "The place of the bearings in the fixed unit (from l in from the lead screw face) is read from the drawing; the threaded retaining cap in front of them and its recess are not modeled",
+  "The place of the bearings in the fixed unit (from l in from the lead screw face) is read from the drawing; the threaded retaining cap in front of them, with its bore and four face holes, and its recess are not modeled",
   "The bore behind the bearings (0.76 V), the nut recess diameter in the stop plate, the clamp screw position along the shaft, its clearance half, the indicator pin hole diameter and the M6 tap drill are approximate, not printed",
-  "The bearing nut is a plain ring (appearance, approximate): its thread, spanner flats and set screw are not modeled. Clamp lever, cap screws, thread protector, retaining rings and their grooves, and the position indicator are not modeled",
+  "The bearing nut is a plain ring (appearance, approximate): its thread, spanner flats, set screw and set screw hole are not modeled. Clamp lever, cap screws, thread protector, retaining rings and their grooves, and the position indicator are not modeled",
   "The cross relief cut behind the clamp of the stop plate is not drawn",
   "The clamp lever collar that the Q8 sets do not include (p.822 note) and the lever itself are not modeled",
   "The distance between the fixed and the support side in a -SET code is not a catalog value",

@@ -238,45 +238,51 @@ note = "measured or approximate value, declared in not_guaranteed; not remeasure
 
 [[holes]]
 codes = 'MTWZ(8|10|12|15)'
-holes = 9
+holes = 15
+not_modeled = 6
 source = "S1"
 page = "822"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut"
 
 [[holes]]
 codes = 'MTWZ(8|10|12|15)-SET'
-holes = 13
+holes = 19
+not_modeled = 6
 source = "S1"
 page = "822-823"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled; support side: housing bore, 2 mounting holes, bearing bore (4)"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; support side: housing bore, 2 mounting holes, bearing bore (4)"
 
 [[holes]]
 codes = 'MTWZ-S(8|10|12|15)'
-holes = 14
+holes = 20
+not_modeled = 6
 source = "S1"
 page = "822"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled; stop plate: shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes (5)"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; stop plate: shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes (5)"
 
 [[holes]]
 codes = 'MTWZ-S(8|10|12|15)-SET'
-holes = 18
+holes = 24
+not_modeled = 6
 source = "S1"
 page = "822-823"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled; stop plate: shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes (5); support side: housing bore, 2 mounting holes, bearing bore (4)"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; stop plate: shaft bore, clamp screw on both sides of the slit, 2 counterbored mounting holes (5); support side: housing bore, 2 mounting holes, bearing bore (4)"
 
 [[holes]]
 codes = 'MTWZ-(CP|LP)(8|10|12|15)'
-holes = 15
+holes = 21
+not_modeled = 6
 source = "S1"
 page = "822"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6)"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6)"
 
 [[holes]]
 codes = 'MTWZ-(CP|LP)(8|10|12|15)-SET'
-holes = 19
+holes = 25
+not_modeled = 6
 source = "S1"
 page = "822-823"
-note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); the threaded retaining cap with its bore and 4 face holes is not modeled; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6); support side: housing bore, 2 mounting holes, bearing bore (4)"
+note = "main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6); support side: housing bore, 2 mounting holes, bearing bore (4)"
 
 [[holes]]
 codes = 'MTUZ\d+'
