@@ -1,6 +1,6 @@
 id = "misumi.lmu.linear-bushing"
 name = "MISUMI LMU single and LMUW double standard linear bushings"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "LMUW8"
@@ -34,5 +34,6 @@ not_guaranteed = [
   "The bushing is a plain tube: the balls, the retainer, the seals and the retaining ring grooves are not modeled. Only the shaft diameter dr (the bore), the outside diameter D and the length L are printed here and checked.",
   "The printed groove position B, groove width W and groove diameter D1, the eccentricity, the rows of balls, the basic load ratings, the allowable static moment and the mass are not modeled. The tolerances on dr, D and L are printed but not checked beyond the nominal value.",
   "Only the plain standard single (LMU) and double (LMUW) types are accepted. The no-seal LMU-N and LMUW-N, the flanged LMUF and LMUWF, the black chrome LMUR and LMUWR, the resin LMUM and LMUWM, the stainless SLMU and SLMUW types and the greased, short, compact, medium, long, flanged and housed bushings of the catalog are outside this generator.",
+  "The rounds r at both ends of the bushing, printed on p.375 in parentheses (0.3 to 1.5 mm by size), are not modeled: the ends of the part are sharp.",
   "Material (52100 bearing steel outer cylinder) and the seals are stated in the part properties and are not modeled."
 ]
