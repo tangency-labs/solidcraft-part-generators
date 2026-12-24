@@ -119,8 +119,8 @@ def evaluate(part, measurement, edges, faces=(), threads=()):
     twice = lambda ring: None if ring[1] is None else 2 * ring[1]
     letter(rows, "L shank end to the underside of the head", L, span(end, lip), src)
     letter(rows, "B underside of the head to its outer face", B, span(lip, top), src)
-    letter(rows, "D shank diameter", D, twice(under), src, "nominal; the printed g6 limits lie below it")
-    letter(rows, "P head diameter", P, twice(lip), src, "nominal; the printed g6 limits lie below it")
+    letter(rows, "D shank diameter", D, twice(wall), src, "nominal; the printed g6 limits lie below it")
+    letter(rows, "P head diameter", P, twice(side), src, "nominal; the printed g6 limits lie below it")
     letter(rows, "C on the shank end", c, span(end, wall), src)
     letter(rows, "C on the outer edge of the head", c, span(side, top), src)
     thread_rows(rows, [("NTP thread, open to the outer face of the head", part.thread, -depth, 0)] if part.thread else [], threads, src)
