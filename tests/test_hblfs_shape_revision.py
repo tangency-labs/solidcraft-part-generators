@@ -1,4 +1,5 @@
-"""MISUMI HBLFS brackets, shape revision 2 (0.2.0): a saved HBLFS8 keeps its released 5.5 mm rib, a new one has the measured 4.4 mm.
+"""MISUMI HBLFS brackets. Shape revision 2 (0.2.0): a saved HBLFS8 keeps its released 5.5 mm rib, a new one has the measured 4.4 mm.
+Shape revision 3 (0.3.0): a saved bracket with option C keeps its plain side walls, a new one has the two M5 cover taps.
 No SolidCraft needed (tools/rebuild-check proves the same on saved designs)."""
 import re
 import sys
@@ -22,6 +23,31 @@ def walls(width, rib, right=None):
     return [{'plane_normal': [1, 0, 0], 'centroid': list(c)} for c in xs+tabs]
 
 
+FEATURES = ['CoverTapLeft', 'CoverThreadLeft', 'CoverTapRight', 'CoverThreadRight']
+
+
+def bore(x, at=(-12, 12), d=4.2):
+    return {'cylinder': {'axis': [1, 0, 0], 'origin': [x, *at], 'radius': d/2}, 'centroid': [x, *at]}
+
+
+def thread(low, high, at=(-12, 12), size='M5'):
+    """What model.threads says: start and end along the axis from the axis point."""
+    return {'designation': size, 'axis': [1, 0, 0], 'axis_point': [low, *at], 'start': 0, 'end': high-low}
+
+
+def cover(code, faces, threads):
+    """{row name: (result, measured)} of the rows about the cover taps."""
+    return {r[1]: (r[0], r[3]) for r in check.evaluate(bracket.parse(code), {}, faces, [None]*2, threads).rows
+            if 'cover tap' in r[1] or r[1] == 'threads in all'}
+
+
+def drawn(size):
+    """The bores and threads of a right part: (faces, threads)."""
+    width, rib = check.SPEC[size]['width'], check.RIB[size]
+    spans = [(0, rib), (width-rib, width)]
+    return [bore((a+b)/2) for a, b in spans], [thread(a, b) for a, b in spans]
+
+
 def ribs(code, faces):
     return [r[0] for r in check.evaluate(bracket.parse(code), {}, faces, [None]*2).rows if r[1].startswith('rib thickness')]
 
@@ -34,8 +60,51 @@ class ShapeRevision(unittest.TestCase):
         return {c['params']['name']: c['params']['values'] for c in rev.at(self.cmds, revision) if c['command'] == 'config.row'}
 
     def test_revision_1_is_the_released_recipe(self):
-        self.assertEqual(rev.digest(rev.released(self.cmds, '8')), RELEASED)
-        self.assertEqual(rev.added(self.cmds, '8'), [])
+        self.assertEqual(rev.digest(rev.released(self.cmds, '8', ('cover', 'cover_tap_d'))), RELEASED)
+        added = rev.added(self.cmds, '8')
+        self.assertEqual([c['params']['name'] for c in added if c['command'].startswith('solid.')], FEATURES)
+        self.assertEqual({c['command'] for c in added}, {'solid.cylinder', 'solid.thread', 'timeline.suppress', 'config.rule'})
+
+    def test_the_taps_are_off_until_revision_3_and_without_option_c(self):
+        added = rev.added(self.cmds, '8')
+        self.assertEqual(sorted(c['params']['feature'] for c in added if c['command'] == 'timeline.suppress' and c['params']['suppressed']),
+                         sorted(FEATURES))
+        rules = [r for c in added if c['command'] == 'config.rule' for r in c['params']['rules']]
+        ops = {'eq': lambda a, b: a == b, 'ge': lambda a, b: a >= b}
+
+        def true(c, given):
+            if c['type'] == 'not':
+                return not true(c['condition'], given)
+            if c['type'] == 'all':
+                return all(true(x, given) for x in c['conditions'])
+            return ops[c['operator']](given[c['parameter']], float(c['expression']))
+        for revision in (1, 2, 3):
+            for option in (0, 1):
+                given = {'shape_revision': revision, 'cover': option}
+                effects = [(r['effect']['feature'], r['effect']['value']) for r in rules if true(r['condition'], given)]
+                self.assertEqual(effects, [(f, not (option == 1 and revision == 3)) for f in FEATURES], given)
+        self.assertEqual([c['params']['expression'] for c in self.cmds if c['command'] == 'parameters.add' and c['params']['name'] == 'cover'], ['0'])
+
+    def test_the_taps_go_through_the_side_walls_where_the_page_puts_them(self):
+        """2019 US pp.2735 and 2777: M5, 12 from both mounting faces, open on both faces of each wall; clear of the casting's edge."""
+        added = {c['params']['name']: c['params'] for c in rev.added(self.cmds, '8') if c['command'].startswith('solid.')}
+        for size, row in self.rows(3).items():
+            values = {k.removeprefix('param:'): float(v) for k, v in row.items() if k.startswith('param:')}
+            values['cover_tap_d'] = float(check.COVER[size]['drill'])
+            width, rib = values['width'], values['rib']
+            for name, wall, pocket in (('CoverTapLeft', (0, rib), width-rib), ('CoverTapRight', (width-rib, width), rib)):
+                p = added[name]
+                x, y, z = (rev.number(v, values) for v in p['base'])
+                end = x + rev.number(p['height'], values)
+                self.assertEqual((p['axis'], p['operation'], y, z), ('X', 'cut', -12, 12))
+                self.assertTrue(x < wall[0] and end > wall[1], (size, name))
+                self.assertTrue(end < pocket if name == 'CoverTapLeft' else x > pocket, (size, name))       # never touches the other wall
+                self.assertEqual(rev.number(p['diameter'], values), 4.2)
+            edge = (12 + 12 - values['leg'] - values['outer_toe'])/2**.5 if size == '6' else (12 - values['curve_mid'])*2**.5
+            self.assertLess(edge, -2.5)
+        self.assertEqual([c['params']['expression'] for c in self.cmds if c['params'].get('name') == 'cover_tap_d'], ['4.2'])
+        for name in ('CoverThreadLeft', 'CoverThreadRight'):
+            self.assertEqual((added[name]['designation'], added[name]['extent']), ('M5', 'full'))
 
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         self.assertEqual([c['params']['expression'] for c in self.cmds if c['command'] == 'parameters.add' and c['params']['name'] == 'shape_revision'], ['1'])
@@ -56,12 +125,51 @@ class ShapeRevision(unittest.TestCase):
             self.assertGreater(5.5-reading, float(row['rib_uncertainty']))
 
     def test_the_reader_passes_the_newest_revision(self):
-        newest = max(re.findall(r'ge\(shape_revision, (\d+)\)', str(self.cmds)), key=int)
+        newest = max(re.findall(r"ge\(shape_revision, (\d+)\)|'shape_revision', 'operator': 'ge', 'expression': '(\d+)'", str(self.cmds)),
+                     key=lambda pair: int(pair[0] or pair[1]))
+        newest = newest[0] or newest[1]
         reader = rhai_reader.readers(GEN)['hblfs-bracket']
         for code in ('HBLFS8', 'HBLFSB8', 'HBLFS8-C-SEC', 'HBLFS6'):
             reply, refusal = reader.parse(code)
             self.assertIsNone(refusal)
             self.assertEqual(reply['parameters']['shape_revision'], newest)
+
+    def test_the_reader_turns_the_taps_on_for_option_c_only_and_says_so(self):
+        reader = rhai_reader.readers(GEN)['hblfs-bracket']
+        for code, on in (('HBLFS6', '0'), ('HBLFSB8-SET', '0'), ('HBLFS6-SEC', '0'), ('HBLFS6-C', '1'), ('hblfsb8-c', '1'), ('HBLFS8-C-SEC', '1')):
+            reply, refusal = reader.parse(code)
+            self.assertIsNone(refusal)
+            self.assertEqual(reply['parameters']['cover'], on, code)
+            self.assertEqual('M5 cover tap' in reply['properties']['description'], on == '1', code)
+
+    def test_the_checker_passes_two_taps_through_the_walls(self):
+        for code, size in (('HBLFS6-C', '6'), ('HBLFSB8-C', '8')):
+            rows = cover(code, *drawn(size))
+            self.assertEqual({r[0] for name, r in rows.items() if 'bore' not in name}, {True}, rows)
+            self.assertEqual([r for name, r in rows.items() if 'bore' in name], [('GAP', '4.2000')]*2)
+
+    def test_the_checker_fails_the_released_part_with_option_c(self):
+        for code in ('HBLFS6-C', 'HBLFS8-C'):
+            rows = cover(code, [], [])
+            self.assertEqual({r[0] for r in rows.values()}, {False}, rows)
+
+    def test_the_checker_fails_a_missing_moved_short_or_wrong_tap(self):
+        faces, threads = drawn('8')
+        for name, bad in (('threads in all', threads[:1]), ('right cover tap thread', threads[:1]),
+                          ('left cover tap thread', [thread(0, 4.4, size='M6'), threads[1]]),
+                          ('left cover tap to', [thread(0, 3), threads[1]]),
+                          ('right cover tap from', [threads[0], thread(27, 30)]),
+                          ('left cover tap from the base face', [thread(0, 4.4, at=(-12, 12.01)), threads[1]]),
+                          ('left cover tap thread', [thread(0, 4.4, at=(-15, 12)), threads[1]])):
+            self.assertFalse(cover('HBLFS8-C', faces, bad)[name][0], name)
+
+    def test_a_bracket_without_option_c_has_no_taps(self):
+        heel_round = bore(15, d=6)                               # the 8 series has its inner heel round on the axis of the taps
+        for code, size in (('HBLFS6', '6'), ('HBLFS8-SEC', '8')):
+            self.assertEqual(cover(code, [heel_round], []), {'cover taps (option C not ordered)': (True, '0')})
+            self.assertEqual(cover(code, *drawn(size))['cover taps (option C not ordered)'][0], False)
+        faces, threads = drawn('8')
+        self.assertEqual(cover('HBLFS8-C', [heel_round, *faces], threads), cover('HBLFS8-C', faces, threads))
 
     def test_the_checker_passes_the_new_rib_and_fails_the_released_one(self):
         for code in ('HBLFS8', 'HBLFSB8', 'HBLFS8-C-SEC'):
