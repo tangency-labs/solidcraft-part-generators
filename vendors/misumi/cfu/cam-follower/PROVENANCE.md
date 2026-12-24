@@ -81,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The follower is one solid. The needle rollers, the outer ring bore, the gap between the ring and the side plates, the seals and the fit that lets the ring turn are not modeled.
 - The side plate diameter is scaled from the drawing (appearance, approximate): the page prints none. Do not use it for a seating face; the page prints f (Min.) for that.
-- The grease hole depth is scaled from the drawing against printed dimensions (appearance, approximate), drawn with a flat bottom; the drill point and the passages behind it are not modeled.
+- The grease hole depth is scaled from the drawing against printed dimensions (appearance, approximate), drawn with a flat bottom; the drill point and the passages behind it, the radial outlet under the needles among them, are not modeled.
 - The chamfers on the side plates and on the thread end, the reliefs on the stud and the screwdriver slot that the photo shows on the head are not modeled: the page prints no size.
 - Diameters and widths are drawn at their nominal values; d h7, D, and B are one-sided limits in the data and are not applied to the shape.
 - The hex nut that is supplied, material, seal, load ratings, speed and mass are not checked. The catalog's installation figure dimension f (Min.) belongs to the mounting part.
