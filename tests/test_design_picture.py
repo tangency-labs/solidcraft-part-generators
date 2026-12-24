@@ -72,6 +72,17 @@ class SmallPicture(unittest.TestCase):
         worst = max(abs(p - q) for p, q in zip(a.getpixel((300, 200)), b.getpixel((300, 200))))
         self.assertLess(worst, 48)
 
+    def test_a_softly_shaded_face_shows_no_bands(self):
+        """As many shades as SolidCraft draws on a round face, with a soft outline: no pixel moves by more than 3 of 255 steps."""
+        from PIL import Image
+        shades = [(90 + k // 9, 95 + k // 8, 104 + k // 7, 255) for k in range(700)]
+        image = Image.new('RGBA', (512, 384))
+        image.putdata([(0, 0, 0, 0) if x < 20 else (40, 44, 52, x) if x < 60 else shades[(x + y) % 700] for y in range(384) for x in range(512)])
+        small = dp.palette_picture(image).convert('RGBA')
+        worst = max(max(abs(p - q) for p, q in zip(a, b)) for a, b in zip(image.getdata(), small.getdata()) if a[3] == 255)
+        self.assertLessEqual(worst, 3)
+        self.assertEqual({p[3] for p in small.getdata() if p[3] in (0, 255)}, {0, 255})
+
     def test_the_shadow_stays_the_last_chunk_before_the_end(self):
         got = list(dp.chunks(parts(self.after)[1][dp.PICTURE]))
         self.assertEqual([n for n, _ in got[-2:]], [b'scSh', b'IEND'])
