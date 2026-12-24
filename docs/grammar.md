@@ -959,3 +959,13 @@ Refused: any other d or L (the refusal names the printed list), and a code witho
 
 Refused: any other d or L (the refusal names the printed list, and the other type where that one has the length), a code without L, and JZB22-25,
 which the L column leaves out and the Available Types table marks.
+
+## misumi.jzw.resin-washer
+
+`JZW{No.}`, for example `JZW10`. Source: MISUMI FA catalog 2019 US, p.465.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 8, 10, 12, 17, 21, 23 | p.465 table |
+
+Refused: any other number; the refusal names the printed list.
