@@ -1,6 +1,6 @@
 # HIWIN CRG roller guideway
 
-Version 0.2.0. Rail, block, or rail with blocks, inserted from the model number.
+Version 0.2.2. Rail, block, or rail with blocks, inserted from the model number.
 Source: HIWIN Linear Guideway catalog G99TE24-2410 (2024), printed pp.173-186.
 Not made or endorsed by HIWIN.
 
