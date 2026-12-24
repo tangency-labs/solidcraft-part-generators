@@ -1,0 +1,5 @@
+key,meaning,mode
+N,no holes,0
+ST,tapped holes in the side,1
+HT,tapped holes in the back,2
+Z,counterbored holes in the side,3

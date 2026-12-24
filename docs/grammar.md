@@ -656,6 +656,18 @@ p.1506) or `{type}{module}{holes}-{L}[-K{k}-B{b}][-{alteration}]` (LRGEA types, 
 | L, A, B, C, K | whole mm; L 20 to 480 (280 for module 0.5 and 0.8 without holes) or 500 to 980; A, B, C 5 to 475; K 2 to 6 or 12; B 50 to 500 | p.1506 |
 | alteration | MC or WMC with M 3, 4 (module 1.0) or 4, 5, 6 (1.5 to 3.0) | alterations |
 
+## misumi.sgdt.steel-chain-guide
+
+`SGDT{No.}{hole machining}-{L}`, for example `SGDT50ST-500`. Source: MISUMI FA catalog 2019 US, p.1534.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | chain number 40, 50, 60 | p.1534 table |
+| hole machining | N (none), ST (side tapped), HT (back tapped), Z (side counterbored) | p.1534 table |
+| L | 300, 500, 1000; sets the number of holes and their places | p.1534 table and Mounting Holes |
+
+Refused: any other value (the refusal names the printed list) and a code without the hole machining. `SGDT50ST500` is answered with `SGDT50ST-500`.
+
 ## misumi.bgr.bearing-housing
 
 `{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with
