@@ -1599,3 +1599,15 @@ print. `ARL-75R`, `ARL-075` and `ARL-295` are answered with the printed numbers.
 | specification | 602 (0.25 mm), 605 (0.50 mm), 610 (1.00 mm), 620 (2.00 mm) | p.1899 table |
 
 Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the pieces) and every number the page does not print.
+
+## misumi.hpsc.sensor-cam
+
+`{type}{D}-{P}`, with `-{Z}` for HPSCZ and HPSCWZ, for example `HPSC40-6.35` or `HPSCZ50-9.5-180`. Source: MISUMI FA catalog 2019 US, p.2168.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HPSCN, HPSCWN (solid), HPSC, HPSCW (slit), HPSCZ, HPSCWZ (open sector) | p.2168 type table |
+| D, P | 28: 5, 6, 8. 32: 3, 4, 5, 6, 6.35, 8. 40: 3, 4, 5, 6, 6.35, 8, 9.5, 10, 12. 45: 5, 6, 8, 10, 12, 15. 50: 4, 5, 6, 6.35, 8, 9.5, 10, 12, 15. 60: 6, 6.35, 8, 9.5, 10, 12, 15 | p.2168 size table |
+| Z | 10 to 350 in whole degrees, HPSCZ and HPSCWZ only | p.2168 size table |
+
+Refused: the alterations SC, PC and NC, an angle on the other types, and every size the page does not print.

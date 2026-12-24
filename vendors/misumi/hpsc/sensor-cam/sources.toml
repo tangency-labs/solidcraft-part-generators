@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "3bf8389d904e0fa0f4bb8a4b7f41f0ebdd196df81ab2c3776d8513d03e692c4c"
+catalogue = "MISUMI FA catalog 2019 US: Photo Sensor Cams, Solid / Slit / Configurable Slit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2168.pdf"
+pages = "2168 (left page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "The six types with form and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2168 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 2
+item = "A, B, C, S and t of the six disc sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2168 size table"
+status = "published"
+note = "data/sizes.csv; C 6.5 belongs to D 28 only"
+
+[[dimension]]
+id = 3
+item = "The 40 pairs of D and P with the set screw thread"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2168 size table"
+status = "published"
+note = "data/bores.csv; D 60 has M4 for every P"
+
+[[dimension]]
+id = 4
+item = "Z 10 to 350 in whole degrees"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2168 size table"
+status = "published"
+note = "data/limits.csv; for HPSCZ and HPSCWZ"
+
+[[dimension]]
+id = 5
+item = "Shaft bore P +0.06 / +0.01"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2168 side view"
+status = "labelled"
+note = "data/limits.csv; drawn at the middle"
+
+[[dimension]]
+id = 6
+item = "Set screws 2-M at A/2 from the end of the hub"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2168 side view"
+status = "labelled"
+note = "the angle between them is drawn, not printed"
+
+[[dimension]]
+id = 7
+item = "Tap drill of M3 and M4"
+value = "2.5 / 3.3"
+source = ["S1"]
+source_text = "not printed"
+page = "2168"
+status = "approximate"
+note = "data/threads.csv; an estimate, never checked"
