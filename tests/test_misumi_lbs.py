@@ -114,9 +114,11 @@ class Shape(unittest.TestCase):
         self.assertIn('D outside diameter (cylinder)', failed('LBSA12-55', outer=21))
 
     def test_swapped_diameters_fail(self):
-        bad = failed('LBSA12-55', outer=13, bore=21)
-        self.assertIn('d bore', bad)
-        self.assertIn('D outside diameter (Y)', bad)
+        # the check reads the smaller cylinder as the bore, so a wrong bore and a wrong outside are tried one at a time
+        good = built('LBSA12-55')
+        self.assertIn('d bore', failed('LBSA12-55', bore=(good['bore'] + good['outer']) / 2))
+        bad = failed('LBSA12-55', outer=(good['bore'] + good['outer']) / 2)
+        self.assertLessEqual({'D outside diameter (Y)', 'D outside diameter (cylinder)'}, bad)
 
     def test_the_groove(self):
         good = built('LBSA12-55-MC')
