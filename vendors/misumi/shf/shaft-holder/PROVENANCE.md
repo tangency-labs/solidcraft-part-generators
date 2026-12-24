@@ -1148,7 +1148,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - SHA geometry is not modeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
-- Blind holes end flat at the printed depth. Pages 307 and 308 draw the pilot drill of the clamp taps running on below the thread to a cone tip, and the dowel hole of the K types with a cone tip, without a size; they note that the pilot hole may go through.
+- Blind holes end flat at the printed depth. Pages 307 and 308 draw the pilot drill of the clamp taps running on below the thread to a cone tip, and the dowel hole of the K types with a cone tip, without a size; p.308 notes that the pilot hole may go through.
 - SHWT: nominal tap depths that reach below the stock have no blind floor; depth measurement is a declared GAP.
 
 ## Stamp stored on a placed part

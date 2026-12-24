@@ -130,10 +130,11 @@ note = "one rail with 12 mounting holes (L 300, P 25, E 12.5, equal ends, E<=P/2
 
 [[holes]]
 codes = '(?:MGN15H1R200Z0C|MGN15C1R200Z0C)'
-holes = 12
+holes = 11
+list_splits = 1
 source = "S4"
 page = "88"
-note = "one rail with 5 mounting holes (L 200, P 40, E 20, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 3): 2 lube bores (one per end cap, under nipple and plug) and the end seal bore around the nipple"
+note = "one rail with 5 mounting holes (L 200, P 40, E 20, equal ends, E<=P/2) plus 1 block(s) x (4 mounting + 2): 2 lube bores (one per end cap, under nipple and plug); the end seal around the nipple, not drawn as a hole, splits off one more piece per block in the hole list"
 
 [[holes]]
 codes = '(?:MGN9C1R195ZFC|MGN9H1R195ZFC)'
@@ -214,24 +215,27 @@ note = "one rail with 8 mounting holes (L 310, P 40, E 15, standard E) plus 2 bl
 
 [[holes]]
 codes = '(?:MGW14C1R150Z0C|MGW14H1R150Z1P)'
-holes = 11
+holes = 10
+list_splits = 1
 source = "S4"
 page = "89"
-note = "one rail with 4 mounting holes (L 150, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 3): 2 lube bores (one per end cap, under nipple and plug) and the end seal bore around the nipple"
+note = "one rail with 4 mounting holes (L 150, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 2): 2 lube bores (one per end cap, under nipple and plug); the end seal around the nipple, not drawn as a hole, splits off one more piece per block in the hole list"
 
 [[holes]]
 codes = 'MGW15C2R270Z0C'
-holes = 28
+holes = 26
+list_splits = 2
 source = "S4"
 page = "89"
-note = "one rail with 7 mounting holes in 2 rows (L 270, P 40, E 15, standard E) plus 2 block(s) x (4 mounting + 3): 2 lube bores (one per end cap, under nipple and plug) and the end seal bore around the nipple"
+note = "one rail with 7 mounting holes in 2 rows (L 270, P 40, E 15, standard E) plus 2 block(s) x (4 mounting + 2): 2 lube bores (one per end cap, under nipple and plug); the end seal around the nipple, not drawn as a hole, splits off one more piece per block in the hole list"
 
 [[holes]]
 codes = 'MGW15H1R230Z1HM'
-holes = 19
+holes = 18
+list_splits = 1
 source = "S4"
 page = "89"
-note = "one rail with 6 mounting holes in 2 rows (L 230, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 3): 2 lube bores (one per end cap, under nipple and plug) and the end seal bore around the nipple"
+note = "one rail with 6 mounting holes in 2 rows (L 230, P 40, E 15, standard E) plus 1 block(s) x (4 mounting + 2): 2 lube bores (one per end cap, under nipple and plug); the end seal around the nipple, not drawn as a hole, splits off one more piece per block in the hole list"
 
 [[holes]]
 codes = 'MGW7C1R40Z0C'

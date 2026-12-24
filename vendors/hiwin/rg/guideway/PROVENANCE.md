@@ -313,7 +313,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - GAP: mass and drawing overlays are not verified; no density is assumed
 - Block spacing is appearance, approximate: the gap between neighboring blocks is the grease fitting length G plus 5 mm, and the ordered blocks with a fitting G beyond each outer block must fit the rail; the catalog prints no block spacing
 - Special block or rail E (dimensions not printed) is refused as not modeled; a single rail has no numeral (refused); matched-rail numerals I, V and X from II upward are recorded only; E2 and RC options are recorded only
-- The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.
+- The two end-face lube ports are not cut as bores. The grease nipple fits at either end of the block (p.158); pp.166, 168 and 169 draw it at one end only.
 - Side lube ports are cut on one side face only, the one the page draws.
 - Drawn on pp.166-170 without a size and not modeled: the shallow recesses along the top face of the block, the two cross-recessed screws and the two small round marks above them on each end face, the slot low in each side of the end caps, and the tap drill with its point below the threads of RGH blocks.
 

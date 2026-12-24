@@ -49,9 +49,9 @@ scale ratio and half-stroke uncertainty are reported for each requested size.
 
 Thread helix, thread minor diameter, hardware, surface roughness and
 manufacturing tolerances are not modeled. Nominal thread envelopes do not
-establish thread fit. Blind holes end flat at the printed depth: the page draws the pilot drill of the clamp taps
-running on below the thread to a cone tip, and the dowel hole with a cone tip, without a size, and notes that the pilot
-hole may go through. Catalog schematics do not independently prove every
+establish thread fit. Blind holes end flat at the printed depth: pp.307 and 308 draw the pilot drill of the clamp
+taps running on below the thread to a cone tip, and the dowel hole with a cone tip, without a size; p.308 notes that the
+pilot hole may go through. Catalog schematics do not independently prove every
 undimensioned profile feature.
 
 These printed types are refused as "valid type, not modeled", with their page: SHF (p.302), SHA (p.303),

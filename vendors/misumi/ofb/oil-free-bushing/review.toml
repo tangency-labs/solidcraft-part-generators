@@ -1701,29 +1701,29 @@ note = "shaft bore plus four counterbored mounting holes"
 [[holes]]
 codes = 'MPTZ(?:6|8|10|12|13)(?!\d).*'
 holes = 3
-source = "S446"
-page = "446"
+source = "S447"
+page = "447"
 note = "shaft bore plus two counterbored flange holes"
 
 [[holes]]
 codes = 'MPTZ(?!(?:6|8|10|12|13)(?!\d))\d.*'
 holes = 5
-source = "S446"
-page = "446"
+source = "S447"
+page = "447"
 note = "shaft bore plus four counterbored flange holes"
 
 [[holes]]
 codes = 'MPTNZ(?:6|8|10|12|13)(?!\d).*'
 holes = 3
-source = "S446"
-page = "446"
+source = "S447"
+page = "447"
 note = "shaft bore plus two counterbored flange holes"
 
 [[holes]]
 codes = 'MPTNZ(?!(?:6|8|10|12|13)(?!\d))\d.*'
 holes = 5
-source = "S446"
-page = "446"
+source = "S447"
+page = "447"
 note = "shaft bore plus four counterbored flange holes"
 
 [[holes]]
@@ -1785,6 +1785,6 @@ note = "shaft bore plus four counterbored flange holes"
 [[holes]]
 codes = 'MPTSZ.*'
 holes = 5
-source = "S446"
-page = "446"
+source = "S447"
+page = "447"
 note = "shaft bore plus four flange holes in the square flange"
