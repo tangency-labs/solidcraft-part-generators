@@ -8,8 +8,8 @@ method = "Pages 1586 and 1587 rendered large and every printed letter written do
 
 [[row]]
 id = 1
-verdict = "agree"
-note = "1586: all 12 types with material, surface treatment and hardness agree. The page title is Locating Pins (Large Flat Head); sources.toml quotes it as Flat Head and adds press fit, which the page does not print."
+verdict = "disagree"
+note = "1586: all 12 types, materials and surface treatments agree. The hardness of GJP and GFP is not complete in data/types.csv: the page prints 50-55 HRC and, below it, a plating hardness of 750 HV min.; only the first is there. No size depends on it. 1586 prints SKS3 for BJP and BFP, the tables on 1587 call the same number (3) O1 tool steel; the data has SKS3. The page title is Locating Pins (Large Flat Head); sources.toml quotes it as Flat Head and adds press fit, which the page does not print."
 
 [[row]]
 id = 2
