@@ -119,7 +119,7 @@ Counted again on 2026-12-24: of 92 rows, 57 are covered, 9 have a close part and
 | M5 Washer | Legacy | `misumi.lbnr.nut-washer-shim` (`PWF5`) |
 | M5x40 BHCS | Trident | not yet: MISUMI US p.2388 stops at 30 mm in M5; M5 x 40 is printed only as a tamper-proof screw (IBNP5-40, p.2420); TR Fastenings prints it as a plain ISO 7380 screw |
 | M8x16 BHCS | Switchwire | closest: `misumi.cb.cap-screw` (`BCB8-15`, 1 mm shorter); MISUMI US prints M8 x 16 only as a tamper-proof screw with a pin in the socket (IBNP8-16, p.2420); TR Fastenings prints it as a plain ISO 7380 screw |
-| MakerBeam XL 15x15 extrusion | V0.2 | not yet |
+| MakerBeam XL 15x15 extrusion | V0.2 | not yet: MakerBeam XL is not a MISUMI slot; its own published pages have not been read |
 | Makerbeam XL M3 t-nut | V0.2 | not yet: MakerBeam XL is not a MISUMI slot; no catalog page in this lane |
 | MGN7H linear rail with one carriage (150 mm) | V0.2 | `hiwin.mg.rail-set` (`MGN7H1R150Z0C`); LDO SLR7H not yet (no LDO MGN7 drawing) |
 | MR85 Bearing | V0.2 | `misumi.brg.ball-bearing` (`B675ZZ`: 5 x 8 x 2.5, MISUMI's name for the 675 size) |
