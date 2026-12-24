@@ -1136,3 +1136,20 @@ the code it stands for: `GRRF20-20-5-175-E8.0F95.0-G160.0` with `GRRF20-20-5-175
 | L | W 28 and 38: 50, 75, 100, 150; W 48 and 75: 75, 100, 125, 150; W 100: 100, 125, 150 | p.735 table |
 
 Refused: everything else. A code that lacks its hyphen is answered with the code it stands for: `UTW75100` with `UTW75-100`.
+
+## misumi.grfz.slide-plate
+
+`GRFZ-{A}-{B}-{T}` and `GRFZ{n}H-{A}-{B}-{T}-X{X}-Y{Y}-{screw}`, for example `GRFZ-150-50-1` and `GRFZ2H-100-50-1-X80-Y25-N5`. Source: MISUMI FA
+catalog 2019 US, p.736.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GRFZ (no holes), GRFZ2H, GRFZ4H, GRFZ6H | p.736 |
+| A, B | whole mm; A 40 to 500, B 40 to 80 (T 1) or 40 to 100 (T 2.5), A not below B | p.736 tables |
+| T | 1, 2.5 | p.736 tables |
+| X | whole mm, hole to hole; 9 to 491 (6H: 245) and d + 5 to A - d - 5 (6H: A/2 - d/2 - 2.5) | p.736 table and notes |
+| Y | whole mm; 2H: lower edge to the holes, 5 to 95 and d/2 + 2.5 to B - d/2 - 2.5; 4H, 6H: row to row, 9 to 90 and d + 5 to B - d - 5 | p.736 table and notes |
+| screw | N3, N4, N5, N6, N8; P3 with T 2.5 (its d1 counts in the rules) | p.736 table and Hole Machining Details |
+
+Refused: everything else. A code that lacks one hyphen is answered with the code it stands for: `GRFZ2H-100-50-1-X80Y25-N5` with
+`GRFZ2H-100-50-1-X80-Y25-N5`.

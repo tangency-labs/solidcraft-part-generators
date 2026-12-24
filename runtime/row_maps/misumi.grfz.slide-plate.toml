@@ -1,0 +1,16 @@
+# One row per number of holes and screw size, and one for the plate without holes. All sizes and places come from the code reader.
+
+[[rows]]
+designs = ["grfz-slide-plate"]
+match = "[246]H-(?P<screw>[NP][0-9])"
+data = "holes.csv"
+key = "{key}"
+find = "{screw}"
+[rows.values]
+hole_d = "d"
+
+[[rows]]
+designs = ["grfz-slide-plate"]
+match = "PLAIN"
+[rows.unchecked]
+hole_d = "this row has no holes"

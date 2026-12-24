@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+t_lower,-0.13,lower deviation of T,S1,736,labelled
+t_upper,-0.03,upper deviation of T,S1,736,labelled
+wall,2.5,half of the 5 in the X and Y rules: hole edge to plate edge,S1,736,published

@@ -1,0 +1,126 @@
+format = "solidcraft-generator/2"
+id = "grfz-slide-plate"
+name = "MISUMI multi-layer slide plate"
+license = "CC0-1.0"
+model = "grfz-slide-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["GRFZ", "GRFZ2H", "GRFZ4H", "GRFZ6H"] }
+tail = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}-{tail}'
+
+[rows."PLAIN"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-N3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-N4"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-N5"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-N6"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-N8"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."2H-P3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-N3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-N4"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-N5"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-N6"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-N8"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."4H-P3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-N3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-N4"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-N5"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-N6"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-N8"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
+
+[rows."6H-P3"]
+source = "S1"
+page = "2019 US p.736"
+status = "needs_review"
+note = "Printed through hole of the screw size; sizes and places come from the code"
