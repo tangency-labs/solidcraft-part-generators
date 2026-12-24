@@ -781,6 +781,16 @@ Refused: an unlisted No. (with the near listed one where there is one, such as `
 | size | the sizes of the row; 15 and 25 are fine thread only (MSC); no fine thread 16 or 24 | pp.930-931 |
 | options | YKC, WSC (not hex), APC, each once | p.931 |
 
+## misumi.ws.idler-shaft
+
+`WS{No.}`, for example `WS222S`. Source: MISUMI FA catalog 2019 US, p.1429.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 010S, 112S, 116S, 122S, 216S, 222S | p.1429, Idler Shafts table |
+
+Refused: any other number; the refusal names the printed list.
+
 ## misumi.mtwz.support-unit
 
 `MTWZ[-{plate}]{Q}[-SET]` or `MTUZ{Q}`, for example `MTWZ15`, `MTWZ-CP15-SET` or `MTUZ10`. Source: MISUMI FA catalog 2019 US, pp.822
