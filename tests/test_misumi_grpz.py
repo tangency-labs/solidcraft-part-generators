@@ -60,6 +60,10 @@ class Codes(unittest.TestCase):
         for code in milled.codes(GEN, True):
             self.assertEqual(self.same(code), (code, None))
         for code in milled.codes(GEN, False):
+            if code == 'GRPZ-150-100-10-Z6':                                    # no layout: no design reads it, SolidCraft refuses in its own words
+                self.assertEqual(milled.solidcraft(rhai_reader, GEN, code), (None, 'no template'))
+                self.assertIsNone(milled.python(GEN, code)[0])
+                continue
             self.assertIsNone(self.same(code)[0], code)
 
     def test_manifest_examples(self):
