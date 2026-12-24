@@ -1,6 +1,6 @@
 id = "hiwin.crg.guideway"
 name = "HIWIN CRG roller guideway: rail, block or rail with blocks"
-version = "0.2.1"
+version = "0.2.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CRGW35CC2R440ZAPII+CS"
@@ -61,4 +61,5 @@ not_guaranteed = [
   "The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions",
   "Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused",
   "Preload and accuracy are recorded in the code only; masses are declared gaps; scraper and seal lateral outlines are appearance, approximate",
+  "The two end-face lube ports, under the grease nipple and the end plug, are not cut as bores.",
 ]
