@@ -735,7 +735,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.2.4",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -5692,7 +5692,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.2.3",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -5737,7 +5737,7 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Reviewed",
-   "sources_hash": "sha256:cee4f9fa614e79f55cd14444fd2538b5b04d69bf3cecace4104b50a367d791f9"
+   "sources_hash": "sha256:a108cd89e918edf78489a7d1b84b159ee5821985a85169bc25f25db84abcc2c4"
   },
   {
    "id": "misumi.hblfsn5.tabbed-bracket",

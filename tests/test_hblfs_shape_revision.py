@@ -104,7 +104,8 @@ class ShapeRevision(unittest.TestCase):
             self.assertLess(edge, -2.5)
         self.assertEqual([c['params']['expression'] for c in self.cmds if c['params'].get('name') == 'cover_tap_d'], ['4.2'])
         for name in ('CoverThreadLeft', 'CoverThreadRight'):
-            self.assertEqual((added[name]['designation'], added[name]['extent']), ('M5', 'full'))
+            # 'full' would run the thread through both side walls: the two bores share one axis
+            self.assertEqual((added[name]['designation'], added[name]['extent'], added[name]['length']), ('M5', 'length', 'rib'))
 
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         self.assertEqual([c['params']['expression'] for c in self.cmds if c['command'] == 'parameters.add' and c['params']['name'] == 'shape_revision'], ['1'])
