@@ -1,0 +1,30 @@
+== HBLTF6-SEC
+PASS      one closed bracket body                                                              spec         1  got          1           [S1 2019 US p.2742]
+PASS      right side face, -X                                                                  spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2742]
+PASS      left side face, +X                                                                   spec        10  got    10.0000  +-0.005  [S1 2019 US p.2742]
+PASS      foot tip face, +Y                                                                    spec        55  got    55.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright tip face, +Z                                                                 spec        85  got    85.0000  +-0.005  [S1 2019 US p.2742]
+PASS      foot underside, -Z                                                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright back, -Y                                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2742]
+PASS      mounting face under the foot at z = 0                                                spec       yes  got        yes           [S1 2019 US p.2742]
+PASS      mounting face behind the upright at y = 0                                            spec       yes  got        yes           [S1 2019 US p.2742]
+PASS      foot thickness: inner face at z = 9                                                  spec       yes  got        yes           [S1 2019 US p.2742]
+PASS      upright thickness: inner face at y = 9                                               spec       yes  got        yes           [S1 2019 US p.2742] drawn as thick as the foot
+PASS      foot hole count                                                                      spec         1  got          1           [S1 2019 US p.2742]
+PASS      foot hole 10 from the right side face, 45 from the upright back: across              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2742]
+PASS      foot hole 10 from the right side face, 45 from the upright back: along the leg       spec        45  got    45.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright hole count                                                                   spec         2  got          2           [S1 2019 US p.2742]
+PASS      upright hole 10 from the right side face, 45 from the foot underside: across         spec        10  got    10.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright hole 10 from the right side face, 45 from the foot underside: along the leg  spec        45  got    45.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright hole 10 from the right side face, 75 from the foot underside: across         spec        10  got    10.0000  +-0.005  [S1 2019 US p.2742]
+PASS      upright hole 10 from the right side face, 75 from the foot underside: along the leg  spec        75  got    75.0000  +-0.005  [S1 2019 US p.2742]
+PASS      screw boss hole count                                                                spec         1  got          1           [S1 2019 US p.2742]
+PASS      screw boss hole from the upright back                                                spec        12  got    12.0000  +-0.005  [S1 2019 US p.2742]
+PASS      screw boss hole from the foot underside                                              spec        12  got    12.0000  +-0.005  [S1 2019 US p.2742]
+PASS      threads in the part                                                                  spec         0  got          0           [S1 2019 US p.2742]
+GAP       screw boss outside diameter                                                          spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
+GAP       cavity walls                                                                         spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
+GAP       diagonal wall                                                                        spec not printed  got          -           [S1 2019 US p.2742] scaled from the drawing; never checked
+GAP       mass at 2.70 g/cm3                                                                   spec        62  got    57.6860           [S1 2019 US p.2742] DECLARED GAP: the density is not printed, and walls and rounds without a printed size are scaled from the figure
+GAP       number of holes, counted on the page                                                 spec         4  got          -           [S1 p.2742] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 5 declared gaps (GAP rows: shown, not counted)

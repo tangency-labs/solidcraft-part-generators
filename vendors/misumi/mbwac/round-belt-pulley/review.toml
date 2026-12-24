@@ -50,3 +50,17 @@ note = "Centered as drawn, no number; never checked."
 id = 9
 verdict = "agree"
 note = "Not printed; appearance, never checked."
+
+[[holes]]
+codes = 'MBW(AC|S)\d+-.*'
+holes = 3
+source = "S1"
+page = "1330"
+note = "shaft bore and two tapped set screw holes in the hub"
+
+[[holes]]
+codes = 'MBX(AC|S)\d+-.*'
+holes = 2
+source = "S1"
+page = "1331"
+note = "idler: stepped bearing seat in the pulley and the bore of the pressed-in bearing; retaining ring not counted"

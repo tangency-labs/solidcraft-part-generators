@@ -17,4 +17,5 @@ PASS      lever on one side only: lowest Y                                      
 GAP       lever width                                                               spec not printed  got          -           [S1 2019 US p.1770] not printed and drawn in no view; chosen, never checked
 GAP       split between lever and body, neck of the lever, corner rounds, chamfers  spec not printed  got          -           [S1 2019 US p.1770] not printed; appearance, approximate, never checked
 GAP       spring and inside of the body, spring load, mass                          spec not printed  got          -           [S1 2019 US p.1770] not modeled; never checked
-15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                      spec         0  got          0           [S1 p.1770] no lock nut; the pin fills the body and no hole shows
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

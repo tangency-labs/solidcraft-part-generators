@@ -29,4 +29,5 @@ GAP       Z2 counterbore diameter                                         spec  
 GAP       Z2 counterbore depth                                            spec       5.5  got     5.5000           [S1 2019 US p.2701] DECLARED GAP: scaled from the drawing, not printed; never checked
 PASS      DC center hole, diameter                                        spec        18  got    18.0000  +-0.005  [S1 2019 US p.2701]
 PASS      no other round face                                             spec        17  got         17           [S1 2019 US p.2701]
-27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         9  got          9           [S1 p.2701] eight counterbored screw holes plus the added DC through hole
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -51,4 +51,5 @@ GAP       tap drill of the M2 thread M6                                         
 GAP       mass                                                                                      spec   0.82 kg  got          -           [S1 2019 US p.2921] quoted as printed; the page prints no density; never checked
 GAP       edge chamfers and countersinks                                                            spec   no size  got          -           [S1 2019 US p.2921] not drawn on the page; never checked
 GAP       material and surface                                                                      spec 304 stainless steel  got          -           [S1 2019 US p.2921] stated as printed; never checked
-47/47 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                      spec        13  got         13           [S1 p.2921] eight D holes, the M1 tap and four M2 taps
+48/48 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -46,4 +46,5 @@ GAP       set screw position along the shaft and turned position                
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       angle between the set screws                                                spec drawn 135 degrees, not printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
 GAP       drill runout behind the base threads                                        spec left out, no size printed  got          -           [S1 2019 US p.1051] appearance, approximate; never checked
-39/39 passed, 8 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                        spec         6  got          -           [S1 p.1051] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+39/39 passed, 9 declared gaps (GAP rows: shown, not counted)

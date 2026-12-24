@@ -1,0 +1,18 @@
+HNFJN30-8-50	HNFJN30-8-50: D 30 is not listed for HNFJN (2019 US catalog p.2930); listed: 28, 38, 48, 58
+HNFJN28	HNFJN28: M and A are missing; printed for HNFJN28: M 8, such as HNFJN28-8-20 (2019 US catalog p.2930)
+HNFJN28-12-50	HNFJN28-12-50: M12 is not listed for HNFJN28 (2019 US catalog p.2930); printed: M8; did you mean HNFJN28-8-50?
+HNFJN38-8-50	HNFJN38-8-50: M8 is not listed for HNFJN38 (2019 US catalog p.2930); printed: M12
+HNFJR28-8	HNFJR28-8: A is missing (2019 US catalog p.2930); listed: 20, 50, 100, such as HNFJR28-8-20
+HNFJN28-8-30	HNFJN28-8-30: A 30 is not listed for HNFJN28-8 (2019 US catalog p.2930); listed: 20, 50, 100
+HNFJN48-8-30	HNFJN48-8-30: A 30 is not listed for HNFJN48-8 (2019 US catalog p.2930); listed: 20, 50, 100; did you mean HNFJN48-12-30?
+HNFJR58-12-50	HNFJR58-12-50: A 50 is not listed for HNFJR58-12 (2019 US catalog p.2930); listed: 30, 80, 100; did you mean HNFJR58-8-50?
+HNFJN28-8-50-X	`HNFJN28-8-50-X` is not a MISUMI space saving anchor feet HFDANK ordering code
+SQCM5	SQCM5: No. 5 is not listed for SQCM (2019 US catalog p.2930); listed: 6, 8
+SQCM6-SET	SQCM6-SET: no alteration is printed for SQCM; SET and SST are printed for the anchors only (2019 US catalog p.2931); did you mean SQCM6?
+HFDANK5	HFDANK5: No. 5 is not listed for HFDANK (2019 US catalog p.2931); listed: 6, 8
+HFDANK6-ABC	HFDANK6-ABC: alteration ABC is not printed for HFDANK (2019 US catalog p.2931); printed: SET, SST
+HFDANK6SET	HFDANK6SET: did you mean HFDANK6-SET?
+HFSANK6	HFSANK6: HFSANK is not modeled: drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed (2019 US catalog p.2931)
+HFSANK8-SST	HFSANK8-SST: HFSANK is not modeled: drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed (2019 US catalog p.2931)
+HFSANKW6	HFSANKW6: HFSANKW is not modeled: drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed (2019 US catalog p.2931)
+HFSANKW8-SET	HFSANKW8-SET: HFSANKW is not modeled: drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed (2019 US catalog p.2931)

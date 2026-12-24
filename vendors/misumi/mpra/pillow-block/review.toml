@@ -100,3 +100,59 @@ note = "The four examples match."
 id = 19
 verdict = "agree"
 note = "None of these has a printed size."
+
+[[holes]]
+codes = '(MPRA|MPSA)\d+'
+holes = 5
+source = "S1"
+page = "456"
+note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+
+[[holes]]
+codes = 'MPCA(6|8|10|12|13)'
+holes = 3
+source = "S1"
+page = "456"
+note = "shaft bore and two counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+
+[[holes]]
+codes = 'MPCA(16|20|25|30)'
+holes = 5
+source = "S1"
+page = "456"
+note = "shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+
+[[holes]]
+codes = 'MPBA\d+'
+holes = 5
+source = "S1"
+page = "456"
+note = "shaft bore, two counterbored cross holes and two tapped holes in the top; the bushing seat in the housing is not modeled (housing and bushing are one body)"
+
+[[holes]]
+codes = 'MHCTS(-S)?\d+'
+holes = 6
+source = "S2"
+page = "457"
+note = "single: housing bore, bushing bore, two counterbored cross holes and two top taps; seals and rings not counted"
+
+[[holes]]
+codes = 'MHCTW(-S)?\d+'
+holes = 7
+source = "S2"
+page = "457"
+note = "double: housing bore, two bushing bores, two counterbored cross holes and two top taps; seals and rings not counted"
+
+[[holes]]
+codes = 'MHCAS(-S)?\d+'
+holes = 6
+source = "S2"
+page = "457"
+note = "single wide block: housing bore, bushing bore and four vertical holes, each tapped on top and counterbored below"
+
+[[holes]]
+codes = 'MHCAW(-S)?\d+'
+holes = 7
+source = "S2"
+page = "457"
+note = "double wide block: housing bore, two bushing bores and four vertical holes, each tapped on top and counterbored below"

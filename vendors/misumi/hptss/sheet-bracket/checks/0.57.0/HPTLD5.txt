@@ -29,4 +29,5 @@ PASS      upright next hole, column 2 at (29, 51)              spec       yes  g
 PASS      foot next hole, row 2 at (51, 29)                    spec       yes  got        yes           [S1 2019 US p.2706] nearest found (51.0, 29.0)
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2706]
 GAP       mass                                                 spec      81 g  got          -           [S1 2019 US p.2706] one printed mass for steel and stainless steel, and no density on the page; never checked
-29/29 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         8  got          8           [S1 p.2706] eight round holes in the L plate
+30/30 passed, 1 declared gap (GAP rows: shown, not counted)

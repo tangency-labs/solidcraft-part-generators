@@ -55,3 +55,45 @@ note = "not printed; approximate"
 id = 10
 verdict = "corrected"
 note = "the recess is on the face the uprights stand on (the inner face), not the outer face; no size printed"
+
+[[holes]]
+codes = 'S?HBLBCA5'
+holes = 2
+source = "S1"
+page = "2703"
+note = "two M4 taps in the two insertion tabs; the square recess in the corner block is not a hole"
+
+[[holes]]
+codes = 'S?HBLBCB5'
+holes = 4
+source = "S1"
+page = "2703"
+note = "four M4 taps in the four insertion tabs"
+
+[[holes]]
+codes = 'S?HBLBCA6'
+holes = 2
+source = "S2"
+page = "2750"
+note = "two M6 taps in the two insertion tabs"
+
+[[holes]]
+codes = 'S?HBLBCB6'
+holes = 4
+source = "S2"
+page = "2750"
+note = "four M6 taps in the four insertion tabs"
+
+[[holes]]
+codes = 'HBL(45|135)TS5(-C|-SET|-SEU)?'
+holes = 3
+source = "S1"
+page = "2702"
+note = "one screw hole in each end plus the closed round 4.2 core bore across the width (C taps that same bore)"
+
+[[holes]]
+codes = 'HBL(45|135)TD5(-SSP|-SST)?'
+holes = 5
+source = "S1"
+page = "2702"
+note = "two screw holes in each end plus the closed round 4.2 core bore across the width"

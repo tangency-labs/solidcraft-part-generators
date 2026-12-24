@@ -38,4 +38,5 @@ GAP       balls, cage, seals and spherical seat                                 
 GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       through hole of the eccentric ring                                          spec left out, no size printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
-32/32 passed, 7 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                        spec         5  got          -           [S1 p.1050] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+32/32 passed, 8 declared gaps (GAP rows: shown, not counted)

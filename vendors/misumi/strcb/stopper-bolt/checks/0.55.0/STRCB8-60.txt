@@ -18,4 +18,5 @@ PASS      thread M8 x 0.75                                            spec      
 PASS      the thread ends at the tip end of the full thread diameter  spec       yes  got        yes           [S1 2019 US p.1697]
 PASS      (l) head underside to the start of the thread               spec       3.7  got     3.7000  +-0.002  [S1 2019 US p.1697]
 PASS      no socket in a plain type                                   spec       yes  got        yes           [S1 2019 US p.1697]
-16/16 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                        spec         0  got          -           [S1 p.1697] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 4 declared gaps (GAP rows: shown, not counted)

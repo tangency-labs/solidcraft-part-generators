@@ -45,3 +45,17 @@ note = "Hole 17.2, tip 9.9 and groove width 4.0 agree. The groove bottom was 3.6
 id = 8
 verdict = "corrected"
 note = "Head outlines and lobe form are declared approximate. Photo and step 1 show the head on one side of the plate and the tabs toward the thread, as drawn. Page column of the head rows corrected."
+
+[[holes]]
+codes = 'S?HCJ(5|6|8|8-45|8-60)'
+holes = 1
+source = "S1"
+page = "2845"
+note = "the one bore in the joint plate; the hex socket of the bolt is not a hole"
+
+[[holes]]
+codes = 'HTJXL(25|40)'
+holes = 0
+source = "S1"
+page = "2844"
+note = "solid torx bit with no bore"

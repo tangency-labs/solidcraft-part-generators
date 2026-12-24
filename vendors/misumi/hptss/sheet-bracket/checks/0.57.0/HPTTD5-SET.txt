@@ -34,4 +34,5 @@ PASS      stem end hole, column 2 at (10, 9)                   spec       yes  g
 PASS      stem next hole, column 2 at (10, 29)                 spec       yes  got        yes           [S2 2019 US p.2708] nearest found (10.0, 29.0)
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S2 2019 US p.2708]
 GAP       mass                                                 spec      97 g  got          -           [S2 2019 US p.2708] one printed mass for steel and stainless steel, and no density on the page; never checked
-33/33 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         8  got          8           [S2 p.2708] eight round holes in the T plate
+34/34 passed, 2 declared gaps (GAP rows: shown, not counted)

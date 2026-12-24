@@ -1,0 +1,30 @@
+BSP35B16-S-9	BSP35B16-S-9: BSP35B is not offered with the pilot bore S (2019 US catalog p.1513); SP35B16-S-9 (no black oxide) is
+BSP35B9-S-8	BSP35B9-S-8: BSP35B is not offered with the pilot bore S (2019 US catalog p.1513); SP35B9-S-8 (no black oxide) is
+SSP35B9-N-10	SSP35B9-N-10: SSP35B with 9 teeth is not listed (2019 US catalog p.1513); listed: 10-18, 20-24, 30, 32, 40
+SSP35B19-N-12	SSP35B19-N-12: SSP35B with 19 teeth is not listed (2019 US catalog p.1513); listed: 10-18, 20-24, 30, 32, 40
+SP25B15-N-10	SP25B15-N-10: SP25B with 15 teeth is not listed (2019 US catalog p.1512); listed: 16-26, 28, 30, 32, 34-36, 38, 40
+SP25B27-N-12	SP25B27-N-12: SP25B with 27 teeth is not listed (2019 US catalog p.1512); listed: 16-26, 28, 30, 32, 34-36, 38, 40
+SSP25B34-N-15	SSP25B34-N-15: SSP25B with 34 teeth is not listed (2019 US catalog p.1512); listed: 16-26, 28, 30, 32
+SP35B41-N-20	SP35B41-N-20: SP35B with 41 teeth is not listed (2019 US catalog p.1513); listed: 9-26, 28, 30, 32, 34-36, 38, 40
+SP25B16-S-10	SP25B16-S-10: the pilot bore S of SP25B16 is 9 mm (2019 US catalog p.1512); write SP25B16-S-9, or SP25B16-N-10 for the bore with keyway
+SP25B16-S-10K	SP25B16-S-10K: the pilot bore S of SP25B16 is 9 mm (2019 US catalog p.1512); write SP25B16-S-9, or SP25B16-N-10K for the bore with keyway
+SP25B16-S-8	SP25B16-S-8: the pilot bore S of SP25B16 is 9 mm (2019 US catalog p.1512); write SP25B16-S-9
+SP25B16-N-9	SP25B16-N-9: bore 9 is not offered as N for SP25B16 (2019 US catalog p.1512); printed: 10, 10K, 12; the pilot bore is SP25B16-S-9
+SP25B16-N-15	SP25B16-N-15: bore 15 is not offered as N for SP25B16 (2019 US catalog p.1512); printed: 10, 10K, 12
+SP25B22-N-10	SP25B22-N-10: bore 10 is not offered as N for SP25B22 (2019 US catalog p.1512); printed: 12, 15
+SP25B32-N-12	SP25B32-N-12: bore 12 is not offered as N for SP25B32 (2019 US catalog p.1512); printed: 15, 16, 20
+SSP25B16-N-10K	SSP25B16-N-10K: bore 10K is not offered as N for SSP25B16 (2019 US catalog p.1512); printed: 10
+SSP25B19-N-15	SSP25B19-N-15: bore 15 is not offered as N for SSP25B19 (2019 US catalog p.1512); printed: 10, 12
+SP35B34-N-19	SP35B34-N-19: bore 19 is not offered as N for SP35B34 (2019 US catalog p.1513); printed: 20, 22, 24, 25, 28, 30
+SSP35B16-N-14	SSP35B16-N-14: bore 14 is not offered as N for SSP35B16 (2019 US catalog p.1513); printed: 10, 12, 15, 16, 18, 20
+SSP35B17-N-25	SSP35B17-N-25: bore 25 is not offered as N for SSP35B17 (2019 US catalog p.1513); printed: 12, 15, 16, 18, 20
+SP35B12-N-18	SP35B12-N-18: bore 18 is not offered as N for SP35B12 (2019 US catalog p.1513); printed: 10, 10K, 12, 14, 15, 16, 17
+SP25B16-P-10	SP25B16-P-10: bore specification P is not printed (2019 US catalog p.1512); write S (pilot bore) or N (keyway and two tapped holes)
+SP25B16N-10	SP25B16N-10: did you mean SP25B16-N-10?
+SP25B16-N10	SP25B16-N10: did you mean SP25B16-N-10?
+SP35B12N-10K	SP35B12N-10K: did you mean SP35B12-N-10K?
+SP25B16	`SP25B16` is not a MISUMI roller chain sprockets 25B and 35B ordering code
+SP25B16-N	`SP25B16-N` is not a MISUMI roller chain sprockets 25B and 35B ordering code
+SP25B016-N-10	`SP25B016-N-10` is not a MISUMI roller chain sprockets 25B and 35B ordering code
+SP25B16-N-010	`SP25B16-N-010` is not a MISUMI roller chain sprockets 25B and 35B ordering code
+SP25B16-N-10.0	`SP25B16-N-10.0` is not a MISUMI roller chain sprockets 25B and 35B ordering code

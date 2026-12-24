@@ -25,4 +25,5 @@ PASS      upright next hole, column 1 at (9, 47)               spec       yes  g
 PASS      foot next hole, row 1 at (47, 9)                     spec       yes  got        yes           [S1 2019 US p.2706] nearest found (47.0, 9.0)
 PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2706]
 GAP       mass                                                 spec      46 g  got          -           [S1 2019 US p.2706] one printed mass for steel and stainless steel, and no density on the page; never checked
-25/25 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         4  got          4           [S1 p.2706] four round holes (CUL is printed on 2707)
+26/26 passed, 1 declared gap (GAP rows: shown, not counted)

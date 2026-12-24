@@ -19,4 +19,5 @@ PASS      the thread ends at the tip end of the full thread diameter  spec      
 PASS      (l) head underside to the start of the thread               spec       2.1  got     2.1000  +-0.002  [S1 2019 US p.1697]
 PASS      B1 across the flats of the socket                           spec         2  got     2.0000  +-0.002  [S1 2019 US p.1697]
 PASS      socket depth from the end face                              spec       2.2  got     2.2000  +-0.002  [S1 2019 US p.1697] the cone under it is not modeled
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         0  got          0           [S1 p.1697] solid stopper bolt or screw; hex sockets are not holes
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -39,4 +39,5 @@ GAP       bearing outside diameter, outer ring width and inner ring outside diam
 GAP       balls, cage, seals and spherical seat                                       spec not printed  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       set screw position along the shaft and turned position                      spec scaled or as drawn  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
 GAP       tap drill diameters and thread form                                         spec not printed; cosmetic threads  got          -           [S1 2019 US p.1050] appearance, approximate; never checked
-34/34 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         6  got          6           [S1 p.1050] diamond flange: bearing seat and two flange holes, plus insert shaft bore and two set screw holes
+35/35 passed, 6 declared gaps (GAP rows: shown, not counted)

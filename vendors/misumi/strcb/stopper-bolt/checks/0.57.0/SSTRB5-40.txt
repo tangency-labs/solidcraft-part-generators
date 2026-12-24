@@ -18,4 +18,5 @@ PASS      thread M5 x 0.8                                             spec      
 PASS      the thread ends at the tip end of the full thread diameter  spec       yes  got        yes           [S1 2019 US p.1697]
 PASS      (l) head underside to the start of the thread               spec       2.4  got     2.4000  +-0.002  [S1 2019 US p.1697]
 PASS      no socket in a plain type                                   spec       yes  got        yes           [S1 2019 US p.1697]
-16/16 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         0  got          0           [S1 p.1697] solid stopper bolt or screw; hex sockets are not holes
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

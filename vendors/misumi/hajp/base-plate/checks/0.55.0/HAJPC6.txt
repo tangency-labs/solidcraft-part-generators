@@ -32,4 +32,5 @@ GAP       tap drill of the M1 thread M12                                        
 GAP       mass                                                                                     spec   0.44 kg  got          -           [S1 2019 US p.2921] quoted as printed; the page prints no density; never checked
 GAP       edge chamfers and countersinks                                                           spec   no size  got          -           [S1 2019 US p.2921] not drawn on the page; never checked
 GAP       material and surface                                                                     spec 1018 carbon steel or equivalent (hot rolled)  got          -           [S1 2019 US p.2921] stated as printed; never checked
-29/29 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                     spec         7  got          7           [S1 p.2921] five plain holes and two M1 taps
+30/30 passed, 4 declared gaps (GAP rows: shown, not counted)

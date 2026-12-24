@@ -46,6 +46,7 @@ note = "flange holes with counterbores 4, housing bore 1, deep groove end cover 
 [[holes]]
 codes = "ABGCB?700[23]-R-[0-9]+"
 holes = 22
+since = "0.70"
 source = "S1"
 page = "1014"
 note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, R cover (4 counterbored screw holes, and its bore that the O-ring groove splits into 2) 6, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled"
@@ -53,6 +54,7 @@ note = "flange holes with counterbores 4, housing bore 1, deep groove end cover 
 [[holes]]
 codes = "ABGCB?70(0[45]|10)-R-[0-9]+"
 holes = 23
+since = "0.70"
 source = "S1"
 page = "1014"
 note = "flange holes with counterbores 4, housing bore 1, deep groove end cover (4 counterbored screw holes and its bore) 5, R cover (4 counterbored screw holes, and the bore before the O-ring groove, the groove and the bore after it) 7, spacer 1, two collars 2, three bearings 3; the 8 blind cover screw taps in the housing faces are not modeled"

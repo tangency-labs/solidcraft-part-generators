@@ -16,4 +16,5 @@ PASS      last upright hole from the near right end (-X)   spec         7  got  
 PASS      foot holes from the back of the upright: 15      spec       yes  got        yes           [S1 2019 US p.2700] found [15.0]
 PASS      upright holes over the underside: 10             spec       yes  got        yes           [S1 2019 US p.2700] found [10.0]
 PASS      foot hole 1 from the far left end (+X)           spec         7  got     7.0000  +-0.005  [S1 2019 US p.2700] drawn in line with the upright hole
-16/16 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page             spec         2  got          2           [S1 p.2700] one round hole in each leg
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

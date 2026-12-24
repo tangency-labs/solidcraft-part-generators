@@ -60,3 +60,31 @@ note = "Spot-checked against the vector drawing (lever figure). Each scaled size
 id = 11
 verdict = "corrected"
 note = "No view shows the lever width; approximate and never checked. The list of what is not guaranteed named only PXVB and SPXVB; it now names PXVBK and SPXVBK too."
+
+[[holes]]
+codes = '(PMXRB|PMXRM|PMXPB|PMXPM|PMXSR|PXSR)\d+'
+holes = 1
+source = "S1"
+page = "1770-1771"
+note = "the bore of the lock nut on the thread; the pin in the body is not an open bore"
+
+[[holes]]
+codes = 'S?PXVB\d+-\d+'
+holes = 0
+source = "S1"
+page = "1770"
+note = "no lock nut; the pin fills the body and no hole shows"
+
+[[holes]]
+codes = 'S?PXVBK\d+-\d+'
+holes = 1
+source = "S1"
+page = "1770"
+note = "the bore of the lock nut on the thread; the pin in the body is not an open bore"
+
+[[holes]]
+codes = 'PXSPL?6'
+holes = 2
+source = "S1"
+page = "1771"
+note = "two mounting holes through the flange; screws and pins fill the other bores"

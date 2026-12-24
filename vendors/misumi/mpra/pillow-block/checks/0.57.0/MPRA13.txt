@@ -1,0 +1,30 @@
+== MPRA13
+PASS      closed bodies                                                spec      Main  got       Main           [S1 2019 US p.456]
+PASS      T free face of the flange, away from the boss                spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.456]
+PASS      L free end of the boss, from the free face of the flange     spec        26  got    26.0000  +-0.002  [S1 2019 US p.456]
+PASS      H outer circle of the flange in both faces                   spec       yes  got        yes           [S1 2019 US p.456]
+PASS      d shaft bore                                                 spec        13  got    13.0000  +-0.002  [S1 2019 US p.456]
+PASS      d shaft bore open at both ends                               spec       yes  got        yes           [S1 2019 US p.456]
+PASS      D boss from the mounting face to L1                          spec       yes  got        yes           [S1 2019 US p.456]
+PASS      housing relief diameter within its printed limits            spec      25.8  got    25.8000  +-0.1    [S1 2019 US p.456]
+PASS      housing relief from L1 to the free end                       spec       yes  got        yes           [S1 2019 US p.456]
+PASS      d1: number                                                   spec         4  got          4           [S1 2019 US p.456]
+PASS      d2: number                                                   spec         4  got          4           [S1 2019 US p.456]
+PASS      no other hole in the flange                                  spec         8  got          8           [S1 2019 US p.456]
+PASS      hole +Y: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole +Y: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole -Y: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole -Y: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole +Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole +Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      hole -Z: d1 from the counterbore floor to the mounting face  spec       yes  got        yes           [S1 2019 US p.456] place: P.C.D., or A and F
+PASS      hole -Z: d2 counterbore t deep from the free face            spec       yes  got        yes           [S1 2019 US p.456]
+PASS      volume of the nominal shape                                  spec 1.855e+04  got 18552.5498  +-1.85525 [S1 2019 US p.456] derived from the values above; mm3
+GAP       retaining rings, their grooves, graphite plugs               spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       small edge chamfers and rounds                               spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       S length of the bushing                                      spec        25  got          -           [S1 2019 US p.456] stated, not drawn: no outside diameter is printed for the bushing; never checked
+GAP       openings of the bore ends beyond the bushing                 spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       groove at the flange root                                    spec   no size  got          -           [S1 2019 US p.456] left out; never checked
+GAP       relief diameter within its limits                            spec      25.8  got          -           [S1 2019 US p.456] the middle of the printed limits, chosen; never checked
+PASS      number of holes, counted on the page                         spec         5  got          5           [S1 p.456] shaft bore and four counterbored flange holes; the bushing seat in the housing is not modeled (housing and bushing are one body)
+22/22 passed, 6 declared gaps (GAP rows: shown, not counted)
