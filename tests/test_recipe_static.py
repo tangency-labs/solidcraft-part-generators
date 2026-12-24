@@ -1,6 +1,8 @@
 """Small file-only fixtures for each recipe reference rule."""
+from collections import Counter
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from runtime.recipe_static import check, check_entries, reader_keys
@@ -51,6 +53,15 @@ class RecipeStatic(unittest.TestCase):
         self.commands[2]['params']['faces'][0]['point'][0] = 'size/2'
         self.commands[2]['params']['from'][1] = 'size'
         self.assertEqual(self.errors(), ["thread 'Tap': `faces` needs plain numbers, not ['size/2', 0, 2]", "thread 'Tap': `from` needs plain numbers, not [0, 'size', -500]"])
+
+    def test_no_generator_script_defines_a_function_twice(self):
+        """SolidCraft refuses the whole script: one name may have one function for each number of parameters."""
+        root = Path(__file__).resolve().parent.parent
+        for script in sorted(root.glob('vendors/*/*/*/**/generator.rhai')):
+            with self.subTest(script=str(script.relative_to(root))):
+                found = re.findall(r'^\s*(?:private\s+)?fn\s+(\w+)\s*\(([^)]*)\)', script.read_text(), re.M)
+                counts = Counter((name, len([a for a in args.split(',') if a.strip()])) for name, args in found)
+                self.assertEqual([key for key, n in counts.items() if n > 1], [])
 
     def test_activated_row_exists(self):
         self.commands[-1]['params']['row'] = 'missing'

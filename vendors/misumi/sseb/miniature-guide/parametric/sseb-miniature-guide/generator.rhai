@@ -14,12 +14,6 @@ fn tnum(tbl, row, col) {
     value.to_float()
 }
 fn shown(tbl, row, col) { table(tbl, row, col).to_string() }
-fn listed(name, wanted) {
-    for item in shown("lists", name, "items").split("|") {
-        if item == wanted { return true; }
-    }
-    false
-}
 fn in_list(text, wanted) {
     for item in text.split("|") {
         if item == wanted { return true; }
