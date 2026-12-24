@@ -1204,3 +1204,16 @@ Refused: every other alteration.
 | NC | configurable types only, once: one of the values of the row | p.938 |
 
 Refused: CMG3-16 and CMG4-18, which the page marks as not available; NC on the types with selectable L.
+
+## misumi.cdg.pivot-pin
+
+`<type><D>-<L>`, for example `CDG8-30`; for the types with configurable L `<type><D>-<L>[-NC<N>]`, for example `CCG15-120.3-NC3`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | L selectable CDG, CDGH, SCDG; L configurable CCG, CCGH, PCCG, PCCGH, GCCG, SCCG, SCCGH, GSCCGH | p.939 |
+| D | selectable 3, 4, 5, 6, 8, 10, 12; configurable 2, 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 25 | p.939 |
+| L | selectable: the lengths of the row; configurable: 0.1 mm steps in the range of the row, without a trailing zero | p.939 |
+| NC | configurable types only, once: 0.1 mm steps in the range of the row | p.939 |
+
+Refused: NC on the types with selectable L.
