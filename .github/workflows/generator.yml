@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0", "0.70.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.70.0: the current release
+        sc_ver: ["0.55.0", "0.57.0", "0.71.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.71.0: the current release
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -122,10 +122,10 @@ jobs:
     # QW 0.2.0 (end caps) and WE 0.1.7 follow the same two rules.
     # QH 0.2.0 does the same for the side ports of its blocks; rails have no ports and must stay the same.
     # SCS 0.2.1 corrects the mounting holes of the D13 B15 through collar in saved parts too: after a link update they are the new size.
-    name: held part rebuild (SC 0.70.0)
+    name: held part rebuild (SC 0.71.0)
     runs-on: blacksmith-2vcpu-ubuntu-2404
     env:
-      SC_VER: "0.70.0"
+      SC_VER: "0.71.0"
       QH_016: 3cdb05a69706112c06f042b646fbc11c4b687444   # main with hiwin.qh.guideway 0.1.6
       HFS_0179: 6c07785354bccd76f9edc79b6619668642376d9c   # v0.5.6, with misumi.hfs.extrusion 0.17.9
     steps:
