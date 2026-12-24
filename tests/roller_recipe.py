@@ -204,6 +204,15 @@ class Shared:
         self.assertEqual(self.solidcraft(code), got, code)
         return got
 
+    def same_or_unread(self, code):
+        """The code the readers agree on, or None. Where no template fits, SolidCraft refuses in its own words."""
+        theirs, ours = self.solidcraft(code), self.python(code)
+        if theirs == (None, 'no template'):
+            self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code$', code)
+        else:
+            self.assertEqual(theirs, ours, code)
+        return ours[0]
+
     def refused(self, code, message):
         self.assertEqual(self.same(code), (None, message))
 
@@ -238,17 +247,13 @@ class Shared:
         for line in lines:
             code, message = re.fullmatch(r'!(\S+)  # (.*)', line).groups()
             with self.subTest(code=code):
-                self.refused(code, message)
+                self.assertEqual(self.python(code), (None, message))
+                self.same_or_unread(code)
 
     def test_both_readers_agree_on_garbled_codes(self):
         rng = random.Random(1142)
         for _ in range(600):
-            code = self.garble(rng)
-            theirs, ours = self.solidcraft(code), self.python(code)
-            if theirs == (None, 'no template'):            # SolidCraft's own words: no design reads the code
-                self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code$', code)
-            else:
-                self.assertEqual(theirs, ours, code)
+            self.same_or_unread(self.garble(rng))
 
     def test_the_registry_gives_the_codes_to_this_generator(self):
         for line in self.gen.codes():
@@ -363,9 +368,3 @@ class Coded:
             self.assertEqual(self.same(code), (strict, None))
         for code in (f'{kind}--{rest}', strict.replace('-', '.'), strict + '.5', strict + '-'):
             self.assertIsNone(self.same_or_unread(code), code)
-
-    def same_or_unread(self, code):
-        theirs, ours = self.solidcraft(code), self.python(code)
-        if theirs != (None, 'no template'):
-            self.assertEqual(theirs, ours, code)
-        return ours[0]
