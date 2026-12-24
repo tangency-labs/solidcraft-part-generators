@@ -1,0 +1,41 @@
+# MISUMI C-BSW and C-BUN square support units, 2019 US pp.804-805: every offered code, and what is refused.
+C-BSW6
+C-BSW8S
+C-BSW8
+C-BSW10S
+C-BSW10
+C-BSW12
+C-BSW15S
+C-BSW15
+C-BSW20
+C-BSW6-SET
+C-BSW10S-SET
+C-BSW10-SET
+C-BSW12-SET
+C-BSW15S-SET
+C-BSW15-SET
+C-BSW20-SET
+C-BUN6
+C-BUN8
+C-BUN10
+C-BUN12
+C-BUN15
+C-BUN20
+!C-BSW8-SET  # C-BSW8-SET: not made here: the SET table pairs it with C-BUN6, whose bore axis is 13 mm above the base, not 17 mm (2019 US catalog pp.804-805); C-BSW8 and C-BUN8 (17 mm) can be inserted one by one; ask MISUMI about the SET
+!C-BSW8S-SET  # C-BSW8S-SET: not made here: the SET table pairs it with C-BUN6, whose bore axis is 13 mm above the base, not 17 mm (2019 US catalog pp.804-805); C-BSW8S and C-BUN8 (17 mm) can be inserted one by one; ask MISUMI about the SET
+!C-BSW6S  # C-BSW6S: did you mean C-BSW6?
+!C-BSW08  # C-BSW08: did you mean C-BSW8?
+!C-BSW7  # C-BSW7: No. 7 is not listed for C-BSW; listed: 6, 8S, 8, 10S, 10, 12, 15S, 15, 20 (2019 US catalog p.804)
+!C-BSW20S  # C-BSW20S: did you mean C-BSW20?
+!C-BSW25  # C-BSW25: No. 25 is not listed for C-BSW; listed: 6, 8S, 8, 10S, 10, 12, 15S, 15, 20 (2019 US catalog p.804)
+!C-BSW010-SET  # C-BSW010-SET: did you mean C-BSW10-SET?
+!C-BSW08-SET  # C-BSW08-SET: No. 08 is not listed for C-BSW; listed: 6, 8S, 8, 10S, 10, 12, 15S, 15, 20 (2019 US catalog p.804)
+!C-BSW10-SET-X  # `C-BSW10-SET-X` is not a MISUMI C-BSW and C-BUN square support units ordering code
+!C-BSW10SET  # C-BSW10SET: did you mean C-BSW10-SET?
+!C-BSW10X  # `C-BSW10X` is not a MISUMI C-BSW and C-BUN square support units ordering code
+!C-BUN8S  # C-BUN8S: did you mean C-BUN8?
+!C-BUN10S  # C-BUN10S: did you mean C-BUN10?
+!C-BUN25  # C-BUN25: No. 25 is not listed for C-BUN; listed: 6, 8, 10, 12, 15, 20 (2019 US catalog p.805)
+!C-BUN10-SET  # C-BUN10-SET: only C-BSW is sold as a -SET (2019 US catalog p.805)
+!CBSW10  # CBSW10: did you mean C-BSW10?
+!CBUN6  # CBUN6: did you mean C-BUN6?

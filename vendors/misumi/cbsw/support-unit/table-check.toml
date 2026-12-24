@@ -1,0 +1,397 @@
+# pp.804-805. Merged cells are read by their painted lines.
+
+[[table]]
+csv = "data/fixed.csv"
+source = "S1"
+page = 804
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10S|15S|8S|10|12|15|20|6|8)'
+key_header = "No."
+region = [40, 276, 545, 395]
+header_y = [377, 378]
+body_y = [278, 360]
+key_x = [96, 112]
+shared_distance = 200
+body_x = [160, 545]
+merged_columns = ["d", "L", "L1", "L2", "L3", "B", "H", "h", "B1", "H1", "P", "d1", "d2", "ell", "M", "T", "seal"]
+[table.header_x]
+d = [167.1, 176.1]
+L = [187, 196]
+L1 = [206, 215]
+L2 = [225.8, 234.8]
+L3 = [245.6, 254.6]
+B = [266, 275]
+H = [285.8, 294.8]
+h = [305.7, 314.7]
+B1 = [324.5, 333.5]
+H1 = [344.3, 353.3]
+P = [365.1, 374.1]
+d1 = [384.1, 393.1]
+d2 = [403.9, 412.9]
+ell = [424.7, 433.7]
+M = [447, 456]
+T = [480, 489]
+seal = [502.1, 511.1]
+[table.columns]
+d = "d"
+L = "L"
+L1 = "L1"
+L2 = "L2"
+L3 = "L3"
+B = "B"
+H = "H"
+h = "h"
+B1 = "B1"
+H1 = "H1"
+P = "P"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+M = "M"
+T = "T"
+seal = "seal"
+[table.rules.d2]
+empty_dash = "Š"
+[table.rules.ell]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/support.csv"
+source = "S1"
+page = 805
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(10|12|15|20|6|8)'
+key_header = "No."
+region = [608, 296, 1110, 375]
+header_y = [361, 363]
+body_y = [298, 350]
+key_x = [660, 676]
+shared_distance = 200
+body_x = [685, 1110]
+merged_columns = ["d", "L", "B", "H", "h", "B1", "H1", "P", "V", "d1", "d2", "ell", "bearing", "ring"]
+[table.header_x]
+d = [690.5, 699.5]
+L = [716, 725]
+B = [741.2, 750.2]
+H = [766.6, 775.6]
+h = [792.1, 801.1]
+B1 = [815.9, 824.9]
+H1 = [841.4, 850.4]
+P = [868.3, 877.3]
+V = [893.7, 902.7]
+d1 = [917.7, 926.7]
+d2 = [943.2, 952.2]
+ell = [970.8, 979.8]
+bearing = [1004.2, 1013.2]
+ring = [1055.3, 1064.3]
+[table.columns]
+d = "d"
+L = "L"
+B = "B"
+H = "H"
+h = "h"
+B1 = "B1"
+H1 = "H1"
+P = "P"
+V = "V"
+d1 = "d1"
+d2 = "d2"
+ell = "ell"
+bearing = "bearing"
+ring = "ring"
+[table.rules.d2]
+empty_dash = "Š"
+[table.rules.ell]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/sets.csv"
+source = "S1"
+page = 805
+pdf_page = 1
+key_template = "C-BSW{key}-SET"
+row_pattern = '(C-BSW[0-9]+S?-SET)'
+key_header = "SET"
+region = [845, 35, 1010, 160]
+header_y = [150, 153]
+header_bands = { "SET" = [155, 158] }
+body_y = [36, 140]
+key_x = [850, 870]
+[table.header_x]
+support = [964, 970]
+[table.columns]
+support = "support"
+[table.value_templates]
+support = "C-BSW{key}C-BUN{support}"
+
+[[unchecked]]
+csv = "data/fixed.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/fixed.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fixed.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fixed.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/support.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/support.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/support.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/support.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "key"
+reason = "the row name, the printed No."
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/sets.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "typed from the type tables; pinned in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "series"
+reason = "typed from the type tables; pinned in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "typed from the type tables; pinned in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut_material"
+reason = "typed from the type tables; pinned in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "typed from the type tables; pinned in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "key"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "figure"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "direction"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "use"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "name"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "points"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "meaning"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "bearing_w"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "bearing_d"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "seal_w"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "seal_d"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cover_d"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cover_w"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "cover_bore"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "nut_w"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "nut_d"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-support.csv"
+column = "key"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled-support.csv"
+column = "bearing_w"
+reason = "scaled from data/drawn.csv; computed again in tests/test_misumi_cbsw.py"
+
+[[unchecked]]
+csv = "data/scaled-support.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-support.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled-support.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "key"
+reason = "chosen, not printed"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "value"
+reason = "chosen, not printed"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "meaning"
+reason = "chosen, not printed"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
