@@ -1,0 +1,65 @@
+format = "solidcraft-generator/2"
+id = "klka-arm"
+name = "MISUMI bar clamps for posts, arm type (KLKA, MKA, ALKA, SLKA)"
+license = "CC0-1.0"
+model = "arm.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["KLKA", "MKA", "ALKA", "SLKA"] }
+d_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}\-{length_code}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for when the hyphen is missing
+pattern = '{part_type}{joined}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.2274"
+status = "needs_review"
+note = "Printed D, P, D1, A, B, E, H, M, d, d1, Z, S and W; the groove at the shoulder is scaled from the drawing"

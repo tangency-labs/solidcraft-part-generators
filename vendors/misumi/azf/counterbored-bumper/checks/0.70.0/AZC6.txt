@@ -1,0 +1,19 @@
+== AZC6
+PASS      one closed body                                    spec         1  got          1           [S1 2019 US p.2580]
+PASS      starts at x = 0                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.2580]
+PASS      coaxial cylinder walls                             spec         3  got          3           [S1 2019 US p.2580]
+PASS      flat faces across the axis: two ends and one step  spec         3  got          3           [S1 2019 US p.2580]
+PASS      circular edges, all of them sharp corners          spec         6  got          6           [S1 2019 US p.2580] every edge is drawn sharp; an edge break would add edges
+PASS      L total length                                     spec        10  got    10.0000  +-0.002  [S1 2019 US p.2580] end face to end face; no tolerance printed
+PASS      h flange diameter, at x = 0                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.2580] outside of the flange; no tolerance printed
+PASS      h flange diameter, across Y                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.2580] outside of the flange; no tolerance printed
+PASS      h flange diameter, across Z                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.2580] outside of the flange; no tolerance printed
+PASS      D sleeve diameter, at x = L                        spec         9  got     9.0000  +-0.002  [S1 2019 US p.2580] outside of the sleeve; printed limits 8.8 to 9 mm, drawn at the nominal value
+PASS      d bore, flange end                                 spec       6.6  got     6.6000  +-0.002  [S1 2019 US p.2580] one bore over the whole length; no tolerance printed
+PASS      d bore, sleeve end                                 spec       6.6  got     6.6000  +-0.002  [S1 2019 US p.2580] one bore over the whole length; no tolerance printed
+PASS      T flange thickness, from x = 0                     spec         2  got     2.0000  +-0.002  [S1 2019 US p.2580] end face to the far face of the flange; no tolerance printed
+PASS      H sleeve length without the flange                 spec         8  got     8.0000  +-0.002  [S1 2019 US p.2580] far face of the flange to the other end; printed limits 8 to 8.2 mm, drawn at the nominal value
+PASS      volume of the nominal shape                        spec       393  got   393.0132  +-0.00393013 [S1 2019 US p.2580] derived from the printed values; mm3
+GAP       surface roughness 25 and 6.3                       spec   printed  got          -           [S1 2019 US p.2580] not geometry; never checked
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.2580] one plain bore through the flanged collar
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

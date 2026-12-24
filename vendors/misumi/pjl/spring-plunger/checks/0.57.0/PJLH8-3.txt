@@ -10,4 +10,5 @@ PASS      x of the pin nose at the near end                             spec    
 PASS      x of the far end                                              spec        28  got    28.0000  +-0.005  [S1 2019 US p.1760-1761] faces +1 X
 PASS      x of the near face of the body at S                           spec         3  got     3.0000  +-0.005  [S1 2019 US p.1760-1761] faces -1 X
 GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-10/10 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         0  got          0           [S1 p.1760-1761] no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted
+11/11 passed, 1 declared gap (GAP rows: shown, not counted)

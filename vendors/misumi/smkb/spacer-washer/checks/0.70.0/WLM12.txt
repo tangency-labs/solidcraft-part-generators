@@ -1,0 +1,19 @@
+== WLM12
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2320]
+PASS      from X                                              spec    -22.95  got   -22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to X                                                spec     22.95  got    22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Y                                              spec    -22.95  got   -22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      to Y                                                spec     22.95  got    22.9500  +-0.005  [S1 2019 US p.2320]
+PASS      from Z                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2320]
+PASS      to Z                                                spec         5  got     5.0000  +-0.005  [S1 2019 US p.2320]
+PASS      D, D1 and the slot ends (K along Y)                 spec       yes  got        yes           [S1 2019 US p.2320] printed r7.1 at (0, -8); r7.1 at (0, 8); r22.95 at (0, 0); found r7.1 at (0, -8); r7.1 at (0, 8); r22.95 at (0, 0)
+PASS      slot walls W apart, across X                        spec       yes  got        yes           [S1 2019 US p.2320] printed -7.1; 7.1; found -7.1; 7.1
+PASS      no flat wall across Y                               spec       yes  got        yes           [S1 2019 US p.2320] printed none; found none
+PASS      faces across the axis (0, T and the pilot end)      spec       yes  got        yes           [S1 2019 US p.2320] printed 0; 5; found 0; 5
+PASS      C0.5 on D, back face, radial leg                    spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, back face, axial leg                     spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, radial leg              spec       yes  got        yes           [S1 2019 US p.2320]
+PASS      C0.5 on D, front face of D, axial leg               spec       yes  got        yes           [S1 2019 US p.2320]
+GAP       surface roughness, material, finish and tolerances  spec   printed  got          -           [S1 2019 US p.2320] not geometry; never checked
+PASS      number of holes, counted on the page                spec         0  got          0           [S1 p.2320] the only opening is an elongated slot
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

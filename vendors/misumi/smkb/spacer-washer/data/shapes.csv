@@ -1,0 +1,6 @@
+key,feature,holes,rule,source,page,status
+A,open slot,0,(D-V)/2>=3,S1,2320,labelled
+B,"hole and one flat",1,"X>=V/2+2, X<=D/2-1",S1,2320,labelled
+C,"hole and two flats",1,"X>=V+4, X<=D-2",S1,2320,labelled
+D,two holes,2,"X>=V+2, V<=D/2-4, X<=D-V-3",S1,2320,labelled
+E,one offset hole,1,"V<=D/2-4, X<=(D-V)/2-1.5",S1,2320,labelled

@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "cltbd-slotted"
+name = "MISUMI side mounting bracket with slotted holes for stands (CLNB, CLNM, CLNA, CLNS)"
+license = "CC0-1.0"
+model = "cltbd-slotted.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CLNB", "CLNM", "CLNA", "CLNS"] }
+d_code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+unlisted_type = { type = "choice", values = ["CLNNM", "CLNAM", "CLNBM"] }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[[template]]    # a type the page does not print: refused, with the nearest type
+pattern = '{unlisted_type}{d_code}'
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.2250"
+status = "needs_review"
+note = "Printed A, B, L, T, D, F, G, K, J, h, H, E, d, d1, Z, MA, W and C1"

@@ -1,0 +1,5 @@
+key,width,leg,foot_t,hole_d,foot_at,upright_at,upright_1,upright_2,upright_3,last_to_end,foot_1,foot_2,foot_3,source,page,status
+HBLSS5,14,20,3,5.5,15,10,7,,,7,7,,,S1,2700,labelled
+HBLSD5,34,20,3,5.5,15,10,7,27,,7,7,27,,S1,2700,labelled
+HBLST5,54,20,3,5.5,15,10,7,27,47,7,7,27,47,S1,2700,labelled
+HBLST5-P,54,20,3,5.5,10,10,22,42,,12,,,,S1,2700,labelled

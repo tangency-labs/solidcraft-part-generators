@@ -11,4 +11,5 @@ PASS      M thread cylinder                                                     
 PASS      no relieved shank: the thread reaches the head (x)                                     spec            got          -  +-0.005  [S1 2019 US p.2400] thread length equal to L
 PASS      no hex socket                                                                          spec         0  got          0           [S1 2019 US p.2400] none drawn on FRNCS
 GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2400] drawn without a number; never checked
-11/11 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                   spec         0  got          0           [S1 p.2400-2401] solid captive screws; only hex head sockets, which are not holes
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

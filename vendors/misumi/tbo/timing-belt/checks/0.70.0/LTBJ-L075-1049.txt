@@ -1,0 +1,11 @@
+== LTBJ-L075-1049
+PASS      one closed belt body                              spec         1  got          1           [S1 2019 US p.1444]
+PASS      length starts at x = 0                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      thickness starts at y = 0                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      width starts at z = 0                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1444]
+PASS      overall length, teeth x pitch (X)                 spec      9992  got  9991.7250  +-0.005  [S1 2019 US p.1444] 1049 teeth x 9.525; straight strip
+PASS      H total thickness (Y)                             spec       3.6  got     3.6000  +-0.005  [S1 2019 US p.1444]
+PASS      belt width (Z)                                    spec      19.1  got    19.1000  +-0.005  [S1 2019 US p.1444]
+GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1444] appearance, approximate; never checked
+PASS      number of holes, counted on the page              spec         0  got          0           [S1 p.1444-1445] open end or joined toothed belt, no holes
+8/8 passed, 1 declared gap (GAP rows: shown, not counted)

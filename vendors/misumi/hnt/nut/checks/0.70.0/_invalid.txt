@@ -70,3 +70,14 @@ PACK-HNTPV6-6	`PACK-HNTPV6-6` is not a MISUMI HNST stoppers ordering code
 PACK-HNTP5	not sold on MISUMI US (2019 US catalog)
 HNTP66	HNTP66: did you mean HNTP6-6?
 PACKHNTP6-6	PACKHNTP6-6: did you mean PACK-HNTP6-6?
+HNTAP6	not sold on MISUMI US (2019 US catalog)
+HNTR6	not sold on MISUMI US (2019 US catalog)
+HNTAP6-8	not sold on MISUMI US (2019 US catalog)
+SHNTAP6-2	not sold on MISUMI US (2019 US catalog)
+HNTAJ6-8	not sold on MISUMI US (2019 US catalog)
+HNTRZ6-5	not sold on MISUMI US (2019 US catalog)
+HNTRP6-5	not sold on MISUMI US (2019 US catalog)
+HNTR6-8	not sold on MISUMI US (2019 US catalog)
+HNTAP66	HNTAP66: did you mean HNTAP6-6?
+HNTR64	HNTR64: did you mean HNTR6-4?
+PACKHNTAJ6-6	PACKHNTAJ6-6: did you mean PACK-HNTAJ6-6?

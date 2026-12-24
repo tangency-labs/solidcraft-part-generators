@@ -1,0 +1,66 @@
+== HAJPD5
+PASS      closed bodies                                                                              spec     Plate  got      Plate           [S1 2019 US p.2921]
+PASS      A left to right                                                                            spec       184  got   184.0000  +-0.002  [S1 2019 US p.2921]
+PASS      A starts at 0                                                                              spec         0  got     0.0000  +-0.002  [S1 2019 US p.2921]
+PASS      B bottom to top                                                                            spec        50  got    50.0000  +-0.002  [S1 2019 US p.2921]
+PASS      B starts at 0                                                                              spec         0  got     0.0000  +-0.002  [S1 2019 US p.2921]
+PASS      T thickness                                                                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.2921]
+PASS      T starts at 0                                                                              spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2921]
+PASS      flat side faces                                                                            spec         6  got          6           [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the bottom edge: thread                        spec        M6  got         M6           [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the bottom edge: thread from the lower face    spec -8.882e-16  got     0.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the bottom edge: thread to the drawn face      spec         6  got     6.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the bottom edge: its hole goes through         spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the top edge: thread                           spec        M6  got         M6           [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the top edge: thread from the lower face       spec -8.882e-16  got     0.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the top edge: thread to the drawn face         spec         6  got     6.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, -L5/2, L7 from the center line and the top edge: its hole goes through            spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the bottom edge: thread                        spec        M6  got         M6           [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the bottom edge: thread from the lower face    spec -8.882e-16  got     0.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the bottom edge: thread to the drawn face      spec         6  got     6.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the bottom edge: its hole goes through         spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the top edge: thread                           spec        M6  got         M6           [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the top edge: thread from the lower face       spec -8.882e-16  got     0.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the top edge: thread to the drawn face         spec         6  got     6.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M1 hole, +L5/2, L7 from the center line and the top edge: its hole goes through            spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      M12 hole, center, L9 from the center line and the bottom edge: thread                      spec       M12  got        M12           [S1 2019 US p.2921]
+PASS      M12 hole, center, L9 from the center line and the bottom edge: thread from the lower face  spec -8.882e-16  got     0.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M12 hole, center, L9 from the center line and the bottom edge: thread to the drawn face    spec         6  got     6.0000  +-0.01   [S1 2019 US p.2921]
+PASS      M12 hole, center, L9 from the center line and the bottom edge: its hole goes through       spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      straight edges of the outline                                                              spec         6  got          6           [S1 2019 US p.2921]
+PASS      L6 length of the top edge                                                                  spec       112  got   112.0000  +-0.002  [S1 2019 US p.2921]
+PASS      top edge centered                                                                          spec       yes  got        yes           [S1 2019 US p.2921] drawn symmetric, not dimensioned
+PASS      L1 length of the bottom edge                                                               spec       154  got   154.0000  +-0.002  [S1 2019 US p.2921]
+PASS      bottom edge centered                                                                       spec       yes  got        yes           [S1 2019 US p.2921] drawn symmetric, not dimensioned
+PASS      L2 short slanted edge, left end, tip to the bottom edge                                    spec        20  got    20.0000  +-0.002  [S1 2019 US p.2921]
+PASS      long slanted edge, left end, tip to the top edge                                           spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      d holes, left end                                                                          spec         2  got          2           [S1 2019 US p.2921]
+PASS      L3 tip to the lower d hole, along the slanted edge, left end                               spec        10  got    10.0000  +-0.002  [S1 2019 US p.2921]
+PASS      L4 between the d holes, parallel to the slanted edge, left end                             spec        40  got    40.0000  +-0.002  [S1 2019 US p.2921]
+PASS      L3 upper d hole to the top edge, on the line of the holes, left end                        spec        10  got    10.0000  +-0.002  [S1 2019 US p.2921]
+GAP       distance of the d holes from the slanted edge, left end                                    spec   no size  got      8.723           [S1 2019 US p.2921] not printed; follows from L3 + L4 + L3; never checked
+PASS      D lower d hole, left end                                                                   spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2921]
+PASS      D lower d hole, left end: from z = -8.88178e-16 to 6                                       spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      D upper d hole, left end                                                                   spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2921]
+PASS      D upper d hole, left end: from z = -8.88178e-16 to 6                                       spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      L2 short slanted edge, right end, tip to the bottom edge                                   spec        20  got    20.0000  +-0.002  [S1 2019 US p.2921]
+PASS      long slanted edge, right end, tip to the top edge                                          spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      d holes, right end                                                                         spec         2  got          2           [S1 2019 US p.2921]
+PASS      L3 tip to the lower d hole, along the slanted edge, right end                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.2921]
+PASS      L4 between the d holes, parallel to the slanted edge, right end                            spec        40  got    40.0000  +-0.002  [S1 2019 US p.2921]
+PASS      L3 upper d hole to the top edge, on the line of the holes, right end                       spec        10  got    10.0000  +-0.002  [S1 2019 US p.2921]
+GAP       distance of the d holes from the slanted edge, right end                                   spec   no size  got      8.723           [S1 2019 US p.2921] not printed; follows from L3 + L4 + L3; never checked
+PASS      D lower d hole, right end                                                                  spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2921]
+PASS      D lower d hole, right end: from z = -8.88178e-16 to 6                                      spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      D upper d hole, right end                                                                  spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2921]
+PASS      D upper d hole, right end: from z = -8.88178e-16 to 6                                      spec       yes  got        yes           [S1 2019 US p.2921]
+PASS      round walls in the plate                                                                   spec         9  got          9           [S1 2019 US p.2921] no hole that the page does not show
+PASS      threads in the plate                                                                       spec         5  got          5           [S1 2019 US p.2921]
+PASS      volume of the nominal shape                                                                spec 4.454e+04  got 44535.1084  +-4.45351 [S1 2019 US p.2921] from the values above and the measured tap drills; mm3
+GAP       tap drill of the M1 thread M6                                                              spec   no size  got       5.00           [S1 2019 US p.2921] not printed on this page, nor is the pitch; never checked
+GAP       tap drill of the M12 thread M12                                                            spec   no size  got      10.20           [S1 2019 US p.2921] not printed on this page, nor is the pitch; never checked
+GAP       mass                                                                                       spec   0.53 kg  got          -           [S1 2019 US p.2921] quoted as printed; the page prints no density; never checked
+GAP       edge chamfers and countersinks                                                             spec   no size  got          -           [S1 2019 US p.2921] not drawn on the page; never checked
+GAP       material and surface                                                                       spec 1018 carbon steel or equivalent (hot rolled)  got          -           [S1 2019 US p.2921] stated as printed; never checked
+PASS      number of holes, counted on the page                                                       spec         9  got          9           [S1 p.2921] four d holes, four M1 taps and the M12 tap
+57/57 passed, 7 declared gaps (GAP rows: shown, not counted)

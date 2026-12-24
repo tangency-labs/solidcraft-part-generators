@@ -1,0 +1,4 @@
+# Generators from before the hole count ([[holes]] in review.toml, runtime/holes.py). This list only gets shorter: a new generator is
+# never added, and tools/lint asks for the line to be removed once the counts are there.
+exempt = [
+]

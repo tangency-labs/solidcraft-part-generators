@@ -1,0 +1,6 @@
+key,feature,from,to,p6_upper,p6_lower,m6_upper,m6_lower,h7_upper,h7_lower,source,page,status
+D5-6,outside,5,6,0.020,0.012,0.012,0.004,0,-0.012,S1,1681,published
+D7-10,outside,7,10,0.024,0.015,0.015,0.006,0,-0.015,S1,1681,published
+D11-18,outside,11,18,0.029,0.018,0.018,0.007,0,-0.018,S1,1681,published
+D19-30,outside,19,30,0.035,0.022,0.021,0.008,0,-0.021,S1,1681,published
+D31-35,outside,31,35,0.042,0.026,0.025,0.009,0,-0.025,S1,1681,published

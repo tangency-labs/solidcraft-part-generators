@@ -1,0 +1,3 @@
+key,plate,thick,corner_r,core_w,neck_h,wing_w,wing_z,wing_h,gap,wing_len,hole_end,thread,source,page,status
+5,20,5,1,5.3,5,9,2,1.5,3,12,6,M4,S1,2703,labelled
+6,30,5,1,7.4,2,15,2,3,5,20,10,M6,S2,2750,labelled

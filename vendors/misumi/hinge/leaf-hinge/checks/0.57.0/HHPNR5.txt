@@ -70,4 +70,5 @@ PASS      Free half: radius of the front edge along its outer side (R1)  spec   
 PASS      Free half: volume                                              spec      3331  got  3331.0468  +-3.33105 [S1 2019 US p.2941] of all printed and drawn dimensions together, mm3
 GAP       clearance between pin and bore, bushings                       spec         -  got          -           [S1 2019 US p.2941] not printed; drawn without a gap
 GAP       mass and allowable load                                        spec         -  got          -           [S1 2019 US p.2941] no density is printed; stated as printed, never checked
-69/69 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                           spec         5  got          5           [S1 p.2941] two countersunk screw holes in each leaf plus the pin socket bore of one knuckle; the pin is one solid with the other half
+70/70 passed, 2 declared gaps (GAP rows: shown, not counted)

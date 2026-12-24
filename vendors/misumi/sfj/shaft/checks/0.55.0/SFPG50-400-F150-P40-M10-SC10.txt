@@ -30,4 +30,5 @@ PASS      SC positive Z individual axial length l1  spec        20  got    20.00
 PASS      SC negative Z individual axial length l1  spec        20  got    20.0000  +-0.002  [S1248 p.248 wrench flats table] Each flat face area divided by chord width; W measured separately.
 PASS      SC axial position                         spec        10  got    10.0000  +-0.002  [S1248 p.248]
 PASS      nominal tapped shaft volume               spec  9.69e+05  got 968973.9167  +-0.968974 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
-22/22 passed, 9 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page      spec         1  got          -           [S1248 p.248] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 10 declared gaps (GAP rows: shown, not counted)

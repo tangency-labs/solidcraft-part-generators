@@ -1,18 +1,19 @@
 == FWS-D30-V10-T5-KC
-PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2310]
-PASS      from X                             spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2310]
-PASS      to X                               spec        15  got    15.0000  +-0.005  [S1 2019 US p.2310]
-PASS      from Y                             spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2310]
-PASS      to Y                               spec        15  got    15.0000  +-0.005  [S1 2019 US p.2310]
-PASS      from Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2310]
-PASS      to Z                               spec         5  got     5.0000  +-0.005  [S1 2019 US p.2310]
-PASS      volume of the nominal shape        spec      3110  got  3110.4520  +-0.0311045 [S1 2019 US p.2310] derived from the code's sizes; mm3
-PASS      outer diameter on the top face     spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      hole on the top face               spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      outer diameter on the bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      hole on the bottom face            spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      keyway corner at the hole, -X      spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      keyway floor at V/2+t, -X          spec       yes  got        yes           [S1 2019 US p.2310] toward +Y by convention
-PASS      keyway corner at the hole, +X      spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      keyway floor at V/2+t, +X          spec       yes  got        yes           [S1 2019 US p.2310] toward +Y by convention
-16/16 passed
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2310]
+PASS      from X                                spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to X                                  spec        15  got    15.0000  +-0.005  [S1 2019 US p.2310]
+PASS      from Y                                spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Y                                  spec        15  got    15.0000  +-0.005  [S1 2019 US p.2310]
+PASS      from Z                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Z                                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2310]
+PASS      volume of the nominal shape           spec      3110  got  3110.4520  +-0.0311045 [S1 2019 US p.2310] derived from the code's sizes; mm3
+PASS      outer diameter on the top face        spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the top face                  spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      outer diameter on the bottom face     spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the bottom face               spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      keyway corner at the hole, -X         spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      keyway floor at V/2+t, -X             spec       yes  got        yes           [S1 2019 US p.2310] toward +Y by convention
+PASS      keyway corner at the hole, +X         spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      keyway floor at V/2+t, +X             spec       yes  got        yes           [S1 2019 US p.2310] toward +Y by convention
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.2310] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

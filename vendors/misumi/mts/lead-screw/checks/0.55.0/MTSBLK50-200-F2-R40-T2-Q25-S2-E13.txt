@@ -24,4 +24,5 @@ PASS      part number                                  spec MTSBLK50-200-F2-R40-
 PASS      hand, pitch and extent of the thread         spec D 50 mm, pitch 8 mm, left-hand from x = 2 to 196 mm  got D 50 mm, pitch 8 mm, left-hand from x = 2 to 196 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
 GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
 GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page         spec         0  got          -           [S1 p.826-827] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -44,34 +44,34 @@ Sources hash: `sha256:6ec2b4d10734b36970821bf7f16eaa936e087575cdd1ff0d247c53e61c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 513 of 513 dimension rows match, over 23 codes.
+   - SolidCraft 0.70.0: 536 of 536 dimension rows match, over 23 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CPDW19-4-8` | - | 23/23 | `checks/0.69.1/CPDW19-4-8.txt` |
-   | `CPDW25-6-12` | - | 23/23 | `checks/0.69.1/CPDW25-6-12.txt` |
-   | `CPDW32-8-15` | - | 23/23 | `checks/0.69.1/CPDW32-8-15.txt` |
-   | `CPDW40-8-20` | - | 23/23 | `checks/0.69.1/CPDW40-8-20.txt` |
-   | `CPDW50-14-25` | - | 23/23 | `checks/0.69.1/CPDW50-14-25.txt` |
-   | `CPDT19-4-8` | - | 22/22 | `checks/0.69.1/CPDT19-4-8.txt` |
-   | `CPDT25-6-12` | - | 22/22 | `checks/0.69.1/CPDT25-6-12.txt` |
-   | `CPDT32-8-15` | - | 22/22 | `checks/0.69.1/CPDT32-8-15.txt` |
-   | `CPDT40-8-20` | - | 22/22 | `checks/0.69.1/CPDT40-8-20.txt` |
-   | `CPDT50-14-25` | - | 22/22 | `checks/0.69.1/CPDT50-14-25.txt` |
-   | `CPDD32-6-10` | - | 22/22 | `checks/0.69.1/CPDD32-6-10.txt` |
-   | `CPDD40-8-14` | - | 22/22 | `checks/0.69.1/CPDD40-8-14.txt` |
-   | `CPDD50-12-20` | - | 22/22 | `checks/0.69.1/CPDD50-12-20.txt` |
-   | `CPDD63-15-25` | - | 22/22 | `checks/0.69.1/CPDD63-15-25.txt` |
-   | `CPDS32-6-10` | - | 22/22 | `checks/0.69.1/CPDS32-6-10.txt` |
-   | `CPDS40-8-14` | - | 22/22 | `checks/0.69.1/CPDS40-8-14.txt` |
-   | `CPDS50-12-20` | - | 22/22 | `checks/0.69.1/CPDS50-12-20.txt` |
-   | `CPDS63-15-25` | - | 22/22 | `checks/0.69.1/CPDS63-15-25.txt` |
-   | `CPDW40-12-14` | - | 23/23 | `checks/0.69.1/CPDW40-12-14.txt` |
-   | `CPDW40-LDC8.5-RDC19.5` | - | 23/23 | `checks/0.69.1/CPDW40-LDC8.5-RDC19.5.txt` |
-   | `CPDT25-6.35-8` | - | 22/22 | `checks/0.69.1/CPDT25-6.35-8.txt` |
-   | `CPDD40-LDC8-14` | - | 22/22 | `checks/0.69.1/CPDD40-LDC8-14.txt` |
-   | `CPDS32-LDC7.5-10` | - | 22/22 | `checks/0.69.1/CPDS32-LDC7.5-10.txt` |
+   | `CPDW19-4-8` | - | 24/24 | `checks/0.70.0/CPDW19-4-8.txt` |
+   | `CPDW25-6-12` | - | 24/24 | `checks/0.70.0/CPDW25-6-12.txt` |
+   | `CPDW32-8-15` | - | 24/24 | `checks/0.70.0/CPDW32-8-15.txt` |
+   | `CPDW40-8-20` | - | 24/24 | `checks/0.70.0/CPDW40-8-20.txt` |
+   | `CPDW50-14-25` | - | 24/24 | `checks/0.70.0/CPDW50-14-25.txt` |
+   | `CPDT19-4-8` | - | 23/23 | `checks/0.70.0/CPDT19-4-8.txt` |
+   | `CPDT25-6-12` | - | 23/23 | `checks/0.70.0/CPDT25-6-12.txt` |
+   | `CPDT32-8-15` | - | 23/23 | `checks/0.70.0/CPDT32-8-15.txt` |
+   | `CPDT40-8-20` | - | 23/23 | `checks/0.70.0/CPDT40-8-20.txt` |
+   | `CPDT50-14-25` | - | 23/23 | `checks/0.70.0/CPDT50-14-25.txt` |
+   | `CPDD32-6-10` | - | 23/23 | `checks/0.70.0/CPDD32-6-10.txt` |
+   | `CPDD40-8-14` | - | 23/23 | `checks/0.70.0/CPDD40-8-14.txt` |
+   | `CPDD50-12-20` | - | 23/23 | `checks/0.70.0/CPDD50-12-20.txt` |
+   | `CPDD63-15-25` | - | 23/23 | `checks/0.70.0/CPDD63-15-25.txt` |
+   | `CPDS32-6-10` | - | 23/23 | `checks/0.70.0/CPDS32-6-10.txt` |
+   | `CPDS40-8-14` | - | 23/23 | `checks/0.70.0/CPDS40-8-14.txt` |
+   | `CPDS50-12-20` | - | 23/23 | `checks/0.70.0/CPDS50-12-20.txt` |
+   | `CPDS63-15-25` | - | 23/23 | `checks/0.70.0/CPDS63-15-25.txt` |
+   | `CPDW40-12-14` | - | 24/24 | `checks/0.70.0/CPDW40-12-14.txt` |
+   | `CPDW40-LDC8.5-RDC19.5` | - | 24/24 | `checks/0.70.0/CPDW40-LDC8.5-RDC19.5.txt` |
+   | `CPDT25-6.35-8` | - | 23/23 | `checks/0.70.0/CPDT25-6.35-8.txt` |
+   | `CPDD40-LDC8-14` | - | 23/23 | `checks/0.70.0/CPDD40-LDC8-14.txt` |
+   | `CPDS32-LDC7.5-10` | - | 23/23 | `checks/0.70.0/CPDS32-LDC7.5-10.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 

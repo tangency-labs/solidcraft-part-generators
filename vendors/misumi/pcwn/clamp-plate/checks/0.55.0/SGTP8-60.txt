@@ -1,0 +1,40 @@
+== SGTP8-60
+PASS      closed bodies                                                              spec         2  got          2           [S1 2019 US p.1720]
+PASS      hexagon socket flats                                                       spec         6  got          6           [S1 2019 US p.1720]
+PASS      socket opens at the tool end, with a flat floor                            spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      B1 socket across flats                                                     spec         4  got     4.0000  +-0.002  [S1 2019 US p.1720]
+GAP       socket depth                                                               spec       4.7  got     4.7000           [S1 2019 US p.1720] DECLARED GAP: scaled from the drawing; never checked
+PASS      one thread                                                                 spec         1  got          1           [S1 2019 US p.1720]
+PASS      M8 coarse thread                                                           spec       yes  got        yes           [S1 2019 US p.1720] the thread reads M8
+PASS      the thread runs from the tool end to the cylinder's other end              spec       yes  got        yes           [S1 2019 US p.1720]
+PASS      screw: B, end flange Z2 at x = 5.2                                         spec         6  got     6.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: b, neck at Z2 at x = 5.2                                            spec       5.4  got     5.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: b, end of the neck Z1 at x = 9                                      spec       5.4  got     5.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: M at the tool end at x = 62.2                                       spec         8  got     8.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: circles with no printed size                                        spec         3  got          3           [S1 2019 US p.1720]
+PASS      screw: rim of the dome, between the same printed stations as drawn         spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: rim of the dome, station x                                          spec         3  got     3.0000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: rim of the dome, diameter b                                         spec       5.4  got     5.4000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: end flange, lower edge, between the same printed stations as drawn  spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: end flange, lower edge, station x                                   spec         3  got     3.0000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: end flange, lower edge, diameter B                                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.1720]
+PASS      screw: start of the thread, between the same printed stations as drawn     spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       screw: start of the thread, station x                                      spec      10.5  got    10.5000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: start of the thread, diameter M                                     spec         8  got     8.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D, lower face at x = 0                                                spec        16  got    16.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: D, top of the wall h2 at x = 7                                        spec        16  got    16.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: d (in parentheses), top face H2 at x = 8                              spec        15  got    15.0000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: C (in parentheses), bore at the top H2 at x = 8                       spec       6.3  got     6.3000  +-0.002  [S1 2019 US p.1720]
+PASS      pad: circles with no printed size                                          spec         1  got          1           [S1 2019 US p.1720]
+PASS      pad: end of the bore, between the same printed stations as drawn           spec       yes  got        yes           [S1 2019 US p.1720]
+GAP       pad: end of the bore, station x                                            spec       3.5  got     3.5000           [S1 2019 US p.1720] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      pad: end of the bore, diameter C                                           spec       6.3  got     6.3000  +-0.002  [S1 2019 US p.1720]
+PASS      work face at x = 0                                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1720]
+PASS      L lowest point to tool end face, pad not included                          spec        60  got    60.0000  +-0.002  [S1 2019 US p.1720]
+PASS      e2 pad work face to the lowest point of the screw                          spec       2.2  got     2.2000  +-0.002  [S1 2019 US p.1720]
+GAP       cone at the bottom of the pad bore                                         spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn as about 120 degrees, without a size; never checked
+GAP       retaining ring and its groove, recesses, pad edge rounds and chamfers      spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn without a size, left out; never checked
+GAP       thread end chamfers, socket drill cone                                     spec   no size  got          -           [S1 2019 US p.1720] DECLARED GAP: drawn without a size, left out; never checked
+GAP       mass                                                                       spec      30 g  got          -           [S1 2019 US p.1720] DECLARED GAP: printed; no density is printed; never checked
+GAP       number of holes, counted on the page                                       spec         1  got          -           [S1 p.1720] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 10 declared gaps (GAP rows: shown, not counted)

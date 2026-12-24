@@ -64,4 +64,5 @@ PASS      indicator pin hole above the shaft axis           spec        22  got 
 GAP       nut recess diameter                               spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
 GAP       clamp screw clearance and tap drill               spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
 GAP       indicator pin hole diameter                       spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
-60/60 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page              spec        15  got         15           [S1 p.822] the page shows 21, 6 of them not modeled: main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6)
+61/61 passed, 5 declared gaps (GAP rows: shown, not counted)

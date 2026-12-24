@@ -62,4 +62,5 @@ PASS      volume of the nominal shape                                        spe
 GAP       thread helix and drill points                                      spec        M3  got          -           [S1 2019 US p.810] cosmetic thread on a tap drill that ends flat at ell; never checked
 GAP       edge chamfers and countersinks                                     spec   no size  got          -           [S1 2019 US p.810] not drawn; never checked
 GAP       material and surface                                               spec 1045 carbon steel equivalent; black oxide  got          -           [S1 2019 US p.810] stated as printed; never checked
-60/60 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                               spec         9  got          9           [S1 p.810] four nut screw taps on the face, four top mounting taps and the nut bore, which is open at the bottom
+61/61 passed, 3 declared gaps (GAP rows: shown, not counted)

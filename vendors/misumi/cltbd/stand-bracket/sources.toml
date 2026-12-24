@@ -1,0 +1,126 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "56a247d02d53a22a6fb72e3686dc0234c35f7986355be06855fbf14fc05b67aa"
+catalogue = "MISUMI FA catalog 2019 US: Brackets for Stands (Side Mounting Types)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2250.pdf"
+pages = "2250 (left page of the PDF: cast, cast with dowel holes, slotted) and 2251 (right page: compact, non-flanged); no later edition of this file (_001, _002, _003) is published"
+
+[[source]]
+id = "S2"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: coarse pitch, M3 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "Cast types, D 20 to 50: A, B, L, T, F, G, K, J, h, H, E, d, d1, Z, MA, W"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2250 upper table and drawings"
+status = "labelled"
+note = "data/cast-sizes.csv; merged cells read inside the painted cell lines. h ends at the bore axis, H runs from there to the clamp screw axis."
+
+[[dimension]]
+id = 2
+item = "Dowel holes P 6 and 8 for D 20 to 30, on the middle of B at F / 2"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2250 upper table, column With Dowel Holes, and drawing"
+status = "labelled"
+note = "data/cast-sizes.csv P"
+
+[[dimension]]
+id = 3
+item = "Slotted types, D 20 to 50: A, B, L, T, G, F, J, K, h, H, E, d, d1, Z, MA, W"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2250 lower table and drawing"
+status = "labelled"
+note = "data/slotted-sizes.csv. J is the distance between the centers of the two slot ends, F runs from slot middle to slot middle."
+
+[[dimension]]
+id = 4
+item = "Compact types, D 20 to 50: A, B, L, T, F, G, K, h, H, E, d, d1, Z, MA, W"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2251 upper table and drawing"
+status = "labelled"
+note = "data/compact-sizes.csv"
+
+[[dimension]]
+id = 5
+item = "Block types, D 10 to 30: A, B, M, S1, S2, h, H, E, d, d1, Z, MA; slit 2"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "2251 lower table and drawing"
+status = "labelled"
+note = "data/block-sizes.csv. A runs from the mounting face to the free end. S1 17 at D 25, between 18 and 29, is as printed."
+
+[[dimension]]
+id = 6
+item = "Relief 2 deep in the mounting face and counterbore J 2 deep (cast types); C1 on the flange corners (slotted and compact types)"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2250 and 2251 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Types, the D each of them is offered in, materials, surface treatments and accessories"
+value = ""
+source = ["S1"]
+source_text = "printed tables and notes"
+page = "2250 and 2251 type tables and notes"
+status = "published"
+note = "data/types.csv. data/refused.csv: the page's example CLHB20 contradicts its own note. data/not-printed-types.csv names types that are not on the pages."
+
+[[dimension]]
+id = 8
+item = "Dowel pins that are included, and the casting tolerance CT12"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2250 tables Accessories: Dowel Pins and Tolerance of Casting Products"
+status = "published"
+note = "data/dowel-pins.csv, data/casting-tolerance.csv"
+
+[[dimension]]
+id = 9
+item = "Coarse pitch of M4 to M10, and the tap drill bore: thread size less pitch, as a drill size"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2409"
+status = "derived"
+note = "data/threads.csv"
+
+[[dimension]]
+id = 10
+item = "Width of the relief in the mounting face of the cast types"
+value = ""
+source = ["S1"]
+source_text = "drawing, vector lines"
+page = "2250 drawings"
+status = "approximate"
+note = "data/drawn-lengths.csv holds the drawn lengths. Each is scaled by every printed length of the same direction in that figure; the smallest result, rounded down to 0.1 mm, is in data/cast-relief.csv and dowel-relief.csv."
+
+[[dimension]]
+id = 11
+item = "Depth of the threads M of the block types and of their drill"
+value = ""
+source = ["S1"]
+source_text = "drawing, vector lines"
+page = "2251 drawing"
+status = "approximate"
+note = "As the relief width; data/block-threads.csv"

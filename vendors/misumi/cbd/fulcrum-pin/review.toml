@@ -40,3 +40,10 @@ note = "pp.954-955: -0.01/-0.05, g6 for D4-6, 8 and 10, 12-15; L +0.15/+0.05 sta
 id = 7
 verdict = "corrected"
 note = "p.955 names FCBDBR, FCBDBRH and FCBDR. The generator also refused FCBDGBR and FCBDGR under it; the page does not, and their socket stays inside the shoulder, so the condition was removed for the two precision types."
+
+[[holes]]
+codes = '.*'
+holes = 0
+source = "S1"
+page = "954-955"
+note = "solid pins with outside thread; only a head slot, wrench flats or a hex socket, none of which is a hole"

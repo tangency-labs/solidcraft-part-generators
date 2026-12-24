@@ -11,4 +11,5 @@ PASS      N stud diameter 2.6                      spec       yes  got        ye
 GAP       relief neck at the root of the N stud    spec drawn without a size  got          -           [S1 2019 US p.2220] not modeled
 PASS      threads                                  spec         0  got          0           [S1 2019 US p.2220]
 PASS      no wrench flats                          spec         0  got          0           [S1 2019 US p.2220]
-11/11 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec         0  got          0           [S1 p.2220] outside threads on both ends, no holes; wrench flats add none
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

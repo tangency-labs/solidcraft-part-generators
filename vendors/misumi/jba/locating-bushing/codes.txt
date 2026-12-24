@@ -1,0 +1,165 @@
+# The printed examples first, then every size row of the four pages once, then the alterations and the choices.
+JBAC12-10
+JBAUN8-8
+JBAF10-P4.00-L8.5
+JBH5-8
+JBHUN12-12
+JBHFM25-P14.00-L20.0
+JBHFM12-P8.00-L12.0-RC
+JBA2-5
+JBAM3-12
+JBAN4-10
+JBAMN5-5
+JBAMC6-25
+JBAMC8-12
+JBA10-6
+JBAN13-16
+JBAMN15-12
+JBAC16-30
+JBAMC20-20
+JBA25-16
+JBAUP3-5
+JBAU4-16
+JBAUNP5-12
+JBAUCP6-5
+JBAUC10-12
+JBAUP12-8
+JBAU13-20
+JBAUNP15-15
+JBAUN16-10
+JBAUCP20-25
+JBAUC25-25
+JBAFP5-P2.00-L5.0
+JBAFH6-P3.00-L7.5
+JBAFBP7-P2.50-L5.0
+JBAFB8-P3.00-L5.0
+JBAFBH9-P4.50-L9.2
+JBAFMP11-P6.00-L18.0
+JBAFM12-P8.50-L20.0
+JBAFMH13-P6.83-L5.0
+JBAFSP14-P6.00-L5.0
+JBAFS15-P10.50-L18.2
+JBAFSH16-P8.83-L15.7
+JBAFCP17-P9.00-L27.0
+JBAFC18-P12.50-L37.5
+JBAFCH19-P10.83-L5.0
+JBAFP20-P12.00-L5.0
+JBAF21-P13.50-L22.5
+JBAFH22-P12.50-L21.2
+JBAFBP23-P13.00-L39.0
+JBAFB24-P13.50-L40.0
+JBAFBH25-P13.83-L5.0
+JBAFMP26-P15.00-L5.0
+JBAFM27-P17.50-L22.5
+JBAFMH28-P16.00-L22.5
+JBAFSP29-P16.00-L40.0
+JBAFS30-P20.50-L60.0
+JBAFSH31-P17.50-L5.0
+JBAFCP32-P17.00-L5.0
+JBAFC33-P23.00-L32.5
+JBAFCH34-P20.66-L32.5
+JBAFP35-P20.00-L60.0
+JBHM2-5
+JBHN3-12
+JBHMN4-12
+JBHC6-25
+JBHMC8-12
+JBH10-6
+JBHM12-30
+JBHN13-16
+JBHMN15-10
+JBHC16-30
+JBHMC20-20
+JBH25-16
+JBHUP3-6
+JBHU4-16
+JBHUNP5-12
+JBHUCP6-6
+JBHUC8-20
+JBHUC10-12
+JBHU13-20
+JBHUNP15-16
+JBHUN16-12
+JBHUCP20-25
+JBHUC25-25
+JBHFP5-P2.20-L3.0
+JBHF6-P2.50-L3.5
+JBHFH7-P2.63-L3.0
+JBHFBP8-P3.00-L3.0
+JBHFB9-P4.50-L6.7
+JBHFBH10-P4.83-L7.2
+JBHFMP11-P4.00-L9.0
+JBHFMH13-P6.83-L3.0
+JBHFSP14-P6.00-L3.0
+JBHFS15-P10.50-L16.2
+JBHFSH16-P8.83-L13.7
+JBHFCP17-P8.00-L20.0
+JBHFC18-P12.50-L33.5
+JBHFCH19-P10.83-L5.0
+JBHFP20-P12.00-L5.0
+JBHF21-P13.50-L20.0
+JBHFH22-P12.50-L18.7
+JBHFBP23-P12.00-L31.0
+JBHFB24-P13.50-L35.0
+JBHFMP26-P15.00-L5.0
+JBHFM27-P16.50-L20.0
+JBHFMH28-P15.50-L20.0
+JBHFSP29-P16.00-L35.0
+JBHFS30-P20.50-L50.0
+JBHFSH31-P17.50-L5.0
+JBHFCP32-P16.00-L5.0
+JBHFC33-P20.50-L27.5
+JBHFCH34-P17.50-L25.7
+JBHFP35-P20.00-L50.0
+JBAF12-P8.00-L10.0
+JBAFSH12-P8.50-L20.0
+JBHFM12-P7.95-L12.0-RC
+JBHF12-P8.50-L15.0-RC-TC3
+JBHF10-P6.50-L15.0-RC
+JBHFH30-P20.50-L50.0-RC
+JBHFB25-P14.00-L20.0-TC3
+JBHFCH35-P20.00-L50.0-RC-TC4
+!JBA9-5  # JBA9-5: d 9 mm is not listed for JBA (2019 US catalog p.1680); listed: 2, 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 20, 25
+!JBA5-9  # JBA5-9: L 9 mm is not listed for JBA5 (2019 US catalog p.1680); listed: 5, 6, 7, 8, 10, 12, 15, 16, 20
+!JBAM5-13  # JBAM5-13: L 13 mm is not listed for JBAM5 (2019 US catalog p.1680); listed: 5, 6, 7, 8, 10, 12, 15, 16, 20
+!JBAU2-5  # JBAU2-5: d 2 mm is not listed for JBAU (2019 US catalog p.1680); listed: 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 20, 25
+!JBAMC4-16  # JBAMC4-16: L 16 mm is marked * for d 4 mm and not offered in JBAMC (2019 US catalog p.1680); JBAC4-16 is offered
+!JBAMC13-15  # JBAMC13-15: L 15 mm is marked * for d 13 mm and not offered in JBAMC (2019 US catalog p.1680); JBAC13-15 is offered
+!JBAMC25-35  # JBAMC25-35: L 35 mm is marked * for d 25 mm and not offered in JBAMC (2019 US catalog p.1680); JBAC25-35 is offered
+!JBAUN13-15  # JBAUN13-15: L 15 mm is marked * for d 13 mm and not offered in JBAUN (2019 US catalog p.1680); JBAUNP13-15 is offered
+!JBHN2-5  # JBHN2-5: d 2 mm is not offered in JBHN (2019 US catalog p.1682); JBH2-5 is offered
+!JBHMC13-10  # JBHMC13-10: d 13 mm is not offered in JBHMC (2019 US catalog p.1682); JBHM13-10 is offered
+!JBHMC3-10  # JBHMC3-10: L 10 mm is marked * for d 3 mm and not offered in JBHMC (2019 US catalog p.1682); JBHC3-10 is offered
+!JBHMC15-12  # JBHMC15-12: L 12 mm is marked * for d 15 mm and not offered in JBHMC (2019 US catalog p.1682); JBHC15-12 is offered
+!JBHUNP13-10  # JBHUNP13-10: d 13 mm is not offered in JBHUNP (2019 US catalog p.1682); JBHUP13-10 is offered
+!JBHUC5-15  # JBHUC5-15: L 15 mm is marked * for d 5 mm and not offered in JBHUC (2019 US catalog p.1682); JBHUCP5-15 is offered
+!JBHUC16-25  # JBHUC16-25: L 25 mm is marked * for d 16 mm and not offered in JBHUC (2019 US catalog p.1682); JBHUCP16-25 is offered
+!JBA12-10-RC  # JBA12-10-RC: no alterations are printed for JBA (2019 US catalog p.1680)
+!JBA5-08  # JBA5-08: L 08 mm is not listed for JBA5 (2019 US catalog p.1680); listed: 5, 6, 7, 8, 10, 12, 15, 16, 20
+!JBAF4-P2.00-L5.0  # JBAF4-P2.00-L5.0: D 4 mm is not listed for JBAF (2019 US catalog p.1681); listed: 5 to 35 in 1 mm steps
+!JBHF36-P20.00-L20.0  # JBHF36-P20.00-L20.0: D 36 mm is not listed for JBHF (2019 US catalog p.1683); listed: 5 to 35 in 1 mm steps
+!JBAF10-P3.99-L8.0  # JBAF10-P3.99-L8.0: P 3.99 mm is outside the printed 4.00 to 6.50 mm for D 10 mm (2019 US catalog p.1681)
+!JBAF10-P6.51-L8.0  # JBAF10-P6.51-L8.0: P 6.51 mm is outside the printed 4.00 to 6.50 mm for D 10 mm (2019 US catalog p.1681)
+!JBAF10-P4.005-L8.0  # JBAF10-P4.005-L8.0: P 4.005 is not a number in 0.01 mm steps, such as 4.00 (2019 US catalog p.1681)
+!JBAF10-P4.00-L4.9  # JBAF10-P4.00-L4.9: L 4.9 mm is outside the printed 5.0 to 20.0 mm for D 10 mm (2019 US catalog p.1681)
+!JBAF10-P5.00-L20.1  # JBAF10-P5.00-L20.1: L 20.1 mm is outside the printed 5.0 to 20.0 mm for D 10 mm (2019 US catalog p.1681)
+!JBAF10-P4.00-L8.55  # JBAF10-P4.00-L8.55: L 8.55 is not a number in 0.1 mm steps, such as 8.5 (2019 US catalog p.1681)
+!JBAF10-P4.00-L12.1  # JBAF10-P4.00-L12.1: L is 12.100 mm, over P x 3.0 = 12.000 mm, the most printed for P 3.60 or more (2019 US catalog p.1681)
+!JBAF8-P3.20-L8.1  # JBAF8-P3.20-L8.1: L is 8.100 mm, over P x 2.5 = 8.000 mm, the most printed for P 3.59 or less (2019 US catalog p.1681)
+!JBHF8-P3.20-L5.1  # JBHF8-P3.20-L5.1: L + T is 8.100 mm, over P x 2.5 = 8.000 mm, the most printed for P 3.59 or less (2019 US catalog p.1683)
+!JBHF12-P6.00-L14.1  # JBHF12-P6.00-L14.1: L + T is 18.100 mm, over P x 3.0 = 18.000 mm, the most printed for P 3.60 or more (2019 US catalog p.1683)
+!JBAFH12-P7.99-L10.0  # JBAFH12-P7.99-L10.0: R 2.0 mm leaves no end face at P 7.99 mm with the h7 outside diameter; the page prints a smaller R only from P 8.00 mm (2019 US catalog p.1681)
+!JBAF10-P4.00-L8.5-RS  # JBAF10-P4.00-L8.5-RS: RS adds adhesive grooves; the page prints their places but not their width and depth, so they are not modeled (2019 US catalog p.1681); JBAF10-P4.00-L8.5 is the bushing without them
+!JBAF10-P4.00-L8.5-RC  # JBAF10-P4.00-L8.5-RC: alteration RC is not printed for JBAF; printed: RS (2019 US catalog p.1681)
+!JBHF8-P3.50-L5.0-RC  # JBHF8-P3.50-L5.0-RC: RC: the page prints the radius of the second round for D 10 mm or more only (2019 US catalog p.1683)
+!JBHF20-P12.00-L10.0-RC-RC  # JBHF20-P12.00-L10.0-RC-RC: alteration RC is given twice (2019 US catalog p.1683)
+!JBHF10-P4.00-L8.0-TC3  # JBHF10-P4.00-L8.0-TC3: TC is printed for D 12 mm or more only (2019 US catalog p.1683)
+!JBHF12-P6.00-L12.0-TC2  # JBHF12-P6.00-L12.0-TC2: TC2 is outside the printed 3 to T = 4 mm, in 1 mm steps (2019 US catalog p.1683)
+!JBHF12-P6.00-L12.0-TC5  # JBHF12-P6.00-L12.0-TC5: TC5 is outside the printed 3 to T = 4 mm, in 1 mm steps (2019 US catalog p.1683)
+!JBHF12-P6.00-L12.0-TC  # JBHF12-P6.00-L12.0-TC: alteration TC is not printed for JBHF; printed: RC, TC with a number, such as TC4 (2019 US catalog p.1683)
+!JBHF12-P6.00-L12.0-RS  # JBHF12-P6.00-L12.0-RS: alteration RS is not printed for JBHF; printed: RC, TC with a number, such as TC4 (2019 US catalog p.1683)
+!JBHUF12-P8.50-L10.0  # JBHUF12-P8.50-L10.0: JBHUF is printed only in an older edition of the page, not in the newest (2019 US catalog p.1683); JBHF12-P8.50-L10.0 is offered
+!JBHUFCP12-P5.00-L10.0  # JBHUFCP12-P5.00-L10.0: JBHUFCP is printed only in an older edition of the page, not in the newest (2019 US catalog p.1683)
+!JBA1210  # JBA1210: did you mean JBA12-10?
+!JBHF12P6.00-L12.0  # JBHF12P6.00-L12.0: did you mean JBHF12-P6.00-L12.0?
+!JBAX12-10  # `JBAX12-10` is not a MISUMI bushings for locating pins ordering code

@@ -1,0 +1,622 @@
+# The size tables of p.1770 (left half of the PDF page) and p.1771 (right half). Letters with a small index are split in the text layer,
+# so every column is placed by position. The key is the thread size M.
+
+[[table]]
+csv = "data/lever.csv"
+source = "S1"
+page = 1770
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '1[02]'
+key_header = "M"
+region = [45, 410, 545, 455]
+header_y = [432, 446]
+body_y = [415, 431]
+key_x = [108, 122]
+shared_distance = 5
+[table.header_x]
+"pitch" = [149.4, 150.2]
+"b" = [189.1, 189.9]
+"s" = [219.6, 220.4]
+"l" = [250.0, 250.8]
+"l1" = [284.0, 284.8]
+"d" = [310.3, 311.1]
+"h" = [340.6, 341.4]
+"l2" = [370.4, 371.2]
+"sw" = [399.2, 400.0]
+"r" = [431.5, 432.3]
+"load_min" = [458.4, 459.2]
+"load_max" = [488.1, 488.9]
+"mass" = [517.8, 518.6]
+[table.header_bands]
+"@pitch" = [442.4, 443.0]
+"@b" = [439.4, 440.0]
+"@s" = [439.4, 440.0]
+"@l" = [439.4, 440.0]
+"@l1" = [439.4, 440.0]
+"@d" = [439.4, 440.0]
+"@h" = [439.4, 440.0]
+"@l2" = [439.4, 440.0]
+"@sw" = [439.4, 440.0]
+"@r" = [439.4, 440.0]
+"@load_min" = [435.2, 435.8]
+"@load_max" = [435.2, 435.8]
+"@mass" = [442.4, 443.0]
+"M" = [435.2, 435.8]
+[table.columns]
+"pitch" = "@pitch"
+"b" = "@b"
+"s" = "@s"
+"l" = "@l"
+"l1" = "@l1"
+"d" = "@d"
+"h" = "@h"
+"l2" = "@l2"
+"sw" = "@sw"
+"r" = "@r"
+"load_min" = "@load_min"
+"load_max" = "@load_max"
+"mass" = "@mass"
+
+[[table]]
+csv = "data/push.csv"
+source = "S1"
+page = 1771
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '1[026]'
+key_header = "M"
+region = [600, 250, 1110, 292]
+header_y = [278, 291]
+body_y = [255, 277]
+key_x = [690, 705]
+shared_distance = 5
+[table.header_x]
+"pitch" = [722.5, 723.3]
+"d" = [752.6, 753.4]
+"d1" = [777.9, 778.7]
+"d2" = [791.9, 792.7]
+"d3" = [814.7, 815.5]
+"s" = [836.7, 837.5]
+"b" = [857.6, 858.4]
+"l" = [877.1, 877.9]
+"l1" = [899.0, 899.8]
+"l2" = [920.0, 920.8]
+"l3" = [939.2, 940.0]
+"l4" = [961.9, 962.7]
+"s1" = [981.0, 981.8]
+"sw1" = [1001.5, 1002.3]
+"sw2" = [1022.5, 1023.3]
+"r" = [1046.5, 1047.3]
+"load_min" = [1065.0, 1065.8]
+"load_max" = [1087.3, 1088.1]
+[table.header_bands]
+"@pitch" = [286.9, 287.5]
+"@d" = [283.9, 284.5]
+"@d1" = [283.9, 284.5]
+"@d2" = [283.9, 284.5]
+"@d3" = [283.9, 284.5]
+"@s" = [283.9, 284.5]
+"@b" = [283.9, 284.5]
+"@l" = [283.9, 284.5]
+"@l1" = [283.9, 284.5]
+"@l2" = [283.9, 284.5]
+"@l3" = [283.9, 284.5]
+"@l4" = [283.9, 284.5]
+"@s1" = [283.9, 284.5]
+"@sw1" = [283.9, 284.5]
+"@sw2" = [283.9, 284.5]
+"@r" = [283.9, 284.5]
+"@load_min" = [280.4, 281.0]
+"@load_max" = [280.4, 281.0]
+"M" = [280.4, 281.0]
+[table.columns]
+"pitch" = "@pitch"
+"d" = "@d"
+"d1" = "@d1"
+"d2" = "@d2"
+"d3" = "@d3"
+"s" = "@s"
+"b" = "@b"
+"l" = "@l"
+"l1" = "@l1"
+"l2" = "@l2"
+"l3" = "@l3"
+"l4" = "@l4"
+"s1" = "@s1"
+"sw1" = "@sw1"
+"sw2" = "@sw2"
+"r" = "@r"
+"load_min" = "@load_min"
+"load_max" = "@load_max"
+
+[[table]]
+csv = "data/switch.csv"
+source = "S1"
+page = 1771
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(12|16|20)'
+key_header = "M"
+region = [600, 485, 1110, 526]
+header_y = [511, 518]
+body_y = [488, 510]
+key_x = [697, 712]
+shared_distance = 5
+[table.header_x]
+"pitch_coarse" = [719.3, 720.1]
+"pitch_fine" = [765.4, 766.2]
+"d" = [807.6, 808.4]
+"d1" = [826.8, 827.6]
+"s" = [846.2, 847.0]
+"b" = [864.5, 865.3]
+"l" = [883.3, 884.1]
+"l1" = [900.8, 901.6]
+"l2" = [919.3, 920.1]
+"l3" = [937.7, 938.5]
+"l4" = [956.1, 956.9]
+"sw1" = [973.0, 973.8]
+"sw2" = [991.5, 992.3]
+"a" = [1012.0, 1012.8]
+"p" = [1030.6, 1031.4]
+"r" = [1048.9, 1049.7]
+"load_min" = [1065.8, 1066.6]
+"load_max" = [1087.4, 1088.2]
+[table.header_bands]
+"@pitch_coarse" = [512.9, 513.5]
+"@pitch_fine" = [512.9, 513.5]
+"@d" = [516.3, 516.9]
+"@d1" = [516.3, 516.9]
+"@s" = [516.3, 516.9]
+"@b" = [516.3, 516.9]
+"@l" = [516.3, 516.9]
+"@l1" = [516.3, 516.9]
+"@l2" = [516.3, 516.9]
+"@l3" = [516.3, 516.9]
+"@l4" = [516.3, 516.9]
+"@sw1" = [516.3, 516.9]
+"@sw2" = [516.3, 516.9]
+"@a" = [516.3, 516.9]
+"@p" = [516.3, 516.9]
+"@r" = [516.3, 516.9]
+"@load_min" = [512.9, 513.5]
+"@load_max" = [512.9, 513.5]
+"M" = [512.9, 513.5]
+[table.columns]
+"pitch_coarse" = "@pitch_coarse"
+"pitch_fine" = "@pitch_fine"
+"d" = "@d"
+"d1" = "@d1"
+"s" = "@s"
+"b" = "@b"
+"l" = "@l"
+"l1" = "@l1"
+"l2" = "@l2"
+"l3" = "@l3"
+"l4" = "@l4"
+"sw1" = "@sw1"
+"sw2" = "@sw2"
+"a" = "@a"
+"p" = "@p"
+"r" = "@r"
+"load_min" = "@load_min"
+"load_max" = "@load_max"
+
+[[table]]
+csv = "data/fine.csv"
+source = "S1"
+page = 1770
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '(16|20)'
+key_header = "M"
+region = [45, 132, 545, 180]
+header_y = [160, 170]
+body_y = [137, 158]
+key_x = [158, 170]
+shared_distance = 5
+anchors = ["B"]     # the list of pin diameters between the pitch and S
+[table.header_x]
+"pitch" = [186.9, 187.7]
+"s" = [314.4, 315.2]
+"l" = [348.9, 349.7]
+"l1" = [382.4, 383.2]
+"d" = [417.3, 418.1]
+"h" = [451.7, 452.5]
+"l2" = [485.5, 486.3]
+"sw" = [519.1, 519.9]
+[table.header_bands]
+"@pitch" = [161.5, 162.1]
+"@s" = [168.7, 169.3]
+"@l" = [168.7, 169.3]
+"@l1" = [168.7, 169.3]
+"@d" = [168.7, 169.3]
+"@h" = [168.7, 169.3]
+"@l2" = [168.7, 169.3]
+"@sw" = [168.7, 169.3]
+"M" = [164.5, 165.1]
+"B" = [168.7, 169.3]
+[table.columns]
+"pitch" = "@pitch"
+"s" = "@s"
+"l" = "@l"
+"l1" = "@l1"
+"d" = "@d"
+"h" = "@h"
+"l2" = "@l2"
+"sw" = "@sw"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "key"
+reason = "chosen, not a printed number"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "size"
+reason = "chosen, not a printed number"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "lever_w"
+reason = "chosen, not a printed number"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "why"
+reason = "chosen, not a printed number"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/chosen.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "key"
+reason = "read from the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "value"
+reason = "read from the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "unit"
+reason = "read from the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "meaning"
+reason = "read from the drawing, not a printed number"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/figure.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "size"
+reason = "the same number as the key"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "load_min"
+reason = "printed in the table Mass and Load; pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "load_max"
+reason = "printed in the table Mass and Load; pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "key"
+reason = "choices and masses in merged cells, pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "size"
+reason = "choices and masses in merged cells, pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "b"
+reason = "choices and masses in merged cells, pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "mass"
+reason = "choices and masses in merged cells, pinned in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/fine_pins.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lever.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/lever.csv"
+column = "size"
+reason = "the same number as the key"
+
+[[unchecked]]
+csv = "data/lever.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lever.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/lever.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "b_upper"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "b_lower"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "s_upper"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "s_lower"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "key"
+reason = "one row, pinned by the refusal and side tests in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "b"
+reason = "one row, pinned by the refusal and side tests in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "load_min"
+reason = "one row, pinned by the refusal and side tests in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "load_max"
+reason = "one row, pinned by the refusal and side tests in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "plate_side"
+reason = "one row, pinned by the refusal and side tests in tests/test_misumi_pmxrb.py"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "key"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "meaning"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/plate_drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/push.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/push.csv"
+column = "size"
+reason = "the same number as the key"
+
+[[unchecked]]
+csv = "data/push.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/push.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/push.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/switch.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/switch.csv"
+column = "size"
+reason = "the same number as the key"
+
+[[unchecked]]
+csv = "data/switch.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/switch.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/switch.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thread"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "nut"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "cap"
+reason = "printed in the type tables above the drawings, not in a size table"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

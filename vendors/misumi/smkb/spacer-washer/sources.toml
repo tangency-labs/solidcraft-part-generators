@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0a8580b324addb9961d997c54d15f3289387afcb2d83f206750a6c08541d97cf"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers / Slotted Hole Washers; Thin-Walled Metal Collars / Hollow Collars / Spacers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2320.pdf"
+pages = "2320 (left page of the PDF) and 2321 (right page)"
+
+[[dimension]]
+id = 1
+item = "SMKB spacers: D, d and the offered L of No. 2 to 10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2321 Spacers table (Part Number, L Selection, D, d)"
+status = "published"
+note = "data/smkb.csv. No. is the screw size; D and d have no printed tolerance and are drawn at their nominal values, L at its nominal value."
+
+[[dimension]]
+id = 2
+item = "TASC thin-walled collars: D for each V and t; L 3.0 to 20.0 mm in 0.5 mm steps; D 0/-0.2, V +0.3/+0.1; 2-C0.2 or less"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2321 Thin-Walled Metal Collars drawing and table"
+status = "published"
+note = "data/tasc.csv, data/ranges.csv, data/drawing.csv. D and V are drawn at the middle of their limits (D - 0.1, V + 0.2); the outer edges are drawn sharp, inside C0.2 or less."
+
+[[dimension]]
+id = 3
+item = "Hollow collars SGP, SGPBB, STPG, STPGB, STPGH, STPGHB: D, d per material, the L range of each No. in 0.5 mm steps, 2-C0.5 outside and in the bore, L +/-0.2 (LKC +/-0.05)"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2321 Hollow Collars drawing, table and alteration"
+status = "published"
+note = "data/hollow.csv and data/drawing.csv. The L cells are merged: 6.0-80.0 for 6A and 8A, 10.0-150.0 for 10A to 20A, 20.0-200.0 for 25A to 40A. The weld seam is not drawn: no place and no size of it is dimensioned (only a 0.5 to 1 mm rise for SGP and SGPBB)."
+
+[[dimension]]
+id = 4
+item = "Slotted hole washers WLM, WLS, WLHM, WLHS: D, D1, T, K (between the slot end centers), W; D 0/-0.2, D1 0/-0.1, W +0.3/+0.1, pilot height 3 beyond T; 2-C0.5"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawing labels"
+page = "2320 Slotted Hole Washers Flat and With Pilot"
+status = "published"
+note = "data/flat.csv, data/pilot.csv, data/drawing.csv. D, D1 and W are drawn at the middle of their limits. 2-C0.5 is drawn on the two edges of D; the pilot's edges are sharp."
+
+[[dimension]]
+id = 5
+item = "Metal washers KWS of selectable shape A to E: the ranges of D, V, X, T, the limits of each shape, the tolerances, the HH alteration"
+value = ""
+source = ["S1"]
+source_text = "printed table, shape limits and drawing labels"
+page = "2320 Metal Washers - Selectable Shape"
+status = "published"
+note = "data/ranges.csv, data/shapes.csv, data/drawing.csv. A: D and V nominal (+/-0.3). B: D - 0.1, V + 0.2. C: D nominal (no tolerance printed for it), V + 0.2. D and E: D - 0.1, V nominal. X and T nominal. The chamfers are printed C0.5 or less and are drawn sharp."
+
+[[dimension]]
+id = 6
+item = "Types, materials, surface treatments and part number forms"
+value = ""
+source = ["S1"]
+source_text = "printed tables and part number examples"
+page = "2320 and 2321"
+status = "published"
+note = "data/types.csv. Examples: KWSB-B-D12.0-V5-X5.0-T3.0, KWSB-A-D29-V10-T3-HH, WLM5, WLHS4, TASC1-0.5-3.0, SGP6A-45.0-LKC, SMKB2.6-10."

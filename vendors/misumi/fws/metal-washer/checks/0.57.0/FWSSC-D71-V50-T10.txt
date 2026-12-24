@@ -1,14 +1,15 @@
 == FWSSC-D71-V50-T10
-PASS      one closed body                    spec         1  got          1           [S1 2019 US p.2310]
-PASS      from X                             spec     -35.5  got   -35.5000  +-0.005  [S1 2019 US p.2310]
-PASS      to X                               spec      35.5  got    35.5000  +-0.005  [S1 2019 US p.2310]
-PASS      from Y                             spec     -35.5  got   -35.5000  +-0.005  [S1 2019 US p.2310]
-PASS      to Y                               spec      35.5  got    35.5000  +-0.005  [S1 2019 US p.2310]
-PASS      from Z                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2310]
-PASS      to Z                               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2310]
-PASS      volume of the nominal shape        spec 1.996e+04  got 19956.9673  +-0.19957 [S1 2019 US p.2310] derived from the code's sizes; mm3
-PASS      outer diameter on the top face     spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      hole on the top face               spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      outer diameter on the bottom face  spec       yes  got        yes           [S1 2019 US p.2310]
-PASS      hole on the bottom face            spec       yes  got        yes           [S1 2019 US p.2310]
-12/12 passed
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2310]
+PASS      from X                                spec     -35.5  got   -35.5000  +-0.005  [S1 2019 US p.2310]
+PASS      to X                                  spec      35.5  got    35.5000  +-0.005  [S1 2019 US p.2310]
+PASS      from Y                                spec     -35.5  got   -35.5000  +-0.005  [S1 2019 US p.2310]
+PASS      to Y                                  spec      35.5  got    35.5000  +-0.005  [S1 2019 US p.2310]
+PASS      from Z                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2310]
+PASS      to Z                                  spec        10  got    10.0000  +-0.005  [S1 2019 US p.2310]
+PASS      volume of the nominal shape           spec 1.996e+04  got 19956.9673  +-0.19957 [S1 2019 US p.2310] derived from the code's sizes; mm3
+PASS      outer diameter on the top face        spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the top face                  spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      outer diameter on the bottom face     spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      hole on the bottom face               spec       yes  got        yes           [S1 2019 US p.2310]
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2310] closed washer: the bore; a keyway is part of the bore, flats are outside
+13/13 passed

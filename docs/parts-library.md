@@ -33,6 +33,9 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
 - `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256`, the manifest and the
   card picture to the GitHub release.
+- Before a tag, start the `release` workflow by hand on `main`: it builds, checks and packs the release the same way and
+  publishes nothing. It also builds one packed part of every generator again, one after another, and compares them
+  (`tools/release-compare`): spec check, hole count, measured body and STEP geometry must be the same.
 - The card picture (`library.toml` `card` = `library-card.png`) is what SolidCraft's 'Find libraries…' panel shows on the
   library's card. It is our own render: `tools/card` builds it from three generators' `preview.png` (an extrusion, a
   bracket and a nut, 512x256); rerun it when one of those previews changes. `tools/release` attaches it as

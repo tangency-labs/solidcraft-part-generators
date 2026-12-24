@@ -1,6 +1,6 @@
 id = "misumi.hblfs.bracket"
 name = "MISUMI HBLFS6 and HBLFS8 tabbed brackets"
-version = "0.2.2"
+version = "0.2.3"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLFS6"
@@ -29,4 +29,4 @@ negative_examples = ["HBLFSL6", "HBLFSN8", "HBLFS6-UNKNOWN"]
 type = { choices = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"] }
 
 [guarantee]
-not_guaranteed = ["backside reliefs: not modeled (no drawing on the US page)", "Mass: the printed mass is in the data but is not checked, because no vendor page gives a density.", "Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty (the HBLFS8 rib is 4.4 mm, give or take 0.6 mm). Transverse tab span is appearance, approximate, not independently measured; it has no fit guarantee.", "Cover taps have no printed depth or pitch and are not modeled. Accessories are not modeled and are not stored on the part.", "Casting rounds and transverse tab seating are not confirmed against both views of the drawing."]
+not_guaranteed = ["Backside reliefs: not modeled. The side views of pp.2735 and 2777 draw them with hidden lines, as shallow recesses in both back faces of the HBLFS6 and deeper pockets around the holes of the HBLFS8, but print no size for them. The back faces of the part are flat apart from the tabs.", "The page draws the mounting holes with a slight taper and the tabs with sloped sides and rounded tips, all without a size: the part has straight holes and square tabs.", "Mass: the printed mass is in the data but is not checked, because no vendor page gives a density.", "Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty (the HBLFS8 rib is 4.4 mm, give or take 0.6 mm). Transverse tab span is appearance, approximate, not independently measured; it has no fit guarantee.", "Cover taps have no printed depth or pitch and are not modeled. Accessories are not modeled and are not stored on the part.", "Casting rounds and transverse tab seating are not confirmed against both views of the drawing."]

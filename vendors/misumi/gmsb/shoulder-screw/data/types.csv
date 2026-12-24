@@ -1,0 +1,22 @@
+key,family,tolerance,material,hardness,strength_class,surface,length_table,identification,source,page,status
+GMSB,GMSB,g6,4137 alloy steel,33 to 38 HRC min.,10.9,,GMSB,a line around the head,S1,2414,published
+SGMSB,GMSB,g6,302 HQ stainless steel or equivalent,,A2-50,,GMSB,a line around the head,S1,2414,published
+MSBH,GMSB,h7,4137 alloy steel,33 to 38 HRC min.,10.9,,MSBH,a ring on the end face of the head,S1,2414,published
+SHMSB,GMSB,h7,302 HQ stainless steel or equivalent,,A2-50,,MSBH,a ring on the end face of the head,S1,2414,published
+GDMSB,GDMSB,g6,4137 alloy steel,33 to 38 HRC min.,10.9,,,,S1,2414,published
+GDSMSB,GDMSB,g6,304 stainless steel or equivalent,,A2-50,,,,S1,2414,published
+HDMSB,GDMSB,h7,4137 alloy steel,33 to 38 HRC min.,10.9,,,,S1,2414,published
+HDSMSB,GDMSB,h7,304 stainless steel or equivalent,,A2-50,,,,S1,2414,published
+LMSB,LMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 0 on the head,S1,2415,published
+LSMSB,LMSB,e9,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 0 on the head,S1,2415,published
+LMSBG,LMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 1 on the head,S1,2415,published
+LSMSBG,LMSB,g6,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 1 on the head,S1,2415,published
+LMSBH,LMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,LMSB,identification mark 2 on the head,S1,2415,published
+LSMSBH,LMSB,h7,304 stainless steel or equivalent,,A2-50,,LMSB,identification mark 2 on the head,S1,2415,published
+FMSB,FMSB,e9,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,,S1,2415,published
+FSMSB,FMSB,e9,302 HQ stainless steel,,A2-50,,,,S1,2415,published
+FMSBG,FMSB,g6,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,,S1,2415,published
+FSMSBG,FMSB,g6,302 HQ stainless steel,,A2-50,,,,S1,2415,published
+FMSBH,FMSB,h7,4137 alloy steel,28 to 37 HRC min.,9.8 equivalent,,,,S1,2415,published
+FSMSBH,FMSB,h7,302 HQ stainless steel,,A2-50,,,,S1,2415,published
+MSBY,MSBY,e9,1045 carbon steel or equivalent,40 HRC min.,,knurled head: black oxide,MSBY,,S1,2414,published

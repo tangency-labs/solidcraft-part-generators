@@ -1,0 +1,44 @@
+key,figure,direction,use,name,points,meaning,source,page,status
+small-along-L,small,along,scale,L,27.77,"along the shaft, side section",S1,804,measured
+small-along-L1,small,along,scale,L1,8.67,"along the shaft, side section",S1,804,measured
+small-along-L2,small,along,scale,L2,30.75,"along the shaft, side section",S1,804,measured
+small-along-L3,small,along,scale,L3,5.69,"along the shaft, side section",S1,804,measured
+small-height-H,small,height,scale,H,45.44,"height, side section and front view",S1,804,measured
+small-height-H1,small,height,scale,H1,37.49,"height, side section and front view",S1,804,measured
+small-height-h,small,height,scale,h,26.37,"height, side section and front view",S1,804,measured
+small-height-d,small,height,scale,d,9.53,"height, side section and front view",S1,804,measured
+small-height-seal,small,height,scale,seal,15.92,"height, side section and front view",S1,804,measured
+small-width-B,small,width,scale,B,66.73,"width, front view",S1,804,measured
+small-width-B1,small,width,scale,B1,28.59,"width, front view",S1,804,measured
+small-width-P,small,width,scale,P,47.67,"width, front view",S1,804,measured
+small-nut-T,small,nut,scale,T,19.06,"across the nut, front view",S1,804,measured
+large-along-L,large,along,scale,L,27.24,"along the shaft, side section",S1,804,measured
+large-along-L2,large,along,scale,L2,31.26,"along the shaft, side section",S1,804,measured
+large-along-L3,large,along,scale,L3,5.57,"along the shaft, side section",S1,804,measured
+large-height-H,large,height,scale,H,45.43,"height, side section and front view",S1,804,measured
+large-height-H1,large,height,scale,H1,22.47,"height, side section and front view",S1,804,measured
+large-height-h,large,height,scale,h,26.97,"height, side section and front view",S1,804,measured
+large-height-d,large,height,scale,d,13.18,"height, side section and front view",S1,804,measured
+large-height-seal,large,height,scale,seal,15.62,"height, side section and front view",S1,804,measured
+large-width-B,large,width,scale,B,71.91,"width, front view",S1,804,measured
+large-width-B1,large,width,scale,B1,36.86,"width, front view",S1,804,measured
+large-width-P,large,width,scale,P,53.93,"width, front view",S1,804,measured
+large-nut-T,large,nut,scale,T,19.77,"across the nut, front view",S1,804,measured
+small-along-bearing_w,small,along,feature,bearing_w,17.5,"bearing pair, length",S1,804,measured
+small-along-seal_w,small,along,feature,seal_w,5.69,"oil seal, length",S1,804,measured
+small-along-nut_w,small,along,feature,nut_w,7.61,"clamping nut, length",S1,804,measured
+small-height-bearing_d,small,height,feature,bearing_d,28.08,"bearing pair, outer diameter",S1,804,measured
+small-height-seal_d,small,height,feature,seal_d,25.0,"oil seal, outer diameter",S1,804,measured
+small-height-cover_d,small,height,feature,cover_d,30.5,"cover ring, outer diameter",S1,804,measured
+small-height-cover_bore,small,height,feature,cover_bore,16.36,"cover ring, bore",S1,804,measured
+small-nut-nut_d,small,nut,feature,nut_d,23.17,"clamping nut, circle of the corners",S1,804,measured
+large-along-bearing_w,large,along,feature,bearing_w,17.23,"bearing pair, length",S1,804,measured
+large-along-seal_w,large,along,feature,seal_w,5.01,"oil seal, length",S1,804,measured
+large-along-nut_w,large,along,feature,nut_w,8.08,"clamping nut, length",S1,804,measured
+large-height-bearing_d,large,height,feature,bearing_d,27.67,"bearing pair, outer diameter",S1,804,measured
+large-height-seal_d,large,height,feature,seal_d,25.82,"oil seal, outer diameter",S1,804,measured
+large-width-cover_w,large,width,feature,cover_w,34.17,"square cover, width",S1,804,measured
+large-nut-cover_bore,large,nut,feature,cover_bore,25.17,"square cover, bore",S1,804,measured
+large-nut-nut_d,large,nut,feature,nut_d,22.79,"clamping nut, circle of the corners",S1,804,measured
+support-along-L,support,along,scale,L,21.76,"along the shaft, side section",S1,805,measured
+support-along-bearing_w,support,along,feature,bearing_w,10.09,"bearing, length",S1,805,measured

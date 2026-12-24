@@ -1,0 +1,20 @@
+== DCLB-D10-V8-H12-T12-L20
+PASS      one closed spacer body                         spec         1  got          1           [S1 2019 US p.2323]
+PASS      first end face at x = 0                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2323]
+PASS      overall length T + L                           spec        32  got    32.0000  +-0.005  [S1 2019 US p.2323]
+PASS      coaxial cylinder diameters                     spec         3  got          3           [S1 2019 US p.2323]
+PASS      H flange diameter                              spec        12  got    12.0000  +-0.005  [S1 2019 US p.2323] nominal; printed H 0/-0.2
+PASS      flange (H), T from the first end: begins at x  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2323]
+PASS      flange (H), T from the first end: length       spec        12  got    12.0000  +-0.005  [S1 2019 US p.2323]
+PASS      D spigot diameter                              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2323] nominal; printed h7
+PASS      spigot (D), L after the flange: begins at x    spec        12  got    12.0000  +-0.005  [S1 2019 US p.2323]
+PASS      spigot (D), L after the flange: length         spec        20  got    20.0000  +-0.005  [S1 2019 US p.2323]
+PASS      V bore diameter                                spec         8  got     8.0000  +-0.005  [S1 2019 US p.2323] nominal; printed H7
+PASS      bore (V), through: begins at x                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.2323]
+PASS      bore (V), through: length                      spec        32  got    32.0000  +-0.005  [S1 2019 US p.2323]
+PASS      circular edges, so no chamfer or extra step    spec         6  got          6           [S1 2019 US p.2323]
+GAP       edge chamfers                                  spec C0.5 or less  got          -           [S1 2019 US p.2323] not modeled; never checked
+GAP       surface roughness                              spec   printed  got          -           [S1 2019 US p.2323] not geometry; never checked
+GAP       tolerances and fit classes                     spec D h7, V H7, H 0/-0.2, T +-0.05, L 0/-0.1 mm  got          -           [S1 2019 US p.2323] not geometry; never checked
+PASS      number of holes, counted on the page           spec         1  got          1           [S1 p.2323] one through bore; the central relief is part of that bore
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

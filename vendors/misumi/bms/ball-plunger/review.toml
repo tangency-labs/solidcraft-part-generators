@@ -1,0 +1,98 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "b9d7cd708ae9133fb4721344d553b031b85ce36f"
+sources_hash = "sha256:9e7f1591badd1bbcbf6f6f12f35d5ca26ef4b2acfc6ae2f9bc7c99df38ece7d3"
+method = "Read pp.1748 and 1749 (cited PDF, pinned sha256 matches) with every figure and table enlarged and counted the holes per type from the page before opening the recipe (the dimension notes of sources.toml and codes.txt had been seen). Then compared data, recipes and checker. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Every cell of the stainless table typed from the enlarged page: d, S (metal and plastic), L, l, B for M2 to M16; S 0.8 is merged over M4 to M6."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Black asterisk on BMS, BSX and NBSS, red on NBSM, NBSZ and NBSX. NBSS3 carries the asterisk but the plastic ball has a dash at M3, so it cannot be drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All six roller rows match; l is merged 2.5 over M6 and M8 and 3 over M10 to M16."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All three rows match, with C, X and M2."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Nuts 1.9 each; the 2 spans the smaller hexagon (front nut, ball side), the 2.5 the larger (rear nut); the section's wider lines are in the rear nut."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "All three resin rows match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "All five fine thread rows match, pitches 0.35, 0.5, 0.5, 0.75, 0.75."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "All five short rows match; loads in parentheses."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Loads of every table, materials, surface treatment and temperatures match the type tables."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Re-measured on the resin figure: S gives the smallest scale for all three sizes (0.26, 0.33, 0.40 mm), rounded down to 0.2, 0.3, 0.3."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Re-measured on the roller figure from the flat socket floor to the end of the spring space: rounded down, the smallest of S, L, l, d and h gives the six values. The hole drawn beyond the dome under the socket is shorter; the dome is left out."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "M2 less 0.5 is a calculation from the printed thread, listed as approximate."
+
+[[holes]]
+codes = '(BMS|BSM|BSZF|BSX|NBSS|NBSM|NBSZ|NBSX|BMPJ|BMSJ|BPK)[0-9]+'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1748-1749"
+note = "the body bore for ball and spring; not modeled: that bore (no printed size); the rear hex socket is not a hole"
+
+[[holes]]
+codes = '(BSMN|BSZN|BNMN|BNZN)[0-9]+'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1749"
+note = "the body bore for ball and spring; not modeled: that bore (no printed size); the rear screwdriver slot is not a hole"
+
+[[holes]]
+codes = '(BPRM|BPRJ)[0-9]+'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1748"
+note = "the h hole below the rear socket with the spring bore it runs into (one hole), and the small hole through the floor of the sub-ball cup; not modeled: the cup hole (the cup has no printed size; neither has the spring bore, of which only the h hole is drawn)"
+
+[[holes]]
+codes = "(BPCF|NPCF)[0-9]+"
+holes = 1
+source = "S1"
+page = "1748"
+note = "Body: one bore right through (spring space running into the M2 thread). The two nuts have only hex sockets, which are not holes."

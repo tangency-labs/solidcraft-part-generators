@@ -1,6 +1,6 @@
 # MISUMI bearings with housings: bottom mount and L-shaped
 
-Version 0.1.1: a ball bearing in a machined steel, aluminum or stainless housing, from MISUMI's 2019 US catalog: bottom mount with one bearing
+Version 0.1.2: a ball bearing in a machined steel, aluminum or stainless housing, from MISUMI's 2019 US catalog: bottom mount with one bearing
 (p.1004), bottom mount with two bearings (p.1005) and L-shaped with one bearing (p.991). Every data row in `data/` cites its source in
 `sources.toml`. No MISUMI CAD or images are included.
 
@@ -39,6 +39,7 @@ with the reason and the page. `codes.txt` builds every type, every bearing in ev
 - Printed and checked: d, D, dh, B, h, H, L, L1 and T, the 2 mm shoulder, M with its M x 1.5 threaded depth, G, W, W1, S, d1 and the KKC chamfer.
 - Appearance, approximate (never checked): each bearing is one plain ring; the retaining ring and its groove; the flat end of the tapped
   holes, which are plain holes at the nominal diameter; the place of loose parts (`data/appearance.csv`).
+  No line view shows the opening of the retaining ring, only the product photos (2019 US p.1004 and p.991); its place at the top is approximate.
 - Not modeled: tolerances, parallelism, concentricity, surface roughness, bearing accuracy class.
 
 ## Left out

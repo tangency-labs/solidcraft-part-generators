@@ -1,0 +1,6 @@
+key,column,bearing_steel,tire,hardness,color
+UMBBR,steel_urethane,52100 bearing steel,urethane,Shore A90,black
+UMBWR,steel_urethane,52100 bearing steel,urethane,Shore A90,white
+UMSBR,stainless_urethane,440C stainless steel,urethane,Shore A90,black
+UMSWR,stainless_urethane,440C stainless steel,urethane,Shore A90,white
+SUMBBR,steel_silicone,52100 bearing steel,silicone rubber,Shore A70,light gray

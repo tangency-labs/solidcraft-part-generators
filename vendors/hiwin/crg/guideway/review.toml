@@ -435,3 +435,506 @@ note = "pp.183-185: the left line runs 0.5 mm in over 0.5 mm down, Z 43 to 42.5 
 id = 86
 verdict = "corrected"
 note = "Measured twice, independently, by two agents, from the vector lines of the drawing; the smallest scaling over the printed heights of the figure is taken and rounded down to 0.1 mm; that counts as the second reading of these values. CRGW15 3.1 (H2), 20 2.6, 25 3.7, 30 4.5, 45 8.6, 65 9.2 (H3), 55 10.2 (T1). The smallest dimension comes from the side view of the same figure (H3), drawn at the same scale from the same top face, not from the end view that draws the hole."
+
+[[holes]]
+codes = '(?:CRGR15R400P\+CS|CRGR20R400P\+CS|CRGR25R400P\+CS|CRGR15R400P|CRGR20R400P|CRGR25R400P)'
+holes = 13
+source = "S183"
+page = "183"
+note = "rail only: 13 mounting holes (L 400, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR30R400P\+CS|CRGR35R400P\+CS|CRGR30R400P|CRGR35R400P)'
+holes = 10
+source = "S183"
+page = "183"
+note = "rail only: 10 mounting holes (L 400, P 40, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR45R465P\+CS|CRGR45R465P)'
+holes = 9
+source = "S183"
+page = "183"
+note = "rail only: 9 mounting holes (L 465, P 52.5, E 22.5, standard E)"
+
+[[holes]]
+codes = '(?:CRGR55R420P\+CS|CRGR55R420P)'
+holes = 7
+source = "S183"
+page = "183"
+note = "rail only: 7 mounting holes (L 420, P 60, E 30, standard E)"
+
+[[holes]]
+codes = '(?:CRGR65R445P\+CS|CRGR65R445P)'
+holes = 6
+source = "S183"
+page = "183"
+note = "rail only: 6 mounting holes (L 445, P 75, E 35, standard E)"
+
+[[holes]]
+codes = 'CRGR15R160H\+CS'
+holes = 5
+source = "S183"
+page = "183"
+note = "rail only: 5 mounting holes (L 160, P 30, E 20, standard E)"
+
+[[holes]]
+codes = 'CRGR25R640P'
+holes = 21
+source = "S183"
+page = "183"
+note = "rail only: 21 mounting holes (L 640, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR45R150H|CRGR45R150H\+CS)'
+holes = 3
+source = "S183"
+page = "183"
+note = "rail only: 3 mounting holes (L 150, P 52.5, E 22.5, standard E)"
+
+[[holes]]
+codes = '(?:CRGR15R100H|CRGR15R100H\+CS|CRGR20R100H|CRGR20R100H\+CS|CRGR25R100H|CRGR25R100H\+CS)'
+holes = 3
+source = "S183"
+page = "183"
+note = "rail only: 3 mounting holes (L 100, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR15R4000H|CRGR15R4000H\+CS|CRGR20R4000H|CRGR20R4000H\+CS|CRGR25R4000H|CRGR25R4000H\+CS)'
+holes = 133
+source = "S183"
+page = "183"
+note = "rail only: 133 mounting holes (L 4000, P 30, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR30R120H|CRGR30R120H\+CS|CRGR35R120H|CRGR35R120H\+CS)'
+holes = 3
+source = "S183"
+page = "183"
+note = "rail only: 3 mounting holes (L 120, P 40, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR30R4000H|CRGR30R4000H\+CS|CRGR35R4000H|CRGR35R4000H\+CS)'
+holes = 100
+source = "S183"
+page = "183"
+note = "rail only: 100 mounting holes (L 4000, P 40, E 20, standard E)"
+
+[[holes]]
+codes = '(?:CRGR45R3930H|CRGR45R3930H\+CS)'
+holes = 75
+source = "S183"
+page = "183"
+note = "rail only: 75 mounting holes (L 3930, P 52.5, E 22.5, standard E)"
+
+[[holes]]
+codes = '(?:CRGR55R120H|CRGR55R120H\+CS)'
+holes = 2
+source = "S183"
+page = "183"
+note = "rail only: 2 mounting holes (L 120, P 60, E 30, standard E)"
+
+[[holes]]
+codes = '(?:CRGR55R3960H|CRGR55R3960H\+CS)'
+holes = 66
+source = "S183"
+page = "183"
+note = "rail only: 66 mounting holes (L 3960, P 60, E 30, standard E)"
+
+[[holes]]
+codes = '(?:CRGR65R145H|CRGR65R145H\+CS)'
+holes = 2
+source = "S183"
+page = "183"
+note = "rail only: 2 mounting holes (L 145, P 75, E 35, standard E)"
+
+[[holes]]
+codes = '(?:CRGR65R3970H|CRGR65R3970H\+CS)'
+holes = 53
+source = "S183"
+page = "183"
+note = "rail only: 53 mounting holes (L 3970, P 75, E 35, standard E)"
+
+[[holes]]
+codes = '(?:CRGH15CAZAP\+CS|CRGH20CAZ0H\+ZZ\+CS|CRGH20HAZ0P\+KK\+CS|CRGH25CAZAP\+CS|CRGH25HAZAP\+CS|CRGH30CAZAP\+CS|CRGH30HAZAP\+CS|CRGH35CAZAP\+CS|CRGH35HAZAP\+CS|CRGH45CAZAP\+CS|CRGH45HAZAP\+CS|CRGH55CAZAP\+CS|CRGH55HAZAP\+CS|CRGH65CAZAP\+CS|CRGH65HAZAP\+CS)'
+holes = 13
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL30HAZAH\+DD\+CS|CRGL15CAZAP\+CS|CRGL20CAZAP\+CS|CRGL20HAZAP\+CS|CRGL25CAZAP\+CS|CRGL25HAZAP\+CS|CRGL30CAZAP\+CS|CRGL35CAZAP\+CS|CRGL35HAZAP\+CS|CRGL45CAZAP\+CS|CRGL45HAZAP\+CS|CRGL55CAZAP\+CS|CRGL55HAZAP\+CS)'
+holes = 13
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH15CA2R190ZAPII\+CS'
+holes = 32
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 6 mounting holes (L 190, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL45HA3R675ZBSPIII\+ZZ\+CS|CRGL45HA3R675ZBSPIII\+CS|CRGL45HA3R675ZBSPIII\+DD\+CS|CRGL45HA3R675ZBSPIII\+KK\+CS)'
+holes = 52
+not_modeled = 3
+source = "S184"
+page = "184"
+note = "one rail with 13 mounting holes (L 675, P 52.5, E 22.5, standard E) plus 3 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH35HA2R400ZAPII\+KK\+CS'
+holes = 36
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 10 mounting holes (L 400, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH20CA2R250ZAPII\+DD\+CS'
+holes = 34
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 8 mounting holes (L 250, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGH25CA1R400Z0H\+CS|CRGH25CA1R400Z0P\+CS|CRGH25CA1R400Z0SP\+CS|CRGH25CA1R400Z0UP\+CS|CRGH25CA1R400ZAH\+CS|CRGH25CA1R400ZASP\+CS|CRGH25CA1R400ZAUP\+CS|CRGH25CA1R400ZBH\+CS|CRGH25CA1R400ZBP\+CS|CRGH25CA1R400ZBUP\+CS)'
+holes = 26
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 13 mounting holes (L 400, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGW15CCZAP\+CS|CRGW35HCZAP\+KK\+CS|CRGW20CCZAP\+ZZ\+CS|CRGW20HCZAP\+DD\+CS|CRGW25CCZAP\+CS|CRGW25HCZAP\+CS|CRGW30CCZAP\+CS|CRGW30HCZAP\+CS|CRGW35CCZAP\+CS|CRGW45CCZAP\+CS|CRGW45HCZAP\+CS|CRGW55CCZAP\+CS|CRGW55HCZAP\+CS|CRGW65CCZAP\+CS|CRGW65HCZAP\+CS)'
+holes = 13
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW15CC2R190ZAPII\+CS'
+holes = 32
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 6 mounting holes (L 190, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGH20HA4R550ZAPIV\+CS|CRGH20HA4R550ZAPIV\+ZZ\+CS|CRGH20HA4R550ZAPIV\+DD\+CS|CRGH20HA4R550ZAPIV\+KK\+CS)'
+holes = 70
+not_modeled = 4
+source = "S183"
+page = "183"
+note = "one rail with 18 mounting holes (L 550, P 30, E 20, standard E) plus 4 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGW25HC4R610ZAPIV\+CS|CRGW25HC4R610ZAPIV\+ZZ\+CS|CRGW25HC4R610ZAPIV\+DD\+CS|CRGW25HC4R610ZAPIV\+KK\+CS)'
+holes = 72
+not_modeled = 4
+source = "S185"
+page = "185"
+note = "one rail with 20 mounting holes (L 610, P 30, E 20, standard E) plus 4 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW20HC1R130ZAP\+CS'
+holes = 17
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 4 mounting holes (L 130, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGH25HA1R130ZAP\+ZZ\+CS|CRGH20HA1R130ZAP\+CS)'
+holes = 17
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 4 mounting holes (L 130, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH30CA2R280ZAPII\+ZZ\+CS'
+holes = 33
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 7 mounting holes (L 280, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH30HA1R160ZAP\+DD\+CS'
+holes = 17
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 4 mounting holes (L 160, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH45HA1R255ZAP\+KK\+CS'
+holes = 18
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 5 mounting holes (L 255, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW20CC2R250ZAPII\+ZZ\+CS'
+holes = 34
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 8 mounting holes (L 250, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW25CC2R280ZAPII\+DD\+CS'
+holes = 35
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 9 mounting holes (L 280, P 30, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW30CC2R280ZAPII\+KK\+CS'
+holes = 33
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 7 mounting holes (L 280, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW30HC1R160ZAP\+ZZ\+CS'
+holes = 17
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 4 mounting holes (L 160, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW35HC1R200ZAP\+DD\+CS'
+holes = 18
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 5 mounting holes (L 200, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW45HC1R255ZAP\+KK\+CS'
+holes = 18
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 5 mounting holes (L 255, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH35CA2R320ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 8 mounting holes (L 320, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW35CC2R320ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 8 mounting holes (L 320, P 40, E 20, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH45CA2R465ZAPII\+CS'
+holes = 35
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 9 mounting holes (L 465, P 52.5, E 22.5, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW45CC2R465ZAPII\+CS'
+holes = 35
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 9 mounting holes (L 465, P 52.5, E 22.5, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH55CA2R480ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 8 mounting holes (L 480, P 60, E 30, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW55CC2R480ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 8 mounting holes (L 480, P 60, E 30, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH65CA2R595ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S183"
+page = "183"
+note = "one rail with 8 mounting holes (L 595, P 75, E 35, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW65CC2R595ZAPII\+CS'
+holes = 34
+not_modeled = 2
+source = "S185"
+page = "185"
+note = "one rail with 8 mounting holes (L 595, P 75, E 35, standard E) plus 2 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL15CA1R130ZAP\+CS|CRGL20HA1R130ZAP\+CS|CRGL25CA1R130ZAP\+CS|CRGL25HA1R130ZAP\+CS)'
+holes = 17
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 4 mounting holes (L 130, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGL55CA1R240ZAP\+CS'
+holes = 17
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 4 mounting holes (L 240, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH55HA1R300ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 5 mounting holes (L 300, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH65HA1R370ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 5 mounting holes (L 370, P 75, E 35, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL20CA1R100ZAP\+CS|CRGL15CA1R100ZAP\+CS)'
+holes = 16
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 3 mounting holes (L 100, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGL30CA1R120ZAP\+CS'
+holes = 16
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 3 mounting holes (L 120, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL30HA1R160ZAP\+CS|CRGL35CA1R160ZAP\+CS)'
+holes = 17
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 4 mounting holes (L 160, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGL35HA1R200ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 5 mounting holes (L 200, P 40, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGL45CA1R255ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 5 mounting holes (L 255, P 52.5, E 22.5, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGL55HA1R300ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 5 mounting holes (L 300, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW55HC1R300ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 5 mounting holes (L 300, P 60, E 30, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW65HC1R370ZAP\+CS'
+holes = 18
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 5 mounting holes (L 370, P 75, E 35, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGW15CC3R4000Z0HII\+DD\+CS|CRGW15CC3R4000Z0HII\+KK\+CS|CRGW15CC3R4000Z0HII\+CS|CRGW15CC3R4000Z0HII\+ZZ\+CS)'
+holes = 172
+not_modeled = 3
+source = "S185"
+page = "185"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 3 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGH15CA1R100ZAP\+CS'
+holes = 16
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 3 mounting holes (L 100, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGH15CA1R4000ZAP\+CS|CRGH20HA1R4000ZAP\+CS)'
+holes = 146
+not_modeled = 1
+source = "S183"
+page = "183"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGL15CA1R4000ZAP\+CS|CRGL20HA1R4000ZAP\+CS)'
+holes = 146
+not_modeled = 1
+source = "S184"
+page = "184"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'CRGW15CC1R100ZAP\+CS'
+holes = 16
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 3 mounting holes (L 100, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = '(?:CRGW15CC1R4000ZAP\+CS|CRGW20HC1R4000ZAP\+CS)'
+holes = 146
+not_modeled = 1
+source = "S185"
+page = "185"
+note = "one rail with 133 mounting holes (L 4000, P 30, E 20, standard E) plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the end-face port of each block under the grease nipple, drawn at one end only; the page draws one side face: the ports of the other face are counted as its mirror image"

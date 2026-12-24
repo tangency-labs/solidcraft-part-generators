@@ -1,0 +1,28 @@
+== HSCZ845-50
+PASS      one closed cover                          spec         1  got          1           [S2 2019 US p.2904]
+PASS      length                                    spec        50  got    50.0000  +-0.005  [S2 2019 US p.2904] end face to end face; no tolerance is printed
+PASS      outside face at y = 0                     spec         0  got    -0.0000  +-0.005  [S2 2019 US p.2904] the slot side points to -y
+PASS      total height                              spec      12.7  got    12.7000  +-0.005  [S2 2019 US p.2904] outside face to the lowest point
+PASS      the same section at both ends             spec       yes  got        yes           [S2 2019 US p.2904]
+PASS      width of the legs at the top, left half   spec      5.05  got     5.0500  +-0.005  [S2 2019 US p.2904] outside faces
+PASS      width of the legs at the top, right half  spec      5.05  got     5.0500  +-0.005  [S2 2019 US p.2904] outside faces
+PASS      width across the barbs, left half         spec       5.3  got     5.3000  +-0.005  [S2 2019 US p.2904] outermost corners
+PASS      width across the barbs, right half        spec       5.3  got     5.3000  +-0.005  [S2 2019 US p.2904] outermost corners
+PASS      ledge above the barbs, left               spec       6.4  got     6.4000  +-0.005  [S2 2019 US p.2904] from the outside face
+PASS      ledge above the barbs, right              spec       6.4  got     6.4000  +-0.005  [S2 2019 US p.2904] from the outside face
+PASS      depth of the clip tip, left               spec       8.6  got     8.6000  +-0.005  [S2 2019 US p.2904] lowest point of the tip
+PASS      width across the clip tips, left half     spec         4  got     4.0000  +-0.005  [S2 2019 US p.2904] outer side of the tip
+PASS      depth of the clip tip, right              spec       8.6  got     8.6000  +-0.005  [S2 2019 US p.2904] lowest point of the tip
+PASS      width across the clip tips, right half    spec         4  got     4.0000  +-0.005  [S2 2019 US p.2904] outer side of the tip
+PASS      top wall, left                            spec         1  got     1.0000  +-0.005  [S2 2019 US p.2904] underside, beside the web
+PASS      top wall, right                           spec         1  got     1.0000  +-0.005  [S2 2019 US p.2904] underside, beside the web
+PASS      center web, left half                     spec       0.5  got     0.5000  +-0.005  [S2 2019 US p.2904] faces of the web below the clip tips
+PASS      center web, right half                    spec       0.5  got     0.5000  +-0.005  [S2 2019 US p.2904] faces of the web below the clip tips
+PASS      center foot height, left                  spec         1  got     1.0000  +-0.005  [S2 2019 US p.2904] upper to lower face
+PASS      center foot height, right                 spec         1  got     1.0000  +-0.005  [S2 2019 US p.2904] upper to lower face
+PASS      center foot width, left half              spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2904] ends of the foot
+PASS      center foot width, right half             spec       2.5  got     2.5000  +-0.005  [S2 2019 US p.2904] ends of the foot
+GAP       wall                                      spec       0.5  got          -           [S2 2019 US p.2904] scaled from the drawing, not printed; never checked
+GAP       top_r                                     spec       0.3  got          -           [S2 2019 US p.2904] scaled from the drawing, not printed; never checked
+GAP       number of holes, counted on the page      spec         0  got          -           [S2 p.2904] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

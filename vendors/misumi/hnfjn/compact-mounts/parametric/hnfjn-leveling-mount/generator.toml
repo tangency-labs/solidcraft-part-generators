@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "hnfjn-leveling-mount"
+name = "MISUMI compact swivel leveling mounts HNFJN and HNFJR"
+license = "CC0-1.0"
+model = "hnfjn-leveling-mount.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNFJN", "HNFJR"] }
+rest = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."HNFJN28-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJN38-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJN48-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJN48-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJN58-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJN58-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR28-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR38-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR48-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR48-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR58-8"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"
+
+[rows."HNFJR58-12"]
+source = "S1"
+page = "2019 US p.2930"
+status = "needs_review"
+note = "Printed table values; pad outline, joint and nut place are appearance"

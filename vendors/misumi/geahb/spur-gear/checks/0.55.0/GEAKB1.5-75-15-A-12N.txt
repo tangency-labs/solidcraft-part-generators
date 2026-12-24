@@ -13,4 +13,5 @@ PASS      P bore                                          spec        12  got   
 PASS      t keyway floor above the bore center line (+Y)  spec       7.8  got     7.8000  +-0.0001 [S1 2019 US p.1480]
 PASS      b keyway width                                  spec         4  got     4.0000  +-0.0001 [S1 2019 US p.1480]
 PASS      no tapped hole                                  spec         0  got          0           [S1 2019 US p.1480]
-14/14 passed
+GAP       number of holes, counted on the page            spec         1  got          -           [S1 p.1480] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

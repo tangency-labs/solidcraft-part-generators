@@ -1,0 +1,10 @@
+SHPTTD8-45	SHPTTD8-45: not listed in stainless steel (2019 US catalog p.2830); did you mean HPTTD8-45?
+HPTTD8	HPTTD8: the part number ends in -45 (2019 US catalog p.2830); did you mean HPTTD8-45?
+SHPTPS8	SHPTPS8: not listed in stainless steel (2019 US catalog p.2830); did you mean HPTPS8?
+HPTBD8-45	HPTBD8-45: listed in stainless steel only (2019 US catalog p.2830); did you mean SHPTBD8-45?
+SHPTBD8	SHPTBD8: the part number ends in -45 (2019 US catalog p.2830); did you mean SHPTBD8-45?
+SHPTGS8	SHPTGS8: not listed in stainless steel (2019 US catalog p.2830); did you mean HPTGS8?
+HPTTS8SET	HPTTS8SET: did you mean HPTTS8-SET?
+HPTPS8-SST	HPTPS8-SST: SST is not a printed alteration; printed: SET (2019 US catalog p.2830)
+HPTTD8-45-C	HPTTD8-45-C: C is not a printed alteration; printed: SET (2019 US catalog p.2830)
+HPTGS8-SET-SET	HPTGS8-SET-SET: SET-SET is not a printed alteration; printed: SET (2019 US catalog p.2830)

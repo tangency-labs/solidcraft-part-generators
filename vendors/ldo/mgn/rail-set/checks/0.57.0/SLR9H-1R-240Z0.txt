@@ -103,10 +103,11 @@ PASS      Block 1 M depth 0                      spec         3  got     3.0000 
 PASS      Block 1 M depth 1                      spec         3  got     3.0000  +-0.005  [S1 LDO-MGN9H/C rev. A]
 PASS      Block 1 M depth 2                      spec         3  got     3.0000  +-0.005  [S1 LDO-MGN9H/C rev. A]
 PASS      Block 1 M depth 3                      spec         3  got     3.0000  +-0.005  [S1 LDO-MGN9H/C rev. A]
-PASS      Block 1 lubrication start axis count   spec         1  got          1           [appearance port present (not printed)]
-PASS      Block 1 lubrication end axis count     spec         1  got          1           [appearance port present (not printed)]
-PASS      Block 1 lubrication axis count         spec         2  got          2           [appearance ports present (not printed)]
+PASS      Block 1 lubrication start axis count   spec         0  got          0           [no port is shown]
+PASS      Block 1 lubrication end axis count     spec         0  got          0           [no port is shown]
+PASS      Block 1 lubrication axis count         spec         0  got          0           [no port is shown]
 PASS      Block 1 L                              spec      39.9  got    39.9000  +-0.005  [S1 LDO-MGN9H/C rev. A]
 PASS      Block 1 seal lip start join            spec         0  got     0.0000  +-0.005  [S1 LDO-MGN9H/C rev. A; lip adjoining the end region]
 PASS      Block 1 seal lip end join              spec         0  got    -0.0000  +-0.005  [S1 LDO-MGN9H/C rev. A; lip adjoining the end region]
-110/110 passed
+GAP       number of holes, counted on the page   spec         -  got          -           [S1 p.1] the sheet prints 'n-' holes and the end distance E without a value, so the number of rail holes for a length is not printed; src/check.py counts the 4 carriage holes, and the rail holes against this generator's own end distance rule
+110/110 passed, 1 declared gap (GAP rows: shown, not counted)

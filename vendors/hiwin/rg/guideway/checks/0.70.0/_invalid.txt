@@ -1,0 +1,36 @@
+RGH20CC	RGH is mounted from the top only: RGH20CA (p.166 lists RGH-CA / RGH-HA)
+RGW20CA	RGW has mounting code C (top or bottom): RGW20CC (p.168 lists RGW-CC / RGW-HC)
+RGH15HA	RGH15HA is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
+RGW15HC1R160	RGW15HC is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)
+RGR25R4500	rail length 4500 mm above the maximum 4000 mm (Table 2-9-29, p.165)
+RGR20T4500	rail length 4500 mm above the maximum 4000 mm (Table 2-9-29, p.165)
+RGR25R60	rail length 60 mm below the catalog minimum 100 mm (Table 2-9-2, p.153)
+RGR20T60	rail length 60 mm below the catalog minimum 100 mm (Table 2-9-2, p.153)
+RGW25CCZB	the interchangeable block form has preload Z0 or ZA only (model number, p.152); ZB belongs to a set (non-interchangeable)
+RGR25R640SP	accuracy class SP is not offered for a rail ordered alone (interchangeable rail): the RG series has H, P there (model number, p.152-153)
+RGR20T640SP	accuracy class SP is not offered for a rail ordered alone (interchangeable rail): the RG series has H, P there (model number, p.152-153)
+RGH25CA1R640ZAC	accuracy class C is not offered for a rail with blocks (non-interchangeable set): the RG series has H, P, SP, UP there (model number, p.152-153)
+RGL25CA1R640	`RGL25CA1R640` is not a HIWIN RG block ordering code
+RGH20CAM	preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)
+RGS25CA	`RGS25CA` is not a HIWIN RG block ordering code
+RGF25CC	`RGF25CC` is not a HIWIN RG block ordering code
+RGS25CA+E2	`RGS25CA+E2` is not a HIWIN RG block ordering code
+RGF25CC+E2	`RGF25CC+E2` is not a HIWIN RG block ordering code
+RGH25CA0R640	a set has at least one block (the digit before R is the number of blocks per rail; p.152)
+RGW25CCUP	accuracy class UP is not offered for an interchangeable block: the RG series has H, P there (model number, p.152-153)
+RGH25CA1R640HIIII	matched rails require canonical Roman numerals (p.152)
+RGH25CA+ZZ/KK	choose one dust-protection code, without repeated accessories (p.152)
+RGH25CA+E2/E2	choose one dust-protection code, without repeated accessories (p.152)
+RGH25CA1R640+UNKNOWN	accessories must be ZZ, DD, KK, E2 or RC (model number p.152-153)
+RGH25CAE1R640	special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E
+RGW25CCEZAP+ZZ	special block E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard block without E
+RGR20R640EH	special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E
+RGH25CA1R640EZAP	special rail E (p.152-153) has no printed dimensions: the catalog gives its dimensions on request only, so it is not modeled; order the standard rail without E
+RGH25CA5R2000	5 blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)
+RGH25CA100R1063.5	100 blocks on one rail is not modeled: the designs cover 1 to 4 blocks (p.152)
+RGH25CA4R400	the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)
+RGW65HC4R700ZAP	the ordered blocks with their grease fittings and the gaps between blocks do not fit on the rail: order fewer blocks or a longer rail (p.152; grease fitting G, p.166, 168)
+RGH25CA1R640ZAPI	a single rail has no numeral: order RGH25CA1R640ZAP (p.152)
+RGH25CA1R640ZAPI+ZZ	a single rail has no numeral: order RGH25CA1R640ZAP+ZZ (p.152)
+RGH25CA2R640ZAPM	the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)
+RGH25CA2R640ZAPD	the matched-rail numeral uses I, V and X only: L, C, D and M are not offered for RG (p.152)

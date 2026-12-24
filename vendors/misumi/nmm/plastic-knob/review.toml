@@ -70,3 +70,17 @@ note = "not printed; ISO coarse"
 id = 13
 verdict = "corrected"
 note = "butterfly outline replaced: a plate from the printed sizes and one notch scaled 1.8, not a traced profile"
+
+[[holes]]
+codes = '(NMF|NWGF|NTLF|NKPF|NCRF|NPEF|NHF)\d.*'
+holes = 1
+source = "S1"
+page = "3220-3221"
+note = "one tapped insert hole; the dished top face on lobed knobs is not a hole"
+
+[[holes]]
+codes = '(NMM|NWGMC|NWGM|NTM|NKPM|NCRM|NPEM|NHM|NHMS)\d.*'
+holes = 0
+source = "S1"
+page = "3220-3221"
+note = "molded knob with an embedded stud, no hole"

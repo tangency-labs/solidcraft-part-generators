@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "pmxrb-switch-lever"
+name = "MISUMI PMXSR and PXSR indexing plungers with switch lever"
+license = "CC0-1.0"
+model = "pmxrb-switch-lever.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PMXSR", "PXSR"] }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}{size}'
+
+[rows."C12"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."C16"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."C20"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."F12"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."F16"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."F20"]
+source = "S1"
+page = "2019 US p.1771"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"

@@ -1,0 +1,25 @@
+== HBLTS5-4-SEC
+PASS      one closed bracket body                               spec         1  got          1           [S1 2019 US p.2696]
+PASS      -X side face                                          spec        -7  got    -7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      +X side face                                          spec         7  got     7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      foot tip face, +Y                                     spec        35  got    35.0000  +-0.005  [S1 2019 US p.2696]
+PASS      upright tip face, +Z                                  spec        35  got    35.0000  +-0.005  [S1 2019 US p.2696]
+PASS      foot underside or tabs, -Z                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2696]
+PASS      upright back or tabs, -Y                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.2696]
+PASS      foot thickness: inner face at z                       spec       yes  got        yes           [S1 2019 US p.2696]
+PASS      upright thickness: inner face at y                    spec       yes  got        yes           [S1 2019 US p.2696]
+PASS      foot hole count                                       spec         1  got          1           [S1 2019 US p.2696]
+PASS      foot hole 1 distance from the upright contact face    spec        25  got    25.0000  +-0.005  [S1 2019 US p.2696]
+PASS      foot hole 1 from the +X side face                     spec         7  got     7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      foot hole 1 from the -X side face                     spec         7  got     7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      upright hole count                                    spec         1  got          1           [S1 2019 US p.2696]
+PASS      upright hole 1 height over the foot contact face      spec        25  got    25.0000  +-0.005  [S1 2019 US p.2696]
+PASS      upright hole 1 from the +X side face                  spec         7  got     7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      upright hole 1 from the -X side face                  spec         7  got     7.0000  +-0.005  [S1 2019 US p.2696]
+PASS      boss hole dia 4.2 at (12, 12) from the contact faces  spec       yes  got        yes           [S1 2019 US p.2696]
+GAP       ramps to the boss                                     spec not printed  got          -           [S1 2019 US p.2696] scaled from the drawing; never checked
+GAP       boss outside diameter                                 spec not printed  got          -           [S1 2019 US p.2696] scaled from the drawing; never checked
+GAP       boss slot opening                                     spec not printed  got          -           [S1 2019 US p.2696] scaled from the drawing; never checked
+GAP       mass at 2.70 g/cm3                                    spec        15  got    15.4896           [S1 2019 US p.2696] DECLARED GAP: unprinted walls, web and boss are scaled from the figure, so the mass is not expected to match
+PASS      number of holes, counted on the page                  spec         3  got          3           [S1 p.2696] one screw hole in each leg, plus the round slotted screw channel of diameter 4.2 (HBLTH5 is printed on 2697)
+19/19 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,128 @@
+# Pulleys: every size with its smallest bore in aluminum and its largest in stainless steel.
+MBWAC15-1.1-P3
+MBWS15-1.1-P8
+MBWAC20-1.1-P4
+MBWS20-1.1-P10
+MBWAC30-1.1-P4
+MBWS30-1.1-P12
+MBWAC20-1.6-P3
+MBWS20-1.6-P10
+MBWAC30-1.6-P5
+MBWS30-1.6-P12
+MBWAC40-1.6-P5
+MBWS40-1.6-P12
+MBWAC45-1.6-P5
+MBWS45-1.6-P20
+MBWAC23-2.1-P5
+MBWS23-2.1-P12
+MBWAC28-2.1-P5
+MBWS28-2.1-P12
+MBWAC30-2.1-P5
+MBWS30-2.1-P12
+MBWAC40-2.1-P5
+MBWS40-2.1-P12
+MBWAC45-2.1-P5
+MBWS45-2.1-P18
+MBWAC48-2.1-P5
+MBWS48-2.1-P20
+MBWAC28-2.6-P5
+MBWS28-2.6-P12
+MBWAC40-2.6-P5
+MBWS40-2.6-P20
+MBWAC50-2.6-P5
+MBWS50-2.6-P20
+MBWAC28-3.1-P5
+MBWS28-3.1-P12
+MBWAC38-3.1-P5
+MBWS38-3.1-P20
+MBWAC48-3.1-P5
+MBWS48-3.1-P20
+MBWAC50-3.1-P5
+MBWS50-3.1-P20
+MBWAC60-3.1-P5
+MBWS60-3.1-P20
+MBWAC75-3.1-P5
+MBWS75-3.1-P20
+MBWAC100-3.1-P5
+MBWS100-3.1-P20
+MBWAC50-4.1-P5
+MBWS50-4.1-P20
+MBWAC60-4.1-P5
+MBWS60-4.1-P20
+MBWAC100-4.1-P5
+MBWS100-4.1-P20
+MBWAC60-5.1-P5
+MBWS60-5.1-P20
+MBWAC100-5.1-P5
+MBWS100-5.1-P20
+MBWAC140-5.1-P5
+MBWS140-5.1-P20
+# The DC alteration: one size of every groove radius it is offered for.
+MBWAC20-1.1-P4-DC
+MBWAC30-1.6-P5-DC
+MBWAC48-2.1-P5-DC
+MBWAC40-2.6-P5-DC
+# Idlers: every size.
+MBXAC15-1.1
+MBXS20-1.1
+MBXAC30-1.1
+MBXS20-1.6
+MBXAC30-1.6
+MBXS40-1.6
+MBXAC45-1.6
+MBXS23-2.1
+MBXAC28-2.1
+MBXS30-2.1
+MBXAC40-2.1
+MBXS45-2.1
+MBXAC48-2.1
+MBXS28-2.6
+MBXAC40-2.6
+MBXS50-2.6
+MBXAC28-3.1
+MBXS38-3.1
+MBXAC48-3.1
+MBXS50-3.1
+MBXAC60-3.1
+MBXS75-3.1
+MBXAC100-3.1
+MBXS50-4.1
+MBXAC60-4.1
+MBXS100-4.1
+MBXAC60-5.1
+MBXS100-5.1
+MBXAC140-5.1
+MBXS15-1.1-DC
+MBXAC20-1.6-DC
+MBXS23-2.1-DC
+MBXAC40-2.6-DC
+# Not offered, or not written as printed.
+!MBWA40-2.6-P8-DC  # no table lists the type MBWA, only an alteration example prints it (2019 US catalog p.1330); did you mean MBWAC40-2.6-P8-DC?
+!MBWA301.6-P5  # no table lists the type MBWA, only an alteration example prints it (2019 US catalog p.1330)
+!MBWS30-1.5-P5  # R 1.5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1330)
+!MBWS30-1.60-P5  # write R as 1.6, as printed (2019 US catalog p.1330)
+!MBWAC35-1.6-P5  # P.D. 35 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1330)
+!MBWAC50-1.6-P5  # P.D. 50 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1330); P.D. 50 is listed for R 2.6, 3.1, 4.1
+!MBWAC030-1.6-P5  # write P.D. as 30, as printed (2019 US catalog p.1330)
+!MBWAC30-1.6-P4  # bore P4 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+!MBWAC30-1.6-P13  # bore P13 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+!MBWAC45-2.1-P19  # bore P19 is not offered for P.D. 45 with R 2.1; offered: P5 to P18 in 1 mm steps (2019 US catalog p.1330)
+!MBWAC30-1.6-P5.5  # bore P5.5 is not offered for P.D. 30 with R 1.6; offered: P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+!MBWAC30-1.6-P05  # write the bore as P5, as printed (2019 US catalog p.1330)
+!MBWAC30-1.6  # the bore is missing, P5 to P12 in 1 mm steps (2019 US catalog p.1330)
+!MBWAC30-1.6-5  # write the bore with a P, P5 (2019 US catalog p.1330)
+!MBWAC60-4.1-P8-DC  # DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1330); without it the code is MBWAC60-4.1-P8
+!MBWS38-3.1-P8-DC  # DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1330); without it the code is MBWS38-3.1-P8
+!MBWAC30-1.6-P5-LKC  # alteration LKC is not printed; printed: DC (2019 US catalog p.1330)
+!MBWS30-1.6P5  # did you mean MBWS30-1.6-P5?
+!MBWAC40-2.6-P8DC  # did you mean MBWAC40-2.6-P8-DC?
+!MBWAC30-P5  # is not a MISUMI round belt pulley ordering code; write MBWAC<P.D.>-<R>-P<bore>, such as MBWAC30-1.6-P5
+!MBXA40-2.6-DC  # no table lists the type MBXA, only an alteration example prints it (2019 US catalog p.1331); did you mean MBXAC40-2.6-DC?
+!MBXS30-1.5  # R 1.5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1331)
+!MBXS15-1.6  # P.D. 15 is not listed for R 1.6; listed: 20, 30, 40, 45 (2019 US catalog p.1331); P.D. 15 is listed for R 1.1
+!MBXAC100-5  # R 5 is not listed; listed: 1.1, 1.6, 2.1, 2.6, 3.1, 4.1, 5.1 (2019 US catalog p.1331)
+!MBXS30-1.6-P6  # an idler has no bore code, its bearing sets the bore (2019 US catalog p.1331); did you mean MBXS30-1.6?
+!MBXAC50-4.1-DC  # DC is offered for R 1.1, 1.6, 2.1, 2.6 only (2019 US catalog p.1331); without it the code is MBXAC50-4.1
+!MBXAC40-2.6-WDC  # alteration WDC is not printed; printed: DC (2019 US catalog p.1331)
+!MBXS301.6  # did you mean MBXS30-1.6?
+!MBXAC30  # is not a MISUMI round belt idler ordering code; write MBXAC<P.D.>-<R>, such as MBXAC30-1.6

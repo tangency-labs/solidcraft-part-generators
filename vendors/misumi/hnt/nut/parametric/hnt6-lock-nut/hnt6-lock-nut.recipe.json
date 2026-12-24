@@ -1,0 +1,260 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HNTR6",
+    "unit": "text"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "17",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "11.5",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck",
+    "expression": "7.8",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thickness",
+    "expression": "6.3",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder",
+    "expression": "5.5",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_far",
+    "expression": "6.5",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_x",
+    "expression": "3.5",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_d",
+    "expression": "4",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_d",
+    "expression": "6",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bottom_half",
+    "expression": "3.5",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crest_z",
+    "expression": "3.8",
+    "unit": "mm"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Insertion nut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SeatingSection"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-bottom_half",
+      0
+     ],
+     [
+      "-width/2",
+      "crest_z"
+     ],
+     [
+      "-width/2",
+      "shoulder"
+     ],
+     [
+      "-neck/2",
+      "shoulder"
+     ],
+     [
+      "-neck/2",
+      "thickness"
+     ],
+     [
+      "neck/2",
+      "thickness"
+     ],
+     [
+      "neck/2",
+      "shoulder"
+     ],
+     [
+      "width/2",
+      "shoulder"
+     ],
+     [
+      "width/2",
+      "crest_z"
+     ],
+     [
+      "bottom_half",
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "length",
+    "name": "SeatingBody",
+    "body_name": "Nut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "thread_d",
+    "height": "thickness+2",
+    "base": [
+     "length-hole_far",
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "NominalThreadHole"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_d",
+    "height": "thickness+2",
+    "base": [
+     "screw_x",
+     0,
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "NominalSetScrewHole"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "length",
+     "width",
+     "neck",
+     "thickness",
+     "shoulder",
+     "hole_far",
+     "screw_x",
+     "screw_d",
+     "thread_d",
+     "bottom_half",
+     "crest_z"
+    ],
+    "features": []
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "tr",
+    "values": {
+     "param:length": "17",
+     "param:width": "11.5",
+     "param:neck": "7.8",
+     "param:thickness": "6.3",
+     "param:shoulder": "5.5",
+     "param:hole_far": "6.5",
+     "param:screw_x": "3.5",
+     "param:screw_d": "4",
+     "param:thread_d": "6",
+     "param:bottom_half": "3.5",
+     "param:crest_z": "3.8"
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "trp",
+    "values": {
+     "param:length": "17",
+     "param:width": "11.5",
+     "param:neck": "7.8",
+     "param:thickness": "6.3",
+     "param:shoulder": "5.5",
+     "param:hole_far": "6.5",
+     "param:screw_x": "3.5",
+     "param:screw_d": "4",
+     "param:thread_d": "6",
+     "param:bottom_half": "3.6",
+     "param:crest_z": "3.9"
+    }
+   }
+  }
+ ]
+}

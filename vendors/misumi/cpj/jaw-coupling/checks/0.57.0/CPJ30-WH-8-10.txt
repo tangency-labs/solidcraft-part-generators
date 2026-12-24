@@ -25,4 +25,5 @@ GAP       jaws and spider shape                          spec not printed  got  
 GAP       tap drill of the set screws                    spec not printed  got          -           [S1 2019 US p.1116] appearance, approximate; never checked
 GAP       turning of the two hubs to each other          spec not printed  got          -           [S1 2019 US p.1116] as the views show them; never checked
 GAP       material and surface                           spec aluminum alloy, clear anodize; polyurethane  got          -           [S1 2019 US p.1116] stated as printed; never checked
-20/20 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page           spec         6  got          6           [S1 p.1116] two hub bores and four set screw taps (four unless both bores are 4 mm or less); keyways are not holes; no spider hole: p.1116 shows the spider only from the side, and the part models no center opening (not_guaranteed)
+21/21 passed, 6 declared gaps (GAP rows: shown, not counted)

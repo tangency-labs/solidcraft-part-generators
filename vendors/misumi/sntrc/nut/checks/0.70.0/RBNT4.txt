@@ -1,0 +1,19 @@
+== RBNT4
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2431]
+PASS      box X from                            spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box X to                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y from                            spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Y to                              spec         4  got     4.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z from                            spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.2431]
+PASS      box Z to                              spec         4  got     4.0000  +-0.002  [S1 2019 US p.2431]
+PASS      end face at x = L (chamfer C)         spec     38.48  got    38.4845  +-0.01   [S1 2019 US p.2431]
+PASS      end face at x = 0, less the slot      spec     31.51  got    31.5084  +-0.01   [S1 2019 US p.2431]
+PASS      W deep: the slot's floor at x = W     spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the lower slot wall           spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      W wide: the upper slot wall           spec       yes  got        yes           [S1 2019 US p.2431]
+PASS      bore under the thread (tap drill)     spec       3.3  got     3.3000  +-0.002  [S1 2019 US p.2431] major diameter less pitch; not printed
+PASS      one M4 cross thread                   spec         1  got          1           [S1 2019 US p.2431]
+PASS      cross hole at mid L                   spec         5  got     5.0000  +-0.002  [S1 2019 US p.2431] drawn at the middle; no printed dimension
+PASS      cross hole on the axis                spec         0  got     0.0000  +-0.002  [S1 2019 US p.2431]
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2431] cylindrical nut: one tapped cross hole; the end groove is a slot
+17/17 passed

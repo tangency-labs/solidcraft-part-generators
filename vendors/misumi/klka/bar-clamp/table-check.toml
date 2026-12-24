@@ -1,0 +1,396 @@
+# The two size tables of p.2274, left page of the spread. Merged cells are read inside the painted cell lines. D1 has its own region, which ends left
+# of its printed limits. Labels of the drawing lie in the text layer over the merged cells M, d, d1 and Z of D 10 and 12: those eight cells
+# are left out here and compared in the test. P and L are lists printed at staggered places and the screws are words: pinned a second time in tests/test_misumi_klka.py.
+
+[[table]]
+csv = "data/arm-sizes.csv"
+source = "S1"
+page = 2274
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [47, 432, 247, 519]
+header_y = [506.9, 507.6]
+body_y = [434, 498]
+key_x = [84, 99]
+shared_distance = 200
+body_x = [228, 247]
+merged_columns = ["D1"]
+header_x = { D1 = [246, 247] }
+[table.header_bands]
+D = [503.3, 503.5]
+[table.columns]
+D1 = "D1"
+
+[[table]]
+csv = "data/arm-sizes.csv"
+source = "S1"
+page = 2274
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [47, 432, 541, 519]
+header_y = [506.9, 507.6]
+body_y = [434, 498]
+key_x = [84, 99]
+shared_distance = 200
+body_x = [270, 480]
+merged_columns = ["S", "W"]
+anchors = ["M", "Z"]
+header_x = { B = [300, 301], W = [472, 473] }
+[table.header_bands]
+D = [503.3, 503.5]
+[table.columns]
+A = "A"
+B = "B"
+E = "E"
+H = "H"
+S = "S"
+W = "W"
+
+[[table]]
+csv = "data/arm-sizes.csv"
+source = "S1"
+page = 2274
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [47, 432, 541, 519]
+header_y = [506.9, 507.6]
+body_y = [434, 498]
+key_x = [84, 99]
+shared_distance = 200
+body_x = [270, 480]
+merged_columns = ["M", "d", "d1", "Z"]
+anchors = ["E", "S"]
+row_filter = { D = ["8", "15", "20", "25", "30", "35"] }
+[table.header_bands]
+D = [503.3, 503.5]
+[table.columns]
+H = "H"
+M = "M"
+d = "d"
+d1 = "d1"
+Z = "Z"
+[table.rules.M]
+thread = "M"
+
+[[table]]
+csv = "data/bar-sizes.csv"
+source = "S1"
+page = 2274
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [47, 60, 225, 155]
+header_y = [146, 146.6]
+body_y = [62, 138]
+key_x = [80, 95]
+shared_distance = 200
+body_x = [185, 225]
+merged_columns = ["D1"]
+header_x = { D1 = [223, 224] }
+[table.header_bands]
+D = [142, 142.3]
+[table.columns]
+B = "B"
+D1 = "D1"
+
+[[table]]
+csv = "data/bar-sizes.csv"
+source = "S1"
+page = 2274
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '\d{1,2}'
+key_header = "D"
+region = [47, 60, 541, 155]
+header_y = [146, 146.6]
+body_y = [62, 138]
+key_x = [80, 95]
+shared_distance = 200
+body_x = [250, 450]
+merged_columns = ["E", "C", "M", "d", "d1", "Z"]
+[table.header_bands]
+D = [142, 142.3]
+[table.columns]
+G = "G"
+E = "E"
+C = "C"
+H = "H"
+M = "M"
+d = "d"
+d1 = "d1"
+Z = "Z"
+J = "J"
+[table.rules.M]
+thread = "M"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "P_list"
+reason = "a list printed at staggered places; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "screw"
+reason = "words of the Included Screws column or table; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "screws"
+reason = "words of the Included Screws column or table; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "D_upper"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "D1_upper"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "D1_lower"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "D"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "L_list"
+reason = "a list printed at staggered places; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "slit"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "rod_c"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "screw"
+reason = "words of the Included Screws column or table; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "screws"
+reason = "words of the Included Screws column or table; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "D_upper"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "D1_upper"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "D1_lower"
+reason = "limits printed across several rows beside the sizes; typed a second time in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bar-sizes.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "design"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "screw_note"
+reason = "printed in the type tables, the SLKA note and the Available Types dots; pinned in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "key"
+reason = "four coarse pitches of p.2409 and the tap drills derived from them"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "pitch"
+reason = "four coarse pitches of p.2409 and the tap drills derived from them"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "tap_drill"
+reason = "four coarse pitches of p.2409 and the tap drills derived from them"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/threads.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "key"
+reason = "measured from the drawing strokes, not printed"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "figure"
+reason = "measured from the drawing strokes, not printed"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "direction"
+reason = "measured from the drawing strokes, not printed"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "letter"
+reason = "measured from the drawing strokes, not printed"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "drawn_pt"
+reason = "measured from the drawing strokes, not printed"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-drawn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "D"
+reason = "scaled from the drawing, not printed; worked out again in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "groove_w"
+reason = "scaled from the drawing, not printed; worked out again in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "groove_depth"
+reason = "scaled from the drawing, not printed; worked out again in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "smallest_w"
+reason = "scaled from the drawing, not printed; worked out again in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "smallest_depth"
+reason = "scaled from the drawing, not printed; worked out again in tests/test_misumi_klka.py"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/arm-groove.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

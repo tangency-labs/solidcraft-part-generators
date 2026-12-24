@@ -1,0 +1,342 @@
+# The five size tables of the spread. The key is the blue thread size M; most other cells are merged over several rows and bounded by the
+# painted cell lines. In this file's fonts "Š" is the printed dash and "˜" the script l.
+
+[[table]]
+csv = "data/ajst.csv"
+source = "S1"
+page = 1710
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [90, 450, 325, 565]
+header_y = [538, 547]
+body_y = [452, 530]
+key_x = [94, 104]
+shared_distance = 200
+merged_columns = ["T", "B", "C"]
+[table.columns]
+"l_min" = "5 mm Increment"
+"l_max" = "5 mm Increment"
+"d" = "d"
+"T" = "T"
+"fine" = "Fine"
+"coarse" = "Coarse"
+"B" = "B"
+"D" = "D"
+"C" = "C"
+"E" = "E"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.fine]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/ajstc.csv"
+source = "S1"
+page = 1710
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [90, 178, 312, 270]
+header_y = [253, 260]
+body_y = [180, 245]
+key_x = [94, 104]
+shared_distance = 200
+merged_columns = ["T", "B", "C"]
+[table.columns]
+"l_min" = "5 mm Increment"
+"l_max" = "5 mm Increment"
+"d" = "d"
+"T" = "T"
+"fine" = "Fine"
+"coarse" = "Coarse"
+"B" = "B"
+"D" = "D"
+"C" = "C"
+"E" = "E"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/ajstr.csv"
+source = "S1"
+page = 1711
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [660, 530, 1110, 578]
+header_y = [565, 573]
+body_y = [531, 562]
+key_x = [668, 676]
+shared_distance = 200
+merged_columns = ["T", "B", "C"]
+[table.columns]
+"l_min" = "5 mm Increment"
+"l_max" = "5 mm Increment"
+"d" = "d"
+"T" = "T"
+"coarse" = "Coarse Thread"
+"B" = "B"
+"D" = "D"
+"C" = "C"
+"E" = "E"
+"E1" = "E1"
+"l" = "˜"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/ajktn.csv"
+source = "S1"
+page = 1711
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M"
+region = [660, 300, 960, 378]
+header_y = [368, 378]
+body_y = [301, 366]
+key_x = [660, 676]
+shared_distance = 200
+merged_columns = ["T", "B", "A", "F", "E2", "l"]
+[table.columns]
+"l_min" = "5 mm Increment"
+"l_max" = "5 mm Increment"
+"d" = "d"
+"T" = "T"
+"fine" = "Fine Thread"
+"coarse" = "Coarse Thread"
+"B" = "B"
+"D" = "D"
+"A" = "A"
+"F" = "F"
+"E2" = "E2"
+"l" = "˜"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+[table.rules.fine]
+empty_dash = "Š"
+
+[[table]]
+csv = "data/ajstk.csv"
+source = "S1"
+page = 1711
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '\d+'
+key_header = "M (Coarse)"
+region = [675, 74, 1110, 124]
+header_y = [116, 124]
+body_y = [75, 113]
+key_x = [688, 698]
+shared_distance = 200
+merged_columns = ["T", "B", "A", "F"]
+[table.columns]
+"l_min" = "5 mm Increment"
+"l_max" = "5 mm Increment"
+"d" = "d"
+"T" = "T"
+"B" = "B"
+"D" = "D"
+"A" = "A"
+"F" = "F"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/ajst.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ajst.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajst.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajst.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstc.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ajstc.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstc.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstc.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstr.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ajstr.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstr.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstr.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajktn.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ajktn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajktn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajktn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstk.csv"
+column = "key"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/ajstk.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstk.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajstk.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/ajst.csv"
+column = "offered"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/ajktn.csv"
+column = "offered"
+reason = "dots and dashes, not numbers; pinned cell by cell in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "head"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "thread"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "printed in the type tables beside the drawings, not in the size tables; pinned in tests/test_misumi_ajst.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "the name of a drawing label"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed as a drawing label, not a table cell"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

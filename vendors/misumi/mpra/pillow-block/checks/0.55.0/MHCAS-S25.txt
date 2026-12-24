@@ -1,0 +1,67 @@
+== MHCAS-S25
+PASS      closed bodies                                                       spec Bushing1, Housing  got Bushing1, Housing           [S2 2019 US p.457]
+PASS      L -X end face                                                       spec       -31  got   -31.0000  +-0.002  [S2 2019 US p.457]
+PASS      L +X end face                                                       spec        31  got    31.0000  +-0.002  [S2 2019 US p.457]
+PASS      h top face above the bore axis                                      spec        20  got    20.0000  +-0.002  [S2 2019 US p.457]
+PASS      H bottom face below the bore axis                                   spec       -19  got   -19.0000  +-0.002  [S2 2019 US p.457]
+PASS      W/2 side face -Y                                                    spec       -27  got   -27.0000  +-0.002  [S2 2019 US p.457]
+PASS      W/2 side face +Y                                                    spec        27  got    27.0000  +-0.002  [S2 2019 US p.457]
+PASS      D bore along the block, on the axis                                 spec        32  got    32.0000  +-0.002  [S2 2019 US p.457]
+PASS      D bore open at both end faces                                       spec       yes  got        yes           [S2 2019 US p.457]
+PASS      A/2 side of the recess, -Y side, -X end                             spec        15  got    15.0000  +-0.002  [S2 2019 US p.457]
+PASS      (1) recess below the top face, -Y side, -X end                      spec         1  got     1.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer up the side, -Y side, -X end                              spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer along the bottom, -Y side, -X end                         spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      A/2 side of the recess, +Y side, -X end                             spec        15  got    15.0000  +-0.002  [S2 2019 US p.457]
+PASS      (1) recess below the top face, +Y side, -X end                      spec         1  got     1.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer up the side, +Y side, -X end                              spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer along the bottom, +Y side, -X end                         spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      A/2 side of the recess, -Y side, +X end                             spec        15  got    15.0000  +-0.002  [S2 2019 US p.457]
+PASS      (1) recess below the top face, -Y side, +X end                      spec         1  got     1.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer up the side, -Y side, +X end                              spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer along the bottom, -Y side, +X end                         spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      A/2 side of the recess, +Y side, +X end                             spec        15  got    15.0000  +-0.002  [S2 2019 US p.457]
+PASS      (1) recess below the top face, +Y side, +X end                      spec         1  got     1.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer up the side, +Y side, +X end                              spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      C chamfer along the bottom, +Y side, +X end                         spec         8  got     8.0000  +-0.002  [S2 2019 US p.457]
+PASS      d: number                                                           spec         4  got          4           [S2 2019 US p.457]
+PASS      d1: number                                                          spec         4  got          4           [S2 2019 US p.457]
+PASS      M8 tap drill: number                                                spec         4  got          4           [S2 2019 US p.457]
+PASS      hole -X -Y at L1/2, W1/2: tap drill from the top face to t          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole -X -Y at L1/2, W1/2: d from t down to the counterbore          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole -X -Y at L1/2, W1/2: h1 counterbore floor below the bore axis  spec        11  got    11.0000  +-0.002  [S2 2019 US p.457] it opens downward, through the bottom and the chamfer C
+PASS      hole -X -Y at L1/2, W1/2: M thread                                  spec        M8  got         M8           [S2 2019 US p.457]
+PASS      hole -X -Y at L1/2, W1/2: thread starts at its face                 spec        20  got    20.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole -X -Y at L1/2, W1/2: thread ends                               spec         2  got     2.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole -X +Y at L1/2, W1/2: tap drill from the top face to t          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole -X +Y at L1/2, W1/2: d from t down to the counterbore          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole -X +Y at L1/2, W1/2: h1 counterbore floor below the bore axis  spec        11  got    11.0000  +-0.002  [S2 2019 US p.457] it opens downward, through the bottom and the chamfer C
+PASS      hole -X +Y at L1/2, W1/2: M thread                                  spec        M8  got         M8           [S2 2019 US p.457]
+PASS      hole -X +Y at L1/2, W1/2: thread starts at its face                 spec        20  got    20.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole -X +Y at L1/2, W1/2: thread ends                               spec         2  got     2.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole +X -Y at L1/2, W1/2: tap drill from the top face to t          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole +X -Y at L1/2, W1/2: d from t down to the counterbore          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole +X -Y at L1/2, W1/2: h1 counterbore floor below the bore axis  spec        11  got    11.0000  +-0.002  [S2 2019 US p.457] it opens downward, through the bottom and the chamfer C
+PASS      hole +X -Y at L1/2, W1/2: M thread                                  spec        M8  got         M8           [S2 2019 US p.457]
+PASS      hole +X -Y at L1/2, W1/2: thread starts at its face                 spec        20  got    20.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole +X -Y at L1/2, W1/2: thread ends                               spec         2  got     2.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole +X +Y at L1/2, W1/2: tap drill from the top face to t          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole +X +Y at L1/2, W1/2: d from t down to the counterbore          spec       yes  got        yes           [S2 2019 US p.457]
+PASS      hole +X +Y at L1/2, W1/2: h1 counterbore floor below the bore axis  spec        11  got    11.0000  +-0.002  [S2 2019 US p.457] it opens downward, through the bottom and the chamfer C
+PASS      hole +X +Y at L1/2, W1/2: M thread                                  spec        M8  got         M8           [S2 2019 US p.457]
+PASS      hole +X +Y at L1/2, W1/2: thread starts at its face                 spec        20  got    20.0000  +-0.01   [S2 2019 US p.457]
+PASS      hole +X +Y at L1/2, W1/2: thread ends                               spec         2  got     2.0000  +-0.01   [S2 2019 US p.457]
+PASS      W2 side face -Y to its hole row                                     spec         6  got     6.0000  +-0.002  [S2 2019 US p.457]
+PASS      W2 side face +Y to its hole row                                     spec         6  got     6.0000  +-0.002  [S2 2019 US p.457]
+PASS      threads in the part                                                 spec         4  got          4           [S2 2019 US p.457]
+PASS      dr shaft bore of Bushing1                                           spec        25  got    25.0000  +-0.002  [S2 2019 US p.457]
+PASS      D outside of Bushing1                                               spec        32  got    32.0000  +-0.002  [S2 2019 US p.457]
+PASS      S -X end of Bushing1                                                spec     -24.9  got   -24.9000  +-0.002  [S2 2019 US p.457] S is centered on L
+PASS      S +X end of Bushing1                                                spec      24.9  got    24.9000  +-0.002  [S2 2019 US p.457]
+PASS      volume of the nominal shape                                         spec 6.813e+04  got 68134.3912  +-6.81344 [S2 2019 US p.457] derived from the values above; mm3
+GAP       retaining rings, their grooves, graphite plugs                      spec   no size  got          -           [S2 2019 US p.457] left out; never checked
+GAP       small edge chamfers and rounds                                      spec   no size  got          -           [S2 2019 US p.457] left out; never checked
+GAP       tap drills and thread helix                                         spec ISO coarse  got          -           [S2 2019 US p.457] cosmetic thread on a tap drill that is not printed; never checked
+GAP       seals                                                               spec 0.3 thick  got          -           [S2 2019 US p.457] left out: no diameter is printed; never checked
+GAP       number of holes, counted on the page                                spec         6  got          -           [S2 p.457] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+60/60 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -12,4 +12,5 @@ PASS      d shank diameter                                                      
 PASS      d relieved shank, from the head to the thread (x)                                      spec      0 16  got       0 16  +-0.005  [S1 2019 US p.2400] no round printed for FRNCS
 PASS      no hex socket                                                                          spec         0  got          0           [S1 2019 US p.2400] none drawn on FRNCS
 GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2400] drawn without a number; never checked
-12/12 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                   spec         0  got          -           [S1 p.2400-2401] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

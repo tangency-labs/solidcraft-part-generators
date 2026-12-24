@@ -57,4 +57,5 @@ PASS      tap L: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         4  got          4           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSP5-8040-800-LTP  got HFSP5-8040-800-LTP           [-]
-58/58 passed
+PASS      number of holes, counted on the page                                                                   spec         8  got          8           [S35 p.2690] eight O4.2 core bores: four closed and four round channels slit into a chamber, wall more than half round (milled HFS5 section)
+59/59 passed

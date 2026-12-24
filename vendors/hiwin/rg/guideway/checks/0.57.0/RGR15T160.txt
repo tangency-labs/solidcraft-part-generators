@@ -35,4 +35,5 @@ PASS      rail S 3 thread depth h from the base  spec         8  got     8.0000 
 PASS      rail S 4 thread depth h from the base  spec         8  got     8.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
 PASS      rail S 5 thread depth h from the base  spec         8  got     8.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
 GAP       RGR rail_kg_m (body volume mm3 shown)  spec      1.86  got 32260.2122           [S17 p.171 table (6)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
-35/35 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page   spec         5  got          5           [S17 p.165] rail only: 5 mounting holes (L 160, P 30, E 20, standard E)
+36/36 passed, 1 declared gap (GAP rows: shown, not counted)

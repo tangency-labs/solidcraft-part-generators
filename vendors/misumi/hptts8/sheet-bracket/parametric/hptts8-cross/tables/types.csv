@@ -1,0 +1,9 @@
+key,design,shape,material,surface,alt_page,page,screws,nuts
+HPTTS8,tee,T plate with 4 holes,low carbon steel,bright chromate plating,2830,2830,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"
+SHPTTS8,tee,T plate with 4 holes,304 stainless steel,none printed,2830,2830,"M8-15 x 4, SCB in the set","M8 x 4, HNTTSN in the set"
+HPTTD8-45,tee,wide T plate with 8 holes,low carbon steel,bright chromate plating,2830,2830,"M8-15 x 8, CBM in the set","M8 x 8, HNTT in the set"
+HPTPS8,cross,cross plate with 6 holes,low carbon steel,bright chromate plating,2830,2830,"M8-15 x 6, CBM in the set","M8 x 6, HNTT in the set"
+HPTBS8,angle,"bent angle, 1 hole and 1 slot",low carbon steel,bright chromate plating,2830,2830,"M8-15 x 2, CBM in the set","M8 x 2, HNTT in the set"
+SHPTBS8,angle,"bent angle, 1 hole and 1 slot",304 stainless steel,none printed,2830,2830,"M8-15 x 2, SCB in the set","M8 x 2, HNTTSN in the set"
+SHPTBD8-45,angle,"bent angle, 2 holes and 2 slots",304 stainless steel,none printed,2830,2830,"M8-15 x 4, SCB in the set","M8 x 4, HNTTSN in the set"
+HPTGS8,brace,diagonal brace with 4 holes,low carbon steel,bright chromate plating,2830,2830,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"

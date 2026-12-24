@@ -1,0 +1,20 @@
+== BCB3-12
+PASS      one closed screw body                                 spec         1  got          1           [S2 2019 US p.2388]
+PASS      A head diameter (Y)                                   spec       5.7  got     5.7000  +-0.005  [S2 2019 US p.2388]
+PASS      A head diameter (Z)                                   spec       5.7  got     5.7000  +-0.005  [S2 2019 US p.2388]
+PASS      E head height                                         spec      1.65  got     1.6500  +-0.005  [S2 2019 US p.2388] head top to seat
+PASS      seat face at x = 0                                    spec       yes  got        yes           [S2 2019 US p.2388] the plane that E and L are measured from
+PASS      L length under the head                               spec        12  got    12.0000  +-0.005  [S2 2019 US p.2388] seat plane to tip
+PASS      M thread size (plain cylinder at the major diameter)  spec         3  got     3.0000  +-0.005  [S2 2019 US p.2388]
+PASS      hex socket flats                                      spec         6  got          6           [S2 2019 US p.2388]
+PASS      hex socket opens at the head top face                 spec       yes  got        yes           [S2 2019 US p.2388] the socket is in the head, not at the tip
+PASS      B across flats 0                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      B across flats 1                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      B across flats 2                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      B across flats 3                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      B across flats 4                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      B across flats 5                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.2388]
+PASS      C socket depth at least the printed minimum           spec       yes  got        yes           [S2 2019 US p.2388] measured 1.0399999999999998, printed minimum 1.04
+GAP       thread helix, chamfers and dome shape                 spec not printed  got          -           [S2 2019 US p.2388] appearance, approximate; never checked
+PASS      number of holes, counted on the page                  spec         0  got          0           [S2 p.2388–2389] solid screw; the hex socket is not a hole
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

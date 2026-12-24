@@ -1,0 +1,11 @@
+key,kind,stem,shape,material,surface,alts,page,low,high
+HBLSS5,angle,HBLSS5,HBLSS5,A6N01SS-T5 aluminum alloy,Clear anodize,SET|SST|SEU|SSU|SEP|SSP,2700,,
+HBLSSB5,angle,HBLSSB5,HBLSS5,A6N01SS-T5 aluminum alloy,Black anodize,SET|SEU|SEP,2700,,
+HBLSD5,angle,HBLSD5,HBLSD5,A6N01SS-T5 aluminum alloy,Clear anodize,SET|SST|SEU|SSU|SEP|SSP,2700,,
+HBLSDB5,angle,HBLSDB5,HBLSD5,A6N01SS-T5 aluminum alloy,Black anodize,SET|SEU|SEP,2700,,
+HBLST5,angle,HBLST5,HBLST5,A6N01SS-T5 aluminum alloy,Clear anodize,P|SET|SST|SEU|SSU|SEP|SSP,2700,,
+HBLBL5,block,HBLBL5,HBLBL5,6063 aluminum alloy,Anodize,SET|SST|SEU|SSU|SEP|SSP,2701,,
+HFBL5-2020,strut,HFBL5,HFBL5-2020,A6N01SS-T5 aluminum alloy,Clear anodize; none on the 45 degree cuts and counterbores,SET|SST|SEU|SSU|SEP|SSP,2701,100,500
+HFBL5-2040,strut,HFBL5,HFBL5-2040,A6N01SS-T5 aluminum alloy,Clear anodize; none on the 45 degree cuts and counterbores,SET|SST|SEU|SSU|SEP|SSP,2701,100,500
+HFBL5-4020,strut,HFBL5,HFBL5-4020,A6N01SS-T5 aluminum alloy,Clear anodize; none on the 45 degree cuts and counterbores,SET|SST|SEU|SSU|SEP|SSP,2701,100,500
+HBLPL5-4040,plate,HBLPL5,HBLPL5-4040,1018 carbon steel or equivalent,Electroless nickel plating,DC,2701,10,20

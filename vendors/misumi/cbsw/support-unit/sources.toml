@@ -1,0 +1,156 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c26c912465ff9d88253f63156493cc53f940bb1becba36a75bb282997822f1dd"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Fixed Side, Square) and (Support Side, Round), Standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0804_002.pdf"
+pages = "804-805 (one PDF page); _002 is the newest edition of this file"
+
+[[source]]
+id = "S2"
+sha256 = "56b04560027e34f7d05137264793ae59896c025cd57dc6c7fc069bb11c920c67"
+catalogue = "MISUMI FA catalog 2019 US: Support Units (Square, Fixed Side)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0796.pdf"
+pages = "796-797 (one PDF page); only the drawing of letter L1 is used, no value"
+
+[[dimension]]
+id = 1
+item = "C-BSW: every letter of the nine printed rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "804 size table"
+status = "published"
+note = "data/fixed.csv; merged cells read by their painted lines. A dash (d2 and its depth, No. 10S to 20) is an empty cell."
+
+[[dimension]]
+id = 2
+item = "C-BUN: every letter of the six rows, bearing and retaining ring names"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "805 size table"
+status = "published"
+note = "data/support.csv. d1 is 9 for No. 15, where C-BSW15 has 11 on the same P."
+
+[[dimension]]
+id = 3
+item = "Fixed side: L is the housing; L3 runs from its screw-side face to the bearing face, L2 from the bearing face to the end of the nut"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "804 side sections, both figures"
+status = "labelled"
+note = "The ball screw comes from the left; the nut is on the right."
+
+[[dimension]]
+id = 4
+item = "L1 for No. 6 to 8: nut-side face of the housing to the end of the nut"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "804 side section d=6-8"
+status = "labelled"
+note = "L + L1 = L3 + L2 in all three rows."
+
+[[dimension]]
+id = 5
+item = "L1 for No. 10 to 20: the cover beyond the nut-side face of the housing"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing of the same numbers on p.797"
+page = "804 table and side section d=10-20; 797 BSWG side section d=10-25"
+status = "approximate"
+note = "p.804 draws L1 to the nut end, where L + L1 (30 for No. 10) and L3 + L2 (35.5) would have to be equal. p.797 prints the same L, L1 and L3 for BSWG and draws L1 to the outer face of the cover. No value of p.797 is used. Shown as a gap in the check, never as a pass."
+
+[[dimension]]
+id = 6
+item = "h runs from the mounting face (bottom, finish 1.6) to the bore axis, H to the top of the raised middle, H1 to the top of the wide part; the axis is at B/2; B1 is the raised middle"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "804 and 805 front views"
+status = "labelled"
+note = "h is above H1 in the figures of d=10 and up, below it in the figures of d=6-8; the rows agree."
+
+[[dimension]]
+id = 7
+item = "Mounting holes d1 through, P apart, at L/2; No. 6 to 8 counterbored d2, the printed depth down from the top of the wide part; No. 10 to 20 not counterbored"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and table"
+page = "804 and 805, both figures"
+status = "labelled"
+note = "The figure titles of p.805 say d=6-8 and d=10-25; the dashes of the table settle it by No.: C-BUN10 has d 8 and no counterbore."
+
+[[dimension]]
+id = 8
+item = "T is the width across the flats of the clamping nut (7), M its thread; the oil seal value is the shaft diameter at the screw-side seal"
+value = ""
+source = ["S1"]
+source_text = "drawing and table"
+page = "804 front views and side sections"
+status = "labelled"
+note = "The lines of T lie on two opposite flats of the nut, not on the cover. The seal bore is the only feature the seal value can end at."
+
+[[dimension]]
+id = 9
+item = "Support side: V is the housing bore through the whole length and holds the bearing; d is the bearing bore"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "805 side sections and front views"
+status = "labelled"
+note = "The retaining ring is on the left face, the shaft comes in from the right."
+
+[[dimension]]
+id = 10
+item = "SET part numbers: which support unit goes with each fixed unit"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "805 SET Part"
+status = "published"
+note = "data/sets.csv. C-BSW8S-SET and C-BSW8-SET name C-BUN6 (h 13), but C-BSW8S and C-BSW8 have h 17: refused."
+
+[[dimension]]
+id = 11
+item = "Types, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "804 and 805 type tables"
+status = "published"
+note = "data/types.csv. The nut is EN 1.0038 equivalent."
+
+[[dimension]]
+id = 12
+item = "Fixed side: bearing pair, oil seal, cover and nut outline"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "804, both figures"
+status = "derived"
+note = "data/drawn.csv holds the drawn lengths in PDF points, data/scaled.csv the result: drawn length times the smallest ratio of a printed length of the same figure in that direction to its drawn length, rounded down to 0.1 mm. L1 of d=10-20 is left out of the ratios (dimension 5). Circles seen end-on around the nut use T, the only length printed across it."
+
+[[dimension]]
+id = 13
+item = "Support side: length of the bearing"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "805 side sections"
+status = "derived"
+note = "data/scaled-support.csv, from L. No. 6 and 8 name the same bearing and share the smaller result."
+
+[[dimension]]
+id = 14
+item = "Free length between the two units of a SET: 100 mm"
+value = "100"
+source = ["S1"]
+source_text = "chosen, not printed"
+page = "805 SET Part Overview"
+status = "approximate"
+note = "data/chosen.csv"

@@ -1,0 +1,160 @@
+# Row names are the printed D. `suppress:` cells switch the threads of MA and M; tests/test_misumi_cltbd.py compares them with MA and M.
+
+[[rows]]
+designs = ["cltbd-cast"]
+data = "cast-sizes.csv"
+key = "{D}"
+codes = ["CLTBD{D}"]
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{MA}"
+[rows.join.relief]
+data = "cast-relief.csv"
+key = "{D}"
+find = "{D}"
+[rows.values]
+post_d = "D"
+width_b = "B"
+reach_l = "L"
+bore_h = "h"
+screw_h = "H"
+body_e = "E"
+clear_d = "d"
+cbore_d = "d1"
+cbore_z = "Z"
+slit_w = "W"
+tap_d = "tap.pilot"
+flange_a = "A"
+flange_t = "T"
+hole_f = "F"
+hole_g = "G"
+hole_k = "K"
+head_j = "J"
+relief_mouth = "relief.recess_mouth"
+relief_floor = "relief.recess_floor"
+
+[[rows]]
+designs = ["cltbd-dowel"]
+data = "cast-sizes.csv"
+key = "{D}"
+codes = ["CLPBD{D}"]
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{MA}"
+[rows.join.relief]
+data = "dowel-relief.csv"
+key = "{D}"
+find = "{D}"
+[rows.values]
+post_d = "D"
+width_b = "B"
+reach_l = "L"
+bore_h = "h"
+screw_h = "H"
+body_e = "E"
+clear_d = "d"
+cbore_d = "d1"
+cbore_z = "Z"
+slit_w = "W"
+tap_d = "tap.pilot"
+flange_a = "A"
+flange_t = "T"
+hole_f = "F"
+hole_g = "G"
+hole_k = "K"
+head_j = "J"
+dowel_p = "P"
+relief_mouth = "relief.recess_mouth"
+relief_floor = "relief.recess_floor"
+
+[[rows]]
+designs = ["cltbd-slotted"]
+data = "slotted-sizes.csv"
+key = "{D}"
+codes = ["CLNM{D}"]
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{MA}"
+[rows.values]
+post_d = "D"
+width_b = "B"
+reach_l = "L"
+bore_h = "h"
+screw_h = "H"
+body_e = "E"
+clear_d = "d"
+cbore_d = "d1"
+cbore_z = "Z"
+slit_w = "W"
+tap_d = "tap.pilot"
+flange_a = "A"
+flange_t = "T"
+hole_f = "F"
+hole_g = "G"
+hole_k = "K"
+slot_j = "J"
+
+[[rows]]
+designs = ["cltbd-compact"]
+data = "compact-sizes.csv"
+key = "{D}"
+codes = ["CLCB{D}"]
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{MA}"
+[rows.values]
+post_d = "D"
+width_b = "B"
+reach_l = "L"
+bore_h = "h"
+screw_h = "H"
+body_e = "E"
+clear_d = "d"
+cbore_d = "d1"
+cbore_z = "Z"
+slit_w = "W"
+tap_d = "tap.pilot"
+flange_a = "A"
+flange_t = "T"
+hole_f = "F"
+hole_g = "G"
+hole_k = "K"
+
+[[rows]]
+designs = ["cltbd-block"]
+data = "block-sizes.csv"
+key = "{D}"
+codes = ["CLHS{D}"]
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{MA}"
+[rows.join.mount]
+data = "threads.csv"
+key = "{key}"
+find = "{M}"
+[rows.join.deep]
+data = "block-threads.csv"
+key = "{D}"
+find = "{D}"
+[rows.values]
+post_d = "D"
+width_b = "B"
+reach_l = "A"
+bore_h = "h"
+screw_h = "H"
+body_e = "E"
+clear_d = "d"
+cbore_d = "d1"
+cbore_z = "Z"
+slit_w = "W"
+tap_d = "tap.pilot"
+mount_s1 = "S1"
+mount_s2 = "S2"
+mount_d = "mount.pilot"
+mount_thread = "deep.thread_depth"
+mount_drill = "deep.drill_depth"

@@ -72,4 +72,5 @@ PASS      Free half: radius of the front edge along its outer side (as drawn)  s
 PASS      Free half: volume                                                    spec 1.284e+04  got 12841.0332  +-12.841 [S1 2019 US p.2941] of all printed and drawn dimensions together, mm3
 GAP       clearance between pin and bore, bushings                             spec         -  got          -           [S1 2019 US p.2941] not printed; drawn without a gap
 GAP       mass and allowable load                                              spec         -  got          -           [S1 2019 US p.2941] no density is printed; stated as printed, never checked
-71/71 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         5  got          -           [S1 p.2941] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+71/71 passed, 3 declared gaps (GAP rows: shown, not counted)

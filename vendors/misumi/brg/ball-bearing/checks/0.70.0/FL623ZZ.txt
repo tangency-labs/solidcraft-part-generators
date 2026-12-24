@@ -1,0 +1,12 @@
+== FL623ZZ
+PASS      one closed bearing body                                     spec         1  got          1           [S2 2019 US p.1032]
+PASS      widest diameter (Y)                                         spec      11.5  got    11.5000  +-0.005  [S2 2019 US p.1032] flange diameter D1
+PASS      widest diameter (Z)                                         spec      11.5  got    11.5000  +-0.005  [S2 2019 US p.1032] flange diameter D1
+PASS      B overall width                                             spec         4  got     4.0000  +-0.005  [S2 2019 US p.1032] face to face, flange included
+PASS      d bore                                                      spec         3  got     3.0000  +-0.005  [S2 2019 US p.1032] smallest cylinder
+PASS      D outside diameter of the ring present                      spec       yes  got        yes           [S2 2019 US p.1032] printed 10; cylinders found at diameters 3, 5.1, 7.9, 10, 11.5
+PASS      D1 flange diameter                                          spec      11.5  got    11.5000  +-0.005  [S2 2019 US p.1032] largest cylinder
+PASS      C flange thickness (step face at B - C from the ring face)  spec       yes  got        yes           [S2 2019 US p.1032] printed 1; 1 planar face(s) found there
+GAP       balls, cage, shield sheets and the recess on each face      spec not printed  got          -           [S2 2019 US p.1032] appearance, approximate; never checked
+PASS      number of holes, counted on the page                        spec         1  got          1           [S2 p.1032] shaft bore of the inner ring of the flanged bearing
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

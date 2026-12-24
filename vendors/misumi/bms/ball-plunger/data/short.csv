@@ -1,0 +1,6 @@
+key,M,d,S,L,l,B,load_min,load_max,source,page,status
+K3,3,2,0.5,5,1,1.5,1.0,2.0,S1,1749,published
+K4,4,2.5,0.8,6,1.2,2,1.1,3.7,S1,1749,published
+K5,5,3,0.8,8,1.7,2.5,2.2,5.9,S1,1749,published
+K6,6,4,1,9,1.8,3,4.6,8.7,S1,1749,published
+K8,8,5,1.2,10,1.8,4,7.5,11.9,S1,1749,published

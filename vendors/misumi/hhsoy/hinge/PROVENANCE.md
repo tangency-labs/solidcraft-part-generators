@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,33 +59,33 @@ Sources hash: `sha256:eb0b26c2b3397ff1957821662b58b79fc6562f4b5836f24e33d0399fdb
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1209 of 1209 dimension rows match, over 22 codes.
+   - SolidCraft 0.70.0: 1231 of 1231 dimension rows match, over 22 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HHSOY40` | - | 51/51 | `checks/0.69.1/HHSOY40.txt` |
-   | `HHSOY50` | - | 51/51 | `checks/0.69.1/HHSOY50.txt` |
-   | `HHSOY75` | - | 55/55 | `checks/0.69.1/HHSOY75.txt` |
-   | `HHPSSD5` | - | 56/56 | `checks/0.69.1/HHPSSD5.txt` |
-   | `HHPSSD6` | - | 56/56 | `checks/0.69.1/HHPSSD6.txt` |
-   | `HHSD1.2` | - | 71/71 | `checks/0.69.1/HHSD1.2.txt` |
-   | `HHSD2.3` | - | 71/71 | `checks/0.69.1/HHSD2.3.txt` |
-   | `HHSD3.2` | - | 71/71 | `checks/0.69.1/HHSD3.2.txt` |
-   | `HHSD5` | - | 71/71 | `checks/0.69.1/HHSD5.txt` |
-   | `HHSP20` | - | 35/35 | `checks/0.69.1/HHSP20.txt` |
-   | `HHSP25` | - | 55/55 | `checks/0.69.1/HHSP25.txt` |
-   | `HHSP38` | - | 55/55 | `checks/0.69.1/HHSP38.txt` |
-   | `HHSP51` | - | 55/55 | `checks/0.69.1/HHSP51.txt` |
-   | `HHPT3` | - | 40/40 | `checks/0.69.1/HHPT3.txt` |
-   | `HHPT7` | - | 40/40 | `checks/0.69.1/HHPT7.txt` |
-   | `HHPT15` | - | 40/40 | `checks/0.69.1/HHPT15.txt` |
-   | `HHPTF6` | - | 56/56 | `checks/0.69.1/HHPTF6.txt` |
-   | `HHPTF8-6` | - | 56/56 | `checks/0.69.1/HHPTF8-6.txt` |
-   | `HHPTF8` | - | 56/56 | `checks/0.69.1/HHPTF8.txt` |
-   | `HHPTFB6` | - | 56/56 | `checks/0.69.1/HHPTFB6.txt` |
-   | `HHPTFB8-6` | - | 56/56 | `checks/0.69.1/HHPTFB8-6.txt` |
-   | `HHPTFB8` | - | 56/56 | `checks/0.69.1/HHPTFB8.txt` |
+   | `HHSOY40` | - | 52/52 | `checks/0.70.0/HHSOY40.txt` |
+   | `HHSOY50` | - | 52/52 | `checks/0.70.0/HHSOY50.txt` |
+   | `HHSOY75` | - | 56/56 | `checks/0.70.0/HHSOY75.txt` |
+   | `HHPSSD5` | - | 57/57 | `checks/0.70.0/HHPSSD5.txt` |
+   | `HHPSSD6` | - | 57/57 | `checks/0.70.0/HHPSSD6.txt` |
+   | `HHSD1.2` | - | 72/72 | `checks/0.70.0/HHSD1.2.txt` |
+   | `HHSD2.3` | - | 72/72 | `checks/0.70.0/HHSD2.3.txt` |
+   | `HHSD3.2` | - | 72/72 | `checks/0.70.0/HHSD3.2.txt` |
+   | `HHSD5` | - | 72/72 | `checks/0.70.0/HHSD5.txt` |
+   | `HHSP20` | - | 36/36 | `checks/0.70.0/HHSP20.txt` |
+   | `HHSP25` | - | 56/56 | `checks/0.70.0/HHSP25.txt` |
+   | `HHSP38` | - | 56/56 | `checks/0.70.0/HHSP38.txt` |
+   | `HHSP51` | - | 56/56 | `checks/0.70.0/HHSP51.txt` |
+   | `HHPT3` | - | 41/41 | `checks/0.70.0/HHPT3.txt` |
+   | `HHPT7` | - | 41/41 | `checks/0.70.0/HHPT7.txt` |
+   | `HHPT15` | - | 41/41 | `checks/0.70.0/HHPT15.txt` |
+   | `HHPTF6` | - | 57/57 | `checks/0.70.0/HHPTF6.txt` |
+   | `HHPTF8-6` | - | 57/57 | `checks/0.70.0/HHPTF8-6.txt` |
+   | `HHPTF8` | - | 57/57 | `checks/0.70.0/HHPTF8.txt` |
+   | `HHPTFB6` | - | 57/57 | `checks/0.70.0/HHPTFB6.txt` |
+   | `HHPTFB8-6` | - | 57/57 | `checks/0.70.0/HHPTFB8-6.txt` |
+   | `HHPTFB8` | - | 57/57 | `checks/0.70.0/HHPTFB8.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 

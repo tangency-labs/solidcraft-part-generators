@@ -1,0 +1,25 @@
+== BCHE55
+PASS      closed bodies                                       spec Ball, Roller  got Ball, Roller           [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -x end           spec     -10.8  got   -10.8000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +x end           spec      14.6  got    14.6000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -y end           spec     -12.7  got   -12.7000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +y end           spec      12.7  got    12.7000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: -z end           spec     -12.7  got   -12.7000  +-0.002  [S1 2019 US p.1201]
+PASS      ball d, top at the printed height: +z end           spec      12.7  got    12.7000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -x end                   spec     -15.2  got   -15.2000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +x end                   spec       7.3  got     7.3000  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -y end                   spec    -27.75  got   -27.7500  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +y end                   spec     27.75  got    27.7500  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: -z end                   spec    -27.75  got   -27.7500  +-0.002  [S1 2019 US p.1201]
+PASS      body and its stud or dome: +z end                   spec     27.75  got    27.7500  +-0.002  [S1 2019 US p.1201]
+PASS      D, the flange 55.5                                  spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      D1, the lip 32.5                                    spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      B, the dome 36                                      spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      the opening the ball stands out of                  spec       yes  got        yes           [S1 2019 US p.1201] the circle of the ball in the lip face
+PASS      mounting hole at y -22.75                           spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      mounting hole at y +22.75                           spec       yes  got        yes           [S1 2019 US p.1201]
+PASS      threads                                             spec         0  got          0           [S1 2019 US p.1201]
+GAP       sub balls, spacer, spring, rounded edges and seams  spec no size printed  got          -           [S1 2019 US p.1201] appearance, approximate; never checked
+GAP       material and allowable load                         spec SWRM12 ball; low carbon steel spacer; 304 stainless steel body; 294.2 N  got          -           [S1 2019 US p.1201] stated as printed; never checked
+PASS      number of holes, counted on the page                spec         2  got          2           [S1 p.1201] two screw holes in the flange
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

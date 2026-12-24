@@ -1,0 +1,7 @@
+key,post,material,surface,post_material,post_surface,source,page,status
+KBYKS,yes,1018 carbon steel or equivalent,black oxide,1045 carbon steel or equivalent,electroless nickel plating,S1,2270,published
+KBYK,no,1018 carbon steel or equivalent,black oxide,,,S1,2270,published
+KBYMS,yes,1018 carbon steel or equivalent,electroless nickel plating,1045 carbon steel or equivalent,electroless nickel plating,S1,2270,published
+KBYM,no,1018 carbon steel or equivalent,electroless nickel plating,,,S1,2270,published
+KBYSS,yes,304 stainless steel,none printed,304 stainless steel,none printed,S1,2270,published
+KBYS,no,304 stainless steel,none printed,,,S1,2270,published

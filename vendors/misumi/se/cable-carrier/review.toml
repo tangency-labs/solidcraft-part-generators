@@ -57,3 +57,150 @@ verdict = "agree"
 note = "Appearance only; not compared with a printed value."
 
 # Refusals, read on the page: 200F and 300F print no distance across the carrier for their round holes; 14F No. 1 prints no F. Rightly refused.
+
+[[holes]]
+codes = 'SE14F-3-048-8|SE14F-2-028-8|SE14F-3-028-8|SE14F-4-028-8|SZ14F-4-100-8'
+holes = 14
+source = "S1"
+page = "740"
+note = "the end flange openings are slots, plus the round pivot mark on each side face at 7 joints (14); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE045F-16-018-12'
+holes = 26
+source = "S1"
+page = "740"
+note = "two through holes in each end flange, plus the round pivot mark on each side face at 11 joints (22); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SZ045F-16-038-6'
+holes = 14
+source = "S1"
+page = "740"
+note = "two through holes in each end flange, plus the round pivot mark on each side face at 5 joints (10); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE08F-16-028-8|SE08F-20-028-8|SZ08F-20-048-8'
+holes = 22
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 9 joints (18)"
+
+[[holes]]
+codes = 'SZ08F-16-048-7'
+holes = 20
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 8 joints (16)"
+
+[[holes]]
+codes = 'SE08F-30-028-8|SE08F-40-028-8|SE08F-50-028-8|SZ08F-50-048-8'
+holes = 26
+source = "S1"
+page = "740"
+note = "four countersunk holes in each end flange, plus the round pivot mark on each side face at 9 joints (18)"
+
+[[holes]]
+codes = 'SZ08F-30-048-6'
+holes = 22
+source = "S1"
+page = "740"
+note = "four countersunk holes in each end flange, plus the round pivot mark on each side face at 7 joints (14)"
+
+[[holes]]
+codes = 'SZ08F-40-048-7'
+holes = 24
+source = "S1"
+page = "740"
+note = "four countersunk holes in each end flange, plus the round pivot mark on each side face at 8 joints (16)"
+
+[[holes]]
+codes = 'SZ14F-2-100-6'
+holes = 10
+source = "S1"
+page = "740"
+note = "the end flange openings are slots, plus the round pivot mark on each side face at 5 joints (10); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SZ14F-3-100-7'
+holes = 12
+source = "S1"
+page = "740"
+note = "the end flange openings are slots, plus the round pivot mark on each side face at 6 joints (12); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE16F-2-060-8|SE16F-3-060-8|SE16F-4-060-8|SZ16F-4-100-8'
+holes = 18
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 7 joints (14); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SZ16F-2-100-6'
+holes = 14
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 5 joints (10); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SZ16F-3-100-7'
+holes = 16
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 6 joints (12); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE045F-16-018-1|SE045F-16-028-1|SE045F-16-038-1'
+holes = 4
+source = "S1"
+page = "740"
+note = "two through holes in each end flange; one link, no joint between links; the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE08F-16-028-1|SE08F-16-038-1|SE08F-16-048-1'
+holes = 8
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 2 joints (4)"
+
+[[holes]]
+codes = 'SE14F-2-028-1|SE14F-2-038-1|SE14F-2-048-1|SE14F-2-075-1|SE14F-2-100-1'
+holes = 0
+source = "S1"
+page = "740"
+note = "the end flange openings are slots; one link, no joint between links; the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE16F-2-060-1|SE16F-2-075-1|SE16F-2-100-1'
+holes = 4
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange; one link, no joint between links; the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE045F-16-038-31'
+holes = 64
+source = "S1"
+page = "740"
+note = "two through holes in each end flange, plus the round pivot mark on each side face at 30 joints (60); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE08F-50-048-40'
+holes = 90
+source = "S1"
+page = "740"
+note = "four countersunk holes in each end flange, plus the round pivot mark on each side face at 41 joints (82)"
+
+[[holes]]
+codes = 'SZ14F-4-100-33'
+holes = 64
+source = "S1"
+page = "740"
+note = "the end flange openings are slots, plus the round pivot mark on each side face at 32 joints (64); the marks at the two flange joints are half circles at the inset flange walls, not bores"
+
+[[holes]]
+codes = 'SE16F-4-100-33'
+holes = 68
+source = "S1"
+page = "740"
+note = "two countersunk holes in each end flange, plus the round pivot mark on each side face at 32 joints (64); the marks at the two flange joints are half circles at the inset flange walls, not bores"

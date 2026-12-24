@@ -52,4 +52,5 @@ PASS      Main volume of the nominal shape                               spec 2.
 GAP       tap drill diameter                                             spec not printed  got          -           [S1 2019 US p.2260] appearance, approximate; taken from the model; never checked
 GAP       thread helix                                                   spec        M6  got          -           [S1 2019 US p.2260] cosmetic thread on a tap drill the page does not print; never checked
 GAP       included screws                                                spec SCB (stainless) M6-25, 2 pcs.; M6, 2 pcs. on the D1 side, shorter than listed, length not printed  got          -           [S1 2019 US p.2260] not modeled; never checked
-50/50 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                           spec         9  got          9           [S1 p.2260] the second post bore and four clamp screws, each a clearance hole plus a tapped hole; the first post bore is cut into two half walls by the 2 mm gap
+51/51 passed, 3 declared gaps (GAP rows: shown, not counted)

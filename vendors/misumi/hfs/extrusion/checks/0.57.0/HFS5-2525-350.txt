@@ -32,4 +32,5 @@ PASS      volume = area x L                                                     
 PASS      threads: none besides the requested end taps                                                           spec         0  got          0           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFS5-2525-350  got HFS5-2525-350           [-]
-29/29 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         5  got          5           [S31 p.2688] the O6.8 center bore plus its four small round lobes (round channels open into the bore)
+30/30 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

@@ -9,4 +9,5 @@ PASS      nominal thread hole M3                                   spec         
 PASS      hole center 0                                            spec       8.5  got     8.5000  +-0.005  [S3 2019 US p.2759; centered in drawing]
 PASS      hole center 1                                            spec         0  got    -0.0000  +-0.005  [S3 2019 US p.2759; centered in drawing]
 GAP       side outline (volume shown, not an outline measurement)  spec         0  got   939.3621           [S3 2019 US p.2759] DECLARED GAP: Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.
-9/9 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         1  got          1           [S3 p.2759] one tapped hole
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

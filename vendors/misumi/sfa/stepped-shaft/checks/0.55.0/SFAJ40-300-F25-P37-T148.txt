@@ -1,26 +1,27 @@
 == SFAJ40-300-F25-P37-T148
-PASS      one closed shaft          spec         1  got          1           [S250 US p.250]
-PASS      D diameter (Y)            spec        40  got    40.0000  +-0.002  [S250 US p.250] nominal model
-PASS      D diameter (Z)            spec        40  got    40.0000  +-0.002  [S250 US p.250] nominal model
-PASS      shaft axis Y              spec         0  got     0.0000  +-0.002  [recipe convention]
-PASS      shaft axis Z              spec         0  got     0.0000  +-0.002  [recipe convention]
-PASS      overall length            spec       473  got   473.0000  +-0.002  [S250 US p.250] Y = F + L + T
-PASS      left end                  spec       -25  got   -25.0000  +-0.002  [recipe convention: L starts at x = 0]
-PASS      F left step length        spec        25  got    25.0000  +-0.002  [S250 US p.250] end face to shoulder
-PASS      P left step diameter      spec        37  got    37.0000  +-0.002  [S250 US p.250] inner edge of the shoulder
-PASS      left end face area        spec      1075  got  1075.2101  +-0.01   [S250 US p.250] step diameter less the pilot bore
-PASS      T right step length       spec       148  got   148.0000  +-0.002  [S250 US p.250] shoulder to end face
-PASS      P right step diameter     spec        37  got    37.0000  +-0.002  [S250 US p.250] inner edge of the shoulder
-PASS      right end face area       spec      1075  got  1075.2101  +-0.01   [S250 US p.250] step diameter less the pilot bore
-PASS      L nominal                 spec       300  got   300.0000  +-0.002  [S250 US p.250]
-GAP       general L tolerance       spec       300  got   300.0000           [S250 US p.250 referring to p.198] DECLARED GAP: not modeled
-GAP       P g6 tolerance            spec        37  got    37.0000           [S250 US p.250] DECLARED GAP: the drawing prints P g6; the model has the nominal diameter
-GAP       corner radius R, at most  spec       0.5  got          -           [S250 US p.250] DECLARED GAP: only an upper limit is printed; the corner is modeled sharp
-GAP       step concentricity        spec       0.1  got          -           [S250 US p.250] DECLARED GAP: a manufacturing tolerance, not modeled
-GAP       step perpendicularity     spec       0.2  got          -           [S250 US p.250] DECLARED GAP: a manufacturing tolerance, not modeled
-PASS      threads                   spec         0  got          0           [S250 US p.250]
-PASS      volume                    spec  5.63e+05  got 563002.4633  +-0.563002 [derived from the printed lengths and diameters] pilot bores included; no chamfer or corner radius
-GAP       D g6 upper limit          spec     39.99  got    40.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
-GAP       D g6 lower limit          spec     39.98  got    40.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
-GAP       end chamfer C, at most    spec         1  got          -           [S250 US p.250] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
-16/16 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      one closed shaft                      spec         1  got          1           [S250 US p.250]
+PASS      D diameter (Y)                        spec        40  got    40.0000  +-0.002  [S250 US p.250] nominal model
+PASS      D diameter (Z)                        spec        40  got    40.0000  +-0.002  [S250 US p.250] nominal model
+PASS      shaft axis Y                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      shaft axis Z                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      overall length                        spec       473  got   473.0000  +-0.002  [S250 US p.250] Y = F + L + T
+PASS      left end                              spec       -25  got   -25.0000  +-0.002  [recipe convention: L starts at x = 0]
+PASS      F left step length                    spec        25  got    25.0000  +-0.002  [S250 US p.250] end face to shoulder
+PASS      P left step diameter                  spec        37  got    37.0000  +-0.002  [S250 US p.250] inner edge of the shoulder
+PASS      left end face area                    spec      1075  got  1075.2101  +-0.01   [S250 US p.250] step diameter less the pilot bore
+PASS      T right step length                   spec       148  got   148.0000  +-0.002  [S250 US p.250] shoulder to end face
+PASS      P right step diameter                 spec        37  got    37.0000  +-0.002  [S250 US p.250] inner edge of the shoulder
+PASS      right end face area                   spec      1075  got  1075.2101  +-0.01   [S250 US p.250] step diameter less the pilot bore
+PASS      L nominal                             spec       300  got   300.0000  +-0.002  [S250 US p.250]
+GAP       general L tolerance                   spec       300  got   300.0000           [S250 US p.250 referring to p.198] DECLARED GAP: not modeled
+GAP       P g6 tolerance                        spec        37  got    37.0000           [S250 US p.250] DECLARED GAP: the drawing prints P g6; the model has the nominal diameter
+GAP       corner radius R, at most              spec       0.5  got          -           [S250 US p.250] DECLARED GAP: only an upper limit is printed; the corner is modeled sharp
+GAP       step concentricity                    spec       0.1  got          -           [S250 US p.250] DECLARED GAP: a manufacturing tolerance, not modeled
+GAP       step perpendicularity                 spec       0.2  got          -           [S250 US p.250] DECLARED GAP: a manufacturing tolerance, not modeled
+PASS      threads                               spec         0  got          0           [S250 US p.250]
+PASS      volume                                spec  5.63e+05  got 563002.4633  +-0.563002 [derived from the printed lengths and diameters] pilot bores included; no chamfer or corner radius
+GAP       D g6 upper limit                      spec     39.99  got    40.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       D g6 lower limit                      spec     39.98  got    40.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
+GAP       end chamfer C, at most                spec         1  got          -           [S250 US p.250] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
+GAP       number of holes, counted on the page  spec         0  got          -           [S250 p.250] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 9 declared gaps (GAP rows: shown, not counted)

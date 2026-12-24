@@ -76,4 +76,5 @@ PASS      rail hT 11 bottom Z                    spec         0  got     0.0000 
 PASS      rail hT 11 top Z                       spec        12  got    12.0000  +-0.005  [S7 p.38-43] Boundary level relative to the rail base Z=0
 GAP       rail mass kg/m                         spec      3.35  got          -           [S7 p.43 table (6)] DECLARED GAP: Rail profile is drawn-only, appearance approximate. Mass is a GAP: no material density is assumed.
 GAP       catalog outline                        spec         0  got          -           [S7 p.38-43] DECLARED GAP: Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.
-75/75 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page   spec        11  got          -           [S7 p.37] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+75/75 passed, 3 declared gaps (GAP rows: shown, not counted)

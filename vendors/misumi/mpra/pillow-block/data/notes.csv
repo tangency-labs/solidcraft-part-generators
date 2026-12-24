@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+flat_over_D,6,compact flange: the flats are D+6 apart,S1,456,labelled
+recess_d,1,"wide block: depth of the recess A below the top face, printed (1)",S2,457,labelled
+seal_t,0.3,thickness of the seals of the -S forms; not drawn,S2,457,published

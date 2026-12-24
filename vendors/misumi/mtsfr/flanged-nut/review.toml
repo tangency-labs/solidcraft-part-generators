@@ -1,0 +1,88 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "c14238bb"
+sources_hash = "sha256:b35b7f70b385d91b846ba829fe56ce4b6643570b080d8437566f5f171263828d"
+method = "Rendered pp.834-837 (sha256 equal to sources.toml), enlarged the drawings and every table and compared each cell with data/. The writer's PR text and the dimension rows of sources.toml had been seen before the page was opened; the holes were counted from the page before the recipe, checker and data tables were opened. Then read the parser, checker and recipe and ran the tests, a swap of every pair of recipe dimensions on every code, row-check and table-check. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 14 rows of the Standard columns typed from the page and compared, merged cells included; d 8 is dashed for the left-hand type."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 13 rows agree, W and merged cells included."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All seven rows agree, W1 included."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Every mass of the four Standard columns used agrees."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2-C0.5 read as the rim on both flange faces, C0.5 on the free boss end, R0.4 between boss and flange."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "D is dimensioned across the two flats; one hole at the top and one at the bottom."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "W across the flats; holes 30 degrees each side of the vertical axis, top and bottom."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The square stands on a corner with W1 across opposite sides and a hole toward each corner."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Appearance only: the drawn corners are rounder than the D1 circle and carry no radius."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Appearance only: no minor diameter is printed."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "All 14 rows agree. The table has no D column and no note on the page lends one from the 2-hole table."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "The note names MTRFR as the RoHS compliant version of MTSFR; its eight D values agree. It does not say its table applies to MTSFR."
+
+[[holes]]
+codes = "MTSN[RL]\\d+"
+holes = 3
+source = "S1"
+page = "834"
+note = "threaded shaft bore, and two flange holes (top and bottom)"
+
+[[holes]]
+codes = "MTSG[RL]\\d+"
+holes = 5
+source = "S1"
+page = "834"
+note = "threaded shaft bore, and four flange holes 30 degrees each side of the vertical axis"
+
+[[holes]]
+codes = "MTSCR\\d+"
+holes = 5
+source = "S1"
+page = "834"
+note = "threaded shaft bore, and four flange holes, one in each corner"

@@ -100,4 +100,5 @@ PASS      block 4 side ports on the right face seen from the nipple end (-Y)  sp
 PASS      rail ordered length                                                 spec      1620  got  1620.0000  +-0.005  [S94 p.94 ordering length; S95 p.95 table 2-5-3 range]
 PASS      rail mounting holes                                                 spec        16  got         16           [S103 p.103; L = 2E + (n-1)P]
 PASS      blocks within the rail and apart                                    spec       yes  got        yes           [S94 p.94]
-96/96 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                spec        48  got         48           [S103 p.103] the page shows 56, 8 of them not modeled: one rail with 16 mounting holes (L 1620, P 105, E 22.5, standard E) plus 4 block(s) x 4; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, where the grease nipple fits at either end (p.99; drawn at one end only); the page draws one side face: its ports are counted, the other face is not shown
+97/97 passed, 5 declared gaps (GAP rows: shown, not counted)

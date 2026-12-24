@@ -27,4 +27,5 @@ PASS      thread 2: through the wall from the bore to D1  spec       yes  got   
 PASS      two set screw holes in different directions     spec       yes  got        yes           [S1 2019 US p.344]
 GAP       degrees between the set screws                  spec        90  got    90.0000           [S1 2019 US p.344] DECLARED GAP: drawn in the front view, no number printed; never checked
 GAP       tap drill bore for M10                          spec not printed  got          -           [S1 2019 US p.344] appearance, approximate; never checked
-26/26 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         3  got          3           [S1 p.344] shaft bore and two tapped set screw holes; the thread-lock option adds no hole
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,5 @@
+key,l_from,l_to,normal,lkc,source,page,status
+short,8,300,0.1,0.05,S1,2209,published
+middle,300.5,600,0.3,0.10,S1,2209,published
+long,600.5,1000,0.4,0.15,S1,2209,published
+small,5,20,0.1,,S1,2208,labelled

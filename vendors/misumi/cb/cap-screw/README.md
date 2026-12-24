@@ -53,6 +53,8 @@ that would be a new data row with its page, not a guess.
   See `data/appearance.csv`.
 - Not modeled: the printed thread pitch, thread length (fully threaded or partly), BCB's d and e, masses, hardness and
   strength class (none of this is stored on the part).
+- CB: the chamfer around the top of the head, drawn on p.2378 without a size, and
+  the knurl on the side of the head, shown in the photo, are not modeled.
 
 ## Left out
 

@@ -1,6 +1,6 @@
 id = "hiwin.crg.guideway"
 name = "HIWIN CRG roller guideway: rail, block or rail with blocks"
-version = "0.2.1"
+version = "0.2.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CRGW35CC2R440ZAPII+CS"
@@ -61,4 +61,7 @@ not_guaranteed = [
   "The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions",
   "Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused",
   "Preload and accuracy are recorded in the code only; masses are declared gaps; scraper and seal lateral outlines are appearance, approximate",
+  "The end-face lube port under the grease nipple is not cut as a bore; pp.183-185 draw the nipple at one end of the block and nothing at that place on the other end.",
+  "The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).",
+  "Drawn on pp.183-185 without a size and not modeled: the heads of the two cross-recessed screws on each end face, the slot low in each side of the end caps, the small notch in the middle of the rail base, the tap drill with its point below the threads of CRGH and CRGL blocks, and the chamfers at the mouths of the threads and the rail holes. The cover strip is a flat strip in the model; the page draws it lower between its ends, with a tongue bent down over each end face of the rail.",
 ]

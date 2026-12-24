@@ -1,0 +1,330 @@
+# The two length ranges of the aluminum covers are compared by position. The section sizes are labels on the drawings and the other type
+# tables hold merged words, so those are not.
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2904
+pdf_page = 1
+row_filter = { key = "HSCZ" }
+key_template = "{key}"
+row_pattern = "HSCZ"
+key_header = "Part Number"
+region = [45, 320, 235, 361]
+key_x = [45, 75]
+[table.columns]
+"l_min" = "1 mm Increment"
+"l_max" = "1 mm Increment"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[table]]
+csv = "data/types.csv"
+source = "S2"
+page = 2904
+pdf_page = 1
+row_filter = { key = "HSCM" }
+key_template = "{key}"
+row_pattern = "HSCM"
+key_header = "Part Number"
+region = [300, 320, 488, 361]
+key_x = [300, 330]
+[table.columns]
+"l_min" = "1 mm Increment"
+"l_max" = "1 mm Increment"
+[table.rules.l_min]
+range_part = "min"
+[table.rules.l_max]
+range_part = "max"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "type"
+reason = "letters and words, not numbers; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "color"
+reason = "letters and words, not numbers; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "name"
+reason = "letters and words, not numbers; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "material"
+reason = "letters and words, not numbers; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/colors.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "figure"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "direction"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "label"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "value"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "drawn_pt"
+reason = "measured on the vector drawing, not printed"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawn.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "kind"
+reason = "the reason of a refusal, not a printed cell"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "why"
+reason = "the reason of a refusal, not a printed cell"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not_modeled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "figure"
+reason = "printed as drawing labels, not as table cells; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "name"
+reason = "printed as drawing labels, not as table cells; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "value"
+reason = "printed as drawing labels, not as table cells; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "ends_at"
+reason = "printed as drawing labels, not as table cells; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/printed.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "figure"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "name"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "value"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "feature"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "direction"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "drawn_pt"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "scaled_by"
+reason = "scaled from the drawing, not printed; recomputed in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/scaled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "the row key"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "figure"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "form"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sizes"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "size_845"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "colors"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "set"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "length_mm"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "code_length"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "sibling"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "merged cells of six small tables with words and units; pinned in tests/test_misumi_hsca.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

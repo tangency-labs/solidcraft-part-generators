@@ -44,6 +44,9 @@ def parse(code, **opts):
 
 def read_code(code):
     code = code.strip().upper()
+    from .hnt6 import FAMILY, parse as parse_hnt6
+    if re.match(FAMILY, code):
+        return parse_hnt6(code)
     # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
     if re.match(r'(?:PACK-)?(?:HNTU|SHNTU)', code):
         from .hntu import parse as parse_hntu

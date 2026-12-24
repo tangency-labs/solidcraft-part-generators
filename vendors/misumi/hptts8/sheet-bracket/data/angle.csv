@@ -1,0 +1,4 @@
+key,plate_t,foot,upright,width,corner_r,hole_d,hole_at,hole_side,hole_pitch,slot_w,slot_pitch,up_start,up_long,source,page,status
+HPTBS8,4.5,40,40,35,2,9,25,17.5,,9,,19.5,6,S1,2830,labelled
+SHPTBS8,4,40,40,35,2,9,25,17.5,,9,,19.5,6,S1,2830,labelled
+SHPTBD8-45,4,45,45,85,2,9,25,,45,9,45,22,6,S1,2830,labelled

@@ -1,0 +1,19 @@
+QEH25CBZAC	pp.116–118: square blocks have top mounting A only
+QEH40CAZAC	p.108: size must be 15, 20, 25, 30 or 35
+QEH25CAZBC	p.108: block preload is Z0/ZA; assembly also permits ZB
+QEH15CA1R2020ZAPM	p.56 note 4: a stainless steel size 15 rail is at most 2000 mm long
+QEH25CAZACM	p.108 note 4: stainless steel is available for QE15 only
+QEW15CAZAC+RC	p.108: RC requires a rail
+QEW15CAZAC+ZZ+DD	p.113: choose one dust protection option
+QEW15CAEZAC	p.108: special E geometry requires a customer drawing
+EGR15R1000C	`EGR15R1000C` is not a HIWIN QE guideway ordering code
+QER15R1000C	`QER15R1000C` is not a HIWIN QE guideway ordering code
+QEH15CA1U1000ZAP	pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)
+QEH15CA2U1000ZAP	pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)
+QEH15CA3U1000ZAP	pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)
+QEH15CA4U1000ZAP	pp.108-118: U mounting is offered, but no U counterbore diameter, depth or through-hole diameter is printed (shared EG rail: p.53 Table 2-2-15; pp.56-59)
+QEH15CA1R121ZAP	Assembly recipe currently supports 3 blocks only
+QEH15CA1R126ZAP	Assembly recipe currently supports 3 blocks only
+QEH15SA3R128ZAC	p.114: the ordered blocks at their maximum length do not fit on this rail (each block is centered in an equal length of the rail)
+QEH15CA5R1000ZAC	p.108: more than four blocks per rail are not modeled
+QEH15CA2R1000ZACI	p.108 note 1: matched rails are counted with a Roman numeral of I, V and X from II; a single rail has no symbol

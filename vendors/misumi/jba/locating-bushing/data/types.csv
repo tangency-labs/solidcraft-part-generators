@@ -1,0 +1,55 @@
+key,group,fit,bore_fit,material,surface,hardness,size_other,star_other,source,page,status
+JBA,JBA,p6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,,,S1,1680,published
+JBAM,JBA,m6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,,,S1,1680,published
+JBAN,JBA,p6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,,,S1,1680,published
+JBAMN,JBA,m6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,,,S1,1680,published
+JBAC,JBA,p6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S1,1680,published
+JBAMC,JBA,m6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,JBAC,S1,1680,published
+JBAUP,JBAU,p6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,,,S1,1680,published
+JBAU,JBAU,m6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,,,S1,1680,published
+JBAUNP,JBAU,p6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,,,S1,1680,published
+JBAUN,JBAU,m6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,,JBAUNP,S1,1680,published
+JBAUCP,JBAU,p6,plain,440C or 420 stainless steel,none printed,50 HRC min.,,,S1,1680,published
+JBAUC,JBAU,m6,plain,440C or 420 stainless steel,none printed,50 HRC min.,,,S1,1680,published
+JBAFP,JBAF,p6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S1,1681,published
+JBAF,JBAF,m6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S1,1681,published
+JBAFH,JBAF,h7,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S1,1681,published
+JBAFBP,JBAF,p6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S1,1681,published
+JBAFB,JBAF,m6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S1,1681,published
+JBAFBH,JBAF,h7,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S1,1681,published
+JBAFMP,JBAF,p6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S1,1681,published
+JBAFM,JBAF,m6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S1,1681,published
+JBAFMH,JBAF,h7,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S1,1681,published
+JBAFSP,JBAF,p6,P,304 stainless steel,none printed,none printed,,,S1,1681,published
+JBAFS,JBAF,m6,P,304 stainless steel,none printed,none printed,,,S1,1681,published
+JBAFSH,JBAF,h7,P,304 stainless steel,none printed,none printed,,,S1,1681,published
+JBAFCP,JBAF,p6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S1,1681,published
+JBAFC,JBAF,m6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S1,1681,published
+JBAFCH,JBAF,h7,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S1,1681,published
+JBH,JBH,p6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,,,S2,1682,published
+JBHM,JBH,m6,plain,O1 tool steel or equivalent,none printed,60 HRC min.,,,S2,1682,published
+JBHN,JBH,p6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,JBH,,S2,1682,published
+JBHMN,JBH,m6,nickel,O1 tool steel or equivalent,electroless nickel plating,60 HRC min.,JBHM,,S2,1682,published
+JBHC,JBH,p6,plain,440C or 420 stainless steel,none printed,50 HRC min.,JBH,,S2,1682,published
+JBHMC,JBH,m6,plain,440C or 420 stainless steel,none printed,50 HRC min.,JBHM,JBHC,S2,1682,published
+JBHUP,JBHU,p6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,,,S2,1682,published
+JBHU,JBHU,m6,plain,52100 bearing steel or O1 tool steel equivalent,none printed,58 HRC min.,,,S2,1682,published
+JBHUNP,JBHU,p6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,JBHUP,,S2,1682,published
+JBHUN,JBHU,m6,nickel,52100 bearing steel or O1 tool steel equivalent,electroless nickel plating,58 HRC min.,JBHU,,S2,1682,published
+JBHUCP,JBHU,p6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,JBHUP,,S2,1682,published
+JBHUC,JBHU,m6,plain,440C or 420 stainless steel,none printed,50 to 55 HRC min.,JBHU,JBHUCP,S2,1682,published
+JBHFP,JBHF,p6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S2,1683,published
+JBHF,JBHF,m6,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S2,1683,published
+JBHFH,JBHF,h7,P,O1 tool steel or equivalent,none printed,56 to 60 HRC min.,,,S2,1683,published
+JBHFBP,JBHF,p6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S2,1683,published
+JBHFB,JBHF,m6,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S2,1683,published
+JBHFBH,JBHF,h7,P,O1 tool steel or equivalent,black oxide,56 to 60 HRC min.,,,S2,1683,published
+JBHFMP,JBHF,p6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S2,1683,published
+JBHFM,JBHF,m6,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S2,1683,published
+JBHFMH,JBHF,h7,P,O1 tool steel or equivalent,electroless nickel plating,56 to 60 HRC min.,,,S2,1683,published
+JBHFSP,JBHF,p6,P,304 stainless steel,none printed,none printed,,,S2,1683,published
+JBHFS,JBHF,m6,P,304 stainless steel,none printed,none printed,,,S2,1683,published
+JBHFSH,JBHF,h7,P,304 stainless steel,none printed,none printed,,,S2,1683,published
+JBHFCP,JBHF,p6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S2,1683,published
+JBHFC,JBHF,m6,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S2,1683,published
+JBHFCH,JBHF,h7,P,440C or 420 stainless steel,none printed,50 to 55 HRC min.,,,S2,1683,published

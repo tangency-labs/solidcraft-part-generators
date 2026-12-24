@@ -28,4 +28,5 @@ GAP       clamp outer diameter                        spec      13.5  got    13.
 GAP       clamp opening                               spec     11.17  got    11.1667           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
 GAP       friction ring thickness                     spec       0.4  got     0.4000           [S1 2019 US p.1061] DECLARED GAP: drawn without a size (appearance, approximate)
 GAP       perpendicularity of the seat face           spec  0.05 max  got          -           [S1 2019 US p.1061] a manufacturing tolerance; never checked
-25/25 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page        spec         1  got          -           [S1 p.1061] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 5 declared gaps (GAP rows: shown, not counted)

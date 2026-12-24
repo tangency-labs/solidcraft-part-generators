@@ -1,0 +1,19 @@
+HBLSP5	HBLSP5: HBLSP5 is printed, but not made: only the 0.9 mm depth of its slot tabs is printed, not their width, length or position (2019 US catalog p.2700)
+HBLSD5-P	HBLSD5-P: the text beside alteration P names HBLSD5, but its table, its 54 mm drawing and the application example give it for the 54 mm bracket (2019 US catalog p.2700); did you mean HBLST5-P?
+HBLST5-P-SET	HBLST5-P-SET: P-SET is not one printed alteration code of HBLST5 (2019 US catalog p.2700); printed, one per part number: P, SET, SST, SEU, SSU, SEP, SSP
+HBLSTB5	HBLSTB5: did you mean HBLST5?
+HBLSSB5-SST	HBLSSB5-SST: SST is not one printed alteration code of HBLSSB5 (2019 US catalog p.2700); printed, one per part number: SET, SEU, SEP
+HBLSDB5-SSU	HBLSDB5-SSU: SSU is not one printed alteration code of HBLSDB5 (2019 US catalog p.2700); printed, one per part number: SET, SEU, SEP
+HBLSS5-SEC	HBLSS5-SEC: SEC is not one printed alteration code of HBLSS5 (2019 US catalog p.2700); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP
+HBLBL5-P	HBLBL5-P: P is not one printed alteration code of HBLBL5 (2019 US catalog p.2701); printed, one per part number: SET, SST, SEU, SSU, SEP, SSP
+HFBL5-2020	HFBL5-2020: L is missing; printed: 100 to 500 mm in 1 mm steps, for example HFBL5-2020-300 (2019 US catalog p.2701)
+HFBL5-2020-99	HFBL5-2020-99: L 99 mm is outside the printed range 100 to 500 mm in 1 mm steps (2019 US catalog p.2701)
+HFBL5-4020-501	HFBL5-4020-501: L 501 mm is outside the printed range 100 to 500 mm in 1 mm steps (2019 US catalog p.2701)
+HFBL5-2020-300.5	HFBL5-2020-300.5: L 300.5 is not a whole number of mm; printed: 100 to 500 mm in 1 mm steps (2019 US catalog p.2701)
+HFBL5-4040-300	HFBL5-4040-300: no printed extrusion number follows HFBL5; printed: 2020, 2040, 4020 (2019 US catalog p.2701)
+HFBL5-2020-300-C	HFBL5-2020-300-C: C is in the part number key of the struts, but no table of the page says what it changes (2019 US catalog p.2701)
+HFBL5-2020-300-SEC	HFBL5-2020-300-SEC: SEC is in the part number key of the struts, but no table of the page says what it holds (2019 US catalog p.2701)
+HFBL5-2020300	HFBL5-2020300: did you mean HFBL5-2020-300?
+HBLPL5	HBLPL5: did you mean HBLPL5-4040?
+HBLPL5-4040-DC21	HBLPL5-4040-DC21: DC 21 mm is outside the printed range DC10 to DC20 in 1 mm steps (2019 US catalog p.2701)
+HBLPL5-4040-SET	HBLPL5-4040-SET: SET is not a printed alteration of HBLPL5-4040 (2019 US catalog p.2701); printed: DC10 to DC20 in 1 mm steps

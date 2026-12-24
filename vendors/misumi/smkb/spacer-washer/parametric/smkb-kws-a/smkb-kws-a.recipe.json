@@ -1,0 +1,17 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "KWSB", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "code_rest", "expression": "-A-D29-V10-T3.0", "unit": "text", "comment": "The code after the type, as printed"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "29", "unit": "mm", "comment": "D as drawn"}},
+{"command": "parameters.add", "params": {"name": "hole_d", "expression": "10", "unit": "mm", "comment": "V as drawn"}},
+{"command": "parameters.add", "params": {"name": "thickness", "expression": "3", "unit": "mm", "comment": "T"}},
+{"command": "parameters.add", "params": {"name": "hole_count", "expression": "0", "unit": "", "comment": "Holes of the shape"}},
+{"command": "component.create", "params": {"name": "Washer"}},
+{"command": "solid.cylinder", "params": {"name": "Disc", "diameter": "outer_d", "height": "thickness", "base": [0, 0, 0], "axis": "Z", "operation": "new", "body_name": "Washer"}},
+{"command": "sketch.create", "params": {"plane": {"origin": [0, 0, -1], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "SlotProfile"}},
+{"command": "sketch.line", "params": {"points": [["-hole_d/2", 0], ["-hole_d/2", "-outer_d/2-1"], ["hole_d/2", "-outer_d/2-1"], ["hole_d/2", 0]]}},
+{"command": "sketch.arc.three_point", "params": {"start": "l3.end", "through": [0, "hole_d/2"], "end": "l1.start"}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.extrude", "params": {"sketch": "SlotProfile", "distance": "thickness+2", "name": "SlotCut", "operation": "cut", "targets": ["Washer"]}},
+{"command": "config.configure", "params": {"params": ["part_type", "code_rest", "outer_d", "hole_d", "thickness", "hole_count"], "features": []}},
+{"command": "config.row", "params": {"name": "A", "values": {"param:hole_count": "0"}}}
+]}

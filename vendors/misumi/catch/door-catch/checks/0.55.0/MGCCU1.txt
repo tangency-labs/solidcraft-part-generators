@@ -59,4 +59,5 @@ PASS      Catch plate: right recess end at the raised face                     s
 GAP       radius of the rounded ends                                           spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
 GAP       radius of the screw recess corners                                   spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
 GAP       corner rounds, magnet and plastic coat                               spec not printed  got          -           [S1 2019 US p.3270] appearance, approximate; never checked
-57/57 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                 spec         0  got          -           [S1 p.3270] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+57/57 passed, 4 declared gaps (GAP rows: shown, not counted)

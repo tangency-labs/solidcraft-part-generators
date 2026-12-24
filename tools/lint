@@ -8,6 +8,7 @@
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
     chunks and their zlib streams are scanned too;
   - no unresolved merge conflict markers in any text file (runtime/conflict_markers.py);
+  - the second reader counted the holes on the page ([[holes]] in review.toml, runtime/holes.py), or tools/holes-exempt.toml names the generator;
   - every design of a generator declares the same valid min_solidcraft, and no checks/<version>/ is older than it.
 US spelling findings are errors. Exit 1 for rule violations."""
 import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
@@ -15,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import (registry, provenance, privacy, fieldtemplate, spelling, markdown_links,
-                     code_duplicates, record_consistency, recipe_static, rhai_static, license_guard, conflict_markers, minimum)
+                     code_duplicates, holes, record_consistency, recipe_static, rhai_static, license_guard, conflict_markers, minimum)
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -150,6 +151,8 @@ import json, tomllib
 # command list, {"commands": [{"command": ..., "params": {...}}]}) and never a committed model (runtime/model.py builds it)
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    for error in holes.problems(g):
+        bad(f"{rel}: {error}")
     for error in recipe_static.check_entries(g.dir):
         bad(f"{rel}: {error}")
     designs = [t.parent for t in sorted((g.dir / "parametric").glob("*/generator.toml"))]

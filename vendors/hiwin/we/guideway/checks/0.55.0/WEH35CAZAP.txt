@@ -76,4 +76,5 @@ GAP       block kg                                                  spec       1
 GAP       L maximum                                                 spec     106.6  got          -           [S1 G99TE24-2410 printed p.69] DECLARED GAP: screw head projection not modeled
 GAP       bottom seals                                              spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width                     spec         -  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: drawn-only; simplified to printed envelope
-73/73 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                      spec        12  got          -           [S1 p.73] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+73/73 passed, 5 declared gaps (GAP rows: shown, not counted)

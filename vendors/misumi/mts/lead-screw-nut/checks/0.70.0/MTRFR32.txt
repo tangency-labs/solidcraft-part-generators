@@ -1,0 +1,23 @@
+== MTRFR32
+PASS      one closed nut body                                        spec         1  got          1           [S1 2019 US p.837]
+PASS      flange end face at x = 0                                   spec         0  got    -0.0000  +-0.002  [S1 2019 US p.837] the boss points toward +X
+PASS      L1 length, flange included                                 spec        56  got    56.0000  +-0.002  [S1 2019 US p.837] end face to end face
+PASS      D1 flange diameter (Z)                                     spec        76  got    76.0000  +-0.002  [S1 2019 US p.837]
+PASS      width across the flange (Y)                                spec        76  got    76.0000  +-0.002  [S1 2019 US p.837] no flats: D1
+PASS      D1 flange rim (cylinder)                                   spec       yes  got        yes           [S1 2019 US p.837] radius 38 on the axis
+PASS      D boss (cylinder)                                          spec       yes  got        yes           [S1 2019 US p.837] radius 22 on the axis; fit h8, the nominal is drawn
+PASS      one threaded hole, smaller than d, through both end faces  spec       yes  got        yes           [S1 2019 US p.837] diameter not printed, not checked
+PASS      T: faces across the axis at x = 0, T and L1 only           spec       yes  got        yes           [S1 2019 US p.837] x = 0, 8 and 56
+PASS      no flats                                                   spec       yes  got        yes           [S1 2019 US p.837]
+PASS      C0.5 at the flange end face                                spec       yes  got        yes           [S1 2019 US p.837] flange rim at x = 0
+PASS      C0.5 at the boss side of the flange                        spec       yes  got        yes           [S1 2019 US p.837] flange rim at x = T
+PASS      C0.5 at the boss end                                       spec       yes  got        yes           [S1 2019 US p.837] boss rim at x = L1
+PASS      R0.4 where the boss meets the flange                       spec       yes  got        yes           [S1 2019 US p.837]
+PASS      K and P.C.D.: 4 holes at 0, 90, 180, 270 degrees           spec       yes  got        yes           [S1 2019 US p.837] K 9 on P.C.D. 58
+PASS      volume of the nominal shape                                spec 7.744e+04  got 77437.5632  +-7.74376 [S1 2019 US p.837] derived from the printed values; mm3
+PASS      part number                                                spec   MTRFR32  got    MTRFR32           [-]
+PASS      screw size, pitch and hand of the thread                   spec d 32, pitch 6, right-hand  got d 32, pitch 6, right-hand           [S1 2019 US p.837] the solid is the same for either hand
+GAP       threaded hole diameter and thread form                     spec d - pitch = 26  got          -           [S1 2019 US p.837] a plain bore; appearance, approximate; never checked
+GAP       printed mass                                               spec     580 g  got          -           [S1 2019 US p.837] no density is printed and the thread is a plain bore; never checked
+PASS      number of holes, counted on the page                       spec         5  got          5           [S1 p.837] threaded bore plus four through holes in the flange
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

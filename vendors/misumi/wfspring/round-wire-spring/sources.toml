@@ -1,0 +1,146 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "11e815de4e5e3fa9148ae096398c8a549448b17b609e1bd6cb5aec77fb3bfd0f"
+catalogue = "MISUMI FA catalog 2019 US: Round Wire Springs, WF / WL Outer Diameter Selectable"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2530.pdf"
+pages = "2530 (left page of the PDF) and 2531 (right page); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "26992c608f74979c7306bae04eafa1c36f5fd33bdecd026c0d97b274b4631b9b"
+catalogue = "MISUMI FA catalog 2019 US: Round Wire Springs, WT / WM Outer Diameter Selectable"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2532.pdf"
+pages = "2532 (left page of the PDF) and 2533 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "WL sizes D-L with wire diameter d, solid length, F max, N max and the asterisk"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2530"
+status = "published"
+note = "data/sizes.csv, 194 rows, D 2 to 27, L 5 to 100. One L cell holds the length with its asterisk (L_printed)."
+
+[[dimension]]
+id = 2
+item = "WF sizes with the same columns"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2531"
+status = "published"
+note = "data/sizes.csv, 182 rows, D 3 to 27, L 5 to 90."
+
+[[dimension]]
+id = 3
+item = "WM sizes with the same columns; some lengths in parentheses"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2532"
+status = "published"
+note = "data/sizes.csv, 182 rows, D 3 to 27, L 5 to 100. The parentheses mark a smaller allowable deflection (27 to 30 % of L instead of 35 %), listed below the table. The row WM6-70 prints F 20 mm where its footnote, 28 % of L, gives 19.6; F is not geometry."
+
+[[dimension]]
+id = 4
+item = "WT sizes with the same columns; some lengths in parentheses"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "2533"
+status = "published"
+note = "data/sizes.csv, 130 rows, D 3 to 27, L 5 to 80. The parentheses mark an allowable deflection of 35 % of L instead of 40 %. D 12, 14 and 20 are printed as not available for WT."
+
+[[dimension]]
+id = 5
+item = "D of the WL block between D 4 and D 6: 5"
+value = ""
+source = ["S1"]
+source_text = "blank cell; read from its place and from the spring constant table"
+page = "2530"
+status = "derived"
+note = "The D cell of these 14 rows is blank. The blocks run in the order of the spring constant table, which lists D 5 for WL with 1.0 N/mm; the loads of the block are 1.0 N/mm times F."
+
+[[dimension]]
+id = 6
+item = "D is the outside of the coil, d the wire, L the free length from end to end"
+value = ""
+source = ["S1", "S2"]
+source_text = "extension lines of the drawings"
+page = "2530 and 2532, left figure of each"
+status = "labelled"
+note = "F is the deflection from L. No other letter is on the figures."
+
+[[dimension]]
+id = 7
+item = "Tolerances of D (0/-0.5 to D 10, 0/-0.8 from D 12) and of L (+/-1.5 to L 50; from L 55 +/-2.5 for WF and WL, +/-2 for WT and WM)"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing labels"
+page = "2530 and 2532"
+status = "labelled"
+note = "data/drawing.csv and data/types.csv, l_tol_long; not modeled. The tolerance of D is minus only."
+
+[[dimension]]
+id = 8
+item = "Material spring steel (ASTM A228)"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "2530 and 2532"
+status = "labelled"
+note = "data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Asterisk: both ends of WT and WM springs with it are not ground; not explained for WF and WL"
+value = ""
+source = ["S1", "S2"]
+source_text = "footnotes"
+page = "2532 below the WM table, 2533 below the WT table; 2530 and 2531 have a note on WY only"
+status = "labelled"
+note = "data/types.csv, star. Closed ends are drawn without a dimension; neither closing nor grinding is modeled."
+
+[[dimension]]
+id = 10
+item = "Number of turns drawn: solid length / d, less 1 for a length with an asterisk"
+value = ""
+source = ["S1", "S2"]
+source_text = "not printed; chosen for the appearance"
+page = "2530 to 2533, columns d and Solid Length"
+status = "approximate"
+note = "data/ends.csv. n turns closed up are about n x d long with ground ends and (n + 1) x d without grinding (the usual rule, not on the pages). The pages call the solid length a reference value. Never checked."
+
+[[dimension]]
+id = 11
+item = "Hand of the coil: right-hand"
+value = ""
+source = ["S1", "S2"]
+source_text = "not printed"
+page = "2530 and 2532"
+status = "approximate"
+note = "In the figures the brighter strands rise to the right."
+
+[[dimension]]
+id = 12
+item = "Part number form <type><D>-<L>"
+value = ""
+source = ["S1", "S2"]
+source_text = "Part Number Example"
+page = "2531 and 2533"
+status = "published"
+note = "WF13-60 and WT13-60. No alteration is printed. The footnotes write codes such as WT5-40 and WM3-25 for the lengths in parentheses, so the code has no parentheses and no asterisk."
+
+[[dimension]]
+id = 13
+item = "Wire diameter of WF5-40 (0.55) and WM5-50 (0.9), as printed"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2531 and 2532"
+status = "published"
+note = "Drawn as printed. Solid length / d less the active turns that give the printed spring constant (shear modulus 78.5 GPa, an engineering value, not on the pages) lies between -1.5 and 6.6 in the 686 other rows; here it is 16.7 and -5.8. A printed value of these two rows may be wrong; the pages do not say which."

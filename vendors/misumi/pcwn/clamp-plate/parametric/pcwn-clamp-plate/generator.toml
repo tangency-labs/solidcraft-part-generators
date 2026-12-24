@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "pcwn-clamp-plate"
+name = "MISUMI PCWN, PCW and PCWJ clamp plates"
+license = "CC0-1.0"
+model = "pcwn-clamp-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PCWN", "PCW", "PCWJ"] }
+size_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+t_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 16, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}\-{t_code}\-{length_code}'
+
+[[template]]    # a hyphen is missing or out of place: always refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1721"
+status = "needs_review"
+note = "Printed A, X, Y, d, d1 and h; A and L are drawn at the middle of their limits"

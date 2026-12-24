@@ -41,4 +41,5 @@ PASS      nut starts at the collar                          spec      23.8  got 
 PASS      nut ends at l + l1                                spec      31.8  got    31.8000  +-0.005  [S1, MISUMI 2019 US, p.822]
 GAP       bore behind the bearings                          spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
 GAP       M6 tap drill                                      spec not printed  got          -           [S1, MISUMI 2019 US, p.822] appearance, approximate; never checked
-40/40 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page              spec         9  got          9           [S1 p.822] the page shows 15, 6 of them not modeled: main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut
+41/41 passed, 2 declared gaps (GAP rows: shown, not counted)

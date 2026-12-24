@@ -32,4 +32,5 @@ PASS      C 0.5 chamfer, outside, face z = 0                 spec       yes  got
 PASS      C 0.5 chamfer, bore, face z = 0                    spec       yes  got        yes           [S1 2019 US p.360]
 PASS      C 0.5 chamfer, outside, face z = 10                spec       yes  got        yes           [S1 2019 US p.360]
 PASS      C 0.5 chamfer, bore, face z = 10                   spec       yes  got        yes           [S1 2019 US p.360]
-32/32 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         5  got          5           [S1 p.360] shaft bore, two tapped holes in the flat, and the clamp screw across the slit as clearance side and tapped side
+33/33 passed, 1 declared gap (GAP rows: shown, not counted)

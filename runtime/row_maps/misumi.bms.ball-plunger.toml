@@ -1,0 +1,97 @@
+# Which data cell each configuration value of the ball plunger designs stands for (tools/row-check).
+# Rows of the hex socket design: M and P are the metal and plastic ball of the stainless table, R roller, F fine thread, K short.
+[[rows]]
+designs = ["bms-hex-plunger"]
+match = "M(?P<m>\\d+)"
+data = "stainless.csv"
+key = "{key}"
+find = "M{m}"
+[rows.values]
+thread_d = "M"
+ball_d = "d"
+ball_s = "S"
+body_l = "L"
+socket_l = "l"
+socket_b = "B"
+pilot_d = "0"
+pilot_l = "0"
+
+[[rows]]
+designs = ["bms-hex-plunger"]
+match = "P(?P<m>\\d+)"
+data = "stainless.csv"
+key = "{key}"
+find = "M{m}"
+[rows.values]
+thread_d = "M"
+ball_d = "plastic_d"
+ball_s = "plastic_S"
+body_l = "L"
+socket_l = "l"
+socket_b = "B"
+pilot_d = "0"
+pilot_l = "0"
+
+[[rows]]
+designs = ["bms-hex-plunger"]
+match = "R\\d+"
+data = "roller.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+ball_d = "d"
+ball_s = "S"
+body_l = "L"
+socket_l = "l"
+socket_b = "B"
+pilot_d = "h"
+pilot_l = "scaled.value"
+
+[[rows]]
+designs = ["bms-hex-plunger"]
+match = "[FK]\\d+"
+data = ["fine.csv", "short.csv"]
+key = "{key}"
+[rows.values]
+thread_d = "M"
+ball_d = "d"
+ball_s = "S"
+body_l = "L"
+socket_l = "l"
+socket_b = "B"
+pilot_d = "0"
+pilot_l = "0"
+
+[[rows]]
+designs = ["bms-slotted-plunger"]
+data = "resin.csv"
+key = "{key}"
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+ball_d = "d"
+ball_s = "S"
+body_l = "L"
+slot_w = "a"
+slot_t = "scaled.value"
+
+[[rows]]
+designs = ["bms-adjustable-plunger"]
+data = "adjustable.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M1"
+ball_d = "d"
+ball_s = "S"
+body_l = "L"
+thread_l = "l"
+nut_bore_d = 'M2 - cell("drawing.csv", "value", "key", "nut_pitch")'
+nut_c = "C"
+nut_t = 'cell("drawing.csv", "value", "key", "nut_t")'
+front_b = 'cell("drawing.csv", "value", "key", "front_nut_b")'
+rear_b = 'cell("drawing.csv", "value", "key", "rear_nut_b")'

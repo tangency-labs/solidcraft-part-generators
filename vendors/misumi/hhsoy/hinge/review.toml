@@ -55,3 +55,60 @@ note = "Spot-checked on the page vectors, not every row measured again: HHSOY pi
 id = 10
 verdict = "agree"
 note = "Knuckles from the top, from the steps in the leaf outlines: HHSOY A left, right, left; HHSOY B and HHSD right, left, right, left, right; HHSP left, right, spring, right, left; HHPTF left, right, left, the middle one reaching as far left as the end ones reach right. HHPSSD right, left, right comes from the end view only. No leaf is printed to hold the pin (declared)."
+
+[[holes]]
+codes = "HHSOY(40|50)"
+holes = 7
+source = "S1"
+page = "3260"
+note = "two screw holes in each leaf plus three knuckle bores, filled by the pin"
+
+[[holes]]
+codes = "HHPSSD[56]"
+holes = 7
+source = "S1"
+page = "3260"
+note = "two screw holes in each leaf plus three knuckle bores, filled by the pin"
+
+[[holes]]
+codes = "HHSD(1\\.2|2\\.3|3\\.2|5)"
+holes = 11
+source = "S1"
+page = "3260"
+note = "three screw holes in each leaf plus five knuckle bores, filled by the pin"
+
+[[holes]]
+codes = "HHSP20"
+holes = 4
+source = "S1"
+page = "3260"
+note = "four knuckle bores filled by the pin; this size has no mounting holes"
+
+[[holes]]
+codes = "HHSP(25|38|51)"
+holes = 8
+source = "S1"
+page = "3260"
+note = "two screw holes in each leaf plus four knuckle bores, filled by the pin"
+
+[[holes]]
+codes = "HHPT(3|7|15)"
+holes = 4
+source = "S1"
+page = "3261"
+note = "two screw holes in each vane; shaft hex, swage pin and barrel add none"
+
+[[holes]]
+codes = "HHPTFB?(6|8-6|8)"
+holes = 4
+source = "S1"
+page = "3261"
+note = "two counterbored screw holes in each leaf; the hex socket of the torque screw is not a hole"
+
+
+[[holes]]
+codes = "HHSOY75"
+holes = 9
+source = "S1"
+page = "3260"
+note = "two screw holes in each leaf plus five knuckle bores, filled by the pin"

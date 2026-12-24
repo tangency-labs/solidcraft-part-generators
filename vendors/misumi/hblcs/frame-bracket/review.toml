@@ -1,0 +1,99 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "895caafb74d70d52949728831625ada6f79859fc"
+sources_hash = "sha256:0bd9a3bfffa52e33e0a63b80db260398fab3b040267fdbefbbbe4a4825b30a42"
+method = "Second agent read the rendered 2019 US pp.2702-2703 and pp.2750-2751 spreads and enlarged crops before the writer's data and notes, then compared the tables, drawing labels, sides and the check. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "HBLBCA5 and HBLBCB5: 20, 5, 4-R1, 5.3, 9, 1.5 / 1.5 / 2 from the inside out, 3, 12, 6, M4"
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "HBLBCA6 and HBLBCB6 values agree (30, 5, 7.4, 15, 3 / 2, 5, 20, 10, M6). Added that 5, 20 and 10 are printed on the horizontal legs only"
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "two-way upright on the edge opposite the horizontal leg, three-way uprights each opposite its leg, narrow part outward"
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "80 and 70 start at the extreme of the round corner: the extension line on the drawing paths stops short of where the two faces would meet"
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "70 and 60 start where the two mounting faces would meet; 20 to the diagonal; holes and widths"
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "masses, screws, quantities, loads, materials of the three tables"
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "C on the two 14 wide types, M5 both sides 15 deep, so threaded through; Z5 places printed (45 and 45), no counterbore size"
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "appearance only. Spot-checked the 45 degree corner radius and arm wall on the drawing paths: neither larger than the drawing supports; the other scaled values were not measured again"
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "not printed; approximate"
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "the recess is on the face the uprights stand on (the inner face), not the outer face; no size printed"
+
+[[holes]]
+codes = 'S?HBLBCA5'
+holes = 2
+source = "S1"
+page = "2703"
+note = "two M4 taps in the two insertion tabs; the square recess in the corner block is not a hole"
+
+[[holes]]
+codes = 'S?HBLBCB5'
+holes = 4
+source = "S1"
+page = "2703"
+note = "four M4 taps in the four insertion tabs"
+
+[[holes]]
+codes = 'S?HBLBCA6'
+holes = 2
+source = "S2"
+page = "2750"
+note = "two M6 taps in the two insertion tabs"
+
+[[holes]]
+codes = 'S?HBLBCB6'
+holes = 4
+source = "S2"
+page = "2750"
+note = "four M6 taps in the four insertion tabs"
+
+[[holes]]
+codes = 'HBL(45|135)TS5(-C|-SET|-SEU)?'
+holes = 3
+source = "S1"
+page = "2702"
+note = "one screw hole in each end plus the closed round 4.2 core bore across the width (C taps that same bore)"
+
+[[holes]]
+codes = 'HBL(45|135)TD5(-SSP|-SST)?'
+holes = 5
+source = "S1"
+page = "2702"
+note = "two screw holes in each end plus the closed round 4.2 core bore across the width"

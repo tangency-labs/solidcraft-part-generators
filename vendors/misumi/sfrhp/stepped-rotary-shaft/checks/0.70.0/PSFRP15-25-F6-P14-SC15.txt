@@ -1,0 +1,32 @@
+== PSFRP15-25-F6-P14-SC15
+PASS      one closed shaft body                          spec         1  got          1           [S1 2019 US p.870]
+PASS      F step length, start end face to the shoulder  spec         6  got     6.0000  +-0.005  [S1 2019 US p.870]
+PASS      L thick part, shoulder to the far end face     spec        25  got    25.0000  +-0.005  [S1 2019 US p.870] F is not in L
+PASS      (Y) overall length                             spec        31  got    31.0000  +-0.005  [S1 2019 US p.870] F + L
+PASS      P diameter, start side of the shoulder         spec        14  got    14.0000  +-0.005  [S1 2019 US p.870] nominal; the printed limits are not checked
+PASS      D diameter, far side of the shoulder           spec        15  got    15.0000  +-0.005  [S1 2019 US p.870] nominal; the printed limits are not checked
+PASS      D diameter (Y)                                 spec        15  got    15.0000  +-0.005  [S1 2019 US p.870]
+PASS      D diameter (Z)                                 spec        15  got    15.0000  +-0.005  [S1 2019 US p.870]
+PASS      C chamfer on the step end, radial leg          spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.870] printed C0.5
+PASS      C chamfer on the step end, axial leg           spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.870] printed C0.5
+PASS      C chamfer at the shoulder, radial leg          spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.870] printed C0.2 or less
+PASS      C chamfer at the shoulder, axial leg           spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.870] printed C0.2 or less
+PASS      C chamfer on the far end, radial leg           spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.870] printed C0.5
+PASS      C chamfer on the far end, axial leg            spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.870] printed C0.5
+PASS      R corner radius between P and the shoulder     spec       0.2  got     0.2000  +-0.005  [S1 2019 US p.870]
+PASS      R corner, axial leg on P                       spec       0.2  got     0.2000  +-0.005  [S1 2019 US p.870]
+PASS      R corner, radial leg on the shoulder           spec       0.2  got     0.2000  +-0.005  [S1 2019 US p.870]
+PASS      two parallel wrench flats, none across them    spec    [2, 0]  got     [2, 0]           [S1 2019 US p.871]
+PASS      W distance across the wrench flats             spec        13  got    13.0000  +-0.005  [S1 2019 US p.871]
+PASS      half of W, lower flat to the axis              spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.871]
+PASS      SC distance, shoulder to the lower flat        spec        15  got    15.0000  +-0.005  [S1 2019 US p.871]
+PASS      l2 length of the lower flat                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.871]
+PASS      half of W, upper flat to the axis              spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.871]
+PASS      SC distance, shoulder to the upper flat        spec        15  got    15.0000  +-0.005  [S1 2019 US p.871]
+PASS      l2 length of the upper flat                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.871]
+GAP       D limits                                       spec g6 -0.006/-0.017  got          -           [S1 2019 US p.870] D is drawn at its nominal size; never checked
+GAP       P limits                                       spec g6 -0.006/-0.017  got          -           [S1 2019 US p.870] P is drawn at its nominal size; never checked
+GAP       L tolerance                                    spec     +-0.2  got          -           [S1 2019 US p.870] L is drawn at its nominal value; never checked
+GAP       surface roughness, circularity, straightness   spec   printed  got          -           [S1 2019 US p.870] not geometry; never checked
+PASS      number of holes, counted on the page           spec         0  got          0           [S1 p.870-871] solid stepped shaft; flats, keyways and grooves are not holes
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)

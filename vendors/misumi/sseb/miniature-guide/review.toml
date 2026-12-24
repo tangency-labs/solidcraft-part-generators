@@ -1,0 +1,478 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "0844c8ab5100c3e57d70aae1fd16354613a74f9d"
+sources_hash = "sha256:b9eb319d06fe4fc07f88ab5e3457519fddbbe747a50421167c74b4a818eba15f"
+method = "pp.614-615, 610-611, 618-619 (pinned _001 pdfs), p.608-609 (_002) and the first files rendered and read; holes counted per code from the pages before the recipe was opened, all valid codes agree (155 with the -MX codes, same counts as without). No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All six H cell by cell; end of each letter agrees: H to the rail underside, K to the block underside, L1 over the caps, L2 the metal body."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All four H of the short blocks cell by cell; no C, one thread on each side in the middle."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All five H of the wide blocks cell by cell; S without a depth; W = W1 + 2 W2 in every row."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "End view cut and side view dashed, both from the top face to the underside; no depth printed. 4-S on the page."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Dash in C, H 6 plan view shows two threads in the middle."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Shortest, 2-block and longest L of the 15 rows."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Note agrees; 145, 295 and 495 are the next selectable steps. p.608 lists no configurable rail past 129, 274 and 469, so these are selectable only."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2 G + whole F holds for every printed limit; SSEBS10-120-B3 on p.611 does not fit and is refused."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Type tables of all three pages; no precision column on pp.610 and 618; SE2BL on p.614 stands where the dimension table prints SSEBV."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "MX column and exploded view read as printed. Offered with the dimensions of the row, as the long-block guide does from p.620; the unit is not drawn."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Block and rail masses of the 15 rows."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "MC threads per H, L Cut and N, limits per page, B3, B4, WC (p.615 only). Product ID toward the viewer, so LLC is x = 0 with the reference side at +Y."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Shortest rails for 3 and 4 blocks of all three pages; H 6 has no 4-block rail on the newest file."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "All M ranges of the H 6/8, 10, 13, 16 and 20 standard-rail columns; G = (L - (M - 1) F) / 2."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "L and G after H; p.608 excludes lubrication unit types."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "First files of pp.614, 610 and 618 rendered and read: SEB, SEBS and SEBM variants printed there with the shared dimension tables."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "RSEB, RSE2B, RSEBL, RSE2BL in the p.609 table; no short or wide block is listed."
+
+[[row]]
+id = 18
+verdict = "corrected"
+note = "Cap values recalculated from the measured points (H 20: 35.4 standard, 34.7 wide). The wording now names the side view lengths the calculation uses."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "No dimension printed; marked approximate."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "Illustration; not a catalog dimension."
+
+[[holes]]
+codes = 'SSEB6-25|SSEBS10-35|SSEBS13-45|SSEBS16-70|SSEBSL16-71|SSEBS16-70-LLC|SSEBS16-70-RLC'
+holes = 4
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 2 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB6-25-MC|SSEBS10-35-MC|SSEBS13-45-MC|SSEBS16-70-MC'
+holes = 4
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 2 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS8-40|SSEBL6-41|SSEBSL8-50|SSEBS10-55-LLC|SSEBS10-55-RLC|SSEBS13-70-LLC|SSEBS13-70-RLC'
+holes = 5
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 3 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS8-40-MC'
+holes = 5
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 3 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBSLZ10-87|SSEBS-MX13-95|SSEBSL-MX10-87'
+holes = 6
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB10-35|SSEB13-45|SSEB16-70|SSEB20-100|SSEBM10-35|SSEBM13-45|SSEBM16-70|SSEBM20-100|SSEBLV10-36|SSEBLZ13-46|SSEBML20-101|SSEB16-70-LLC|SSEB16-70-RLC|SSEBM16-70-LLC|SSEBM16-70-RLC'
+holes = 6
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 2 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB10-35-MC|SSEB13-45-MC|SSEB16-70-MC|SSEB20-100-MC|SSEBM10-35-MC|SSEBM13-45-MC|SSEBM20-100-MC'
+holes = 6
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 2 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB8-40|SSEBM8-40|SSEB10-55-LLC|SSEB10-55-RLC|SSEB13-70-LLC|SSEB13-70-RLC|SSEBM10-55-LLC|SSEBM10-55-RLC|SSEBM13-70-LLC|SSEBM13-70-RLC'
+holes = 7
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 3 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB8-40-MC|SSEBM8-40-MC'
+holes = 7
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 3 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BS16-110|SSE2BSZ-MX16-110|SSE2BS16-110-LLC'
+holes = 7
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 3 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBL16-128|SSEBML8-51|SSEBML10-68|SSEBMLZ13-83|SSEBL10L-70|SSEBL10G-70|SSEBM10G-75|SSEBL-MX16-128'
+holes = 8
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BSZ8-55|SSE2BS10-75|SSE2BSZ13-95|SSE2BSLZ13-96|SSE2BSL-MX13-96'
+holes = 8
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB6-100'
+holes = 9
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 7 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2B6-70'
+holes = 9
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS16-150-B3'
+holes = 10
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 2 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS8-130'
+holes = 11
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 9 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BZ16-110|SSE2B20-160|SSE2BMZ20-160'
+holes = 11
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 3 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS10-95-B3|SSEBS13-120-B3'
+holes = 11
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 2 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BV10-75|SSE2B13-95|SSE2BM16-150|SSE2BV-MX13-95'
+holes = 12
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB6-85-B3|SSEBS8-85-B3'
+holes = 12
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 2 threads each plus 6 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBV8-130|SSEBMZ8-130|SSEBL8-129'
+holes = 13
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 9 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BS10L-175'
+holes = 13
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 9 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2B8-70|SSE2BMZ8-70|SSE2BM10-95|SSE2BMZ13-120|SSE2BLV10-100|SSE2BLZ13-121|SSE2BMLZ20-280|SSE2BLZ-MX20-280|SSE2BM13-120-RLC'
+holes = 13
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS16-190-B4'
+holes = 13
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 2 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS13-145-B4'
+holes = 14
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 2 threads each plus 6 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB16-430-RLC'
+holes = 15
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 11 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS8-100-B4|SSEBS10-135-B4'
+holes = 15
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 2 threads each plus 7 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBSZ10-275'
+holes = 16
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 14 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBV20-700|SSEBMZ20-700|SSEBL20-699'
+holes = 16
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 12 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BSL16-450-MC'
+holes = 16
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 12 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB20-220-B3|SSEBM20-220-B3'
+holes = 16
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 4 threads each plus 4 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BML16-333'
+holes = 17
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 9 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB16-190-B3|SSEBM16-190-B3'
+holes = 17
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 4 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBZ10-275|SSEBMZ10-275|SSEB10-275|SSEB-MX10-275'
+holes = 18
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 14 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BSL10-274|SSE2BS10-275'
+holes = 18
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 2 threads each plus 14 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB8-85-B3|SSEB10-115-B3|SSEB13-145-B3|SSEBM8-85-B3|SSEBM10-115-B3|SSEBM13-145-B3'
+holes = 18
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 4 threads each plus 6 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBS16-670'
+holes = 19
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 17 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BM13-270'
+holes = 19
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 11 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BM16-430-MC'
+holes = 19
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 11 tapped rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2BL16-450'
+holes = 20
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 12 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBSZ13-470|SSEBSL13-469'
+holes = 21
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 2 threads each plus 19 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBZ16-670|SSEBMZ16-670|SSEBML16-669'
+holes = 21
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 17 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB20-280-B4|SSEBM20-280-B4'
+holes = 21
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 4 threads each plus 5 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB8-265|SSEB10-355'
+holes = 22
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 18 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB16-230-B4|SSEBM16-230-B4'
+holes = 22
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 4 threads each plus 6 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB13-470|SSEBM13-470'
+holes = 23
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 19 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSE2B10-295'
+holes = 23
+source = "S1"
+page = "614, 610, 618, 608"
+note = "2 block(s) with 4 threads each plus 15 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB13-170-B4|SSEBM13-170-B4'
+holes = 23
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 4 threads each plus 7 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB13-495'
+holes = 24
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 20 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB8-115-B4|SSEB10-155-B4|SSEBM8-115-B4|SSEBM10-155-B4'
+holes = 24
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 4 threads each plus 8 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB10-255-B3'
+holes = 25
+source = "S1"
+page = "614, 610, 618, 608"
+note = "3 block(s) with 4 threads each plus 13 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEBML13-275-B4'
+holes = 27
+source = "S1"
+page = "614, 610, 618, 608"
+note = "4 block(s) with 4 threads each plus 11 counterbored rail mounting holes; end cap screws not counted"
+
+[[holes]]
+codes = 'SSEB13-720'
+holes = 33
+source = "S1"
+page = "614, 610, 618, 608"
+note = "1 block(s) with 4 threads each plus 29 counterbored rail mounting holes; end cap screws not counted"

@@ -23,4 +23,5 @@ GAP       retaining ring right of the bearing and its groove              spec  
 GAP       flange thickness and lean, the shoulder that carries it         spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
 GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
 GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
-20/20 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         2  got          2           [S1 p.1428] center bearing type: bearing seat through the body plus the bore of the one bearing
+21/21 passed, 4 declared gaps (GAP rows: shown, not counted)

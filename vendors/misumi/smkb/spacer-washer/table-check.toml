@@ -1,0 +1,200 @@
+# Positions on the one sheet (p.2320 left, p.2321 right), PDF points from the lower left.
+
+[[table]]
+csv = "data/smkb.csv"
+source = "S1"
+page = 2321
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "No."
+region = [640, 62, 860, 148]
+header_y = [138, 146]
+body_y = [65, 136]
+key_x = [640, 660]
+body_x = [812, 860]
+[table.columns]
+"D" = "D"
+"d" = "d"
+
+[[table]]
+csv = "data/tasc.csv"
+source = "S1"
+page = 2321
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9.]+'
+key_header = "V"
+region = [660, 505, 850, 585]
+header_y = [578, 584]
+body_y = [505, 572]
+key_x = [665, 685]
+[table.columns]
+"d05" = "t0.5"
+"d1" = "t1"
+
+[[table]]
+csv = "data/hollow.csv"
+source = "S1"
+page = 2321
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+A'
+key_header = "No."
+region = [650, 285, 850, 385]
+header_y = [372, 385]
+body_y = [288, 368]
+key_x = [655, 675]
+[table.columns]
+"D" = "D"
+"d_sgp" = "SGP"
+"d_stpg" = "STPG"
+"d_stpgh" = "STPGH"
+
+[[table]]
+csv = "data/flat.csv"
+source = "S1"
+page = 2320
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+'
+key_header = "No."
+region = [60, 120, 295, 195]
+header_y = [186, 193]
+body_y = [123, 183]
+key_x = [88, 110]
+merged_columns = ["T"]
+shared_distance = 200
+[table.columns]
+"D" = "D"
+"T" = "T"
+"K" = "K"
+"W" = "W"
+"screw" = "Screw"
+
+[[table]]
+csv = "data/pilot.csv"
+source = "S1"
+page = 2320
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+'
+key_header = "No."
+region = [325, 120, 545, 195]
+header_y = [186, 193]
+body_y = [123, 183]
+key_x = [338, 358]
+merged_columns = ["T"]
+shared_distance = 200
+[table.columns]
+"D" = "D"
+"D1" = "D1"
+"T" = "T"
+"K" = "K"
+"W" = "W"
+"screw" = "Screw"
+
+[[unchecked]]
+csv = "data/smkb.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/smkb.csv"
+column = "lengths"
+reason = "the printed L values of a row as one list; pinned row by row in tests/test_misumi_smkb.py"
+
+[[unchecked]]
+csv = "data/tasc.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/hollow.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/hollow.csv"
+column = "l_min"
+reason = "merged range cell over two or three rows; pinned in tests/test_misumi_smkb.py"
+
+[[unchecked]]
+csv = "data/hollow.csv"
+column = "l_max"
+reason = "merged range cell over two or three rows; pinned in tests/test_misumi_smkb.py"
+
+[[unchecked]]
+csv = "data/flat.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/pilot.csv"
+column = "key"
+reason = "the row key of this comparison"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "lo"
+reason = "range cells and notes, not keyed rows; tested at their limits"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "hi"
+reason = "range cells and notes, not keyed rows; tested at their limits"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "step"
+reason = "range cells and notes, not keyed rows; tested at their limits"
+
+[[unchecked]]
+csv = "data/ranges.csv"
+column = "page_no"
+reason = "range cells and notes, not keyed rows; tested at their limits"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels, transcribed; used by the tests"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "holes"
+reason = "counted on the drawing"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "feature"
+reason = "words of the model"
+
+[[unchecked]]
+csv = "data/shapes.csv"
+column = "rule"
+reason = "the printed limits, formulas in the drawing; tested at their limits"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "family"
+reason = "text of the type tables, transcribed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "name"
+reason = "text of the type tables, transcribed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "text of the type tables, transcribed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "text of the type tables, transcribed"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "column"
+reason = "text of the type tables, transcribed"

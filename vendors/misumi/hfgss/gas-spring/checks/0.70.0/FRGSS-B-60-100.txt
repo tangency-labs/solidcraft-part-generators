@@ -1,0 +1,56 @@
+== FRGSS-B-60-100
+PASS      closed bodies                                    spec Cylinder, Cylinder end tip, Rod, Rod end tip  got Cylinder, Cylinder end tip, Rod, Rod end tip           [S1 2019 US p.2560]
+PASS      Rod: lowest x                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: highest x                                   spec      66.5  got    66.5000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: lowest y                                    spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: highest y                                   spec         4  got     4.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: lowest z                                    spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: highest z                                   spec         4  got     4.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod: rod                                         spec       yes  got        yes           [S1 2019 US p.2560] radius 4 along x at 0, 0
+PASS      Rod: no other round face                         spec         0  got          0           [S1 2019 US p.2560]
+PASS      Rod: end at the rod tip                          spec       yes  got        yes           [S1 2019 US p.2560] x = 0
+PASS      Rod: end in the cylinder                         spec       yes  got        yes           [S1 2019 US p.2560] x = 66.5
+PASS      Cylinder: lowest x                               spec      66.5  got    66.5000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: highest x                              spec       171  got   171.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: lowest y                               spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: highest y                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: lowest z                               spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: highest z                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder: tube                                   spec       yes  got        yes           [S1 2019 US p.2560] radius 9 along x at 0, 0
+PASS      Cylinder: no other round face                    spec         0  got          0           [S1 2019 US p.2560]
+PASS      Cylinder: rod end of the cylinder                spec       yes  got        yes           [S1 2019 US p.2560] x = 66.5
+PASS      Cylinder: closed end of the cylinder             spec       yes  got        yes           [S1 2019 US p.2560] x = 171
+PASS      Rod end tip: lowest x                            spec     -25.4  got   -25.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: highest x                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: lowest y                            spec      -7.4  got    -7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: highest y                           spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: lowest z                            spec       -25  got   -25.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: highest z                           spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Rod end tip: stud                                spec       yes  got        yes           [S1 2019 US p.2560] radius 4 along z at -18, 0
+PASS      Rod end tip: no other round face                 spec         0  got          0           [S1 2019 US p.2560]
+PASS      Rod end tip: base face                           spec       yes  got        yes           [S1 2019 US p.2560] x = 0
+PASS      Rod end tip: bottom of the thread bore           spec       yes  got        yes           [S1 2019 US p.2560] x = -8
+PASS      Rod end tip: underside of the flange             spec       yes  got        yes           [S1 2019 US p.2560] z = -12
+PASS      Rod end tip: end of the stud                     spec       yes  got        yes           [S1 2019 US p.2560] z = -25
+PASS      Cylinder end tip: lowest x                       spec       171  got   171.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: highest x                      spec     196.4  got   196.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: lowest y                       spec      -7.4  got    -7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: highest y                      spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: lowest z                       spec       -25  got   -25.0000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: highest z                      spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.2560]
+PASS      Cylinder end tip: stud                           spec       yes  got        yes           [S1 2019 US p.2560] radius 4 along z at 189, 0
+PASS      Cylinder end tip: no other round face            spec         0  got          0           [S1 2019 US p.2560]
+PASS      Cylinder end tip: base face                      spec       yes  got        yes           [S1 2019 US p.2560] x = 171
+PASS      Cylinder end tip: bottom of the thread bore      spec       yes  got        yes           [S1 2019 US p.2560] x = 179
+PASS      Cylinder end tip: underside of the flange        spec       yes  got        yes           [S1 2019 US p.2560] z = -12
+PASS      Cylinder end tip: end of the stud                spec       yes  got        yes           [S1 2019 US p.2560] z = -25
+GAP       Rod end tip: thread bore diameter                spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Rod end tip: socket shank diameter               spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Rod end tip: neck diameter                       spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Rod end tip: flange diameter and thickness       spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Cylinder end tip: thread bore diameter           spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Cylinder end tip: socket shank diameter          spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Cylinder end tip: neck diameter                  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+GAP       Cylinder end tip: flange diameter and thickness  spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
+PASS      number of holes, counted on the page             spec         2  got          2           [S1 p.2560] one tapped bore in each of the two tips; the spring studs that fill them are not modeled; ball joints are fused
+46/46 passed, 8 declared gaps (GAP rows: shown, not counted)

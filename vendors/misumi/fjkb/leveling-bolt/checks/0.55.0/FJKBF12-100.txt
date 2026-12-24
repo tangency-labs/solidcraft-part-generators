@@ -26,4 +26,5 @@ GAP       (e) across the corners of the nut                               spec  
 GAP       place of the loose nut on the thread                            spec no dimension  got          -           [S1 2019 US p.3181] DECLARED GAP: appearance, approximate; never checked
 GAP       nut chamfers and thread end rounds                              spec   no size  got          -           [S1 2019 US p.3181] DECLARED GAP: drawn without a size, left out; never checked
 GAP       load capacity and mass                                          spec 23.6 kN, 75 g  got          -           [S1 2019 US p.3181] DECLARED GAP: not geometry; never checked
-20/20 passed, 7 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         1  got          -           [S1 p.3181] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 8 declared gaps (GAP rows: shown, not counted)

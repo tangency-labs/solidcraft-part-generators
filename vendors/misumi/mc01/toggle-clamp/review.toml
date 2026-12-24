@@ -1,0 +1,106 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "800cf6f08eeccbe06185ec94e3ca68497af58c82"
+sources_hash = "sha256:334addc1fc3b3e83357c446dad92494cf3f643c1c4c3af90027255af2f7542f5"
+method = "Rendered the two cited PDFs (p.1780-1781, p.1790-1791; sha256 equal to sources.toml), enlarged all 23 drawings and followed the doubtful extension lines at high zoom. Typed 421 printed values for the 23 codes and compared them with data/ by script; read the recipes, both readers and src/check.py. No geometry was built."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Widths, depths, thicknesses, slot and hole sizes and pitches of all 19 flange base codes typed again from the drawings; no difference."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.1780-1781: arm height and thickness, reach, slot width, thread, stud top or length re-typed; 43 and 44 are the printed values although drawn about 38 and 49."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Linkage heights 17.4, 17.1, 34.6 end at the top of the upper pivot eye; the lengths in parentheses are reference and not passed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.1791: base, holes, arm, spindle and handle height values agree. 16.3 runs from the inner slot end center to the base edge; drawn about 14."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.1790: plate width, gap, holes, arm, slot, bolt length and handle height agree; 22.5 starts at the hole center line, the others at the plate bottom."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.1780-1781 data tables: force, weight and material match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.1790-1791 data tables: force, weight and material match."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "No other code is printed on the four pages; the refusals rest on that."
+
+[[row]]
+id = 9
+verdict = "corrected"
+note = "p.1780-1781: bolt head or pad bottom at base level was passed without a printed dimension of its own; now scaled, a GAP row."
+
+[[row]]
+id = 10
+verdict = "corrected"
+note = "MC04-8, MC04-S8: 10.8 was used as the slot position and passed; it ends at the arm bend (52.2 + 10.8 = 63). Slot inner end now 11.6, scaled. MC04-7 bolt bottom scaled."
+
+[[holes]]
+codes = 'MC01-S?1'
+holes = 1
+source = "S1"
+page = "1780"
+note = "the spindle eye at the end of the arm (size not printed); the four base openings are slots; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC01-(2|S2|2B|3|S3|4|S4)|MC01H-[34]'
+holes = 0
+source = "S1"
+page = "1780-1781"
+note = "base openings and the arm opening are slots; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC01-10'
+holes = 4
+source = "S1"
+page = "1781"
+note = "four round base holes; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC04-S?6'
+holes = 0
+source = "S2"
+page = "1791"
+note = "base openings are ovals and the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC04-S?7'
+holes = 5
+source = "S2"
+page = "1791"
+note = "four round base holes and the spindle bore in the arm end (size not printed); pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC04-(8|S8|9)'
+holes = 4
+source = "S2"
+page = "1791"
+note = "four round base holes; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"
+
+[[holes]]
+codes = 'MC04-[1-4]LS'
+holes = 4
+source = "S2"
+page = "1790"
+note = "the four mounting holes of the callout, two in each of the two side plates; the arm opening is a slot; pivot holes under rivet heads are not in this number: no view shows how many walls each rivet passes"

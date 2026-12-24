@@ -63,4 +63,5 @@ PASS      Right leaf: hole 2, counterbore depth                              spe
 GAP       Right leaf: volume (it depends on the scaled lengths)              spec not printed  got          -           [S1 2019 US p.3261] appearance, approximate; never checked
 GAP       springs, friction parts, bushings, screw heads                     spec         -  got          -           [S1 2019 US p.3261] not modeled
 GAP       mass, load and torque values                                       spec         -  got          -           [S1 2019 US p.3261] no density is printed; stated as printed, never checked
-56/56 passed, 8 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec         4  got          -           [S1 p.3261] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+56/56 passed, 9 declared gaps (GAP rows: shown, not counted)

@@ -86,4 +86,5 @@ PASS      support side Support side bearing position          spec     -54.5  go
 PASS      support side Support side bearing bore Q            spec        15  got    15.0000  +-0.005  [S1, MISUMI 2019 US, p.823]
 PASS      support side Support side bearing height h          spec        40  got    40.0000  +-0.005  [S1, MISUMI 2019 US, p.823]
 PASS      support side stands clear of the fixed side         spec       yes  got        yes           [S1, MISUMI 2019 US, p.822]
-82/82 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                spec        19  got         19           [S1 p.822-823] the page shows 25, 6 of them not modeled: main body: housing back bore, 2 mounting holes, 2 M6 face taps, two bearing rings, collar, nut (9); not modeled: the threaded retaining cap's bore and its 4 face holes, and the set screw hole of the bearing nut; indicator plate: shaft bore, round hole in the slit above the clamp screw, clamp screw on both sides of the slit, 2 counterbored mounting holes (6); support side: housing bore, 2 mounting holes, bearing bore (4)
+83/83 passed, 5 declared gaps (GAP rows: shown, not counted)

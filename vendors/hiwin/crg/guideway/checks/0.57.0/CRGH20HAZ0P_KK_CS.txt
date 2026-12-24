@@ -51,4 +51,5 @@ PASS      rear second seal t1                                                   
 PASS      front scraper t2                                                      spec         1  got     1.0000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 PASS      rear scraper t2                                                       spec         1  got     1.0000  +-0.005  [S179, G99TE24-2410 (2024), printed p.179]
 GAP       block mass kg                                                         spec      0.53  got          -           [S183, G99TE24-2410 (2024), printed p.183] DECLARED GAP: the catalog states no density; rollers and internal passages are omitted
-51/51 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                  spec        12  got         12           [S183 p.183] the page shows 14, 2 of them not modeled: block only: 6 mounting holes plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; end cap screws are fitted, not counted; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image
+52/52 passed, 1 declared gap (GAP rows: shown, not counted)

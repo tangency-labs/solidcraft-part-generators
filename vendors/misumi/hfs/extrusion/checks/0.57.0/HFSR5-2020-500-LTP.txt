@@ -35,4 +35,5 @@ PASS      tap L: depth                                                          
 PASS      threads: none besides the requested end taps                                                           spec         1  got          1           [S2 p.757]
 PASS      side holes: none besides the requested wrench holes                                                    spec         0  got          0           [S3 p.759]
 PASS      part number metadata                                                                                   spec HFSR5-2020-500-LTP  got HFSR5-2020-500-LTP           [-]
-32/32 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)
+PASS      number of holes, counted on the page                                                                   spec         1  got          1           [S33 p.2689] the O3.3 center bore, slit into the corner chamber with about three quarters of its wall left
+33/33 passed, 4 declared source conflicts (CONFLICT rows: shown, not counted)

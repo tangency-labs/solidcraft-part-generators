@@ -1,0 +1,15 @@
+== FWASC-D10-V8-T1-HKC
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2311]
+PASS      from X                                spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to X                                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2311]
+PASS      from Y                                spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to Y                                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2311]
+PASS      from Z                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2311]
+PASS      to Z                                  spec         1  got     1.0000  +-0.005  [S1 2019 US p.2311]
+PASS      volume of the nominal shape           spec     28.27  got    28.2743  +-0.000282743 [S1 2019 US p.2311] derived from the code's sizes; mm3
+PASS      outer diameter on the top face        spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      hole on the top face                  spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      outer diameter on the bottom face     spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      hole on the bottom face               spec       yes  got        yes           [S1 2019 US p.2311]
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2310] closed washer: the bore; a keyway is part of the bore, flats are outside
+13/13 passed

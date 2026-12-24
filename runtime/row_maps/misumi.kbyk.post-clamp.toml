@@ -1,0 +1,72 @@
+# Printed values of pp.2270 and 2271 per row; the scaled ones come from their own data tables. `suppress:` cells are compared with the post, the
+# thread size and the number of screws by tests/test_misumi_kbyk.py. "C" is the clamp alone, "P" the clamp with its post, "-304" stainless steel.
+[[rows]]
+designs = ["kbyk-parallel-clamp"]
+match = '(?P<made>[CP])(?P<size>\d+)(?P<steel>|-304)'
+data = "parallel_sizes.csv"
+key = "{D}"
+find = "{size}"
+[rows.join.scaled]
+data = "parallel_scaled.csv"
+key = "{key}"
+find = "{size}{steel}"
+[rows.join.thread]
+data = "threads.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+bore_d = "D"
+flat_d1 = "D1"
+block_a = "A"
+block_b = 'B_stainless if steel == "-304" else B'
+block_c = "C"
+left_e = "E"
+pin_f = "F"
+pin_d1 = "d1"
+tap_s = "S"
+tap_depth = "2 * M"
+pilot = "thread.pilot"
+head_h = "H"
+head_d2 = "D2"
+bore_depth = "scaled.bore_depth"
+piece_l = "scaled.piece_l"
+neck_d = "scaled.neck_d"
+neck_h = "scaled.neck_h"
+
+[[rows]]
+designs = ["kbyk-square-clamp"]
+match = '(?P<made>QQ?D)(?P<size>\d+)'
+data = "square_sizes.csv"
+key = "{D}"
+find = "{size}"
+[rows.join.scaled]
+data = "square_scaled.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.thread]
+data = "threads.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+left_bore = "D + (D_upper + D_lower) / 2"
+right_bore = 'D1 if made == "QD" else D + (D_upper + D_lower) / 2'
+len_a = "A"
+wid_b = "B"
+wid_c = "C"
+end_e = "E"
+pitch_f = "F"
+screw_h = "H"
+screw_s = "S if screws == 2 else 0"
+clear_d = "d"
+pilot = "thread.pilot"
+slit_right = "scaled.W"
+
+[[tables]]
+designs = ["kbyk-parallel-clamp"]
+table = "sizes.csv"
+data = "parallel_sizes.csv"
+key = "{key}"
+find = '{item(key, 0, "-")}'
+[tables.values]
+key = "own.key"
+B = 'B_stainless if own.key == "15-304" else B'

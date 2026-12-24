@@ -1,6 +1,6 @@
 # HIWIN CRG roller guideway
 
-Version 0.2.0. Rail, block, or rail with blocks, inserted from the model number.
+Version 0.2.2. Rail, block, or rail with blocks, inserted from the model number.
 Source: HIWIN Linear Guideway catalog G99TE24-2410 (2024), printed pp.173-186.
 Not made or endorsed by HIWIN.
 
@@ -58,6 +58,9 @@ and thread helices are not modeled. End seals, second seals and scrapers are sep
 bodies with printed t1 or t2 thickness, selected by the protection option. Their lateral outline uses the approximate cap envelope. The checker verifies
 that each axial protection layer meets the preceding seal without a gap or overlap. Small appearance cylinders represent the printed
 maximum-L projections; their diameter and lateral placement are approximate.
+
+The end-face lube port under the grease nipple is not cut as a bore; pp.183-185 draw the nipple at one end of the block and nothing at that place on the other end. The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
+Drawn on pp.183-185 without a size and not modeled: the heads of the two cross-recessed screws on each end face, the slot low in each side of the end caps, the small notch in the middle of the rail base, the tap drill with its point below the threads of CRGH and CRGL blocks, and the chamfers at the mouths of the threads and the rail holes. The cover strip is a flat strip in the model; the page draws it lower between its ends, with a tongue bent down over each end face of the rail.
 
 ## Declared gaps
 

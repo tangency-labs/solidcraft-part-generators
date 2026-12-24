@@ -25,3 +25,10 @@ note = "p.2477: A dimensions the diameter in the round view and both sides in th
 id = 4
 verdict = "agree"
 note = "p.2477 side view: one cone from the d1 extension lines on the N face (no counterbore above it) down to the d2 cylinder, which runs to the S face; label 90 degrees. No countersink depth is printed or dimensioned anywhere on the page, so (d1 - d2) / 2 is what the printed angle and diameters fix. The side view is schematic (its cone is drawn at about 80 degrees, d1 to d2 not to scale); installation illustrations A to D draw the cone at exactly 45 degrees per side into the straight hole."
+
+[[holes]]
+codes = 'NHXC(C|S)H?\d+-[\d.]+'
+holes = 1
+source = "S1"
+page = "2477"
+note = "one countersunk through hole; the loose flat head screw is not counted"

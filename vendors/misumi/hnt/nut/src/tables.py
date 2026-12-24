@@ -20,6 +20,14 @@ def tables(design):
                 'types.csv': _csv([r for r in read(DATA/'hntu-types.csv') if r['size'] in keys]),
                 'outline.csv': _csv(read(DATA/'hntu-outline.csv')),
                 'series.csv': _series(hntu, keys)}
+    if design in ('hnt6-post-nut', 'hnt6-lock-nut'):
+        from . import hnt6
+        lock = design == 'hnt6-lock-nut'
+        sizes = read(DATA/('hnt6-lock-sizes.csv' if lock else 'hnt6-post-sizes.csv'))
+        keys = tuple(r['key'] for r in sizes)
+        return {'sizes.csv': _csv(sizes), 'types.csv': _csv([r for r in read(DATA/'hnt6-types.csv') if r['size'] in keys]),
+                'outline.csv': _csv([r for r in read(DATA/'hnt6-outline.csv') if r['size'] in keys]),
+                'series.csv': _series(hnt6, keys)}
     if design == 'hntp-nut':
         from . import hntp
         return {'sizes.csv': _csv(read(DATA/'hntp-sizes.csv')), 'types.csv': _csv(read(DATA/'hntp-types.csv')),

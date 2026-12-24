@@ -1,0 +1,20 @@
+== CB5-40
+PASS      one closed screw body                                 spec         1  got          1           [S1 2019 US p.2378]
+PASS      A head diameter (Y)                                   spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.2378]
+PASS      A head diameter (Z)                                   spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.2378]
+PASS      E head height                                         spec         5  got     5.0000  +-0.005  [S1 2019 US p.2378] head top to seat
+PASS      seat face at x = 0                                    spec       yes  got        yes           [S1 2019 US p.2378] the plane that E and L are measured from
+PASS      L length under the head                               spec        40  got    40.0000  +-0.005  [S1 2019 US p.2378] seat plane to tip
+PASS      M thread size (plain cylinder at the major diameter)  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2378]
+PASS      hex socket flats                                      spec         6  got          6           [S1 2019 US p.2378]
+PASS      hex socket opens at the head top face                 spec       yes  got        yes           [S1 2019 US p.2378] the socket is in the head, not at the tip
+PASS      B across flats 0                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B across flats 1                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B across flats 2                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B across flats 3                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B across flats 4                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+PASS      B across flats 5                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2378]
+GAP       socket depth                                          spec not printed  got          -           [S1 2019 US p.2378] appearance, approximate; never checked
+GAP       thread helix, chamfers and dome shape                 spec not printed  got          -           [S1 2019 US p.2378] appearance, approximate; never checked
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2378] solid screw; the hex socket is not a hole
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

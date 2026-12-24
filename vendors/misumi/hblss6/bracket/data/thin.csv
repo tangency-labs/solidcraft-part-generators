@@ -1,0 +1,8 @@
+key,leg,leg_t,width,hole_d,hole_x1,hole_x2,hole_x3,foot_at,up_at,source,page,status
+HBLSS6,30,5,20,7,0,,,20,15,S2,2747,labelled
+HBLSSB6,30,5,20,7,0,,,20,15,S2,2747,labelled
+HBLSD6-50,30,5,40,7,-10,10,,20,15,S2,2747,labelled
+HBLSD6,30,5,50,7,-15,15,,20,15,S2,2747,labelled
+HBLSDB6,30,5,50,7,-15,15,,20,15,S2,2747,labelled
+HBLSD6-P,30,5,50,7,-15,5,,15,15,S2,2747,labelled
+HBLST6,30,5,80,7,-30,0,30,20,15,S2,2747,labelled

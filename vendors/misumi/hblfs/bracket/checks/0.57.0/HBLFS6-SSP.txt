@@ -1,21 +1,22 @@
 == HBLFS6-SSP
-PASS      one closed casting              spec         1  got          1           [S1 2019 US p.2735]
-PASS      width                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base leg                        spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
-PASS      upright leg                     spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base tab projection             spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
-PASS      upright tab projection          spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
-PASS      upright mounting hole diameter  spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
-PASS      upright hole from heel          spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
-PASS      upright width half left         spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
-PASS      upright width half right        spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base mounting hole diameter     spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
-PASS      base hole from heel             spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base width half left            spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base width half right           spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
-PASS      base toe thickness              spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
-PASS      upright toe thickness           spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
-PASS      rib thickness left              spec       2.9  got     2.9000  +-0.005  [S1 2019 US p.2735] measured from the drawing, not printed (data/casting.csv)
-PASS      rib thickness right             spec       2.9  got     2.9000  +-0.005  [S1 2019 US p.2735] measured from the drawing, not printed (data/casting.csv)
-PASS      cover taps explicitly omitted   spec       yes  got        yes           [S1 2019 US p.2735] No optional tap requested
-19/19 passed
+PASS      one closed casting                    spec         1  got          1           [S1 2019 US p.2735]
+PASS      width                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base leg                              spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright leg                           spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base tab projection                   spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
+PASS      upright tab projection                spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
+PASS      upright mounting hole diameter        spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
+PASS      upright hole from heel                spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright width half left               spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright width half right              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base mounting hole diameter           spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
+PASS      base hole from heel                   spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base width half left                  spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base width half right                 spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base toe thickness                    spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
+PASS      upright toe thickness                 spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
+PASS      rib thickness left                    spec       2.9  got     2.9000  +-0.005  [S1 2019 US p.2735] measured from the drawing, not printed (data/casting.csv)
+PASS      rib thickness right                   spec       2.9  got     2.9000  +-0.005  [S1 2019 US p.2735] measured from the drawing, not printed (data/casting.csv)
+PASS      cover taps explicitly omitted         spec       yes  got        yes           [S1 2019 US p.2735] No optional tap requested
+PASS      number of holes, counted on the page  spec         2  got          2           [S1 p.2735] one screw hole in each leg
+20/20 passed

@@ -38,4 +38,5 @@ GAP       surface roughness                                           spec 1.6 /
 GAP       material                                                    spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       surface treatment                                           spec black oxide  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       accessories                                                 spec none printed  got          -           [S1 2019 US p.310] DECLARED GAP: printed or stated, not modeled; never checked
-31/31 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         4  got          4           [S1 p.310] shaft bore, one counterbored mounting hole on the solid side, the other one counted twice because it crosses the side slit
+32/32 passed, 8 declared gaps (GAP rows: shown, not counted)

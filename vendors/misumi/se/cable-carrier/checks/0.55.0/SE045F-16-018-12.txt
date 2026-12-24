@@ -20,4 +20,5 @@ PASS      bracket holes and slots: place, side, diameter, countersink      spec 
 PASS      countersinks                                                     spec         0  got          0           [S1 2019 US pp.741]
 GAP       bending radius R                                                 spec        18  got          -           [S1 2019 US pp.741] the carrier is drawn straight
 GAP       link and bracket outlines, slit width, pivot marks, tooth width  spec not printed  got          -           [S1 2019 US pp.741] appearance
-18/18 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec        26  got          -           [S1 p.740] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)

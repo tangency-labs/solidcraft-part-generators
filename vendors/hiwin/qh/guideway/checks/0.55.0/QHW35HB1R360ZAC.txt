@@ -35,4 +35,5 @@ PASS      block 1 side ports on the right face seen from the nipple end (-Y)  sp
 PASS      rail ordered length                                                 spec       360  got   360.0000  +-0.005  [S94 p.94 ordering length; S95 p.95 table 2-5-3 range]
 PASS      rail mounting holes                                                 spec         5  got          5           [S103 p.103; L = 2E + (n-1)P]
 PASS      blocks within the rail and apart                                    spec       yes  got        yes           [S94 p.94]
-34/34 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                spec        13  got          -           [S105 p.105] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+34/34 passed, 3 declared gaps (GAP rows: shown, not counted)

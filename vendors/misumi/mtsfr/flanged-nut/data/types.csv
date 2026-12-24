@@ -1,0 +1,6 @@
+key,table,shape,prefix,hand,min_d,material,source,page,status
+MTSNR,two_hole,two_hole,N,right,8,C6782,S1,835,published
+MTSNL,two_hole,two_hole,N,left,10,C6782,S1,835,published
+MTSGR,four_hole,four_hole,G,right,10,C6782,S1,835,published
+MTSGL,four_hole,four_hole,G,left,10,C6782,S1,835,published
+MTSCR,square,square,C,right,14,C6782,S1,835,published

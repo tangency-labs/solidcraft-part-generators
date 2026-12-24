@@ -1,0 +1,88 @@
+# Drawn values: toleranced diameters at the middle of their printed limits (sources.toml); data/drawing.csv holds the limits.
+[[rows]]
+designs = ["smkb-tube"]
+match = 'SMKB-(?P<no>[0-9.]+)'
+data = "smkb.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+outer_d = 'D'
+inner_d = 'd'
+
+[[rows]]
+designs = ["smkb-tube"]
+match = 'TASC-(?P<v>[0-9.]+)-0\.5'
+data = "tasc.csv"
+key = "{key}"
+find = "{v}"
+[rows.values]
+outer_d = 'd05 - 0.1'
+inner_d = 'key + 0.2'
+
+[[rows]]
+designs = ["smkb-tube"]
+match = 'TASC-(?P<v>[0-9.]+)-1'
+data = "tasc.csv"
+key = "{key}"
+find = "{v}"
+[rows.values]
+outer_d = 'd1 - 0.1'
+inner_d = 'key + 0.2'
+
+[[rows]]
+designs = ["smkb-hollow-collar"]
+match = '(?P<no>[0-9]+A)-sgp'
+data = "hollow.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+outer_d = 'D'
+inner_d = 'd_sgp'
+
+[[rows]]
+designs = ["smkb-hollow-collar"]
+match = '(?P<no>[0-9]+A)-stpg'
+data = "hollow.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+outer_d = 'D'
+inner_d = 'd_stpg'
+
+[[rows]]
+designs = ["smkb-hollow-collar"]
+match = '(?P<no>[0-9]+A)-stpgh'
+data = "hollow.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+outer_d = 'D'
+inner_d = 'd_stpgh'
+
+[[rows]]
+designs = ["smkb-slot-washer"]
+data = "flat.csv"
+key = "{key}"
+[rows.values]
+outer_d = 'D - 0.1'
+thickness = 'T'
+slot_k = 'K'
+slot_w = 'W + 0.2'
+
+[[rows]]
+designs = ["smkb-pilot-washer"]
+data = "pilot.csv"
+key = "{key}"
+[rows.values]
+outer_d = 'D - 0.1'
+thickness = 'T'
+slot_k = 'K'
+slot_w = 'W + 0.2'
+pilot_d = 'D1 - 0.05'
+
+[[rows]]
+designs = ["smkb-kws-a", "smkb-kws-b", "smkb-kws-c", "smkb-kws-d", "smkb-kws-e"]
+data = "shapes.csv"
+key = "{key}"
+[rows.values]
+hole_count = 'holes'

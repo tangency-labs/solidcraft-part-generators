@@ -1,30 +1,31 @@
 == LMUT8
-PASS      one closed body        spec         1  got          1           [S2 p.374]
-PASS      first end axial datum  spec         0  got     0.0000  +-0.005  [S2 p.374]
-PASS      outside center 1       spec         0  got    -0.0000  +-0.005  [S2 p.374]
-PASS      outside center 2       spec         0  got    -0.0000  +-0.005  [S2 p.374]
-PASS      length0                spec      19.9  got    20.0000  +-0.1    [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
-PASS      outer_d1               spec     14.99  got    15.0000  +-0.0055 [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
-PASS      outer_d2               spec     14.99  got    15.0000  +-0.0055 [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
-PASS      shaft bore             spec     7.995  got     8.0000  +-0.0045 [S2 p.374]
-PASS      end_r first            spec       0.4  got     0.4000  +-0.005  [S2 p.374]
-PASS      end_r last             spec       0.4  got     0.4000  +-0.005  [S2 p.374]
-PASS      printed_r              spec         1  got     1.0000  +-0.005  [S2 p.374] Independent native circular seam measurement; no expected radius or depth used.
-PASS      printed_f              spec       0.3  got     0.3000  +-0.005  [S2 p.374] Independent native circular seam measurement; no expected radius or depth used.
-PASS      groove axial center    spec        10  got    10.0000  +-0.005  [S2 p.374] Centered groove layout in the page 374 drawing.
-GAP       mass_g                 spec      14.7  got          -           [S2 p.374] DECLARED GAP: No cited density; rolling elements and seals omitted.
-GAP       eccentricity_max       spec     0.012  got          -           [S2 p.374] DECLARED GAP: Physical accuracy requires testing.
-GAP       ball_rows              spec         4  got          -           [S2 p.374] DECLARED GAP: Rolling elements omitted.
-GAP       dynamic_n              spec       155  got          -           [S2 p.374] DECLARED GAP: Load rating requires physical testing.
-GAP       static_n               spec       226  got          -           [S2 p.374] DECLARED GAP: Load rating requires physical testing.
-GAP       outer_material         spec 52100 bearing steel  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       hardness_min_hrc       spec        58  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       surface_treatment      spec      NONE  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       balls_material         spec 52100 bearing steel  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       retainer_material      spec Plastic (Duracon M90 equivalent)  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       ambient_min_c          spec       -20  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       ambient_max_c          spec        80  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       seal_material          spec Nitrile rubber  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       seal_min_c             spec       -20  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-GAP       seal_max_c             spec       120  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
-13/13 passed, 15 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S2 p.374]
+PASS      first end axial datum                 spec         0  got     0.0000  +-0.005  [S2 p.374]
+PASS      outside center 1                      spec         0  got    -0.0000  +-0.005  [S2 p.374]
+PASS      outside center 2                      spec         0  got    -0.0000  +-0.005  [S2 p.374]
+PASS      length0                               spec      19.9  got    20.0000  +-0.1    [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
+PASS      outer_d1                              spec     14.99  got    15.0000  +-0.0055 [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
+PASS      outer_d2                              spec     14.99  got    15.0000  +-0.0055 [S2 p.374] Printed unilateral tolerance; nominal recipe geometry.
+PASS      shaft bore                            spec     7.995  got     8.0000  +-0.0045 [S2 p.374]
+PASS      end_r first                           spec       0.4  got     0.4000  +-0.005  [S2 p.374]
+PASS      end_r last                            spec       0.4  got     0.4000  +-0.005  [S2 p.374]
+PASS      printed_r                             spec         1  got     1.0000  +-0.005  [S2 p.374] Independent native circular seam measurement; no expected radius or depth used.
+PASS      printed_f                             spec       0.3  got     0.3000  +-0.005  [S2 p.374] Independent native circular seam measurement; no expected radius or depth used.
+PASS      groove axial center                   spec        10  got    10.0000  +-0.005  [S2 p.374] Centered groove layout in the page 374 drawing.
+GAP       mass_g                                spec      14.7  got          -           [S2 p.374] DECLARED GAP: No cited density; rolling elements and seals omitted.
+GAP       eccentricity_max                      spec     0.012  got          -           [S2 p.374] DECLARED GAP: Physical accuracy requires testing.
+GAP       ball_rows                             spec         4  got          -           [S2 p.374] DECLARED GAP: Rolling elements omitted.
+GAP       dynamic_n                             spec       155  got          -           [S2 p.374] DECLARED GAP: Load rating requires physical testing.
+GAP       static_n                              spec       226  got          -           [S2 p.374] DECLARED GAP: Load rating requires physical testing.
+GAP       outer_material                        spec 52100 bearing steel  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       hardness_min_hrc                      spec        58  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       surface_treatment                     spec      NONE  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       balls_material                        spec 52100 bearing steel  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       retainer_material                     spec Plastic (Duracon M90 equivalent)  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       ambient_min_c                         spec       -20  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       ambient_max_c                         spec        80  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       seal_material                         spec Nitrile rubber  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       seal_min_c                            spec       -20  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+GAP       seal_max_c                            spec       120  got          -           [S2 p.374] DECLARED GAP: Material certification and operating limits require physical evidence; not inferred from nominal geometry.
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.374–375] one shaft bore; balls, seals and grooves add no holes
+14/14 passed, 15 declared gaps (GAP rows: shown, not counted)

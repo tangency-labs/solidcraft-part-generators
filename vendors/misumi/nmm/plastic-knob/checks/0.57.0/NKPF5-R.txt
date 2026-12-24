@@ -16,4 +16,5 @@ PASS      Lf hole bottom, depth from the mounting face (-X)         spec       y
 PASS      hole opens on the mounting face                           spec       yes  got        yes           [S1 2019 US p.3221]
 PASS      M5 thread from x                                          spec        -9  got    -9.0000  +-0.002  [S1 2019 US p.3221]
 PASS      M5 thread to x                                            spec         0  got     0.0000  +-0.002  [S1 2019 US p.3221]
-14/14 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec         1  got          1           [S1 p.3220-3221] one tapped insert hole; the dished top face on lobed knobs is not a hole
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

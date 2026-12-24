@@ -1,0 +1,116 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "76437e04af56a47fd51fac3c73fa7db129c9145a"
+sources_hash = "sha256:4ce0c63a206666d79c9cd85f9259200f715607e079f8a6d6bc76828b7a8b480e"
+method = "Rendered the cited spread (pp.804-805, the _002 file) and enlarged the drawings and both tables. Counted the holes from the page before opening data/, recipe, reader or checker, then compared the data, letters and SET table with the crops, read the recipe rows and feature switches, and ran the tests with their swap and mirror cases. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.804: all nine rows and 17 value columns of data/fixed.csv agree, merged cells included."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.805: all six rows of data/support.csv agree. d1 is 9 for No. 15 and C-BSW15 has 11 on the same P; no second printed value shows either is wrong."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Both figures: the screw with the larger diameter is on the left. L3 ends at the bearing face, L2 runs from there to the nut end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "d=6-8: L1 from the housing face to the nut end; 20 + 5.5 = 3.5 + 22 and 23 + 7 = 4 + 26."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.804 d=10-20 draws L1 to the nut end, but L + L1 is 5.5 to 10 short of L3 + L2. p.797 was opened: it draws L1 to the outer face of the cover, with L2 to the nut end, and prints the same L, L1 and L3. The cover reach rests on that drawing and stays a gap."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Front views of both pages: h, H, H1, B1 and B/2 end as stated."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Counterbores are dashed in the d=6-8 front views only, open to the top of the wide part; the d=10 and up views show plain holes."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "T lies on two opposite flats of the nut; M is led to the nut bore."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Side sections: V spans the housing bore from face to face; the ring is on the left of the bearing and the shaft comes from the right."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "SET Part table: 9 pairs agree. C-BSW8 and C-BUN8 share h, B, H, P, B1 and H1, while C-BUN6 has h 13, so the two No. 8 rows look misprinted. They stay refused with the reason."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Type tables agree."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Scaled, never checked. Spot-checked cover bore and bearing and cover diameters of No. 6; the tests compute the whole table again."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Scaled, never checked; computed again by the tests."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "Chosen; the page prints no length between the units."
+
+[[holes]]
+codes = 'C-BSW(6|8S|8)'
+holes = 12
+not_modeled = 5
+source = "S1"
+page = "804"
+note = "2 counterbored mounting holes, stepped shaft bore, cover, seal and bearing pair bores, nut thread, 2 spanner holes in the flush cover, the set screw hole and the bores of 2 collars; not modeled: the 2 spanner holes, the set screw hole and the bores of the 2 collars the page lists; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"
+
+[[holes]]
+codes = 'C-BSW(10S|10|12|15S|15|20)'
+holes = 19
+not_modeled = 12
+source = "S1"
+page = "804"
+note = "2 mounting holes, shaft bore, cover, seal and bearing pair bores, nut thread, 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the bores of 2 collars; not modeled: the 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the bores of the 2 collars the page lists; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"
+
+[[holes]]
+codes = "C-BUN(6|8|10|12|15|20)"
+holes = 4
+source = "S1"
+page = "805"
+note = "housing: 2 mounting holes and the bearing bore; bearing bore; the retaining ring is not a hole"
+
+[[holes]]
+codes = 'C-BSW6-SET'
+holes = 16
+not_modeled = 5
+source = "S1"
+page = "804-805"
+note = "the fixed unit No. 6 (12) and its support unit (4); not modeled: the 2 spanner holes, the set screw hole and the bores of the 2 collars the page lists; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"
+
+[[holes]]
+codes = 'C-BSW(10S|10|12|15S|15|20)-SET'
+holes = 23
+not_modeled = 12
+source = "S1"
+page = "804-805"
+note = "the fixed unit (19) and its support unit (4); not modeled: the 4 cover screw holes and their 4 taps, the second seal, the set screw hole and the bores of the 2 collars the page lists; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)"

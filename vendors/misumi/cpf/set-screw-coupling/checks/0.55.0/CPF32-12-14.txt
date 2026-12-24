@@ -35,4 +35,5 @@ PASS      sleeve: no bore other than the two H                            spec  
 GAP       sleeve: where the H bore changes, and which end has the larger  spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
 GAP       tooth outline and depth                                         spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
 GAP       thread helix and pitch, edge chamfers                           spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
-33/33 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         7  got          -           [S1 p.1120] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 4 declared gaps (GAP rows: shown, not counted)

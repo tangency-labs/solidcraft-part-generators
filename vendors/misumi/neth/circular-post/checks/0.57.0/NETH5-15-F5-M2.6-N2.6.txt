@@ -13,4 +13,5 @@ PASS      no bore in the M end                                 spec       yes  g
 GAP       tap drill bore, its diameter and floor               spec not printed  got          -           [S1 2019 US p.2220] appearance, approximate; never checked
 PASS      threads                                              spec         0  got          0           [S1 2019 US p.2220]
 PASS      no wrench flats                                      spec         0  got          0           [S1 2019 US p.2220]
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         1  got          1           [S1 p.2220] one blind tap in one end; the other end is an outside thread
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

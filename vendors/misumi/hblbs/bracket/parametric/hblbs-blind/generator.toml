@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "hblbs-blind"
+name = "MISUMI blind brackets for HFS5"
+license = "CC0-1.0"
+model = "hblbs-blind.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLBS5", "SHBLBS5", "HBLBSL5", "SHBLBSL5"] }
+alt = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{tail}'
+
+[rows."short"]
+source = "S1"
+page = "2019 US p.2704"
+status = "needs_review"
+note = "Printed legs, width, tongue width and hole positions; scaled tongue, radius, flange ends"
+
+[rows."long"]
+source = "S1"
+page = "2019 US p.2704"
+status = "needs_review"
+note = "Printed legs, width, tongue width and hole positions; scaled tongue, radius, flange ends"

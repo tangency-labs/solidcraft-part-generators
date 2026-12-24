@@ -15,4 +15,5 @@ PASS      T flange thickness, from x = 0                     spec         2  got
 PASS      H sleeve length without the flange                 spec         6  got     6.0000  +-0.002  [S1 2019 US p.2580] far face of the flange to the other end; printed limits 6 to 6.2 mm, drawn at the nominal value
 PASS      volume of the nominal shape                        spec     444.5  got   444.5354  +-0.00444535 [S1 2019 US p.2580] derived from the printed values; mm3
 GAP       surface roughness 25 and 6.3                       spec   printed  got          -           [S1 2019 US p.2580] not geometry; never checked
-15/15 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.2580] one plain bore through the flanged collar
+16/16 passed, 1 declared gap (GAP rows: shown, not counted)

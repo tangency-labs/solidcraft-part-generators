@@ -24,4 +24,5 @@ PASS      H - 0.5 collar flats faces                             spec         2 
 PASS      x of the middle of: H - 0.5 collar flats               spec     19.75  got    19.7500  +-0.005  [S1 2019 US p.1760-1761]
 GAP       pin rod under the spring diameter                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       spring, chamfers, undimensioned nose ends and sockets  spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.1760-1761] no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

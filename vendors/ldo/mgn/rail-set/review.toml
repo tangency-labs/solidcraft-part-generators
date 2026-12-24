@@ -50,3 +50,15 @@ note = "Looked for each item on both sheets: no H1, seal lip, lubrication port o
 id = 9
 verdict = "agree"
 note = "No maximum length is printed on either sheet. limits.csv max_len is marked as a limit of the generator, not an LDO value."
+
+[[holes]]
+codes = '(?:LDO\-)?(?:SLR|MGN)9[HC]\-(?:1R\-)?\d+(?:Z[01])?'
+uncounted = "the sheet prints 'n-' holes and the end distance E without a value, so the number of rail holes for a length is not printed; src/check.py counts the 4 carriage holes, and the rail holes against this generator's own end distance rule"
+source = "S1"
+page = "1"
+
+[[holes]]
+codes = '(?:LDO\-)?(?:SLR|MGN)12[HC]\-(?:1R\-)?\d+(?:Z[01])?'
+uncounted = "the sheet prints 'n-' holes and the end distance E without a value, so the number of rail holes for a length is not printed; src/check.py counts the 4 carriage holes, and the rail holes against this generator's own end distance rule"
+source = "S2"
+page = "1"

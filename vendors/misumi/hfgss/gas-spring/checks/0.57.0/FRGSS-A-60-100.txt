@@ -52,4 +52,5 @@ PASS      Cylinder end tip: right flat of the eye      spec       yes  got      
 PASS      Cylinder end tip: upper face of the eye      spec       yes  got        yes           [S1 2019 US p.2560] z = 7.5
 GAP       Rod end tip: thread bore diameter            spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
 GAP       Cylinder end tip: thread bore diameter       spec not printed  got          -           [S1 2019 US p.2560] appearance, approximate; never checked
-51/51 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page         spec         4  got          4           [S1 p.2560] one eye hole and one tapped bore in each of the two tips; the spring studs that fill the tapped bores are not modeled
+52/52 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,39 @@
+== MBWAC48-2.1-P5
+PASS      closed bodies                                                   spec  ['Main']  got   ['Main']           [S1 2019 US p.1330]
+PASS      free end of the disk at x = 0                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1330]
+PASS      L overall length                                                spec        20  got    20.0000  +-0.005  [S1 2019 US p.1330]
+PASS      D1 outside diameter (Y)                                         spec        50  got    50.0000  +-0.005  [S1 2019 US p.1330]
+PASS      D1 outside diameter (Z)                                         spec        50  got    50.0000  +-0.005  [S1 2019 US p.1330]
+PASS      rims: two edges on each of the three                            spec         6  got          6           [S1 2019 US p.1330]
+PASS      2xR width of the left groove                                    spec       4.2  got     4.2000  +-0.005  [S1 2019 US p.1330]
+PASS      1.8 between the grooves                                         spec       1.8  got     1.8000  +-0.005  [S1 2019 US p.1330]
+PASS      2xR width of the right groove                                   spec       4.2  got     4.2000  +-0.005  [S1 2019 US p.1330]
+PASS      S groove center to groove center                                spec         6  got     6.0000  +-0.005  [S1 2019 US p.1330]
+PASS      P.D. in the left groove, 0.1 inside the arc centers             spec        48  got    48.0000  +-0.005  [S1 2019 US p.1330] where the straight walls end
+PASS      D2 bottom of the left groove                                    spec        44  got    44.0000  +-0.02   [S1 2019 US p.1330] from the area of the round bottom
+PASS      P.D. in the right groove, 0.1 inside the arc centers            spec        48  got    48.0000  +-0.005  [S1 2019 US p.1330] where the straight walls end
+PASS      D2 bottom of the right groove                                   spec        44  got    44.0000  +-0.02   [S1 2019 US p.1330] from the area of the round bottom
+PASS      1 rim at the free end, x = 0                                    spec         1  got     1.0000  +-0.005  [S1 2019 US p.1330]
+PASS      1 rim at the hub                                                spec         1  got     1.0000  +-0.005  [S1 2019 US p.1330]
+PASS      B hub length, from the disk to the +X end                       spec       7.8  got     7.8000  +-0.005  [S1 2019 US p.1330]
+PASS      D hub diameter at the +X end                                    spec        30  got    30.0000  +-0.005  [S1 2019 US p.1330]
+PASS      D hub runs from the disk to the +X end                          spec       yes  got        yes           [S1 2019 US p.1330] [12.199999999999998, 20.0]
+PASS      P shaft bore                                                    spec         5  got     5.0000  +-0.005  [S1 2019 US p.1330]
+PASS      P shaft bore open at both ends                                  spec       yes  got        yes           [S1 2019 US p.1330]
+PASS      no other cylinder about the axis                                spec [5, 30.0, 50.0]  got [5.0, 30.0, 50.0]           [S1 2019 US p.1330]
+PASS      2-M: two threads                                                spec         2  got          2           [S1 2019 US p.1330]
+PASS      l set screw hole toward +Z, up                                  spec       yes  got        yes           [S1 2019 US p.1330] 4 from the hub end, x = 16
+PASS      M thread toward +Z, up                                          spec    ['M4']  got     ['M4']           [S1 2019 US p.1330]
+PASS      thread toward +Z, up reaches the hub surface                    spec       yes  got        yes           [S1 2019 US p.1330] near 15: 14.99999898962313
+PASS      thread toward +Z, up runs into the bore                         spec       yes  got        yes           [S1 2019 US p.1330] between 1.87816 and 2.5: 2.49999898962313
+PASS      l set screw hole toward +Y, away from the viewer                spec       yes  got        yes           [S1 2019 US p.1330] 4 from the hub end, x = 16
+PASS      M thread toward +Y, away from the viewer                        spec    ['M4']  got     ['M4']           [S1 2019 US p.1330]
+PASS      thread toward +Y, away from the viewer reaches the hub surface  spec       yes  got        yes           [S1 2019 US p.1330] near 15: 14.9999952618573
+PASS      thread toward +Y, away from the viewer runs into the bore       spec       yes  got        yes           [S1 2019 US p.1330] between 1.87816 and 2.5: 2.4999952618573005
+PASS      no other radial hole                                            spec       yes  got        yes           [S1 2019 US p.1330] []
+GAP       tap drill of M4                                                 spec       3.3  got     3.3000           [S1 2019 US p.1330] DECLARED GAP: not printed; appearance, approximate; never checked
+GAP       hub end chamfer                                                 spec not printed  got          -           [S1 2019 US p.1330] drawn without a size; left out; never checked
+GAP       angle between the set screws                                    spec not printed  got          -           [S1 2019 US p.1330] drawn on the center lines; never checked
+GAP       set screws                                                      spec not printed  got          -           [S1 2019 US p.1330] accessories; not modeled; never checked
+PASS      number of holes, counted on the page                            spec         3  got          3           [S1 p.1330] shaft bore and two tapped set screw holes in the hub
+33/33 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,106 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another series or another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c4ce655572a54f73061879b74d967b3bfe796940adfb7f031835eabb173d5581"
+catalogue = "MISUMI FA catalog 2019 US: Sheet Metal Brackets, HFS5 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2706.pdf"
+pages = "2706 (left page of the PDF) and 2707 (right page); no later edition of this file (_001, _002, _003) is published"
+
+[[source]]
+id = "S2"
+sha256 = "ae9aa7dcebf92bb2c7f1c91c7ffc384f0ac368568704e4a22bc4db301e506e58"
+catalogue = "MISUMI FA catalog 2019 US: Sheet Metal Brackets, HFS5 Series (continued)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2708.pdf"
+pages = "2708 (left page of the PDF); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "HPTSS5 and HPTSSL5: length, width, corner radius, holes and hole pitch"
+value = "36/80, 18, R1.5, 2 or 4 of dia 5.5, 20"
+source = ["S1"]
+source_text = "drawing label"
+page = "2706 upper drawings"
+status = "labelled"
+note = "data/strip.csv. A center line is drawn across the middle, so the holes are symmetric along the strip."
+
+[[dimension]]
+id = 2
+item = "HPTLS5 and HPTLD5: leg, leg width, chamfer, holes and hole positions"
+value = "85/80, 18/38, C3, 4 or 8 of dia 5.5, 9, 10/9, 28/20"
+source = ["S1"]
+source_text = "drawing label"
+page = "2706 lower drawings"
+status = "labelled"
+note = "data/corner.csv. The hole positions are printed from the free end of each leg."
+
+[[dimension]]
+id = 3
+item = "HPTCUL5: straight edges, end widths, chamfer, holes and hole positions"
+value = "100, 18, C2, 4 of dia 5.5, 9, 19, 63, 45 degrees"
+source = ["S1"]
+source_text = "drawing label"
+page = "2707 left drawing"
+status = "labelled"
+note = "data/gusset.csv. The 45 degrees follow from 100 and 18 on both edges."
+
+[[dimension]]
+id = 4
+item = "HPTTS5 and HPTTD5: bar, stem, chamfer, holes and hole positions"
+value = "100/110, 18/38, 90/80, C3, 4 or 8 of dia 5.5, 50, 9, 10/9, 20/30"
+source = ["S2"]
+source_text = "drawing label"
+page = "2708 upper drawings"
+status = "labelled"
+note = "data/tee.csv."
+
+[[dimension]]
+id = 5
+item = "HPTBS5, HPTBD5 and HPTBDW5: legs, width, corner radius, round holes and slots"
+value = "20/40, 18/36/38, R1.5, dia 5.5, 15.5, 9, slot 5.5 wide, 11/10, 5.5/7.5/3, 15, 20"
+source = ["S2"]
+source_text = "drawing label"
+page = "2708 middle drawings"
+status = "labelled"
+note = "data/angle.csv. Slot positions are to the arc centers. 7.5 and 3 are printed for two slots of HPTBDW5 that are drawn equally long; the printed numbers are used."
+
+[[dimension]]
+id = 6
+item = "HPTGS5: overall sizes, bend points, width, chamfer and holes"
+value = "135, 100, 18, C3, 4 of dia 5.5, 9, 7, 20"
+source = ["S2"]
+source_text = "drawing label"
+page = "2708 lower right drawing"
+status = "labelled"
+note = "data/brace.csv. The bend points lie on the lower right skin."
+
+[[dimension]]
+id = 7
+item = "Plate thickness T, mass, material, surface treatment, applicable screws and nuts, and the set"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2706, 2707 and 2708 tables"
+status = "published"
+note = "T is the plate_t column of each size table: 2.3 or 3.2 for steel, 2 or 3 for stainless steel. The rest is in data/types.csv."
+
+[[dimension]]
+id = 8
+item = "Bend radii of HPTBS5, HPTBD5 and HPTBDW5, outside and inside"
+value = "1.3, 0.6"
+source = ["S2"]
+source_text = "measured from the drawing"
+page = "2708 middle drawings, side views"
+status = "measured"
+note = "data/scaled.csv. Arc lengths of the three side views in PDF points, divided by the scale of every printed length of the same figure in that direction; the smallest results are 1.32 and 0.67 mm, rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 9
+item = "Part numbers that are printed but not made, and stainless steel part numbers that are not listed"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "2706, 2707 and 2708"
+status = "published"
+note = "data/refused.csv, each with the missing size."

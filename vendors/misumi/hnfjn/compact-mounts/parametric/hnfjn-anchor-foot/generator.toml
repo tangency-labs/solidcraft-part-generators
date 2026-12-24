@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "hnfjn-anchor-foot"
+name = "MISUMI space saving anchor feet HFDANK"
+license = "CC0-1.0"
+model = "hnfjn-anchor-foot.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFDANK", "HFSANKW", "HFSANK"] }
+rest = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2931"
+status = "needs_review"
+note = "Printed drawing values; slope, back curve and edge breaks are scaled"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.2931"
+status = "needs_review"
+note = "Printed drawing values; slope, back curve and edge breaks are scaled"

@@ -31,4 +31,5 @@ GAP       where along L the middle cut sits and how deep it goes     spec not pr
 GAP       lengthwise slit width and groove depth                     spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
 GAP       counterbores for the screw heads (not modeled)             spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
 GAP       hole above the slit                                        spec not printed  got          -           [S1 2019 US p.1125] appearance, approximate; never checked
-25/25 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         4  got          4           [S1 p.1125] two clamp screws each counted as clearance side and tapped side; the slit and groove cut the shaft bore into two walls, neither more than half way around
+26/26 passed, 7 declared gaps (GAP rows: shown, not counted)

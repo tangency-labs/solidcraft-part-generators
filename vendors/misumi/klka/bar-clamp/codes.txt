@@ -1,0 +1,77 @@
+# Every printed D with every printed P or L, the types in turn (a type that is not offered in the D is passed over).
+KLKA8-12
+MKA8-30
+ALKA8-50
+SLKA10-13
+KLKA10-30
+MKA10-50
+ALKA12-13
+SLKA12-30
+KLKA12-50
+MKA15-19
+ALKA15-30
+SLKA15-50
+KLKA20-25
+MKA20-50
+ALKA20-70
+SLKA25-30
+KLKA25-50
+MKA25-70
+ALKA30-35
+SLKA30-50
+KLKA30-70
+MKA35-40
+ALKA35-70
+KLKA35-90
+BCLB6-25
+BCLM6-40
+BCLA8-25
+BCLS8-40
+BCLB10-30
+BCLM10-50
+BCLA12-30
+BCLS12-50
+BCLB13-30
+BCLM13-50
+BCLS15-50
+BCLB15-70
+BCLM16-50
+BCLS16-70
+BCLB20-50
+BCLM20-70
+MKA10-30
+BCLB16-70
+!KLKA6-12  # KLKA6-12: D 6 mm is not listed for KLKA (2019 US catalog p.2274); listed: 8, 10, 12, 15, 20, 25, 30, 35
+!SLKA35-40  # SLKA35-40: D 35 mm is not offered as SLKA (2019 US catalog p.2274); offered in another material or finish: KLKA35-40, MKA35-40, ALKA35-40
+!SLKA35-50  # SLKA35-50: D 35 mm is not offered as SLKA (2019 US catalog p.2274); offered in another material or finish: KLKA35, MKA35, ALKA35
+!BCLA6-25  # BCLA6-25: D 6 mm is not offered as BCLA (2019 US catalog p.2274); offered in another material or finish: BCLB6-25, BCLM6-25, BCLS6-25
+!BCLA15-50  # BCLA15-50: D 15 mm is not offered as BCLA (2019 US catalog p.2274); offered in another material or finish: BCLB15-50, BCLM15-50, BCLS15-50
+!BCLA16-70  # BCLA16-70: D 16 mm is not offered as BCLA (2019 US catalog p.2274); offered in another material or finish: BCLB16-70, BCLM16-70, BCLS16-70
+!BCLA16-40  # BCLA16-40: D 16 mm is not offered as BCLA (2019 US catalog p.2274); offered in another material or finish: BCLB16, BCLM16, BCLS16
+!KLKA13-30  # KLKA13-30: D 13 mm is not listed for KLKA (2019 US catalog p.2274); listed: 8, 10, 12, 15, 20, 25, 30, 35
+!ALKA40-90  # ALKA40-90: D 40 mm is not listed for ALKA (2019 US catalog p.2274); listed: 8, 10, 12, 15, 20, 25, 30, 35
+!BCLB25-50  # BCLB25-50: D 25 mm is not listed for BCLB (2019 US catalog p.2274); listed: 6, 8, 10, 12, 13, 15, 16, 20
+!BCLS30-70  # BCLS30-70: D 30 mm is not listed for BCLS (2019 US catalog p.2274); listed: 6, 8, 10, 12, 13, 15, 16, 20
+!MKA10-12  # MKA10-12: P 12 mm is not listed for MKA10 (2019 US catalog p.2274); listed: 13, 30, 50
+!MKA10-25  # MKA10-25: P 25 mm is not listed for MKA10 (2019 US catalog p.2274); listed: 13, 30, 50
+!KLKA8-13  # KLKA8-13: P 13 mm is not listed for KLKA8 (2019 US catalog p.2274); listed: 12, 30, 50
+!KLKA20-30  # KLKA20-30: P 30 mm is not listed for KLKA20 (2019 US catalog p.2274); listed: 25, 50, 70
+!KLKA25-25  # KLKA25-25: P 25 mm is not listed for KLKA25 (2019 US catalog p.2274); listed: 30, 50, 70
+!SLKA30-90  # SLKA30-90: P 90 mm is not listed for SLKA30 (2019 US catalog p.2274); listed: 35, 50, 70
+!KLKA35-50  # KLKA35-50: P 50 mm is not listed for KLKA35 (2019 US catalog p.2274); listed: 40, 70, 90
+!MKA10-30.0  # MKA10-30.0: P 30.0 mm is not listed for MKA10 (2019 US catalog p.2274); listed: 13, 30, 50; order MKA10-30
+!KLKA8-012  # KLKA8-012: P 012 mm is not listed for KLKA8 (2019 US catalog p.2274); listed: 12, 30, 50; order KLKA8-12
+!MKA10-30.5  # MKA10-30.5: P 30.5 mm is not listed for MKA10 (2019 US catalog p.2274); listed: 13, 30, 50
+!BCLB6-30  # BCLB6-30: L 30 mm is not listed for BCLB6 (2019 US catalog p.2274); listed: 25, 40
+!BCLM8-50  # BCLM8-50: L 50 mm is not listed for BCLM8 (2019 US catalog p.2274); listed: 25, 40
+!BCLB10-70  # BCLB10-70: L 70 mm is not listed for BCLB10 (2019 US catalog p.2274); listed: 30, 50
+!BCLB13-25  # BCLB13-25: L 25 mm is not listed for BCLB13 (2019 US catalog p.2274); listed: 30, 50
+!BCLB16-30  # BCLB16-30: L 30 mm is not listed for BCLB16 (2019 US catalog p.2274); listed: 50, 70
+!BCLS20-40.5  # BCLS20-40.5: L 40.5 mm is not listed for BCLS20 (2019 US catalog p.2274); listed: 50, 70
+!BCLM12-50.0  # BCLM12-50.0: L 50.0 mm is not listed for BCLM12 (2019 US catalog p.2274); listed: 30, 50; order BCLM12-50
+!MKA1030  # MKA1030: did you mean MKA10-30?
+!BCLB1670  # BCLB1670: did you mean BCLB16-70?
+!KLKA820  # KLKA820: expected a code like KLKA8-12: type, D, then - and P as printed (2019 US catalog p.2274)
+!MKA10  # MKA10: expected a code like MKA8-12: type, D, then - and P as printed (2019 US catalog p.2274)
+!BCLB16-70-C  # BCLB16-70-C: expected a code like BCLB6-25: type, D, then - and L as printed (2019 US catalog p.2274)
+!MKA08-12  # MKA08-12: D 08 mm is not listed for MKA (2019 US catalog p.2274); listed: 8, 10, 12, 15, 20, 25, 30, 35

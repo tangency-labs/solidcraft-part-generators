@@ -23,4 +23,5 @@ PASS      m set-screw hole 1, axis meets the nut axis   spec         0  got     
 PASS      m set-screw hole 1, opens into the bore       spec         0  got          0           [S1 2019 US p.1063] no flat bottom between the outside and the bore
 GAP       bevel of the bore edge at the collar end      spec     drawn  got          -           [S1 2019 US p.1063] drawn on the square nut without a size; left out
 GAP       thread helix, set screw and set piece         spec M50 x 1.5  got          -           [S1 2019 US p.1063] not modeled; never checked
-22/22 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page          spec         2  got          -           [S1 p.1063] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,4 @@
+key,width,depth,from_inner,from_tip,floor,hole_d,cb_d,l_min,l_max,source,page,status
+HFBL5-2020,20,20,13.9,,3,5.5,9.5,100,500,S1,2701,labelled
+HFBL5-2040,40,20,13.9,,3,5.5,9.5,100,500,S1,2701,labelled
+HFBL5-4020,20,40,,14.36,3,5.5,9.5,100,500,S1,2701,labelled

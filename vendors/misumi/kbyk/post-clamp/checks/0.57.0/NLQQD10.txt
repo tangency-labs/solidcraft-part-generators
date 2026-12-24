@@ -1,0 +1,44 @@
+== NLQQD10
+PASS      closed bodies                                                                   spec     Clamp  got      Clamp           [S1 2019 US p.2271]
+PASS      bodies in all                                                                   spec         1  got          1           [S1 2019 US p.2271]
+PASS      E left end to the left bore axis                                                spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2271]
+PASS      F + E left bore axis to the right end                                           spec        30  got    30.0000  +-0.005  [S1 2019 US p.2271]
+PASS      B bottom                                                                        spec        -8  got    -8.0000  +-0.005  [S1 2019 US p.2271]
+PASS      B top                                                                           spec         8  got     8.0000  +-0.005  [S1 2019 US p.2271]
+PASS      C back                                                                          spec        -8  got    -8.0000  +-0.005  [S1 2019 US p.2271]
+PASS      C front                                                                         spec         8  got     8.0000  +-0.005  [S1 2019 US p.2271]
+PASS      A end to end                                                                    spec        45  got    45.0000  +-0.005  [S1 2019 US p.2271]
+PASS      D left square bore, left to right                                               spec     10.06  got    10.0635  +-0.013501 [S1 2019 US p.2271] printed limits 10.05 to 10.077 mm
+PASS      left square bore: middle, left to right                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2271]
+PASS      D left square bore, across                                                      spec     10.06  got    10.0635  +-0.013501 [S1 2019 US p.2271] printed limits 10.05 to 10.077 mm
+PASS      left square bore: middle, across                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2271]
+PASS      round bore through B on the right                                               spec        no  got         no           [S1 2019 US p.2271]
+PASS      D right square bore, left to right                                              spec     10.06  got    10.0635  +-0.013501 [S1 2019 US p.2271] printed limits 10.05 to 10.077 mm
+PASS      F: left bore axis to the right bore axis                                        spec        15  got    15.0000  +-0.005  [S1 2019 US p.2271]
+PASS      D right square bore, across                                                     spec     10.06  got    10.0635  +-0.013501 [S1 2019 US p.2271] printed limits 10.05 to 10.077 mm
+PASS      right square bore: middle, across                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2271]
+PASS      2: left slit, lower wall                                                        spec        -1  got    -1.0000  +-0.005  [S1 2019 US p.2271] in the middle of B, open to the left end
+PASS      2: left slit, upper wall                                                        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2271]
+PASS      W: right slit in the middle of C, open to the right end                         spec       yes  got        yes           [S1 2019 US p.2271]
+GAP       W: width of the right slit                                                      spec       1.1  got     1.1000           [S1 2019 US p.2271] DECLARED GAP: marked W without a number; scaled from the drawing, never checked
+PASS      left clamp screws                                                               spec         1  got          1           [S1 2019 US p.2271] S is - for D 10 and 12: one screw
+PASS      H: left clamp screws, outward from the bore axis                                spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2271]
+PASS      left clamp screw at z 0: S / 2 from the middle                                  spec       yes  got        yes           [S1 2019 US p.2271]
+PASS      left clamp screw at z 0: clearance hole d below the slit                        spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.2271]
+GAP       left clamp screw at z 0: tap drill above the slit                               spec       4.2  got     4.2000           [S2 2019 US p.2409] DECLARED GAP: thread size less the coarse pitch; not printed on p.2271, never checked
+PASS      left clamp screw at z 0: M                                                      spec        M5  got         M5           [S1 2019 US p.2271]
+PASS      left clamp screw at z 0: thread above the slit, from the slit to the outside    spec       yes  got        yes           [S1 2019 US p.2271]
+PASS      right clamp screws                                                              spec         1  got          1           [S1 2019 US p.2271] S is - for D 10 and 12: one screw
+PASS      H: right clamp screws, outward from the bore axis                               spec        24  got    24.0000  +-0.005  [S1 2019 US p.2271]
+PASS      right clamp screw at y 0: S / 2 from the middle                                 spec       yes  got        yes           [S1 2019 US p.2271]
+PASS      right clamp screw at y 0: clearance hole d in front of the slit                 spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.2271]
+GAP       right clamp screw at y 0: tap drill behind the slit                             spec       4.2  got     4.2000           [S2 2019 US p.2409] DECLARED GAP: thread size less the coarse pitch; not printed on p.2271, never checked
+PASS      right clamp screw at y 0: M                                                     spec        M5  got         M5           [S1 2019 US p.2271]
+PASS      right clamp screw at y 0: thread behind the slit, from the slit to the outside  spec       yes  got        yes           [S1 2019 US p.2271]
+PASS      threads in all                                                                  spec         2  got          2           [S1 2019 US p.2271]
+PASS      volume                                                                          spec      7241  got  7241.3020  +-0.072413 [S1 2019 US p.2271] from the printed letters, with the measured bores, W and tap drill
+GAP       material and surface                                                            spec 1045 carbon steel or equivalent, electroless nickel plating  got          -           [S1 2019 US p.2271] DECLARED GAP: printed or stated, not geometry; never checked
+GAP       accessories, not modeled                                                        spec hex socket head cap screws  got          -           [S1 2019 US p.2271] DECLARED GAP: printed or stated, not geometry; never checked
+GAP       squareness 0.05, F +-0.2, edge breaks                                           spec   nominal  got          -           [S1 2019 US p.2271] DECLARED GAP: printed or stated, not geometry; never checked
+PASS      number of holes, counted on the page                                            spec         4  got          4           [S1 p.2271] one clamp screw per end, each a clearance hole and a tapped hole in two walls; the two square post openings are not counted as holes
+36/36 passed, 6 declared gaps (GAP rows: shown, not counted)

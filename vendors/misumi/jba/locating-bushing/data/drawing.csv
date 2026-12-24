@@ -1,0 +1,25 @@
+key,value,meaning,source,page,status
+lead_length,1.5,axial length of the lead-in cone at the plain end of the stock types,S1,1680,labelled
+lead_angle,10,"angle of the lead-in cone of the stock types, between the cone and the outside cylinder, degrees",S1,1680,labelled
+stock_length_lower,-0.5,"lower deviation of L, stock types (upper 0)",S1,1680,labelled
+made_length_lower,-0.3,"lower deviation of L, configurable types (upper 0)",S1,1681,labelled
+p_upper,0.01,"upper deviation of the bore P, configurable types (lower 0)",S1,1681,labelled
+guide_upper,-0.03,"upper deviation of the guide part from D, configurable types",S1,1681,labelled
+guide_lower,-0.05,"lower deviation of the guide part from D, configurable types",S1,1681,labelled
+guide_min,1,"shortest guide part, configurable types (printed 1 to 3)",S1,1681,labelled
+guide_max,3,"longest guide part, configurable types (printed 1 to 3)",S1,1681,labelled
+guide_drawn,1,guide part length that is drawn: a choice inside the printed 1 to 3 mm,S1,1681,approximate
+round_limit,2,"largest bore round R where (D - P)/2 is 2 mm or less, configurable straight types",S1,1681,labelled
+round_limit_wall,2,(D - P)/2 up to which that limit is printed,S1,1681,labelled
+round_drawn,1.5,bore round that is drawn where only R 2 or less is printed and the table's R 2.0 leaves no end face: a choice,S1,1681,approximate
+ratio_small,2.5,"L (straight) or L + T (flanged) is at most P times this, P 3.59 or less",S1,1681,labelled
+ratio_small_to,3.59,largest P of the first length ratio,S1,1681,labelled
+ratio_large,3.0,"L (straight) or L + T (flanged) is at most P times this, P 3.60 or more",S1,1681,labelled
+flange_chamfer,0.5,C0.5 on the outer edge of the flange front face,S2,1682,labelled
+groove_width,1.0,"axial width of the groove behind the flange, configurable flanged types",S2,1683,labelled
+groove_upper,0,"upper deviation of the groove diameter from D, configurable flanged types",S2,1683,labelled
+groove_lower,-0.2,"lower deviation of the groove diameter from D, configurable flanged types",S2,1683,labelled
+rc_d_min,10,smallest D for which the page gives the radius of the RC alteration,S2,1683,published
+rc_wall_min,1.5,smallest wall for the RC alteration,S2,1683,published
+tc_min,3,smallest flange thickness of the TC alteration,S2,1683,published
+tc_d_min,12,smallest D for the TC alteration,S2,1683,published

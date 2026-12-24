@@ -1,0 +1,32 @@
+== BSV8S
+PASS      closed bodies                                                      spec Bearing, Collar, Cover, Housing, Nut, Seal  got Bearing, Collar, Cover, Housing, Nut, Seal           [S1 2019 US p.796]
+PASS      screw-side housing face at x = 0                                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.796]
+PASS      L housing along the axis                                           spec        23  got    23.0000  +-0.002  [S1 2019 US p.796]
+PASS      B width                                                            spec        52  got    52.0000  +-0.002  [S1 2019 US p.796]
+PASS      B/2 axis from the side face                                        spec       -26  got   -26.0000  +-0.002  [S1 2019 US p.796]
+PASS      h axis above the mounting face                                     spec       -14  got   -14.0000  +-0.002  [S1 2019 US p.796]
+PASS      H height                                                           spec        28  got    28.0000  +-0.002  [S1 2019 US p.796]
+PASS      B1 width of the top face                                           spec        52  got    52.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, -Y side                          spec        28  got    28.0000  +-0.002  [S1 2019 US p.796]
+PASS      H1 height of the full-width part, +Y side                          spec        28  got    28.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face from the screw-side face                              spec         4  got     4.0000  +-0.002  [S1 2019 US p.796] L3; BSQ L2
+PASS      d bore of the bearing                                              spec         8  got     8.0000  +-0.002  [S1 2019 US p.796]
+PASS      d bore of the collar                                               spec         8  got     8.0000  +-0.002  [S1 2019 US p.796]
+PASS      bearing face to the nut end                                        spec        26  got    26.0000  +-0.002  [S1 2019 US p.796] L2; BSQ L1
+PASS      outer end of the cover                                             spec        23  got    23.0000  +-0.002  [S1 2019 US p.796]
+PASS      oil seal shaft diameter                                            spec        10  got    10.0000  +-0.002  [S1 2019 US p.796]
+PASS      seal at the screw-side face                                        spec         0  got     0.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut bore is the tap drill of M8x1                                  spec       yes  got        yes           [S1 2019 US p.796] tap drill not printed
+PASS      T nut across the flats                                             spec        14  got    14.0000  +-0.002  [S1 2019 US p.796]
+PASS      nut thread                                                         spec      M8x1  got       M8x1           [S1 2019 US p.796]
+PASS      mounting hole x 11.5, y +19: d1 through                            spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 11.5, y +19: d2 counterbore ell deep from the top  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 11.5, y -19: d1 through                            spec       yes  got        yes           [S1 2019 US p.796]
+PASS      mounting hole x 11.5, y -19: d2 counterbore ell deep from the top  spec       yes  got        yes           [S1 2019 US p.796]
+PASS      holes square to the mounting face                                  spec         4  got          4           [S1 2019 US p.796]
+PASS      threads in the part                                                spec         1  got          1           [S1 2019 US p.796]
+GAP       bearing, cover, collar and nut sizes                               spec not printed  got          -           [S1 2019 US p.796] appearance, approximate; never checked
+GAP       tolerances and finishes                                            spec h, B/2, dowel holes  got          -           [S1 2019 US p.796] nominal values only; never checked
+GAP       material and surface                                               spec 1045 carbon steel; black oxide  got          -           [S1 2019 US p.796] stated as printed; never checked
+PASS      number of holes, counted on the page                               spec         8  got          8           [S1 p.796] the page shows 13, 5 of them not modeled: housing bore and 2 mounting holes (3), cover bore, one bearing ring, collar, oil seal, nut; not modeled: the 4 cover face holes and the nut's set screw hole; the bearing pair is one ring, one hole by the rule (bores on one axis that meet end to end are one)
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

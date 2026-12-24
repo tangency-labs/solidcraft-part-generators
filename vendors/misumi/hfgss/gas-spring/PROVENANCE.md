@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -59,40 +59,40 @@ Sources hash: `sha256:5cc9bc3bcdeb60d8e10f05b656059ba9919625abda2ae873ef5a9e392b
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1365 of 1365 dimension rows match, over 29 codes.
+   - SolidCraft 0.70.0: 1394 of 1394 dimension rows match, over 29 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HFGSS-A-40-N20` | - | 53/53 | `checks/0.69.1/HFGSS-A-40-N20.txt` |
-   | `HFGSS-A-50-N100` | - | 53/53 | `checks/0.69.1/HFGSS-A-50-N100.txt` |
-   | `HFGSS-A-60-N300` | - | 53/53 | `checks/0.69.1/HFGSS-A-60-N300.txt` |
-   | `HFGSS-A-80-N400` | - | 53/53 | `checks/0.69.1/HFGSS-A-80-N400.txt` |
-   | `HFGSS-A-100-N200` | - | 53/53 | `checks/0.69.1/HFGSS-A-100-N200.txt` |
-   | `HFGSS-A-120-N150` | - | 53/53 | `checks/0.69.1/HFGSS-A-120-N150.txt` |
-   | `HFGSS-A-150-N50` | - | 53/53 | `checks/0.69.1/HFGSS-A-150-N50.txt` |
-   | `HFGSS-B-40-N20` | - | 45/45 | `checks/0.69.1/HFGSS-B-40-N20.txt` |
-   | `HFGSS-B-50-N100` | - | 45/45 | `checks/0.69.1/HFGSS-B-50-N100.txt` |
-   | `HFGSS-B-60-N300` | - | 45/45 | `checks/0.69.1/HFGSS-B-60-N300.txt` |
-   | `HFGSS-B-80-N400` | - | 45/45 | `checks/0.69.1/HFGSS-B-80-N400.txt` |
-   | `HFGSS-B-100-N200` | - | 45/45 | `checks/0.69.1/HFGSS-B-100-N200.txt` |
-   | `HFGSS-B-120-N150` | - | 45/45 | `checks/0.69.1/HFGSS-B-120-N150.txt` |
-   | `HFGSS-B-150-N50` | - | 45/45 | `checks/0.69.1/HFGSS-B-150-N50.txt` |
-   | `HFGSS-C-40-N20` | - | 49/49 | `checks/0.69.1/HFGSS-C-40-N20.txt` |
-   | `HFGSS-C-50-N100` | - | 49/49 | `checks/0.69.1/HFGSS-C-50-N100.txt` |
-   | `HFGSS-C-60-N300` | - | 49/49 | `checks/0.69.1/HFGSS-C-60-N300.txt` |
-   | `HFGSS-C-80-N400` | - | 49/49 | `checks/0.69.1/HFGSS-C-80-N400.txt` |
-   | `HFGSS-C-100-N200` | - | 49/49 | `checks/0.69.1/HFGSS-C-100-N200.txt` |
-   | `HFGSS-C-120-N150` | - | 49/49 | `checks/0.69.1/HFGSS-C-120-N150.txt` |
-   | `HFGSS-C-150-N50` | - | 49/49 | `checks/0.69.1/HFGSS-C-150-N50.txt` |
-   | `FRGSS-A-60-100` | - | 51/51 | `checks/0.69.1/FRGSS-A-60-100.txt` |
-   | `FRGSS-A-80-150` | - | 51/51 | `checks/0.69.1/FRGSS-A-80-150.txt` |
-   | `FRGSS-A-100-400` | - | 51/51 | `checks/0.69.1/FRGSS-A-100-400.txt` |
-   | `FRGSS-B-60-100` | - | 45/45 | `checks/0.69.1/FRGSS-B-60-100.txt` |
-   | `FRGSS-B-80-150` | - | 45/45 | `checks/0.69.1/FRGSS-B-80-150.txt` |
-   | `FRGSS-B-100-400` | - | 45/45 | `checks/0.69.1/FRGSS-B-100-400.txt` |
-   | `HFBRA` | - | 22/22 | `checks/0.69.1/HFBRA.txt` |
-   | `HFBRB` | - | 26/26 | `checks/0.69.1/HFBRB.txt` |
+   | `HFGSS-A-40-N20` | - | 54/54 | `checks/0.70.0/HFGSS-A-40-N20.txt` |
+   | `HFGSS-A-50-N100` | - | 54/54 | `checks/0.70.0/HFGSS-A-50-N100.txt` |
+   | `HFGSS-A-60-N300` | - | 54/54 | `checks/0.70.0/HFGSS-A-60-N300.txt` |
+   | `HFGSS-A-80-N400` | - | 54/54 | `checks/0.70.0/HFGSS-A-80-N400.txt` |
+   | `HFGSS-A-100-N200` | - | 54/54 | `checks/0.70.0/HFGSS-A-100-N200.txt` |
+   | `HFGSS-A-120-N150` | - | 54/54 | `checks/0.70.0/HFGSS-A-120-N150.txt` |
+   | `HFGSS-A-150-N50` | - | 54/54 | `checks/0.70.0/HFGSS-A-150-N50.txt` |
+   | `HFGSS-B-40-N20` | - | 46/46 | `checks/0.70.0/HFGSS-B-40-N20.txt` |
+   | `HFGSS-B-50-N100` | - | 46/46 | `checks/0.70.0/HFGSS-B-50-N100.txt` |
+   | `HFGSS-B-60-N300` | - | 46/46 | `checks/0.70.0/HFGSS-B-60-N300.txt` |
+   | `HFGSS-B-80-N400` | - | 46/46 | `checks/0.70.0/HFGSS-B-80-N400.txt` |
+   | `HFGSS-B-100-N200` | - | 46/46 | `checks/0.70.0/HFGSS-B-100-N200.txt` |
+   | `HFGSS-B-120-N150` | - | 46/46 | `checks/0.70.0/HFGSS-B-120-N150.txt` |
+   | `HFGSS-B-150-N50` | - | 46/46 | `checks/0.70.0/HFGSS-B-150-N50.txt` |
+   | `HFGSS-C-40-N20` | - | 50/50 | `checks/0.70.0/HFGSS-C-40-N20.txt` |
+   | `HFGSS-C-50-N100` | - | 50/50 | `checks/0.70.0/HFGSS-C-50-N100.txt` |
+   | `HFGSS-C-60-N300` | - | 50/50 | `checks/0.70.0/HFGSS-C-60-N300.txt` |
+   | `HFGSS-C-80-N400` | - | 50/50 | `checks/0.70.0/HFGSS-C-80-N400.txt` |
+   | `HFGSS-C-100-N200` | - | 50/50 | `checks/0.70.0/HFGSS-C-100-N200.txt` |
+   | `HFGSS-C-120-N150` | - | 50/50 | `checks/0.70.0/HFGSS-C-120-N150.txt` |
+   | `HFGSS-C-150-N50` | - | 50/50 | `checks/0.70.0/HFGSS-C-150-N50.txt` |
+   | `FRGSS-A-60-100` | - | 52/52 | `checks/0.70.0/FRGSS-A-60-100.txt` |
+   | `FRGSS-A-80-150` | - | 52/52 | `checks/0.70.0/FRGSS-A-80-150.txt` |
+   | `FRGSS-A-100-400` | - | 52/52 | `checks/0.70.0/FRGSS-A-100-400.txt` |
+   | `FRGSS-B-60-100` | - | 46/46 | `checks/0.70.0/FRGSS-B-60-100.txt` |
+   | `FRGSS-B-80-150` | - | 46/46 | `checks/0.70.0/FRGSS-B-80-150.txt` |
+   | `FRGSS-B-100-400` | - | 46/46 | `checks/0.70.0/FRGSS-B-100-400.txt` |
+   | `HFBRA` | - | 23/23 | `checks/0.70.0/HFBRA.txt` |
+   | `HFBRB` | - | 27/27 | `checks/0.70.0/HFBRB.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 

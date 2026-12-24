@@ -13,4 +13,5 @@ PASS      one thread                                                spec        
 PASS      M6 stud on the +X side                                    spec       yes  got        yes           [S1 2019 US p.3220]
 PASS      M6 thread from x                                          spec         0  got     0.0000  +-0.002  [S1 2019 US p.3220]
 PASS      M6 thread to x                                            spec        20  got    20.0000  +-0.002  [S1 2019 US p.3220]
-12/12 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                      spec         0  got          -           [S1 p.3220-3221] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,366 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "part_type",
+    "expression": "HFBL5-2020",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alt_code",
+    "expression": "NONE",
+    "unit": "text",
+    "comment": "Ordering code metadata; no geometric effect"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "20",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "depth",
+    "expression": "20",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "from_tip",
+    "expression": "14.384271",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "3",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "5.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "9.5",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_x",
+    "expression": "0",
+    "unit": "mm",
+    "comment": "Catalog page value or scaled from the figure; see data and sources.toml"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "length",
+    "expression": "300",
+    "unit": "mm",
+    "comment": "L, the outer leg, from the ordering code"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Reinforcement strut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "StrutSection",
+    "offset": "-(width/2)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "length-depth*1.41421356237",
+      0
+     ],
+     [
+      "length",
+      0
+     ],
+     [
+      0,
+      "length"
+     ],
+     [
+      0,
+      "length-depth*1.41421356237"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "width",
+    "operation": "new",
+    "name": "Strut",
+    "body_name": "Main"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "floor_t+2",
+    "base": [
+     "hole_x",
+     "length-from_tip",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "LowerHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "from_tip+cb_d",
+    "base": [
+     "hole_x",
+     "length-from_tip",
+     "floor_t"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "LowerCounterbore1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "floor_t+2",
+    "base": [
+     "hole_x",
+     -1,
+     "length-from_tip"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UpperHole1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "from_tip+cb_d",
+    "base": [
+     "hole_x",
+     "floor_t",
+     "length-from_tip"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UpperCounterbore1",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "floor_t+2",
+    "base": [
+     "-hole_x",
+     "length-from_tip",
+     -1
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "LowerHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "from_tip+cb_d",
+    "base": [
+     "-hole_x",
+     "length-from_tip",
+     "floor_t"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "name": "LowerCounterbore2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hole_d",
+    "height": "floor_t+2",
+    "base": [
+     "-hole_x",
+     -1,
+     "length-from_tip"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UpperHole2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cb_d",
+    "height": "from_tip+cb_d",
+    "base": [
+     "-hole_x",
+     "floor_t",
+     "length-from_tip"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "name": "UpperCounterbore2",
+    "targets": [
+     "Main"
+    ]
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "params": [
+     "width",
+     "depth",
+     "from_tip",
+     "floor_t",
+     "hole_d",
+     "cb_d",
+     "hole_x"
+    ],
+    "features": [
+     "LowerHole2",
+     "LowerCounterbore2",
+     "UpperHole2",
+     "UpperCounterbore2"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HFBL5-2020",
+    "values": {
+     "param:width": "20",
+     "param:depth": "20",
+     "param:from_tip": "14.384271",
+     "param:floor_t": "3",
+     "param:hole_d": "5.5",
+     "param:cb_d": "9.5",
+     "param:hole_x": "0",
+     "suppress:LowerHole2": true,
+     "suppress:LowerCounterbore2": true,
+     "suppress:UpperHole2": true,
+     "suppress:UpperCounterbore2": true
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HFBL5-2040",
+    "values": {
+     "param:width": "40",
+     "param:depth": "20",
+     "param:from_tip": "14.384271",
+     "param:floor_t": "3",
+     "param:hole_d": "5.5",
+     "param:cb_d": "9.5",
+     "param:hole_x": "9.9",
+     "suppress:LowerHole2": false,
+     "suppress:LowerCounterbore2": false,
+     "suppress:UpperHole2": false,
+     "suppress:UpperCounterbore2": false
+    }
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "HFBL5-4020",
+    "values": {
+     "param:width": "20",
+     "param:depth": "40",
+     "param:from_tip": "14.36",
+     "param:floor_t": "3",
+     "param:hole_d": "5.5",
+     "param:cb_d": "9.5",
+     "param:hole_x": "0",
+     "suppress:LowerHole2": true,
+     "suppress:LowerCounterbore2": true,
+     "suppress:UpperHole2": true,
+     "suppress:UpperCounterbore2": true
+    }
+   }
+  }
+ ]
+}

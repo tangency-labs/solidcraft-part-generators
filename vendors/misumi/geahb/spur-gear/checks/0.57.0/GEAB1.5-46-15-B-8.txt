@@ -19,4 +19,5 @@ PASS      one tapped hole                       spec         1  got          1  
 PASS      M5 thread                             spec       yes  got        yes           [S1 2019 US p.1480]
 PASS      thread ends at the hub surface (+Y)   spec      22.5  got    22.4999  +-0.5    [S1 2019 US p.1480]
 PASS      thread starts at the bore or keyway   spec         4  got     3.9999  +-0.5    [S1 2019 US p.1480]
-19/19 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page  spec         2  got          2           [S1 p.1480] shaft bore plus one tapped set screw hole
+20/20 passed, 1 declared gap (GAP rows: shown, not counted)

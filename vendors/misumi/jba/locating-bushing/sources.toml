@@ -1,0 +1,153 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1310236d02f1494308ba493e3f24c25fb07753e42a846bbfbd76ae5d12b05a8b"
+catalogue = "MISUMI FA catalog 2019 US: Bushings for Locating Pins, Straight"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1680_002.pdf"
+pages = "1680 (left page of the PDF, stock) and 1681 (right page, configurable). The files _003 to _006 do not exist."
+
+[[source]]
+id = "S2"
+sha256 = "81d4b3748f77bc48bce18ddee8e4a1f47f94a2cfab817bde9eb871817567c761"
+catalogue = "MISUMI FA catalog 2019 US: Bushings for Locating Pins, Shouldered"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1682_003.pdf"
+pages = "1682 (left page of the PDF, stock) and 1683 (right page, configurable). The files _002, _004, _005 and _006 do not exist."
+
+[[source]]
+id = "S3"
+sha256 = "ee8e04741b817122615482dc69af7f07d3e00132b08d8d3d7312ddcdbdbe85a4"
+catalogue = "MISUMI FA catalog 2019 US: Bushings for Locating Pins, Shouldered, an older edition of the same spread"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1682_001.pdf"
+pages = "1683 (right page): used only to refuse the JBHUF types by name, which S2 no longer prints. No dimension comes from it."
+
+[[dimension]]
+id = 1
+item = "Stock straight bushings: d, L list with * marks, thickness N, R and D for the 13 standard and 12 thin wall sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1680 tables"
+status = "published"
+note = "data/stock.csv, groups JBA and JBAU. A length marked * is not offered in JBAMC (standard) or JBAUN (thin wall)."
+
+[[dimension]]
+id = 2
+item = "Stock flanged bushings: d, L list with * marks, thickness N, R, H, T and D for the 13 standard and 12 thin wall sizes, and the sizes each type is not offered in"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1682 tables"
+status = "published"
+note = "data/stock.csv, groups JBH and JBHU. The dash in the compliance columns says a size is not offered in that type; a length marked * is not offered in JBHMC or JBHUC."
+
+[[dimension]]
+id = 3
+item = "Configurable bushings: P and L ranges, thickness range, R, and on flanged types H and T, for D 5 to 35"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1681 and 1683 tables"
+status = "published"
+note = "data/configurable.csv. The printed thickness range is not (D - P)/2 of the printed P range in every row: JBAF D 17 (printed 3.25 to 4.00, D and P give 2.75 to 4.00, so the printed N and the printed P disagree above P 10.50), and JBHF D 6, 7, 9, 11, 13, 14, 16, 17, 19, 21, 23, 24, 27 to 29 and 31 to 34, where the printed N is wider, narrower or shifted against D and P (often one N for several rows). The code orders D and P, so those are used; which print is wrong cannot be told. N is kept as printed and never drawn."
+
+[[dimension]]
+id = 4
+item = "Limits of the outside diameter D: p6, m6 and h7 by size"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1680, 1681, 1682 and 1683 D Tolerance columns"
+status = "published"
+note = "data/outside-fits.csv. The four pages print the same limits. Drawn at the middle."
+
+[[dimension]]
+id = 5
+item = "Limits of the bore: d by size and plating, P +0.01/0"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing label"
+page = "1680 and 1682 d Tolerance columns; 1681 and 1683 drawings"
+status = "published"
+note = "data/bore-fits.csv, data/drawing.csv. Nickel plated bores of d 3 to 6 are H7. Drawn at the middle."
+
+[[dimension]]
+id = 6
+item = "Which feature each letter is: L from end face to end face (straight) or from the flange back face to the plain end (flanged), L 0/-0.5 (stock) and 0/-0.3 (configurable); T and H on the flange; R at the entry end only"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1680 to 1683 drawings"
+status = "labelled"
+note = "data/drawing.csv. Both thin wall stock drawings print a small d at the outside diameter; the table column is D."
+
+[[dimension]]
+id = 7
+item = "Stock types: lead-in 1.5 mm long at 10 degrees on the outside of the plain end"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1680 and 1682 drawings"
+status = "labelled"
+note = "data/drawing.csv. The undercut drawn behind the flange on p.1682 has no size and is left out."
+
+[[dimension]]
+id = 8
+item = "Configurable types: guide part D -0.03/-0.05, 1 to 3 mm long, at the plain end"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1681 and 1683 drawings"
+status = "labelled"
+note = "data/drawing.csv. The length is drawn at 1 mm: a choice, never checked beyond the printed range."
+
+[[dimension]]
+id = 9
+item = "Flange: C0.5 on the outer edge of the front face; configurable flanged types: groove 1.0 mm wide and D 0/-0.2 directly behind the flange"
+value = ""
+source = ["S2"]
+source_text = "drawing label"
+page = "1682 and 1683 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 10
+item = "L (straight) or L + T (flanged) at most P x 2.5 for P 3.59 or less and P x 3.0 for P 3.60 or more"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed note"
+page = "1681 and 1683 notes below the table"
+status = "published"
+note = "data/drawing.csv. With TC the table's T is used."
+
+[[dimension]]
+id = 11
+item = "R 2 or less where (D - P)/2 is 2 or less, configurable straight types"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "1681 note below the table"
+status = "published"
+note = "data/drawing.csv. It leaves the table's R open only for D 12 with P 8.00 or more, where 1.5 mm is drawn: a choice. JBAF types with h7, D 12 and P 7.99 are refused, because R 2.0 leaves no end face there."
+
+[[dimension]]
+id = 12
+item = "Alterations of p.1683: RC, the round R at both ends, for D 10 or more and a wall of 1.5 mm or more; TC, flange thickness 3 to T in 1 mm steps, for D 12 or more, the overall length shorter by T - TC"
+value = ""
+source = ["S2"]
+source_text = "printed table"
+page = "1683 Alterations table"
+status = "published"
+note = "data/drawing.csv. RS of p.1681 (adhesive grooves) is refused: the groove width and depth are not printed."
+
+[[dimension]]
+id = 13
+item = "Types, fits, materials, surface treatments, hardness and the part number forms"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1680 to 1683 type tables and Part Number Examples"
+status = "published"
+note = "data/types.csv"

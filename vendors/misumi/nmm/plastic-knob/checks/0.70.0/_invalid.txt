@@ -1,0 +1,14 @@
+NHMS5-20	NHMS5-20: M5 is not offered for NHMS (2019 US catalog p.3221); printed M: 6, 8, 10, 12; the table prints a dash for NHMS M5, NHM5 is the type it offers at M5
+NHM8-10	NHM8-10: L 10 mm is not printed for NHM8 (2019 US catalog p.3221); printed: 15, 20, 25, 30, 40, 50; the nearest is NHM8-15
+NTM6-15	NTM6-15: L 15 mm is not printed for NTM6 (2019 US catalog p.3220); printed: 10, 20; the nearest is NTM6-10
+NCRM12-35	NCRM12-35: L 35 mm is not printed for NCRM12 (2019 US catalog p.3221); printed: 30, 40; the nearest is NCRM12-30
+NKPM5	NKPM5: NKPM5 needs a knob color (2019 US catalog p.3221); order NKPM5-B (black) or NKPM5-R (red)
+NKPF8-W	NKPF8-W: knob color W is not printed (2019 US catalog p.3221); printed: B (black), R (red)
+NMM5-19	NMM5-19: NMM5-19 is not a printed size (2019 US catalog p.3220); printed: 5-17, 6-21, 6-25, 8-33; the nearest is NMM5-17
+NMM5	NMM5: NMM codes are written NMM<M>-<D> (2019 US catalog p.3220); printed: 5-17, 6-21, 6-25, 8-33
+NWGM4-30-15	NWGM4-30-15: the code ends after D (2019 US catalog p.3220); order NWGM4-30
+NCRF6-10	NCRF6-10: NCRF is tapped and has no length (2019 US catalog p.3221); order NCRF6
+NPEM12-30	NPEM12-30: M12 is not offered for NPEM (2019 US catalog p.3221); printed M: 5, 6, 8, 10
+NWGMC6-10	NWGMC6-10: M6 is not offered for NWGMC (2019 US catalog p.3220); printed M: 3, 4, 5
+NMM517	NMM517: did you mean NMM5-17?
+NTM610	NTM610: did you mean NTM6-10?

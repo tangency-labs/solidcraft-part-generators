@@ -1,0 +1,18 @@
+MPRA14	MPRA14: shaft size 14 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+MPSA35	MPSA35: shaft size 35 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+MPCA5	MPCA5: shaft size 5 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+MPBA18	MPBA18: shaft size 18 is not listed (2019 US catalog p.456); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+MHCTS6	MHCTS6: shaft size 6 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+MHCTW13	MHCTW13: shaft size 13 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+MHCAS8	MHCAS8: shaft size 8 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+MHCAW-S35	MHCAW-S35: shaft size 35 is not listed (2019 US catalog p.457); listed: 10, 12, 16, 20, 25, 30
+MPRA010	MPRA010: did you mean MPRA10?
+MPRA-S10	MPRAS10: no sealed type of MPRA is printed (2019 US catalog p.456); MPRA10 is offered
+MPBA16-S	MPBA16-S: no sealed type of MPBA is printed (2019 US catalog p.456); MPBA16 is offered
+MHCTS16-S	MHCTS16-S: did you mean MHCTS-S16?
+MHCTSS16	MHCTSS16: did you mean MHCTS-S16?
+MHCTW-S030	MHCTW-S030: did you mean MHCTW-S30?
+MHCAS20S	MHCAS20S: did you mean MHCAS-S20?
+MPRA10X	`MPRA10X` is not a MISUMI oil-free bushing pillow block, compact flange ordering code
+MPBA16-20	`MPBA16-20` is not a MISUMI oil-free bushing pillow block, compact flange ordering code
+MHCAW12.5	`MHCAW12.5` is not a MISUMI oil-free bushing pillow block, compact flange ordering code

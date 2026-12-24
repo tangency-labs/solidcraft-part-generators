@@ -42,4 +42,5 @@ PASS      spacer: W, d2 slot wall Y+                                   spec     
 PASS      spacer: W, d1 slot wall Z-                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at z = -5.2
 PASS      spacer: W, d2 slot wall Y-                                   spec       yes  got        yes           [S1 2019 US p.1110] a face at y = -5.2
 GAP       hub end chamfers, thread helix and pitch                     spec not printed  got          -           [S1 2019 US p.1110] not modeled; never checked
-36/36 passed, 7 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec         7  got          -           [S1 p.1110-1111] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+36/36 passed, 8 declared gaps (GAP rows: shown, not counted)

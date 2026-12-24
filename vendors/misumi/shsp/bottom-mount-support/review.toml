@@ -55,3 +55,24 @@ note = "Coarse pitches 0.7, 1.0, 1.25 and the drill sizes 3.3, 5, 6.8; p.2409 it
 id = 10
 verdict = "corrected"
 note = "The writer ended each bore flat at the thread depth, so the thread was as long as its bore. The drill below the thread is drawn: 0.25 of the thread depth past M and 0.15 of it past M1 on the vectors. The smaller, 0.2 x M, is now modeled and marked approximate. This value was chosen by the reviewer and has no second reading."
+
+[[holes]]
+codes = 'SHSP[BMSAK]\d+-(HC)?[\d.]+'
+holes = 6
+source = "S1"
+page = "320"
+note = "split type: two counterbored cap holes, two tapped holes below them, two bottom taps; the shaft bore is split into two half walls"
+
+[[holes]]
+codes = 'SHSP[BMS]N\d+-(HC)?[\d.]+'
+holes = 8
+source = "S1"
+page = "320"
+note = "wide split: two counterbored cap holes, two tapped holes below them, four bottom taps; the shaft bore is split into two half walls"
+
+[[holes]]
+codes = 'SHSW[BMSA]\d+-(HC)?[\d.]+'
+holes = 5
+source = "S1"
+page = "321"
+note = "side slit: shaft bore, two tapped holes in the bottom face, clamp screw cut into both sides of the slit"

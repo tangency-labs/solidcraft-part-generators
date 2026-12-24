@@ -1,0 +1,34 @@
+== SCSM35-20
+PASS      D                                     spec     35.03  got    35.0300  +-0.0200001 [US338 2019 US p.338] Printed bounds 35.01 to 35.05 mm
+PASS      B                                     spec        20  got    20.0000  +-0.1    [US338 2019 US p.338] Printed bounds 19.9 to 20.1 mm
+PASS      D1                                    spec        60  got    60.0000  +-0.1    [US338 2019 US p.338] Printed bounds 59.9 to 60.1 mm
+PASS      d                                     spec       6.6  got     6.6000  +-1e-07  [US338 2019 US p.338] Printed bounds 6.6 to 6.6 mm
+PASS      R                                     spec         6  got     6.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 6.0 to 6.0 mm
+PASS      W                                     spec         2  got     2.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 2.0 to 2.0 mm
+PASS      X                                     spec        23  got    23.0000  +-1e-07  [US338 2019 US p.338] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 23.0 to 23.0 mm
+PASS      Y                                     spec        12  got    12.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 12.0 to 12.0 mm
+PASS      Z                                     spec        21  got    21.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 21.0 to 21.0 mm
+PASS      P                                     spec        48  got    48.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 48.0 to 48.0 mm
+PASS      S left                                spec       6.6  got     6.6000  +-1e-07  [US338 2019 US p.338] Printed bounds 6.6 to 6.6 mm
+PASS      S right                               spec       6.6  got     6.6000  +-1e-07  [US338 2019 US p.338] Printed bounds 6.6 to 6.6 mm
+PASS      mounting offset left                  spec        24  got    24.0000  +-1e-07  [US338 2019 US p.338] Derived from printed P and centered mounting pattern; bounds 24.0 to 24.0 mm
+PASS      mounting offset right                 spec        24  got    24.0000  +-1e-07  [US338 2019 US p.338] Derived from printed P and centered mounting pattern; bounds 24.0 to 24.0 mm
+PASS      counterbore diameter                  spec        12  got    12.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 12.0 to 12.0 mm
+PASS      screw axial position                  spec        10  got    10.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 10.0 to 10.0 mm
+PASS      chamfer outer bottom radial           spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer bottom axial            spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top radial              spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top axial               spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom radial            spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom axial             spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top radial               spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top axial                spec         1  got     1.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 1.0 to 1.0 mm
+PASS      M clamp thread                        spec         6  got     6.0000  +-1e-07  [US338 2019 US p.338] Printed bounds 6.0 to 6.0 mm
+GAP       perpendicularity to A                 spec   0.02 mm  got          -           [US338 2019 US p.338] DECLARED GAP: Feature or measurement adapter is not implemented.
+GAP       included screws                       spec   1 count  got          -           [US338 2019 US p.338] DECLARED GAP: Feature or measurement adapter is not implemented.
+GAP       mounting hole count                   spec   2 count  got          -           [US338 2019 US p.338] DECLARED GAP: Feature or measurement adapter is not implemented.
+PASS      inserted closed bodies                spec         1  got          1           [US338 2019 US p.338]
+PASS      slit walls clamp side                 spec       yes  got        yes           [US338 2019 US p.338]
+PASS      slit walls relief side                spec       yes  got        yes           [US338 2019 US p.338]
+PASS      number of holes, counted on the page  spec         5  got          5           [US338 p.338] shaft bore, clamp screw clearance and tapped sides, and two through mounting holes
+29/29 passed, 3 declared gaps (GAP rows: shown, not counted)

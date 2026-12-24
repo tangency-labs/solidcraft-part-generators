@@ -1,0 +1,11 @@
+key,reason,instead
+BMS2,the ultra light load of M2 is a dash,BSM2
+BSX2,the extra heavy load of M2 is a dash,BSZF2
+NBSS2,no plastic ball is printed for M2,BSM2
+NBSM2,no plastic ball is printed for M2,BSM2
+NBSZ2,no plastic ball is printed for M2,BSZF2
+NBSX2,no plastic ball is printed for M2,BSZF2
+NBSS3,"the page marks M3 with the asterisk of NBSS, but prints a dash for the d and S of its plastic ball",BMS3
+NBSM3,no plastic ball is printed for M3,BSM3
+NBSZ3,no plastic ball is printed for M3,BSZF3
+NBSX3,no plastic ball is printed for M3,BSX3

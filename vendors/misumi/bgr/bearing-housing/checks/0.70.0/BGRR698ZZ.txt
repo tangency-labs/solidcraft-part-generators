@@ -46,4 +46,5 @@ PASS      Bearing: bore at x = 2                                                
 PASS      retaining ring in the groove at l1 + B                                                        spec         8  got     8.0000  +-0.002  [S1 2019 US p.966]
 GAP       retaining ring: width, diameters and opening                                                  spec not printed  got          -           [S1 2019 US p.966] scaled or appearance; never checked
 GAP       balls, cage, shields, seals and edge radii of the bearing                                     spec not printed  got          -           [S1 2019 US p.966] appearance; never checked
-43/43 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                          spec         7  got          7           [S1 p.966] round and square: housing bearing seat (one stepped bore), four tapped and counterbored mounting holes, the bore of the bearing body and the open ring of the retaining ring
+44/44 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,6 +1,6 @@
 # MISUMI jaw couplings, set screw
 
-`misumi.cpj.jaw-coupling` 0.1.0: CPJ (round bores) and CPJK (keyed bores), two hubs and a polyurethane spider, D 14 to 40. Source: MISUMI FA
+`misumi.cpj.jaw-coupling` 0.1.1: CPJ (round bores) and CPJK (keyed bores), two hubs and a polyurethane spider, D 14 to 40. Source: MISUMI FA
 catalog 2019 US, pp.1116 and 1117. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
@@ -23,3 +23,4 @@ The shaft runs along X; the d1 hub starts at x = 0. In the front view -Y is towa
 - **From the views, checked:** the number of set screws and the side each one and each keyway is on, as far as the views agree.
 - **Printed, not verified:** C on D 14 to 30, where the view draws the letter on another distance.
 - **Approximate:** the jaws, the spider, the tap drill. See `not_guaranteed` in `generator.toml`.
+- **Not shown:** the page shows the spider only from the side; whether it has a center opening is not shown and none is modeled.

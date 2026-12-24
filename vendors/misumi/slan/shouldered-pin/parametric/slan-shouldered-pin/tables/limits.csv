@@ -1,0 +1,12 @@
+key,value
+b_min,2
+b_max,30
+b_per_p,4
+b_min_dicoat_flat,5
+e_min,1
+e_max,10
+tip_min,0.73
+tip_min_dicoat,2
+kd_gap,2
+mc_min,3
+mc_part,3

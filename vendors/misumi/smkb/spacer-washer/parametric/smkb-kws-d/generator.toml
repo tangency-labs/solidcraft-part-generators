@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "smkb-kws-d"
+name = "MISUMI metal washers KWS of shape D"
+license = "CC0-1.0"
+model = "smkb-kws-d.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["KWSC", "KWSB", "KWSM", "KWSS"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."D"]
+source = "S1"
+page = "2019 US p.2320"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"

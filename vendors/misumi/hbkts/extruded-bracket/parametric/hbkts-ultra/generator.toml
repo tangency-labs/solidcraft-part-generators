@@ -1,0 +1,38 @@
+format = "solidcraft-generator/2"
+id = "hbkts-ultra"
+name = "MISUMI one-slot extruded brackets for 5 series: ultra thick"
+license = "CC0-1.0"
+model = "hbkts-ultra.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBKUSB5", "HBLUS5", "HBKUS5"] }
+short = { type = "choice", values = ["HBKUSB", "HBKUS", "HBLUS"] }    # a type without its series digit: refused
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{short}[\-{tail}]'
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBKUS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBKUSB5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"
+
+[rows."HBLUS5"]
+source = "S1"
+page = "2019 US p.2696"
+status = "needs_review"
+note = "Printed outline and holes; unprinted walls, web and boss scaled from the figure"

@@ -12,4 +12,5 @@ PASS      flat faces across the pin nose (it is a ball end)             spec    
 PASS      R ball nose (where its arcs on the hexagon faces begin)       spec     1.283  got     1.2835  +-0.02   [S1 2019 US p.1760-1761] R 2.2
 GAP       depth of the B hex socket                                     spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-11/11 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         0  got          0           [S1 p.1760-1761] no hole shows: the pin and spring fill the body or sleeve bore, and hex sockets are not holes; optional nuts not counted
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,488 @@
+# pp.1680 (left) and 1681 (right) of one spread, pp.1682 and 1683 of the next. pypdf reads the printed range dash as U+0152, except in the
+# Thickness column of p.1681. R, H, T and L are printed once for several rows, between the printed rules.
+
+[[table]]
+csv = "data/stock.csv"
+source = "S1"
+page = 1680
+pdf_page = 1
+key_template = "{d}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBA" }
+key_header = "d"
+region = [40, 430, 545, 585]
+header_y = [545, 553]
+body_y = [430, 540]
+key_x = [85, 98]
+body_x = [330, 470]
+merged_columns = ["R"]
+shared_distance = 120
+[table.header_x]
+"D" = [440, 450]
+"N" = [350, 362]
+"R" = [398, 406]
+[table.columns]
+"D" = "D"
+"N" = "N"
+"R" = "R"
+
+[[table]]
+csv = "data/stock.csv"
+source = "S1"
+page = 1680
+pdf_page = 1
+key_template = "{d}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBAU" }
+key_header = "d"
+region = [40, 170, 545, 282]
+header_y = [277.5, 281.5]
+body_y = [170, 262]
+key_x = [85, 98]
+body_x = [330, 460]
+merged_columns = ["R", "N"]
+shared_distance = 120
+[table.header_x]
+"D" = [430, 450]
+"N" = [350, 360]
+"R" = [385, 410]
+[table.columns]
+"D" = "D"
+"N" = "N"
+"R" = "R"
+
+[[table]]
+csv = "data/stock.csv"
+source = "S2"
+page = 1682
+pdf_page = 1
+key_template = "{d}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBH" }
+key_header = "d"
+region = [40, 430, 545, 585]
+header_y = [549, 554]
+body_y = [430, 540]
+key_x = [90, 105]
+body_x = [325, 420]
+merged_columns = ["R", "H", "T"]
+shared_distance = 120
+[table.header_x]
+"D" = [408, 415]
+"N" = [330, 340]
+"R" = [356, 363]
+"H" = [374, 380]
+"T" = [391, 398]
+[table.columns]
+"D" = "D"
+"N" = "N"
+"R" = "R"
+"H" = "H"
+"T" = "T"
+
+[[table]]
+csv = "data/stock.csv"
+source = "S2"
+page = 1682
+pdf_page = 1
+key_template = "{d}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBHU" }
+key_header = "d"
+region = [40, 170, 545, 282]
+header_y = [276.7, 281]
+body_y = [170, 264]
+key_x = [90, 105]
+body_x = [300, 412]
+merged_columns = ["R", "H", "T", "N"]
+shared_distance = 120
+[table.header_x]
+"D" = [400, 410]
+"N" = [303, 315]
+"R" = [325, 340]
+"H" = [350, 363]
+"T" = [374, 388]
+[table.columns]
+"D" = "D"
+"N" = "N"
+"R" = "R"
+"H" = "H"
+"T" = "T"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S1"
+page = 1681
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBAF" }
+key_header = "D"
+region = [676, 270, 1110, 562]
+header_y = [541, 552]
+body_y = [270, 540]
+key_x = [690, 705]
+body_x = [850, 1100]
+merged_columns = ["P", "L", "R"]
+shared_distance = 120
+anchors = ["h7"]
+[table.header_x]
+"P" = [850, 860]
+"L" = [928, 935]
+"N" = [1000, 1015]
+"R" = [1075, 1085]
+[table.columns]
+"P" = "P"
+"L" = "L"
+"N" = "N"
+"R" = "R"
+[table.value_templates]
+"P" = "{p_min}Œ{p_max}"
+"L" = "{l_min}Œ{l_max}"
+"N" = "{N_min}-{N_max}"
+
+[[table]]
+csv = "data/configurable.csv"
+source = "S2"
+page = 1683
+pdf_page = 1
+key_template = "{D}"
+row_pattern = '[0-9]+'
+row_filter = { group = "JBHF" }
+key_header = "D"
+region = [650, 285, 1110, 570]
+header_y = [555, 566]
+body_y = [285, 550]
+key_x = [660, 680]
+body_x = [800, 1100]
+merged_columns = ["N", "P", "L", "R", "H", "T"]
+shared_distance = 120
+anchors = ["h7"]
+[table.header_x]
+"P" = [805, 815]
+"L" = [878, 886]
+"N" = [950, 958]
+"R" = [1012, 1022]
+"H" = [1048, 1056]
+"T" = [1082, 1090]
+[table.columns]
+"P" = "P"
+"L" = "L"
+"N" = "N"
+"R" = "R"
+"H" = "H"
+"T" = "T"
+[table.value_templates]
+"P" = "{p_min}Œ{p_max}"
+"L" = "{l_min}Œ{l_max}"
+"N" = "{N_min}Œ{N_max}"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "key"
+reason = "our row name; the d cell is compared"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "group"
+reason = "which of the four tables the row is in"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "d"
+reason = "the row key of the table; every printed row is compared"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "lengths"
+reason = "printed list of lengths with * marks; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "starred"
+reason = "printed list of lengths with * marks; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "not_for"
+reason = "printed list of lengths with * marks; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/stock.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "key"
+reason = "our row name; the D cell is compared"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "group"
+reason = "which of the two tables the row is in"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "D"
+reason = "the row key of the table; every printed row is compared"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "key"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "group"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "fit"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "bore_fit"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "size_other"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "star_other"
+reason = "type table; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "key"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "feature"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "from"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "to"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "p6_upper"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "p6_lower"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "m6_upper"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "m6_lower"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "h7_upper"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "h7_lower"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/outside-fits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "key"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "feature"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "from"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "to"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "plain_upper"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "plain_lower"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "nickel_upper"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "nickel_lower"
+reason = "limits printed one above the other; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/bore-fits.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "key"
+reason = "drawing labels and notes; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "drawing labels and notes; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "meaning"
+reason = "drawing labels and notes; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-offered.csv"
+column = "key"
+reason = "types of an older edition, refused by name; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/not-offered.csv"
+column = "other"
+reason = "types of an older edition, refused by name; pinned in tests/test_misumi_jba.py"
+
+[[unchecked]]
+csv = "data/not-offered.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-offered.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/not-offered.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

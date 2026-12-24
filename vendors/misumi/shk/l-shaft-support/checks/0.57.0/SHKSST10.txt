@@ -43,4 +43,5 @@ GAP       mass                                                         spec     
 GAP       material                                                     spec 304 stainless steel  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
 GAP       surface treatment                                            spec none printed  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
 GAP       accessories                                                  spec 1 hex socket head cap screw (stainless steel)  got          -           [S1 2019 US p.314] DECLARED GAP: printed, not modeled or not compared
-35/35 passed, 9 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec         5  got          5           [S1 p.314] shaft bore, two base holes, clamp screw on both sides of the slit (counterbored side and tapped side)
+36/36 passed, 9 declared gaps (GAP rows: shown, not counted)

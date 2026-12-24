@@ -90,4 +90,5 @@ GAP       thread helix and countersinks                                   spec  
 GAP       bushing inside                                                  spec   SLMUS20  got          -           [S1 2019 US p.400] a plain sleeve; balls, retainers, seals and rings not drawn; never checked
 GAP       grease fitting shape                                            spec        M6  got          -           [S1 2019 US p.400] a plain cylinder; never checked
 GAP       end face chamfers                                               spec   no size  got          -           [S1 2019 US p.400] not drawn; never checked
-87/87 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         7  got          -           [S1 p.400] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+87/87 passed, 5 declared gaps (GAP rows: shown, not counted)

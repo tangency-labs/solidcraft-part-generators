@@ -1,0 +1,13 @@
+== HTJXL25
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2844]
+PASS      tip end at x = 0                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2844]
+PASS      L overall                             spec        75  got    75.0000  +-0.005  [S1 2019 US p.2844]
+PASS      (B) across the lobes                  spec       4.4  got     4.4000  +-0.005  [S1 2019 US p.2844] printed reference; the tip end
+PASS      one lobe toward +Z                    spec       yes  got        yes           [S1 2019 US p.2844]
+PASS      F across flats of the hex shank       spec       yes  got        yes           [S1 2019 US p.2844] 12 flat faces
+PASS      E butt end to groove center           spec         9  got     9.0000  +-0.005  [S1 2019 US p.2844]
+GAP       length of the lobed tip               spec not printed  got          -           [S1 2019 US p.2844] scaled from the drawing
+GAP       groove width and bottom diameter      spec not printed  got          -           [S1 2019 US p.2844] scaled from the drawing
+GAP       lobe form                             spec not printed  got          -           [S1 2019 US p.2844] appearance, approximate; never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2844] solid torx bit with no bore
+8/8 passed, 3 declared gaps (GAP rows: shown, not counted)

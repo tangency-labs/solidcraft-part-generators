@@ -1,0 +1,16 @@
+key,value,meaning,source,page,status
+chamfer,0.5,C on the end of the step P and on both ends of D,S1,870,labelled
+chamfer_step,0.2,largest C at the shoulder when D - P is 2 mm or less (printed C0.2 or less),S1,870,published
+step_gap,2,largest D - P for the small shoulder chamfer,S1,870,published
+round_r,0.2,R in the corner between the step P and the shoulder,S1,870,labelled
+f_min,2,smallest F,S1,870,published
+f_factor,5,F is at most P times this,S1,870,published
+lkc_below,800,LKC only for L less than this,S1,871,published
+lkc_fine_below,500,"LKC tolerance 0.05 for L less than this, else 0.1",S1,871,published
+lkc_fine,0.05,LKC tolerance of L less than 500,S1,871,published
+lkc_coarse,0.1,LKC tolerance of L from 500,S1,871,published
+ckc_small_d,22,largest D of the first CKC row,S1,871,published
+ckc_small_l,450,largest L with CKC for D 6 to 22,S1,871,published
+ckc_large_l,600,largest L with CKC for D 25 to 50,S1,871,published
+ckc_value,0.02,concentricity with CKC,S1,871,published
+uc_min,1,smallest UC,S1,871,published

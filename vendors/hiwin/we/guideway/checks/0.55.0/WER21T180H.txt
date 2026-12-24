@@ -1,48 +1,49 @@
 == WER21T180H
-PASS      one closed rail                     spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      transverse minimum datum            spec     -18.5  got   -18.5000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
-PASS      transverse maximum datum            spec      18.5  got    18.5000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
-PASS      vertical minimum datum              spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
-PASS      vertical maximum datum              spec        11  got    11.0000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
-PASS      WR                                  spec        37  got    37.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      rail length                         spec       180  got   180.0000  +-0.005  [S1 printed p.72]
-PASS      HR                                  spec        11  got    11.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      nominal blind hole walls            spec         8  got          8           [S1 G99TE24-2410 printed p.75]
-PASS      blind floor measurements            spec         8  got          8           [S1 G99TE24-2410 printed p.75]
-PASS      station 1 left wall                 spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 1 left S nominal diameter   spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 1 left h                    spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 1 right wall                spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 1 right S nominal diameter  spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 1 right h                   spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 left wall                 spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 2 left S nominal diameter   spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 left h                    spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 right wall                spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 2 right S nominal diameter  spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 right h                   spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 left wall                 spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 3 left S nominal diameter   spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 left h                    spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 right wall                spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 3 right S nominal diameter  spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 right h                   spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 left wall                 spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 4 left S nominal diameter   spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 left h                    spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 right wall                spec         1  got          1           [S1 G99TE24-2410 printed p.75]
-PASS      station 4 right S nominal diameter  spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 right h                   spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 1 WB                        spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 WB                        spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 2 P                         spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 WB                        spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 3 P                         spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 WB                        spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      station 4 P                         spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
-PASS      first E                             spec        15  got    15.0000  +-0.5    [S1 printed pp.72,75]
-PASS      last E                              spec        15  got    15.0000  +-0.5    [S1 printed pp.72,75]
-GAP       rail kg/m                           spec       3.1  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: No cited material density
-GAP       thread helix                        spec   M4x0.7P  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: Nominal hole envelope only; thread helix not modeled
-GAP       raceway outline                     spec         -  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: Drawn-only section not yet modeled or measured
-43/43 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      one closed rail                       spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      transverse minimum datum              spec     -18.5  got   -18.5000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
+PASS      transverse maximum datum              spec      18.5  got    18.5000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
+PASS      vertical minimum datum                spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
+PASS      vertical maximum datum                spec        11  got    11.0000  +-0.005  [S1 G99TE24-2410 printed p.75] Section datum: width center at rail underside
+PASS      WR                                    spec        37  got    37.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      rail length                           spec       180  got   180.0000  +-0.005  [S1 printed p.72]
+PASS      HR                                    spec        11  got    11.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      nominal blind hole walls              spec         8  got          8           [S1 G99TE24-2410 printed p.75]
+PASS      blind floor measurements              spec         8  got          8           [S1 G99TE24-2410 printed p.75]
+PASS      station 1 left wall                   spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 1 left S nominal diameter     spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 1 left h                      spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 1 right wall                  spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 1 right S nominal diameter    spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 1 right h                     spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 left wall                   spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 2 left S nominal diameter     spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 left h                      spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 right wall                  spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 2 right S nominal diameter    spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 right h                     spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 left wall                   spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 3 left S nominal diameter     spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 left h                      spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 right wall                  spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 3 right S nominal diameter    spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 right h                     spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 left wall                   spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 4 left S nominal diameter     spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 left h                      spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 right wall                  spec         1  got          1           [S1 G99TE24-2410 printed p.75]
+PASS      station 4 right S nominal diameter    spec         4  got     4.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 right h                     spec         7  got     7.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 1 WB                          spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 WB                          spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 2 P                           spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 WB                          spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 3 P                           spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 WB                          spec        22  got    22.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      station 4 P                           spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.75]
+PASS      first E                               spec        15  got    15.0000  +-0.5    [S1 printed pp.72,75]
+PASS      last E                                spec        15  got    15.0000  +-0.5    [S1 printed pp.72,75]
+GAP       rail kg/m                             spec       3.1  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: No cited material density
+GAP       thread helix                          spec   M4x0.7P  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: Nominal hole envelope only; thread helix not modeled
+GAP       raceway outline                       spec         -  got          -           [S1 G99TE24-2410 printed p.75] DECLARED GAP: Drawn-only section not yet modeled or measured
+GAP       number of holes, counted on the page  spec         8  got          -           [S1 p.72] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+43/43 passed, 4 declared gaps (GAP rows: shown, not counted)

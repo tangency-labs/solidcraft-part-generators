@@ -1,0 +1,114 @@
+id = "misumi.pcwn.clamp-plate"
+name = "MISUMI clamp plates (PCWN, PCW, PCWJ), shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PCWN50-20-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Clamp plate", "Clamp plate shim", "Grub screw with swivel pad", "Clamping screw", "Thrust pad screw"]
+keywords = ["clamp plate", "clamping plate", "slotted shim", "swivel pad", "swivel foot screw", "ball point screw", "thrust point screw", "grub screw", "clamping screw", "rubber pad", "flanged pad"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "clamp-plate"
+generator  = "pcwn-clamp-plate"
+pattern    = '^(?P<type>PCW[NJ]?)(?P<size>\d{2,3})-(?P<thickness>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", thickness_code = "{thickness}", length_code = "{length}" }
+examples          = ["PCWN50-20-100", "PCWJ50-20-100"]
+negative_examples = ["PCWN50-20", "CPWC50-2-75"]
+
+[[declares.matches]]
+id         = "clamp-plate-shim"
+generator  = "pcwn-shim"
+pattern    = '^(?P<type>CPWC)(?P<size>\d{2,3})-(?P<thickness>\d(?:\.\d)?)-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", thickness_code = "{thickness}", length_code = "{length}" }
+examples          = ["CPWC50-2-75"]
+negative_examples = ["CPWC50-75", "PCW50-20-100"]
+
+[[declares.matches]]
+id         = "ball-point-set"
+generator  = "pcwn-ball-screw"
+pattern    = '^(?P<type>SGBSN?)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGBS10-50", "SGBSN10-50"]
+negative_examples = ["SGBS10", "SGTS10-50"]
+
+[[declares.matches]]
+id         = "thrust-point-set"
+generator  = "pcwn-thrust-screw"
+pattern    = '^(?P<type>SGTS)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGTS10-50"]
+negative_examples = ["SGTS10", "SGTP10-50"]
+
+[[declares.matches]]
+id         = "thrust-point-set-wide"
+generator  = "pcwn-wide-thrust-screw"
+pattern    = '^(?P<type>SGTPP?)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGTP10-50", "SGTPP10-50"]
+negative_examples = ["SGTP10", "SGTS10-50"]
+
+[[declares.matches]]
+id         = "stainless-set"
+generator  = "pcwn-stainless-screw"
+pattern    = '^(?P<type>SGKS)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGKS8-50"]
+negative_examples = ["SGKS8", "SGKG12-100"]
+
+[[declares.matches]]
+id         = "rubber-pad-set"
+generator  = "pcwn-rubber-screw"
+pattern    = '^(?P<type>SGKG)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGKG12-100"]
+negative_examples = ["SGKG12", "SGKA12-100"]
+
+[[declares.matches]]
+id         = "flanged-pad-set"
+generator  = "pcwn-flanged-screw"
+pattern    = '^(?P<type>SGKA)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["SGKA12-100"]
+negative_examples = ["SGKA12", "SGKG12-100"]
+
+[inputs]
+part_type = { choices = ["PCWN", "PCW", "PCWJ", "CPWC", "SGBS", "SGBSN", "SGTS", "SGTP", "SGTPP", "SGKS", "SGKG", "SGKA"] }
+length = { min = 30, max = 150 }
+
+[guarantee]
+not_guaranteed = [
+  "Scaled values. The page prints no size for these features, so each is measured on the drawing against every printed length of the same view and direction, the smallest result, rounded down to 0.1 mm, and never checked. SGBS, SGBSN: neck diameter and end, start of the thread, slot width and depth (SGBS), socket depth (SGBSN), foot of the pad's collar, depth of the pad's bore. SGTS, SGTP, SGTPP: height of the domed end, length of the cone from neck to thread, socket depth. SGTP, SGTPP: depth of the pad's bore. SGTPP: height of the cap wall, scaled against the printed 1.5 and therefore 6.9 mm in every size. SGKS and SGKA: socket depth, small end of the pad's cone. SGKG: boss diameter and length, small end of the cone, neck diameter, socket depth.",
+  "SGKA16: the scaled small end of the pad's cone (10.7 mm) is less than the printed neck D2 = 11 mm, so the neck overhangs it by 0.15 mm of radius. Never checked.",
+  "SGTS, SGTP and SGTPP: screw and pad overlap. The dome height and the depth of the SGTP and SGTPP bore are scaled from two different views and each rounded down, so the screw's end flange cuts into the cone at the bottom of the pad's bore by up to 1.4 mm of radius (worst at SGTS16). The position of the screw is the printed e1 or e2. Never checked.",
+  "Pads of SGBS and SGT: the bottom of the bore is drawn as a 120 degree cone, as measured on five of the six views; the SGTS pad view shows about 143 degrees. The ball of SGBS stands up to 0.5 mm clear of that cone, because the bore depth is scaled and rounded down. Never checked.",
+  "SGTPP: the page prints the cap's outside diameter D1 and the 1.5 mm floor. The cap wall is drawn against the pad's D, without the lip that hooks over the pad. Never checked.",
+  "Left out because the page gives no size: the retaining ring and its groove, the lip in the SGBS pad, recesses in the pad faces, edge rounds and chamfers of pads and screws, the drill cone under the sockets, the joint of screw and pad inside the SGKS, SGKG and SGKA pads (the screw ends at the pad's end face).",
+  "Screw and pad are separate bodies in the position the page draws. SGBS, SGBSN, SGTS, SGTP and SGTPP ship unassembled.",
+  "Clamp plates: A and L are drawn at the middle of their printed limits (nominal - 0.2 mm), T at its nominal value. The page prints 4-R1 or less; R1 is drawn on the four edges of the work face and the check accepts any round up to R1. PCWJ has none.",
+  "Threads are cosmetic, on a cylinder at M; the page says coarse and prints no pitch. The h11 limits of B are not printed as numbers, so B is checked at its nominal value.",
+  "Mass, material, hardness and surface treatment are stated as printed and never checked. The printed mass of SGTS12 jumps from 98 g at L 80 to 154 g at L 100, that of SGTS16 from 159 g to 259 g: see the catalog."
+]

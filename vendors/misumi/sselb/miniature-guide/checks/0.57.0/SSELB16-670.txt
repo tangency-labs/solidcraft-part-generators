@@ -151,4 +151,5 @@ PASS      block 1 thread, RLC end, product ID side (-Y), l from the top face  sp
 PASS      block 1 is on the rail and clear of its neighbor                    spec       yes  got        yes           [S1 2019 US p.620] the position along the rail is an illustration
 GAP       block mass, kg (volume in mm3 shown)                                spec       0.1  got 12931.0277           [S1 2019 US p.620] DECLARED GAP: end caps, balls and raceways are not modeled and no density is printed; the volume is no mass check
 GAP       rail mass, kg/m (volume in mm3 shown)                               spec      1.02  got 92326.7176           [S1 2019 US p.620] DECLARED GAP: the ball grooves are drawn without dimensions and not modeled, and no density is printed; the volume is no mass check
-150/150 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                spec        21  got         21           [S1 p.620, 608] 1 block(s) with 4 tapped holes each plus 17 rail mounting holes (counterbored, tapped with MC); end cap screws not counted
+151/151 passed, 2 declared gaps (GAP rows: shown, not counted)

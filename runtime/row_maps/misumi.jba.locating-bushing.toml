@@ -1,0 +1,40 @@
+# A configuration row is one printed row: bore d of a stock type, or outside diameter D of a configurable type.
+[[rows]]
+designs = ["jba-straight"]
+data = "stock.csv"
+codes = ["JBA{d}-20", "JBAU{d}-10", "JBAU{d}-20"]
+[rows.values]
+outer_nom = "D"
+bore_nom = "d"
+round_r = "R"
+
+[[rows]]
+designs = ["jba-flanged"]
+data = "stock.csv"
+codes = ["JBH{d}-20", "JBHU{d}-10", "JBHU{d}-20"]
+[rows.values]
+outer_nom = "D"
+bore_nom = "d"
+round_r = "R"
+flange_d = "H"
+flange_t = "T"
+
+[[rows]]
+designs = ["jba-straight-configurable"]
+data = "configurable.csv"
+codes = ["JBAF{D}-P{p_min}-L{l_min}"]
+[rows.values]
+outer_nom = "D"
+p_min = "p_min"
+round_r = "R"
+
+[[rows]]
+designs = ["jba-flanged-configurable"]
+data = "configurable.csv"
+codes = ["JBHF{D}-P{p_min}-L{l_min}"]
+[rows.values]
+outer_nom = "D"
+p_min = "p_min"
+round_r = "R"
+flange_d = "H"
+flange_t = "T"

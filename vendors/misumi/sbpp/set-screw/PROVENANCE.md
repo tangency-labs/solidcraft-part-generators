@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,61 +52,61 @@ Sources hash: `sha256:e11cd03be7b8be132060b8c8e06df6e57237c900a4df067062e51211f3
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 847 of 847 dimension rows match, over 50 codes.
+   - SolidCraft 0.70.0: 897 of 897 dimension rows match, over 50 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SBPP3-5` | - | 19/19 | `checks/0.69.1/SBPP3-5.txt` |
-   | `SBPP3-20` | - | 19/19 | `checks/0.69.1/SBPP3-20.txt` |
-   | `SBPP4-6` | - | 19/19 | `checks/0.69.1/SBPP4-6.txt` |
-   | `SBPP4-20` | - | 19/19 | `checks/0.69.1/SBPP4-20.txt` |
-   | `SBPP5-8` | - | 19/19 | `checks/0.69.1/SBPP5-8.txt` |
-   | `SBPP5-25` | - | 19/19 | `checks/0.69.1/SBPP5-25.txt` |
-   | `SBPP6-8` | - | 19/19 | `checks/0.69.1/SBPP6-8.txt` |
-   | `SBPP6-50` | - | 19/19 | `checks/0.69.1/SBPP6-50.txt` |
-   | `SBPP8-10` | - | 19/19 | `checks/0.69.1/SBPP8-10.txt` |
-   | `SBPP8-60` | - | 19/19 | `checks/0.69.1/SBPP8-60.txt` |
-   | `SBPP10-12` | - | 19/19 | `checks/0.69.1/SBPP10-12.txt` |
-   | `SBPP10-50` | - | 19/19 | `checks/0.69.1/SBPP10-50.txt` |
-   | `SBPP10-80` | - | 19/19 | `checks/0.69.1/SBPP10-80.txt` |
-   | `SBPP12-16` | - | 19/19 | `checks/0.69.1/SBPP12-16.txt` |
-   | `SBPP12-100` | - | 19/19 | `checks/0.69.1/SBPP12-100.txt` |
-   | `SBCP3-5` | - | 19/19 | `checks/0.69.1/SBCP3-5.txt` |
-   | `SBCP8-30` | - | 19/19 | `checks/0.69.1/SBCP8-30.txt` |
-   | `SBCP12-80` | - | 19/19 | `checks/0.69.1/SBCP12-80.txt` |
-   | `SBCT5-8` | - | 19/19 | `checks/0.69.1/SBCT5-8.txt` |
-   | `SBCT8-50` | - | 19/19 | `checks/0.69.1/SBCT8-50.txt` |
-   | `SBCT12-50` | - | 19/19 | `checks/0.69.1/SBCT12-50.txt` |
-   | `SBPPS3-10` | - | 19/19 | `checks/0.69.1/SBPPS3-10.txt` |
-   | `SBPPS6-30` | - | 19/19 | `checks/0.69.1/SBPPS6-30.txt` |
-   | `SBPPS12-50` | - | 19/19 | `checks/0.69.1/SBPPS12-50.txt` |
-   | `SBCPS4-12` | - | 19/19 | `checks/0.69.1/SBCPS4-12.txt` |
-   | `SBCPS10-50` | - | 19/19 | `checks/0.69.1/SBCPS10-50.txt` |
-   | `SBCTS6-16` | - | 19/19 | `checks/0.69.1/SBCTS6-16.txt` |
-   | `SBCTS10-40` | - | 19/19 | `checks/0.69.1/SBCTS10-40.txt` |
-   | `CBPP3-10` | - | 20/20 | `checks/0.69.1/CBPP3-10.txt` |
-   | `CBPP4-15` | - | 20/20 | `checks/0.69.1/CBPP4-15.txt` |
-   | `CBPP5-20` | - | 20/20 | `checks/0.69.1/CBPP5-20.txt` |
-   | `CBPP6-30` | - | 20/20 | `checks/0.69.1/CBPP6-30.txt` |
-   | `CBPP8-40` | - | 20/20 | `checks/0.69.1/CBPP8-40.txt` |
-   | `CBCP3-20` | - | 20/20 | `checks/0.69.1/CBCP3-20.txt` |
-   | `CBCP8-20` | - | 20/20 | `checks/0.69.1/CBCP8-20.txt` |
-   | `CBPPS5-15` | - | 20/20 | `checks/0.69.1/CBPPS5-15.txt` |
-   | `CBCPS6-15` | - | 20/20 | `checks/0.69.1/CBCPS6-15.txt` |
-   | `SEPN3` | - | 10/10 | `checks/0.69.1/SEPN3.txt` |
-   | `SEPN4` | - | 10/10 | `checks/0.69.1/SEPN4.txt` |
-   | `SEPN5` | - | 10/10 | `checks/0.69.1/SEPN5.txt` |
-   | `SEPN6` | - | 10/10 | `checks/0.69.1/SEPN6.txt` |
-   | `SEPN8` | - | 10/10 | `checks/0.69.1/SEPN8.txt` |
-   | `SEPN10` | - | 10/10 | `checks/0.69.1/SEPN10.txt` |
-   | `SEPN12` | - | 10/10 | `checks/0.69.1/SEPN12.txt` |
-   | `SEPNS3` | - | 11/11 | `checks/0.69.1/SEPNS3.txt` |
-   | `SEPNS4` | - | 11/11 | `checks/0.69.1/SEPNS4.txt` |
-   | `SEPNS5` | - | 11/11 | `checks/0.69.1/SEPNS5.txt` |
-   | `SEPNS6` | - | 11/11 | `checks/0.69.1/SEPNS6.txt` |
-   | `PACK-SEPN4` | - | 10/10 | `checks/0.69.1/PACK-SEPN4.txt` |
-   | `PACK-SEPNS6` | - | 11/11 | `checks/0.69.1/PACK-SEPNS6.txt` |
+   | `SBPP3-5` | - | 20/20 | `checks/0.70.0/SBPP3-5.txt` |
+   | `SBPP3-20` | - | 20/20 | `checks/0.70.0/SBPP3-20.txt` |
+   | `SBPP4-6` | - | 20/20 | `checks/0.70.0/SBPP4-6.txt` |
+   | `SBPP4-20` | - | 20/20 | `checks/0.70.0/SBPP4-20.txt` |
+   | `SBPP5-8` | - | 20/20 | `checks/0.70.0/SBPP5-8.txt` |
+   | `SBPP5-25` | - | 20/20 | `checks/0.70.0/SBPP5-25.txt` |
+   | `SBPP6-8` | - | 20/20 | `checks/0.70.0/SBPP6-8.txt` |
+   | `SBPP6-50` | - | 20/20 | `checks/0.70.0/SBPP6-50.txt` |
+   | `SBPP8-10` | - | 20/20 | `checks/0.70.0/SBPP8-10.txt` |
+   | `SBPP8-60` | - | 20/20 | `checks/0.70.0/SBPP8-60.txt` |
+   | `SBPP10-12` | - | 20/20 | `checks/0.70.0/SBPP10-12.txt` |
+   | `SBPP10-50` | - | 20/20 | `checks/0.70.0/SBPP10-50.txt` |
+   | `SBPP10-80` | - | 20/20 | `checks/0.70.0/SBPP10-80.txt` |
+   | `SBPP12-16` | - | 20/20 | `checks/0.70.0/SBPP12-16.txt` |
+   | `SBPP12-100` | - | 20/20 | `checks/0.70.0/SBPP12-100.txt` |
+   | `SBCP3-5` | - | 20/20 | `checks/0.70.0/SBCP3-5.txt` |
+   | `SBCP8-30` | - | 20/20 | `checks/0.70.0/SBCP8-30.txt` |
+   | `SBCP12-80` | - | 20/20 | `checks/0.70.0/SBCP12-80.txt` |
+   | `SBCT5-8` | - | 20/20 | `checks/0.70.0/SBCT5-8.txt` |
+   | `SBCT8-50` | - | 20/20 | `checks/0.70.0/SBCT8-50.txt` |
+   | `SBCT12-50` | - | 20/20 | `checks/0.70.0/SBCT12-50.txt` |
+   | `SBPPS3-10` | - | 20/20 | `checks/0.70.0/SBPPS3-10.txt` |
+   | `SBPPS6-30` | - | 20/20 | `checks/0.70.0/SBPPS6-30.txt` |
+   | `SBPPS12-50` | - | 20/20 | `checks/0.70.0/SBPPS12-50.txt` |
+   | `SBCPS4-12` | - | 20/20 | `checks/0.70.0/SBCPS4-12.txt` |
+   | `SBCPS10-50` | - | 20/20 | `checks/0.70.0/SBCPS10-50.txt` |
+   | `SBCTS6-16` | - | 20/20 | `checks/0.70.0/SBCTS6-16.txt` |
+   | `SBCTS10-40` | - | 20/20 | `checks/0.70.0/SBCTS10-40.txt` |
+   | `CBPP3-10` | - | 21/21 | `checks/0.70.0/CBPP3-10.txt` |
+   | `CBPP4-15` | - | 21/21 | `checks/0.70.0/CBPP4-15.txt` |
+   | `CBPP5-20` | - | 21/21 | `checks/0.70.0/CBPP5-20.txt` |
+   | `CBPP6-30` | - | 21/21 | `checks/0.70.0/CBPP6-30.txt` |
+   | `CBPP8-40` | - | 21/21 | `checks/0.70.0/CBPP8-40.txt` |
+   | `CBCP3-20` | - | 21/21 | `checks/0.70.0/CBCP3-20.txt` |
+   | `CBCP8-20` | - | 21/21 | `checks/0.70.0/CBCP8-20.txt` |
+   | `CBPPS5-15` | - | 21/21 | `checks/0.70.0/CBPPS5-15.txt` |
+   | `CBCPS6-15` | - | 21/21 | `checks/0.70.0/CBCPS6-15.txt` |
+   | `SEPN3` | - | 11/11 | `checks/0.70.0/SEPN3.txt` |
+   | `SEPN4` | - | 11/11 | `checks/0.70.0/SEPN4.txt` |
+   | `SEPN5` | - | 11/11 | `checks/0.70.0/SEPN5.txt` |
+   | `SEPN6` | - | 11/11 | `checks/0.70.0/SEPN6.txt` |
+   | `SEPN8` | - | 11/11 | `checks/0.70.0/SEPN8.txt` |
+   | `SEPN10` | - | 11/11 | `checks/0.70.0/SEPN10.txt` |
+   | `SEPN12` | - | 11/11 | `checks/0.70.0/SEPN12.txt` |
+   | `SEPNS3` | - | 12/12 | `checks/0.70.0/SEPNS3.txt` |
+   | `SEPNS4` | - | 12/12 | `checks/0.70.0/SEPNS4.txt` |
+   | `SEPNS5` | - | 12/12 | `checks/0.70.0/SEPNS5.txt` |
+   | `SEPNS6` | - | 12/12 | `checks/0.70.0/SEPNS6.txt` |
+   | `PACK-SEPN4` | - | 11/11 | `checks/0.70.0/PACK-SEPN4.txt` |
+   | `PACK-SEPNS6` | - | 12/12 | `checks/0.70.0/PACK-SEPNS6.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 26.
 

@@ -1,0 +1,90 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "0b91852bb00d58652d798de8b475e97d26c7294a"
+sources_hash = "sha256:fd1227de030acd2696c2a42d9fdba2315d88deb05970e716746e5d6fbe721495"
+method = "Rendered pp.2704 and 2705 (one two-page file) and enlarged every drawing and table, and wrote down what each letter means and from which side before opening the generator, then compared data/, readers, recipes, checker and codes. Read line and curve positions from the PDF paths to repeat the scaled lengths. Followed the values to the faces by the family's offline test. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "Types, materials, treatments, masses, loads, screws and quantities agree cell by cell. HBLTBA20 is no longer offered: no view prints or draws a width for the opening above its threaded wall, and the 8.7 used was the counterbore. HBLTBBN20 stays refused: top view and end view put the boss on opposite sides."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "23, 15, 10, 5.9 with 2.95 each side, 2-M4. 5.5 runs across the leg's thickness from face to face over both tongues; it is not the tongue width."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "33, 15, 10, 10, 5.9, 4-M4. No thickness is printed for the long type."
+
+[[row]]
+id = 4
+verdict = "corrected"
+note = "The short type's tongue setback is 2.70 pt at 37.8 pt for 23, 1.64 mm, so 1.6 (was 1.7). Its inner radius sets back 3.60 pt, 2.19 mm, so 2.1 (was 2.2). Long tongue 1.7 and flange lengths 15.3 and 25.3 repeat. The long inner radius is a very small curve, read 0.69 to 1.0 mm; 0.7 kept."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "6.17 pt at 12.34 pt for 10 and 40.35 pt for 33: 4.99 to 5.05 mm; 4.9 kept. The short type's 5.5 is not borrowed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "23, 15, 6, 9 with 4.5, 2.3, 2-M4. 5.5 is the width of the neck: its extension lines end at the notch edges."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "Outer bend sets back 1.33 to 1.39 pt at 31.94 pt for 23, 0.96 to 1.0 mm, so 0.9 (was 1.0); inner 0.70 pt, 0.50 mm (was 0.4)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "27, 6, 2, 5.8 twice, 15 twice, R1 twice, each from the sides the drawing shows."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "7.8, 5.8, 15, 3, 1.6 and M4; the narrow top is on the shoulder side."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Nut lower width 9.66 pt at 1.666 pt per mm, 5.79, and chamfer 1.66 pt, 0.99: 5.7 and 0.9 hold. Step slant 1.36 pt at 45 degrees, about 1.0: 0.9 holds."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Neither the tap drill nor the places of the loose nuts is printed; appearance, never checked."
+
+[[holes]]
+codes = 'S?HBLBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "one M4 tap in each leg"
+
+[[holes]]
+codes = 'S?HBLBSL5'
+holes = 4
+source = "S1"
+page = "2704"
+note = "two M4 taps in each leg"
+
+[[holes]]
+codes = 'HBLPBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "one M4 tap in each leg of the sheet bracket"
+
+[[holes]]
+codes = 'HABLBS5'
+holes = 2
+source = "S1"
+page = "2704"
+note = "the angle body has none; each of the two included insertion nuts, part of the unit, has one M4 tap"

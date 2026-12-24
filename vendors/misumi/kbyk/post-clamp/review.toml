@@ -1,0 +1,97 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "45082b31f1f82e7ccb753c5ce42c997be7f3da72"
+sources_hash = "sha256:6236b867aca229491573f2567be72d0bb222e8e929c83a76cc97461f6806e230"
+method = "Rendered the cited spread 2019_US_2270.pdf (pinned sha256 matches) and enlarged the drawings and tables of both pages. Read the faces of every letter, the side of every one-sided feature, every size row and the availability marks before opening data/, recipes or checker. Then compared data/, the recipes, the checker and codes.txt with that reading. No code is shared with misumi.ksbc.post-clamp. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.2270: D1, A, B (19, 19, 22 with 25, 25, 32), C, S, M, P, E, F, d1, H, D2 for D 10 to 25, merged cells followed to their ruled lines; E + P = A on every row. Front view: E, P from the left and right faces to the bore axis, d1 and F left of it and open at the bottom, 2-M in the right end, H above the top face. B 25 for D 15 goes with KBYS, the clamp of KBYSS."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.2270 Available Types: D 10 has 100 to 200, D 25 has 200 to 300, D 12, 15 and 20 have all five, the same for the three set types; 63 sets."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.2270-2271 part number examples."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.2270: M x 2 is measured from the right end face to the end of the thread; the post view crosses the flat over the whole length, and the end view has it on the left, toward the clamp piece."
+
+[[row]]
+id = 5
+verdict = "corrected"
+note = "Unprinted, scaled; the drawn lengths agree with my enlargement and the values are the smallest result rounded down. The clamp piece diameter and flat and the tap drill depth were reported as matches in the check: now gaps."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.2271: every cell of the five D; 2E + F = A on every row; S a dash for D 10 and 12; M5 with d 5.5 up to D 15, M6 with 6.6 from D 20."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.2271 upper views: 2 across the left slit."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.2271 lower views: W has no number and no column; drawn as wide as the 2 mm slit in a view at D 20."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Left end: M above the slit, d below. Right end: d in front, M behind, from the lower view read in third angle. Screws at the left run up and down and are apart front to back; at the right they run front to back and are apart up and down."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "pp.2270-2271 type tables and the parts table."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "p.2409 (right page of 2019_US_2408.pdf, pinned sha256 matches): 5x0.8 and 6x1.0 in the MxP (Coarse) column."
+
+[[holes]]
+codes = 'KBY[KMS]S?\d+(-\d+)?'
+holes = 4
+source = "S1"
+page = "2270"
+note = "the post bore with its flat, two tapped holes in the end face, and the knurled screw bore (tapped hole plus clamp piece bore, one axis; screw thread size not printed); post, screw and clamp piece have none"
+
+[[holes]]
+codes = '[BNAHS]LQD1[02]'
+holes = 5
+source = "S1"
+page = "2271"
+note = "the round post bore (slit) and one clamp screw per end, each a clearance hole and a tapped hole in two walls; the square post opening is not counted as a hole"
+
+[[holes]]
+codes = '[BNAHS]LQD(15|20|25)'
+holes = 9
+source = "S1"
+page = "2271"
+note = "the round post bore (slit) and two clamp screws per end, each a clearance hole and a tapped hole in two walls; the square post opening is not counted as a hole"
+
+[[holes]]
+codes = '[BNAHS]LQQD1[02]'
+holes = 4
+source = "S1"
+page = "2271"
+note = "one clamp screw per end, each a clearance hole and a tapped hole in two walls; the two square post openings are not counted as holes"
+
+[[holes]]
+codes = '[BNAHS]LQQD(15|20|25)'
+holes = 8
+source = "S1"
+page = "2271"
+note = "two clamp screws per end, each a clearance hole and a tapped hole in two walls; the two square post openings are not counted as holes"

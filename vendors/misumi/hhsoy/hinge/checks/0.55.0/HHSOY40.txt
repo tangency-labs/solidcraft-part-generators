@@ -63,4 +63,5 @@ PASS      Pin: lower end                                         spec         0 
 PASS      Pin: upper end                                         spec        40  got    40.0000  +-0.005  [S1 2019 US p.3260] level with the leaves, as drawn
 GAP       springs, friction parts, bushings, screw heads         spec         -  got          -           [S1 2019 US p.3260] not modeled
 GAP       mass, load and torque values                           spec         -  got          -           [S1 2019 US p.3260] no density is printed; stated as printed, never checked
-51/51 passed, 13 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                   spec         7  got          -           [S1 p.3260] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+51/51 passed, 14 declared gaps (GAP rows: shown, not counted)

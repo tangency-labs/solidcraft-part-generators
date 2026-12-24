@@ -1,0 +1,40 @@
+== SGKG6-30
+PASS      closed bodies                                                               spec         3  got          3           [S1 2019 US p.1721]
+PASS      hexagon socket flats                                                        spec         6  got          6           [S1 2019 US p.1721]
+PASS      socket opens at the tool end, with a flat floor                             spec       yes  got        yes           [S1 2019 US p.1721]
+PASS      B socket across flats                                                       spec         3  got     3.0000  +-0.002  [S1 2019 US p.1721]
+GAP       socket depth                                                                spec       3.4  got     3.4000           [S1 2019 US p.1721] DECLARED GAP: scaled from the drawing; never checked
+PASS      one thread                                                                  spec         1  got          1           [S1 2019 US p.1721]
+PASS      M6 coarse thread                                                            spec       yes  got        yes           [S1 2019 US p.1721] the thread reads M6
+PASS      the thread runs from the tool end to the cylinder's other end               spec       yes  got        yes           [S1 2019 US p.1721]
+PASS      screw: M, start of the thread, neck 2 mm long at x = 12                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.1721]
+PASS      screw: M at the tool end at x = 30                                          spec         6  got     6.0000  +-0.002  [S1 2019 US p.1721]
+PASS      screw: circles with no printed size                                         spec         2  got          2           [S1 2019 US p.1721]
+PASS      screw: neck, start of the neck, between the same printed stations as drawn  spec       yes  got        yes           [S1 2019 US p.1721]
+GAP       screw: neck, start of the neck, station x                                   spec        10  got    10.0000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       screw: neck, start of the neck, diameter                                    spec       3.7  got     3.7000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      screw: neck, end of the neck, between the same printed stations as drawn    spec       yes  got        yes           [S1 2019 US p.1721]
+GAP       screw: neck, end of the neck, station x                                     spec        12  got    12.0000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       screw: neck, end of the neck, diameter                                      spec       3.7  got     3.7000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      rubber face: D, work face at x = 0                                          spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      rubber face: D, thickness t at x = 2                                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      rubber face: circles with no printed size                                   spec         0  got          0           [S1 2019 US p.1721]
+PASS      pad: D, on the rubber t at x = 2                                            spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      pad: D, top of the flange L1 at x = 5                                       spec        12  got    12.0000  +-0.002  [S1 2019 US p.1721]
+PASS      pad: circles with no printed size                                           spec         3  got          3           [S1 2019 US p.1721]
+PASS      pad: boss on the flange, between the same printed stations as drawn         spec       yes  got        yes           [S1 2019 US p.1721]
+GAP       pad: boss on the flange, station x                                          spec         5  got     5.0000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       pad: boss on the flange, diameter                                           spec       7.1  got     7.1000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      pad: start of the cone, between the same printed stations as drawn          spec       yes  got        yes           [S1 2019 US p.1721]
+GAP       pad: start of the cone, station x                                           spec       6.7  got     6.7000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       pad: start of the cone, diameter                                            spec       7.1  got     7.1000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      pad: cone end of the pad, between the same printed stations as drawn        spec       yes  got        yes           [S1 2019 US p.1721]
+GAP       pad: cone end of the pad, station x                                         spec        10  got    10.0000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+GAP       pad: cone end of the pad, diameter                                          spec       4.8  got     4.8000           [S1 2019 US p.1721] DECLARED GAP: not printed for this size, see sources.toml; never checked
+PASS      work face at x = 0                                                          spec         0  got     0.0000  +-0.002  [S1 2019 US p.1721]
+PASS      L work face to tool end face, pad included                                  spec        30  got    30.0000  +-0.002  [S1 2019 US p.1721]
+PASS      end of the pad, where the neck starts                                       spec        10  got    10.0000  +-0.002  [S1 2019 US p.1721]
+GAP       joint of screw and pad inside the pad                                       spec   no size  got          -           [S1 2019 US p.1721] DECLARED GAP: not shown on the page; the screw ends at the pad's end face; never checked
+GAP       thread end chamfers, socket drill cone                                      spec   no size  got          -           [S1 2019 US p.1721] DECLARED GAP: drawn without a size, left out; never checked
+GAP       number of holes, counted on the page                                        spec         0  got          -           [S1 p.1721] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 14 declared gaps (GAP rows: shown, not counted)

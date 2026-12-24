@@ -1,0 +1,4 @@
+key,name,material,surface,reason
+HFDANK,space saving anchor foot for aluminum extrusions,not printed,not printed,none
+HFSANK,anchor for aluminum extrusions,low carbon steel,chromate,drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed
+HFSANKW,corner anchor for aluminum extrusions,low carbon steel,chromate,drawn only as an isometric sketch: the shape of the sheet metal plates and the positions of the slot and the anchor hole across the width are not printed

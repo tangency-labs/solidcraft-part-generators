@@ -24,6 +24,9 @@ EXPECTED_CLASHES = {
        "SCS is a collar type and a text field also takes letters, so the template reads bore BR3; its reader always refuses that bore."
        for code in ("SCSBR3-5", "SCSBS3-5", "SSCSBR3-6", "SSCSBS3-6", "SSCSBR4-6", "SSCSBS4-6", "PSCSBR5-7", "PSCSBS5-7", "PSCSBR5-8",
                     "PSCSBS5-8", "SCSBR6-8", "SCSBS6-8", "SSCSBR8-11", "SSCSBS8-11", "PSCSBR8-12", "PSCSBS8-12")},
+    **{("misumi.hbkts.extruded-bracket", code, "vendors/misumi/hok/knurled-knob/parametric/hok-handwheel"):
+       "HBK is a handwheel type and a text field also takes letters, so the template reads size TS5; its reader always refuses that size."
+       for code in ("HBKTS5", "HBKTS5-C", "HBKTSB5-SEU", "HBKTST5", "HBKUS5", "HBKUSB5")},
     **{("misumi.hxn.round-magnet", code, "vendors/misumi/hxf/magnet-with-holder/parametric/thin-magnet"):
        "HX is a thin magnet type and a text field also takes letters, so the template reads size NJ3; its reader always refuses that size."
        for code in ("HXNJ3", "HXNJ4", "HXNJ5", "HXNJ6", "HXNJ8", "HXNJ10")},
@@ -31,6 +34,19 @@ EXPECTED_CLASHES = {
        "SHTB is a set screw type and its field for a missing hyphen also takes letters; its reader refuses every size that has letters."
        for type_ in ("SHTBT", "SHTBM", "SHTBS", "SHTBA")
        for size in ("815", "1020", "1220", "1320", "1625", "2025", "2030", "2530", "3030")},
+
+    **{("misumi.sfrhp.stepped-rotary-shaft", code, "vendors/misumi/sfr/rotary-shaft/parametric/flat-shaft"):
+       "SFR is a straight shaft type and the field for a code without a hyphen also takes letters, so the template reads SFR + HP25-200-F25-P15; "
+       "its reader always refuses such a code."
+       for code in ("NSFRMHP6-15-F2-P3", "SFRMHP8-498-F2-P7", "SSFRMHP12-898-F2-P3", "SFRMGP20-24-F2-P11",
+                     "NSFRMHP35-998-F2-P18", "SFRHP8-498-F2-P7", "SSFRHP12-898-F2-P3", "NSFRHP30-998-F2-P16",
+                     "SFRHP35-40-F80-P16", "PSFRHP40-998-F2-P39", "NSFRP6-498-F2-P3", "PSFRP10-15-F30-P6", "NSFRP13-15-F60-P12",
+                     "SFRP16-15-F2-P4", "PSFRP17-998-F2-P16", "SSFRP20-998-F2-P5", "SSFRP35-40-F2-P34", "NSFRP50-40-F2-P16",
+                     "SFRHP25-200-F25-P15", "SFRP6-25-F6-P3-SC0", "NSFRP8-25-F6-P7-SC3", "NSFRP13-25-F6-P4-SC3",
+                     "SFRP16-25-F6-P4-SC0", "NSFRP22-34-F6-P6-SC3", "SFRP30-34-F6-P8-SC0")},
+    **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
+       "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
+       for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
 }
 
 

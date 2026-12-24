@@ -1,0 +1,180 @@
+format = "solidcraft-generator/2"
+id = "pbt-diamond"
+name = "MISUMI HBT, HBR, HBRS and HBRSX diamond flange units"
+license = "CC0-1.0"
+model = "pbt-diamond.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBT", "HBR", "HBRS", "HBRSX"] }
+d_code = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9._\\-]" }
+
+[[template]]
+pattern = '{part_type}{d_code}'
+
+[rows."HBT10"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT12"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT15"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT17"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT20"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT25"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBT30"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR8"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR10"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR12"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR15"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR17"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR20"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR25"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBR30"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS10"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS12"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS15"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS17"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS20"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS25"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRS30"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX10"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX12"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX15"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX17"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX20"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"
+
+[rows."HBRSX25"]
+source = "S1"
+page = "2019 US p.1050"
+status = "needs_review"
+note = "Printed table values of the size; cast contour, bearing sections and set screw placement are appearance"

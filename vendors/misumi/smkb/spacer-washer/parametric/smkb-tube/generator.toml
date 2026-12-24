@@ -1,0 +1,156 @@
+format = "solidcraft-generator/2"
+id = "smkb-tube"
+name = "MISUMI small spacers SMKB and thin-walled metal collars TASC"
+license = "CC0-1.0"
+model = "smkb-tube.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SMKB", "TASC"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."SMKB-2"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-2.6"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-3"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-4"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-6"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-8"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."SMKB-10"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-1-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-1-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-1.5-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-1.5-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-2-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-2-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-2.5-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-2.5-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-3-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-3-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-3.5-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-3.5-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-4-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-4-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-5-0.5"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"
+
+[rows."TASC-5-1"]
+source = "S1"
+page = "2019 US p.2321"
+status = "needs_review"
+note = "Printed values of the row; drawn values as sources.toml says"

@@ -1,0 +1,136 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1e63e11f38a32a15e740e8b4c3788545fafdc1693ed8549e1ebe4be58329c915"
+catalogue = "MISUMI FA catalog 2019 US: Tabbed Brackets (For 1 Slot), HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2742.pdf"
+pages = "2742 (left page of the PDF) and 2743 (right page)"
+
+[[source]]
+id = "S2"
+sha256 = "d7ff3fea431eed75a2f64233b6b83fb0566f10ec5a0db64f2ad167854cb0425d"
+catalogue = "MISUMI FA catalog 2019 US: Extruded Brackets (For 3 or More Slots) and Thin Brackets, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2746.pdf"
+pages = "2746 (left page of the PDF) and 2747 (right page)"
+
+[[dimension]]
+id = 1
+item = "HBLSS6, HBLSSB6, HBLSD6, HBLSDB6, HBLSD6-50 and HBLST6 legs, thickness, width and holes"
+value = "30, 5, 20/50/40/80, dia 7, foot 20, upright 15, 10-10, 10-30-10, 10-20-10, 10-30-30-10"
+source = ["S2"]
+source_text = "drawing label"
+page = "2747 Thin Brackets, one isometric per type"
+status = "labelled"
+note = "The foot holes are 20 from the upright back, the upright holes 15 from the foot underside."
+
+[[dimension]]
+id = 2
+item = "HBLSD6-P moved holes"
+value = "20, 20, 10; 15, 15"
+source = ["S2"]
+source_text = "drawing label"
+page = "2747 Hole Position Alteration"
+status = "labelled"
+note = "The 10 is at the right side face, seen from the foot tip: x = -15 and +5 in the frame of src/check.py."
+
+[[dimension]]
+id = 3
+item = "HBLSP6, not made: the only printed tab size"
+value = "0.9"
+source = ["S2"]
+source_text = "drawing label"
+page = "2747 Feature of HBLSP (Depth: 0.9mm)"
+status = "labelled"
+note = "Width, length and position of the slot tabs are not printed, so the code is refused (data/not_offered.csv)."
+
+[[dimension]]
+id = 4
+item = "HBLTH6, HBLTF6 and HBLTSW6 legs, thickness, width, holes and boss hole"
+value = "51/55 and 85/85, 9, 22/20/20, dia 7, 41/45/45-75, 12, dia 4.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2742 Eccentric and Scalene Brackets, 2743 Thick Brackets"
+status = "labelled"
+note = "HBLTH6: holes 12 from the left and 10 from the right side face, seen from the foot tip (x = -1); the front view on p.2742 agrees."
+
+[[dimension]]
+id = 5
+item = "NBLTT6, HBLTT6 (one drawing for both), HBLUT6, HBLUF6, HBLTTW6 and HBLTFW6 legs, thickness, width, holes and boss hole"
+value = "51/80/85, 9/14, 80/100, dia 7, 41/70/45-75, 10-30-30-10, 15-20-30-20-15, 12, dia 4.2"
+source = ["S2"]
+source_text = "drawing label"
+page = "2746 isometrics"
+status = "labelled"
+note = "data/flange.csv."
+
+[[dimension]]
+id = 6
+item = "HBLDSW6 and HBLDSWT6 legs, thickness, width, hole places; HBLDSWT6 counterbore floor, tabs and rounds"
+value = "60, 5, 26, 15, 30; 3.5, 8, 1, 4.5, 3, R1, R6"
+source = ["S1"]
+source_text = "drawing label"
+page = "2743 Triangle Brackets isometrics, section and front view"
+status = "labelled"
+note = "The 4.5 runs from the outer face of the other corner tab, so the corner tabs end 3.5 past the mounting face; the end tabs are 3 long."
+
+[[dimension]]
+id = 7
+item = "Cover taps C"
+value = "M5, both sides, depth 15"
+source = ["S2"]
+source_text = "printed table"
+page = "2746 Mounting Holes for Cover"
+status = "published"
+note = "p.2742 prints C for HBLTH6 and HBLTF6 without a depth."
+
+[[dimension]]
+id = 8
+item = "Mass, applicable screws and nuts, allowable load, material, surface treatment"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2742, 2743, 2746 and 2747 part tables"
+status = "published"
+note = "data/types.csv. HBLDSW6 and HBLDSWT6: 100 g and 110 g are printed, the drawn frame gives about 60 g."
+
+[[dimension]]
+id = 9
+item = "Alteration codes and the brackets they apply to"
+value = "P, C, SET, SST, SEU, SSU, SEP, SSP, SEC"
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2742, 2746 and 2747 alteration tables"
+status = "published"
+note = "p.2742 lists HBLTH6 for C, but prints HBLH6 in the screw set table; HBLTH6 with a set is refused. No table lists HBLTSW6, HBLDSW6, HBLDSWT6 or NBLTT6."
+
+[[dimension]]
+id = 10
+item = "Unprinted boss diameter, cavity walls, diagonal wall, slots and rib of the extruded brackets"
+value = ""
+source = ["S1", "S2"]
+source_text = "measured from the figure"
+page = "2742, 2743 and 2746 isometrics"
+status = "measured"
+note = "Line positions from the vector drawing, divided by the largest points-per-mm scale among the printed lengths of the same figure, rounded down to 0.1 mm: HBLTH6 0.4756, HBLTF6 0.4344, HBLTSW6 0.4789, NBLTT6 and HBLTT6 0.4022, HBLUT6 0.3774, HBLUF6 0.3017, HBLTTW6 0.3989, HBLTFW6 0.3189. On the 9 mm brackets the largest comes from the dimension lines of the 9."
+
+[[dimension]]
+id = 11
+item = "Unprinted diagonal wall, screw hole, counterbore and access bore of HBLDSWT6"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2743 section and front view"
+status = "measured"
+note = "Largest scale 0.600 points per mm. The second circle over each counterbore in the front view is where the bore of the other leg leaves the diagonal: the section shows that bore as straight as the counterbore is wide."
+
+[[dimension]]
+id = 12
+item = "Unprinted diagonal wall, screw hole, access bore and rounds of HBLDSW6"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2743 isometric (Without Tab)"
+status = "measured"
+note = "Scaled on the edges and hole centers of the part itself, 0.5547 points per mm at most, which agree with every printed length within 0.5 percent. The dimension lines are not used: the lines of the 15 are 9 percent farther apart than the 60 allows, and at that scale the diagonal would cut off the printed 60 mm legs. The leg holes are drawn without a counterbore."

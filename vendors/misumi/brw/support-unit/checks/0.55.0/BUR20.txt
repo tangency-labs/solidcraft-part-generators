@@ -26,4 +26,5 @@ PASS      V, outer diameter of the bearing                                      
 GAP       bearing width, seal, cover, collar and nut sizes                                        spec not printed  got          -           [S2 2019 US p.802] appearance, approximate; never checked
 GAP       tolerances and finishes                                                                 spec    g6, H7  got          -           [S2 2019 US p.802] nominal values only; never checked
 GAP       material and surface                                                                    spec 1045 carbon steel; black oxide  got          -           [S2 2019 US p.802] stated as printed; never checked
-24/24 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                    spec         6  got          -           [S2 p.802] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

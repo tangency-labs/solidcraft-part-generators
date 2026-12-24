@@ -1,0 +1,40 @@
+format = "solidcraft-generator/2"
+id = "hblss-thin-bracket"
+name = "MISUMI thin brackets for 5 series extrusions"
+license = "CC0-1.0"
+model = "hblss-thin-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLSSB5", "HBLSS5", "HBLSDB5", "HBLSD5", "HBLST5", "HBLSTB5", "HBLSP5"] }
+tail = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLSS5"]
+source = "S1"
+page = "2019 US p.2700"
+status = "needs_review"
+note = "Printed width, legs, foot thickness and holes; upright thickness and the foot holes of -P scaled from the figure"
+
+[rows."HBLSD5"]
+source = "S1"
+page = "2019 US p.2700"
+status = "needs_review"
+note = "Printed width, legs, foot thickness and holes; upright thickness and the foot holes of -P scaled from the figure"
+
+[rows."HBLST5"]
+source = "S1"
+page = "2019 US p.2700"
+status = "needs_review"
+note = "Printed width, legs, foot thickness and holes; upright thickness and the foot holes of -P scaled from the figure"
+
+[rows."HBLST5-P"]
+source = "S1"
+page = "2019 US p.2700"
+status = "needs_review"
+note = "Printed width, legs, foot thickness and holes; upright thickness and the foot holes of -P scaled from the figure"

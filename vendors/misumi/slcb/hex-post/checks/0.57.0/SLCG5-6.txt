@@ -1,0 +1,27 @@
+== SLCG5-6
+PASS      closed bodies                                spec      Post  got       Post           [S1 2019 US p.2208]
+PASS      left end, the stud tip                       spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.2208]
+PASS      L, right end face                            spec         6  got     6.0000  +-0.002  [S1 2019 US p.2208]
+PASS      flats along the post                         spec         6  got          6           [S1 2019 US p.2208]
+PASS      B/2, axis to the +Y flat                     spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      B/2, axis to the +Y +Z flat                  spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      B/2, axis to the -Y +Z flat                  spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      B/2, axis to the -Y flat                     spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      B/2, axis to the -Y -Z flat                  spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      B/2, axis to the +Y -Z flat                  spec       2.5  got     2.5000  +-0.002  [S1 2019 US p.2208]
+PASS      (C) across the corners (Z)                   spec       5.8  got     5.7735  +-0.06   [S1 2019 US p.2208] printed reference, rounded; the corners are drawn sharp
+PASS      flat faces that look left, x                 spec -4.000, 0.000  got -4.000, 0.000           [S1 2019 US p.2208] end faces, bore floors and shoulders
+PASS      flat faces that look right, x                spec 2.000, 6.000  got 2.000, 6.000           [S1 2019 US p.2208] end faces, bore floors and shoulders
+PASS      stud M2.6 on the left, tip to hexagon        spec       yes  got        yes           [S1 2019 US p.2208]
+PASS      no bore in the stud                          spec       yes  got        yes           [S1 2019 US p.2208]
+PASS      bore for M 2.6 opens on the right end        spec       yes  got        yes           [S1 2019 US p.2208]
+PASS      right bore ends at the printed thread depth  spec       yes  got        yes           [S1 2019 US p.2208]
+PASS      threads                                      spec         0  got          0           [S1 2019 US p.2208]
+GAP       tap drill diameter                           spec not printed  got          -           [S1 2019 US p.2208] never checked
+GAP       drill beyond the thread depth                spec not printed  got          -           [S1 2019 US p.2208] never checked
+GAP       end chamfers of the hexagon                  spec not printed  got          -           [S1 2019 US p.2208] never checked
+GAP       chamfer at the stud tip                      spec not printed  got          -           [S1 2019 US p.2208] never checked
+GAP       neck under the stud thread                   spec not printed  got          -           [S1 2019 US p.2208] never checked
+GAP       M2.6 thread, no thread feature               spec not printed  got          -           [S1 2019 US p.2208] never checked
+PASS      number of holes, counted on the page         spec         1  got          1           [S1 p.2208] one tapped hole at the end opposite the stud; the stud has no hole
+19/19 passed, 6 declared gaps (GAP rows: shown, not counted)

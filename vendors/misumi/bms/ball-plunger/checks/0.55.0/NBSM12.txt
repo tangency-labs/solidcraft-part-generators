@@ -1,0 +1,34 @@
+== NBSM12
+PASS      closed bodies                                                                                    spec Ball, Plunger  got Ball, Plunger           [S1 2019 US p.1748]
+PASS      L, end face to end face (x), from                                                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.1748]
+PASS      L, end face to end face (x), to                                                                  spec        20  got    20.0000  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body (y), from                                                                 spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body (y), to                                                                   spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      d, ball (y), from                                                                                spec     -3.55  got    -3.5500  +-0.002  [S1 2019 US p.1748]
+PASS      d, ball (y), to                                                                                  spec      3.55  got     3.5500  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body (z), from                                                                 spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body (z), to                                                                   spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      d, ball (z), from                                                                                spec     -3.55  got    -3.5500  +-0.002  [S1 2019 US p.1748]
+PASS      d, ball (z), to                                                                                  spec      3.55  got     3.5500  +-0.002  [S1 2019 US p.1748]
+PASS      S, ball top to the end face on the ball side (x = -S)                                            spec      -1.8  got    -1.8000  +-0.002  [S1 2019 US p.1748]
+PASS      d, ball along the axis                                                                           spec       7.1  got     7.1000  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body, ball end                                                                 spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      M, outside of the body, far end                                                                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      mouth: radius where the ball leaves the end face                                                 spec     3.089  got     3.0890  +-0.002  [S1 2019 US p.1748] follows from the printed d and S
+PASS      B, hex socket at the end away from the ball: walls                                               spec         6  got          6           [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 1                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 2                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 3                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 4                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 5                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: across flats, wall 6                                spec         6  got     6.0000  +-0.002  [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: walls 60 degrees apart, two of them left and right  spec       yes  got        yes           [S1 2019 US p.1748]
+PASS      B, hex socket at the end away from the ball: walls run from x = 17 to 20                         spec       yes  got        yes           [S1 2019 US p.1748]
+PASS      l, floor of the hex socket                                                                       spec        17  got    17.0000  +-0.002  [S1 2019 US p.1748] l is measured from x = L
+PASS      flat faces that look away from the ball                                                          spec         2  got          2           [S1 2019 US p.1748]
+PASS      no other circle on the body                                                                      spec       yes  got        yes           [S1 2019 US p.1748] (radius, x) []
+PASS      threads                                                                                          spec       M12  got        M12           [S1 2019 US p.1748]
+GAP       spring, spacer, ball seat, end chamfers                                                          spec no size printed  got          -           [S1 2019 US p.1748] not drawn; never checked
+GAP       materials and load                                                                               spec 304 stainless steel or equivalent; 9.8 to 29.4 N  got          -           [S1 2019 US p.1748] stated as printed; never checked
+GAP       number of holes, counted on the page                                                             spec         0  got          -           [S1 p.1748-1749] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 3 declared gaps (GAP rows: shown, not counted)

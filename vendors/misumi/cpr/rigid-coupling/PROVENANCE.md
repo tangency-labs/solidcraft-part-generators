@@ -47,40 +47,40 @@ Sources hash: `sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 750 of 750 dimension rows match, over 29 codes.
+   - SolidCraft 0.70.0: 779 of 779 dimension rows match, over 29 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CPR16-3-3` | - | 26/26 | `checks/0.70.0/CPR16-3-3.txt` |
-   | `CPR16-3-4` | - | 28/28 | `checks/0.70.0/CPR16-3-4.txt` |
-   | `CPR16-5-6` | - | 28/28 | `checks/0.70.0/CPR16-5-6.txt` |
-   | `CPR20-5-10` | - | 28/28 | `checks/0.70.0/CPR20-5-10.txt` |
-   | `CPR20-8-8` | - | 26/26 | `checks/0.70.0/CPR20-8-8.txt` |
-   | `CPR25-8-12` | - | 28/28 | `checks/0.70.0/CPR25-8-12.txt` |
-   | `CPR25-11-11` | - | 26/26 | `checks/0.70.0/CPR25-11-11.txt` |
-   | `CPR32-12-16` | - | 28/28 | `checks/0.70.0/CPR32-12-16.txt` |
-   | `CPR32-15-15` | - | 26/26 | `checks/0.70.0/CPR32-15-15.txt` |
-   | `CPR40-15-20` | - | 28/28 | `checks/0.70.0/CPR40-15-20.txt` |
-   | `CPR40-18-18` | - | 26/26 | `checks/0.70.0/CPR40-18-18.txt` |
-   | `CPRS16-4-6` | - | 28/28 | `checks/0.70.0/CPRS16-4-6.txt` |
-   | `CPRS20-6-8` | - | 28/28 | `checks/0.70.0/CPRS20-6-8.txt` |
-   | `CPRS25-10-12` | - | 28/28 | `checks/0.70.0/CPRS25-10-12.txt` |
-   | `CPRS32-14-16` | - | 28/28 | `checks/0.70.0/CPRS32-14-16.txt` |
-   | `CPRC16-5-5` | - | 23/23 | `checks/0.70.0/CPRC16-5-5.txt` |
-   | `CPRC16-5-6` | - | 25/25 | `checks/0.70.0/CPRC16-5-6.txt` |
-   | `CPRC20-6-8` | - | 25/25 | `checks/0.70.0/CPRC20-6-8.txt` |
-   | `CPRC25-8-10` | - | 25/25 | `checks/0.70.0/CPRC25-8-10.txt` |
-   | `CPRC32-10-14` | - | 25/25 | `checks/0.70.0/CPRC32-10-14.txt` |
-   | `CPRC32-12-12` | - | 23/23 | `checks/0.70.0/CPRC32-12-12.txt` |
-   | `CPRC40-14-18` | - | 25/25 | `checks/0.70.0/CPRC40-14-18.txt` |
-   | `CPRC40-15-16` | - | 25/25 | `checks/0.70.0/CPRC40-15-16.txt` |
-   | `CPRC50-18-24` | - | 25/25 | `checks/0.70.0/CPRC50-18-24.txt` |
-   | `CPRC50-20-20` | - | 23/23 | `checks/0.70.0/CPRC50-20-20.txt` |
-   | `CPRSC16-5-6` | - | 25/25 | `checks/0.70.0/CPRSC16-5-6.txt` |
-   | `CPRSC20-6-6` | - | 23/23 | `checks/0.70.0/CPRSC20-6-6.txt` |
-   | `CPRSC25-10-10` | - | 23/23 | `checks/0.70.0/CPRSC25-10-10.txt` |
-   | `CPRSC32-10-12` | - | 25/25 | `checks/0.70.0/CPRSC32-10-12.txt` |
+   | `CPR16-3-3` | - | 27/27 | `checks/0.70.0/CPR16-3-3.txt` |
+   | `CPR16-3-4` | - | 29/29 | `checks/0.70.0/CPR16-3-4.txt` |
+   | `CPR16-5-6` | - | 29/29 | `checks/0.70.0/CPR16-5-6.txt` |
+   | `CPR20-5-10` | - | 29/29 | `checks/0.70.0/CPR20-5-10.txt` |
+   | `CPR20-8-8` | - | 27/27 | `checks/0.70.0/CPR20-8-8.txt` |
+   | `CPR25-8-12` | - | 29/29 | `checks/0.70.0/CPR25-8-12.txt` |
+   | `CPR25-11-11` | - | 27/27 | `checks/0.70.0/CPR25-11-11.txt` |
+   | `CPR32-12-16` | - | 29/29 | `checks/0.70.0/CPR32-12-16.txt` |
+   | `CPR32-15-15` | - | 27/27 | `checks/0.70.0/CPR32-15-15.txt` |
+   | `CPR40-15-20` | - | 29/29 | `checks/0.70.0/CPR40-15-20.txt` |
+   | `CPR40-18-18` | - | 27/27 | `checks/0.70.0/CPR40-18-18.txt` |
+   | `CPRS16-4-6` | - | 29/29 | `checks/0.70.0/CPRS16-4-6.txt` |
+   | `CPRS20-6-8` | - | 29/29 | `checks/0.70.0/CPRS20-6-8.txt` |
+   | `CPRS25-10-12` | - | 29/29 | `checks/0.70.0/CPRS25-10-12.txt` |
+   | `CPRS32-14-16` | - | 29/29 | `checks/0.70.0/CPRS32-14-16.txt` |
+   | `CPRC16-5-5` | - | 24/24 | `checks/0.70.0/CPRC16-5-5.txt` |
+   | `CPRC16-5-6` | - | 26/26 | `checks/0.70.0/CPRC16-5-6.txt` |
+   | `CPRC20-6-8` | - | 26/26 | `checks/0.70.0/CPRC20-6-8.txt` |
+   | `CPRC25-8-10` | - | 26/26 | `checks/0.70.0/CPRC25-8-10.txt` |
+   | `CPRC32-10-14` | - | 26/26 | `checks/0.70.0/CPRC32-10-14.txt` |
+   | `CPRC32-12-12` | - | 24/24 | `checks/0.70.0/CPRC32-12-12.txt` |
+   | `CPRC40-14-18` | - | 26/26 | `checks/0.70.0/CPRC40-14-18.txt` |
+   | `CPRC40-15-16` | - | 26/26 | `checks/0.70.0/CPRC40-15-16.txt` |
+   | `CPRC50-18-24` | - | 26/26 | `checks/0.70.0/CPRC50-18-24.txt` |
+   | `CPRC50-20-20` | - | 24/24 | `checks/0.70.0/CPRC50-20-20.txt` |
+   | `CPRSC16-5-6` | - | 26/26 | `checks/0.70.0/CPRSC16-5-6.txt` |
+   | `CPRSC20-6-6` | - | 24/24 | `checks/0.70.0/CPRSC20-6-6.txt` |
+   | `CPRSC25-10-10` | - | 24/24 | `checks/0.70.0/CPRSC25-10-10.txt` |
+   | `CPRSC32-10-12` | - | 26/26 | `checks/0.70.0/CPRSC32-10-12.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 

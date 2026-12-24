@@ -23,4 +23,5 @@ PASS      SC positive Z individual axial length l1  spec         8  got     8.00
 PASS      SC negative Z individual axial length l1  spec         8  got     8.0000  +-0.002  [S1206 p.206 wrench flats table] Each flat face area divided by chord width; W measured separately.
 GAP       SC axial position                         spec         0  got     0.0000           [S1206 p.206] DECLARED GAP: SC=0 leaves no shoulder to measure from; the volume and face area rows still apply.
 PASS      nominal tapped shaft volume               spec      7615  got  7615.4009  +-0.0076154 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
-18/18 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page      spec         1  got          1           [S1206 p.206] one end tapped hole; wrench flats are not holes
+19/19 passed, 6 declared gaps (GAP rows: shown, not counted)

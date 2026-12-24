@@ -95,4 +95,5 @@ PASS      Block 1 L centered span side 1                                    spec
 PASS      Block 1 L centered span side 2                                    spec      59.1  got    59.1000  +-0.005  [S15 p.59 table (3) EGW-SB/CB]
 PASS      Block 1 T1                                                        spec        10  got    10.0000  +-0.005  [S15 p.59 table (3) EGW-SB/CB]
 GAP       Block mass kg (model steel volume mm3 shown)                      spec      0.35  got 47351.7313           [S15 p.59 table (3) EGW-SB/CB Weight] DECLARED GAP: No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled
-94/94 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec        12  got         12           [S15 p.59] the page shows 14, 2 of them not modeled: one rail with 6 mounting holes (L 340, P 60, E 20, standard E) plus 1 block(s) x 2; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: its ports are counted, the other face is not shown
+95/95 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,79 @@
+== RGR55T780
+PASS      unique measured body names              spec         1  got          1           [S17 p.152-153 ordering configuration; p.166/168 body envelopes]
+PASS      expected body inventory                 spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Includes separately named approximate end components and fittings.
+PASS      Rail closed solid                       spec       yes  got        yes           [S17 p.152-153 ordering configuration; p.166/168 body envelopes] Missing closure evidence is not a closed solid.
+PASS      rail length                             spec       780  got   780.0000  +-0.005  [S17 p.165 Table 2-9-29 rail length]
+PASS      WR                                      spec        53  got    53.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      HR                                      spec        44  got    44.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      WR at the rail base                     spec        53  got    53.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Side faces next to the mounting surface, where the WR dimension ends.
+PASS      rail cylindrical walls                  spec        13  got         13           [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S count                            spec        13  got         13           [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 1 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 1 center X                       spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 1 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 2 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 2 center X                       spec        90  got    90.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 2 center Y                       spec         0  got    -0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 3 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 3 center X                       spec       150  got   150.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 3 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 4 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 4 center X                       spec       210  got   210.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 4 center Y                       spec         0  got    -0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 5 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 5 center X                       spec       270  got   270.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 5 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 6 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 6 center X                       spec       330  got   330.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 6 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 7 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 7 center X                       spec       390  got   390.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 7 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 8 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 8 center X                       spec       450  got   450.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 8 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 9 diameter                       spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 9 center X                       spec       510  got   510.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 9 center Y                       spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 10 diameter                      spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 10 center X                      spec       570  got   570.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 10 center Y                      spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 11 diameter                      spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 11 center X                      spec       630  got   630.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 11 center Y                      spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 12 diameter                      spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 12 center X                      spec       690  got   690.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 12 center Y                      spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 13 diameter                      spec        14  got    14.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail S 13 center X                      spec       750  got   750.0000  +-0.005  [S17 p.165 Table 2-9-29 hole pitch and end distance]
+PASS      rail S 13 center Y                      spec         0  got     0.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions]
+PASS      rail P interval 1                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 2                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 3                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 4                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 5                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 6                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 7                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 8                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 9                       spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 10                      spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 11                      spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail P interval 12                      spec        60  got    60.0000  +-0.005  [S17 p.165 Table 2-9-29]
+PASS      rail E first                            spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
+PASS      rail E last                             spec        30  got    30.0000  +-0.005  [S17 p.165 Table 2-9-29; L = (n-1)P + 2E]
+PASS      rail S 1 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 2 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 3 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 4 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 5 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 6 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 7 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 8 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 9 thread depth h from the base   spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 10 thread depth h from the base  spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 11 thread depth h from the base  spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 12 thread depth h from the base  spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+PASS      rail S 13 thread depth h from the base  spec        24  got    24.0000  +-0.005  [S17 p.171 table (6) RGR-T; rail dimensions] Measured from below: rim in the rail base to the end of the hole.
+GAP       RGR rail_kg_m (body volume mm3 shown)   spec     15.15  got 1469866.3673           [S17 p.171 table (6)] DECLARED GAP: Mass not represented: roller tracks and internal reliefs are omitted. No cited density or mass match is claimed. Shown value is body volume, not this dimension.
+PASS      number of holes, counted on the page    spec        13  got         13           [S17 p.165] rail only: 13 mounting holes (L 780, P 60, E 30, standard E)
+76/76 passed, 1 declared gap (GAP rows: shown, not counted)

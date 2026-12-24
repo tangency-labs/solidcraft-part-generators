@@ -1,0 +1,186 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-23"
+commit = "feeee29a06eb32d3201153ba51d4dc9184f467d7"
+sources_hash = "sha256:55c9cf48271547b7dda3d82437a381b8c86ebd969e0071e9ff1e4fdc3ca06d2f"
+method = "Rendered the cited pp.2742, 2743, 2746 and 2747 and read every figure and table before opening the data. Compared data/, sides and left or right, and codes; drew the scaled cavity, diagonal, slot and boss values back over the isometrics. Ran the family's tests. No geometry was built in SolidCraft."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Thin brackets: foot holes 20 from the corner, upright holes 15, widths and pitches as printed, 5 thick."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "HBLSD6-P: from the left side face 20, 20, then 10 to the right face; both rows 15 from the corner."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "HBLSP6 was built with tabs placed by scaling. Only the tab height is printed; now refused, as HBLSP5 is on its page."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "HBLTH6 holes 10 from the face the isometric shows and 12 from the other, in both legs; the front view agrees. HBLTF6 and HBLTSW6 as printed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Large brackets: legs, thickness, widths, hole pitches and boss hole as printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Triangle brackets: 60, 5, 26, 15 and 45; counterbore floor 3.5, tabs 8 x 1, corner tabs to 3.5 past the face, end tabs 3."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "M5 both sides, 15 deep, for HBLTT6, HBLUF6, HBLTTW6 and HBLTFW6 only; no pitch printed, coarse is stated in not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Part tables as printed. The 100 g and 110 g of HBLDSW6 and HBLDSWT6 do not fit the drawn frame; no length reads differently."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Alteration and set tables as printed, HBLH6 included."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Scaled, never checked: cavity, diagonal, slot and boss lines drawn over each isometric fall on the printed figure."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Scaled, never checked: screw hole and counterbore diameters and the diagonal against the section and front view."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Scaled, never checked: the two diagonal lines drawn over the isometric fall on the figure. Its plain leg holes are as drawn."
+
+[[holes]]
+codes = 'HBLSSB?6(-SET|-SEU)?'
+holes = 2
+source = "S2"
+page = "2747"
+note = "one round hole in each leg"
+
+[[holes]]
+codes = 'HBLSD6-50(-SSU)?|HBLSDB?6(-SST|-SEP|-P)?'
+holes = 4
+source = "S2"
+page = "2747"
+note = "two round holes in each leg (alteration P only moves them)"
+
+[[holes]]
+codes = 'HBLST6(-SSP)?'
+holes = 6
+source = "S2"
+page = "2747"
+note = "three round holes in each leg"
+
+[[holes]]
+codes = 'HBLTH6'
+holes = 3
+source = "S1"
+page = "2742"
+note = "one screw hole in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTH6-C'
+holes = 3
+source = "S1"
+page = "2742"
+note = "one screw hole in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLTF6(-SEC)?'
+holes = 4
+source = "S1"
+page = "2742"
+note = "three screw holes, two in the long leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTF6-C'
+holes = 4
+source = "S1"
+page = "2742"
+note = "three screw holes, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLTSW6'
+holes = 5
+source = "S1"
+page = "2743"
+note = "two screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLDSWT?6'
+holes = 4
+source = "S1"
+page = "2743"
+note = "two counterbored screw holes in each leg; the access openings in the slanted wall belong to them"
+
+[[holes]]
+codes = 'NBLTT6|HBLTT6(-SEC)?|HBLUT6(-SET)?'
+holes = 7
+source = "S2"
+page = "2746"
+note = "three screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTT6-C'
+holes = 7
+source = "S2"
+page = "2746"
+note = "three screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLUF6(-SST)?'
+holes = 9
+source = "S2"
+page = "2746"
+note = "four screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLUF6-C'
+holes = 9
+source = "S2"
+page = "2746"
+note = "four screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLTTW6(-SEU)?'
+holes = 13
+source = "S2"
+page = "2746"
+note = "six screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTTW6-C'
+holes = 13
+source = "S2"
+page = "2746"
+note = "six screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"
+
+[[holes]]
+codes = 'HBLTFW6(-SEP)?'
+holes = 17
+source = "S2"
+page = "2746"
+note = "eight screw holes in each leg, plus the round slotted screw channel of diameter 4.2"
+
+[[holes]]
+codes = 'HBLTFW6-C'
+holes = 17
+source = "S2"
+page = "2746"
+note = "eight screw holes in each leg, plus the round slotted screw channel; the M5 cover taps at its two ends are the same bore"

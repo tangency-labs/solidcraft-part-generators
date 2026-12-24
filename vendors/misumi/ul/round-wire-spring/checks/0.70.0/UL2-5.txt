@@ -1,0 +1,16 @@
+== UL2-5
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.2540]
+PASS      lower end at z = 0                               spec         0  got     0.0000  +-0.05   [S1 2019 US p.2540]
+PASS      L free length                                    spec         5  got     5.0000  +-0.05   [S1 2019 US p.2540] nominal; the tolerance is not modeled
+PASS      D outside diameter (X)                           spec         2  got     2.0000  +-0.05   [S1 2019 US p.2540] over the outside of the coil
+PASS      D outside diameter (Y)                           spec         2  got     2.0000  +-0.05   [S1 2019 US p.2540] over the outside of the coil
+PASS      flat end faces                                   spec         2  got          2           [S1 2019 US p.2540]
+PASS      lower end in its place                           spec       yes  got        yes           [S1 2019 US p.2540] on the mean diameter D - d, turned by the derived turns
+PASS      lower end faces along the wire (right-hand)      spec       yes  got        yes           [S1 2019 US p.2540] hand is not printed; right-hand is drawn
+PASS      upper end in its place                           spec       yes  got        yes           [S1 2019 US p.2540] on the mean diameter D - d, turned by the derived turns
+PASS      upper end faces along the wire (right-hand)      spec       yes  got        yes           [S1 2019 US p.2540] hand is not printed; right-hand is drawn
+PASS      volume of the wire (d and the derived turns)     spec       yes  got        yes           [S1 2019 US p.2540] mm3, from 1.288 to 1.297; measured 1.2879833743421607
+GAP       closed ends                                      spec drawn on the page  got          -           [S1 2019 US p.2540] no dimension is printed for them; an open helix is drawn
+GAP       spring constant, load, deflection, solid length  spec   printed  got          -           [S1 2019 US p.2540] not geometry; never checked
+PASS      number of holes, counted on the page             spec         0  got          0           [S1 p.2540] coil spring of round wire
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

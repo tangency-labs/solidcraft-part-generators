@@ -1,0 +1,18 @@
+key,name,material
+HSCA-B,black,polyethylene
+HSCA-S,light gray,polyethylene
+HSCA-Y,yellow,polyethylene
+HSCA-R,red,polyethylene
+HSCAS-B,black,polyethylene
+HSCAS-S,light gray,polyethylene
+HSCL-B,black,low density polyethylene
+HSCL-S,light gray,low density polyethylene
+HSCLS-B,black,low density polyethylene
+HSCLS-S,light gray,low density polyethylene
+HSCB-S,light gray,"styrene elastomer, Shore A60"
+HSCV-B,black,PVC
+HSCV-S,light gray,PVC
+HSCJ-B,black,chloroprene rubber sponge
+HSCJ-R,vermilion,silicon rubber sponge
+HSCJF-B,black,chloroprene rubber sponge
+HSCJF-R,vermilion,silicon rubber sponge

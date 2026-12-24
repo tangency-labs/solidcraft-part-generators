@@ -1,6 +1,6 @@
 id = "misumi.hfc.end-cap"
 name = "MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)"
-version = "0.1.0"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFC5-4040-B"
@@ -61,8 +61,9 @@ color = { choices = ["B", "S"] }
 [guarantee]
 not_guaranteed = [
   "The press-in pins are (appearance, approximate). Their lengths are the printed dimensions above the plate; their diameters and places are scaled from the drawing, rounded down to 0.1 mm, and drawn as plain round pins (the flat pins of HFC30A5 and HFC60A5 too). The page says their shape and number may be changed.",
+  "The bores that the page draws with hidden lines in the pins of HFC5-2060, 4060, 404020 and 2550 and in the middle pin of HFCR5-2020 are not modeled, no size is printed for them: the pins are solid.",
   "HFC5-2020 pin lengths: the extension lines of the printed 5.3 end on the pin tip and the outer face, while the figure draws a 5.3 mm pin above the 2.5 mm plate. The shorter reading is built (corner pins 2.8 mm above the plate, center pin 2.4 mm, scaled) and never checked.",
-  "Left out because no size is printed: the rounds of the outer face edge, the shallow pocket and ribs on the pin side, the splits and barbs of the pins and the recesses around the pins of the angled caps.",
+  "Left out because no size is printed: the rounds of the outer face edge, the shallow pocket and ribs on the pin side, the splits and barbs of the pins, their tapers and narrowed tips (the pins are straight and end flat) and the recesses around the pins of the angled caps.",
   "(23.29) and (23.73), the heights of the angled caps, are printed reference dimensions. They fix where the two 20 mm arms meet (10 mm above the lower edge at the middle, drawn at that value) and are never checked, nor are the places of the slanted arm that follow from them.",
   "Color and material (polyamide) are stated in the part properties and never checked. The catalog prints no weight."
 ]

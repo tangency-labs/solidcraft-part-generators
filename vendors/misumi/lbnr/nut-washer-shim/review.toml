@@ -60,3 +60,24 @@ note = "Appearance: the drawings show the corner chamfer without a size; the sha
 id = 11
 verdict = "agree"
 note = "Appearance: the washer and shim drawings show square edges and print no edge size."
+
+[[holes]]
+codes = '(?:SLBNR|LBNR|KNTR|SKNTR).*'
+holes = 1
+source = "S1"
+page = "2429"
+note = "threaded bore"
+
+[[holes]]
+codes = 'S?PWF.*'
+holes = 1
+source = "S2"
+page = "2434"
+note = "one center bore"
+
+[[holes]]
+codes = 'CIMR[SB]?\d.*'
+holes = 1
+source = "S3"
+page = "2346"
+note = "one center bore"
