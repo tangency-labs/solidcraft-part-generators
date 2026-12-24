@@ -1,0 +1,451 @@
+format = "solidcraft-generator/2"
+id = "ronus-set-screw-roller"
+name = "MISUMI RONUS, ROEKUS and ROENUS rollers with set screw holes"
+license = "CC0-1.0"
+model = "ronus-set-screw-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RONUS", "RONUA", "RONGS", "RONGA", "RONHA", "RONSS", "RONSA", "RONTS", "ROEKUS", "ROEKUA", "ROEKGS", "ROEKGA", "ROEKHA", "ROENUS", "ROENUA", "ROENGA", "ROENHA"] }
+size = { type = "int", min = 1, max = 9999 }
+bore = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+lining = { type = "int", min = 1, max = 99 }
+alt = { type = "choice", values = ["UDC"] }
+loose_l = { type = "int", min = 1, max = 9999 }
+loose_t = { type = "int", min = 1, max = 99 }
+loose_alt = { type = "choice", values = ["UDC"] }
+other = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9-]" }
+run_a = { type = "int", min = 1, max = 9999999999 }
+run_b = { type = "int", min = 1, max = 9999999999 }
+
+[[template]]
+pattern = '{part_type}{size}\-{bore}\-{length_mm}[\-T{lining}][\-{alt}]'
+
+[[template]]    # the hyphen before T or UDC is missing: refused, with the code it stands for
+pattern = '{part_type}{size}\-{bore}\-{loose_l}[T{loose_t}][{loose_alt}]'
+
+[[template]]    # an alteration the page does not print: refused
+pattern = '{part_type}{size}\-{bore}\-{length_mm}[\-T{lining}]\-{other}'
+
+[[template]]    # a hyphen between the numbers is missing: refused, with the codes it can stand for
+pattern = '{part_type}{run_a}\-{run_b}[\-T{lining}][\-{alt}]'
+
+[rows."N-20-8-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-25-8-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-25-10-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-25-12-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-30-8-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-30-10-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-30-12-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-30-15-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-35-10-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-35-12-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-35-15-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-40-10-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-40-12-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-40-15-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-50-12-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."N-50-15-3"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-40-10-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-40-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-40-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-10-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-10-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-12-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-50-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-12-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-60-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-25-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-80-25-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-25-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-25-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-30-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."K-100-30-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-40-10-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-40-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-40-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-10-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-10-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-12-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-50-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-12-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-12-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-60-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-15-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-15-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-25-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-80-25-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-20-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-20-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-25-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-25-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-30-5"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"
+
+[rows."E-100-30-10"]
+source = "S1"
+page = "2019 US p.1154"
+status = "needs_review"
+note = "Printed D, d, T, B and M; core D - 2T; K rows have set screw holes at one end, N and E rows at both"

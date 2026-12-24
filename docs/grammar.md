@@ -297,6 +297,33 @@ code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`
 Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
 `misumi.rols.roller`.
 
+## misumi.rousp.press-fit-roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ROUSP, ROUAP (urethane), ROMAP (foam urethane), ROSAP (chloroprene rubber sponge) | p.1155 type table |
+| D, d | the 20 printed pairs, D 20 to 50; ROSAP only D 25, 30 and 50 | p.1155 size table |
+| L | the printed list for D, 15 to 50 | p.1155 size table |
+| alteration | MC (not with ROSAP) or UDC (ROUSP and ROUAP) | p.1155 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list), two alterations in one code.
+
+## misumi.ronus.set-screw-roller
+
+`{type}{D}-{d}-{L}[-T{T}][-{alteration}]`, for example `RONSS20-8-30`, `ROEKUA50-15-80-T10` or `ROEKUS50-15-80-T10-UDC`. Source: MISUMI FA catalog 2019 US, p.1154.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | holes at both ends, lining 3 mm: RONUS, RONUA, RONGS, RONGA, RONHA, RONSS, RONSA, RONTS; T selectable, holes at one end: ROEKUS, ROEKUA, ROEKGS, ROEKGA, ROEKHA; at both ends: ROENUS, ROENUA, ROENGA, ROENHA | p.1154 type table |
+| D, d | the printed pairs: 16 with D 20 to 50, or 15 with D 40 to 100 where T is selectable | p.1154 size tables |
+| L | the length of the lining: the printed list for D, 15 to 100; or 10 mm steps, 30 to 50 (D 40) or 30 to 100 | p.1154 size tables |
+| T | 5 (D 40) or 5 and 10; required for the types with selectable T, refused for the others | p.1154 |
+| alteration | UDC, with RONUS, RONUA, ROEKUS, ROEKUA, ROENUS and ROENUA | p.1154 |
+
+Refused: any D, d, L or T the page does not print (the refusal names the printed list), a missing T (the refusal names the codes with it).
+
 ## misumi.aroe.aluminum-roller
 
 `{type}{D}-{L}-{d}-B{B}-P{P}`, for example `AROE30-100-24-B6-P22`. Source: MISUMI FA catalog 2019 US, p.1156.
@@ -311,19 +338,6 @@ Refused: any D, d or L the page does not print (the refusal names the printed li
 | P | whole mm, 15 to 53 and at most d - 2: the bore between the seats | p.1156 size table |
 
 Refused: any value outside its printed range or limit; a code without the letters B and P (the refusal names the code with them).
-
-## misumi.rousp.press-fit-roller
-
-`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROUSP20-8-30` or `ROUSP20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, p.1155.
-
-| Field | Allowed values | Source |
-| --- | --- | --- |
-| type | ROUSP, ROUAP (urethane), ROMAP (foam urethane), ROSAP (chloroprene rubber sponge) | p.1155 type table |
-| D, d | the 20 printed pairs, D 20 to 50; ROSAP only D 25, 30 and 50 | p.1155 size table |
-| L | the printed list for D, 15 to 50 | p.1155 size table |
-| alteration | MC (not with ROSAP) or UDC (ROUSP and ROUAP) | p.1155 |
-
-Refused: any D, d or L the page does not print (the refusal names the printed list), two alterations in one code.
 
 ## misumi.funt.fine-u-nut
 

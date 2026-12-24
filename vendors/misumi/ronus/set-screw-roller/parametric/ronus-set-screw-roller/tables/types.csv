@@ -1,0 +1,18 @@
+key,group,prefix,ends,core,surface,hardness,page
+RONUS,fixed,N,2,304 stainless steel,"urethane lining, natural color",Shore A90,1154
+RONUA,fixed,N,2,aluminum alloy,"urethane lining, natural color",Shore A90,1154
+RONGS,fixed,N,2,304 stainless steel,"urethane lining, natural color",Shore A70,1154
+RONGA,fixed,N,2,aluminum alloy,"urethane lining, natural color",Shore A70,1154
+RONHA,fixed,N,2,aluminum alloy,"urethane lining, natural color",Shore A50,1154
+RONSS,fixed,N,2,304 stainless steel,silicone rubber lining,Shore A70,1154
+RONSA,fixed,N,2,aluminum alloy,silicone rubber lining,Shore A70,1154
+RONTS,fixed,N,2,304 stainless steel,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,1154
+ROEKUS,thick,K,1,304 stainless steel,"urethane lining, natural color",Shore A90,1154
+ROEKUA,thick,K,1,aluminum alloy,"urethane lining, natural color",Shore A90,1154
+ROEKGS,thick,K,1,304 stainless steel,"urethane lining, natural color",Shore A70,1154
+ROEKGA,thick,K,1,aluminum alloy,"urethane lining, natural color",Shore A70,1154
+ROEKHA,thick,K,1,aluminum alloy,"urethane lining, natural color",Shore A50,1154
+ROENUS,thick,E,2,304 stainless steel,"urethane lining, natural color",Shore A90,1154
+ROENUA,thick,E,2,aluminum alloy,"urethane lining, natural color",Shore A90,1154
+ROENGA,thick,E,2,aluminum alloy,"urethane lining, natural color",Shore A70,1154
+ROENHA,thick,E,2,aluminum alloy,"urethane lining, natural color",Shore A50,1154
