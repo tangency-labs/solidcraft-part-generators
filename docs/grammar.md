@@ -1530,3 +1530,16 @@ Refused: every other number. `ANI-80` is answered with `ANI-080`.
 | specification, side holes | 230 to 233, 320 to 323 (three holes); 240 to 243, 311 to 314, 540 to 543 (four holes) | pp.1928 and 1930 tables |
 
 Refused: every other number.
+
+## misumi.anl.nc-block
+
+`ANL-{specification}`, for example `ANL-104`. Source: MISUMI FA catalog 2019 US, pp.1924 to 1926.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANL | p.1924 |
+| specification, holes through the short leg | 060 to 063, 100 to 103 (three holes); 066, 067, 106, 107 (four holes) | pp.1924 and 1925 tables |
+| specification, one hole under the upright leg | 064, 065, 104, 105, 211, 212, 311, 312, 364, 365, 404, 405 | p.1926 table |
+
+Refused: 215 to 218, 225 to 228, 221, 222, 366, 367, 406, 407, 411 and 412, which are printed without a size the solid needs (the refusal names it), and every
+number the pages do not print.

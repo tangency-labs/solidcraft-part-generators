@@ -1,0 +1,38 @@
+# One configuration row per specification number, against data/specs.csv and the series, form, selection and dowel tables.
+
+[[rows]]
+designs = ["anl-nc-block"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ANL-{spec}"]
+[rows.join.band]
+data = "series.csv"
+key = "{key}"
+find = "{series}"
+[rows.join.shape]
+data = "forms.csv"
+key = "{key}"
+find = "{form}"
+[rows.join.chosen]
+data = "selection.csv"
+key = "{key}"
+find = "{selection}"
+[rows.join.pin]
+data = "dowels.csv"
+key = "{key}"
+find = "{dowel}"
+[rows.values]
+height_a = "A"
+toe_x = "shape.toe"
+far_x = "band.far_x"
+leg_z = "band.leg_height"
+width_w = "band.width"
+under_z = "band.under_depth"
+sel_d = "chosen.diameter"
+dowel_d = "pin.nominal + mid(pin.lower, pin.upper)"
+"suppress:SelectionToe" = "form != 'through4'"
+"suppress:SelectionUnder" = "form != 'tapped4'"
+"suppress:TapM10Near" = "selection != 'M10'"
+"suppress:TapM10Under" = "selection != 'M10' or form != 'tapped4'"
+"suppress:TapM8Near" = "selection != 'M8'"
+"suppress:TapM8Under" = "selection != 'M8' or form != 'tapped4'"

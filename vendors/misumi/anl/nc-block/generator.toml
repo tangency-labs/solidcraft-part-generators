@@ -1,0 +1,41 @@
+id = "misumi.anl.nc-block"
+name = "MISUMI L-shaped NC blocks (ANL)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ANL-104"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["NC block", "L-shaped NC block", "Locator block", "ANL"]
+keywords = ["nc block", "l block", "locator block", "tooling block", "fixture", "naams", "dowel block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "anl-nc-block"
+generator  = "anl-nc-block"
+pattern    = '^(?P<type>ANL)-?(?P<spec>[0-9]{3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ANL-104", "ANL-066"]
+negative_examples = ["ANL-66", "ANI-080", "ANL-1040"]
+
+[inputs]
+part_type = { choices = ["ANL"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the dowel holes (8F7 +0.013 to +0.028, 6F7 +0.010 to +0.022) leave out the nominal size, so every dowel hole is drawn at the middle of its limits.",
+  "The threads are cosmetic, on a tap drill of 8.5 mm (M10) or 6.8 mm (M8). The pages print the thread and its pitch, not the tap drill.",
+  "Four tapped holes (p.1926): the hole under the upright leg ends at the printed thread depth with a flat floor. The page draws a longer tap drill and a drill point without a size.",
+  "Four tapped holes (p.1926): the last hole is printed 15.00 on the dimension line after 30.000. It is read as 15.00 beyond the 30.000 hole, 45 from the first dowel hole, where the drawing shows it.",
+  "ANL-066, ANL-067, ANL-106 and ANL-107: the 25 series block of p.1925 is printed with diameter 9 through holes, twice, where the other 25 series blocks have diameter 11. It is made as printed.",
+  "The inner corner is drawn sharp. Hole chamfers, edge breaks and the part number marking are not dimensioned and not drawn.",
+  "The general tolerances, surface roughness, material and coating are stated as printed or left out and never checked. The pages print no weight.",
+  "Not made: the 20 series with three holes (ANL-215 to ANL-218, ANL-225 to ANL-228: the depth of a dowel hole under the upright leg is not printed) and with four through holes (ANL-221, 222, 366, 367, 406, 407, 411, 412: the height of the short leg is not printed)."
+]
