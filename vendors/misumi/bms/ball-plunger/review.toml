@@ -67,25 +67,28 @@ verdict = "agree"
 note = "M2 less 0.5 is a calculation from the printed thread, listed as approximate."
 
 [[holes]]
-codes = "(BMS|BSM|BSZF|BSX|NBSS|NBSM|NBSZ|NBSX|BMPJ|BMSJ|BPK)[0-9]+"
-holes = 0
+codes = '(BMS|BSM|BSZF|BSX|NBSS|NBSM|NBSZ|NBSX|BMPJ|BMSJ|BPK)[0-9]+'
+holes = 1
+not_modeled = 1
 source = "S1"
 page = "1748-1749"
-note = "the body bore for ball and spring that the page shows is not modeled (no printed size); the rear hex socket is not a hole"
+note = "the body bore for ball and spring; not modeled: that bore (no printed size); the rear hex socket is not a hole"
 
 [[holes]]
-codes = "(BSMN|BSZN|BNMN|BNZN)[0-9]+"
-holes = 0
+codes = '(BSMN|BSZN|BNMN|BNZN)[0-9]+'
+holes = 1
+not_modeled = 1
 source = "S1"
 page = "1749"
-note = "the body bore for ball and spring that the page shows is not modeled (no printed size); the rear screwdriver slot is not a hole"
+note = "the body bore for ball and spring; not modeled: that bore (no printed size); the rear screwdriver slot is not a hole"
 
 [[holes]]
-codes = "(BPRM|BPRJ)[0-9]+"
-holes = 1
+codes = '(BPRM|BPRJ)[0-9]+'
+holes = 2
+not_modeled = 1
 source = "S1"
 page = "1748"
-note = "the h hole below the rear socket; the spring bore and the sub-ball cup with its small hole are not modeled (no printed size)"
+note = "the h hole below the rear socket with the spring bore it runs into (one hole), and the small hole through the floor of the sub-ball cup; not modeled: the cup hole (the cup has no printed size; neither has the spring bore, of which only the h hole is drawn)"
 
 [[holes]]
 codes = "(BPCF|NPCF)[0-9]+"
