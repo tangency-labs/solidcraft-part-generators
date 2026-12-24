@@ -63,7 +63,8 @@ note = "e of tip B = P/2/tan(A/2) + R - R/sin(A/2); the nose meets the taper tan
 
 [[holes]]
 codes = '(R-|D-|T)?SLA[NT][AD].*|(R-|D-|T)?SA[NT][AD].*'
-holes = 0
+holes = 2
+not_modeled = 2
 source = "S1"
 page = "1650-1651"
-note = "the conical center holes at both ends, drawn without a straight wall and without a size, are not modeled"
+note = "the conical center holes at both ends, drawn in every figure without a straight wall and without a size; not modeled: both center holes"
