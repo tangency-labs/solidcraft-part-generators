@@ -40,7 +40,7 @@ fn check_shape(rest, number) {
     for c in all { if !allowed.contains(c) { good = false; } }
     if !good { refuse("invalid", "`" + number + "` is not a MISUMI return guide ordering code"); }
 }
-fn describe(size) {
+fn summary(size) {
     let desc = "MISUMI RNG" + size + " return guide for double speed chain extrusions, two threads ";
     desc += table("threads", size, "thread") + ", 2019 US catalog p.1522.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
@@ -66,7 +66,7 @@ fn resolve(fields) {
         let text = number + ": the bracket set is not modeled; the guide alone is RNG";
         refuse("not_modelled", text + size + " " + page());
     }
-    let props = #{ part_number: number, material: "ultra high molecular weight polyethylene", description: describe(size) };
+    let props = #{ part_number: number, material: "ultra high molecular weight polyethylene", description: summary(size) };
     #{ configuration: size, parameters: #{ part_type: typ, size_code: size }, properties: props }
 }
 

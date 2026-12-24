@@ -150,7 +150,7 @@ fn values_of(typ, got) {
     #{ part_type: typ, no_code: got.size, hole_code: got.holes, l_code: got.long, bar_l: parse_int(got.long),
        hole_mode: table("machining", got.holes, "mode"), hole_n: count, first_x: table("lengths", got.long, "X"), pitch_y: table("lengths", got.long, "Y") }
 }
-fn describe(got) {
+fn summary(got) {
     let desc = "MISUMI " + got.code + " steel chain guide for chain No." + got.size;
     desc += ", " + table("machining", got.holes, "meaning") + ", 2019 US catalog p.1534.";
     desc + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
@@ -161,7 +161,7 @@ fn resolve(fields) {
     check_shape(rest, typ + rest);
     let got = reading(typ, rest);
     if got.wrong != () { refuse_reading(typ, rest, got); }
-    let props = #{ part_number: got.code, material: "1045 carbon steel or equivalent, hard chrome plating", description: describe(got) };
+    let props = #{ part_number: got.code, material: "1045 carbon steel or equivalent, hard chrome plating", description: summary(got) };
     #{ configuration: got.size, parameters: values_of(typ, got), properties: props }
 }
 
