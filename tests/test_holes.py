@@ -38,6 +38,7 @@ NOT_MODELED_AT_MOST = {
     "misumi.hnt.nut": 5,
     "misumi.hok.knurled-knob": 7,
     "misumi.jpflat.locating-pin": 3,
+    "misumi.jpn.locating-pin": 3,
     "misumi.jpqs.locating-pin": 2,
     "misumi.lhbb.bushing-block": 3,
     "misumi.mpra.pillow-block": 4,
@@ -46,6 +47,7 @@ NOT_MODELED_AT_MOST = {
     "misumi.pcwn.clamp-plate": 2,
     "misumi.slan.shouldered-pin": 2,
     "misumi.unka.universal-joint": 1,
+    "misumi.wgh.work-guide": 2,
     "skf.ge.radial-bearing": 4,
 }
 # generators without a count, by name: none is left, and none may come back
