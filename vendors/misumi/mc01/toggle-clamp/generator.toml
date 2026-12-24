@@ -55,6 +55,10 @@ params     = { part_type = "{type}", no_code = "{no}" }
 examples          = ["MC04-1LS", "MC04-4LS"]
 negative_examples = ["MC04-1", "MC04-5LS"]
 
+[inputs]
+part_type = { choices = ["MC01", "MC01H", "MC04"] }
+no_code = { choices = ["1", "S1", "2", "S2", "2B", "3", "S3", "4", "S4", "10", "6", "S6", "7", "S7", "8", "S8", "9"] }
+
 [guarantee]
 not_guaranteed = [
   "The pivot holes of the side plates, uprights and arm are not drawn.",
