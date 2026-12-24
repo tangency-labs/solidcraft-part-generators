@@ -235,7 +235,7 @@ class Check(unittest.TestCase):
                 face['centroid'][2] = top - face['centroid'][2]
                 if 'plane_normal' in face:
                     face['plane_normal'][2] *= -1
-            self.assertIn('strip at the tooth tips T1, in the middle', failed(code, (measurement, faces, edges, threads)))
+            self.assertIn('shoulder T1 - h over the back, +Y side', failed(code, (measurement, faces, edges, threads)))      # the back and the strip only change places
 
 
 class Threads(unittest.TestCase):

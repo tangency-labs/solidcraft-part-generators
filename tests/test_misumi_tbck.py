@@ -144,6 +144,8 @@ def built(code, **change):
         faces[body].append(wall(base, value(p['diameter'], n) / 2, 2))
         edges[body] += [circle((base[0], base[1], z), value(p['diameter'], n) / 2, 2) for z in ends[body]]
     for p in (c['params'] for c in RECIPE if c['command'] == 'solid.thread' and c['params']['name'] not in off):
+        if 'Tap' + p['name'].split('No')[1] not in axes:
+            continue                                                            # its hole is off
         x, y, _ = axes['Tap' + p['name'].split('No')[1]]
         threads.append({'designation': p['designation'], 'axis': [0.0, 0.0, 1.0], 'axis_point': [x, y, 0.0], 'start': 0.0, 'end': value(p['length'], n)})
     bodies = [{'name': 'Rack', 'closed': True, 'bbox': {'min': rack, 'max': [top[0], top[1], strip[2]]}},
@@ -210,7 +212,7 @@ class Check(unittest.TestCase):
                 self.assertNotEqual(failed(part.code, part=wrong), [], (a, b))
 
     def test_a_plate_turned_upside_down_fails(self):
-        for body, wanted in (('Rack', 'Rack: strip at the tooth tips T1, in the middle'), ('SupportPlate', 'SupportPlate: channel floor T3 deep, in the middle')):
+        for body, wanted in (('Rack', 'Rack: shoulder T1 - h over the back, +Y side'), ('SupportPlate', 'SupportPlate: channel floor T3 deep, in the middle')):
             for code in CODES:
                 measurement, faces, edges, threads = built(code)
                 box = next(b['bbox'] for b in measurement['bodies'] if b['name'] == body)

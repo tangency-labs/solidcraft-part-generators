@@ -39,6 +39,8 @@ def rings(edges, x, y):
         points = [edge.get(k) for k in ("start", "mid", "end")]
         if not all(isinstance(p, (list, tuple)) and len(p) == 3 for p in points) or math.dist(points[0], points[1]) < TOL:
             continue
+        if math.dist(points[0], points[2]) < TOL and math.hypot((points[0][0] + points[1][0]) / 2 - x, (points[0][1] + points[1][1]) / 2 - y) > TOL:
+            continue            # a full circle gives two points only: they are as far from other axes too, so its center decides
         radii = [math.hypot(p[0] - x, p[1] - y) for p in points]
         if max(radii) - min(radii) < TOL and all(near(p[2], points[0][2]) for p in points):
             out.setdefault(round(2 * radii[0], 3), set()).add(round(points[0][2], 3) + 0.0)

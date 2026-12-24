@@ -77,8 +77,8 @@ def evaluate(part, measurement, faces, edges, threads=()):
     rows.num("M2 end at x = 0", 0, lo[0], TOL, src)
     rows.num("L overall length", part.L, hi[0], TOL, src)
     found = rings(edges)
-    want = {part.M2: {0, seat}, part.M1: set()}
-    want[part.M1] = want[part.M1] | want.get(part.M1, set()) | {right, part.L}
+    want = {part.M2: {0, seat}}
+    want[part.M1] = want.get(part.M1, set()) | {right, part.L}      # M1 and M2 can be the same size
     for size, stops in want.items():
         rows.eq(f"M{size:g} diameter: ends of the threaded sections", places(*sorted(stops)), found.get(round(size, 3)), src)
     collar = [(d, xs) for d, xs in found.items() if xs == places(seat, hexagon)]
