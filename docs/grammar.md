@@ -283,6 +283,20 @@ cell for the material. The spacers for the outer ring are `misumi.clbs.bearing-s
 Refused: any D, d or L the page does not print (the refusal names the printed list or range, and the code of the type that has the length), two alterations in one
 code. The rollers that always have tapped holes are `misumi.rolsn.tapped-roller`.
 
+## misumi.rolsn.tapped-roller
+
+`{type}{D}-{d}-{L}[-{alteration}]`, for example `ROLAN30-8-30` or `ROUSN50-12-50-UDC`. Source: MISUMI FA catalog 2019 US, p.1144.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | straight: ROLSN, ROLAN, ROUSN, ROUAN, ROGSN, ROGAN, ROHSN, ROHAN; crowned: ROCSN, ROCAN, ROCUSN, ROCUAN | p.1144 type table |
+| D, d | the 29 printed pairs, D 20 to 80 | p.1144 size table |
+| L | the printed list for D, 15 to 100 | p.1144 size table |
+| alteration | UDC, with ROUSN, ROUAN, ROCUSN and ROCUAN | p.1144 |
+
+Refused: any D, d or L the page does not print (the refusal names the printed list), and MC, because these rollers already have the tapped holes. The rollers without them are
+`misumi.rols.roller`.
+
 ## misumi.funt.fine-u-nut
 
 `{type}{M}`, for example `FUNT10`. Source: MISUMI FA catalog 2019 US, p.1061.
