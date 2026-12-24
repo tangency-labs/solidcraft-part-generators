@@ -1,0 +1,28 @@
+# Row names are the printed B of the hex pins, and for the round ones the printed D: F without and W with wrench flats.
+[[rows]]
+designs = ["jprm-hex"]
+data = "hex.csv"
+key = "{key}"
+[rows.join.under]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+hex_b = "B"
+tap_d = "under.drill"
+tap_l = "l"
+
+[[rows]]
+designs = ["jprm-round"]
+match = '[FW](?P<size>[0-9]+)'
+data = "round.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.under]
+data = "tap-drills.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+outer_d = "D"
+tap_d = "under.drill"
+tap_l = "l"

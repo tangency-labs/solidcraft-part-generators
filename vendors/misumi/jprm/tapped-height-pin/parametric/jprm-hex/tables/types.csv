@@ -1,0 +1,4 @@
+key,shape,material,surface,hardness
+JPRM,hex,4137 alloy steel,none printed,"treated, 46 to 50 HRC min."
+BJPRM,hex,4137 alloy steel,black oxide,"treated, 46 to 50 HRC min."
+HJPRM,hex,4137 alloy steel,hard chrome plating,"treated, 46 to 50 HRC min.; plating 750 HV min."

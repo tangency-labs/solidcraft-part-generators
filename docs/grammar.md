@@ -1582,3 +1582,18 @@ which are not modeled.
 | CC | back chamfer 0.3 instead of 0.1; D 1.5 or more, not for the selectable types | p.1617 alterations |
 
 Refused: any other value (the refusal names the list or the range that applies), and the printed alteration GDC, which is not modeled.
+
+## misumi.jprm.tapped-height-pin
+
+`{type}{B or D}-{L}`, or `{type}{D}-{L}-W{W}` with wrench flats, for example `JPRM8-20.00`, `JPHUF6-20.00` or `BJPHUW10-17.00-W8`. Source: MISUMI
+FA catalog 2019 US, p.1640.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | hex JPRM, BJPRM, HJPRM; round JPHUF, BJPHUF, HJPHUF; with wrench flats JPHUW, BJPHUW, HJPHUW | p.1640 type tables |
+| B (hex) | 8, 10, 13, 17, 19 | p.1640 |
+| D (round) | 6, 8, 10, 12, 16, 20; with wrench flats 10, 12, 16, 20 | p.1640 |
+| L | 0.01 mm steps; hex B 8 and 10: 16 to 50 mm, larger ones 22 to 50 mm; round D 6: 12 to 30, D 8: 16 to 30, D 10 and 12: 16 to 50, D 16 and 20: 22 to 50 mm | p.1640 |
+| W | 1 mm steps; D 10: 8 to 9, D 12: 8 to 11, D 16: 11 to 15, D 20: 11 to 19 mm | p.1640 |
+
+Refused: any other B, D, L or W (the refusal names the printed list or range), a W on a type without flats and JPHUW without a W.
