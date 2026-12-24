@@ -1,0 +1,16 @@
+key,outer_d,inner_d,l_min,l_max,groove_w,groove_t,oil_hole_d,source,page,status
+3,7,4,5,50,1.5,0.3,1,S1,384,published
+4,8,5,5,50,1.5,0.3,1,S1,384,published
+5,10,6,5,50,2.5,0.5,2,S1,384,published
+6,12,7,5,50,2.5,0.5,2,S1,384,published
+8,15,9,5,50,2.5,0.5,2,S1,384,published
+10,19,11,10,100,5,1,3,S1,384,published
+12,21,13,10,100,5,1,3,S1,384,published
+13,23,14,10,100,5,1,3,S1,384,published
+16,28,17,10,100,5,1,3,S1,384,published
+20,32,22,10,100,5,1,3,S1,384,published
+25,40,27,10,100,5,1,3,S1,384,published
+30,45,32,10,150,5,1,3,S1,384,published
+35,52,37,10,150,5,1,3,S1,384,published
+40,60,42,10,150,5,1,3,S1,384,published
+50,80,52,10,150,5,1,3,S1,384,published

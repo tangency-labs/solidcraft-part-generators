@@ -1,0 +1,198 @@
+format = "solidcraft-generator/2"
+id = "lbs-bushing-spacer"
+name = "MISUMI LBS and LBSA linear bushing spacers"
+license = "CC0-1.0"
+model = "lbs-bushing-spacer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LBSA", "LBS"] }
+number = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{number}\-{length_code}[\-{alt}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."3-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."4-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."5-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."6-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."8-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."10-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."12-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."13-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."16-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."20-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."25-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."30-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."35-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."40-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"
+
+[rows."50-MC"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D and d with their limits, and A, B and d1 of the oil groove; L comes from the code"

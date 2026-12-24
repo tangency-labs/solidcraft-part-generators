@@ -1,0 +1,50 @@
+id = "misumi.jzb.resin-bushing"
+name = "MISUMI oil-free bushings, polyacetal resin (JZB straight and JZF with shoulder)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JZF12-15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Oil-free bushing", "Resin bushing", "Plain bearing", "Shouldered bushing"]
+keywords = ["bushing", "oil-free", "polyacetal", "pom", "plain bearing", "flanged bushing", "sleeve bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "straight"
+generator  = "jzb-straight"
+pattern    = '^(?P<type>JZB)(?P<d>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["JZB10-12", "JZB50-50"]
+negative_examples = ["JZB12", "JZF12-15", "TFZB12-15"]
+
+[[declares.matches]]
+id         = "shoulder"
+generator  = "jzb-shoulder"
+pattern    = '^(?P<type>JZF)(?P<d>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", d_code = "{d}", length_code = "{length}" }
+examples          = ["JZF12-15", "JZF6-3"]
+negative_examples = ["JZF12", "JZB12-15", "TFZF12-15"]
+
+[inputs]
+part_type = { choices = ["JZB", "JZF"] }
+d_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "16", "18", "20", "22", "25", "30", "35", "40", "50"] }
+length_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "20", "25", "30", "40", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of d and D leave out the nominal values, so both are drawn at the middle of their limits. The limits of d hold after the bushing is pressed into a ring gauge; the page prints no bore for the loose bushing, which is larger. D is the diameter before press-fit.",
+  "L and the shoulder thickness T are drawn at their nominal values, the upper ends of their limits (L 0/-0.3 up to 10 mm, 0/-0.5 from 12 mm; T 0/-0.1 up to d 18, 0/-0.15 from d 20).",
+  "From d 12 the page prints b, the edge of the bore at the first end, as a round (R0.4, R0.6, R0.8). It is drawn as a flat chamfer with the same legs. The far end of JZF is drawn round on the page, with a longer than c; it is modeled as a cone a long and c deep.",
+  "JZB22-25 is refused: the L column of the page leaves it out and the Available Types table marks it.",
+  "Material and allowable temperature are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
+]

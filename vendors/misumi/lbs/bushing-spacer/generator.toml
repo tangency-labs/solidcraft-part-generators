@@ -1,0 +1,50 @@
+id = "misumi.lbs.bushing-spacer"
+name = "MISUMI spacers for linear bushings (LBS and LBSA, with the oil groove alteration MC)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LBSA12-55-MC"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear bushing spacer", "Spacer sleeve", "Distance sleeve"]
+keywords = ["spacer", "linear bushing", "sleeve", "collar", "oil groove", "housing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bushing-spacer"
+generator  = "lbs-bushing-spacer"
+pattern    = '^(?P<type>LBSA?)(?P<number>\d{1,2})-(?P<length>\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", number = "{number}", length_code = "{length}" }
+examples          = ["LBSA12-55", "LBS50-150"]
+negative_examples = ["LBSA12", "CLBS19-25.4", "LCSR12-5"]
+
+[[declares.matches]]
+id         = "bushing-spacer-oil-groove"
+generator  = "lbs-bushing-spacer"
+pattern    = '^(?P<type>LBSA?)(?P<number>\d{1,2})-(?P<length>\d{1,3})-(?P<alt>MC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", number = "{number}", length_code = "{length}", alt = "{alt}" }
+examples          = ["LBSA12-55-MC"]
+negative_examples = ["LBSA12-55", "LBSA12-55-LC"]
+
+[inputs]
+part_type = { choices = ["LBS", "LBSA"] }
+number = { choices = ["3", "4", "5", "6", "8", "10", "12", "13", "16", "20", "25", "30", "35", "40", "50"] }
+length = { min = 5, max = 150 }
+alt = { choices = ["MC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of L (-0.1/-0.2) and of the outside diameter (D -0.1/-0.3) leave out the nominal value, so both are drawn at the middle of their limits: L - 0.15 and D - 0.2 mm. The bore is drawn at its nominal diameter, the lower end of d +0.3/0. A real part may lie anywhere inside the limits.",
+  "MC: the depth B is taken from the outside of the drawn sleeve. The page prints no tolerance for the groove and its two holes. Which way the holes point is free on a round part; they lie on the Z axis here, as in the drawing's section.",
+  "Edges are drawn sharp, as on the page. Surface roughness, material and surface treatment are stated as printed or left out and are never checked. No weight is printed, so there is no mass check.",
+  "The catalog says these spacers are not compatible with its compact linear bushings (p.376). The part does not check what it is used with."
+]

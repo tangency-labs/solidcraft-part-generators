@@ -1,0 +1,10 @@
+# Every configuration row holds the printed row of its d (p.463). d and D are drawn at the middle of their printed limits.
+# For JZB the reader gives a (`lead`) with each code, because nine codes differ from their row.
+[[rows]]
+designs = ["jzb-straight", "jzb-shoulder"]
+data = "sizes.csv"
+key = "{key}"
+same = true
+[rows.values]
+inner_drawn = 'inner_d + (inner_upper + inner_lower) / 2'
+outer_drawn = 'outer_d + (outer_upper + outer_lower) / 2'

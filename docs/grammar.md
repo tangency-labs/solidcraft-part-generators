@@ -1689,3 +1689,94 @@ that lacks a hyphen or has its alterations in another order is answered with the
 | VKC | bore tolerance H7: D 6-40, V 3 or more, L to 40 and to V x 4 (V under 5) or V x 3, D-V at least 3 to 6 by D | p.2325 |
 
 The other page's spelling of a code and a missing hyphen are refused with the code they stand for.
+## misumi.lcsr.flange-spacer
+
+`{type}{nominal}-{T}`, for example `LCSR12-5`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LCSR (round flange), LCSS (square flange), LCSC (compact flange) | p.384 type table |
+| nominal | 6, 8, 10, 12, 13, 16, 20, 25, 30 | p.384 table |
+| T | 1, 3, 5 | p.384 table |
+
+Refused: any other nominal or T (the refusal names the printed list), and a code without T, which is answered with the three codes there are.
+
+## misumi.lbs.bushing-spacer
+
+`{type}{No.}-{L}[-{alteration}]`, for example `LBSA12-55` or `LBSA12-55-MC`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LBS (carbon steel, black oxide), LBSA (aluminum alloy) | p.384 type table |
+| No. | 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50 | p.384 table |
+| L | whole mm: 5 to 50 for No. 3 to 8, 10 to 100 for No. 10 to 25, 10 to 150 for No. 30 to 50 | p.384 table |
+| alteration | MC (oil groove) | p.384 Part Number Alterations |
+
+Refused: any other No., L or alteration, each with the printed list or range.
+
+## misumi.lmst.fixing-plate
+
+`LMST{dr}`, for example `LMST16`. Source: MISUMI FA catalog 2019 US, p.384.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| dr | 5, 6, 8, 10, 12, 13, 16, 20, 25, 30 | p.384 table |
+
+Refused: any other dr, with the printed list.
+
+## misumi.tfzb.ptfe-bushing
+
+`{type}{d}-{L}`, for example `TFZF12-15`. Source: MISUMI FA catalog 2019 US, p.464.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | TFZB (straight), TFZF (with shoulder) | p.464 |
+| d | 3, 4, 5, 6, 8, 10, 12, 16, 20 | p.464 table |
+| L | the two to four lengths printed for the bore, from 3 to 30 mm | p.464 table and Available Types |
+
+Refused: any other d or L (the refusal names the printed list), and a code without L, which is answered with the lengths of its bore.
+
+## misumi.jzb.resin-bushing
+
+`{type}{d}-{L}`, for example `JZF12-15`. Source: MISUMI FA catalog 2019 US, p.463.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JZB (straight), JZF (with shoulder) | p.463 |
+| d | 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50 | p.463 table |
+| L | the two to six lengths printed for the type and bore, from 3 to 50 mm | p.463 table and Available Types |
+
+Refused: any other d or L (the refusal names the printed list, and the other type where that one has the length), a code without L, and JZB22-25,
+which the L column leaves out and the Available Types table marks.
+
+## misumi.jzw.resin-washer
+
+`JZW{No.}`, for example `JZW10`. Source: MISUMI FA catalog 2019 US, p.465.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 8, 10, 12, 17, 21, 23 | p.465 table |
+
+Refused: any other number; the refusal names the printed list.
+
+## misumi.jfma.flanged-bushing
+
+`{type}{d}`, for example `JFRA10`. Source: MISUMI FA catalog 2019 US, p.465.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JFMA (round flange), JFRA (compact flange) | p.465 |
+| d | 6, 8, 10, 12, 16 | p.465 table |
+
+Refused: any other d; the refusal names the printed list.
+
+## misumi.jiglx.centering-tool
+
+`JIGLX{series}-{D}`, for example `JIGLX20-20`. Source: MISUMI FA catalog 2019 US, pp.528, 532, 536 and 540.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 20, 26, 30, 45 | one page each |
+| D | 20 and 30 (series 20 and 26); 30, 36 and 38.1 (series 30); 30, 36 and 50 (series 45) | the table of the series |
+
+Refused: any other series or D (the refusal names the printed list), and a code without D.

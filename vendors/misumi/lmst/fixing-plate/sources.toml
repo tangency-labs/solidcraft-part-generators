@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d9c215b5fffe271d158e467620184b579672ac38eb48c6e5e37e77da954a8b5e"
+catalogue = "MISUMI FA catalog 2019 US: Flanged Linear Bushing, Height Adjusting Spacers / Spacers / Fixing Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0384.pdf"
+pages = "384 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "D1, W, H, B, t, d, P and h of the sizes dr 5 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table beside the fixing plates"
+status = "published"
+note = "data/sizes.csv; the W, B, t, d, P and mass cells are merged over several rows. H and h start at the axis of the bushing, B is the length of the side edge."
+
+[[dimension]]
+id = 2
+item = "Chamfer C1 on the two corners away from the bushing"
+value = "1"
+source = ["S1"]
+source_text = "drawing label"
+page = "384 front view, 2-C1"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Limits: D1 0/-0.1, t +-0.05"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "384 front view and section"
+status = "labelled"
+note = "data/drawing.csv; both are drawn at the nominal value."
+
+[[dimension]]
+id = 4
+item = "Reference dimensions D, F and G, and the mass"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table, Reference Dimensions and Mass"
+status = "published"
+note = "Stored, not modeled and not checked: they locate the bushing in its housing."
+
+[[dimension]]
+id = 5
+item = "Material: 304 stainless steel"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "384 below the drawing"
+status = "labelled"
+note = ""
