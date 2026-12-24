@@ -46,6 +46,8 @@ not_guaranteed = [
   "Tooth, bore and hub chamfers and the run-out of the teeth into the hub of shape K are drawn on the page without sizes and are not modeled.",
   "The position of the tapped hole relative to the teeth is not printed; a tooth is drawn centered on it.",
   "The tap drill under the cosmetic thread is nominal minus pitch (approximate).",
+  "The 6.35 mm bore for 24 to 50 teeth is read from a footnote that names no number of teeth (assumption).",
+  "A dash in the brass strength column is read as: this number of teeth is not offered in brass (assumption).",
   "The tapped types with 51 teeth and more are not made: p.1475 leaves l2, the place of the tapped hole, empty.",
   "With 13 teeth the page prints H 11.2, smaller than the tip diameter 12, while the drawing of shape K shows both equal; the printed H is used.",
   "Alterations (KC90, KC120, TPC, DHL, DHR, WDH, LFC, LTC, KFC, KTC, QFC, QTC, ZFC, ZTC) are not modeled.",
