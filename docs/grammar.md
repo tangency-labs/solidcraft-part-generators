@@ -1163,3 +1163,17 @@ Refused: No. 17 (printed with B 22 and (C) 27.5), and the alterations SC and MTC
 | options | YKC, APC, each once | p.935 |
 
 Refused: the alteration SET, and every other alteration.
+
+## misumi.fxfb.cantilever-shaft
+
+`<type><No.>-<Y>-F<F>-M<size>[-YKC][-APC]`, for example `FXFB10-30-F40-M4` or `SFXEB20-30-F45-M10-APC`.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | round flange FXFB, PFXFB, SFXFB; compact flange FXEB, PFXEB, SFXEB | p.934 |
+| No. | 6, 6A, 8, 8A, 10, 10A, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50; the compact types without the A sizes; SFXFB up to 30 | p.934 |
+| Y, F | whole mm in the range of the row; Y counts from the mount face of the flange | p.934 |
+| size | the M sizes of the row; M x 2 less than Y + F | p.934 |
+| options | YKC, APC, each once | p.935 |
+
+Refused: every other alteration.

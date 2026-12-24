@@ -1,0 +1,48 @@
+id = "misumi.fxfb.cantilever-shaft"
+name = "MISUMI flanged cantilever shafts, with tapped end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXFB12-20-F30-M8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Flanged shaft", "Idler shaft", "FXFB", "FXEB"]
+keywords = ["cantilever shaft", "flanged cantilever shaft", "flange mount shaft", "idler shaft", "idler axle", "fulcrum pin", "stub shaft", "tapped end"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxfb-round"
+generator  = "fxfb-round"
+pattern    = '^(?P<type>FXFB|PFXFB|SFXFB)(?P<rest>\d+A?-\d+-F\d+-M\d+(?:-(?:YKC|APC))*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXFB6-25-F30-M3", "PFXFB8A-12-F100-M4", "FXFB10-30-F40-M4"]
+negative_examples = ["FXFB12-20-F30", "FXEB12-20-F30-M8", "FXFB12-20-F30-M8-WSC"]
+
+[[declares.matches]]
+id         = "fxfb-compact"
+generator  = "fxfb-compact"
+pattern    = '^(?P<type>FXEB|PFXEB|SFXEB)(?P<rest>\d+A?-\d+-F\d+-M\d+(?:-(?:YKC|APC))*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXEB6-30-F45-M3-YKC", "FXEB12-25-F30-M8-YKC", "SFXEB20-30-F45-M10-APC"]
+negative_examples = ["FXEB12-20-F30", "FXFB12-20-F30-M8", "FXEB12-20-F30-M8-WSC"]
+
+[inputs]
+part_type = { choices = ["FXFB", "PFXFB", "SFXFB", "FXEB", "PFXEB", "SFXEB"] }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic: no helix is cut. The end hole has a tap drill size that the page does not print, and a flat bottom: the drawn drill point has no size.",
+  "Chamfers, R0.2 and R1max at the two steps and the relief groove have no complete printed size and are left out.",
+  "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance.",
+  "Tolerances, perpendicularity, surface finish, material and mass are stated or left out and never checked."
+]
