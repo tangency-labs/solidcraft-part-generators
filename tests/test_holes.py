@@ -21,7 +21,7 @@ NOT_MODELED_AT_MOST = {
     "misumi.bms.ball-plunger": 3,
     "misumi.brw.support-unit": 34,
     "misumi.bsq.support-unit": 70,
-    "misumi.cbsw.support-unit": 30,
+    "misumi.cbsw.support-unit": 34,
     "misumi.cfu.cam-follower": 1,
     "misumi.hblfs.bracket": 4,
     "misumi.hdh.bearing-unit": 4,
