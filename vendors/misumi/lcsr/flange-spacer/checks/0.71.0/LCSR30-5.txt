@@ -1,0 +1,24 @@
+== LCSR30-5
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.384]
+PASS      T thickness                                      spec         5  got     5.0000  +-0.005  [S1 2019 US p.384] printed limits 4.9 to 5.1 mm
+PASS      H outside diameter over Y                        spec        74  got    74.0000  +-0.005  [S1 2019 US p.384]
+PASS      H outside diameter over Y: centered on the bore  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.384]
+PASS      H outside diameter over Z                        spec        74  got    74.0000  +-0.005  [S1 2019 US p.384]
+PASS      H outside diameter over Z: centered on the bore  spec         0  got     0.0000  +-0.005  [S1 2019 US p.384]
+PASS      coaxial cylinders (bore and rim)                 spec         2  got          2           [S1 2019 US p.384]
+PASS      D bore                                           spec      45.1  got    45.1000  +-0.005  [S1 2019 US p.384] printed limits 45.1 to 45.4 mm
+PASS      H outside diameter                               spec        74  got    74.0000  +-0.005  [S1 2019 US p.384]
+PASS      mounting holes                                   spec         4  got          4           [S1 2019 US p.384]
+PASS      hole 1 at y +30 z +0: d                          spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 1 at y +30 z +0: through                    spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 2 at y +0 z +30: d                          spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 2 at y +0 z +30: through                    spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 3 at y -30 z +0: d                          spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 3 at y -30 z +0: through                    spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 4 at y +0 z -30: d                          spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 4 at y +0 z -30: through                    spec       yes  got        yes           [S1 2019 US p.384]
+PASS      area of the face at x = 0                        spec      2566  got  2566.4848  +-0.05   [S1 2019 US p.384] worked out from the printed sizes
+PASS      area of the face at x = T                        spec      2566  got  2566.4848  +-0.05   [S1 2019 US p.384] worked out from the printed sizes
+GAP       parallelism of the faces                         spec      0.01  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       material                                         spec 304 stainless steel or equivalent  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

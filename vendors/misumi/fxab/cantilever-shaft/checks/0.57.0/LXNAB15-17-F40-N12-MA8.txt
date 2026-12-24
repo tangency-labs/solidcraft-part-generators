@@ -1,0 +1,39 @@
+== LXNAB15-17-F40-N12-MA8
+PASS      one closed body                                                               spec         1  got          1           [S1 2019 US p.917]
+PASS      mount thread end face                                                         spec       -12  got   -12.0000  +-0.002  [S1 2019 US p.917] x = 0 is the collar face on the mount side
+PASS      end face (Y + F)                                                              spec        57  got    57.0000  +-0.002  [S1 2019 US p.917]
+PASS      axis Y                                                                        spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                                        spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 3                          spec       yes  got        yes           [S1 2019 US p.917] read 2.250
+PASS      mount thread: undercut f within the printed 9.8 to 10.1                       spec       yes  got        yes           [S1 2019 US p.917] read 9.950
+PASS      end_bore: a bore smaller than M8                                              spec       yes  got        yes           [S1 2019 US p.917] the page prints no tap drill
+PASS      face at x = -12 looking -X                                                    spec     113.1  got   113.0973  +-0.01   [S1 2019 US p.917] mm2
+PASS      face at x = 0 looking -X                                                      spec     172.5  got   172.5250  +-0.01   [S1 2019 US p.917] mm2
+PASS      face at x = 17 looking +X                                                     spec     73.57  got    73.5668  +-0.01   [S1 2019 US p.917] mm2
+PASS      the tapped hole of the end face ends MA x 2 = 16 deep                         spec       yes  got        yes           [S1 2019 US p.917]
+PASS      face at x = 57 looking +X                                                     spec     140.4  got   140.3978  +-0.01   [S1 2019 US p.917] mm2
+PASS      no other faces across the axis                                                spec         6  got          6           [S1 2019 US p.917]
+PASS      hex: two faces across Z, four at 60 degrees                                   spec [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]  got [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]           [S1 2019 US p.917]
+PASS      B/2 face (0.0, 1.0)                                                           spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (0.0, 1.0)                                                   spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+PASS      B/2 face (0.0, -1.0)                                                          spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (0.0, -1.0)                                                  spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+PASS      B/2 face (0.866, 0.5)                                                         spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (0.866, 0.5)                                                 spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+PASS      B/2 face (0.866, -0.5)                                                        spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (0.866, -0.5)                                                spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+PASS      B/2 face (-0.866, 0.5)                                                        spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (-0.866, 0.5)                                                spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+PASS      B/2 face (-0.866, -0.5)                                                       spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.917]
+PASS      Y x side of face (-0.866, -0.5)                                               spec     166.9  got   166.8542  +-0.01   [S1 2019 US p.917] mm2
+GAP       (C) across corners                                                            spec      19.6  got     19.630           [S1 2019 US p.917] printed in parentheses as a reference; the collar is a regular hexagon of the printed B
+PASS      volume                                                                        spec 1.202e+04  got 12019.9482  +-0.0120199 [derived from the printed values] with the undercuts and bores as read
+PASS      threads, and no other                                                         spec         2  got          2           [S1 2019 US p.917]
+PASS      mount thread M12                                                              spec         1  got          1           [S1 2019 US p.917]
+PASS      mount thread M12: length                                                      spec      9.75  got     9.7500  +-0.01   [S1 2019 US p.917]
+PASS      tapped hole M8 in the end face                                                spec         1  got          1           [S1 2019 US p.917]
+PASS      tapped hole M8 in the end face: length                                        spec        16  got    16.0000  +-0.01   [S1 2019 US p.917]
+GAP       D g6 limits                                                                   spec -0.006 / -0.017  got          -           [S1 2019 US p.917] the model has the nominal diameter
+GAP       tap drill bores and their flat bottoms                                        spec not printed  got          -           [S1 2019 US p.917] appearance, approximate; never checked
+GAP       thread helix, chamfers, undercut radius, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.917] not modeled
+33/33 passed, 4 declared gaps (GAP rows: shown, not counted)

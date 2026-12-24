@@ -1,0 +1,18 @@
+== JZB10-10
+PASS      one closed body                          spec         1  got          1           [S1 2019 US p.463]
+PASS      first end face at x = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      coaxial cylinders (bore, outside)        spec         2  got          2           [S1 2019 US p.463]
+PASS      d bore, limits after press-fit           spec     10.09  got    10.0900  +-0.03   [S1 2019 US p.463] printed limits 10.06 to 10.12 mm
+PASS      D outside diameter                       spec     12.13  got    12.1255  +-0.0675 [S1 2019 US p.463] printed limits 12.058 to 12.193 mm
+PASS      L length                                 spec      9.85  got    10.0000  +-0.15   [S1 2019 US p.463] printed limits 9.7 to 10 mm
+PASS      b, first end of the bore, radial         spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.463]
+PASS      b, first end of the bore, axial          spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.463]
+PASS      a and 0.3, far end outside, radial       spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.463]
+PASS      a and 0.3, far end outside, axial        spec         1  got     1.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, radial  spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, axial   spec         0  got    -0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, first end outside, radial    spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, first end outside, axial     spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+GAP       diameter of the bore before press-fit    spec not printed  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       material                                 spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

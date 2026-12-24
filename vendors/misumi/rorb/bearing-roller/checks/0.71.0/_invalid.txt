@@ -1,0 +1,31 @@
+RORUS20-30	RORUS20-30: No. 20 is not offered for RORUS (2019 US catalog p.1148); offered: 25, 30, 35A, 35, 40A, 40, 50A, 50
+ROFRUS20-30	ROFRUS20-30: No. 20 is not offered for ROFRUS (2019 US catalog p.1148); offered: 25, 30, 35A, 35, 40A, 40, 50A, 50
+RORB60-50	RORB60-50: No. 60 is not offered for RORB (2019 US catalog p.1148); offered: 20, 25, 30, 35A, 35, 40A, 40, 50A, 50
+RORB30A-30	RORB30A-30: No. 30A is not offered for RORB (2019 US catalog p.1148); offered: 20, 25, 30, 35A, 35, 40A, 40, 50A, 50
+RORUP40A-30	RORUP40A-30: No. 40A is not offered for RORUP (2019 US catalog p.1148); offered: 25, 30, 35, 40, 50
+RORUS25-27	RORUS25-27: L 27 mm is not listed for RORUS25 (2019 US catalog p.1148); listed: 20, 25, 30, 40, 50, 60, 70, 80, 90, 100; offered: ROFRUS25-27
+RORUS50A-60	RORUS50A-60: L 60 mm is not listed for RORUS50A (2019 US catalog p.1148); listed: 25, 30, 40, 50; offered: ROFRUS50A-60
+RORSS25-60	RORSS25-60: L 60 mm is not listed for RORSS25 (2019 US catalog p.1148); listed: 20, 25, 30, 40, 50
+ROCRB40-100	ROCRB40-100: L 100 mm is not listed for ROCRB40 (2019 US catalog p.1148); listed: 25, 30, 40, 50
+RORB35-20	RORB35-20: L 20 mm is not listed for RORB35 (2019 US catalog p.1148); listed: 25, 30, 40, 50, 60, 70, 80, 90, 100
+RORGS25-27	RORGS25-27: L 27 mm is not listed for RORGS25 (2019 US catalog p.1148); listed: 20, 25, 30, 40, 50, 60, 70, 80, 90, 100
+ROFRUS25-20	ROFRUS25-20: L 20 mm is outside the printed range 21 to 49 mm of ROFRUS25 (2019 US catalog p.1148); offered: RORUS25-20
+ROFRUS25-50	ROFRUS25-50: L 50 mm is outside the printed range 21 to 49 mm of ROFRUS25 (2019 US catalog p.1148); offered: RORUS25-50
+ROFRUS25-60	ROFRUS25-60: L 60 mm is outside the printed range 21 to 49 mm of ROFRUS25 (2019 US catalog p.1148); offered: RORUS25-60
+ROFRHA40-50	ROFRHA40-50: L 50 mm is outside the printed range 26 to 49 mm of ROFRHA40 (2019 US catalog p.1148); offered: RORHA40-50
+RORUS25-27-UDC	RORUS25-27-UDC: L 27 mm is not listed for RORUS25 (2019 US catalog p.1148); listed: 20, 25, 30, 40, 50, 60, 70, 80, 90, 100; offered: ROFRUS25-27-UDC
+RORUS25-27-SB	RORUS25-27-SB: L 27 mm is not listed for RORUS25 (2019 US catalog p.1148); listed: 20, 25, 30, 40, 50, 60, 70, 80, 90, 100; offered: ROFRUS25-27-SB
+RORUZ30-20-SB	RORUZ30-20-SB: SB is not offered for RORUZ (2019 US catalog p.1149); its bearings are stainless steel already
+RORB25-30-UDC	RORB25-30-UDC: UDC is not offered for RORB (2019 US catalog p.1149); it changes a natural color urethane lining of Shore A90
+RORTS25-30-UDC	RORTS25-30-UDC: UDC is not offered for RORTS (2019 US catalog p.1149); it changes a natural color urethane lining of Shore A90
+RORKS25-30-UDC	RORKS25-30-UDC: UDC is not offered for RORKS (2019 US catalog p.1149); it changes a natural color urethane lining of Shore A90
+RORUS25-30-UDC-SB	RORUS25-30-UDC-SB: alteration UDC-SB is not printed (2019 US catalog p.1149); printed, one per code: UDC, SB
+RORUS25-30-MC	RORUS25-30-MC: alteration MC is not printed (2019 US catalog p.1149); printed, one per code: UDC, SB
+RORUS2530	RORUS2530: did you mean RORUS25-30?
+RORB20100	`RORB20100` is not a MISUMI ROCRB rollers with bearings, crowned, without a lining ordering code
+RORUS2530-UDC	RORUS2530-UDC: did you mean RORUS25-30-UDC?
+RORUS25-30UDC	RORUS25-30UDC: did you mean RORUS25-30-UDC?
+RORB25-30UDC	`RORB25-30UDC` is not a MISUMI ROCRB rollers with bearings, crowned, without a lining ordering code
+RORUS25	`RORUS25` is not a MISUMI ROCRB rollers with bearings, crowned, without a lining ordering code
+RORUS35A25	`RORUS35A25` is not a MISUMI ROCRB rollers with bearings, crowned, without a lining ordering code
+RORUS25-030	`RORUS25-030` is not a MISUMI ROCRB rollers with bearings, crowned, without a lining ordering code

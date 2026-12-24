@@ -1,0 +1,16 @@
+== LVN16
+PASS      closed bodies                                                       spec         1  got          1           [S1 2019 US p.1715]
+PASS      flat faces square to the axis: hexagon face, shoulder, collar face  spec         3  got          3           [S1 2019 US p.1715]
+PASS      hexagon face at x = 0                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1715] the collar is at the other end
+PASS      T thickness of the hexagon                                          spec         5  got     5.0000  +-0.005  [S1 2019 US p.1715] without the collar
+PASS      2 height of the collar                                              spec         2  got     2.0000  +-0.005  [S1 2019 US p.1715]
+PASS      B across the flats, corners up and down                             spec        22  got    22.0000  +-0.005  [S1 2019 US p.1715]
+PASS      the flats end at the shoulder                                       spec       yes  got        yes           [S1 2019 US p.1715]
+PASS      B diameter of the collar                                            spec        22  got    21.9980  +-0.005  [S1 2019 US p.1715] drawn 0.002 mm smaller, so that it does not touch the flats
+PASS      the collar runs from the shoulder to its face                       spec       yes  got        yes           [S1 2019 US p.1715]
+PASS      M thread diameter                                                   spec        16  got    16.0000  +-0.005  [S1 2019 US p.1715]
+PASS      the thread bore runs through                                        spec       yes  got        yes           [S1 2019 US p.1715]
+PASS      threads M16x1.5, fine pitch                                         spec ['M16x1.5']  got ['M16x1.5']           [S1 2019 US p.1715]
+PASS      each thread runs over its whole printed length                      spec       yes  got        yes           [S1 2019 US p.1715] from and to x = 0..7
+GAP       surface treatment and material                                      spec 1045 carbon steel  got          -           [S1 2019 US p.1715] DECLARED GAP: stated, not modeled; never checked
+13/13 passed, 1 declared gap (GAP rows: shown, not counted)

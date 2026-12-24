@@ -1,0 +1,19 @@
+== JZB20-15
+PASS      one closed body                          spec         1  got          1           [S1 2019 US p.463]
+PASS      first end face at x = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      coaxial cylinders (bore, outside)        spec         2  got          2           [S1 2019 US p.463]
+PASS      d bore, limits after press-fit           spec     20.11  got    20.1100  +-0.035  [S1 2019 US p.463] printed limits 20.075 to 20.145 mm
+PASS      D outside diameter                       spec     23.15  got    23.1460  +-0.075  [S1 2019 US p.463] printed limits 23.071 to 23.221 mm
+PASS      L length                                 spec     14.75  got    15.0000  +-0.25   [S1 2019 US p.463] printed limits 14.5 to 15 mm
+PASS      b, first end of the bore, radial         spec       0.4  got     0.4000  +-0.005  [S1 2019 US p.463]
+PASS      b, first end of the bore, axial          spec       0.4  got     0.4000  +-0.005  [S1 2019 US p.463]
+PASS      a and 0.3, far end outside, radial       spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.463]
+PASS      a and 0.3, far end outside, axial        spec         1  got     1.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, radial  spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, axial   spec         0  got    -0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, first end outside, radial    spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, first end outside, axial     spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+GAP       diameter of the bore before press-fit    spec not printed  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       material                                 spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       round form of b                          spec R0.4, drawn as a flat chamfer with the same legs  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

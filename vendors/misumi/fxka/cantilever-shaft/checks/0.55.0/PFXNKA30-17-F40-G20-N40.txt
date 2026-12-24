@@ -1,0 +1,35 @@
+== PFXNKA30-17-F40-G20-N40
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.936]
+PASS      mount thread end face                            spec       -60  got   -60.0000  +-0.002  [S1 2019 US p.936] x = 0 is the face of the hexagon on the mount side
+PASS      end face                                         spec        62  got    62.0000  +-0.002  [S1 2019 US p.936] Y + F + n
+PASS      axis Y                                           spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                           spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      face at x = -60 looking -X                       spec     314.2  got   314.1593  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 0 looking -X                         spec     808.2  got   808.2097  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 17 looking +X                        spec     415.5  got   415.5106  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 57 looking +X                        spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 58.65 looking -X                     spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 62 looking +X                        spec     706.9  got   706.8583  +-0.01   [S1 2019 US p.936] mm2
+PASS      no other faces across the axis                   spec         6  got          6           [S1 2019 US p.936]
+PASS      hexagon: two faces across Z, four at 60 degrees  spec [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]  got [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]           [S1 2019 US p.936]
+PASS      B/2 face (0.0, 1.0)                              spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.0, 1.0)                 spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.0, -1.0)                             spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.0, -1.0)                spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.866, 0.5)                            spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.866, 0.5)               spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.866, -0.5)                           spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.866, -0.5)              spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (-0.866, 0.5)                           spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (-0.866, 0.5)              spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (-0.866, -0.5)                          spec        18  got    18.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (-0.866, -0.5)             spec     353.3  got   353.3384  +-0.01   [S1 2019 US p.936] mm2
+GAP       (C) across corners                               spec      41.6  got     41.569           [S1 2019 US p.936] printed in parentheses as a reference; the collar is a regular hexagon of the printed B
+PASS      volume                                           spec 6.963e+04  got 69632.1370  +-0.0696321 [derived from the printed values]
+PASS      threads, and no other                            spec         1  got          1           [S1 2019 US p.936]
+PASS      mount thread M20                                 spec         1  got          1           [S1 2019 US p.936]
+PASS      mount thread M20: length                         spec        40  got    40.0000  +-0.01   [S1 2019 US p.936]
+GAP       D g6 limits                                      spec -0.007 / -0.02  got          -           [S1 2019 US p.936] the model has the nominal diameter
+GAP       d limits                                         spec +0 / -0.21  got          -           [S1 2019 US p.936] the model has the nominal diameter
+GAP       thread helix, chamfers, reliefs, center holes    spec not printed  got          -           [S1 2019 US p.936] not modeled
+29/29 passed, 4 declared gaps (GAP rows: shown, not counted)

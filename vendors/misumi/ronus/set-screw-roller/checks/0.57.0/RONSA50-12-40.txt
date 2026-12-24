@@ -1,0 +1,32 @@
+== RONSA50-12-40
+PASS      two closed bodies, core and lining                                 spec         2  got          2           [S1 2019 US p.1154]
+PASS      core: first end face at x = 0                                      spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: total length L + 2B                                          spec        60  got    60.0000  +-0.002  [S1 2019 US p.1154] printed 0/-0.2
+PASS      core diameter D - 2T                                               spec        44  got    44.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: outside, +Y side                                             spec        22  got    22.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: outside, -Z side                                             spec        22  got    22.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: sharp outer edge at x = 0                                    spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      core: sharp outer edge at x = 60                                   spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      lining starts at B                                                 spec        10  got    10.0000  +-0.002  [S1 2019 US p.1154] the bare end with the set screw holes
+PASS      L length of the lining                                             spec        40  got    40.0000  +-0.002  [S1 2019 US p.1154] printed +2/0; drawn at the nominal length
+PASS      far end of the lining                                              spec        50  got    50.0000  +-0.002  [S1 2019 US p.1154] B from the far end
+PASS      lining: one wall inside, one outside                               spec         2  got          2           [S1 2019 US p.1154]
+PASS      D over the lining                                                  spec        50  got    50.0000  +-0.002  [S1 2019 US p.1154] printed D +-0.2
+PASS      T thickness of the lining                                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1154]
+PASS      lining: sharp edges at x = 10                                      spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      lining: sharp edges at x = 50                                      spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      d bore                                                             spec        12  got    12.0000  +-0.002  [S1 2019 US p.1154] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                                   spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      d opens in the end face at x = 60                                  spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      relief diameter d + 1                                              spec        13  got    13.0000  +-0.002  [S1 2019 US p.1154]
+PASS      relief ends at x = 24, 2 x d from the end face                     spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      relief ends at x = 36, 2 x d from the end face                     spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      threads                                                            spec M5 M5 M5 M5  got M5 M5 M5 M5           [S1 2019 US p.1154] 4-M
+PASS      set screw hole at x = 5, B/2 from its end, +Z, up                  spec         5  got     5.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 5, B/2 from its end, -Y, toward the viewer   spec         5  got     5.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 55, B/2 from its end, +Z, up                 spec        55  got    55.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 55, B/2 from its end, -Y, toward the viewer  spec        55  got    55.0000  +-0.002  [S1 2019 US p.1154]
+GAP       tap drill of M5 (mm)                                               spec       4.2  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
+GAP       whether this roller has the relief                                 spec     drawn  got          -           [S1 2019 US p.1154] the page: there may be no relief in some cases; never checked
+GAP       surface roughness 6.3 and 1.6                                      spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

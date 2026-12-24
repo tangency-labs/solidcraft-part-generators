@@ -1,0 +1,18 @@
+== TFZB6-8
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.464]
+PASS      first end face at x = 0                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.464]
+PASS      coaxial cylinders (bore, outside)          spec         2  got          2           [S1 2019 US p.464]
+PASS      d bore, before press-fit                   spec     6.157  got     6.1570  +-0.025  [S1 2019 US p.464] printed limits 6.132 to 6.182 mm
+PASS      D outside diameter                         spec     9.065  got     9.0650  +-0.025  [S1 2019 US p.464] printed limits 9.04 to 9.09 mm
+PASS      L length                                   spec       7.9  got     8.0000  +-0.1    [S1 2019 US p.464] printed limits 7.8 to 8 mm
+PASS      a chamfer, first end, bore, radial leg     spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, bore, axial leg      spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, radial leg       spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, axial leg        spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, radial leg    spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, axial leg     spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, outside, radial leg  spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, outside, axial leg   spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+GAP       diameter of the bore after press-fit       spec printed as a reference value  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+GAP       material                                   spec PTFE resin with lubricant and special filler  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

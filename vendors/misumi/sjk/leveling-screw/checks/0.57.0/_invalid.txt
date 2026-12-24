@@ -1,0 +1,28 @@
+SJKB17	SJKB17: S is missing (2019 US catalog p.1714); listed: 10, 20, 30, such as SJKB17-10
+SJKB1720	SJKB1720: did you mean SJKB17-20?
+SJKB10-20	SJKB10-20: B 10 mm is not listed for SJKB (2019 US catalog p.1714); listed: 17, 19, 24, 27; the code has the width B, not the thread M10: did you mean SJKB17?
+SJKB22-20	SJKB22-20: B 22 mm is not listed for SJKB (2019 US catalog p.1714); listed: 17, 19, 24, 27
+SJKB17-15	SJKB17-15: S 15 mm is not listed for SJKB17 (2019 US catalog p.1714); listed: 10, 20, 30
+SJKB17-20-SC	SJKB17-20-SC: alteration SC is not printed (2019 US catalog p.1714); printed: NR
+SJKS24-10NR	SJKS24-10NR: did you mean SJKS24-10-NR?
+LVW12	LVW12: L is missing (2019 US catalog p.1714); listed: 10, 15, 20, such as LVW12-10
+LVW1220	LVW1220: did you mean LVW12-20?
+LVW12-12	LVW12-12: L 12 mm is not listed for LVW12 (2019 US catalog p.1714); listed: 10, 15, 20; did you mean LVFW12-12?
+LVW16-25	LVW16-25: L 25 mm is not listed for LVW16 (2019 US catalog p.1714); listed: 15, 20, 30; did you mean LVFW16-25?
+LVW12-35	LVW12-35: L 35 mm is not listed for LVW12 (2019 US catalog p.1714); listed: 10, 15, 20
+LVW8-10	LVW8-10: M8 is not listed for LVW (2019 US catalog p.1714); listed: 12, 16, 20, 24, 30
+LVFW12-31	LVFW12-31: L 31 mm is outside the printed range 10 to 30 mm of LVFW12 (2019 US catalog p.1714)
+LVFW12-12.5	LVFW12-12.5: L 12.5 is not a whole number of millimeters (2019 US catalog p.1714)
+LVGB20-22	LVGB20-22: L 22 mm is not listed for LVGB20 (2019 US catalog p.1714); listed: 15, 20, 25, 30, 35, 40
+LVGB12-35	LVGB12-35: L 35 mm is not listed for LVGB12 (2019 US catalog p.1714); listed: 10, 15, 20
+LVGB8-10	LVGB8-10: M8 is not listed for LVGB (2019 US catalog p.1714); listed: 12, 16, 20, 24, 30
+LVB30-60	LVB30-60: L 60 mm is not listed for LVB30 (2019 US catalog p.1715); listed: 30, 40, 50, 80, 100; did you mean LVFB30-60?
+LVB8-50	LVB8-50: L 50 mm is not listed for LVB8 (2019 US catalog p.1715); listed: 5, 10, 15, 20, 25, 30; did you mean LVFB8-50?
+LVFB20-14	LVFB20-14: L 14 mm is outside the printed range 15 to 100 mm of LVFB20 (2019 US catalog p.1715)
+LVB14-20	LVB14-20: M14 is not listed for LVB (2019 US catalog p.1715); listed: 8, 10, 12, 16, 20, 24, 30
+LLVBB8-36	LLVBB8-36: L 36 mm is outside the printed range 5 to 35 mm of LLVBB8 (2019 US catalog p.1715)
+LLVBM10	LLVBM10: L is missing (2019 US catalog p.1715); 10 to 55 mm in 1 mm steps, such as LLVBM10-10
+LNV20	LNV20: the type is LVN (2019 US catalog p.1715); only the head of the size table reads LNV; did you mean LVN20?
+LNVM20	LNVM20: the type is LVNM (2019 US catalog p.1715); only the head of the size table reads LNVM; did you mean LVNM20?
+LVN14	LVN14: M14 is not listed for LVN (2019 US catalog p.1715); listed: 8, 10, 12, 16, 20, 24, 30
+LVN20-10	LVN20-10: a lock nut has no length in its code (2019 US catalog p.1715); did you mean LVN20?

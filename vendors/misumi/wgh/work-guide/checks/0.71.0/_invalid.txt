@@ -1,0 +1,30 @@
+WGHJ-40-10-10	WGHJ-40-10-10: T 10 mm is not listed for WGHJ (2019 US catalog p.1724); listed: 12, 15, 20, 25, 30
+WGHJ-20-10-10	WGHJ-20-10-10: T 10 mm is not listed for WGHJ (2019 US catalog p.1724); listed: 12, 15, 20, 25, 30; the page offers WGHJC-20-10-10
+WGHJC-20-10-15	WGHJC-20-10-15: T 15 mm is not listed for WGHJC (2019 US catalog p.1724); listed: 10, 12; the page offers WGHJ-20-10-15
+WGHB-17-10-12	WGHB-17-10-12: A 17 mm is not listed for WGHB with T 12 (2019 US catalog p.1724); listed: 20, 30, 40, 50
+WGHBC-40-8-12	WGHBC-40-8-12: A 40 mm is not listed for WGHBC with T 12 (2019 US catalog p.1724); listed: 20, 30
+WGHSC-20-5-10	WGHSC-20-5-10: H 5 mm is not offered for WGHSC with T 10 (2019 US catalog p.1724); offered: 6 to 10 mm in 1 mm steps
+WGHS-20-8-12	WGHS-20-8-12: H 8 mm is not offered for WGHS with T 12 (2019 US catalog p.1724); offered: 10 to 30 mm in 1 mm steps; the page offers WGHSC-20-8-12
+WGHJ-30-12-25	WGHJ-30-12-25: H 12 mm is not offered for WGHJ with T 25 (2019 US catalog p.1724); offered: 15 to 30 mm in 1 mm steps
+WGHJ-30-31-12	WGHJ-30-31-12: H 31 mm is not offered for WGHJ with T 12 (2019 US catalog p.1724); offered: 10 to 30 mm in 1 mm steps
+WGHJ-40-10.5-20	WGHJ-40-10.5-20: H 10.5 mm is not offered for WGHJ with T 20 (2019 US catalog p.1724); offered: 10 to 30 mm in 1 mm steps
+WGHJ-20-10-20	WGHJ-20-10-20: A 20 mm is not listed for WGHJ with T 20 (2019 US catalog p.1724); listed: 30, 40, 50, 60
+WGLMC-15-8-10	WGLMC-15-8-10: A 15 mm is not listed for WGLMC with T 10 (2019 US catalog p.1724); listed: 17, 20; A 15 stands only in the page's part number example WGLMC-15-8-10
+WGLM-15-10-12	WGLM-15-10-12: A 15 mm is not listed for WGLM with T 12 (2019 US catalog p.1724); listed: 20, 30, 40, 50
+WGLJ-30-20-30	WGLJ-30-20-30: A 30 mm is not listed for WGLJ with T 30 (2019 US catalog p.1724); listed: 40, 50, 60
+WGLJC-20-11-10	WGLJC-20-11-10: H 11 mm is not offered for WGLJC with T 10 (2019 US catalog p.1724); offered: 6 to 10 mm in 1 mm steps
+WGDLJ-25-10-3	WGDLJ-25-10-3: A 25 mm is not listed for WGDLJ (2019 US catalog p.1725); listed: 15, 20, 30, 40, 50
+WGDLJ-15-6-3	WGDLJ-15-6-3: H 6 mm is not offered for WGDLJ with A 15 (2019 US catalog p.1725); offered: 3 to 5 mm in 1 mm steps
+WGDLJ-20-10-11	WGDLJ-20-10-11: T 11 mm is not offered for WGDLJ with A 20 (2019 US catalog p.1725); offered: 3 to 10 mm in 1 mm steps
+WGDLNE-50-43-3	WGDLNE-50-43-3: H 43 mm is not offered for WGDLNE with A 50 (2019 US catalog p.1725); offered: 3 to 42 mm in 1 mm steps
+WGDJ-15-3-2	WGDJ-15-3-2: A 15 mm is not listed for WGDJ (2019 US catalog p.1725); listed: 20, 30, 40, 50, 60
+WGDB-40-4-5	WGDB-40-4-5: H 4 mm is not offered for WGDB with A 40 (2019 US catalog p.1725); offered: 5 to 20 mm in 1 mm steps
+WGDB-40-10-16	WGDB-40-10-16: T 16 mm is not offered for WGDB with A 40 (2019 US catalog p.1725); offered: 2 to 15 mm in 1 mm steps
+WGDHM-60-9-10	WGDHM-60-9-10: H 9 mm is not offered for WGDHM with A 60 (2019 US catalog p.1725); offered: 10 to 25 mm in 1 mm steps
+WGDJ-30-3-1.5	WGDJ-30-3-1.5: T 1.5 mm is not offered for WGDJ with A 30 (2019 US catalog p.1725); offered: 2 to 15 mm in 1 mm steps
+WGHJ40-10-20	WGHJ40-10-20: did you mean WGHJ-40-10-20?
+WGHJ-4010-20	WGHJ-4010-20: did you mean WGHJ-40-10-20?
+WGDM-30-1010	WGDM-30-1010: did you mean WGDM-30-10-10?
+WGHJ-40-10	`WGHJ-40-10` is not a MISUMI work guides, height adjusting type (WGDLJ, WGDLN, WGDLNE) ordering code
+WGNJ-20-40	WGNJ: the angle type is not made: the page does not print the thickness of its upright, and its two views draw it differently (2019 US catalog p.1725)
+WGNB-60-20	WGNB: the angle type is not made: the page does not print the thickness of its upright, and its two views draw it differently (2019 US catalog p.1725)

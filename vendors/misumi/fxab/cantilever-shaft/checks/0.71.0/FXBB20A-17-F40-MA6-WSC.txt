@@ -1,0 +1,35 @@
+== FXBB20A-17-F40-MA6-WSC
+PASS      one closed body                                                               spec         1  got          1           [S1 2019 US p.916]
+PASS      mount thread end face                                                         spec       -24  got   -24.0000  +-0.002  [S1 2019 US p.916] x = 0 is the collar face on the mount side
+PASS      end face (Y + F)                                                              spec        57  got    57.0000  +-0.002  [S1 2019 US p.916]
+PASS      axis Y                                                                        spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                                        spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 3                          spec       yes  got        yes           [S1 2019 US p.916] read 2.250
+PASS      mount thread: undercut f within the printed 13.6 to 13.8                      spec       yes  got        yes           [S1 2019 US p.916] read 13.700
+PASS      end_bore: a bore smaller than M6                                              spec       yes  got        yes           [S1 2019 US p.916] the page prints no tap drill
+PASS      face at x = -24 looking -X                                                    spec     201.1  got   201.0619  +-0.01   [S1 2019 US p.916] mm2
+PASS      face at x = 0 looking -X                                                      spec     356.6  got   356.6390  +-0.01   [S1 2019 US p.916] mm2
+PASS      face at x = 5 looking +X                                                      spec     51.66  got    51.6610  +-0.01   [S1 2019 US p.916] mm2
+PASS      face at x = 17 looking +X                                                     spec     138.2  got   138.2301  +-0.01   [S1 2019 US p.916] mm2
+PASS      the tapped hole of the end face ends MA x 2 = 12 deep                         spec       yes  got        yes           [S1 2019 US p.916]
+PASS      face at x = 57 looking +X                                                     spec     294.5  got   294.5243  +-0.01   [S1 2019 US p.916] mm2
+PASS      no other faces across the axis                                                spec         7  got          7           [S1 2019 US p.916]
+PASS      wrench flats: sides                                                           spec [(-1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (1.0, 0.0)]  got [(-1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (1.0, 0.0)]           [S1 2019 US p.916]
+PASS      W/2 flat (0.0, 1.0)                                                           spec        12  got    12.0000  +-0.002  [S1 2019 US p.916]
+PASS      flat (0.0, 1.0) length x chord                                                spec        50  got    50.0000  +-0.01   [S1 2019 US p.916] mm2
+PASS      W/2 flat (0.0, -1.0)                                                          spec        12  got    12.0000  +-0.002  [S1 2019 US p.916]
+PASS      flat (0.0, -1.0) length x chord                                               spec        50  got    50.0000  +-0.01   [S1 2019 US p.916] mm2
+PASS      W/2 flat (1.0, 0.0)                                                           spec        12  got    12.0000  +-0.002  [S1 2019 US p.916]
+PASS      flat (1.0, 0.0) length x chord                                                spec        50  got    50.0000  +-0.01   [S1 2019 US p.916] mm2
+PASS      W/2 flat (-1.0, 0.0)                                                          spec        12  got    12.0000  +-0.002  [S1 2019 US p.916]
+PASS      flat (-1.0, 0.0) length x chord                                               spec        50  got    50.0000  +-0.01   [S1 2019 US p.916] mm2
+PASS      volume                                                                        spec 2.498e+04  got 24984.4477  +-0.0249844 [derived from the printed values] with the undercuts and bores as read
+PASS      threads, and no other                                                         spec         2  got          2           [S1 2019 US p.916]
+PASS      mount thread M16                                                              spec         1  got          1           [S1 2019 US p.916]
+PASS      mount thread M16: length                                                      spec     21.75  got    21.7500  +-0.01   [S1 2019 US p.916]
+PASS      tapped hole M6 in the end face                                                spec         1  got          1           [S1 2019 US p.916]
+PASS      tapped hole M6 in the end face: length                                        spec        12  got    12.0000  +-0.01   [S1 2019 US p.916]
+GAP       D g6 limits                                                                   spec -0.007 / -0.02  got          -           [S1 2019 US p.916] the model has the nominal diameter
+GAP       tap drill bores and their flat bottoms                                        spec not printed  got          -           [S1 2019 US p.916] appearance, approximate; never checked
+GAP       thread helix, chamfers, undercut radius, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.916] not modeled
+30/30 passed, 3 declared gaps (GAP rows: shown, not counted)

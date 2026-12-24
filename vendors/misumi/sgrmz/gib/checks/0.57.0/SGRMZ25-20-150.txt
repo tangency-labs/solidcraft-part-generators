@@ -1,0 +1,44 @@
+== SGRMZ25-20-150
+PASS      closed bodies                                                           spec       Gib  got        Gib           [S1 2019 US p.731]
+PASS      envelope X from                                                         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.731]
+PASS      envelope X to                                                           spec       150  got   150.0000  +-0.005  [S1 2019 US p.731]
+PASS      envelope Y from                                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.731]
+PASS      envelope Y to                                                           spec        25  got    25.0000  +-0.005  [S1 2019 US p.731]
+PASS      envelope Z from                                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.731]
+PASS      envelope Z to                                                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward -X: number of flat faces                                   spec         1  got          1           [S1 2019 US p.731]
+PASS      faces toward -X: left end                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward +X: number of flat faces                                   spec         1  got          1           [S1 2019 US p.731]
+PASS      faces toward +X: A right end                                            spec       150  got   150.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward -Y: number of flat faces                                   spec         1  got          1           [S1 2019 US p.731]
+PASS      faces toward -Y: lower edge                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward +Y: number of flat faces                                   spec         1  got          1           [S1 2019 US p.731]
+PASS      faces toward +Y: B upper edge                                           spec        25  got    25.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward -Z: number of flat faces                                   spec         1  got          1           [S1 2019 US p.731]
+PASS      faces toward -Z: back face                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward +Z: number of flat faces                                   spec         2  got          2           [S1 2019 US p.731]
+PASS      faces toward +Z: h counterbore floors                                   spec      13.5  got    13.5000  +-0.005  [S1 2019 US p.731]
+PASS      faces toward +Z: T front face                                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.731]
+PASS      lower left corner C                                                     spec      0.25  got     0.5001  +-0.251  [S1 2019 US p.731] printed C0.5 or less
+PASS      lower right corner C                                                    spec      0.25  got     0.4999  +-0.251  [S1 2019 US p.731] printed C0.5 or less
+PASS      upper right corner C                                                    spec      0.25  got     0.5000  +-0.251  [S1 2019 US p.731] printed C0.5 or less
+PASS      upper left corner C                                                     spec      0.25  got     0.5000  +-0.251  [S1 2019 US p.731] printed C0.5 or less
+PASS      left hole: coaxial cylinders                                            spec         2  got          2           [S1 2019 US p.731]
+PASS      left hole: d2                                                           spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.731]
+PASS      left hole: d1                                                           spec        11  got    11.0000  +-0.005  [S1 2019 US p.731]
+PASS      left hole: floor h below the front face, axis Y below the upper edge    spec      13.5  got    13.5000  +-0.005  [S1 2019 US p.731]
+PASS      right hole: coaxial cylinders                                           spec         2  got          2           [S1 2019 US p.731]
+PASS      right hole: d2                                                          spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.731]
+PASS      right hole: d1                                                          spec        11  got    11.0000  +-0.005  [S1 2019 US p.731]
+PASS      right hole: floor h below the front face, axis Y below the upper edge   spec      13.5  got    13.5000  +-0.005  [S1 2019 US p.731]
+PASS      middle hole: coaxial cylinders                                          spec         2  got          2           [S1 2019 US p.731]
+PASS      middle hole: d2                                                         spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.731]
+PASS      middle hole: d1                                                         spec        11  got    11.0000  +-0.005  [S1 2019 US p.731]
+PASS      middle hole: floor h below the front face, axis Y below the upper edge  spec      13.5  got    13.5000  +-0.005  [S1 2019 US p.731]
+GAP       solid lubricant plugs                                                   spec         -  got          -           [S1 2019 US p.731] drawn without a size, left out; never checked
+PASS      cylinders on no printed hole axis                                       spec         0  got          0           [S1 2019 US p.731]
+PASS      volume                                                                  spec 7.179e+04  got 71792.9386  +-0.717929 [S1 2019 US p.731] from the printed letters: no other material or cut
+GAP       material                                                                spec         -  got          -           [S1 2019 US p.731] stated or left out, not geometry; never checked
+GAP       surface treatment                                                       spec         -  got          -           [S1 2019 US p.731] stated or left out, not geometry; never checked
+GAP       surface roughness                                                       spec         -  got          -           [S1 2019 US p.731] stated or left out, not geometry; never checked
+38/38 passed, 4 declared gaps (GAP rows: shown, not counted)

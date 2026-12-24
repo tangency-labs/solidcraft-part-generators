@@ -1,0 +1,27 @@
+== SANH20-45
+PASS      closed bodies: the screw and its nut                                     spec         2  got          2           [S1 2019 US p.1695]
+PASS      flat faces square to the axis: top of the head, socket floor, underside  spec         3  got          3           [S1 2019 US p.1695] the tip has none
+PASS      tool end at x = 0                                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1695] the tip is at the other end
+PASS      H height of the head                                                     spec        13  got    13.0000  +-0.005  [S1 2019 US p.1695]
+PASS      L underside of the head to the top of the tip                            spec        45  got    45.0000  +-0.005  [S1 2019 US p.1695] without H
+PASS      B across the flats of the head, corners up and down                      spec        30  got    30.0000  +-0.005  [S1 2019 US p.1695]
+PASS      the hexagon is the head                                                  spec       yes  got        yes           [S1 2019 US p.1695]
+PASS      (C) across the corners of the head                                       spec      34.6  got    34.6410  +-0.0501 [S1 2019 US p.1695] a reference value, printed to 0.1 mm
+PASS      B1 across the flats of the socket, corners at the sides                  spec        14  got    14.0000  +-0.005  [S1 2019 US p.1695]
+PASS      l depth of the socket                                                    spec       7.4  got     7.4000  +-0.005  [S1 2019 US p.1695]
+PASS      the socket opens at the tool end                                         spec       yes  got        yes           [S1 2019 US p.1695]
+GAP       drill point of the socket                                                spec   no size  got          -           [S1 2019 US p.1695] DECLARED GAP: drawn without a size, left out: the socket has a flat floor; never checked
+PASS      M thread diameter                                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1695]
+PASS      SR of the tip                                                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.1695] from the circle where the sphere starts and the top of the tip
+GAP       R1 or less under the head, 30 degrees on the head                        spec a limit and an angle  got          -           [S1 2019 US p.1695] DECLARED GAP: no size to draw them with, left out; never checked
+PASS      B across the flats of the nut, corners up and down                       spec        30  got    30.0000  +-0.005  [S1 2019 US p.1695]
+PASS      (C) across the corners of the nut                                        spec      34.6  got    34.6410  +-0.0501 [S1 2019 US p.1695] a reference value, printed to 0.1 mm
+PASS      T thickness of the nut                                                   spec        10  got    10.0000  +-0.005  [S1 2019 US p.1695]
+PASS      M thread diameter in the nut                                             spec        20  got    20.0000  +-0.005  [S1 2019 US p.1695]
+PASS      the nut is on the thread                                                 spec       yes  got        yes           [S1 2019 US p.1695]
+GAP       place of the nut along the thread                                        spec   no size  got          -           [S1 2019 US p.1695] DECLARED GAP: chosen: the middle of the thread; never checked
+GAP       (30 degrees) chamfers of the nut                                         spec an angle only  got          -           [S1 2019 US p.1695] DECLARED GAP: left out; never checked
+PASS      fine thread on the screw and in the nut                                  spec ['M20x1.5', 'M20x1.5']  got ['M20x1.5', 'M20x1.5']           [S1 2019 US p.1695]
+PASS      the thread runs from its printed start to the tip, and through the nut   spec       yes  got        yes           [S1 2019 US p.1695] screw: x = 23 to 55.3205
+GAP       material, hardness and surface treatment                                 spec 410 stainless steel  got          -           [S1 2019 US p.1695] DECLARED GAP: stated, not modeled; never checked
+20/20 passed, 5 declared gaps (GAP rows: shown, not counted)

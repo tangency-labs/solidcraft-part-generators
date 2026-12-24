@@ -1,0 +1,24 @@
+== CLGN3-5
+PASS      one closed body                                spec         1  got          1           [S1 2019 US p.938]
+PASS      near end                                       spec         0  got     0.0000  +-0.002  [recipe convention] x = 0
+PASS      far end                                        spec       9.8  got     9.8000  +-0.002  [S1 2019 US p.938] L1 = L + 2N + d
+PASS      D/2 to -Y                                      spec      -1.5  got    -1.5000  +-0.002  [S1 2019 US p.938]
+PASS      D/2 to +Y                                      spec       1.5  got     1.5000  +-0.002  [S1 2019 US p.938]
+PASS      D/2 to -Z                                      spec      -1.5  got    -1.5000  +-0.002  [S1 2019 US p.938]
+PASS      D/2 to +Z                                      spec       1.5  got     1.5000  +-0.002  [S1 2019 US p.938]
+PASS      flat faces, all across the axis, and no other  spec         2  got          2           [S1 2019 US p.938]
+PASS      near end face: area                            spec     7.069  got     7.0686  +-0.005  [S1 2019 US p.938] mm2
+PASS      far end face, L1: area                         spec     7.069  got     7.0686  +-0.005  [S1 2019 US p.938] mm2
+PASS      two holes, and no other                        spec         2  got          2           [S1 2019 US p.938]
+PASS      near hole: axis N = 2 from the end face        spec         1  got          1           [S1 2019 US p.938]
+PASS      near hole: along Z, through the pin axis       spec       yes  got        yes           [S1 2019 US p.938]
+PASS      near hole: d                                   spec       0.8  got     0.8000  +-0.002  [S1 2019 US p.938]
+PASS      far hole: axis N = 2 from the end face         spec         1  got          1           [S1 2019 US p.938]
+PASS      far hole: along Z, through the pin axis        spec       yes  got        yes           [S1 2019 US p.938]
+PASS      far hole: d                                    spec       0.8  got     0.8000  +-0.002  [S1 2019 US p.938]
+PASS      volume                                         spec     66.28  got    66.2832  +-0.000662832 [derived from the printed values]
+PASS      threads                                        spec         0  got          0           [S1 2019 US p.938]
+GAP       D g6 limits                                    spec -0.002 / -0.008  got          -           [S1 2019 US p.938] the model has the nominal diameter
+GAP       end chamfers                                   spec C0.5 or less  got          -           [S1 2019 US p.938] no size printed, left out
+GAP       identification grooves, center holes           spec no size printed  got          -           [S1 2019 US p.938] left out
+19/19 passed, 3 declared gaps (GAP rows: shown, not counted)

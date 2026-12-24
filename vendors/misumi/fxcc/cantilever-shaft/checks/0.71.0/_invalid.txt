@@ -1,0 +1,30 @@
+FXCC7-20-F30-G6-MA8	FXCC7: No. 7 is not listed for FXCC (2019 US catalog p.924)
+LXCC12A-20-F30-G6-MA8	LXCC12A: no No. 12A is listed for LXCC (2019 US catalog p.925); did you mean LXCC12?
+FXCC12-61-F30-G6-MA8	FXCC12-61-F30-G6-MA8: Y must be 2 to 60 for FXCC12 (2019 US catalog p.924)
+FXDC12-6-F30-G6-MA8	FXDC12-6-F30-G6-MA8: Y must be 7 to 60 for FXDC12 (2019 US catalog p.924)
+FXCC12-20-F9-G6-MA8	FXCC12-20-F9-G6-MA8: F must be 10 to 150 for FXCC12 (2019 US catalog p.924)
+FXCC12-20-F151-G6-MA8	FXCC12-20-F151-G6-MA8: F must be 10 to 150 for FXCC12 (2019 US catalog p.924)
+FXCC12-20.5-F30-G6-MA8	FXCC12-20.5-F30-G6-MA8: Y takes 1 mm steps (2019 US catalog p.924)
+FXCC12-20-F030-G6-MA8	FXCC12-20-F030-G6-MA8: F is written without a leading zero (2019 US catalog p.924)
+LXCC12-20-F30-G6-MA8-WSC	LXCC12-20-F30-G6-MA8-WSC: WSC applies to the standard and stepped types only (2019 US catalog p.925)
+FXCC12-20-F30-G6-MA8-YKC-YKC	FXCC12-20-F30-G6-MA8-YKC-YKC: duplicate YKC (2019 US catalog p.924)
+FXCC12-20-F30-G6-MA8-LKC	FXCC12-20-F30-G6-MA8-LKC: LKC is not an alteration of FXCC; the page lists YKC, WSC and MSC (2019 US catalog p.924)
+FXCC12-20F30-G6-MA8	FXCC12-20F30-G6-MA8: did you mean FXCC12-20-F30-G6-MA8?
+FXCC12	FXCC is ordered as FXCC<No.>-<Y>-F<F>-G<G>-MA<size>, or -MSC<size> for fine thread (2019 US catalog p.924)
+FXCC12-20-F30-MA8	FXCC is ordered as FXCC<No.>-<Y>-F<F>-G<G>-MA<size>, or -MSC<size> for fine thread (2019 US catalog p.924)
+FXCC12-20-F30-G4-MA8	FXCC12-20-F30-G4-MA8: G must be 5 to 15 for FXCC12 (2019 US catalog p.924)
+FXCC12-20-F30-G16-MA8	FXCC12-20-F30-G16-MA8: G must be 5 to 15 for FXCC12 (2019 US catalog p.924)
+FXNCC12-20-F30-G6-MA8	FXNCC12-20-F30-G6-MA8: FXNCC needs the thread length, -N<N> after -G<G> (2019 US catalog p.924)
+FXNCC12-20-F30-G6-N25-MA8	FXNCC12-20-F30-G6-N25-MA8: N must be 12 to 24 for FXNCC12 (2019 US catalog p.924)
+FXCC12-20-F30-G6-N20-MA8	FXCC12-20-F30-G6-N20-MA8: FXCC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.924); did you mean FXNCC12-20-F30-G6-N20-MA8?
+FXCC12-20-F30-G6-N99-MA8	FXCC12-20-F30-G6-N99-MA8: FXCC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.924)
+FXDC12-20-F30-G6-N20-MA8	FXDC12-20-F30-G6-N20-MA8: FXDC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.924)
+FXCC12-20-F30-G6	FXCC is ordered as FXCC<No.>-<Y>-F<F>-G<G>-MA<size>, or -MSC<size> for fine thread (2019 US catalog p.924)
+FXCC12-20-F30-G6-MA16	FXCC12-20-F30-G6-MA16: FXCC12 takes the end thread sizes 6, 8, 10 and 12 (2019 US catalog p.924)
+FXCC15-20-F30-G6-MA15	FXCC15-20-F30-G6-MA15: M15 is fine thread only and is ordered as MSC15 (2019 US catalog p.924); did you mean FXCC15-20-F30-G6-MSC15?
+LXCC25-20-F30-G6-MA25	LXCC25-20-F30-G6-MA25: M25 is fine thread only and is ordered as MSC25 (2019 US catalog p.925); did you mean LXCC25-20-F30-G6-MSC25?
+FXCC20-20-F30-G6-MSC16	FXCC20-20-F30-G6-MSC16: the fine thread tables list no M16 (2019 US catalog p.924)
+FXCC12-20-F30-G6-MA08	FXCC12-20-F30-G6-MA08: MA is a whole size written without a leading zero (2019 US catalog p.924)
+SFXCC6A-20-F30-G6-MA4	SFXCC6A: the page shows a dash: SFXCC is not offered as No. 6A; No. 6A is offered as FXCC, PFXCC and FXNCC (2019 US catalog p.924)
+SFXNCC10A-20-F30-G6-N10-MA6	SFXNCC10A: the page shows a dash: SFXNCC is not offered as No. 10A; No. 10A is offered as FXCC, PFXCC and FXNCC (2019 US catalog p.924)
+FXCC5A-20-F30-G6-MA4	FXCC5A: the page prints W 17 with H 13 for No. 5A, flats wider than the collar, so it is not made (2019 US catalog p.924)

@@ -1,0 +1,36 @@
+== BVFCC10
+PASS      closed bodies                                        spec      Main  got       Main           [S1 2019 US p.1058]
+PASS      outer face at x = 0                                  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1058]
+PASS      overall length along X                               spec         8  got     8.0000  +-0.005  [S1 2019 US p.1058]
+PASS      outer face                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.1058]
+PASS      t2 counterbore depth                                 spec       3.1  got     3.1000  +-0.005  [S1 2019 US p.1058]
+PASS      flat faces that look toward -X (outward)             spec         2  got          2           [S1 2019 US p.1058]
+PASS      T flange thickness                                   spec         6  got     6.0000  +-0.005  [S1 2019 US p.1058]
+PASS      2 pilot above the flange face                        spec         8  got     8.0000  +-0.005  [S1 2019 US p.1058]
+PASS      3 web between the outer face and the dh recess       spec         3  got     3.0000  +-0.005  [S1 2019 US p.1058]
+PASS      flat faces that look toward +X (toward the bearing)  spec         3  got          3           [S1 2019 US p.1058]
+PASS      d2 bore                                              spec        16  got    16.0000  +-0.005  [S1 2019 US p.1058]
+PASS      d2 bore, where it ends at x = 0                      spec        16  got    16.0000  +-0.005  [S1 2019 US p.1058]
+PASS      d2 bore, where it ends at x = 3                      spec        16  got    16.0000  +-0.005  [S1 2019 US p.1058]
+PASS      dh recess in the pilot                               spec        23  got    23.0000  +-0.005  [S1 2019 US p.1058]
+PASS      dh recess in the pilot, where it ends at x = 8       spec        23  got    23.0000  +-0.005  [S1 2019 US p.1058]
+PASS      dh recess in the pilot, where it ends at x = 3       spec        23  got    23.0000  +-0.005  [S1 2019 US p.1058]
+PASS      D2 flange                                            spec        41  got    41.0000  +-0.005  [S1 2019 US p.1058]
+PASS      D2 flange, where it ends at x = 0                    spec        41  got    41.0000  +-0.005  [S1 2019 US p.1058]
+PASS      D2 flange, where it ends at x = 6                    spec        41  got    41.0000  +-0.005  [S1 2019 US p.1058]
+PASS      D pilot                                              spec        26  got    26.0000  +-0.005  [S1 2019 US p.1058] h7, printed 0/-0.021; drawn at D
+PASS      D pilot, where it ends at x = 8                      spec        26  got    26.0000  +-0.005  [S1 2019 US p.1058] h7, printed 0/-0.021; drawn at D
+PASS      d4 through holes: number                             spec         4  got          4           [S1 2019 US p.1058]
+PASS      P.C.D. of d4 through holes                           spec        33  got    33.0000  +-0.005  [S1 2019 US p.1058]
+PASS      d4 through holes: at the drawn places                spec       yes  got        yes           [S1 2019 US p.1058]
+PASS      d4 through holes: circles at x = 3.1                 spec         4  got          4           [S1 2019 US p.1058]
+PASS      d4 through holes: circles at x = 6                   spec         4  got          4           [S1 2019 US p.1058]
+PASS      d3 counterbores: number                              spec         4  got          4           [S1 2019 US p.1058]
+PASS      P.C.D. of d3 counterbores                            spec        33  got    33.0000  +-0.005  [S1 2019 US p.1058]
+PASS      d3 counterbores: at the drawn places                 spec       yes  got        yes           [S1 2019 US p.1058]
+PASS      d3 counterbores: circles at x = 0                    spec         4  got          4           [S1 2019 US p.1058]
+PASS      d3 counterbores: circles at x = 3.1                  spec         4  got          4           [S1 2019 US p.1058]
+PASS      round walls that the page does not draw              spec         0  got          0           [S1 2019 US p.1058]
+GAP       mounting screws                                      spec not modeled  got          -           [S1 2019 US p.1058] 4 included, M3 x 8
+GAP       material, surface, roughness                         spec not modeled  got          -           [S1 2019 US p.1058] stated as printed; never checked
+32/32 passed, 2 declared gaps (GAP rows: shown, not counted)

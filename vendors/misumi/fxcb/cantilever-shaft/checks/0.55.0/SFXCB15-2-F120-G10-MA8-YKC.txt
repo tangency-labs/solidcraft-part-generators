@@ -1,0 +1,28 @@
+== SFXCB15-2-F120-G10-MA8-YKC
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.922]
+PASS      mount thread end face                                        spec       -28  got   -28.0000  +-0.002  [S1 2019 US p.922] x = 0 is the collar face on the mount side
+PASS      end face (Y + F)                                             spec       122  got   122.0000  +-0.002  [S1 2019 US p.922]
+PASS      axis Y                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                       spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      end_bore: a bore smaller than M8                             spec       yes  got        yes           [S1 2019 US p.922] the page prints no tap drill
+PASS      face at x = -28 looking -X                                   spec     113.1  got   113.0973  +-0.01   [S1 2019 US p.922] mm2
+PASS      face at x = 0 looking -X                                     spec     179.7  got   179.6528  +-0.01   [S1 2019 US p.922] mm2
+PASS      face at x = 2 looking +X                                     spec       116  got   116.0355  +-0.01   [S1 2019 US p.922] mm2
+PASS      the tapped hole of the end face ends MA x 2 = 16 deep        spec       yes  got        yes           [S1 2019 US p.922]
+PASS      face at x = 122 looking +X                                   spec     140.4  got   140.3978  +-0.01   [S1 2019 US p.922] mm2
+PASS      no other faces across the axis                               spec         5  got          5           [S1 2019 US p.922]
+PASS      wrench flats: sides                                          spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.922]
+PASS      W/2 flat (0.0, 1.0)                                          spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.922]
+PASS      flat (0.0, 1.0) length x chord                               spec     21.07  got    21.0713  +-0.01   [S1 2019 US p.922] mm2
+PASS      W/2 flat (0.0, -1.0)                                         spec       8.5  got     8.5000  +-0.002  [S1 2019 US p.922]
+PASS      flat (0.0, -1.0) length x chord                              spec     21.07  got    21.0713  +-0.01   [S1 2019 US p.922] mm2
+PASS      volume                                                       spec 2.438e+04  got 24376.9071  +-0.0243769 [derived from the printed values] with the bores as read
+PASS      threads, and no other                                        spec         2  got          2           [S1 2019 US p.922]
+PASS      mount thread M12                                             spec         1  got          1           [S1 2019 US p.922]
+PASS      mount thread M12: length                                     spec        18  got    18.0000  +-0.01   [S1 2019 US p.922]
+PASS      tapped hole M8 in the end face                               spec         1  got          1           [S1 2019 US p.922]
+PASS      tapped hole M8 in the end face: length                       spec        16  got    16.0000  +-0.01   [S1 2019 US p.922]
+GAP       D g6 limits                                                  spec -0.006 / -0.017  got          -           [S1 2019 US p.922] the model has the nominal diameter
+GAP       tap drill bores and their flat bottoms                       spec not printed  got          -           [S1 2019 US p.922] appearance, approximate; never checked
+GAP       thread helix, chamfers, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.922] not modeled
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

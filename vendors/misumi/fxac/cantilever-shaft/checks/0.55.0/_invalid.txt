@@ -1,0 +1,25 @@
+FXAC7-20-F30-MA8	FXAC7: No. 7 is not listed for FXAC (2019 US catalog p.918)
+LXAC12A-20-F30-MA8	LXAC12A: no No. 12A is listed for LXAC (2019 US catalog p.919); did you mean LXAC12?
+FXAC12-61-F30-MA8	FXAC12-61-F30-MA8: Y must be 2 to 60 for FXAC12 (2019 US catalog p.918)
+FXBC12-6-F30-MA8	FXBC12-6-F30-MA8: Y must be 7 to 60 for FXBC12 (2019 US catalog p.918)
+FXAC12-20-F9-MA8	FXAC12-20-F9-MA8: F must be 10 to 100 for FXAC12 (2019 US catalog p.918)
+FXAC12-20-F101-MA8	FXAC12-20-F101-MA8: F must be 10 to 100 for FXAC12 (2019 US catalog p.918)
+FXAC12-20.5-F30-MA8	FXAC12-20.5-F30-MA8: Y takes 1 mm steps (2019 US catalog p.918)
+FXAC12-20-F030-MA8	FXAC12-20-F030-MA8: F is written without a leading zero (2019 US catalog p.918)
+LXAC12-20-F30-MA8-WSC	LXAC12-20-F30-MA8-WSC: WSC applies to the standard and stepped types only (2019 US catalog p.919)
+FXAC12-20-F30-MA8-YKC-YKC	FXAC12-20-F30-MA8-YKC-YKC: duplicate YKC (2019 US catalog p.918)
+FXAC12-20-F30-MA8-LKC	FXAC12-20-F30-MA8-LKC: LKC is not an alteration of FXAC; the page lists YKC, WSC and MSC (2019 US catalog p.918)
+FXAC12-20F30-MA8	FXAC12-20F30-MA8: did you mean FXAC12-20-F30-MA8?
+FXAC12	FXAC is ordered as FXAC<No.>-<Y>-F<F>-MA<size>, or -MSC<size> for fine thread (2019 US catalog p.918)
+FXNAC12-20-F30-MA8	FXNAC12-20-F30-MA8: FXNAC needs the thread length, -N<N> after -F<F> (2019 US catalog p.918)
+FXNAC12-20-F30-N25-MA8	FXNAC12-20-F30-N25-MA8: N must be 12 to 24 for FXNAC12 (2019 US catalog p.918)
+FXAC12-20-F30-N20-MA8	FXAC12-20-F30-N20-MA8: FXAC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.918); did you mean FXNAC12-20-F30-N20-MA8?
+FXAC12-20-F30-N99-MA8	FXAC12-20-F30-N99-MA8: FXAC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.918)
+FXBC12-20-F30-N20-MA8	FXBC12-20-F30-N20-MA8: FXBC has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.918)
+PHFXAC5-20-F30-MA4	PHFXAC5: PHFXAC is offered for D 6 and larger (2019 US catalog p.918)
+FXAC12-20-F30	FXAC is ordered as FXAC<No.>-<Y>-F<F>-MA<size>, or -MSC<size> for fine thread (2019 US catalog p.918)
+FXAC12-20-F30-MA16	FXAC12-20-F30-MA16: FXAC12 takes the end thread sizes 6, 8, 10 and 12 (2019 US catalog p.918)
+FXAC15-20-F30-MA15	FXAC15-20-F30-MA15: M15 is fine thread only and is ordered as MSC15 (2019 US catalog p.918); did you mean FXAC15-20-F30-MSC15?
+LXAC25-20-F30-MA25	LXAC25-20-F30-MA25: M25 is fine thread only and is ordered as MSC25 (2019 US catalog p.919); did you mean LXAC25-20-F30-MSC25?
+FXAC20-20-F30-MSC16	FXAC20-20-F30-MSC16: the fine thread tables list no M16 (2019 US catalog p.918)
+FXAC12-20-F30-MA08	FXAC12-20-F30-MA08: MA is a whole size written without a leading zero (2019 US catalog p.918)

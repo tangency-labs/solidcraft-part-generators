@@ -1,0 +1,42 @@
+== SFXFB10A-60-F5-M6
+PASS      one closed body                                                                spec         1  got          1           [S1 2019 US p.934]
+PASS      mount side end (0, or -5 with the APC pilot)                                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.934] x = 0 is the mount face of the flange
+PASS      end face                                                                       spec        65  got    65.0000  +-0.002  [S1 2019 US p.934] Y + F
+PASS      H/2 to -Z                                                                      spec       -20  got   -20.0000  +-0.002  [S1 2019 US p.934]
+PASS      H/2 to +Z                                                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.934]
+PASS      flange to -Y                                                                   spec       -20  got   -20.0000  +-0.002  [S1 2019 US p.934] H/2, or W/2 of the compact flange
+PASS      flange to +Y                                                                   spec        20  got    20.0000  +-0.002  [S1 2019 US p.934] H/2, or W/2 of the compact flange
+PASS      the tapped hole of the end face ends M x 2 = 12 deep                           spec       yes  got        yes           [S1 2019 US p.934]
+PASS      end hole: a bore smaller than M6                                               spec       yes  got        yes           [S1 2019 US p.934] the page prints no tap drill
+PASS      face at x = 0 looking -X                                                       spec      1199  got  1198.5490  +-0.0119855 [S1 2019 US p.934] mm2
+PASS      face at x = 5.6 looking +X                                                     spec       143  got   142.9739  +-0.01   [S1 2019 US p.934] mm2
+PASS      face at x = 10 looking +X                                                      spec     922.8  got   922.8428  +-0.01   [S1 2019 US p.934] mm2
+PASS      face at x = 60 looking +X                                                      spec     54.19  got    54.1925  +-0.01   [S1 2019 US p.934] mm2
+PASS      face at x = 65 looking +X                                                      spec      58.9  got    58.9049  +-0.01   [S1 2019 US p.934] mm2
+PASS      no other faces across the axis                                                 spec         6  got          6           [S1 2019 US p.934]
+PASS      flats of the flange: across Y on the compact type, none on the round one       spec        []  got         []           [S1 2019 US p.934]
+PASS      mounting holes: bores and counterbores, and no other cylinder beside the axis  spec         8  got          8           [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z 15: bore d2                                            spec       4.3  got     4.3000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z 15: counterbore d1                                     spec         8  got     8.0000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z -15: bore d2                                           spec       4.3  got     4.3000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z -15: counterbore d1                                    spec         8  got     8.0000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y 15, Z 0: bore d2                                            spec       4.3  got     4.3000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y 15, Z 0: counterbore d1                                     spec         8  got     8.0000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y -15, Z 0: bore d2                                           spec       4.3  got     4.3000  +-0.002  [S1 2019 US p.934]
+PASS      mounting hole at Y -15, Z 0: counterbore d1                                    spec         8  got     8.0000  +-0.002  [S1 2019 US p.934]
+PASS      volume                                                                         spec 1.815e+04  got 18150.0992  +-0.0181501 [derived from the printed values] with the bore as read
+PASS      threads, and no other                                                          spec         5  got          5           [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z 15: thread M5                                          spec         1  got          1           [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z 15: thread M5: length                                  spec       5.6  got     5.6000  +-0.01   [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z -15: thread M5                                         spec         1  got          1           [S1 2019 US p.934]
+PASS      mounting hole at Y 0, Z -15: thread M5: length                                 spec       5.6  got     5.6000  +-0.01   [S1 2019 US p.934]
+PASS      mounting hole at Y 15, Z 0: thread M5                                          spec         1  got          1           [S1 2019 US p.934]
+PASS      mounting hole at Y 15, Z 0: thread M5: length                                  spec       5.6  got     5.6000  +-0.01   [S1 2019 US p.934]
+PASS      mounting hole at Y -15, Z 0: thread M5                                         spec         1  got          1           [S1 2019 US p.934]
+PASS      mounting hole at Y -15, Z 0: thread M5: length                                 spec       5.6  got     5.6000  +-0.01   [S1 2019 US p.934]
+PASS      tapped hole M6 in the end face                                                 spec         1  got          1           [S1 2019 US p.934]
+PASS      tapped hole M6 in the end face: length                                         spec        12  got    12.0000  +-0.01   [S1 2019 US p.934]
+GAP       D g6 limits                                                                    spec -0.005 / -0.014  got          -           [S1 2019 US p.934] the model has the nominal diameter
+GAP       tap drill bore of the end hole and its flat bottom                             spec not printed  got          -           [S1 2019 US p.934] appearance, approximate; never checked
+GAP       thread helix, chamfers, R0.2, R1max, relief groove, center holes               spec not printed or not drawn  got          -           [S1 2019 US p.934] not modeled
+37/37 passed, 3 declared gaps (GAP rows: shown, not counted)

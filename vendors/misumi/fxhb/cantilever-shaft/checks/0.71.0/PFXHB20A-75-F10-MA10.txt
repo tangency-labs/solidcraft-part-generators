@@ -1,0 +1,30 @@
+== PFXHB20A-75-F10-MA10
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.928]
+PASS      mount end (0, or -5 with the APC pilot)                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.928] x = 0 is the collar face on the mount side
+PASS      end face (Y + F)                                             spec        85  got    85.0000  +-0.002  [S1 2019 US p.928]
+PASS      axis Y                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                       spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      bore: a bore smaller than M8                                 spec       yes  got        yes           [S1 2019 US p.928] the page prints no tap drill
+PASS      end_bore: a bore smaller than M10                            spec       yes  got        yes           [S1 2019 US p.928] the page prints no tap drill
+PASS      face at x = 0 looking -X                                     spec     481.2  got   481.1729  +-0.01   [S1 2019 US p.928] mm2
+PASS      the tapped hole of the mount face ends M x 1.5 = 12 deep     spec       yes  got        yes           [S1 2019 US p.928]
+PASS      face at x = 15 looking -X                                    spec     13.44  got    13.4394  +-0.01   [S1 2019 US p.928] mm2
+PASS      the tapped hole of the end face ends MA x 2 = 20 deep        spec       yes  got        yes           [S1 2019 US p.928]
+PASS      face at x = 75 looking +X                                    spec     216.8  got   216.7699  +-0.01   [S1 2019 US p.928] mm2
+PASS      face at x = 85 looking +X                                    spec     257.4  got   257.4142  +-0.01   [S1 2019 US p.928] mm2
+PASS      no other faces across the axis                               spec         6  got          6           [S1 2019 US p.928]
+PASS      wrench flats: sides                                          spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.928]
+PASS      W/2 flat (0.0, 1.0)                                          spec        12  got    12.0000  +-0.002  [S1 2019 US p.928]
+PASS      flat (0.0, 1.0) length x chord                               spec       150  got   150.0000  +-0.01   [S1 2019 US p.928] mm2
+PASS      W/2 flat (0.0, -1.0)                                         spec        12  got    12.0000  +-0.002  [S1 2019 US p.928]
+PASS      flat (0.0, -1.0) length x chord                              spec       150  got   150.0000  +-0.01   [S1 2019 US p.928] mm2
+PASS      volume                                                       spec 4.119e+04  got 41188.9865  +-0.041189 [derived from the printed values] with the bores as read
+PASS      threads, and no other                                        spec         2  got          2           [S1 2019 US p.928]
+PASS      tapped hole M8 in the mount face                             spec         1  got          1           [S1 2019 US p.928]
+PASS      tapped hole M8 in the mount face: length                     spec        12  got    12.0000  +-0.01   [S1 2019 US p.928]
+PASS      tapped hole M10 in the end face                              spec         1  got          1           [S1 2019 US p.928]
+PASS      tapped hole M10 in the end face: length                      spec        20  got    20.0000  +-0.01   [S1 2019 US p.928]
+GAP       D g6 limits                                                  spec -0.007 / -0.02  got          -           [S1 2019 US p.928] the model has the nominal diameter
+GAP       tap drill bores and their flat bottoms                       spec not printed  got          -           [S1 2019 US p.928] appearance, approximate; never checked
+GAP       thread helix, chamfers, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.928] not modeled
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

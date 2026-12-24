@@ -1,0 +1,22 @@
+== LBSA25-65-MC
+PASS      one closed body                                                  spec         1  got          1           [S1 2019 US p.384]
+PASS      L length                                                         spec     64.85  got    64.8500  +-0.05   [S1 2019 US p.384] printed limits 64.8 to 64.9 mm
+PASS      D outside diameter (Y)                                           spec      39.8  got    39.8000  +-0.1    [S1 2019 US p.384] printed limits 39.7 to 39.9 mm
+PASS      D outside diameter (Z)                                           spec      39.8  got    39.8000  +-0.1    [S1 2019 US p.384] printed limits 39.7 to 39.9 mm
+PASS      coaxial cylinders (bore, groove, outside)                        spec         3  got          3           [S1 2019 US p.384]
+PASS      d bore                                                           spec     27.15  got    27.0000  +-0.15   [S1 2019 US p.384] printed limits 27 to 27.3 mm
+PASS      D outside diameter (cylinder)                                    spec      39.8  got    39.8000  +-0.1    [S1 2019 US p.384] printed limits 39.7 to 39.9 mm
+PASS      sharp edges, start end                                           spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      sharp edges, far end                                             spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      B depth of the oil groove                                        spec         1  got     1.0000  +-0.005  [S1 2019 US p.384] from the outside of the drawn sleeve
+PASS      A width of the oil groove                                        spec         5  got     5.0000  +-0.005  [S1 2019 US p.384]
+PASS      L/2: middle of the oil groove                                    spec     32.42  got    32.4250  +-0.005  [S1 2019 US p.384]
+PASS      walls of the oil holes                                           spec         2  got          2           [S1 2019 US p.384] 2-d1, through
+PASS      d1 oil hole, +Z side                                             spec         3  got     3.0000  +-0.005  [S1 2019 US p.384]
+PASS      oil hole, +Z side: at the middle of the groove, toward the axis  spec       yes  got        yes           [S1 2019 US p.384]
+PASS      d1 oil hole, -Z side                                             spec         3  got     3.0000  +-0.005  [S1 2019 US p.384]
+PASS      oil hole, -Z side: at the middle of the groove, toward the axis  spec       yes  got        yes           [S1 2019 US p.384]
+GAP       surface roughness                                                spec 6.3 and 25  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       material                                                         spec 5052 aluminum alloy  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       surface                                                          spec none printed  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

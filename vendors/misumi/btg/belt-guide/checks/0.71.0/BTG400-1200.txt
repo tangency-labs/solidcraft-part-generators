@@ -1,0 +1,21 @@
+== BTG400-1200
+PASS      one closed body                                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      start end at x = 0                                         spec         0  got     0.0000  +-0.001  [S1 2019 US p.1446]
+PASS      L far end                                                  spec      1200  got  1200.0000  +-0.001  [S1 2019 US p.1446]
+PASS      C/2 on the -Y side                                         spec     -26.5  got   -26.5000  +-0.001  [S1 2019 US p.1446]
+PASS      C/2 on the +Y side                                         spec      26.5  got    26.5000  +-0.001  [S1 2019 US p.1446]
+PASS      flat back at z = 0                                         spec         0  got     0.0000  +-0.001  [S1 2019 US p.1446]
+PASS      D overall height                                           spec        12  got    12.0000  +-0.001  [S1 2019 US p.1446]
+PASS      one channel wall on the -Y side                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      A/2 channel wall on the -Y side                            spec     -21.5  got   -21.5000  +-0.001  [S1 2019 US p.1446]
+PASS      middle of the wall height on the -Y side, between B and D  spec      10.5  got    10.5000  +-0.001  [S1 2019 US p.1446] the wall runs from the channel floor to the lip
+PASS      one channel wall on the +Y side                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      A/2 channel wall on the +Y side                            spec      21.5  got    21.5000  +-0.001  [S1 2019 US p.1446]
+PASS      middle of the wall height on the +Y side, between B and D  spec      10.5  got    10.5000  +-0.001  [S1 2019 US p.1446] the wall runs from the channel floor to the lip
+PASS      lip faces on both sides at D                               spec [12.0, 12.0]  got [12.0, 12.0]           [S1 2019 US p.1446]
+PASS      one channel floor                                          spec         1  got          1           [S1 2019 US p.1446]
+PASS      B channel floor above the back                             spec         9  got     9.0000  +-0.001  [S1 2019 US p.1446]
+PASS      E depth of the channel below the lips                      spec         3  got     3.0000  +-0.001  [S1 2019 US p.1446]
+PASS      cylinders (two for each counterbored hole)                 spec         0  got          0           [S1 2019 US p.1446]
+GAP       lead-in slope at both ends of the channel floor            spec not printed  got          -           [S1 2019 US p.1446] drawn without a size; left out; never checked
+18/18 passed, 1 declared gap (GAP rows: shown, not counted)

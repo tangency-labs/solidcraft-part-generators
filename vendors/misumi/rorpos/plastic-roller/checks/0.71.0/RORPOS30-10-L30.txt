@@ -1,0 +1,32 @@
+== RORPOS30-10-L30
+PASS      closed bodies (roller and two bearings)               spec         3  got          3           [S1 2019 US p.1152]
+PASS      roller: first end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: whole length to the other end face            spec        30  got    30.0000  +-0.002  [S1 2019 US p.1152] L, or E + L + G
+PASS      roller: walls inside (dh and D1)                      spec         2  got          2           [S1 2019 US p.1152]
+PASS      roller: dh between the bearings                       spec        15  got    15.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: D1 seats of the bearings                      spec        22  got    22.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: D1 opens in the end face at x = 0             spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: seat B deep, to x = 6                         spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: D1 opens in the end face at x = 30            spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: seat B deep, to x = 24                        spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      D outside diameter                                    spec        30  got    30.0000  +-0.002  [S1 2019 US p.1152]
+PASS      D reaches the end face at x = 0 with a sharp edge     spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      D reaches the end face at x = 30 with a sharp edge    spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at x = 0: one wall inside, one outside        spec         2  got          2           [S1 2019 US p.1152]
+PASS      bearing at x = 0: d bore                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: D1 in the roller                    spec        22  got    22.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: starts at                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: ends at                             spec         6  got     6.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: sharp edges at x = 0                spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at x = 0: sharp edges at x = 6                spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at the far end: one wall inside, one outside  spec         2  got          2           [S1 2019 US p.1152]
+PASS      bearing at the far end: d bore                        spec        10  got    10.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: D1 in the roller              spec        22  got    22.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: starts at                     spec        24  got    24.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: ends at                       spec        30  got    30.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: sharp edges at x = 24         spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at the far end: sharp edges at x = 30         spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      threads                                               spec         0  got          0           [S1 2019 US p.1152]
+GAP       rings, balls and shields of the bearings              spec         -  got          -           [S1 2019 US p.1152] drawn as one plain ring; never checked
+GAP       tolerances                                            spec         -  got          -           [S1 2019 US p.1152] none printed; never checked
+28/28 passed, 2 declared gaps (GAP rows: shown, not counted)

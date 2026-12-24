@@ -1,0 +1,22 @@
+== DRCBW60-20
+PASS      closed bodies                                      spec ['Bearing 1', 'Bearing 2', 'Main']  got ['Bearing 1', 'Bearing 2', 'Main']           [S1 2019 US p.1527]
+PASS      plate end at x = 0                                 spec         0  got    -0.0000  +-0.001  [S1 2019 US p.1527]
+PASS      L overall length                                   spec        40  got    40.0000  +-0.001  [S1 2019 US p.1527]
+PASS      Do/2 at the tooth on +Y                            spec        66  got    66.0000  +-0.001  [S1 2019 US p.1527]
+PASS      Do tooth tips across the plate, from x = 0 to T    spec [0.0, 11.7]  got [0.0, 11.7]           [S1 2019 US p.1527]
+PASS      Dp circle through the centers of the roller seats  spec     121.8  got   121.7800  +-0.001  [S1 2019 US p.1527]
+PASS      number of teeth                                    spec        20  got         20           [S1 2019 US p.1527]
+PASS      the teeth are evenly spaced                        spec       yes  got        yes           [S1 2019 US p.1527]
+PASS      H hub from the plate to the +X end                 spec [11.7, 40.0]  got [11.7, 40.0]           [S1 2019 US p.1527]
+PASS      D1 bearing seats, b deep from both ends            spec [0.0, 16.0, 24.0, 40.0]  got [0.0, 16.0, 24.0, 40.0]           [S1 2019 US p.1527]
+PASS      Dh bore between the bearings                       spec [16.0, 24.0]  got [16.0, 24.0]           [S1 2019 US p.1527]
+PASS      cylinders about the axis: Dh, D1, H, Do            spec [55.0, 62.0, 83.0, 132.0]  got [55.0, 62.0, 83.0, 132.0]           [S1 2019 US p.1527]
+PASS      flat faces across the axis (x, side they look to)  spec [(0.0, -1), (11.7, 1), (16.0, -1), (24.0, 1), (40.0, 1)]  got [(0.0, -1), (11.7, 1), (16.0, -1), (24.0, 1), (40.0, 1)]           [S1 2019 US p.1527]
+PASS      Bearing 1: b wide, flush with the x = 0 end        spec [0.0, 16.0]  got [0.0, 16.0]           [S1 2019 US p.1527] bearing 6206ZZ
+PASS      Bearing 1: bore d and outside D1                   spec [30.0, 62.0]  got [30.0, 62.0]           [S1 2019 US p.1527]
+PASS      Bearing 2: b wide, flush with the +X end           spec [24.0, 40.0]  got [24.0, 40.0]           [S1 2019 US p.1527] bearing 6206ZZ
+PASS      Bearing 2: bore d and outside D1                   spec [30.0, 62.0]  got [30.0, 62.0]           [S1 2019 US p.1527]
+GAP       tooth form                                         spec not printed  got          -           [S1 2019 US p.1527] appearance: roller seats of the chain and flanks at 30 degrees; never checked
+GAP       fillet between plate and hub                       spec not printed  got          -           [S1 2019 US p.1527] drawn without a size; left out; never checked
+GAP       balls, shields and edge radii of the bearings      spec not printed  got          -           [S1 2019 US p.1527] left out; the bearings are plain rings; never checked
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

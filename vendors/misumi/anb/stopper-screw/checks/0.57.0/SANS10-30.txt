@@ -1,0 +1,23 @@
+== SANS10-30
+PASS      closed bodies: the screw and its nut                                    spec         2  got          2           [S1 2019 US p.1694]
+PASS      flat faces square to the axis: end face, end of the wrench flats        spec         2  got          2           [S1 2019 US p.1694] the tip has none
+PASS      tool end at x = 0                                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1694] the tip is at the other end
+PASS      L                                                                       spec        30  got    30.0000  +-0.005  [S1 2019 US p.1694] with the tip
+PASS      A across the two wrench flats                                           spec         8  got     8.0000  +-0.005  [S1 2019 US p.1694]
+PASS      l1 length of the wrench flats                                           spec         8  got     8.0000  +-0.005  [S1 2019 US p.1694]
+PASS      the wrench flats are at the end without the tip                         spec       yes  got        yes           [S1 2019 US p.1694]
+PASS      no socket                                                               spec         0  got          0           [S1 2019 US p.1694]
+PASS      M thread diameter                                                       spec        10  got    10.0000  +-0.005  [S1 2019 US p.1694]
+PASS      SR of the tip                                                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1694] from the circle where the sphere starts and the top of the tip
+GAP       chamfer at the wrench end                                               spec   no size  got          -           [S1 2019 US p.1694] DECLARED GAP: left out; never checked
+PASS      B across the flats of the nut, corners up and down                      spec        17  got    17.0000  +-0.005  [S1 2019 US p.1694]
+PASS      (C) across the corners of the nut                                       spec      19.6  got    19.6299  +-0.0501 [S1 2019 US p.1694] a reference value, printed to 0.1 mm
+PASS      T thickness of the nut                                                  spec         6  got     6.0000  +-0.005  [S1 2019 US p.1694]
+PASS      M thread diameter in the nut                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1694]
+PASS      the nut is on the thread                                                spec       yes  got        yes           [S1 2019 US p.1694]
+GAP       place of the nut along the thread                                       spec   no size  got          -           [S1 2019 US p.1694] DECLARED GAP: chosen: the middle of the thread; never checked
+GAP       (30 degrees) chamfers of the nut                                        spec an angle only  got          -           [S1 2019 US p.1694] DECLARED GAP: left out; never checked
+PASS      fine thread on the screw and in the nut                                 spec ['M10x1', 'M10x1']  got ['M10x1', 'M10x1']           [S1 2019 US p.1694]
+PASS      the thread runs from its printed start to the tip, and through the nut  spec       yes  got        yes           [S1 2019 US p.1694] screw: x = 0 to 28.6603
+GAP       material, hardness and surface treatment                                spec 420J2 stainless steel  got          -           [S1 2019 US p.1694] DECLARED GAP: stated, not modeled; never checked
+17/17 passed, 4 declared gaps (GAP rows: shown, not counted)

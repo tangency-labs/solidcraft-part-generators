@@ -1,0 +1,17 @@
+== ROCA40-20-20
+PASS      closed bodies (core, and the lining when there is one)           spec         1  got          1           [S1 2019 US p.1142]
+PASS      core: first end face at x = 0                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: L to the other end face                                    spec        20  got    20.0000  +-0.002  [S1 2019 US p.1142] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: outside, -Z side                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1142]
+PASS      crown: the end face at x = 0 is 0.3 lower on the radius than D   spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      crown: the end face at x = 20 is 0.3 lower on the radius than D  spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      crowned: no straight wall on the outside                         spec         0  got          0           [S1 2019 US p.1142]
+PASS      d bore                                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1142] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                                 spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      d opens in the end face at x = 20                                spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      one bore without relief                                          spec         1  got          1           [S1 2019 US p.1142] the two lengths of 2 x d meet
+PASS      threads                                                          spec      none  got       none           [S1 2019 US p.1142]
+GAP       shape of the crown                                               spec a circular arc  got          -           [S1 2019 US p.1142] drawn as an arc without a radius; never checked
+GAP       surface roughness 6.3 and 1.6                                    spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

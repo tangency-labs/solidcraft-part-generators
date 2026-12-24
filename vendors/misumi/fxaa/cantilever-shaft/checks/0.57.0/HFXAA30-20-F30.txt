@@ -1,0 +1,29 @@
+== HFXAA30-20-F30
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread end face                                           spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.914] x = 0 is the collar face on the mount side
+PASS      end face (Y + F + n)                                            spec        55  got    55.0000  +-0.002  [S1 2019 US p.914]
+PASS      axis Y                                                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                          spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 4            spec       yes  got        yes           [S1 2019 US p.914] read 2.750
+PASS      mount thread: undercut f within the printed 17 to 17.2          spec       yes  got        yes           [S1 2019 US p.914] read 17.100
+PASS      face at x = -30 looking -X                                      spec     314.2  got   314.1593  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 0 looking -X                                        spec     743.7  got   743.7248  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 15 looking -X                                       spec     44.49  got    44.4929  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 20 looking +X                                       spec       311  got   311.0177  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 50 looking +X                                       spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 51.65 looking -X                                    spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 55 looking +X                                       spec     706.9  got   706.8583  +-0.01   [S1 2019 US p.914] mm2
+PASS      no other faces across the axis                                  spec         8  got          8           [S1 2019 US p.914]
+PASS      wrench flats: sides                                             spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.914]
+PASS      W/2 flat (0.0, 1.0)                                             spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, 1.0) length x chord                                  spec     247.4  got   247.3863  +-0.01   [S1 2019 US p.914] mm2
+PASS      W/2 flat (0.0, -1.0)                                            spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, -1.0) length x chord                                 spec     247.4  got   247.3863  +-0.01   [S1 2019 US p.914] mm2
+PASS      volume                                                          spec 5.352e+04  got 53516.2525  +-0.0535163 [derived from the printed values] with the undercuts as read
+PASS      threads, and no other                                           spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M20                                                spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M20: length                                        spec     27.25  got    27.2500  +-0.01   [S1 2019 US p.914]
+GAP       D g6 limits                                                     spec -0.007 / -0.02  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       d limits                                                        spec +0 / -0.21  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       thread helix, chamfers, undercut radius, reliefs, center holes  spec not printed  got          -           [S1 2019 US p.914] not modeled
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

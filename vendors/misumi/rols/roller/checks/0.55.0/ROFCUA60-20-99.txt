@@ -1,0 +1,28 @@
+== ROFCUA60-20-99
+PASS      closed bodies (core, and the lining when there is one)           spec         2  got          2           [S1 2019 US p.1142]
+PASS      core: first end face at x = 0                                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: L to the other end face                                    spec        99  got    99.0000  +-0.002  [S1 2019 US p.1142] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                           spec        27  got    27.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: outside, -Z side                                           spec        27  got    27.0000  +-0.002  [S1 2019 US p.1142]
+PASS      lining: first end face at x = 0                                  spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1142]
+PASS      lining: L to the other end face                                  spec        99  got    99.0000  +-0.002  [S1 2019 US p.1142] printed 0/-0.2 mm; drawn at the nominal length
+PASS      lining: outside, +Y side                                         spec        30  got    30.0000  +-0.002  [S1 2019 US p.1142]
+PASS      lining: outside, -Z side                                         spec        30  got    30.0000  +-0.002  [S1 2019 US p.1142]
+PASS      lining thickness at the middle                                   spec         3  got     3.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core diameter under the lining, D - 2 x 3                        spec        54  got    54.0000  +-0.002  [S1 2019 US p.1142]
+PASS      the lining ends flush with the core at x = 0                     spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      the lining ends flush with the core at x = 99                    spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      crown: the end face at x = 0 is 0.3 lower on the radius than D   spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      crown: the end face at x = 99 is 0.3 lower on the radius than D  spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      crowned: no straight wall on the outside                         spec         0  got          0           [S1 2019 US p.1142]
+PASS      d bore                                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1142] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                                 spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      d opens in the end face at x = 99                                spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      relief diameter d + 1                                            spec        21  got    21.0000  +-0.002  [S1 2019 US p.1142]
+PASS      relief ends at x = 40, 2 x d from the end face                   spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      relief ends at x = 59, 2 x d from the end face                   spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      threads                                                          spec      none  got       none           [S1 2019 US p.1142]
+GAP       shape of the crown                                               spec a circular arc  got          -           [S1 2019 US p.1142] drawn as an arc without a radius; never checked
+GAP       whether this roller has the relief                               spec     drawn  got          -           [S1 2019 US p.1142] the page: there is no relief in some cases; never checked
+GAP       surface roughness 6.3 and 1.6                                    spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
+23/23 passed, 3 declared gaps (GAP rows: shown, not counted)

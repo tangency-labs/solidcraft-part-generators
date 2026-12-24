@@ -1,0 +1,19 @@
+ROUSP22-8-30	ROUSP22-8-30: D 22 mm is not listed (2019 US catalog p.1155); listed: 20, 25, 30, 35, 40, 50
+ROUSP60-12-50	ROUSP60-12-50: D 60 mm is not listed (2019 US catalog p.1155); listed: 20, 25, 30, 35, 40, 50
+ROSAP20-8-30	ROSAP20-8-30: D 20 mm is not offered for ROSAP (2019 US catalog p.1155); offered: 25, 30, 50
+ROSAP40-10-30	ROSAP40-10-30: D 40 mm is not offered for ROSAP (2019 US catalog p.1155); offered: 25, 30, 50
+ROUSP25-9-30	ROUSP25-9-30: d 9 mm is not listed for D 25 mm (2019 US catalog p.1155); listed: 8, 10, 12
+ROUSP20-10-30	ROUSP20-10-30: d 10 mm is not listed for D 20 mm (2019 US catalog p.1155); listed: 8
+ROUSP20-8-27	ROUSP20-8-27: L 27 mm is not listed for D 20 mm (2019 US catalog p.1155); listed: 15, 20, 25, 30, 40, 50
+ROUSP35-10-15	ROUSP35-10-15: L 15 mm is not listed for D 35 mm (2019 US catalog p.1155); listed: 20, 25, 30, 40, 50
+ROUSP50-12-100	ROUSP50-12-100: L 100 mm is not listed for D 50 mm (2019 US catalog p.1155); listed: 25, 30, 40, 50
+ROUSP20-8-30-XX	ROUSP20-8-30-XX: alteration XX is not printed (2019 US catalog p.1155); printed, one per code: MC, UDC
+ROUSP20-8-30-MC-UDC	ROUSP20-8-30-MC-UDC: alteration MC-UDC is not printed (2019 US catalog p.1155); printed, one per code: MC, UDC
+ROSAP30-8-30-MC	ROSAP30-8-30-MC: MC is not offered for ROSAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP, ROMAP
+ROMAP20-8-30-UDC	ROMAP20-8-30-UDC: UDC is not offered for ROMAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP
+ROSAP30-8-30-UDC	ROSAP30-8-30-UDC: UDC is not offered for ROSAP (2019 US catalog p.1155); offered for: ROUSP, ROUAP
+ROUSP208-30	ROUSP208-30: did you mean ROUSP20-8-30?
+ROUSP20-830	ROUSP20-830: did you mean ROUSP20-8-30?
+ROUSP20-8-30MC	ROUSP20-8-30MC: did you mean ROUSP20-8-30-MC?
+ROUSP20-8	`ROUSP20-8` is not a MISUMI ROUSP press-fit straight rollers ordering code
+ROUSP020-8-30	`ROUSP020-8-30` is not a MISUMI ROUSP press-fit straight rollers ordering code

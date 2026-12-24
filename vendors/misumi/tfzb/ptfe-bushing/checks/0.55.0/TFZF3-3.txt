@@ -1,0 +1,22 @@
+== TFZF3-3
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.464]
+PASS      first end face at x = 0                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.464]
+PASS      coaxial cylinders (bore, outside, shoulder)      spec         3  got          3           [S1 2019 US p.464]
+PASS      d bore, before press-fit                         spec     3.154  got     3.1540  +-0.025  [S1 2019 US p.464] printed limits 3.129 to 3.179 mm
+PASS      D outside diameter                               spec     6.065  got     6.0650  +-0.025  [S1 2019 US p.464] printed limits 6.04 to 6.09 mm
+PASS      F shoulder diameter                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.464]
+PASS      F over Y                                         spec         9  got     9.0000  +-0.005  [S1 2019 US p.464]
+PASS      F over Z                                         spec         9  got     9.0000  +-0.005  [S1 2019 US p.464]
+PASS      shoulder at the first end, with sharp edges      spec       yes  got        yes           [S1 2019 US p.464]
+PASS      T thickness of the shoulder                      spec      1.55  got     1.5000  +-0.05   [S1 2019 US p.464] printed limits 1.5 to 1.6 mm
+PASS      the sleeve meets the shoulder without a chamfer  spec       yes  got        yes           [S1 2019 US p.464] as drawn
+PASS      L length, without the shoulder                   spec       2.9  got     3.0000  +-0.1    [S1 2019 US p.464] printed limits 2.8 to 3 mm
+PASS      a chamfer, first end, bore, radial leg           spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, bore, axial leg            spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, radial leg             spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, axial leg              spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, radial leg          spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, axial leg           spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
+GAP       diameter of the bore after press-fit             spec printed as a reference value  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+GAP       material                                         spec PTFE resin with lubricant and special filler  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

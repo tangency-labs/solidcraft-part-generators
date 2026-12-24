@@ -1,0 +1,45 @@
+== SFMRPL8-100-F8-T10
+PASS      one closed body                                                    spec         1  got          1           [S1 2019 US p.896]
+PASS      near end face                                                      spec         0  got    -0.0000  +-0.002  [recipe convention] x = 0
+PASS      far end face, (Y) = L + 2F                                         spec       116  got   116.0000  +-0.002  [S1 2019 US p.896]
+PASS      D/2 to -Y                                                          spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.896]
+PASS      D/2 to +Y                                                          spec         4  got     4.0000  +-0.002  [S1 2019 US p.896]
+PASS      D/2 to -Z                                                          spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.896]
+PASS      D/2 to +Z                                                          spec         4  got     4.0000  +-0.002  [S1 2019 US p.896]
+PASS      near end face, inside C0.5                                         spec     31.74  got    31.7397  +-0.01   [S1 2019 US p.896] mm2
+PASS      near step at F                                                     spec     7.253  got     7.2530  +-0.01   [S1 2019 US p.896] mm2
+PASS      far step at F + L                                                  spec     7.253  got     7.2530  +-0.01   [S1 2019 US p.896] mm2
+PASS      far end face, inside C0.5                                          spec     31.74  got    31.7397  +-0.01   [S1 2019 US p.896] mm2
+PASS      no other faces across the axis                                     spec         4  got          4           [S1 2019 US p.896]
+PASS      flats: four, and no other plane along the axis                     spec         4  got          4           [S1 2019 US p.896]
+PASS      near flat looking +Y, centered between the chamfer and F           spec         1  got          1           [S1 2019 US p.896]
+PASS      near flat looking +Y: W/2                                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.896]
+PASS      near flat looking +Y: (F - C) x chord                              spec     39.69  got    39.6863  +-0.01   [S1 2019 US p.896] mm2
+PASS      near flat looking -Y, centered between the chamfer and F           spec         1  got          1           [S1 2019 US p.896]
+PASS      near flat looking -Y: W/2                                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.896]
+PASS      near flat looking -Y: (F - C) x chord                              spec     39.69  got    39.6863  +-0.01   [S1 2019 US p.896] mm2
+PASS      far flat looking +Y, centered between the chamfer and F            spec         1  got          1           [S1 2019 US p.896]
+PASS      far flat looking +Y: W/2                                           spec         3  got     3.0000  +-0.002  [S1 2019 US p.896]
+PASS      far flat looking +Y: (F - C) x chord                               spec     39.69  got    39.6863  +-0.01   [S1 2019 US p.896] mm2
+PASS      far flat looking -Y, centered between the chamfer and F            spec         1  got          1           [S1 2019 US p.896]
+PASS      far flat looking -Y: W/2                                           spec         3  got     3.0000  +-0.002  [S1 2019 US p.896]
+PASS      far flat looking -Y: (F - C) x chord                               spec     39.69  got    39.6863  +-0.01   [S1 2019 US p.896] mm2
+PASS      chamfer planes along the flats                                     spec         4  got          4           [S1 2019 US p.896]
+PASS      chamfer planes that are C0.5 at 45 degrees                         spec         4  got          4           [S1 2019 US p.896]
+PASS      two holes, and no other                                            spec         2  got          2           [S1 2019 US p.896]
+PASS      near hole: axis T = 10 from the end face                           spec         1  got          1           [S1 2019 US p.896]
+PASS      near hole: along Z, parallel to the flats, through the shaft axis  spec       yes  got        yes           [S1 2019 US p.896]
+PASS      near hole: a bore smaller than M4                                  spec       yes  got        yes           [S1 2019 US p.896] the page prints no tap drill
+PASS      far hole: axis T = 10 from the end face                            spec         1  got          1           [S1 2019 US p.896]
+PASS      far hole: along Z, parallel to the flats, through the shaft axis   spec       yes  got        yes           [S1 2019 US p.896]
+PASS      far hole: a bore smaller than M4                                   spec       yes  got        yes           [S1 2019 US p.896] the page prints no tap drill
+PASS      threads, and no other                                              spec         2  got          2           [S1 2019 US p.896]
+PASS      near thread M4                                                     spec         1  got          1           [S1 2019 US p.896]
+PASS      near thread: through D                                             spec         8  got     8.0000  +-0.01   [S1 2019 US p.896]
+PASS      far thread M4                                                      spec         1  got          1           [S1 2019 US p.896]
+PASS      far thread: through D                                              spec         8  got     8.0000  +-0.01   [S1 2019 US p.896]
+PASS      volume                                                             spec      5575  got  5575.1062  +-0.0557511 [derived from the printed values] with the bores as read
+GAP       D h9 limits                                                        spec +0 / -0.036  got          -           [S1 2019 US p.896] the model has the nominal diameter
+GAP       W limits                                                           spec +0 / -0.1  got          -           [S1 2019 US p.896] the model has the nominal size
+GAP       tap drill bores                                                    spec not printed  got          -           [S1 2019 US p.896] appearance, approximate; never checked
+40/40 passed, 3 declared gaps (GAP rows: shown, not counted)

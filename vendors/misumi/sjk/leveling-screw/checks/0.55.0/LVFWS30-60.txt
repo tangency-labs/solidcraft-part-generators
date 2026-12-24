@@ -1,0 +1,20 @@
+== LVFWS30-60
+PASS      closed bodies                                                spec         1  got          1           [S1 2019 US p.1714]
+PASS      flat faces square to the axis: socket face, H1, H, far face  spec         4  got          4           [S1 2019 US p.1714]
+PASS      socket face at x = 0                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1714] the bore d opens at the other end
+PASS      L                                                            spec        60  got    60.0000  +-0.005  [S1 2019 US p.1714]
+PASS      H1 socket face to the floor of the hexagon                   spec        10  got    10.0000  +-0.005  [S1 2019 US p.1714]
+PASS      H socket face to the floor of the counterbore                spec        22  got    22.0000  +-0.005  [S1 2019 US p.1714]
+PASS      B across the flats of the socket, corners up and down        spec        17  got    17.0000  +-0.005  [S1 2019 US p.1714]
+PASS      the hexagon lies between the socket face and H1              spec       yes  got        yes           [S1 2019 US p.1714]
+PASS      B diameter of the counterbore                                spec        17  got    16.9980  +-0.005  [S1 2019 US p.1714] drawn 0.002 mm smaller, so that it does not touch the flats
+PASS      the counterbore runs from H1 to H                            spec       yes  got        yes           [S1 2019 US p.1714]
+PASS      d bore                                                       spec         9  got     9.0000  +-0.005  [S1 2019 US p.1714]
+PASS      the bore d runs from H to the far face                       spec       yes  got        yes           [S1 2019 US p.1714]
+PASS      M thread diameter                                            spec        30  got    30.0000  +-0.005  [S1 2019 US p.1714]
+PASS      threads M30x1.5, fine pitch                                  spec ['M30x1.5']  got ['M30x1.5']           [S1 2019 US p.1714]
+PASS      each thread runs over its whole printed length               spec       yes  got        yes           [S1 2019 US p.1714] from and to x = 0..60
+GAP       thread end chamfers                                          spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn on both ends without a size, left out; never checked
+GAP       applicable bolts                                             spec        M8  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
+GAP       surface treatment and material                               spec 304 stainless steel  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
