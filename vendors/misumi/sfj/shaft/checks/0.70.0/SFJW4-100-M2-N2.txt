@@ -1,0 +1,26 @@
+== SFJW4-100-M2-N2
+PASS      one closed shaft                          spec         1  got          1           [S1208 p.208]
+PASS      Y diameter                                spec         4  got     4.0000  +-0.002  [S1208 p.208] Nominal model
+PASS      Z diameter                                spec         4  got     4.0000  +-0.002  [S1208 p.208]
+PASS      stock datum X                             spec         0  got     0.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Y                             spec        -2  got    -2.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      stock datum Z                             spec        -2  got    -2.0000  +-0.002  [Recipe convention: D portion starts at X=0, axis on Y=Z=0]
+PASS      L nominal geometry                        spec       100  got   100.0000  +-0.002  [S1208 p.208]
+GAP       general L tolerance                       spec       100  got   100.0000           [S1208 p.208 referring to p.198] DECLARED GAP: General tolerance page is outside the supplied source set.
+GAP       D g6 lower limit                          spec     3.988  got     4.0000           [S1208 p.208] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       D g6 upper limit                          spec     3.996  got     4.0000           [S1208 p.208] DECLARED GAP: Nominal diameter only; manufactured diameter tolerance is not modeled.
+GAP       end chamfer C maximum                     spec       0.2  got     0.0000           [S1208 p.208] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
+PASS      left M2 pilot bore diameter (tap drill)   spec       1.6  got     1.6000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
+GAP       left M2 pilot bore depth and point        spec         5  got     5.0000           [S1208 p.208] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
+PASS      left M2 thread present                    spec         1  got          1           [S1208 p.208]
+PASS      left M2 effective thread length M x 2     spec         4  got     4.0000  +-0.01   [S1208 p.208]
+PASS      left M2 thread at end face                spec         0  got     0.0000  +-0.01   [S1208 p.208] The effective thread starts at the tapped end face shown in the drawing.
+PASS      right N2 pilot bore diameter (tap drill)  spec       1.6  got     1.6000  +-0.002  [S2409 p.2409 coarse pitch] Derived: nominal diameter minus pitch, as a drill size; the pilot diameter is not printed.
+GAP       right N2 pilot bore depth and point       spec         5  got     5.0000           [S1208 p.208] DECLARED GAP: Depth is not dimensioned; drill point is modeled flat. Appearance only.
+PASS      right N2 thread present                   spec         1  got          1           [S1208 p.208]
+PASS      right N2 effective thread length M x 2    spec         4  got     4.0000  +-0.01   [S1208 p.208]
+PASS      right N2 thread at end face               spec       100  got   100.0000  +-0.01   [S1208 p.208] The effective thread starts at the tapped end face shown in the drawing.
+PASS      thread feature count                      spec         2  got          2           [S1208 p.208]
+PASS      nominal tapped shaft volume               spec      1237  got  1236.5309  +-0.00123653 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
+PASS      number of holes, counted on the page      spec         2  got          2           [S1208 p.208] one tapped hole in each end
+18/18 passed, 6 declared gaps (GAP rows: shown, not counted)

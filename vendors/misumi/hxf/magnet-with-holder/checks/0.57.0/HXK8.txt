@@ -42,4 +42,5 @@ PASS      thread ends at the magnet seat                spec         4  got     
 GAP       tap drill diameter                            spec not printed  got        2.5           [S1 2019 US p.2481] appearance, approximate; never checked
 GAP       magnetization, N and S marking                spec   printed  got          -           [S1 2019 US p.2481] not modeled
 GAP       tolerances, materials, plating and forces     spec   printed  got          -           [S1 2019 US p.2481] nominal values only
-40/40 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page          spec         1  got          1           [S1 p.2481] one tapped hole in the back of the holder, one bore with the front pocket
+41/41 passed, 3 declared gaps (GAP rows: shown, not counted)

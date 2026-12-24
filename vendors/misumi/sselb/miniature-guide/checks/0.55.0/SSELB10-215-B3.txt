@@ -181,4 +181,5 @@ PASS      block 3 thread, RLC end, product ID side (-Y), l from the top face  sp
 PASS      block 3 is on the rail and clear of its neighbor                    spec       yes  got        yes           [S1 2019 US p.620] the position along the rail is an illustration
 GAP       block mass, kg (volume in mm3 shown)                                spec      0.03  got  3575.2670           [S1 2019 US p.620] DECLARED GAP: end caps, balls and raceways are not modeled and no density is printed; the volume is no mass check
 GAP       rail mass, kg/m (volume in mm3 shown)                               spec      0.31  got  9322.9233           [S1 2019 US p.620] DECLARED GAP: the ball grooves are drawn without dimensions and not modeled, and no density is printed; the volume is no mass check
-180/180 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                spec        23  got          -           [S1 p.620, 608] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+180/180 passed, 3 declared gaps (GAP rows: shown, not counted)

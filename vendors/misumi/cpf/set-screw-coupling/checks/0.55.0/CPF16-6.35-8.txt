@@ -32,4 +32,5 @@ PASS      sleeve: K over the teeth (Z)                                   spec   
 PASS      sleeve: H bore                                                 spec       yes  got        yes           [S1 2019 US p.1120] diameter 6: [(5.999999999999999, 13.500000000000021)]
 GAP       tooth outline and depth                                        spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
 GAP       thread helix and pitch, edge chamfers                          spec not printed  got          -           [S1 2019 US p.1120] appearance, approximate; never checked
-31/31 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                           spec         7  got          -           [S1 p.1120] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 3 declared gaps (GAP rows: shown, not counted)

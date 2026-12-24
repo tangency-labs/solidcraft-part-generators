@@ -1,0 +1,26 @@
+== NETLS35-900-F100-SC885-M24-N24
+PASS      one closed post body                     spec         1  got          1           [S1 2019 US p.2220]
+PASS      F, tip of the M stud (left end, x = -F)  spec      -100  got  -100.0000  +-0.001  [S1 2019 US p.2220]
+PASS      right end at x = L + N stud length       spec       936  got   936.0000  +-0.001  [S1 2019 US p.2220]
+PASS      D across the body (Y)                    spec        35  got    35.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      D across the body (Z)                    spec        35  got    35.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      body cylinder of diameter D              spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      M stud diameter 24                       spec       yes  got        yes           [S1 2019 US p.2220] at the left tip
+PASS      R0.5 where the M stud meets the body     spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      N stud diameter 24                       spec       yes  got        yes           [S1 2019 US p.2220] from x = L to the right tip
+GAP       relief neck at the root of the N stud    spec drawn without a size  got          -           [S1 2019 US p.2220] not modeled
+PASS      threads                                  spec         2  got          2           [S1 2019 US p.2220]
+PASS      M thread, left: size                     spec       M24  got        M24           [S1 2019 US p.2220]
+PASS      M thread, left: starts                   spec      -100  got  -100.0000  +-0.01   [S1 2019 US p.2220]
+PASS      M thread, left: ends                     spec        -6  got    -6.0000  +-0.01   [S1 2019 US p.2220] A stays plain
+PASS      N thread, right: size                    spec       M24  got        M24           [S1 2019 US p.2220]
+PASS      N thread, right: starts                  spec       900  got   900.0000  +-0.01   [S1 2019 US p.2220]
+PASS      N thread, right: ends                    spec       936  got   936.0000  +-0.01   [S1 2019 US p.2220]
+PASS      wrench flat at y = -W/2                  spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      flat at y = -W/2: SC from the left face  spec       885  got   885.0000  +-0.001  [S1 2019 US p.2220]
+PASS      flat at y = -W/2: l1 long                spec        15  got    15.0000  +-0.001  [S1 2019 US p.2220]
+PASS      wrench flat at y = +W/2                  spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      flat at y = +W/2: SC from the left face  spec       885  got   885.0000  +-0.001  [S1 2019 US p.2220]
+PASS      flat at y = +W/2: l1 long                spec        15  got    15.0000  +-0.001  [S1 2019 US p.2220]
+PASS      number of holes, counted on the page     spec         0  got          0           [S1 p.2220] outside threads on both ends, no holes; wrench flats add none
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

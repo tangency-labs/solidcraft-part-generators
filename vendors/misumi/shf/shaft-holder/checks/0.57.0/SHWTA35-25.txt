@@ -1,43 +1,44 @@
 == SHWTA35-25
-PASS      one closed support            spec         1  got          1           [S308_SIDE 2019 US p.308 side slit table]
-GAP       material                      spec Aluminum Alloy 6000 series  got          -           [S308_SIDE 2019 US p.308 material/finish table] DECLARED GAP: catalog selection; physical material not verified
-GAP       finish                        spec Clear Anodize  got          -           [S308_SIDE 2019 US p.308 material/finish table] DECLARED GAP: catalog selection; physical finish not verified
-GAP       shaft fit                     spec H7; may become H8 after slit machining  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-GAP       height tolerance              spec +/-0.02 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-GAP       parallelism                   spec   0.02 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-GAP       perpendicularity              spec 0.05/100 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-GAP       roughness                     spec 1.6 / 6.3 / 25  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-GAP       thread helix                  spec nominal major diameter only  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
-PASS      T                             spec        20  got    20.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      L                             spec        98  got    98.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      H1                            spec        49  got    49.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      datum A                       spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      extrusion start               spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      D                             spec        35  got    35.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      H                             spec        25  got    25.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      shaft center L/2              spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      H1-H                          spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mounting holes                spec         2  got          2           [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount d 0/0                   spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount depth station 0/0       spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount center L1/2 0/0         spec       -41  got   -41.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount d 0/1                   spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount depth station 0/1       spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      mount center L1/2 0/1         spec        41  got    41.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      L1 0                          spec        82  got    82.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      clamp cylindrical surfaces 0  spec         3  got          3           [S308_SIDE 2019 US p.308 side slit table]
-PASS      d1 0                          spec        14  got    14.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      d1 E 0                        spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      d1 depth station 0            spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      d2 0                          spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      d2 E 0                        spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      d2 depth station 0            spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      screw_d 0                     spec         8  got     8.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      screw_d E 0                   spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      screw_d depth station 0       spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      S                             spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      W                             spec        66  got    66.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      slit                          spec         3  got     3.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      counter_depth                 spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-PASS      tap_depth                     spec        16  got    16.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
-33/33 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      one closed support                    spec         1  got          1           [S308_SIDE 2019 US p.308 side slit table]
+GAP       material                              spec Aluminum Alloy 6000 series  got          -           [S308_SIDE 2019 US p.308 material/finish table] DECLARED GAP: catalog selection; physical material not verified
+GAP       finish                                spec Clear Anodize  got          -           [S308_SIDE 2019 US p.308 material/finish table] DECLARED GAP: catalog selection; physical finish not verified
+GAP       shaft fit                             spec H7; may become H8 after slit machining  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+GAP       height tolerance                      spec +/-0.02 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+GAP       parallelism                           spec   0.02 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+GAP       perpendicularity                      spec 0.05/100 mm  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+GAP       roughness                             spec 1.6 / 6.3 / 25  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+GAP       thread helix                          spec nominal major diameter only  got          -           [S308_SIDE 2019 US p.308 side slit table] DECLARED GAP: manufacturing callout not modeled
+PASS      T                                     spec        20  got    20.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      L                                     spec        98  got    98.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      H1                                    spec        49  got    49.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      datum A                               spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      extrusion start                       spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      D                                     spec        35  got    35.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      H                                     spec        25  got    25.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      shaft center L/2                      spec         0  got     0.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      H1-H                                  spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mounting holes                        spec         2  got          2           [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount d 0/0                           spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount depth station 0/0               spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount center L1/2 0/0                 spec       -41  got   -41.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount d 0/1                           spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount depth station 0/1               spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      mount center L1/2 0/1                 spec        41  got    41.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      L1 0                                  spec        82  got    82.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      clamp cylindrical surfaces 0          spec         3  got          3           [S308_SIDE 2019 US p.308 side slit table]
+PASS      d1 0                                  spec        14  got    14.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      d1 E 0                                spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      d1 depth station 0                    spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      d2 0                                  spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      d2 E 0                                spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      d2 depth station 0                    spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      screw_d 0                             spec         8  got     8.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      screw_d E 0                           spec        24  got    24.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      screw_d depth station 0               spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      S                                     spec        10  got    10.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      W                                     spec        66  got    66.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      slit                                  spec         3  got     3.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      counter_depth                         spec         9  got     9.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      tap_depth                             spec        16  got    16.0000  +-0.005  [S308_SIDE 2019 US p.308 side slit table]
+PASS      number of holes, counted on the page  spec         5  got          5           [S308_SIDE p.308] side slit standard: shaft bore, two base holes, one clamp screw cut into both sides of the slit
+34/34 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,14 @@
+== PACK-SEPNS6
+PASS      one closed body                             spec         1  got          1           [S1 2019 US p.2410]
+PASS      circles at the first end face: d - 2C 4.6   spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [4.6] at x = 0
+PASS      circles at the first chamfer foot: d 4.7    spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [4.7] at x = 0.05
+PASS      circles at the second chamfer foot: d 4.7   spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [4.7] at x = 0.95
+PASS      circles at the second end face: d - 2C 4.6  spec       yes  got        yes           [S1 2019 US p.2410] measured diameters [4.6] at x = 1
+PASS      no circle at any other station              spec       yes  got        yes           [S1 2019 US p.2410] (radius, x) []
+PASS      widest diameter (Y)                         spec       4.7  got     4.7000  +-0.005  [S1 2019 US p.2410]
+PASS      widest diameter (Z)                         spec       4.7  got     4.7000  +-0.005  [S1 2019 US p.2410]
+PASS      t thickness                                 spec         1  got     1.0000  +-0.005  [S1 2019 US p.2410]
+PASS      first end face at x = 0                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2410]
+PASS      C less than the printed limit               spec       yes  got        yes           [S1 2019 US p.2410] measured 0.04999999999999982, printed C<0.1
+PASS      number of holes, counted on the page        spec         0  got          0           [S1 p.2410] hex socket only; the soft tip pad fills its pocket, and the crush pads are solid
+12/12 passed

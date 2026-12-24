@@ -29,4 +29,5 @@ GAP       knurl                                                                 
 GAP       edge chamfers and rounds                                              spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       tap drill diameter                                                    spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       relief slot below the bore, clamp screw                               spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-25/25 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                  spec         3  got          -           [S1 p.3210] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 6 declared gaps (GAP rows: shown, not counted)

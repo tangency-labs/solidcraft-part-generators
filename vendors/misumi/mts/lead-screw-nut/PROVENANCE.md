@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -48,51 +48,51 @@ Sources hash: `sha256:3a56f18069bd02d8b5ae3f64d0afc8419e06c1f8fca5d9304f3807ee22
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 734 of 734 dimension rows match, over 40 codes.
+   - SolidCraft 0.70.0: 774 of 774 dimension rows match, over 40 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `MTSPFR10` | - | 18/18 | `checks/0.69.1/MTSPFR10.txt` |
-   | `MTSPFR12` | - | 18/18 | `checks/0.69.1/MTSPFR12.txt` |
-   | `MTSPFR14` | - | 18/18 | `checks/0.69.1/MTSPFR14.txt` |
-   | `MTSPFR16` | - | 18/18 | `checks/0.69.1/MTSPFR16.txt` |
-   | `MTSPFR20` | - | 18/18 | `checks/0.69.1/MTSPFR20.txt` |
-   | `MTSPFR22` | - | 18/18 | `checks/0.69.1/MTSPFR22.txt` |
-   | `MTSPFR25` | - | 18/18 | `checks/0.69.1/MTSPFR25.txt` |
-   | `MTSPFR28` | - | 18/18 | `checks/0.69.1/MTSPFR28.txt` |
-   | `MTSPFR32` | - | 18/18 | `checks/0.69.1/MTSPFR32.txt` |
-   | `MTSPFL14` | - | 18/18 | `checks/0.69.1/MTSPFL14.txt` |
-   | `MTSPFL16` | - | 18/18 | `checks/0.69.1/MTSPFL16.txt` |
-   | `MTSPFL20` | - | 18/18 | `checks/0.69.1/MTSPFL20.txt` |
-   | `MTSPFL22` | - | 18/18 | `checks/0.69.1/MTSPFL22.txt` |
-   | `MTSPFL25` | - | 18/18 | `checks/0.69.1/MTSPFL25.txt` |
-   | `MTSPFL28` | - | 18/18 | `checks/0.69.1/MTSPFL28.txt` |
-   | `MTSPFL32` | - | 18/18 | `checks/0.69.1/MTSPFL32.txt` |
-   | `MTSPNR14` | - | 18/18 | `checks/0.69.1/MTSPNR14.txt` |
-   | `MTSPNR16` | - | 18/18 | `checks/0.69.1/MTSPNR16.txt` |
-   | `MTSPNR20` | - | 18/18 | `checks/0.69.1/MTSPNR20.txt` |
-   | `MTSPNR22` | - | 18/18 | `checks/0.69.1/MTSPNR22.txt` |
-   | `MTSPNR25` | - | 18/18 | `checks/0.69.1/MTSPNR25.txt` |
-   | `MTSPNR28` | - | 18/18 | `checks/0.69.1/MTSPNR28.txt` |
-   | `MTSPNR32` | - | 18/18 | `checks/0.69.1/MTSPNR32.txt` |
-   | `MTSQR14` | - | 20/20 | `checks/0.69.1/MTSQR14.txt` |
-   | `MTSQR16` | - | 20/20 | `checks/0.69.1/MTSQR16.txt` |
-   | `MTSQR20` | - | 20/20 | `checks/0.69.1/MTSQR20.txt` |
-   | `MTSQR22` | - | 20/20 | `checks/0.69.1/MTSQR22.txt` |
-   | `MTSQR25` | - | 20/20 | `checks/0.69.1/MTSQR25.txt` |
-   | `MTSQR28` | - | 20/20 | `checks/0.69.1/MTSQR28.txt` |
-   | `MTSQR32` | - | 20/20 | `checks/0.69.1/MTSQR32.txt` |
-   | `MTRFR10` | - | 18/18 | `checks/0.69.1/MTRFR10.txt` |
-   | `MTRFR12` | - | 18/18 | `checks/0.69.1/MTRFR12.txt` |
-   | `MTRFR14` | - | 18/18 | `checks/0.69.1/MTRFR14.txt` |
-   | `MTRFR16` | - | 18/18 | `checks/0.69.1/MTRFR16.txt` |
-   | `MTRFR20` | - | 18/18 | `checks/0.69.1/MTRFR20.txt` |
-   | `MTRFR25` | - | 18/18 | `checks/0.69.1/MTRFR25.txt` |
-   | `MTRFR28` | - | 18/18 | `checks/0.69.1/MTRFR28.txt` |
-   | `MTRFR32` | - | 18/18 | `checks/0.69.1/MTRFR32.txt` |
-   | `MTXFR16` | - | 18/18 | `checks/0.69.1/MTXFR16.txt` |
-   | `MTXFR20` | - | 18/18 | `checks/0.69.1/MTXFR20.txt` |
+   | `MTSPFR10` | - | 19/19 | `checks/0.70.0/MTSPFR10.txt` |
+   | `MTSPFR12` | - | 19/19 | `checks/0.70.0/MTSPFR12.txt` |
+   | `MTSPFR14` | - | 19/19 | `checks/0.70.0/MTSPFR14.txt` |
+   | `MTSPFR16` | - | 19/19 | `checks/0.70.0/MTSPFR16.txt` |
+   | `MTSPFR20` | - | 19/19 | `checks/0.70.0/MTSPFR20.txt` |
+   | `MTSPFR22` | - | 19/19 | `checks/0.70.0/MTSPFR22.txt` |
+   | `MTSPFR25` | - | 19/19 | `checks/0.70.0/MTSPFR25.txt` |
+   | `MTSPFR28` | - | 19/19 | `checks/0.70.0/MTSPFR28.txt` |
+   | `MTSPFR32` | - | 19/19 | `checks/0.70.0/MTSPFR32.txt` |
+   | `MTSPFL14` | - | 19/19 | `checks/0.70.0/MTSPFL14.txt` |
+   | `MTSPFL16` | - | 19/19 | `checks/0.70.0/MTSPFL16.txt` |
+   | `MTSPFL20` | - | 19/19 | `checks/0.70.0/MTSPFL20.txt` |
+   | `MTSPFL22` | - | 19/19 | `checks/0.70.0/MTSPFL22.txt` |
+   | `MTSPFL25` | - | 19/19 | `checks/0.70.0/MTSPFL25.txt` |
+   | `MTSPFL28` | - | 19/19 | `checks/0.70.0/MTSPFL28.txt` |
+   | `MTSPFL32` | - | 19/19 | `checks/0.70.0/MTSPFL32.txt` |
+   | `MTSPNR14` | - | 19/19 | `checks/0.70.0/MTSPNR14.txt` |
+   | `MTSPNR16` | - | 19/19 | `checks/0.70.0/MTSPNR16.txt` |
+   | `MTSPNR20` | - | 19/19 | `checks/0.70.0/MTSPNR20.txt` |
+   | `MTSPNR22` | - | 19/19 | `checks/0.70.0/MTSPNR22.txt` |
+   | `MTSPNR25` | - | 19/19 | `checks/0.70.0/MTSPNR25.txt` |
+   | `MTSPNR28` | - | 19/19 | `checks/0.70.0/MTSPNR28.txt` |
+   | `MTSPNR32` | - | 19/19 | `checks/0.70.0/MTSPNR32.txt` |
+   | `MTSQR14` | - | 21/21 | `checks/0.70.0/MTSQR14.txt` |
+   | `MTSQR16` | - | 21/21 | `checks/0.70.0/MTSQR16.txt` |
+   | `MTSQR20` | - | 21/21 | `checks/0.70.0/MTSQR20.txt` |
+   | `MTSQR22` | - | 21/21 | `checks/0.70.0/MTSQR22.txt` |
+   | `MTSQR25` | - | 21/21 | `checks/0.70.0/MTSQR25.txt` |
+   | `MTSQR28` | - | 21/21 | `checks/0.70.0/MTSQR28.txt` |
+   | `MTSQR32` | - | 21/21 | `checks/0.70.0/MTSQR32.txt` |
+   | `MTRFR10` | - | 19/19 | `checks/0.70.0/MTRFR10.txt` |
+   | `MTRFR12` | - | 19/19 | `checks/0.70.0/MTRFR12.txt` |
+   | `MTRFR14` | - | 19/19 | `checks/0.70.0/MTRFR14.txt` |
+   | `MTRFR16` | - | 19/19 | `checks/0.70.0/MTRFR16.txt` |
+   | `MTRFR20` | - | 19/19 | `checks/0.70.0/MTRFR20.txt` |
+   | `MTRFR25` | - | 19/19 | `checks/0.70.0/MTRFR25.txt` |
+   | `MTRFR28` | - | 19/19 | `checks/0.70.0/MTRFR28.txt` |
+   | `MTRFR32` | - | 19/19 | `checks/0.70.0/MTRFR32.txt` |
+   | `MTXFR16` | - | 19/19 | `checks/0.70.0/MTXFR16.txt` |
+   | `MTXFR20` | - | 19/19 | `checks/0.70.0/MTXFR20.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -50,57 +50,57 @@ Sources hash: `sha256:de131a87fd135f0bbf977d5ac8171ae818c7623c293d39eb9028da4bdd
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1166 of 1166 dimension rows match, over 46 codes.
+   - SolidCraft 0.70.0: 1212 of 1212 dimension rows match, over 46 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HDH12` | - | 21/21 | `checks/0.69.1/HDH12.txt` |
-   | `HDH15` | - | 21/21 | `checks/0.69.1/HDH15.txt` |
-   | `HDH17` | - | 21/21 | `checks/0.69.1/HDH17.txt` |
-   | `HDH20` | - | 21/21 | `checks/0.69.1/HDH20.txt` |
-   | `HDH25` | - | 21/21 | `checks/0.69.1/HDH25.txt` |
-   | `HDH30` | - | 21/21 | `checks/0.69.1/HDH30.txt` |
-   | `HDH35` | - | 21/21 | `checks/0.69.1/HDH35.txt` |
-   | `HDH40` | - | 21/21 | `checks/0.69.1/HDH40.txt` |
-   | `HDH45` | - | 21/21 | `checks/0.69.1/HDH45.txt` |
-   | `HDH50` | - | 21/21 | `checks/0.69.1/HDH50.txt` |
-   | `HDF12` | - | 25/25 | `checks/0.69.1/HDF12.txt` |
-   | `HDF15` | - | 25/25 | `checks/0.69.1/HDF15.txt` |
-   | `HDF17` | - | 25/25 | `checks/0.69.1/HDF17.txt` |
-   | `HDF20` | - | 25/25 | `checks/0.69.1/HDF20.txt` |
-   | `HDF25` | - | 25/25 | `checks/0.69.1/HDF25.txt` |
-   | `HDF30` | - | 25/25 | `checks/0.69.1/HDF30.txt` |
-   | `HDF35` | - | 25/25 | `checks/0.69.1/HDF35.txt` |
-   | `HDF40` | - | 25/25 | `checks/0.69.1/HDF40.txt` |
-   | `HDF45` | - | 25/25 | `checks/0.69.1/HDF45.txt` |
-   | `HDF50` | - | 25/25 | `checks/0.69.1/HDF50.txt` |
-   | `HDHCP12` | - | 21/21 | `checks/0.69.1/HDHCP12.txt` |
-   | `HDHCP15` | - | 21/21 | `checks/0.69.1/HDHCP15.txt` |
-   | `HDHCP17` | - | 21/21 | `checks/0.69.1/HDHCP17.txt` |
-   | `HDHCP20` | - | 21/21 | `checks/0.69.1/HDHCP20.txt` |
-   | `HDHCP25` | - | 21/21 | `checks/0.69.1/HDHCP25.txt` |
-   | `HDHCP30` | - | 21/21 | `checks/0.69.1/HDHCP30.txt` |
-   | `HDMC12` | - | 28/28 | `checks/0.69.1/HDMC12.txt` |
-   | `HDMC15` | - | 28/28 | `checks/0.69.1/HDMC15.txt` |
-   | `HDMC17` | - | 28/28 | `checks/0.69.1/HDMC17.txt` |
-   | `HDMC20` | - | 28/28 | `checks/0.69.1/HDMC20.txt` |
-   | `HDMC25` | - | 28/28 | `checks/0.69.1/HDMC25.txt` |
-   | `HDMC30` | - | 28/28 | `checks/0.69.1/HDMC30.txt` |
-   | `HDMC35` | - | 28/28 | `checks/0.69.1/HDMC35.txt` |
-   | `HDMC40` | - | 28/28 | `checks/0.69.1/HDMC40.txt` |
-   | `HDMC45` | - | 28/28 | `checks/0.69.1/HDMC45.txt` |
-   | `HDMC50` | - | 28/28 | `checks/0.69.1/HDMC50.txt` |
-   | `HDTKP12` | - | 30/30 | `checks/0.69.1/HDTKP12.txt` |
-   | `HDTKP15` | - | 30/30 | `checks/0.69.1/HDTKP15.txt` |
-   | `HDTKP17` | - | 30/30 | `checks/0.69.1/HDTKP17.txt` |
-   | `HDTKP20` | - | 30/30 | `checks/0.69.1/HDTKP20.txt` |
-   | `HDTKP25` | - | 30/30 | `checks/0.69.1/HDTKP25.txt` |
-   | `HDTKP30` | - | 30/30 | `checks/0.69.1/HDTKP30.txt` |
-   | `HDTKP35` | - | 30/30 | `checks/0.69.1/HDTKP35.txt` |
-   | `HDTKP40` | - | 30/30 | `checks/0.69.1/HDTKP40.txt` |
-   | `HDTKP45` | - | 30/30 | `checks/0.69.1/HDTKP45.txt` |
-   | `HDTKP50` | - | 30/30 | `checks/0.69.1/HDTKP50.txt` |
+   | `HDH12` | - | 22/22 | `checks/0.70.0/HDH12.txt` |
+   | `HDH15` | - | 22/22 | `checks/0.70.0/HDH15.txt` |
+   | `HDH17` | - | 22/22 | `checks/0.70.0/HDH17.txt` |
+   | `HDH20` | - | 22/22 | `checks/0.70.0/HDH20.txt` |
+   | `HDH25` | - | 22/22 | `checks/0.70.0/HDH25.txt` |
+   | `HDH30` | - | 22/22 | `checks/0.70.0/HDH30.txt` |
+   | `HDH35` | - | 22/22 | `checks/0.70.0/HDH35.txt` |
+   | `HDH40` | - | 22/22 | `checks/0.70.0/HDH40.txt` |
+   | `HDH45` | - | 22/22 | `checks/0.70.0/HDH45.txt` |
+   | `HDH50` | - | 22/22 | `checks/0.70.0/HDH50.txt` |
+   | `HDF12` | - | 26/26 | `checks/0.70.0/HDF12.txt` |
+   | `HDF15` | - | 26/26 | `checks/0.70.0/HDF15.txt` |
+   | `HDF17` | - | 26/26 | `checks/0.70.0/HDF17.txt` |
+   | `HDF20` | - | 26/26 | `checks/0.70.0/HDF20.txt` |
+   | `HDF25` | - | 26/26 | `checks/0.70.0/HDF25.txt` |
+   | `HDF30` | - | 26/26 | `checks/0.70.0/HDF30.txt` |
+   | `HDF35` | - | 26/26 | `checks/0.70.0/HDF35.txt` |
+   | `HDF40` | - | 26/26 | `checks/0.70.0/HDF40.txt` |
+   | `HDF45` | - | 26/26 | `checks/0.70.0/HDF45.txt` |
+   | `HDF50` | - | 26/26 | `checks/0.70.0/HDF50.txt` |
+   | `HDHCP12` | - | 22/22 | `checks/0.70.0/HDHCP12.txt` |
+   | `HDHCP15` | - | 22/22 | `checks/0.70.0/HDHCP15.txt` |
+   | `HDHCP17` | - | 22/22 | `checks/0.70.0/HDHCP17.txt` |
+   | `HDHCP20` | - | 22/22 | `checks/0.70.0/HDHCP20.txt` |
+   | `HDHCP25` | - | 22/22 | `checks/0.70.0/HDHCP25.txt` |
+   | `HDHCP30` | - | 22/22 | `checks/0.70.0/HDHCP30.txt` |
+   | `HDMC12` | - | 29/29 | `checks/0.70.0/HDMC12.txt` |
+   | `HDMC15` | - | 29/29 | `checks/0.70.0/HDMC15.txt` |
+   | `HDMC17` | - | 29/29 | `checks/0.70.0/HDMC17.txt` |
+   | `HDMC20` | - | 29/29 | `checks/0.70.0/HDMC20.txt` |
+   | `HDMC25` | - | 29/29 | `checks/0.70.0/HDMC25.txt` |
+   | `HDMC30` | - | 29/29 | `checks/0.70.0/HDMC30.txt` |
+   | `HDMC35` | - | 29/29 | `checks/0.70.0/HDMC35.txt` |
+   | `HDMC40` | - | 29/29 | `checks/0.70.0/HDMC40.txt` |
+   | `HDMC45` | - | 29/29 | `checks/0.70.0/HDMC45.txt` |
+   | `HDMC50` | - | 29/29 | `checks/0.70.0/HDMC50.txt` |
+   | `HDTKP12` | - | 31/31 | `checks/0.70.0/HDTKP12.txt` |
+   | `HDTKP15` | - | 31/31 | `checks/0.70.0/HDTKP15.txt` |
+   | `HDTKP17` | - | 31/31 | `checks/0.70.0/HDTKP17.txt` |
+   | `HDTKP20` | - | 31/31 | `checks/0.70.0/HDTKP20.txt` |
+   | `HDTKP25` | - | 31/31 | `checks/0.70.0/HDTKP25.txt` |
+   | `HDTKP30` | - | 31/31 | `checks/0.70.0/HDTKP30.txt` |
+   | `HDTKP35` | - | 31/31 | `checks/0.70.0/HDTKP35.txt` |
+   | `HDTKP40` | - | 31/31 | `checks/0.70.0/HDTKP40.txt` |
+   | `HDTKP45` | - | 31/31 | `checks/0.70.0/HDTKP45.txt` |
+   | `HDTKP50` | - | 31/31 | `checks/0.70.0/HDTKP50.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

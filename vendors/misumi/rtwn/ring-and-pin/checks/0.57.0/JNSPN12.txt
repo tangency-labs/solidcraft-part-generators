@@ -14,4 +14,5 @@ PASS      tail leaving at 40 degrees up to the right             spec         1 
 PASS      L2 tail end to the straight leg end                    spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.2460]
 GAP       loop center height and the gap under the first valley  spec not printed  got          -           [S1 2019 US p.2460] scaled from the drawing (data/scaled.csv); never checked
 GAP       bend radii of the valleys and jog, square cut ends     spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
-13/13 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.2460] hair pin bent from wire
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

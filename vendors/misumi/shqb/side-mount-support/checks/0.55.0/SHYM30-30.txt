@@ -34,4 +34,5 @@ GAP       surface roughness                                                     
 GAP       material                                                                             spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
 GAP       surface treatment                                                                    spec electroless nickel plating  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
 GAP       accessories                                                                          spec 1 hex socket head cap screw (stainless steel)  got          -           [S1 2019 US p.322] DECLARED GAP: printed, stated or left out, not modeled
-29/29 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                 spec         5  got          -           [S1 p.322] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 7 declared gaps (GAP rows: shown, not counted)

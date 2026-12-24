@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -45,76 +45,76 @@ Sources hash: `sha256:0275ef42d36343e63169aa56e71b6b1e1d09e428ee5992c1823fb4e983
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1381 of 1381 dimension rows match, over 65 codes.
+   - SolidCraft 0.70.0: 1446 of 1446 dimension rows match, over 65 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TBCS-MXL025` | - | 27/27 | `checks/0.69.1/TBCS-MXL025.txt` |
-   | `TBCS-MXL037` | - | 27/27 | `checks/0.69.1/TBCS-MXL037.txt` |
-   | `TBCS-MXL050` | - | 27/27 | `checks/0.69.1/TBCS-MXL050.txt` |
-   | `TBCS-XL025` | - | 27/27 | `checks/0.69.1/TBCS-XL025.txt` |
-   | `TBCS-XL031` | - | 27/27 | `checks/0.69.1/TBCS-XL031.txt` |
-   | `TBCS-XL037` | - | 27/27 | `checks/0.69.1/TBCS-XL037.txt` |
-   | `TBCS-XL050` | - | 27/27 | `checks/0.69.1/TBCS-XL050.txt` |
-   | `TBCS-L050` | - | 31/31 | `checks/0.69.1/TBCS-L050.txt` |
-   | `TBCS-L075` | - | 31/31 | `checks/0.69.1/TBCS-L075.txt` |
-   | `TBCS-L100` | - | 31/31 | `checks/0.69.1/TBCS-L100.txt` |
-   | `TBCS-H075` | - | 31/31 | `checks/0.69.1/TBCS-H075.txt` |
-   | `TBCS-H100` | - | 31/31 | `checks/0.69.1/TBCS-H100.txt` |
-   | `TBCS-H150` | - | 31/31 | `checks/0.69.1/TBCS-H150.txt` |
-   | `TBCS-H200` | - | 31/31 | `checks/0.69.1/TBCS-H200.txt` |
-   | `TBCS-S2M040` | - | 27/27 | `checks/0.69.1/TBCS-S2M040.txt` |
-   | `TBCS-S2M060` | - | 27/27 | `checks/0.69.1/TBCS-S2M060.txt` |
-   | `TBCS-S2M100` | - | 27/27 | `checks/0.69.1/TBCS-S2M100.txt` |
-   | `TBCS-S3M060` | - | 27/27 | `checks/0.69.1/TBCS-S3M060.txt` |
-   | `TBCS-S3M100` | - | 27/27 | `checks/0.69.1/TBCS-S3M100.txt` |
-   | `TBCS-S3M150` | - | 27/27 | `checks/0.69.1/TBCS-S3M150.txt` |
-   | `TBCS-S5M100` | - | 27/27 | `checks/0.69.1/TBCS-S5M100.txt` |
-   | `TBCS-S5M150` | - | 27/27 | `checks/0.69.1/TBCS-S5M150.txt` |
-   | `TBCS-S5M250` | - | 27/27 | `checks/0.69.1/TBCS-S5M250.txt` |
-   | `TBCS-S8M150` | - | 31/31 | `checks/0.69.1/TBCS-S8M150.txt` |
-   | `TBCS-S8M250` | - | 31/31 | `checks/0.69.1/TBCS-S8M250.txt` |
-   | `TBCS-S8M300` | - | 31/31 | `checks/0.69.1/TBCS-S8M300.txt` |
-   | `TBCS-S8M400` | - | 31/31 | `checks/0.69.1/TBCS-S8M400.txt` |
-   | `TBCS-T5100` | - | 27/27 | `checks/0.69.1/TBCS-T5100.txt` |
-   | `TBCS-T5150` | - | 27/27 | `checks/0.69.1/TBCS-T5150.txt` |
-   | `TBCS-T5200` | - | 27/27 | `checks/0.69.1/TBCS-T5200.txt` |
-   | `TBCS-T5250` | - | 27/27 | `checks/0.69.1/TBCS-T5250.txt` |
-   | `TBCS-T10150` | - | 31/31 | `checks/0.69.1/TBCS-T10150.txt` |
-   | `TBCS-T10200` | - | 31/31 | `checks/0.69.1/TBCS-T10200.txt` |
-   | `TBCS-T10250` | - | 31/31 | `checks/0.69.1/TBCS-T10250.txt` |
-   | `TBCS-T10300` | - | 31/31 | `checks/0.69.1/TBCS-T10300.txt` |
-   | `TBCR-XL025` | - | 12/12 | `checks/0.69.1/TBCR-XL025.txt` |
-   | `TBCR-XL031` | - | 12/12 | `checks/0.69.1/TBCR-XL031.txt` |
-   | `TBCR-XL037` | - | 12/12 | `checks/0.69.1/TBCR-XL037.txt` |
-   | `TBCR-XL050` | - | 12/12 | `checks/0.69.1/TBCR-XL050.txt` |
-   | `TBCR-L050` | - | 12/12 | `checks/0.69.1/TBCR-L050.txt` |
-   | `TBCR-L075` | - | 12/12 | `checks/0.69.1/TBCR-L075.txt` |
-   | `TBCR-L100` | - | 12/12 | `checks/0.69.1/TBCR-L100.txt` |
-   | `TBCR-L150` | - | 12/12 | `checks/0.69.1/TBCR-L150.txt` |
-   | `TBCR-H075` | - | 14/14 | `checks/0.69.1/TBCR-H075.txt` |
-   | `TBCR-H100` | - | 14/14 | `checks/0.69.1/TBCR-H100.txt` |
-   | `TBCR-H150` | - | 14/14 | `checks/0.69.1/TBCR-H150.txt` |
-   | `TBCR-H200` | - | 14/14 | `checks/0.69.1/TBCR-H200.txt` |
-   | `TBCR-S3M060` | - | 12/12 | `checks/0.69.1/TBCR-S3M060.txt` |
-   | `TBCR-S3M100` | - | 12/12 | `checks/0.69.1/TBCR-S3M100.txt` |
-   | `TBCR-S3M150` | - | 12/12 | `checks/0.69.1/TBCR-S3M150.txt` |
-   | `TBCR-S5M100` | - | 12/12 | `checks/0.69.1/TBCR-S5M100.txt` |
-   | `TBCR-S5M150` | - | 12/12 | `checks/0.69.1/TBCR-S5M150.txt` |
-   | `TBCR-S5M250` | - | 12/12 | `checks/0.69.1/TBCR-S5M250.txt` |
-   | `TBCR-S8M150` | - | 12/12 | `checks/0.69.1/TBCR-S8M150.txt` |
-   | `TBCR-S8M250` | - | 12/12 | `checks/0.69.1/TBCR-S8M250.txt` |
-   | `TBCR-S8M300` | - | 12/12 | `checks/0.69.1/TBCR-S8M300.txt` |
-   | `TBCR-S8M400` | - | 12/12 | `checks/0.69.1/TBCR-S8M400.txt` |
-   | `TBCR-T5100` | - | 12/12 | `checks/0.69.1/TBCR-T5100.txt` |
-   | `TBCR-T5150` | - | 12/12 | `checks/0.69.1/TBCR-T5150.txt` |
-   | `TBCR-T5200` | - | 12/12 | `checks/0.69.1/TBCR-T5200.txt` |
-   | `TBCR-T5250` | - | 12/12 | `checks/0.69.1/TBCR-T5250.txt` |
-   | `TBCR-T10150` | - | 14/14 | `checks/0.69.1/TBCR-T10150.txt` |
-   | `TBCR-T10200` | - | 14/14 | `checks/0.69.1/TBCR-T10200.txt` |
-   | `TBCR-T10250` | - | 14/14 | `checks/0.69.1/TBCR-T10250.txt` |
-   | `TBCR-T10300` | - | 14/14 | `checks/0.69.1/TBCR-T10300.txt` |
+   | `TBCS-MXL025` | - | 28/28 | `checks/0.70.0/TBCS-MXL025.txt` |
+   | `TBCS-MXL037` | - | 28/28 | `checks/0.70.0/TBCS-MXL037.txt` |
+   | `TBCS-MXL050` | - | 28/28 | `checks/0.70.0/TBCS-MXL050.txt` |
+   | `TBCS-XL025` | - | 28/28 | `checks/0.70.0/TBCS-XL025.txt` |
+   | `TBCS-XL031` | - | 28/28 | `checks/0.70.0/TBCS-XL031.txt` |
+   | `TBCS-XL037` | - | 28/28 | `checks/0.70.0/TBCS-XL037.txt` |
+   | `TBCS-XL050` | - | 28/28 | `checks/0.70.0/TBCS-XL050.txt` |
+   | `TBCS-L050` | - | 32/32 | `checks/0.70.0/TBCS-L050.txt` |
+   | `TBCS-L075` | - | 32/32 | `checks/0.70.0/TBCS-L075.txt` |
+   | `TBCS-L100` | - | 32/32 | `checks/0.70.0/TBCS-L100.txt` |
+   | `TBCS-H075` | - | 32/32 | `checks/0.70.0/TBCS-H075.txt` |
+   | `TBCS-H100` | - | 32/32 | `checks/0.70.0/TBCS-H100.txt` |
+   | `TBCS-H150` | - | 32/32 | `checks/0.70.0/TBCS-H150.txt` |
+   | `TBCS-H200` | - | 32/32 | `checks/0.70.0/TBCS-H200.txt` |
+   | `TBCS-S2M040` | - | 28/28 | `checks/0.70.0/TBCS-S2M040.txt` |
+   | `TBCS-S2M060` | - | 28/28 | `checks/0.70.0/TBCS-S2M060.txt` |
+   | `TBCS-S2M100` | - | 28/28 | `checks/0.70.0/TBCS-S2M100.txt` |
+   | `TBCS-S3M060` | - | 28/28 | `checks/0.70.0/TBCS-S3M060.txt` |
+   | `TBCS-S3M100` | - | 28/28 | `checks/0.70.0/TBCS-S3M100.txt` |
+   | `TBCS-S3M150` | - | 28/28 | `checks/0.70.0/TBCS-S3M150.txt` |
+   | `TBCS-S5M100` | - | 28/28 | `checks/0.70.0/TBCS-S5M100.txt` |
+   | `TBCS-S5M150` | - | 28/28 | `checks/0.70.0/TBCS-S5M150.txt` |
+   | `TBCS-S5M250` | - | 28/28 | `checks/0.70.0/TBCS-S5M250.txt` |
+   | `TBCS-S8M150` | - | 32/32 | `checks/0.70.0/TBCS-S8M150.txt` |
+   | `TBCS-S8M250` | - | 32/32 | `checks/0.70.0/TBCS-S8M250.txt` |
+   | `TBCS-S8M300` | - | 32/32 | `checks/0.70.0/TBCS-S8M300.txt` |
+   | `TBCS-S8M400` | - | 32/32 | `checks/0.70.0/TBCS-S8M400.txt` |
+   | `TBCS-T5100` | - | 28/28 | `checks/0.70.0/TBCS-T5100.txt` |
+   | `TBCS-T5150` | - | 28/28 | `checks/0.70.0/TBCS-T5150.txt` |
+   | `TBCS-T5200` | - | 28/28 | `checks/0.70.0/TBCS-T5200.txt` |
+   | `TBCS-T5250` | - | 28/28 | `checks/0.70.0/TBCS-T5250.txt` |
+   | `TBCS-T10150` | - | 32/32 | `checks/0.70.0/TBCS-T10150.txt` |
+   | `TBCS-T10200` | - | 32/32 | `checks/0.70.0/TBCS-T10200.txt` |
+   | `TBCS-T10250` | - | 32/32 | `checks/0.70.0/TBCS-T10250.txt` |
+   | `TBCS-T10300` | - | 32/32 | `checks/0.70.0/TBCS-T10300.txt` |
+   | `TBCR-XL025` | - | 13/13 | `checks/0.70.0/TBCR-XL025.txt` |
+   | `TBCR-XL031` | - | 13/13 | `checks/0.70.0/TBCR-XL031.txt` |
+   | `TBCR-XL037` | - | 13/13 | `checks/0.70.0/TBCR-XL037.txt` |
+   | `TBCR-XL050` | - | 13/13 | `checks/0.70.0/TBCR-XL050.txt` |
+   | `TBCR-L050` | - | 13/13 | `checks/0.70.0/TBCR-L050.txt` |
+   | `TBCR-L075` | - | 13/13 | `checks/0.70.0/TBCR-L075.txt` |
+   | `TBCR-L100` | - | 13/13 | `checks/0.70.0/TBCR-L100.txt` |
+   | `TBCR-L150` | - | 13/13 | `checks/0.70.0/TBCR-L150.txt` |
+   | `TBCR-H075` | - | 15/15 | `checks/0.70.0/TBCR-H075.txt` |
+   | `TBCR-H100` | - | 15/15 | `checks/0.70.0/TBCR-H100.txt` |
+   | `TBCR-H150` | - | 15/15 | `checks/0.70.0/TBCR-H150.txt` |
+   | `TBCR-H200` | - | 15/15 | `checks/0.70.0/TBCR-H200.txt` |
+   | `TBCR-S3M060` | - | 13/13 | `checks/0.70.0/TBCR-S3M060.txt` |
+   | `TBCR-S3M100` | - | 13/13 | `checks/0.70.0/TBCR-S3M100.txt` |
+   | `TBCR-S3M150` | - | 13/13 | `checks/0.70.0/TBCR-S3M150.txt` |
+   | `TBCR-S5M100` | - | 13/13 | `checks/0.70.0/TBCR-S5M100.txt` |
+   | `TBCR-S5M150` | - | 13/13 | `checks/0.70.0/TBCR-S5M150.txt` |
+   | `TBCR-S5M250` | - | 13/13 | `checks/0.70.0/TBCR-S5M250.txt` |
+   | `TBCR-S8M150` | - | 13/13 | `checks/0.70.0/TBCR-S8M150.txt` |
+   | `TBCR-S8M250` | - | 13/13 | `checks/0.70.0/TBCR-S8M250.txt` |
+   | `TBCR-S8M300` | - | 13/13 | `checks/0.70.0/TBCR-S8M300.txt` |
+   | `TBCR-S8M400` | - | 13/13 | `checks/0.70.0/TBCR-S8M400.txt` |
+   | `TBCR-T5100` | - | 13/13 | `checks/0.70.0/TBCR-T5100.txt` |
+   | `TBCR-T5150` | - | 13/13 | `checks/0.70.0/TBCR-T5150.txt` |
+   | `TBCR-T5200` | - | 13/13 | `checks/0.70.0/TBCR-T5200.txt` |
+   | `TBCR-T5250` | - | 13/13 | `checks/0.70.0/TBCR-T5250.txt` |
+   | `TBCR-T10150` | - | 15/15 | `checks/0.70.0/TBCR-T10150.txt` |
+   | `TBCR-T10200` | - | 15/15 | `checks/0.70.0/TBCR-T10200.txt` |
+   | `TBCR-T10250` | - | 15/15 | `checks/0.70.0/TBCR-T10250.txt` |
+   | `TBCR-T10300` | - | 15/15 | `checks/0.70.0/TBCR-T10300.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 

@@ -31,4 +31,5 @@ PASS      volume                                    spec      4302  got  4301.62
 GAP       D h5 upper limit                          spec         8  got     8.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       D h5 lower limit                          spec     7.994  got     8.0000           [S246 US p.246] DECLARED GAP: the model has the nominal diameter
 GAP       end chamfer C, at most                    spec       0.5  got          -           [S272 US p.272] DECLARED GAP: only an upper limit is printed; no chamfer is modeled
-20/20 passed, 12 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page      spec         0  got          0           [S272 p.272] solid shaft with retaining ring grooves only
+21/21 passed, 12 declared gaps (GAP rows: shown, not counted)

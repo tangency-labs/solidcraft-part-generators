@@ -1,0 +1,47 @@
+== BGBWT6206ZZ-39-50
+PASS      closed bodies                                              spec Bearing 1, Bearing 2, Housing  got Bearing 1, Bearing 2, Housing           [S1 2019 US p.1005]
+PASS      H overall height (h + printed number)                      spec        86  got    86.0000  +-0.005  [S1 2019 US p.1005] h 50 + 36
+PASS      L housing width                                            spec        82  got    82.0000  +-0.005  [S1 2019 US p.1005]
+PASS      mounting face A at z = 0                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1005]
+PASS      L centered on the shaft                                    spec       -41  got   -41.0000  +-0.005  [S1 2019 US p.1005]
+PASS      T housing thickness                                        spec        39  got    39.0000  +-0.005  [S1 2019 US p.1005]
+PASS      end face at x = T                                          spec        39  got    39.0000  +-0.005  [S1 2019 US p.1005]
+PASS      D bearing seat: one cylinder of diameter 62                spec         1  got          1           [S1 2019 US p.1005]
+PASS      D bearing seat: h above the mounting face                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.1005]
+PASS      D bearing seat: on the center of L                         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1005]
+PASS      dh bore: one cylinder of diameter 55                       spec         1  got          1           [S1 2019 US p.1005]
+PASS      dh bore: h above the mounting face                         spec        50  got    50.0000  +-0.005  [S1 2019 US p.1005]
+PASS      dh bore: on the center of L                                spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1005]
+PASS      B seat depth from the left end face                        spec        16  got    16.0000  +-0.005  [S1 2019 US p.1005] position along the shaft of the ring-shaped face
+PASS      B seat depth from the right end face                       spec        23  got    23.0000  +-0.005  [S1 2019 US p.1005] position along the shaft of the ring-shaped face
+PASS      45 degree top corner faces                                 spec         0  got          0           [S1 2019 US p.1005] alteration KKC
+PASS      mounting holes                                             spec         4  got          4           [S1 2019 US p.1005]
+PASS      hole 1: G from the end face                                spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] position along the shaft
+PASS      hole 1: L1/2 from the center                               spec       -31  got   -31.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 1: M10 tapped hole                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] nominal thread diameter, no helix
+PASS      hole 1: M x 1.5 threaded depth                             spec        15  got    15.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 2: G from the end face                                spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] position along the shaft
+PASS      hole 2: L1/2 from the center                               spec        31  got    31.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 2: M10 tapped hole                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] nominal thread diameter, no helix
+PASS      hole 2: M x 1.5 threaded depth                             spec        15  got    15.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 3: G from the end face                                spec        29  got    29.0000  +-0.005  [S1 2019 US p.1005] position along the shaft
+PASS      hole 3: L1/2 from the center                               spec       -31  got   -31.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 3: M10 tapped hole                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] nominal thread diameter, no helix
+PASS      hole 3: M x 1.5 threaded depth                             spec        15  got    15.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 4: G from the end face                                spec        29  got    29.0000  +-0.005  [S1 2019 US p.1005] position along the shaft
+PASS      hole 4: L1/2 from the center                               spec        31  got    31.0000  +-0.005  [S1 2019 US p.1005]
+PASS      hole 4: M10 tapped hole                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.1005] nominal thread diameter, no helix
+PASS      hole 4: M x 1.5 threaded depth                             spec        15  got    15.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 1: B                                               spec        16  got    16.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 1: D                                               spec        62  got    62.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 1: bore d 30                                       spec         1  got          1           [S1 2019 US p.1005]
+PASS      Bearing 1: shaft height h                                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 1: place in its seat                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 2: B                                               spec        16  got    16.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 2: D                                               spec        62  got    62.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 2: bore d 30                                       spec         1  got          1           [S1 2019 US p.1005]
+PASS      Bearing 2: shaft height h                                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.1005]
+PASS      Bearing 2: place in its seat                               spec        23  got    23.0000  +-0.005  [S1 2019 US p.1005]
+GAP       balls, cage, shields, seals and edge radii of the bearing  spec not printed  got          -           [S1 2019 US p.1005] appearance, approximate; never checked
+PASS      number of holes, counted on the page                       spec         7  got          7           [S1 p.1005] one housing bore right through, four tapped holes in the bottom, plus the bores of the two bearing bodies
+44/44 passed, 1 declared gap (GAP rows: shown, not counted)

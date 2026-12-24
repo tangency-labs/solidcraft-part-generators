@@ -1,0 +1,12 @@
+TUN225H-075	TUN225H-075: polyurethane (TUN) is not offered for H belts, only rubber (TBN) (2019 US catalog p.1435)
+TUN210L-150	TUN210L-150: TUN L has no width 150 (2019 US catalog p.1435); listed: 050, 075, 100
+TBN210L-025	TBN210L-025: TBN L has no width 025 (2019 US catalog p.1435); listed: 050, 075, 100, 150
+TBN46MXL-025	TBN46MXL-025: 46MXL is not a listed belt number (2019 US catalog p.1434); nearest offered: TBN45MXL-025, TBN48MXL-025
+TBN194XL-050	TBN194XL-050 is left out: the page prints a dot and a dash in the same cell (2019 US catalog p.1435)
+TBN60XL-019	TBN60XL-019 is left out: the XL table prints no width in mm for the code 019; 4.8 mm is printed only beside the MXL table (2019 US catalog p.1435)
+TUN400MXL-025	TUN400MXL-025: no dot is printed for TUN 400MXL in width 025 (2019 US catalog p.1434); widths printed for it: none; nearest offered: TUN390MXL-025, TUN420MXL-025
+TUN564XL-031	TUN564XL-031: no dot is printed for TUN 564XL in width 031 (2019 US catalog p.1435); widths printed for it: none; nearest offered: TUN460XL-031
+TBN109L-150	TBN109L-150: no dot is printed for TBN 109L in width 150 (2019 US catalog p.1435); widths printed for it: 050, 075, 100; nearest offered: TBN135L-150
+TBN45MXL-050	TBN45MXL-050: no dot is printed for TBN 45MXL in width 050 (2019 US catalog p.1434); widths printed for it: 019, 025, 037; nearest offered: TBN90MXL-050
+TBN210MXL025	TBN210MXL025: did you mean TBN210MXL-025?
+TBN210-025	`TBN210-025` is not a MISUMI TBN / TUN timing belt ordering code

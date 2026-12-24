@@ -1,0 +1,30 @@
+== FJKBF16-120
+PASS      two closed bodies, the bolt and its loose nut                   spec         2  got          2           [S1 2019 US p.3181]
+PASS      end you turn at x = 0                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.3181] the spherical tip is at the other end
+PASS      L from the end face to the top of the tip                       spec       120  got   120.0000  +-0.002  [S1 2019 US p.3181]
+PASS      l from the square end face to the thread                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.3181]
+GAP       J end face diameter                                             spec        10  got          -           [S1 2019 US p.3181] DECLARED GAP: J equals H, the chamfer is left out and the end face is trimmed at K; never checked
+PASS      H across the flats of the square, corners at the sides and top  spec        10  got    10.0000  +-0.002  [S1 2019 US p.3181]
+PASS      K diameter across the trimmed corners                           spec        13  got    13.0000  +-0.002  [S1 2019 US p.3181]
+PASS      end face trimmed at K, no chamfer                               spec       yes  got        yes           [S1 2019 US p.3181]
+GAP       30 degree chamfer on the square end                             spec        30  got          -           [S1 2019 US p.3181] DECLARED GAP: J equals H: it would only touch the flats, so it is left out; never checked
+PASS      tip rings: sphere end, pilot, chamfer root                      spec         3  got          3           [S1 2019 US p.3181]
+PASS      d pilot diameter                                                spec        13  got    13.0000  +-0.002  [S1 2019 US p.3181]
+PASS      60 degree chamfer from the thread to the pilot, from the axis   spec        60  got    60.0000  +-0.01   [S1 2019 US p.3181]
+PASS      E foot of the chamfer to the top of the tip                     spec         6  got     6.0000  +-0.002  [S1 2019 US p.3181]
+PASS      r round at the root of the pilot                                spec         1  got     1.0000  +-0.002  [S1 2019 US p.3181]
+PASS      SR spherical tip                                                spec        14  got    14.0000  +-0.002  [S1 2019 US p.3181] a sphere with its top at x = L
+PASS      r round at the edge of the tip                                  spec         1  got     1.0000  +-0.002  [S1 2019 US p.3181]
+GAP       F height of the spherical tip                                   spec       1.6  got     1.6004           [S1 2019 US p.3181] DECLARED GAP: it follows from SR and d, and the page prints it rounded
+PASS      one thread on the bolt                                          spec         1  got          1           [S1 2019 US p.3181]
+PASS      thread M16 x 2                                                  spec       yes  got        yes           [S1 2019 US p.3181] the thread reads M16
+PASS      thread runs over the whole threaded length                      spec       yes  got        yes           [S1 2019 US p.3181]
+PASS      T loose nut thickness                                           spec        13  got    13.0000  +-0.002  [S1 2019 US p.3181]
+PASS      B loose nut across flats, corners up and down                   spec        24  got    24.0000  +-0.002  [S1 2019 US p.3181]
+PASS      loose nut bore at M                                             spec       yes  got        yes           [S1 2019 US p.3181] a plain bore; the thread in the nut is not modeled
+GAP       (e) across the corners of the nut                               spec      27.7  got    27.7128           [S1 2019 US p.3181] DECLARED GAP: a reference dimension in parentheses
+GAP       place of the loose nut on the thread                            spec no dimension  got          -           [S1 2019 US p.3181] DECLARED GAP: appearance, approximate; never checked
+GAP       nut chamfers and thread end rounds                              spec   no size  got          -           [S1 2019 US p.3181] DECLARED GAP: drawn without a size, left out; never checked
+GAP       load capacity and mass                                          spec 44.0 kN, 171 g  got          -           [S1 2019 US p.3181] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page                            spec         1  got          1           [S1 p.3181] the bore of the loose nut, its own body, filled by the thread; the bolt is solid
+21/21 passed, 7 declared gaps (GAP rows: shown, not counted)

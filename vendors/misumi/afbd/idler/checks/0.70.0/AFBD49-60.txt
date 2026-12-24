@@ -1,0 +1,27 @@
+== AFBD49-60
+PASS      closed bodies                                                   spec Bearing 1, Bearing 2, Idler  got Bearing 1, Bearing 2, Idler           [S1 2019 US p.1428]
+PASS      left end face at x = 0                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1428]
+PASS      W length of the roller                                          spec        49  got    49.0000  +-0.005  [S1 2019 US p.1428] end face to end face; the flange rims stay inside
+PASS      D roller diameter, no flange (Y)                                spec        60  got    60.0000  +-0.005  [S1 2019 US p.1428]
+PASS      D roller diameter, no flange (Z)                                spec        60  got    60.0000  +-0.005  [S1 2019 US p.1428]
+PASS      D belt surface                                                  spec        60  got    60.0000  +-0.005  [S1 2019 US p.1428] the widest cylinder
+PASS      W belt surface from end face to end face                        spec        49  got    49.0000  +-0.005  [S1 2019 US p.1428]
+PASS      bearing seat: ends of the bore of the bearing's outer diameter  spec         4  got          4           [S3 2019 US p.1025]
+PASS      bearing seat: left end face                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1428]
+PASS      bearing seat: inner end of the left seat                        spec        11  got    11.0000  +-0.005  [S1 2019 US p.1428]
+PASS      bearing seat: inner end of the right seat                       spec        38  got    38.0000  +-0.005  [S1 2019 US p.1428]
+PASS      bearing seat: right end face                                    spec        49  got    49.0000  +-0.005  [S1 2019 US p.1428]
+PASS      left opening: as wide as the bearing                            spec        35  got    35.0000  +-0.005  [S3 2019 US p.1025]
+PASS      right opening: as wide as the bearing                           spec        35  got    35.0000  +-0.005  [S3 2019 US p.1025]
+PASS      Bearing 1: B width                                              spec        11  got    11.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 1: d bore                                               spec        15  got    15.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 1: outer diameter                                       spec        35  got    35.0000  +-0.005  [S3 2019 US p.1025] bearing 6202ZZ
+PASS      Bearing 2: B width                                              spec        11  got    11.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 2: d bore                                               spec        15  got    15.0000  +-0.005  [S1 2019 US p.1428]
+PASS      Bearing 2: outer diameter                                       spec        35  got    35.0000  +-0.005  [S3 2019 US p.1025] bearing 6202ZZ
+PASS      left bearing: flush with the left end face                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.1428]
+PASS      right bearing: flush with the right end face                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1428]
+GAP       size of the opening beside the bearing                          spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
+GAP       balls, cage, shields and edge radii of the bearing              spec not printed  got          -           [S1 2019 US p.1428] appearance, approximate; never checked
+PASS      number of holes, counted on the page                            spec         3  got          3           [S1 p.1428] both sides bearing type: through bore of the body plus the inner ring bore of each of the two bearings
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

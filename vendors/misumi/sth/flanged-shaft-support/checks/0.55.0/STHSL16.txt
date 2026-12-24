@@ -69,4 +69,5 @@ GAP       support surface                        spec Electroless nickel plating
 PASS      sleeve projection L1-T                 spec        42  got    42.0000  +-0.01   [S294 p.294] Derived from printed length and flange thickness; two 0.005 mm allowances.
 PASS      sleeve end from mounting face L1       spec        48  got    48.0000  +-0.005  [S294 p.294]
 PASS      square flange width K Y-Z              spec        33  got    33.0000  +-0.005  [S294 p.294] Opposite flats in the second printed K direction.
-64/64 passed, 6 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page   spec         9  got          -           [S294 p.294] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+64/64 passed, 7 declared gaps (GAP rows: shown, not counted)

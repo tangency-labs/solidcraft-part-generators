@@ -61,4 +61,5 @@ GAP       surface roughness                                              spec 1.
 GAP       material                                                       spec aluminum alloy 6000 series  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
 GAP       surface treatment                                              spec black anodize  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
 GAP       accessories                                                    spec 2 hex socket head cap screws  got          -           [S1 2019 US p.320] DECLARED GAP: printed, stated or left out, not modeled
-50/50 passed, 12 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                           spec         6  got          6           [S1 p.320] split type: two counterbored cap holes, two tapped holes below them, two bottom taps; the shaft bore is split into two half walls
+51/51 passed, 12 declared gaps (GAP rows: shown, not counted)

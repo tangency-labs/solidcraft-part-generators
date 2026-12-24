@@ -46,4 +46,5 @@ PASS      Bearing: bore at x = 2                                                
 PASS      retaining ring in the groove at l1 + B                                                      spec         6  got     6.0000  +-0.002  [S1 2019 US p.966]
 GAP       retaining ring: width, diameters and opening                                                spec not printed  got          -           [S1 2019 US p.966] scaled or appearance; never checked
 GAP       balls, cage, shields, seals and edge radii of the bearing                                   spec not printed  got          -           [S1 2019 US p.966] appearance; never checked
-43/43 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                        spec         7  got          -           [S1 p.966] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+43/43 passed, 5 declared gaps (GAP rows: shown, not counted)

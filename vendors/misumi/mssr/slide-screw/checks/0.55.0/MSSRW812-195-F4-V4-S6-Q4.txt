@@ -19,4 +19,5 @@ PASS      R0.3 at the left journal root                    spec       0.3  got  
 PASS      Q right journal diameter                         spec         4  got     4.0000  +-1e-05  [S850 2019 US p.850] h7; drawn at the nominal value
 PASS      R0.3 at the right journal root                   spec       0.3  got     0.3000  +-1e-05  [S850 2019 US p.850]
 PASS      nut centered on the threaded length              spec       yes  got        yes           [S850 2019 US p.850] its position is not dimensioned; on a short thread it reaches over the journals
-20/20 passed
+GAP       number of holes, counted on the page             spec         5  got          -           [S850 p.850-851] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 1 declared gap (GAP rows: shown, not counted)

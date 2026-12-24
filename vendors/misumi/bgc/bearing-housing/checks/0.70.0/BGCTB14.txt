@@ -35,4 +35,5 @@ PASS      needle part: bore at x = 0                                            
 PASS      thrust part: outside diameter at x = 25                                                            spec        31  got    31.0000  +-0.002  [S1 2019 US p.970]
 PASS      thrust part: bore at x = 25                                                                        spec        17  got    17.0000  +-0.002  [S1 2019 US p.970]
 GAP       inside of the bearing: inner ring, needles, balls, washers, and where the bore steps from d to dz  spec not printed  got          -           [S1 2019 US p.970] appearance; never checked
-34/34 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                               spec         6  got          6           [S1 p.970] housing center bore, two tapped and counterbored mounting holes, two M5 set screw holes in the sides, plus the bearing unit bore
+35/35 passed, 2 declared gaps (GAP rows: shown, not counted)

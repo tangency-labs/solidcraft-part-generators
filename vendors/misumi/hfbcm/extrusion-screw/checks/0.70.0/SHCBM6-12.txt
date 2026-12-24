@@ -1,0 +1,14 @@
+== SHCBM6-12
+PASS      one closed screw body                                 spec         1  got          1           [S1 2019 US p.2861]
+PASS      D head diameter (Y)                                   spec        14  got    14.0000  +-0.005  [S1 2019 US p.2861]
+PASS      D head diameter (Z)                                   spec        14  got    14.0000  +-0.005  [S1 2019 US p.2861]
+PASS      H head height                                         spec       3.7  got     3.7000  +-0.005  [S1 2019 US p.2861] head end to seat
+PASS      seat face at x = 0                                    spec       yes  got        yes           [S1 2019 US p.2861] the plane that H and L are measured from
+PASS      L length under the head                               spec        12  got    12.0000  +-0.005  [S1 2019 US p.2861] seat plane to tip
+PASS      M thread size (plain cylinder at the major diameter)  spec         6  got     6.0000  +-0.005  [S1 2019 US p.2861]
+PASS      D is at the seat                                      spec       yes  got        yes           [S1 2019 US p.2861] the dome ends in the flat underside of the head
+GAP       dome radius                                           spec not printed  got          -           [S1 2019 US p.2861] appearance, approximate; never checked
+GAP       cross recess                                          spec not printed  got          -           [S1 2019 US p.2861] not modeled
+GAP       thread helix, chamfers and head shape details         spec not printed  got          -           [S1 2019 US p.2861] appearance, approximate; never checked
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2860-2861] solid screws; only hex sockets or cross recesses, which are not holes
+9/9 passed, 3 declared gaps (GAP rows: shown, not counted)

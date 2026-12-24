@@ -1,0 +1,37 @@
+== BGLKA6204ZZ-60
+PASS      closed bodies                                              spec Bearing, Housing, Retaining ring  got Bearing, Housing, Retaining ring           [S2 2019 US p.991]
+PASS      H overall height (h + printed number)                      spec        88  got    88.0000  +-0.005  [S2 2019 US p.991] h 60 + 28
+PASS      L housing width                                            spec        60  got    60.0000  +-0.005  [S2 2019 US p.991]
+PASS      mounting face A at z = 0                                   spec         0  got     0.0000  +-0.005  [S2 2019 US p.991]
+PASS      L centered on the shaft                                    spec       -30  got   -30.0000  +-0.005  [S2 2019 US p.991]
+PASS      W overall depth                                            spec        36  got    36.0000  +-0.005  [S2 2019 US p.991]
+PASS      retaining ring face at x = T                               spec        20  got    20.0000  +-0.005  [S2 2019 US p.991]
+PASS      D bearing seat: one cylinder of diameter 47                spec         1  got          1           [S2 2019 US p.991]
+PASS      D bearing seat: h above the mounting face                  spec        60  got    60.0000  +-0.005  [S2 2019 US p.991]
+PASS      D bearing seat: on the center of L                         spec         0  got    -0.0000  +-0.005  [S2 2019 US p.991]
+PASS      dh bore: one cylinder of diameter 40                       spec         1  got          1           [S2 2019 US p.991]
+PASS      dh bore: h above the mounting face                         spec        60  got    60.0000  +-0.005  [S2 2019 US p.991]
+PASS      dh bore: on the center of L                                spec         0  got    -0.0000  +-0.005  [S2 2019 US p.991]
+PASS      2 shoulder: seat face                                      spec         2  got     2.0000  +-0.005  [S2 2019 US p.991] position along the shaft of the ring-shaped face
+PASS      B from the seat face to the ring groove                    spec        16  got    16.0000  +-0.005  [S2 2019 US p.991] position along the shaft of the ring-shaped face
+PASS      45 degree top corner faces                                 spec         0  got          0           [S2 2019 US p.991] alteration KKC
+PASS      S foot thickness                                           spec       yes  got        yes           [S2 2019 US p.991] printed 15
+PASS      T upright: front face at x = 0                             spec       yes  got        yes           [S2 2019 US p.991] printed T 20, W 36
+PASS      mounting holes                                             spec         2  got          2           [S2 2019 US p.991]
+PASS      hole 1: W1 from the back face                              spec        -8  got    -8.0000  +-0.005  [S2 2019 US p.991] position along the shaft
+PASS      hole 1: L1/2 from the center                               spec       -22  got   -22.0000  +-0.005  [S2 2019 US p.991]
+PASS      hole 1: d1 mounting hole                                   spec         9  got     9.0000  +-0.005  [S2 2019 US p.991]
+PASS      hole 1: through hole, flat ends inside the foot            spec         0  got          0           [S2 2019 US p.991]
+PASS      hole 2: W1 from the back face                              spec        -8  got    -8.0000  +-0.005  [S2 2019 US p.991] position along the shaft
+PASS      hole 2: L1/2 from the center                               spec        22  got    22.0000  +-0.005  [S2 2019 US p.991]
+PASS      hole 2: d1 mounting hole                                   spec         9  got     9.0000  +-0.005  [S2 2019 US p.991]
+PASS      hole 2: through hole, flat ends inside the foot            spec         0  got          0           [S2 2019 US p.991]
+PASS      Bearing: B                                                 spec        14  got    14.0000  +-0.005  [S2 2019 US p.991]
+PASS      Bearing: D                                                 spec        47  got    47.0000  +-0.005  [S2 2019 US p.991]
+PASS      Bearing: bore d 20                                         spec         1  got          1           [S2 2019 US p.991]
+PASS      Bearing: shaft height h                                    spec        60  got    60.0000  +-0.005  [S2 2019 US p.991]
+PASS      Bearing: place in its seat                                 spec         2  got     2.0000  +-0.005  [S2 2019 US p.991]
+GAP       retaining ring and depth and width of its groove           spec not printed  got          -           [S2 2019 US p.991] appearance, approximate; never checked
+GAP       balls, cage, shields, seals and edge radii of the bearing  spec not printed  got          -           [S2 2019 US p.991] appearance, approximate; never checked
+PASS      number of holes, counted on the page                       spec         5  got          5           [S2 p.991] L-shaped: housing bearing seat (one stepped bore), two through holes in the foot, the bore of the bearing body and the open ring of the retaining ring
+33/33 passed, 2 declared gaps (GAP rows: shown, not counted)

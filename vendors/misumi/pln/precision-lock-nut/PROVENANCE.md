@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -47,39 +47,39 @@ Sources hash: `sha256:8156c21ac69818124d5ec5747afb9dc70a5e0be196c4b96197d405dc59
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1088 of 1088 dimension rows match, over 28 codes.
+   - SolidCraft 0.70.0: 1116 of 1116 dimension rows match, over 28 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `PLN8` | - | 35/35 | `checks/0.69.1/PLN8.txt` |
-   | `PLN10` | - | 35/35 | `checks/0.69.1/PLN10.txt` |
-   | `PLN12` | - | 35/35 | `checks/0.69.1/PLN12.txt` |
-   | `PLN15` | - | 35/35 | `checks/0.69.1/PLN15.txt` |
-   | `PLN17` | - | 35/35 | `checks/0.69.1/PLN17.txt` |
-   | `PLN20` | - | 41/41 | `checks/0.69.1/PLN20.txt` |
-   | `PLN25` | - | 41/41 | `checks/0.69.1/PLN25.txt` |
-   | `PLN30` | - | 41/41 | `checks/0.69.1/PLN30.txt` |
-   | `PLN35` | - | 41/41 | `checks/0.69.1/PLN35.txt` |
-   | `PLN40` | - | 41/41 | `checks/0.69.1/PLN40.txt` |
-   | `PLN45` | - | 41/41 | `checks/0.69.1/PLN45.txt` |
-   | `PLN50` | - | 41/41 | `checks/0.69.1/PLN50.txt` |
-   | `PLN55` | - | 41/41 | `checks/0.69.1/PLN55.txt` |
-   | `PLN60` | - | 41/41 | `checks/0.69.1/PLN60.txt` |
-   | `PLNY8` | - | 35/35 | `checks/0.69.1/PLNY8.txt` |
-   | `PLNY10` | - | 35/35 | `checks/0.69.1/PLNY10.txt` |
-   | `PLNY12` | - | 35/35 | `checks/0.69.1/PLNY12.txt` |
-   | `PLNY15` | - | 35/35 | `checks/0.69.1/PLNY15.txt` |
-   | `PLNY17` | - | 35/35 | `checks/0.69.1/PLNY17.txt` |
-   | `PLNY20` | - | 41/41 | `checks/0.69.1/PLNY20.txt` |
-   | `PLNY25` | - | 41/41 | `checks/0.69.1/PLNY25.txt` |
-   | `PLNY30` | - | 41/41 | `checks/0.69.1/PLNY30.txt` |
-   | `PLNY35` | - | 41/41 | `checks/0.69.1/PLNY35.txt` |
-   | `PLNY40` | - | 41/41 | `checks/0.69.1/PLNY40.txt` |
-   | `PLNY45` | - | 41/41 | `checks/0.69.1/PLNY45.txt` |
-   | `PLNY50` | - | 41/41 | `checks/0.69.1/PLNY50.txt` |
-   | `PLNY55` | - | 41/41 | `checks/0.69.1/PLNY55.txt` |
-   | `PLNY60` | - | 41/41 | `checks/0.69.1/PLNY60.txt` |
+   | `PLN8` | - | 36/36 | `checks/0.70.0/PLN8.txt` |
+   | `PLN10` | - | 36/36 | `checks/0.70.0/PLN10.txt` |
+   | `PLN12` | - | 36/36 | `checks/0.70.0/PLN12.txt` |
+   | `PLN15` | - | 36/36 | `checks/0.70.0/PLN15.txt` |
+   | `PLN17` | - | 36/36 | `checks/0.70.0/PLN17.txt` |
+   | `PLN20` | - | 42/42 | `checks/0.70.0/PLN20.txt` |
+   | `PLN25` | - | 42/42 | `checks/0.70.0/PLN25.txt` |
+   | `PLN30` | - | 42/42 | `checks/0.70.0/PLN30.txt` |
+   | `PLN35` | - | 42/42 | `checks/0.70.0/PLN35.txt` |
+   | `PLN40` | - | 42/42 | `checks/0.70.0/PLN40.txt` |
+   | `PLN45` | - | 42/42 | `checks/0.70.0/PLN45.txt` |
+   | `PLN50` | - | 42/42 | `checks/0.70.0/PLN50.txt` |
+   | `PLN55` | - | 42/42 | `checks/0.70.0/PLN55.txt` |
+   | `PLN60` | - | 42/42 | `checks/0.70.0/PLN60.txt` |
+   | `PLNY8` | - | 36/36 | `checks/0.70.0/PLNY8.txt` |
+   | `PLNY10` | - | 36/36 | `checks/0.70.0/PLNY10.txt` |
+   | `PLNY12` | - | 36/36 | `checks/0.70.0/PLNY12.txt` |
+   | `PLNY15` | - | 36/36 | `checks/0.70.0/PLNY15.txt` |
+   | `PLNY17` | - | 36/36 | `checks/0.70.0/PLNY17.txt` |
+   | `PLNY20` | - | 42/42 | `checks/0.70.0/PLNY20.txt` |
+   | `PLNY25` | - | 42/42 | `checks/0.70.0/PLNY25.txt` |
+   | `PLNY30` | - | 42/42 | `checks/0.70.0/PLNY30.txt` |
+   | `PLNY35` | - | 42/42 | `checks/0.70.0/PLNY35.txt` |
+   | `PLNY40` | - | 42/42 | `checks/0.70.0/PLNY40.txt` |
+   | `PLNY45` | - | 42/42 | `checks/0.70.0/PLNY45.txt` |
+   | `PLNY50` | - | 42/42 | `checks/0.70.0/PLNY50.txt` |
+   | `PLNY55` | - | 42/42 | `checks/0.70.0/PLNY55.txt` |
+   | `PLNY60` | - | 42/42 | `checks/0.70.0/PLNY60.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

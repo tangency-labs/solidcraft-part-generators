@@ -15,4 +15,5 @@ PASS      T flange thickness, from x = 0                     spec         2  got
 PASS      H sleeve length without the flange                 spec         7  got     7.0000  +-0.002  [S1 2019 US p.2580] far face of the flange to the other end; printed limits 7 to 7.2 mm, drawn at the nominal value
 PASS      volume of the nominal shape                        spec     295.1  got   295.1134  +-0.00295113 [S1 2019 US p.2580] derived from the printed values; mm3
 GAP       surface roughness 25 and 6.3                       spec   printed  got          -           [S1 2019 US p.2580] not geometry; never checked
-15/15 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page               spec         1  got          -           [S1 p.2580] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

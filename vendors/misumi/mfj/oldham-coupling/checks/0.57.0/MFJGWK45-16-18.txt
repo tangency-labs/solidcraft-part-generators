@@ -39,4 +39,5 @@ PASS      spacer: d2 slot wall Y-                              spec       yes  g
 GAP       width W of the spacer slots                          spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
 GAP       depth G of the spacer slots                          spec not printed  got          -           [S1 2019 US p.1111] scaled from the drawing; never checked
 GAP       hub end chamfers, thread helix and pitch             spec not printed  got          -           [S1 2019 US p.1111] not modeled; never checked
-35/35 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         7  got          7           [S1 p.1110-1111] two hub bores, the spacer center bore, and two screw positions per hub or one clamp screw per hub: four holes either way; keyways are not holes
+36/36 passed, 5 declared gaps (GAP rows: shown, not counted)

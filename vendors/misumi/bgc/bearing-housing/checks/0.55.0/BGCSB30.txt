@@ -42,4 +42,5 @@ PASS      needle part: bore at x = 0                                            
 PASS      thrust part: outside diameter at x = 30                                                            spec        53  got    53.0000  +-0.002  [S1 2019 US p.970]
 PASS      thrust part: bore at x = 30                                                                        spec        35  got    35.0000  +-0.002  [S1 2019 US p.970]
 GAP       inside of the bearing: inner ring, needles, balls, washers, and where the bore steps from d to dz  spec not printed  got          -           [S1 2019 US p.970] appearance; never checked
-41/41 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                                               spec         8  got          -           [S1 p.970] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+41/41 passed, 3 declared gaps (GAP rows: shown, not counted)

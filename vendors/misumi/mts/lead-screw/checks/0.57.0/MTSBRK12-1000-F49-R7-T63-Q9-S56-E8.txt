@@ -24,4 +24,5 @@ PASS      part number                                  spec MTSBRK12-1000-F49-R7
 PASS      hand, pitch and extent of the thread         spec D 12 mm, pitch 2 mm, right-hand from x = 49 to 881 mm  got D 12 mm, pitch 2 mm, right-hand from x = 49 to 881 mm           [S1 2019 US p.826] in the description: the thread is a plain cylinder
 GAP       thread form                                  spec     drawn  got          -           [S1 2019 US p.826] a plain cylinder of diameter D; the page prints no root diameter or flank angle
 GAP       end chamfers                                 spec     drawn  got          -           [S1 2019 US p.826] no size is printed; left out
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page         spec         0  got          0           [S1 p.826-827] solid stepped threaded shaft; no tapping or other hole in the offered codes
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

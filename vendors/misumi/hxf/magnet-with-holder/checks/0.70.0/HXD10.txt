@@ -27,4 +27,5 @@ PASS      Magnet: volume                                                spec    
 PASS      no thread                                                     spec         0  got          0           [S1 2019 US p.2481]
 GAP       magnetization, N and S marking                                spec   printed  got          -           [S1 2019 US p.2481] not modeled
 GAP       tolerances, materials, plating and forces                     spec   printed  got          -           [S1 2019 US p.2481] nominal values only
-26/26 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         1  got          1           [S1 p.2481] no tapped hole: the magnet pocket of the holder, filled by the magnet; the drill dimple in its floor is not modeled
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

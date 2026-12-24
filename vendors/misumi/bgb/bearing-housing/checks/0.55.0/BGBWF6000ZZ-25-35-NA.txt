@@ -43,4 +43,5 @@ PASS      Bearing 2: bore d 10                                       spec       
 PASS      Bearing 2: shaft height h                                  spec        35  got    35.0000  +-0.005  [S1 2019 US p.1005]
 PASS      Bearing 2: not in the housing (NA)                         spec       yes  got        yes           [S1 2019 US p.1005] where it lies is appearance
 GAP       balls, cage, shields, seals and edge radii of the bearing  spec not printed  got          -           [S1 2019 US p.1005] appearance, approximate; never checked
-43/43 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                       spec         7  got          -           [S1 p.1005] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+43/43 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,16 @@
+AFBD12-25	AFBD12-25: W 12 mm is not listed (2019 US catalog p.1428); listed: 9, 10, 11, 11.5, 14, 15, 16, 19, 22, 26, 27, 32, 37, 45, 49, 58, 59
+AFBD9-30	AFBD9-30: 30 is not listed for W 9 mm (2019 US catalog p.1428); listed: 15, 20, 20W, 25
+AFDF26-55	AFDF26-55: 55 is not listed for W 26 mm (2019 US catalog p.1428); listed: 40, 40W, 45, 45W, 50
+AFBD11-20W	AFBD11-20W: 20W is not listed for W 11 mm (2019 US catalog p.1428); listed: 15, 20, 25; did you mean AFBD11-20?
+AFBD11-25W	AFBD11-25W: 25W is not listed for W 11 mm (2019 US catalog p.1428); listed: 15, 20, 25; did you mean AFBD11-25?
+AFBD27-60W	AFBD27-60W: 60W is not listed for W 27 mm (2019 US catalog p.1428); listed: 60; did you mean AFBD27-60?
+BFBD9-20	BFBD9-20: this size is not offered as BFBD, only as AFBD (2019 US catalog p.1428); did you mean AFBD9-20?
+SFDF26-45	SFDF26-45: this size is not offered as SFDF, only as AFDF (2019 US catalog p.1428); did you mean AFDF26-45?
+MFBD11-15	MFBD11-15: this size is not offered as MFBD, only as AFBD (2019 US catalog p.1428); did you mean AFBD11-15?
+BFDF9-20W	BFDF9-20W: this size is not offered as BFDF, only as AFDF (2019 US catalog p.1428); did you mean AFDF9-20W?
+AFBD920	AFBD920: did you mean AFBD9-20?
+AFDF11.525	AFDF11.525: did you mean AFDF11.5-25?
+AFBD9-020	AFBD9-020: 020 is not listed for W 9 mm (2019 US catalog p.1428); listed: 15, 20, 20W, 25
+TPBSN38-15	TPBSN: resin idlers are not modeled, only the metal types AFBD, BFBD, MFBD, SFBD, AFDF, BFDF, MFDF, SFDF (2019 US catalog p.1429)
+TPCFN50-31	TPCFN: resin idlers are not modeled, only the metal types AFBD, BFBD, MFBD, SFBD, AFDF, BFDF, MFDF, SFDF (2019 US catalog p.1429)
+AFBD9	`AFBD9` is not a MISUMI AFBD and AFDF smooth idlers with bearings ordering code

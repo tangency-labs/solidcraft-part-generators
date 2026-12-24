@@ -21,4 +21,5 @@ PASS      mounting hole at y +15                              spec       yes  go
 PASS      threads                                             spec         0  got          0           [S1 2019 US p.1201]
 GAP       sub balls, spacer, spring, rounded edges and seams  spec no size printed  got          -           [S1 2019 US p.1201] appearance, approximate; never checked
 GAP       material and allowable load                         spec SWRM12 ball; low carbon steel spacer; 304 stainless steel body; 78.5 N  got          -           [S1 2019 US p.1201] stated as printed; never checked
-20/20 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         2  got          -           [S1 p.1201] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 3 declared gaps (GAP rows: shown, not counted)

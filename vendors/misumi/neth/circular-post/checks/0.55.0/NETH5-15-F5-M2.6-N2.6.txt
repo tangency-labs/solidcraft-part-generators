@@ -13,4 +13,5 @@ PASS      no bore in the M end                                 spec       yes  g
 GAP       tap drill bore, its diameter and floor               spec not printed  got          -           [S1 2019 US p.2220] appearance, approximate; never checked
 PASS      threads                                              spec         0  got          0           [S1 2019 US p.2220]
 PASS      no wrench flats                                      spec         0  got          0           [S1 2019 US p.2220]
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                 spec         1  got          -           [S1 p.2220] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

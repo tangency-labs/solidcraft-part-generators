@@ -17,4 +17,5 @@ PASS      S right step length                              spec         5  got  
 PASS      Q right journal diameter                         spec         5  got     5.0000  +-1e-05  [S850 2019 US p.850] h7; drawn at the nominal value
 PASS      R0.3 at the right journal root                   spec       0.3  got     0.3000  +-1e-05  [S850 2019 US p.850]
 PASS      nut centered on the threaded length              spec       yes  got        yes           [S850 2019 US p.850] its position is not dimensioned; on a short thread it reaches over the journals
-18/18 passed
+PASS      number of holes, counted on the page             spec         5  got          5           [S850 p.850-851] resin nut: threaded bore and four flange through holes; the screw shaft has none (possible centering dimples on machined ends not counted)
+19/19 passed

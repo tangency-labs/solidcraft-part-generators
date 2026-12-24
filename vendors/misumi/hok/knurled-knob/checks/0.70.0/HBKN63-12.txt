@@ -16,4 +16,5 @@ GAP       knurl                                 spec not printed  got          -
 GAP       edge chamfers and rounds              spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       tap drill diameter                    spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       drill point behind the bore depth Lr  spec not printed  got          -           [S1 2019 US p.3210] drawn without a size; not modeled or appearance, approximate; never checked
-13/13 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.3210] shaft bore only (no tap); no handle
+14/14 passed, 4 declared gaps (GAP rows: shown, not counted)

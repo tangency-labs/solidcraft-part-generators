@@ -13,4 +13,5 @@ PASS      circular edges, so no chamfer or extra step  spec         4  got      
 GAP       edge chamfers                                spec C0.1-0.2 for D 16 or less, C0.5 or less for D 20 or more  got          -           [S1 2019 US p.2322] not modeled; never checked
 GAP       surface roughness                            spec   printed  got          -           [S1 2019 US p.2322] not geometry; never checked
 GAP       tolerances and fit classes                   spec D 0/-0.2, V +0.3/+0.1, L +-0.05 mm  got          -           [S1 2019 US p.2322] not geometry; never checked
-11/11 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page         spec         1  got          1           [S1 p.2322] one through bore
+12/12 passed, 3 declared gaps (GAP rows: shown, not counted)

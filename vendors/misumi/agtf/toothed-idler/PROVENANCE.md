@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -42,56 +42,56 @@ Sources hash: `sha256:cd40ea9b49f3be140bade6a00aebf15be916b7b919680086af214ee11a
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1296 of 1296 dimension rows match, over 45 codes.
+   - SolidCraft 0.70.0: 1341 of 1341 dimension rows match, over 45 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AGTF40GT2060` | - | 24/24 | `checks/0.69.1/AGTF40GT2060.txt` |
-   | `AGTF40GT2090` | - | 24/24 | `checks/0.69.1/AGTF40GT2090.txt` |
-   | `AGTF30GT3060` | - | 24/24 | `checks/0.69.1/AGTF30GT3060.txt` |
-   | `AGTF30GT3090` | - | 24/24 | `checks/0.69.1/AGTF30GT3090.txt` |
-   | `AGTF20GT5090` | - | 24/24 | `checks/0.69.1/AGTF20GT5090.txt` |
-   | `AGTF20GT5120` | - | 28/28 | `checks/0.69.1/AGTF20GT5120.txt` |
-   | `AGTF24GT5090` | - | 24/24 | `checks/0.69.1/AGTF24GT5090.txt` |
-   | `AGTF24GT5120` | - | 28/28 | `checks/0.69.1/AGTF24GT5120.txt` |
-   | `AGTF28GT5090` | - | 24/24 | `checks/0.69.1/AGTF28GT5090.txt` |
-   | `AGTF28GT5120` | - | 24/24 | `checks/0.69.1/AGTF28GT5120.txt` |
-   | `AGTF30GT5090` | - | 24/24 | `checks/0.69.1/AGTF30GT5090.txt` |
-   | `AGTF30GT5120` | - | 24/24 | `checks/0.69.1/AGTF30GT5120.txt` |
-   | `BGTF20GT5090` | - | 24/24 | `checks/0.69.1/BGTF20GT5090.txt` |
-   | `BGTF20GT5120` | - | 28/28 | `checks/0.69.1/BGTF20GT5120.txt` |
-   | `BGTF24GT5090` | - | 24/24 | `checks/0.69.1/BGTF24GT5090.txt` |
-   | `BGTF24GT5120` | - | 28/28 | `checks/0.69.1/BGTF24GT5120.txt` |
-   | `BGTF28GT5090` | - | 24/24 | `checks/0.69.1/BGTF28GT5090.txt` |
-   | `BGTF28GT5120` | - | 24/24 | `checks/0.69.1/BGTF28GT5120.txt` |
-   | `BGTF30GT5090` | - | 24/24 | `checks/0.69.1/BGTF30GT5090.txt` |
-   | `BGTF30GT5120` | - | 24/24 | `checks/0.69.1/BGTF30GT5120.txt` |
-   | `AGTFW30-GT2040-5` | - | 32/32 | `checks/0.69.1/AGTFW30-GT2040-5.txt` |
-   | `AGTFW30-GT2060-5` | - | 32/32 | `checks/0.69.1/AGTFW30-GT2060-5.txt` |
-   | `AGTFW30-GT2090-5` | - | 32/32 | `checks/0.69.1/AGTFW30-GT2090-5.txt` |
-   | `AGTFW20-GT3090-5` | - | 32/32 | `checks/0.69.1/AGTFW20-GT3090-5.txt` |
-   | `AGTFW20-GT3150-5` | - | 32/32 | `checks/0.69.1/AGTFW20-GT3150-5.txt` |
-   | `AGTFW24-GT3090-6` | - | 32/32 | `checks/0.69.1/AGTFW24-GT3090-6.txt` |
-   | `AGTFW24-GT3150-6` | - | 32/32 | `checks/0.69.1/AGTFW24-GT3150-6.txt` |
-   | `AGTFW30-GT3090-8` | - | 32/32 | `checks/0.69.1/AGTFW30-GT3090-8.txt` |
-   | `AGTFW30-GT3150-8` | - | 32/32 | `checks/0.69.1/AGTFW30-GT3150-8.txt` |
-   | `AGTFW20-GT5120-8` | - | 32/32 | `checks/0.69.1/AGTFW20-GT5120-8.txt` |
-   | `AGTFW20-GT5150-8` | - | 32/32 | `checks/0.69.1/AGTFW20-GT5150-8.txt` |
-   | `AGTFW30-GT5120-8` | - | 32/32 | `checks/0.69.1/AGTFW30-GT5120-8.txt` |
-   | `AGTFW30-GT5150-12` | - | 32/32 | `checks/0.69.1/AGTFW30-GT5150-12.txt` |
-   | `AGTFW32-GT5120-12` | - | 32/32 | `checks/0.69.1/AGTFW32-GT5120-12.txt` |
-   | `AGTFW32-GT5150-12` | - | 32/32 | `checks/0.69.1/AGTFW32-GT5150-12.txt` |
-   | `AGTFW36-GT5120-15` | - | 32/32 | `checks/0.69.1/AGTFW36-GT5120-15.txt` |
-   | `AGTFW36-GT5150-15` | - | 32/32 | `checks/0.69.1/AGTFW36-GT5150-15.txt` |
-   | `BGTFW20-GT5120-8` | - | 32/32 | `checks/0.69.1/BGTFW20-GT5120-8.txt` |
-   | `BGTFW20-GT5150-8` | - | 32/32 | `checks/0.69.1/BGTFW20-GT5150-8.txt` |
-   | `BGTFW30-GT5120-8` | - | 32/32 | `checks/0.69.1/BGTFW30-GT5120-8.txt` |
-   | `BGTFW30-GT5150-12` | - | 32/32 | `checks/0.69.1/BGTFW30-GT5150-12.txt` |
-   | `BGTFW32-GT5120-12` | - | 32/32 | `checks/0.69.1/BGTFW32-GT5120-12.txt` |
-   | `BGTFW32-GT5150-12` | - | 32/32 | `checks/0.69.1/BGTFW32-GT5150-12.txt` |
-   | `BGTFW36-GT5120-15` | - | 32/32 | `checks/0.69.1/BGTFW36-GT5120-15.txt` |
-   | `BGTFW36-GT5150-15` | - | 32/32 | `checks/0.69.1/BGTFW36-GT5150-15.txt` |
+   | `AGTF40GT2060` | - | 25/25 | `checks/0.70.0/AGTF40GT2060.txt` |
+   | `AGTF40GT2090` | - | 25/25 | `checks/0.70.0/AGTF40GT2090.txt` |
+   | `AGTF30GT3060` | - | 25/25 | `checks/0.70.0/AGTF30GT3060.txt` |
+   | `AGTF30GT3090` | - | 25/25 | `checks/0.70.0/AGTF30GT3090.txt` |
+   | `AGTF20GT5090` | - | 25/25 | `checks/0.70.0/AGTF20GT5090.txt` |
+   | `AGTF20GT5120` | - | 29/29 | `checks/0.70.0/AGTF20GT5120.txt` |
+   | `AGTF24GT5090` | - | 25/25 | `checks/0.70.0/AGTF24GT5090.txt` |
+   | `AGTF24GT5120` | - | 29/29 | `checks/0.70.0/AGTF24GT5120.txt` |
+   | `AGTF28GT5090` | - | 25/25 | `checks/0.70.0/AGTF28GT5090.txt` |
+   | `AGTF28GT5120` | - | 25/25 | `checks/0.70.0/AGTF28GT5120.txt` |
+   | `AGTF30GT5090` | - | 25/25 | `checks/0.70.0/AGTF30GT5090.txt` |
+   | `AGTF30GT5120` | - | 25/25 | `checks/0.70.0/AGTF30GT5120.txt` |
+   | `BGTF20GT5090` | - | 25/25 | `checks/0.70.0/BGTF20GT5090.txt` |
+   | `BGTF20GT5120` | - | 29/29 | `checks/0.70.0/BGTF20GT5120.txt` |
+   | `BGTF24GT5090` | - | 25/25 | `checks/0.70.0/BGTF24GT5090.txt` |
+   | `BGTF24GT5120` | - | 29/29 | `checks/0.70.0/BGTF24GT5120.txt` |
+   | `BGTF28GT5090` | - | 25/25 | `checks/0.70.0/BGTF28GT5090.txt` |
+   | `BGTF28GT5120` | - | 25/25 | `checks/0.70.0/BGTF28GT5120.txt` |
+   | `BGTF30GT5090` | - | 25/25 | `checks/0.70.0/BGTF30GT5090.txt` |
+   | `BGTF30GT5120` | - | 25/25 | `checks/0.70.0/BGTF30GT5120.txt` |
+   | `AGTFW30-GT2040-5` | - | 33/33 | `checks/0.70.0/AGTFW30-GT2040-5.txt` |
+   | `AGTFW30-GT2060-5` | - | 33/33 | `checks/0.70.0/AGTFW30-GT2060-5.txt` |
+   | `AGTFW30-GT2090-5` | - | 33/33 | `checks/0.70.0/AGTFW30-GT2090-5.txt` |
+   | `AGTFW20-GT3090-5` | - | 33/33 | `checks/0.70.0/AGTFW20-GT3090-5.txt` |
+   | `AGTFW20-GT3150-5` | - | 33/33 | `checks/0.70.0/AGTFW20-GT3150-5.txt` |
+   | `AGTFW24-GT3090-6` | - | 33/33 | `checks/0.70.0/AGTFW24-GT3090-6.txt` |
+   | `AGTFW24-GT3150-6` | - | 33/33 | `checks/0.70.0/AGTFW24-GT3150-6.txt` |
+   | `AGTFW30-GT3090-8` | - | 33/33 | `checks/0.70.0/AGTFW30-GT3090-8.txt` |
+   | `AGTFW30-GT3150-8` | - | 33/33 | `checks/0.70.0/AGTFW30-GT3150-8.txt` |
+   | `AGTFW20-GT5120-8` | - | 33/33 | `checks/0.70.0/AGTFW20-GT5120-8.txt` |
+   | `AGTFW20-GT5150-8` | - | 33/33 | `checks/0.70.0/AGTFW20-GT5150-8.txt` |
+   | `AGTFW30-GT5120-8` | - | 33/33 | `checks/0.70.0/AGTFW30-GT5120-8.txt` |
+   | `AGTFW30-GT5150-12` | - | 33/33 | `checks/0.70.0/AGTFW30-GT5150-12.txt` |
+   | `AGTFW32-GT5120-12` | - | 33/33 | `checks/0.70.0/AGTFW32-GT5120-12.txt` |
+   | `AGTFW32-GT5150-12` | - | 33/33 | `checks/0.70.0/AGTFW32-GT5150-12.txt` |
+   | `AGTFW36-GT5120-15` | - | 33/33 | `checks/0.70.0/AGTFW36-GT5120-15.txt` |
+   | `AGTFW36-GT5150-15` | - | 33/33 | `checks/0.70.0/AGTFW36-GT5150-15.txt` |
+   | `BGTFW20-GT5120-8` | - | 33/33 | `checks/0.70.0/BGTFW20-GT5120-8.txt` |
+   | `BGTFW20-GT5150-8` | - | 33/33 | `checks/0.70.0/BGTFW20-GT5150-8.txt` |
+   | `BGTFW30-GT5120-8` | - | 33/33 | `checks/0.70.0/BGTFW30-GT5120-8.txt` |
+   | `BGTFW30-GT5150-12` | - | 33/33 | `checks/0.70.0/BGTFW30-GT5150-12.txt` |
+   | `BGTFW32-GT5120-12` | - | 33/33 | `checks/0.70.0/BGTFW32-GT5120-12.txt` |
+   | `BGTFW32-GT5150-12` | - | 33/33 | `checks/0.70.0/BGTFW32-GT5150-12.txt` |
+   | `BGTFW36-GT5120-15` | - | 33/33 | `checks/0.70.0/BGTFW36-GT5120-15.txt` |
+   | `BGTFW36-GT5150-15` | - | 33/33 | `checks/0.70.0/BGTFW36-GT5150-15.txt` |
 
 2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-22 (6 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.

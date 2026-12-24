@@ -49,4 +49,5 @@ GAP       surface roughness                                                     
 GAP       material                                                                    spec 304 stainless steel  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
 GAP       surface treatment                                                           spec none printed  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
 GAP       accessories                                                                 spec 1 hex socket set screw (stainless steel); 2 screws for D 30 to 50  got          -           [S1 2019 US p.306] DECLARED GAP: printed or stated, not modeled
-42/42 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         7  got          7           [S1 p.306] wide type D30 and up: shaft bore, four base holes, two set screw holes
+43/43 passed, 8 declared gaps (GAP rows: shown, not counted)

@@ -29,4 +29,5 @@ PASS      counterbore hole 5: d1 from the floor to the back face              sp
 PASS      counterbore hole 5: d2 from the front face, Z1 deep                 spec [0.0, 6.5]  got [0.0, 6.5]           [S1504 2019 US p.1505]
 PASS      counterbore hole 6: d1 from the floor to the back face              spec [6.5, 25.0]  got [6.5, 25.0]           [S1504 2019 US p.1505] x = 948.725, z = h/2
 PASS      counterbore hole 6: d2 from the front face, Z1 deep                 spec [0.0, 6.5]  got [0.0, 6.5]           [S1504 2019 US p.1505]
-29/29 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                spec         6  got          6           [S1504 p.1505] 6 mounting holes
+30/30 passed, 1 declared gap (GAP rows: shown, not counted)

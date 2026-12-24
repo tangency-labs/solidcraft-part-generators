@@ -31,4 +31,5 @@ PASS      no thread feature                                                spec 
 GAP       M2.6 thread                                                      spec 2.6 x 0.45  got          -           [S1 2019 US p.955] no thread feature; plain stud
 GAP       D limits                                                         spec -0.01 / -0.05  got          -           [S1 2019 US p.955] the model has the nominal diameter
 GAP       thread helix, tip chamfer, socket drill point, hex head chamfer  spec not printed  got          -           [S1 2019 US p.955] drawn without a size, not modeled; never checked
-29/29 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         0  got          0           [S1 p.954-955] solid pins with outside thread; only a head slot, wrench flats or a hex socket, none of which is a hole
+30/30 passed, 3 declared gaps (GAP rows: shown, not counted)

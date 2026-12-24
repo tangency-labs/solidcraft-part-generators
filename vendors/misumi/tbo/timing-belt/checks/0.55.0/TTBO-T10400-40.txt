@@ -7,4 +7,5 @@ PASS      overall length, teeth x pitch (X)                 spec       400  got 
 PASS      H total thickness (Y)                             spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.1445]
 PASS      belt width (Z)                                    spec        40  got    40.0000  +-0.005  [S1 2019 US p.1445]
 GAP       teeth, tooth profile, core wire, cloth and joint  spec not modeled  got          -           [S1 2019 US p.1445] appearance, approximate; never checked
-7/7 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page              spec         0  got          -           [S1 p.1444-1445] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+7/7 passed, 2 declared gaps (GAP rows: shown, not counted)

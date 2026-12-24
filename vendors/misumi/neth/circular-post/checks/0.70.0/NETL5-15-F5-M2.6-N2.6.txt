@@ -1,0 +1,15 @@
+== NETL5-15-F5-M2.6-N2.6
+PASS      one closed post body                     spec         1  got          1           [S1 2019 US p.2220]
+PASS      F, tip of the M stud (left end, x = -F)  spec        -5  got    -5.0000  +-0.001  [S1 2019 US p.2220]
+PASS      right end at x = L + N stud length       spec      18.9  got    18.9000  +-0.001  [S1 2019 US p.2220]
+PASS      D across the body (Y)                    spec         5  got     5.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      D across the body (Z)                    spec         5  got     5.0000  +-0.001  [S1 2019 US p.2220] nominal; printed 0/-0.1
+PASS      body cylinder of diameter D              spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      M stud diameter 2.6                      spec       yes  got        yes           [S1 2019 US p.2220] at the left tip
+PASS      R0.5 where the M stud meets the body     spec       yes  got        yes           [S1 2019 US p.2220]
+PASS      N stud diameter 2.6                      spec       yes  got        yes           [S1 2019 US p.2220] from x = L to the right tip
+GAP       relief neck at the root of the N stud    spec drawn without a size  got          -           [S1 2019 US p.2220] not modeled
+PASS      threads                                  spec         0  got          0           [S1 2019 US p.2220]
+PASS      no wrench flats                          spec         0  got          0           [S1 2019 US p.2220]
+PASS      number of holes, counted on the page     spec         0  got          0           [S1 p.2220] outside threads on both ends, no holes; wrench flats add none
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

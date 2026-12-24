@@ -15,4 +15,5 @@ PASS      R ball nose (where its arcs on the hexagon faces begin)       spec    
 GAP       reduced far end diameter                                      spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       depth of the B hex socket                                     spec not printed  got          -           [S1 2019 US p.1760-1761] scaled from the drawing; never checked
 GAP       spring, chamfers, undimensioned nose ends and sockets         spec not printed  got          -           [S1 2019 US p.1760-1761] appearance or left out; never checked
-13/13 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec         0  got          -           [S1 p.1760-1761] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 4 declared gaps (GAP rows: shown, not counted)

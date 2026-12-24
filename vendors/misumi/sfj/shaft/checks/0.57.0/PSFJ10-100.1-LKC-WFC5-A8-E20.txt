@@ -21,4 +21,5 @@ PASS      L nominal geometry                                 spec     100.1  got
 GAP       L LKC lower limit                                  spec     100.1  got   100.1000           [S203 p.203] DECLARED GAP: Nominal geometry does not verify a manufactured length tolerance.
 GAP       L LKC upper limit                                  spec     100.1  got   100.1000           [S203 p.203] DECLARED GAP: Nominal geometry does not verify a manufactured length tolerance.
 GAP       end chamfer C maximum                              spec       0.5  got     0.0000           [S202 p.202] DECLARED GAP: Chamfer geometry is not modeled; only an upper bound is printed.
-16/16 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         0  got          0           [S202 p.202-203] straight solid shaft; flats, grooves and keyways only
+17/17 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -23,4 +23,5 @@ GAP       thread M3 of the 6 mounting holes                                     
 PASS      cylinder faces along X (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
 PASS      cylinder faces along Y (one per hole and diameter)                     spec         0  got          0           [S1506 2019 US p.1506]
 PASS      cylinder faces along Z (one per hole and diameter)                     spec         6  got          6           [S1506 2019 US p.1506]
-21/21 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                   spec         6  got          -           [S1506 p.1506] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+21/21 passed, 4 declared gaps (GAP rows: shown, not counted)

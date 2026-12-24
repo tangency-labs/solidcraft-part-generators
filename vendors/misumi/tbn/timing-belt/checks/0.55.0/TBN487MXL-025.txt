@@ -1,12 +1,13 @@
 == TBN487MXL-025
-PASS      one closed belt body                 spec         1  got          1           [S1 2019 US p.1434]
-PASS      length starts at x = 0               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
-PASS      thickness starts at y = 0            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
-PASS      width starts at z = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
-PASS      L belt circumference length (X)      spec     989.6  got   989.5840  +-0.005  [S1 2019 US p.1434] straight strip of the printed length
-GAP       L as the table prints it             spec     989.6  got   989.5840           [S1 2019 US p.1434] DECLARED GAP: the table's teeth x pitch is taken instead
-PASS      H total thickness (Y)                spec      1.11  got     1.1100  +-0.005  [S1 2019 US p.1434]
-PASS      nominal width (Z)                    spec       6.4  got     6.4000  +-0.005  [S1 2019 US p.1434]
-PASS      length is the printed teeth x pitch  spec       yes  got        yes           [S1 2019 US p.1434] 487 teeth x pitch 2.032
-GAP       teeth, tooth profile and the loop    spec not modeled  got          -           [S1 2019 US p.1434] appearance, approximate; never checked
-8/8 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      one closed belt body                  spec         1  got          1           [S1 2019 US p.1434]
+PASS      length starts at x = 0                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      thickness starts at y = 0             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      width starts at z = 0                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1434]
+PASS      L belt circumference length (X)       spec     989.6  got   989.5840  +-0.005  [S1 2019 US p.1434] straight strip of the printed length
+GAP       L as the table prints it              spec     989.6  got   989.5840           [S1 2019 US p.1434] DECLARED GAP: the table's teeth x pitch is taken instead
+PASS      H total thickness (Y)                 spec      1.11  got     1.1100  +-0.005  [S1 2019 US p.1434]
+PASS      nominal width (Z)                     spec       6.4  got     6.4000  +-0.005  [S1 2019 US p.1434]
+PASS      length is the printed teeth x pitch   spec       yes  got        yes           [S1 2019 US p.1434] 487 teeth x pitch 2.032
+GAP       teeth, tooth profile and the loop     spec not modeled  got          -           [S1 2019 US p.1434] appearance, approximate; never checked
+GAP       number of holes, counted on the page  spec         0  got          -           [S1 p.1434-1435] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+8/8 passed, 3 declared gaps (GAP rows: shown, not counted)

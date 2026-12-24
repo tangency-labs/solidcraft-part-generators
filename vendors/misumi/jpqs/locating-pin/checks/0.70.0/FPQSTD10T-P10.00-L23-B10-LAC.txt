@@ -1,0 +1,27 @@
+== FPQSTD10T-P10.00-L23-B10-LAC
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.1581]
+PASS      from X                                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to X                                       spec        38  got    38.0000  +-0.005  [S1 2019 US p.1581]
+PASS      from Y                                     spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to Y                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.1581]
+PASS      from Z                                     spec        -5  got    -5.0000  +-0.005  [S1 2019 US p.1581]
+PASS      to Z                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.1581]
+PASS      volume of the nominal shape                spec      2372  got  2371.8945  +-0.0494377 [S1 2019 US p.1581] derived from the code's sizes; mm3
+GAP       bore of the tapped hole (tap drill)        spec not printed  got          -           [S1 2019 US p.1581] appearance, approximate; never checked
+PASS      end chamfer on the tapped end              spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge +Z +Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge +Z -Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge -Z +Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      land edge -Z -Y ends at the sphere         spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      side ridge toward +Y runs into the sphere  spec       yes  got        yes           [S1 2019 US p.1581] 60 degrees is a reference value
+PASS      side ridge toward -Y runs into the sphere  spec       yes  got        yes           [S1 2019 US p.1581] 60 degrees is a reference value
+PASS      wrench hole Q at B/2, toward +Y            spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      wrench hole Q at B/2, toward -Y            spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      threads                                    spec         1  got          1           [S1 2019 US p.1581]
+PASS      thread size                                spec        M4  got         M4           [S1 2019 US p.1581]
+PASS      thread on the pin axis                     spec       yes  got        yes           [S1 2019 US p.1581]
+PASS      thread opens in the tapped end             spec         0  got     0.0000  +-0.01   [S1 2019 US p.1581]
+PASS      thread depth                               spec         6  got     6.0000  +-0.01   [S1 2019 US p.1581]
+PASS      number of holes, counted on the page       spec         2  got          2           [S1 p.1580-1581] the page shows 3, 1 of them not modeled: tapped hole in the shank end and the wrench cross hole through the head; the center hole at the head tip; not modeled: the center hole
+24/24 passed, 1 declared gap (GAP rows: shown, not counted)

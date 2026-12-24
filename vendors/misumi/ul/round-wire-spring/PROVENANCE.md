@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -46,71 +46,71 @@ Sources hash: `sha256:461e40366c8e2216fefadac5d597df8a8f0569980773c2e34c330ab7e7
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 660 of 660 dimension rows match, over 60 codes.
+   - SolidCraft 0.70.0: 720 of 720 dimension rows match, over 60 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `UL2-5` | - | 11/11 | `checks/0.69.1/UL2-5.txt` |
-   | `UL2-20` | - | 11/11 | `checks/0.69.1/UL2-20.txt` |
-   | `UL2-30` | - | 11/11 | `checks/0.69.1/UL2-30.txt` |
-   | `UL3-5` | - | 11/11 | `checks/0.69.1/UL3-5.txt` |
-   | `UL3-25` | - | 11/11 | `checks/0.69.1/UL3-25.txt` |
-   | `UL3-40` | - | 11/11 | `checks/0.69.1/UL3-40.txt` |
-   | `UL4-5` | - | 11/11 | `checks/0.69.1/UL4-5.txt` |
-   | `UL4-30` | - | 11/11 | `checks/0.69.1/UL4-30.txt` |
-   | `UL4-60` | - | 11/11 | `checks/0.69.1/UL4-60.txt` |
-   | `UL5-5` | - | 11/11 | `checks/0.69.1/UL5-5.txt` |
-   | `UL5-30` | - | 11/11 | `checks/0.69.1/UL5-30.txt` |
-   | `UL5-60` | - | 11/11 | `checks/0.69.1/UL5-60.txt` |
-   | `UL6-5` | - | 11/11 | `checks/0.69.1/UL6-5.txt` |
-   | `UL6-35` | - | 11/11 | `checks/0.69.1/UL6-35.txt` |
-   | `UL6-70` | - | 11/11 | `checks/0.69.1/UL6-70.txt` |
-   | `UL8-10` | - | 11/11 | `checks/0.69.1/UL8-10.txt` |
-   | `UL8-40` | - | 11/11 | `checks/0.69.1/UL8-40.txt` |
-   | `UL8-80` | - | 11/11 | `checks/0.69.1/UL8-80.txt` |
-   | `UL10-10` | - | 11/11 | `checks/0.69.1/UL10-10.txt` |
-   | `UL10-40` | - | 11/11 | `checks/0.69.1/UL10-40.txt` |
-   | `UL10-80` | - | 11/11 | `checks/0.69.1/UL10-80.txt` |
-   | `UL12-15` | - | 11/11 | `checks/0.69.1/UL12-15.txt` |
-   | `UL12-40` | - | 11/11 | `checks/0.69.1/UL12-40.txt` |
-   | `UL12-80` | - | 11/11 | `checks/0.69.1/UL12-80.txt` |
-   | `UL13-15` | - | 11/11 | `checks/0.69.1/UL13-15.txt` |
-   | `UL13-40` | - | 11/11 | `checks/0.69.1/UL13-40.txt` |
-   | `UL13-80` | - | 11/11 | `checks/0.69.1/UL13-80.txt` |
-   | `UL16-15` | - | 11/11 | `checks/0.69.1/UL16-15.txt` |
-   | `UL16-40` | - | 11/11 | `checks/0.69.1/UL16-40.txt` |
-   | `UL16-80` | - | 11/11 | `checks/0.69.1/UL16-80.txt` |
-   | `UL20-20` | - | 11/11 | `checks/0.69.1/UL20-20.txt` |
-   | `UL20-45` | - | 11/11 | `checks/0.69.1/UL20-45.txt` |
-   | `UL20-80` | - | 11/11 | `checks/0.69.1/UL20-80.txt` |
-   | `UTT3-5` | - | 11/11 | `checks/0.69.1/UTT3-5.txt` |
-   | `UTT3-20` | - | 11/11 | `checks/0.69.1/UTT3-20.txt` |
-   | `UTT3-30` | - | 11/11 | `checks/0.69.1/UTT3-30.txt` |
-   | `UTT4-5` | - | 11/11 | `checks/0.69.1/UTT4-5.txt` |
-   | `UTT4-20` | - | 11/11 | `checks/0.69.1/UTT4-20.txt` |
-   | `UTT4-30` | - | 11/11 | `checks/0.69.1/UTT4-30.txt` |
-   | `UTT5-5` | - | 11/11 | `checks/0.69.1/UTT5-5.txt` |
-   | `UTT5-20` | - | 11/11 | `checks/0.69.1/UTT5-20.txt` |
-   | `UTT5-35` | - | 11/11 | `checks/0.69.1/UTT5-35.txt` |
-   | `UTT6-5` | - | 11/11 | `checks/0.69.1/UTT6-5.txt` |
-   | `UTT6-35` | - | 11/11 | `checks/0.69.1/UTT6-35.txt` |
-   | `UTT6-70` | - | 11/11 | `checks/0.69.1/UTT6-70.txt` |
-   | `UTT8-10` | - | 11/11 | `checks/0.69.1/UTT8-10.txt` |
-   | `UTT8-35` | - | 11/11 | `checks/0.69.1/UTT8-35.txt` |
-   | `UTT8-70` | - | 11/11 | `checks/0.69.1/UTT8-70.txt` |
-   | `UTT10-10` | - | 11/11 | `checks/0.69.1/UTT10-10.txt` |
-   | `UTT10-35` | - | 11/11 | `checks/0.69.1/UTT10-35.txt` |
-   | `UTT10-70` | - | 11/11 | `checks/0.69.1/UTT10-70.txt` |
-   | `UTT13-15` | - | 11/11 | `checks/0.69.1/UTT13-15.txt` |
-   | `UTT13-40` | - | 11/11 | `checks/0.69.1/UTT13-40.txt` |
-   | `UTT13-80` | - | 11/11 | `checks/0.69.1/UTT13-80.txt` |
-   | `UTT16-15` | - | 11/11 | `checks/0.69.1/UTT16-15.txt` |
-   | `UTT16-40` | - | 11/11 | `checks/0.69.1/UTT16-40.txt` |
-   | `UTT16-80` | - | 11/11 | `checks/0.69.1/UTT16-80.txt` |
-   | `UTT20-20` | - | 11/11 | `checks/0.69.1/UTT20-20.txt` |
-   | `UTT20-45` | - | 11/11 | `checks/0.69.1/UTT20-45.txt` |
-   | `UTT20-80` | - | 11/11 | `checks/0.69.1/UTT20-80.txt` |
+   | `UL2-5` | - | 12/12 | `checks/0.70.0/UL2-5.txt` |
+   | `UL2-20` | - | 12/12 | `checks/0.70.0/UL2-20.txt` |
+   | `UL2-30` | - | 12/12 | `checks/0.70.0/UL2-30.txt` |
+   | `UL3-5` | - | 12/12 | `checks/0.70.0/UL3-5.txt` |
+   | `UL3-25` | - | 12/12 | `checks/0.70.0/UL3-25.txt` |
+   | `UL3-40` | - | 12/12 | `checks/0.70.0/UL3-40.txt` |
+   | `UL4-5` | - | 12/12 | `checks/0.70.0/UL4-5.txt` |
+   | `UL4-30` | - | 12/12 | `checks/0.70.0/UL4-30.txt` |
+   | `UL4-60` | - | 12/12 | `checks/0.70.0/UL4-60.txt` |
+   | `UL5-5` | - | 12/12 | `checks/0.70.0/UL5-5.txt` |
+   | `UL5-30` | - | 12/12 | `checks/0.70.0/UL5-30.txt` |
+   | `UL5-60` | - | 12/12 | `checks/0.70.0/UL5-60.txt` |
+   | `UL6-5` | - | 12/12 | `checks/0.70.0/UL6-5.txt` |
+   | `UL6-35` | - | 12/12 | `checks/0.70.0/UL6-35.txt` |
+   | `UL6-70` | - | 12/12 | `checks/0.70.0/UL6-70.txt` |
+   | `UL8-10` | - | 12/12 | `checks/0.70.0/UL8-10.txt` |
+   | `UL8-40` | - | 12/12 | `checks/0.70.0/UL8-40.txt` |
+   | `UL8-80` | - | 12/12 | `checks/0.70.0/UL8-80.txt` |
+   | `UL10-10` | - | 12/12 | `checks/0.70.0/UL10-10.txt` |
+   | `UL10-40` | - | 12/12 | `checks/0.70.0/UL10-40.txt` |
+   | `UL10-80` | - | 12/12 | `checks/0.70.0/UL10-80.txt` |
+   | `UL12-15` | - | 12/12 | `checks/0.70.0/UL12-15.txt` |
+   | `UL12-40` | - | 12/12 | `checks/0.70.0/UL12-40.txt` |
+   | `UL12-80` | - | 12/12 | `checks/0.70.0/UL12-80.txt` |
+   | `UL13-15` | - | 12/12 | `checks/0.70.0/UL13-15.txt` |
+   | `UL13-40` | - | 12/12 | `checks/0.70.0/UL13-40.txt` |
+   | `UL13-80` | - | 12/12 | `checks/0.70.0/UL13-80.txt` |
+   | `UL16-15` | - | 12/12 | `checks/0.70.0/UL16-15.txt` |
+   | `UL16-40` | - | 12/12 | `checks/0.70.0/UL16-40.txt` |
+   | `UL16-80` | - | 12/12 | `checks/0.70.0/UL16-80.txt` |
+   | `UL20-20` | - | 12/12 | `checks/0.70.0/UL20-20.txt` |
+   | `UL20-45` | - | 12/12 | `checks/0.70.0/UL20-45.txt` |
+   | `UL20-80` | - | 12/12 | `checks/0.70.0/UL20-80.txt` |
+   | `UTT3-5` | - | 12/12 | `checks/0.70.0/UTT3-5.txt` |
+   | `UTT3-20` | - | 12/12 | `checks/0.70.0/UTT3-20.txt` |
+   | `UTT3-30` | - | 12/12 | `checks/0.70.0/UTT3-30.txt` |
+   | `UTT4-5` | - | 12/12 | `checks/0.70.0/UTT4-5.txt` |
+   | `UTT4-20` | - | 12/12 | `checks/0.70.0/UTT4-20.txt` |
+   | `UTT4-30` | - | 12/12 | `checks/0.70.0/UTT4-30.txt` |
+   | `UTT5-5` | - | 12/12 | `checks/0.70.0/UTT5-5.txt` |
+   | `UTT5-20` | - | 12/12 | `checks/0.70.0/UTT5-20.txt` |
+   | `UTT5-35` | - | 12/12 | `checks/0.70.0/UTT5-35.txt` |
+   | `UTT6-5` | - | 12/12 | `checks/0.70.0/UTT6-5.txt` |
+   | `UTT6-35` | - | 12/12 | `checks/0.70.0/UTT6-35.txt` |
+   | `UTT6-70` | - | 12/12 | `checks/0.70.0/UTT6-70.txt` |
+   | `UTT8-10` | - | 12/12 | `checks/0.70.0/UTT8-10.txt` |
+   | `UTT8-35` | - | 12/12 | `checks/0.70.0/UTT8-35.txt` |
+   | `UTT8-70` | - | 12/12 | `checks/0.70.0/UTT8-70.txt` |
+   | `UTT10-10` | - | 12/12 | `checks/0.70.0/UTT10-10.txt` |
+   | `UTT10-35` | - | 12/12 | `checks/0.70.0/UTT10-35.txt` |
+   | `UTT10-70` | - | 12/12 | `checks/0.70.0/UTT10-70.txt` |
+   | `UTT13-15` | - | 12/12 | `checks/0.70.0/UTT13-15.txt` |
+   | `UTT13-40` | - | 12/12 | `checks/0.70.0/UTT13-40.txt` |
+   | `UTT13-80` | - | 12/12 | `checks/0.70.0/UTT13-80.txt` |
+   | `UTT16-15` | - | 12/12 | `checks/0.70.0/UTT16-15.txt` |
+   | `UTT16-40` | - | 12/12 | `checks/0.70.0/UTT16-40.txt` |
+   | `UTT16-80` | - | 12/12 | `checks/0.70.0/UTT16-80.txt` |
+   | `UTT20-20` | - | 12/12 | `checks/0.70.0/UTT20-20.txt` |
+   | `UTT20-45` | - | 12/12 | `checks/0.70.0/UTT20-45.txt` |
+   | `UTT20-80` | - | 12/12 | `checks/0.70.0/UTT20-80.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 16.
 

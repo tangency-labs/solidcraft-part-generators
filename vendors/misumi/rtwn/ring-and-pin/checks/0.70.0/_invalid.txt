@@ -1,0 +1,9 @@
+RTWN18	RTWN18: No. 18 is not listed for RTWN (2019 US catalog p.2460); listed: 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 35, 37, 40, 42, 45, 47, 52, 55, 60, 62, 68, 72, 80; did you mean RTWN17 or RTWN19?
+RTWS90	RTWS90: No. 90 is not listed for RTWS (2019 US catalog p.2460); listed: 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 35, 37, 40, 42, 45, 47, 52, 55, 60, 62, 68, 72, 80; did you mean RTWS80?
+RTWN20-1	`RTWN20-1` is not a MISUMI NPN and NSPN cotter pins ordering code
+RNPN4	RNPN4: No. 4 is not listed for RNPN (2019 US catalog p.2460); listed: 6, 8, 10, 12; did you mean RNPN6?
+JNPN7	JNPN7: No. 7 is not listed for JNPN (2019 US catalog p.2460); listed: 4, 5, 6, 8, 10, 12; did you mean JNPN6 or JNPN8?
+NPN2	NPN2: add the length L (2019 US catalog p.2460): NPN2-12 or NPN2-15
+NPN2-20	NPN2-20: L 20 mm is not listed for No. 2 (2019 US catalog p.2460); listed: 12, 15; did you mean NPN2-15?
+NSPN3.220	NSPN3.220: did you mean NSPN3.2-20?
+NPN6-35	NPN6: No. 6 is not listed for NPN (2019 US catalog p.2460); listed: 0.8, 1, 1.2, 1.6, 2, 2.5, 3.2, 4, 5; did you mean NPN5?

@@ -46,25 +46,25 @@ Sources hash: `sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 288 of 288 dimension rows match, over 14 codes.
+   - SolidCraft 0.70.0: 302 of 302 dimension rows match, over 14 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CPJ14-BL-3-3` | - | 20/20 | `checks/0.70.0/CPJ14-BL-3-3.txt` |
-   | `CPJ14-WH-3-6` | - | 20/20 | `checks/0.70.0/CPJ14-WH-3-6.txt` |
-   | `CPJ14-RD-5-6` | - | 20/20 | `checks/0.70.0/CPJ14-RD-5-6.txt` |
-   | `CPJ14-BL-LDC3.175-RDC4` | - | 20/20 | `checks/0.70.0/CPJ14-BL-LDC3.175-RDC4.txt` |
-   | `CPJ20-WH-5-9.525` | - | 20/20 | `checks/0.70.0/CPJ20-WH-5-9.525.txt` |
-   | `CPJ20-RD-6.35-8` | - | 20/20 | `checks/0.70.0/CPJ20-RD-6.35-8.txt` |
-   | `CPJ30-WH-8-10` | - | 20/20 | `checks/0.70.0/CPJ30-WH-8-10.txt` |
-   | `CPJ30-RD-7-14` | - | 20/20 | `checks/0.70.0/CPJ30-RD-7-14.txt` |
-   | `CPJ40-BL-10-16` | - | 22/22 | `checks/0.70.0/CPJ40-BL-10-16.txt` |
-   | `CPJ40-WH-LDC13-RDC15.875` | - | 22/22 | `checks/0.70.0/CPJ40-WH-LDC13-RDC15.875.txt` |
-   | `CPJK30-BL-10-12` | - | 20/20 | `checks/0.70.0/CPJK30-BL-10-12.txt` |
-   | `CPJK30-RD-14-14` | - | 20/20 | `checks/0.70.0/CPJK30-RD-14-14.txt` |
-   | `CPJK40-WH-12-15` | - | 22/22 | `checks/0.70.0/CPJK40-WH-12-15.txt` |
-   | `CPJK40-RD-10-16` | - | 22/22 | `checks/0.70.0/CPJK40-RD-10-16.txt` |
+   | `CPJ14-BL-3-3` | - | 21/21 | `checks/0.70.0/CPJ14-BL-3-3.txt` |
+   | `CPJ14-WH-3-6` | - | 21/21 | `checks/0.70.0/CPJ14-WH-3-6.txt` |
+   | `CPJ14-RD-5-6` | - | 21/21 | `checks/0.70.0/CPJ14-RD-5-6.txt` |
+   | `CPJ14-BL-LDC3.175-RDC4` | - | 21/21 | `checks/0.70.0/CPJ14-BL-LDC3.175-RDC4.txt` |
+   | `CPJ20-WH-5-9.525` | - | 21/21 | `checks/0.70.0/CPJ20-WH-5-9.525.txt` |
+   | `CPJ20-RD-6.35-8` | - | 21/21 | `checks/0.70.0/CPJ20-RD-6.35-8.txt` |
+   | `CPJ30-WH-8-10` | - | 21/21 | `checks/0.70.0/CPJ30-WH-8-10.txt` |
+   | `CPJ30-RD-7-14` | - | 21/21 | `checks/0.70.0/CPJ30-RD-7-14.txt` |
+   | `CPJ40-BL-10-16` | - | 23/23 | `checks/0.70.0/CPJ40-BL-10-16.txt` |
+   | `CPJ40-WH-LDC13-RDC15.875` | - | 23/23 | `checks/0.70.0/CPJ40-WH-LDC13-RDC15.875.txt` |
+   | `CPJK30-BL-10-12` | - | 21/21 | `checks/0.70.0/CPJK30-BL-10-12.txt` |
+   | `CPJK30-RD-14-14` | - | 21/21 | `checks/0.70.0/CPJK30-RD-14-14.txt` |
+   | `CPJK40-WH-12-15` | - | 23/23 | `checks/0.70.0/CPJK40-WH-12-15.txt` |
+   | `CPJK40-RD-10-16` | - | 23/23 | `checks/0.70.0/CPJK40-RD-10-16.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

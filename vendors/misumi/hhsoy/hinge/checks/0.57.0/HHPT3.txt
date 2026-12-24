@@ -46,4 +46,5 @@ GAP       Hinge: volume (it depends on the scaled lengths)                  spec
 PASS      upright of the right vane to the right of the axis only           spec       yes  got        yes           [S1 2019 US p.3261]
 GAP       springs, friction parts, bushings, screw heads                    spec         -  got          -           [S1 2019 US p.3261] not modeled
 GAP       mass, load and torque values                                      spec         -  got          -           [S1 2019 US p.3261] no density is printed; stated as printed, never checked
-40/40 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec         4  got          4           [S1 p.3261] two screw holes in each vane; shaft hex, swage pin and barrel add none
+41/41 passed, 7 declared gaps (GAP rows: shown, not counted)

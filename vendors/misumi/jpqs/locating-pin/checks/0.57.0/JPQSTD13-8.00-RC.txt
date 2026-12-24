@@ -21,4 +21,5 @@ PASS      thread size                                spec        M8  got        
 PASS      thread on the pin axis                     spec       yes  got        yes           [S1 2019 US p.1580]
 PASS      thread opens in the tapped end             spec         0  got     0.0000  +-0.01   [S1 2019 US p.1580]
 PASS      thread depth                               spec        12  got    12.0000  +-0.01   [S1 2019 US p.1580]
-21/21 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page       spec         1  got          1           [S1 p.1580-1581] the page shows 2, 1 of them not modeled: tapped hole in the shank end; the center hole at the head tip; not modeled: the center hole
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

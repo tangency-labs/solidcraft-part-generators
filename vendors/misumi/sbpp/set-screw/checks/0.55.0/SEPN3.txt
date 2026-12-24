@@ -9,4 +9,5 @@ PASS      widest diameter (Y)                         spec       2.2  got     2.
 PASS      widest diameter (Z)                         spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.2410]
 PASS      t thickness                                 spec         2  got     2.0000  +-0.005  [S1 2019 US p.2410]
 PASS      first end face at x = 0                     spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2410]
-10/10 passed
+GAP       number of holes, counted on the page        spec         0  got          -           [S1 p.2410] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 1 declared gap (GAP rows: shown, not counted)

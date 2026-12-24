@@ -17,4 +17,5 @@ PASS      threads in all                                    spec         1  got 
 GAP       knurl                                             spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       edge chamfers and rounds                          spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
 GAP       tap drill diameter                                spec not printed  got          -           [S1 2019 US p.3211] drawn without a size; not modeled or appearance, approximate; never checked
-15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page              spec         0  got          0           [S1 p.3211] threaded stud knobs, solid
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

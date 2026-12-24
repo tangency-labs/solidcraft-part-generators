@@ -1,0 +1,30 @@
+== PSCS35-15
+PASS      D                                     spec     35.03  got    35.0300  +-0.0200001 [US332 2019 US p.332] Printed bounds 35.01 to 35.05 mm
+PASS      B                                     spec        15  got    15.0000  +-0.1    [US332 2019 US p.332] Printed bounds 14.9 to 15.1 mm
+PASS      D1                                    spec        60  got    60.0000  +-0.1    [US332 2019 US p.332] Printed bounds 59.9 to 60.1 mm
+PASS      d                                     spec       6.6  got     6.6000  +-1e-07  [US332 2019 US p.332] Printed bounds 6.6 to 6.6 mm
+PASS      R                                     spec         6  got     6.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 6.0 to 6.0 mm
+PASS      W                                     spec         2  got     2.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 2.0 to 2.0 mm
+PASS      X                                     spec        23  got    23.0000  +-1e-07  [US332 2019 US p.332] Signed: below the bore axis as drawn, a screw above it is negative. Printed bounds 23.0 to 23.0 mm
+PASS      Y                                     spec        12  got    12.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 12.0 to 12.0 mm
+PASS      Z                                     spec        21  got    21.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 21.0 to 21.0 mm
+PASS      screw axial position                  spec       7.5  got     7.5000  +-1e-07  [US332 2019 US p.332] Printed bounds 7.5 to 7.5 mm
+PASS      counterbore diameter                  spec        12  got    12.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 12.0 to 12.0 mm
+PASS      chamfer outer bottom radial           spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer bottom axial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top radial              spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer outer top axial               spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom radial            spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore bottom axial             spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top radial               spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      chamfer bore top axial                spec         1  got     1.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 1.0 to 1.0 mm
+PASS      M clamp thread                        spec         6  got     6.0000  +-1e-07  [US332 2019 US p.332] Printed bounds 6.0 to 6.0 mm
+GAP       perpendicularity                      spec      0.02  got          -           [US332 2019 US p.332] DECLARED GAP: Datum-based perpendicularity measurement is not implemented.
+GAP       included clamp screw count            spec   1 count  got          -           [US332 2019 US p.332] DECLARED GAP: Included screws are not modeled.
+GAP       surface roughness, marked faces       spec    6.3 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
+GAP       surface roughness, unmarked faces     spec     25 um  got          -           [US332 2019 US p.332] DECLARED GAP: Surface roughness measurement is not implemented.
+PASS      inserted closed bodies                spec         1  got          1           [US332 2019 US p.332]
+PASS      slit walls clamp side                 spec       yes  got        yes           [US332 2019 US p.332]
+PASS      slit walls relief side                spec       yes  got        yes           [US332 2019 US p.332]
+PASS      number of holes, counted on the page  spec         3  got          3           [US332 p.332] shaft bore, plus the clamp screw across the slit as clearance side and tapped side
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

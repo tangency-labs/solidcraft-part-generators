@@ -1,0 +1,23 @@
+== FJKCF20-100
+PASS      two closed bodies, the bolt and its loose nut           spec         2  got          2           [S1 2019 US p.3181]
+PASS      end you turn at x = 0                                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.3181] the spherical tip is at the other end
+PASS      L from the end face to the top of the tip               spec       100  got   100.0000  +-0.002  [S1 2019 US p.3181]
+PASS      A across the flats of the hexagon, corners up and down  spec        13  got    13.0000  +-0.002  [S1 2019 US p.3181]
+PASS      10 hexagon length from the end face                     spec        10  got    10.0000  +-0.002  [S1 2019 US p.3181]
+PASS      d pilot diameter                                        spec        15  got    15.0000  +-0.002  [S1 2019 US p.3181]
+PASS      6 foot of the thread end chamfer to the top of the tip  spec         6  got     6.0000  +-0.002  [S1 2019 US p.3181]
+PASS      SR spherical tip                                        spec        16  got    16.0000  +-0.002  [S1 2019 US p.3181] a sphere with its top at x = L
+GAP       cone from the hexagon to the thread, axial length       spec       2.4  got     2.4000           [S1 2019 US p.3181] DECLARED GAP: scaled from the drawing, never checked
+GAP       thread end chamfer, axial length                        spec       1.7  got     1.7000           [S1 2019 US p.3181] DECLARED GAP: scaled from the drawing, never checked
+PASS      one thread on the bolt                                  spec         1  got          1           [S1 2019 US p.3181]
+PASS      thread M20 x 2.5                                        spec       yes  got        yes           [S1 2019 US p.3181] the thread reads M20
+PASS      thread runs over the whole threaded length              spec       yes  got        yes           [S1 2019 US p.3181]
+PASS      T loose nut thickness                                   spec        16  got    16.0000  +-0.002  [S1 2019 US p.3181]
+PASS      B loose nut across flats, corners up and down           spec        30  got    30.0000  +-0.002  [S1 2019 US p.3181]
+PASS      loose nut bore at M                                     spec       yes  got        yes           [S1 2019 US p.3181] a plain bore; the thread in the nut is not modeled
+GAP       (e) across the corners of the nut                       spec      34.6  got    34.6410           [S1 2019 US p.3181] DECLARED GAP: a reference dimension in parentheses
+GAP       place of the loose nut on the thread                    spec no dimension  got          -           [S1 2019 US p.3181] DECLARED GAP: appearance, approximate; never checked
+GAP       nut chamfers and thread end rounds                      spec   no size  got          -           [S1 2019 US p.3181] DECLARED GAP: drawn without a size, left out; never checked
+GAP       load capacity and mass                                  spec 21.0 kN, 300 g  got          -           [S1 2019 US p.3181] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page                    spec         1  got          1           [S1 p.3181] the bore of the loose nut, its own body, filled by the thread; the bolt is solid
+15/15 passed, 6 declared gaps (GAP rows: shown, not counted)

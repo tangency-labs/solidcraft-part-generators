@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-23); not reviewed by a person.
 
 ## Ordering codes
 
@@ -53,23 +53,23 @@ Sources hash: `sha256:97cc3003528a2a2b3712335fa83658fa5c8e877e0509985206bee19d5e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 387 of 387 dimension rows match, over 12 codes.
+   - SolidCraft 0.70.0: 399 of 399 dimension rows match, over 12 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TNSRL6-Y7-F6-L30` | - | 33/33 | `checks/0.69.1/TNSRL6-Y7-F6-L30.txt` |
-   | `TNSNL8-Y50-F75-L200` | - | 33/33 | `checks/0.69.1/TNSNL8-Y50-F75-L200.txt` |
-   | `TNSRL10-Y20-F20-L80` | - | 33/33 | `checks/0.69.1/TNSRL10-Y20-F20-L80.txt` |
-   | `TNSNL12-Y7-F10-L30` | - | 33/33 | `checks/0.69.1/TNSNL12-Y7-F10-L30.txt` |
-   | `TNSRL15-Y12-F10-L50` | - | 33/33 | `checks/0.69.1/TNSRL15-Y12-F10-L50.txt` |
-   | `TNSNL17-Y25-F40-L120` | - | 33/33 | `checks/0.69.1/TNSNL17-Y25-F40-L120.txt` |
-   | `TNSRL20-Y50-F75-L200` | - | 33/33 | `checks/0.69.1/TNSRL20-Y50-F75-L200.txt` |
-   | `TNSNL20-Y7-F10-L30` | - | 33/33 | `checks/0.69.1/TNSNL20-Y7-F10-L30.txt` |
-   | `TNSRL12-Y30-F75-L150` | - | 33/33 | `checks/0.69.1/TNSRL12-Y30-F75-L150.txt` |
-   | `SDPT8` | - | 30/30 | `checks/0.69.1/SDPT8.txt` |
-   | `SDPT10` | - | 30/30 | `checks/0.69.1/SDPT10.txt` |
-   | `SDPT12` | - | 30/30 | `checks/0.69.1/SDPT12.txt` |
+   | `TNSRL6-Y7-F6-L30` | - | 34/34 | `checks/0.70.0/TNSRL6-Y7-F6-L30.txt` |
+   | `TNSNL8-Y50-F75-L200` | - | 34/34 | `checks/0.70.0/TNSNL8-Y50-F75-L200.txt` |
+   | `TNSRL10-Y20-F20-L80` | - | 34/34 | `checks/0.70.0/TNSRL10-Y20-F20-L80.txt` |
+   | `TNSNL12-Y7-F10-L30` | - | 34/34 | `checks/0.70.0/TNSNL12-Y7-F10-L30.txt` |
+   | `TNSRL15-Y12-F10-L50` | - | 34/34 | `checks/0.70.0/TNSRL15-Y12-F10-L50.txt` |
+   | `TNSNL17-Y25-F40-L120` | - | 34/34 | `checks/0.70.0/TNSNL17-Y25-F40-L120.txt` |
+   | `TNSRL20-Y50-F75-L200` | - | 34/34 | `checks/0.70.0/TNSRL20-Y50-F75-L200.txt` |
+   | `TNSNL20-Y7-F10-L30` | - | 34/34 | `checks/0.70.0/TNSNL20-Y7-F10-L30.txt` |
+   | `TNSRL12-Y30-F75-L150` | - | 34/34 | `checks/0.70.0/TNSRL12-Y30-F75-L150.txt` |
+   | `SDPT8` | - | 31/31 | `checks/0.70.0/SDPT8.txt` |
+   | `SDPT10` | - | 31/31 | `checks/0.70.0/SDPT10.txt` |
+   | `SDPT12` | - | 31/31 | `checks/0.70.0/SDPT12.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -46,29 +46,29 @@ Sources hash: `sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 396 of 396 dimension rows match, over 18 codes.
+   - SolidCraft 0.70.0: 414 of 414 dimension rows match, over 18 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `CFUR5-13` | - | 22/22 | `checks/0.69.1/CFUR5-13.txt` |
-   | `CFURS6-16` | - | 22/22 | `checks/0.69.1/CFURS6-16.txt` |
-   | `CFURC8-19` | - | 22/22 | `checks/0.69.1/CFURC8-19.txt` |
-   | `CFU10-22` | - | 22/22 | `checks/0.69.1/CFU10-22.txt` |
-   | `CFUS10-26` | - | 22/22 | `checks/0.69.1/CFUS10-26.txt` |
-   | `CFFR5-13` | - | 22/22 | `checks/0.69.1/CFFR5-13.txt` |
-   | `CFFRS6-16` | - | 22/22 | `checks/0.69.1/CFFRS6-16.txt` |
-   | `CFFRC8-19` | - | 22/22 | `checks/0.69.1/CFFRC8-19.txt` |
-   | `CFR10-22` | - | 22/22 | `checks/0.69.1/CFR10-22.txt` |
-   | `CFRS10-26` | - | 22/22 | `checks/0.69.1/CFRS10-26.txt` |
-   | `CFUR6-16` | - | 22/22 | `checks/0.69.1/CFUR6-16.txt` |
-   | `CFFR6-16` | - | 22/22 | `checks/0.69.1/CFFR6-16.txt` |
-   | `CFUR8-19` | - | 22/22 | `checks/0.69.1/CFUR8-19.txt` |
-   | `CFFR8-19` | - | 22/22 | `checks/0.69.1/CFFR8-19.txt` |
-   | `CFUR10-22` | - | 22/22 | `checks/0.69.1/CFUR10-22.txt` |
-   | `CFFR10-22` | - | 22/22 | `checks/0.69.1/CFFR10-22.txt` |
-   | `CFUR10-26` | - | 22/22 | `checks/0.69.1/CFUR10-26.txt` |
-   | `CFFR10-26` | - | 22/22 | `checks/0.69.1/CFFR10-26.txt` |
+   | `CFUR5-13` | - | 23/23 | `checks/0.70.0/CFUR5-13.txt` |
+   | `CFURS6-16` | - | 23/23 | `checks/0.70.0/CFURS6-16.txt` |
+   | `CFURC8-19` | - | 23/23 | `checks/0.70.0/CFURC8-19.txt` |
+   | `CFU10-22` | - | 23/23 | `checks/0.70.0/CFU10-22.txt` |
+   | `CFUS10-26` | - | 23/23 | `checks/0.70.0/CFUS10-26.txt` |
+   | `CFFR5-13` | - | 23/23 | `checks/0.70.0/CFFR5-13.txt` |
+   | `CFFRS6-16` | - | 23/23 | `checks/0.70.0/CFFRS6-16.txt` |
+   | `CFFRC8-19` | - | 23/23 | `checks/0.70.0/CFFRC8-19.txt` |
+   | `CFR10-22` | - | 23/23 | `checks/0.70.0/CFR10-22.txt` |
+   | `CFRS10-26` | - | 23/23 | `checks/0.70.0/CFRS10-26.txt` |
+   | `CFUR6-16` | - | 23/23 | `checks/0.70.0/CFUR6-16.txt` |
+   | `CFFR6-16` | - | 23/23 | `checks/0.70.0/CFFR6-16.txt` |
+   | `CFUR8-19` | - | 23/23 | `checks/0.70.0/CFUR8-19.txt` |
+   | `CFFR8-19` | - | 23/23 | `checks/0.70.0/CFFR8-19.txt` |
+   | `CFUR10-22` | - | 23/23 | `checks/0.70.0/CFUR10-22.txt` |
+   | `CFFR10-22` | - | 23/23 | `checks/0.70.0/CFFR10-22.txt` |
+   | `CFUR10-26` | - | 23/23 | `checks/0.70.0/CFUR10-26.txt` |
+   | `CFFR10-26` | - | 23/23 | `checks/0.70.0/CFFR10-26.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

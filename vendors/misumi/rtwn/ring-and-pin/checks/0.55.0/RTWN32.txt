@@ -12,4 +12,5 @@ PASS      a radial width of the ears                                    spec    
 PASS      opening at -Y (the ring does not reach -d3/2)                 spec       yes  got        yes           [S1 2019 US p.2460]
 GAP       width of the opening                                          spec not printed  got          -           [S1 2019 US p.2460] scaled from the drawing (data/scaled.csv); never checked
 GAP       ear outline, hole position and taper of the band              spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
-11/11 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec         3  got          -           [S1 p.2460] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

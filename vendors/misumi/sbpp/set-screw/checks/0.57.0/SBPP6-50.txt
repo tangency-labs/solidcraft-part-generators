@@ -19,4 +19,5 @@ PASS      B across flats 5                                         spec         
 PASS      hex socket opens at the socket end face, not at the tip  spec       yes  got        yes           [S1 2019 US p.2410]
 PASS      C socket depth                                           spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.2410] printed C (Min.); the model sits at it
 GAP       thread pitch and helix, chamfers, pad seat               spec not printed  got          -           [S1 2019 US p.2410] not modeled; never checked
-19/19 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         0  got          0           [S1 p.2410] hex socket only; the soft tip pad fills its pocket, and the crush pads are solid
+20/20 passed, 1 declared gap (GAP rows: shown, not counted)

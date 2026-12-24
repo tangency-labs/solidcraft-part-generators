@@ -1,0 +1,18 @@
+== CLBTM14-1
+PASS      one closed spacer body                 spec         1  got          1           [S1 2019 US p.1064]
+PASS      L length                               spec      1.05  got     1.0000  +-0.05   [S1 2019 US p.1064 and p.1065] printed limits 1 to 1.1 mm; end face to end face
+PASS      D outer diameter (Y)                   spec     13.85  got    13.8500  +-0.05   [S1 2019 US p.1064 and p.1065] printed limits 13.8 to 13.9 mm
+PASS      D outer diameter (Z)                   spec     13.85  got    13.8500  +-0.05   [S1 2019 US p.1064 and p.1065] printed limits 13.8 to 13.9 mm
+PASS      coaxial cylinders (bore and outside)   spec         2  got          2           [S1 2019 US p.1064]
+PASS      d bore                                 spec      10.2  got    10.2000  +-0.1    [S1 2019 US p.1064 and p.1065] printed limits 10.1 to 10.3 mm
+PASS      D outer diameter (cylinder)            spec     13.85  got    13.8500  +-0.05   [S1 2019 US p.1064 and p.1065] printed limits 13.8 to 13.9 mm
+PASS      C bore chamfer, start end, radial leg  spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      C bore chamfer, start end, axial leg   spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      no chamfer on the outside, start end   spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the outside cylinder reaches the end face
+PASS      C bore chamfer, far end, radial leg    spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      C bore chamfer, far end, axial leg     spec       0.1  got     0.2000  +-0.1    [S1 2019 US p.1064] printed C0.2 or less for L less than 3 mm
+PASS      no chamfer on the outside, far end     spec       yes  got        yes           [S1 2019 US p.1064] as drawn: the outside cylinder reaches the end face
+GAP       (Dh) bore diameter at the end face     spec        11  got    10.6000           [S1 2019 US p.1064 and p.1065] DECLARED GAP: a reference dimension in parentheses; it is d plus two 0.5 mm chamfers and leaves out the tolerance of d
+GAP       surface roughness 6.3 on the ends      spec   printed  got          -           [S1 2019 US p.1064] not geometry; never checked
+PASS      number of holes, counted on the page   spec         1  got          1           [S1 p.1064-1065] one through bore
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

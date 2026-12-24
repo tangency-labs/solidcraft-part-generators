@@ -17,4 +17,5 @@ PASS      left M3 effective thread length M x 2    spec         6  got     6.000
 PASS      left M3 thread at end face               spec         0  got     0.0000  +-0.01   [S1204 p.204] The effective thread starts at the tapped end face shown in the drawing.
 PASS      thread feature count                     spec         1  got          1           [S1204 p.204]
 PASS      nominal tapped shaft volume              spec      4990  got  4989.7327  +-0.00498973 [Derived from the printed D, L, W, l1] Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.
-13/13 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec         1  got          -           [S1204 p.204] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 6 declared gaps (GAP rows: shown, not counted)

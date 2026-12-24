@@ -19,4 +19,5 @@ PASS      part number                                                spec   MTRF
 PASS      screw size, pitch and hand of the thread                   spec d 32, pitch 6, right-hand  got d 32, pitch 6, right-hand           [S1 2019 US p.837] the solid is the same for either hand
 GAP       threaded hole diameter and thread form                     spec d - pitch = 26  got          -           [S1 2019 US p.837] a plain bore; appearance, approximate; never checked
 GAP       printed mass                                               spec     580 g  got          -           [S1 2019 US p.837] no density is printed and the thread is a plain bore; never checked
-18/18 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         5  got          5           [S1 p.837] threaded bore plus four through holes in the flange
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

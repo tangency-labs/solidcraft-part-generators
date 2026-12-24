@@ -45,4 +45,5 @@ GAP       static_moment_nm                                                      
 GAP       round_mass_g                                                           spec       130  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
 GAP       material                                                               spec 52100 Bearing Steel  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
 GAP       surface                                                                spec Low Temperature Black Chrome Plating  got          -           [S1 p.381] DECLARED GAP: not geometry; never checked
-37/37 passed, 9 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                   spec         5  got          5           [S1 p.380-381] round or square flange: shaft bore through the ball cylinder, four mounting holes
+38/38 passed, 9 declared gaps (GAP rows: shown, not counted)

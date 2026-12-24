@@ -10,4 +10,5 @@ PASS      D is at the seat                                      spec       yes  
 GAP       dome radius                                           spec not printed  got          -           [S1 2019 US p.2861] appearance, approximate; never checked
 GAP       cross recess                                          spec not printed  got          -           [S1 2019 US p.2861] not modeled
 GAP       thread helix, chamfers and head shape details         spec not printed  got          -           [S1 2019 US p.2861] appearance, approximate; never checked
-8/8 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         0  got          0           [S1 p.2860-2861] solid screws; only hex sockets or cross recesses, which are not holes
+9/9 passed, 3 declared gaps (GAP rows: shown, not counted)

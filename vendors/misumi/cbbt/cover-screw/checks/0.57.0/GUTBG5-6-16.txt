@@ -21,4 +21,5 @@ PASS      hex socket opens at the head's top face and has a flat floor          
 PASS      t ends beyond the flat floor of the hexagon                                            spec       yes  got        yes           [S1 2019 US p.2401] measured 1.7999999999999998; the printed maximum 3 ends at the tip of the cone, which is not modeled
 GAP       thread helix, end chamfer, cone under the hexagon, knurl, head curve and edge chamfer  spec not printed  got          -           [S1 2019 US p.2401] drawn without a number; never checked
 GAP       depth of the hexagon to its flat floor                                                 spec not printed  got          -           [S1 2019 US p.2401] scaled from the drawing; never checked
-20/20 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                   spec         0  got          0           [S1 p.2400-2401] solid captive screws; only hex head sockets, which are not holes
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

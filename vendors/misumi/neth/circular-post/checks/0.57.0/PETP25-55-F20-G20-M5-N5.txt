@@ -17,4 +17,5 @@ PASS      N thread, right: size                    spec        M5  got         M
 PASS      N thread, right: starts                  spec        55  got    55.0000  +-0.01   [S1 2019 US p.2221]
 PASS      N thread, right: ends                    spec        75  got    75.0000  +-0.01   [S1 2019 US p.2221]
 PASS      no wrench flats                          spec         0  got          0           [S1 2019 US p.2221]
-17/17 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec         0  got          0           [S1 p.2220] outside threads on both ends, no holes; wrench flats add none
+18/18 passed, 1 declared gap (GAP rows: shown, not counted)

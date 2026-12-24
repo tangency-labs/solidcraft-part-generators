@@ -50,4 +50,5 @@ GAP       surface roughness                                                  spe
 GAP       material                                                           spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       surface treatment                                                  spec black oxide  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
 GAP       accessories                                                        spec 2 hex socket set screws  got          -           [S1 2019 US p.318] DECLARED GAP: printed or stated, not modeled; never checked
-40/40 passed, 11 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec         7  got          -           [S1 p.318] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+40/40 passed, 12 declared gaps (GAP rows: shown, not counted)

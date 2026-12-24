@@ -1,0 +1,58 @@
+== BJS20A
+PASS      closed bodies                                                  spec Bracket, Support unit  got Bracket, Support unit           [S1 2019 US p.811]
+PASS      screw-side face at x = 0                                       spec         0  got    -0.0000  +-0.002  [S1 2019 US p.811]
+PASS      B1, motor face                                                 spec       117  got   117.0000  +-0.002  [S1 2019 US p.811]
+PASS      F side at -y                                                   spec       -58  got   -58.0000  +-0.002  [S1 2019 US p.811]
+PASS      F side at +y                                                   spec        58  got    58.0000  +-0.002  [S1 2019 US p.811]
+PASS      E, underside below the axis                                    spec       -35  got   -35.0000  +-0.002  [S1 2019 US p.811]
+PASS      H1, top of the end walls                                       spec        35  got    35.0000  +-0.002  [S1 2019 US p.811]
+PASS      H2, top of the base rail at -y                                 spec       yes  got        yes           [S1 2019 US p.811]
+PASS      H2, top of the base rail at +y                                 spec       yes  got        yes           [S1 2019 US p.811]
+PASS      C1 at the screw end, -y                                        spec       yes  got        yes           [S1 2019 US p.811]
+PASS      C1 at the motor end, -y                                        spec       yes  got        yes           [S1 2019 US p.811]
+PASS      W1 and C2 on the top edge at -y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      K, window wall at -y                                           spec       yes  got        yes           [S1 2019 US p.811]
+PASS      C1 at the screw end, +y                                        spec       yes  got        yes           [S1 2019 US p.811]
+PASS      C1 at the motor end, +y                                        spec       yes  got        yes           [S1 2019 US p.811]
+PASS      W1 and C2 on the top edge at +y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      K, window wall at +y                                           spec       yes  got        yes           [S1 2019 US p.811]
+PASS      J, window from the screw wall (N thick)                        spec       yes  got        yes           [S1 2019 US p.811]
+PASS      J, window to the motor wall                                    spec       yes  got        yes           [S1 2019 US p.811]
+PASS      R5 window corner, screw end, -y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      R5 window corner, screw end, +y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      R5 window corner, motor end, -y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      R5 window corner, motor end, +y                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      d1 hole at L from the screw end, T2 -y                         spec       yes  got        yes           [S1 2019 US p.811] no counterbore
+PASS      d1 hole at L from the screw end, T2 +y                         spec       yes  got        yes           [S1 2019 US p.811] no counterbore
+PASS      d1 hole at L from the motor end, T2 -y                         spec       yes  got        yes           [S1 2019 US p.811] no counterbore
+PASS      d1 hole at L from the motor end, T2 +y                         spec       yes  got        yes           [S1 2019 US p.811] no counterbore
+PASS      T1 from the screw-end d1 hole, T2 -y                           spec       yes  got        yes           [S1 2019 US p.811]
+PASS      T1 from the screw-end d1 hole, T2 +y                           spec       yes  got        yes           [S1 2019 US p.811]
+PASS      D2 bore through the screw-side wall                            spec       yes  got        yes           [S1 2019 US p.811] G6 nominal
+PASS      D1 pilot bore in the motor wall                                spec       yes  got        yes           [S1 2019 US p.811] G7 nominal
+PASS      C 0.5 on the D1 bore                                           spec       yes  got        yes           [S1 2019 US p.811]
+PASS      56 x 16 counterbore from the screw side (No. 20A only)         spec       yes  got        yes           [S1 2019 US p.811]
+PASS      M5 at y +, z +: thread on the P.C.D. diagonal                  spec        M5  got         M5           [S1 2019 US p.811]
+PASS      M5 at y +, z +: 13 deep from the motor face                    spec       yes  got        yes           [S1 2019 US p.811]
+PASS      M5 at y -, z +: thread on the P.C.D. diagonal                  spec        M5  got         M5           [S1 2019 US p.811]
+PASS      M5 at y -, z +: 13 deep from the motor face                    spec       yes  got        yes           [S1 2019 US p.811]
+PASS      M5 at y +, z -: thread on the P.C.D. diagonal                  spec        M5  got         M5           [S1 2019 US p.811]
+PASS      M5 at y +, z -: 13 deep from the motor face                    spec       yes  got        yes           [S1 2019 US p.811]
+PASS      M5 at y -, z -: thread on the P.C.D. diagonal                  spec        M5  got         M5           [S1 2019 US p.811]
+PASS      M5 at y -, z -: 13 deep from the motor face                    spec       yes  got        yes           [S1 2019 US p.811]
+PASS      threads in the part                                            spec         4  got          4           [S1 2019 US p.811]
+PASS      B2, outer face of the support unit                             spec       -22  got   -22.0000  +-0.002  [S1 2019 US p.811]
+PASS      W2 at -y                                                       spec       -34  got   -34.0000  +-0.002  [S1 2019 US p.811]
+PASS      W2 at +y                                                       spec        34  got    34.0000  +-0.002  [S1 2019 US p.811]
+PASS      W2 at -z                                                       spec       -34  got   -34.0000  +-0.002  [S1 2019 US p.811]
+PASS      W2 at +z                                                       spec        34  got    34.0000  +-0.002  [S1 2019 US p.811]
+PASS      D2 spigot in the screw-side wall                               spec       yes  got        yes           [S1 2019 US p.811]
+GAP       length of the D2 spigot                                        spec not printed  got          -           [S1 2019 US p.811] appearance, approximate; never checked
+PASS      d bearing bore from X1, X2 long                                spec       yes  got        yes           [S1 2019 US p.811]
+PASS      D3 bores on both sides of the bearing                          spec       yes  got        yes           [S1 2019 US p.811]
+GAP       support unit corners, bearings, seals and screws               spec not printed  got          -           [S1 2019 US p.811] appearance, approximate; never checked
+GAP       frame screw holes for the support unit; No. 20A wrench relief  spec no size printed  got          -           [S1 2019 US p.811] left out; never checked
+GAP       collar and bearing nut                                         spec supplied loose  got          -           [S1 2019 US p.811] not modeled; never checked
+GAP       material and surface                                           spec 5052 aluminum alloy frame; 1045 carbon steel support unit; clear anodize, black oxide  got          -           [S1 2019 US p.811] stated as printed; never checked
+PASS      number of holes, counted on the page                           spec        11  got         11           [S1 p.811] the page shows 15, 4 of them not modeled: main body: four base holes, four motor face taps, motor pilot bore and support unit seat bore; support unit: one shaft bore; collar, nut and installed screws not counted; not modeled: the 4 screw holes in the frame for the support unit; the support unit's own screw holes are not in this number, since the page draws only its screws
+51/51 passed, 5 declared gaps (GAP rows: shown, not counted)

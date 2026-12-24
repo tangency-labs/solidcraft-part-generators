@@ -24,4 +24,5 @@ PASS      thread length (M x 1.5 or N)                                     spec 
 GAP       D g6 limits                                                      spec -0.006 / -0.017  got          -           [S1 2019 US p.920] the model has the nominal diameter
 GAP       d limits                                                         spec +0 / -0.11  got          -           [S1 2019 US p.920] the model has the nominal diameter
 GAP       thread helix, reliefs, chamfers, center holes, other tolerances  spec not printed  got          -           [S1 2019 US p.920] not modeled
-22/22 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                             spec         0  got          -           [S1 p.920-921] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -34,4 +34,5 @@ GAP       screw hole diameter                                              spec 
 GAP       counterbore and access bore diameter                             spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
 GAP       diagonal wall                                                    spec not printed  got          -           [S1 2019 US p.2820] scaled from the drawing; never checked
 GAP       mass at 2.70 g/cm3                                               spec       235  got   240.6252           [S1 2019 US p.2820] DECLARED GAP: walls, webs and rounds that are not printed are scaled from the figure, so the mass is not expected to match
-31/31 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         4  got          4           [S1 p.2820] two counterbored screw holes in each leg; the access openings in the slanted wall belong to them
+32/32 passed, 4 declared gaps (GAP rows: shown, not counted)

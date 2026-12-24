@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.69.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -50,68 +50,68 @@ Sources hash: `sha256:e07abd45f7df4f18dc34140d6f85e2186b7794b68a95662ca731e101f1
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.69.1: 1392 of 1392 dimension rows match, over 57 codes.
+   - SolidCraft 0.70.0: 1449 of 1449 dimension rows match, over 57 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BNG3` | - | 22/22 | `checks/0.69.1/BNG3.txt` |
-   | `BNGC4` | - | 22/22 | `checks/0.69.1/BNGC4.txt` |
-   | `BNGS5` | - | 22/22 | `checks/0.69.1/BNGS5.txt` |
-   | `BNG6` | - | 22/22 | `checks/0.69.1/BNG6.txt` |
-   | `BNGC8` | - | 22/22 | `checks/0.69.1/BNGC8.txt` |
-   | `BNGS10` | - | 22/22 | `checks/0.69.1/BNGS10.txt` |
-   | `BNG12` | - | 22/22 | `checks/0.69.1/BNG12.txt` |
-   | `BNGC16` | - | 22/22 | `checks/0.69.1/BNGC16.txt` |
-   | `BNGS20` | - | 22/22 | `checks/0.69.1/BNGS20.txt` |
-   | `BNG24` | - | 22/22 | `checks/0.69.1/BNG24.txt` |
-   | `BNGC30` | - | 22/22 | `checks/0.69.1/BNGC30.txt` |
-   | `BNR3` | - | 22/22 | `checks/0.69.1/BNR3.txt` |
-   | `BNRC4` | - | 22/22 | `checks/0.69.1/BNRC4.txt` |
-   | `BNRS5` | - | 22/22 | `checks/0.69.1/BNRS5.txt` |
-   | `BNR6` | - | 22/22 | `checks/0.69.1/BNR6.txt` |
-   | `BNRC8` | - | 22/22 | `checks/0.69.1/BNRC8.txt` |
-   | `BNRS10` | - | 22/22 | `checks/0.69.1/BNRS10.txt` |
-   | `BNR12` | - | 22/22 | `checks/0.69.1/BNR12.txt` |
-   | `BNRC15` | - | 22/22 | `checks/0.69.1/BNRC15.txt` |
-   | `BNRS17` | - | 22/22 | `checks/0.69.1/BNRS17.txt` |
-   | `BNR20` | - | 22/22 | `checks/0.69.1/BNR20.txt` |
-   | `BNRC25` | - | 22/22 | `checks/0.69.1/BNRC25.txt` |
-   | `BNRS30` | - | 22/22 | `checks/0.69.1/BNRS30.txt` |
-   | `BNR35` | - | 22/22 | `checks/0.69.1/BNR35.txt` |
-   | `BNRC40` | - | 22/22 | `checks/0.69.1/BNRC40.txt` |
-   | `BNRS50` | - | 22/22 | `checks/0.69.1/BNRS50.txt` |
-   | `BNCM5` | - | 28/28 | `checks/0.69.1/BNCM5.txt` |
-   | `BNCMS6` | - | 28/28 | `checks/0.69.1/BNCMS6.txt` |
-   | `BNCM8` | - | 28/28 | `checks/0.69.1/BNCM8.txt` |
-   | `BNCMS10` | - | 28/28 | `checks/0.69.1/BNCMS10.txt` |
-   | `BNCM12` | - | 28/28 | `checks/0.69.1/BNCM12.txt` |
-   | `BNCMS16` | - | 28/28 | `checks/0.69.1/BNCMS16.txt` |
-   | `BNCM20` | - | 28/28 | `checks/0.69.1/BNCM20.txt` |
-   | `BNCMS24` | - | 28/28 | `checks/0.69.1/BNCMS24.txt` |
-   | `BNCM30` | - | 28/28 | `checks/0.69.1/BNCM30.txt` |
-   | `BNSC5` | - | 28/28 | `checks/0.69.1/BNSC5.txt` |
-   | `BNSCC6` | - | 28/28 | `checks/0.69.1/BNSCC6.txt` |
-   | `BNSCS8` | - | 28/28 | `checks/0.69.1/BNSCS8.txt` |
-   | `BNSC10` | - | 28/28 | `checks/0.69.1/BNSC10.txt` |
-   | `BNSCC12` | - | 28/28 | `checks/0.69.1/BNSCC12.txt` |
-   | `BNSCS15` | - | 28/28 | `checks/0.69.1/BNSCS15.txt` |
-   | `BNSC20` | - | 28/28 | `checks/0.69.1/BNSC20.txt` |
-   | `BNSCC25` | - | 28/28 | `checks/0.69.1/BNSCC25.txt` |
-   | `BNSCS30` | - | 28/28 | `checks/0.69.1/BNSCS30.txt` |
-   | `BNG30` | - | 22/22 | `checks/0.69.1/BNG30.txt` |
-   | `BNGC3` | - | 22/22 | `checks/0.69.1/BNGC3.txt` |
-   | `BNGS3` | - | 22/22 | `checks/0.69.1/BNGS3.txt` |
-   | `BNGS30` | - | 22/22 | `checks/0.69.1/BNGS30.txt` |
-   | `BNR50` | - | 22/22 | `checks/0.69.1/BNR50.txt` |
-   | `BNRC3` | - | 22/22 | `checks/0.69.1/BNRC3.txt` |
-   | `BNRC50` | - | 22/22 | `checks/0.69.1/BNRC50.txt` |
-   | `BNRS3` | - | 22/22 | `checks/0.69.1/BNRS3.txt` |
-   | `BNCMS5` | - | 28/28 | `checks/0.69.1/BNCMS5.txt` |
-   | `BNCMS30` | - | 28/28 | `checks/0.69.1/BNCMS30.txt` |
-   | `BNSC30` | - | 28/28 | `checks/0.69.1/BNSC30.txt` |
-   | `BNSCC30` | - | 28/28 | `checks/0.69.1/BNSCC30.txt` |
-   | `BNSCS5` | - | 28/28 | `checks/0.69.1/BNSCS5.txt` |
+   | `BNG3` | - | 23/23 | `checks/0.70.0/BNG3.txt` |
+   | `BNGC4` | - | 23/23 | `checks/0.70.0/BNGC4.txt` |
+   | `BNGS5` | - | 23/23 | `checks/0.70.0/BNGS5.txt` |
+   | `BNG6` | - | 23/23 | `checks/0.70.0/BNG6.txt` |
+   | `BNGC8` | - | 23/23 | `checks/0.70.0/BNGC8.txt` |
+   | `BNGS10` | - | 23/23 | `checks/0.70.0/BNGS10.txt` |
+   | `BNG12` | - | 23/23 | `checks/0.70.0/BNG12.txt` |
+   | `BNGC16` | - | 23/23 | `checks/0.70.0/BNGC16.txt` |
+   | `BNGS20` | - | 23/23 | `checks/0.70.0/BNGS20.txt` |
+   | `BNG24` | - | 23/23 | `checks/0.70.0/BNG24.txt` |
+   | `BNGC30` | - | 23/23 | `checks/0.70.0/BNGC30.txt` |
+   | `BNR3` | - | 23/23 | `checks/0.70.0/BNR3.txt` |
+   | `BNRC4` | - | 23/23 | `checks/0.70.0/BNRC4.txt` |
+   | `BNRS5` | - | 23/23 | `checks/0.70.0/BNRS5.txt` |
+   | `BNR6` | - | 23/23 | `checks/0.70.0/BNR6.txt` |
+   | `BNRC8` | - | 23/23 | `checks/0.70.0/BNRC8.txt` |
+   | `BNRS10` | - | 23/23 | `checks/0.70.0/BNRS10.txt` |
+   | `BNR12` | - | 23/23 | `checks/0.70.0/BNR12.txt` |
+   | `BNRC15` | - | 23/23 | `checks/0.70.0/BNRC15.txt` |
+   | `BNRS17` | - | 23/23 | `checks/0.70.0/BNRS17.txt` |
+   | `BNR20` | - | 23/23 | `checks/0.70.0/BNR20.txt` |
+   | `BNRC25` | - | 23/23 | `checks/0.70.0/BNRC25.txt` |
+   | `BNRS30` | - | 23/23 | `checks/0.70.0/BNRS30.txt` |
+   | `BNR35` | - | 23/23 | `checks/0.70.0/BNR35.txt` |
+   | `BNRC40` | - | 23/23 | `checks/0.70.0/BNRC40.txt` |
+   | `BNRS50` | - | 23/23 | `checks/0.70.0/BNRS50.txt` |
+   | `BNCM5` | - | 29/29 | `checks/0.70.0/BNCM5.txt` |
+   | `BNCMS6` | - | 29/29 | `checks/0.70.0/BNCMS6.txt` |
+   | `BNCM8` | - | 29/29 | `checks/0.70.0/BNCM8.txt` |
+   | `BNCMS10` | - | 29/29 | `checks/0.70.0/BNCMS10.txt` |
+   | `BNCM12` | - | 29/29 | `checks/0.70.0/BNCM12.txt` |
+   | `BNCMS16` | - | 29/29 | `checks/0.70.0/BNCMS16.txt` |
+   | `BNCM20` | - | 29/29 | `checks/0.70.0/BNCM20.txt` |
+   | `BNCMS24` | - | 29/29 | `checks/0.70.0/BNCMS24.txt` |
+   | `BNCM30` | - | 29/29 | `checks/0.70.0/BNCM30.txt` |
+   | `BNSC5` | - | 29/29 | `checks/0.70.0/BNSC5.txt` |
+   | `BNSCC6` | - | 29/29 | `checks/0.70.0/BNSCC6.txt` |
+   | `BNSCS8` | - | 29/29 | `checks/0.70.0/BNSCS8.txt` |
+   | `BNSC10` | - | 29/29 | `checks/0.70.0/BNSC10.txt` |
+   | `BNSCC12` | - | 29/29 | `checks/0.70.0/BNSCC12.txt` |
+   | `BNSCS15` | - | 29/29 | `checks/0.70.0/BNSCS15.txt` |
+   | `BNSC20` | - | 29/29 | `checks/0.70.0/BNSC20.txt` |
+   | `BNSCC25` | - | 29/29 | `checks/0.70.0/BNSCC25.txt` |
+   | `BNSCS30` | - | 29/29 | `checks/0.70.0/BNSCS30.txt` |
+   | `BNG30` | - | 23/23 | `checks/0.70.0/BNG30.txt` |
+   | `BNGC3` | - | 23/23 | `checks/0.70.0/BNGC3.txt` |
+   | `BNGS3` | - | 23/23 | `checks/0.70.0/BNGS3.txt` |
+   | `BNGS30` | - | 23/23 | `checks/0.70.0/BNGS30.txt` |
+   | `BNR50` | - | 23/23 | `checks/0.70.0/BNR50.txt` |
+   | `BNRC3` | - | 23/23 | `checks/0.70.0/BNRC3.txt` |
+   | `BNRC50` | - | 23/23 | `checks/0.70.0/BNRC50.txt` |
+   | `BNRS3` | - | 23/23 | `checks/0.70.0/BNRS3.txt` |
+   | `BNCMS5` | - | 29/29 | `checks/0.70.0/BNCMS5.txt` |
+   | `BNCMS30` | - | 29/29 | `checks/0.70.0/BNCMS30.txt` |
+   | `BNSC30` | - | 29/29 | `checks/0.70.0/BNSC30.txt` |
+   | `BNSCC30` | - | 29/29 | `checks/0.70.0/BNSCC30.txt` |
+   | `BNSCS5` | - | 29/29 | `checks/0.70.0/BNSCS5.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 23.
 

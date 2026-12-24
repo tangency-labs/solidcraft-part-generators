@@ -8,4 +8,5 @@ PASS      L from where the legs close to the short leg end (+Y)   spec        15
 PASS      a long leg (-Y) past the short leg                      spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.2460] printed as approximate
 PASS      overall b + L + a (X)                                   spec      22.5  got    22.5000  +-0.005  [S1 2019 US p.2460]
 GAP       eye outline, neck, wall and the split between the legs  spec not printed  got          -           [S1 2019 US p.2460] appearance, approximate; never checked
-8/8 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         0  got          0           [S1 p.2460] cotter pin: the eye loop of the bent wire is not a hole
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)

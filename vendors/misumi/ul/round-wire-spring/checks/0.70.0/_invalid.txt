@@ -1,0 +1,16 @@
+UL16-81	UL16-81: L 81 mm is not listed for D 16 mm (2019 US catalog p.2540); listed: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80
+UL16-10	UL16-10: L 10 mm is not listed for D 16 mm (2019 US catalog p.2540); listed: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80
+UL7-20	UL7-20: D 7 mm is not offered as UL (2019 US catalog p.2540); offered: 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20
+UL12-90	UL12-90: L 90 mm is not listed for D 12 mm (2019 US catalog p.2540); listed: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80
+UTT12-20	UTT12-20: D 12 mm is not offered as UTT (2019 US catalog p.2541); offered: 3, 4, 5, 6, 8, 10, 13, 16, 20; UL12-20 is offered
+UTT2-10	UTT2-10: D 2 mm is not offered as UTT (2019 US catalog p.2541); offered: 3, 4, 5, 6, 8, 10, 13, 16, 20; UL2-10 is offered
+UTT14-20	UTT14-20: D 14 mm is not offered as UTT (2019 US catalog p.2541); offered: 3, 4, 5, 6, 8, 10, 13, 16, 20
+UL16-80-LKC	UL16-80-LKC: the alteration LKC, a tighter length and spring constant tolerance, is printed (2019 US catalog p.2540) but not modeled; without it: UL16-80
+UL4-20-LKC	UL4-20-LKC: the alteration LKC, a tighter length and spring constant tolerance, is printed (2019 US catalog p.2540) but not modeled; without it: UL4-20
+UTT6-35-X	UTT6-35-X: X is not a printed option (2019 US catalog p.2540); without it: UTT6-35
+UL1680	UL1680: did you mean UL16-80?
+UTT635	UTT635: did you mean UTT6-35?
+UL16	`UL16` is not a MISUMI UL and UTT round wire spring ordering code
+UL16-80.5	`UL16-80.5` is not a MISUMI UL and UTT round wire spring ordering code
+UL016-80	`UL016-80` is not a MISUMI UL and UTT round wire spring ordering code
+UTT16-8	UTT16-8: L 8 mm is not listed for D 16 mm (2019 US catalog p.2541); listed: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80
