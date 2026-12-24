@@ -78,21 +78,24 @@ note = "p.401 shows the clamp collar only as hidden lines and a detail circle, w
 
 [[holes]]
 codes = '(LHBBW|LHBBWF|SLHBBW|SLHBBWF)\d+[LGH]?'
-holes = 7
+holes = 8
+not_modeled = 1
 source = "S1"
 page = "400"
-note = "double: housing bore, four mounting holes (tapped one end, clearance the other), two bushing bores; the hole under the grease fitting is not modeled, retaining ring lug holes not counted"
+note = "double: housing bore, four mounting holes (tapped one end, clearance the other), two bushing bores; not modeled: the hole under the grease fitting, retaining ring lug holes not counted"
 
 [[holes]]
 codes = 'LHBBS\d+[LGH]?'
-holes = 7
+holes = 8
+not_modeled = 1
 source = "S1"
 page = "400"
-note = "medium long: housing bore, four mounting holes, two bushing bores; the hole under the grease fitting is not modeled, retaining ring lug holes not counted"
+note = "medium long: housing bore, four mounting holes, two bushing bores; not modeled: the hole under the grease fitting, retaining ring lug holes not counted"
 
 [[holes]]
 codes = 'LHBBL\d+[LGH]?'
-holes = 9
+holes = 10
+not_modeled = 1
 source = "S1"
 page = "400"
-note = "long: housing bore, six mounting holes, two bushing bores; the hole under the grease fitting is not modeled, retaining ring lug holes not counted"
+note = "long: housing bore, six mounting holes, two bushing bores; not modeled: the hole under the grease fitting, retaining ring lug holes not counted"

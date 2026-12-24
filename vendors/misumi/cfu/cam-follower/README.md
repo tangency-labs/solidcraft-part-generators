@@ -1,6 +1,6 @@
 # MISUMI cam followers, standard, d 5 to 10
 
-`misumi.cfu.cam-follower` 0.1.0: stud type cam followers with a crowned (CFUR, CFU) or flat (CFFR, CFR) outer ring. Source: MISUMI FA
+`misumi.cfu.cam-follower` 0.1.1: stud type cam followers with a crowned (CFUR, CFU) or flat (CFFR, CFR) outer ring. Source: MISUMI FA
 catalog 2019 US, p.1070 (drawings, tables) and p.1071 (part number example, new part types for d 12 and above). Every data row in
 `data/` cites it. Not made, endorsed or checked by MISUMI.
 
