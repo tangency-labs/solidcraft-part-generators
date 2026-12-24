@@ -981,6 +981,18 @@ the code without it.
 
 Refused: any D, Y, F or L the page does not print (the refusal names the printed list or range), and the idler set THBS of p.1531 (not modeled).
 
+## misumi.gdt.chain-rail
+
+`{type}{No.}-{L}`, for example `GDT50-450`. Source: MISUMI FA catalog 2019 US, p.1533.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | GDT (raised track), GDC (channel) | p.1533 type table |
+| No. | chain number 40, 50, 60 | p.1533 size table |
+| L | 450, 950, 2000 | p.1533 size table |
+
+Refused: any other number or length (the refusal names the printed list). `GDT50450` is answered with `GDT50-450`.
+
 ## misumi.ckz.caster
 
 `{type}{D}-{wheel}`, for example `CKZJ65-P` or `CSTUN75B-R`. Source: MISUMI FA catalog 2019 US, pp.3140 and 3141.

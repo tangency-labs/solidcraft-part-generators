@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "896e48c987dc787af00f0a37e931ba4b60f374b9bb077073195506d3bca4cd98"
+catalogue = "MISUMI FA catalog 2019 US: Chain Guides"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1532.pdf"
+pages = "1533 (right page of the PDF); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "Raised track GDT 40, 50, 60: rib width A, rib height B, base width C, overall height D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1533, Raised Track / Channel table"
+status = "published"
+note = "data/sizes.csv; E, F, G and H are blank on the page for this type."
+
+[[dimension]]
+id = 2
+item = "Channel GDC 40, 50, 60: slot E down to the depth B, pocket F between the depths B and G, groove A between the depths G and H, width C, height D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1533, Raised Track / Channel table and drawing"
+status = "published"
+note = "data/sizes.csv. A and B mean other features than on the raised track: A is the narrow groove at the bottom and B the height of the lips. B, G and H are all measured from the open top."
+
+[[dimension]]
+id = 3
+item = "L 450, 950 and 2000 mm, each for every size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1533 table"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 4
+item = "Sides: the section is symmetrical about its center line; the rib and the open side of the slot are on the side away from the flat base"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1533 drawings"
+status = "labelled"
+note = "In the model the flat base is z = 0, the rib or the slot points to +Z, the rail runs along X from x = 0."
+
+[[dimension]]
+id = 5
+item = "Mass per meter"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1533 table"
+status = "published"
+note = "data/sizes.csv, never checked: no density is printed. GDT60 is printed with 0.36 kg/m, about twice what its section gives with the density the other five sizes share."
+
+[[dimension]]
+id = 6
+item = "Types GDT (raised track) and GDC (channel), ultra high molecular weight polyethylene; part number form <type><No.>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1533 type table and part number example"
+status = "published"
+note = "data/types.csv"
