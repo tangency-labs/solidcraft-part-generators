@@ -1,0 +1,101 @@
+# Every code the pages offer.
+DRCBW35-10
+DRCBW35-12
+DRCBW35-13
+DRCBW35-14
+DRCBW35-15
+DRCBW35-16
+DRCBW35-18
+DRCBW35-20
+DRCBW35-21
+DRCBW35-25
+DRCBW35-32
+DRCBW40-10
+DRCBW40-11
+DRCBW40-12
+DRCBW40-13
+DRCBW40-14
+DRCBW40-15
+DRCBW40-16
+DRCBW40-17
+DRCBW40-18
+DRCBW40-19
+DRCBW40-20
+DRCBW40-24
+DRCBW40-25
+DRCBW40-26
+DRCBW50-12
+DRCBW50-14
+DRCBW50-15
+DRCBW50-17
+DRCBW50-18
+DRCBW50-20
+DRCBW50-24
+DRCBW50-28
+DRCBW60-12
+DRCBW60-14
+DRCBW60-15
+DRCBW60-17
+DRCBW60-19
+DRCBW60-20
+DRCBW60-22
+DRCBW60-25
+DRCBW60-30
+DRCBW2040-21
+DRCBW2040-23
+DRCBW2040-25
+DRCBW2050-19
+DRCBW2050-21
+DRCBW2050-25
+DRCBW2060-19
+DRCBW2060-25
+DRCSBW35-10
+DRCSBW35-12
+DRCSBW35-13
+DRCSBW35-14
+DRCSBW35-15
+DRCSBW35-16
+DRCSBW35-18
+DRCSBW35-20
+DRCSBW35-21
+DRCSBW35-25
+DRCSBW35-32
+DRCSBW40-10
+DRCSBW40-11
+DRCSBW40-12
+DRCSBW40-13
+DRCSBW40-14
+DRCSBW40-15
+DRCSBW40-16
+DRCSBW40-17
+DRCSBW40-18
+DRCSBW40-19
+DRCSBW40-20
+DRCSBW40-24
+DRCSBW40-25
+DRCSBW40-26
+DRCSBW50-12
+DRCSBW50-14
+DRCSBW50-15
+DRCSBW50-17
+DRCSBW50-18
+DRCSBW50-20
+DRCSBW50-24
+DRCSBW50-28
+# Not offered, or not written as printed.
+!DRCBW25-20  # DRCBW25-20: No. 25 is not listed; listed: 35, 40, 50, 60, 2040, 2050, 2060 (2019 US catalog pp.1527 and 1528)
+!DRCBW80-20  # DRCBW80-20: No. 80 is not listed; listed: 35, 40, 50, 60, 2040, 2050, 2060 (2019 US catalog pp.1527 and 1528)
+!DRCBW35-11  # DRCBW35-11: 11 teeth are not listed for No. 35; listed: 10, 12, 13, 14, 15, 16, 18, 20, 21, 25, 32 (2019 US catalog p.1527)
+!DRCBW40-21  # DRCBW40-21: 21 teeth are not listed for No. 40; listed: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26 (2019 US catalog p.1527)
+!DRCBW50-10  # DRCBW50-10: 10 teeth are not listed for No. 50; listed: 12, 14, 15, 17, 18, 20, 24, 28 (2019 US catalog p.1527)
+!DRCBW60-10  # DRCBW60-10: 10 teeth are not listed for No. 60; listed: 12, 14, 15, 17, 19, 20, 22, 25, 30 (2019 US catalog p.1527)
+!DRCBW2040-24  # DRCBW2040-24: 24 teeth are not listed for No. 2040; listed: 21, 23, 25 (2019 US catalog p.1528)
+!DRCBW2060-21  # DRCBW2060-21: 21 teeth are not listed for No. 2060; listed: 19, 25 (2019 US catalog p.1528)
+!DRCSBW60-12  # DRCSBW60-12: No. 60 is not offered in stainless steel (2019 US catalog p.1527); in carbon steel the code is DRCBW60-12
+!DRCSBW2040-21  # DRCSBW2040-21: No. 2040 is not offered in stainless steel (2019 US catalog p.1528); in carbon steel the code is DRCBW2040-21
+!DRCBW5020  # DRCBW5020: did you mean DRCBW50-20?
+!DRCBW204023  # DRCBW204023: did you mean DRCBW2040-23?
+!DRCBW50  # `DRCBW50` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+!DRCBW50-20-N  # `DRCBW50-20-N` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+!DRCBW35B20  # `DRCBW35B20` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+!DRCBWS40-25  # `DRCBWS40-25` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20

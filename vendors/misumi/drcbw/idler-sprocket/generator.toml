@@ -1,0 +1,39 @@
+id = "misumi.drcbw.idler-sprocket"
+name = "MISUMI idler sprockets with hub and two bearings (DRCBW, DRCSBW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "DRCBW40-15"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Idler sprocket with hub", "Double bearing idler sprocket", "DRCBW", "DRCSBW"]
+keywords = ["idler", "sprocket", "roller chain", "ball bearing", "double pitch", "tensioner", "35B", "40B", "50B", "60B", "No.2040", "No.2050", "No.2060"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "idler-sprocket"
+generator  = "drcbw-idler"
+pattern    = '^(?P<type>DRCS?BW)(?P<rest>(?:20)?[3-6][05]-[123][0-9])$'
+flags      = "i"
+confidence = "possible"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["DRCBW50-20", "DRCSBW40-25", "DRCBW2040-23"]
+negative_examples = ["DRCBW50", "DRCB50-20", "DRCBW80-20"]
+
+[inputs]
+part_type = { choices = ["DRCBW", "DRCSBW"] }
+chain_no = { choices = ["35", "40", "50", "60", "2040", "2050", "2060"] }
+teeth = { min = 10, max = 32 }
+
+[guarantee]
+not_guaranteed = [
+  "The tooth form is appearance only. Each gap is a roller seat on Dp with the roller diameter the catalog prints for the chain, and two straight flanks at a chosen 30 degrees; the rounded sides of the teeth are drawn without a size and left out.",
+  "The hubs of 35-10, 35-12, 35-13, 40-10, 40-11, 40-12 and 50-12 have a groove. These pages do not print its size, so it is left out.",
+  "The two bearings are plain rings with the printed bore, outside diameter and width: balls, shields and edge radii are left out. The fillet between plate and hub is drawn without a size and left out.",
+  "No tolerances are printed; every size is drawn at its nominal value. Material and surface treatment are stated and never checked."
+]

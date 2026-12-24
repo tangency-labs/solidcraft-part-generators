@@ -238,6 +238,18 @@ p.1340 (High Torque Timing Pulleys, 2GT Type).
 Refused: any tooth count, belt or bore the page does not print (the refusal names the printed list), the B shape, and every other
 bore specification (P, N, C, V, F, Y). Numbers are written as printed, without leading zeros.
 
+## misumi.drcbw.idler-sprocket
+
+`{type}{No.}-{teeth}`, for example `DRCBW50-20` or `DRCBW2040-23`. Source: MISUMI FA catalog 2019 US, pp.1527 and 1528.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | DRCBW (carbon steel), DRCSBW (stainless steel, only 35, 40 and 50) | pp.1527, 1528 |
+| No. | chain number 35, 40, 50, 60; double pitch 2040, 2050, 2060 | pp.1527, 1528 |
+| teeth | the numbers printed for the chain, 10 to 32 | pp.1527, 1528 |
+
+Refused: any other pair (the refusal names the printed list) and DRCSBW with 60 or double pitch. `DRCBW5020` is answered with `DRCBW50-20`.
+
 ## misumi.clbs.bearing-spacer
 
 `{type}{D}-{L}[-{alteration}]`, for example `CLBS19-25.4` or `CLBS19-25.4-LKC`. Source: MISUMI FA catalog 2019 US, pp.1064 and 1065.
