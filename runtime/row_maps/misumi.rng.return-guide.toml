@@ -1,0 +1,20 @@
+# Row names are the printed numbers.
+[[rows]]
+designs = ["rng-guide"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+wide_a = 'A'
+groove_b = 'B'
+pitch_c = 'C'
+down_e = 'E'
+screw_m = 'M'
+inner_r = 'r'
+outer_r = 'R'
+tap_f = 'F'
+back_g = 'G'
+pilot = 'tap.pilot'

@@ -702,6 +702,16 @@ p.1506) or `{type}{module}{holes}-{L}[-K{k}-B{b}][-{alteration}]` (LRGEA types, 
 
 Refused: any other value (the refusal names the printed list) and a code without the hole machining. `SGDT50ST500` is answered with `SGDT50ST-500`.
 
+## misumi.rng.return-guide
+
+`RNG{No.}`, for example `RNG3`. Source: MISUMI FA catalog 2019 US, p.1522.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| No. | 3, 4, 5 | p.1522, Return Guides table |
+
+Refused: any other number (the refusal names the printed list) and `-SET`, the bracket set, which is not modeled.
+
 ## misumi.bgr.bearing-housing
 
 `{type}{bearing}{seal}[-NA]`, for example `BGRR6000ZZ` or `BGCR6903DD-NA`. Source: MISUMI FA catalog 2019 US, pp.966-967 (standard with

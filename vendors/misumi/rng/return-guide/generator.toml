@@ -1,0 +1,38 @@
+id = "misumi.rng.return-guide"
+name = "MISUMI return guides for double speed chain extrusions (RNG)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RNG4"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Return guide", "Double speed chain return guide", "RNG"]
+keywords = ["chain guide", "double speed chain", "conveyor", "quarter round", "UHMW", "polyethylene", "tapped", "M6", "M8"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "return-guide"
+generator  = "rng-guide"
+pattern    = '^(?P<type>RNG)(?P<rest>[345])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["RNG3", "RNG5"]
+negative_examples = ["RNG6", "RNG3-SET", "ARNG3"]
+
+[inputs]
+part_type = { choices = ["RNG"] }
+size = { choices = ["3", "4", "5"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tap drill diameters (M6 5.0, M8 6.8 mm) are the usual ones for the coarse thread; the page does not print them. The drill runs on past the thread without a size on the page; that is left out and the hole ends flat at the thread depth F.",
+  "The groove depth D is printed and equals R - r. The groove bottom is drawn as the arc r, so the depth seen square to the flat back is a few thousandths of a millimeter more than D.",
+  "The bracket set (SET) is not modeled.",
+  "Tolerances are not printed. The material is stated and never checked."
+]
