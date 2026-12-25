@@ -1,0 +1,39 @@
+id = "misumi.rdrc.hexagonal-rod"
+name = "MISUMI hexagonal rods (RDRC, RDRF, RDRS, RDRG, RDRA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RDRC19-535-MC8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Hexagonal rod", "Hex bar", "RDRC"]
+keywords = ["hexagon", "hex rod", "hex bar", "bar stock", "standoff", "tapped rod"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hexagonal-rod"
+generator  = "rdrc-hexagonal-rod"
+pattern    = '^(?P<type>RDR[CFSGA])(?P<rest>[1-9]\d?-[1-9]\d{1,3}(?:-W?MC\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["RDRC10-300", "RDRC19-535-MC8"]
+negative_examples = ["RDRC10", "RDRC10-300.5"]
+
+[inputs]
+part_type = { choices = ["RDRC", "RDRF", "RDRS", "RDRG", "RDRA"] }
+B = { choices = ["6", "7", "8", "10", "12", "13", "14", "17", "19", "24", "27", "30", "32"] }
+L = { min = 15, max = 1000 }
+
+[guarantee]
+not_guaranteed = [
+  "The beveled corners at both ends are drawn without a size and left out.",
+  "The tap drill is not printed: a usual one for the coarse thread is drawn, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
+  "B and L are drawn at their nominal value; the printed limits of L are not drawn, and none are printed for B.",
+  "Material and roughness are stated as printed and never checked."
+]

@@ -1520,3 +1520,16 @@ Source: MISUMI FA catalog 2019 US, pp.2490 and 2491.
 | MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
 
 Refused: every other size, with the printed ones named, and a configurable code without its letters or hyphens.
+
+## misumi.rdrc.hexagonal-rod
+
+`{type}{B}-{L}`, optionally with `-MC{M}` or `-WMC{M}`: `RDRC10-300`, `RDRC19-535-MC8`. Source: MISUMI FA catalog 2019 US, p.2496.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDRC, RDRF, RDRS, RDRG, RDRA | p.2496 type table |
+| B | 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32 | p.2496 size table |
+| L | 1 mm steps: 15 to 400 up to B 8, 25 to 600 up to B 13, 35 to 800 up to B 19, 65 to 1000 above | p.2496 size table |
+| MC, WMC | M3 to M16, the sizes printed for B | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.

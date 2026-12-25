@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0968853439d21edc6f3d8defcb8c93341fd2d5819a9a908b6d3df3fd2bfabe66"
+catalogue = "MISUMI FA catalog 2019 US: Hexagonal Rods"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2496_001.pdf"
+pages = "2496 (left page of the PDF); the newer edition of 2019_US_2496.pdf, whose page 2496 is the same"
+
+[[dimension]]
+id = 1
+item = "B, the range of L and (C) of 13 sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2496, Hexagonal Rods"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Letters: L end face to end face, B across two flats (horizontal in the end view), (C) across two corners; MC in the left end, WMC in both, each M x 2 from the end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2496 drawing and Part Number Alterations"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 3
+item = "Thread sizes per B; the tap goes through when L is at most M x 2 (MC) or M x 4 (WMC)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2496, Part Number Alterations"
+status = "published"
+note = "data/sizes.csv, data/taps.csv"
+
+[[dimension]]
+id = 4
+item = "Tap drill under each thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "2496"
+status = "approximate"
+note = "data/taps.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 5
+item = "Beveled corners at both ends"
+value = ""
+source = ["S1"]
+source_text = "drawn without a size"
+page = "2496 drawing"
+status = "approximate"
+note = "left out of the model"
+
+[[dimension]]
+id = 6
+item = "Types and materials"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2496, type table"
+status = "published"
+note = "data/types.csv. The size table calls the brass C3604 (JIS)."

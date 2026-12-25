@@ -1,0 +1,64 @@
+# Every size at the shortest and the longest L, the types in turn.
+RDRC6-15
+RDRF6-400
+RDRS7-15
+RDRG7-400
+RDRA8-15
+RDRC8-400
+RDRF10-25
+RDRS10-600
+RDRG12-25
+RDRA12-600
+RDRC13-25
+RDRF13-600
+RDRS14-35
+RDRG14-800
+RDRA17-35
+RDRC17-800
+RDRF19-35
+RDRS19-800
+RDRG24-65
+RDRA24-1000
+RDRC27-65
+RDRF27-1000
+RDRS30-65
+RDRG30-1000
+RDRA32-65
+RDRC32-1000
+# The catalog's own examples.
+RDRC10-300
+RDRC19-535-MC8
+# Every thread size on one end, on the smallest size that takes it.
+RDRF6-50-MC3
+RDRS8-50-MC4
+RDRG10-50-MC5
+RDRA12-50-MC6
+RDRC17-50-MC8
+RDRF24-80-MC10
+RDRS24-80-MC12
+RDRG27-80-MC16
+# Every thread size on both ends.
+RDRA7-50-WMC3
+RDRC8-50-WMC4
+RDRF10-50-WMC5
+RDRS14-50-WMC6
+RDRG19-50-WMC8
+RDRA24-80-WMC10
+RDRC30-80-WMC12
+RDRF32-200-WMC16
+# A short rod, where the page sends the taps through, and 1 mm longer.
+RDRC8-16-WMC4
+RDRC8-17-WMC4
+# Refused, with the reason both readers give.
+!RDRC11-100  # RDRC11-100: B 11 mm is not offered for RDRC (2019 US catalog p.2496); offered: 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32
+!RDRA36-100  # RDRA36-100: B 36 mm is not offered for RDRA (2019 US catalog p.2496); offered: 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32
+!RDRC10-24  # RDRC10-24: L 24 mm is outside the printed range 25 to 600 mm for B 10 mm (2019 US catalog p.2496)
+!RDRS8-401  # RDRS8-401: L 401 mm is outside the printed range 15 to 400 mm for B 8 mm (2019 US catalog p.2496)
+!RDRF24-64  # RDRF24-64: L 64 mm is outside the printed range 65 to 1000 mm for B 24 mm (2019 US catalog p.2496)
+!RDRG32-1001  # RDRG32-1001: L 1001 mm is outside the printed range 65 to 1000 mm for B 32 mm (2019 US catalog p.2496)
+!RDRC8-100-MC5  # RDRC8-100-MC5: M5 is not offered for B 8 mm (2019 US catalog p.2496); offered: M3, M4
+!RDRC14-100-WMC8  # RDRC14-100-WMC8: M8 is not offered for B 14 mm (2019 US catalog p.2496); offered: M3, M4, M5, M6
+!RDRC10-300.5  # `RDRC10-300.5` is not a MISUMI hexagonal rod ordering code; write RDRC<B>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDRC32-100
+!RDRC10300  # `RDRC10300` is not a MISUMI hexagonal rod ordering code; write RDRC<B>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDRC32-100
+!RDRC10-0300  # `RDRC10-0300` is not a MISUMI hexagonal rod ordering code; write RDRC<B>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDRC32-100
+!RDRA10-300-MC  # `RDRA10-300-MC` is not a MISUMI hexagonal rod ordering code; write RDRA<B>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDRA32-100
