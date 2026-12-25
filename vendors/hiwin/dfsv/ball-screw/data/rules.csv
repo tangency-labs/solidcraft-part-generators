@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+holes,4,bolt holes in the flange,S1,87,labelled
+hole_1,60,degrees from the oil hole to bolt hole 1,S1,87,labelled
+hole_2,120,degrees from the oil hole to bolt hole 2,S1,87,labelled
+hole_3,240,degrees from the oil hole to bolt hole 3,S1,87,labelled
+hole_4,300,degrees from the oil hole to bolt hole 4,S1,87,labelled

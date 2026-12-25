@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "dfsv-ball-screw"
+name = "HIWIN DFSV ball screws"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "dfsv-ball-screw.sc"
+
+[parameters]
+start = { type = "choice", values = ["2R", "R", "1R"] }
+dia = { type = "choice", values = ["16", "20", "25", "32", "40"] }
+turns = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
+tail = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # the nut alone, or -<thread length>-<total length>-<accuracy> after it; the code reader refuses the rest with its reason
+pattern = '{start}{dia}\-{turns}\-DFSV[\-{tail}]'
+
+[[template]]    # an option written right after the type, as p.39 writes E2
+pattern = '{start}{dia}\-{turns}\-DFSV{tail}'
+
+[rows."16-16A2"]
+source = "S1"
+page = "p.87"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."20-20A2"]
+source = "S1"
+page = "p.87"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-25A2"]
+source = "S1"
+page = "p.87"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-32A2"]
+source = "S1"
+page = "p.87"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-40A2"]
+source = "S1"
+page = "p.87"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"

@@ -1,0 +1,6 @@
+key,d,lead,turns,nut_d,nut_l,flange_d,flange_t,pcd,tube_w,tube_h,hole_d,cb_d,cb_depth,oil,source,page,status
+16-16A2,16,16,1.5x2,32,60,55,12,43,22,22,5.5,9.5,5.5,1/8PT,S1,87,published
+20-20A2,20,20,1.5x2,36,69,60,12,47,28,27,5.5,9.5,5.5,1/8PT,S1,87,published
+25-25A2,25,25,1.5x2,42,69,70,12,55,32,28,6.6,11,6.5,1/8PT,S1,87,published
+32-32A2,32,32,1.5x2,54,94,100,15,80,40,37,9,14,8.5,1/8PT,S1,87,published
+40-40A2,40,40,1.5x2,65,115,106,18,85,52,42,11,17.5,11,1/8PT,S1,87,published

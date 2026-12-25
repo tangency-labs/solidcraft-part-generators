@@ -1,0 +1,54 @@
+id = "hiwin.dfsv.ball-screw"
+name = "HIWIN DFSV ball screws, ground high lead double start nut with flange and return tubes above the nut"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "2R32-32A2-DFSV-250-350-0.018"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "DFSV ball screw", "DFSV"]
+keywords = ["ball screw", "ground ball screw", "high lead", "double start", "ball nut", "flanged ball nut", "return tube", "external recirculation", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "nut"
+generator  = "dfsv-ball-screw"
+pattern    = '^(?P<start>2R)(?P<dia>16|20|25|32|40)-(?P<turns>[0-9.]+A[0-9])-DFSV$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}" }
+examples          = ["2R32-32A2-DFSV"]
+negative_examples = ["2R32-32A2-FSV", "1R32-32A2-DFSV"]
+
+[[declares.matches]]
+id         = "nut-on-shaft"
+generator  = "dfsv-ball-screw"
+pattern    = '^(?P<start>2R)(?P<dia>16|20|25|32|40)-(?P<turns>[0-9.]+A[0-9])-DFSV-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}", tail = "{tail}" }
+examples          = ["2R32-32A2-DFSV-800-1000-0.018"]
+negative_examples = ["2R32-32A2-DFSV-1000", "2R32-32A2-DFSV-800-1000-0.018-M"]
+
+[inputs]
+start = { choices = ["2R"] }
+dia = { choices = ["16", "20", "25", "32", "40"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shaft is a plain cylinder at the nominal diameter (appearance, approximate) over the whole total length. Its ends are machined to the customer's drawing; none is printed for DFSV on p.87, so none is drawn. The thread length is stated on the part and not drawn, and the catalog does not say where along the shaft it lies.",
+  "The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.",
+  "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.",
+  "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
+  "Oil hole: its thread 1/8PT is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.",
+  "The 1/8PT oil hole is a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled.",
+  "The return tubes are one block of the printed largest width W and height H from the axis on each of the two sides where the drawing shows them (appearance, approximate); its length along the nut is scaled from the drawing.",
+  "No fit length is printed for this type: the whole barrel is drawn at the nominal diameter D g6.",
+  "The neck behind the flange, the edge chamfers and the recesses at the nut ends are drawn without a size and are left out.",
+  "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and any other start type are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
+]
