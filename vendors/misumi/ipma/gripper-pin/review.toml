@@ -4,7 +4,7 @@ author = "generator author"
 date = "2026-12-24"
 commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
 sources_hash = "sha256:3166fd1f3dfb45852032c017b8f20a5c7518ba3809430d949bca3bff0661b948"
-method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review. Row 3 was read again after the correction of not_guaranteed, against the page and both texts."
 
 [[row]]
 id = 1
@@ -18,8 +18,8 @@ note = "1634 Counterbored: all three rows agree in D, L, d1, d2 and H."
 
 [[row]]
 id = 3
-verdict = "disagree"
-note = "1634 Tapped: M, D and L agree in all three rows. Open: the drawing and the table say only M, nowhere coarse (the word stands on this page only in the NTP table of the centering pins). The generator takes the coarse thread, and sources.toml says so, but not_guaranteed in generator.toml (lines 52 to 57) does not name the assumption. Add it there; no number changes."
+verdict = "corrected"
+note = "1634 Tapped: M, D and L agree in all three rows. The drawing and the table of the tapped pins print only M and its size, nowhere coarse (the word stands on this page only at the NTP tap of the centering pins). Corrected: not_guaranteed in generator.toml had not named the assumption; it now says that the coarse thread is assumed, as the note in sources.toml does. No number changed."
 
 [[row]]
 id = 4
