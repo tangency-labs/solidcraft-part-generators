@@ -1,5 +1,5 @@
-"""Spec check of an inserted HFS8 sheet metal plate or bracket against MISUMI 2019 US pp.2794 and 2795, read from data/ (never the design's
-tables).
+"""Spec check of an inserted HFS8 sheet metal plate or bracket against MISUMI 2019 US pp.2794, 2795, 2828 and 2829, read from data/
+(never the design's tables).
 
 Flat plates lie as printed: x to the right, y up, the back at z = 0, the front at z = T. L plate: heel at the origin. Gusset: square corner at
 the top left, (0, leg). Strip: x = 0 in the middle. Angles: the foot runs along +Y on z = 0 and has the round holes, the upright

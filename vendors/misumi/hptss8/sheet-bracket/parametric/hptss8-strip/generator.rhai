@@ -1,5 +1,5 @@
-// MISUMI sheet metal plates and brackets for the HFS8 series, 2019 US catalog pp.2794 and 2795. The checker gives the same words
-// (src/catalogue.py).
+// MISUMI sheet metal plates and brackets for the HFS8 series, 2019 US catalog pp.2794, 2795, 2828 and 2829. The checker gives
+// the same words (src/catalogue.py).
 fn page_of(typ) { "(2019 US catalog p." + table("types", typ, "page").to_string() + ")" }
 fn squash(code) {
     let out = "";
@@ -10,8 +10,18 @@ fn not_made(typ) {                      // refuses a part number that is read on
     let why = table("refused", typ, "why");
     if why != () { refuse("not_modelled", typ + ": " + why.to_string()); }
 }
-fn suggest(code, typ) {                 // refuses when the code with the set is one hyphen away; returns otherwise
-    if squash(code) == typ + "SET" { refuse("invalid", code + ": did you mean " + typ + "-SET?"); }
+fn near(typ, rest) {                    // the listed code that differs from this one in its hyphens only, or ""
+    let wanted = squash(typ + rest);
+    for base in [typ, typ + "-45", typ + "-50"] {
+        if table("types", base, "page") == () { continue; }
+        if base != typ && squash(base) == wanted { return base; }
+        if squash(base) + "SET" == wanted { return base + "-SET"; }
+    }
+    ""
+}
+fn suggest(code, typ, rest) {           // refuses when a listed code is one hyphen away; returns otherwise
+    let other = near(typ, rest);
+    if other != "" { refuse("invalid", code + ": did you mean " + other + "?"); }
 }
 fn unknown(code) {
     refuse("invalid", "`" + code + "` is not an ordering code of the MISUMI HFS8 sheet metal plates and brackets");
@@ -19,16 +29,16 @@ fn unknown(code) {
 fn check_tail(typ, tail) {              // refuses everything after the part number but the set
     if tail == "SET" { return; }
     let code = typ + "-" + tail;
-    suggest(code, typ);
+    suggest(code, typ, tail);
     refuse("invalid", code + ": " + tail + " is not a printed alteration; printed: SET " + page_of(typ));
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
     not_made(typ);
     if fields.joined != () {
-        let code = typ + fields.joined.to_string().to_upper();
-        suggest(code, typ);
-        unknown(code);
+        let rest = fields.joined.to_string().to_upper();
+        suggest(typ + rest, typ, rest);
+        unknown(typ + rest);
     }
     let number = typ;
     let set_code = "NONE";

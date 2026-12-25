@@ -1,7 +1,7 @@
 # MISUMI sheet metal plates and brackets for the HFS8 series
 
-`misumi.hptss8.sheet-bracket` 0.1.0: flat and bent plates that join 40 mm aluminum extrusions (HFS8 series, slot 10). Source: MISUMI FA catalog
-2019 US, pp.2794 and 2795. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
+`misumi.hptss8.sheet-bracket` 0.1.0: flat and bent plates that join 40 mm and 45 mm aluminum extrusions (HFS8 and HFS8-45 series, slot 10).
+Source: MISUMI FA catalog 2019 US, pp.2794, 2795, 2828 and 2829. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
 
@@ -11,8 +11,12 @@ The printed part number; an `S` in front is 304 stainless steel. `-SET` orders t
 | --- | --- | --- | --- | --- |
 | `HPTSS8`, `SHPTSS8` | strip | 75 x 35 | 3.2 / 3 | 2 holes |
 | `HPTSSL8`, `SHPTSSL8` | strip | 155 x 35 | 3.2 / 3 | 4 holes |
+| `HPTSS8-45`, `SHPTSS8-45` | strip | 80 x 40 | 3.2 / 3 | 2 holes, pitch 45 |
+| `HPTSSL8-45`, `SHPTSSL8-45` | strip | 170 x 40 | 3.2 / 3 | 4 holes, pitch 45 |
 | `HPTLS8`, `SHPTLS8` | L plate | 85 x 85, 28 wide | 3.2 / 3 | 4 holes |
 | `HPTLD8` | wide L plate | 160 x 160, 78 wide | 3.2 | 8 holes |
+| `HPTLD8-45` | wide L plate | 180 x 180, 88 wide | 3.2 | 8 holes, pitch 45 |
+| `HPTLD8-50` | wide L plate | 200 x 200, 98 wide | 3.2 | 8 holes, pitch 50 |
 | `HPTCUL8`, `SHPTCUL8` | gusset plate | 150 x 150 | 3.2 / 3 | 4 holes |
 | `HPTBD8` | bent angle | 40 x 40, 75 wide | 4.5 | 2 holes, 2 slots |
 | `HPTBDW8` | bent angle | 80 x 80, 75 wide | 6 | 8 slots |
@@ -25,11 +29,11 @@ The page does not print every size of these parts, and a hole pitch or an outlin
 
 | Part number | Missing size |
 | --- | --- |
-| `HPTSD8`, `SHPTSD8` | the hole pitch across the plate (40 is printed for the other direction only) |
+| `HPTSD8`, `SHPTSD8`, `HPTSD8-45`, `SHPTSD8-45`, `HPTSD8-50` | the hole pitch across the plate (it is printed for the other direction only) |
 | `HPTLN8`, `SHPTLN8` | the places of the holes in the foot |
-| `HPTUL8`, `HPTWUL8` | the end widths beside the slanted edge |
+| `HPTUL8`, `HPTWUL8`, `HPTUL8-45`, `HPTWUL8-45` | the end widths beside the slanted edge |
 
-`SHPTLD8`, `SHPTUL8`, `SHPTWUL8` and `SHPTBDW8` are not in the catalog and are refused too.
+`SHPTLD8`, `SHPTLD8-45`, `SHPTLD8-50`, `SHPTUL8`, `SHPTWUL8` and `SHPTBDW8` are not in the catalog and are refused too.
 
 p.2795 also prints parts that `misumi.hptts8.sheet-bracket` reads. It makes `HPTTS8`, `HPTPS8`, `HPTBS8` and `HPTGS8`; for `HPTTD8` and `SHPTBD8` it
 points to its `-45` parts, which are other plates, so these two are not available yet.

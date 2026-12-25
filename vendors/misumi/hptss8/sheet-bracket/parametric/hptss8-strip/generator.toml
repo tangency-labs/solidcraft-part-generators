@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "hptss8-strip.sc"
 
 [parameters]
-part_type = { type = "choice", values = ["HPTSS8", "SHPTSS8", "HPTSSL8", "SHPTSSL8", "HPTSD8", "SHPTSD8"] }
+part_type = { type = "choice", values = ["HPTSS8", "SHPTSS8", "HPTSSL8", "SHPTSSL8", "HPTSS8-45", "SHPTSS8-45", "HPTSSL8-45", "SHPTSSL8-45", "HPTSD8", "SHPTSD8", "HPTSD8-45", "SHPTSD8-45", "HPTSD8-50"] }
 tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 
@@ -36,5 +36,29 @@ note = "Printed outline and hole places"
 [rows."SHPTSSL8"]
 source = "S1"
 page = "2019 US p.2794"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTSS8-45"]
+source = "S2"
+page = "2019 US p.2828"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."SHPTSS8-45"]
+source = "S2"
+page = "2019 US p.2828"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTSSL8-45"]
+source = "S2"
+page = "2019 US p.2828"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."SHPTSSL8-45"]
+source = "S2"
+page = "2019 US p.2828"
 status = "needs_review"
 note = "Printed outline and hole places"

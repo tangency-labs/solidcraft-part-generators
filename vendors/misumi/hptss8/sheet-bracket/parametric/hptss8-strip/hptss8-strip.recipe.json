@@ -1,12 +1,12 @@
 {"commands": [
-{"command": "parameters.add", "params": {"name": "part_type", "expression": "HPTSSL8", "unit": "text", "comment": "Printed part number"}},
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "HPTSSL8-45", "unit": "text", "comment": "Printed part number"}},
 {"command": "parameters.add", "params": {"name": "set_code", "expression": "NONE", "unit": "text", "comment": "SET when screws and nuts are ordered with the bracket, or NONE"}},
 {"command": "parameters.add", "params": {"name": "plate_t", "expression": "3.2", "unit": "mm", "comment": "Printed T, plate thickness; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "length", "expression": "155", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "width", "expression": "35", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "170", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "width", "expression": "40", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "corner_r", "expression": "2", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "hole_d", "expression": "9", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "pitch", "expression": "40", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "pitch", "expression": "45", "unit": "mm", "comment": "Printed dimension; see sources.toml"}},
 {"command": "component.create", "params": {"name": "Sheet metal bracket"}},
 {"command": "sketch.create", "params": {"plane": "XY", "name": "PlateOutline"}},
 {"command": "sketch.line", "params": {"points": [["corner_r-length/2", "-width/2"], ["length/2-corner_r", "-width/2"]]}},
@@ -28,5 +28,9 @@
 {"command": "config.row", "params": {"name": "SHPTSS8", "values": {"param:plate_t": "3", "param:length": "75", "param:width": "35", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "40", "suppress:OuterHoleLeft": true, "suppress:OuterHoleRight": true}}},
 {"command": "config.row", "params": {"name": "HPTSSL8", "values": {"param:plate_t": "3.2", "param:length": "155", "param:width": "35", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "40", "suppress:OuterHoleLeft": false, "suppress:OuterHoleRight": false}}},
 {"command": "config.row", "params": {"name": "SHPTSSL8", "values": {"param:plate_t": "3", "param:length": "155", "param:width": "35", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "40", "suppress:OuterHoleLeft": false, "suppress:OuterHoleRight": false}}},
-{"command": "config.activate", "params": {"row": "HPTSSL8"}}
+{"command": "config.row", "params": {"name": "HPTSS8-45", "values": {"param:plate_t": "3.2", "param:length": "80", "param:width": "40", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "45", "suppress:OuterHoleLeft": true, "suppress:OuterHoleRight": true}}},
+{"command": "config.row", "params": {"name": "SHPTSS8-45", "values": {"param:plate_t": "3", "param:length": "80", "param:width": "40", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "45", "suppress:OuterHoleLeft": true, "suppress:OuterHoleRight": true}}},
+{"command": "config.row", "params": {"name": "HPTSSL8-45", "values": {"param:plate_t": "3.2", "param:length": "170", "param:width": "40", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "45", "suppress:OuterHoleLeft": false, "suppress:OuterHoleRight": false}}},
+{"command": "config.row", "params": {"name": "SHPTSSL8-45", "values": {"param:plate_t": "3", "param:length": "170", "param:width": "40", "param:corner_r": "2", "param:hole_d": "9", "param:pitch": "45", "suppress:OuterHoleLeft": false, "suppress:OuterHoleRight": false}}},
+{"command": "config.activate", "params": {"row": "HPTSSL8-45"}}
 ]}

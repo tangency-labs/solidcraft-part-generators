@@ -1,5 +1,5 @@
 id = "misumi.hptss8.sheet-bracket"
-name = "MISUMI sheet metal plates and brackets for HFS8 extrusions (HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8)"
+name = "MISUMI sheet metal plates and brackets for HFS8 and HFS8-45 extrusions (HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -12,27 +12,27 @@ shots  = "shots"
 
 [declares]
 labels   = ["Sheet metal plate", "Sheet metal bracket", "HPTSS8", "HPTSSL8", "HPTLS8", "HPTLD8", "HPTCUL8", "HPTBD8", "HPTBDW8"]
-keywords = ["bracket", "sheet metal plate", "aluminum frame", "extrusion bracket", "slot 10", "40 series", "gusset", "joining plate"]
+keywords = ["bracket", "sheet metal plate", "aluminum frame", "extrusion bracket", "slot 10", "40 series", "45 series", "gusset", "joining plate"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
 id         = "strip"
 generator  = "hptss8-strip"
-pattern    = '^S?HPTSSL?8(?:-SET)?$'
+pattern    = '^S?HPTSSL?8(?:-45)?(?:-SET)?$'
 flags      = "i"
 confidence = "exact"
 params     = {}
-examples          = ["HPTSS8", "SHPTSSL8-SET"]
+examples          = ["HPTSS8", "SHPTSSL8-45-SET"]
 negative_examples = ["HPTSD8", "HPTSS8SET"]
 
 [[declares.matches]]
 id         = "corner"
 generator  = "hptss8-corner"
-pattern    = '^(?:S?HPTLS8|HPTLD8)(?:-SET)?$'
+pattern    = '^(?:S?HPTLS8|HPTLD8(?:-45|-50)?)(?:-SET)?$'
 flags      = "i"
 confidence = "exact"
 params     = {}
-examples          = ["HPTLS8", "HPTLD8-SET"]
+examples          = ["HPTLS8", "HPTLD8-50-SET"]
 negative_examples = ["HPTLN8", "SHPTLD8"]
 
 [[declares.matches]]
@@ -56,14 +56,14 @@ examples          = ["HPTBD8", "HPTBDW8-SET"]
 negative_examples = ["SHPTBDW8", "HPTBS8"]
 
 [inputs]
-part_type = { choices = ["HPTSS8", "SHPTSS8", "HPTSSL8", "SHPTSSL8", "HPTLS8", "SHPTLS8", "HPTLD8", "HPTCUL8", "SHPTCUL8", "HPTBD8", "HPTBDW8"] }
+part_type = { choices = ["HPTSS8", "SHPTSS8", "HPTSSL8", "SHPTSSL8", "HPTSS8-45", "SHPTSS8-45", "HPTSSL8-45", "SHPTSSL8-45", "HPTLS8", "SHPTLS8", "HPTLD8", "HPTLD8-45", "HPTLD8-50", "HPTCUL8", "SHPTCUL8", "HPTBD8", "HPTBDW8"] }
 tail = { choices = ["SET"] }
 
 [guarantee]
 not_guaranteed = [
   "Bend radii of HPTBD8 and HPTBDW8 are not printed: scaled from the side views, outside 2.4 mm and inside 1.2 mm (appearance, approximate).",
-  "Drawn in the middle without a printed number, so modeled there and never checked: the hole row across HPTSS8 and HPTSSL8, the two foot holes of HPTBD8 and the upright slots of both bent angles across the width.",
-  "Not made, because a size is not printed: HPTSD8 (hole pitch across the plate), HPTLN8 (places of the foot holes), HPTUL8 and HPTWUL8 (end widths), nor their stainless steel forms.",
+  "Drawn in the middle without a printed number, so modeled there and never checked: the hole row across the strips (HPTSS8, HPTSSL8 and their -45 parts), the two foot holes of HPTBD8 and the upright slots of both bent angles across the width.",
+  "Not made, because a size is not printed: HPTSD8, HPTSD8-45 and HPTSD8-50 (hole pitch across the plate), HPTLN8 (places of the foot holes), HPTUL8, HPTWUL8, HPTUL8-45 and HPTWUL8-45 (end widths), nor their stainless steel forms.",
   "HPTTD8 and SHPTBD8 are printed on p.2795 and are not made: misumi.hptts8.sheet-bracket reads these part numbers and points to its -45 parts.",
   "The screws and nuts of -SET are named in the properties and are not modeled.",
   "Mass is not checked: one value is printed for steel and stainless steel, and the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added."

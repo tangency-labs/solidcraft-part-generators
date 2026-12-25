@@ -1,7 +1,8 @@
 """MISUMI sheet metal plates and brackets for the HFS8 series: ordering-code parser and catalog dimensions.
 
-Source (every number is in data/*.csv, each row citing sources.toml): MISUMI FA catalog 2019 US, "Sheet Metal Plates, HFS8 Series",
-S1 pp.2794 and 2795. Code: the printed part number, with -SET when the screws and nuts are ordered with it.
+Source (every number is in data/*.csv, each row citing sources.toml): MISUMI FA catalog 2019 US, "Sheet Metal Plates / Brackets", S1
+pp.2794 and 2795 (HFS8 series) and S2 pp.2828 and 2829 (HFS8-45 series). Code: the printed
+part number, with -SET when the screws and nuts are ordered with it.
 Public catalog pages only; no MISUMI CAD.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ REFUSED = _load("refused.csv")
 SIZES = {key: row for design in DESIGNS for key, row in _load(design + ".csv").items()}
 NUMBER = "|".join(sorted([*TYPES, *REFUSED], key=len, reverse=True))
 PRINTED = re.compile(rf"^({NUMBER})(?:-([A-Z0-9][A-Z0-9-]{{0,19}}))?$")
-# SolidCraft takes one separator between the part number and what follows; the hyphen before SET is part of the code.
+# SolidCraft takes one separator between the part number and what follows; the hyphens before 45, 50 and SET are part of the code.
 JOINED = re.compile(rf"^({NUMBER})[ \-_/.]?([A-Z0-9][A-Z0-9-]{{0,19}})$")
 
 
@@ -51,10 +52,22 @@ def page_of(typ):
     return f"(2019 US catalog p.{TYPES[typ]['page']})"
 
 
-def suggest(code, typ):
-    """Refuses with the right code when only the hyphen before SET is missing or misplaced."""
-    if code.replace("-", "") == typ + "SET":
-        raise ValueError(f"{code}: did you mean {typ}-SET?")
+def near(typ, rest):
+    """The listed code that differs from this one in its hyphens only, or ""."""
+    squash = lambda code: code.replace("-", "")
+    for base in (typ, typ + "-45", typ + "-50"):
+        if base not in TYPES:
+            continue
+        if base != typ and squash(base) == squash(typ + rest):
+            return base
+        if squash(base) + "SET" == squash(typ + rest):
+            return base + "-SET"
+    return ""
+
+
+def suggest(code, typ, rest):
+    if other := near(typ, rest):
+        raise ValueError(f"{code}: did you mean {other}?")
 
 
 def check_tail(typ, tail):
@@ -62,7 +75,7 @@ def check_tail(typ, tail):
     if tail == "SET":
         return
     code = f"{typ}-{tail}"
-    suggest(code, typ)
+    suggest(code, typ, tail)
     raise ValueError(f"{code}: {tail} is not a printed alteration; printed: SET {page_of(typ)}")
 
 
@@ -77,7 +90,7 @@ def parse(code: str, **opts) -> Bracket:
     if typ in REFUSED:
         raise ValueError(f"{typ}: {REFUSED[typ]['why']}")
     if not printed:
-        suggest(typ + rest, typ)
+        suggest(typ + rest, typ, rest)
         raise unknown(typ + rest)
     if rest:
         check_tail(typ, rest)

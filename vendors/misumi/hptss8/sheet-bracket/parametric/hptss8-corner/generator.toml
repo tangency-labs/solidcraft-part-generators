@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "hptss8-corner.sc"
 
 [parameters]
-part_type = { type = "choice", values = ["HPTLS8", "SHPTLS8", "HPTLD8", "HPTLN8", "SHPTLN8", "SHPTLD8"] }
+part_type = { type = "choice", values = ["HPTLS8", "SHPTLS8", "HPTLD8", "HPTLD8-45", "HPTLD8-50", "HPTLN8", "SHPTLN8", "SHPTLD8", "SHPTLD8-45", "SHPTLD8-50"] }
 tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 
@@ -30,5 +30,17 @@ note = "Printed outline and hole places"
 [rows."HPTLD8"]
 source = "S1"
 page = "2019 US p.2794"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTLD8-45"]
+source = "S2"
+page = "2019 US p.2828"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTLD8-50"]
+source = "S2"
+page = "2019 US p.2828"
 status = "needs_review"
 note = "Printed outline and hole places"

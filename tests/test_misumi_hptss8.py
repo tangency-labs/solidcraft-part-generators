@@ -22,10 +22,12 @@ READERS = rhai_reader.readers(GEN.dir)
 DESIGNS = ['hptss8-' + d for d in cat.DESIGNS]
 PLANES = {'XY': ([0, 0, 0], [1, 0, 0], [0, 1, 0]), 'YZ': ([0, 0, 0], [0, 1, 0], [0, 0, 1])}
 
-# 2019 US pp.2794 and 2795, the T column, typed from the page.
-THICKNESS = {'HPTSS8': 3.2, 'SHPTSS8': 3, 'HPTSSL8': 3.2, 'SHPTSSL8': 3, 'HPTLS8': 3.2, 'SHPTLS8': 3, 'HPTLD8': 3.2, 'HPTCUL8': 3.2, 'SHPTCUL8': 3,
+# 2019 US pp.2794, 2795 and 2828, the T column, typed from the page.
+THICKNESS = {'HPTSS8': 3.2, 'SHPTSS8': 3, 'HPTSSL8': 3.2, 'SHPTSSL8': 3, 'HPTSS8-45': 3.2, 'SHPTSS8-45': 3, 'HPTSSL8-45': 3.2,
+             'SHPTSSL8-45': 3, 'HPTLS8': 3.2, 'SHPTLS8': 3, 'HPTLD8': 3.2, 'HPTLD8-45': 3.2, 'HPTLD8-50': 3.2, 'HPTCUL8': 3.2, 'SHPTCUL8': 3,
              'HPTBD8': 4.5, 'HPTBDW8': 6}
-OUTSIDE = {'HPTSS8': (75, 35), 'HPTSSL8': (155, 35), 'HPTLS8': (85, 85), 'HPTLD8': (160, 160), 'HPTCUL8': (150, 150), 'HPTBD8': (75, 40, 40),
+OUTSIDE = {'HPTSS8-45': (80, 40), 'HPTSSL8-45': (170, 40), 'HPTLD8-45': (180, 180), 'HPTLD8-50': (200, 200),
+           'HPTSS8': (75, 35), 'HPTSSL8': (155, 35), 'HPTLS8': (85, 85), 'HPTLD8': (160, 160), 'HPTCUL8': (150, 150), 'HPTBD8': (75, 40, 40),
            'HPTBDW8': (75, 80, 80)}
 
 
@@ -180,6 +182,10 @@ class Printed(unittest.TestCase):
             'HPTSSL8': dict(length=155, width=35, corner_r=2, hole_d=9, pitch=40, holes=4),
             'HPTLS8': dict(leg=85, band=28, chamfer=5, hole_d=9, side=14, cross='', end=10, pitch=28),
             'HPTLD8': dict(leg=160, band=78, chamfer=5, hole_d=9, side=19, cross=40, end=19, pitch=40),
+            'HPTSS8-45': dict(length=80, width=40, corner_r=2, hole_d=9, pitch=45, holes=2),
+            'HPTSSL8-45': dict(length=170, width=40, corner_r=2, hole_d=9, pitch=45, holes=4),
+            'HPTLD8-45': dict(leg=180, band=88, chamfer=5, hole_d=9, side=21.5, cross=45, end=21.5, pitch=45),
+            'HPTLD8-50': dict(leg=200, band=98, chamfer=5, hole_d=9, side=24, cross=50, end=24, pitch=50),
             'HPTCUL8': dict(leg=150, end_w=36, chamfer=3, hole_d=9, side=18, step=37.5, span=76.5),
             'HPTBD8': dict(foot=40, upright=40, width=75, corner_r=2, hole_d=9, hole_at=25, hole_pitch=40, slot_w=9, slot_pitch=40, up_start=19.5,
                            up_long=6, up_gap='', up_second='', foot_start='', foot_long='', foot_gap='', foot_second=''),
@@ -201,7 +207,7 @@ class Printed(unittest.TestCase):
         for key, kind in cat.TYPES.items():
             stainless = key.startswith('S')
             self.assertEqual(kind['material'], '304 stainless steel' if stainless else 'low carbon steel')
-            self.assertEqual(kind['surface'], 'none printed' if stainless else 'trivalent chromate' if key == 'HPTCUL8' else 'bright chromate plating')
+            self.assertEqual(kind['surface'], 'none printed' if stainless else 'trivalent chromate' if key in ('HPTCUL8', 'HPTLD8-50') else 'bright chromate plating')
             self.assertEqual((kind['set_screw'], kind['set_nut']), ('SCB', 'HNTTSN') if stainless else ('CBM', 'HNTT'))
             self.assertEqual(kind['set'], 'yes', key)
 
@@ -396,7 +402,8 @@ class Codes(unittest.TestCase):
             self.assertEqual(self.same(code), (None, message), code)
 
     def test_types_without_a_printed_size_are_refused(self):
-        for typ, words in {'HPTSD8': 'hole pitch', 'HPTLN8': 'holes in the foot', 'HPTUL8': 'end widths', 'HPTWUL8': 'end widths'}.items():
+        for typ, words in {'HPTSD8': 'hole pitch', 'HPTLN8': 'holes in the foot', 'HPTUL8': 'end widths', 'HPTWUL8': 'end widths', 'HPTSD8-45': 'hole pitch', 'HPTSD8-50': 'hole pitch',
+                           'HPTUL8-45': 'end widths', 'HPTWUL8-45': 'end widths'}.items():
             for code in (typ, 'S' + typ, typ + '-SET', typ + 'SET', typ + '-X'):
                 got, message = self.same(code)
                 self.assertIsNone(got, code)
@@ -404,7 +411,7 @@ class Codes(unittest.TestCase):
                 self.assertIn('not printed', message, code)
 
     def test_stainless_types_that_are_not_listed_name_the_steel_one(self):
-        for typ in ('HPTLD8', 'HPTBDW8'):
+        for typ in ('HPTLD8', 'HPTLD8-45', 'HPTLD8-50', 'HPTBDW8'):
             self.assertIn(f'did you mean {typ}?', self.same('S' + typ)[1])
 
     def test_other_alterations_are_refused(self):
@@ -414,7 +421,8 @@ class Codes(unittest.TestCase):
         self.assertIn('p.2795', self.same('HPTBD8-C')[1])
 
     def test_a_hyphen_that_is_missing_or_moved_names_the_listed_code(self):
-        for code, listed in {'HPTSS8SET': 'HPTSS8-SET', 'HPTBD8-S-ET': 'HPTBD8-SET', 'SHPTLS8 SET': 'SHPTLS8-SET'}.items():
+        for code, listed in {'HPTSS8SET': 'HPTSS8-SET', 'HPTBD8-S-ET': 'HPTBD8-SET', 'SHPTLS8 SET': 'SHPTLS8-SET', 'HPTLD850': 'HPTLD8-50',
+                             'HPTSS845-SET': 'HPTSS8-45-SET', 'HPTLD8-45SET': 'HPTLD8-45-SET', 'HPTSS8 45': 'HPTSS8-45'}.items():
             self.assertIn(f': did you mean {listed}?', self.same(code)[1], code)
 
     def test_parts_of_the_45_mm_brackets_are_left_to_their_generator(self):
@@ -427,7 +435,7 @@ class Codes(unittest.TestCase):
         rng = random.Random(2794)
         kinds = [*cat.TYPES, *cat.REFUSED, 'HPTSS5', 'HPTSS', 'hptbd8', 'HPTB8', 'HPTBD8-45', 'SHPTBD8']
         for _ in range(600):
-            code = rng.choice(kinds) + rng.choice(['', '', '-', ' ', '.', '--', '_']) + rng.choice(['', 'SET', 'set', 'SST', 'C', '45', 'S-ET', '8', 'SET-', '-SET', 'SETS' * 5, 'S+T'])
+            code = rng.choice(kinds) + rng.choice(['', '', '-', ' ', '.', '--', '_']) + rng.choice(['', 'SET', 'set', 'SST', 'C', '45', '45-SET', '50', '50SET', 'S-ET', '8', 'SET-', '-SET', 'SETS' * 5, 'S+T'])
             at = rng.randrange(len(code))
             code = rng.choice([code, code, code[:at] + code[at + 1:], code[:at] + rng.choice('-SL8 ') + code[at:]])
             theirs, ours = solidcraft(code), python(code)
@@ -437,7 +445,7 @@ class Codes(unittest.TestCase):
                 self.assertEqual(theirs, ours, code)
 
     def test_a_design_reads_back_as_its_code(self):
-        for code in ('HPTSS8', 'HPTLD8-SET', 'SHPTCUL8-SET'):
+        for code in ('HPTSS8', 'HPTLD8-50-SET', 'SHPTCUL8-SET'):
             values = READERS[rhai_reader.read(GEN.dir, code)[0]].parse(code)[0]['parameters']
             self.assertEqual(values['part_type'] + ('' if values['set_code'] == 'NONE' else '-' + values['set_code']), code)
 

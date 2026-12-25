@@ -1521,13 +1521,13 @@ the stainless forms the page does not list (the refusal names the steel part); S
 
 ## misumi.hptss8.sheet-bracket
 
-`{type}[-SET]`, for example `HPTSS8` or `HPTBDW8-SET`. Source: MISUMI FA catalog 2019 US, pp.2794 and 2795.
+`{type}[-SET]`, for example `HPTSS8` or `HPTLD8-50-SET`. Source: MISUMI FA catalog 2019 US, pp.2794, 2795, 2828 and 2829.
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
-| type | steel: HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8; stainless steel: SHPTSS8, SHPTSSL8, SHPTLS8, SHPTCUL8 | part tables |
-| SET | the screws and nuts for the part come with it; the shape is the same | alteration tables of both pages |
+| type | steel: HPTSS8, HPTSSL8, HPTSS8-45, HPTSSL8-45, HPTLS8, HPTLD8, HPTLD8-45, HPTLD8-50, HPTCUL8, HPTBD8, HPTBDW8; stainless steel: SHPTSS8, SHPTSSL8, SHPTSS8-45, SHPTSSL8-45, SHPTLS8, SHPTCUL8 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same | alteration tables of pp.2794, 2795 and 2829 |
 
-Refused: HPTSD8, HPTLN8, HPTUL8 and HPTWUL8 with their stainless forms, because the page leaves out a size they need (the refusal names it);
-SHPTLD8 and SHPTBDW8, which the page does not list; any other alteration. The other part numbers of p.2795 are read by
+Refused: HPTSD8, HPTLN8, HPTUL8 and HPTWUL8 with their stainless, -45 and -50 forms, because the page leaves out a size they need (the refusal
+names it); SHPTLD8, SHPTLD8-45, SHPTLD8-50 and SHPTBDW8, which the pages do not list; any other alteration. The other part numbers of p.2795 are read by
 misumi.hptts8.sheet-bracket.
