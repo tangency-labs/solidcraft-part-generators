@@ -1561,3 +1561,15 @@ Source: MISUMI FA catalog 2019 US, pp.2546 and 2547.
 | N, M | N 3 to 16 or M4 to M16 (written without the letter), the sizes printed for H | pp.2546, 2547 |
 
 Refused: `SPGCC-6-3`, an example on the page that lacks H.
+
+## misumi.srbn.disk-spring
+
+`{type}{D}-{load type}`: `SRBN22.5-A`. Source: MISUMI FA catalog 2019 US, p.2523.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SRBN, SSRBN | p.2523 type table |
+| D | 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50 | p.2523 size table |
+| load type | A, B | p.2523 size table |
+
+Refused: every other D, with the printed ones named.
