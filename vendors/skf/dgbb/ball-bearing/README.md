@@ -42,7 +42,7 @@ what is made here. Printed designations that are not made are listed in `data/no
   drawn straight from face to face.
 - Made: the open bearings and the closures 2Z and 2RS1 of the series 60, 62 and 63, with the cages the table prints for them.
   Refused with the reason: the RSH, RSL and RZ seals, bearings capped on one side, the wide series 622, 623 and 630, and the N1
-  bearings, whose locating slot has no printed size.
+  bearings, whose locating slot is printed but not modeled.
 - Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused:
   the tables print the designation without them.
 - The load ratings, the fatigue load limit, the speed ratings, the mass, the abutment sizes (da, Da, ra) and the calculation

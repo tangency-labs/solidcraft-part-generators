@@ -20,6 +20,8 @@ key,designation,page,reason
 626-2RSL,626-2RSL,260,only the open bearings and the closures 2Z and 2RS1 are offered in these series
 626-RSL,626-RSL,260,"it is capped on one side, and only bearings open or capped on both sides are offered"
 626-Z,626-Z,260,"it is capped on one side, and only bearings open or capped on both sides are offered"
+638-42Z,638/4-2Z,260,"it belongs to another series, and only the series 60, 62 and 63 are offered"
+638-52Z,638/5-2Z,260,"it belongs to another series, and only the series 60, 62 and 63 are offered"
 628-72Z,628/7-2Z,262,"it belongs to another series, and only the series 60, 62 and 63 are offered"
 607-2RSH,607-2RSH,262,only the open bearings and the closures 2Z and 2RS1 are offered in these series
 607-RSH,607-RSH,262,"it is capped on one side, and only bearings open or capped on both sides are offered"
@@ -46,6 +48,7 @@ key,designation,page,reason
 628-Z,628-Z,262,"it is capped on one side, and only bearings open or capped on both sides are offered"
 638-2RZ,638-2RZ,262,only the open bearings and the closures 2Z and 2RS1 are offered in these series
 638-RZ,638-RZ,262,"it is capped on one side, and only bearings open or capped on both sides are offered"
+638-82Z,638/8-2Z,262,"it belongs to another series, and only the series 60, 62 and 63 are offered"
 628-92RS1,628/9-2RS1,262,"it belongs to another series, and only the series 60, 62 and 63 are offered"
 628-92Z,628/9-2Z,262,"it belongs to another series, and only the series 60, 62 and 63 are offered"
 628-9Z,628/9-Z,262,"it is capped on one side, and only bearings open or capped on both sides are offered"
@@ -339,9 +342,9 @@ key,designation,page,reason
 6030-Z,6030-Z,296,"it is capped on one side, and only bearings open or capped on both sides are offered"
 6032-RS1,6032-RS1,296,"it is capped on one side, and only bearings open or capped on both sides are offered"
 6032-Z,6032-Z,296,"it is capped on one side, and only bearings open or capped on both sides are offered"
-60/500-N1MAS,60/500 N1MAS,304,its outer ring has a locating slot whose size these pages do not print
-60/530-N1MAS,60/530 N1MAS,304,its outer ring has a locating slot whose size these pages do not print
-60/560-N1MAS,60/560 N1MAS,304,its outer ring has a locating slot whose size these pages do not print
-60/630-N1MBS,60/630 N1MBS,304,its outer ring has a locating slot whose size these pages do not print
-60/670-N1MAS,60/670 N1MAS,304,its outer ring has a locating slot whose size these pages do not print
-60/800-N1MAS,60/800 N1MAS,306,its outer ring has a locating slot whose size these pages do not print
+60/500-N1MAS,60/500 N1MAS,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
+60/530-N1MAS,60/530 N1MAS,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
+60/560-N1MAS,60/560 N1MAS,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
+60/630-N1MBS,60/630 N1MBS,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
+60/670-N1MAS,60/670 N1MAS,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
+60/800-N1MAS,60/800 N1MAS,306,"its outer ring has a locating slot, which the catalog draws but this generator does not model"

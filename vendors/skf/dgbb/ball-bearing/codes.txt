@@ -151,8 +151,9 @@
 !6205-Z  # printed, not made: shielded on one side
 !62205-2RS1  # printed, not made: wide series 622
 !6344  # printed as 6344 M
-!60/500N1MAS  # printed, not made: locating slot without a size
+!60/500N1MAS  # printed, not made: the locating slot is not modeled
 !607/8-2Z  # printed, not made: another series
+!638/4-2Z  # printed, not made: another series
 !6205-2Z-C3  # the tables print no clearance suffix
 !6099  # no such size
 !6205-ZZ  # SKF writes 2Z
