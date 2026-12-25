@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Rolling bearings (text, printed product tables and dimension drawings). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018), product table 5.1"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.472-481 (the PDF page is the printed page plus 2) and p.37"
+
+[[dimension]]
+id = 1
+item = "Principal dimensions d, D and H (mm) and the designation of all 91 data rows, for example 51100 10 x 24 x 9, 51226 130 x 190 x 45, 511/670 M 670 x 800 x 105"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "472-480, left-hand pages (d, D, H, Designation)"
+status = "labelled"
+note = "data/bearings.csv, columns designation, d, D, H; the page of every row is in column page."
+
+[[dimension]]
+id = 2
+item = "Ring sizes d1, D1, r1,2 (mm) of the same rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "473-481, right-hand pages (Dimensions)"
+status = "labelled"
+note = "data/bearings.csv, columns d1, D1, r; the page of every row is in column dim_page. An empty cell is a dash in the table."
+
+[[dimension]]
+id = 3
+item = "Where the letters stand: d: the bore of the washer drawn at the top, below its corner; D: the outside of the washer drawn at the bottom, above its corner; H: the two outer faces of the washers; d1: the outside of the washer drawn at the top; D1: the bore of the washer drawn at the bottom; r1,2: shaft washer: the bore at its outer face; housing washer: the outside at its outer face"
+value = ""
+source = ["S1"]
+source_text = "dimension drawing"
+page = "472, drawing above the table (repeated on every spread)"
+status = "published"
+note = "Read from the ends of the extension lines."
+
+[[dimension]]
+id = 4
+item = "r is the smallest chamfer dimension, along the face and along the axis"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "37, Chamfer dimensions"
+status = "published"
+note = "Drawn as a 45 degree chamfer of exactly this size."
+
+[[dimension]]
+id = 5
+item = "Washer thickness: 0.3094 of H, rounded down to 0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "472, drawing"
+status = "derived"
+note = "data/appearance.csv washer_ratio: 254 of 821 pixels at 2400 dpi. Not printed, never checked."
+
+[[dimension]]
+id = 6
+item = "Appearance: the ring that stands for the balls and the cage leaves a fifth of d1 - D1 free at its inside and outside"
+value = ""
+source = []
+source_text = "chosen"
+page = "472"
+status = "approximate"
+note = "data/appearance.csv cage_inset; never checked."

@@ -1,0 +1,3 @@
+name,value,note,source,page,status
+washer_ratio,0.3094,"thickness of each washer as a part of H: scaled from the drawing on p.472 (254 of 821 pixels at 2400 dpi), rounded down to 0.1 mm for each size; the table prints no washer thickness",S1,472,derived
+cage_inset,0.2,the ring that stands for the balls and the cage leaves a fifth of d1 - D1 free at its inside and outside,S1,472,approximate
