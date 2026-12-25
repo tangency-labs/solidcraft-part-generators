@@ -1,0 +1,23 @@
+== HPTSSL8-45-SET
+PASS      one closed bracket body                              spec         1  got          1           [S2 2019 US p.2828]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S2 2019 US p.2828]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S2 2019 US p.2828]
+PASS      left end                                             spec       -85  got   -85.0000  +-0.005  [S2 2019 US p.2828]
+PASS      right end                                            spec        85  got    85.0000  +-0.005  [S2 2019 US p.2828]
+PASS      lower long edge                                      spec       -20  got   -20.0000  +-0.005  [S2 2019 US p.2828]
+PASS      upper long edge                                      spec        20  got    20.0000  +-0.005  [S2 2019 US p.2828]
+PASS      4-R2 outline corners: count                          spec         4  got          4           [S2 2019 US p.2828]
+PASS      corner round left lower at (-83, -18)                spec       yes  got        yes           [S2 2019 US p.2828] nearest found (-83.0, -18.0)
+PASS      corner round left upper at (-83, 18)                 spec       yes  got        yes           [S2 2019 US p.2828] nearest found (-83.0, 18.0)
+PASS      corner round right lower at (83, -18)                spec       yes  got        yes           [S2 2019 US p.2828] nearest found (83.0, -18.0)
+PASS      corner round right upper at (83, 18)                 spec       yes  got        yes           [S2 2019 US p.2828] nearest found (83.0, 18.0)
+PASS      holes: count                                         spec         4  got          4           [S2 2019 US p.2828]
+PASS      hole 1 from the center line                          spec     -67.5  got   -67.5000  +-0.005  [S2 2019 US p.2828]
+PASS      hole 2 from the center line                          spec     -22.5  got   -22.5000  +-0.005  [S2 2019 US p.2828]
+PASS      hole 3 from the center line                          spec      22.5  got    22.5000  +-0.005  [S2 2019 US p.2828]
+PASS      hole 4 from the center line                          spec      67.5  got    67.5000  +-0.005  [S2 2019 US p.2828]
+PASS      holes in one row                                     spec         1  got          1           [S2 2019 US p.2828]
+GAP       hole row from the long edges                         spec not printed  got          -           [S2 2019 US p.2828] drawn in the middle without a number
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S2 2019 US p.2828]
+GAP       mass                                                 spec     160 g  got          -           [S2 2019 US p.2828] one printed mass for steel and stainless steel, and no density on the page; never checked
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

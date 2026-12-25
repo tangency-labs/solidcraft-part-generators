@@ -1,0 +1,22 @@
+== HFAFSTA8
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.2909]
+PASS      L: end -X                                              spec       -25  got   -25.0000  +-0.005  [S1 2019 US p.2909]
+PASS      L: end +X                                              spec        25  got    25.0000  +-0.005  [S1 2019 US p.2909]
+PASS      W: side -Y                                             spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2909]
+PASS      W: side +Y                                             spec        15  got    15.0000  +-0.005  [S1 2019 US p.2909]
+PASS      back of the plate                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      H + F: top                                             spec        11  got    11.0000  +-0.005  [S1 2019 US p.2909]
+PASS      H: front of the plate at 5                             spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      S: sides of the web at -4.9 and 4.9                    spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      C2 on the end +X of the plate, on the side of the web  spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      C2 on the end -X of the plate, on the side of the web  spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      C2 on the four corners of the web                      spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      holes of nominal dia 5: count                          spec         2  got          2           [S1 2019 US p.2909]
+PASS      P: hole 1 from the middle                              spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2909]
+PASS      hole 1 from the center line                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      P: hole 2 from the middle                              spec        15  got    15.0000  +-0.005  [S1 2019 US p.2909]
+PASS      hole 2 from the center line                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      no other round face                                    spec         2  got          2           [S1 2019 US p.2909]
+GAP       thread                                                 spec        M5  got          -           [S1 2019 US p.2909] drawn at the nominal size, without a helix; the pitch is not printed
+GAP       number of holes, counted on the page                   spec         2  got          -           [S1 p.2909] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,30 @@
+== HFAFSTB5
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.2909]
+PASS      L: end -X                                              spec     -17.5  got   -17.5000  +-0.005  [S1 2019 US p.2909]
+PASS      L: end +X                                              spec      17.5  got    17.5000  +-0.005  [S1 2019 US p.2909]
+PASS      W: side -Y                                             spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2909]
+PASS      W: side +Y                                             spec         9  got     9.0000  +-0.005  [S1 2019 US p.2909]
+PASS      back of the plate                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      H + F + T: top                                         spec        11  got    11.0000  +-0.005  [S1 2019 US p.2909]
+PASS      H: front of the plate at 5                             spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      S: sides of the web at -2.9 and 2.9                    spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      C2 on the end +X of the plate, on the side of the web  spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      C2 on the end -X of the plate, on the side of the web  spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      holes of nominal dia 3: count                          spec         2  got          2           [S1 2019 US p.2909]
+PASS      P: hole 1 from the middle                              spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.2909]
+PASS      hole 1 from the center line                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      P: hole 2 from the middle                              spec        10  got    10.0000  +-0.005  [S1 2019 US p.2909]
+PASS      hole 2 from the center line                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2909]
+PASS      no other round face                                    spec         2  got          2           [S1 2019 US p.2909]
+PASS      F: underside of the head 2.5 over the plate            spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      B: sides of the head at -5 and 5                       spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      S: the web lies under the head                         spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      B: the head lies over the web                          spec       yes  got        yes           [S1 2019 US p.2909]
+PASS      sloped faces of the head: count                        spec         2  got          2           [S1 2019 US p.2909]
+PASS      E: height of the slope -Y                              spec         3  got     3.0000  +-0.005  [S1 2019 US p.2909]
+PASS      E: height of the slope +Y                              spec         3  got     3.0000  +-0.005  [S1 2019 US p.2909]
+GAP       slope of the head                                      spec    45 deg  got          -           [S1 2019 US p.2909] drawn, not printed; never checked
+GAP       corners of the web                                     spec        C1  got          -           [S1 2019 US p.2909] scaled from the drawing, not printed for this type; never checked
+GAP       thread                                                 spec        M3  got          -           [S1 2019 US p.2909] drawn at the nominal size, without a helix; the pitch is not printed
+GAP       number of holes, counted on the page                   spec         2  got          -           [S1 p.2909] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)
