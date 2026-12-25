@@ -68,6 +68,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.
 - The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.
 - Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.
+- For diameters 50 and 55 in the grades C0 to C3 and from 63 up in C0 to C4 (accuracy 0.0035 to 0.008, from 63 up to 0.012), Table 4.10 asks to consult HIWIN before ordering.
 - Oil hole: its thread 1/8PT is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.
 - The 1/8PT oil hole is a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled.
 - Behind the fit length the barrel is printed D -0.1/-0.3 and is drawn at D -0.2, the middle. The fit diameter D g6 is drawn at its nominal size.

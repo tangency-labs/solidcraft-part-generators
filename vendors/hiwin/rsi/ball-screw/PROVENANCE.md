@@ -61,6 +61,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.
 - The nut stands in the middle of the shaft: a chosen place, not a catalog dimension.
 - Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.
+- For diameters 50 and 55 in the grades C0 to C3 and from 63 up in C0 to C4 (accuracy 0.0035 to 0.008, from 63 up to 0.012), Table 4.10 asks to consult HIWIN before ordering.
 - Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is named in the part description.
 - The nut diameter D g6 and the keyway width W P9 are drawn at their nominal sizes. Edge chamfers and the recesses at the nut ends are drawn without a size and are left out.
 - The drawing shows no oil hole on this nut, so none is made.
