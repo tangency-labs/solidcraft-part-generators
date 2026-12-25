@@ -81,14 +81,25 @@ codes = 'SJK[BNS]\d+-\d+'
 holes = 8
 source = "S1"
 page = "1714"
-note = "the bore d of the head's screw, the tapped bore of the nut, and six wrench holes in the head, one through each flat into the bore; the depth of the wrench holes is not printed, the photo shows them open to the bore"
+note = "the bore d of the head's screw, the tapped bore of the nut, and six wrench holes in the head, one through each flat into the bore; the depth of the wrench holes is not printed, the photo shows them open to the bore. SolidCraft's list shows the bore d as two pieces: six wrench holes of 5.8 side by side are wider than its circumference and cut it into a front and a back part"
+list_splits = 1
 
 [[holes]]
-codes = 'SJK[BNS]\d+-\d+-NR'
+codes = 'SJK[BNS]17-\d+-NR'
 holes = 14
+list_splits = 2
+since = "0.71"
 source = "S1"
 page = "1714"
-note = "as without NR, and six more wrench holes in the nut, one through each flat"
+note = "as without NR, and six more wrench holes in the nut, one through each flat. Size 17: the wrench holes cut the bore d of the head and the 10 mm bore of the nut into two pieces each; SolidCraft 0.57 lists the nut's bore as one, with every other measured value of the part the same"
+
+[[holes]]
+codes = 'SJK[BNS](19|2\d|3\d)-\d+-NR'
+holes = 14
+list_splits = 1
+source = "S1"
+page = "1714"
+note = "as without NR, and six more wrench holes in the nut, one through each flat. SolidCraft's list shows the bore d of the head as two pieces, cut by its wrench holes"
 
 [[holes]]
 codes = 'LVF?W[MS]?\d+-\d+'
