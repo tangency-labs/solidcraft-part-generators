@@ -4,7 +4,7 @@ author = "Original generator contributor"
 date = "2026-12-25"
 commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
 sources_hash = "sha256:8e7dafe3c70e36e0bf14cc365e713e382e58e7258875a9b008820ace0be3b5cc"
-method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's. After the correction of row 5, src/check.py and the new sentence on the tapered raceway ends were read again against the drawings on pp.636, 640 and 644; the check was not run again."
 
 [[row]]
 id = 1
@@ -19,7 +19,7 @@ note = "All 39 rows: F, r1,2, s and the page equal the right pages 637 to 645; n
 [[row]]
 id = 3
 verdict = "agree"
-note = "p.636, and pp.640 and 644 where NA 49 has the view with the letters: d and F at the inner ring, D at the outside, B at both faces, r1, r2 at one bore corner and one outside corner; the 2RS view has C at the outer ring and B at the wider inner ring. Both sides alike, no side to turn. One remark: on the open bearings F ends in short tapers toward both faces; the part carries F to the faces and src/check.py passes it there, but not_guaranteed does not name the tapers, as the NU generator does."
+note = "p.636, and pp.640 and 644 where NA 49 has the view with the letters: d and F at the inner ring, D at the outside, B at both faces, r1, r2 at one bore corner and one outside corner; the 2RS view has C at the outer ring and B at the wider inner ring. Both sides alike, no side to turn. One remark: on the open bearings F ends in short tapers toward both faces; the part carries F to the faces and src/check.py passes it there; not_guaranteed names the tapers, which have no printed size. The 2RS view draws F straight to the faces."
 
 [[row]]
 id = 4
@@ -28,8 +28,8 @@ note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "The page prints no size inside the outer ring, as the item says, and not_guaranteed names the solid ring as appearance. But src/check.py line 42 measures the inside of that ring against F at both faces ('F raceway of the needle set') with an empty reason, so two rows per code pass for a surface the page does not have there: it draws the flange, the cage or the seal at the faces, with a gap to the inner ring. The item says the ring is never checked. These two rows have to be GAP rows."
+verdict = "agree"
+note = "The page prints no size inside the outer ring, as the item says, and not_guaranteed names the solid ring as appearance. pp.636, 640 and 644 draw the flange and the cage at the faces of the open bearings and the seal at those of the 2RS bearings, with a gap to the inner ring and no size. src/check.py now gives the inside of the ring at both faces that reason, so the two rows are GAP rows and never passed ones."
 
 [[holes]]
 codes = 'NA49[^.]+'
