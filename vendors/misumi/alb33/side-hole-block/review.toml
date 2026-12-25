@@ -1,0 +1,70 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:319cfde78f9f582426b1e9a2e11ba2e3b200bb464aba03894b2523898aefc44a"
+method = "Pages 1895, 1896, 1897 and 1898 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. Ranges, materials and dowel limits were typed from the pages and compared with data/ by script; the other sizes, the code readers and both recipes were read line by line against the list, for the least and the greatest A, B and T of each type. The PDFs read are the files named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "W 20, 25 and T 10-20 on all four pages. 1895 33HS: A 65-120, B 50-120. 1896 33VS: A 65-120, B 50 or 65-120. 1897 44HS: A 80-120, B 65-120. 1898 44VS: A 80-120, B 65 or 80-120, and 85-120 when N is selected for hole selection (1). 1 mm steps. B 50 of 33VS and B 65 of 44VS are printed as offered and refused by the generator, which not_guaranteed names with the printed example of 1898 that is lost by it. The reason is true: in the VS types the inner face of the upright leg is B less 20 from the toe, 30 and 45 for these two, so the last base hole (40 and 55 from the toe) lies under that leg, and neither page prints a depth or a face for it. For 33VS with B 50 the edge of a diameter 11 hole at 25 also passes that inner face by 0.5."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "N9, N11, M8, M10 for the base and NA9, NA11, MA8, MA10 for the upright leg on all four pages; M8 x 1.25 and M10 x 1.5 coarse. The two holes of a leg have the same selection in the four-hole types (2-Hole Selection)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "6 F7 +0.010/+0.022, 6 H6 0/+0.008, 8 F7 +0.013/+0.028, 8 H6 0/+0.009 on all four pages; middles 6.016, 6.004, 8.0205 and 8.0045 in the readers' tables."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1895, 1896: from the first dowel hole 10.0 back to the toe, 15.00 to the selection hole, 30.000 to the second dowel hole. 1897, 1898: from the dowel hole nearer the upright leg 40.0 back to the toe, 30.000 and 15.00 toward the toe, 15.00 toward the upright leg; so from the toe dowel 10, selection 25, dowel 40, selection 55. Upright leg: lowest dowel hole 40.0 or 55.0 below the top, then 15.00, 30.000 and, with four, 45.00 upward. HS: base holes run across W, upright holes along B through T. VS: base holes run vertically through T, upright holes across W. Hidden lines show every one of them open at both faces. All on the middle of W (W1 = W/2)."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "HS: 20.0 is the height of the base, A1 to A3 = 20 and A2 to A3 = 10; T is the thickness of the upright leg, B1 to B2. VS: 20.0 is the thickness of the upright leg, B1 to B3 = 20 and B2 to B3 = 10; T is the height of the base. 1.5 x 45 degrees at the outer lower corner below the upright leg. The recipes put each on that leg."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The pages print no tap drill; named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "R 0.50 (MAX) at the inner corner on all four pages; drawn sharp and named."
+
+[[holes]]
+codes = "S?ALB33HS.+"
+holes = 6
+source = "S1"
+page = "1895"
+note = "base: two dowel holes with one screw hole between them, across W; upright leg: the same, through T"
+
+[[holes]]
+codes = "S?ALB33VS.+"
+holes = 6
+source = "S2"
+page = "1896"
+note = "base: two dowel holes with one screw hole between them, through T; upright leg: the same, across W"
+
+[[holes]]
+codes = "S?ALB44HS.+"
+holes = 8
+source = "S2"
+page = "1897"
+note = "base: two dowel and two screw holes in turn, across W; upright leg: the same, through T"
+
+[[holes]]
+codes = "S?ALB44VS.+"
+holes = 8
+source = "S3"
+page = "1898"
+note = "base: two dowel and two screw holes in turn, through T; upright leg: the same, across W"
