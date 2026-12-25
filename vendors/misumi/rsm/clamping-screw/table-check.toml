@@ -14,15 +14,17 @@ header_y = [497, 506]
 body_y = [428, 496]
 key_x = [88, 105]
 body_x = [215, 332]
-shared_distance = 2
+shared_distance = 5
+anchors = ["@l"]
 [table.columns]
-d1 = "d1"
-B = "B"
-S = "S"
+d1 = "@d1"
+B = "@B"
+S = "@S"
 [table.header_x]
 d1 = [226, 229]
 B = [252, 255]
 S = [302, 305]
+l = [277, 281]
 
 [[table]]
 csv = "data/flat.csv"
@@ -38,15 +40,17 @@ header_y = [368, 377]
 body_y = [308, 366]
 key_x = [88, 105]
 body_x = [305, 402]
-shared_distance = 2
+shared_distance = 5
+anchors = ["@l"]
 [table.columns]
-d2 = "d2"
-B = "B"
-S = "S1"
+d2 = "@d2"
+B = "@B"
+S = "@S"
 [table.header_x]
 d2 = [313, 316]
 B = [339, 342]
 S = [388.8, 391.5]
+l = [364, 368]
 
 [[table]]
 csv = "data/flat.csv"
@@ -62,15 +66,17 @@ header_y = [519, 528]
 body_y = [475, 517]
 key_x = [660, 676]
 body_x = [935, 1032]
-shared_distance = 2
+shared_distance = 5
+anchors = ["@l"]
 [table.columns]
-d2 = "d2"
-B = "B"
-S = "S2"
+d2 = "@d2"
+B = "@B"
+S = "@S"
 [table.header_x]
 d2 = [945, 948]
 B = [970, 973]
 S = [1018.4, 1021]
+l = [994.5, 998]
 
 [[table]]
 csv = "data/long-lock.csv"
@@ -88,13 +94,14 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d", "SR", "F", "l2"]
+anchors = ["@d1", "@h", "@cap_D", "@cap_S"]
 [table.columns]
-B = "B"
-d = "d"
-SR = "SR"
-F = "F"
-l = "l"
-l2 = "l2"
+B = "@B"
+d = "@d"
+SR = "@SR"
+F = "@F"
+l = "@l"
+l2 = "@l2"
 [table.header_x]
 B = [719.5, 722.5]
 d = [749.5, 752]
@@ -102,6 +109,10 @@ SR = [777, 780]
 F = [836.5, 839]
 l = [897, 900]
 l2 = [925.8, 928.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
 
 [[table]]
 csv = "data/long-lock.csv"
@@ -119,13 +130,14 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d", "SR", "F", "l2"]
+anchors = ["@d1", "@h", "@cap_D", "@cap_S"]
 [table.columns]
-B = "B"
-d = "d"
-SR = "SR"
-F = "F"
-l = "l"
-l2 = "l2"
+B = "@B"
+d = "@d"
+SR = "@SR"
+F = "@F"
+l = "@l"
+l2 = "@l2"
 [table.header_x]
 B = [719.5, 722.5]
 d = [749.5, 752]
@@ -133,6 +145,10 @@ SR = [777, 780]
 F = [836.5, 839]
 l = [897, 900]
 l2 = [925.8, 928.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
 
 [[table]]
 csv = "data/long-lock.csv"
@@ -150,13 +166,14 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d", "SR", "F", "l2"]
+anchors = ["@d1", "@h", "@cap_D", "@cap_S"]
 [table.columns]
-B = "B"
-d = "d"
-SR = "SR"
-F = "F"
-l = "l"
-l2 = "l2"
+B = "@B"
+d = "@d"
+SR = "@SR"
+F = "@F"
+l = "@l"
+l2 = "@l2"
 [table.header_x]
 B = [719.5, 722.5]
 d = [749.5, 752]
@@ -164,6 +181,10 @@ SR = [777, 780]
 F = [836.5, 839]
 l = [897, 900]
 l2 = [925.8, 928.5]
+d1 = [807.5, 810.3]
+h = [867.5, 870]
+cap_D = [956, 959]
+cap_S = [985.5, 988.5]
 
 [[table]]
 csv = "data/long-lock-flat.csv"
@@ -181,14 +202,15 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+anchors = ["@d", "@SR", "@F"]
 [table.columns]
-B = "B"
-d1 = "d1"
-h = "h"
-l = "l"
-l2 = "l2"
-cap_D = "cap_D"
-cap_S = "cap_S"
+B = "@B"
+d1 = "@d1"
+h = "@h"
+l = "@l"
+l2 = "@l2"
+cap_D = "@cap_D"
+cap_S = "@cap_S"
 [table.header_x]
 B = [719.5, 722.5]
 d1 = [807.5, 810.3]
@@ -197,6 +219,9 @@ l = [897, 900]
 l2 = [925.8, 928.5]
 cap_D = [956, 959]
 cap_S = [985.5, 988.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
 
 [[table]]
 csv = "data/long-lock-flat.csv"
@@ -214,14 +239,15 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+anchors = ["@d", "@SR", "@F"]
 [table.columns]
-B = "B"
-d1 = "d1"
-h = "h"
-l = "l"
-l2 = "l2"
-cap_D = "cap_D"
-cap_S = "cap_S"
+B = "@B"
+d1 = "@d1"
+h = "@h"
+l = "@l"
+l2 = "@l2"
+cap_D = "@cap_D"
+cap_S = "@cap_S"
 [table.header_x]
 B = [719.5, 722.5]
 d1 = [807.5, 810.3]
@@ -230,6 +256,9 @@ l = [897, 900]
 l2 = [925.8, 928.5]
 cap_D = [956, 959]
 cap_S = [985.5, 988.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
 
 [[table]]
 csv = "data/long-lock-flat.csv"
@@ -247,14 +276,15 @@ key_x = [686, 702]
 body_x = [712, 1002]
 shared_distance = 14
 merged_columns = ["B", "d1", "h", "l2", "cap_D", "cap_S"]
+anchors = ["@d", "@SR", "@F"]
 [table.columns]
-B = "B"
-d1 = "d1"
-h = "h"
-l = "l"
-l2 = "l2"
-cap_D = "cap_D"
-cap_S = "cap_S"
+B = "@B"
+d1 = "@d1"
+h = "@h"
+l = "@l"
+l2 = "@l2"
+cap_D = "@cap_D"
+cap_S = "@cap_S"
 [table.header_x]
 B = [719.5, 722.5]
 d1 = [807.5, 810.3]
@@ -263,6 +293,9 @@ l = [897, 900]
 l2 = [925.8, 928.5]
 cap_D = [956, 959]
 cap_S = [985.5, 988.5]
+d = [749.5, 752]
+SR = [777, 780]
+F = [836.5, 839]
 
 [[unchecked]]
 csv = "data/ball.csv"
