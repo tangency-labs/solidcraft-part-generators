@@ -1,0 +1,119 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "136091f2af7e40b9c40e9b6f4eb27cc2567b4a2abbb518657c476d87b40d5fee"
+catalogue = "MISUMI FA catalog 2019 US: Washers for Coil Springs, Standard / Tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2546_001.pdf"
+pages = "2546, 2547 (one double page); the newer edition of 2019_US_2546.pdf"
+
+[[dimension]]
+id = 1
+item = "H, the range of D, N, L and T of the metal and resin types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2546, both size tables"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "H, the range of D, M, L, T and B of the tapped types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2547, both size tables"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 3
+item = "Limits: H and D 0/-0.2, N +0.1/+0.3"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2546 and 2547 drawings"
+status = "published"
+note = "data/limits.csv; drawn at the middle. L, T and B have no printed limits."
+
+[[dimension]]
+id = 4
+item = "C1 on the free end of the hub"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2546 and 2547 drawings"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 5
+item = "Letters: L free end of the hub to the outer face of the flange, T flange, H flange diameter, D hub diameter, N bore, B across the two flats of the flange"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2546 and 2547 drawings"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 6
+item = "Corner between hub and flange"
+value = ""
+source = ["S1"]
+source_text = "drawing label \"R0.5 or less\""
+page = "2546 and 2547 drawings"
+status = "approximate"
+note = "a limit, not a size: drawn sharp"
+
+[[dimension]]
+id = 7
+item = "Knurling of SPGRC and SPGRS"
+value = ""
+source = ["S1"]
+source_text = "drawing label without a size"
+page = "2547 drawing"
+status = "approximate"
+note = "left out of the model"
+
+[[dimension]]
+id = 8
+item = "Tap drill"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "2547"
+status = "approximate"
+note = "data/taps.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 9
+item = "D - N and D - M at least 3"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2546 and 2547, below the tables"
+status = "published"
+note = "both readers refuse less"
+
+[[dimension]]
+id = 10
+item = "Example SPGCC-6-3"
+value = ""
+source = ["S1"]
+source_text = "part number example"
+page = "2546"
+status = "published"
+note = "lacks H, so it does not follow the printed scheme; refused"
+
+[[dimension]]
+id = 11
+item = "Types, materials, surface treatments and colors"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2546 and 2547, type tables"
+status = "published"
+note = "data/types.csv"

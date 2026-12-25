@@ -1,0 +1,21 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "SPGCS", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "rest_code", "expression": "20-9-6", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "disc_h", "expression": "20", "unit": "mm", "comment": "Printed H, the flange"}},
+{"command": "parameters.add", "params": {"name": "hub_d", "expression": "9", "unit": "mm", "comment": "Printed D, the hub"}},
+{"command": "parameters.add", "params": {"name": "hole_n", "expression": "6", "unit": "mm", "comment": "Printed N, the bore"}},
+{"command": "parameters.add", "params": {"name": "total_l", "expression": "6", "unit": "mm", "comment": "Printed L, free end of the hub to the face of the flange"}},
+{"command": "parameters.add", "params": {"name": "disc_t", "expression": "3", "unit": "mm", "comment": "Printed T, the flange"}},
+{"command": "parameters.add", "params": {"name": "d_dev", "expression": "-0.1", "unit": "mm", "comment": "Middle of the printed limits of D, 0/-0.2"}},
+{"command": "parameters.add", "params": {"name": "h_dev", "expression": "-0.1", "unit": "mm", "comment": "Middle of the printed limits of H, 0/-0.2"}},
+{"command": "parameters.add", "params": {"name": "cham", "expression": "1", "unit": "mm", "comment": "Printed C1 on the free end of the hub"}},
+{"command": "parameters.add", "params": {"name": "n_dev", "expression": "0.2", "unit": "mm", "comment": "Middle of the printed limits of N, +0.1/+0.3"}},
+{"command": "component.create", "params": {"name": "Spring washer"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "WasherProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, "(hole_n+n_dev)/2"], [0, "(hub_d+d_dev)/2-cham"], ["cham", "(hub_d+d_dev)/2"], ["total_l-disc_t", "(hub_d+d_dev)/2"], ["total_l-disc_t", "(disc_h+h_dev)/2"], ["total_l", "(disc_h+h_dev)/2"], ["total_l", "(hole_n+n_dev)/2"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "WasherProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "WasherRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["d_dev", "h_dev", "n_dev", "cham"], "features": []}},
+{"command": "config.row", "params": {"name": "STANDARD", "values": {"param:d_dev": "-0.1", "param:h_dev": "-0.1", "param:n_dev": "0.2", "param:cham": "1"}}},
+{"command": "config.activate", "params": {"row": "STANDARD"}}
+]}

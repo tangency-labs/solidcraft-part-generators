@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "spgcc-spring-washer"
+name = "MISUMI washers for coil springs (SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW)"
+license = "CC0-1.0"
+model = "spgcc-spring-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SPGCC", "SPGCS", "SPGCJ", "SPGCK", "SPGCM", "SPGCW"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."STANDARD"]
+source = "S1"
+page = "2019 US p.2546"
+status = "needs_review"
+note = "Middle of the printed limits of H, D and N; printed C1"

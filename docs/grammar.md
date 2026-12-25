@@ -1547,3 +1547,17 @@ Refused: every other size, with the printed ones named.
 | LKC | L 100 to 500, not for PIPS | Part Number Alterations |
 
 Refused: MC and WMC (no tap drill or short-pipe thread length printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+
+## misumi.spgcc.spring-washer
+
+`{type}{H}-{D}-{N}` with a plain bore, `{type}{H}-{D}-{M}` tapped: `SPGCS20-9-6`, `SPGMC20-16-6`, `SPGRS25-20-12`.
+Source: MISUMI FA catalog 2019 US, pp.2546 and 2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW (N); SPGMC, SPGMS, SPGRC, SPGRS (M) | pp.2546, 2547 type tables |
+| H | 8 to 30, the sizes printed for the type | pp.2546, 2547 |
+| D | 1 mm steps in the range printed for H, at least 3 mm more than N or M | pp.2546, 2547 |
+| N, M | N 3 to 16 or M4 to M16 (written without the letter), the sizes printed for H | pp.2546, 2547 |
+
+Refused: `SPGCC-6-3`, an example on the page that lacks H.
