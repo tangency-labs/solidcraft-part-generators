@@ -45,6 +45,16 @@ params     = { start = "{start}", small = "{small}" }
 examples          = ["R8-2.5T3-FSI", "R14-2.54T3-FSI"]
 negative_examples = ["R14-4T3-FSI", "R8-2T3-FSI"]
 
+[[declares.matches]]
+id         = "small-nut-on-shaft"
+generator  = "fsi-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<small>8-2\.5T3)-FSI-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", small = "{small}", tail = "{tail}" }
+examples          = ["R8-2.5T3-FSI-150-250-0.018"]
+negative_examples = ["R8-2.5T3-FSI-250", "R14-2.54T3-FSI-150-250-0.018"]
+
 [inputs]
 start = { choices = ["R", "1R"] }
 dia = { choices = ["16", "20", "25", "32", "40", "50", "63", "80", "100"] }
