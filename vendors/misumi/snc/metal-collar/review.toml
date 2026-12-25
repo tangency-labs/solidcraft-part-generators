@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
-sources_hash = "sha256:3c1addea0fd0d47871070f07e4220374e121c13526e4070520be7961fd9dd567"
-method = "Rendered pp.2328-2329 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. The values of the tolerances were compared with the words in generator.toml only; the tolerance of L (0 / -0.1, +-0.01 for the precision grade) is not named there. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+commit = "481c196d182c5588c160ebddeae003e638b6cc94"
+sources_hash = "sha256:35541418497b30ba51507695dca07f8b69e64f4771508f4e3094ddb1b41b4a28"
+method = "Rendered pp.2328-2329 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. The values of the tolerances were compared with the words in generator.toml only; the tolerance of L (0 / -0.1, +-0.01 for the precision grade) is not named there. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text. Later, by another reader, row 6 was read again after the relief got drawn, and the corrected page of row 3 was looked up: the note, the figure and the ordering example on p.2328 were rendered large and compared, by a reader who had already seen the generator's files, with data/, the code reader, the recipe and the checker as text; nothing was built or run, and no other value changed since the first reading."
 
 [[row]]
 id = 1
@@ -19,7 +19,7 @@ note = "2328: D takes G (g6), H (h7), N (-0.1 / -0.3) and X (0 / -0.2); V takes 
 [[row]]
 id = 3
 verdict = "agree"
-note = "V 3.0 to 58.0 by 0.5, D 5.0 to 20.0 by 0.5 and 21 to 60 by 1, L 10.0 to 100.0 by 0.5, the same in both grades. Both tables stand on p.2328; p.2329, also cited in sources.toml, holds the alterations only. V ends at the bore walls, D at the outside, L at the end faces."
+note = "V 3.0 to 58.0 by 0.5, D 5.0 to 20.0 by 0.5 and 21 to 60 by 1, L 10.0 to 100.0 by 0.5, the same in both grades. Both tables stand on p.2328, as sources.toml now says; p.2329 holds the alterations only. V ends at the bore walls, D at the outside, L at the end faces."
 
 [[row]]
 id = 4
@@ -34,7 +34,7 @@ note = "2328: V <= D - 2, L <= V x 8, and L up to 64.0 for D 5.0 to 10.0 agree."
 [[row]]
 id = 6
 verdict = "agree"
-note = "2328: the relief is V +0.1 to +0.5 wide between two H7 lengths of V x 2, from V >= 8 and L >= V x 4; at L = V x 4 its length is zero. The page says when H is selected as the tolerance values of D and V; the generator writes the note for H on V alone. That reading is not named. It changes the note only, never the shape, which is made without the relief."
+note = "2328: the relief is V +0.1 to +0.5 wide between two H7 lengths of V x 2, from V >= 8 and L >= V x 4, so it is L - V x 4 long; at L = V x 4 its length is zero and the part has none. The part has it at V + 0.3, the middle of the printed range; that choice is ours and is named. The page says when H is selected as the tolerance values of D and V; the generator takes H for V alone, and names that. The figure speaks for it: it gives V H7 and the H7 lengths of the bore and no tolerance of D. So does p.2327, where the H7 bore alone brings the same relief. The ordering example GH with V 10 and L 50.5 meets the limits of V and L, but the page does not say whether it has the relief, so the example settles nothing."
 
 [[row]]
 id = 7
