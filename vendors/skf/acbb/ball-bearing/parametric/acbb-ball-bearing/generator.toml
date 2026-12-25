@@ -1,0 +1,1580 @@
+format = "solidcraft-generator/2"
+id = "acbb-ball-bearing"
+name = "SKF single row angular contact ball bearings 72 and 73"
+license = "CC0-1.0"
+model = "acbb-ball-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["72", "73"] }
+bore = { type = "text", min = 1, max = 12 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{bore}[-{tail}][-{extra}]'
+
+[rows."7200-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7201-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7301-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7301-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7202-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7202-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7202-BECBP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7202-ACCBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7302-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7302-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-BECBP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-BECBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-BEY"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7203-ACCBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7303-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7303-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BECBP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BECBPH"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BECBY"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-BECBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7204-ACCBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BEP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BECBP"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BECBPH"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BECBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-BECBY"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7304-ACCBM"]
+source = "S1"
+page = "SKF catalog p.406"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BEP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BEY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BECBP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BECBY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BECBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-BECBPH"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7205-ACCBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BEP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BEY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BECBP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BECBPH"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BECBY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-BECBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7305-ACCBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BEP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BECBP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BECBPH"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BECBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-BECBY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7206-ACCBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BEP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BECBP"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BECBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-BECBY"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7306-ACCBM"]
+source = "S1"
+page = "SKF catalog p.408"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-BEP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-BECBP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-BECBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-BECBY"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7207-ACCBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BEP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BECBP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BECBY"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-BECBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7307-ACCBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BEP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BECBP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BECBPH"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BECBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-BECBY"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7208-ACCBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BEP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BECBP"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BECBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-BECBY"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7308-ACCBM"]
+source = "S1"
+page = "SKF catalog p.410"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-BECBP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-BECBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-BECBY"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7209-ACCBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BEP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BECBP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BECBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-BECBY"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7309-ACCBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BEP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BECBP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BECBPH"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BECBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-BECBY"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7210-ACCBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-BECBP"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-BECBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-BECBY"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7310-ACCBM"]
+source = "S1"
+page = "SKF catalog p.412"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BE2RZP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BEP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BECBP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BECBPH"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BECBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-BECBY"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7211-ACCBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-BEP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-BECBP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-BECBPH"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-BECBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-BECBY"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7311-ACCBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-BEP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-BECBP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-BECBPH"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-BECBY"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-BECBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7212-ACCBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-BEP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-BECBP"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-BECBPH"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-BECBY"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-BECBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7312-ACCBM"]
+source = "S1"
+page = "SKF catalog p.414"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7213-ACCBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-BECBPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7313-ACCBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-BECBPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7214-ACCBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BECBPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7314-ACCBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7215-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7215-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7215-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7215-BECBPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7215-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7315-BEP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7315-BECBP"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7315-BECBY"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7315-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7315-BECBM"]
+source = "S1"
+page = "SKF catalog p.416"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BECBPH"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7216-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BEM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BECBPH"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7316-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7217-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7217-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7217-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7217-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BEM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7317-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7218-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7218-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7218-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7218-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BEP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BEM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BECBP"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BECBY"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7318-BECBM"]
+source = "S1"
+page = "SKF catalog p.418"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7219-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7219-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7219-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7219-BEGAPH"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7219-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7319-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7319-BEM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7319-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7319-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7319-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7220-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7220-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7220-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7220-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7320-BEM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7320-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7320-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7320-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7320-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7221-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7221-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7321-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7321-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7321-DECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7222-BEP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7222-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7222-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7222-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7322-BEY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7322-BEM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7322-BECBP"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7322-BECBY"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7322-BECBM"]
+source = "S1"
+page = "SKF catalog p.420"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7224-BM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7324-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7226-BM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7326-BM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7228-BM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7328-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7230-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7330-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7232-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7234-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7334-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7236-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7336-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7238-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7338-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7240-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7340-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7244-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7248-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7256-BM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"
+
+[rows."7260-BCBM"]
+source = "S1"
+page = "SKF catalog p.422"
+status = "needs_review"
+note = "Printed d, D, B, r1,2, r3,4, d1, d2 and D1 (sealed: D2 and D5); balls, cage and seals are appearance"

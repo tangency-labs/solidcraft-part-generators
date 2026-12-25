@@ -918,6 +918,21 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
 
+## skf.acbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `7205BEP`, `7205BECBP`, `7205BE-2RZP`,
+`7324BCBM`. Source: SKF catalog "Rolling bearings" (2018), product table 3.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 72, 73 | series 72 pp.406-423; series 73 pp.406-423 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | BEP, BECBP, BE2RZP, ACCBM, BECBM, BEY, BECBPH, BECBY, BEGAPH, BEM, DECBM, BM, BCBM, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
+
 ## misumi.sbpp.set-screw
 
 `{type}{M}-{L}` for a screw, `{type}{M}` for a crush pad, for example `SBPP10-50`, `CBPP3-10` or `SEPN5`. Source: MISUMI FA catalog
