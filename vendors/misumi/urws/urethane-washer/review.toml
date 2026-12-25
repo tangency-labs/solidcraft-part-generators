@@ -1,0 +1,373 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:d3c593ec863793d3febc16d49f0f6ee4b1ee1b2aaf4438958774c6f90e4747fd"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The type tables were written down after it was opened. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2570 and 2571: the 12 rows of V and T agree, and both pages print the same."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Both pages print D 6-45 with V 2-41, D 46-80 with V 10-70, D 81-100 with V 20-80, V at most D - 4, V 0 for no hole in each band, and T 1.0-10.0 in 0.5 mm steps. V0 is printed for the configurable types only."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2571 prints Vulkollan for D 6-45 and for T 3.0 or larger, ceramic urethane for T 5.0 or more. VULFH, VULFM, URCES, URCEH and URCEM follow it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "D ends at the outside, V at the hole, T at the two flat faces, on both grades and both pages. Drawn nominal and named. The adhesive washers URWHS and URWMS are printed on p.2571 but not offered here, as README says; their drawing has T end at the urethane, without the film."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "29 types agree in material, hardness, color and grade: ether and ester change places between the standard and the configurable types, as printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2571 contradicts itself: the type table prints UREWH Shore A70 and UREWM Shore A90, the size table UREWH A90 and UREWM A70. The configurable UREFH is A90 and UREFM A70 in both places. Naming both values is right."
+
+[[holes]]
+codes = 'URWS\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URWH\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URWM\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URWL\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAWS\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAWH\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAWM\d.*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URHWH\d.*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UREWH\d.*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UREWM\d.*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFS-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFS-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFM-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFM-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFL-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFL-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFY-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFY-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFHE-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFHE-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFME-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFME-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URFLE-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URFLE-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'UAFSN-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAFSN-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'UAFH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAFH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'UAFM-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2570"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UAFM-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2570"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URHFH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URHFH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'VULFH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'VULFH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'VULFM-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'VULFM-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'UREFH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UREFH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'UREFM-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'UREFM-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URCES-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URCES-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URCEH-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URCEH-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'URCEM-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2571"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'URCEM-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2571"
+note = "V0 is printed as no hole"
