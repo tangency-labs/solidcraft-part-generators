@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+chamfer,0.5,largest chamfer on both outer edges (printed 2-C0.5 or less),S1,1639,labelled
+L_upper,0.01,upper deviation of L,S1,1639,labelled
+L_lower,0,lower deviation of L,S1,1639,labelled
+D_tol,0.1,deviation of D to either side,S1,1639,labelled

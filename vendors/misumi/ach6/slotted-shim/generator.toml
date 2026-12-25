@@ -1,0 +1,36 @@
+id = "misumi.ach6.slotted-shim"
+name = "MISUMI slotted shims (ACH6 series), 110 x 110 mm"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ACH620"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slotted shim", "Construction shim", "2-slot shim", "ACH6"]
+keywords = ["shim", "slotted shim", "spacer plate", "leveling", "tooling", "fixture", "naams"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "ach6-slotted-shim"
+generator  = "ach6-slotted-shim"
+pattern    = '^(?P<type>ACH)-?(?P<spec>6[0-9]{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ACH602", "ACH620"]
+negative_examples = ["ACH6", "ACH6-KIT"]
+
+[inputs]
+part_type = { choices = ["ACH"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thickness is printed with a tolerance of 0.03 mm either way and drawn at its nominal value; whether it includes the coating is not on the page.",
+  "Edge breaks, corner rounding, burrs and flatness are not on the page and not drawn. The page prints no weight.",
+  "The packs ACH6 and ACH6-KIT (two ACH602, three ACH605, one ACH610 and one ACH620, 5 mm together) are not made as one part."
+]

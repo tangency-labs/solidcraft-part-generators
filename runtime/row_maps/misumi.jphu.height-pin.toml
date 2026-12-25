@@ -1,0 +1,9 @@
+# Row names are the printed No.
+[[rows]]
+designs = ["jphu-height-pin"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+hole_d = "d1"
+cb_d = "d2"
+cb_l = "H"

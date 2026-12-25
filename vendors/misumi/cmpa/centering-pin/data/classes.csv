@@ -1,0 +1,4 @@
+key,C,P_min,P_max,D_min,D_max,B_min,B_max,L_min,L_max,source,page,status
+C0.2,0.2,3.0,10.0,2.0,9.0,1.0,20.0,5.0,20.0,S1,1634,published
+C0.5,0.5,10.1,25.0,9.0,24.0,1.5,20.0,5.0,20.0,S1,1634,published
+C1,1,25.1,40.0,15.0,39.0,2.0,20.0,5.0,20.0,S1,1634,published

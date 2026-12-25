@@ -1069,6 +1069,57 @@
    "sources_hash": "sha256:9bdefa14f73911cc986dfd8adf3fdc212c72f0688217f4d3ba0257a8bc31ee9f"
   },
   {
+   "id": "misumi.ach6.slotted-shim",
+   "name": "MISUMI slotted shims (ACH6 series), 110 x 110 mm",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Slotted shim",
+    "Construction shim",
+    "2-slot shim",
+    "ACH6"
+   ],
+   "keywords": [
+    "shim",
+    "slotted shim",
+    "spacer plate",
+    "leveling",
+    "tooling",
+    "fixture",
+    "naams"
+   ],
+   "prefixes": [
+    "ACH"
+   ],
+   "valid_codes": 4,
+   "matches": [
+    {
+     "id": "ach6-slotted-shim",
+     "generator": "ach6-slotted-shim",
+     "pattern": "^(?P<type>ACH)-?(?P<spec>6[0-9]{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ACH602",
+      "ACH620"
+     ],
+     "negative_examples": [
+      "ACH6",
+      "ACH6-KIT"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ach6/slotted-shim",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8d813b58ad9a8f57b753ed515b16c5b8a617138626087cae0b9bbc1cdacf362a"
+  },
+  {
    "id": "misumi.afbd.idler",
    "name": "MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)",
    "version": "0.1.0",
@@ -1470,6 +1521,136 @@
    "sources_hash": "sha256:e81a370690163001c05b454417d917680eac2fd64c1723bc06ca2abcafdf9500"
   },
   {
+   "id": "misumi.alb.l-wide-block",
+   "name": "MISUMI L wide blocks (ALB, metric holes)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "L wide block",
+    "L block",
+    "Locator block",
+    "ALB"
+   ],
+   "keywords": [
+    "l block",
+    "l wide block",
+    "locator block",
+    "tooling block",
+    "fixture",
+    "naams",
+    "dowel block"
+   ],
+   "prefixes": [
+    "ALB"
+   ],
+   "valid_codes": 26,
+   "matches": [
+    {
+     "id": "alb-l-wide-block",
+     "generator": "alb-l-wide-block",
+     "pattern": "^(?P<type>ALB)[- ]?(?P<spec>100M|101M|102M|103M|110M|111M|112M|113M|115M|116M|410M|411M|412M|413M|415M|416M|521M|522M|523M|524M|531M|532M|570M|571M|572M|573M)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ALB100M",
+      "ALB531M"
+     ],
+     "negative_examples": [
+      "ALB100",
+      "ALB105M",
+      "ALB33HS25"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/alb/l-wide-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:46ed6a7317c17f7dbf7066c825b8986b8c8e7d68d1297f727fb731f7cc3fa558"
+  },
+  {
+   "id": "misumi.alb33.side-hole-block",
+   "name": "MISUMI configurable L blocks with side holes (ALB33, ALB44)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "L block",
+    "Configurable L block",
+    "Locator block",
+    "ALB33",
+    "ALB44"
+   ],
+   "keywords": [
+    "l block",
+    "locator block",
+    "tooling block",
+    "fixture",
+    "naams",
+    "dowel block",
+    "side hole block"
+   ],
+   "prefixes": [
+    "ALB33HS",
+    "SALB33HS",
+    "ALB44HS",
+    "SALB44HS",
+    "ALB33VS",
+    "SALB33VS",
+    "ALB44VS",
+    "SALB44VS"
+   ],
+   "valid_codes": 67,
+   "matches": [
+    {
+     "id": "alb33-hs-block",
+     "generator": "alb33-hs-block",
+     "pattern": "^(?P<type>S?ALB(?:33|44)HS)(?P<rest>(?:20|25)-T[12][0-9]-A[0-9]{2,3}-B[0-9]{2,3}-[MN][0-9]{1,2}-D[68][FH]-[MN]A[0-9]{1,2}-DA[68][FH])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F",
+      "ALB44HS25-T17-A80-B100-M10-D8F-MA8-DA8F"
+     ],
+     "negative_examples": [
+      "SALB33VS25-T17-A74-B65-M8-D8F-MA8-DA8F",
+      "ALB33HS25",
+      "ALB110M"
+     ]
+    },
+    {
+     "id": "alb33-vs-block",
+     "generator": "alb33-vs-block",
+     "pattern": "^(?P<type>S?ALB(?:33|44)VS)(?P<rest>(?:20|25)-T[12][0-9]-A[0-9]{2,3}-B[0-9]{2,3}-[MN][0-9]{1,2}-D[68][FH]-[MN]A[0-9]{1,2}-DA[68][FH])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SALB33VS25-T17-A74-B65-M8-D8F-MA8-DA8F"
+     ],
+     "negative_examples": [
+      "SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F",
+      "ALB44VS25-T17-A80-B90"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/alb33/side-hole-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:319cfde78f9f582426b1e9a2e11ba2e3b200bb464aba03894b2523898aefc44a"
+  },
+  {
    "id": "misumi.anb.stopper-screw",
    "name": "MISUMI adjusting stopper screws: hexagon socket (ANB), wrench flats (ANS, HANS), hexagon bolt (ANH) and knurled knob (ANK)",
    "version": "0.1.0",
@@ -1635,6 +1816,249 @@
    "path": "vendors/misumi/anb/stopper-screw",
    "level": "Reviewed",
    "sources_hash": "sha256:f9c990b34783553df4fe72bd8cc4b928f5bdf3decc8e512061f8c4c92daac8d9"
+  },
+  {
+   "id": "misumi.ani.nc-block",
+   "name": "MISUMI I-shaped NC blocks (ANI)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "NC block",
+    "I-shaped NC block",
+    "Locator block",
+    "ANI"
+   ],
+   "keywords": [
+    "nc block",
+    "locator block",
+    "tooling block",
+    "fixture",
+    "naams",
+    "dowel block"
+   ],
+   "prefixes": [
+    "ANI"
+   ],
+   "valid_codes": 40,
+   "matches": [
+    {
+     "id": "ani-nc-block",
+     "generator": "ani-nc-block",
+     "pattern": "^(?P<type>ANI)-?(?P<spec>[0-9]{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ANI-080",
+      "ANI-427"
+     ],
+     "negative_examples": [
+      "ANI-80",
+      "ANR-130",
+      "ANI-0800"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ani/nc-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:bac74e387e267a7af7af5ddd87f77e6f63a59f6475e56e0c4dbbdd87a53423f8"
+  },
+  {
+   "id": "misumi.anl.nc-block",
+   "name": "MISUMI L-shaped NC blocks (ANL)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "NC block",
+    "L-shaped NC block",
+    "Locator block",
+    "ANL"
+   ],
+   "keywords": [
+    "nc block",
+    "l block",
+    "locator block",
+    "tooling block",
+    "fixture",
+    "naams",
+    "dowel block"
+   ],
+   "prefixes": [
+    "ANL"
+   ],
+   "valid_codes": 24,
+   "matches": [
+    {
+     "id": "anl-nc-block",
+     "generator": "anl-nc-block",
+     "pattern": "^(?P<type>ANL)-?(?P<spec>[0-9]{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ANL-104",
+      "ANL-066"
+     ],
+     "negative_examples": [
+      "ANL-66",
+      "ANI-080",
+      "ANL-1040"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/anl/nc-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:babeef9fb41b6da419a82588183cc037129696d21f66e1a8444275c59f26f350"
+  },
+  {
+   "id": "misumi.anr.nc-block",
+   "name": "MISUMI rectangular NC blocks (ANR)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "NC block",
+    "Rectangular NC block",
+    "Locator block",
+    "ANR"
+   ],
+   "keywords": [
+    "nc block",
+    "locator block",
+    "tooling block",
+    "fixture",
+    "naams",
+    "dowel block"
+   ],
+   "prefixes": [
+    "ANR"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "anr-nc-block",
+     "generator": "anr-nc-block",
+     "pattern": "^(?P<type>ANR)-?(?P<spec>[0-9]{3})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ANR-140",
+      "ANR-541"
+     ],
+     "negative_examples": [
+      "ANR-14",
+      "ANI-080",
+      "ANR-1400"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/anr/nc-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:1be459a36609d75ed221981ed139ba1582f23a483c39b68e840c3943523c0211"
+  },
+  {
+   "id": "misumi.arl.rough-locator",
+   "name": "MISUMI rough locators (ARL), L-shaped and straight",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rough locator",
+    "Bent locator",
+    "Locator bracket",
+    "ARL"
+   ],
+   "keywords": [
+    "rough locator",
+    "locator",
+    "part guide",
+    "tooling",
+    "fixture",
+    "naams",
+    "slotted bracket"
+   ],
+   "prefixes": [
+    "ARL"
+   ],
+   "valid_codes": 96,
+   "matches": [
+    {
+     "id": "arl-inside-locator",
+     "generator": "arl-inside-locator",
+     "pattern": "^(?P<type>ARL)-?(?P<spec>[0-9]{3}RH?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ARL-075R",
+      "ARL-151RH"
+     ],
+     "negative_examples": [
+      "ARL-075L",
+      "ARL-075RP"
+     ]
+    },
+    {
+     "id": "arl-outside-locator",
+     "generator": "arl-outside-locator",
+     "pattern": "^(?P<type>ARL)-?(?P<spec>[0-9]{3}LH?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ARL-075L",
+      "ARL-251LH"
+     ],
+     "negative_examples": [
+      "ARL-075R",
+      "ARL-075LP"
+     ]
+    },
+    {
+     "id": "arl-straight-locator",
+     "generator": "arl-straight-locator",
+     "pattern": "^(?P<type>ARL)-?(?P<spec>[0-9]{3}H?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "spec": "{spec}"
+     },
+     "examples": [
+      "ARL-146H",
+      "ARL-321"
+     ],
+     "negative_examples": [
+      "ARL-075R",
+      "ARL-145P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/arl/rough-locator",
+   "level": "Reviewed",
+   "sources_hash": "sha256:00b494703bd598dec98827ddaaf1d64b5d834beed55298fa67b327799061087f"
   },
   {
    "id": "misumi.aroe.aluminum-roller",
@@ -4664,6 +5088,59 @@
    "path": "vendors/misumi/cmg/pivot-pin",
    "level": "Reviewed",
    "sources_hash": "sha256:b4b641d5a924a575f14632e6a8d3b019da9c80e07f83af5dac3792d677f6897a"
+  },
+  {
+   "id": "misumi.cmpa.centering-pin",
+   "name": "MISUMI plate centering pins (CMPA, BCMPA, SCMPA)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Centering pin",
+    "Plate centering pin",
+    "Flanged pin",
+    "CMPA",
+    "BCMPA",
+    "SCMPA"
+   ],
+   "keywords": [
+    "centering pin",
+    "flanged pin",
+    "locating pin",
+    "center alignment",
+    "fixture"
+   ],
+   "prefixes": [
+    "CMPA",
+    "BCMPA",
+    "SCMPA"
+   ],
+   "valid_codes": 27,
+   "matches": [
+    {
+     "id": "cmpa",
+     "generator": "cmpa-centering-pin",
+     "pattern": "^(?P<type>[BS]?CMPA)-(?P<rest>D[0-9]{1,2}(?:\\.[0-9])?-P[0-9]{1,2}(?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?-B[0-9]{1,2}(?:\\.[0-9])?(?:-NTP)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "CMPA-D5.0-P7.0-L9.0-B1.5",
+      "SCMPA-D6.0-P7.0-L9.0-B1.5-NTP"
+     ],
+     "negative_examples": [
+      "CMPA-D5.0-P7.0-L9.0",
+      "CMPA-5.0-7.0-9.0-1.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cmpa/centering-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:345e9c4d138a8539b41cbb91a74783e303be4e643952d98cd56b2446c602fd8e"
   },
   {
    "id": "misumi.cpdw.disc-coupling",
@@ -10683,6 +11160,64 @@
    "sources_hash": "sha256:2cdef70464d64a43f2cca4f376e139cefe462842590db9c86986ad4005999411"
   },
   {
+   "id": "misumi.hpsc.sensor-cam",
+   "name": "MISUMI photo sensor cams (HPSC): solid, slit and open sector",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Photo sensor cam",
+    "Slit cam",
+    "Sensor disc",
+    "HPSC"
+   ],
+   "keywords": [
+    "sensor cam",
+    "slit cam",
+    "slit disc",
+    "encoder disc",
+    "photo sensor",
+    "rotation detection",
+    "sensor flag"
+   ],
+   "prefixes": [
+    "HPSCN",
+    "HPSCWN",
+    "HPSC",
+    "HPSCW",
+    "HPSCZ",
+    "HPSCWZ"
+   ],
+   "valid_codes": 121,
+   "matches": [
+    {
+     "id": "hpsc-sensor-cam",
+     "generator": "hpsc-sensor-cam",
+     "pattern": "^(?P<type>HPSCW?[NZ]?)(?P<rest>[2-6][0-9]-[0-9]{1,2}(?:\\.[0-9]{1,2})?(?:-[1-3]?[0-9]{2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "HPSC40-10",
+      "HPSCWN32-6.35",
+      "HPSCZ50-9.5-180"
+     ],
+     "negative_examples": [
+      "HPSCC50-15",
+      "HPSCA40-12",
+      "HPJC40-6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hpsc/sensor-cam",
+   "level": "Reviewed",
+   "sources_hash": "sha256:de4ae129a511e246c3ea0968eb87655b13ad746b39166282517e42e86031dafc"
+  },
+  {
    "id": "misumi.hptss.sheet-bracket",
    "name": "MISUMI sheet metal brackets for HFS5 extrusions (HPTSS, HPTLS, HPTCUL, HPTTS, HPTBS, HPTGS and more)",
    "version": "0.1.0",
@@ -11645,6 +12180,101 @@
    "sources_hash": "sha256:76a04183ec4de898d60b8702ce430350c2cc1093b621ce71121175354a3e9eb0"
   },
   {
+   "id": "misumi.ipma.gripper-pin",
+   "name": "MISUMI locating pins for grippers, stepped, counterbored and tapped (IPMA, IPZA, IPTA and their S forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Gripper locating pin",
+    "Locating pin for grippers",
+    "Stepped pin",
+    "Counterbored pin",
+    "Tapped pin",
+    "IPMA",
+    "IPZA",
+    "IPTA"
+   ],
+   "keywords": [
+    "locating pin",
+    "gripper pin",
+    "gripper finger",
+    "centering pin",
+    "stepped pin",
+    "fixture"
+   ],
+   "prefixes": [
+    "IPZA",
+    "SIPZA",
+    "IPMA",
+    "SIPMA",
+    "IPTA",
+    "SIPTA"
+   ],
+   "valid_codes": 32,
+   "matches": [
+    {
+     "id": "stepped",
+     "generator": "ipma-stepped",
+     "pattern": "^(?P<type>[S]?IPMA)(?P<rest>[0-9]{1,2}-P[0-9]{1,2}(?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?-B[0-9]{1,2}(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "IPMA8-P13.0-L9.0-B1.5",
+      "SIPMA12-P32.0-L10.0-B10.0"
+     ],
+     "negative_examples": [
+      "IPMA8-P13.0-L9.0",
+      "IPZA4-D17.0-L7.0"
+     ]
+    },
+    {
+     "id": "counterbored",
+     "generator": "ipma-counterbored",
+     "pattern": "^(?P<type>[S]?IPZA)(?P<rest>[0-9]-D[0-9]{1,2}(?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "IPZA4-D17.0-L7.0"
+     ],
+     "negative_examples": [
+      "IPZA4-D17.0",
+      "IPTA4-D17.0-L7.0"
+     ]
+    },
+    {
+     "id": "tapped",
+     "generator": "ipma-tapped",
+     "pattern": "^(?P<type>[S]?IPTA)(?P<rest>[0-9]-D[0-9]{1,2}(?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "IPTA4-D17.0-L7.0"
+     ],
+     "negative_examples": [
+      "IPTA4-D17.0",
+      "IPZA4-D17.0-L7.0"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ipma/gripper-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3166fd1f3dfb45852032c017b8f20a5c7518ba3809430d949bca3bff0661b948"
+  },
+  {
    "id": "misumi.jba.locating-bushing",
    "name": "MISUMI bushings for locating pins, straight and flanged (JBA, JBAU, JBAF, JBH, JBHU, JBHF)",
    "version": "0.1.0",
@@ -11983,6 +12613,95 @@
    "sources_hash": "sha256:265df6720dcf43470ae2fe018fd2ee11222ca13e05950f2b818ce7d375307304"
   },
   {
+   "id": "misumi.jpat.height-pin",
+   "name": "MISUMI press-fit height adjusting pins (JPAT, JPAM, JPATF, JPAMF and their B, H, S and C forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Height adjusting pin",
+    "Press-fit pin",
+    "Rest button",
+    "JPAT",
+    "JPAM"
+   ],
+   "keywords": [
+    "height adjusting pin",
+    "height pin",
+    "rest button",
+    "press fit pin",
+    "stepped pin",
+    "fixture"
+   ],
+   "prefixes": [
+    "JPAT",
+    "JPAM",
+    "JPATF",
+    "JPAMF",
+    "BJPAT",
+    "BJPAM",
+    "BJPATF",
+    "BJPAMF",
+    "HJPAT",
+    "HJPAM",
+    "HJPATF",
+    "HJPAMF",
+    "SJPAT",
+    "SJPAM",
+    "SJPATF",
+    "SJPAMF",
+    "CJPAT",
+    "CJPAM",
+    "CJPATF",
+    "CJPAMF"
+   ],
+   "valid_codes": 31,
+   "matches": [
+    {
+     "id": "jpat",
+     "generator": "jpat-height-pin",
+     "pattern": "^(?P<type>[BHSC]?JPA[TM])(?P<rest>[0-9]{1,2}-[0-9]{1,2}(?:\\.[0-9]{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPAT8-15.00",
+      "SJPAM12-50.00"
+     ],
+     "negative_examples": [
+      "JPAT8",
+      "JPATF8-15.00-12"
+     ]
+    },
+    {
+     "id": "jpatf",
+     "generator": "jpat-height-pin",
+     "pattern": "^(?P<type>[BHSC]?JPA[TM]F)(?P<rest>[0-9]{1,2}-[0-9]{1,2}(?:\\.[0-9]{1,2})?-[0-9]{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPATF8-15.00-12",
+      "CJPAMF3-2.00-5"
+     ],
+     "negative_examples": [
+      "JPATF8-15.00",
+      "JPAT8-15.00"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jpat/height-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4c025efc375cabcc31b2f21198bd078b222ae3e92564461ff52b2376e55bb07c"
+  },
+  {
    "id": "misumi.jpflat.locating-pin",
    "name": "MISUMI large flat head locating pins (JP, FP and their material forms)",
    "version": "0.1.0",
@@ -12069,6 +12788,88 @@
    "path": "vendors/misumi/jpflat/locating-pin",
    "level": "Reviewed",
    "sources_hash": "sha256:5e8626d4c978a71c051a8272e0313ab81ae7020091a6c705a4a7ccce4f022320"
+  },
+  {
+   "id": "misumi.jphu.height-pin",
+   "name": "MISUMI counterbored height adjusting pins (JPHU, JPHUZ and their B, H, S and C forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Height adjusting pin",
+    "Counterbored pin",
+    "Counterbored spacer",
+    "JPHU",
+    "JPHUZ"
+   ],
+   "keywords": [
+    "height adjusting pin",
+    "height pin",
+    "rest button",
+    "counterbored spacer",
+    "fixture",
+    "standoff"
+   ],
+   "prefixes": [
+    "JPHU",
+    "JPHUZ",
+    "BJPHU",
+    "BJPHUZ",
+    "HJPHU",
+    "HJPHUZ",
+    "SJPHU",
+    "SJPHUZ",
+    "CJPHU",
+    "CJPHUZ"
+   ],
+   "valid_codes": 24,
+   "matches": [
+    {
+     "id": "jphu",
+     "generator": "jphu-height-pin",
+     "pattern": "^(?P<type>[BHSC]?JPHU)(?P<size>[0-9]{1,2})-(?P<rest>[0-9]{1,2}(?:\\.[0-9]{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_no": "{size}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPHU3-10.00",
+      "SJPHU8-30.00"
+     ],
+     "negative_examples": [
+      "JPHU3",
+      "JPHUF6-20.00",
+      "JPHUZ5-10.00-20"
+     ]
+    },
+    {
+     "id": "jphuz",
+     "generator": "jphu-height-pin",
+     "pattern": "^(?P<type>[BHSC]?JPHUZ)(?P<size>[0-9]{1,2})-(?P<rest>[0-9]{1,2}(?:\\.[0-9]{1,2})?-[0-9]{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "size_no": "{size}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPHUZ5-10.00-20",
+      "CJPHUZ3-6.00-10"
+     ],
+     "negative_examples": [
+      "JPHUZ5-10.00",
+      "JPHU3-10.00"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jphu/height-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:eaebfd829273920361535863e02e64c9d1943308279d6d244745ec2644f7be9f"
   },
   {
    "id": "misumi.jpn.locating-pin",
@@ -12268,6 +13069,103 @@
    "path": "vendors/misumi/jpqs/locating-pin",
    "level": "Reviewed",
    "sources_hash": "sha256:e8b8e49e955cee1e100f682af27fd4a8969f5eb61313fd1a1467dfc422208a6d"
+  },
+  {
+   "id": "misumi.jprm.tapped-height-pin",
+   "name": "MISUMI tapped height adjusting pins, hex, round and with wrench flats (JPRM, JPHUF, JPHUW)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Height adjusting pin",
+    "Tapped height pin",
+    "Hex standoff pin",
+    "JPRM",
+    "JPHUF",
+    "JPHUW"
+   ],
+   "keywords": [
+    "height adjusting pin",
+    "height pin",
+    "tapped pin",
+    "rest button",
+    "hex standoff",
+    "wrench flats",
+    "fixture"
+   ],
+   "prefixes": [
+    "JPRM",
+    "BJPRM",
+    "HJPRM",
+    "JPHUF",
+    "BJPHUF",
+    "HJPHUF",
+    "JPHUW",
+    "BJPHUW",
+    "HJPHUW"
+   ],
+   "valid_codes": 38,
+   "matches": [
+    {
+     "id": "hex",
+     "generator": "jprm-hex",
+     "pattern": "^(?P<type>[BH]?JPRM)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\\.[0-9]{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPRM8-20.00",
+      "HJPRM19-50.00"
+     ],
+     "negative_examples": [
+      "JPRM8",
+      "JPHUF6-20.00"
+     ]
+    },
+    {
+     "id": "round",
+     "generator": "jprm-round",
+     "pattern": "^(?P<type>[BH]?JPHUF)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\\.[0-9]{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "JPHUF6-20.00"
+     ],
+     "negative_examples": [
+      "JPHU3-10.00",
+      "JPHUW10-17.00-W8"
+     ]
+    },
+    {
+     "id": "flats",
+     "generator": "jprm-round",
+     "pattern": "^(?P<type>[BH]?JPHUW)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\\.[0-9]{1,2})?-W[0-9]{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "BJPHUW10-17.00-W8"
+     ],
+     "negative_examples": [
+      "BJPHUW10-17.00",
+      "JPHUF10-17.00"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/jprm/tapped-height-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:1db7a41ac808f5b0f1db4009d0d70c7771080354c315efaed1ecb2adf736b85e"
   },
   {
    "id": "misumi.jzb.resin-bushing",
@@ -13755,6 +14653,100 @@
    "path": "vendors/misumi/lmu/linear-bushing",
    "level": "Reviewed",
    "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
+  },
+  {
+   "id": "misumi.lpsta.locating-pin",
+   "name": "MISUMI straight locating pins with a tapered or spherical tip, standard and tapped (LPSTA, LPSTTA, LPSQA, LPSQTA)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin",
+    "Tapered tip pin",
+    "Spherical tip pin",
+    "Tapped locating pin",
+    "LPSTA",
+    "LPSQA"
+   ],
+   "keywords": [
+    "locating pin",
+    "dowel pin",
+    "positioning pin",
+    "tapered tip",
+    "spherical tip",
+    "fixture"
+   ],
+   "prefixes": [
+    "LPSQA",
+    "GLPSQA",
+    "BLPSQA",
+    "SLPSQA",
+    "HLPSQA",
+    "CLPSQA",
+    "LPSQTA",
+    "GLPSQTA",
+    "BLPSQTA",
+    "SLPSQTA",
+    "HLPSQTA",
+    "CLPSQTA",
+    "LPSTA",
+    "GLPSTA",
+    "BLPSTA",
+    "SLPSTA",
+    "HLPSTA",
+    "CLPSTA",
+    "LPSTTA",
+    "GLPSTTA",
+    "BLPSTTA",
+    "SLPSTTA",
+    "HLPSTTA",
+    "CLPSTTA"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "taper",
+     "generator": "lpsta-taper",
+     "pattern": "^(?P<type>[GBSHC]?LPSTT?A)(?P<rest>[MPGH][0-9]{1,2}-L[0-9]{1,2}(?:\\.[0-9])?-E[0-9]{1,2}(?:\\.[0-9])?-A[0-9]{2}(?:-MH)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "LPSTAM6-L14.0-E2.5-A30",
+      "CLPSTTAH10-L40.0-E1.0-A15-MH"
+     ],
+     "negative_examples": [
+      "LPSTAM6-L14.0",
+      "LPSQAM6-L14.0"
+     ]
+    },
+    {
+     "id": "sphere",
+     "generator": "lpsta-sphere",
+     "pattern": "^(?P<type>[GBSHC]?LPSQT?A)(?P<rest>[MPGH][0-9]{1,2}-L[0-9]{1,2}(?:\\.[0-9])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "LPSQAM6-L14.0",
+      "BLPSQTAG8-L29.3"
+     ],
+     "negative_examples": [
+      "LPSQAM6",
+      "LPSTAM6-L14.0-E2.5-A30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lpsta/locating-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cdf1a0c8e5a182b119cbff35d2379d562cd48738a7959be61b6c01adeaf7e307"
   },
   {
    "id": "misumi.mbwac.round-belt-pulley",
@@ -19510,6 +20502,214 @@
    "path": "vendors/misumi/sfrhp/stepped-rotary-shaft",
    "level": "Reviewed",
    "sources_hash": "sha256:bd2a6ac70ed72191e3197017fc3fb1a65cb59e0d93f1481e1152461ca6d992c0"
+  },
+  {
+   "id": "misumi.sfst.locating-pin",
+   "name": "MISUMI small diameter locating pins with a selectable tip (SFST, SPST, STST, SXST, SPPT and their other forms)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Small locating pin",
+    "Small diameter pin",
+    "Locating pin",
+    "SFST",
+    "SPST",
+    "STST",
+    "SXST"
+   ],
+   "keywords": [
+    "locating pin",
+    "small pin",
+    "positioning pin",
+    "dowel pin",
+    "spherical tip",
+    "tapered tip",
+    "fixture"
+   ],
+   "prefixes": [
+    "SFKT",
+    "SFKS",
+    "SXKT",
+    "SXKS",
+    "SFST",
+    "SFSS",
+    "SFSXC",
+    "SXST",
+    "SXSS",
+    "SXSXC",
+    "SFFPT",
+    "SFPS",
+    "SFPXC",
+    "SXFPT",
+    "SXFPS",
+    "SXFPXC",
+    "SPKT",
+    "SPKS",
+    "SPST",
+    "SPSS",
+    "SPSXC",
+    "SPSSG",
+    "SPSDG",
+    "SPPT",
+    "SPPS",
+    "SPPXC",
+    "STST",
+    "STSS",
+    "STSXC",
+    "STPT",
+    "STPS",
+    "STPXC"
+   ],
+   "valid_codes": 91,
+   "matches": [
+    {
+     "id": "flat",
+     "generator": "sfst-flat",
+     "pattern": "^(?P<type>SF[KS][TS]|SFSXC|SXK[TS])-(?P<rest>D[0-9](?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SFST-D2.0-L10.0-CC",
+      "SXKT-D3-L15"
+     ],
+     "negative_examples": [
+      "SFST-D2.0",
+      "SPST-D1.5-L8.5"
+     ]
+    },
+    {
+     "id": "tapered",
+     "generator": "sfst-flat",
+     "pattern": "^(?P<type>SXS(?:[TS]|XC))-(?P<rest>D[0-9](?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?-E[0-9](?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SXST-D1.5-L5.0-E1.0"
+     ],
+     "negative_examples": [
+      "SXST-D1.5-L5.0",
+      "SXKT-D3-L15"
+     ]
+    },
+    {
+     "id": "flat-tolerance",
+     "generator": "sfst-flat",
+     "pattern": "^(?P<type>SFFPT|SFPS|SFPXC)(?P<rest>[PQRH]-D[0-9](?:\\.[0-9]{1,2})?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SFFPTP-D0.50-L3.0"
+     ],
+     "negative_examples": [
+      "SFFPT-D0.50-L3.0",
+      "SPPTP-D0.55-L5.0"
+     ]
+    },
+    {
+     "id": "tapered-tolerance",
+     "generator": "sfst-flat",
+     "pattern": "^(?P<type>SXFP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\\.[0-9]{1,2})?-L[0-9]{1,2}(?:\\.[0-9])?-E[0-9](?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SXFPTP-D2.82-L5.0-E2.5"
+     ],
+     "negative_examples": [
+      "SXFPTP-D2.82-L5.0"
+     ]
+    },
+    {
+     "id": "sphere",
+     "generator": "sfst-sphere",
+     "pattern": "^(?P<type>SPK[TS]|SPS(?:T|S|XC|SG|DG))-(?P<rest>D[0-9](?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SPKS-D1-L5",
+      "SPST-D1.5-L8.5"
+     ],
+     "negative_examples": [
+      "SPKS-D1",
+      "SFST-D2.0-L10.0"
+     ]
+    },
+    {
+     "id": "sphere-tolerance",
+     "generator": "sfst-sphere",
+     "pattern": "^(?P<type>SPP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\\.[0-9]{1,2})?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "SPPTP-D0.55-L5.0"
+     ],
+     "negative_examples": [
+      "SPPT-D0.55-L5.0"
+     ]
+    },
+    {
+     "id": "taper-r",
+     "generator": "sfst-taper-r",
+     "pattern": "^(?P<type>STS(?:[TS]|XC))-(?P<rest>D[0-9](?:\\.[0-9])?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "STST-D2.0-L10.0"
+     ],
+     "negative_examples": [
+      "STST-D2.0-L10.0-E1.0"
+     ]
+    },
+    {
+     "id": "taper-r-tolerance",
+     "generator": "sfst-taper-r",
+     "pattern": "^(?P<type>STP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\\.[0-9]{1,2})?-L[0-9]{1,2}(?:\\.[0-9])?(?:-CC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "joined": "{rest}"
+     },
+     "examples": [
+      "STPTP-D2.50-L12.3"
+     ],
+     "negative_examples": [
+      "STPT-D2.50-L12.3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfst/locating-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4d597d864c2bd160ad47a0a39f0279c5cf21c168e1c8112ebdd5cd5ca61f651a"
   },
   {
    "id": "misumi.sgcb.gib-cover",

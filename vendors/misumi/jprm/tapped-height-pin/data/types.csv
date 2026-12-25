@@ -1,0 +1,10 @@
+key,shape,material,surface,hardness,source,page,status
+JPRM,hex,4137 alloy steel,none printed,"treated, 46 to 50 HRC min.",S1,1640,published
+BJPRM,hex,4137 alloy steel,black oxide,"treated, 46 to 50 HRC min.",S1,1640,published
+HJPRM,hex,4137 alloy steel,hard chrome plating,"treated, 46 to 50 HRC min.; plating 750 HV min.",S1,1640,published
+JPHUF,round,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min.",S1,1640,published
+BJPHUF,round,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min.",S1,1640,published
+HJPHUF,round,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min.",S1,1640,published
+JPHUW,flats,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min.",S1,1640,published
+BJPHUW,flats,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min.",S1,1640,published
+HJPHUW,flats,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min.",S1,1640,published

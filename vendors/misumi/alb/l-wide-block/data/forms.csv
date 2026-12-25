@@ -1,0 +1,4 @@
+key,low_y,high_y,selection_y,meaning,source,page,status
+three,9.0,39.0,15,from the first dowel hole to both sides; selection hole,S1,1892,labelled
+standard,24.0,39.0,-15|15,from the first dowel hole to both sides; selection holes,S1,1893,labelled
+opposite,9.0,54.0,15|45,from the first dowel hole to both sides; selection holes,S2,1894,labelled

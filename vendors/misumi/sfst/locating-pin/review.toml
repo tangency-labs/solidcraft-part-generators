@@ -1,0 +1,69 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:4d597d864c2bd160ad47a0a39f0279c5cf21c168e1c8112ebdd5cd5ca61f651a"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1617 L Selectable: all four rows agree in L and E."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1617: both groups agree: D in 0.1 or 0.01 steps, L in 0.5 or 0.1 steps, E 0.5 to 2.5 in 0.5 steps."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1617 Available Types: 0.50 to 1.00 has a dot only under SFFPT, SFPS, SPPT and SPPS; the other eight tolerance types start at 1.01."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1617: R 0.2 to D 2.0 (2.00), 0.4 above."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1617: the notes under both tables agree. The reader rounds the shortest L of taper R up to the printed step: 5.5 for D 3.0."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1617: L includes the tip in all four figures. E is the length of the cone, SR is D/2, and the 30 degree arc runs from one side of the cone to the other, so 15 degrees each side. A nose tangent to such a cone needs 1.87 D - 2.86 R, close to the printed limit, which supports both. C0.1 is on the back end and on the tip of the flat type only. The profiles match."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The tangent of 15 degrees is right."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1617: 0.1 becomes 0.3, D 1.5 or more, not for L selectable. The figure shows the back end only; the text says D dimension C chamfering 0.1 is changed to 0.3 and names no end, and unlike GDC it has no note for the flat type. So the page does not settle whether the tip end of a flat pin changes too. Keeping 0.1 there follows the figure and is named in not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1617: 0/-0.005, and P, Q, R and H, all agree."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1617: all 32 types agree in tip, group, material and hardness."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "1617: all six printed examples are accepted, SFST-D2.0-L10-CC among them. GDC is refused as printed but not modeled."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "1617"
+note = "no hole and no center hole is drawn in any figure; the end view is a plain circle"

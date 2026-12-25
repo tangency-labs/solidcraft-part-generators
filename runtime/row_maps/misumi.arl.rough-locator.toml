@@ -1,0 +1,16 @@
+# One configuration row per printed size, against data/specs.csv and data/sizes.csv. The H forms use the row of the plain number.
+
+[[rows]]
+designs = ["arl-inside-locator", "arl-outside-locator", "arl-straight-locator"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ARL-{spec}"]
+[rows.join.bar]
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+height_a = "A"
+thick_t = "mid(bar.T_min, bar.T_max)"
+width_w = "bar.W"
+slot_s = "mid(bar.S_min, bar.S_max)"

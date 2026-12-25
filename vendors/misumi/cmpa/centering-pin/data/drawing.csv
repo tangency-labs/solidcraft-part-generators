@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+D_below_P,1,D is at most P minus this (printed D<=P-1),S1,1634,published
+L_factor,5,L is at most this many times D,S1,1634,published
+B_factor,5,B is at most this many times P,S1,1634,published
+tap_factor,3,depth of the NTP tap in thread diameters (printed Mx3),S1,1634,published

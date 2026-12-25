@@ -72,11 +72,18 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.3.0 | Reviewed | 47 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.4 | Reviewed | 16 | SLR, LDO |
 | [MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing](vendors/misumi/abg/angular-housing/) | misumi.abg.angular-housing | 0.1.0 | Reviewed | 108 | ABGC, ABGCB |
+| [MISUMI slotted shims (ACH6 series), 110 x 110 mm](vendors/misumi/ach6/slotted-shim/) | misumi.ach6.slotted-shim | 0.1.0 | Reviewed | 4 | ACH |
 | [MISUMI smooth idlers with bearings (AFBD, and AFDF with flanges, with their B, M and S types)](vendors/misumi/afbd/idler/) | misumi.afbd.idler | 0.1.0 | Reviewed | 92 | AFBD, BFBD, MFBD, SFBD, AFDF, … |
 | [MISUMI toothed idlers with bearings for 2GT, 3GT and 5GT belts (AGTF, BGTF, AGTFW, BGTFW)](vendors/misumi/agtf/toothed-idler/) | misumi.agtf.toothed-idler | 0.1.0 | Reviewed | 45 | AGTF, BGTF, AGTFW, BGTFW |
 | [MISUMI threaded stopper blocks (L-shaped, T-shaped, side counterbored and two-hole)](vendors/misumi/ajltt/stopper-block/) | misumi.ajltt.stopper-block | 0.1.0 | Reviewed | 92 | AJLTT, AJLTTM, AJLTTS, AJLSTT, AJLSTTM, … |
 | [MISUMI adjusting bolts (AJST, AJSTC and AJSTR hexagon heads, AJKTN and AJSTK knurled knobs)](vendors/misumi/ajst/adjusting-bolt/) | misumi.ajst.adjusting-bolt | 0.1.0 | Reviewed | 53 | AJST, AJSTM, AJSTS, AJSTF, AJSTMF, … |
+| [MISUMI L wide blocks (ALB, metric holes)](vendors/misumi/alb/l-wide-block/) | misumi.alb.l-wide-block | 0.1.0 | Reviewed | 26 | ALB |
+| [MISUMI configurable L blocks with side holes (ALB33, ALB44)](vendors/misumi/alb33/side-hole-block/) | misumi.alb33.side-hole-block | 0.1.0 | Reviewed | 67 | ALB33HS, SALB33HS, ALB44HS, SALB44HS, ALB33VS, … |
 | [MISUMI adjusting stopper screws: hexagon socket (ANB), wrench flats (ANS, HANS), hexagon bolt (ANH) and knurled knob (ANK)](vendors/misumi/anb/stopper-screw/) | misumi.anb.stopper-screw | 0.1.0 | Reviewed | 87 | ANS, SANS, ANSN, SANSN, ANH, … |
+| [MISUMI I-shaped NC blocks (ANI)](vendors/misumi/ani/nc-block/) | misumi.ani.nc-block | 0.1.0 | Reviewed | 40 | ANI |
+| [MISUMI L-shaped NC blocks (ANL)](vendors/misumi/anl/nc-block/) | misumi.anl.nc-block | 0.1.0 | Reviewed | 24 | ANL |
+| [MISUMI rectangular NC blocks (ANR)](vendors/misumi/anr/nc-block/) | misumi.anr.nc-block | 0.1.0 | Reviewed | 60 | ANR |
+| [MISUMI rough locators (ARL), L-shaped and straight](vendors/misumi/arl/rough-locator/) | misumi.arl.rough-locator | 0.1.0 | Reviewed | 96 | ARL |
 | [MISUMI aluminum rollers (AROE)](vendors/misumi/aroe/aluminum-roller/) | misumi.aroe.aluminum-roller | 0.1.0 | Reviewed | 21 | AROE |
 | [MISUMI H type timing pulleys (12.7 mm pitch), ATP, ATPA and ATPT families](vendors/misumi/atp/timing-pulley/) | misumi.atp.timing-pulley | 0.1.0 | Reviewed | 93 | ATPA, ATPB, ATPK, ATPN, ATPT, … |
 | [MISUMI counterbored urethane bumpers (AZF, AZA, AZE and ZVULF types) and their collars (AZC, AZM, AZS)](vendors/misumi/azf/counterbored-bumper/) | misumi.azf.counterbored-bumper | 0.1.0 | Reviewed | 91 | AZFS, AZFH, AZFM, AZFL, AZFY, … |
@@ -107,6 +114,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)](vendors/misumi/clbu/bearing-spacer/) | misumi.clbu.bearing-spacer | 0.1.1 | Reviewed | 76 | CLBU, CLBUB, CLBUM, CLBUS, CLBP, … |
 | [MISUMI side mounting brackets for stand posts: cast (CLTBD, CLPBD), slotted (CLN), compact (CLC), block (CLH)](vendors/misumi/cltbd/stand-bracket/) | misumi.cltbd.stand-bracket | 0.1.0 | Reviewed | 84 | CLHB, CLHNM, CLHBM, CLHAM, CLHS, … |
 | [MISUMI precision pivot pins, cotter pin](vendors/misumi/cmg/pivot-pin/) | misumi.cmg.pivot-pin | 0.1.0 | Reviewed | 76 | CMG, CMGH, SCMG, CLGN, CLGHN, … |
+| [MISUMI plate centering pins (CMPA, BCMPA, SCMPA)](vendors/misumi/cmpa/centering-pin/) | misumi.cmpa.centering-pin | 0.1.0 | Reviewed | 27 | CMPA, BCMPA, SCMPA |
 | [MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)](vendors/misumi/cpdw/disc-coupling/) | misumi.cpdw.disc-coupling | 0.1.1 | Reviewed | 23 | CPDW, CPDT, CPDD, CPDS |
 | [MISUMI sleeved set screw couplings (CPF)](vendors/misumi/cpf/set-screw-coupling/) | misumi.cpf.set-screw-coupling | 0.1.0 | Reviewed | 14 | CPF, CPJLW |
 | [MISUMI jaw couplings, set screw (CPJ, CPJK)](vendors/misumi/cpj/jaw-coupling/) | misumi.cpj.jaw-coupling | 0.1.1 | Reviewed | 14 | CPJK, CPJ |
@@ -162,6 +170,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI compact swivel leveling mounts, door caster kits and anchor feet (HNFJN, HNFJR, SQCM, HFDANK)](vendors/misumi/hnfjn/compact-mounts/) | misumi.hnfjn.compact-mounts | 0.1.0 | Reviewed | 44 | HFDANK, HFSANKW, HFSANK, SQCM, HNFJN, … |
 | [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.8.0 | Reviewed | 213 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
 | [MISUMI knurled handwheels and knurled knobs (HOK, HBK, HOKP, NOB, NKB, NOBA, NKBA and their types)](vendors/misumi/hok/knurled-knob/) | misumi.hok.knurled-knob | 0.1.0 | Reviewed | 176 | HOK, HBK, HOKW, HBKW, HOKS, … |
+| [MISUMI photo sensor cams (HPSC): solid, slit and open sector](vendors/misumi/hpsc/sensor-cam/) | misumi.hpsc.sensor-cam | 0.1.0 | Reviewed | 121 | HPSCN, HPSCWN, HPSC, HPSCW, HPSCZ, … |
 | [MISUMI sheet metal brackets for HFS5 extrusions (HPTSS, HPTLS, HPTCUL, HPTTS, HPTBS, HPTGS and more)](vendors/misumi/hptss/sheet-bracket/) | misumi.hptss.sheet-bracket | 0.1.0 | Reviewed | 38 | HPTBS5, SHPTBS5, HPTBD5, SHPTBD5, HPTBDW5, … |
 | [MISUMI sheet metal brackets for HFS8-45 extrusions (HPTTS, HPTTD, HPTPS, HPTBS, SHPTBD, HPTGS)](vendors/misumi/hptts8/sheet-bracket/) | misumi.hptts8.sheet-bracket | 0.1.0 | Reviewed | 16 | HPTBS8, SHPTBS8, SHPTBD8-45, HPTBD8-45, SHPTBD8, … |
 | [MISUMI panel slide rails, rail connectors, sheet holders and sliding door extrusions](vendors/misumi/hrlflj/panel-profile/) | misumi.hrlflj.panel-profile | 0.1.0 | Reviewed | 25 | HRLFLJ2, HRLFLJ3, HRLCN5, HRLCN6, HRLCN8, … |
@@ -170,13 +179,17 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI magnets with holders (HXF, HXU, HX, HXG, HXD, HXK, HXE)](vendors/misumi/hxf/magnet-with-holder/) | misumi.hxf.magnet-with-holder | 0.1.0 | Reviewed | 129 | HXD, HXK, HXGS, HXE, HXF, … |
 | [MISUMI round neodymium and samarium-cobalt magnets (HXNN, HXN, HXNH, HXMS, HXNJ, RHXN)](vendors/misumi/hxn/round-magnet/) | misumi.hxn.round-magnet | 0.1.0 | Reviewed | 70 | HXNN, HXN, HXNH, HXMS, HXNJ, … |
 | [MISUMI idler pins (IDP, IDPS)](vendors/misumi/idp/idler-pin/) | misumi.idp.idler-pin | 0.1.0 | Reviewed | 74 | IDP, IDPS |
+| [MISUMI locating pins for grippers, stepped, counterbored and tapped (IPMA, IPZA, IPTA and their S forms)](vendors/misumi/ipma/gripper-pin/) | misumi.ipma.gripper-pin | 0.1.0 | Reviewed | 32 | IPZA, SIPZA, IPMA, SIPMA, IPTA, … |
 | [MISUMI bushings for locating pins, straight and flanged (JBA, JBAU, JBAF, JBH, JBHU, JBHF)](vendors/misumi/jba/locating-bushing/) | misumi.jba.locating-bushing | 0.1.0 | Reviewed | 120 | JBH, JBHM, JBHN, JBHMN, JBHC, … |
 | [MISUMI flanged oil-free bushings with a resin bushing in an aluminum housing (JFMA round, JFRA compact)](vendors/misumi/jfma/flanged-bushing/) | misumi.jfma.flanged-bushing | 0.1.0 | Reviewed | 10 | JFMA, JFRA |
 | [MISUMI motor adapter centering tools for LX actuators (JIGLX)](vendors/misumi/jiglx/centering-tool/) | misumi.jiglx.centering-tool | 0.1.0 | Reviewed | 10 | JIGLX |
 | [MISUMI lock nuts for bearings (JLN and JLNS)](vendors/misumi/jln/lock-nut/) | misumi.jln.lock-nut | 0.1.0 | Reviewed | 22 | JLNK, JLNSK, JLN, JLNS |
+| [MISUMI press-fit height adjusting pins (JPAT, JPAM, JPATF, JPAMF and their B, H, S and C forms)](vendors/misumi/jpat/height-pin/) | misumi.jpat.height-pin | 0.1.0 | Reviewed | 31 | JPAT, JPAM, JPATF, JPAMF, BJPAT, … |
 | [MISUMI large flat head locating pins (JP, FP and their material forms)](vendors/misumi/jpflat/locating-pin/) | misumi.jpflat.locating-pin | 0.1.0 | Reviewed | 89 | JP, GJP, BJP, SJP, HJP, … |
+| [MISUMI counterbored height adjusting pins (JPHU, JPHUZ and their B, H, S and C forms)](vendors/misumi/jphu/height-pin/) | misumi.jphu.height-pin | 0.1.0 | Reviewed | 24 | JPHU, JPHUZ, BJPHU, BJPHUZ, HJPHU, … |
 | [MISUMI large head locating pins, threaded shank (JPN, FPN, FPNL and their material forms)](vendors/misumi/jpn/locating-pin/) | misumi.jpn.locating-pin | 0.1.0 | Reviewed | 98 | JPN, GJPN, SJPN, HJPN, CJPN, … |
 | [MISUMI locating pins, spherical small head, tapped shank (JPQS, FPQS and their material forms)](vendors/misumi/jpqs/locating-pin/) | misumi.jpqs.locating-pin | 0.1.0 | Reviewed | 103 | JPQS, SJPQS, GJPQS, CJPQS, FPQS, … |
+| [MISUMI tapped height adjusting pins, hex, round and with wrench flats (JPRM, JPHUF, JPHUW)](vendors/misumi/jprm/tapped-height-pin/) | misumi.jprm.tapped-height-pin | 0.1.0 | Reviewed | 38 | JPRM, BJPRM, HJPRM, JPHUF, BJPHUF, … |
 | [MISUMI oil-free bushings, polyacetal resin (JZB straight and JZF with shoulder)](vendors/misumi/jzb/resin-bushing/) | misumi.jzb.resin-bushing | 0.1.0 | Reviewed | 142 | JZF, JZB |
 | [MISUMI oil-free resin washers (JZW)](vendors/misumi/jzw/resin-washer/) | misumi.jzw.resin-washer | 0.1.0 | Reviewed | 6 | JZW |
 | [MISUMI post clamps: anti-rotation parallel (KBYK, KBYM, KBYS, with or without post) and square bore (BLQD to SLQQD)](vendors/misumi/kbyk/post-clamp/) | misumi.kbyk.post-clamp | 0.1.0 | Reviewed | 128 | KBYKS, KBYMS, KBYSS, KBYK, KBYM, … |
@@ -191,6 +204,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US compact and double flanged linear bushings](vendors/misumi/lhrk/flanged-bushing/) | misumi.lhrk.flanged-bushing | 0.1.0 | Reviewed | 67 | LHZCW, LHFCW-N, LHFCW, LHFCWF, LHFCWR, … |
 | [MISUMI fixing plates for linear bushings (LMST)](vendors/misumi/lmst/fixing-plate/) | misumi.lmst.fixing-plate | 0.1.0 | Reviewed | 10 | LMST |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.2 | Reviewed | 8 | LMU, LMUW |
+| [MISUMI straight locating pins with a tapered or spherical tip, standard and tapped (LPSTA, LPSTTA, LPSQA, LPSQTA)](vendors/misumi/lpsta/locating-pin/) | misumi.lpsta.locating-pin | 0.1.0 | Reviewed | 60 | LPSQA, GLPSQA, BLPSQA, SLPSQA, HLPSQA, … |
 | [MISUMI round belt pulleys and idlers, double groove (MBWAC, MBWS, MBXAC, MBXS)](vendors/misumi/mbwac/round-belt-pulley/) | misumi.mbwac.round-belt-pulley | 0.1.0 | Reviewed | 95 | MBXAC, MBXS, MBXA, MBWAC, MBWS, … |
 | [MISUMI toggle clamps MC01, MC01H and MC04: horizontal and vertical handle](vendors/misumi/mc01/toggle-clamp/) | misumi.mc01.toggle-clamp | 0.1.0 | Reviewed | 23 | MC01, MC01H, MC04 |
 | [MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)](vendors/misumi/mfj/oldham-coupling/) | misumi.mfj.oldham-coupling | 0.2.0 | Reviewed | 76 | MFJC, MFJCLK, MFJCRK, MFJCWK, MFJCGWK, … |
@@ -237,6 +251,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI shafts for tension, push type and pull type](vendors/misumi/sfmrps/tension-shaft/) | misumi.sfmrps.tension-shaft | 0.1.0 | Reviewed | 73 | NSFMRPL, SFMRPL, PSFMRPL, SSFMRPL, NSFMRPS, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.3 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
 | [MISUMI rotary shafts with one stepped end (SFRMHP, SFRMGP, SFRHP, SFRP, with their N, P and SS types, and HFRP)](vendors/misumi/sfrhp/stepped-rotary-shaft/) | misumi.sfrhp.stepped-rotary-shaft | 0.1.0 | Reviewed | 71 | NSFRMHP, SFRMHP, PSFRMHP, SSFRMHP, NSFRMGP, … |
+| [MISUMI small diameter locating pins with a selectable tip (SFST, SPST, STST, SXST, SPPT and their other forms)](vendors/misumi/sfst/locating-pin/) | misumi.sfst.locating-pin | 0.1.0 | Reviewed | 91 | SFKT, SFKS, SXKT, SXKS, SFST, … |
 | [MISUMI gib covers (SGCB)](vendors/misumi/sgcb/gib-cover/) | misumi.sgcb.gib-cover | 0.1.0 | Reviewed | 50 | SGCB |
 | [MISUMI steel chain guides (SGDT)](vendors/misumi/sgdt/steel-chain-guide/) | misumi.sgdt.steel-chain-guide | 0.1.0 | Reviewed | 36 | SGDT |
 | [MISUMI grooved gibs (SGRA and SGRB)](vendors/misumi/sgra/gib/) | misumi.sgra.gib | 0.1.0 | Reviewed | 56 | SGRA, SGRB |

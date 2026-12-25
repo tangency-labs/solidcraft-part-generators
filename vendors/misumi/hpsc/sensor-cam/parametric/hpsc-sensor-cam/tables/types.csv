@@ -1,0 +1,7 @@
+key,form,text,with_angle,finish
+HPSCN,solid,solid disc,HPSCZ,black anodize
+HPSCWN,solid,solid disc,HPSCWZ,clear anodize
+HPSC,slit,disc with one slit,HPSCZ,black anodize
+HPSCW,slit,disc with one slit,HPSCWZ,clear anodize
+HPSCZ,sector,disc with an open sector,HPSCZ,black anodize
+HPSCWZ,sector,disc with an open sector,HPSCWZ,clear anodize

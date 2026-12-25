@@ -1,0 +1,8 @@
+# Row names are the printed d.
+[[rows]]
+designs = ["jpat-height-pin"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+shank_d = "key"
+shank_l = "l"

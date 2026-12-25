@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:eaebfd829273920361535863e02e64c9d1943308279d6d244745ec2644f7be9f"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1639: all five rows of both tables agree: L, D, the D range of the Z types, d1, d2, H and the screw."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1639: H runs from the left end face to the counterbore floor, d2 opens to the left end and d1 to the right end; L is the whole length. The end view has d1 solid and d2 dashed, so it is seen from the right. The profile matches."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1639: 2-C0.5 or less on the two outer edges, no chamfer on the hole edges. The largest value is drawn and named in not_guaranteed. L +0.01/0 and D +-0.1 agree."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1639: all ten types agree in material, treatment and hardness."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1639: JPHU3-10.00 and JPHUZ5-10.00-20 are printed and accepted."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1639"
+note = "one stepped hole on the axis: the through hole d1 with the counterbore d2"
