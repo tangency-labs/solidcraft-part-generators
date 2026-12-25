@@ -53,7 +53,7 @@ note = "Drawn as a 45 degree chamfer of exactly this size."
 
 [[dimension]]
 id = 5
-item = "346 designations of the same tables that are read only to be refused"
+item = "350 designations of the same tables that are read only to be refused"
 value = ""
 source = ["S1"]
 source_text = "printed table"

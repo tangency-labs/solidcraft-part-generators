@@ -49,6 +49,8 @@ REFUSED = {
         '6344 is no designation the SKF catalog prints; size 6344 (p.300) is printed as 6344 M',
     '60/500N1MAS':
         '60/500 N1MAS (SKF catalog p.304) is not made: its outer ring has a locating slot, which the catalog draws but this generator does not model',
+    '630/8-2RS1':
+        '630/8-2RS1 (SKF catalog p.262) is not made: it belongs to another series, and only the series 60, 62 and 63 are offered',
     '638/4-2Z':
         '638/4-2Z (SKF catalog p.260) is not made: it belongs to another series, and only the series 60, 62 and 63 are offered',
     '607/8-2Z':

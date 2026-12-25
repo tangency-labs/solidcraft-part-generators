@@ -42,6 +42,7 @@ key,designation,size,reason,source,page,status
 608-2RSL,608-2RSL,608,only the open bearings and the closures 2Z and 2RS1 are offered in these series,S1,262,published
 608-RSL,608-RSL,608,"it is capped on one side, and only bearings open or capped on both sides are offered",S1,262,published
 608-Z,608-Z,608,"it is capped on one side, and only bearings open or capped on both sides are offered",S1,262,published
+630-82RS1,630/8-2RS1,630,"it belongs to another series, and only the series 60, 62 and 63 are offered",S1,262,published
 628-RS1,628-RS1,628,"it is capped on one side, and only bearings open or capped on both sides are offered",S1,262,published
 628-2RZ,628-2RZ,628,only the open bearings and the closures 2Z and 2RS1 are offered in these series,S1,262,published
 628-RZ,628-RZ,628,"it is capped on one side, and only bearings open or capped on both sides are offered",S1,262,published

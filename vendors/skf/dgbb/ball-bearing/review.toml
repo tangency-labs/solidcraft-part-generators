@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-25"
 commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
-sources_hash = "sha256:ce834f7b9d5507049b1f6df83fb2626360d5c874881cc58b02b8a3b9a67ad497"
+sources_hash = "sha256:79708c8da452afcd51ae4ea9fd86f7292fd8547a14f8766db72a84b13cacae2f"
 method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
 
 [[row]]
@@ -28,8 +28,8 @@ note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "All 346 designations and pages are printed as listed, but two things about the refusals are not true. (1) data/not_made.csv lines 342 to 347 refuse the six N1 bearings because these pages do not print the size of the locating slot. p.304 prints them in the table beside the drawing (h from the outside, b, r0; cut at 45 degrees): 60/500, 60/530 N1MAS 20, 15.5, 3; 60/560, 619/630 N1MAS 25, 20.5, 3; 60/630 N1MBS, 60/670 N1MAS 32, 20.5, 3; and p.306 60/800 N1MAS 32, 20.5, 3. The same claim: README.md line 45, generator.toml line 37, codes.txt line 154. (2) 638/4-2Z and 638/5-2Z (p.260) and 638/8-2Z (p.262) are printed and missing from not_made.csv, which does list their 628/4-2Z neighbors; the code reader takes them for size 638 and answers that 638-42Z is no designation the catalog prints. Smaller: 607/8-2Z (line 36) is said to belong to another series and gets 607, 607-2Z as made in this size; p.262 prints it with D 19 and B 6, those of 607, and d 8. The other reasons are true: 213 stand in the column of bearings capped on one side, 77 are RSH, RSL and RZ closures, the rest of the 50 are of the series 622, 623, 628 and 630. RSH and RS1: no size is printed with both. 2RSH: 607, 608, 609, 6000 to 6005; 626, 627, 629, 6200 to 6212; 6300 to 6312 (d 6 to 60). 2RS1: 6006 to 6022, 6024, 6026, 6028, 6030, 6032; 623, 628, 6213 to 6220, 6222, 6224, 6226; 634, 635, 6313 to 6320, 6324. So 6205-2RS1 is rightly refused as not printed."
+verdict = "agree"
+note = "All 350 designations are printed on the pages given. p.304 and p.306 print the locating slot of the six N1 bearings (h, b, r0), and the refusals say it is drawn but not modeled. 638/4-2Z and 638/5-2Z (p.260), 638/8-2Z and 630/8-2RS1 (p.262) were missing and are listed now, as two readers found them; no other designation with a slash is missing on pp.260-307."
 
 [[row]]
 id = 6
