@@ -40,7 +40,6 @@ note = "one countersunk hole: the 90 degree cone and the hole V on one axis"
 
 [[holes]]
 codes = 'WSR[BMS](14-2\.5|16-3|20-3\.5|25-5|30-6)|FWSR[CBMAS]-D[0-9.]+-V[0-9.]+-E([0-9.]+)-T\2(-TKC)?'
-holes = 1
+uncounted = "E = T: the page shows one hole, the 90 degree cone alone; SolidCraft's hole list leaves out a hole without a straight wall. The rows that measure it: 'edges of the hole V at z' and 'edge of the countersink, V + 2 x E wide, at z'"
 source = "S1"
 page = "2319"
-note = "E = T: one hole, the cone alone, open at its narrow end V. Not checked: whether SolidCraft's hole list names a hole without a cylinder wall"
