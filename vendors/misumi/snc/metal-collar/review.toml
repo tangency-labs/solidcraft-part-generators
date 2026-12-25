@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
+sources_hash = "sha256:3c1addea0fd0d47871070f07e4220374e121c13526e4070520be7961fd9dd567"
+method = "Rendered pp.2328-2329 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. The values of the tolerances were compared with the words in generator.toml only; the tolerance of L (0 / -0.1, +-0.01 for the precision grade) is not named there. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2328: all eight types with grade, material and surface treatment agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2328: D takes G (g6), H (h7), N (-0.1 / -0.3) and X (0 / -0.2); V takes H (H7), N (+0.3 / +0.1) and X (+0.2 / 0). G and H of D have dashes for D 5.0 to 8.5."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "V 3.0 to 58.0 by 0.5, D 5.0 to 20.0 by 0.5 and 21 to 60 by 1, L 10.0 to 100.0 by 0.5, the same in both grades. Both tables stand on p.2328; p.2329, also cited in sources.toml, holds the alterations only. V ends at the bore walls, D at the outside, L at the end faces."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2328: D >= 9 and D - V >= 6 (D 9 to 30) or 12 (D 31 to 60) for G or H as the tolerance values of D and V. Applying it as soon as one letter is G or H is a reading and is named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2328: V <= D - 2, L <= V x 8, and L up to 64.0 for D 5.0 to 10.0 agree."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2328: the relief is V +0.1 to +0.5 wide between two H7 lengths of V x 2, from V >= 8 and L >= V x 4; at L = V x 4 its length is zero. The page says when H is selected as the tolerance values of D and V; the generator writes the note for H on V alone. That reading is not named. It changes the note only, never the shape, which is made without the relief."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2329: LCB to LCE for the standard grade and LSB to LSE for the precision grade agree; they change the tolerance of L only."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2328"
+note = "one bore V from end to end; the middle relief that the page adds to a long H7 bore is part of it"
