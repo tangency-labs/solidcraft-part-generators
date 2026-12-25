@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "hcbv-angle"
+name = "MISUMI HCBA and HCBAB aluminum panel brackets"
+license = "CC0-1.0"
+model = "hcbv-angle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HCBAB6S", "HCBA6S", "HCBAB6", "HCBAB8", "HCBAB5", "HCBAN6", "HCBAN8", "HCBA6", "HCBA8", "HCBA5"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HCBA6"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HCBA6S"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HCBA8"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HCBAB6"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HCBAB6S"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HCBAB8"]
+source = "S2"
+page = "2019 US p.2900"
+status = "needs_review"
+note = "Printed outline and holes"

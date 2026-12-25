@@ -163,6 +163,10 @@ def drawn_prefixes(generator, prefixes):
         # The bars without a printed flange height, the 8 types with two printed sections and SHNTALF6 are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
+    if generator.id == 'misumi.hcbv.panel-bracket':
+        # The brackets with a size pp.2899 and 2900 do not print, and the misprinted HCBAL5, are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
     if generator.id in ('misumi.hptss6.sheet-bracket', 'misumi.hptss8.sheet-bracket'):
         # The parts with a size pp.2754 and 2794 do not print and the stainless forms they do not list are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)

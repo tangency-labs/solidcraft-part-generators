@@ -1568,3 +1568,18 @@ US, pp.2884 and 2885.
 | hole | plane, letter, distance: XA42. Planes HFHL X, Y; HFHC X, Y, Z; HFHF Y; HFHQ X, Y, Z, Q. Letters A to E in order. Distance at least 5 + N/2 from both ends | Machining Plane drawings |
 
 Refused: any other size, T, N or plane; N without a hole and a hole without N; planes or letters in another order; holes that would run into each other.
+
+## misumi.hcbv.panel-bracket
+
+`{type}[-SET]` or `{type}-{L}[-CTW45|-MH]`, for example `HCBV6-SET` or `HCBAL6-500-CTW45`. Source: MISUMI FA catalog 2019 US, pp.2899 and 2900.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed sizes | HCBV5, HCBV6, HCBV8, HCBV8-45, SHCBV5, SHCBV6, SHCBV8, SHCBV8-45, HCBA6, HCBA6S, HCBA8, HCBAB6, HCBAB6S, HCBAB8 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same; fixed sizes only | alteration tables of both pages |
+| type, cut to length | HCBAL6, HCBAL6S, HCBAL8 | drawing and examples of p.2900 |
+| L | 50 to 2000, 1 mm steps | size table of HCBAL |
+| alteration | CTW45 (both ends cut at 45 degrees) or MH (an M5 hole in the middle), one of them | alteration table of HCBAL |
+
+Refused: HCBCV, SHCBCV, HCBR, HCBRB, HCBA5, HCBAB5, HCBAN6 and HCBAN8, because the page leaves out a size they need (the refusal names it); HCBAL5, a
+misprint for HCBAL6; any other alteration.

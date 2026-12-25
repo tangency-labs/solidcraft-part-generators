@@ -1,0 +1,9 @@
+key,bend_ro,bend_ri,source,page,status
+HCBV5,,0.8,S1,2899,derived
+HCBV6,3.1,1.5,S1,2899,derived
+HCBV8,3.1,1.5,S1,2899,derived
+HCBV8-45,3.1,1.5,S1,2899,derived
+SHCBV5,,0.8,S1,2899,derived
+SHCBV6,3.1,1.5,S1,2899,derived
+SHCBV8,3.1,1.5,S1,2899,derived
+SHCBV8-45,3.1,1.5,S1,2899,derived

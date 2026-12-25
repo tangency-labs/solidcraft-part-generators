@@ -1,0 +1,61 @@
+id = "misumi.hcbv.panel-bracket"
+name = "MISUMI panel brackets for aluminum extrusions, steel, stainless steel and aluminum (HCBV, SHCBV, HCBA, HCBAB, HCBAL)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HCBV6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Panel bracket", "HCBV", "SHCBV", "HCBA", "HCBAB", "HCBAL"]
+keywords = ["panel bracket", "panel mount", "cover mounting", "aluminum frame", "extrusion bracket", "angle bracket", "panel mounting"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "bent"
+generator  = "hcbv-bent"
+pattern    = '^S?HCBV(?:5|6|8|8-45)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HCBV6", "SHCBV8-45-SET"]
+negative_examples = ["HCBCV6", "HCBV845"]
+
+[[declares.matches]]
+id         = "angle"
+generator  = "hcbv-angle"
+pattern    = '^HCBAB?(?:6|6S|8)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HCBA6", "HCBAB6S-SET"]
+negative_examples = ["HCBA5", "HCBAN6"]
+
+[[declares.matches]]
+id         = "long"
+generator  = "hcbv-long"
+pattern    = '^HCBAL(?:6|6S|8)-(?:[5-9]\d|[1-9]\d\d|1\d{3}|2000)(?:-(?:CTW45|MH))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HCBAL6-1000", "HCBAL6-500-CTW45", "HCBAL8-700-MH"]
+negative_examples = ["HCBAL6", "HCBAL6-49", "HCBAL6-500-MW"]
+
+[inputs]
+part_type = { choices = ["HCBV5", "HCBV6", "HCBV8", "HCBV8-45", "SHCBV5", "SHCBV6", "SHCBV8", "SHCBV8-45", "HCBA6", "HCBA6S", "HCBA8", "HCBAB6", "HCBAB6S", "HCBAB8", "HCBAL6", "HCBAL6S", "HCBAL8"] }
+
+[guarantee]
+not_guaranteed = [
+  "Bend radii of the HCBV and SHCBV types are not printed: scaled from the pictures, outside 3.1 mm and inside 1.5 mm for No. 6, 8 and 8-45; No. 5 is drawn sharp outside and has 0.8 mm inside (appearance, approximate).",
+  "The two slots of HCBV6, HCBV8, HCBV8-45 and their stainless forms are printed A - 20 apart but not from the sides: modeled in the middle as drawn, never checked.",
+  "M5 holes are through holes at the nominal size, without a thread helix; the pitch is not printed.",
+  "The small rounds at the free edges of the aluminum brackets are drawn without a size and are left out.",
+  "HCBAL with CTW45: L is taken over the longest edges, on the underside of the foot. The page prints the angle and the M5 hole at 20 mm from the end, not where L is measured.",
+  "Not made, because a size is not printed: HCBCV and SHCBCV (places of the mounting holes along A), HCBR and HCBRB (the foot that turns in the slot), HCBA5 and HCBAB5 (the counterbored holes), HCBAN6 and HCBAN8 (the countersink and its place).",
+  "The screws and nuts of -SET are named in the properties and are not modeled.",
+  "Mass is not checked: the page gives no density. Material and surface treatment are stated as printed; no plating or anodize thickness is added."
+]

@@ -1,0 +1,9 @@
+key,design,shape,material,surface,page,screws,nuts
+HCBV5,bent,"bent angle, 2 holes",low carbon steel,bright chromate plating,2899,"CBM5-8 x 2, CBM5-8 and HCBM5-10 in the set",HNTT5-5 x 2
+HCBV6,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,2899,"CBM6-12 x 2, CBM6-12 and HCBM5-10 in the set",HNTT6-6 x 2
+HCBV8,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,2899,"CBM6-15 x 2, CBM6-15 and HCBM5-10 in the set",HNTT8-6 x 2
+HCBV8-45,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,2899,"CBM6-15 x 2, CBM6-15 and HCBM5-10 in the set",HNTT8-6 x 2
+SHCBV5,bent,"bent angle, 2 holes",304 stainless steel,none printed,2899,"SCBM5-6 x 2, SCB5-6 and SHCBM5-10 in the set",HNTTSN5-5 x 2
+SHCBV6,bent,"bent angle, 2 slots",304 stainless steel,none printed,2899,"SCBM6-10 x 2, SCB6-10 and SHCBM5-10 in the set",HNTTSN6-6 x 2
+SHCBV8,bent,"bent angle, 2 slots",304 stainless steel,none printed,2899,"SCBM6-15 x 2, SCB6-15 and SHCBM5-10 in the set",HNTTSN8-6 x 2
+SHCBV8-45,bent,"bent angle, 2 slots",304 stainless steel,none printed,2899,"SCBM6-15 x 2, SCB6-15 and SHCBM5-10 in the set",HNTTSN8-6 x 2

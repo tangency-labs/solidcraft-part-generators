@@ -1,0 +1,18 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,panel_screw,set,source,page,status
+HCBV5,bent,"bent angle, 2 holes",low carbon steel,bright chromate plating,23,CBM5-8,2,HNTT5-5,2,CBM5-8,HCBM5-10,yes,S1,2899,published
+HCBV6,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,60,CBM6-12,2,HNTT6-6,2,CBM6-12,HCBM5-10,yes,S1,2899,published
+HCBV8,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
+HCBV8-45,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
+SHCBV5,bent,"bent angle, 2 holes",304 stainless steel,none printed,18.5,SCBM5-6,2,HNTTSN5-5,2,SCB5-6,SHCBM5-10,yes,S1,2899,published
+SHCBV6,bent,"bent angle, 2 slots",304 stainless steel,none printed,50,SCBM6-10,2,HNTTSN6-6,2,SCB6-10,SHCBM5-10,yes,S1,2899,published
+SHCBV8,bent,"bent angle, 2 slots",304 stainless steel,none printed,85.5,SCBM6-15,2,HNTTSN8-6,2,SCB6-15,SHCBM5-10,yes,S1,2899,published
+SHCBV8-45,bent,"bent angle, 2 slots",304 stainless steel,none printed,85.5,SCBM6-15,2,HNTTSN8-6,2,SCB6-15,SHCBM5-10,yes,S1,2899,published
+HCBA6,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,17,CBM6-12,2,HNTT6-6,2,CBM6-12,HCBM5-10,yes,S2,2900,published
+HCBA6S,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,17,CBM6-12,2,HNTT6-6,2,CBM6-12,HCBM5-10,yes,S2,2900,published
+HCBA8,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,17,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S2,2900,published
+HCBAB6,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,17,C6-12,2,HNTT6-6,2,CB6-12,HCBMB5-10,yes,S2,2900,published
+HCBAB6S,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,17,C6-12,2,HNTT6-6,2,CB6-12,HCBMB5-10,yes,S2,2900,published
+HCBAB8,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,17,CBM6-15,2,HNTT8-6,2,CB6-15,HCBMB5-10,yes,S2,2900,published
+HCBAL6,long,angle cut to length,6063-T5 aluminum alloy,anodize,,CBM6-12,2,HNTT6-6,2,,,no,S2,2900,published
+HCBAL6S,long,angle cut to length,6063-T5 aluminum alloy,anodize,,CBM6-15,2,HNTT8-6,2,,,no,S2,2900,published
+HCBAL8,long,angle cut to length,6063-T5 aluminum alloy,anodize,,CBM6-15,2,HNTT8-6,2,,,no,S2,2900,published
