@@ -1,4 +1,4 @@
-"""MISUMI flat head locating pins, press fit: code parser and dimensions.
+"""MISUMI large flat head locating pins: code parser and dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, pp.1586 and 1587 (file
 2019_US_1586_002). Public catalog pages only; no MISUMI CAD. Sizes are compared in hundredths of a millimeter, as

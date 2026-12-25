@@ -1,4 +1,4 @@
-"""MISUMI flat head locating pins, press fit: the printed tables, the check against what the recipe's commands draw, the two code readers."""
+"""MISUMI large flat head locating pins: the printed tables, the check against what the recipe's commands draw, the two code readers."""
 import csv
 import json
 import math

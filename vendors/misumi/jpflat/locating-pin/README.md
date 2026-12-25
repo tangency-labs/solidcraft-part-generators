@@ -1,4 +1,4 @@
-# MISUMI flat head locating pins, press fit
+# MISUMI large flat head locating pins
 
 `misumi.jpflat.locating-pin` 0.1.0, from the MISUMI FA catalog 2019 US, pp.1586 and 1587. Every data row in `data/` cites it. Not made, endorsed or
 checked by MISUMI.

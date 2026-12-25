@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "jpflat-locating-pin"
-name = "MISUMI flat head locating pins, press fit"
+name = "MISUMI large flat head locating pins"
 license = "CC0-1.0"
 model = "jpflat-locating-pin.sc"
 
