@@ -1,0 +1,31 @@
+key,form,grade,wall,tkc,material,surface,hardness,source,page,status
+WZAB,fixed,standard,std,no,1045 carbon steel or equivalent,black oxide,none printed,S1,2316-2317,published
+WZAM,fixed,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2316-2317,published
+WZAS,fixed,standard,std,no,304 stainless steel,none printed,none printed,S1,2316-2317,published
+WZABH,fixed,standard,std,no,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,S1,2316-2317,published
+WZAMH,fixed,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,S1,2316-2317,published
+WZASH,fixed,standard,std,no,420 stainless steel,none printed,45 to 50 HRC,S1,2316-2317,published
+TWZAB,tconf,standard,std,no,1045 carbon steel or equivalent,black oxide,none printed,S1,2316-2317,published
+TWZAM,tconf,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2316-2317,published
+TWZAS,tconf,standard,std,no,304 stainless steel,none printed,none printed,S1,2316-2317,published
+TWZSB,tconf,precision,std,no,1045 carbon steel or equivalent,black oxide,none printed,S1,2316-2317,published
+TWZSM,tconf,precision,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2316-2317,published
+TWZSS,tconf,precision,std,no,304 stainless steel,none printed,none printed,S1,2316-2317,published
+FWZASS,conf,standard,std,100,1018 carbon steel or equivalent,none printed,none printed,S1,2316-2317,published
+FWZAC,conf,standard,std,100,1045 carbon steel or equivalent,none printed,none printed,S1,2316-2317,published
+FWZAB,conf,standard,std,100,1045 carbon steel or equivalent,black oxide,none printed,S1,2316-2317,published
+FWZAM,conf,standard,std,100,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2316-2317,published
+FWZAA,conf,standard,std,60,2017 aluminum alloy,clear anodize,none printed,S1,2316-2317,published
+FWZAAB,conf,standard,std,no,2017 aluminum alloy,black anodize,none printed,S1,2316-2317,published
+FWZAS,conf,standard,std,60,304 stainless steel,none printed,none printed,S1,2316-2317,published
+FWZACH,conf,standard,std,100,1045 carbon steel or equivalent,none printed,45 to 50 HRC,S1,2316-2317,published
+FWZABH,conf,standard,std,100,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,S1,2316-2317,published
+FWZAMH,conf,standard,std,100,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,S1,2316-2317,published
+FWZASK,conf,standard,o1,100,O1 tool steel,none printed,55 HRC or more,S1,2316-2317,published
+FWZASKB,conf,standard,o1,100,O1 tool steel,black oxide,55 HRC or more,S1,2316-2317,published
+FWZASKM,conf,standard,o1,100,O1 tool steel,electroless nickel plating,55 HRC or more,S1,2316-2317,published
+FWZASH,conf,standard,std,60,420 stainless steel,none printed,45 to 50 HRC,S1,2316-2317,published
+FWZSC,conf,precision,std,no,1045 carbon steel or equivalent,none printed,none printed,S1,2316-2317,published
+FWZSB,conf,precision,std,no,1045 carbon steel or equivalent,black oxide,none printed,S1,2316-2317,published
+FWZSM,conf,precision,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2316-2317,published
+FWZSS,conf,precision,std,no,304 stainless steel,none printed,none printed,S1,2316-2317,published

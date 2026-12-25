@@ -1,0 +1,40 @@
+id = "misumi.wz.counterbored-washer"
+name = "MISUMI counterbored metal washers (WZAB, TWZAB and FWZAB types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WZAS20-12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Counterbored washer", "Metal washer", "WZAB", "TWZAB", "FWZAB"]
+keywords = ["washer", "counterbored washer", "counterbore washer", "spacer", "screw head washer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "counterbored-washer"
+generator  = "wz-counterbored-washer"
+pattern    = '^(?P<type>T?WZ[AS][BMS]H?|FWZ(?:ASS|ASKB|ASKM|ASK|ACH|ABH|AMH|ASH|AAB|A[CBMAS]|S[CBMS]))(?P<rest>[0-9.]+(?:-[0-9.]+){1,2}|-D[0-9.]+-V[0-9.]+-P[0-9.]+-H[0-9.]+-T[0-9.]+(?:-TKC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["WZAS15-10", "TWZAB10-3.5-10", "FWZASS-D25-V12-P6-H5.5-T10.5", "FWZASH-D15-V10.5-P6.5-H12.5-T18.5-TKC"]
+negative_examples = ["WZAB10", "FWS-D20-V10-T5", "WTAB12-6-5"]
+
+[inputs]
+part_type = { choices = ["WZAB", "WZAM", "WZAS", "WZABH", "WZAMH", "WZASH", "TWZAB", "TWZAM", "TWZAS", "TWZSB", "TWZSM", "TWZSS", "FWZASS", "FWZAC", "FWZAB", "FWZAM", "FWZAA", "FWZAAB", "FWZAS", "FWZACH", "FWZABH", "FWZAMH", "FWZASK", "FWZASKB", "FWZASKM", "FWZASH", "FWZSC", "FWZSB", "FWZSM", "FWZSS"] }
+d = { min = 10, max = 100 }
+t = { min = 3, max = 50 }
+
+[guarantee]
+not_guaranteed = [
+  "The two chamfers of the outside edges are printed as a range, C0.2 to 0.5, and are not drawn.",
+  "D (0 / -0.2), V and P (+0.3 / +0.1), H (+-0.1) and T (+-0.1, or +-0.01 for the precision grade and TKC) are drawn at their nominal values.",
+  "The rule under the first table of p.2317 is read as printed, 2 <= T - H <= P x 8; the T configurable types have their own rule, H + 2 <= T <= P x 8.",
+  "The model lies with the counterbore up. The page draws the counterbore on the left face of the side view.",
+  "Hardness, surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check."
+]

@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "wz-counterbored-washer"
+name = "MISUMI counterbored metal washers"
+license = "CC0-1.0"
+model = "wz-counterbored-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WZAB", "WZAM", "WZAS", "WZABH", "WZAMH", "WZASH", "TWZAB", "TWZAM", "TWZAS", "TWZSB", "TWZSM", "TWZSS", "FWZASS", "FWZAC", "FWZAB", "FWZAM", "FWZAA", "FWZAAB", "FWZAS", "FWZACH", "FWZABH", "FWZAMH", "FWZASK", "FWZASKB", "FWZASKM", "FWZASH", "FWZSC", "FWZSB", "FWZSM", "FWZSS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."12"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."14"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."15"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."20"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."30"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."40"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."50"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."60"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"
+
+[rows."configurable"]
+source = "S1"
+page = "2019 US pp.2316-2317"
+status = "needs_review"
+note = "Printed D, V and P (H of the fixed types); T, and every size of the configurable row, come from the code"

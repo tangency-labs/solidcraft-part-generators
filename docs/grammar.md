@@ -1539,3 +1539,17 @@ Refused: any other value, X on a standard type, a missing X on a configurable ty
 
 Refused: any other value (the refusal names the printed list or range), a type in a D whose cell is a dash, MTC on a hollow post or without its size, and
 two alterations in one code. The rubber caps CAP of the same page are not made.
+
+## misumi.wz.counterbored-washer
+
+`{type}{D}-{T}`, `{type}{D}-{H}-{T}` or `{type}-D{D}-V{V}-P{P}-H{H}-T{T}[-TKC]`, for example `WZAS15-10`, `TWZAB10-3.5-10` or `FWZSC-D20-V10-P5-H5.5-T15`.
+Source: MISUMI FA catalog 2019 US, pp.2316-2317.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WZAB, WZAM, WZAS, WZABH, WZAMH, WZASH: D 10 to 60 with two or three T each | p.2316 |
+| type, T configurable | TWZAB, TWZAM, TWZAS, TWZSB, TWZSM, TWZSS: D 10 to 30, H 1 to 18, T 3 to 20, H + 2 <= T <= P x 8 | p.2316 |
+| type, all configurable | FWZASS, FWZAC, FWZAB, FWZAM, FWZAA, FWZAAB, FWZAS, FWZACH, FWZABH, FWZAMH, FWZASK, FWZASKB, FWZASKM, FWZASH, FWZSC, FWZSB, FWZSM, FWZSS | p.2317 |
+| D | 10 to 20 in 0.5 steps, 21 to 100 in 1 mm steps; the FWZS types up to 60 | p.2317 |
+| V, P, H, T | 5 to 90, 3 to 88, 1 to 48, 3 to 50 in 0.5 steps, inside the printed wall conditions | p.2317 |
+| TKC | T +-0.01; the standard FWZA types except FWZAAB, up to D 60 for FWZAA, FWZAS and FWZASH | p.2317 |

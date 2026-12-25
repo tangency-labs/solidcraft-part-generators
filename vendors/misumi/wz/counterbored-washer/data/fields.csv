@@ -1,0 +1,12 @@
+key,items,source,page,status
+fixed-D,10|12|14|15|20|30|40|50|60,S1,2316,published
+tconf-D,10|12|14|15|20|30,S1,2316,published
+tconf-H,1:18:0.5,S1,2316,published
+tconf-T,3:20:0.5,S1,2316,published
+conf-D,10:20:0.5|21:100:1,S1,2317,published
+conf-V,5:90:0.5,S1,2317,published
+conf-P,3:88:0.5,S1,2317,published
+conf-H,1:48:0.5,S1,2317,published
+conf-T,3:50:0.5,S1,2317,published
+walls-std,std1|std2,S1,2317,published
+walls-o1,o11|o12|o13|o14|o15,S1,2317,published

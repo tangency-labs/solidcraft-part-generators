@@ -1,0 +1,8 @@
+key,d_from,d_to,v_gap,p_gap,source,page,status
+std1,10,60,2,2,S1,2317,published
+std2,61,100,4,4,S1,2317,published
+o11,10,10,2,2,S1,2317,published
+o12,10.5,30,4,2,S1,2317,published
+o13,31,60,6,2,S1,2317,published
+o14,61,80,8,4,S1,2317,published
+o15,81,100,10,4,S1,2317,published

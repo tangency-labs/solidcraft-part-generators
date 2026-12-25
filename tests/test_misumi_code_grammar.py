@@ -90,6 +90,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.bltb.spacer-block', 'BLTB438-25', 'BLTB4-38-25'),
                 ('misumi.stn.stand-post', 'STN12100', 'STN12-100'),
                 ('misumi.stn.stand-post', 'STN8-100MTC3', 'STN8-100-MTC3'),
+                ('misumi.wz.counterbored-washer', 'WZAS1510', 'WZAS15-10'),
+                ('misumi.wz.counterbored-washer', 'FWZSC-D20V10-P5-H5.5-T15', 'FWZSC-D20-V10-P5-H5.5-T15'),
 
                 ('misumi.jba.locating-bushing', 'JBA1210', 'JBA12-10'),
                 ('misumi.jba.locating-bushing', 'JBHF12-P6.00L12.0', 'JBHF12-P6.00-L12.0'),
