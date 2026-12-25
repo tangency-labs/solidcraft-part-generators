@@ -3,7 +3,7 @@ name = "MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "RGOC20-535-MC8"
+preview_code = "RGOF13-50-WMC6"
 
 [entry]
 parse  = "catalogue:parse"

@@ -3,7 +3,7 @@ name = "MISUMI hexagonal rods (RDRC, RDRF, RDRS, RDRG, RDRA)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "RDRC19-535-MC8"
+preview_code = "RDRG19-50-WMC8"
 
 [entry]
 parse  = "catalogue:parse"

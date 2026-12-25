@@ -3,7 +3,7 @@ name = "MISUMI rods with selectable or configurable outer diameter (RDOC, RDOS, 
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "RDOC20-535-MC8"
+preview_code = "RDOH12-50-WMC6"
 
 [entry]
 parse  = "catalogue:parse"
