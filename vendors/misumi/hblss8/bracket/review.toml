@@ -1,0 +1,127 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:1d2b7dcecc1da7740808b1452c5572161eceee1311afa07de0ffbd5239998128"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The pages have no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2786: legs 40 and 40 over the outside, width 30 or 70, foot 6 thick, foot hole 30 from the back of the upright, upright hole 20 over the underside, holes 15 from the end and 40 apart. The recipe puts each on that feature, the same in both legs."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2824: 51 is the foot and 40 the upright, both over the outside; 10 runs from the tip of the foot to its hole, so 41 from the back; 22.5 over the underside; 14 is printed for both legs; 10 from the end, 45 apart."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2786: the 6 is printed at the foot only. Recomputed from the vectors: 5.84 against the 40 and 6.15 against the 30 on HBLSS8, 6.00 on HBLSD8; smallest, rounded down, 5.8 and 6. Named under not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2748 and 2787: the wide bore of the horizontal axis opens in the end nearer to the vertical axis, the wide bore of the vertical axis in the top; 20 or 25 runs from the closed end, 15 or 20 from the underside, the walls 5 or 6 are left under each wide bore. The recipe has the same sides."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2749: Z1 (M8, 9/14/9 deep) are the four inner holes, open in the front; Z2 (M6, 6.5/11/6.5 deep) the four outer ones, open in the back. 10 from the end, then 10 + 15 to the inner row; rows 15 from the side, G apart. C1 on the four upright corners."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2788: 140 x 80 x 16, outer row 15 and inner row 50 from the end, rows 20 from the side, 9/14/9 deep at Z1, open in the front."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2788, section Y-Y: Z2 is really not dimensioned and opens in the back. In PDF points 6.53, 10.09 and 5.64, the same as Z1; smallest results 9, 14 and 9. Named under not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2749 and 2788: DC through hole at A/2 and B/2, 10 to 20 in 1 mm steps. DC14.3 and more reaches the front counterbores of HBLPL6-5050, DC19.3 and more their through holes, as not_guaranteed says."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "All masses, screws, nuts, quantities and set codes agree; SEC is printed on 2786 only, for all three brackets. Outside this row: generator.toml line 57 says the screws and nuts of the set codes are named in the properties. The reader always names those of the table (CBM8-15 and HNTT8-8), while 2786 prints SCB8-15 and HNTTSN8-8 for SST, and 2824 prints HCBST8-24 instead of CBM8-25 for SET."
+
+[[row]]
+id = 10
+verdict = "disagree"
+note = "HBLSD8-P: the reason is wrong (sources.toml line 130, data/refused.csv line 2, generator.toml line 56, README.md line 23). The drawing on 2786 is to scale. The 19 and 54 mm come from measuring the upright holes against the back edge, but they are drawn on the inner face, 6 mm nearer; with that they lie at 25.1 and 60.1 (printed 25 and 60) and 20 high. The foot holes, solved from both coordinates, lie 19.8 from the back (printed 20) and at 9.8 and 44.8 along the width from the same end: mirrored to those of the upright, 10 and 45. Their places are not printed, that part is right; refusing is allowed, but not with this reason. HBLPL8-9090 on 2825: refusing is right. The total is printed 140, the row 15 + 15 + 20 + 45 + 20 + 15 + 15 gives 145; also 20 + 45 + 20 gives 85 across the printed 90, which the refusal does not name. The mass 1490 g lies between 140 (about 1471 g) and 145 (about 1528 g) and decides nothing."
+
+[[holes]]
+codes = 'HBLS(S|SB)8(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 2
+source = "S2"
+page = "2786"
+note = "2-dia 9: one through hole in each leg"
+
+[[holes]]
+codes = 'HBLSD8(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 4
+source = "S2"
+page = "2786"
+note = "4-dia 9: two through holes in each leg"
+
+[[holes]]
+codes = 'HBLSS8-45(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S4"
+page = "2824"
+note = "2-dia 9: one through hole in each leg"
+
+[[holes]]
+codes = 'HBLSD8-45(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 4
+source = "S4"
+page = "2824"
+note = "4-dia 9: two through holes in each leg"
+
+[[holes]]
+codes = 'HBLBL6(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S1"
+page = "2748"
+note = "two crossing counterbored screw holes; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HBLBL8(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S2"
+page = "2787"
+note = "two crossing counterbored screw holes; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HBLPL6-(5050|6060)'
+holes = 8
+source = "S1"
+page = "2749"
+note = "4-Z1 counterbored in the front and 4-Z2 counterbored in the back, all through"
+
+[[holes]]
+codes = 'HBLPL6-(5050|6060)-DC\d+'
+holes = 9
+source = "S1"
+page = "2749"
+note = "eight counterbored holes and the added DC through hole"
+
+[[holes]]
+codes = 'HBLPL8-8080'
+holes = 8
+source = "S3"
+page = "2788"
+note = "4-Z1 counterbored in the front and 4-Z2 counterbored in the back, all through"
+
+[[holes]]
+codes = 'HBLPL8-8080-DC\d+'
+holes = 9
+source = "S3"
+page = "2788"
+note = "eight counterbored holes and the added DC through hole"
