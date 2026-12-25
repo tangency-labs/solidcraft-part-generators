@@ -88,6 +88,16 @@ EXPECTED_CLASHES = {
                     "SFMRPL25-300-F13-T13", "PSFMRPL25-100-F30-T8", "SSFMRPL25-20-F30-T15", "NSFMRPL30-972-F14-T14",
                     "SSFMRPL30-300-F15-T10", "NSFMRPL35-100-F45-T23", "SFMRPS20-250-F30", "SFMRPL12-300-F15-T7",
                     "SFMRPL8-100-F8-T10")},
+    **{("misumi.kncl.metal-collar", code, "vendors/misumi/fncl/metal-collar/parametric/fncl-metal-collar"):
+       "FNCLC and FSASC are collar types of the other family and a text field also takes the H, so the template reads "
+       "this code; its reader always refuses it."
+       for code in ("FNCLCH-V10.5-D19.5-L50.5", "FNCLBH-V10.5-D30-L30.5-VKC", "FNCLMH-V2-D4-L50", "FNCLSH-V90-D100-L100", "FNCLCH-V89-D91-L50",
+                    "FSASCH-V14-D16-L49.9")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/ws/idler-shaft/parametric/ws-shaft"):
+       "WS is an idler shaft type and a text field also takes letters, so the template reads this washer code; its "
+       "reader always refuses it."
+       for code in ("WSRB14-2.5", "WSRM14-4", "WSRS14-5", "WSRB16-3", "WSRM16-4", "WSRS16-5", "WSRB20-3.5", "WSRM20-4", "WSRS20-5", "WSRB25-5",
+                    "WSRM25-6", "WSRS30-6", "WSRB30-8", "WSRM16-3", "WSRB25-6", "WSRM30-8", "WSRM14-2.5")},
 }
 
 
