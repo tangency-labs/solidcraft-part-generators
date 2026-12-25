@@ -16,4 +16,5 @@ PASS      D outside                                            spec       1.4  g
 PASS      volume from the printed letters                      spec     107.8  got   107.7566  +-0.0107757 [S1 2019 US p.2493] mm3
 GAP       deburred ends                                        spec not checked  got          -           [S1 2019 US p.2493] no size printed; drawn sharp
 GAP       material, hardness, surface treatment and roughness  spec not checked  got          -           [S1 2019 US p.2493] stated on the page, not geometry
-15/15 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                 spec         0  got          -           [S1 p.2493] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

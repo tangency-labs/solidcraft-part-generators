@@ -20,4 +20,5 @@ PASS      taper on the left end, degrees a side                spec        15  g
 PASS      volume from the printed letters                      spec      2945  got  2944.7264  +-0.294473 [S1 2019 US p.2493] mm3
 GAP       deburred ends                                        spec not checked  got          -           [S1 2019 US p.2493] no size printed; drawn sharp
 GAP       material, hardness, surface treatment and roughness  spec not checked  got          -           [S1 2019 US p.2493] stated on the page, not geometry
-19/19 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                 spec         0  got          -           [S1 p.2493] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 3 declared gaps (GAP rows: shown, not counted)

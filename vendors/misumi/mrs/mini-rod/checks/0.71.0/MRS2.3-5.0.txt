@@ -16,4 +16,5 @@ PASS      D outside                                            spec       2.3  g
 PASS      volume from the printed letters                      spec     20.77  got    20.7738  +-0.00207738 [S1 2019 US p.2493] mm3
 GAP       deburred ends                                        spec not checked  got          -           [S1 2019 US p.2493] no size printed; drawn sharp
 GAP       material, hardness, surface treatment and roughness  spec not checked  got          -           [S1 2019 US p.2493] stated on the page, not geometry
-15/15 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.2493] solid rod: no hole in the drawing, the end view or the Point Taper figure; the application example shows a holder, not the rod
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)
