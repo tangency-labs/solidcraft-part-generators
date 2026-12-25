@@ -167,7 +167,7 @@ def drawn_prefixes(generator, prefixes):
         # HBLSD8-P, HBLPL8-9090 and the plates without an extrusion number are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
-    if generator.id == 'misumi.hftank.anchor-stand':
+    if generator.id in ('misumi.hftank.anchor-stand', 'misumi.hflank.anchor-stand'):
         # The stands without an extrusion number are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)
 

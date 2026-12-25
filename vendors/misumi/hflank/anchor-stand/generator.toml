@@ -1,0 +1,37 @@
+id = "misumi.hflank.anchor-stand"
+name = "MISUMI L-shaped anchor stands for aluminum extrusions (HFLANK, HFLANB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFLANK6-3060"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Anchor stand, L-shaped", "HFLANK", "HFLANB", "HFLANK6-3030", "HFLANK6-3060", "HFLANK8-4040", "HFLANK8-4080", "HFLANB6-3030", "HFLANB6-3060", "HFLANB8-4040", "HFLANB8-4080"]
+keywords = ["anchor stand", "floor anchor", "floor bracket", "aluminum frame", "extrusion foot", "long angle bracket", "30 series", "40 series"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stand"
+generator  = "hflank-stand"
+pattern    = '^HFLAN[KB](?:6-30[36]0|8-40[48]0)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HFLANK6-3030", "HFLANB8-4080-SET"]
+negative_examples = ["HFLANK6", "HFLANK6-4040", "HFLANK6-3030-SST"]
+
+[inputs]
+part_type = { choices = ["HFLANK6-3030", "HFLANK6-3060", "HFLANK8-4040", "HFLANK8-4080", "HFLANB6-3030", "HFLANB6-3060", "HFLANB8-4040", "HFLANB8-4080"] }
+
+[guarantee]
+not_guaranteed = [
+  "The corner is sharp inside and outside, as drawn. The photograph shows a bent plate, and the page prints no bend radius.",
+  "The slots of the 3060 and 4080 stands are placed evenly about the center line, as drawn; the page prints their pitch but not their distance from the side.",
+  "Mass is printed but never checked: the page gives no density. The printed masses fit steel without the hole and the slots.",
+  "The screws and nuts of -SET are named in the properties and are not modeled. Material and surface treatment are stated as printed and are not checked."
+]

@@ -1622,3 +1622,15 @@ HFTANK6, HFTANK8, HFTANM6 and HFTANM8 without a printed extrusion number are ref
 | D | 6, 8 or 10 on No. 5; 8, 10 or 12 on No. 6 | part tables |
 
 LCSB5 and LCSB6 are refused with the present name, LCSBN5 and LCSBN6.
+
+## misumi.hflank.anchor-stand
+
+`{type}[-SET]`, for example `HFLANK6-3030-SET`. Source: MISUMI FA catalog 2019 US, p.2933.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, trivalent chromate | HFLANK6-3030, HFLANK6-3060, HFLANK8-4040, HFLANK8-4080 | part table |
+| type, black oxide | HFLANB6-3030, HFLANB6-3060, HFLANB8-4040, HFLANB8-4080 | part table |
+| SET | the screws and nuts come with the stand | alteration table |
+
+HFLANK6, HFLANK8, HFLANB6 and HFLANB8 without a printed extrusion number are refused.
