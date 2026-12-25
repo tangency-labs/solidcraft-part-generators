@@ -1,0 +1,56 @@
+== R25-25S4-FSH-1700-1800-0.008
+PASS      closed bodies                                                                    spec Nut, Screw  got Nut, Screw           [S1 p.86]
+PASS      L: nut length, end face to end face                                              spec        67  got    67.0000  +-0.002  [S1 p.86]
+PASS      F: flange diameter                                                               spec        74  got    74.0000  +-0.002  [S1 p.86] on the two round sides of the flange
+PASS      F: flange, from the axis up to the rim                                           spec        37  got    37.0000  +-0.002  [S1 p.86]
+PASS      F: flange, from the axis down to the rim                                         spec        37  got    37.0000  +-0.002  [S1 p.86]
+PASS      T: flange thickness                                                              spec        12  got    12.0000  +-0.002  [S1 p.86]
+PASS      S: right side of the flange to the right end of the nut                          spec      39.5  got    39.5000  +-0.002  [S1 p.86]
+PASS      left end of the nut to the flange, printed L - T - S                             spec      15.5  got    15.5000  +-0.002  [S1 p.86]
+PASS      D: nut diameter g6 at the right end of the nut                                   spec        47  got    47.0000  +-0.002  [S1 p.86] nominal
+PASS      D: nut diameter g6 at the right side of the flange                               spec        47  got    47.0000  +-0.002  [S1 p.86] nominal
+PASS      D: nut diameter at the left end of the nut                                       spec        47  got    47.0000  +-0.002  [S1 p.86] printed without a fit; nominal
+PASS      D: nut diameter at the left side of the flange                                   spec        47  got    47.0000  +-0.002  [S1 p.86] nominal
+PASS      steps along the outside of the nut                                               spec         4  got          4           [S1 p.86] nut ends and flange sides
+PASS      H: width over the flats of the flange                                            spec        56  got    56.0000  +-0.002  [S1 p.86]
+PASS      H: flats of the flange at equal distances from the axis                          spec        28  got    28.0000  +-0.002  [S1 p.86]
+PASS      flats of the flange, facing +Y and -Y                                            spec         2  got          2           [S1 p.86] a quarter turn from the oil hole
+PASS      other flat faces along the axis                                                  spec         1  got          1           [S1 p.86] the floor of the oil hole
+PASS      bolt hole 30 degrees from the oil hole: X, on the hole circle E                  spec       6.6  got     6.6000  +-0.002  [S1 p.86]
+PASS      bolt hole 30 degrees from the oil hole: X opens in the left face of the flange   spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 30 degrees from the oil hole: X goes through the flange                spec         0  got    -0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 150 degrees from the oil hole: X, on the hole circle E                 spec       6.6  got     6.6000  +-0.002  [S1 p.86]
+PASS      bolt hole 150 degrees from the oil hole: X opens in the left face of the flange  spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 150 degrees from the oil hole: X goes through the flange               spec         0  got    -0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 210 degrees from the oil hole: X, on the hole circle E                 spec       6.6  got     6.6000  +-0.002  [S1 p.86]
+PASS      bolt hole 210 degrees from the oil hole: X opens in the left face of the flange  spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 210 degrees from the oil hole: X goes through the flange               spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 330 degrees from the oil hole: X, on the hole circle E                 spec       6.6  got     6.6000  +-0.002  [S1 p.86]
+PASS      bolt hole 330 degrees from the oil hole: X opens in the left face of the flange  spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      bolt hole 330 degrees from the oil hole: X goes through the flange               spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      cylinders along X off the axis in the nut                                        spec         4  got          4           [S1 p.86] no counterbore is printed
+PASS      threads in the part                                                              spec         1  got          1           [S1 p.86] tapped, the bore is the thread less its printed pitch
+PASS      bores along Z                                                                    spec         1  got          1           [S1 p.86] the oil hole in the rim of the flange
+PASS      oil hole in the middle between two bolt holes                                    spec         0  got    -0.0000  +-0.002  [S1 p.86]
+PASS      oil hole enters the round rim of the flange from +Z                              spec       yes  got        yes           [S1 p.86]
+PASS      oil hole lies inside the flange                                                  spec       yes  got        yes           [S1 p.86]
+PASS      oil hole thread                                                                  spec        M6  got         M6           [S1 p.86] M6x1
+GAP       oil hole from the left face of the flange                                        spec       5.6  got     5.6000           [S1 p.86] DECLARED GAP: scaled from the drawing; not a printed dimension
+GAP       oil hole depth from the top of the rim                                           spec       5.8  got     5.8000           [S1 p.86] DECLARED GAP: scaled from the drawing; not a printed dimension
+GAP       oil hole bore                                                                    spec         5  got     5.0000           [S1 p.86] DECLARED GAP: tapped, the bore is the thread less its printed pitch
+GAP       nut bore                                                                         spec        25  got    25.0000           [S1 p.86] DECLARED GAP: not printed; drawn at the nominal diameter of the shaft
+GAP       M: heads of the end cap screws beyond both ends                                  spec         3  got          -           [S1 p.86] drawn without a diameter; left out
+PASS      left end of the shaft at x = 0                                                   spec         0  got     0.0000  +-0.002  [S1 p.86]
+PASS      total length of the shaft, from the code                                         spec      1800  got  1800.0000  +-0.002  [S1 p.86]
+PASS      circles along the shaft, places                                                  spec         2  got          2           [S1 p.86] a plain cylinder; no journal is printed
+PASS      nominal diameter at the left end                                                 spec        25  got    25.0000  +-0.002  [S1 p.86] the ball groove is left out
+PASS      nominal diameter at the right end                                                spec        25  got    25.0000  +-0.002  [S1 p.86] the ball groove is left out
+PASS      cylinders off the axis in the shaft                                              spec         0  got          0           [S1 p.86]
+PASS      volume of the plain shaft                                                        spec 8.836e+05  got 883572.9338  +-8.83573 [S1 p.86] mm3
+PASS      nut inside the length of the shaft                                               spec       yes  got        yes           [S1 p.86]
+GAP       nut in the middle of the shaft                                                   spec         0  got    -0.0000           [-] DECLARED GAP: a chosen place; not a catalog dimension
+GAP       thread length and accuracy                                                       spec 1700, 0.008  got          -           [S1 p.39] stated on the part, not drawn
+GAP       undercut beside the flange, edge chamfers, joints of the end caps                spec drawn without a size  got          -           [S1 p.86] left out
+GAP       ball groove, balls and ball return                                               spec appearance  got          -           [S1 p.86] left out; screw and nut meet in a plain cylinder
+PASS      number of holes, counted on the page                                             spec         6  got          6           [S1 p.86] End view: 4 through bolt holes and 1 oil hole in the rim; and the bore of the nut, on the shaft or empty. The screws in both end caps are drawn without a hole size and are left out of the count.
+45/45 passed, 9 declared gaps (GAP rows: shown, not counted)

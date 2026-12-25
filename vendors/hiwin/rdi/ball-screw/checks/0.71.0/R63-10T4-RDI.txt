@@ -1,0 +1,35 @@
+== R63-10T4-RDI
+PASS      closed bodies                                   spec       Nut  got        Nut           [S1 p.75]
+PASS      L: length of the double nut                     spec       160  got   160.0000  +-0.002  [S1 p.75] printed +-1.5
+PASS      D: nut diameter g6 at the left end              spec        88  got    88.0000  +-0.002  [S1 p.75] nominal
+PASS      D: nut diameter g6 at the right end             spec        88  got    88.0000  +-0.002  [S1 p.75] nominal
+PASS      D: nut diameter across Y                        spec        88  got    88.0000  +-0.002  [S1 p.75]
+PASS      places of circles along the nut                 spec         2  got          2           [S1 p.75] no flange and no step
+PASS      round ends of the keyways                       spec         4  got          4           [S1 p.75] the drawing closes both keyways at both ends
+PASS      K: left keyway, length over the round ends      spec        32  got    32.0000  +-0.002  [S1 p.75]
+PASS      W: left keyway, width at its left round end     spec         8  got     8.0000  +-0.002  [S1 p.75] nominal, printed P9
+PASS      left keyway on the middle plane, left end       spec         0  got    -0.0000  +-0.002  [S1 p.75]
+PASS      W: left keyway, width at its right round end    spec         8  got     8.0000  +-0.002  [S1 p.75] nominal, printed P9
+PASS      left keyway on the middle plane, right end      spec         0  got     0.0000  +-0.002  [S1 p.75]
+PASS      left keyway lies in the left half of the nut    spec       yes  got        yes           [S1 p.75] one keyway in each of the two nuts
+PASS      left keyway opens on the +Z side                spec       yes  got        yes           [S1 p.75]
+PASS      H: left keyway, depth from the outer surface    spec         4  got     4.0000  +-0.002  [S1 p.75]
+GAP       left end face to the left keyway                spec        16  got    16.0000           [S1 p.75] DECLARED GAP: scaled from the drawing; not a printed dimension
+PASS      K: right keyway, length over the round ends     spec        32  got    32.0000  +-0.002  [S1 p.75]
+PASS      W: right keyway, width at its left round end    spec         8  got     8.0000  +-0.002  [S1 p.75] nominal, printed P9
+PASS      right keyway on the middle plane, left end      spec         0  got     0.0000  +-0.002  [S1 p.75]
+PASS      W: right keyway, width at its right round end   spec         8  got     8.0000  +-0.002  [S1 p.75] nominal, printed P9
+PASS      right keyway on the middle plane, right end     spec         0  got    -0.0000  +-0.002  [S1 p.75]
+PASS      right keyway lies in the right half of the nut  spec       yes  got        yes           [S1 p.75] one keyway in each of the two nuts
+PASS      right keyway opens on the +Z side               spec       yes  got        yes           [S1 p.75]
+PASS      H: right keyway, depth from the outer surface   spec         4  got     4.0000  +-0.002  [S1 p.75]
+GAP       right end face to the right keyway              spec        16  got    16.0000           [S1 p.75] DECLARED GAP: scaled from the drawing; not a printed dimension
+PASS      cylinders along X off the axis in the nut       spec         0  got          0           [S1 p.75] no bolt hole
+PASS      threads in the part                             spec         0  got          0           [S1 p.75] no oil hole is drawn
+GAP       nut bore                                        spec        63  got    63.0000           [S1 p.75] DECLARED GAP: not printed; drawn at the nominal diameter of the shaft
+GAP       edge chamfers and wiper recesses                spec drawn without a size  got          -           [S1 p.75] left out
+GAP       ball groove, balls and ball return              spec appearance  got          -           [S1 p.75] left out; screw and nut meet in a plain cylinder
+GAP       smallest nut diameter available                 spec        82  got          -           [S1 p.75] the larger printed diameter is drawn
+GAP       groove between the two nuts                     spec drawn without a size  got          -           [S1 p.75] left out: one body
+PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.74-75] End view: only the bore of the nut, on the shaft or empty. The two keyways are not holes.
+26/26 passed, 7 declared gaps (GAP rows: shown, not counted)

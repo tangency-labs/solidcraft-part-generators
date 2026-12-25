@@ -1,0 +1,71 @@
+== R10-2T3-FSI-150-208-0.008
+PASS      closed bodies                                                  spec Nut, Screw  got Nut, Screw           [S1 p.92]
+PASS      left end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 p.92]
+PASS      L3: end face to end face                                       spec       208  got   208.0000  +-0.002  [S1 p.92]
+PASS      circles along the screw, places                                spec        11  got         11           [S1 p.92] left end, thread step, collar face, collar chamfer, flats, collar end, ball thread, shoulder, groove near, groove far, right end
+PASS      left journal, end face to the thread step                      spec        10  got    10.0000  +-0.002  [S1 p.92]
+PASS      bearing seat with the fine thread, step to the collar          spec        27  got    27.0000  +-0.002  [S1 p.92]
+PASS      collar length                                                  spec         8  got     8.0000  +-0.002  [S1 p.92]
+PASS      flats of the collar, length back from its right face           spec         4  got     4.0000  +-0.002  [S1 p.92]
+PASS      L2: collar face to the right shoulder                          spec       162  got   162.0000  +-0.002  [S1 p.92]
+PASS      collar face to the start of the ball thread                    spec        12  got    12.0000  +-0.002  [S1 p.92] printed in parentheses
+PASS      L1: ball thread, start to the right shoulder                   spec       150  got   150.0000  +-0.002  [S1 p.92]
+PASS      right journal, shoulder to the end face                        spec         9  got     9.0000  +-0.002  [S1 p.92]
+PASS      ring groove, shoulder to its far wall                          spec       6.8  got     6.8000  +-0.002  [S1 p.92] printed +0.1/0
+PASS      ring groove width, inside that length                          spec       0.8  got     0.8000  +-0.002  [S1 p.92] nominal
+PASS      left journal diameter at the end face, less its chamfer        spec         6  got     6.0000  +-0.002  [S1 p.92] nominal
+PASS      left journal diameter at the thread step                       spec         6  got     6.0000  +-0.002  [S1 p.92] nominal
+PASS      fine thread outer diameter                                     spec         8  got     8.0000  +-0.002  [S1 p.92]
+PASS      bearing seat diameter at the collar                            spec         8  got     8.0000  +-0.002  [S1 p.92] nominal
+PASS      collar diameter                                                spec      11.5  got    11.5000  +-0.002  [S1 p.92]
+PASS      shaft diameter right of the collar                             spec         8  got     8.0000  +-0.002  [S1 p.92]
+PASS      ball thread outer diameter at its start                        spec        10  got    10.0000  +-0.002  [S1 p.92] a plain cylinder; the groove is left out
+PASS      ball thread outer diameter at the right shoulder               spec        10  got    10.0000  +-0.002  [S1 p.92]
+PASS      right journal diameter at the shoulder                         spec         6  got     6.0000  +-0.002  [S1 p.92] nominal
+PASS      ring groove floor at its near wall                             spec       5.7  got     5.7000  +-0.002  [S1 p.92]
+PASS      right journal diameter at the near wall of the groove          spec         6  got     6.0000  +-0.002  [S1 p.92]
+PASS      ring groove floor at its far wall                              spec       5.7  got     5.7000  +-0.002  [S1 p.92]
+PASS      right journal diameter at the far wall of the groove           spec         6  got     6.0000  +-0.002  [S1 p.92]
+PASS      right journal diameter at the end face                         spec         6  got     6.0000  +-0.002  [S1 p.92]
+PASS      chamfer, left face of the collar, along the axis               spec       0.2  got     0.2000  +-0.002  [S1 p.92]
+PASS      chamfer, left face of the collar, across                       spec       0.2  got     0.2000  +-0.002  [S1 p.92]
+PASS      flats of the collar, facing +Y and -Y                          spec         2  got          2           [S1 p.92] the section shows two
+PASS      other flat faces along the axis                                spec         0  got          0           [S1 p.92]
+PASS      width across the flats of the collar                           spec        10  got    10.0000  +-0.002  [S1 p.92] nominal
+PASS      flats of the collar at equal distances from the axis           spec         5  got     5.0000  +-0.002  [S1 p.92]
+PASS      cylinders off the axis in the screw                            spec         0  got          0           [S1 p.92] no keyway
+PASS      volume of the screw's nominal shape                            spec 1.468e+04  got 14681.4169  +-0.146814 [S1 p.92] derived from the printed values; mm3
+PASS      threads, from the left                                         spec      M8x1  got       M8x1           [S1 p.92]
+PASS      fine thread, step to its right end                             spec         9  got     9.0000  +-0.01   [S1 p.92]
+PASS      fine thread starts at its chamfer or at the step               spec         0  got     0.0000  +-0.01   [S1 p.92]
+PASS      nut length, flange face to barrel end                          spec        28  got    28.0000  +-0.002  [S1 p.92]
+PASS      flange at the left face of the nut                             spec        35  got    35.0000  +-0.002  [S1 p.92] the flange is on the collar side
+PASS      barrel diameter at the right face of the nut                   spec        18  got    18.0000  +-0.002  [S1 p.92] nominal
+PASS      flange thickness                                               spec         5  got     5.0000  +-0.002  [S1 p.92]
+PASS      flange diameter (Z)                                            spec        35  got    35.0000  +-0.002  [S1 p.92]
+PASS      flange width over the flats (Y)                                spec        22  got    22.0000  +-0.002  [S1 p.92]
+PASS      flats of the flange at equal distances from the axis           spec        11  got    11.0000  +-0.002  [S1 p.92]
+PASS      flats of the flange, facing +Y and -Y                          spec         2  got          2           [S1 p.92]
+PASS      bolt hole at y +6.75, z +11.69: diameter                       spec       4.5  got     4.5000  +-0.002  [S1 p.92] 30 degrees from the vertical axis, on the hole circle
+PASS      bolt hole at y +6.75, z +11.69: opens in the left flange face  spec         0  got     0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y +6.75, z +11.69: goes through the flange        spec         0  got    -0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y +6.75, z -11.69: diameter                       spec       4.5  got     4.5000  +-0.002  [S1 p.92] 30 degrees from the vertical axis, on the hole circle
+PASS      bolt hole at y +6.75, z -11.69: opens in the left flange face  spec         0  got     0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y +6.75, z -11.69: goes through the flange        spec         0  got    -0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y -6.75, z +11.69: diameter                       spec       4.5  got     4.5000  +-0.002  [S1 p.92] 30 degrees from the vertical axis, on the hole circle
+PASS      bolt hole at y -6.75, z +11.69: opens in the left flange face  spec         0  got     0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y -6.75, z +11.69: goes through the flange        spec         0  got    -0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y -6.75, z -11.69: diameter                       spec       4.5  got     4.5000  +-0.002  [S1 p.92] 30 degrees from the vertical axis, on the hole circle
+PASS      bolt hole at y -6.75, z -11.69: opens in the left flange face  spec         0  got     0.0000  +-0.002  [S1 p.92]
+PASS      bolt hole at y -6.75, z -11.69: goes through the flange        spec         0  got    -0.0000  +-0.002  [S1 p.92]
+PASS      cylinders along X off the axis in the nut                      spec         4  got          4           [S1 p.92]
+GAP       nut bore                                                       spec        10  got    10.0000           [S1 p.92] DECLARED GAP: not printed; drawn at the outer diameter of the shaft
+PASS      nut on the ball thread                                         spec       yes  got        yes           [S1 p.92]
+GAP       nut in the middle of the ball thread                           spec         0  got    -0.0000           [-] DECLARED GAP: a chosen place; not a catalog dimension
+PASS      threads in the part                                            spec         1  got          1           [S1 p.92] no oil hole is drawn
+GAP       ball groove, balls and ball return                             spec appearance  got          -           [S1 p.92] left out; screw and nut meet in a plain cylinder
+GAP       neck behind the flange, chamfers without a size, wipers        spec drawn without a size  got          -           [S1 p.92] left out
+GAP       corner radii at the steps                                      spec R0.4, and R0.2 or less  got          -           [S1 p.92] drawn sharp
+GAP       printed limits                                                 spec h, g and thread limits  got          -           [S1 p.92] every size is nominal
+PASS      number of holes, counted on the page                           spec         5  got          5           [S1 p.89-97] D-D view: 4 through bolt holes; and the bore of the nut, on the shaft. No hole is drawn in the ends of the shaft.
+63/63 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,64 @@
+== R70-10B2-FSW-109-146-0.018
+PASS      closed bodies                                                                             spec Nut, Screw  got Nut, Screw           [S1 p.60]
+PASS      L: nut length, flange face to barrel end                                                  spec       109  got   109.0000  +-0.002  [S1 p.60]
+PASS      F: flange diameter at the left face of the nut                                            spec       170  got   170.0000  +-0.002  [S1 p.60] the flange is on the left end of the nut
+PASS      T: flange thickness, left face to the barrel side                                         spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      F: flange, from the axis down to the rim                                                  spec        85  got    85.0000  +-0.002  [S1 p.60]
+PASS      D: fit diameter g6 next to the flange                                                     spec       124  got   124.0000  +-0.002  [S1 p.60] nominal
+PASS      S: fit length, barrel side of the flange to the step                                      spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      barrel diameter at the right end of the nut                                               spec       yes  got        yes           [S1 p.60] printed D -0.1/-0.3
+PASS      steps along the outside of the nut                                                        spec         4  got          4           [S1 p.60] flange faces, end of S, barrel end
+PASS      bolt hole 30 degrees from the oil hole: X, on the hole circle E                           spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 30 degrees from the oil hole: X opens on the barrel side of the flange          spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 30 degrees from the oil hole: Y counterbore                                     spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 30 degrees from the oil hole: Y opens in the flange face away from the barrel   spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 30 degrees from the oil hole: Z counterbore depth from that face                spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 90 degrees from the oil hole: X, on the hole circle E                           spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 90 degrees from the oil hole: X opens on the barrel side of the flange          spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 90 degrees from the oil hole: Y counterbore                                     spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 90 degrees from the oil hole: Y opens in the flange face away from the barrel   spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 90 degrees from the oil hole: Z counterbore depth from that face                spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 150 degrees from the oil hole: X, on the hole circle E                          spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 150 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 150 degrees from the oil hole: Y counterbore                                    spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 150 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 150 degrees from the oil hole: Z counterbore depth from that face               spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 210 degrees from the oil hole: X, on the hole circle E                          spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 210 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got    -0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 210 degrees from the oil hole: Y counterbore                                    spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 210 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 210 degrees from the oil hole: Z counterbore depth from that face               spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 270 degrees from the oil hole: X, on the hole circle E                          spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 270 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got    -0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 270 degrees from the oil hole: Y counterbore                                    spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 270 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 270 degrees from the oil hole: Z counterbore depth from that face               spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 330 degrees from the oil hole: X, on the hole circle E                          spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 330 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 330 degrees from the oil hole: Y counterbore                                    spec        20  got    20.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 330 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      bolt hole 330 degrees from the oil hole: Z counterbore depth from that face               spec        13  got    13.0000  +-0.002  [S1 p.60]
+PASS      cylinders along X off the axis in the nut                                                 spec        12  got         12           [S1 p.60]
+PASS      threads in the part                                                                       spec         0  got          0           [S1 p.60] taper pipe thread drawn as a plain bore of its usual minor diameter; not from the page
+PASS      bores along Z                                                                             spec         1  got          1           [S1 p.60] the oil hole in the rim of the flange
+PASS      oil hole in the middle between two bolt holes                                             spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      oil hole enters the rim of the flange from +Z                                             spec       yes  got        yes           [S1 p.60]
+PASS      oil hole lies inside the flange                                                           spec       yes  got        yes           [S1 p.60]
+GAP       oil hole from the flange face                                                             spec       9.9  got     9.9000           [S1 p.60] DECLARED GAP: scaled from the drawing; not a printed dimension
+GAP       oil hole depth from the top of the rim                                                    spec      17.7  got    17.7000           [S1 p.60] DECLARED GAP: scaled from the drawing; not a printed dimension
+GAP       oil hole bore                                                                             spec     8.566  got     8.5660           [S1 p.60] DECLARED GAP: taper pipe thread drawn as a plain bore of its usual minor diameter; not from the page
+GAP       nut bore                                                                                  spec        70  got    70.0000           [S1 p.60] DECLARED GAP: not printed; drawn at the nominal diameter of the shaft
+PASS      left end of the shaft at x = 0                                                            spec         0  got     0.0000  +-0.002  [S1 p.60]
+PASS      total length of the shaft, from the code                                                  spec       146  got   146.0000  +-0.002  [S1 p.60]
+PASS      circles along the shaft, places                                                           spec         2  got          2           [S1 p.60] a plain cylinder; no journal is printed
+PASS      nominal diameter at the left end                                                          spec        70  got    70.0000  +-0.002  [S1 p.60] the ball groove is left out
+PASS      nominal diameter at the right end                                                         spec        70  got    70.0000  +-0.002  [S1 p.60] the ball groove is left out
+PASS      cylinders off the axis in the shaft                                                       spec         0  got          0           [S1 p.60]
+PASS      volume of the plain shaft                                                                 spec 5.619e+05  got 561873.8461  +-5.61874 [S1 p.60] mm3
+PASS      nut inside the length of the shaft                                                        spec       yes  got        yes           [S1 p.60]
+GAP       nut in the middle of the shaft                                                            spec         0  got     0.0000           [-] DECLARED GAP: a chosen place; not a catalog dimension
+GAP       thread length and accuracy                                                                spec 109, 0.018  got          -           [S1 p.39] stated on the part, not drawn
+GAP       neck behind the flange, edge chamfers, wiper recesses                                     spec drawn without a size  got          -           [S1 p.60] left out
+GAP       ball groove, balls and ball return                                                        spec appearance  got          -           [S1 p.60] left out; screw and nut meet in a plain cylinder
+GAP       flat of the barrel with the return tubes and their cover                                  spec drawn without a size  got          -           [S1 p.60] left out: the barrel is round
+53/53 passed, 9 declared gaps (GAP rows: shown, not counted)

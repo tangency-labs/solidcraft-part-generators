@@ -1,0 +1,25 @@
+R32-7T4-FDI	R32-7T4-FDI: model 32-7T4 is not in the FDI table (HIWIN S99TE22-2009 p.72-73); offered for diameter 32: 32-2.5T6, 32-5T3, 32-5T4, 32-5T6, 32-5.08T4, 32-6T3, 32-6T4, 32-6T6, 32-8T3, 32-8T4, 32-10T3, 32-10T4
+R40-10X9-FDI	R40-10X9-FDI: model 40-10X9 is not in the FDI table (HIWIN S99TE22-2009 p.72-73); offered for diameter 40: 40-5T4, 40-5T6, 40-6T4, 40-6T6, 40-8T4, 40-8T6, 40-10T3, 40-10T4, 40-10T5, 40-12T3, 40-12T4
+R32-10T4-FDI-1000	R32-10T4-FDI-1000: after FDI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FDI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-800-1000	R32-10T4-FDI-800-1000: after FDI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FDI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-800-1000-0.018-X	R32-10T4-FDI-800-1000-0.018-X: after FDI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FDI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-800.5-1000-0.018	R32-10T4-FDI-800.5-1000-0.018: thread length 800.5 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-800-0-0.018	R32-10T4-FDI-800-0-0.018: total length 0 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-800-1000-0.050	R32-10T4-FDI-800-1000-0.050: accuracy 0.050 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FDI-800-1000-0.01	R32-10T4-FDI-800-1000-0.01: accuracy 0.01 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FDI-800-1000-C5	R32-10T4-FDI-800-1000-C5: accuracy C5 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FDI-1001-1000-0.018	R32-10T4-FDI-1001-1000-0.018: thread length 1001 mm is longer than total length 1000 mm (HIWIN S99TE22-2009 p.39)
+R32-10T4-FDI-154-1000-0.018	R32-10T4-FDI-154-1000-0.018: thread length 154 mm is shorter than the nut, 155 mm (HIWIN S99TE22-2009 p.72)
+R32-10T4-FDI-800-1201-0.0035	R32-10T4-FDI-800-1201-0.0035: total length 1201 mm is above 1200 mm, the longest shaft of diameter 32 at 0.0035, grade C0 (HIWIN S99TE22-2009 p.36)
+R32-10T4-FDI-800-3001-0.018	R32-10T4-FDI-800-3001-0.018: total length 3001 mm is above 3000 mm, the longest shaft of diameter 32 at 0.018, grade C5 (HIWIN S99TE22-2009 p.36)
+R32-10T4-FDI-800-1000-0.018-D	R32-10T4-FDI-800-1000-0.018-D: D, biaxial movement, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-M	R32-10T4-FDI-800-1000-0.018-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-H	R32-10T4-FDI-800-1000-0.018-H: H, hollow shaft, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-L	R32-10T4-FDI-800-1000-0.018-L: L, heavy load type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-DIN	R32-10T4-FDI-800-1000-0.018-DIN: DIN, DIN 69051 type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-E2	R32-10T4-FDI-800-1000-0.018-E2: E2, self-lubrication, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-R1	R32-10T4-FDI-800-1000-0.018-R1: R1, rotating nut, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-C1	R32-10T4-FDI-800-1000-0.018-C1: C1, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-C2	R32-10T4-FDI-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-800-1000-0.018-Q1	R32-10T4-FDI-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
+R32-10T4-FDI-M	R32-10T4-FDI-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI
