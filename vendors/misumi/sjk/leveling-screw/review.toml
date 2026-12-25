@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
-sources_hash = "sha256:f0477383590bd30a43082d916528d0f04dfc6f046260466ebe1f4aad9b0d7239"
-method = "The page was read first and typed into tables of my own, before the generator was opened. Then every value of data/, the design tables and the recipe rows was compared with that reading by a script (476 comparisons, no difference), and 3267 combinations of type, size and length were compared with the printed ones. Each letter was followed from the drawing to the feature in the recipe that uses it, with its end and side. The scaled sizes were measured again from the lines of the page's vector drawing. Holes were counted from the page. The code readers were read, not run. Not done: no SolidCraft build, no measured part, no test or repository gate was run; the generator is unbuilt and unproven, and no person has checked it."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:264ee7e8db07b53eb9c07c40145b17c19810e0180f1b211a9c53271cb2ad9e8c"
+method = "The page was read first and typed into tables of my own, before the generator was opened. Then every value of data/, the design tables and the recipe rows was compared with that reading by a script (476 comparisons, no difference), and 3267 combinations of type, size and length were compared with the printed ones. Each letter was followed from the drawing to the feature in the recipe that uses it, with its end and side. The scaled sizes were measured again from the lines of the page's vector drawing. Holes were counted from the page. The code readers were read, not run. Not done: no SolidCraft build, no measured part, no test or repository gate was run; the generator is unbuilt and unproven, and no person has checked it. Later pass: rows 4 to 6 measured again in the vector drawing of 1714 after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -23,18 +23,18 @@ note = "1714: head 10, nut S+10, six holes of 5.8, one in each flat of the head,
 
 [[row]]
 id = 4
-verdict = "disagree"
-note = "1714: drawn, not printed; 5 is not the smallest result. The center lies 6.75 pt below the top face. Against the printed 10, S+10 and (C), 1.35 pt per mm, that is 5.0. The printed diameter 5.8 of the hole itself stands in the same figure and is drawn 8.10 pt: against it the result is 4.83, rounded down 4.8. data/drawing.csv line 5 says the printed sizes give the same scale and does not name the 5.8. Either use 4.8 or name why the 5.8 is left out."
+verdict = "corrected"
+note = "1714: drawn, not printed. The center lies 6.75 pt below the top face. Against the printed 10 (13.50 pt) that is 5.0, against the printed 5.8 of the hole itself (8.10 pt) it is 4.83. The smallest result, rounded down, is 4.8, and the generator has 4.8 now."
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "1714: S+10 is right only for the drawn stroke 10 against the printed 10, S+10 and L (27.00 pt, 20.0 mm). For strokes 20 and 30 the smallest result against the printed 10 is 20 mm, but data/drawing.csv line 8 gives 30 and 40. sources.toml line 62 and generator.toml line 86 say so, with a reason: a 20 mm screw would leave the nut within the printed L. The printed diameter 5.8 (8.10 pt) would give 19.3 for every stroke and is not named. A maintainer has to accept the exception."
+verdict = "corrected"
+note = "1714: drawn, not printed. In the drawing the screw ends 27.00 pt below the head: 20.0 mm against the printed 10, 19.3 against the 5.8 of the hole. S+10 is kept as an exception to the smallest result, and data/drawing.csv, sources.toml and generator.toml now name both numbers and the reason. The reason holds: at the longest printed L the gap between head and nut is 20 mm for S 20 and 30 mm for S 30, so a screw of 19.3 or 20 mm would leave the nut. For S 10 alone 19.3 would still reach into it; one rule is used for all strokes. A maintainer has to accept the exception."
 
 [[row]]
 id = 6
-verdict = "disagree"
-note = "1714: the value 5.8 is right, the reason beside it is not. data/drawing.csv line 6 says the hole would be 6.5 against the printed (5). In the NR drawing the hole is 6.48 pt and (5) is 5.40 pt, 1.08 pt per mm, the same scale as its head of 10 (10.80 pt): the result is 6.0. The smaller 5.8, from the equally large hole of the head beside it, stays. The depth of the holes is not printed and is named so."
+verdict = "corrected"
+note = "1714: the value 5.8 is right and the reason beside it is right now: in the NR drawing the hole is 6.48 pt and (5) is 5.40 pt, which gives 6.0; the equally large hole of the head beside it is printed 5.8, the smaller one, and is taken. The depth of the holes is not printed and is named so."
 
 [[row]]
 id = 7
