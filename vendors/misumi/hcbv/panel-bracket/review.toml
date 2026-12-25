@@ -3,7 +3,7 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
-sources_hash = "sha256:ada7bbc40761a60cd00c979f959f6ecca79866883c7457f836f662a2112c2ec8"
+sources_hash = "sha256:37a9036a6deb6ec0973e4e8fe0dcdcfd64b3ca299d8ea450d17a4376d777a323"
 method = "Pages 2899 and 2900 rendered large and read, with a written list of every printed size and the feature its extension lines end at, before the generator was opened. That list was then compared by script with data/bent.csv, data/angle.csv, data/long.csv and data/types.csv and with the size rows of the recipes, and by reading with data/bends.csv, data/refused.csv, the recipes, the three code readers, the checker and the row map. The bends and the thickness of the feet measured again from the line art of the pages. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared. Read again on 2026-12-25 after a correction: rows 3, 4 and 5 on pages 2899 and 2900, with the bends and legs measured again from the line art, and page 2899 also in the newer edition 2019_US_2898_001.pdf; rows 4 and 5 are settled. Read once more on 2026-12-25 by another reader: page 2899 in 2019_US_2898_001.pdf (no _002 is published) and page 2900 against every row of data/, the design tables, the size rows of the recipes, the descriptions of the code readers and the checker, with the bends measured again; row 7 and source S1 are settled, row 3 stays open for one number of its note, so sources_hash is not renewed."
 
 [[row]]
@@ -18,8 +18,8 @@ note = "2899: 2.3 (2) for No. 5 and 3.2 (3) for the others; M5 at A/2 from the s
 
 [[row]]
 id = 3
-verdict = "disagree"
-note = "2899 in the newer edition: not printed; the drawings are the same as before. The three values hold: measured again, the smallest results are 2.04 outside (1.79 pt along the foot, slot length 4.38 pt for 5), 1.03 inside (0.90 pt) and 0.76 inside for No. 5 (0.54 pt, T 1.42 pt for the 2 of the stainless part), so 2.0, 1.0 and 0.7. The ranges 2.03 to 6.3 and 1.02 to 3.2 hold too. The range 0.76 to 0.99 for No. 5 does not: it leaves out the height, where A and A/2 are printed. The bend is 0.69 to 0.73 pt high there, against 15.75 pt for A 30 (15.33 pt at the dimension line) and 7.93 pt for A/2 15, which gives 1.3 to 1.4. Along the foot alone the largest result is 0.98 to 1.0. Open: the upper end of that range in the dimension note. No value of data/bends.csv changes. Appearance only; no hole or fit depends on it."
+verdict = "agree"
+note = "2899: not printed, scaled from the pictures over every size printed along the same direction. Outside 2.03 to 6.3, inside 1.02 to 3.2, No. 5 inside 0.76 to 1.4; the smallest results, rounded down, are 2.0, 1.0 and 0.7, as the data, the recipe and the generator say. The last range is corrected as this reading measured it. Appearance only; no hole or fit depends on it."
 
 [[row]]
 id = 4

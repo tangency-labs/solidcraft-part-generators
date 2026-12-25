@@ -43,7 +43,7 @@ source = ["S1"]
 source_text = "measured from the drawing"
 page = "2899 upper drawings of the steel type"
 status = "measured"
-note = "data/bends.csv. Tangent lengths of the bends in the pictures, divided by the scale of every size printed along the same direction (A, A/2, B, S, the slot length 5 and the thickness), for the smallest part each picture stands for: 2.03 to 6.3 outside and 1.02 to 3.2 inside, No. 5 0.76 to 0.99 inside. The smallest results, rounded down to 0.1 mm. Not a printed dimension."
+note = "data/bends.csv. Tangent lengths of the bends in the pictures, divided by the scale of every size printed along the same direction (A, A/2, B, S, the slot length 5 and the thickness), for the smallest part each picture stands for: 2.03 to 6.3 outside and 1.02 to 3.2 inside, No. 5 0.76 to 1.4 inside. The smallest results, rounded down to 0.1 mm. Not a printed dimension."
 
 [[dimension]]
 id = 4
