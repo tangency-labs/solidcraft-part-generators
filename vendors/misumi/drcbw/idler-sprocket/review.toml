@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
-sources_hash = "sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77e3d139"
-method = "pp.1527 and 1528 rendered large and read before the generator was opened; all 50 table rows typed from the page images and compared with data/sizes.csv by script (no difference); Dp recomputed from the chain pitch and the tooth number (double pitch: half the tooth number), all within 0.02; the chain drawings and tables on pp.1513, 1514, 1515, 1516 and 1519 read for the roller diameters; pp.1510 and 1520 searched for a 2060 chain. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:415f6286fc287b65e7e1166429071a4ef934dd92def42ee1f87bd13c0aceac48"
+method = "pp.1527 and 1528 rendered large and read before the generator was opened; all 50 table rows typed from the page images and compared with data/sizes.csv by script (no difference); Dp recomputed from the chain pitch and the tooth number (double pitch: half the tooth number), all within 0.02; the chain drawings and tables on pp.1513, 1514, 1515, 1516 and 1519 read for the roller diameters; pp.1510 and 1520 searched for a 2060 chain. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed. Later pass: the chain drawings and tables on 1513, 1514, 1516 and 1519 read again after row 6 was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -33,8 +33,8 @@ note = "1527: dots for DRCSBW in all rows of 35, 40 and 50, dashes in all rows o
 
 [[row]]
 id = 6
-verdict = "disagree"
-note = "No.40 is wrong: the CHE40 drawing on 1514 prints a roller diameter of 7.92. The 7.95 on that page is the inner width between the link plates. data/rollers.csv:3 and the 14 recipe rows 40-10 to 40-26 (recipe lines 57 to 70) have 7.95. The others agree: 5.08 (1513), 10.16 (1515 and e on 1519), 11.91 (1516), 7.95 for 2040 (e on 1519). No 2060 chain or roller is printed on 1510, 1513 to 1517, 1519 or 1520, so 11.91 for 2060 is an assumption: data/rollers.csv:8 calls it published, and not_guaranteed in generator.toml says that every roller diameter is the one the catalog prints for the chain. Both affect the appearance of the tooth gaps only."
+verdict = "corrected"
+note = "The roller diameters agree: 5.08 (CHE35 on 1513), 7.92 (CHE40 on 1514; the 7.95 there is the inner width between the link plates), 11.91 (CHE60 on 1516), and e on 1519, 7.95 for CHEW40 and 10.16 for CHEW50. All 14 recipe rows 40-10 to 40-26 have 7.92 now. No 2060 chain is printed on these pages: 2060 with the 11.91 of No.60 is marked derived and named under not_guaranteed. The diameters shape the tooth gaps only."
 
 [[row]]
 id = 7
