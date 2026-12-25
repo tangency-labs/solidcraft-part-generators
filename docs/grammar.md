@@ -1523,3 +1523,19 @@ p.2228.
 | NC | tapped types: no taps on one side | p.2228 Alterations |
 
 Refused: any other value, X on a standard type, a missing X on a configurable type, NC with through holes. BLTS and BLHA are dashes on the page and are not read.
+
+## misumi.stn.stand-post
+
+`{type}{D}-{L}[-MN|-MTC{M}]`, for example `STNUG12-250`, `STN8-100-MN` or `STNM20-300-MTC8`. Source: MISUMI FA catalog 2019 US, p.2230.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, solid | STN, STNM, MSTNM, GSTNM, STNUG | p.2230 type table |
+| type, hollow | STA, STAM, MSTAM, GSTAM, SMSTAM | p.2230 type table |
+| D | 6 (STNM, MSTNM, STNUG), 8 (solid types), 10, 12, 15, 20, 25, 30, 35, 40, 50 | p.2230 size table |
+| L | 1 mm steps, from 30 to 100 up to 150 to 600 mm, printed per D | p.2230 size table |
+| MN | no groove | p.2230 Alterations |
+| MTC | solid types from D 8: M 3 to 16, two or three sizes per D, in the end away from the groove | p.2230 Alterations |
+
+Refused: any other value (the refusal names the printed list or range), a type in a D whose cell is a dash, MTC on a hollow post or without its size, and
+two alterations in one code. The rubber caps CAP of the same page are not made.

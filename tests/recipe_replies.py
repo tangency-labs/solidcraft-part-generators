@@ -1,8 +1,9 @@
-"""What SolidCraft would answer about a part made of boxes, cylinders and threads, worked out from the recipe alone. No SolidCraft, no geometry kernel.
+"""What SolidCraft would answer about a part made of boxes, cylinders, revolved outlines and threads, worked out from the recipe alone. No SolidCraft, no geometry kernel.
 
 `Part(commands, reply)` takes the commands of a recipe and the code reader's answer (`configuration`, `parameters`) and applies them as SolidCraft
 does: the parameters of the recipe, then the configuration row, then the reader's values. `solids` holds the boxes and cylinders that stay
 switched on, as numbers a test can change before it asks for the replies; `threads` holds the threads with the cylinder each was picked on.
+An outline revolved about X keeps its `points`, each as [x, radius].
 Any other solid is an error, never a guess.
 """
 import json
@@ -23,9 +24,23 @@ def number(expression, values):
     return float(expression) if isinstance(expression, (int, float)) else float(eval(expression, FUNCTIONS, values))
 
 
-def _solid(command, values):
+def outlines(commands):
+    """{sketch name: the points of its closed line}."""
+    out, sketch = {}, None
+    for command in commands:
+        if command['command'] == 'sketch.create':
+            sketch = command['params']['name']
+        elif command['command'] == 'sketch.line':
+            out[sketch] = command['params']['points']
+    return out
+
+
+def _solid(command, values, sketches=None):
     p = command['params']
     out = {'operation': p.get('operation', 'new')}
+    if command['command'] == 'solid.revolve' and p['axis'] == 'X' and p['angle'] == '360 deg':
+        out.update(axis=0, at=[0.0, 0.0], points=[[number(v, values) for v in point] for point in sketches[p['sketch']]])
+        return out
     if command['command'] == 'solid.box':
         out['low'] = [number(v, values) for v in p['corner']]
         out['high'] = [a + number(p[k], values) for a, k in zip(out['low'], BOX)]
@@ -96,7 +111,7 @@ class Part:
                 values.update({k: number(v, values) for k, v in _changes(command['params']).items() if k not in texts and k not in sent})
         off = {k[9:] for k, v in row.items() if k.startswith('suppress:') and v}
         self.values, self.solids, self.threads = values, {}, []
-        bound = picks(commands)
+        bound, sketches = picks(commands), outlines(commands)
         for command in commands:
             p = command['params']
             if command['command'].startswith('solid.') and p['name'] not in off:
@@ -105,7 +120,7 @@ class Part:
                     self.threads.append({'name': p['name'], 'designation': p['designation'], 'wall': wall, 'upper': upper,
                                          'length': number(p['length'], values)})
                 else:
-                    self.solids[p['name']] = _solid(command, values)
+                    self.solids[p['name']] = _solid(command, values, sketches)
 
     def thread_replies(self):
         """model.threads: each thread runs from the end of its wall that is nearest to `from`."""
@@ -152,6 +167,15 @@ def steps(pieces, low, high):
         else:
             out.append((a, b, r))
     return out
+
+
+def crossings(points, radius):
+    """The x at which a closed outline of [x, radius] points passes this radius, in order."""
+    out = set()
+    for (x1, r1), (x2, r2) in zip(points, points[1:] + points[:1]):
+        if min(r1, r2) - NEAR <= radius <= max(r1, r2) + NEAR and abs(r1 - r2) > NEAR:
+            out.add(round(x1 + (x2 - x1) * (radius - r1) / (r2 - r1), 6))
+    return sorted(out)
 
 
 def coaxial(axis, at, pieces, low, high, hole):

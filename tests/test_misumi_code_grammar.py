@@ -88,6 +88,8 @@ class Grammar(unittest.TestCase):
                 ('misumi.clbu.bearing-spacer', 'CLBU1017-33.5', 'CLBU10-17-33.5'),
                 ('misumi.wfspring.round-wire-spring', 'WF1360', 'WF13-60'),
                 ('misumi.bltb.spacer-block', 'BLTB438-25', 'BLTB4-38-25'),
+                ('misumi.stn.stand-post', 'STN12100', 'STN12-100'),
+                ('misumi.stn.stand-post', 'STN8-100MTC3', 'STN8-100-MTC3'),
 
                 ('misumi.jba.locating-bushing', 'JBA1210', 'JBA12-10'),
                 ('misumi.jba.locating-bushing', 'JBHF12-P6.00L12.0', 'JBHF12-P6.00-L12.0'),

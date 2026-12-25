@@ -47,6 +47,11 @@ EXPECTED_CLASHES = {
     **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
        "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
        for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
+    **{("misumi.stn.stand-post", code, "vendors/misumi/msv/dowel-pin/parametric/tapped-pin"):
+       "MST is a dowel pin type and its fields also take letters, so the template reads this post code; its reader always refuses it."
+       for code in ("MSTNM6-150", "MSTNM25-450", "MSTNM30-60", "MSTAM15-350", "MSTAM25-50", "MSTAM40-500", "MSTNM8-116-MN",
+                    "MSTAM10-139-MN", "MSTNM20-223-MN", "MSTAM30-252-MN", "MSTNM50-351-MN", "MSTNM10-35-MTC3", "MSTNM12-35-MTC4",
+                    "MSTNM15-40-MTC4", "MSTNM30-67-MTC12", "MSTNM35-500-MTC12", "MSTNM40-80-MTC10")},
 }
 
 
