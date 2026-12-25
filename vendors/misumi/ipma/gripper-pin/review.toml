@@ -57,6 +57,7 @@ note = "a conical center hole in the shank end and one in the head, drawn withou
 [[holes]]
 codes = 'S?IPZA.+'
 holes = 1
+since = "0.71"
 source = "S1"
 page = "1634"
 note = "one stepped hole on the axis: d1 with the counterbore d2"
