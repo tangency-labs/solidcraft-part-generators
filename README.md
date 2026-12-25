@@ -125,7 +125,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI idler sprockets with hub and two bearings (DRCBW, DRCSBW)](vendors/misumi/drcbw/idler-sprocket/) | misumi.drcbw.idler-sprocket | 0.1.0 | Reviewed | 83 | DRCBW, DRCSBW |
 | [MISUMI electroconductive rubber feet (ECRK, ECRKC)](vendors/misumi/ecrk/rubber-foot/) | misumi.ecrk.rubber-foot | 0.1.0 | Reviewed | 14 | ECRK, ECRKC |
 | [MISUMI leveling bolts (FJKB square end, FJKC hexagon end, FJKF flanged tip)](vendors/misumi/fjkb/leveling-bolt/) | misumi.fjkb.leveling-bolt | 0.1.0 | Reviewed | 35 | FJKF, FJKC, FJKCF, FJKCS, FJKB, … |
-| [MISUMI metal collars with configurable dimensions (FNCL and FAC types)](vendors/misumi/fncl/metal-collar/) | misumi.fncl.metal-collar | 0.1.0 | Reviewed | 52 | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, … |
+| [MISUMI metal collars with configurable dimensions (FNCL and FAC types)](vendors/misumi/fncl/metal-collar/) | misumi.fncl.metal-collar | 0.1.0 | Reviewed | 61 | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, … |
 | [MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)](vendors/misumi/funt/fine-u-nut/) | misumi.funt.fine-u-nut | 0.1.0 | Reviewed | 36 | FUNT, FUNTC, FUNTS |
 | [MISUMI configurable metal washers (FWS, FWAS and their material and finish forms)](vendors/misumi/fws/metal-washer/) | misumi.fws.metal-washer | 0.1.0 | Reviewed | 40 | FWS, FWSSC, FWSSB, FWSSM, FWSSR, … |
 | [MISUMI cantilever shafts, threaded, with retaining ring groove](vendors/misumi/fxaa/cantilever-shaft/) | misumi.fxaa.cantilever-shaft | 0.1.0 | Reviewed | 75 | LXAA, PLXAA, SLXAA, LXNAA, PLXNAA, … |
@@ -208,7 +208,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI metal collars, standard and precision grade (KNCL, NCL, ASC, FNCL, FAS and their material and finish forms)](vendors/misumi/kncl/metal-collar/) | misumi.kncl.metal-collar | 0.1.0 | Reviewed | 127 | NCLCH, ASH, NCLBH, ASC, NCLMH, … |
 | [MISUMI perpendicular post clamps (KSBC, KSLC, KLTTS and their materials)](vendors/misumi/ksbc/post-clamp/) | misumi.ksbc.post-clamp | 0.1.0 | Reviewed | 92 | KSBC, MSBC, ASBC, SSBC, KSLC, … |
 | [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.8 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
-| [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
+| [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.4 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI spacers for linear bushings (LBS and LBSA, with the oil groove alteration MC)](vendors/misumi/lbs/bushing-spacer/) | misumi.lbs.bushing-spacer | 0.1.0 | Reviewed | 33 | LBSA, LBS |
 | [MISUMI post holders for aluminum extrusions (LCSA, LCSBN)](vendors/misumi/lcsa/post-holder/) | misumi.lcsa.post-holder | 0.1.0 | Reviewed | 12 | LCSBN5, LCSBN6, LCSB5, LCSB6, LCSA5, … |
 | [MISUMI height adjusting spacers for flanged linear bushings (LCSR, LCSS and LCSC)](vendors/misumi/lcsr/flange-spacer/) | misumi.lcsr.flange-spacer | 0.1.0 | Reviewed | 30 | LCSR, LCSS, LCSC |
@@ -300,7 +300,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)](vendors/misumi/strcb/stopper-bolt/) | misumi.strcb.stopper-bolt | 0.1.0 | Reviewed | 78 | STCB, STCBM, SSTCB, STBB, STBBM, … |
 | [MISUMI oil free slide plates (STRL, STRLU, STRLUP, STRLT)](vendors/misumi/strl/slide-plate/) | misumi.strl.slide-plate | 0.1.0 | Reviewed | 129 | STRL, STRLU, STRLUP, STRLT |
 | [MISUMI external retaining rings and E-rings](vendors/misumi/stwn/external-ring/) | misumi.stwn.external-ring | 0.1.0 | Reviewed | 89 | STWN, STWS, NETW, NETWS |
-| [MISUMI metal washers with configurable tolerances (SWS, SWM types)](vendors/misumi/sws/metal-washer/) | misumi.sws.metal-washer | 0.1.0 | Reviewed | 34 | SWSC, SWSB, SWSM, SWSS, SWMC, … |
+| [MISUMI metal washers with configurable tolerances (SWS, SWM types)](vendors/misumi/sws/metal-washer/) | misumi.sws.metal-washer | 0.1.0 | Reviewed | 43 | SWSC, SWSB, SWSM, SWSS, SWMC, … |
 | [MISUMI timing belt fittings TBCS and TBCR (belt clamps)](vendors/misumi/tbc/belt-clamp/) | misumi.tbc.belt-clamp | 0.1.0 | Reviewed | 65 | TBCR, TBCS |
 | [MISUMI timing belt fittings, hole position configurable type (TBCF)](vendors/misumi/tbcf/configurable-rack/) | misumi.tbcf.configurable-rack | 0.1.0 | Reviewed | 54 | TBCF |
 | [MISUMI timing belt fittings, overpressure prevention type (TBCK)](vendors/misumi/tbck/overpressure-clamp/) | misumi.tbck.overpressure-clamp | 0.1.0 | Reviewed | 38 | TBCK |
@@ -321,6 +321,9 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI rubber washers (WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, with adhesive and configurable)](vendors/misumi/wrbn/rubber-washer/) | misumi.wrbn.rubber-washer | 0.1.0 | Reviewed | 92 | WRBN, WRBC, WRBP, WUNS, WRBS, … |
 | [MISUMI idler shafts (WS)](vendors/misumi/ws/idler-shaft/) | misumi.ws.idler-shaft | 0.1.0 | Reviewed | 6 | WS |
 | [MISUMI sponge washers (WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, with adhesive and configurable)](vendors/misumi/wsgc/sponge-washer/) | misumi.wsgc.sponge-washer | 0.1.0 | Reviewed | 116 | WSGC, WSGP, WSGB, WSEA, WSGA, … |
+| [MISUMI countersunk metal washers (WSRB and FWSRC types)](vendors/misumi/wsr/countersunk-washer/) | misumi.wsr.countersunk-washer | 0.1.0 | Reviewed | 38 | WSRB, WSRM, WSRS, FWSRC, FWSRB, … |
+| [MISUMI tapped metal washers (WTAB, TWTAB and FWTAB types)](vendors/misumi/wta/tapped-washer/) | misumi.wta.tapped-washer | 0.1.0 | Reviewed | 91 | WTAB, WTAM, WTAS, TWTAB, TWTAM, … |
+| [MISUMI counterbored metal washers (WZAB, TWZAB and FWZAB types)](vendors/misumi/wz/counterbored-washer/) | misumi.wz.counterbored-washer | 0.1.0 | Reviewed | 61 | WZAB, WZAM, WZAS, WZABH, WZAMH, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
 
 <!-- generators:end -->
