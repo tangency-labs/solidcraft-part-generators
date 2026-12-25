@@ -2,19 +2,19 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
-sources_hash = "sha256:644cd4a9aacaaa87e5ee4c04bc489948ddd8936bef828e2404a90cac7f8b4c82"
-method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.896 and 897 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 140 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used. One error outside the values: the notes of dimensions 1 and 2 in sources.toml call the red print corrected values and corrected names; the badge on 896 says Add. Spec. Printed in Red, so red marks added specifications."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:afeaae3e8e4060df4726311965c52e0386aa21c3091a3cbe7c319f350e76114b"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.896 and 897 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 140 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used. Later pass: the notes about the red print in sources.toml were corrected and compared with the text colors in the PDF; no value changed."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "896: all nine rows agree, merged cells by their borders: F and T shared by D 10 and 12 and by D 20 and 25; h9 0/-0.036 for D 8 and 10, 0/-0.043 for 12 and 15, 0/-0.052 for 20 to 30. The note is wrong in one point: the page explains red as Add. Spec., not as a correction, and the L range of D 35 is printed in blue, not red."
+note = "896: all nine rows agree, merged cells by their borders: F and T shared by D 10 and 12 and by D 20 and 25; h9 0/-0.036 for D 8 and 10, 0/-0.043 for 12 and 15, 0/-0.052 for 20 to 30. By the color of the text the L ranges of D 6 to 30 and all nine (Y) are red, which the page explains as added specifications, and the L range of D 35 is blue; the note in sources.toml says so now."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "896: eight types with material and surface; D6 not available for SSFMRPS and SSFMRPL. NSFMRPS and NSFMRPL are red as added types (Add. Spec.), not as corrected names."
+note = "896: eight types with material and surface; D6 not available for SSFMRPS and SSFMRPL. NSFMRPS and NSFMRPL are red as added types, the other names blue; the note in sources.toml says so now."
 
 [[row]]
 id = 3
