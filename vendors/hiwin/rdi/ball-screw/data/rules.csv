@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+key_ends,2,round ends of each keyway,S1,74,labelled
+keyways,2,"keyways in one line, one in each of the two nuts",S1,74,labelled
