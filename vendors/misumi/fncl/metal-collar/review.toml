@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
-sources_hash = "sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d2a30c7"
-method = "Rendered pp.2326-2327 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Tolerances, concentricity, surface roughness, material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+commit = "f4cb50b947efb56cc1004ca4278b755253095962"
+sources_hash = "sha256:a671129c64a4a3fabc6289f77767a2d3512ec3e366a4d1a2da07bd8a43990af1"
+method = "Rendered pp.2326-2327 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Tolerances, concentricity, surface roughness, material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text. Later, by another reader, row 5 was read again after the relief got drawn: the note and the figure on p.2327 were rendered large and compared, by a reader who had already seen the generator's files, with data/, the code reader, the recipe and the checker as text; nothing was built or run, and no other value changed since the first reading."
 
 [[row]]
 id = 1
@@ -29,7 +29,7 @@ note = "2326: *1 wall 1 up to L 50.0 and 2 from 50.1; *2 five steps of V by D fo
 [[row]]
 id = 5
 verdict = "agree"
-note = "2327: VKC needs D >= 6 and V >= 3, DKC and HKC D >= 6 and not FNCLAB; both tables print the same ten D - V steps. The relief comes at V >= 8 with L >= V x 5: its diameter is V +0.1 to +0.5 and an H7 length of V x 2 is left at each end, so its length is L - V x 4. The notes say it has no exact size; that is true of the diameter only. The part is made without it and says so."
+note = "2327: VKC needs D >= 6 and V >= 3, DKC and HKC D >= 6 and not FNCLAB; both tables print the same ten D - V steps. The relief comes at V >= 8 with L >= V x 5, at the center: its diameter is V +0.1 to +0.5 and an H7 length of V x 2 is left at each end, so it is L - V x 4 long, never less than V. The part has it there at V + 0.3, the middle of the printed range; that choice is ours and is named."
 
 [[row]]
 id = 6
