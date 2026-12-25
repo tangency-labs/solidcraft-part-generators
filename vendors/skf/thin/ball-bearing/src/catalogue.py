@@ -48,8 +48,19 @@ SIZES = _sizes()
 
 
 def made_in(series):
-    """The sizes of one series made here, as one text."""
-    return ", ".join(dict.fromkeys(row["size"] for row in ROWS if row["series"] == series))
+    """The sizes of one series made here, as one text; three or more consecutive numbers as a range (a table cell holds 512 characters)."""
+    runs = []
+    for size in dict.fromkeys(row["size"] for row in ROWS if row["series"] == series):
+        head, _, number = size.rpartition("/")
+        if runs and runs[-1][0] == head and int(number) == runs[-1][-1] + 1:
+            runs[-1].append(int(number))
+        else:
+            runs.append([head, int(number)])
+    out = []
+    for head, *numbers in runs:
+        names = [f"{head}/{n}" if head else str(n) for n in numbers]
+        out += [f"{names[0]} to {names[-1]}"] if len(names) > 2 else names
+    return ", ".join(out)
 
 
 @dataclass
