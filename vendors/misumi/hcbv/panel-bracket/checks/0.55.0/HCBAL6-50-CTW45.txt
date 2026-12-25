@@ -1,0 +1,26 @@
+== HCBAL6-50-CTW45
+PASS      one closed bracket body                                                         spec         1  got          1           [S2 2019 US p.2900]
+PASS      one end at x                                                                    spec         0  got     0.0000  +-0.005  [S2 2019 US p.2900]
+PASS      other end at x                                                                  spec        50  got    50.0000  +-0.005  [S2 2019 US p.2900]
+PASS      upright outside face at y                                                       spec         0  got     0.0000  +-0.005  [S2 2019 US p.2900]
+PASS      foot, free end at y                                                             spec        25  got    25.0000  +-0.005  [S2 2019 US p.2900]
+PASS      foot underside at z                                                             spec         0  got     0.0000  +-0.005  [S2 2019 US p.2900]
+PASS      upright, free end at z                                                          spec        25  got    25.0000  +-0.005  [S2 2019 US p.2900]
+GAP       T of the foot                                                                   spec         4  got          4           [S2 2019 US p.2900] printed at the upright only, drawn as thick here; never checked
+PASS      T of the upright: inside face at y                                              spec       yes  got        yes           [S2 2019 US p.2900]
+PASS      slanted end faces: count                                                        spec         2  got          2           [S2 2019 US p.2900]
+PASS      CTW45, first end: 45 degrees inward from the underside                          spec       yes  got        yes           [S2 2019 US p.2900]
+PASS      CTW45, last end: 45 degrees inward from the underside                           spec       yes  got        yes           [S2 2019 US p.2900]
+GAP       L with CTW45                                                                    spec        50  got          -           [S2 2019 US p.2900] taken over the ends of the underside, the longest edges; the page does not say where it is measured
+PASS      M5 holes of the upright (x, z): count                                           spec         2  got          2           [S2 2019 US p.2900]
+PASS      M5 hole near the first end at (20, 12)                                          spec       yes  got        yes           [S2 2019 US p.2900] nearest found (20.0, 12.0)
+PASS      M5 hole near the last end at (30, 12)                                           spec       yes  got        yes           [S2 2019 US p.2900] nearest found (30.0, 12.0)
+PASS      holes of the upright go through: floors found                                   spec         0  got          0           [S2 2019 US p.2900]
+GAP       thread of the M5 hole                                                           spec        M5  got          -           [S2 2019 US p.2900] drawn at the nominal size, without a helix; the pitch is not printed
+PASS      round holes of the foot (x, distance S from the upright's outside face): count  spec         2  got          2           [S2 2019 US p.2900]
+PASS      hole near the first end at (20, 10)                                             spec       yes  got        yes           [S2 2019 US p.2900] nearest found (20.0, 10.0)
+PASS      hole near the last end at (30, 10)                                              spec       yes  got        yes           [S2 2019 US p.2900] nearest found (30.0, 10.0)
+PASS      holes of the foot go through: floors found                                      spec         0  got          0           [S2 2019 US p.2900]
+PASS      round faces across both legs: count                                             spec         4  got          4           [S2 2019 US p.2900]
+GAP       number of holes, counted on the page                                            spec         4  got          -           [S2 p.2900] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 4 declared gaps (GAP rows: shown, not counted)

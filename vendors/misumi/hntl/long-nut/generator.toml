@@ -3,7 +3,7 @@ name = "MISUMI long nuts for HFS6 aluminum extrusions (HNTLF6, HNTLP6, HNTLS6, H
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "HNTLP6-200-M3-N10-P30-7"
+preview_code = "HNTALS6-120-M4-XA15-XB105"
 
 [entry]
 parse  = "catalogue:parse"
