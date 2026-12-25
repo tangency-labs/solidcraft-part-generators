@@ -3,9 +3,9 @@ clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from anot
 
 [[source]]
 id = "S1"
-sha256 = "2a414acab3d0bd71a3be0a4277335a79c70a2943011c7b0cdbd3c7a29bf5e3f9"
+sha256 = "0a21be119044ed7e42e9bac369a2ab6187b9146ed34926b3081f1b829c2ce19c"
 catalogue = "MISUMI FA catalog 2019 US: Sliders For Aluminum Extrusions, Tapped / Counterbored / Mini Counterbored Sliders"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2908.pdf"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2908_001.pdf"
 pages = "2909 (right page of the PDF); no red-corrected file (_002) is published"
 
 [[dimension]]

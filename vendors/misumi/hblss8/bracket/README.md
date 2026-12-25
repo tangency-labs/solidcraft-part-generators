@@ -20,7 +20,7 @@ The set codes add screws and nuts and leave the shape as it is, for example `HBL
 
 ## Not made
 
-- `HBLSD8-P`: the page prints no places for its two foot holes along the width, and the picture is not to scale.
+- `HBLSD8-P`: the page prints no places for its two foot holes along the width.
 - `HBLPL8-9090`: the printed sizes along its length add up to 145 mm, the printed total is 140 mm.
 - The angled brackets and the reinforcement struts of these pages: their webs and slots are drawn without sizes. Their codes are not read here.
 

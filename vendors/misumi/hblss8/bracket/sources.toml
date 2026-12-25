@@ -127,4 +127,4 @@ source = ["S2", "S4"]
 source_text = "drawing label"
 page = "2786 alteration table; 2825 lower drawing"
 status = "published"
-note = "data/refused.csv. HBLSD8-P: the upright holes are drawn 19 and 54 mm from the end, printed are 25 and 60, so the unlabeled foot holes cannot be scaled. HBLPL8-9090: 15 + 15 + 20 + 45 + 20 + 15 + 15 is 145, printed is 140."
+note = "data/refused.csv. HBLSD8-P: the places of the two foot holes along the width carry no numbers; those of the upright, 25 and 60, are printed. HBLPL8-9090: 15 + 15 + 20 + 45 + 20 + 15 + 15 is 145, printed is 140."

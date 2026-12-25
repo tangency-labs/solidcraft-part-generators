@@ -43,7 +43,7 @@ post = { choices = ["6", "8", "10", "12"] }
 not_guaranteed = [
   "The round Rb of 1 mm along the front edge of the base is printed and left out of the model. The rounds of the block and the corners of the key are modeled.",
   "LCSA: the page draws the ends of the base as half circles, but prints Ra 1 mm smaller than half the printed width B + 2. The printed numbers are used, so each end keeps a flat of 2 mm.",
-  "D and K are modeled at the nominal size; the printed tolerances (D +0.05/0, K 0/-0.1) are not modeled.",
+  "h, D and K are modeled at the nominal size; the printed tolerances (h +/-0.1, D +0.05/0, K 0/-0.1) are not modeled.",
   "The tapped hole has the nominal size and no thread helix; the thread pitch is not printed.",
   "The clamping screw is included in the order, named in the properties and not modeled. The page prints no mass. Material and surface treatment are stated as printed and are not checked.",
   "Not made: the square post holders LCAH and LCAC of the same page, whose molded recesses are named and not drawn with sizes."

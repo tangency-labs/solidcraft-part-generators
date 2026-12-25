@@ -53,7 +53,7 @@ not_guaranteed = [
   "HBLSS8, HBLSSB8 and HBLSD8: 6 mm is printed at the foot only. The thickness of the upright is scaled from each drawing, 5.8 mm for HBLSS8 and HBLSSB8 and 6 mm for HBLSD8 (approximate). The printed mass fits 6 mm.",
   "HBLPL8-8080: diameter, counterbore and depth of the four holes that open in the back are printed at the front ones only; both are for M8 and drawn alike, and the scaled sizes are the same 9, 14 and 9 mm (approximate).",
   "HBLPL with DC: the center hole is made for the whole printed range. On HBLPL6-5050 it cuts into the front counterbores from DC15 on, and from DC20 on into their through holes.",
-  "Not made: HBLSD8-P (the places of its foot holes along the width are not printed and the drawing is not to scale) and HBLPL8-9090 (the printed lengths add up to 145 mm, the printed total is 140 mm).",
-  "The screws and nuts of the set codes are named in the properties and are not modeled. Edges without a printed chamfer are sharp.",
+  "Not made: HBLSD8-P (the places of its foot holes along the width are not printed) and HBLPL8-9090 (the printed lengths add up to 145 mm, the printed total is 140 mm; across the width they give 85 against 90).",
+  "The properties name the screws and nuts of the size table and none are modeled; a set code such as SST can come with others (SCB8-15 and HNTTSN8-8 for HBLSS8-SST), which the properties do not name. Edges without a printed chamfer are sharp.",
   "Mass is not checked: the page gives no density. Allowable load, material and surface treatment are not checked."
 ]
