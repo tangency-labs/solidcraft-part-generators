@@ -2053,6 +2053,149 @@ HFLANK6, HFLANK8, HFLANB6 and HFLANB8 without a printed extrusion number are ref
 
 Refused: the counterbored sliders HFAFSZA, HFAFSZB and HFBFSZB, because the step on their back has no printed width and length.
 
+## misumi.rdoc.rod
+
+`{type}{D}-{L}` or, for FRDOC and FRDOS, `{type}-D{D}-L{L}`, each optionally with `-MC{M}` or `-WMC{M}`: `RDOC15-700`, `FRDOC-D11-L113`, `RDOC20-535-MC8`.
+Source: MISUMI FA catalog 2019 US, pp.2490 and 2491.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDOC, RDOB, RDOM, RDSS, RDSSB, RDSSM, RD435S, FRDOC (p.2490), RDOF, RDOS, RDOH, RDOA, RDOK, RD52A, RDOG, RDOT, FRDOS (p.2491) | type tables |
+| D | the diameters listed for the type, 3 to 80; 6 to 30 in 1 mm steps for FRDOC and FRDOS | pp.2490, 2491 |
+| L | 1 mm steps in the range printed for D | pp.2490, 2491 |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+
+Refused: every other size, with the printed ones named, and a configurable code without its letters or hyphens.
+
+## misumi.rdrc.hexagonal-rod
+
+`{type}{B}-{L}`, optionally with `-MC{M}` or `-WMC{M}`: `RDRC10-300`, `RDRC19-535-MC8`. Source: MISUMI FA catalog 2019 US, p.2496.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDRC, RDRF, RDRS, RDRG, RDRA | p.2496 type table |
+| B | 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32 | p.2496 size table |
+| L | 1 mm steps: 15 to 400 up to B 8, 25 to 600 up to B 13, 35 to 800 up to B 19, 65 to 1000 above | p.2496 size table |
+| MC, WMC | M3 to M16, the sizes printed for B | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.piss.pipe
+
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PISS, PISK, PISN with V; PIPS with t | p.2497 type tables |
+| D | 6 to 30, the sizes of the table; PIPS 3 to 30 | p.2497 size tables |
+| V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
+| L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
+| LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+
+Refused: MC and WMC (no tap drill printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+
+## misumi.spgcc.spring-washer
+
+`{type}{H}-{D}-{N}` with a plain bore, `{type}{H}-{D}-{M}` tapped: `SPGCS20-9-6`, `SPGMC20-16-6`, `SPGRS25-20-12`.
+Source: MISUMI FA catalog 2019 US, pp.2546 and 2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW (N); SPGMC, SPGMS, SPGRC, SPGRS (M) | pp.2546, 2547 type tables |
+| H | 8 to 30, the sizes printed for the type | pp.2546, 2547 |
+| D | 1 mm steps in the range printed for H, at least 3 mm more than N or M | pp.2546, 2547 |
+| N, M | N 3 to 16 or M4 to M16 (written without the letter), the sizes printed for H | pp.2546, 2547 |
+
+Refused: `SPGCC-6-3`, an example on the page that lacks H.
+
+## misumi.srbn.disk-spring
+
+`{type}{D}-{load type}`: `SRBN22.5-A`. Source: MISUMI FA catalog 2019 US, p.2523.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SRBN, SSRBN | p.2523 type table |
+| D | 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50 | p.2523 size table |
+| load type | A, B | p.2523 size table |
+
+Refused: every other D, with the printed ones named.
+
+## misumi.urws.urethane-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `URWL20-10-5`, `URFM-D19-V3-T4.5`. Source: MISUMI FA catalog 2019 US, pp.2570 and 2571.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | URWS, URWH, URWM, URWL, UAWS, UAWH, UAWM, URHWH, UREWH, UREWM | type tables |
+| type, second form | URFS, URFH, URFM, URFL, URFY, URFHE, URFME, URFLE, UAFSN, UAFH, UAFM, URHFH, VULFH, VULFM, UREFH, UREFM, URCES, URCEH, URCEM | type tables |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps, VULFH and VULFM to 45 | size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 41, 10 to 70 or 20 to 80 by D, at most D - 4 | size tables |
+| T | 1, 2, 3, 5 or 10 as printed for D; second form 1.0 to 10.0 in 0.5 mm steps, from 3.0 for VULFH and VULFM, from 5.0 for URCES, URCEH and URCEM | size tables and notes |
+
+Refused: the adhesive types URWHS and URWMS.
+
+## misumi.rgoc.precision-rod
+
+`{type}{D}-{L}`, optionally with `-MC{M}`, `-WMC{M}` or `-LKC`: `RGOC15-700`, `RGOC20-535-MC8`, `RGOM18-200-LKC`. Source: MISUMI FA catalog 2019 US, p.2492.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RGOC, RGOB, RGOM, RGOF, RGOS (h7), RGOCG, RGOFG (g6) | p.2492 type table |
+| D | 3 to 20 in 1 mm steps, 25, 30 | p.2492 size table |
+| L | 1 mm steps in the range printed for D, 10 to 1000 | p.2492 size table |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+| LKC | L within 0.05 mm, not together with a tapped end | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.wrbn.rubber-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `WUNS20-10-5`, `WRBNA20-10-5`, `FWUNS-D19-V3-T5`. Source: MISUMI FA catalog 2019 US, p.2572.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, each also with A for adhesive | p.2572 type table |
+| type, second form | the same nine without adhesive, with F in front | p.2572 type table |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps | p.2572 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 39, 10 to 70 or 20 to 80 by D, at most D - 6 | p.2572 size tables |
+| T | 1, 2, 3 or 5 as printed for D; second form 1 to 10 in 1 mm steps | p.2572 size tables |
+
+## misumi.mrs.mini-rod
+
+`{type}{D}-{L}`, optionally with `-AC{length}`: `MRS1.2-60.0`, `MRS1.2-60.0-AC1.0`. Source: MISUMI FA catalog 2019 US, p.2493.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC | p.2493 type table |
+| D | 0.5 to 5.0 in 0.1 mm steps | p.2493 size table |
+| L | 5.0 to 50.0, 60.0, 70.0, 75.0, 80.0, 90.0, 100.0 or 150.0 by D, in 0.1 mm steps | p.2493 size table |
+| AC | 0.5 mm or more in 0.1 mm steps, D - 2(AC tan 15) at least 0.2 mm, shorter than L | Part Number Alterations |
+
+Whole numbers get their decimal: `MRS2-60` is read as `MRS2.0-60.0`.
+
+## misumi.sswa.washer
+
+`SSWA{D}-{t}`: `SSWA15-2.0`. Source: MISUMI FA catalog 2019 US, p.2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 5, 7, 9, 11.5, 13, 15, 17, 19, 21, 24, 26, 29, 34, 39 | p.2547 size table |
+| t | 1.0, 2.0, 3.0, 4.0, 5.0 | p.2547 size table |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.wsgc.sponge-washer
+
+`{type}{D}-{V}-{T}` or `{type}{T}-D{D}-V{V}`: `WSGPA15-6-5`, `WSGNA3-D12-V6`. Source: MISUMI FA catalog 2019 US, p.2573.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, each also with A for adhesive | p.2573 type table |
+| type, second form | WSGNC, WSGNP, WSGNB, WSEPA, WSGNA, WSGNF, each also with A for adhesive | p.2573 type table |
+| D | 6 to 60, the sizes of the table; second form 10 to 100 in 1 mm steps, from 21 or 41 for T 10 | p.2573 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 5 to 80, at most D - 5 up to D 40 and D - 8 above | p.2573 size tables |
+| T | 3, 5 or 10 as printed for D; second form 3, 5, 8, 10, for WSGNF and WSGNFA 2, 3, 5, 10 | p.2573 size tables |
+
 ## misumi.pxa.indexing-plunger
 
 `{type}{size}`, for example `PXK16`, `PMXA6M` or `FPXR12L`; tapped nose types `{type}{M}-{S}`, for example `PXTAB10-5`. Source: MISUMI FA

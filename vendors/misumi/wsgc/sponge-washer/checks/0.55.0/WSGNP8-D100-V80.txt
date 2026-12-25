@@ -1,0 +1,24 @@
+== WSGNP8-D100-V80
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2573]
+PASS      from X                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to X                                  spec         8  got     8.0000  +-0.005  [S1 2019 US p.2573]
+PASS      from Y                                spec       -50  got   -50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to Y                                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      from Z                                spec       -50  got   -50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to Z                                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      circular edges of the outline         spec         4  got          4           [S1 2019 US p.2573]
+PASS      hole, face at x = 0: x                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, face at x = 0: radius           spec        40  got    40.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, face at x = 0: x             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, face at x = 0: radius        spec        50  got    50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, far face: x                     spec         8  got     8.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, far face: radius                spec        40  got    40.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, far face: x                  spec         8  got     8.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, far face: radius             spec        50  got    50.0000  +-0.005  [S1 2019 US p.2573]
+PASS      D outside                             spec       100  got   100.0000  +-0.005  [S1 2019 US p.2573] nominal
+PASS      V hole                                spec        80  got    80.0000  +-0.005  [S1 2019 US p.2573] nominal; from V 10 printed +/-1.0 to +/-2.0
+PASS      T between the flat faces              spec         8  got     8.0000  +-0.005  [S1 2019 US p.2573] nominal
+PASS      volume from the printed letters       spec 2.262e+04  got 22619.4671  +-0.452389 [S1 2019 US p.2573] mm3
+GAP       material, hardness and color          spec not checked  got          -           [S1 2019 US p.2573] stated on the page, not geometry
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.2573] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

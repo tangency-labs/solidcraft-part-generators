@@ -1,0 +1,13 @@
+SPGCJ8-6-3	SPGCJ8-6-3: H 8 mm is not offered for SPGCJ (2019 US catalog p.2546); offered: 10, 15, 20, 25, 30
+SPGCC18-9-6	SPGCC18-9-6: H 18 mm is not offered for SPGCC (2019 US catalog p.2546); offered: 8, 10, 12, 15, 20, 25, 30
+SPGMC12-8-4	SPGMC12-8-4: H 12 mm is not offered for SPGMC (2019 US catalog p.2547); offered: 10, 15, 20, 25, 30
+SPGCS20-18-6	SPGCS20-18-6: D 18 mm is outside the printed range 9 to 17 mm for SPGCS20 (2019 US catalog p.2546)
+SPGRS25-11-6	SPGRS25-11-6: D 11 mm is outside the printed range 12 to 20 mm for SPGRS25 (2019 US catalog p.2547)
+SPGCM15-13-8	SPGCM15-13-8: N 8 is not offered for SPGCM15 (2019 US catalog p.2546); offered: 4, 5, 6
+SPGMS30-20-4	SPGMS30-20-4: M 4 is not offered for SPGMS30 (2019 US catalog p.2547); offered: 6, 8, 10, 12, 16
+SPGCC20-14-12	SPGCC20-14-12: the page asks for D - N of at least 3 mm (2019 US catalog p.2546); N 12 needs D 15 mm or more
+SPGRC20-12-10	SPGRC20-12-10: the page asks for D - M of at least 3 mm (2019 US catalog p.2547); M 10 needs D 13 mm or more
+SPGCC-6-3	`SPGCC6-3` is not a MISUMI coil spring washer ordering code; write SPGCC<H>-<D>-<N>, such as SPGCC20-9-6
+SPGMC20-16-M6	`SPGMC20-16-M6` is not a MISUMI washers for coil springs (SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW) ordering code
+SPGCS20-9.5-6	`SPGCS20-9.5-6` is not a MISUMI coil spring washer ordering code; write SPGCS<H>-<D>-<N>, such as SPGCS20-9-6
+SPGRS25-20	`SPGRS25-20` is not a MISUMI washers for coil springs (SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW) ordering code

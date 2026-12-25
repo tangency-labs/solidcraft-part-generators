@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "urws-urethane-washer"
+name = "MISUMI urethane washers (URWS, URFS, UAWS, URHWH, UREWH, VULFH, URCES and others)"
+license = "CC0-1.0"
+model = "urws-urethane-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["URWS", "URWH", "URWM", "URWL", "UAWS", "UAWH", "UAWM", "URHWH", "UREWH", "UREWM", "URFS", "URFH", "URFM", "URFL", "URFY", "URFHE", "URFME", "URFLE", "UAFSN", "UAFH", "UAFM", "URHFH", "VULFH", "VULFM", "UREFH", "UREFM", "URCES", "URCEH", "URCEM"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."RING"]
+source = "S1"
+page = "2019 US p.2570"
+status = "needs_review"
+note = "Printed D, V and T, nominal"
+
+[rows."DISC"]
+source = "S1"
+page = "2019 US p.2570"
+status = "needs_review"
+note = "V0: no hole"

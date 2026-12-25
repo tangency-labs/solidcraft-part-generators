@@ -1,0 +1,10 @@
+key,material,hardness,surface,page,form,example
+MRS,M2 tool steel,60 HRC min.,none printed,2493,MRS<D>-<L> or MRS<D>-<L>-AC<length>,MRS1.2-60.0
+MRSB,M2 tool steel,60 HRC min.,black oxide,2493,MRSB<D>-<L> or MRSB<D>-<L>-AC<length>,MRSB1.2-60.0
+MRSM,M2 tool steel,60 HRC min.,electroless nickel plating,2493,MRSM<D>-<L> or MRSM<D>-<L>-AC<length>,MRSM1.2-60.0
+MRSK,"W1-9 tool steel, hardened",60 HRC min.,none printed,2493,MRSK<D>-<L> or MRSK<D>-<L>-AC<length>,MRSK1.2-60.0
+MRSD,D2 tool steel,60 HRC min.,none printed,2493,MRSD<D>-<L> or MRSD<D>-<L>-AC<length>,MRSD1.2-60.0
+MRSS,440C stainless steel,56 HRC min.,none printed,2493,MRSS<D>-<L> or MRSS<D>-<L>-AC<length>,MRSS1.2-60.0
+MRSG,304 stainless steel,none printed,none printed,2493,MRSG<D>-<L> or MRSG<D>-<L>-AC<length>,MRSG1.2-60.0
+MRSF,P/M high-speed steel,65 to 68 HRC min.,none printed,2493,MRSF<D>-<L> or MRSF<D>-<L>-AC<length>,MRSF1.2-60.0
+MRSC,"C 36000 brass, low cadmium",none printed,none printed,2493,MRSC<D>-<L> or MRSC<D>-<L>-AC<length>,MRSC1.2-60.0

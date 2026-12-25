@@ -1,0 +1,132 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:2d10447bd9d609e73e1bf8b2be12006e8c0cc7126669a45a7790047dba61b7ba"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The two flats were checked against the hub at the largest D of every H. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2546: 7 metal and 5 resin rows agree, with the merged cells of L (5, 6, 8; resin 6, 7, 10) and T (2, 3, 5; resin 3, 5). H 8 is printed for metal only."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2547: 5 rows for 2-Flat and 5 for Knurling agree and share H, D, M, L and T; B is printed for 2-Flat only. M 4 is not offered at H 30."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "H 0/-0.2, D 0/-0.2, N +0.3/+0.1 on the drawings. Drawn at H - 0.1, D - 0.1, N + 0.2. L, T and B have no printed limits and are drawn nominal."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "The C1 leader ends at the outside edge of the free end of the hub, on all three figures. No other chamfer is drawn."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The lines of H end at the flange, of D at the hub, of N at the bore. L runs from the free end of the hub to the outer face of the flange, so it includes T; T is the flange alone. B stands across two parallel flats of the flange; the crossed area that marks them in the side view covers T only. Hub left, flange right, as the recipe has it. B equals the largest D at H 10, 15 and 20 (8, 13, 17): with printed sizes the flats are flush with the hub, as drawn the hub is 0.05 mm inside each flat. At H 25 and 30 the flats stand 1 mm outside the largest hub. The cuts start at the flange face and cannot reach the hub."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2546 prints R0.5 or less, 2547 a sign for at most 0.5: a limit without a size. Drawn sharp and named under not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Knurling is named on the drawing of SPGRC and SPGRS without pitch or depth. Left out and named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "No drill size is printed. A choice, appearance only, named under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "D - N at least 3 stands below both tables of p.2546, D - M at least 3 below both of p.2547. Both readers refuse less."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "The second example of p.2546 is printed as SPGCC - 6 - 3, without a value for H. H 8 and H 10 both offer D 6 with N 3, so the page does not say which is meant; refusing it is right."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Ten types agree with the type tables. The page prints a dash for the surface treatment of all but SPGCC, SPGMC and SPGRC. Roughness is printed on the page but given nowhere in the generator, though not_guaranteed calls it stated."
+
+[[holes]]
+codes = 'SPGCC\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGCS\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGCJ\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGCK\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGCM\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGCW\d.*'
+holes = 1
+source = "S1"
+page = "2546"
+note = "one plain bore N, through hub and flange"
+
+[[holes]]
+codes = 'SPGMC\d.*'
+holes = 1
+source = "S1"
+page = "2547"
+note = "one tapped hole M, through hub and flange; the two circles of the front view are its thread, not a second hole"
+
+[[holes]]
+codes = 'SPGMS\d.*'
+holes = 1
+source = "S1"
+page = "2547"
+note = "one tapped hole M, through hub and flange; the two circles of the front view are its thread, not a second hole"
+
+[[holes]]
+codes = 'SPGRC\d.*'
+holes = 1
+source = "S1"
+page = "2547"
+note = "one tapped hole M, through hub and flange; the two circles of the front view are its thread, not a second hole"
+
+[[holes]]
+codes = 'SPGRS\d.*'
+holes = 1
+source = "S1"
+page = "2547"
+note = "one tapped hole M, through hub and flange; the two circles of the front view are its thread, not a second hole"

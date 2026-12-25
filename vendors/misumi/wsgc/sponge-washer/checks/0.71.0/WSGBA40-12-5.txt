@@ -1,0 +1,25 @@
+== WSGBA40-12-5
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2573]
+PASS      from X                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to X                                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2573]
+PASS      from Y                                spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to Y                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      from Z                                spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      to Z                                  spec        20  got    20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      circular edges of the outline         spec         4  got          4           [S1 2019 US p.2573]
+PASS      hole, face at x = 0: x                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, face at x = 0: radius           spec         6  got     6.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, face at x = 0: x             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, face at x = 0: radius        spec        20  got    20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, far face: x                     spec         5  got     5.0000  +-0.005  [S1 2019 US p.2573]
+PASS      hole, far face: radius                spec         6  got     6.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, far face: x                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2573]
+PASS      outside, far face: radius             spec        20  got    20.0000  +-0.005  [S1 2019 US p.2573]
+PASS      D outside                             spec        40  got    40.0000  +-0.005  [S1 2019 US p.2573] nominal
+PASS      V hole                                spec        12  got    12.0000  +-0.005  [S1 2019 US p.2573] nominal; from V 10 printed +/-1.0 to +/-2.0
+PASS      T between the flat faces              spec         5  got     5.0000  +-0.005  [S1 2019 US p.2573] nominal
+PASS      volume from the printed letters       spec      5718  got  5717.6986  +-0.114354 [S1 2019 US p.2573] mm3
+GAP       adhesive film on one face             spec not checked  got          -           [S1 2019 US p.2573] 0.14 to 0.2 mm, inside T; not modeled as a layer
+GAP       material, hardness and color          spec not checked  got          -           [S1 2019 US p.2573] stated on the page, not geometry
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2573] one plain hole V, through both flat faces
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

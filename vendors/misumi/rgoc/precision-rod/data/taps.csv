@@ -1,0 +1,17 @@
+key,end,M,depth_factor,drill,meaning,source,page,status
+MC3,MC,3,2,2.5,"one end tapped M3, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC4,MC,4,2,3.3,"one end tapped M4, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC5,MC,5,2,4.2,"one end tapped M5, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC6,MC,6,2,5,"one end tapped M6, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC8,MC,8,2,6.8,"one end tapped M8, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC10,MC,10,2,8.5,"one end tapped M10, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC12,MC,12,2,10.2,"one end tapped M12, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+MC16,MC,16,2,14,"one end tapped M16, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC3,WMC,3,2,2.5,"both ends tapped M3, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC4,WMC,4,2,3.3,"both ends tapped M4, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC5,WMC,5,2,4.2,"both ends tapped M5, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC6,WMC,6,2,5,"both ends tapped M6, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC8,WMC,8,2,6.8,"both ends tapped M8, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC10,WMC,10,2,8.5,"both ends tapped M10, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC12,WMC,12,2,10.2,"both ends tapped M12, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate
+WMC16,WMC,16,2,14,"both ends tapped M16, depth M x 2 as printed; the drill is a chosen usual tap drill, not printed",S1,2492,approximate

@@ -1,0 +1,284 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:af588275997357a4e8ec800f57b3fe29d28619d47cf874b3da22e030a803fc50"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The type tables were written down after it was opened. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2572: the 12 rows of V and T agree, and the tables without and with adhesive print the same."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D 6-45 with V 2-39, D 46-80 with V 10-70, D 81-100 with V 20-80, V at most D - 6, V 0 for no hole, T 1-10 in 1 mm steps. D 6 and 7 leave only V0. V0 is printed for the configurable types only."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D ends at the outside, V at the hole. T of the adhesive figure ends at the line between rubber and film: the film is not in T. Drawn nominal and named."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Printed as 0.14-0.2 mm on one face, outside T. Left out and named. Configurable types are printed without adhesive only."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Nine rubbers, 27 types: material, hardness and color agree."
+
+[[holes]]
+codes = 'WRBN\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBC\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBP\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WUNS\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBS\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBF\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBR\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBW\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBNA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBCA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBPA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WUNSA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBSA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBAA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBFA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBRA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'WRBWA\d.*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBN-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBN-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBC-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBC-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBP-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBP-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWUNS-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWUNS-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBS-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBS-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBA-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBA-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBF-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBF-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBR-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBR-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"
+
+[[holes]]
+codes = 'FWRBW-D\d+-V[1-9].*'
+holes = 1
+source = "S1"
+page = "2572"
+note = "one plain hole V, through both flat faces"
+
+[[holes]]
+codes = 'FWRBW-D\d+-V0-.*'
+holes = 0
+source = "S1"
+page = "2572"
+note = "V0 is printed as no hole"

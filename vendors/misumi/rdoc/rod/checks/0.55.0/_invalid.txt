@@ -1,0 +1,18 @@
+RDOC14-100	RDOC14-100: D 14 mm is not offered for RDOC (2019 US catalog p.2490); offered: 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40, 50, 60
+RD435S25-100	RD435S25-100: D 25 mm is not offered for RD435S (2019 US catalog p.2490); offered: 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20
+RD52A13-100	RD52A13-100: D 13 mm is not offered for RD52A (2019 US catalog p.2491); offered: 5, 6, 8, 10, 12, 15, 16, 18, 20
+RDOB60-100	RDOB60-100: D 60 mm is not offered for RDOB (2019 US catalog p.2490); offered: 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 35, 40, 50
+FRDOC-D5-L100	FRDOC-D5-L100: D 5 mm is not offered for FRDOC (2019 US catalog p.2490); offered: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+RDOC5-251	RDOC5-251: L 251 mm is outside the printed range 10 to 250 mm for D 5 mm (2019 US catalog p.2490)
+RDOF80-201	RDOF80-201: L 201 mm is outside the printed range 30 to 200 mm for D 80 mm (2019 US catalog p.2491)
+FRDOS-D17-L901	FRDOS-D17-L901: L 901 mm is outside the printed range 10 to 900 mm for D 17 mm (2019 US catalog p.2491)
+RDOC5-100-MC3	RDOC5-100-MC3: tapped ends are printed for D 6 to 30 mm only (2019 US catalog p.2490)
+RDOC10-100-MC6	RDOC10-100-MC6: M6 is not offered for D 10 mm (2019 US catalog p.2490); offered: M3, M4, M5
+RDOC30-100-WMC20	RDOC30-100-WMC20: M20 is not offered for D 30 mm (2019 US catalog p.2490); offered: M3, M4, M5, M6, M8, M10, M12, M16
+RDOC15-100.5	`RDOC15-100.5` is not a MISUMI rod ordering code; write RDOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDOC60-100
+RDOC15-0100	`RDOC15-0100` is not a MISUMI rod ordering code; write RDOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDOC60-100
+RDOC15100	`RDOC15100` is not a MISUMI rod ordering code; write RDOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDOC60-100
+RDOC15-100-MC	`RDOC15-100-MC` is not a MISUMI rod ordering code; write RDOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDOC60-100
+RDOC15-100-LKC	`RDOC15-100-LKC` is not a MISUMI rod ordering code; write RDOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends, such as RDOC60-100
+FRDOC11-113	`FRDOC11-113` is not a MISUMI rod ordering code; write FRDOC-D<D>-L<L>, with -MC<M> or -WMC<M> for tapped ends, such as FRDOC-D11-L113
+FRDOCD11-L113	`FRDOCD11-L113` is not a MISUMI rod ordering code; write FRDOC-D<D>-L<L>, with -MC<M> or -WMC<M> for tapped ends, such as FRDOC-D11-L113

@@ -1,0 +1,122 @@
+# Every D and V, the types and lengths in turn.
+PISS6-3-10
+PISK6-4-1000
+PISN8-3-57
+PISS8-4-400
+PISK8-5-10
+PISN8-6-1000
+PISS10-3-57
+PISK10-4-400
+PISN10-5-10
+PISS10-6-1000
+PISK10-8-57
+PISN12-3-400
+PISS12-4-10
+PISK12-5-1000
+PISN12-6-57
+PISS12-8-400
+PISK12-10-10
+PISN13-5-1000
+PISS13-6-57
+PISK13-8-400
+PISN13-10-10
+PISS14-4-1000
+PISK14-5-57
+PISN14-6-400
+PISS14-8-10
+PISK14-10-1000
+PISN15-4-57
+PISS15-5-400
+PISK15-6-10
+PISN15-8-1000
+PISS15-10-57
+PISK15-12-400
+PISN16-4-10
+PISS16-5-1000
+PISK16-6-57
+PISN16-8-400
+PISS16-10-10
+PISK16-12-1000
+PISN20-5-57
+PISS20-6-400
+PISK20-8-10
+PISN20-10-1000
+PISS20-12-57
+PISK20-15-400
+PISN20-16-10
+PISS25-8-1000
+PISK25-10-57
+PISN25-12-400
+PISS25-15-10
+PISK25-16-1000
+PISN25-20-57
+PISS30-10-400
+PISK30-20-10
+PISN30-25-1000
+# Every D and wall of PIPS, the lengths in turn.
+PIPS3-1-10
+PIPS4-1-250
+PIPS5-1-125
+PIPS5-1.5-10
+PIPS6-1-500
+PIPS6-1.5-125
+PIPS6-2-10
+PIPS8-1-500
+PIPS8-1.5-125
+PIPS8-2-10
+PIPS10-1-500
+PIPS10-1.5-125
+PIPS10-2-10
+PIPS10-2.5-500
+PIPS10-3-125
+PIPS13-1-10
+PIPS13-1.5-900
+PIPS13-2-125
+PIPS13-2.5-10
+PIPS13-3-900
+PIPS15-1-125
+PIPS15-1.5-10
+PIPS15-2-900
+PIPS15-2.5-125
+PIPS15-3-10
+PIPS15-4-900
+PIPS16-1.5-125
+PIPS16-2-10
+PIPS16-2.5-900
+PIPS16-3-125
+PIPS16-4-10
+PIPS16-5-900
+PIPS20-2-125
+PIPS20-2.5-10
+PIPS20-3-1000
+PIPS20-4-125
+PIPS20-5-10
+PIPS25-2.5-1000
+PIPS25-3-125
+PIPS25-4-10
+PIPS25-5-1000
+PIPS25-6-125
+PIPS30-4-10
+PIPS30-5-1000
+PIPS30-6-125
+# The catalog's own examples.
+PISS20-10-400
+PIPS4-1-125
+# The tighter length tolerance: the same shape.
+PISS20-8-100-LKC
+PISN20-8-500-LKC
+# Refused, with the reason both readers give.
+!PISS18-10-400  # PISS18-10-400: D 18 mm is not offered for PISS (2019 US catalog p.2497); offered: 6, 8, 10, 12, 13, 14, 15, 16, 20, 25, 30
+!PIPS12-1-100  # PIPS12-1-100: D 12 mm is not offered for PIPS (2019 US catalog p.2497); offered: 3, 4, 5, 6, 8, 10, 13, 15, 16, 20, 25, 30
+!PISS13-4-100  # PISS13-4-100: V 4 mm is not offered for PISS13 (2019 US catalog p.2497); offered: 5, 6, 8, 10
+!PIPS16-1-100  # PIPS16-1-100: t 1 mm is not offered for PIPS16 (2019 US catalog p.2497); offered: 1.5, 2, 2.5, 3, 4, 5
+!PIPS8-0.5-100  # PIPS8-0.5-100: the printed chamfer C0.5 on a wall of t 0.5 mm leaves no end face (2019 US catalog p.2497), so this wall is not modeled; the next one is PIPS8-1-100
+!PISN20-10-1001  # PISN20-10-1001: L 1001 mm is outside the printed range 10 to 1000 mm for PISN20 (2019 US catalog p.2497)
+!PIPS5-1-251  # PIPS5-1-251: L 251 mm is outside the printed range 10 to 250 mm for PIPS5 (2019 US catalog p.2497)
+!PISS20-8-400-MC  # PISS20-8-400-MC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISS20-8-400
+!PISK25-8-400-WMC  # PISK25-8-400-WMC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISK25-8-400
+!PISS20-10-99-LKC  # PISS20-10-99-LKC: LKC is printed for L 100 to 500 mm (2019 US catalog p.2497); without it: PISS20-10-99
+!PIPS20-3-200-LKC  # `PIPS20-3-200-LKC` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
+!PISS20-400  # `PISS20-400` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
+!PISS20-10-400.5  # `PISS20-10-400.5` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
+!PIPS4-1  # `PIPS4-1` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125

@@ -1,0 +1,29 @@
+== RDRS14-35
+PASS      one closed body                                                    spec         1  got          1           [S1 2019 US p.2496]
+PASS      from X                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2496]
+PASS      to X                                                               spec        35  got    35.0000  +-0.005  [S1 2019 US p.2496]
+PASS      from Y                                                             spec        -7  got    -7.0000  +-0.005  [S1 2019 US p.2496]
+PASS      to Y                                                               spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496]
+PASS      from Z                                                             spec    -8.083  got    -8.0829  +-0.005  [S1 2019 US p.2496]
+PASS      to Z                                                               spec     8.083  got     8.0829  +-0.005  [S1 2019 US p.2496]
+PASS      flat faces: two ends, six sides and the floors of the blind holes  spec         8  got          8           [S1 2019 US p.2496]
+PASS      left end face                                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      right end face                                                     spec        35  got    35.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 0 degrees from Y                                           spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 60 degrees from Y                                          spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 120 degrees from Y                                         spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 180 degrees from Y                                         spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 240 degrees from Y                                         spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 300 degrees from Y                                         spec         7  got     7.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      L end face to end face                                             spec        35  got    35.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 0 degrees                                       spec        14  got    14.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 60 degrees                                      spec        14  got    14.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 120 degrees                                     spec        14  got    14.0000  +-0.005  [S1 2019 US p.2496]
+PASS      (C) across corners                                                 spec      16.2  got    16.1658  +-0.051  [S1 2019 US p.2496] a reference, printed with one decimal
+PASS      other circular edges                                               spec         0  got          0           [S1 2019 US p.2496]
+PASS      threads                                                            spec         0  got          0           [S1 2019 US p.2496]
+PASS      volume from the printed letters                                    spec      5941  got  5940.9343  +-0.118819 [S1 2019 US p.2496] mm3; a tapped bore with its measured radius
+GAP       beveled corners at both ends                                       spec not checked  got          -           [S1 2019 US p.2496] drawn without a size, left out
+GAP       material and roughness                                             spec not checked  got          -           [S1 2019 US p.2496] stated on the page, not geometry
+GAP       number of holes, counted on the page                               spec         0  got          -           [S1 p.2496] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

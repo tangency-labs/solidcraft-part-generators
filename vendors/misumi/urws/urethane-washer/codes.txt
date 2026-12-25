@@ -1,0 +1,136 @@
+# Selectable types, every D with every V and every T.
+URWS6-2-1
+URWH6-2-2
+URWM6-2-3
+URWL8-2-1
+UAWS8-3-2
+UAWH8-4-3
+UAWM10-3-1
+URHWH10-4-2
+UREWH10-5-3
+UREWM10-6-5
+URWS12-4-1
+URWH12-5-2
+URWM12-6-3
+URWL12-8-5
+UAWS15-4-1
+UAWH15-5-2
+UAWM15-6-3
+URHWH15-8-5
+UREWH15-10-1
+UREWM20-5-3
+URWS20-6-5
+URWH20-8-10
+URWM20-10-3
+URWL20-12-5
+UAWS25-5-3
+UAWH25-6-5
+UAWM25-8-10
+URHWH25-10-3
+UREWH25-12-5
+UREWM25-16-10
+URWS25-20-3
+URWH30-5-3
+URWM30-6-5
+URWL30-8-10
+UAWS30-10-3
+UAWH30-12-5
+UAWM30-16-10
+URHWH30-20-3
+UREWH35-8-5
+UREWM35-10-10
+URWS35-12-5
+URWH35-16-10
+URWM35-20-5
+URWL35-25-10
+UAWS40-8-5
+UAWH40-10-10
+UAWM40-12-5
+URHWH40-16-10
+UREWH40-20-5
+UREWM40-25-10
+URWS40-30-5
+URWH50-8-5
+URWM50-10-10
+URWL50-12-5
+UAWS50-16-10
+UAWH50-20-5
+UAWM50-25-10
+URHWH50-30-5
+UREWH60-12-5
+UREWM60-16-10
+URWS60-20-5
+URWH60-25-10
+URWM60-30-5
+URWL60-40-10
+# Configurable types, each at the smallest and the largest size.
+URFS-D6-V0-T1.0
+URFS-D100-V80-T10.0
+URFH-D6-V2-T1.0
+URFH-D100-V0-T10.0
+URFM-D6-V0-T1.0
+URFM-D100-V80-T10.0
+URFL-D6-V2-T1.0
+URFL-D100-V0-T10.0
+URFY-D6-V0-T1.0
+URFY-D100-V80-T10.0
+URFHE-D6-V2-T1.0
+URFHE-D100-V0-T10.0
+URFME-D6-V0-T1.0
+URFME-D100-V80-T10.0
+URFLE-D6-V2-T1.0
+URFLE-D100-V0-T10.0
+UAFSN-D6-V0-T1.0
+UAFSN-D100-V80-T10.0
+UAFH-D6-V2-T1.0
+UAFH-D100-V0-T10.0
+UAFM-D6-V0-T1.0
+UAFM-D100-V80-T10.0
+URHFH-D6-V2-T1.0
+URHFH-D100-V0-T10.0
+VULFH-D6-V0-T3.0
+VULFH-D45-V41-T10.0
+VULFM-D6-V2-T3.0
+VULFM-D45-V0-T10.0
+UREFH-D6-V0-T1.0
+UREFH-D100-V80-T10.0
+UREFM-D6-V2-T1.0
+UREFM-D100-V0-T10.0
+URCES-D6-V0-T5.0
+URCES-D100-V80-T10.0
+URCEH-D6-V2-T5.0
+URCEH-D100-V0-T10.0
+URCEM-D6-V0-T5.0
+URCEM-D100-V80-T10.0
+# The ends of the ranges of V.
+URFS-D45-V2-T1.5
+URFS-D45-V41-T5.5
+URFS-D46-V10-T1.0
+URFS-D46-V42-T9.5
+URFS-D80-V10-T5.0
+URFS-D80-V70-T2.5
+URFS-D81-V20-T7.0
+URFS-D81-V77-T3.5
+# The catalog's own examples.
+URWL20-10-5
+URFM-D19-V3-T4.5
+URFH-D35-V18-T8.0
+UREWH20-10-5
+VULFH-D19-V3-T4.5
+# Refused, with the reason both readers give.
+!URWS18-10-5  # URWS18-10-5: D 18 mm is not offered for URWS (2019 US catalog p.2570); offered: 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60
+!UREWM20-16-5  # UREWM20-16-5: V 16 mm is not offered for UREWM20 (2019 US catalog p.2571); offered: 5, 6, 8, 10, 12
+!UAWH20-10-2  # UAWH20-10-2: T 2 mm is not offered for UAWH20 (2019 US catalog p.2570); offered: 3, 5, 10
+!URFM-D101-V20-T5.0  # URFM-D101-V20-T5.0: D 101 mm is outside the printed range 6 to 100 mm for URFM (2019 US catalog p.2570)
+!VULFM-D46-V10-T5.0  # VULFM-D46-V10-T5.0: D 46 mm is outside the printed range 6 to 45 mm for VULFM (2019 US catalog p.2571)
+!URFH-D20-V17-T5.0  # URFH-D20-V17-T5.0: V 17 mm is outside the printed range for D 20 mm (2019 US catalog p.2570): 0 for no hole, or 2 to 16 mm
+!URFL-D50-V8-T5.0  # URFL-D50-V8-T5.0: V 8 mm is outside the printed range for D 50 mm (2019 US catalog p.2570): 0 for no hole, or 10 to 46 mm
+!URFY-D20-V10-T4.3  # URFY-D20-V10-T4.3: T 4.3 mm is not in the printed steps of 0.5 mm (2019 US catalog p.2570)
+!URFS-D20-V10-T10.5  # URFS-D20-V10-T10.5: T 10.5 mm is outside the printed range 1 to 10 mm for URFS (2019 US catalog p.2570)
+!VULFH-D20-V10-T2.5  # VULFH-D20-V10-T2.5: T 2.5 mm is outside the printed range 3 to 10 mm for VULFH (2019 US catalog p.2571)
+!URCEH-D20-V10-T4.5  # URCEH-D20-V10-T4.5: T 4.5 mm is outside the printed range 5 to 10 mm for URCEH (2019 US catalog p.2571)
+!URFM19-3-4.5  # `URFM19-3-4.5` is not a MISUMI urethane washer ordering code; write URFM-D<D>-V<V>-T<T>, such as URFM-D35-V18-T8.0
+!URFM-19-3-4.5  # `URFM-19-3-4.5` is not a MISUMI urethane washer ordering code; write URFM-D<D>-V<V>-T<T>, such as URFM-D35-V18-T8.0
+!URWL-D20-V10-T5  # `URWLD20-V10-T5` is not a MISUMI urethane washer ordering code; write URWL<D>-<V>-<T>, such as URWL20-10-5
+!URWHS10-4-3  # `URWHS10-4-3` is not a MISUMI urethane washer ordering code; write URWH<D>-<V>-<T>, such as URWH20-10-5
+!URWL20-10  # `URWL20-10` is not a MISUMI urethane washer ordering code; write URWL<D>-<V>-<T>, such as URWL20-10-5

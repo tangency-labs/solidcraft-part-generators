@@ -1,0 +1,7 @@
+key,material,surface,series,flange,page,sizes,form,example
+SPGCC,1045 carbon steel or equivalent,black oxide,metal,round,2546,8|10|12|15|20|25|30,SPGCC<H>-<D>-<N>,SPGCC20-9-6
+SPGCS,304 stainless steel,none printed,metal,round,2546,8|10|12|15|20|25|30,SPGCS<H>-<D>-<N>,SPGCS20-9-6
+SPGCJ,"polyacetal, white",none printed,resin,round,2546,10|15|20|25|30,SPGCJ<H>-<D>-<N>,SPGCJ20-9-6
+SPGCK,"polyacetal, black",none printed,resin,round,2546,10|15|20|25|30,SPGCK<H>-<D>-<N>,SPGCK20-9-6
+SPGCM,"MC nylon, blue",none printed,resin,round,2546,10|15|20|25|30,SPGCM<H>-<D>-<N>,SPGCM20-9-6
+SPGCW,"MC nylon, ivory",none printed,resin,round,2546,10|15|20|25|30,SPGCW<H>-<D>-<N>,SPGCW20-9-6

@@ -1,0 +1,14 @@
+PISS18-10-400	PISS18-10-400: D 18 mm is not offered for PISS (2019 US catalog p.2497); offered: 6, 8, 10, 12, 13, 14, 15, 16, 20, 25, 30
+PIPS12-1-100	PIPS12-1-100: D 12 mm is not offered for PIPS (2019 US catalog p.2497); offered: 3, 4, 5, 6, 8, 10, 13, 15, 16, 20, 25, 30
+PISS13-4-100	PISS13-4-100: V 4 mm is not offered for PISS13 (2019 US catalog p.2497); offered: 5, 6, 8, 10
+PIPS16-1-100	PIPS16-1-100: t 1 mm is not offered for PIPS16 (2019 US catalog p.2497); offered: 1.5, 2, 2.5, 3, 4, 5
+PIPS8-0.5-100	PIPS8-0.5-100: the printed chamfer C0.5 on a wall of t 0.5 mm leaves no end face (2019 US catalog p.2497), so this wall is not modeled; the next one is PIPS8-1-100
+PISN20-10-1001	PISN20-10-1001: L 1001 mm is outside the printed range 10 to 1000 mm for PISN20 (2019 US catalog p.2497)
+PIPS5-1-251	PIPS5-1-251: L 251 mm is outside the printed range 10 to 250 mm for PIPS5 (2019 US catalog p.2497)
+PISS20-8-400-MC	PISS20-8-400-MC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISS20-8-400
+PISK25-8-400-WMC	PISK25-8-400-WMC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISK25-8-400
+PISS20-10-99-LKC	PISS20-10-99-LKC: LKC is printed for L 100 to 500 mm (2019 US catalog p.2497); without it: PISS20-10-99
+PIPS20-3-200-LKC	`PIPS20-3-200-LKC` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
+PISS20-400	`PISS20-400` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
+PISS20-10-400.5	`PISS20-10-400.5` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
+PIPS4-1	`PIPS4-1` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125

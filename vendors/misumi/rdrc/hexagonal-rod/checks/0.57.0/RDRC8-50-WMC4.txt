@@ -1,0 +1,39 @@
+== RDRC8-50-WMC4
+PASS      one closed body                                                    spec         1  got          1           [S1 2019 US p.2496]
+PASS      from X                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2496]
+PASS      to X                                                               spec        50  got    50.0000  +-0.005  [S1 2019 US p.2496]
+PASS      from Y                                                             spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.2496]
+PASS      to Y                                                               spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496]
+PASS      from Z                                                             spec    -4.619  got    -4.6188  +-0.005  [S1 2019 US p.2496]
+PASS      to Z                                                               spec     4.619  got     4.6188  +-0.005  [S1 2019 US p.2496]
+PASS      flat faces: two ends, six sides and the floors of the blind holes  spec        10  got         10           [S1 2019 US p.2496]
+PASS      left end face                                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      right end face                                                     spec        50  got    50.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 0 degrees from Y                                           spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 60 degrees from Y                                          spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 120 degrees from Y                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 180 degrees from Y                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 240 degrees from Y                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      side at 300 degrees from Y                                         spec         4  got     4.0000  +-0.005  [S1 2019 US p.2496] distance from the origin
+PASS      floor of the left hole at x = 8                                    spec       yes  got        yes           [S1 2019 US p.2496]
+PASS      floor of the right hole at x = 42                                  spec       yes  got        yes           [S1 2019 US p.2496]
+PASS      L end face to end face                                             spec        50  got    50.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 0 degrees                                       spec         8  got     8.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 60 degrees                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.2496]
+PASS      B across flats, at 120 degrees                                     spec         8  got     8.0000  +-0.005  [S1 2019 US p.2496]
+PASS      (C) across corners                                                 spec       9.2  got     9.2376  +-0.051  [S1 2019 US p.2496] a reference, printed with one decimal
+PASS      tapped bores where the code puts them                              spec       yes  got        yes           [S1 2019 US p.2496]
+PASS      other circular edges                                               spec         0  got          0           [S1 2019 US p.2496]
+PASS      threads                                                            spec         2  got          2           [S1 2019 US p.2496]
+PASS      tapped hole in the left end: size                                  spec        M4  got         M4           [S1 2019 US p.2496]
+PASS      tapped hole in the left end: from x                                spec         0  got     0.0000  +-0.01   [S1 2019 US p.2496]
+PASS      tapped hole in the left end: to x                                  spec         8  got     8.0000  +-0.01   [S1 2019 US p.2496]
+PASS      tapped hole in the right end: size                                 spec        M4  got         M4           [S1 2019 US p.2496]
+PASS      tapped hole in the right end: from x                               spec        42  got    42.0000  +-0.01   [S1 2019 US p.2496]
+PASS      tapped hole in the right end: to x                                 spec        50  got    50.0000  +-0.01   [S1 2019 US p.2496]
+PASS      volume from the printed letters                                    spec      2634  got  2634.4335  +-0.0526887 [S1 2019 US p.2496] mm3; a tapped bore with its measured radius
+GAP       beveled corners at both ends                                       spec not checked  got          -           [S1 2019 US p.2496] drawn without a size, left out
+GAP       tap drill and the end of the pilot hole                            spec not checked  got          -           [S1 2019 US p.2496] not printed; a usual drill with a flat end at the printed thread depth
+GAP       material and roughness                                             spec not checked  got          -           [S1 2019 US p.2496] stated on the page, not geometry
+PASS      number of holes, counted on the page                               spec         2  got          2           [S1 p.2496] Both Ends Tapped, "2-WMC": one blind tapped hole in each end, L above M x 4
+34/34 passed, 3 declared gaps (GAP rows: shown, not counted)
