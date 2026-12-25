@@ -1,0 +1,54 @@
+id = "hiwin.fsh.ball-screw"
+name = "HIWIN FSH ball screws, ground high lead single nut with flange and end caps"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "R32-32S2-FSH-250-350-0.018"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "FSH ball screw", "FSH"]
+keywords = ["ball screw", "ground ball screw", "high lead", "ball nut", "flanged ball nut", "end cap", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "nut"
+generator  = "fsh-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>15|16|20|25|32|40|50)-(?P<turns>[0-9.]+S[0-9])-FSH$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}" }
+examples          = ["R32-32S2-FSH", "1R32-32S2-FSH"]
+negative_examples = ["R32-32S2-FSI", "2R32-32S2-FSH"]
+
+[[declares.matches]]
+id         = "nut-on-shaft"
+generator  = "fsh-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>15|16|20|25|32|40|50)-(?P<turns>[0-9.]+S[0-9])-FSH-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}", tail = "{tail}" }
+examples          = ["R32-32S2-FSH-800-1000-0.018"]
+negative_examples = ["R32-32S2-FSH-1000", "R32-32S2-FSH-800-1000-0.018-M"]
+
+[inputs]
+start = { choices = ["R", "1R"] }
+dia = { choices = ["15", "16", "20", "25", "32", "40", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shaft is a plain cylinder at the nominal diameter (appearance, approximate) over the whole total length. Its ends are machined to the customer's drawing; none is printed for FSH on p.86, so none is drawn. The thread length is stated on the part and not drawn, and the catalog does not say where along the shaft it lies.",
+  "The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.",
+  "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The longer side of the nut points to the right.",
+  "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
+  "Oil hole: its thread M6x1 is printed; its distance from the left face of the flange and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its bore is the thread less its printed pitch. Its narrow passage to the balls has no size and is left out.",
+  "The nut diameter D is drawn at its nominal size on both sides of the flange. It is printed with the fit g6 on the longer side only.",
+  "M, the printed length by which the heads of the end cap screws stand out at both ends of the nut (3 mm on 20-20S4, 25-25S2 and 25-25S4, 0 on the others), is left out: the heads are drawn without a diameter. Keep that room free.",
+  "The undercut beside the flange, the edge chamfers and the joints of the end caps are drawn without a size and are left out.",
+  "The finished screw 15-20S1 with machined ends (p.145) is not made. 15-20S1, 16-16S2, 16-16S4 and 20-20S2 are refused because two different nuts are printed for them, and 32-32S4 because its flange diameter and its hole circle are printed alike.",
+  "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and more than one start are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
+]

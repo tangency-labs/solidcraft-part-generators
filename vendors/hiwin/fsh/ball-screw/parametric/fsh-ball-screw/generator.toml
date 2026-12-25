@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "fsh-ball-screw"
+name = "HIWIN FSH ball screws"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "fsh-ball-screw.sc"
+
+[parameters]
+start = { type = "choice", values = ["R", "1R"] }
+dia = { type = "choice", values = ["15", "16", "20", "25", "32", "40", "50"] }
+turns = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
+tail = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # the nut alone, or -<thread length>-<total length>-<accuracy> after it; the code reader refuses the rest with its reason
+pattern = '{start}{dia}\-{turns}\-FSH[\-{tail}]'
+
+[[template]]    # an option written right after the type, as p.39 writes E2
+pattern = '{start}{dia}\-{turns}\-FSH{tail}'
+
+[rows."20-20S4"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-25S2"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-25S4"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-32S2"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-40S2"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-40S4"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-50S2"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-50S4"]
+source = "S1"
+page = "p.86"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"

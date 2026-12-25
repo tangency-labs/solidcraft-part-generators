@@ -1,0 +1,6 @@
+key,reason,source,page,status
+15-20S1,two nuts are printed for model 15-20S1: a round flange of 55 mm with two flats 36 apart (HIWIN S99TE22-2009 p.86) and a flange 36 wide and 50 high in the finished screw with machined ends of the same code (p.145),S1,145,published
+16-16S2,two nuts are printed for model 16-16S2: diameter 32 with flange 53 and diameter 33 with flange 58 (HIWIN S99TE22-2009 p.86),S1,86,published
+16-16S4,two nuts are printed for model 16-16S4: diameter 32 with flange 53 and diameter 33 with flange 58 (HIWIN S99TE22-2009 p.86),S1,86,published
+20-20S2,two nuts are printed for model 20-20S2: diameter 39 with length 48 and diameter 38 with length 58 (HIWIN S99TE22-2009 p.86); the near model is 20-20S4,S1,86,published
+32-32S4,"the flange diameter F and the hole circle E are both printed as 74 for model 32-32S4 (HIWIN S99TE22-2009 p.86), so its bolt holes would cut through the rim; the near model is 32-32S2",S1,86,published
