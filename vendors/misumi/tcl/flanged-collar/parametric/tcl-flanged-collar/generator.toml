@@ -1,0 +1,102 @@
+format = "solidcraft-generator/2"
+id = "tcl-flanged-collar"
+name = "MISUMI flanged metal collars"
+license = "CC0-1.0"
+model = "tcl-flanged-collar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["TCLB", "TCLM", "TCLA", "TCLSS", "FTCLS", "FTCLC", "FTCLB", "FTCLM", "FTCLBB", "FTCLA", "FTCLAB", "FTCLSS", "FTCLCH", "FTCLBH", "FTCLMH", "FTCLSK", "FTCLSH", "FTCLMC", "FTCLMB", "FTCLMM", "FTCMSH"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."V2"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V3"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V4"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V5"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V6"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V8"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V10"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V12"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V15"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V16"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V20"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V25"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."V30"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."configurable"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+
+[rows."configurable-CC"]
+source = "S1"
+page = "2019 US pp.2330-2331"
+status = "needs_review"
+note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"

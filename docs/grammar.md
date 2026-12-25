@@ -1591,3 +1591,20 @@ Source: MISUMI FA catalog 2019 US, pp.2316-2317.
 | V, Q | the range printed for the D, in 0.5 steps; Q is V + d + 4 or more | p.2319 |
 | T | 1 to 10 in 1 mm steps, from 2 for WBAA | p.2319 |
 | FC | blind center hole, 2 to T - 2 in 1 mm steps, V 10 or more | p.2319 |
+
+## misumi.tcl.flanged-collar
+
+`{type}{V}-{D}-{L}` or `{type}-V{V}-D{D}-H{H}-T{T}-L{L}[-{alteration}]`, for example `TCLB10-20-60` or `FTCLB-V10.5-D20-H30-T4-L23.8-CC1.5`.
+Source: MISUMI FA catalog 2019 US, pp.2330-2331.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard | TCLB, TCLM, TCLA, TCLSS: V 2 to 30 with the D of its row; L in 0.1 steps from 10 to 16, 50 or 100; flange D + 4 wide, 5 thick | p.2330 |
+| type, standard grade | FTCLS, FTCLC, FTCLB, FTCLM, FTCLBB, FTCLA, FTCLAB, FTCLSS, FTCLCH, FTCLBH, FTCLMH, FTCLSK, FTCLSH | p.2330 |
+| type, precision grade | FTCLMC, FTCLMB, FTCLMM, FTCMSH | p.2331 |
+| V | 2, 2.6, 3 to 55 in 0.5 steps, inside the printed wall conditions; L is at most V x 8 | pp.2330-2331 |
+| D, H | 4 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; H in the range of the D, D + 2 or more | pp.2330-2331 |
+| T, L | 1 to 20 in 1 mm steps (precision grade 0.5), at most L - 1 (FTCLBB L - 2); L 10 to 100 in 0.1 steps | pp.2330-2331 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC; none for the standard, anodized and hardened types | p.2331 |
+
+Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
