@@ -33,10 +33,11 @@ fn page(typ) {
     text + ")"
 }
 // A bore or wall as the code writes it: 8, 12, 2.5 or 0.5. The table decides which of them exist.
+fn one_digit(text) { chars(text).len() == 1 && is_digit(text) }
 fn number_like(text) {
     let parts = text.split(".");
     if parts.len() > 2 { return false; }
-    if parts.len() == 2 && (chars(parts[1]).len() != 1 || !is_digit(parts[1])) { return false; }
+    if parts.len() == 2 && !one_digit(parts[1]) { return false; }
     let all = chars(parts[0]);
     if all.len() < 1 || all.len() > 2 { return false; }
     for c in all { if !is_digit(c) { return false; } }

@@ -33,16 +33,17 @@ fn page(typ) {
     text + ")"
 }
 // [D, t] as text, t with one decimal; () when the code is not written as the catalog prints it.
+fn one_digit(text) { chars(text).len() == 1 && is_digit(text) }
 fn pieces(rest) {
     let parts = rest.split("-");
     if parts.len() != 2 { return (); }
     let size = parts[0].split(".");
     if size.len() > 2 || !whole_like(size[0], 2) { return (); }
-    if size.len() == 2 && (chars(size[1]).len() != 1 || !is_digit(size[1])) { return (); }
+    if size.len() == 2 && !one_digit(size[1]) { return (); }
     let thick = parts[1].split(".");
     if thick.len() > 2 || !whole_like(thick[0], 1) { return (); }
     if thick.len() == 1 { return [parts[0], parts[1] + ".0"]; }
-    if chars(thick[1]).len() != 1 || !is_digit(thick[1]) { return (); }
+    if !one_digit(thick[1]) { return (); }
     parts
 }
 fn refuse_unread(typ, number) {

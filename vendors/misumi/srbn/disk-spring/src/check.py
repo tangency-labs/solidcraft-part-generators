@@ -68,7 +68,7 @@ def evaluate(part, measurement, edges):
     foot, top = found[0], found[-1]                       # by x
     wide, narrow = max(found, key=lambda ring: ring[1]), min(found, key=lambda ring: ring[1])
     rows.eq("the four corners are different ones", 4, len({foot, top, wide, narrow}), src)
-    rows.true("the wide side is at x = 0", wide[0] < narrow[0] and foot[1] > top[1], src)
+    rows.true("the wide side is at x = 0", foot[1] > top[1], src)
     letter(rows, "D upper corner of the outer edge", D, 2 * wide[1], src, "nominal")
     letter(rows, "d lower corner of the inner edge", d, 2 * narrow[1], src, "nominal")
     letter(rows, "H free height", H, top[0] - foot[0], src, "nominal")

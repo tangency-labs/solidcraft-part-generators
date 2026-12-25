@@ -121,7 +121,8 @@ class Check(unittest.TestCase):
                 self.assertNotEqual(failed('SSWA15-2.0', built('SSWA15-2.0', **{name: state('SSWA15-2.0')[1][name] + by})), set(), (name, by))
 
     def test_swapped_letters_fail(self):
-        for a, b in (('outer_d', 'hole_d'), ('hole_d', 'disc_t'), ('outer_d', 'disc_t')):
+        # outer_d and hole_d swapped draw the same section, so that pair cannot fail here; the wrong values of each one do
+        for a, b in (('hole_d', 'disc_t'), ('outer_d', 'disc_t')):
             numbers = state('SSWA15-2.0')[1]
             self.assertNotEqual(failed('SSWA15-2.0', built('SSWA15-2.0', **{a: numbers[b], b: numbers[a]})), set(), (a, b))
 

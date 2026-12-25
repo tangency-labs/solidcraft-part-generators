@@ -89,7 +89,9 @@ fn check_configurable(typ, found, number) {
         let text = number + ": D " + found[0];
         text += " mm is outside the printed range " + low.to_string();
         text += " to " + high.to_string();
-        refuse("invalid", text + " mm for " + typ + thick + " " + page(typ));
+        text += " mm for " + typ;
+        text += thick + " ";
+        refuse("invalid", text + page(typ));
     }
     check_hole(typ, outside, parse_int(found[1]), number);
 }
