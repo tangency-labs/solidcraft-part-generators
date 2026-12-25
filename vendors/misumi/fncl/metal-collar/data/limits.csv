@@ -1,0 +1,15 @@
+key,value,meaning,source,page,status
+l_short,50,"up to this L the wall (D - V)/2 is 1 or more, above it 2",S1,2326,published
+wall_short,1,(D - V)/2 up to L 50,S1,2326,published
+wall_long,2,(D - V)/2 above L 50,S1,2326,published
+l_over_v,8,L is at most V x 8,S1,2326,published
+l_long,75,"L above this is not offered for some types, by D",S1,2326,published
+d_small,10,long_small of types.csv: D up to this,S1,2326,published
+d_large,76,long_large of types.csv: D from this,S1,2326,published
+fit_d,6,"VKC, DKC, HKC: least D",S1,2327,published
+fit_v,3,VKC: least V,S1,2327,published
+relief_v,8,"VKC: from this V and L of V x 5 on, a relief is added",S1,2327,published
+relief_l,5,VKC: the relief comes at L of V x 5 or more,S1,2327,published
+chamfer_max,10,largest CC and WCC,S1,2327,published
+straight_min,5,L without the chamfers or the taper; printed L - CC <= 5 and AC <= L - 5,S1,2327,published
+taper_wall,0.5,least wall left at the end of a taper,S1,2327,published

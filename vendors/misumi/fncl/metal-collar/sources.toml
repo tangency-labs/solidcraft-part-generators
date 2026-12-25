@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "4ab1da8e54a19cc39c4fe2dc314447fc1456ebab43329be75df43950904bb037"
+catalogue = "MISUMI FA catalog 2019 US: Metal Collars, Standard / Precision Grade with Configurable Dimensions"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2326.pdf"
+pages = "2326-2327 (both pages of the PDF); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "Types with their grade, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2326 table at the top"
+status = "published"
+note = "data/types.csv; merged material cells read as drawn."
+
+[[dimension]]
+id = 2
+item = "V, D and L"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2326 Standard Grade, Precision Grade"
+status = "published"
+note = "data/fields.csv; V 2.0, 2.6 and 3 to 90 in 0.5 mm steps."
+
+[[dimension]]
+id = 3
+item = "Types that are not offered in some D or L"
+value = ""
+source = ["S1"]
+source_text = "printed notes"
+page = "2326 notes *, ** under the Standard Grade and * under the Precision Grade"
+status = "published"
+note = "data/types.csv, columns d_max, long_small (L above 75 for D 4 to 10) and long_large (L above 75 for D 76 to 100)."
+
+[[dimension]]
+id = 4
+item = "Least walls and L <= V x 8"
+value = ""
+source = ["S1"]
+source_text = "printed notes"
+page = "2326 Machining Conditions *1, *2, *3"
+status = "published"
+note = "data/limits.csv and data/ranges.csv, column v_gap."
+
+[[dimension]]
+id = 5
+item = "Tolerance alterations VKC, DKC, HKC"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2327 Alterations"
+status = "published"
+note = "data/ranges.csv, column fit_gap, and data/limits.csv; both tables print the same D - V."
+
+[[dimension]]
+id = 6
+item = "Chamfers CC, WCC and tapers AC, WAC"
+value = ""
+source = ["S1"]
+source_text = "printed table and figures"
+page = "2327 Alterations"
+status = "published"
+note = "data/limits.csv; AC runs along the axis from the end face to the place where the taper meets D, Q is the angle between the taper and the outside."
+
+[[dimension]]
+id = 7
+item = "Tangents of the taper angles"
+value = ""
+source = ["S1"]
+source_text = "calculated"
+page = "2327 (D - V)/2 >= tan Q x AC + 0.5"
+status = "derived"
+note = "data/tapers.csv; tan 15, 20, 30 and 60 degrees."

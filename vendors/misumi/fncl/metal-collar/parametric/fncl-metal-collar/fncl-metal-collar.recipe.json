@@ -1,0 +1,21 @@
+{"commands": [
+  {"command": "parameters.add", "params": {"name": "part_type", "expression": "FNCLC", "unit": "text", "comment": "Ordering type"}},
+  {"command": "parameters.add", "params": {"name": "rest", "expression": "-V40-D100-L100-WCC10", "unit": "text", "comment": "Ordering code after the type"}},
+  {"command": "parameters.add", "params": {"name": "v", "expression": "40", "unit": "mm", "comment": "V, diameter of the bore"}},
+  {"command": "parameters.add", "params": {"name": "d", "expression": "100", "unit": "mm", "comment": "D, outside diameter"}},
+  {"command": "parameters.add", "params": {"name": "length", "expression": "100", "unit": "mm", "comment": "L, end to end"}},
+  {"command": "parameters.add", "params": {"name": "lower", "expression": "10", "unit": "mm", "comment": "Length of the chamfer or taper at the lower end, 0 without"}},
+  {"command": "parameters.add", "params": {"name": "straight", "expression": "80", "unit": "mm", "comment": "Length of the straight outside"}},
+  {"command": "parameters.add", "params": {"name": "cut", "expression": "10", "unit": "mm", "comment": "CC, WCC, AC or WAC along the axis"}},
+  {"command": "parameters.add", "params": {"name": "drop", "expression": "10", "unit": "mm", "comment": "What the chamfer or taper takes off the radius"}},
+  {"command": "component.create", "params": {"name": "Metal collar"}},
+  {"command": "solid.cylinder", "params": {"name": "Outside", "diameter": "d", "height": "straight", "base": [0, 0, "lower"], "axis": "Z", "operation": "new", "body_name": "Main"}},
+  {"command": "solid.cone", "params": {"name": "UpperEnd", "diameter": "d", "top_diameter": "d-2*drop", "height": "cut", "base": [0, 0, "lower+straight"], "axis": "Z", "operation": "add", "targets": ["Main"]}},
+  {"command": "solid.cone", "params": {"name": "LowerEnd", "diameter": "d-2*drop", "top_diameter": "d", "height": "cut", "base": [0, 0, 0], "axis": "Z", "operation": "add", "targets": ["Main"]}},
+  {"command": "solid.cylinder", "params": {"name": "Bore", "diameter": "v", "height": "length", "base": [0, 0, 0], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
+  {"command": "config.configure", "params": {"params": ["part_type", "rest", "v", "d", "length", "lower", "straight", "cut", "drop"], "features": ["UpperEnd", "LowerEnd"]}},
+  {"command": "config.row", "params": {"name": "plain", "values": {"param:v": "40", "param:d": "100", "param:length": "100", "param:cut": "10", "param:drop": "10", "param:lower": "0", "param:straight": "100", "suppress:UpperEnd": true, "suppress:LowerEnd": true}}},
+  {"command": "config.row", "params": {"name": "one-end", "values": {"param:v": "40", "param:d": "100", "param:length": "100", "param:cut": "10", "param:drop": "10", "param:lower": "0", "param:straight": "90", "suppress:UpperEnd": false, "suppress:LowerEnd": true}}},
+  {"command": "config.row", "params": {"name": "both-ends", "values": {"param:v": "40", "param:d": "100", "param:length": "100", "param:cut": "10", "param:drop": "10", "param:lower": "10", "param:straight": "80", "suppress:UpperEnd": false, "suppress:LowerEnd": false}}},
+  {"command": "config.activate", "params": {"row": "both-ends"}}
+]}

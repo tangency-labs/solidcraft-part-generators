@@ -1,0 +1,19 @@
+key,form,grade,wall,d_max,long_small,long_large,od_tolerance,material,surface,source,page,status
+FNCL,all,standard,l,100,yes,yes,yes,1018 carbon steel or equivalent,none printed,S1,2326-2327,published
+FNCLC,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,none printed,S1,2326-2327,published
+FNCLB,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,black oxide,S1,2326-2327,published
+FNCLM,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,electroless nickel plating,S1,2326-2327,published
+FNCLR,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating,S1,2326-2327,published
+FNCLBB,all,standard,dl,100,no,yes,yes,C36000 brass (JIS),none printed,S1,2326-2327,published
+FNCLA,all,standard,dl,100,no,no,yes,2017 aluminum alloy,clear anodize,S1,2326-2327,published
+FNCLAB,all,standard,dl,100,no,no,no,2017 aluminum alloy,black anodize,S1,2326-2327,published
+FNCLSS,all,standard,l,100,yes,yes,yes,304 stainless steel,none printed,S1,2326-2327,published
+FNCLSSR,all,standard,l,100,yes,yes,yes,304 stainless steel,low temperature black chrome plating,S1,2326-2327,published
+FAC,all,precision,l,100,yes,yes,yes,1018 carbon steel or equivalent,none printed,S1,2326-2327,published
+FACS,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,none printed,S1,2326-2327,published
+FABSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,black oxide,S1,2326-2327,published
+FAMSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,electroless nickel plating,S1,2326-2327,published
+FARSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating,S1,2326-2327,published
+FAASC,all,precision,dl,60,yes,yes,yes,2017 aluminum alloy,clear anodize,S1,2326-2327,published
+FSASC,all,precision,l,60,yes,yes,yes,304 stainless steel,none printed,S1,2326-2327,published
+FSASCR,all,precision,l,60,yes,yes,yes,304 stainless steel,low temperature black chrome plating,S1,2326-2327,published

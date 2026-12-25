@@ -1608,3 +1608,20 @@ Source: MISUMI FA catalog 2019 US, pp.2330-2331.
 | alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC; none for the standard, anodized and hardened types | p.2331 |
 
 Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
+
+## misumi.fncl.metal-collar
+
+`{type}-V{V}-D{D}-L{L}[-{alteration}]`, for example `FNCLB-V10.5-D19.5-L50.5` or `FNCLC-V10-D30-L40-WCC2.5`. Source: MISUMI FA catalog 2019 US, pp.2326-2327.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard grade | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, FNCLBB, FNCLA, FNCLAB, FNCLSS, FNCLSSR | p.2326 |
+| type, precision grade | FAC, FACS, FABSC, FAMSC, FARSC, FAASC, FSASC, FSASCR (the last three up to D 60) | p.2326 |
+| V | 2, 2.6, 3 to 90 in 0.5 steps, inside the printed wall conditions | p.2326 |
+| D | 4 to 20 in 0.5 steps, 21 to 100 in 1 mm steps | p.2326 |
+| L | 10 to 100 in 0.1 steps, at most V x 8; up to 75 for some types and D | p.2326 |
+| CC, WCC | chamfer at one end or both, 0.5 to 10 in 0.5 steps | p.2327 |
+| AC-Q, WAC-Q | taper at one end or both, 0.5 steps, Q 15, 20, 30 or 60 | p.2327 |
+| VKC, DKC, HKC, VKC-DKC, VKC-HKC | tolerances of the bore and the outside | p.2327 |
+
+Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a relief to the bore. They are not drawn.

@@ -1,0 +1,254 @@
+"""MISUMI metal collars with configurable dimensions: the printed values, the two code readers, the recipe rows and the check."""
+import copy
+import csv
+from pathlib import Path
+import random
+import re
+import sys
+import tomllib
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from runtime import recipe_static, registry, rhai_static
+from tests import recipe_replies, rhai_reader
+
+ID = 'misumi.fncl.metal-collar'
+DESIGN = 'fncl-metal-collar'
+GEN = next(g for g in registry.generators() if g.id == ID)
+PKG = GEN.dir / 'parametric' / DESIGN
+cat, checker = GEN.module('catalogue'), GEN.module('check')
+READER = rhai_reader.readers(GEN.dir)[DESIGN]
+COMMANDS = recipe_replies.load(PKG)
+
+STANDARD = 'FNCL FNCLC FNCLB FNCLM FNCLR FNCLBB FNCLA FNCLAB FNCLSS FNCLSSR'.split()
+PRECISION = 'FAC FACS FABSC FAMSC FARSC FAASC FSASC FSASCR'.split()
+SOFT = 'FNCLBB FNCLA FNCLAB FAASC'.split()                    # aluminum alloy and brass
+# 2019 US p.2326 and p.2327, typed from the page: D from, to -> least D - V of aluminum alloy and brass, least D - V of VKC, DKC and HKC.
+GAPS = {(4, 10): (2, 2), (10.5, 20): (4, 3), (21, 30): (4, 6), (31, 40): (6, 8), (41, 50): (6, 10), (51, 60): (6, 12), (61, 70): (8, 14), (71, 80): (8, 16), (81, 90): (10, 18), (91, 100): (10, 20)}
+
+
+def python(code):
+    try:
+        return GEN.parse(code).code, None
+    except ValueError as error:
+        return None, str(error)
+
+
+def solidcraft(code):
+    design, message = rhai_reader.read(GEN.dir, code)
+    return (None, message) if design is None else (READER.parse(code)[0]['properties']['part_number'], None)
+
+
+def built(code):
+    return recipe_replies.Part(COMMANDS, READER.parse(code)[0])
+
+
+def replies(part):
+    """(bodies, faces, edges, threads) of the collar: the straight outside, the cones at its ends and the bore."""
+    middle, upper, lower, bore = (part.solids.get(name) for name in ('Outside', 'UpperEnd', 'LowerEnd', 'Bore'))
+    at, r = [0.0, 0.0], middle['r']
+    low, high = lower['low'] if lower else middle['low'], upper['high'] if upper else middle['high']
+    faces, edges = recipe_replies.coaxial(2, at, [(middle['low'], middle['high'], r)], middle['low'], middle['high'], hole=False)
+    for cone, radius, z in ((upper, 'top', high), (lower, 'r', low)):
+        if cone:
+            edges.append(recipe_replies.ring(2, at, cone[radius], z))
+            faces.append({'surface_type': 'cone', 'plane_normal': None, 'centroid': [0.0, 0.0, (cone['low'] + cone['high']) / 2]})
+    more = recipe_replies.coaxial(2, at, [(bore['low'], bore['high'], bore['r'])], low, high, hole=True)
+    return [{'name': 'Main', 'closed': True, 'bbox': {'min': [-r, -r, low], 'max': [r, r, high]}}], faces + more[0], edges + more[1], part.thread_replies()
+
+
+def failed(expected, shape):
+    expected = GEN.parse(expected) if isinstance(expected, str) else expected
+    return {row[1] for row in checker.evaluate(expected, *shape).rows if not row[0]}
+
+
+def turned_over(shape, height):
+    """The part with its upper face down (a half turn about X)."""
+    bodies, faces, edges, threads = copy.deepcopy(shape)
+    for edge in edges:
+        for point in edge.values():
+            point[1], point[2] = -point[1], height - point[2]
+    for face in faces:
+        for point in [face['centroid'], *([face['cylinder']['origin']] if 'cylinder' in face else [])]:
+            point[1], point[2] = -point[1], height - point[2]
+        if face.get('plane_normal'):
+            face['plane_normal'] = [face['plane_normal'][0], -face['plane_normal'][1], -face['plane_normal'][2]]
+    for thread in threads:
+        thread['axis_point'][1], thread['axis_point'][2] = -thread['axis_point'][1], height - thread['axis_point'][2]
+        thread['axis'][1], thread['axis'][2] = -thread['axis'][1], -thread['axis'][2]
+    return bodies, faces, edges, threads
+
+
+def lines(valid):
+    return [line for line in GEN.codes() if line.valid == valid]
+
+
+class Readers(unittest.TestCase):
+    def same(self, code):
+        got = python(code)
+        self.assertEqual(solidcraft(code), got, code)
+        return got
+
+    def offered(self, code, wanted):
+        self.assertEqual(self.same(code)[1] is None, wanted, code)
+
+    def test_codes_txt(self):
+        for line in lines(True):
+            self.assertEqual(self.same(line.code), (line.code, None))
+        for text in (GEN.dir / 'codes.txt').read_text().splitlines():
+            if text.startswith('!'):
+                code, message = re.fullmatch(r'!(\S+)  # (.*)', text).groups()
+                self.assertEqual(self.same(code), (None, message))
+
+    def test_damaged_codes(self):
+        rng = random.Random(2326)
+        for line in lines(True):
+            for _ in range(6):
+                at = rng.randrange(1, len(line.code))
+                code = line.code[:at] + rng.choice(['', '-', '0', '1', '.', 'X', '9.5', '99999999999999999999']) + line.code[at + rng.choice([0, 1]):]
+                theirs, ours = solidcraft(code), python(code)
+                if theirs == (None, 'no template'):          # SolidCraft's own words: no design reads the code
+                    self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code', code)
+                else:
+                    self.assertEqual(theirs, ours, code)
+
+    def test_the_part_reads_back_as_its_code(self):
+        for line in lines(True):
+            values = READER.parse(line.code)[0]['parameters']
+            self.assertEqual(values['part_type'] + values['rest'], line.code)
+
+    def test_the_declared_patterns(self):
+        for match in tomllib.loads((GEN.dir / 'generator.toml').read_text())['declares']['matches']:
+            pattern = re.compile(match['pattern'], re.I)
+            for code in [*match['examples'], *(line.code for line in lines(True))]:
+                self.assertRegex(code, pattern)
+            for code in match['negative_examples']:
+                self.assertNotRegex(code, pattern)
+
+    def test_every_type(self):
+        self.assertEqual(list(cat.TYPES), STANDARD + PRECISION)
+
+    def test_which_diameters_and_lengths_each_type_has(self):
+        for typ in STANDARD + PRECISION:
+            for d in (10, 10.5, 60, 61, 75, 76, 80, 81, 100):
+                v = 10 if d > 20 else d - 0.5 * 4 if d == 10 else 6.5
+                for length in (20, 75, 75.1, 80):
+                    if length > 8 * v or (length > 50 and d - v < 4):
+                        continue
+                    fits = not (typ in ('FAASC', 'FSASC', 'FSASCR') and d > 60)
+                    if length > 75:
+                        fits = fits and not (d >= 76 and typ in ('FNCLA', 'FNCLAB')) and not (d <= 10 and typ in SOFT[:3])
+                    self.offered(f'{typ}-V{v:g}-D{d:g}-L{length:g}', fits)
+
+    def test_long_collars_of_small_diameter(self):
+        for typ in STANDARD + PRECISION:
+            self.offered(f'{typ}-V6-D10-L48', True)
+            self.assertEqual(cat.TYPES[typ]['long_small'], 'no' if typ in SOFT[:3] else 'yes')
+        self.assertIn('is offered up to L 75 only', self.same('FNCLA-V6-D10-L75.1')[1])
+        self.assertIn('L must be at most V x 8', self.same('FNCLB-V6-D10-L75.1')[1])
+
+    def test_walls(self):
+        for (low, high), (soft, _) in GAPS.items():
+            for d in (low, high):
+                for typ, short, long in (('FNCLC', 2, 4), ('FNCLA', soft, max(soft, 4))):
+                    for length, gap in ((10, short), (50.1, long)):
+                        v = d - gap
+                        if not 3 <= v <= 90 or length > 8 * v:
+                            continue
+                        self.offered(f'{typ}-V{v:g}-D{d:g}-L{length:g}', True)
+                        self.offered(f'{typ}-V{v + .5:g}-D{d:g}-L{length:g}', False)
+
+    def test_length_against_the_bore(self):
+        for v, longest in ((2, 16), (2.6, 20.8), (3, 24), (12, 96)):
+            self.offered(f'FNCLSS-V{v}-D20-L{longest}', True)
+            self.offered(f'FNCLSS-V{v}-D20-L{longest + .1:g}', False)
+
+    def test_tolerance_alterations(self):
+        for (low, high), (_, gap) in GAPS.items():
+            for d in (max(low, 6), high):
+                v = min(d - gap, 90)
+                for alt in ('VKC', 'DKC', 'HKC', 'VKC-DKC', 'VKC-HKC'):
+                    self.offered(f'FNCLC-V{v:g}-D{d:g}-L10-{alt}', True)
+                    self.offered(f'FNCLAB-V{min(v, d - 10) if d > 20 else 3:g}-D{d:g}-L10-{alt}', (alt == 'VKC') and (d > 20 or d - 3 >= gap))
+                    if d - gap + .5 <= 90 and d - gap + .5 <= d - 2:
+                        self.offered(f'FNCLC-V{d - gap + .5:g}-D{d:g}-L10-{alt}', False)
+        for code, fits in (('FNCLC-V3-D5.5-L10-DKC', False), ('FNCLC-V2.6-D6-L10-VKC', False), ('FNCLC-V2.6-D6-L10-HKC', True), ('FNCLC-V8-D20-L39.9-VKC', True), ('FNCLC-V8-D20-L40-VKC', False),
+                           ('FNCLC-V8-D20-L40-DKC', True), ('FNCLC-V7.5-D20-L60-VKC', True)):
+            self.offered(code, fits)
+
+    def test_chamfers(self):
+        for v, d, length, alt, fits in ((10, 20, 20, 'CC4.5', True), (10, 20, 20, 'CC5', False), (10, 40, 20, 'CC10', True), (10, 40, 20, 'CC10.5', False), (10, 40, 15, 'CC10', True), (10, 40, 14.9, 'CC10', False),
+                                        (10, 40, 25, 'WCC10', True), (10, 40, 24.9, 'WCC10', False), (10, 40, 20, 'CC0', False), (10, 40, 20, 'CC1.3', False), (10, 40, 20, 'CC', False)):
+            self.offered(f'FNCLM-V{v}-D{d}-L{length}-{alt}', fits)
+
+    def test_tapers(self):
+        for angle, tangent in ((15, .267949), (20, .363970), (30, .577350), (60, 1.732051)):
+            for cut in (.5, 1, 3.5, 5, 5.5, 8, 10, 14):
+                fits = 10 >= tangent * cut + .5
+                self.offered(f'FNCLM-V10-D30-L20-AC{cut:g}-Q{angle}', fits)
+                self.offered(f'FNCLM-V10-D30-L20-WAC{cut:g}-Q{angle}', fits and cut <= 7.5)
+        for alt in ('AC15.5-Q15', 'AC5-Q45', 'AC5', 'AC5-30', 'AC5-Q', 'AC0-Q30', 'AC1.2-Q30', 'CC1-Q30'):
+            self.offered('FNCLM-V10-D60-L20-' + alt, False)
+
+    def test_what_is_not_drawn(self):
+        for alt in ('SLC', 'MC3', 'WMC5', 'CC1-VKC', 'DKC-VKC', 'DKC-HKC', 'VKC-VKC', 'KC'):
+            self.offered('FNCLM-V10-D30-L20-' + alt, False)
+
+    def test_other_spellings(self):
+        for code, want in (('FNCLC-V10.0-D30-L40-WAC5.0-Q30', 'FNCLC-V10-D30-L40-WAC5-Q30'), ('fnclb-v10.5-d19.5-l50.5', 'FNCLB-V10.5-D19.5-L50.5')):
+            self.assertEqual(self.same(code), (want, None))
+
+
+class Shape(unittest.TestCase):
+    def test_every_sample_code_passes_its_check(self):
+        for line in lines(True):
+            self.assertEqual(failed(line.code, replies(built(line.code))), set(), line.code)
+
+    def test_a_taper_is_as_long_as_ac_along_the_axis(self):
+        part = GEN.parse('FNCLC-V10-D30-L20-AC3.5-Q60')
+        self.assertEqual((part.cut, part.both), (3.5, False))
+        self.assertAlmostEqual(part.drop, 6.0621778, 6)
+        cone = built('FNCLC-V10-D30-L20-AC3.5-Q60').solids['UpperEnd']
+        self.assertAlmostEqual(cone['low'], 16.5)
+        self.assertAlmostEqual(cone['top'], 15 - 6.0621778, 6)
+
+    def test_which_end_is_cut(self):
+        for code, rows in (('FNCLC-V10-D30-L20-CC2', {'edges of D at z', 'edges of the narrowed end faces at z'}), ('FNCLC-V10-D30-L20-AC3.5-Q60', {'edges of D at z', 'edges of the narrowed end faces at z'}),
+                           ('FNCLC-V10-D30-L20-WCC2', set()), ('FNCLC-V10-D30-L20', set())):
+            self.assertEqual(failed(code, turned_over(replies(built(code)), 20)), rows, code)
+
+    def test_another_collar_fails(self):
+        for code, others in (('FNCLC-V10-D30-L20', ('FNCLC-V10.5-D30-L20', 'FNCLC-V10-D31-L20', 'FNCLC-V10-D30-L20.1', 'FNCLC-V10-D30-L20-CC1')),
+                             ('FNCLC-V10-D30-L20-CC2', ('FNCLC-V10-D30-L20-WCC2', 'FNCLC-V10-D30-L20-CC2.5', 'FNCLC-V10-D30-L20-AC2-Q30')),
+                             ('FNCLC-V10-D30-L20-WAC2-Q30', ('FNCLC-V10-D30-L20-WAC2-Q20', 'FNCLC-V10-D30-L20-AC2-Q30'))):
+            for other in others:
+                self.assertTrue(failed(code, replies(built(other))), (code, other))
+                self.assertTrue(failed(other, replies(built(code))), (other, code))
+
+    def test_swapped_letters_fail(self):
+        for one, two in (('v', 'd'), ('d', 'length'), ('v', 'length'), ('cut', 'drop')):
+            part = GEN.parse('FNCLC-V10-D30-L20-AC3.5-Q60')
+            first, second = getattr(part, one), getattr(part, two)
+            setattr(part, one, second)
+            setattr(part, two, first)
+            self.assertTrue(failed(part, replies(built(part.code))), (one, two))
+
+
+class Package(unittest.TestCase):
+    def test_tables_follow_the_data(self):
+        for name, rows in GEN.module('tables').tables(DESIGN).items():
+            with (PKG / 'tables' / name).open(newline='') as stream:
+                self.assertEqual(list(csv.reader(stream)), rows, name)
+
+    def test_recipe_and_reader_are_sound(self):
+        self.assertEqual(recipe_static.check(PKG), [])
+        self.assertEqual(rhai_static.check((PKG / 'generator.rhai').read_text()), [])
+
+    def test_every_row_is_built_by_a_sample_code(self):
+        rows = {c['params']['name'] for c in COMMANDS if c['command'] == 'config.row'}
+        self.assertEqual({READER.parse(line.code)[0]['configuration'] for line in lines(True)}, rows)
+
+
+if __name__ == '__main__':
+    unittest.main()
