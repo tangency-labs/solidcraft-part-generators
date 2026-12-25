@@ -1613,3 +1613,16 @@ Refused: every other size, with the printed ones named.
 | D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps | p.2572 size tables |
 | V | the holes printed for D; second form 0 (no hole) or 2 to 39, 10 to 70 or 20 to 80 by D, at most D - 6 | p.2572 size tables |
 | T | 1, 2, 3 or 5 as printed for D; second form 1 to 10 in 1 mm steps | p.2572 size tables |
+
+## misumi.mrs.mini-rod
+
+`{type}{D}-{L}`, optionally with `-AC{length}`: `MRS1.2-60.0`, `MRS1.2-60.0-AC1.0`. Source: MISUMI FA catalog 2019 US, p.2493.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC | p.2493 type table |
+| D | 0.5 to 5.0 in 0.1 mm steps | p.2493 size table |
+| L | 5.0 to 50.0, 60.0, 70.0, 75.0, 80.0, 90.0, 100.0 or 150.0 by D, in 0.1 mm steps | p.2493 size table |
+| AC | 0.5 mm or more in 0.1 mm steps, D - 2(AC tan 15) at least 0.2 mm, shorter than L | Part Number Alterations |
+
+Whole numbers get their decimal: `MRS2-60` is read as `MRS2.0-60.0`.

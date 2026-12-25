@@ -1,0 +1,20 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "MRS", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "rest_code", "expression": "5.0-150.0-AC8.9", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "rod_d", "expression": "5", "unit": "mm", "comment": "Printed D, nominal"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "150", "unit": "mm", "comment": "Printed L, end face to end face"}},
+{"command": "parameters.add", "params": {"name": "point_l", "expression": "8.9", "unit": "mm", "comment": "Printed AC, length of the taper; not used without it"}},
+{"command": "component.create", "params": {"name": "Mini rod"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "RodProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "rod_d/2"], ["length", "rod_d/2"], ["length", 0]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "RodProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "RodRevolve", "body_name": "Main"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "TaperSection"}},
+{"command": "sketch.line", "params": {"points": [[-0.2, "rod_d/2-(point_l+0.2)*tan(15 deg)"], ["point_l+0.2", "rod_d/2+0.2*tan(15 deg)"], [-0.2, "rod_d/2+0.2*tan(15 deg)"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "TaperSection", "axis": "X", "angle": "360 deg", "operation": "cut", "targets": ["Main"], "name": "PointTaper"}},
+{"command": "config.configure", "params": {"params": [], "features": ["PointTaper"]}},
+{"command": "config.row", "params": {"name": "PLAIN", "values": {"suppress:PointTaper": true}}},
+{"command": "config.row", "params": {"name": "TAPER", "values": {"suppress:PointTaper": false}}},
+{"command": "config.activate", "params": {"row": "TAPER"}}
+]}
