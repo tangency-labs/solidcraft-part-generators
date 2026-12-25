@@ -125,7 +125,7 @@ def nut_rows(rows, part, body, faces, edges, threads, src):
     planes = sides(faces)
     rows.eq("flats of the flange, facing +Y and -Y", 2, len([f for f in planes if abs(f["plane_normal"][1]) > 1 - 1e-6]), src,
             "a quarter turn from the oil hole")
-    rows.eq("other flat faces along the axis", 0, len([f for f in planes if abs(f["plane_normal"][1]) <= 1 - 1e-6]), src)
+    rows.eq("other flat faces along the axis", 1, len([f for f in planes if abs(f["plane_normal"][1]) <= 1 - 1e-6]), src, "the floor of the oil hole")
     hole_rows(rows, n, faces, edges, front, back, src)
     oil_rows(rows, part, faces, edges, threads, front, back, src)
     rows.gap("nut bore", part.d, twice(first[0]) if first else None, src, "not printed; drawn at the nominal diameter of the shaft")

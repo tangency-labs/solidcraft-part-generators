@@ -140,6 +140,7 @@ def build(code, **changed):
         assert corner[0] < front and corner[0] + length > back
     top = math.sqrt(big * big - half * half)
     edges['Nut'] = [e for e in edges['Nut'] if abs(math.hypot(*e['start'][1:]) - big) > 1e-9]
+    faces['Nut'].append({'surface_type': 'plane', 'plane_normal': [0, 0, 1]})          # the floor of the oil hole
     for y in (half, -half):
         faces['Nut'].append({'surface_type': 'plane', 'plane_normal': [0, math.copysign(1, y), 0]})
         for z in (top, -top):
@@ -266,7 +267,7 @@ class Shape(unittest.TestCase):
     def test_a_missing_flat_or_an_extra_counterbore_fails(self):
         code = 'R32-32S2-FSH-800-1000-0.018'
         measurement, faces, edges, threads = build(code)
-        flats = [f for f in faces['Nut'] if 'plane_normal' in f]
+        flats = [f for f in faces['Nut'] if 'plane_normal' in f and abs(f['plane_normal'][1]) > .9]
         self.assertEqual(len(flats), 2)
         self.fails(code, (measurement, {**faces, 'Nut': [f for f in faces['Nut'] if f is not flats[0]]}, edges, threads), 'flats of the flange, facing')
         hole = next(f for f in faces['Nut'] if 'cylinder' in f and abs(f['cylinder']['origin'][1]) > 1)
