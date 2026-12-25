@@ -132,14 +132,15 @@ fn wall_of(rule, row, length) {          // the least D - V: l is the rule by L,
 fn offer_problem(typ, name, d, length) { // the D and L that are not offered in every type
     let largest = cell("types", typ, "d_max");
     if d > parse_float(largest) { return name + ": " + typ + " is offered up to D " + largest + " only " + page_note(); }
-    let long = limit("l_long");
-    if length <= long { return ""; }
-    let small = d <= limit("d_small") && cell("types", typ, "long_small") == "no";
+    let small = d <= limit("d_small") && cell("types", typ, "grade") == "standard";
     let large = d >= limit("d_large") && cell("types", typ, "long_large") == "no";
     if !small && !large { return ""; }
+    let longest = limit("l_long");
+    if small { longest = limit("l_small"); }
+    if length <= longest { return ""; }
     let text = name + ": " + typ;
     text += " with D " + shown(d);
-    text + " is offered up to L " + shown(long) + " only " + page_note()
+    text + " is offered up to L " + shown(longest) + " only " + page_note()
 }
 fn size_problem(typ, name, v) {
     let names = ["V", "D", "L"];
@@ -182,15 +183,15 @@ fn fit_problem(typ, name, v, alt) {
     }
     ""
 }
-// The word, the size and the angle of CC1.5, WCC2.5, AC3.5-Q60 or WAC5-Q30; () when it is none of them
+// The word, the size and the angle of CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60 or WAC5-Q30; () when it is none of them
 fn shape_of(alt) {
     let parts = alt.split("-");
     let first = parts[0];
-    for word in ["WCC", "CC", "WAC", "AC"] {
+    for word in ["WCC", "CC", "WCV", "CV", "WAC", "AC"] {
         if !first.starts_with(word) { continue; }
         let size = first.sub_string(word.len());
         if !number_shaped(size) { continue; }
-        if word.ends_with("CC") {
+        if !word.ends_with("AC") {
             if parts.len() == 1 { return #{ word: word, size: size, angle: "45" }; }
             continue;
         }
@@ -202,10 +203,27 @@ fn shape_of(alt) {
     }
     ()
 }
-fn radius_cut(shape) {                   // what the chamfer or the taper takes off the radius
+fn radius_cut(shape) {                   // what the chamfer or the taper changes the radius by at the end face
     let size = parse_float(shape.size);
-    if shape.word.ends_with("CC") { return size; }
+    if !shape.word.ends_with("AC") { return size; }
     size * num("tapers", shown(parse_float(shape.angle)), "tangent")
+}
+fn chamfer_problem(title, word, d, wall, cut) {
+    if word.ends_with("CV") {
+        let largest = limit("bore_chamfer_d");
+        if d > largest { return title + " is offered up to D " + shown(largest) + " only " + page_note(); }
+        let over = limit("bore_chamfer_over");
+        if cut <= over { return title + " must be more than " + shown(over) + " mm " + page_note(); }
+    }
+    let less = limit("chamfer_wall_large");
+    if d <= limit("chamfer_small_d") { less = limit("chamfer_wall_small"); }
+    let most = limit("chamfer_max");
+    let under = wall - less;
+    if cut <= most && cut < under - 0.000001 { return ""; }
+    let end = shown((under * 1000.0).round() / 1000.0);
+    let text = title + " is at most " + shown(most);
+    text += " and stays under (D - V)/2 - " + shown(less);
+    text + ", " + end + " mm " + page_note()
 }
 fn shape_problem(name, v, shape) {
     let wall = (parse_float(v[1]) - parse_float(v[0])) / 2.0;
@@ -220,12 +238,7 @@ fn shape_problem(name, v, shape) {
         let text = title + " " + shown(cut);
         return text + " leaves less than " + shown(least) + " mm of the length " + page_note();
     }
-    if word.ends_with("CC") {
-        let most = limit("chamfer_max");
-        if cut <= most && cut < wall { return ""; }
-        let text = title + " is at most " + shown(most);
-        return text + " and stays under (D - V)/2, " + shown(wall) + " mm " + page_note();
-    }
+    if !word.ends_with("AC") { return chamfer_problem(title, word, parse_float(v[1]), wall, cut); }
     let found = spec_problem(name, "Q", shape.angle, cell("fields", "Q", "items"), "");
     if found != "" { return found; }
     if wall >= radius_cut(shape) + limit("taper_wall") { return ""; }
@@ -249,6 +262,7 @@ fn not_drawn(alt) {
     }
     false
 }
+fn bore_change(alt) { alt.starts_with("CVE") && number_shaped(alt.sub_string(3)) }
 fn alteration_problem(typ, name, v, alt) {
     if alt == "" { return ""; }
     if listed("VKC|DKC|HKC|VKC-DKC|VKC-HKC", alt) { return fit_problem(typ, name, v, alt); }
@@ -257,9 +271,15 @@ fn alteration_problem(typ, name, v, alt) {
     if not_drawn(alt) {
         let text = name + ": the alteration " + alt;
         text += " is printed " + page_note();
-        return text + " but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC";
+        return text + " but not drawn here; made: CC, WCC, CV, WCV, AC, WAC, VKC, DKC, HKC";
     }
-    name + ": " + alt + " is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
+    if bore_change(alt) {
+        let text = name + ": the alteration " + alt;
+        text += " is printed " + page_note();
+        text += " but not made here: the page prints two step sizes for it ";
+        return text + "and says neither which V goes with it nor how large it may be";
+    }
+    name + ": " + alt + " is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
 }
 // Why the catalog does not offer the code, or "" when it does; () when it is not written as a code. The checker gives the same words.
 fn problem(typ, rest) {
@@ -343,11 +363,13 @@ fn resolve(fields) {
         cut = parse_float(shape.size);
         drop = radius_cut(shape);
         row = "one-end";
-        if shape.word.starts_with("W") {
-            row = "both-ends";
-            lower = cut;
+        let both = shape.word.starts_with("W");
+        if both { row = "both-ends"; }
+        if shape.word.ends_with("CV") { row = "bore-" + row; }
+        else {
+            if both { lower = cut; }
+            straight = length - lower - cut;
         }
-        straight = length - lower - cut;
         code = #{ v: v, alt: shape_text(shape) };
     }
     let tail = canonical(typ, code);

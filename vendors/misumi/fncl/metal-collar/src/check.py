@@ -1,9 +1,10 @@
 """Spec check of an inserted MISUMI metal collar against 2019 US pp.2326-2327, read from data/ on its own (never the design's tables).
 
 The collar stands on z = 0 along the Z axis and its bore V goes through. A chamfer (CC) or a taper (AC) at one end is at the upper end, z = L; WCC and WAC
-are at both ends. A taper reaches AC along the axis and takes AC x tan Q off the radius, as the printed limit (D - V)/2 >= tan Q x AC + 0.5 says.
-Checked: one closed body; D, L and V by every circular edge with its height; the end faces of chamfers and tapers; the cylinder faces; no thread. The
-small edge chamfers (C0.1 to 0.2, or C0.5 or less) are not drawn. The relief that VKC adds to a long bore may lie anywhere in its printed limits.
+are at both ends. CV and WCV chamfer the bore in the same way. A taper reaches AC along the axis and takes AC x tan Q off the radius, as the printed
+limit (D - V)/2 >= tan Q x AC + 0.5 says.
+Checked: one closed body; D, L and V by every circular edge with its height; chamfers and tapers by their size across the end face and along the axis; the
+cylinder faces; no thread. The small edge chamfers (C0.1 to 0.2, or C0.5 or less) are not drawn. The relief that VKC adds to a long bore may lie anywhere in its printed limits.
 """
 import math
 
@@ -39,6 +40,13 @@ def stations(found, radius):
     return sorted({round(z, 3) + 0.0 for r, z in found if abs(r - radius) < TOL})
 
 
+def cut_size(found, radius, z, inside):
+    """(across the face, along the axis) of the chamfer or taper between the end face at z and the wall of this radius; None for what is not there."""
+    face, wall = [r for r, at in found if abs(at - z) < TOL], stations(found, radius)
+    across = None if not face else min(face) - radius if inside else radius - max(face)
+    return across, min((abs(at - z) for at in wall), default=None)
+
+
 def spelled(values):
     return ", ".join(f"{v + 0.0:.3f}" for v in values) or "none"
 
@@ -55,9 +63,10 @@ def evaluate(part, bodies, faces, edges, threads):
     for name, want, got in (("D/2 toward -X", -half, lo[0]), ("D/2 toward +X", half, hi[0]), ("D/2 toward -Y", -half, lo[1]), ("D/2 toward +Y", half, hi[1])):
         rows.num(name, want, got, TOL, src, "nominal; printed 0 / -0.2")
     found = rings(edges)
-    rows.eq("edges of D at z", spelled([part.cut if part.both else 0.0, part.length - part.cut]), spelled(stations(found, half)), src)
+    whole, shorter = [0.0, part.length], [part.cut if part.both else 0.0, part.length - part.cut]
+    rows.eq("edges of D at z", spelled(whole if part.inside else shorter), spelled(stations(found, half)), src)
     known = [part.v / 2, half]
-    ends = [0.0, part.length]
+    ends = shorter if part.inside else whole
     if part.relief:
         land, low, high = LIMITS["relief_ends"] * part.v, LIMITS["relief_lower"], LIMITS["relief_upper"]
         inside = [r for r in walls(faces) if part.v / 2 + TOL < r < half - TOL]
@@ -69,8 +78,14 @@ def evaluate(part, bodies, faces, edges, threads):
     rows.eq("edges of the bore V at z", spelled(ends), spelled(stations(found, part.v / 2)), src, "through")
     round_walls = list(known)
     if part.cut:
-        known.append(half - part.drop)
-        rows.eq("edges of the narrowed end faces at z", spelled([0.0, part.length] if part.both else [part.length]), spelled(stations(found, known[-1])), src, part.alteration)
+        wall = part.v / 2 if part.inside else half
+        known.append(wall + part.drop if part.inside else wall - part.drop)
+        rows.eq("edges of the widened bore at z" if part.inside else "edges of the narrowed end faces at z", spelled(whole if part.both else [part.length]),
+                spelled(stations(found, known[-1])), src, part.alteration)
+        for end, z in (("upper", part.length), ("lower", 0.0))[:2 if part.both else 1]:
+            across, along = cut_size(found, wall, z, part.inside)
+            rows.num(f"{end} end, cut across the face", part.drop, across, TOL, src, part.alteration)
+            rows.num(f"{end} end, cut along the axis", part.cut, along, TOL, src, part.alteration)
     rows.eq("other round edges", 0, sum(all(abs(r - v) > TOL for v in known) for r, _ in found), src)
     rows.eq("radii of the cylinder faces", spelled(sorted(round_walls)), spelled(walls(faces)), src)
     rows.eq("threads", 0, len(threads), src)

@@ -1,7 +1,7 @@
 """MISUMI metal collars with configurable dimensions (FNCL, FAC types): ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.2326-2327 "Metal Collars, Standard / Precision Grade with Configurable Dimensions".
-Codes: <type>-V<V>-D<D>-L<L>, with CC, WCC, AC or WAC (chamfers and tapers) or VKC, DKC, HKC (tolerances). Public catalog page only; no MISUMI CAD.
+Codes: <type>-V<V>-D<D>-L<L>, with CC, WCC, CV, WCV, AC or WAC (chamfers and tapers) or VKC, DKC, HKC (tolerances). Public catalog page only; no MISUMI CAD.
 """
 from __future__ import annotations
 import csv
@@ -28,8 +28,9 @@ FIELDS = {k: r["items"] for k, r in _load("fields.csv").items()}
 RANGES = _load("ranges.csv")
 LIMITS = {k: float(r["value"]) for k, r in _load("limits.csv").items()}
 FITS = ("VKC", "DKC", "HKC", "VKC-DKC", "VKC-HKC")
-SHAPES = ("WCC", "CC", "WAC", "AC")
+SHAPES = ("WCC", "CC", "WCV", "CV", "WAC", "AC")
 NOT_DRAWN = re.compile(r"^(?:MC|WMC|VMA?)[0-9.]+$|^SLC$")
+BORE_CHANGE = re.compile(r"^CVE(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,3})?$")
 
 TYPE = re.compile(rf"^({'|'.join(sorted(TYPES, key=len, reverse=True))})[ \-_/.]?(.*)$", re.I)
 NUMBER = re.compile(r"^(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,3})?$")
@@ -48,8 +49,9 @@ class Collar:
     d: float                # outside diameter
     length: float           # L
     cut: float              # how far along the axis a chamfer or a taper reaches; 0 without
-    drop: float             # how much radius it takes off at the end face
-    both: bool              # at both ends (WCC, WAC) or at the upper end only (CC, AC)
+    drop: float             # how much it changes the radius at the end face
+    both: bool              # at both ends (WCC, WCV, WAC) or at the upper end only (CC, CV, AC)
+    inside: bool            # on the bore (CV, WCV), not on the outside
     alteration: str
     material: str
     surface: str
@@ -131,9 +133,10 @@ def _size_problem(typ, name, numbers):
     v, d, length = map(float, numbers)
     if d > float(info["d_max"]):
         return f"{name}: {typ} is offered up to D {info['d_max']} only {PAGE}"
-    small, large = d <= LIMITS["d_small"] and info["long_small"] == "no", d >= LIMITS["d_large"] and info["long_large"] == "no"
-    if length > LIMITS["l_long"] and (small or large):
-        return f"{name}: {typ} with D {shown(d)} is offered up to L {shown(LIMITS['l_long'])} only {PAGE}"
+    small, large = d <= LIMITS["d_small"] and info["grade"] == "standard", d >= LIMITS["d_large"] and info["long_large"] == "no"
+    longest = LIMITS["l_small" if small else "l_long"]
+    if length > longest and (small or large):
+        return f"{name}: {typ} with D {shown(d)} is offered up to L {shown(longest)} only {PAGE}"
     widest = d - _wall(info["wall"], _row(d), length)
     if v > widest:
         return f"{name}: V {shown(v)} leaves too little wall {PAGE}; D {shown(d)} with this L takes V up to {shown(widest)}"
@@ -156,7 +159,7 @@ def _fit_problem(typ, name, v, d, alt):
 
 
 def shape_of(alt):
-    """(word, size as text, angle as text) of CC1.5, WCC2.5, AC3.5-Q60 or WAC5-Q30; None when it is none of them."""
+    """(word, size as text, angle as text) of CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60 or WAC5-Q30; None when it is none of them."""
     parts = alt.split("-")
     for word in SHAPES:
         size, tapered = parts[0].removeprefix(word), word.endswith("AC")
@@ -168,6 +171,18 @@ def shape_of(alt):
     return None
 
 
+def _chamfer_problem(name, word, d, wall, size):
+    if word.endswith("CV") and d > LIMITS["bore_chamfer_d"]:
+        return f"{name}: {word} is offered up to D {shown(LIMITS['bore_chamfer_d'])} only {PAGE}"
+    if word.endswith("CV") and size <= LIMITS["bore_chamfer_over"]:
+        return f"{name}: {word} must be more than {shown(LIMITS['bore_chamfer_over'])} mm {PAGE}"
+    less = LIMITS["chamfer_wall_small" if d <= LIMITS["chamfer_small_d"] else "chamfer_wall_large"]
+    under = wall - less
+    if size > LIMITS["chamfer_max"] or size >= under - 1e-6:
+        return f"{name}: {word} is at most {shown(LIMITS['chamfer_max'])} and stays under (D - V)/2 - {shown(less)}, {shown(under)} mm {PAGE}"
+    return ""
+
+
 def _shape_problem(name, v, d, length, shape):
     word, size, angle = shape
     cut, wall, ends = float(size), (d - v) / 2, 2 if word.startswith("W") else 1
@@ -175,10 +190,8 @@ def _shape_problem(name, v, d, length, shape):
         return f"{name}: {word} goes in 0.5 mm steps {PAGE}"
     if length - ends * cut < LIMITS["straight_min"] - 1e-6:
         return f"{name}: {word} {shown(cut)} leaves less than {shown(LIMITS['straight_min'])} mm of the length {PAGE}"
-    if word.endswith("CC"):
-        if cut > LIMITS["chamfer_max"] or cut >= wall:
-            return f"{name}: {word} is at most {shown(LIMITS['chamfer_max'])} and stays under (D - V)/2, {shown(wall)} mm {PAGE}"
-        return ""
+    if not word.endswith("AC"):
+        return _chamfer_problem(name, word, d, wall, cut)
     if found := spec_problem(name, "Q", angle, FIELDS["Q"]):
         return found
     if wall < math.tan(math.radians(float(angle))) * cut + LIMITS["taper_wall"]:
@@ -195,8 +208,11 @@ def _alteration_problem(typ, name, numbers, alt):
     if shape := shape_of(alt):
         return _shape_problem(name, v, d, length, shape)
     if NOT_DRAWN.match(alt):
-        return f"{name}: the alteration {alt} is printed {PAGE} but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC"
-    return f"{name}: {alt} is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
+        return f"{name}: the alteration {alt} is printed {PAGE} but not drawn here; made: CC, WCC, CV, WCV, AC, WAC, VKC, DKC, HKC"
+    if BORE_CHANGE.match(alt):
+        return (f"{name}: the alteration {alt} is printed {PAGE} but not made here: the page prints two step sizes for it "
+                "and says neither which V goes with it nor how large it may be")
+    return f"{name}: {alt} is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
 
 
 def problem(typ, rest):
@@ -238,7 +254,7 @@ def _part(typ, numbers, alt):
     if shape:
         alt = word + shown(size) + (f"-Q{shown(angle)}" if word.endswith("AC") else "")
     return Collar(code=canonical(typ, numbers, alt), part_type=typ, v=v, d=d, length=length, cut=float(size), drop=float(size) * math.tan(math.radians(float(angle))),
-                  both=word.startswith("W"), alteration=alt, material=info["material"], surface=info["surface"],
+                  both=word.startswith("W"), inside=word.endswith("CV"), alteration=alt, material=info["material"], surface=info["surface"],
                   relief=alt.startswith("VKC") and v >= LIMITS["relief_v"] and length >= v * LIMITS["relief_l"] - 1e-6)
 
 

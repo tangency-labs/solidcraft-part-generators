@@ -1,19 +1,21 @@
-key,form,grade,wall,d_max,long_small,long_large,od_tolerance,material,surface
-FNCL,all,standard,l,100,yes,yes,yes,1018 carbon steel or equivalent,none printed
-FNCLC,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,none printed
-FNCLB,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,black oxide
-FNCLM,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,electroless nickel plating
-FNCLR,all,standard,l,100,yes,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating
-FNCLBB,all,standard,dl,100,no,yes,yes,C36000 brass (JIS),none printed
-FNCLA,all,standard,dl,100,no,no,yes,2017 aluminum alloy,clear anodize
-FNCLAB,all,standard,dl,100,no,no,no,2017 aluminum alloy,black anodize
-FNCLSS,all,standard,l,100,yes,yes,yes,304 stainless steel,none printed
-FNCLSSR,all,standard,l,100,yes,yes,yes,304 stainless steel,low temperature black chrome plating
-FAC,all,precision,l,100,yes,yes,yes,1018 carbon steel or equivalent,none printed
-FACS,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,none printed
-FABSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,black oxide
-FAMSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,electroless nickel plating
-FARSC,all,precision,l,100,yes,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating
-FAASC,all,precision,dl,60,yes,yes,yes,2017 aluminum alloy,clear anodize
-FSASC,all,precision,l,60,yes,yes,yes,304 stainless steel,none printed
-FSASCR,all,precision,l,60,yes,yes,yes,304 stainless steel,low temperature black chrome plating
+key,form,grade,wall,d_max,long_large,od_tolerance,material,surface
+FNCL,all,standard,l,100,yes,yes,1018 carbon steel or equivalent,none printed
+FNCLC,all,standard,l,100,yes,yes,1045 carbon steel or equivalent,none printed
+FNCLB,all,standard,l,100,yes,yes,1045 carbon steel or equivalent,black oxide
+FNCLM,all,standard,l,100,yes,yes,1045 carbon steel or equivalent,electroless nickel plating
+FNCLR,all,standard,l,100,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating
+FNCLBB,all,standard,dl,100,yes,yes,C36000 brass (JIS),none printed
+FNCA,all,standard,dl,100,no,yes,2017 aluminum alloy,none printed
+FNCLA,all,standard,dl,100,no,yes,2017 aluminum alloy,clear anodize
+FNCLAB,all,standard,dl,100,no,no,2017 aluminum alloy,black anodize
+FNCLSS,all,standard,l,100,yes,yes,304 stainless steel,none printed
+FNCLSSR,all,standard,l,100,yes,yes,304 stainless steel,low temperature black chrome plating
+FAC,all,precision,l,100,yes,yes,1018 carbon steel or equivalent,none printed
+FACS,all,precision,l,100,yes,yes,1045 carbon steel or equivalent,none printed
+FABSC,all,precision,l,100,yes,yes,1045 carbon steel or equivalent,black oxide
+FAMSC,all,precision,l,100,yes,yes,1045 carbon steel or equivalent,electroless nickel plating
+FARSC,all,precision,l,100,yes,yes,1045 carbon steel or equivalent,low temperature black chrome plating
+FNCAA,all,precision,dl,60,yes,yes,2017 aluminum alloy,none printed
+FAASC,all,precision,dl,60,yes,yes,2017 aluminum alloy,clear anodize
+FSASC,all,precision,l,60,yes,yes,304 stainless steel,none printed
+FSASCR,all,precision,l,60,yes,yes,304 stainless steel,low temperature black chrome plating

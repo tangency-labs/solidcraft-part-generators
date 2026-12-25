@@ -18,15 +18,15 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "metal-collar"
 generator  = "fncl-metal-collar"
-pattern    = '^(?P<type>FNCL(?:SSR|SS|BB|AB|[CBMRA])?|FACS?|FA[ABMR]SC|FSASCR?)(?P<rest>-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-(?:W?CC[0-9.]+|W?AC[0-9.]+-Q[0-9]+|VKC-[DH]KC|[VDH]KC))?)$'
+pattern    = '^(?P<type>FNCL(?:SSR|SS|BB|AB|[CBMRA])?|FNCAA?|FACS?|FA[ABMR]SC|FSASCR?)(?P<rest>-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-(?:W?C[CV][0-9.]+|W?AC[0-9.]+-Q[0-9]+|VKC-[DH]KC|[VDH]KC))?)$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
-examples          = ["FNCLB-V10.5-D19.5-L50.5", "FAMSC-V10.5-D19.5-L50.5", "FNCLC-V10-D30-L40-AC3.5-Q60"]
-negative_examples = ["FNCLB-V10.5-D19.5", "FWS-D20-V10-T5", "TCLB10-20-60"]
+examples          = ["FNCLB-V10.5-D19.5-L50.5", "FAMSC-V10.5-D19.5-L50.5", "FNCLC-V10-D30-L40-AC3.5-Q60", "FNCA-V8-D20-L10-CV4.5"]
+negative_examples = ["FNCLB-V10.5-D19.5", "FNCLB-V15-D20-L20-CVE15.2", "FWS-D20-V10-T5", "TCLB10-20-60"]
 
 [inputs]
-part_type = { choices = ["FNCL", "FNCLC", "FNCLB", "FNCLM", "FNCLR", "FNCLBB", "FNCLA", "FNCLAB", "FNCLSS", "FNCLSSR", "FAC", "FACS", "FABSC", "FAMSC", "FARSC", "FAASC", "FSASC", "FSASCR"] }
+part_type = { choices = ["FNCL", "FNCLC", "FNCLB", "FNCLM", "FNCLR", "FNCLBB", "FNCA", "FNCLA", "FNCLAB", "FNCLSS", "FNCLSSR", "FAC", "FACS", "FABSC", "FAMSC", "FARSC", "FNCAA", "FAASC", "FSASC", "FSASCR"] }
 v = { min = 2, max = 90 }
 d = { min = 4, max = 100 }
 l = { min = 10, max = 100 }
@@ -35,7 +35,10 @@ l = { min = 10, max = 100 }
 not_guaranteed = [
   "The small chamfers of all edges are not drawn. The page prints C0.1 to 0.2 for D up to 16 and C0.5 or less above.",
   "D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC choose a tolerance and are kept in the part number; VKC also gives a long bore its relief.",
-  "The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rule of the taper next to them, AC <= L - 5.",
+  "The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rules next to them, L - CV >= 5 and AC <= L - 5.",
+  "The wall rules (D - V)/2 - 0.7 (D up to 16) and (D - V)/2 - 1 (D from 16.5) stand in the column of CV and WCV but name CC and WCC too. They are applied to all four; the limit D <= 20 of that column names none and is applied to CV and WCV only.",
+  "CC and CV are drawn at the upper end, WCC and WCV at both ends, at 45 degrees as a C dimension means.",
+  "The printed alteration CVE, another bore from above 13, is refused: the page prints both 0.1 mm units and 1 mm increments for it, and says neither which V the code then carries nor how large CVE may be.",
   "WAC cuts both ends; the page prints AC <= L - 5 only. Here both tapers together leave 5 mm of the length.",
   "VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, between two ends of V x 2. Its diameter is printed as V +0.1 to +0.5 and drawn at V + 0.3, the middle; a real relief may lie anywhere inside. A note on the part says so.",
   "The wall rule by D for aluminum alloy and brass is applied together with the general one by L.",

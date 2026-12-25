@@ -21,9 +21,8 @@ cat, checker = GEN.module('catalogue'), GEN.module('check')
 READER = rhai_reader.readers(GEN.dir)[DESIGN]
 COMMANDS = recipe_replies.load(PKG)
 
-STANDARD = 'FNCL FNCLC FNCLB FNCLM FNCLR FNCLBB FNCLA FNCLAB FNCLSS FNCLSSR'.split()
-PRECISION = 'FAC FACS FABSC FAMSC FARSC FAASC FSASC FSASCR'.split()
-SOFT = 'FNCLBB FNCLA FNCLAB FAASC'.split()                    # aluminum alloy and brass
+STANDARD = 'FNCL FNCLC FNCLB FNCLM FNCLR FNCLBB FNCA FNCLA FNCLAB FNCLSS FNCLSSR'.split()
+PRECISION = 'FAC FACS FABSC FAMSC FARSC FNCAA FAASC FSASC FSASCR'.split()
 # 2019 US p.2326 and p.2327, typed from the page: D from, to -> least D - V of aluminum alloy and brass, least D - V of VKC, DKC and HKC.
 GAPS = {(4, 10): (2, 2), (10.5, 20): (4, 3), (21, 30): (4, 6), (31, 40): (6, 8), (41, 50): (6, 10), (51, 60): (6, 12), (61, 70): (8, 14), (71, 80): (8, 16), (81, 90): (10, 18), (91, 100): (10, 20)}
 
@@ -45,17 +44,18 @@ def built(code):
 
 
 def replies(part):
-    """(bodies, faces, edges, threads) of the collar: the straight outside, the cones at its ends, the bore and its relief."""
-    middle, upper, lower, bore = (part.solids.get(name) for name in ('Outside', 'UpperEnd', 'LowerEnd', 'Bore'))
+    """(bodies, faces, edges, threads) of the collar: the straight outside, the bore and its relief, the cones at the ends of either."""
+    middle, upper, lower, bore, wide, wide_low = (part.solids.get(name) for name in ('Outside', 'UpperEnd', 'LowerEnd', 'Bore', 'BoreUpper', 'BoreLower'))
     at, r = [0.0, 0.0], middle['r']
     low, high = lower['low'] if lower else middle['low'], upper['high'] if upper else middle['high']
     faces, edges = recipe_replies.coaxial(2, at, [(middle['low'], middle['high'], r)], middle['low'], middle['high'], hole=False)
-    for cone, radius, z in ((upper, 'top', high), (lower, 'r', low)):
+    for cone, radius, z in ((upper, 'top', high), (lower, 'r', low), (wide, 'top', high), (wide_low, 'r', low)):
         if cone:
             edges.append(recipe_replies.ring(2, at, cone[radius], z))
             faces.append({'surface_type': 'cone', 'plane_normal': None, 'centroid': [0.0, 0.0, (cone['low'] + cone['high']) / 2]})
+    inner = wide_low['high'] if wide_low else low, wide['low'] if wide else high
     cuts = [(s['low'], s['high'], s['r']) for s in (bore, part.solids.get('Relief')) if s]
-    more = recipe_replies.coaxial(2, at, cuts, low, high, hole=True)
+    more = recipe_replies.coaxial(2, at, cuts, *inner, hole=True)
     return [{'name': 'Main', 'closed': True, 'bbox': {'min': [-r, -r, low], 'max': [r, r, high]}}], faces + more[0], edges + more[1], part.thread_replies()
 
 
@@ -135,26 +135,34 @@ class Readers(unittest.TestCase):
     def test_which_diameters_and_lengths_each_type_has(self):
         for typ in STANDARD + PRECISION:
             for d in (10, 10.5, 60, 61, 75, 76, 80, 81, 100):
-                v = 10 if d > 20 else d - 0.5 * 4 if d == 10 else 6.5
+                v = 10 if d > 20 else 8 if d == 10 else 6.5
                 for length in (20, 75, 75.1, 80):
                     if length > 8 * v or (length > 50 and d - v < 4):
                         continue
-                    fits = not (typ in ('FAASC', 'FSASC', 'FSASCR') and d > 60)
+                    fits = not (typ in ('FNCAA', 'FAASC', 'FSASC', 'FSASCR') and d > 60)
                     if length > 75:
-                        fits = fits and not (d >= 76 and typ in ('FNCLA', 'FNCLAB')) and not (d <= 10 and typ in SOFT[:3])
+                        fits = fits and not (d >= 76 and typ in ('FNCA', 'FNCLA', 'FNCLAB'))
                     self.offered(f'{typ}-V{v:g}-D{d:g}-L{length:g}', fits)
 
     def test_long_collars_of_small_diameter(self):
         for typ in STANDARD + PRECISION:
             self.offered(f'{typ}-V6-D10-L48', True)
-            self.assertEqual(cat.TYPES[typ]['long_small'], 'no' if typ in SOFT[:3] else 'yes')
-        self.assertIn('is offered up to L 75 only', self.same('FNCLA-V6-D10-L75.1')[1])
-        self.assertIn('L must be at most V x 8', self.same('FNCLB-V6-D10-L75.1')[1])
+            words = 'is offered up to L 64 only' if typ in STANDARD else 'L must be at most V x 8'
+            self.assertIn(words, self.same(f'{typ}-V6-D10-L64.1')[1])
+            self.assertNotIn('is offered up to', self.same(f'{typ}-V6-D10-L64')[1])
+
+    def test_the_new_aluminum_types(self):
+        for typ, anodized in (('FNCA', 'FNCLA'), ('FNCAA', 'FAASC')):          # the same limits as the anodized type
+            one, other = cat.TYPES[typ], cat.TYPES[anodized]
+            self.assertEqual((one['material'], one['surface']), ('2017 aluminum alloy', 'none printed'))
+            for column in ('grade', 'wall', 'd_max', 'long_large', 'od_tolerance', 'material'):
+                self.assertEqual(one[column], other[column], (typ, column))
+            self.assertEqual(READER.parse(f'{typ}-V10-D20-L20')[0]['properties']['surface_treatment'], 'none printed')
 
     def test_walls(self):
         for (low, high), (soft, _) in GAPS.items():
             for d in (low, high):
-                for typ, short, long in (('FNCLC', 2, 4), ('FNCLA', soft, max(soft, 4))):
+                for typ, short, long in (('FNCLC', 2, 4), ('FNCLA', soft, max(soft, 4)), ('FNCA', soft, max(soft, 4))):
                     for length, gap in ((10, short), (50.1, long)):
                         v = d - gap
                         if not 3 <= v <= 90 or length > 8 * v:
@@ -186,9 +194,19 @@ class Readers(unittest.TestCase):
             self.assertEqual('relief_note' in READER.parse(code)[0]['properties'], relief, code)
 
     def test_chamfers(self):
-        for v, d, length, alt, fits in ((10, 20, 20, 'CC4.5', True), (10, 20, 20, 'CC5', False), (10, 40, 20, 'CC10', True), (10, 40, 20, 'CC10.5', False), (10, 40, 15, 'CC10', True), (10, 40, 14.9, 'CC10', False),
-                                        (10, 40, 25, 'WCC10', True), (10, 40, 24.9, 'WCC10', False), (10, 40, 20, 'CC0', False), (10, 40, 20, 'CC1.3', False), (10, 40, 20, 'CC', False)):
+        for v, d, length, alt, fits in ((10, 20, 20, 'CC3.5', True), (10, 20, 20, 'CC4', False), (10, 40, 20, 'CC10', True), (10, 40, 20, 'CC10.5', False), (10, 40, 15, 'CC10', True), (10, 40, 14.9, 'CC10', False),
+                                        (10, 40, 25, 'WCC10', True), (10, 40, 24.9, 'WCC10', False), (10, 40, 20, 'CC0', False), (10, 40, 20, 'CC1.3', False), (10, 40, 20, 'CC', False), (10, 40, 20, 'CC0.5', True),
+                                        (4, 16, 20, 'CC5', True), (4, 16, 20, 'CC5.5', False), (4, 16.5, 20, 'CC5', True), (4, 16.5, 20, 'CC5.5', False), (2.6, 15, 15, 'CC5', True), (2.6, 15, 15, 'CC5.5', False),
+                                        (2.6, 16, 15, 'CC5.5', True), (2.6, 16, 15, 'CC6', False)):
             self.offered(f'FNCLM-V{v}-D{d}-L{length}-{alt}', fits)
+
+    def test_chamfers_of_the_bore(self):
+        # 2019 US p.2327, edition _001: 0.5 < CV <= 10, D <= 20, under (D - V)/2 - 0.7 up to D 16 and - 1 from D 16.5, L less the chamfers >= 5
+        for v, d, length, alt, fits in ((8, 20, 20, 'CV0.5', False), (8, 20, 20, 'CV1', True), (8, 20, 20, 'CV4.5', True), (8, 20, 20, 'CV5', False), (8, 20, 20, 'CV1.2', False), (8, 21, 20, 'CV1', False),
+                                        (8, 20, 10, 'WCV2.5', True), (8, 20, 10, 'WCV3', False), (8, 20, 10, 'CV4.5', True), (8, 16, 20, 'WCV3', True), (8, 16, 20, 'WCV3.5', False), (8, 16.5, 20, 'CV3', True),
+                                        (8, 16.5, 20, 'CV3.5', False), (8, 20, 20, 'WCV0.5', False), (8, 20, 20, 'CV', False), (8, 20, 20, 'CV1-Q30', False), (8, 20, 20, 'CC1-CV1', False), (8, 20, 20, 'CV1-VKC', False)):
+            self.offered(f'FNCLM-V{v}-D{d}-L{length}-{alt}', fits)
+        self.assertIn('two step sizes', self.same('FNCLM-V15-D20-L20-CVE15.2')[1])
 
     def test_tapers(self):
         for angle, tangent in ((15, .267949), (20, .363970), (30, .577350), (60, 1.732051)):
@@ -233,13 +251,26 @@ class Shape(unittest.TestCase):
         self.assertAlmostEqual(cone['top'], 15 - 6.0621778, 6)
 
     def test_which_end_is_cut(self):
-        for code, rows in (('FNCLC-V10-D30-L20-CC2', {'edges of D at z', 'edges of the narrowed end faces at z'}), ('FNCLC-V10-D30-L20-AC3.5-Q60', {'edges of D at z', 'edges of the narrowed end faces at z'}),
-                           ('FNCLC-V10-D30-L20-WCC2', set()), ('FNCLC-V10-D30-L20', set())):
+        cut = {'upper end, cut across the face', 'upper end, cut along the axis'}
+        outside, bore = cut | {'edges of D at z', 'edges of the narrowed end faces at z'}, cut | {'edges of the bore V at z', 'edges of the widened bore at z'}
+        for code, rows in (('FNCLC-V10-D30-L20-CC2', outside), ('FNCLC-V10-D30-L20-AC3.5-Q60', outside), ('FNCLC-V8-D20-L20-CV2', bore),
+                           ('FNCLC-V10-D30-L20-WCC2', set()), ('FNCLC-V8-D20-L20-WCV2', set()), ('FNCLC-V10-D30-L20', set())):
             self.assertEqual(failed(code, turned_over(replies(built(code)), 20)), rows, code)
+
+    def test_the_check_measures_every_chamfer(self):
+        for alt, solids in (('CC2', ('UpperEnd',)), ('WCC2', ('UpperEnd', 'LowerEnd')), ('CV2', ('BoreUpper',)), ('WCV2', ('BoreUpper', 'BoreLower')), ('WAC2-Q30', ('UpperEnd', 'LowerEnd'))):
+            code = 'FNCLC-V8-D20-L20-' + alt
+            for name in solids:
+                end, rim = ('lower', 'r') if name in ('LowerEnd', 'BoreLower') else ('upper', 'top')
+                part = built(code)
+                part.solids[name][rim] += .1
+                self.assertIn(f'{end} end, cut across the face', failed(code, replies(part)), (alt, name))
+            self.assertLessEqual({'upper end, cut across the face', 'upper end, cut along the axis'}, failed(code, replies(built('FNCLC-V8-D20-L20'))), alt)
 
     def test_another_collar_fails(self):
         for code, others in (('FNCLC-V10-D30-L20', ('FNCLC-V10.5-D30-L20', 'FNCLC-V10-D31-L20', 'FNCLC-V10-D30-L20.1', 'FNCLC-V10-D30-L20-CC1')),
                              ('FNCLC-V10-D30-L20-CC2', ('FNCLC-V10-D30-L20-WCC2', 'FNCLC-V10-D30-L20-CC2.5', 'FNCLC-V10-D30-L20-AC2-Q30')),
+                             ('FNCLC-V8-D20-L20-CV2', ('FNCLC-V8-D20-L20-WCV2', 'FNCLC-V8-D20-L20-CV2.5', 'FNCLC-V8-D20-L20-CC2', 'FNCLC-V8-D20-L20')),
                              ('FNCLC-V10-D30-L20-WAC2-Q30', ('FNCLC-V10-D30-L20-WAC2-Q20', 'FNCLC-V10-D30-L20-AC2-Q30'))):
             for other in others:
                 self.assertTrue(failed(code, replies(built(other))), (code, other))
