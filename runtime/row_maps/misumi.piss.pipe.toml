@@ -7,6 +7,8 @@ key = "{key}"
 [rows.values]
 d_dev = "mid(d_lower, d_upper)"
 v_dev = "mid(v_lower, v_upper)"
+[rows.unchecked]
+cham = "the page prints an upper limit only (C0.5 or less), so these pipes have no chamfer"
 
 [[rows]]
 designs = ["piss-pipe"]
