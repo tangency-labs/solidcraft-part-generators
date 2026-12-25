@@ -21,7 +21,10 @@ fn check_extra(typ, first, extra) {     // refuses everything after the length b
     if extra == "MW" { refuse("invalid", code + ": did you mean " + base + "-MH?"); }
     if extra == "CTW45-MH" || extra == "MH-CTW45" { refuse("invalid", code + ": the page prints CTW45 or MH, not both " + page_of(typ)); }
     if extra == "SET" {
-        refuse("invalid", code + ": the screw and nut set is not listed for " + typ + " " + page_of(typ) + "; order " + base + " and the screws and nuts on their own");
+        let text = code + ": the screw and nut set is not listed for " + typ;
+        text += " " + page_of(typ);
+        text += "; order " + base;
+        refuse("invalid", text + " and the screws and nuts on their own");
     }
     refuse("invalid", code + ": " + extra + " is not a printed alteration; printed: CTW45, MH " + page_of(typ));
 }

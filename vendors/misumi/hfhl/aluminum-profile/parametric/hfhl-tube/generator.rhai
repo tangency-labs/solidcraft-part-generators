@@ -81,9 +81,14 @@ fn pair_problem(last, hole, screw) {    // two holes of one plane
     if apart > parse_float(cell("holes", "N" + screw.to_string(), "d")) { return ""; }
     "the holes " + one + " and " + two + " would run into each other"
 }
+fn unprinted_plane(typ, plane) {
+    let text = "plane " + plane;
+    text += " is not printed for " + typ;
+    text + ", printed: " + joined(planes())
+}
 fn order_problem(typ, last, hole) {
     let plane = place_of(planes(), hole.plane);
-    if plane < 0 { return "plane " + hole.plane + " is not printed for " + typ + ", printed: " + joined(planes()); }
+    if plane < 0 { return unprinted_plane(typ, hole.plane); }
     let at = place_of(["A", "B", "C", "D", "E"], hole.letter);
     if at < 0 { return "one plane takes up to five holes, A to E"; }
     let before = -1;

@@ -1,5 +1,5 @@
 id = "misumi.hptss8.sheet-bracket"
-name = "MISUMI sheet metal plates and brackets for HFS8 and HFS8-45 extrusions (HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8)"
+name = "MISUMI sheet metal plates and brackets for HFS8 and HFS8-45 (HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"

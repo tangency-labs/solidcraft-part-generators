@@ -99,6 +99,9 @@ def evaluate(part, measurement, faces):
     height, half = s["bore_h"] + s["screw_h"], s["block_e"] / 2
     for name, d, side in (("screw hole", s["screw_d"], 1), ("counterbore", s["screw_d1"], 1), ("tapped hole", s["tap_m"], -1)):
         rows.eq(f"side of the {name}", side, side_of(faces, screw, d / 2, height), src)
+    far = {d: max((abs(f["centroid"][screw]) for f in faces if f.get("cylinder") and f.get("centroid") and abs(f["cylinder"]["axis"][screw]) > 0.999999
+                   and abs(f["cylinder"]["radius"] - d / 2) < TOL), default=0) for d in (s["screw_d"], s["screw_d1"])}
+    rows.true("the counterbore lies further out than the screw hole", far[s["screw_d1"]] > far[s["screw_d"]] > 0, src)
     floor = [v for v in flats(faces, screw, (0, height)) if s["slit_w"] / 2 + TOL < v < half - TOL]
     rows.num("Z: depth of the counterbore of the screw", s["screw_z"], half - floor[0] if len(floor) == 1 else None, TOL, src)
     if along:

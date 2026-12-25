@@ -42,6 +42,10 @@ def head_rows(rows, part, faces, src):
     low, top, half = s["plate_h"] + s["key_f"], s["plate_h"] + s["key_f"] + s["head_t"], s["head_b"] / 2
     rows.true(f"F: underside of the head {s['key_f']:g} over the plate", has(flats(faces, (0, 0, 1)), low), src)
     rows.true(f"B: sides of the head at {-half:g} and {half:g}", on_both_sides(faces, 1, half), src)
+    for name, width, over in (("S: the web lies under the head", s["key_s"] / 2, False), ("B: the head lies over the web", half, True)):
+        sides = [f["centroid"][2] for f in faces if f.get("surface_type") == "plane" and f.get("centroid") and (n := f.get("plane_normal"))
+                 and abs(n[1]) > 0.999999 * math.hypot(*n) and abs(abs(f["centroid"][1]) - width) < TOL]
+        rows.true(name, bool(sides) and all((z > low) == over for z in sides), src)
     slopes = [c for f in faces if f.get("surface_type") == "plane" and (n := f.get("plane_normal")) and (c := f.get("centroid"))
               and abs(n[0]) < 1e-6 and min(abs(n[1]), abs(n[2])) > 1e-3 * math.hypot(*n)]
     rows.eq("sloped faces of the head: count", 2, len(slopes), src)

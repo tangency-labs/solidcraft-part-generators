@@ -15,11 +15,23 @@ fn refuse_joined(typ, rest) {           // something behind the part number, but
     if has_post(typ, rest) { refuse("invalid", typ + rest + ": did you mean " + typ + "-" + rest + "?"); }
     refuse("invalid", "`" + typ + rest + "` is not an ordering code of these MISUMI post holders");
 }
+fn no_post(typ, last) {
+    let text = typ + ": the post diameter D must follow, printed: ";
+    text += spelled(typ);
+    refuse("invalid", text + last);
+}
+fn other_post(typ, post, last) {
+    let text = typ + "-" + post;
+    text += ": D " + post;
+    text += " is not printed for " + typ;
+    text += "; printed: " + spelled(typ);
+    refuse("invalid", text + last);
+}
 fn post_of(typ, tail) {                 // the printed post diameter behind the hyphen; refuses every other
     let last = " (2019 US catalog p.2914)";
-    if tail == () { refuse("invalid", typ + ": the post diameter D must follow, printed: " + spelled(typ) + last); }
+    if tail == () { no_post(typ, last); }
     let post = tail.to_string().to_upper();
-    if !has_post(typ, post) { refuse("invalid", typ + "-" + post + ": D " + post + " is not printed for " + typ + "; printed: " + spelled(typ) + last); }
+    if !has_post(typ, post) { other_post(typ, post, last); }
     post
 }
 fn resolve(fields) {
