@@ -1626,3 +1626,14 @@ Refused: every other size, with the printed ones named.
 | AC | 0.5 mm or more in 0.1 mm steps, D - 2(AC tan 15) at least 0.2 mm, shorter than L | Part Number Alterations |
 
 Whole numbers get their decimal: `MRS2-60` is read as `MRS2.0-60.0`.
+
+## misumi.sswa.washer
+
+`SSWA{D}-{t}`: `SSWA15-2.0`. Source: MISUMI FA catalog 2019 US, p.2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 5, 7, 9, 11.5, 13, 15, 17, 19, 21, 24, 26, 29, 34, 39 | p.2547 size table |
+| t | 1.0, 2.0, 3.0, 4.0, 5.0 | p.2547 size table |
+
+Refused: every other size, with the printed ones named.
