@@ -1,0 +1,90 @@
+# Where every number of this generator comes from. S1 is printed page = PDF page - 4.
+[meta]
+clean_room = "Public HIWIN catalog only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2741777802b68b1f572a614fbf2a2abe1a57ef7ed1a0eccef99d8af9d8247099"
+catalogue = "HIWIN \"Ballscrews Technical Information\", form S99TE22-2009"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf"
+pages = "p.61-63 (FDV table and drawing), p.39 (nomenclature), p.15 (accuracy), p.36 (longest shafts); printed page numbers, PDF page = printed + 4. The PDF is encrypted without a password for reading"
+
+[[dimension]]
+id = 1
+item = "Nut table: nominal diameter, lead, circuits, nut D and L, flange F, T and E, bolt hole X, Y and Z, fit length S, return tube W and H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.61-63 table"
+status = "published"
+note = "data/sizes.csv."
+
+[[dimension]]
+id = 2
+item = "Which feature each letter ends at; 5 bolt holes 60 degrees apart, the first 60 degrees from the oil hole; counterbores open in the flange face away from the barrel; barrel -0.1/-0.3 behind S"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "p.61, side view and end view (the same drawing stands on every page of the table)"
+status = "labelled"
+note = "data/rules.csv"
+
+[[dimension]]
+id = 3
+item = "Oil hole thread"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "p.61, OIL HOLE note"
+status = "labelled"
+note = "1/8PT on every flange. data/sizes.csv, column oil"
+
+[[dimension]]
+id = 4
+item = "Oil hole: distance from the flange face and depth; length of the return tubes from the flange"
+value = ""
+source = ["S1"]
+source_text = "measured from the vector drawing"
+page = "p.61, side view and end view"
+status = "measured"
+note = "data/scaled.csv. PDF points in the side view: T 19.66, S 22.11, Z 9.11, L 160.43, oil hole axis 9.83, end of the tubes 127.86 behind the flange. In the end view: F 83.31, E 66.07, X 7.89, Y 13.64, W 36.07, H 31.51, oil hole depth 14.36. Each value is the smallest result over the printed lengths of the size, rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 5
+item = "Oil hole bore"
+value = ""
+source = ["S1"]
+source_text = "derived from the printed thread; 8.566 mm for 1/8PT is the usual minor diameter of that thread and not from the page"
+page = "p.61"
+status = "approximate"
+note = "data/oil.csv"
+
+[[dimension]]
+id = 6
+item = "Longest shaft by diameter and accuracy grade"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.36 Table 4.10"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 7
+item = "Accuracy values and their grades C0 to C6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.15 Table 4.2 (300p row) and Table 4.3"
+status = "published"
+note = "data/accuracy.csv"
+
+[[dimension]]
+id = 8
+item = "Ordering code: start type, diameter, lead, turns, nut type, thread length, total length, accuracy; note letters and optional functions"
+value = ""
+source = ["S1"]
+source_text = "printed figure"
+page = "p.39 HIWIN Ballscrew Nomenclature; the example of p.35 is written with 1R"
+status = "published"
+note = "data/marks.csv"
