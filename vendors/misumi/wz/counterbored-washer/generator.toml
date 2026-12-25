@@ -18,12 +18,12 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "counterbored-washer"
 generator  = "wz-counterbored-washer"
-pattern    = '^(?P<type>T?WZ[AS][BMS]H?|FWZ(?:ASS|ASKB|ASKM|ASK|ACH|ABH|AMH|ASH|AAB|A[CBMAS]|S[CBMS]))(?P<rest>[0-9.]+(?:-[0-9.]+){1,2}|-D[0-9.]+-V[0-9.]+-P[0-9.]+-H[0-9.]+-T[0-9.]+(?:-TKC)?)$'
+pattern    = '^(?P<type>WZA[BMS]H?|TWZ[AS][BMS]|FWZ(?:ASS|ASKB|ASKM|ASK|ACH|ABH|AMH|ASH|AAB|A[CBMAS]|S[CBMS]))(?P<rest>[0-9.]+(?:-[0-9.]+){1,2}|-D[0-9.]+-V[0-9.]+-P[0-9.]+-H[0-9.]+-T[0-9.]+(?:-TKC)?)$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
 examples          = ["WZAS15-10", "TWZAB10-3.5-10", "FWZASS-D25-V12-P6-H5.5-T10.5", "FWZASH-D15-V10.5-P6.5-H12.5-T18.5-TKC"]
-negative_examples = ["WZAB10", "FWS-D20-V10-T5", "WTAB12-6-5"]
+negative_examples = ["WZSB15-10", "WZAB10", "FWS-D20-V10-T5", "WTAB12-6-5"]
 
 [inputs]
 part_type = { choices = ["WZAB", "WZAM", "WZAS", "WZABH", "WZAMH", "WZASH", "TWZAB", "TWZAM", "TWZAS", "TWZSB", "TWZSM", "TWZSS", "FWZASS", "FWZAC", "FWZAB", "FWZAM", "FWZAA", "FWZAAB", "FWZAS", "FWZACH", "FWZABH", "FWZAMH", "FWZASK", "FWZASKB", "FWZASKM", "FWZASH", "FWZSC", "FWZSB", "FWZSM", "FWZSS"] }

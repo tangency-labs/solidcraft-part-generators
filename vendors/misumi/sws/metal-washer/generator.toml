@@ -36,8 +36,8 @@ not_guaranteed = [
   "The small chamfers of all edges are not drawn. The page prints C0.2 or less for D up to 16 and C0.5 or less above.",
   "The letters after the type choose the tolerances of D (G is g6, H is h7, N is -0.1 / -0.3, X is 0 / -0.2) and of V (H is H7, N is +0.3 / +0.1, X is +0.2 / 0). They are kept in the part number; D, V and T are drawn at their nominal values.",
   "TCB to TCE (standard grade) and TSB to TSE (precision grade) change the tolerance of T only.",
-  "The page prints a least D of 9 and least walls for G or H as the tolerance values of D and V. They are applied as soon as one of the two has such a letter.",
-  "The note that thicknesses below 3 are not offered in 304 stainless steel names SWSS under both tables; the T >= 3 beside it names SWMS under the precision grade, so both types start at T 3.",
+  "The page prints a least D of 9 and least walls for G or H as the tolerance values of D and V. They are applied as soon as one of the two has such a letter, and so is the least T of 2 mm from D 31. For H of V alone the page does not settle it: its table prints H7 values up to V 58, while these walls stop at V 48. Codes such as SWSC-NH-D60-V58-T5 are refused until that is settled.",
+  "The note that the tolerances 1, 2 and 3 are not available names SWSS under both tables; the T >= 3 beside it names SWMS under the precision grade, so both types start at T 3.",
   "The page marks the precision alterations TSB to TSE as available for the standard grade, next to a figure of the precision tolerance. They are taken for the precision grade, as the ordering example SWMC-...-TSB shows.",
   "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
 ]
