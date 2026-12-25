@@ -45,32 +45,32 @@ Sources hash: `sha256:03794dffeb9ff9ee06df048704f88dcdbd2a02241c7cba08eea6b8c1d6
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 742 of 742 dimension rows match, over 21 codes.
+   - SolidCraft 0.71.0: 763 of 763 dimension rows match, over 21 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SGRMZ15-10-40` | - | 34/34 | `checks/0.71.0/SGRMZ15-10-40.txt` |
-   | `SGRMZ15-10-60` | - | 34/34 | `checks/0.71.0/SGRMZ15-10-60.txt` |
-   | `SGRMZ15-10-80` | - | 34/34 | `checks/0.71.0/SGRMZ15-10-80.txt` |
-   | `SGRMZ15-10-100` | - | 34/34 | `checks/0.71.0/SGRMZ15-10-100.txt` |
-   | `SGRMZ15-10-120` | - | 38/38 | `checks/0.71.0/SGRMZ15-10-120.txt` |
-   | `SGRMZ20-15-60` | - | 34/34 | `checks/0.71.0/SGRMZ20-15-60.txt` |
-   | `SGRMZ20-15-80` | - | 34/34 | `checks/0.71.0/SGRMZ20-15-80.txt` |
-   | `SGRMZ20-15-100` | - | 34/34 | `checks/0.71.0/SGRMZ20-15-100.txt` |
-   | `SGRMZ20-15-120` | - | 34/34 | `checks/0.71.0/SGRMZ20-15-120.txt` |
-   | `SGRMZ20-15-150` | - | 38/38 | `checks/0.71.0/SGRMZ20-15-150.txt` |
-   | `SGRMZ20-15-200` | - | 38/38 | `checks/0.71.0/SGRMZ20-15-200.txt` |
-   | `SGRMZ25-20-80` | - | 34/34 | `checks/0.71.0/SGRMZ25-20-80.txt` |
-   | `SGRMZ25-20-100` | - | 34/34 | `checks/0.71.0/SGRMZ25-20-100.txt` |
-   | `SGRMZ25-20-120` | - | 34/34 | `checks/0.71.0/SGRMZ25-20-120.txt` |
-   | `SGRMZ25-20-150` | - | 38/38 | `checks/0.71.0/SGRMZ25-20-150.txt` |
-   | `SGRMZ25-20-200` | - | 38/38 | `checks/0.71.0/SGRMZ25-20-200.txt` |
-   | `SGRMZ30-25-80` | - | 34/34 | `checks/0.71.0/SGRMZ30-25-80.txt` |
-   | `SGRMZ30-25-100` | - | 34/34 | `checks/0.71.0/SGRMZ30-25-100.txt` |
-   | `SGRMZ30-25-120` | - | 34/34 | `checks/0.71.0/SGRMZ30-25-120.txt` |
-   | `SGRMZ30-25-150` | - | 38/38 | `checks/0.71.0/SGRMZ30-25-150.txt` |
-   | `SGRMZ30-25-200` | - | 38/38 | `checks/0.71.0/SGRMZ30-25-200.txt` |
+   | `SGRMZ15-10-40` | - | 35/35 | `checks/0.71.0/SGRMZ15-10-40.txt` |
+   | `SGRMZ15-10-60` | - | 35/35 | `checks/0.71.0/SGRMZ15-10-60.txt` |
+   | `SGRMZ15-10-80` | - | 35/35 | `checks/0.71.0/SGRMZ15-10-80.txt` |
+   | `SGRMZ15-10-100` | - | 35/35 | `checks/0.71.0/SGRMZ15-10-100.txt` |
+   | `SGRMZ15-10-120` | - | 39/39 | `checks/0.71.0/SGRMZ15-10-120.txt` |
+   | `SGRMZ20-15-60` | - | 35/35 | `checks/0.71.0/SGRMZ20-15-60.txt` |
+   | `SGRMZ20-15-80` | - | 35/35 | `checks/0.71.0/SGRMZ20-15-80.txt` |
+   | `SGRMZ20-15-100` | - | 35/35 | `checks/0.71.0/SGRMZ20-15-100.txt` |
+   | `SGRMZ20-15-120` | - | 35/35 | `checks/0.71.0/SGRMZ20-15-120.txt` |
+   | `SGRMZ20-15-150` | - | 39/39 | `checks/0.71.0/SGRMZ20-15-150.txt` |
+   | `SGRMZ20-15-200` | - | 39/39 | `checks/0.71.0/SGRMZ20-15-200.txt` |
+   | `SGRMZ25-20-80` | - | 35/35 | `checks/0.71.0/SGRMZ25-20-80.txt` |
+   | `SGRMZ25-20-100` | - | 35/35 | `checks/0.71.0/SGRMZ25-20-100.txt` |
+   | `SGRMZ25-20-120` | - | 35/35 | `checks/0.71.0/SGRMZ25-20-120.txt` |
+   | `SGRMZ25-20-150` | - | 39/39 | `checks/0.71.0/SGRMZ25-20-150.txt` |
+   | `SGRMZ25-20-200` | - | 39/39 | `checks/0.71.0/SGRMZ25-20-200.txt` |
+   | `SGRMZ30-25-80` | - | 35/35 | `checks/0.71.0/SGRMZ30-25-80.txt` |
+   | `SGRMZ30-25-100` | - | 35/35 | `checks/0.71.0/SGRMZ30-25-100.txt` |
+   | `SGRMZ30-25-120` | - | 35/35 | `checks/0.71.0/SGRMZ30-25-120.txt` |
+   | `SGRMZ30-25-150` | - | 39/39 | `checks/0.71.0/SGRMZ30-25-150.txt` |
+   | `SGRMZ30-25-200` | - | 39/39 | `checks/0.71.0/SGRMZ30-25-200.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 

@@ -44,30 +44,30 @@ Sources hash: `sha256:5b8fe7e29779720956b7589d9edcae6ae617bb532eb2681269ae8d64af
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 747 of 747 dimension rows match, over 19 codes.
+   - SolidCraft 0.71.0: 766 of 766 dimension rows match, over 19 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `UTW28-50` | - | 36/36 | `checks/0.71.0/UTW28-50.txt` |
-   | `UTW28-75` | - | 36/36 | `checks/0.71.0/UTW28-75.txt` |
-   | `UTW28-100` | - | 36/36 | `checks/0.71.0/UTW28-100.txt` |
-   | `UTW28-150` | - | 39/39 | `checks/0.71.0/UTW28-150.txt` |
-   | `UTW38-50` | - | 36/36 | `checks/0.71.0/UTW38-50.txt` |
-   | `UTW38-75` | - | 36/36 | `checks/0.71.0/UTW38-75.txt` |
-   | `UTW38-100` | - | 36/36 | `checks/0.71.0/UTW38-100.txt` |
-   | `UTW38-150` | - | 39/39 | `checks/0.71.0/UTW38-150.txt` |
-   | `UTW48-75` | - | 36/36 | `checks/0.71.0/UTW48-75.txt` |
-   | `UTW48-100` | - | 36/36 | `checks/0.71.0/UTW48-100.txt` |
-   | `UTW48-125` | - | 36/36 | `checks/0.71.0/UTW48-125.txt` |
-   | `UTW48-150` | - | 39/39 | `checks/0.71.0/UTW48-150.txt` |
-   | `UTW75-75` | - | 42/42 | `checks/0.71.0/UTW75-75.txt` |
-   | `UTW75-100` | - | 42/42 | `checks/0.71.0/UTW75-100.txt` |
-   | `UTW75-125` | - | 42/42 | `checks/0.71.0/UTW75-125.txt` |
-   | `UTW75-150` | - | 48/48 | `checks/0.71.0/UTW75-150.txt` |
-   | `UTW100-100` | - | 42/42 | `checks/0.71.0/UTW100-100.txt` |
-   | `UTW100-125` | - | 42/42 | `checks/0.71.0/UTW100-125.txt` |
-   | `UTW100-150` | - | 48/48 | `checks/0.71.0/UTW100-150.txt` |
+   | `UTW28-50` | - | 37/37 | `checks/0.71.0/UTW28-50.txt` |
+   | `UTW28-75` | - | 37/37 | `checks/0.71.0/UTW28-75.txt` |
+   | `UTW28-100` | - | 37/37 | `checks/0.71.0/UTW28-100.txt` |
+   | `UTW28-150` | - | 40/40 | `checks/0.71.0/UTW28-150.txt` |
+   | `UTW38-50` | - | 37/37 | `checks/0.71.0/UTW38-50.txt` |
+   | `UTW38-75` | - | 37/37 | `checks/0.71.0/UTW38-75.txt` |
+   | `UTW38-100` | - | 37/37 | `checks/0.71.0/UTW38-100.txt` |
+   | `UTW38-150` | - | 40/40 | `checks/0.71.0/UTW38-150.txt` |
+   | `UTW48-75` | - | 37/37 | `checks/0.71.0/UTW48-75.txt` |
+   | `UTW48-100` | - | 37/37 | `checks/0.71.0/UTW48-100.txt` |
+   | `UTW48-125` | - | 37/37 | `checks/0.71.0/UTW48-125.txt` |
+   | `UTW48-150` | - | 40/40 | `checks/0.71.0/UTW48-150.txt` |
+   | `UTW75-75` | - | 43/43 | `checks/0.71.0/UTW75-75.txt` |
+   | `UTW75-100` | - | 43/43 | `checks/0.71.0/UTW75-100.txt` |
+   | `UTW75-125` | - | 43/43 | `checks/0.71.0/UTW75-125.txt` |
+   | `UTW75-150` | - | 49/49 | `checks/0.71.0/UTW75-150.txt` |
+   | `UTW100-100` | - | 43/43 | `checks/0.71.0/UTW100-100.txt` |
+   | `UTW100-125` | - | 43/43 | `checks/0.71.0/UTW100-125.txt` |
+   | `UTW100-150` | - | 49/49 | `checks/0.71.0/UTW100-150.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
 

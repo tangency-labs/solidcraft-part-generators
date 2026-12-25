@@ -48,65 +48,65 @@ Sources hash: `sha256:86e9e37935a4334f0c8a4162663c4dbf3df02f409b80fcfb3db654e2dd
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1582 of 1582 dimension rows match, over 54 codes.
+   - SolidCraft 0.71.0: 1636 of 1636 dimension rows match, over 54 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TBCF-S5M250-4H-M4-L48-P31.5` | - | 30/30 | `checks/0.71.0/TBCF-S5M250-4H-M4-L48-P31.5.txt` |
-   | `TBCF-S5M150-6H-M4-L30-P22` | - | 38/38 | `checks/0.71.0/TBCF-S5M150-6H-M4-L30-P22.txt` |
-   | `TBCF-MXL025-4H-M3-L12-P11` | - | 30/30 | `checks/0.71.0/TBCF-MXL025-4H-M3-L12-P11.txt` |
-   | `TBCF-MXL037-4H-M3-L17-P14.5` | - | 30/30 | `checks/0.71.0/TBCF-MXL037-4H-M3-L17-P14.5.txt` |
-   | `TBCF-MXL050-4H-M3-L12-P18` | - | 30/30 | `checks/0.71.0/TBCF-MXL050-4H-M3-L12-P18.txt` |
-   | `TBCF-XL025-4H-N4-L55-P13.5` | - | 18/18 | `checks/0.71.0/TBCF-XL025-4H-N4-L55-P13.5.txt` |
-   | `TBCF-XL031-6H-N4-L35-P15.5` | - | 20/20 | `checks/0.71.0/TBCF-XL031-6H-N4-L35-P15.5.txt` |
-   | `TBCF-XL037-8H-N4-L54-P17.5` | - | 22/22 | `checks/0.71.0/TBCF-XL037-8H-N4-L54-P17.5.txt` |
-   | `TBCF-XL050-4H-M3-L32-P20` | - | 30/30 | `checks/0.71.0/TBCF-XL050-4H-M3-L32-P20.txt` |
-   | `TBCF-L050-6H-M3-L115-P20.5` | - | 38/38 | `checks/0.71.0/TBCF-L050-6H-M3-L115-P20.5.txt` |
-   | `TBCF-L075-8H-M3-L66-P28` | - | 46/46 | `checks/0.71.0/TBCF-L075-8H-M3-L66-P28.txt` |
-   | `TBCF-L100-4H-N3-L114-P34.5` | - | 18/18 | `checks/0.71.0/TBCF-L100-4H-N3-L114-P34.5.txt` |
-   | `TBCF-H075-6H-N3-L84-P29` | - | 20/20 | `checks/0.71.0/TBCF-H075-6H-N3-L84-P29.txt` |
-   | `TBCF-H100-8H-N3-L153-P35.5` | - | 22/22 | `checks/0.71.0/TBCF-H100-8H-N3-L153-P35.5.txt` |
-   | `TBCF-H150-4H-M5-L81-P45.5` | - | 30/30 | `checks/0.71.0/TBCF-H150-4H-M5-L81-P45.5.txt` |
-   | `TBCF-H200-6H-M5-L154-P59` | - | 38/38 | `checks/0.71.0/TBCF-H200-6H-M5-L154-P59.txt` |
-   | `TBCF-S2M040-4H-M3-L12-P9` | - | 30/30 | `checks/0.71.0/TBCF-S2M040-4H-M3-L12-P9.txt` |
-   | `TBCF-S2M060-4H-M3-L17-P10` | - | 30/30 | `checks/0.71.0/TBCF-S2M060-4H-M3-L17-P10.txt` |
-   | `TBCF-S2M100-4H-M4-L12-P15.5` | - | 30/30 | `checks/0.71.0/TBCF-S2M100-4H-M4-L12-P15.5.txt` |
-   | `TBCF-S3M060-4H-M3-L30-P11` | - | 30/30 | `checks/0.71.0/TBCF-S3M060-4H-M3-L30-P11.txt` |
-   | `TBCF-S3M100-4H-M3-L18-P14` | - | 30/30 | `checks/0.71.0/TBCF-S3M100-4H-M3-L18-P14.txt` |
-   | `TBCF-S3M150-6H-M4-L29-P20` | - | 38/38 | `checks/0.71.0/TBCF-S3M150-6H-M4-L29-P20.txt` |
-   | `TBCF-S5M100-8H-M4-L39-P18` | - | 46/46 | `checks/0.71.0/TBCF-S5M100-8H-M4-L39-P18.txt` |
-   | `TBCF-S5M150-4H-N4-L54-P20.5` | - | 18/18 | `checks/0.71.0/TBCF-S5M150-4H-N4-L54-P20.5.txt` |
-   | `TBCF-S5M250-6H-N4-L35-P31` | - | 20/20 | `checks/0.71.0/TBCF-S5M250-6H-N4-L35-P31.txt` |
-   | `TBCF-S8M150-8H-N4-L93-P21` | - | 22/22 | `checks/0.71.0/TBCF-S8M150-8H-N4-L93-P21.txt` |
-   | `TBCF-S8M250-4H-M3-L51-P32.5` | - | 30/30 | `checks/0.71.0/TBCF-S8M250-4H-M3-L51-P32.5.txt` |
-   | `TBCF-S8M300-6H-M3-L95-P37` | - | 38/38 | `checks/0.71.0/TBCF-S8M300-6H-M3-L95-P37.txt` |
-   | `TBCF-S8M400-8H-M3-L57-P47.5` | - | 46/46 | `checks/0.71.0/TBCF-S8M400-8H-M3-L57-P47.5.txt` |
-   | `TBCF-MA3070-4H-N3-L29-P11.5` | - | 18/18 | `checks/0.71.0/TBCF-MA3070-4H-N3-L29-P11.5.txt` |
-   | `TBCF-MA3100-6H-N3-L21-P16` | - | 20/20 | `checks/0.71.0/TBCF-MA3100-6H-N3-L21-P16.txt` |
-   | `TBCF-MA3150-8H-N3-L27-P21.5` | - | 22/22 | `checks/0.71.0/TBCF-MA3150-8H-N3-L27-P21.5.txt` |
-   | `TBCF-MA5100-4H-M5-L31-P16` | - | 30/30 | `checks/0.71.0/TBCF-MA5100-4H-M5-L31-P16.txt` |
-   | `TBCF-MA5150-6H-M5-L54-P21.5` | - | 38/38 | `checks/0.71.0/TBCF-MA5150-6H-M5-L54-P21.5.txt` |
-   | `TBCF-MA5250-8H-M5-L39-P32` | - | 46/46 | `checks/0.71.0/TBCF-MA5250-8H-M5-L39-P32.txt` |
-   | `TBCF-MA8150-4H-N5-L92-P24` | - | 18/18 | `checks/0.71.0/TBCF-MA8150-4H-N5-L92-P24.txt` |
-   | `TBCF-MA8200-6H-N5-L55-P29.5` | - | 20/20 | `checks/0.71.0/TBCF-MA8200-6H-N5-L55-P29.5.txt` |
-   | `TBCF-MA8250-8H-N5-L90-P35.5` | - | 22/22 | `checks/0.71.0/TBCF-MA8250-8H-N5-L90-P35.5.txt` |
-   | `TBCF-MA8400-4H-M4-L51-P48` | - | 30/30 | `checks/0.71.0/TBCF-MA8400-4H-M4-L51-P48.txt` |
-   | `TBCF-T5100-6H-M4-L55-P16` | - | 38/38 | `checks/0.71.0/TBCF-T5100-6H-M4-L55-P16.txt` |
-   | `TBCF-T5150-8H-M4-L39-P21` | - | 46/46 | `checks/0.71.0/TBCF-T5150-8H-M4-L39-P21.txt` |
-   | `TBCF-T5200-4H-N4-L54-P27` | - | 18/18 | `checks/0.71.0/TBCF-T5200-4H-N4-L54-P27.txt` |
-   | `TBCF-T5250-6H-N4-L35-P32.5` | - | 20/20 | `checks/0.71.0/TBCF-T5250-6H-N4-L35-P32.5.txt` |
-   | `TBCF-T10150-8H-N4-L117-P24.5` | - | 22/22 | `checks/0.71.0/TBCF-T10150-8H-N4-L117-P24.5.txt` |
-   | `TBCF-T10200-4H-M3-L64-P26` | - | 30/30 | `checks/0.71.0/TBCF-T10200-4H-M3-L64-P26.txt` |
-   | `TBCF-T10250-6H-M3-L121-P33.5` | - | 38/38 | `checks/0.71.0/TBCF-T10250-6H-M3-L121-P33.5.txt` |
-   | `TBCF-T10300-8H-M3-L69-P37` | - | 46/46 | `checks/0.71.0/TBCF-T10300-8H-M3-L69-P37.txt` |
-   | `TBCF-T10400-4H-N3-L120-P50` | - | 18/18 | `checks/0.71.0/TBCF-T10400-4H-N3-L120-P50.txt` |
-   | `TBCF-T10500-6H-N3-L67-P60.5` | - | 20/20 | `checks/0.71.0/TBCF-T10500-6H-N3-L67-P60.5.txt` |
-   | `TBCF-AT5100-8H-N3-L54-P15.5` | - | 22/22 | `checks/0.71.0/TBCF-AT5100-8H-N3-L54-P15.5.txt` |
-   | `TBCF-AT5150-4H-M5-L31-P22.5` | - | 30/30 | `checks/0.71.0/TBCF-AT5150-4H-M5-L31-P22.5.txt` |
-   | `TBCF-AT10150-6H-M5-L119-P23` | - | 38/38 | `checks/0.71.0/TBCF-AT10150-6H-M5-L119-P23.txt` |
-   | `TBCF-AT10200-8H-M5-L72-P29` | - | 46/46 | `checks/0.71.0/TBCF-AT10200-8H-M5-L72-P29.txt` |
-   | `TBCF-AT10250-4H-N5-L118-P32.5` | - | 18/18 | `checks/0.71.0/TBCF-AT10250-4H-N5-L118-P32.5.txt` |
+   | `TBCF-S5M250-4H-M4-L48-P31.5` | - | 31/31 | `checks/0.71.0/TBCF-S5M250-4H-M4-L48-P31.5.txt` |
+   | `TBCF-S5M150-6H-M4-L30-P22` | - | 39/39 | `checks/0.71.0/TBCF-S5M150-6H-M4-L30-P22.txt` |
+   | `TBCF-MXL025-4H-M3-L12-P11` | - | 31/31 | `checks/0.71.0/TBCF-MXL025-4H-M3-L12-P11.txt` |
+   | `TBCF-MXL037-4H-M3-L17-P14.5` | - | 31/31 | `checks/0.71.0/TBCF-MXL037-4H-M3-L17-P14.5.txt` |
+   | `TBCF-MXL050-4H-M3-L12-P18` | - | 31/31 | `checks/0.71.0/TBCF-MXL050-4H-M3-L12-P18.txt` |
+   | `TBCF-XL025-4H-N4-L55-P13.5` | - | 19/19 | `checks/0.71.0/TBCF-XL025-4H-N4-L55-P13.5.txt` |
+   | `TBCF-XL031-6H-N4-L35-P15.5` | - | 21/21 | `checks/0.71.0/TBCF-XL031-6H-N4-L35-P15.5.txt` |
+   | `TBCF-XL037-8H-N4-L54-P17.5` | - | 23/23 | `checks/0.71.0/TBCF-XL037-8H-N4-L54-P17.5.txt` |
+   | `TBCF-XL050-4H-M3-L32-P20` | - | 31/31 | `checks/0.71.0/TBCF-XL050-4H-M3-L32-P20.txt` |
+   | `TBCF-L050-6H-M3-L115-P20.5` | - | 39/39 | `checks/0.71.0/TBCF-L050-6H-M3-L115-P20.5.txt` |
+   | `TBCF-L075-8H-M3-L66-P28` | - | 47/47 | `checks/0.71.0/TBCF-L075-8H-M3-L66-P28.txt` |
+   | `TBCF-L100-4H-N3-L114-P34.5` | - | 19/19 | `checks/0.71.0/TBCF-L100-4H-N3-L114-P34.5.txt` |
+   | `TBCF-H075-6H-N3-L84-P29` | - | 21/21 | `checks/0.71.0/TBCF-H075-6H-N3-L84-P29.txt` |
+   | `TBCF-H100-8H-N3-L153-P35.5` | - | 23/23 | `checks/0.71.0/TBCF-H100-8H-N3-L153-P35.5.txt` |
+   | `TBCF-H150-4H-M5-L81-P45.5` | - | 31/31 | `checks/0.71.0/TBCF-H150-4H-M5-L81-P45.5.txt` |
+   | `TBCF-H200-6H-M5-L154-P59` | - | 39/39 | `checks/0.71.0/TBCF-H200-6H-M5-L154-P59.txt` |
+   | `TBCF-S2M040-4H-M3-L12-P9` | - | 31/31 | `checks/0.71.0/TBCF-S2M040-4H-M3-L12-P9.txt` |
+   | `TBCF-S2M060-4H-M3-L17-P10` | - | 31/31 | `checks/0.71.0/TBCF-S2M060-4H-M3-L17-P10.txt` |
+   | `TBCF-S2M100-4H-M4-L12-P15.5` | - | 31/31 | `checks/0.71.0/TBCF-S2M100-4H-M4-L12-P15.5.txt` |
+   | `TBCF-S3M060-4H-M3-L30-P11` | - | 31/31 | `checks/0.71.0/TBCF-S3M060-4H-M3-L30-P11.txt` |
+   | `TBCF-S3M100-4H-M3-L18-P14` | - | 31/31 | `checks/0.71.0/TBCF-S3M100-4H-M3-L18-P14.txt` |
+   | `TBCF-S3M150-6H-M4-L29-P20` | - | 39/39 | `checks/0.71.0/TBCF-S3M150-6H-M4-L29-P20.txt` |
+   | `TBCF-S5M100-8H-M4-L39-P18` | - | 47/47 | `checks/0.71.0/TBCF-S5M100-8H-M4-L39-P18.txt` |
+   | `TBCF-S5M150-4H-N4-L54-P20.5` | - | 19/19 | `checks/0.71.0/TBCF-S5M150-4H-N4-L54-P20.5.txt` |
+   | `TBCF-S5M250-6H-N4-L35-P31` | - | 21/21 | `checks/0.71.0/TBCF-S5M250-6H-N4-L35-P31.txt` |
+   | `TBCF-S8M150-8H-N4-L93-P21` | - | 23/23 | `checks/0.71.0/TBCF-S8M150-8H-N4-L93-P21.txt` |
+   | `TBCF-S8M250-4H-M3-L51-P32.5` | - | 31/31 | `checks/0.71.0/TBCF-S8M250-4H-M3-L51-P32.5.txt` |
+   | `TBCF-S8M300-6H-M3-L95-P37` | - | 39/39 | `checks/0.71.0/TBCF-S8M300-6H-M3-L95-P37.txt` |
+   | `TBCF-S8M400-8H-M3-L57-P47.5` | - | 47/47 | `checks/0.71.0/TBCF-S8M400-8H-M3-L57-P47.5.txt` |
+   | `TBCF-MA3070-4H-N3-L29-P11.5` | - | 19/19 | `checks/0.71.0/TBCF-MA3070-4H-N3-L29-P11.5.txt` |
+   | `TBCF-MA3100-6H-N3-L21-P16` | - | 21/21 | `checks/0.71.0/TBCF-MA3100-6H-N3-L21-P16.txt` |
+   | `TBCF-MA3150-8H-N3-L27-P21.5` | - | 23/23 | `checks/0.71.0/TBCF-MA3150-8H-N3-L27-P21.5.txt` |
+   | `TBCF-MA5100-4H-M5-L31-P16` | - | 31/31 | `checks/0.71.0/TBCF-MA5100-4H-M5-L31-P16.txt` |
+   | `TBCF-MA5150-6H-M5-L54-P21.5` | - | 39/39 | `checks/0.71.0/TBCF-MA5150-6H-M5-L54-P21.5.txt` |
+   | `TBCF-MA5250-8H-M5-L39-P32` | - | 47/47 | `checks/0.71.0/TBCF-MA5250-8H-M5-L39-P32.txt` |
+   | `TBCF-MA8150-4H-N5-L92-P24` | - | 19/19 | `checks/0.71.0/TBCF-MA8150-4H-N5-L92-P24.txt` |
+   | `TBCF-MA8200-6H-N5-L55-P29.5` | - | 21/21 | `checks/0.71.0/TBCF-MA8200-6H-N5-L55-P29.5.txt` |
+   | `TBCF-MA8250-8H-N5-L90-P35.5` | - | 23/23 | `checks/0.71.0/TBCF-MA8250-8H-N5-L90-P35.5.txt` |
+   | `TBCF-MA8400-4H-M4-L51-P48` | - | 31/31 | `checks/0.71.0/TBCF-MA8400-4H-M4-L51-P48.txt` |
+   | `TBCF-T5100-6H-M4-L55-P16` | - | 39/39 | `checks/0.71.0/TBCF-T5100-6H-M4-L55-P16.txt` |
+   | `TBCF-T5150-8H-M4-L39-P21` | - | 47/47 | `checks/0.71.0/TBCF-T5150-8H-M4-L39-P21.txt` |
+   | `TBCF-T5200-4H-N4-L54-P27` | - | 19/19 | `checks/0.71.0/TBCF-T5200-4H-N4-L54-P27.txt` |
+   | `TBCF-T5250-6H-N4-L35-P32.5` | - | 21/21 | `checks/0.71.0/TBCF-T5250-6H-N4-L35-P32.5.txt` |
+   | `TBCF-T10150-8H-N4-L117-P24.5` | - | 23/23 | `checks/0.71.0/TBCF-T10150-8H-N4-L117-P24.5.txt` |
+   | `TBCF-T10200-4H-M3-L64-P26` | - | 31/31 | `checks/0.71.0/TBCF-T10200-4H-M3-L64-P26.txt` |
+   | `TBCF-T10250-6H-M3-L121-P33.5` | - | 39/39 | `checks/0.71.0/TBCF-T10250-6H-M3-L121-P33.5.txt` |
+   | `TBCF-T10300-8H-M3-L69-P37` | - | 47/47 | `checks/0.71.0/TBCF-T10300-8H-M3-L69-P37.txt` |
+   | `TBCF-T10400-4H-N3-L120-P50` | - | 19/19 | `checks/0.71.0/TBCF-T10400-4H-N3-L120-P50.txt` |
+   | `TBCF-T10500-6H-N3-L67-P60.5` | - | 21/21 | `checks/0.71.0/TBCF-T10500-6H-N3-L67-P60.5.txt` |
+   | `TBCF-AT5100-8H-N3-L54-P15.5` | - | 23/23 | `checks/0.71.0/TBCF-AT5100-8H-N3-L54-P15.5.txt` |
+   | `TBCF-AT5150-4H-M5-L31-P22.5` | - | 31/31 | `checks/0.71.0/TBCF-AT5150-4H-M5-L31-P22.5.txt` |
+   | `TBCF-AT10150-6H-M5-L119-P23` | - | 39/39 | `checks/0.71.0/TBCF-AT10150-6H-M5-L119-P23.txt` |
+   | `TBCF-AT10200-8H-M5-L72-P29` | - | 47/47 | `checks/0.71.0/TBCF-AT10200-8H-M5-L72-P29.txt` |
+   | `TBCF-AT10250-4H-N5-L118-P32.5` | - | 19/19 | `checks/0.71.0/TBCF-AT10250-4H-N5-L118-P32.5.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 

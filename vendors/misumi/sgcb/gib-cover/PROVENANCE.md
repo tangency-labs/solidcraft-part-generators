@@ -42,61 +42,61 @@ Sources hash: `sha256:4670e665ad49f5be2c19096f4b5c6f865483cef3ad48fff2eee8130c16
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1830 of 1830 dimension rows match, over 50 codes.
+   - SolidCraft 0.71.0: 1880 of 1880 dimension rows match, over 50 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SGCB40-40-5` | - | 33/33 | `checks/0.71.0/SGCB40-40-5.txt` |
-   | `SGCB40-40-9` | - | 33/33 | `checks/0.71.0/SGCB40-40-9.txt` |
-   | `SGCB40-40-12` | - | 33/33 | `checks/0.71.0/SGCB40-40-12.txt` |
-   | `SGCB40-40-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB40-40-9-ZC.txt` |
-   | `SGCB40-40-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB40-40-12-ZC.txt` |
-   | `SGCB40-50-5` | - | 33/33 | `checks/0.71.0/SGCB40-50-5.txt` |
-   | `SGCB40-50-9` | - | 33/33 | `checks/0.71.0/SGCB40-50-9.txt` |
-   | `SGCB40-50-12` | - | 33/33 | `checks/0.71.0/SGCB40-50-12.txt` |
-   | `SGCB40-50-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB40-50-9-ZC.txt` |
-   | `SGCB40-50-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB40-50-12-ZC.txt` |
-   | `SGCB50-50-5` | - | 33/33 | `checks/0.71.0/SGCB50-50-5.txt` |
-   | `SGCB50-50-9` | - | 33/33 | `checks/0.71.0/SGCB50-50-9.txt` |
-   | `SGCB50-50-12` | - | 33/33 | `checks/0.71.0/SGCB50-50-12.txt` |
-   | `SGCB50-50-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB50-50-9-ZC.txt` |
-   | `SGCB50-50-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB50-50-12-ZC.txt` |
-   | `SGCB50-60-5` | - | 33/33 | `checks/0.71.0/SGCB50-60-5.txt` |
-   | `SGCB50-60-9` | - | 33/33 | `checks/0.71.0/SGCB50-60-9.txt` |
-   | `SGCB50-60-12` | - | 33/33 | `checks/0.71.0/SGCB50-60-12.txt` |
-   | `SGCB50-60-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB50-60-9-ZC.txt` |
-   | `SGCB50-60-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB50-60-12-ZC.txt` |
-   | `SGCB60-60-5` | - | 33/33 | `checks/0.71.0/SGCB60-60-5.txt` |
-   | `SGCB60-60-9` | - | 33/33 | `checks/0.71.0/SGCB60-60-9.txt` |
-   | `SGCB60-60-12` | - | 33/33 | `checks/0.71.0/SGCB60-60-12.txt` |
-   | `SGCB60-60-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-60-9-ZC.txt` |
-   | `SGCB60-60-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-60-12-ZC.txt` |
-   | `SGCB60-80-5` | - | 33/33 | `checks/0.71.0/SGCB60-80-5.txt` |
-   | `SGCB60-80-9` | - | 33/33 | `checks/0.71.0/SGCB60-80-9.txt` |
-   | `SGCB60-80-12` | - | 33/33 | `checks/0.71.0/SGCB60-80-12.txt` |
-   | `SGCB60-80-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-80-9-ZC.txt` |
-   | `SGCB60-80-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-80-12-ZC.txt` |
-   | `SGCB60-100-5` | - | 33/33 | `checks/0.71.0/SGCB60-100-5.txt` |
-   | `SGCB60-100-9` | - | 33/33 | `checks/0.71.0/SGCB60-100-9.txt` |
-   | `SGCB60-100-12` | - | 33/33 | `checks/0.71.0/SGCB60-100-12.txt` |
-   | `SGCB60-100-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-100-9-ZC.txt` |
-   | `SGCB60-100-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB60-100-12-ZC.txt` |
-   | `SGCB80-80-5` | - | 33/33 | `checks/0.71.0/SGCB80-80-5.txt` |
-   | `SGCB80-80-9` | - | 33/33 | `checks/0.71.0/SGCB80-80-9.txt` |
-   | `SGCB80-80-12` | - | 33/33 | `checks/0.71.0/SGCB80-80-12.txt` |
-   | `SGCB80-80-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-80-9-ZC.txt` |
-   | `SGCB80-80-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-80-12-ZC.txt` |
-   | `SGCB80-100-5` | - | 33/33 | `checks/0.71.0/SGCB80-100-5.txt` |
-   | `SGCB80-100-9` | - | 33/33 | `checks/0.71.0/SGCB80-100-9.txt` |
-   | `SGCB80-100-12` | - | 33/33 | `checks/0.71.0/SGCB80-100-12.txt` |
-   | `SGCB80-100-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-100-9-ZC.txt` |
-   | `SGCB80-100-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-100-12-ZC.txt` |
-   | `SGCB80-120-5` | - | 33/33 | `checks/0.71.0/SGCB80-120-5.txt` |
-   | `SGCB80-120-9` | - | 33/33 | `checks/0.71.0/SGCB80-120-9.txt` |
-   | `SGCB80-120-12` | - | 33/33 | `checks/0.71.0/SGCB80-120-12.txt` |
-   | `SGCB80-120-9-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-120-9-ZC.txt` |
-   | `SGCB80-120-12-ZC` | - | 42/42 | `checks/0.71.0/SGCB80-120-12-ZC.txt` |
+   | `SGCB40-40-5` | - | 34/34 | `checks/0.71.0/SGCB40-40-5.txt` |
+   | `SGCB40-40-9` | - | 34/34 | `checks/0.71.0/SGCB40-40-9.txt` |
+   | `SGCB40-40-12` | - | 34/34 | `checks/0.71.0/SGCB40-40-12.txt` |
+   | `SGCB40-40-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB40-40-9-ZC.txt` |
+   | `SGCB40-40-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB40-40-12-ZC.txt` |
+   | `SGCB40-50-5` | - | 34/34 | `checks/0.71.0/SGCB40-50-5.txt` |
+   | `SGCB40-50-9` | - | 34/34 | `checks/0.71.0/SGCB40-50-9.txt` |
+   | `SGCB40-50-12` | - | 34/34 | `checks/0.71.0/SGCB40-50-12.txt` |
+   | `SGCB40-50-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB40-50-9-ZC.txt` |
+   | `SGCB40-50-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB40-50-12-ZC.txt` |
+   | `SGCB50-50-5` | - | 34/34 | `checks/0.71.0/SGCB50-50-5.txt` |
+   | `SGCB50-50-9` | - | 34/34 | `checks/0.71.0/SGCB50-50-9.txt` |
+   | `SGCB50-50-12` | - | 34/34 | `checks/0.71.0/SGCB50-50-12.txt` |
+   | `SGCB50-50-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB50-50-9-ZC.txt` |
+   | `SGCB50-50-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB50-50-12-ZC.txt` |
+   | `SGCB50-60-5` | - | 34/34 | `checks/0.71.0/SGCB50-60-5.txt` |
+   | `SGCB50-60-9` | - | 34/34 | `checks/0.71.0/SGCB50-60-9.txt` |
+   | `SGCB50-60-12` | - | 34/34 | `checks/0.71.0/SGCB50-60-12.txt` |
+   | `SGCB50-60-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB50-60-9-ZC.txt` |
+   | `SGCB50-60-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB50-60-12-ZC.txt` |
+   | `SGCB60-60-5` | - | 34/34 | `checks/0.71.0/SGCB60-60-5.txt` |
+   | `SGCB60-60-9` | - | 34/34 | `checks/0.71.0/SGCB60-60-9.txt` |
+   | `SGCB60-60-12` | - | 34/34 | `checks/0.71.0/SGCB60-60-12.txt` |
+   | `SGCB60-60-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-60-9-ZC.txt` |
+   | `SGCB60-60-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-60-12-ZC.txt` |
+   | `SGCB60-80-5` | - | 34/34 | `checks/0.71.0/SGCB60-80-5.txt` |
+   | `SGCB60-80-9` | - | 34/34 | `checks/0.71.0/SGCB60-80-9.txt` |
+   | `SGCB60-80-12` | - | 34/34 | `checks/0.71.0/SGCB60-80-12.txt` |
+   | `SGCB60-80-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-80-9-ZC.txt` |
+   | `SGCB60-80-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-80-12-ZC.txt` |
+   | `SGCB60-100-5` | - | 34/34 | `checks/0.71.0/SGCB60-100-5.txt` |
+   | `SGCB60-100-9` | - | 34/34 | `checks/0.71.0/SGCB60-100-9.txt` |
+   | `SGCB60-100-12` | - | 34/34 | `checks/0.71.0/SGCB60-100-12.txt` |
+   | `SGCB60-100-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-100-9-ZC.txt` |
+   | `SGCB60-100-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB60-100-12-ZC.txt` |
+   | `SGCB80-80-5` | - | 34/34 | `checks/0.71.0/SGCB80-80-5.txt` |
+   | `SGCB80-80-9` | - | 34/34 | `checks/0.71.0/SGCB80-80-9.txt` |
+   | `SGCB80-80-12` | - | 34/34 | `checks/0.71.0/SGCB80-80-12.txt` |
+   | `SGCB80-80-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-80-9-ZC.txt` |
+   | `SGCB80-80-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-80-12-ZC.txt` |
+   | `SGCB80-100-5` | - | 34/34 | `checks/0.71.0/SGCB80-100-5.txt` |
+   | `SGCB80-100-9` | - | 34/34 | `checks/0.71.0/SGCB80-100-9.txt` |
+   | `SGCB80-100-12` | - | 34/34 | `checks/0.71.0/SGCB80-100-12.txt` |
+   | `SGCB80-100-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-100-9-ZC.txt` |
+   | `SGCB80-100-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-100-12-ZC.txt` |
+   | `SGCB80-120-5` | - | 34/34 | `checks/0.71.0/SGCB80-120-5.txt` |
+   | `SGCB80-120-9` | - | 34/34 | `checks/0.71.0/SGCB80-120-9.txt` |
+   | `SGCB80-120-12` | - | 34/34 | `checks/0.71.0/SGCB80-120-12.txt` |
+   | `SGCB80-120-9-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-120-9-ZC.txt` |
+   | `SGCB80-120-12-ZC` | - | 43/43 | `checks/0.71.0/SGCB80-120-12-ZC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 

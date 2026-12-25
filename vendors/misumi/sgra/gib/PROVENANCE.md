@@ -48,67 +48,67 @@ Sources hash: `sha256:eaff58871a1ccab6004d4f669fb184783ea1cabeff6f9cd42418ae8221
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 3012 of 3012 dimension rows match, over 56 codes.
+   - SolidCraft 0.71.0: 3068 of 3068 dimension rows match, over 56 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SGRA40-40-12` | - | 49/49 | `checks/0.71.0/SGRA40-40-12.txt` |
-   | `SGRA40-50-12` | - | 49/49 | `checks/0.71.0/SGRA40-50-12.txt` |
-   | `SGRA50-50-15` | - | 49/49 | `checks/0.71.0/SGRA50-50-15.txt` |
-   | `SGRA50-50-20` | - | 49/49 | `checks/0.71.0/SGRA50-50-20.txt` |
-   | `SGRA50-60-15` | - | 49/49 | `checks/0.71.0/SGRA50-60-15.txt` |
-   | `SGRA50-60-20` | - | 49/49 | `checks/0.71.0/SGRA50-60-20.txt` |
-   | `SGRA60-60-15` | - | 49/49 | `checks/0.71.0/SGRA60-60-15.txt` |
-   | `SGRA60-60-20` | - | 49/49 | `checks/0.71.0/SGRA60-60-20.txt` |
-   | `SGRA60-80-15` | - | 49/49 | `checks/0.71.0/SGRA60-80-15.txt` |
-   | `SGRA60-80-20` | - | 49/49 | `checks/0.71.0/SGRA60-80-20.txt` |
-   | `SGRA60-100-15` | - | 49/49 | `checks/0.71.0/SGRA60-100-15.txt` |
-   | `SGRA60-100-20` | - | 49/49 | `checks/0.71.0/SGRA60-100-20.txt` |
-   | `SGRA80-80-20` | - | 49/49 | `checks/0.71.0/SGRA80-80-20.txt` |
-   | `SGRA80-80-25` | - | 49/49 | `checks/0.71.0/SGRA80-80-25.txt` |
-   | `SGRA80-100-20` | - | 49/49 | `checks/0.71.0/SGRA80-100-20.txt` |
-   | `SGRA80-100-25` | - | 49/49 | `checks/0.71.0/SGRA80-100-25.txt` |
-   | `SGRA80-120-20` | - | 49/49 | `checks/0.71.0/SGRA80-120-20.txt` |
-   | `SGRA80-120-25` | - | 49/49 | `checks/0.71.0/SGRA80-120-25.txt` |
-   | `SGRB40-40-12` | - | 58/58 | `checks/0.71.0/SGRB40-40-12.txt` |
-   | `SGRB40-50-12` | - | 58/58 | `checks/0.71.0/SGRB40-50-12.txt` |
-   | `SGRB50-50-15` | - | 58/58 | `checks/0.71.0/SGRB50-50-15.txt` |
-   | `SGRB50-50-20` | - | 58/58 | `checks/0.71.0/SGRB50-50-20.txt` |
-   | `SGRB50-60-15` | - | 58/58 | `checks/0.71.0/SGRB50-60-15.txt` |
-   | `SGRB50-60-20` | - | 58/58 | `checks/0.71.0/SGRB50-60-20.txt` |
-   | `SGRB60-60-15` | - | 58/58 | `checks/0.71.0/SGRB60-60-15.txt` |
-   | `SGRB60-60-20` | - | 58/58 | `checks/0.71.0/SGRB60-60-20.txt` |
-   | `SGRB60-80-15` | - | 58/58 | `checks/0.71.0/SGRB60-80-15.txt` |
-   | `SGRB60-80-20` | - | 58/58 | `checks/0.71.0/SGRB60-80-20.txt` |
-   | `SGRB60-100-15` | - | 58/58 | `checks/0.71.0/SGRB60-100-15.txt` |
-   | `SGRB60-100-20` | - | 58/58 | `checks/0.71.0/SGRB60-100-20.txt` |
-   | `SGRB80-80-20` | - | 58/58 | `checks/0.71.0/SGRB80-80-20.txt` |
-   | `SGRB80-80-25` | - | 58/58 | `checks/0.71.0/SGRB80-80-25.txt` |
-   | `SGRB80-100-20` | - | 58/58 | `checks/0.71.0/SGRB80-100-20.txt` |
-   | `SGRB80-100-25` | - | 58/58 | `checks/0.71.0/SGRB80-100-25.txt` |
-   | `SGRB80-120-20` | - | 58/58 | `checks/0.71.0/SGRB80-120-20.txt` |
-   | `SGRB80-120-25` | - | 58/58 | `checks/0.71.0/SGRB80-120-25.txt` |
-   | `SGRA50-60-15-SC1` | - | 49/49 | `checks/0.71.0/SGRA50-60-15-SC1.txt` |
-   | `SGRA50-60-20-SC21` | - | 49/49 | `checks/0.71.0/SGRA50-60-20-SC21.txt` |
-   | `SGRA60-80-15-SC6` | - | 49/49 | `checks/0.71.0/SGRA60-80-15-SC6.txt` |
-   | `SGRA60-100-20-SC21` | - | 49/49 | `checks/0.71.0/SGRA60-100-20-SC21.txt` |
-   | `SGRA80-100-25-SC10` | - | 49/49 | `checks/0.71.0/SGRA80-100-25-SC10.txt` |
-   | `SGRA80-80-20-SC28` | - | 49/49 | `checks/0.71.0/SGRA80-80-20-SC28.txt` |
-   | `SGRA40-40-12-NC` | - | 51/51 | `checks/0.71.0/SGRA40-40-12-NC.txt` |
-   | `SGRA50-50-15-NC` | - | 51/51 | `checks/0.71.0/SGRA50-50-15-NC.txt` |
-   | `SGRA60-60-20-NC` | - | 51/51 | `checks/0.71.0/SGRA60-60-20-NC.txt` |
-   | `SGRA80-120-25-NC` | - | 51/51 | `checks/0.71.0/SGRA80-120-25-NC.txt` |
-   | `SGRB50-60-15-SC1` | - | 58/58 | `checks/0.71.0/SGRB50-60-15-SC1.txt` |
-   | `SGRB50-60-20-SC21` | - | 58/58 | `checks/0.71.0/SGRB50-60-20-SC21.txt` |
-   | `SGRB60-80-15-SC6` | - | 58/58 | `checks/0.71.0/SGRB60-80-15-SC6.txt` |
-   | `SGRB60-100-20-SC21` | - | 58/58 | `checks/0.71.0/SGRB60-100-20-SC21.txt` |
-   | `SGRB80-100-25-SC10` | - | 58/58 | `checks/0.71.0/SGRB80-100-25-SC10.txt` |
-   | `SGRB80-80-20-SC28` | - | 58/58 | `checks/0.71.0/SGRB80-80-20-SC28.txt` |
-   | `SGRB40-40-12-NC` | - | 60/60 | `checks/0.71.0/SGRB40-40-12-NC.txt` |
-   | `SGRB50-50-15-NC` | - | 60/60 | `checks/0.71.0/SGRB50-50-15-NC.txt` |
-   | `SGRB60-60-20-NC` | - | 60/60 | `checks/0.71.0/SGRB60-60-20-NC.txt` |
-   | `SGRB80-120-25-NC` | - | 60/60 | `checks/0.71.0/SGRB80-120-25-NC.txt` |
+   | `SGRA40-40-12` | - | 50/50 | `checks/0.71.0/SGRA40-40-12.txt` |
+   | `SGRA40-50-12` | - | 50/50 | `checks/0.71.0/SGRA40-50-12.txt` |
+   | `SGRA50-50-15` | - | 50/50 | `checks/0.71.0/SGRA50-50-15.txt` |
+   | `SGRA50-50-20` | - | 50/50 | `checks/0.71.0/SGRA50-50-20.txt` |
+   | `SGRA50-60-15` | - | 50/50 | `checks/0.71.0/SGRA50-60-15.txt` |
+   | `SGRA50-60-20` | - | 50/50 | `checks/0.71.0/SGRA50-60-20.txt` |
+   | `SGRA60-60-15` | - | 50/50 | `checks/0.71.0/SGRA60-60-15.txt` |
+   | `SGRA60-60-20` | - | 50/50 | `checks/0.71.0/SGRA60-60-20.txt` |
+   | `SGRA60-80-15` | - | 50/50 | `checks/0.71.0/SGRA60-80-15.txt` |
+   | `SGRA60-80-20` | - | 50/50 | `checks/0.71.0/SGRA60-80-20.txt` |
+   | `SGRA60-100-15` | - | 50/50 | `checks/0.71.0/SGRA60-100-15.txt` |
+   | `SGRA60-100-20` | - | 50/50 | `checks/0.71.0/SGRA60-100-20.txt` |
+   | `SGRA80-80-20` | - | 50/50 | `checks/0.71.0/SGRA80-80-20.txt` |
+   | `SGRA80-80-25` | - | 50/50 | `checks/0.71.0/SGRA80-80-25.txt` |
+   | `SGRA80-100-20` | - | 50/50 | `checks/0.71.0/SGRA80-100-20.txt` |
+   | `SGRA80-100-25` | - | 50/50 | `checks/0.71.0/SGRA80-100-25.txt` |
+   | `SGRA80-120-20` | - | 50/50 | `checks/0.71.0/SGRA80-120-20.txt` |
+   | `SGRA80-120-25` | - | 50/50 | `checks/0.71.0/SGRA80-120-25.txt` |
+   | `SGRB40-40-12` | - | 59/59 | `checks/0.71.0/SGRB40-40-12.txt` |
+   | `SGRB40-50-12` | - | 59/59 | `checks/0.71.0/SGRB40-50-12.txt` |
+   | `SGRB50-50-15` | - | 59/59 | `checks/0.71.0/SGRB50-50-15.txt` |
+   | `SGRB50-50-20` | - | 59/59 | `checks/0.71.0/SGRB50-50-20.txt` |
+   | `SGRB50-60-15` | - | 59/59 | `checks/0.71.0/SGRB50-60-15.txt` |
+   | `SGRB50-60-20` | - | 59/59 | `checks/0.71.0/SGRB50-60-20.txt` |
+   | `SGRB60-60-15` | - | 59/59 | `checks/0.71.0/SGRB60-60-15.txt` |
+   | `SGRB60-60-20` | - | 59/59 | `checks/0.71.0/SGRB60-60-20.txt` |
+   | `SGRB60-80-15` | - | 59/59 | `checks/0.71.0/SGRB60-80-15.txt` |
+   | `SGRB60-80-20` | - | 59/59 | `checks/0.71.0/SGRB60-80-20.txt` |
+   | `SGRB60-100-15` | - | 59/59 | `checks/0.71.0/SGRB60-100-15.txt` |
+   | `SGRB60-100-20` | - | 59/59 | `checks/0.71.0/SGRB60-100-20.txt` |
+   | `SGRB80-80-20` | - | 59/59 | `checks/0.71.0/SGRB80-80-20.txt` |
+   | `SGRB80-80-25` | - | 59/59 | `checks/0.71.0/SGRB80-80-25.txt` |
+   | `SGRB80-100-20` | - | 59/59 | `checks/0.71.0/SGRB80-100-20.txt` |
+   | `SGRB80-100-25` | - | 59/59 | `checks/0.71.0/SGRB80-100-25.txt` |
+   | `SGRB80-120-20` | - | 59/59 | `checks/0.71.0/SGRB80-120-20.txt` |
+   | `SGRB80-120-25` | - | 59/59 | `checks/0.71.0/SGRB80-120-25.txt` |
+   | `SGRA50-60-15-SC1` | - | 50/50 | `checks/0.71.0/SGRA50-60-15-SC1.txt` |
+   | `SGRA50-60-20-SC21` | - | 50/50 | `checks/0.71.0/SGRA50-60-20-SC21.txt` |
+   | `SGRA60-80-15-SC6` | - | 50/50 | `checks/0.71.0/SGRA60-80-15-SC6.txt` |
+   | `SGRA60-100-20-SC21` | - | 50/50 | `checks/0.71.0/SGRA60-100-20-SC21.txt` |
+   | `SGRA80-100-25-SC10` | - | 50/50 | `checks/0.71.0/SGRA80-100-25-SC10.txt` |
+   | `SGRA80-80-20-SC28` | - | 50/50 | `checks/0.71.0/SGRA80-80-20-SC28.txt` |
+   | `SGRA40-40-12-NC` | - | 52/52 | `checks/0.71.0/SGRA40-40-12-NC.txt` |
+   | `SGRA50-50-15-NC` | - | 52/52 | `checks/0.71.0/SGRA50-50-15-NC.txt` |
+   | `SGRA60-60-20-NC` | - | 52/52 | `checks/0.71.0/SGRA60-60-20-NC.txt` |
+   | `SGRA80-120-25-NC` | - | 52/52 | `checks/0.71.0/SGRA80-120-25-NC.txt` |
+   | `SGRB50-60-15-SC1` | - | 59/59 | `checks/0.71.0/SGRB50-60-15-SC1.txt` |
+   | `SGRB50-60-20-SC21` | - | 59/59 | `checks/0.71.0/SGRB50-60-20-SC21.txt` |
+   | `SGRB60-80-15-SC6` | - | 59/59 | `checks/0.71.0/SGRB60-80-15-SC6.txt` |
+   | `SGRB60-100-20-SC21` | - | 59/59 | `checks/0.71.0/SGRB60-100-20-SC21.txt` |
+   | `SGRB80-100-25-SC10` | - | 59/59 | `checks/0.71.0/SGRB80-100-25-SC10.txt` |
+   | `SGRB80-80-20-SC28` | - | 59/59 | `checks/0.71.0/SGRB80-80-20-SC28.txt` |
+   | `SGRB40-40-12-NC` | - | 61/61 | `checks/0.71.0/SGRB40-40-12-NC.txt` |
+   | `SGRB50-50-15-NC` | - | 61/61 | `checks/0.71.0/SGRB50-50-15-NC.txt` |
+   | `SGRB60-60-20-NC` | - | 61/61 | `checks/0.71.0/SGRB60-60-20-NC.txt` |
+   | `SGRB80-120-25-NC` | - | 61/61 | `checks/0.71.0/SGRB80-120-25-NC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 

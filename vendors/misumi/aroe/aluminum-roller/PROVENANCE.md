@@ -43,32 +43,32 @@ Sources hash: `sha256:10ca20c5a09604fb39d56ee0db54f6ec1e9a35ac0fb6d374c5a1efa751
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 336 of 336 dimension rows match, over 21 codes.
+   - SolidCraft 0.71.0: 357 of 357 dimension rows match, over 21 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AROE30-50-19-B4-P15` | - | 16/16 | `checks/0.71.0/AROE30-50-19-B4-P15.txt` |
-   | `AROE30-300-25-B15-P23` | - | 16/16 | `checks/0.71.0/AROE30-300-25-B15-P23.txt` |
-   | `AROE30-300-25-B4-P15` | - | 16/16 | `checks/0.71.0/AROE30-300-25-B4-P15.txt` |
-   | `AROE30-50-25-B15-P23` | - | 16/16 | `checks/0.71.0/AROE30-50-25-B15-P23.txt` |
-   | `AROE30-101-22-B9-P19` | - | 16/16 | `checks/0.71.0/AROE30-101-22-B9-P19.txt` |
-   | `AROE40-50-19-B4-P15` | - | 16/16 | `checks/0.71.0/AROE40-50-19-B4-P15.txt` |
-   | `AROE40-300-35-B15-P33` | - | 16/16 | `checks/0.71.0/AROE40-300-35-B15-P33.txt` |
-   | `AROE40-300-35-B4-P15` | - | 16/16 | `checks/0.71.0/AROE40-300-35-B4-P15.txt` |
-   | `AROE40-50-35-B15-P33` | - | 16/16 | `checks/0.71.0/AROE40-50-35-B15-P33.txt` |
-   | `AROE40-131-27-B9-P24` | - | 16/16 | `checks/0.71.0/AROE40-131-27-B9-P24.txt` |
-   | `AROE50-50-19-B4-P15` | - | 16/16 | `checks/0.71.0/AROE50-50-19-B4-P15.txt` |
-   | `AROE50-300-45-B15-P43` | - | 16/16 | `checks/0.71.0/AROE50-300-45-B15-P43.txt` |
-   | `AROE50-300-45-B4-P15` | - | 16/16 | `checks/0.71.0/AROE50-300-45-B4-P15.txt` |
-   | `AROE50-50-45-B15-P43` | - | 16/16 | `checks/0.71.0/AROE50-50-45-B15-P43.txt` |
-   | `AROE50-161-32-B9-P29` | - | 16/16 | `checks/0.71.0/AROE50-161-32-B9-P29.txt` |
-   | `AROE60-50-19-B4-P15` | - | 16/16 | `checks/0.71.0/AROE60-50-19-B4-P15.txt` |
-   | `AROE60-300-55-B15-P53` | - | 16/16 | `checks/0.71.0/AROE60-300-55-B15-P53.txt` |
-   | `AROE60-300-55-B4-P15` | - | 16/16 | `checks/0.71.0/AROE60-300-55-B4-P15.txt` |
-   | `AROE60-50-55-B15-P53` | - | 16/16 | `checks/0.71.0/AROE60-50-55-B15-P53.txt` |
-   | `AROE60-191-37-B9-P34` | - | 16/16 | `checks/0.71.0/AROE60-191-37-B9-P34.txt` |
-   | `AROE30-100-24-B6-P22` | - | 16/16 | `checks/0.71.0/AROE30-100-24-B6-P22.txt` |
+   | `AROE30-50-19-B4-P15` | - | 17/17 | `checks/0.71.0/AROE30-50-19-B4-P15.txt` |
+   | `AROE30-300-25-B15-P23` | - | 17/17 | `checks/0.71.0/AROE30-300-25-B15-P23.txt` |
+   | `AROE30-300-25-B4-P15` | - | 17/17 | `checks/0.71.0/AROE30-300-25-B4-P15.txt` |
+   | `AROE30-50-25-B15-P23` | - | 17/17 | `checks/0.71.0/AROE30-50-25-B15-P23.txt` |
+   | `AROE30-101-22-B9-P19` | - | 17/17 | `checks/0.71.0/AROE30-101-22-B9-P19.txt` |
+   | `AROE40-50-19-B4-P15` | - | 17/17 | `checks/0.71.0/AROE40-50-19-B4-P15.txt` |
+   | `AROE40-300-35-B15-P33` | - | 17/17 | `checks/0.71.0/AROE40-300-35-B15-P33.txt` |
+   | `AROE40-300-35-B4-P15` | - | 17/17 | `checks/0.71.0/AROE40-300-35-B4-P15.txt` |
+   | `AROE40-50-35-B15-P33` | - | 17/17 | `checks/0.71.0/AROE40-50-35-B15-P33.txt` |
+   | `AROE40-131-27-B9-P24` | - | 17/17 | `checks/0.71.0/AROE40-131-27-B9-P24.txt` |
+   | `AROE50-50-19-B4-P15` | - | 17/17 | `checks/0.71.0/AROE50-50-19-B4-P15.txt` |
+   | `AROE50-300-45-B15-P43` | - | 17/17 | `checks/0.71.0/AROE50-300-45-B15-P43.txt` |
+   | `AROE50-300-45-B4-P15` | - | 17/17 | `checks/0.71.0/AROE50-300-45-B4-P15.txt` |
+   | `AROE50-50-45-B15-P43` | - | 17/17 | `checks/0.71.0/AROE50-50-45-B15-P43.txt` |
+   | `AROE50-161-32-B9-P29` | - | 17/17 | `checks/0.71.0/AROE50-161-32-B9-P29.txt` |
+   | `AROE60-50-19-B4-P15` | - | 17/17 | `checks/0.71.0/AROE60-50-19-B4-P15.txt` |
+   | `AROE60-300-55-B15-P53` | - | 17/17 | `checks/0.71.0/AROE60-300-55-B15-P53.txt` |
+   | `AROE60-300-55-B4-P15` | - | 17/17 | `checks/0.71.0/AROE60-300-55-B4-P15.txt` |
+   | `AROE60-50-55-B15-P53` | - | 17/17 | `checks/0.71.0/AROE60-50-55-B15-P53.txt` |
+   | `AROE60-191-37-B9-P34` | - | 17/17 | `checks/0.71.0/AROE60-191-37-B9-P34.txt` |
+   | `AROE30-100-24-B6-P22` | - | 17/17 | `checks/0.71.0/AROE30-100-24-B6-P22.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
 

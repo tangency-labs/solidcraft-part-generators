@@ -40,21 +40,21 @@ Sources hash: `sha256:6cdfff14c7a866a32b1e0c6f0234b713733381c780686bd05bfed8dc5c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 200 of 200 dimension rows match, over 10 codes.
+   - SolidCraft 0.71.0: 210 of 210 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `LMST5` | - | 20/20 | `checks/0.71.0/LMST5.txt` |
-   | `LMST6` | - | 20/20 | `checks/0.71.0/LMST6.txt` |
-   | `LMST8` | - | 20/20 | `checks/0.71.0/LMST8.txt` |
-   | `LMST10` | - | 20/20 | `checks/0.71.0/LMST10.txt` |
-   | `LMST12` | - | 20/20 | `checks/0.71.0/LMST12.txt` |
-   | `LMST13` | - | 20/20 | `checks/0.71.0/LMST13.txt` |
-   | `LMST16` | - | 20/20 | `checks/0.71.0/LMST16.txt` |
-   | `LMST20` | - | 20/20 | `checks/0.71.0/LMST20.txt` |
-   | `LMST25` | - | 20/20 | `checks/0.71.0/LMST25.txt` |
-   | `LMST30` | - | 20/20 | `checks/0.71.0/LMST30.txt` |
+   | `LMST5` | - | 21/21 | `checks/0.71.0/LMST5.txt` |
+   | `LMST6` | - | 21/21 | `checks/0.71.0/LMST6.txt` |
+   | `LMST8` | - | 21/21 | `checks/0.71.0/LMST8.txt` |
+   | `LMST10` | - | 21/21 | `checks/0.71.0/LMST10.txt` |
+   | `LMST12` | - | 21/21 | `checks/0.71.0/LMST12.txt` |
+   | `LMST13` | - | 21/21 | `checks/0.71.0/LMST13.txt` |
+   | `LMST16` | - | 21/21 | `checks/0.71.0/LMST16.txt` |
+   | `LMST20` | - | 21/21 | `checks/0.71.0/LMST20.txt` |
+   | `LMST25` | - | 21/21 | `checks/0.71.0/LMST25.txt` |
+   | `LMST30` | - | 21/21 | `checks/0.71.0/LMST30.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 4.
 

@@ -41,14 +41,14 @@ Sources hash: `sha256:33ae2048bbd61e72b0bbb1a0d74cca07fc013b91e7c736d0f9e66a227d
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 69 of 69 dimension rows match, over 3 codes.
+   - SolidCraft 0.71.0: 72 of 72 dimension rows match, over 3 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `RNG3` | - | 23/23 | `checks/0.71.0/RNG3.txt` |
-   | `RNG4` | - | 23/23 | `checks/0.71.0/RNG4.txt` |
-   | `RNG5` | - | 23/23 | `checks/0.71.0/RNG5.txt` |
+   | `RNG3` | - | 24/24 | `checks/0.71.0/RNG3.txt` |
+   | `RNG4` | - | 24/24 | `checks/0.71.0/RNG4.txt` |
+   | `RNG5` | - | 24/24 | `checks/0.71.0/RNG5.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 13.
 

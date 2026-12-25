@@ -46,39 +46,39 @@ Sources hash: `sha256:31e95c95cd2876835c796be2a51adc72aa3208adc674d446d854c4a350
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 880 of 880 dimension rows match, over 28 codes.
+   - SolidCraft 0.71.0: 908 of 908 dimension rows match, over 28 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GRFZ-150-50-1` | - | 22/22 | `checks/0.71.0/GRFZ-150-50-1.txt` |
-   | `GRFZ-40-40-1` | - | 22/22 | `checks/0.71.0/GRFZ-40-40-1.txt` |
-   | `GRFZ-500-80-1` | - | 22/22 | `checks/0.71.0/GRFZ-500-80-1.txt` |
-   | `GRFZ-40-40-2.5` | - | 22/22 | `checks/0.71.0/GRFZ-40-40-2.5.txt` |
-   | `GRFZ-500-100-2.5` | - | 22/22 | `checks/0.71.0/GRFZ-500-100-2.5.txt` |
-   | `GRFZ2H-100-50-1-X80-Y25-N5` | - | 28/28 | `checks/0.71.0/GRFZ2H-100-50-1-X80-Y25-N5.txt` |
-   | `GRFZ2H-40-40-1-X9-Y5-N3` | - | 28/28 | `checks/0.71.0/GRFZ2H-40-40-1-X9-Y5-N3.txt` |
-   | `GRFZ2H-40-40-2.5-X31-Y35-N3` | - | 28/28 | `checks/0.71.0/GRFZ2H-40-40-2.5-X31-Y35-N3.txt` |
-   | `GRFZ2H-120-60-1-X100-Y20-N4` | - | 28/28 | `checks/0.71.0/GRFZ2H-120-60-1-X100-Y20-N4.txt` |
-   | `GRFZ2H-120-60-2.5-X60-Y40-N6` | - | 28/28 | `checks/0.71.0/GRFZ2H-120-60-2.5-X60-Y40-N6.txt` |
-   | `GRFZ2H-200-80-1-X186-Y7-N8` | - | 28/28 | `checks/0.71.0/GRFZ2H-200-80-1-X186-Y7-N8.txt` |
-   | `GRFZ2H-500-100-2.5-X491-Y95-N3` | - | 28/28 | `checks/0.71.0/GRFZ2H-500-100-2.5-X491-Y95-N3.txt` |
-   | `GRFZ2H-100-50-2.5-X80-Y25-P3` | - | 28/28 | `checks/0.71.0/GRFZ2H-100-50-2.5-X80-Y25-P3.txt` |
-   | `GRFZ2H-40-40-2.5-X13-Y33-P3` | - | 28/28 | `checks/0.71.0/GRFZ2H-40-40-2.5-X13-Y33-P3.txt` |
-   | `GRFZ4H-100-60-1-X80-Y40-N3` | - | 34/34 | `checks/0.71.0/GRFZ4H-100-60-1-X80-Y40-N3.txt` |
-   | `GRFZ4H-100-60-2.5-X80-Y40-N4` | - | 34/34 | `checks/0.71.0/GRFZ4H-100-60-2.5-X80-Y40-N4.txt` |
-   | `GRFZ4H-150-80-1-X120-Y69-N5` | - | 34/34 | `checks/0.71.0/GRFZ4H-150-80-1-X120-Y69-N5.txt` |
-   | `GRFZ4H-150-80-2.5-X120-Y50-N6` | - | 34/34 | `checks/0.71.0/GRFZ4H-150-80-2.5-X120-Y50-N6.txt` |
-   | `GRFZ4H-150-80-1-X14-Y14-N8` | - | 34/34 | `checks/0.71.0/GRFZ4H-150-80-1-X14-Y14-N8.txt` |
-   | `GRFZ4H-500-100-2.5-X400-Y90-N3` | - | 34/34 | `checks/0.71.0/GRFZ4H-500-100-2.5-X400-Y90-N3.txt` |
-   | `GRFZ4H-150-80-2.5-X120-Y67-P3` | - | 34/34 | `checks/0.71.0/GRFZ4H-150-80-2.5-X120-Y67-P3.txt` |
-   | `GRFZ6H-150-80-1-X60-Y50-N3` | - | 40/40 | `checks/0.71.0/GRFZ6H-150-80-1-X60-Y50-N3.txt` |
-   | `GRFZ6H-150-80-2.5-X60-Y50-N4` | - | 40/40 | `checks/0.71.0/GRFZ6H-150-80-2.5-X60-Y50-N4.txt` |
-   | `GRFZ6H-200-70-1-X94-Y50-N5` | - | 40/40 | `checks/0.71.0/GRFZ6H-200-70-1-X94-Y50-N5.txt` |
-   | `GRFZ6H-200-70-2.5-X80-Y12-N6` | - | 40/40 | `checks/0.71.0/GRFZ6H-200-70-2.5-X80-Y12-N6.txt` |
-   | `GRFZ6H-300-80-1-X143-Y66-N8` | - | 40/40 | `checks/0.71.0/GRFZ6H-300-80-1-X143-Y66-N8.txt` |
-   | `GRFZ6H-500-100-2.5-X245-Y90-N3` | - | 40/40 | `checks/0.71.0/GRFZ6H-500-100-2.5-X245-Y90-N3.txt` |
-   | `GRFZ6H-150-80-2.5-X60-Y50-P3` | - | 40/40 | `checks/0.71.0/GRFZ6H-150-80-2.5-X60-Y50-P3.txt` |
+   | `GRFZ-150-50-1` | - | 23/23 | `checks/0.71.0/GRFZ-150-50-1.txt` |
+   | `GRFZ-40-40-1` | - | 23/23 | `checks/0.71.0/GRFZ-40-40-1.txt` |
+   | `GRFZ-500-80-1` | - | 23/23 | `checks/0.71.0/GRFZ-500-80-1.txt` |
+   | `GRFZ-40-40-2.5` | - | 23/23 | `checks/0.71.0/GRFZ-40-40-2.5.txt` |
+   | `GRFZ-500-100-2.5` | - | 23/23 | `checks/0.71.0/GRFZ-500-100-2.5.txt` |
+   | `GRFZ2H-100-50-1-X80-Y25-N5` | - | 29/29 | `checks/0.71.0/GRFZ2H-100-50-1-X80-Y25-N5.txt` |
+   | `GRFZ2H-40-40-1-X9-Y5-N3` | - | 29/29 | `checks/0.71.0/GRFZ2H-40-40-1-X9-Y5-N3.txt` |
+   | `GRFZ2H-40-40-2.5-X31-Y35-N3` | - | 29/29 | `checks/0.71.0/GRFZ2H-40-40-2.5-X31-Y35-N3.txt` |
+   | `GRFZ2H-120-60-1-X100-Y20-N4` | - | 29/29 | `checks/0.71.0/GRFZ2H-120-60-1-X100-Y20-N4.txt` |
+   | `GRFZ2H-120-60-2.5-X60-Y40-N6` | - | 29/29 | `checks/0.71.0/GRFZ2H-120-60-2.5-X60-Y40-N6.txt` |
+   | `GRFZ2H-200-80-1-X186-Y7-N8` | - | 29/29 | `checks/0.71.0/GRFZ2H-200-80-1-X186-Y7-N8.txt` |
+   | `GRFZ2H-500-100-2.5-X491-Y95-N3` | - | 29/29 | `checks/0.71.0/GRFZ2H-500-100-2.5-X491-Y95-N3.txt` |
+   | `GRFZ2H-100-50-2.5-X80-Y25-P3` | - | 29/29 | `checks/0.71.0/GRFZ2H-100-50-2.5-X80-Y25-P3.txt` |
+   | `GRFZ2H-40-40-2.5-X13-Y33-P3` | - | 29/29 | `checks/0.71.0/GRFZ2H-40-40-2.5-X13-Y33-P3.txt` |
+   | `GRFZ4H-100-60-1-X80-Y40-N3` | - | 35/35 | `checks/0.71.0/GRFZ4H-100-60-1-X80-Y40-N3.txt` |
+   | `GRFZ4H-100-60-2.5-X80-Y40-N4` | - | 35/35 | `checks/0.71.0/GRFZ4H-100-60-2.5-X80-Y40-N4.txt` |
+   | `GRFZ4H-150-80-1-X120-Y69-N5` | - | 35/35 | `checks/0.71.0/GRFZ4H-150-80-1-X120-Y69-N5.txt` |
+   | `GRFZ4H-150-80-2.5-X120-Y50-N6` | - | 35/35 | `checks/0.71.0/GRFZ4H-150-80-2.5-X120-Y50-N6.txt` |
+   | `GRFZ4H-150-80-1-X14-Y14-N8` | - | 35/35 | `checks/0.71.0/GRFZ4H-150-80-1-X14-Y14-N8.txt` |
+   | `GRFZ4H-500-100-2.5-X400-Y90-N3` | - | 35/35 | `checks/0.71.0/GRFZ4H-500-100-2.5-X400-Y90-N3.txt` |
+   | `GRFZ4H-150-80-2.5-X120-Y67-P3` | - | 35/35 | `checks/0.71.0/GRFZ4H-150-80-2.5-X120-Y67-P3.txt` |
+   | `GRFZ6H-150-80-1-X60-Y50-N3` | - | 41/41 | `checks/0.71.0/GRFZ6H-150-80-1-X60-Y50-N3.txt` |
+   | `GRFZ6H-150-80-2.5-X60-Y50-N4` | - | 41/41 | `checks/0.71.0/GRFZ6H-150-80-2.5-X60-Y50-N4.txt` |
+   | `GRFZ6H-200-70-1-X94-Y50-N5` | - | 41/41 | `checks/0.71.0/GRFZ6H-200-70-1-X94-Y50-N5.txt` |
+   | `GRFZ6H-200-70-2.5-X80-Y12-N6` | - | 41/41 | `checks/0.71.0/GRFZ6H-200-70-2.5-X80-Y12-N6.txt` |
+   | `GRFZ6H-300-80-1-X143-Y66-N8` | - | 41/41 | `checks/0.71.0/GRFZ6H-300-80-1-X143-Y66-N8.txt` |
+   | `GRFZ6H-500-100-2.5-X245-Y90-N3` | - | 41/41 | `checks/0.71.0/GRFZ6H-500-100-2.5-X245-Y90-N3.txt` |
+   | `GRFZ6H-150-80-2.5-X60-Y50-P3` | - | 41/41 | `checks/0.71.0/GRFZ6H-150-80-2.5-X60-Y50-P3.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 

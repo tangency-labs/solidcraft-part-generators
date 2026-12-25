@@ -42,29 +42,29 @@ Sources hash: `sha256:13931d389da2169a901f1c13c1db1e5aba077c3bfef9f52e839e19c98c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 414 of 414 dimension rows match, over 18 codes.
+   - SolidCraft 0.71.0: 432 of 432 dimension rows match, over 18 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GDT40-450` | - | 18/18 | `checks/0.71.0/GDT40-450.txt` |
-   | `GDT40-950` | - | 18/18 | `checks/0.71.0/GDT40-950.txt` |
-   | `GDT40-2000` | - | 18/18 | `checks/0.71.0/GDT40-2000.txt` |
-   | `GDT50-450` | - | 18/18 | `checks/0.71.0/GDT50-450.txt` |
-   | `GDT50-950` | - | 18/18 | `checks/0.71.0/GDT50-950.txt` |
-   | `GDT50-2000` | - | 18/18 | `checks/0.71.0/GDT50-2000.txt` |
-   | `GDT60-450` | - | 18/18 | `checks/0.71.0/GDT60-450.txt` |
-   | `GDT60-950` | - | 18/18 | `checks/0.71.0/GDT60-950.txt` |
-   | `GDT60-2000` | - | 18/18 | `checks/0.71.0/GDT60-2000.txt` |
-   | `GDC40-450` | - | 28/28 | `checks/0.71.0/GDC40-450.txt` |
-   | `GDC40-950` | - | 28/28 | `checks/0.71.0/GDC40-950.txt` |
-   | `GDC40-2000` | - | 28/28 | `checks/0.71.0/GDC40-2000.txt` |
-   | `GDC50-450` | - | 28/28 | `checks/0.71.0/GDC50-450.txt` |
-   | `GDC50-950` | - | 28/28 | `checks/0.71.0/GDC50-950.txt` |
-   | `GDC50-2000` | - | 28/28 | `checks/0.71.0/GDC50-2000.txt` |
-   | `GDC60-450` | - | 28/28 | `checks/0.71.0/GDC60-450.txt` |
-   | `GDC60-950` | - | 28/28 | `checks/0.71.0/GDC60-950.txt` |
-   | `GDC60-2000` | - | 28/28 | `checks/0.71.0/GDC60-2000.txt` |
+   | `GDT40-450` | - | 19/19 | `checks/0.71.0/GDT40-450.txt` |
+   | `GDT40-950` | - | 19/19 | `checks/0.71.0/GDT40-950.txt` |
+   | `GDT40-2000` | - | 19/19 | `checks/0.71.0/GDT40-2000.txt` |
+   | `GDT50-450` | - | 19/19 | `checks/0.71.0/GDT50-450.txt` |
+   | `GDT50-950` | - | 19/19 | `checks/0.71.0/GDT50-950.txt` |
+   | `GDT50-2000` | - | 19/19 | `checks/0.71.0/GDT50-2000.txt` |
+   | `GDT60-450` | - | 19/19 | `checks/0.71.0/GDT60-450.txt` |
+   | `GDT60-950` | - | 19/19 | `checks/0.71.0/GDT60-950.txt` |
+   | `GDT60-2000` | - | 19/19 | `checks/0.71.0/GDT60-2000.txt` |
+   | `GDC40-450` | - | 29/29 | `checks/0.71.0/GDC40-450.txt` |
+   | `GDC40-950` | - | 29/29 | `checks/0.71.0/GDC40-950.txt` |
+   | `GDC40-2000` | - | 29/29 | `checks/0.71.0/GDC40-2000.txt` |
+   | `GDC50-450` | - | 29/29 | `checks/0.71.0/GDC50-450.txt` |
+   | `GDC50-950` | - | 29/29 | `checks/0.71.0/GDC50-950.txt` |
+   | `GDC50-2000` | - | 29/29 | `checks/0.71.0/GDC50-2000.txt` |
+   | `GDC60-450` | - | 29/29 | `checks/0.71.0/GDC60-450.txt` |
+   | `GDC60-950` | - | 29/29 | `checks/0.71.0/GDC60-950.txt` |
+   | `GDC60-2000` | - | 29/29 | `checks/0.71.0/GDC60-2000.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

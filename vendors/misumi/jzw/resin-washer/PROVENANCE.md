@@ -37,17 +37,17 @@ Sources hash: `sha256:b35c1db70bd2df54a55a4efa6e02509404c5e41f14b094fa52c29d3b28
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 60 of 60 dimension rows match, over 6 codes.
+   - SolidCraft 0.71.0: 66 of 66 dimension rows match, over 6 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `JZW8` | - | 10/10 | `checks/0.71.0/JZW8.txt` |
-   | `JZW10` | - | 10/10 | `checks/0.71.0/JZW10.txt` |
-   | `JZW12` | - | 10/10 | `checks/0.71.0/JZW12.txt` |
-   | `JZW17` | - | 10/10 | `checks/0.71.0/JZW17.txt` |
-   | `JZW21` | - | 10/10 | `checks/0.71.0/JZW21.txt` |
-   | `JZW23` | - | 10/10 | `checks/0.71.0/JZW23.txt` |
+   | `JZW8` | - | 11/11 | `checks/0.71.0/JZW8.txt` |
+   | `JZW10` | - | 11/11 | `checks/0.71.0/JZW10.txt` |
+   | `JZW12` | - | 11/11 | `checks/0.71.0/JZW12.txt` |
+   | `JZW17` | - | 11/11 | `checks/0.71.0/JZW17.txt` |
+   | `JZW21` | - | 11/11 | `checks/0.71.0/JZW21.txt` |
+   | `JZW23` | - | 11/11 | `checks/0.71.0/JZW23.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 

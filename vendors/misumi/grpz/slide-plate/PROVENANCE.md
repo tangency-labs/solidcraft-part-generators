@@ -50,40 +50,40 @@ Sources hash: `sha256:c99a41d6f080d01c9001bc6392eab29abb59cb6fe483ca0c011a0de90a
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1054 of 1054 dimension rows match, over 29 codes.
+   - SolidCraft 0.71.0: 1083 of 1083 dimension rows match, over 29 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `GRPZ2H-50-28-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2H-50-28-5-P5.txt` |
-   | `GRPZ2H-60-50-10-P6` | - | 32/32 | `checks/0.71.0/GRPZ2H-60-50-10-P6.txt` |
-   | `GRPZ2H-61-28-10-Z6` | - | 35/35 | `checks/0.71.0/GRPZ2H-61-28-10-Z6.txt` |
-   | `GRPZ2H-80-80-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2H-80-80-5-P5.txt` |
-   | `GRPZ2H-81-80-10-P6` | - | 32/32 | `checks/0.71.0/GRPZ2H-81-80-10-P6.txt` |
-   | `GRPZ2H-100-40-10-Z6` | - | 35/35 | `checks/0.71.0/GRPZ2H-100-40-10-Z6.txt` |
-   | `GRPZ2H-101-50-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2H-101-50-5-P5.txt` |
-   | `GRPZ2H-120-80-10-P6` | - | 32/32 | `checks/0.71.0/GRPZ2H-120-80-10-P6.txt` |
-   | `GRPZ2H-121-60-10-Z6` | - | 35/35 | `checks/0.71.0/GRPZ2H-121-60-10-Z6.txt` |
-   | `GRPZ2H-150-80-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2H-150-80-5-P5.txt` |
-   | `GRPZ3H-151-28-5-P6` | - | 35/35 | `checks/0.71.0/GRPZ3H-151-28-5-P6.txt` |
-   | `GRPZ3H-180-80-10-P6` | - | 35/35 | `checks/0.71.0/GRPZ3H-180-80-10-P6.txt` |
-   | `GRPZ3H-181-50-10-Z8` | - | 39/39 | `checks/0.71.0/GRPZ3H-181-50-10-Z8.txt` |
-   | `GRPZ3H-200-80-5-P6` | - | 35/35 | `checks/0.71.0/GRPZ3H-200-80-5-P6.txt` |
-   | `GRPZ2HA-50-50-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2HA-50-50-5-P5.txt` |
-   | `GRPZ2HB-50-50-5-P5` | - | 32/32 | `checks/0.71.0/GRPZ2HB-50-50-5-P5.txt` |
-   | `GRPZ2HA-80-60-10-P6` | - | 32/32 | `checks/0.71.0/GRPZ2HA-80-60-10-P6.txt` |
-   | `GRPZ2HB-100-80-10-P6` | - | 32/32 | `checks/0.71.0/GRPZ2HB-100-80-10-P6.txt` |
-   | `GRPZ2HA-120-80-10-Z6` | - | 35/35 | `checks/0.71.0/GRPZ2HA-120-80-10-Z6.txt` |
-   | `GRPZ2HB-150-70-10-Z6` | - | 35/35 | `checks/0.71.0/GRPZ2HB-150-70-10-Z6.txt` |
-   | `GRPZ4H-80-50-5-P5` | - | 38/38 | `checks/0.71.0/GRPZ4H-80-50-5-P5.txt` |
-   | `GRPZ4H-100-80-10-P6` | - | 38/38 | `checks/0.71.0/GRPZ4H-100-80-10-P6.txt` |
-   | `GRPZ4H-101-81-10-Z6` | - | 43/43 | `checks/0.71.0/GRPZ4H-101-81-10-Z6.txt` |
-   | `GRPZ4H-120-100-5-P5` | - | 38/38 | `checks/0.71.0/GRPZ4H-120-100-5-P5.txt` |
-   | `GRPZ4H-150-100-10-Z6` | - | 43/43 | `checks/0.71.0/GRPZ4H-150-100-10-Z6.txt` |
-   | `GRPZ6H-150-100-5-P6` | - | 44/44 | `checks/0.71.0/GRPZ6H-150-100-5-P6.txt` |
-   | `GRPZ6H-180-101-10-P6` | - | 44/44 | `checks/0.71.0/GRPZ6H-180-101-10-P6.txt` |
-   | `GRPZ6H-181-120-10-Z8` | - | 51/51 | `checks/0.71.0/GRPZ6H-181-120-10-Z8.txt` |
-   | `GRPZ6H-200-120-5-P6` | - | 44/44 | `checks/0.71.0/GRPZ6H-200-120-5-P6.txt` |
+   | `GRPZ2H-50-28-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2H-50-28-5-P5.txt` |
+   | `GRPZ2H-60-50-10-P6` | - | 33/33 | `checks/0.71.0/GRPZ2H-60-50-10-P6.txt` |
+   | `GRPZ2H-61-28-10-Z6` | - | 36/36 | `checks/0.71.0/GRPZ2H-61-28-10-Z6.txt` |
+   | `GRPZ2H-80-80-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2H-80-80-5-P5.txt` |
+   | `GRPZ2H-81-80-10-P6` | - | 33/33 | `checks/0.71.0/GRPZ2H-81-80-10-P6.txt` |
+   | `GRPZ2H-100-40-10-Z6` | - | 36/36 | `checks/0.71.0/GRPZ2H-100-40-10-Z6.txt` |
+   | `GRPZ2H-101-50-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2H-101-50-5-P5.txt` |
+   | `GRPZ2H-120-80-10-P6` | - | 33/33 | `checks/0.71.0/GRPZ2H-120-80-10-P6.txt` |
+   | `GRPZ2H-121-60-10-Z6` | - | 36/36 | `checks/0.71.0/GRPZ2H-121-60-10-Z6.txt` |
+   | `GRPZ2H-150-80-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2H-150-80-5-P5.txt` |
+   | `GRPZ3H-151-28-5-P6` | - | 36/36 | `checks/0.71.0/GRPZ3H-151-28-5-P6.txt` |
+   | `GRPZ3H-180-80-10-P6` | - | 36/36 | `checks/0.71.0/GRPZ3H-180-80-10-P6.txt` |
+   | `GRPZ3H-181-50-10-Z8` | - | 40/40 | `checks/0.71.0/GRPZ3H-181-50-10-Z8.txt` |
+   | `GRPZ3H-200-80-5-P6` | - | 36/36 | `checks/0.71.0/GRPZ3H-200-80-5-P6.txt` |
+   | `GRPZ2HA-50-50-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2HA-50-50-5-P5.txt` |
+   | `GRPZ2HB-50-50-5-P5` | - | 33/33 | `checks/0.71.0/GRPZ2HB-50-50-5-P5.txt` |
+   | `GRPZ2HA-80-60-10-P6` | - | 33/33 | `checks/0.71.0/GRPZ2HA-80-60-10-P6.txt` |
+   | `GRPZ2HB-100-80-10-P6` | - | 33/33 | `checks/0.71.0/GRPZ2HB-100-80-10-P6.txt` |
+   | `GRPZ2HA-120-80-10-Z6` | - | 36/36 | `checks/0.71.0/GRPZ2HA-120-80-10-Z6.txt` |
+   | `GRPZ2HB-150-70-10-Z6` | - | 36/36 | `checks/0.71.0/GRPZ2HB-150-70-10-Z6.txt` |
+   | `GRPZ4H-80-50-5-P5` | - | 39/39 | `checks/0.71.0/GRPZ4H-80-50-5-P5.txt` |
+   | `GRPZ4H-100-80-10-P6` | - | 39/39 | `checks/0.71.0/GRPZ4H-100-80-10-P6.txt` |
+   | `GRPZ4H-101-81-10-Z6` | - | 44/44 | `checks/0.71.0/GRPZ4H-101-81-10-Z6.txt` |
+   | `GRPZ4H-120-100-5-P5` | - | 39/39 | `checks/0.71.0/GRPZ4H-120-100-5-P5.txt` |
+   | `GRPZ4H-150-100-10-Z6` | - | 44/44 | `checks/0.71.0/GRPZ4H-150-100-10-Z6.txt` |
+   | `GRPZ6H-150-100-5-P6` | - | 45/45 | `checks/0.71.0/GRPZ6H-150-100-5-P6.txt` |
+   | `GRPZ6H-180-101-10-P6` | - | 45/45 | `checks/0.71.0/GRPZ6H-180-101-10-P6.txt` |
+   | `GRPZ6H-181-120-10-Z8` | - | 52/52 | `checks/0.71.0/GRPZ6H-181-120-10-Z8.txt` |
+   | `GRPZ6H-200-120-5-P6` | - | 45/45 | `checks/0.71.0/GRPZ6H-200-120-5-P6.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 

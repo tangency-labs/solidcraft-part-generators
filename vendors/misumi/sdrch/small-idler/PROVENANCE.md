@@ -39,22 +39,22 @@ Sources hash: `sha256:df4b07d515d2e9c740e6e7e27ce118a973a058461f5594edcf4e9317f7
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 165 of 165 dimension rows match, over 11 codes.
+   - SolidCraft 0.71.0: 176 of 176 dimension rows match, over 11 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `SDRCH35-30` | - | 15/15 | `checks/0.71.0/SDRCH35-30.txt` |
-   | `SDRCH35-40` | - | 15/15 | `checks/0.71.0/SDRCH35-40.txt` |
-   | `SDRCH35-50` | - | 15/15 | `checks/0.71.0/SDRCH35-50.txt` |
-   | `SDRCH40-40` | - | 15/15 | `checks/0.71.0/SDRCH40-40.txt` |
-   | `SDRCH40-50` | - | 15/15 | `checks/0.71.0/SDRCH40-50.txt` |
-   | `SDRCH40-60` | - | 15/15 | `checks/0.71.0/SDRCH40-60.txt` |
-   | `SDRCH50-50` | - | 15/15 | `checks/0.71.0/SDRCH50-50.txt` |
-   | `SDRCH50-60` | - | 15/15 | `checks/0.71.0/SDRCH50-60.txt` |
-   | `SDRCH50-70` | - | 15/15 | `checks/0.71.0/SDRCH50-70.txt` |
-   | `SDRCH60-60` | - | 15/15 | `checks/0.71.0/SDRCH60-60.txt` |
-   | `SDRCH60-70` | - | 15/15 | `checks/0.71.0/SDRCH60-70.txt` |
+   | `SDRCH35-30` | - | 16/16 | `checks/0.71.0/SDRCH35-30.txt` |
+   | `SDRCH35-40` | - | 16/16 | `checks/0.71.0/SDRCH35-40.txt` |
+   | `SDRCH35-50` | - | 16/16 | `checks/0.71.0/SDRCH35-50.txt` |
+   | `SDRCH40-40` | - | 16/16 | `checks/0.71.0/SDRCH40-40.txt` |
+   | `SDRCH40-50` | - | 16/16 | `checks/0.71.0/SDRCH40-50.txt` |
+   | `SDRCH40-60` | - | 16/16 | `checks/0.71.0/SDRCH40-60.txt` |
+   | `SDRCH50-50` | - | 16/16 | `checks/0.71.0/SDRCH50-50.txt` |
+   | `SDRCH50-60` | - | 16/16 | `checks/0.71.0/SDRCH50-60.txt` |
+   | `SDRCH50-70` | - | 16/16 | `checks/0.71.0/SDRCH50-70.txt` |
+   | `SDRCH60-60` | - | 16/16 | `checks/0.71.0/SDRCH60-60.txt` |
+   | `SDRCH60-70` | - | 16/16 | `checks/0.71.0/SDRCH60-70.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
 

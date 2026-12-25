@@ -40,17 +40,17 @@ Sources hash: `sha256:612e4883149f2017bb845e895c7116dbc5ea9d1256bb0d484575a74b8a
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 121 of 121 dimension rows match, over 6 codes.
+   - SolidCraft 0.71.0: 127 of 127 dimension rows match, over 6 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `WS010S` | - | 21/21 | `checks/0.71.0/WS010S.txt` |
-   | `WS112S` | - | 20/20 | `checks/0.71.0/WS112S.txt` |
-   | `WS116S` | - | 20/20 | `checks/0.71.0/WS116S.txt` |
-   | `WS122S` | - | 20/20 | `checks/0.71.0/WS122S.txt` |
-   | `WS216S` | - | 20/20 | `checks/0.71.0/WS216S.txt` |
-   | `WS222S` | - | 20/20 | `checks/0.71.0/WS222S.txt` |
+   | `WS010S` | - | 22/22 | `checks/0.71.0/WS010S.txt` |
+   | `WS112S` | - | 21/21 | `checks/0.71.0/WS112S.txt` |
+   | `WS116S` | - | 21/21 | `checks/0.71.0/WS116S.txt` |
+   | `WS122S` | - | 21/21 | `checks/0.71.0/WS122S.txt` |
+   | `WS216S` | - | 21/21 | `checks/0.71.0/WS216S.txt` |
+   | `WS222S` | - | 21/21 | `checks/0.71.0/WS222S.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 

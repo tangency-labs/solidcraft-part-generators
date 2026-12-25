@@ -45,49 +45,49 @@ Sources hash: `sha256:cfffa9b830040241e8e5f93e27c79d0d2d7c0c5db93fa33d4cff723777
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 2272 of 2272 dimension rows match, over 38 codes.
+   - SolidCraft 0.71.0: 2310 of 2310 dimension rows match, over 38 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TBCK-XL025` | - | 54/54 | `checks/0.71.0/TBCK-XL025.txt` |
-   | `TBCK-XL037` | - | 54/54 | `checks/0.71.0/TBCK-XL037.txt` |
-   | `TBCK-XL050` | - | 54/54 | `checks/0.71.0/TBCK-XL050.txt` |
-   | `TBCK-L050` | - | 64/64 | `checks/0.71.0/TBCK-L050.txt` |
-   | `TBCK-L075` | - | 64/64 | `checks/0.71.0/TBCK-L075.txt` |
-   | `TBCK-L100` | - | 64/64 | `checks/0.71.0/TBCK-L100.txt` |
-   | `TBCK-H075` | - | 64/64 | `checks/0.71.0/TBCK-H075.txt` |
-   | `TBCK-H100` | - | 64/64 | `checks/0.71.0/TBCK-H100.txt` |
-   | `TBCK-H150` | - | 64/64 | `checks/0.71.0/TBCK-H150.txt` |
-   | `TBCK-H200` | - | 64/64 | `checks/0.71.0/TBCK-H200.txt` |
-   | `TBCK-S3M060` | - | 54/54 | `checks/0.71.0/TBCK-S3M060.txt` |
-   | `TBCK-S5M100` | - | 54/54 | `checks/0.71.0/TBCK-S5M100.txt` |
-   | `TBCK-S5M150` | - | 54/54 | `checks/0.71.0/TBCK-S5M150.txt` |
-   | `TBCK-S5M250` | - | 54/54 | `checks/0.71.0/TBCK-S5M250.txt` |
-   | `TBCK-S8M150` | - | 64/64 | `checks/0.71.0/TBCK-S8M150.txt` |
-   | `TBCK-S8M250` | - | 64/64 | `checks/0.71.0/TBCK-S8M250.txt` |
-   | `TBCK-S8M300` | - | 64/64 | `checks/0.71.0/TBCK-S8M300.txt` |
-   | `TBCK-S8M400` | - | 64/64 | `checks/0.71.0/TBCK-S8M400.txt` |
-   | `TBCK-MA3070` | - | 54/54 | `checks/0.71.0/TBCK-MA3070.txt` |
-   | `TBCK-MA3100` | - | 54/54 | `checks/0.71.0/TBCK-MA3100.txt` |
-   | `TBCK-MA3150` | - | 54/54 | `checks/0.71.0/TBCK-MA3150.txt` |
-   | `TBCK-MA5150` | - | 54/54 | `checks/0.71.0/TBCK-MA5150.txt` |
-   | `TBCK-MA8150` | - | 64/64 | `checks/0.71.0/TBCK-MA8150.txt` |
-   | `TBCK-MA8200` | - | 64/64 | `checks/0.71.0/TBCK-MA8200.txt` |
-   | `TBCK-MA8250` | - | 64/64 | `checks/0.71.0/TBCK-MA8250.txt` |
-   | `TBCK-MA8400` | - | 64/64 | `checks/0.71.0/TBCK-MA8400.txt` |
-   | `TBCK-T5100` | - | 54/54 | `checks/0.71.0/TBCK-T5100.txt` |
-   | `TBCK-T5150` | - | 54/54 | `checks/0.71.0/TBCK-T5150.txt` |
-   | `TBCK-T5200` | - | 54/54 | `checks/0.71.0/TBCK-T5200.txt` |
-   | `TBCK-T5250` | - | 54/54 | `checks/0.71.0/TBCK-T5250.txt` |
-   | `TBCK-T10150` | - | 64/64 | `checks/0.71.0/TBCK-T10150.txt` |
-   | `TBCK-T10250` | - | 64/64 | `checks/0.71.0/TBCK-T10250.txt` |
-   | `TBCK-T10300` | - | 64/64 | `checks/0.71.0/TBCK-T10300.txt` |
-   | `TBCK-T10400` | - | 64/64 | `checks/0.71.0/TBCK-T10400.txt` |
-   | `TBCK-T10500` | - | 64/64 | `checks/0.71.0/TBCK-T10500.txt` |
-   | `TBCK-AT5150` | - | 54/54 | `checks/0.71.0/TBCK-AT5150.txt` |
-   | `TBCK-AT10200` | - | 64/64 | `checks/0.71.0/TBCK-AT10200.txt` |
-   | `TBCK-AT10250` | - | 64/64 | `checks/0.71.0/TBCK-AT10250.txt` |
+   | `TBCK-XL025` | - | 55/55 | `checks/0.71.0/TBCK-XL025.txt` |
+   | `TBCK-XL037` | - | 55/55 | `checks/0.71.0/TBCK-XL037.txt` |
+   | `TBCK-XL050` | - | 55/55 | `checks/0.71.0/TBCK-XL050.txt` |
+   | `TBCK-L050` | - | 65/65 | `checks/0.71.0/TBCK-L050.txt` |
+   | `TBCK-L075` | - | 65/65 | `checks/0.71.0/TBCK-L075.txt` |
+   | `TBCK-L100` | - | 65/65 | `checks/0.71.0/TBCK-L100.txt` |
+   | `TBCK-H075` | - | 65/65 | `checks/0.71.0/TBCK-H075.txt` |
+   | `TBCK-H100` | - | 65/65 | `checks/0.71.0/TBCK-H100.txt` |
+   | `TBCK-H150` | - | 65/65 | `checks/0.71.0/TBCK-H150.txt` |
+   | `TBCK-H200` | - | 65/65 | `checks/0.71.0/TBCK-H200.txt` |
+   | `TBCK-S3M060` | - | 55/55 | `checks/0.71.0/TBCK-S3M060.txt` |
+   | `TBCK-S5M100` | - | 55/55 | `checks/0.71.0/TBCK-S5M100.txt` |
+   | `TBCK-S5M150` | - | 55/55 | `checks/0.71.0/TBCK-S5M150.txt` |
+   | `TBCK-S5M250` | - | 55/55 | `checks/0.71.0/TBCK-S5M250.txt` |
+   | `TBCK-S8M150` | - | 65/65 | `checks/0.71.0/TBCK-S8M150.txt` |
+   | `TBCK-S8M250` | - | 65/65 | `checks/0.71.0/TBCK-S8M250.txt` |
+   | `TBCK-S8M300` | - | 65/65 | `checks/0.71.0/TBCK-S8M300.txt` |
+   | `TBCK-S8M400` | - | 65/65 | `checks/0.71.0/TBCK-S8M400.txt` |
+   | `TBCK-MA3070` | - | 55/55 | `checks/0.71.0/TBCK-MA3070.txt` |
+   | `TBCK-MA3100` | - | 55/55 | `checks/0.71.0/TBCK-MA3100.txt` |
+   | `TBCK-MA3150` | - | 55/55 | `checks/0.71.0/TBCK-MA3150.txt` |
+   | `TBCK-MA5150` | - | 55/55 | `checks/0.71.0/TBCK-MA5150.txt` |
+   | `TBCK-MA8150` | - | 65/65 | `checks/0.71.0/TBCK-MA8150.txt` |
+   | `TBCK-MA8200` | - | 65/65 | `checks/0.71.0/TBCK-MA8200.txt` |
+   | `TBCK-MA8250` | - | 65/65 | `checks/0.71.0/TBCK-MA8250.txt` |
+   | `TBCK-MA8400` | - | 65/65 | `checks/0.71.0/TBCK-MA8400.txt` |
+   | `TBCK-T5100` | - | 55/55 | `checks/0.71.0/TBCK-T5100.txt` |
+   | `TBCK-T5150` | - | 55/55 | `checks/0.71.0/TBCK-T5150.txt` |
+   | `TBCK-T5200` | - | 55/55 | `checks/0.71.0/TBCK-T5200.txt` |
+   | `TBCK-T5250` | - | 55/55 | `checks/0.71.0/TBCK-T5250.txt` |
+   | `TBCK-T10150` | - | 65/65 | `checks/0.71.0/TBCK-T10150.txt` |
+   | `TBCK-T10250` | - | 65/65 | `checks/0.71.0/TBCK-T10250.txt` |
+   | `TBCK-T10300` | - | 65/65 | `checks/0.71.0/TBCK-T10300.txt` |
+   | `TBCK-T10400` | - | 65/65 | `checks/0.71.0/TBCK-T10400.txt` |
+   | `TBCK-T10500` | - | 65/65 | `checks/0.71.0/TBCK-T10500.txt` |
+   | `TBCK-AT5150` | - | 55/55 | `checks/0.71.0/TBCK-AT5150.txt` |
+   | `TBCK-AT10200` | - | 65/65 | `checks/0.71.0/TBCK-AT10200.txt` |
+   | `TBCK-AT10250` | - | 65/65 | `checks/0.71.0/TBCK-AT10250.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 

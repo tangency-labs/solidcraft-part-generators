@@ -51,71 +51,71 @@ Sources hash: `sha256:a4d8f8ba34e50aad8698073419adb42eca8d0f62b5d16b020c3f01476e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1627 of 1627 dimension rows match, over 60 codes.
+   - SolidCraft 0.71.0: 1687 of 1687 dimension rows match, over 60 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `FXCB6-20-F30-G5-MA3` | - | 24/24 | `checks/0.71.0/FXCB6-20-F30-G5-MA3.txt` |
-   | `PFXCB6A-60-F5-G10-MA3-YKC` | - | 24/24 | `checks/0.71.0/PFXCB6A-60-F5-G10-MA3-YKC.txt` |
-   | `SFXCB8-2-F100-G7-MA4-WSC` | - | 27/27 | `checks/0.71.0/SFXCB8-2-F100-G7-MA4-WSC.txt` |
-   | `FXNCB8A-17-F40-G5-N8-MA4` | - | 24/24 | `checks/0.71.0/FXNCB8A-17-F40-G5-N8-MA4.txt` |
-   | `PFXNCB10-16-F25-G10-N20-MA6-YKC-WSC` | - | 27/27 | `checks/0.71.0/PFXNCB10-16-F25-G10-N20-MA6-YKC-WSC.txt` |
-   | `FXCB10A-30-F35-G7-MA6-WSC` | - | 28/28 | `checks/0.71.0/FXCB10A-30-F35-G7-MA6-WSC.txt` |
-   | `FXCB12-20-F30-G5-MA5` | - | 24/24 | `checks/0.71.0/FXCB12-20-F30-G5-MA5.txt` |
-   | `PFXCB13-60-F10-G15-MA5` | - | 23/23 | `checks/0.71.0/PFXCB13-60-F10-G15-MA5.txt` |
-   | `SFXCB15-2-F120-G10-MA8-YKC` | - | 23/23 | `checks/0.71.0/SFXCB15-2-F120-G10-MA8-YKC.txt` |
-   | `FXNCB16-17-F40-G5-N12-MA8-WSC` | - | 28/28 | `checks/0.71.0/FXNCB16-17-F40-G5-N12-MA8-WSC.txt` |
-   | `PFXNCB17-16-F25-G20-N24-MA10` | - | 23/23 | `checks/0.71.0/PFXNCB17-16-F25-G20-N24-MA10.txt` |
-   | `SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC` | - | 28/28 | `checks/0.71.0/SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC.txt` |
-   | `FXCB20-20-F30-G5-MA10-WSC` | - | 28/28 | `checks/0.71.0/FXCB20-20-F30-G5-MA10-WSC.txt` |
-   | `PFXCB20A-60-F10-G20-MA10` | - | 24/24 | `checks/0.71.0/PFXCB20A-60-F10-G20-MA10.txt` |
-   | `SFXCB22-4-F120-G12-MA12` | - | 23/23 | `checks/0.71.0/SFXCB22-4-F120-G12-MA12.txt` |
-   | `FXNCB22A-17-F40-G5-N20-MA12-YKC` | - | 24/24 | `checks/0.71.0/FXNCB22A-17-F40-G5-N20-MA12-YKC.txt` |
-   | `PFXNCB25-16-F25-G20-N40-MA12-WSC` | - | 27/27 | `checks/0.71.0/PFXNCB25-16-F25-G20-N40-MA12-WSC.txt` |
-   | `SFXNCB25A-30-F35-G12-N30-MA8` | - | 24/24 | `checks/0.71.0/SFXNCB25A-30-F35-G12-N30-MA8.txt` |
-   | `FXCB30-20-F30-G5-MA10-YKC-WSC` | - | 28/28 | `checks/0.71.0/FXCB30-20-F30-G5-MA10-YKC-WSC.txt` |
-   | `PFXCB30A-60-F10-G20-MA20-WSC` | - | 28/28 | `checks/0.71.0/PFXCB30A-60-F10-G20-MA20-WSC.txt` |
-   | `SFXDB6-7-F100-G7-MA3` | - | 24/24 | `checks/0.71.0/SFXDB6-7-F100-G7-MA3.txt` |
-   | `FXDB6A-17-F40-G5-MA3` | - | 24/24 | `checks/0.71.0/FXDB6A-17-F40-G5-MA3.txt` |
-   | `PFXDB8-16-F25-G10-MA4-YKC` | - | 24/24 | `checks/0.71.0/PFXDB8-16-F25-G10-MA4-YKC.txt` |
-   | `FXDB8A-30-F35-G7-MA4-WSC` | - | 28/28 | `checks/0.71.0/FXDB8A-30-F35-G7-MA4-WSC.txt` |
-   | `FXDB10-20-F30-G5-MA4` | - | 24/24 | `checks/0.71.0/FXDB10-20-F30-G5-MA4.txt` |
-   | `PFXDB10A-60-F5-G10-MA4-YKC-WSC` | - | 29/29 | `checks/0.71.0/PFXDB10A-60-F5-G10-MA4-YKC-WSC.txt` |
-   | `SFXDB12-7-F100-G10-MA6-WSC` | - | 28/28 | `checks/0.71.0/SFXDB12-7-F100-G10-MA6-WSC.txt` |
-   | `FXDB13-17-F40-G5-MA6` | - | 25/25 | `checks/0.71.0/FXDB13-17-F40-G5-MA6.txt` |
-   | `PFXDB15-16-F25-G15-MA10` | - | 24/24 | `checks/0.71.0/PFXDB15-16-F25-G15-MA10.txt` |
-   | `SFXDB16-30-F35-G10-MA10-YKC` | - | 25/25 | `checks/0.71.0/SFXDB16-30-F35-G10-MA10-YKC.txt` |
-   | `FXDB17-20-F30-G5-MA6-WSC` | - | 28/28 | `checks/0.71.0/FXDB17-20-F30-G5-MA6-WSC.txt` |
-   | `PFXDB18-60-F10-G20-MA6` | - | 25/25 | `checks/0.71.0/PFXDB18-60-F10-G20-MA6.txt` |
-   | `SFXDB20-7-F100-G12-MA6-YKC-WSC` | - | 28/28 | `checks/0.71.0/SFXDB20-7-F100-G12-MA6-YKC-WSC.txt` |
-   | `FXDB20A-17-F40-G5-MA6-WSC` | - | 28/28 | `checks/0.71.0/FXDB20A-17-F40-G5-MA6-WSC.txt` |
-   | `PFXDB22-16-F25-G20-MA8` | - | 24/24 | `checks/0.71.0/PFXDB22-16-F25-G20-MA8.txt` |
-   | `SFXDB22A-30-F35-G12-MA8` | - | 25/25 | `checks/0.71.0/SFXDB22A-30-F35-G12-MA8.txt` |
-   | `FXDB25-20-F30-G5-MA12-YKC` | - | 25/25 | `checks/0.71.0/FXDB25-20-F30-G5-MA12-YKC.txt` |
-   | `PFXDB25A-60-F10-G20-MA12-WSC` | - | 29/29 | `checks/0.71.0/PFXDB25A-60-F10-G20-MA12-WSC.txt` |
-   | `SFXDB30-7-F100-G12-MA20` | - | 24/24 | `checks/0.71.0/SFXDB30-7-F100-G12-MA20.txt` |
-   | `FXDB30A-17-F40-G5-MA20-YKC-WSC` | - | 28/28 | `checks/0.71.0/FXDB30A-17-F40-G5-MA20-YKC-WSC.txt` |
-   | `PLXCB6-16-F25-G10-MA3` | - | 31/31 | `checks/0.71.0/PLXCB6-16-F25-G10-MA3.txt` |
-   | `SLXCB8-30-F35-G7-MA4` | - | 31/31 | `checks/0.71.0/SLXCB8-30-F35-G7-MA4.txt` |
-   | `LXCB10-20-F30-G5-MA4` | - | 31/31 | `checks/0.71.0/LXCB10-20-F30-G5-MA4.txt` |
-   | `PLXCB12-60-F10-G15-MA5-YKC` | - | 30/30 | `checks/0.71.0/PLXCB12-60-F10-G15-MA5-YKC.txt` |
-   | `SLXCB13-2-F150-G10-MA6` | - | 31/31 | `checks/0.71.0/SLXCB13-2-F150-G10-MA6.txt` |
-   | `LXCB15-17-F40-G5-MA8` | - | 31/31 | `checks/0.71.0/LXCB15-17-F40-G5-MA8.txt` |
-   | `PLXCB16-16-F25-G15-MA10-YKC` | - | 31/31 | `checks/0.71.0/PLXCB16-16-F25-G15-MA10-YKC.txt` |
-   | `SLXCB17-30-F35-G12-MA10` | - | 31/31 | `checks/0.71.0/SLXCB17-30-F35-G12-MA10.txt` |
-   | `LXCB18-20-F30-G5-MA6` | - | 31/31 | `checks/0.71.0/LXCB18-20-F30-G5-MA6.txt` |
-   | `PLXCB20-60-F10-G20-MA6` | - | 31/31 | `checks/0.71.0/PLXCB20-60-F10-G20-MA6.txt` |
-   | `SLXCB20A-4-F150-G12-MA8-YKC` | - | 31/31 | `checks/0.71.0/SLXCB20A-4-F150-G12-MA8-YKC.txt` |
-   | `LXCB22-17-F40-G5-MA8` | - | 31/31 | `checks/0.71.0/LXCB22-17-F40-G5-MA8.txt` |
-   | `PLXCB22A-16-F25-G20-MA10` | - | 31/31 | `checks/0.71.0/PLXCB22A-16-F25-G20-MA10.txt` |
-   | `SLXCB25-30-F35-G12-MA12-YKC` | - | 31/31 | `checks/0.71.0/SLXCB25-30-F35-G12-MA12-YKC.txt` |
-   | `LXCB25A-20-F30-G5-MA16` | - | 31/31 | `checks/0.71.0/LXCB25A-20-F30-G5-MA16.txt` |
-   | `PLXCB30-60-F10-G20-MA12` | - | 31/31 | `checks/0.71.0/PLXCB30-60-F10-G20-MA12.txt` |
-   | `SLXCB30A-4-F150-G12-MA16` | - | 31/31 | `checks/0.71.0/SLXCB30A-4-F150-G12-MA16.txt` |
-   | `FXCB8-15-F25-G5-MA4` | - | 23/23 | `checks/0.71.0/FXCB8-15-F25-G5-MA4.txt` |
-   | `PFXNCB10-27-F10-G5-N10-MA5` | - | 23/23 | `checks/0.71.0/PFXNCB10-27-F10-G5-N10-MA5.txt` |
-   | `FXCB15-10-F21-G7-MA6-WSC` | - | 27/27 | `checks/0.71.0/FXCB15-10-F21-G7-MA6-WSC.txt` |
+   | `FXCB6-20-F30-G5-MA3` | - | 25/25 | `checks/0.71.0/FXCB6-20-F30-G5-MA3.txt` |
+   | `PFXCB6A-60-F5-G10-MA3-YKC` | - | 25/25 | `checks/0.71.0/PFXCB6A-60-F5-G10-MA3-YKC.txt` |
+   | `SFXCB8-2-F100-G7-MA4-WSC` | - | 28/28 | `checks/0.71.0/SFXCB8-2-F100-G7-MA4-WSC.txt` |
+   | `FXNCB8A-17-F40-G5-N8-MA4` | - | 25/25 | `checks/0.71.0/FXNCB8A-17-F40-G5-N8-MA4.txt` |
+   | `PFXNCB10-16-F25-G10-N20-MA6-YKC-WSC` | - | 28/28 | `checks/0.71.0/PFXNCB10-16-F25-G10-N20-MA6-YKC-WSC.txt` |
+   | `FXCB10A-30-F35-G7-MA6-WSC` | - | 29/29 | `checks/0.71.0/FXCB10A-30-F35-G7-MA6-WSC.txt` |
+   | `FXCB12-20-F30-G5-MA5` | - | 25/25 | `checks/0.71.0/FXCB12-20-F30-G5-MA5.txt` |
+   | `PFXCB13-60-F10-G15-MA5` | - | 24/24 | `checks/0.71.0/PFXCB13-60-F10-G15-MA5.txt` |
+   | `SFXCB15-2-F120-G10-MA8-YKC` | - | 24/24 | `checks/0.71.0/SFXCB15-2-F120-G10-MA8-YKC.txt` |
+   | `FXNCB16-17-F40-G5-N12-MA8-WSC` | - | 29/29 | `checks/0.71.0/FXNCB16-17-F40-G5-N12-MA8-WSC.txt` |
+   | `PFXNCB17-16-F25-G20-N24-MA10` | - | 24/24 | `checks/0.71.0/PFXNCB17-16-F25-G20-N24-MA10.txt` |
+   | `SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC` | - | 29/29 | `checks/0.71.0/SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC.txt` |
+   | `FXCB20-20-F30-G5-MA10-WSC` | - | 29/29 | `checks/0.71.0/FXCB20-20-F30-G5-MA10-WSC.txt` |
+   | `PFXCB20A-60-F10-G20-MA10` | - | 25/25 | `checks/0.71.0/PFXCB20A-60-F10-G20-MA10.txt` |
+   | `SFXCB22-4-F120-G12-MA12` | - | 24/24 | `checks/0.71.0/SFXCB22-4-F120-G12-MA12.txt` |
+   | `FXNCB22A-17-F40-G5-N20-MA12-YKC` | - | 25/25 | `checks/0.71.0/FXNCB22A-17-F40-G5-N20-MA12-YKC.txt` |
+   | `PFXNCB25-16-F25-G20-N40-MA12-WSC` | - | 28/28 | `checks/0.71.0/PFXNCB25-16-F25-G20-N40-MA12-WSC.txt` |
+   | `SFXNCB25A-30-F35-G12-N30-MA8` | - | 25/25 | `checks/0.71.0/SFXNCB25A-30-F35-G12-N30-MA8.txt` |
+   | `FXCB30-20-F30-G5-MA10-YKC-WSC` | - | 29/29 | `checks/0.71.0/FXCB30-20-F30-G5-MA10-YKC-WSC.txt` |
+   | `PFXCB30A-60-F10-G20-MA20-WSC` | - | 29/29 | `checks/0.71.0/PFXCB30A-60-F10-G20-MA20-WSC.txt` |
+   | `SFXDB6-7-F100-G7-MA3` | - | 25/25 | `checks/0.71.0/SFXDB6-7-F100-G7-MA3.txt` |
+   | `FXDB6A-17-F40-G5-MA3` | - | 25/25 | `checks/0.71.0/FXDB6A-17-F40-G5-MA3.txt` |
+   | `PFXDB8-16-F25-G10-MA4-YKC` | - | 25/25 | `checks/0.71.0/PFXDB8-16-F25-G10-MA4-YKC.txt` |
+   | `FXDB8A-30-F35-G7-MA4-WSC` | - | 29/29 | `checks/0.71.0/FXDB8A-30-F35-G7-MA4-WSC.txt` |
+   | `FXDB10-20-F30-G5-MA4` | - | 25/25 | `checks/0.71.0/FXDB10-20-F30-G5-MA4.txt` |
+   | `PFXDB10A-60-F5-G10-MA4-YKC-WSC` | - | 30/30 | `checks/0.71.0/PFXDB10A-60-F5-G10-MA4-YKC-WSC.txt` |
+   | `SFXDB12-7-F100-G10-MA6-WSC` | - | 29/29 | `checks/0.71.0/SFXDB12-7-F100-G10-MA6-WSC.txt` |
+   | `FXDB13-17-F40-G5-MA6` | - | 26/26 | `checks/0.71.0/FXDB13-17-F40-G5-MA6.txt` |
+   | `PFXDB15-16-F25-G15-MA10` | - | 25/25 | `checks/0.71.0/PFXDB15-16-F25-G15-MA10.txt` |
+   | `SFXDB16-30-F35-G10-MA10-YKC` | - | 26/26 | `checks/0.71.0/SFXDB16-30-F35-G10-MA10-YKC.txt` |
+   | `FXDB17-20-F30-G5-MA6-WSC` | - | 29/29 | `checks/0.71.0/FXDB17-20-F30-G5-MA6-WSC.txt` |
+   | `PFXDB18-60-F10-G20-MA6` | - | 26/26 | `checks/0.71.0/PFXDB18-60-F10-G20-MA6.txt` |
+   | `SFXDB20-7-F100-G12-MA6-YKC-WSC` | - | 29/29 | `checks/0.71.0/SFXDB20-7-F100-G12-MA6-YKC-WSC.txt` |
+   | `FXDB20A-17-F40-G5-MA6-WSC` | - | 29/29 | `checks/0.71.0/FXDB20A-17-F40-G5-MA6-WSC.txt` |
+   | `PFXDB22-16-F25-G20-MA8` | - | 25/25 | `checks/0.71.0/PFXDB22-16-F25-G20-MA8.txt` |
+   | `SFXDB22A-30-F35-G12-MA8` | - | 26/26 | `checks/0.71.0/SFXDB22A-30-F35-G12-MA8.txt` |
+   | `FXDB25-20-F30-G5-MA12-YKC` | - | 26/26 | `checks/0.71.0/FXDB25-20-F30-G5-MA12-YKC.txt` |
+   | `PFXDB25A-60-F10-G20-MA12-WSC` | - | 30/30 | `checks/0.71.0/PFXDB25A-60-F10-G20-MA12-WSC.txt` |
+   | `SFXDB30-7-F100-G12-MA20` | - | 25/25 | `checks/0.71.0/SFXDB30-7-F100-G12-MA20.txt` |
+   | `FXDB30A-17-F40-G5-MA20-YKC-WSC` | - | 29/29 | `checks/0.71.0/FXDB30A-17-F40-G5-MA20-YKC-WSC.txt` |
+   | `PLXCB6-16-F25-G10-MA3` | - | 32/32 | `checks/0.71.0/PLXCB6-16-F25-G10-MA3.txt` |
+   | `SLXCB8-30-F35-G7-MA4` | - | 32/32 | `checks/0.71.0/SLXCB8-30-F35-G7-MA4.txt` |
+   | `LXCB10-20-F30-G5-MA4` | - | 32/32 | `checks/0.71.0/LXCB10-20-F30-G5-MA4.txt` |
+   | `PLXCB12-60-F10-G15-MA5-YKC` | - | 31/31 | `checks/0.71.0/PLXCB12-60-F10-G15-MA5-YKC.txt` |
+   | `SLXCB13-2-F150-G10-MA6` | - | 32/32 | `checks/0.71.0/SLXCB13-2-F150-G10-MA6.txt` |
+   | `LXCB15-17-F40-G5-MA8` | - | 32/32 | `checks/0.71.0/LXCB15-17-F40-G5-MA8.txt` |
+   | `PLXCB16-16-F25-G15-MA10-YKC` | - | 32/32 | `checks/0.71.0/PLXCB16-16-F25-G15-MA10-YKC.txt` |
+   | `SLXCB17-30-F35-G12-MA10` | - | 32/32 | `checks/0.71.0/SLXCB17-30-F35-G12-MA10.txt` |
+   | `LXCB18-20-F30-G5-MA6` | - | 32/32 | `checks/0.71.0/LXCB18-20-F30-G5-MA6.txt` |
+   | `PLXCB20-60-F10-G20-MA6` | - | 32/32 | `checks/0.71.0/PLXCB20-60-F10-G20-MA6.txt` |
+   | `SLXCB20A-4-F150-G12-MA8-YKC` | - | 32/32 | `checks/0.71.0/SLXCB20A-4-F150-G12-MA8-YKC.txt` |
+   | `LXCB22-17-F40-G5-MA8` | - | 32/32 | `checks/0.71.0/LXCB22-17-F40-G5-MA8.txt` |
+   | `PLXCB22A-16-F25-G20-MA10` | - | 32/32 | `checks/0.71.0/PLXCB22A-16-F25-G20-MA10.txt` |
+   | `SLXCB25-30-F35-G12-MA12-YKC` | - | 32/32 | `checks/0.71.0/SLXCB25-30-F35-G12-MA12-YKC.txt` |
+   | `LXCB25A-20-F30-G5-MA16` | - | 32/32 | `checks/0.71.0/LXCB25A-20-F30-G5-MA16.txt` |
+   | `PLXCB30-60-F10-G20-MA12` | - | 32/32 | `checks/0.71.0/PLXCB30-60-F10-G20-MA12.txt` |
+   | `SLXCB30A-4-F150-G12-MA16` | - | 32/32 | `checks/0.71.0/SLXCB30A-4-F150-G12-MA16.txt` |
+   | `FXCB8-15-F25-G5-MA4` | - | 24/24 | `checks/0.71.0/FXCB8-15-F25-G5-MA4.txt` |
+   | `PFXNCB10-27-F10-G5-N10-MA5` | - | 24/24 | `checks/0.71.0/PFXNCB10-27-F10-G5-N10-MA5.txt` |
+   | `FXCB15-10-F21-G7-MA6-WSC` | - | 28/28 | `checks/0.71.0/FXCB15-10-F21-G7-MA6-WSC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
 

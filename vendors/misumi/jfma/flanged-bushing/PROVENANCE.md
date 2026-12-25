@@ -39,21 +39,21 @@ Sources hash: `sha256:5ab348f874721901ff9e25da87aee136c686213d1ec3d6119d5c31f4c9
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 320 of 320 dimension rows match, over 10 codes.
+   - SolidCraft 0.71.0: 330 of 330 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `JFMA6` | - | 36/36 | `checks/0.71.0/JFMA6.txt` |
-   | `JFMA8` | - | 36/36 | `checks/0.71.0/JFMA8.txt` |
-   | `JFMA10` | - | 36/36 | `checks/0.71.0/JFMA10.txt` |
-   | `JFMA12` | - | 36/36 | `checks/0.71.0/JFMA12.txt` |
-   | `JFMA16` | - | 36/36 | `checks/0.71.0/JFMA16.txt` |
-   | `JFRA6` | - | 26/26 | `checks/0.71.0/JFRA6.txt` |
-   | `JFRA8` | - | 26/26 | `checks/0.71.0/JFRA8.txt` |
-   | `JFRA10` | - | 26/26 | `checks/0.71.0/JFRA10.txt` |
-   | `JFRA12` | - | 26/26 | `checks/0.71.0/JFRA12.txt` |
-   | `JFRA16` | - | 36/36 | `checks/0.71.0/JFRA16.txt` |
+   | `JFMA6` | - | 37/37 | `checks/0.71.0/JFMA6.txt` |
+   | `JFMA8` | - | 37/37 | `checks/0.71.0/JFMA8.txt` |
+   | `JFMA10` | - | 37/37 | `checks/0.71.0/JFMA10.txt` |
+   | `JFMA12` | - | 37/37 | `checks/0.71.0/JFMA12.txt` |
+   | `JFMA16` | - | 37/37 | `checks/0.71.0/JFMA16.txt` |
+   | `JFRA6` | - | 27/27 | `checks/0.71.0/JFRA6.txt` |
+   | `JFRA8` | - | 27/27 | `checks/0.71.0/JFRA8.txt` |
+   | `JFRA10` | - | 27/27 | `checks/0.71.0/JFRA10.txt` |
+   | `JFRA12` | - | 27/27 | `checks/0.71.0/JFRA12.txt` |
+   | `JFRA16` | - | 37/37 | `checks/0.71.0/JFRA16.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 5.
 

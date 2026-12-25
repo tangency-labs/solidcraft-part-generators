@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.70.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.71.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-22); not reviewed by a person.
 
 ## Ordering codes
 
@@ -52,77 +52,77 @@ Sources hash: `sha256:6b93c954e4d2b96f1db0803692a634e04fd05c9d3c41270beeb573d4aa
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.70.0: 2130 of 2130 dimension rows match, over 66 codes.
+   - SolidCraft 0.71.0: 2130 of 2130 dimension rows match, over 66 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `BSQ8` | - | 43/43 | `checks/0.70.0/BSQ8.txt` |
-   | `BSQ10S` | - | 43/43 | `checks/0.70.0/BSQ10S.txt` |
-   | `BSQ10` | - | 43/43 | `checks/0.70.0/BSQ10.txt` |
-   | `BSQ12` | - | 43/43 | `checks/0.70.0/BSQ12.txt` |
-   | `BSQ15` | - | 43/43 | `checks/0.70.0/BSQ15.txt` |
-   | `BSQM8` | - | 43/43 | `checks/0.70.0/BSQM8.txt` |
-   | `BSQM10S` | - | 43/43 | `checks/0.70.0/BSQM10S.txt` |
-   | `BSQM10` | - | 43/43 | `checks/0.70.0/BSQM10.txt` |
-   | `BSQM12` | - | 43/43 | `checks/0.70.0/BSQM12.txt` |
-   | `BSQM15` | - | 43/43 | `checks/0.70.0/BSQM15.txt` |
-   | `BSV6` | - | 25/25 | `checks/0.70.0/BSV6.txt` |
-   | `BSV8S` | - | 27/27 | `checks/0.70.0/BSV8S.txt` |
-   | `BSV10S` | - | 28/28 | `checks/0.70.0/BSV10S.txt` |
-   | `BSV10` | - | 28/28 | `checks/0.70.0/BSV10.txt` |
-   | `BSV12` | - | 28/28 | `checks/0.70.0/BSV12.txt` |
-   | `BSV15` | - | 28/28 | `checks/0.70.0/BSV15.txt` |
-   | `BSV20` | - | 28/28 | `checks/0.70.0/BSV20.txt` |
-   | `BSVM6` | - | 25/25 | `checks/0.70.0/BSVM6.txt` |
-   | `BSVM8S` | - | 27/27 | `checks/0.70.0/BSVM8S.txt` |
-   | `BSVM10S` | - | 28/28 | `checks/0.70.0/BSVM10S.txt` |
-   | `BSVM10` | - | 28/28 | `checks/0.70.0/BSVM10.txt` |
-   | `BSVM12` | - | 28/28 | `checks/0.70.0/BSVM12.txt` |
-   | `BSVM15` | - | 28/28 | `checks/0.70.0/BSVM15.txt` |
-   | `BSVM20` | - | 28/28 | `checks/0.70.0/BSVM20.txt` |
-   | `BSA10S` | - | 28/28 | `checks/0.70.0/BSA10S.txt` |
-   | `BSA10` | - | 28/28 | `checks/0.70.0/BSA10.txt` |
-   | `BSA12` | - | 28/28 | `checks/0.70.0/BSA12.txt` |
-   | `BSA15` | - | 28/28 | `checks/0.70.0/BSA15.txt` |
-   | `BSAM10S` | - | 28/28 | `checks/0.70.0/BSAM10S.txt` |
-   | `BSAM10` | - | 28/28 | `checks/0.70.0/BSAM10.txt` |
-   | `BSAM12` | - | 28/28 | `checks/0.70.0/BSAM12.txt` |
-   | `BSAM15` | - | 28/28 | `checks/0.70.0/BSAM15.txt` |
-   | `BSWG8S` | - | 30/30 | `checks/0.70.0/BSWG8S.txt` |
-   | `BSWG8` | - | 30/30 | `checks/0.70.0/BSWG8.txt` |
-   | `BSWG1022` | - | 31/31 | `checks/0.70.0/BSWG1022.txt` |
-   | `BSWG10S` | - | 31/31 | `checks/0.70.0/BSWG10S.txt` |
-   | `BSWG10` | - | 31/31 | `checks/0.70.0/BSWG10.txt` |
-   | `BSWG1223` | - | 31/31 | `checks/0.70.0/BSWG1223.txt` |
-   | `BSWG12` | - | 31/31 | `checks/0.70.0/BSWG12.txt` |
-   | `BSWG1526` | - | 31/31 | `checks/0.70.0/BSWG1526.txt` |
-   | `BSWG1528` | - | 31/31 | `checks/0.70.0/BSWG1528.txt` |
-   | `BSWG15` | - | 31/31 | `checks/0.70.0/BSWG15.txt` |
-   | `BSWG20` | - | 35/35 | `checks/0.70.0/BSWG20.txt` |
-   | `BSWG25` | - | 31/31 | `checks/0.70.0/BSWG25.txt` |
-   | `BSWGN8S` | - | 30/30 | `checks/0.70.0/BSWGN8S.txt` |
-   | `BSWGN8` | - | 30/30 | `checks/0.70.0/BSWGN8.txt` |
-   | `BSWGN1022` | - | 31/31 | `checks/0.70.0/BSWGN1022.txt` |
-   | `BSWGN10S` | - | 31/31 | `checks/0.70.0/BSWGN10S.txt` |
-   | `BSWGN10` | - | 31/31 | `checks/0.70.0/BSWGN10.txt` |
-   | `BSWGN1223` | - | 31/31 | `checks/0.70.0/BSWGN1223.txt` |
-   | `BSWGN12` | - | 31/31 | `checks/0.70.0/BSWGN12.txt` |
-   | `BSWGN1526` | - | 31/31 | `checks/0.70.0/BSWGN1526.txt` |
-   | `BSWGN1528` | - | 31/31 | `checks/0.70.0/BSWGN1528.txt` |
-   | `BSWGN15` | - | 31/31 | `checks/0.70.0/BSWGN15.txt` |
-   | `BSWGN20` | - | 35/35 | `checks/0.70.0/BSWGN20.txt` |
-   | `BSWGN25` | - | 31/31 | `checks/0.70.0/BSWGN25.txt` |
-   | `BSWD1022` | - | 34/34 | `checks/0.70.0/BSWD1022.txt` |
-   | `BSWD10S` | - | 34/34 | `checks/0.70.0/BSWD10S.txt` |
-   | `BSWD10` | - | 34/34 | `checks/0.70.0/BSWD10.txt` |
-   | `BSWD1223` | - | 34/34 | `checks/0.70.0/BSWD1223.txt` |
-   | `BSWD12` | - | 34/34 | `checks/0.70.0/BSWD12.txt` |
-   | `BSWD1526` | - | 34/34 | `checks/0.70.0/BSWD1526.txt` |
-   | `BSWD1528` | - | 34/34 | `checks/0.70.0/BSWD1528.txt` |
-   | `BSWD15` | - | 34/34 | `checks/0.70.0/BSWD15.txt` |
-   | `BSWD20` | - | 38/38 | `checks/0.70.0/BSWD20.txt` |
-   | `BSWD25` | - | 34/34 | `checks/0.70.0/BSWD25.txt` |
+   | `BSQ8` | - | 43/43 | `checks/0.71.0/BSQ8.txt` |
+   | `BSQ10S` | - | 43/43 | `checks/0.71.0/BSQ10S.txt` |
+   | `BSQ10` | - | 43/43 | `checks/0.71.0/BSQ10.txt` |
+   | `BSQ12` | - | 43/43 | `checks/0.71.0/BSQ12.txt` |
+   | `BSQ15` | - | 43/43 | `checks/0.71.0/BSQ15.txt` |
+   | `BSQM8` | - | 43/43 | `checks/0.71.0/BSQM8.txt` |
+   | `BSQM10S` | - | 43/43 | `checks/0.71.0/BSQM10S.txt` |
+   | `BSQM10` | - | 43/43 | `checks/0.71.0/BSQM10.txt` |
+   | `BSQM12` | - | 43/43 | `checks/0.71.0/BSQM12.txt` |
+   | `BSQM15` | - | 43/43 | `checks/0.71.0/BSQM15.txt` |
+   | `BSV6` | - | 25/25 | `checks/0.71.0/BSV6.txt` |
+   | `BSV8S` | - | 27/27 | `checks/0.71.0/BSV8S.txt` |
+   | `BSV10S` | - | 28/28 | `checks/0.71.0/BSV10S.txt` |
+   | `BSV10` | - | 28/28 | `checks/0.71.0/BSV10.txt` |
+   | `BSV12` | - | 28/28 | `checks/0.71.0/BSV12.txt` |
+   | `BSV15` | - | 28/28 | `checks/0.71.0/BSV15.txt` |
+   | `BSV20` | - | 28/28 | `checks/0.71.0/BSV20.txt` |
+   | `BSVM6` | - | 25/25 | `checks/0.71.0/BSVM6.txt` |
+   | `BSVM8S` | - | 27/27 | `checks/0.71.0/BSVM8S.txt` |
+   | `BSVM10S` | - | 28/28 | `checks/0.71.0/BSVM10S.txt` |
+   | `BSVM10` | - | 28/28 | `checks/0.71.0/BSVM10.txt` |
+   | `BSVM12` | - | 28/28 | `checks/0.71.0/BSVM12.txt` |
+   | `BSVM15` | - | 28/28 | `checks/0.71.0/BSVM15.txt` |
+   | `BSVM20` | - | 28/28 | `checks/0.71.0/BSVM20.txt` |
+   | `BSA10S` | - | 28/28 | `checks/0.71.0/BSA10S.txt` |
+   | `BSA10` | - | 28/28 | `checks/0.71.0/BSA10.txt` |
+   | `BSA12` | - | 28/28 | `checks/0.71.0/BSA12.txt` |
+   | `BSA15` | - | 28/28 | `checks/0.71.0/BSA15.txt` |
+   | `BSAM10S` | - | 28/28 | `checks/0.71.0/BSAM10S.txt` |
+   | `BSAM10` | - | 28/28 | `checks/0.71.0/BSAM10.txt` |
+   | `BSAM12` | - | 28/28 | `checks/0.71.0/BSAM12.txt` |
+   | `BSAM15` | - | 28/28 | `checks/0.71.0/BSAM15.txt` |
+   | `BSWG8S` | - | 30/30 | `checks/0.71.0/BSWG8S.txt` |
+   | `BSWG8` | - | 30/30 | `checks/0.71.0/BSWG8.txt` |
+   | `BSWG1022` | - | 31/31 | `checks/0.71.0/BSWG1022.txt` |
+   | `BSWG10S` | - | 31/31 | `checks/0.71.0/BSWG10S.txt` |
+   | `BSWG10` | - | 31/31 | `checks/0.71.0/BSWG10.txt` |
+   | `BSWG1223` | - | 31/31 | `checks/0.71.0/BSWG1223.txt` |
+   | `BSWG12` | - | 31/31 | `checks/0.71.0/BSWG12.txt` |
+   | `BSWG1526` | - | 31/31 | `checks/0.71.0/BSWG1526.txt` |
+   | `BSWG1528` | - | 31/31 | `checks/0.71.0/BSWG1528.txt` |
+   | `BSWG15` | - | 31/31 | `checks/0.71.0/BSWG15.txt` |
+   | `BSWG20` | - | 35/35 | `checks/0.71.0/BSWG20.txt` |
+   | `BSWG25` | - | 31/31 | `checks/0.71.0/BSWG25.txt` |
+   | `BSWGN8S` | - | 30/30 | `checks/0.71.0/BSWGN8S.txt` |
+   | `BSWGN8` | - | 30/30 | `checks/0.71.0/BSWGN8.txt` |
+   | `BSWGN1022` | - | 31/31 | `checks/0.71.0/BSWGN1022.txt` |
+   | `BSWGN10S` | - | 31/31 | `checks/0.71.0/BSWGN10S.txt` |
+   | `BSWGN10` | - | 31/31 | `checks/0.71.0/BSWGN10.txt` |
+   | `BSWGN1223` | - | 31/31 | `checks/0.71.0/BSWGN1223.txt` |
+   | `BSWGN12` | - | 31/31 | `checks/0.71.0/BSWGN12.txt` |
+   | `BSWGN1526` | - | 31/31 | `checks/0.71.0/BSWGN1526.txt` |
+   | `BSWGN1528` | - | 31/31 | `checks/0.71.0/BSWGN1528.txt` |
+   | `BSWGN15` | - | 31/31 | `checks/0.71.0/BSWGN15.txt` |
+   | `BSWGN20` | - | 35/35 | `checks/0.71.0/BSWGN20.txt` |
+   | `BSWGN25` | - | 31/31 | `checks/0.71.0/BSWGN25.txt` |
+   | `BSWD1022` | - | 34/34 | `checks/0.71.0/BSWD1022.txt` |
+   | `BSWD10S` | - | 34/34 | `checks/0.71.0/BSWD10S.txt` |
+   | `BSWD10` | - | 34/34 | `checks/0.71.0/BSWD10.txt` |
+   | `BSWD1223` | - | 34/34 | `checks/0.71.0/BSWD1223.txt` |
+   | `BSWD12` | - | 34/34 | `checks/0.71.0/BSWD12.txt` |
+   | `BSWD1526` | - | 34/34 | `checks/0.71.0/BSWD1526.txt` |
+   | `BSWD1528` | - | 34/34 | `checks/0.71.0/BSWD1528.txt` |
+   | `BSWD15` | - | 34/34 | `checks/0.71.0/BSWD15.txt` |
+   | `BSWD20` | - | 38/38 | `checks/0.71.0/BSWD20.txt` |
+   | `BSWD25` | - | 34/34 | `checks/0.71.0/BSWD25.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

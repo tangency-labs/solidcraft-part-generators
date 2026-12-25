@@ -44,52 +44,52 @@ Sources hash: `sha256:3c194569366ad0502bbbd3d064e53a2fad3d0a22dd72cc28afa0365e0b
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1233 of 1233 dimension rows match, over 41 codes.
+   - SolidCraft 0.71.0: 1274 of 1274 dimension rows match, over 41 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `RORPOS20-L15` | - | 28/28 | `checks/0.71.0/RORPOS20-L15.txt` |
-   | `RORPJS20-L100` | - | 28/28 | `checks/0.71.0/RORPJS20-L100.txt` |
-   | `RORPHS30-L20` | - | 28/28 | `checks/0.71.0/RORPHS30-L20.txt` |
-   | `RORPSS30-L50` | - | 28/28 | `checks/0.71.0/RORPSS30-L50.txt` |
-   | `RORPES30-10-L20` | - | 28/28 | `checks/0.71.0/RORPES30-10-L20.txt` |
-   | `RORPQS30-10-L50` | - | 28/28 | `checks/0.71.0/RORPQS30-10-L50.txt` |
-   | `RORPJS30-12-L20` | - | 28/28 | `checks/0.71.0/RORPJS30-12-L20.txt` |
-   | `RORMCS30-12-L50` | - | 28/28 | `checks/0.71.0/RORMCS30-12-L50.txt` |
-   | `RORPSS40-L20` | - | 28/28 | `checks/0.71.0/RORPSS40-L20.txt` |
-   | `RORPOS40-L50` | - | 28/28 | `checks/0.71.0/RORPOS40-L50.txt` |
-   | `RORPQS40-12-L20` | - | 28/28 | `checks/0.71.0/RORPQS40-12-L20.txt` |
-   | `RORPHS40-12-L50` | - | 28/28 | `checks/0.71.0/RORPHS40-12-L50.txt` |
-   | `RORMCS40-15-L20` | - | 28/28 | `checks/0.71.0/RORMCS40-15-L20.txt` |
-   | `RORPES40-15-L50` | - | 28/28 | `checks/0.71.0/RORPES40-15-L50.txt` |
-   | `RORPOS40-20-L20` | - | 28/28 | `checks/0.71.0/RORPOS40-20-L20.txt` |
-   | `RORPJS40-20-L50` | - | 28/28 | `checks/0.71.0/RORPJS40-20-L50.txt` |
-   | `RORPHS50-L30` | - | 28/28 | `checks/0.71.0/RORPHS50-L30.txt` |
-   | `RORPSS50-L100` | - | 28/28 | `checks/0.71.0/RORPSS50-L100.txt` |
-   | `RORPES60-L30` | - | 28/28 | `checks/0.71.0/RORPES60-L30.txt` |
-   | `RORPQS60-L100` | - | 28/28 | `checks/0.71.0/RORPQS60-L100.txt` |
-   | `RORPJS80-L30` | - | 28/28 | `checks/0.71.0/RORPJS80-L30.txt` |
-   | `RORMCS80-L100` | - | 28/28 | `checks/0.71.0/RORMCS80-L100.txt` |
-   | `RORPOWF40-D30-L20-E5-G5` | - | 33/33 | `checks/0.71.0/RORPOWF40-D30-L20-E5-G5.txt` |
-   | `RORPHWF40-D35-L50-E10-G10` | - | 33/33 | `checks/0.71.0/RORPHWF40-D35-L50-E10-G10.txt` |
-   | `RORPEWF40-D32-L35-E5-G10` | - | 33/33 | `checks/0.71.0/RORPEWF40-D32-L35-E5-G10.txt` |
-   | `RORPJWF40-D35-L20-E10-G5` | - | 33/33 | `checks/0.71.0/RORPJWF40-D35-L20-E10-G5.txt` |
-   | `RORPHWF50-D35-L40-E5-G5` | - | 33/33 | `checks/0.71.0/RORPHWF50-D35-L40-E5-G5.txt` |
-   | `RORPEWF50-D45-L100-E10-G10` | - | 33/33 | `checks/0.71.0/RORPEWF50-D45-L100-E10-G10.txt` |
-   | `RORPJWF50-D40-L70-E5-G10` | - | 33/33 | `checks/0.71.0/RORPJWF50-D40-L70-E5-G10.txt` |
-   | `RORMCWF50-D45-L40-E10-G5` | - | 33/33 | `checks/0.71.0/RORMCWF50-D45-L40-E10-G5.txt` |
-   | `RORPEWF60-D40-L40-E5-G5` | - | 33/33 | `checks/0.71.0/RORPEWF60-D40-L40-E5-G5.txt` |
-   | `RORPJWF60-D55-L100-E20-G20` | - | 33/33 | `checks/0.71.0/RORPJWF60-D55-L100-E20-G20.txt` |
-   | `RORMCWF60-D47-L70-E5-G20` | - | 33/33 | `checks/0.71.0/RORMCWF60-D47-L70-E5-G20.txt` |
-   | `RORPOWF60-D55-L40-E20-G5` | - | 33/33 | `checks/0.71.0/RORPOWF60-D55-L40-E20-G5.txt` |
-   | `RORPJWF80-D40-L40-E5-G5` | - | 33/33 | `checks/0.71.0/RORPJWF80-D40-L40-E5-G5.txt` |
-   | `RORMCWF80-D75-L100-E20-G20` | - | 33/33 | `checks/0.71.0/RORMCWF80-D75-L100-E20-G20.txt` |
-   | `RORPOWF80-D57-L70-E5-G20` | - | 33/33 | `checks/0.71.0/RORPOWF80-D57-L70-E5-G20.txt` |
-   | `RORPHWF80-D75-L40-E20-G5` | - | 33/33 | `checks/0.71.0/RORPHWF80-D75-L40-E20-G5.txt` |
-   | `RORPOS60-L75` | - | 28/28 | `checks/0.71.0/RORPOS60-L75.txt` |
-   | `RORPOWF80-D60-L90-E10-G10` | - | 33/33 | `checks/0.71.0/RORPOWF80-D60-L90-E10-G10.txt` |
-   | `RORPOS30-10-L30` | - | 28/28 | `checks/0.71.0/RORPOS30-10-L30.txt` |
+   | `RORPOS20-L15` | - | 29/29 | `checks/0.71.0/RORPOS20-L15.txt` |
+   | `RORPJS20-L100` | - | 29/29 | `checks/0.71.0/RORPJS20-L100.txt` |
+   | `RORPHS30-L20` | - | 29/29 | `checks/0.71.0/RORPHS30-L20.txt` |
+   | `RORPSS30-L50` | - | 29/29 | `checks/0.71.0/RORPSS30-L50.txt` |
+   | `RORPES30-10-L20` | - | 29/29 | `checks/0.71.0/RORPES30-10-L20.txt` |
+   | `RORPQS30-10-L50` | - | 29/29 | `checks/0.71.0/RORPQS30-10-L50.txt` |
+   | `RORPJS30-12-L20` | - | 29/29 | `checks/0.71.0/RORPJS30-12-L20.txt` |
+   | `RORMCS30-12-L50` | - | 29/29 | `checks/0.71.0/RORMCS30-12-L50.txt` |
+   | `RORPSS40-L20` | - | 29/29 | `checks/0.71.0/RORPSS40-L20.txt` |
+   | `RORPOS40-L50` | - | 29/29 | `checks/0.71.0/RORPOS40-L50.txt` |
+   | `RORPQS40-12-L20` | - | 29/29 | `checks/0.71.0/RORPQS40-12-L20.txt` |
+   | `RORPHS40-12-L50` | - | 29/29 | `checks/0.71.0/RORPHS40-12-L50.txt` |
+   | `RORMCS40-15-L20` | - | 29/29 | `checks/0.71.0/RORMCS40-15-L20.txt` |
+   | `RORPES40-15-L50` | - | 29/29 | `checks/0.71.0/RORPES40-15-L50.txt` |
+   | `RORPOS40-20-L20` | - | 29/29 | `checks/0.71.0/RORPOS40-20-L20.txt` |
+   | `RORPJS40-20-L50` | - | 29/29 | `checks/0.71.0/RORPJS40-20-L50.txt` |
+   | `RORPHS50-L30` | - | 29/29 | `checks/0.71.0/RORPHS50-L30.txt` |
+   | `RORPSS50-L100` | - | 29/29 | `checks/0.71.0/RORPSS50-L100.txt` |
+   | `RORPES60-L30` | - | 29/29 | `checks/0.71.0/RORPES60-L30.txt` |
+   | `RORPQS60-L100` | - | 29/29 | `checks/0.71.0/RORPQS60-L100.txt` |
+   | `RORPJS80-L30` | - | 29/29 | `checks/0.71.0/RORPJS80-L30.txt` |
+   | `RORMCS80-L100` | - | 29/29 | `checks/0.71.0/RORMCS80-L100.txt` |
+   | `RORPOWF40-D30-L20-E5-G5` | - | 34/34 | `checks/0.71.0/RORPOWF40-D30-L20-E5-G5.txt` |
+   | `RORPHWF40-D35-L50-E10-G10` | - | 34/34 | `checks/0.71.0/RORPHWF40-D35-L50-E10-G10.txt` |
+   | `RORPEWF40-D32-L35-E5-G10` | - | 34/34 | `checks/0.71.0/RORPEWF40-D32-L35-E5-G10.txt` |
+   | `RORPJWF40-D35-L20-E10-G5` | - | 34/34 | `checks/0.71.0/RORPJWF40-D35-L20-E10-G5.txt` |
+   | `RORPHWF50-D35-L40-E5-G5` | - | 34/34 | `checks/0.71.0/RORPHWF50-D35-L40-E5-G5.txt` |
+   | `RORPEWF50-D45-L100-E10-G10` | - | 34/34 | `checks/0.71.0/RORPEWF50-D45-L100-E10-G10.txt` |
+   | `RORPJWF50-D40-L70-E5-G10` | - | 34/34 | `checks/0.71.0/RORPJWF50-D40-L70-E5-G10.txt` |
+   | `RORMCWF50-D45-L40-E10-G5` | - | 34/34 | `checks/0.71.0/RORMCWF50-D45-L40-E10-G5.txt` |
+   | `RORPEWF60-D40-L40-E5-G5` | - | 34/34 | `checks/0.71.0/RORPEWF60-D40-L40-E5-G5.txt` |
+   | `RORPJWF60-D55-L100-E20-G20` | - | 34/34 | `checks/0.71.0/RORPJWF60-D55-L100-E20-G20.txt` |
+   | `RORMCWF60-D47-L70-E5-G20` | - | 34/34 | `checks/0.71.0/RORMCWF60-D47-L70-E5-G20.txt` |
+   | `RORPOWF60-D55-L40-E20-G5` | - | 34/34 | `checks/0.71.0/RORPOWF60-D55-L40-E20-G5.txt` |
+   | `RORPJWF80-D40-L40-E5-G5` | - | 34/34 | `checks/0.71.0/RORPJWF80-D40-L40-E5-G5.txt` |
+   | `RORMCWF80-D75-L100-E20-G20` | - | 34/34 | `checks/0.71.0/RORMCWF80-D75-L100-E20-G20.txt` |
+   | `RORPOWF80-D57-L70-E5-G20` | - | 34/34 | `checks/0.71.0/RORPOWF80-D57-L70-E5-G20.txt` |
+   | `RORPHWF80-D75-L40-E20-G5` | - | 34/34 | `checks/0.71.0/RORPHWF80-D75-L40-E20-G5.txt` |
+   | `RORPOS60-L75` | - | 29/29 | `checks/0.71.0/RORPOS60-L75.txt` |
+   | `RORPOWF80-D60-L90-E10-G10` | - | 34/34 | `checks/0.71.0/RORPOWF80-D60-L90-E10-G10.txt` |
+   | `RORPOS30-10-L30` | - | 29/29 | `checks/0.71.0/RORPOS30-10-L30.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
 

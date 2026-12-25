@@ -40,21 +40,21 @@ Sources hash: `sha256:4a2328e8e7714bf6a0b398f958659c111c5396d3e1c03234809babad1c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 170 of 170 dimension rows match, over 10 codes.
+   - SolidCraft 0.71.0: 180 of 180 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `JIGLX20-20` | - | 17/17 | `checks/0.71.0/JIGLX20-20.txt` |
-   | `JIGLX20-30` | - | 17/17 | `checks/0.71.0/JIGLX20-30.txt` |
-   | `JIGLX26-20` | - | 17/17 | `checks/0.71.0/JIGLX26-20.txt` |
-   | `JIGLX26-30` | - | 17/17 | `checks/0.71.0/JIGLX26-30.txt` |
-   | `JIGLX30-30` | - | 17/17 | `checks/0.71.0/JIGLX30-30.txt` |
-   | `JIGLX30-38.1` | - | 17/17 | `checks/0.71.0/JIGLX30-38.1.txt` |
-   | `JIGLX30-36` | - | 17/17 | `checks/0.71.0/JIGLX30-36.txt` |
-   | `JIGLX45-30` | - | 17/17 | `checks/0.71.0/JIGLX45-30.txt` |
-   | `JIGLX45-50` | - | 17/17 | `checks/0.71.0/JIGLX45-50.txt` |
-   | `JIGLX45-36` | - | 17/17 | `checks/0.71.0/JIGLX45-36.txt` |
+   | `JIGLX20-20` | - | 18/18 | `checks/0.71.0/JIGLX20-20.txt` |
+   | `JIGLX20-30` | - | 18/18 | `checks/0.71.0/JIGLX20-30.txt` |
+   | `JIGLX26-20` | - | 18/18 | `checks/0.71.0/JIGLX26-20.txt` |
+   | `JIGLX26-30` | - | 18/18 | `checks/0.71.0/JIGLX26-30.txt` |
+   | `JIGLX30-30` | - | 18/18 | `checks/0.71.0/JIGLX30-30.txt` |
+   | `JIGLX30-38.1` | - | 18/18 | `checks/0.71.0/JIGLX30-38.1.txt` |
+   | `JIGLX30-36` | - | 18/18 | `checks/0.71.0/JIGLX30-36.txt` |
+   | `JIGLX45-30` | - | 18/18 | `checks/0.71.0/JIGLX45-30.txt` |
+   | `JIGLX45-50` | - | 18/18 | `checks/0.71.0/JIGLX45-50.txt` |
+   | `JIGLX45-36` | - | 18/18 | `checks/0.71.0/JIGLX45-36.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

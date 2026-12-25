@@ -45,73 +45,73 @@ Sources hash: `sha256:e9e6d86f03956f8718ba67cbc4db6a2772ed3d384ee05b576da3944627
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 992 of 992 dimension rows match, over 62 codes.
+   - SolidCraft 0.71.0: 1054 of 1054 dimension rows match, over 62 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `TFZB3-3` | - | 14/14 | `checks/0.71.0/TFZB3-3.txt` |
-   | `TFZB3-5` | - | 14/14 | `checks/0.71.0/TFZB3-5.txt` |
-   | `TFZB4-3` | - | 14/14 | `checks/0.71.0/TFZB4-3.txt` |
-   | `TFZB4-5` | - | 14/14 | `checks/0.71.0/TFZB4-5.txt` |
-   | `TFZB4-8` | - | 14/14 | `checks/0.71.0/TFZB4-8.txt` |
-   | `TFZB5-5` | - | 14/14 | `checks/0.71.0/TFZB5-5.txt` |
-   | `TFZB5-8` | - | 14/14 | `checks/0.71.0/TFZB5-8.txt` |
-   | `TFZB5-10` | - | 14/14 | `checks/0.71.0/TFZB5-10.txt` |
-   | `TFZB6-5` | - | 14/14 | `checks/0.71.0/TFZB6-5.txt` |
-   | `TFZB6-8` | - | 14/14 | `checks/0.71.0/TFZB6-8.txt` |
-   | `TFZB6-10` | - | 14/14 | `checks/0.71.0/TFZB6-10.txt` |
-   | `TFZB8-8` | - | 14/14 | `checks/0.71.0/TFZB8-8.txt` |
-   | `TFZB8-10` | - | 14/14 | `checks/0.71.0/TFZB8-10.txt` |
-   | `TFZB8-12` | - | 14/14 | `checks/0.71.0/TFZB8-12.txt` |
-   | `TFZB8-15` | - | 14/14 | `checks/0.71.0/TFZB8-15.txt` |
-   | `TFZB10-8` | - | 14/14 | `checks/0.71.0/TFZB10-8.txt` |
-   | `TFZB10-10` | - | 14/14 | `checks/0.71.0/TFZB10-10.txt` |
-   | `TFZB10-12` | - | 14/14 | `checks/0.71.0/TFZB10-12.txt` |
-   | `TFZB10-15` | - | 14/14 | `checks/0.71.0/TFZB10-15.txt` |
-   | `TFZB12-10` | - | 14/14 | `checks/0.71.0/TFZB12-10.txt` |
-   | `TFZB12-12` | - | 14/14 | `checks/0.71.0/TFZB12-12.txt` |
-   | `TFZB12-15` | - | 14/14 | `checks/0.71.0/TFZB12-15.txt` |
-   | `TFZB12-20` | - | 14/14 | `checks/0.71.0/TFZB12-20.txt` |
-   | `TFZB16-12` | - | 14/14 | `checks/0.71.0/TFZB16-12.txt` |
-   | `TFZB16-15` | - | 14/14 | `checks/0.71.0/TFZB16-15.txt` |
-   | `TFZB16-20` | - | 14/14 | `checks/0.71.0/TFZB16-20.txt` |
-   | `TFZB16-25` | - | 14/14 | `checks/0.71.0/TFZB16-25.txt` |
-   | `TFZB20-15` | - | 14/14 | `checks/0.71.0/TFZB20-15.txt` |
-   | `TFZB20-20` | - | 14/14 | `checks/0.71.0/TFZB20-20.txt` |
-   | `TFZB20-25` | - | 14/14 | `checks/0.71.0/TFZB20-25.txt` |
-   | `TFZB20-30` | - | 14/14 | `checks/0.71.0/TFZB20-30.txt` |
-   | `TFZF3-3` | - | 18/18 | `checks/0.71.0/TFZF3-3.txt` |
-   | `TFZF3-5` | - | 18/18 | `checks/0.71.0/TFZF3-5.txt` |
-   | `TFZF4-3` | - | 18/18 | `checks/0.71.0/TFZF4-3.txt` |
-   | `TFZF4-5` | - | 18/18 | `checks/0.71.0/TFZF4-5.txt` |
-   | `TFZF4-8` | - | 18/18 | `checks/0.71.0/TFZF4-8.txt` |
-   | `TFZF5-5` | - | 18/18 | `checks/0.71.0/TFZF5-5.txt` |
-   | `TFZF5-8` | - | 18/18 | `checks/0.71.0/TFZF5-8.txt` |
-   | `TFZF5-10` | - | 18/18 | `checks/0.71.0/TFZF5-10.txt` |
-   | `TFZF6-5` | - | 18/18 | `checks/0.71.0/TFZF6-5.txt` |
-   | `TFZF6-8` | - | 18/18 | `checks/0.71.0/TFZF6-8.txt` |
-   | `TFZF6-10` | - | 18/18 | `checks/0.71.0/TFZF6-10.txt` |
-   | `TFZF8-8` | - | 18/18 | `checks/0.71.0/TFZF8-8.txt` |
-   | `TFZF8-10` | - | 18/18 | `checks/0.71.0/TFZF8-10.txt` |
-   | `TFZF8-12` | - | 18/18 | `checks/0.71.0/TFZF8-12.txt` |
-   | `TFZF8-15` | - | 18/18 | `checks/0.71.0/TFZF8-15.txt` |
-   | `TFZF10-8` | - | 18/18 | `checks/0.71.0/TFZF10-8.txt` |
-   | `TFZF10-10` | - | 18/18 | `checks/0.71.0/TFZF10-10.txt` |
-   | `TFZF10-12` | - | 18/18 | `checks/0.71.0/TFZF10-12.txt` |
-   | `TFZF10-15` | - | 18/18 | `checks/0.71.0/TFZF10-15.txt` |
-   | `TFZF12-10` | - | 18/18 | `checks/0.71.0/TFZF12-10.txt` |
-   | `TFZF12-12` | - | 18/18 | `checks/0.71.0/TFZF12-12.txt` |
-   | `TFZF12-15` | - | 18/18 | `checks/0.71.0/TFZF12-15.txt` |
-   | `TFZF12-20` | - | 18/18 | `checks/0.71.0/TFZF12-20.txt` |
-   | `TFZF16-12` | - | 18/18 | `checks/0.71.0/TFZF16-12.txt` |
-   | `TFZF16-15` | - | 18/18 | `checks/0.71.0/TFZF16-15.txt` |
-   | `TFZF16-20` | - | 18/18 | `checks/0.71.0/TFZF16-20.txt` |
-   | `TFZF16-25` | - | 18/18 | `checks/0.71.0/TFZF16-25.txt` |
-   | `TFZF20-15` | - | 18/18 | `checks/0.71.0/TFZF20-15.txt` |
-   | `TFZF20-20` | - | 18/18 | `checks/0.71.0/TFZF20-20.txt` |
-   | `TFZF20-25` | - | 18/18 | `checks/0.71.0/TFZF20-25.txt` |
-   | `TFZF20-30` | - | 18/18 | `checks/0.71.0/TFZF20-30.txt` |
+   | `TFZB3-3` | - | 15/15 | `checks/0.71.0/TFZB3-3.txt` |
+   | `TFZB3-5` | - | 15/15 | `checks/0.71.0/TFZB3-5.txt` |
+   | `TFZB4-3` | - | 15/15 | `checks/0.71.0/TFZB4-3.txt` |
+   | `TFZB4-5` | - | 15/15 | `checks/0.71.0/TFZB4-5.txt` |
+   | `TFZB4-8` | - | 15/15 | `checks/0.71.0/TFZB4-8.txt` |
+   | `TFZB5-5` | - | 15/15 | `checks/0.71.0/TFZB5-5.txt` |
+   | `TFZB5-8` | - | 15/15 | `checks/0.71.0/TFZB5-8.txt` |
+   | `TFZB5-10` | - | 15/15 | `checks/0.71.0/TFZB5-10.txt` |
+   | `TFZB6-5` | - | 15/15 | `checks/0.71.0/TFZB6-5.txt` |
+   | `TFZB6-8` | - | 15/15 | `checks/0.71.0/TFZB6-8.txt` |
+   | `TFZB6-10` | - | 15/15 | `checks/0.71.0/TFZB6-10.txt` |
+   | `TFZB8-8` | - | 15/15 | `checks/0.71.0/TFZB8-8.txt` |
+   | `TFZB8-10` | - | 15/15 | `checks/0.71.0/TFZB8-10.txt` |
+   | `TFZB8-12` | - | 15/15 | `checks/0.71.0/TFZB8-12.txt` |
+   | `TFZB8-15` | - | 15/15 | `checks/0.71.0/TFZB8-15.txt` |
+   | `TFZB10-8` | - | 15/15 | `checks/0.71.0/TFZB10-8.txt` |
+   | `TFZB10-10` | - | 15/15 | `checks/0.71.0/TFZB10-10.txt` |
+   | `TFZB10-12` | - | 15/15 | `checks/0.71.0/TFZB10-12.txt` |
+   | `TFZB10-15` | - | 15/15 | `checks/0.71.0/TFZB10-15.txt` |
+   | `TFZB12-10` | - | 15/15 | `checks/0.71.0/TFZB12-10.txt` |
+   | `TFZB12-12` | - | 15/15 | `checks/0.71.0/TFZB12-12.txt` |
+   | `TFZB12-15` | - | 15/15 | `checks/0.71.0/TFZB12-15.txt` |
+   | `TFZB12-20` | - | 15/15 | `checks/0.71.0/TFZB12-20.txt` |
+   | `TFZB16-12` | - | 15/15 | `checks/0.71.0/TFZB16-12.txt` |
+   | `TFZB16-15` | - | 15/15 | `checks/0.71.0/TFZB16-15.txt` |
+   | `TFZB16-20` | - | 15/15 | `checks/0.71.0/TFZB16-20.txt` |
+   | `TFZB16-25` | - | 15/15 | `checks/0.71.0/TFZB16-25.txt` |
+   | `TFZB20-15` | - | 15/15 | `checks/0.71.0/TFZB20-15.txt` |
+   | `TFZB20-20` | - | 15/15 | `checks/0.71.0/TFZB20-20.txt` |
+   | `TFZB20-25` | - | 15/15 | `checks/0.71.0/TFZB20-25.txt` |
+   | `TFZB20-30` | - | 15/15 | `checks/0.71.0/TFZB20-30.txt` |
+   | `TFZF3-3` | - | 19/19 | `checks/0.71.0/TFZF3-3.txt` |
+   | `TFZF3-5` | - | 19/19 | `checks/0.71.0/TFZF3-5.txt` |
+   | `TFZF4-3` | - | 19/19 | `checks/0.71.0/TFZF4-3.txt` |
+   | `TFZF4-5` | - | 19/19 | `checks/0.71.0/TFZF4-5.txt` |
+   | `TFZF4-8` | - | 19/19 | `checks/0.71.0/TFZF4-8.txt` |
+   | `TFZF5-5` | - | 19/19 | `checks/0.71.0/TFZF5-5.txt` |
+   | `TFZF5-8` | - | 19/19 | `checks/0.71.0/TFZF5-8.txt` |
+   | `TFZF5-10` | - | 19/19 | `checks/0.71.0/TFZF5-10.txt` |
+   | `TFZF6-5` | - | 19/19 | `checks/0.71.0/TFZF6-5.txt` |
+   | `TFZF6-8` | - | 19/19 | `checks/0.71.0/TFZF6-8.txt` |
+   | `TFZF6-10` | - | 19/19 | `checks/0.71.0/TFZF6-10.txt` |
+   | `TFZF8-8` | - | 19/19 | `checks/0.71.0/TFZF8-8.txt` |
+   | `TFZF8-10` | - | 19/19 | `checks/0.71.0/TFZF8-10.txt` |
+   | `TFZF8-12` | - | 19/19 | `checks/0.71.0/TFZF8-12.txt` |
+   | `TFZF8-15` | - | 19/19 | `checks/0.71.0/TFZF8-15.txt` |
+   | `TFZF10-8` | - | 19/19 | `checks/0.71.0/TFZF10-8.txt` |
+   | `TFZF10-10` | - | 19/19 | `checks/0.71.0/TFZF10-10.txt` |
+   | `TFZF10-12` | - | 19/19 | `checks/0.71.0/TFZF10-12.txt` |
+   | `TFZF10-15` | - | 19/19 | `checks/0.71.0/TFZF10-15.txt` |
+   | `TFZF12-10` | - | 19/19 | `checks/0.71.0/TFZF12-10.txt` |
+   | `TFZF12-12` | - | 19/19 | `checks/0.71.0/TFZF12-12.txt` |
+   | `TFZF12-15` | - | 19/19 | `checks/0.71.0/TFZF12-15.txt` |
+   | `TFZF12-20` | - | 19/19 | `checks/0.71.0/TFZF12-20.txt` |
+   | `TFZF16-12` | - | 19/19 | `checks/0.71.0/TFZF16-12.txt` |
+   | `TFZF16-15` | - | 19/19 | `checks/0.71.0/TFZF16-15.txt` |
+   | `TFZF16-20` | - | 19/19 | `checks/0.71.0/TFZF16-20.txt` |
+   | `TFZF16-25` | - | 19/19 | `checks/0.71.0/TFZF16-25.txt` |
+   | `TFZF20-15` | - | 19/19 | `checks/0.71.0/TFZF20-15.txt` |
+   | `TFZF20-20` | - | 19/19 | `checks/0.71.0/TFZF20-20.txt` |
+   | `TFZF20-25` | - | 19/19 | `checks/0.71.0/TFZF20-25.txt` |
+   | `TFZF20-30` | - | 19/19 | `checks/0.71.0/TFZF20-30.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 

@@ -2124,7 +2124,7 @@
   {
    "id": "misumi.bjs.motor-joint",
    "name": "MISUMI motor joint units for AC servo motors (BJS, BJSM)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2594,7 +2594,7 @@
   {
    "id": "misumi.brw.support-unit",
    "name": "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -2665,7 +2665,7 @@
   {
    "id": "misumi.bsq.support-unit",
    "name": "MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4037,7 +4037,7 @@
   {
    "id": "misumi.cpdw.disc-coupling",
    "name": "MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -16731,7 +16731,7 @@
   {
    "id": "misumi.unka.universal-joint",
    "name": "MISUMI universal joints, single and double (UNKA, UNKW)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -17153,7 +17153,7 @@
     }
    ],
    "path": "vendors/misumi/kncl/metal-collar",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4"
   },
   {
@@ -17373,7 +17373,7 @@
     }
    ],
    "path": "vendors/misumi/aroe/aluminum-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:10ca20c5a09604fb39d56ee0db54f6ec1e9a35ac0fb6d374c5a1efa751f4ec5f"
   },
   {
@@ -17447,7 +17447,7 @@
     }
    ],
    "path": "vendors/misumi/btg/belt-guide",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c29641783f31dbfb2c719373fc51fdef742c3582ec444e7e03b86a61288a2ec7"
   },
   {
@@ -17702,7 +17702,7 @@
     }
    ],
    "path": "vendors/misumi/cdg/pivot-pin",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:9565cab27f7d24536ff7a585c00b4ceca68f83ba496d4668135aceac65b53ece"
   },
   {
@@ -17784,7 +17784,7 @@
     }
    ],
    "path": "vendors/misumi/cmg/pivot-pin",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:b4b641d5a924a575f14632e6a8d3b019da9c80e07f83af5dac3792d677f6897a"
   },
   {
@@ -17941,7 +17941,7 @@
     }
    ],
    "path": "vendors/misumi/dnr/din-rail",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7"
   },
   {
@@ -18001,8 +18001,8 @@
     }
    ],
    "path": "vendors/misumi/drcbw/idler-sprocket",
-   "level": "Checked",
-   "sources_hash": "sha256:d1d1ed9fc5bb38036fa2210b9426cc554fc5fbed85dd046102d50ffa77e3d139"
+   "level": "Reviewed",
+   "sources_hash": "sha256:415f6286fc287b65e7e1166429071a4ef934dd92def42ee1f87bd13c0aceac48"
   },
   {
    "id": "misumi.ecrk.rubber-foot",
@@ -18072,8 +18072,8 @@
     }
    ],
    "path": "vendors/misumi/ecrk/rubber-foot",
-   "level": "Checked",
-   "sources_hash": "sha256:79d03fd3ad2c8178c7bcbd4443e117bbab00fa90f7cdecf75545a4428e45f49a"
+   "level": "Reviewed",
+   "sources_hash": "sha256:e2ad0e837f138e4830975d923f3517c2cc46eb5fbe339bc71f3059f23ca4cc83"
   },
   {
    "id": "misumi.fxaa.cantilever-shaft",
@@ -18186,7 +18186,7 @@
     }
    ],
    "path": "vendors/misumi/fxaa/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:fb648cc89a05a803e57453be3a63de6b8f607a8c340fcd8215f92b5ace592030"
   },
   {
@@ -18299,7 +18299,7 @@
     }
    ],
    "path": "vendors/misumi/fxab/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:947bbea727f81261cd89b19d018496804cd56e6ba983a2d97d48950b106d43ec"
   },
   {
@@ -18411,7 +18411,7 @@
     }
    ],
    "path": "vendors/misumi/fxac/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:88d9e46bd2f2f7e15e6cbf772609019ed0c52cbd87a1bb7dc22b56a84cab7567"
   },
   {
@@ -18519,7 +18519,7 @@
     }
    ],
    "path": "vendors/misumi/fxcb/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:a4d8f8ba34e50aad8698073419adb42eca8d0f62b5d16b020c3f01476e410f62"
   },
   {
@@ -18628,7 +18628,7 @@
     }
    ],
    "path": "vendors/misumi/fxcc/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:1031ac6998ec9dadb6536f06090d5b8f356765e967d97b25066da884a3621e30"
   },
   {
@@ -18709,7 +18709,7 @@
     }
    ],
    "path": "vendors/misumi/fxfa/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:1b7f9cb7ab521bff22f221413485d8d31d8327ece5c1aa3087447a84d203b9fc"
   },
   {
@@ -18790,7 +18790,7 @@
     }
    ],
    "path": "vendors/misumi/fxfb/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:435089147f73d8d6c6d0e6cf97401b12b210d865ac41db6d0d9c4a14aa0a4890"
   },
   {
@@ -18846,8 +18846,8 @@
     }
    ],
    "path": "vendors/misumi/fxfc/cantilever-shaft",
-   "level": "Checked",
-   "sources_hash": "sha256:a6b5bed9400521960348acd1c3746105589a994a83869a8da075c94e137e2529"
+   "level": "Reviewed",
+   "sources_hash": "sha256:1339b6a0977b6e14ac5e48f90ff4afa5f223e18bda24fe8f392fd85a420b845a"
   },
   {
    "id": "misumi.fxha.cantilever-shaft",
@@ -18951,7 +18951,7 @@
     }
    ],
    "path": "vendors/misumi/fxha/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:0f459e1c3c1dee224faca652d404e5d79fed09cb7d8bcbe3725e9e993061f726"
   },
   {
@@ -19058,7 +19058,7 @@
     }
    ],
    "path": "vendors/misumi/fxhb/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:3e5ea0a7dbce81b9cb448b27632ee7c1373afd19d506e6d970a5f414d1271f83"
   },
   {
@@ -19146,7 +19146,7 @@
     }
    ],
    "path": "vendors/misumi/fxka/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:93419fb6848733d9b7336ff8dea32ccfa7a909d1d940173f6e8c48a0f4a0246d"
   },
   {
@@ -19234,7 +19234,7 @@
     }
    ],
    "path": "vendors/misumi/fxkb/cantilever-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:32a06a5d91b50eae529fb66258afb9be9f40d8c6a8f439bfa16daa267f099402"
   },
   {
@@ -19291,7 +19291,7 @@
     }
    ],
    "path": "vendors/misumi/gdt/chain-rail",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:13931d389da2169a901f1c13c1db1e5aba077c3bfef9f52e839e19c98cfa7634"
   },
   {
@@ -19451,7 +19451,7 @@
     }
    ],
    "path": "vendors/misumi/grfz/slide-plate",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:31e95c95cd2876835c796be2a51adc72aa3208adc674d446d854c4a350315d07"
   },
   {
@@ -19511,7 +19511,7 @@
     }
    ],
    "path": "vendors/misumi/grpz/slide-plate",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c99a41d6f080d01c9001bc6392eab29abb59cb6fe483ca0c011a0de90a7d1b06"
   },
   {
@@ -19575,7 +19575,7 @@
     }
    ],
    "path": "vendors/misumi/grr/l-gib",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:8dd93eeaeb6a936690100c5e852f08056491423bfe00260e3666f181e67c4e25"
   },
   {
@@ -19629,7 +19629,7 @@
     }
    ],
    "path": "vendors/misumi/grrf/l-gib",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:3ac61dabc2a6354024a196ffea1ccd2f2cb7674c6a62a8bc72b7af4dd08d4563"
   },
   {
@@ -19704,7 +19704,7 @@
     }
    ],
    "path": "vendors/misumi/idp/idler-pin",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:76a04183ec4de898d60b8702ce430350c2cc1093b621ce71121175354a3e9eb0"
   },
   {
@@ -19755,7 +19755,7 @@
     }
    ],
    "path": "vendors/misumi/jfma/flanged-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:5ab348f874721901ff9e25da87aee136c686213d1ec3d6119d5c31f4c97ed683"
   },
   {
@@ -19805,12 +19805,12 @@
     }
    ],
    "path": "vendors/misumi/jiglx/centering-tool",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:4a2328e8e7714bf6a0b398f958659c111c5396d3e1c03234809babad1c43447b"
   },
   {
    "id": "misumi.jpflat.locating-pin",
-   "name": "MISUMI flat head locating pins, press fit (JP, FP and their material forms)",
+   "name": "MISUMI large flat head locating pins (JP, FP and their material forms)",
    "version": "0.1.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
@@ -19826,7 +19826,6 @@
     "location pin",
     "rest pin",
     "flat head pin",
-    "press fit pin",
     "fixture"
    ],
    "prefixes": [
@@ -19894,8 +19893,8 @@
     }
    ],
    "path": "vendors/misumi/jpflat/locating-pin",
-   "level": "Checked",
-   "sources_hash": "sha256:d13dff9b5299f8c955bc17013cffcca63991d07bd85a013d43f9647d95af10a1"
+   "level": "Reviewed",
+   "sources_hash": "sha256:5e8626d4c978a71c051a8272e0313ab81ae7020091a6c705a4a7ccce4f022320"
   },
   {
    "id": "misumi.jpn.locating-pin",
@@ -20009,8 +20008,8 @@
     }
    ],
    "path": "vendors/misumi/jpn/locating-pin",
-   "level": "Checked",
-   "sources_hash": "sha256:96f67778003ca39797b411d30d545b33afe4cd9d23f790461b8ce4fba1daa84b"
+   "level": "Reviewed",
+   "sources_hash": "sha256:cfcc438bbf511273120b3f772e257fb86f198571db2d1b275caa002096dc8e7d"
   },
   {
    "id": "misumi.jzb.resin-bushing",
@@ -20084,7 +20083,7 @@
     }
    ],
    "path": "vendors/misumi/jzb/resin-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:c2681e094c91f8239e955a2618e8b364e0a06c7c25a5d43e044570568de3f637"
   },
   {
@@ -20134,7 +20133,7 @@
     }
    ],
    "path": "vendors/misumi/jzw/resin-washer",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:b35c1db70bd2df54a55a4efa6e02509404c5e41f14b094fa52c29d3b287e2a1f"
   },
   {
@@ -20206,7 +20205,7 @@
     }
    ],
    "path": "vendors/misumi/lbs/bushing-spacer",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:b789225b51d37678a430720844386caeef366803de7603f9aa9967102c70957e"
   },
   {
@@ -20260,7 +20259,7 @@
     }
    ],
    "path": "vendors/misumi/lcsr/flange-spacer",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:7cc74bdf534ac5ada7a045353a37534790b9880bd84adac0b6fe92cbee83971f"
   },
   {
@@ -20308,7 +20307,7 @@
     }
    ],
    "path": "vendors/misumi/lmst/fixing-plate",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:6cdfff14c7a866a32b1e0c6f0234b713733381c780686bd05bfed8dc5c56371d"
   },
   {
@@ -20575,8 +20574,8 @@
     }
    ],
    "path": "vendors/misumi/pxa/indexing-plunger",
-   "level": "Checked",
-   "sources_hash": "sha256:73aac358280a585e2aa050c9c4480f1d0fcd052c0613647b0046b266646df74c"
+   "level": "Reviewed",
+   "sources_hash": "sha256:320d7973efab8f6e514490cf860a8ce3d4d7bb31eef6cd617e051ebfa4ab8fee"
   },
   {
    "id": "misumi.rng.return-guide",
@@ -20628,7 +20627,7 @@
     }
    ],
    "path": "vendors/misumi/rng/return-guide",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:33ae2048bbd61e72b0bbb1a0d74cca07fc013b91e7c736d0f9e66a227d3c8cf9"
   },
   {
@@ -20750,7 +20749,7 @@
     }
    ],
    "path": "vendors/misumi/rolla/pipe-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:5c3d9f8b2ef8a6257540ee56cebcef6ce6db0c7e6d899afb386265cd8e888c5e"
   },
   {
@@ -20951,8 +20950,8 @@
     }
    ],
    "path": "vendors/misumi/rols/roller",
-   "level": "Checked",
-   "sources_hash": "sha256:dc79561003fba6db60641b2e778f31cc57dd4d22f1f19578cb1edbc478a0408b"
+   "level": "Reviewed",
+   "sources_hash": "sha256:dcd06ef357af5d2dd0343cc25e1684341a7afc19f2bafa1b887dcfd1268d9b0f"
   },
   {
    "id": "misumi.rolsn.tapped-roller",
@@ -21123,8 +21122,8 @@
     }
    ],
    "path": "vendors/misumi/rolsn/tapped-roller",
-   "level": "Checked",
-   "sources_hash": "sha256:2cf94d86e922bf42c78ddc4a557c9e7e1b8c06b76debbe902a27867d2c95b2cc"
+   "level": "Reviewed",
+   "sources_hash": "sha256:ce17709b933959fa0eba23e714c6266732467bbb2d9d7c7ff1e80babe2a240e9"
   },
   {
    "id": "misumi.ronus.set-screw-roller",
@@ -21258,7 +21257,7 @@
     }
    ],
    "path": "vendors/misumi/ronus/set-screw-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:85111feca027647342e059a52ab744aaf74fdbf92c3a202ae014b05eba0ee57a"
   },
   {
@@ -21592,8 +21591,8 @@
     }
    ],
    "path": "vendors/misumi/rorb/bearing-roller",
-   "level": "Checked",
-   "sources_hash": "sha256:49ee95e9fe2d4e48952ae47410853f8ea4c47541e21ed3b91362fc590091ff2a"
+   "level": "Reviewed",
+   "sources_hash": "sha256:759bdac612b057ccfac588c87f6ad3fd704a602d3520296a7e92eb0d700e110a"
   },
   {
    "id": "misumi.rorla.bearing-pipe-roller",
@@ -21816,7 +21815,7 @@
     }
    ],
    "path": "vendors/misumi/rorla/bearing-pipe-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:5900c0cedc70742863be271468d097e4b0420a9df3681d8f7745bdc73b7680ed"
   },
   {
@@ -21923,7 +21922,7 @@
     }
    ],
    "path": "vendors/misumi/rorpos/plastic-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:3c194569366ad0502bbbd3d064e53a2fad3d0a22dd72cc28afa0365e0b78b01d"
   },
   {
@@ -22001,7 +22000,7 @@
     }
    ],
    "path": "vendors/misumi/rorusp/bearing-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:aced096f6f91d82cc51367710714d9c134ef2e884f5071d5438298775dda60b1"
   },
   {
@@ -22080,7 +22079,7 @@
     }
    ],
    "path": "vendors/misumi/rousp/press-fit-roller",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:ecda65e64a1385d2e97060ef5aa43d9af61fb19066d7954a14246cda74f8249e"
   },
   {
@@ -22211,7 +22210,7 @@
   },
   {
    "id": "misumi.sbrk.sensor-bracket",
-   "name": "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS, DSG, DMS, DMSL)",
+   "name": "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS)",
    "version": "0.1.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
@@ -22242,12 +22241,9 @@
     "KDGMS",
     "DSS",
     "DMG",
-    "DMGFS",
-    "DSG",
-    "DMS",
-    "DMSL"
+    "DMGFS"
    ],
-   "valid_codes": 52,
+   "valid_codes": 44,
    "matches": [
     {
      "id": "sbrk-bracket",
@@ -22344,31 +22340,11 @@
       "DMG30",
       "DSS60-16"
      ]
-    },
-    {
-     "id": "sbrk-slit-disc",
-     "generator": "sbrk-slit-disc",
-     "pattern": "^(?P<type>DSG|DMSL|DMS)(?P<rest>[45]0-1[26])$",
-     "flags": "i",
-     "confidence": "exact",
-     "params": {
-      "part_type": "{type}",
-      "rest": "{rest}"
-     },
-     "examples": [
-      "DSG40-12",
-      "DMS50-16",
-      "DMSL50-16"
-     ],
-     "negative_examples": [
-      "DSG30-10",
-      "DMS40"
-     ]
     }
    ],
    "path": "vendors/misumi/sbrk/sensor-bracket",
-   "level": "Checked",
-   "sources_hash": "sha256:ad5a0b5564efb12a3fb116596a963d46dfe3e442a5470e7a96c9ffe80a022911"
+   "level": "Reviewed",
+   "sources_hash": "sha256:5e6a19e6f0f49be32de719e8ef1431448c43205102717992255c8a30d9b2d5fc"
   },
   {
    "id": "misumi.sdrch.small-idler",
@@ -22420,7 +22396,7 @@
     }
    ],
    "path": "vendors/misumi/sdrch/small-idler",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:df4b07d515d2e9c740e6e7e27ce118a973a058461f5594edcf4e9317f7b79d99"
   },
   {
@@ -22501,8 +22477,8 @@
     }
    ],
    "path": "vendors/misumi/sfmrps/tension-shaft",
-   "level": "Checked",
-   "sources_hash": "sha256:644cd4a9aacaaa87e5ee4c04bc489948ddd8936bef828e2404a90cac7f8b4c82"
+   "level": "Reviewed",
+   "sources_hash": "sha256:afeaae3e8e4060df4726311965c52e0386aa21c3091a3cbe7c319f350e76114b"
   },
   {
    "id": "misumi.sgcb.gib-cover",
@@ -22549,7 +22525,7 @@
     }
    ],
    "path": "vendors/misumi/sgcb/gib-cover",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:4670e665ad49f5be2c19096f4b5c6f865483cef3ad48fff2eee8130c16cf6104"
   },
   {
@@ -22603,7 +22579,7 @@
     }
    ],
    "path": "vendors/misumi/sgdt/steel-chain-guide",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:46ad2163d6ca68d82f6ae93ab55d6388a67ce869c93308d48432c886fdbb842f"
   },
   {
@@ -22656,7 +22632,7 @@
     }
    ],
    "path": "vendors/misumi/sgra/gib",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:eaff58871a1ccab6004d4f669fb184783ea1cabeff6f9cd42418ae822160d117"
   },
   {
@@ -22705,7 +22681,7 @@
     }
    ],
    "path": "vendors/misumi/sgrmz/gib",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:03794dffeb9ff9ee06df048704f88dcdbd2a02241c7cba08eea6b8c1d65e04df"
   },
   {
@@ -22884,7 +22860,7 @@
     }
    ],
    "path": "vendors/misumi/sjk/leveling-screw",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:264ee7e8db07b53eb9c07c40145b17c19810e0180f1b211a9c53271cb2ad9e8c"
   },
   {
@@ -22936,7 +22912,7 @@
     }
    ],
    "path": "vendors/misumi/sli/slide-block",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:e967e0ee14b8bc860821afb5a467dab3315f19095989026dfe7049e450bae266"
   },
   {
@@ -22993,7 +22969,7 @@
     }
    ],
    "path": "vendors/misumi/strl/slide-plate",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:6a56cec4a8dd72b70e698e0284833b84bbbc641933886f4a8151f4e03f19d330"
   },
   {
@@ -23043,7 +23019,7 @@
     }
    ],
    "path": "vendors/misumi/tbcf/configurable-rack",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:86e9e37935a4334f0c8a4162663c4dbf3df02f409b80fcfb3db654e2ddd34851"
   },
   {
@@ -23093,7 +23069,7 @@
     }
    ],
    "path": "vendors/misumi/tbck/overpressure-clamp",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:cfffa9b830040241e8e5f93e27c79d0d2d7c0c5db93fa33d4cff7237778f04fe"
   },
   {
@@ -23167,7 +23143,7 @@
     }
    ],
    "path": "vendors/misumi/tfzb/ptfe-bushing",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:e9e6d86f03956f8718ba67cbc4db6a2772ed3d384ee05b576da3944627b50e87"
   },
   {
@@ -23216,7 +23192,7 @@
     }
    ],
    "path": "vendors/misumi/utw/slide-plate",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:5b8fe7e29779720956b7589d9edcae6ae617bb532eb2681269ae8d64afcb2b48"
   },
   {
@@ -23377,7 +23353,7 @@
     }
    ],
    "path": "vendors/misumi/wgh/work-guide",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:2a6e12c5824a00708008ff15937b0c84c460bca25f03914ce725319f2fce2af4"
   },
   {
@@ -23429,7 +23405,7 @@
     }
    ],
    "path": "vendors/misumi/ws/idler-shaft",
-   "level": "Checked",
+   "level": "Reviewed",
    "sources_hash": "sha256:612e4883149f2017bb845e895c7116dbc5ea9d1256bb0d484575a74b8a235dce"
   }
  ]

@@ -44,41 +44,41 @@ Sources hash: `sha256:7cc74bdf534ac5ada7a045353a37534790b9880bd84adac0b6fe92cbee
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 550 of 550 dimension rows match, over 30 codes.
+   - SolidCraft 0.71.0: 580 of 580 dimension rows match, over 30 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `LCSR6-1` | - | 20/20 | `checks/0.71.0/LCSR6-1.txt` |
-   | `LCSS6-3` | - | 17/17 | `checks/0.71.0/LCSS6-3.txt` |
-   | `LCSC6-5` | - | 16/16 | `checks/0.71.0/LCSC6-5.txt` |
-   | `LCSR8-3` | - | 20/20 | `checks/0.71.0/LCSR8-3.txt` |
-   | `LCSS8-5` | - | 17/17 | `checks/0.71.0/LCSS8-5.txt` |
-   | `LCSC8-1` | - | 16/16 | `checks/0.71.0/LCSC8-1.txt` |
-   | `LCSR10-5` | - | 20/20 | `checks/0.71.0/LCSR10-5.txt` |
-   | `LCSS10-1` | - | 17/17 | `checks/0.71.0/LCSS10-1.txt` |
-   | `LCSC10-3` | - | 16/16 | `checks/0.71.0/LCSC10-3.txt` |
-   | `LCSR12-1` | - | 20/20 | `checks/0.71.0/LCSR12-1.txt` |
-   | `LCSS12-3` | - | 17/17 | `checks/0.71.0/LCSS12-3.txt` |
-   | `LCSC12-5` | - | 16/16 | `checks/0.71.0/LCSC12-5.txt` |
-   | `LCSR13-3` | - | 20/20 | `checks/0.71.0/LCSR13-3.txt` |
-   | `LCSS13-5` | - | 17/17 | `checks/0.71.0/LCSS13-5.txt` |
-   | `LCSC13-1` | - | 16/16 | `checks/0.71.0/LCSC13-1.txt` |
-   | `LCSR16-5` | - | 20/20 | `checks/0.71.0/LCSR16-5.txt` |
-   | `LCSS16-1` | - | 17/17 | `checks/0.71.0/LCSS16-1.txt` |
-   | `LCSC16-3` | - | 20/20 | `checks/0.71.0/LCSC16-3.txt` |
-   | `LCSR20-1` | - | 20/20 | `checks/0.71.0/LCSR20-1.txt` |
-   | `LCSS20-3` | - | 17/17 | `checks/0.71.0/LCSS20-3.txt` |
-   | `LCSC20-5` | - | 20/20 | `checks/0.71.0/LCSC20-5.txt` |
-   | `LCSR25-3` | - | 20/20 | `checks/0.71.0/LCSR25-3.txt` |
-   | `LCSS25-5` | - | 17/17 | `checks/0.71.0/LCSS25-5.txt` |
-   | `LCSC25-1` | - | 20/20 | `checks/0.71.0/LCSC25-1.txt` |
-   | `LCSR30-5` | - | 20/20 | `checks/0.71.0/LCSR30-5.txt` |
-   | `LCSS30-1` | - | 17/17 | `checks/0.71.0/LCSS30-1.txt` |
-   | `LCSC30-3` | - | 20/20 | `checks/0.71.0/LCSC30-3.txt` |
-   | `LCSR12-5` | - | 20/20 | `checks/0.71.0/LCSR12-5.txt` |
-   | `LCSC25-3` | - | 20/20 | `checks/0.71.0/LCSC25-3.txt` |
-   | `LCSS30-3` | - | 17/17 | `checks/0.71.0/LCSS30-3.txt` |
+   | `LCSR6-1` | - | 21/21 | `checks/0.71.0/LCSR6-1.txt` |
+   | `LCSS6-3` | - | 18/18 | `checks/0.71.0/LCSS6-3.txt` |
+   | `LCSC6-5` | - | 17/17 | `checks/0.71.0/LCSC6-5.txt` |
+   | `LCSR8-3` | - | 21/21 | `checks/0.71.0/LCSR8-3.txt` |
+   | `LCSS8-5` | - | 18/18 | `checks/0.71.0/LCSS8-5.txt` |
+   | `LCSC8-1` | - | 17/17 | `checks/0.71.0/LCSC8-1.txt` |
+   | `LCSR10-5` | - | 21/21 | `checks/0.71.0/LCSR10-5.txt` |
+   | `LCSS10-1` | - | 18/18 | `checks/0.71.0/LCSS10-1.txt` |
+   | `LCSC10-3` | - | 17/17 | `checks/0.71.0/LCSC10-3.txt` |
+   | `LCSR12-1` | - | 21/21 | `checks/0.71.0/LCSR12-1.txt` |
+   | `LCSS12-3` | - | 18/18 | `checks/0.71.0/LCSS12-3.txt` |
+   | `LCSC12-5` | - | 17/17 | `checks/0.71.0/LCSC12-5.txt` |
+   | `LCSR13-3` | - | 21/21 | `checks/0.71.0/LCSR13-3.txt` |
+   | `LCSS13-5` | - | 18/18 | `checks/0.71.0/LCSS13-5.txt` |
+   | `LCSC13-1` | - | 17/17 | `checks/0.71.0/LCSC13-1.txt` |
+   | `LCSR16-5` | - | 21/21 | `checks/0.71.0/LCSR16-5.txt` |
+   | `LCSS16-1` | - | 18/18 | `checks/0.71.0/LCSS16-1.txt` |
+   | `LCSC16-3` | - | 21/21 | `checks/0.71.0/LCSC16-3.txt` |
+   | `LCSR20-1` | - | 21/21 | `checks/0.71.0/LCSR20-1.txt` |
+   | `LCSS20-3` | - | 18/18 | `checks/0.71.0/LCSS20-3.txt` |
+   | `LCSC20-5` | - | 21/21 | `checks/0.71.0/LCSC20-5.txt` |
+   | `LCSR25-3` | - | 21/21 | `checks/0.71.0/LCSR25-3.txt` |
+   | `LCSS25-5` | - | 18/18 | `checks/0.71.0/LCSS25-5.txt` |
+   | `LCSC25-1` | - | 21/21 | `checks/0.71.0/LCSC25-1.txt` |
+   | `LCSR30-5` | - | 21/21 | `checks/0.71.0/LCSR30-5.txt` |
+   | `LCSS30-1` | - | 18/18 | `checks/0.71.0/LCSS30-1.txt` |
+   | `LCSC30-3` | - | 21/21 | `checks/0.71.0/LCSC30-3.txt` |
+   | `LCSR12-5` | - | 21/21 | `checks/0.71.0/LCSR12-5.txt` |
+   | `LCSC25-3` | - | 21/21 | `checks/0.71.0/LCSC25-3.txt` |
+   | `LCSS30-3` | - | 18/18 | `checks/0.71.0/LCSS30-3.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 

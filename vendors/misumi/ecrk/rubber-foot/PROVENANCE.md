@@ -43,25 +43,25 @@ Sources hash: `sha256:e2ad0e837f138e4830975d923f3517c2cc46eb5fbe339bc71f3059f23c
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 139 of 139 dimension rows match, over 14 codes.
+   - SolidCraft 0.71.0: 153 of 153 dimension rows match, over 14 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `ECRKC15` | - | 10/10 | `checks/0.71.0/ECRKC15.txt` |
-   | `ECRKC20` | - | 10/10 | `checks/0.71.0/ECRKC20.txt` |
-   | `ECRKC30` | - | 10/10 | `checks/0.71.0/ECRKC30.txt` |
-   | `ECRKC3225` | - | 10/10 | `checks/0.71.0/ECRKC3225.txt` |
-   | `ECRKC3520` | - | 10/10 | `checks/0.71.0/ECRKC3520.txt` |
-   | `ECRK10` | - | 9/9 | `checks/0.71.0/ECRK10.txt` |
-   | `ECRK15` | - | 10/10 | `checks/0.71.0/ECRK15.txt` |
-   | `ECRK16` | - | 10/10 | `checks/0.71.0/ECRK16.txt` |
-   | `ECRK18` | - | 10/10 | `checks/0.71.0/ECRK18.txt` |
-   | `ECRK20` | - | 10/10 | `checks/0.71.0/ECRK20.txt` |
-   | `ECRK24` | - | 10/10 | `checks/0.71.0/ECRK24.txt` |
-   | `ECRK26` | - | 10/10 | `checks/0.71.0/ECRK26.txt` |
-   | `ECRK30` | - | 10/10 | `checks/0.71.0/ECRK30.txt` |
-   | `ECRK3225` | - | 10/10 | `checks/0.71.0/ECRK3225.txt` |
+   | `ECRKC15` | - | 11/11 | `checks/0.71.0/ECRKC15.txt` |
+   | `ECRKC20` | - | 11/11 | `checks/0.71.0/ECRKC20.txt` |
+   | `ECRKC30` | - | 11/11 | `checks/0.71.0/ECRKC30.txt` |
+   | `ECRKC3225` | - | 11/11 | `checks/0.71.0/ECRKC3225.txt` |
+   | `ECRKC3520` | - | 11/11 | `checks/0.71.0/ECRKC3520.txt` |
+   | `ECRK10` | - | 10/10 | `checks/0.71.0/ECRK10.txt` |
+   | `ECRK15` | - | 11/11 | `checks/0.71.0/ECRK15.txt` |
+   | `ECRK16` | - | 11/11 | `checks/0.71.0/ECRK16.txt` |
+   | `ECRK18` | - | 11/11 | `checks/0.71.0/ECRK18.txt` |
+   | `ECRK20` | - | 11/11 | `checks/0.71.0/ECRK20.txt` |
+   | `ECRK24` | - | 11/11 | `checks/0.71.0/ECRK24.txt` |
+   | `ECRK26` | - | 11/11 | `checks/0.71.0/ECRK26.txt` |
+   | `ECRK30` | - | 11/11 | `checks/0.71.0/ECRK30.txt` |
+   | `ECRK3225` | - | 11/11 | `checks/0.71.0/ECRK3225.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 

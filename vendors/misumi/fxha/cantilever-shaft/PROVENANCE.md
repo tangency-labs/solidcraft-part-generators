@@ -52,69 +52,69 @@ Sources hash: `sha256:0f459e1c3c1dee224faca652d404e5d79fed09cb7d8bcbe3725e9e9930
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1527 of 1527 dimension rows match, over 58 codes.
+   - SolidCraft 0.71.0: 1585 of 1585 dimension rows match, over 58 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `FXHA6-20-F30` | - | 23/23 | `checks/0.71.0/FXHA6-20-F30.txt` |
-   | `PFXHA6A-60-F5-YKC` | - | 23/23 | `checks/0.71.0/PFXHA6A-60-F5-YKC.txt` |
-   | `SFXHA8-2-F100-WSC` | - | 26/26 | `checks/0.71.0/SFXHA8-2-F100-WSC.txt` |
-   | `FXHA8A-17-F40` | - | 23/23 | `checks/0.71.0/FXHA8A-17-F40.txt` |
-   | `PFXHA10-16-F25-YKC-WSC` | - | 26/26 | `checks/0.71.0/PFXHA10-16-F25-YKC-WSC.txt` |
-   | `SFXHA10A-30-F35-WSC-APC` | - | 28/28 | `checks/0.71.0/SFXHA10A-30-F35-WSC-APC.txt` |
-   | `FXHA12-20-F30` | - | 23/23 | `checks/0.71.0/FXHA12-20-F30.txt` |
-   | `PFXHA13-60-F10` | - | 23/23 | `checks/0.71.0/PFXHA13-60-F10.txt` |
-   | `SFXHA15-2-F150-YKC` | - | 22/22 | `checks/0.71.0/SFXHA15-2-F150-YKC.txt` |
-   | `FXHA16-17-F40-WSC` | - | 27/27 | `checks/0.71.0/FXHA16-17-F40-WSC.txt` |
-   | `PFXHA17-16-F25-APC` | - | 23/23 | `checks/0.71.0/PFXHA17-16-F25-APC.txt` |
-   | `SFXHA18-30-F35-YKC-WSC` | - | 27/27 | `checks/0.71.0/SFXHA18-30-F35-YKC-WSC.txt` |
-   | `FXHA20-20-F30-WSC-APC` | - | 28/28 | `checks/0.71.0/FXHA20-20-F30-WSC-APC.txt` |
-   | `PFXHA20A-75-F10` | - | 23/23 | `checks/0.71.0/PFXHA20A-75-F10.txt` |
-   | `SFXHA22-4-F150` | - | 22/22 | `checks/0.71.0/SFXHA22-4-F150.txt` |
-   | `FXHA22A-17-F40-YKC` | - | 23/23 | `checks/0.71.0/FXHA22A-17-F40-YKC.txt` |
-   | `PFXHA25-16-F25-WSC` | - | 26/26 | `checks/0.71.0/PFXHA25-16-F25-WSC.txt` |
-   | `SFXHA25A-30-F35-APC` | - | 24/24 | `checks/0.71.0/SFXHA25A-30-F35-APC.txt` |
-   | `FXHA30-20-F30-YKC-WSC` | - | 27/27 | `checks/0.71.0/FXHA30-20-F30-YKC-WSC.txt` |
-   | `PFXHA30A-75-F10-WSC-APC` | - | 28/28 | `checks/0.71.0/PFXHA30A-75-F10-WSC-APC.txt` |
-   | `SFXJA6-7-F100` | - | 23/23 | `checks/0.71.0/SFXJA6-7-F100.txt` |
-   | `FXJA6A-17-F40` | - | 23/23 | `checks/0.71.0/FXJA6A-17-F40.txt` |
-   | `PFXJA8-16-F25-YKC` | - | 23/23 | `checks/0.71.0/PFXJA8-16-F25-YKC.txt` |
-   | `SFXJA8A-30-F35-WSC` | - | 27/27 | `checks/0.71.0/SFXJA8A-30-F35-WSC.txt` |
-   | `FXJA10-20-F30-APC` | - | 24/24 | `checks/0.71.0/FXJA10-20-F30-APC.txt` |
-   | `PFXJA10A-60-F5-YKC-WSC` | - | 28/28 | `checks/0.71.0/PFXJA10A-60-F5-YKC-WSC.txt` |
-   | `SFXJA12-7-F100-WSC-APC` | - | 28/28 | `checks/0.71.0/SFXJA12-7-F100-WSC-APC.txt` |
-   | `FXJA13-17-F40` | - | 24/24 | `checks/0.71.0/FXJA13-17-F40.txt` |
-   | `PFXJA15-16-F25` | - | 23/23 | `checks/0.71.0/PFXJA15-16-F25.txt` |
-   | `SFXJA16-30-F35-YKC` | - | 24/24 | `checks/0.71.0/SFXJA16-30-F35-YKC.txt` |
-   | `FXJA17-20-F30-WSC` | - | 27/27 | `checks/0.71.0/FXJA17-20-F30-WSC.txt` |
-   | `PFXJA18-60-F10-APC` | - | 24/24 | `checks/0.71.0/PFXJA18-60-F10-APC.txt` |
-   | `SFXJA20-7-F100-YKC-WSC` | - | 27/27 | `checks/0.71.0/SFXJA20-7-F100-YKC-WSC.txt` |
-   | `FXJA20A-17-F40-WSC` | - | 27/27 | `checks/0.71.0/FXJA20A-17-F40-WSC.txt` |
-   | `PFXJA22-16-F25` | - | 23/23 | `checks/0.71.0/PFXJA22-16-F25.txt` |
-   | `SFXJA22A-30-F35` | - | 23/23 | `checks/0.71.0/SFXJA22A-30-F35.txt` |
-   | `FXJA25-20-F30-YKC` | - | 24/24 | `checks/0.71.0/FXJA25-20-F30-YKC.txt` |
-   | `PFXJA25A-75-F10-WSC` | - | 28/28 | `checks/0.71.0/PFXJA25A-75-F10-WSC.txt` |
-   | `SFXJA30-7-F100-APC` | - | 24/24 | `checks/0.71.0/SFXJA30-7-F100-APC.txt` |
-   | `FXJA30A-17-F40-YKC-WSC` | - | 28/28 | `checks/0.71.0/FXJA30A-17-F40-YKC-WSC.txt` |
-   | `LXHA6-16-F25-APC` | - | 31/31 | `checks/0.71.0/LXHA6-16-F25-APC.txt` |
-   | `PLXHA8-30-F35` | - | 30/30 | `checks/0.71.0/PLXHA8-30-F35.txt` |
-   | `LXHA10-20-F30` | - | 30/30 | `checks/0.71.0/LXHA10-20-F30.txt` |
-   | `PLXHA12-60-F10-YKC` | - | 30/30 | `checks/0.71.0/PLXHA12-60-F10-YKC.txt` |
-   | `LXHA13-2-F150` | - | 30/30 | `checks/0.71.0/LXHA13-2-F150.txt` |
-   | `PLXHA15-17-F40-APC` | - | 31/31 | `checks/0.71.0/PLXHA15-17-F40-APC.txt` |
-   | `LXHA16-16-F25-YKC` | - | 30/30 | `checks/0.71.0/LXHA16-16-F25-YKC.txt` |
-   | `PLXHA17-30-F35-APC` | - | 31/31 | `checks/0.71.0/PLXHA17-30-F35-APC.txt` |
-   | `LXHA18-20-F30` | - | 30/30 | `checks/0.71.0/LXHA18-20-F30.txt` |
-   | `PLXHA20-75-F10` | - | 30/30 | `checks/0.71.0/PLXHA20-75-F10.txt` |
-   | `LXHA22-4-F150-YKC` | - | 30/30 | `checks/0.71.0/LXHA22-4-F150-YKC.txt` |
-   | `PLXHA25-17-F40` | - | 30/30 | `checks/0.71.0/PLXHA25-17-F40.txt` |
-   | `LXHA25A-16-F25-APC` | - | 31/31 | `checks/0.71.0/LXHA25A-16-F25-APC.txt` |
-   | `PLXHA30-30-F35-YKC` | - | 30/30 | `checks/0.71.0/PLXHA30-30-F35-YKC.txt` |
-   | `LXHA30A-20-F30-APC` | - | 31/31 | `checks/0.71.0/LXHA30A-20-F30-APC.txt` |
-   | `FXHA12-5-F15` | - | 22/22 | `checks/0.71.0/FXHA12-5-F15.txt` |
-   | `PLXHA10-20-F35` | - | 30/30 | `checks/0.71.0/PLXHA10-20-F35.txt` |
-   | `FXHA15-20-F22-APC` | - | 23/23 | `checks/0.71.0/FXHA15-20-F22-APC.txt` |
+   | `FXHA6-20-F30` | - | 24/24 | `checks/0.71.0/FXHA6-20-F30.txt` |
+   | `PFXHA6A-60-F5-YKC` | - | 24/24 | `checks/0.71.0/PFXHA6A-60-F5-YKC.txt` |
+   | `SFXHA8-2-F100-WSC` | - | 27/27 | `checks/0.71.0/SFXHA8-2-F100-WSC.txt` |
+   | `FXHA8A-17-F40` | - | 24/24 | `checks/0.71.0/FXHA8A-17-F40.txt` |
+   | `PFXHA10-16-F25-YKC-WSC` | - | 27/27 | `checks/0.71.0/PFXHA10-16-F25-YKC-WSC.txt` |
+   | `SFXHA10A-30-F35-WSC-APC` | - | 29/29 | `checks/0.71.0/SFXHA10A-30-F35-WSC-APC.txt` |
+   | `FXHA12-20-F30` | - | 24/24 | `checks/0.71.0/FXHA12-20-F30.txt` |
+   | `PFXHA13-60-F10` | - | 24/24 | `checks/0.71.0/PFXHA13-60-F10.txt` |
+   | `SFXHA15-2-F150-YKC` | - | 23/23 | `checks/0.71.0/SFXHA15-2-F150-YKC.txt` |
+   | `FXHA16-17-F40-WSC` | - | 28/28 | `checks/0.71.0/FXHA16-17-F40-WSC.txt` |
+   | `PFXHA17-16-F25-APC` | - | 24/24 | `checks/0.71.0/PFXHA17-16-F25-APC.txt` |
+   | `SFXHA18-30-F35-YKC-WSC` | - | 28/28 | `checks/0.71.0/SFXHA18-30-F35-YKC-WSC.txt` |
+   | `FXHA20-20-F30-WSC-APC` | - | 29/29 | `checks/0.71.0/FXHA20-20-F30-WSC-APC.txt` |
+   | `PFXHA20A-75-F10` | - | 24/24 | `checks/0.71.0/PFXHA20A-75-F10.txt` |
+   | `SFXHA22-4-F150` | - | 23/23 | `checks/0.71.0/SFXHA22-4-F150.txt` |
+   | `FXHA22A-17-F40-YKC` | - | 24/24 | `checks/0.71.0/FXHA22A-17-F40-YKC.txt` |
+   | `PFXHA25-16-F25-WSC` | - | 27/27 | `checks/0.71.0/PFXHA25-16-F25-WSC.txt` |
+   | `SFXHA25A-30-F35-APC` | - | 25/25 | `checks/0.71.0/SFXHA25A-30-F35-APC.txt` |
+   | `FXHA30-20-F30-YKC-WSC` | - | 28/28 | `checks/0.71.0/FXHA30-20-F30-YKC-WSC.txt` |
+   | `PFXHA30A-75-F10-WSC-APC` | - | 29/29 | `checks/0.71.0/PFXHA30A-75-F10-WSC-APC.txt` |
+   | `SFXJA6-7-F100` | - | 24/24 | `checks/0.71.0/SFXJA6-7-F100.txt` |
+   | `FXJA6A-17-F40` | - | 24/24 | `checks/0.71.0/FXJA6A-17-F40.txt` |
+   | `PFXJA8-16-F25-YKC` | - | 24/24 | `checks/0.71.0/PFXJA8-16-F25-YKC.txt` |
+   | `SFXJA8A-30-F35-WSC` | - | 28/28 | `checks/0.71.0/SFXJA8A-30-F35-WSC.txt` |
+   | `FXJA10-20-F30-APC` | - | 25/25 | `checks/0.71.0/FXJA10-20-F30-APC.txt` |
+   | `PFXJA10A-60-F5-YKC-WSC` | - | 29/29 | `checks/0.71.0/PFXJA10A-60-F5-YKC-WSC.txt` |
+   | `SFXJA12-7-F100-WSC-APC` | - | 29/29 | `checks/0.71.0/SFXJA12-7-F100-WSC-APC.txt` |
+   | `FXJA13-17-F40` | - | 25/25 | `checks/0.71.0/FXJA13-17-F40.txt` |
+   | `PFXJA15-16-F25` | - | 24/24 | `checks/0.71.0/PFXJA15-16-F25.txt` |
+   | `SFXJA16-30-F35-YKC` | - | 25/25 | `checks/0.71.0/SFXJA16-30-F35-YKC.txt` |
+   | `FXJA17-20-F30-WSC` | - | 28/28 | `checks/0.71.0/FXJA17-20-F30-WSC.txt` |
+   | `PFXJA18-60-F10-APC` | - | 25/25 | `checks/0.71.0/PFXJA18-60-F10-APC.txt` |
+   | `SFXJA20-7-F100-YKC-WSC` | - | 28/28 | `checks/0.71.0/SFXJA20-7-F100-YKC-WSC.txt` |
+   | `FXJA20A-17-F40-WSC` | - | 28/28 | `checks/0.71.0/FXJA20A-17-F40-WSC.txt` |
+   | `PFXJA22-16-F25` | - | 24/24 | `checks/0.71.0/PFXJA22-16-F25.txt` |
+   | `SFXJA22A-30-F35` | - | 24/24 | `checks/0.71.0/SFXJA22A-30-F35.txt` |
+   | `FXJA25-20-F30-YKC` | - | 25/25 | `checks/0.71.0/FXJA25-20-F30-YKC.txt` |
+   | `PFXJA25A-75-F10-WSC` | - | 29/29 | `checks/0.71.0/PFXJA25A-75-F10-WSC.txt` |
+   | `SFXJA30-7-F100-APC` | - | 25/25 | `checks/0.71.0/SFXJA30-7-F100-APC.txt` |
+   | `FXJA30A-17-F40-YKC-WSC` | - | 29/29 | `checks/0.71.0/FXJA30A-17-F40-YKC-WSC.txt` |
+   | `LXHA6-16-F25-APC` | - | 32/32 | `checks/0.71.0/LXHA6-16-F25-APC.txt` |
+   | `PLXHA8-30-F35` | - | 31/31 | `checks/0.71.0/PLXHA8-30-F35.txt` |
+   | `LXHA10-20-F30` | - | 31/31 | `checks/0.71.0/LXHA10-20-F30.txt` |
+   | `PLXHA12-60-F10-YKC` | - | 31/31 | `checks/0.71.0/PLXHA12-60-F10-YKC.txt` |
+   | `LXHA13-2-F150` | - | 31/31 | `checks/0.71.0/LXHA13-2-F150.txt` |
+   | `PLXHA15-17-F40-APC` | - | 32/32 | `checks/0.71.0/PLXHA15-17-F40-APC.txt` |
+   | `LXHA16-16-F25-YKC` | - | 31/31 | `checks/0.71.0/LXHA16-16-F25-YKC.txt` |
+   | `PLXHA17-30-F35-APC` | - | 32/32 | `checks/0.71.0/PLXHA17-30-F35-APC.txt` |
+   | `LXHA18-20-F30` | - | 31/31 | `checks/0.71.0/LXHA18-20-F30.txt` |
+   | `PLXHA20-75-F10` | - | 31/31 | `checks/0.71.0/PLXHA20-75-F10.txt` |
+   | `LXHA22-4-F150-YKC` | - | 31/31 | `checks/0.71.0/LXHA22-4-F150-YKC.txt` |
+   | `PLXHA25-17-F40` | - | 31/31 | `checks/0.71.0/PLXHA25-17-F40.txt` |
+   | `LXHA25A-16-F25-APC` | - | 32/32 | `checks/0.71.0/LXHA25A-16-F25-APC.txt` |
+   | `PLXHA30-30-F35-YKC` | - | 31/31 | `checks/0.71.0/PLXHA30-30-F35-YKC.txt` |
+   | `LXHA30A-20-F30-APC` | - | 32/32 | `checks/0.71.0/LXHA30A-20-F30-APC.txt` |
+   | `FXHA12-5-F15` | - | 23/23 | `checks/0.71.0/FXHA12-5-F15.txt` |
+   | `PLXHA10-20-F35` | - | 31/31 | `checks/0.71.0/PLXHA10-20-F35.txt` |
+   | `FXHA15-20-F22-APC` | - | 24/24 | `checks/0.71.0/FXHA15-20-F22-APC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 21.
 
