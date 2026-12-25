@@ -238,6 +238,11 @@ fn summary(number, tolerance) {
     desc += tolerance + " mm. The edge chamfers C0.2 to 0.5 are not drawn. ";
     desc + "https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
+fn sizes_of(form, typ, tail, v) {
+    if form == "fixed" { return #{ part_type: typ, rest: tail, t: parse_float(v[1]) }; }
+    if form != "conf" { return #{ part_type: typ, rest: tail, h: parse_float(v[1]), t: parse_float(v[2]) }; }
+    #{ part_type: typ, rest: tail, d: parse_float(v[0]), v: parse_float(v[1]), p: parse_float(v[2]), h: parse_float(v[3]), t: parse_float(v[4]) }
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
     let rest = separated(fields.rest.to_string().to_upper());
@@ -249,14 +254,8 @@ fn resolve(fields) {
     let form = form_of(typ);
     let v = code.v;
     let row = "configurable";
-    let params = #{ part_type: typ, rest: tail };
-    if form == "conf" {
-        params = #{ part_type: typ, rest: tail, d: parse_float(v[0]), v: parse_float(v[1]), p: parse_float(v[2]), h: parse_float(v[3]), t: parse_float(v[4]) };
-    } else {
-        row = shown(parse_float(v[0]));
-        if form == "fixed" { params = #{ part_type: typ, rest: tail, t: parse_float(v[1]) }; }
-        else { params = #{ part_type: typ, rest: tail, h: parse_float(v[1]), t: parse_float(v[2]) }; }
-    }
+    if form != "conf" { row = shown(parse_float(v[0])); }
+    let params = sizes_of(form, typ, tail, v);
     let tolerance = "+-0.1";
     if cell("types", typ, "grade") == "precision" || code.alt == "TKC" { tolerance = "+-0.01"; }
     let number = typ + tail;
