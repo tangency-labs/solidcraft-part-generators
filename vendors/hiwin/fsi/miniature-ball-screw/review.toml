@@ -1,0 +1,61 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:b3dc5acf26ab07ce503742eea11898df4b31757c5be9bab430054713b5d8a5a8"
+method = "Rendered the pages 39 and 88 to 97 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the code tables and the Ballscrew Data with the text of the pages by script, looked up every number of the screw and nut tables on its page, and compared the features and their numbers by eye on all ten pages. Read the recipe rows against the data by eye. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.88-97, one page per model: diameter, lead and circuits of the ten models agree with the title and the Ballscrew Data."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "pp.88-97 read page by page: the thread end is on the left. From the left: journal with the fine thread, bearing seat, collar with two flats and a chamfer, neck, ball thread. Every size of data/screw.csv stands on its page at that feature. The collar chamfer of p.97 is 0.5 mm along the axis at 30 degrees to the axis."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "pp.89-97: a journal with a ring groove on the right. p.88 has no right journal but a tapped center hole M2.5x0.45, 5 deep, in the right end face. No shoulder chamfer is printed on pp.92-95, and none is in the data."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "pp.88-97: the flange is on the left end of the nut. Barrel, length, flange diameter, thickness, width over the flats, bolt holes and circle agree on every page. The flats are left and right in the D-D view; the recipe has them on +Y and -Y. No oil hole and no counterbore is drawn."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "D-D view: 4 through holes, 30 degrees to each side of the vertical axis, above and below, on all ten pages."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "pp.88-97 code tables: 43 of 43 codes agree in stroke, L1, L2 and L3 by script. The differences of L2 and L1 and the sums to L3 agree with the drawings. 14-2T3 prints stroke 250 beside L1 335; the generator says so."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.88 prints M2.5x0.45 and no bore: the thread less its printed pitch, 2.05 mm."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.39 figure read by eye: start and direction, diameter, lead, turns, nut type, thread length, total length, accuracy. The 43 printed codes are accepted, all with 0.008, the only accuracy printed on pp.88-97; each letter of data/marks.csv has the meaning printed on p.39."
+
+[[holes]]
+codes = '1?R6-1\.0T3-FSI-.*'
+holes = 6
+source = "S1"
+page = "88"
+note = "D-D view: 4 through bolt holes; the bore of the nut, on the shaft; and the tapped center hole in the right end of the shaft."
+
+[[holes]]
+codes = '1?R(8|10|12|14)-[0-9.]+T3-FSI-.*'
+holes = 5
+source = "S1"
+page = "89-97"
+note = "D-D view: 4 through bolt holes; and the bore of the nut, on the shaft. No hole is drawn in the ends of the shaft."
