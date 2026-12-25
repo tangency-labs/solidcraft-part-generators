@@ -39,7 +39,7 @@ def expected(part):
         inner += [(f"d bore, {face}", x + side * r, v["d"], ""), (f"r1,2 corner of the bore, {face}", x, v["d"] + 2 * r, ""), (f"F raceway of the inner ring, {face}", x, v["F"], "")]
         edge = x + side * start
         outer += [(f"D outside, {face}", edge + side * r, v["D"], ""), (f"r1,2 outside corner, {face}", edge, v["D"] - 2 * r, ""),
-                  (f"F raceway of the needle set, {face}", edge, v["F"], "")]
+                  (f"inside of the ring, {face}", edge, v["F"], "the page draws a flange, the cage or a seal here and prints no size")]
     return {"Inner ring": inner, "Outer ring with needle set": outer}
 
 

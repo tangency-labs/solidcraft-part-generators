@@ -33,6 +33,7 @@ suffix = { choices = ["2RS"] }
 not_guaranteed = [
   "The outer ring, its flanges, the needle rollers, the cage and the seals are one solid ring from the raceway F to the outside D, as appearance: the page prints no size inside the outer ring. The bearing does not turn.",
   "The page draws rounded corners and prints the smallest chamfer r. The corners are drawn as straight 45 degree chamfers of exactly that size; the real corner is rounded and may be larger.",
+  "The tapered ends that the page draws at the raceway of the inner ring have no printed size and are not modeled.",
   "The lubrication groove and holes that the page draws in the rings have no printed size and are not modeled.",
   "Sealed bearings (.2RS): the outer ring has the printed width C and is drawn in the middle of the wider inner ring. The table prints a dash for C of the open bearings; their two rings are drawn equally wide, as the page shows them.",
   "The axial displacement s, by which the inner ring may shift, is printed and stored, not modeled.",
