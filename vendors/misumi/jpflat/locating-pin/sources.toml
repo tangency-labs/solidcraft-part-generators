@@ -7,7 +7,7 @@ clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from anot
 [[source]]
 id = "S1"
 sha256 = "271bd0d923feef8f6f9bf0b2f15c15e5c1e9da5e69ce7ad0045f207b3857ac5b"
-catalogue = "MISUMI FA catalog 2019 US: Locating Pins (Large Flat Head), press fit (added specifications printed in red)"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins (Large Flat Head) (added specifications printed in red)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1586_002.pdf"
 pages = "1586 (left page of the PDF) and 1587 (right page). The files without a suffix and with _001 are older."
 
