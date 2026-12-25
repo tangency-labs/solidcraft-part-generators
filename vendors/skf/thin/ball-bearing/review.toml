@@ -42,8 +42,14 @@ verdict = "agree"
 note = "The page prints no size of the shields and seals. Named as appearance in not_guaranteed; a GAP row, never a passed one."
 
 [[holes]]
-codes = '(?:618|619).+'
+codes = '(?!6181[567](?:-|$))(?:618|619).+'
 holes = 3
 source = "S1"
 page = "260"
 note = "bore of the inner ring, bore of the outer ring (the other rings stand in it) and the bore of the cage ring between them; the ball pockets of the cage cannot be counted, their number is not printed"
+
+[[holes]]
+codes = '6181[567](?:-.+)?'
+uncounted = "the page shows 3 bores: inner ring, outer ring and cage; SolidCraft 0.57 lists all three, but the hole list of 0.71 leaves out the bore of the outer ring; the rows that measure it: 'Outer ring: D2 bore of the ring, at x = 0'; 'Outer ring: D2 bore of the ring, at x = B'"
+source = "S1"
+page = "260"
