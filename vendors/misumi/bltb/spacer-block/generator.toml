@@ -34,7 +34,7 @@ b = { min = 10, max = 80 }
 not_guaranteed = [
   "The drill beyond the printed thread depth M x 2 has no printed size and is not modeled: a blind bore ends flat at the thread depth, the real one is deeper and has a point. The note that the tap pilots go through for B up to M x 6 is followed; with NC the page says nothing about them, so the bore ends at the thread depth, except where M x 2 reaches the other face (No. 8 with B 15 or 16).",
   "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse; the page prints M and no pitch.",
-  "NC leaves out the taps of one side. The model keeps those of the upper end face, as the figure of the alteration draws it; the block can be turned over.",
+  "NC leaves out the taps of one side. The model keeps those of the upper end face, as the figure of the alteration draws it; the block can be turned over. The page's note that the taps go through for B up to M x 4 makes no exception for NC; the figure draws them blind, and the model follows the figure.",
   "B is printed with +-0.05 mm and is drawn at its nominal value. A, T, X and the holes have no printed tolerance.",
   "Edges are drawn sharp, as on the page. The parallelism of 0.02, surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
 ]
