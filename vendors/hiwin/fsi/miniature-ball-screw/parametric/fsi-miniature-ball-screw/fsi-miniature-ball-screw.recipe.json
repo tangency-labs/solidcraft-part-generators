@@ -175,7 +175,7 @@
 {"command": "timeline.suppress", "params": {"feature": "CenterHole", "suppressed": false}},
 {"command": "solid.thread", "params": {"faces": [{"body": "Screw", "point": [11.1, 3.0, 0]}], "single_face_selection": true, "designation": "M6x0.75", "extent": "length", "length": "fine_face", "from": [-1000, 3.0, 0], "name": "FineM6"}},
 {"command": "timeline.suppress", "params": {"feature": "FineM6", "suppressed": true}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Screw", "point": [102.6, 1.025, 0]}], "single_face_selection": true, "designation": "M2.5x0.45", "extent": "length", "length": "center_l", "from": [2000, 1.025, 0], "name": "CenterThread"}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Screw", "point": [102.6, 1.025, 0]}], "single_face_selection": true, "designation": "M2.5", "extent": "length", "length": "center_l", "from": [2000, 1.025, 0], "name": "CenterThread"}},
 {"command": "timeline.suppress", "params": {"feature": "CenterThread", "suppressed": true}},
 {"command": "parameters.change", "params": {"name": "length", "expression": "168"}},
 {"command": "parameters.change", "params": {"name": "flange_d", "expression": "29"}},
