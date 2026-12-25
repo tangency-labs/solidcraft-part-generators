@@ -1,0 +1,33 @@
+== IPMA8-P20.0-L10.0-B10.0
+PASS      one closed body                                 spec         1  got          1           [S1 2019 US p.1634]
+PASS      from X                                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1634]
+PASS      to X                                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      from Y                                          spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      to Y                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      from Z                                          spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      to Z                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      circular edges of the outline                   spec         6  got          6           [S1 2019 US p.1634]
+PASS      left end, inner circle of the chamfer: x        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1634]
+PASS      left end, inner circle of the chamfer: radius   spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1634]
+PASS      left end, outer circle of the chamfer: x        spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.1634]
+PASS      left end, outer circle of the chamfer: radius   spec         4  got     4.0000  +-0.005  [S1 2019 US p.1634]
+PASS      shank at the head: x                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      shank at the head: radius                       spec         4  got     4.0000  +-0.005  [S1 2019 US p.1634]
+PASS      underside of the head, outer edge: x            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      underside of the head, outer edge: radius       spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      right end, outer circle of the chamfer: x       spec      19.8  got    19.8000  +-0.005  [S1 2019 US p.1634]
+PASS      right end, outer circle of the chamfer: radius  spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      right end, inner circle of the chamfer: x       spec        20  got    20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      right end, inner circle of the chamfer: radius  spec       9.8  got     9.8000  +-0.005  [S1 2019 US p.1634]
+PASS      L shank end to the underside of the head        spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      B underside of the head to its outer face       spec        10  got    10.0000  +-0.005  [S1 2019 US p.1634]
+PASS      D shank diameter                                spec         8  got     8.0000  +-0.005  [S1 2019 US p.1634] nominal; the printed m6 limits lie above it
+PASS      P head diameter                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.1634] nominal; the printed g6 limits lie below it
+PASS      C0.5 on the left end                            spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.1634]
+PASS      C0.2 on the right end                           spec       0.2  got     0.2000  +-0.005  [S1 2019 US p.1634]
+PASS      threads                                         spec         0  got          0           [S1 2019 US p.1634]
+PASS      volume from the printed letters                 spec      3640  got  3639.9885  +-0.0727998 [S1 2019 US p.1634] mm3; a tapped bore with its measured radius
+GAP       relief groove under the head and center holes   spec not checked  got          -           [S1 2019 US p.1634] drawn without a size, not modeled
+GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.1634] stated on the page, not geometry
+GAP       number of holes, counted on the page            spec         0  got          -           [S1 p.1634] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

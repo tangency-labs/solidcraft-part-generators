@@ -279,6 +279,21 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI oil free slide plates, 5 mm (UTW)](vendors/misumi/utw/slide-plate/) | misumi.utw.slide-plate | 0.1.0 | Checked | 19 | UTW |
 | [MISUMI work guides (straight WGH, L-shaped WGL, height adjusting WGDL, pedestal WGD)](vendors/misumi/wgh/work-guide/) | misumi.wgh.work-guide | 0.1.0 | Checked | 50 | WGDLJ, WGDLN, WGDLNE, WGLBC, WGLMC, … |
 | [MISUMI idler shafts (WS)](vendors/misumi/ws/idler-shaft/) | misumi.ws.idler-shaft | 0.1.0 | Checked | 6 | WS |
+| [MISUMI slotted shims (ACH6 series), 110 x 110 mm](vendors/misumi/ach6/slotted-shim/) | misumi.ach6.slotted-shim | 0.1.0 | Reviewed | 4 | ACH |
+| [MISUMI L wide blocks (ALB, metric holes)](vendors/misumi/alb/l-wide-block/) | misumi.alb.l-wide-block | 0.1.0 | Reviewed | 26 | ALB |
+| [MISUMI configurable L blocks with side holes (ALB33, ALB44)](vendors/misumi/alb33/side-hole-block/) | misumi.alb33.side-hole-block | 0.1.0 | Reviewed | 67 | ALB33HS, SALB33HS, ALB44HS, SALB44HS, ALB33VS, … |
+| [MISUMI I-shaped NC blocks (ANI)](vendors/misumi/ani/nc-block/) | misumi.ani.nc-block | 0.1.0 | Reviewed | 40 | ANI |
+| [MISUMI L-shaped NC blocks (ANL)](vendors/misumi/anl/nc-block/) | misumi.anl.nc-block | 0.1.0 | Reviewed | 24 | ANL |
+| [MISUMI rectangular NC blocks (ANR)](vendors/misumi/anr/nc-block/) | misumi.anr.nc-block | 0.1.0 | Reviewed | 60 | ANR |
+| [MISUMI rough locators (ARL), L-shaped and straight](vendors/misumi/arl/rough-locator/) | misumi.arl.rough-locator | 0.1.0 | Reviewed | 96 | ARL |
+| [MISUMI plate centering pins (CMPA, BCMPA, SCMPA)](vendors/misumi/cmpa/centering-pin/) | misumi.cmpa.centering-pin | 0.1.0 | Reviewed | 27 | CMPA, BCMPA, SCMPA |
+| [MISUMI photo sensor cams (HPSC): solid, slit and open sector](vendors/misumi/hpsc/sensor-cam/) | misumi.hpsc.sensor-cam | 0.1.0 | Reviewed | 121 | HPSCN, HPSCWN, HPSC, HPSCW, HPSCZ, … |
+| [MISUMI locating pins for grippers, stepped, counterbored and tapped (IPMA, IPZA, IPTA and their S forms)](vendors/misumi/ipma/gripper-pin/) | misumi.ipma.gripper-pin | 0.1.0 | Reviewed | 32 | IPZA, SIPZA, IPMA, SIPMA, IPTA, … |
+| [MISUMI press-fit height adjusting pins (JPAT, JPAM, JPATF, JPAMF and their B, H, S and C forms)](vendors/misumi/jpat/height-pin/) | misumi.jpat.height-pin | 0.1.0 | Reviewed | 31 | JPAT, JPAM, JPATF, JPAMF, BJPAT, … |
+| [MISUMI counterbored height adjusting pins (JPHU, JPHUZ and their B, H, S and C forms)](vendors/misumi/jphu/height-pin/) | misumi.jphu.height-pin | 0.1.0 | Reviewed | 24 | JPHU, JPHUZ, BJPHU, BJPHUZ, HJPHU, … |
+| [MISUMI tapped height adjusting pins, hex, round and with wrench flats (JPRM, JPHUF, JPHUW)](vendors/misumi/jprm/tapped-height-pin/) | misumi.jprm.tapped-height-pin | 0.1.0 | Reviewed | 38 | JPRM, BJPRM, HJPRM, JPHUF, BJPHUF, … |
+| [MISUMI straight locating pins with a tapered or spherical tip, standard and tapped (LPSTA, LPSTTA, LPSQA, LPSQTA)](vendors/misumi/lpsta/locating-pin/) | misumi.lpsta.locating-pin | 0.1.0 | Reviewed | 58 | LPSQA, GLPSQA, BLPSQA, SLPSQA, HLPSQA, … |
+| [MISUMI small diameter locating pins with a selectable tip (SFST, SPST, STST, SXST, SPPT and their other forms)](vendors/misumi/sfst/locating-pin/) | misumi.sfst.locating-pin | 0.1.0 | Reviewed | 91 | SFKT, SFKS, SXKT, SXKS, SFST, … |
 
 <!-- generators:end -->
 
