@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "5ea74b1ad8f4a16d6cca03711fb332b4dbf5ce9aaef1a9155c1d67462dc86f2f"
+catalogue = "MISUMI FA catalog 2019 US: Precision Rods (Tolerance h7/g6)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2492.pdf"
+pages = "2492 (left page of the PDF); no later edition of this file was found on 2026-12-24"
+
+[[dimension]]
+id = 1
+item = "D and the range of L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2492, Precision Rod"
+status = "published"
+note = "data/sizes.csv; the same for all seven types"
+
+[[dimension]]
+id = 2
+item = "C 0.5 for D 3 to 16 and 1.0 for D 17 to 30, on both ends"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2492, C Dimension"
+status = "published"
+note = "data/sizes.csv. The first row reads More Than D3; D 3 itself has no other row and gets 0.5."
+
+[[dimension]]
+id = 3
+item = "Letters: L end face to end face, D the ground outside, 2-C the edge of both ends; MC in the left end, WMC in both, each M x 2 from the end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2492 drawing and Part Number Alterations"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 4
+item = "Thread sizes per D; the tap goes through when L is at most M x 2 (MC) or M x 4 (WMC)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2492, Part Number Alterations"
+status = "published"
+note = "data/sizes.csv, data/taps.csv"
+
+[[dimension]]
+id = 5
+item = "LKC, L +/-0.05"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2492, Part Number Alterations"
+status = "published"
+note = "no change of shape"
+
+[[dimension]]
+id = 6
+item = "Tap drill under each thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "2492"
+status = "approximate"
+note = "data/taps.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 7
+item = "Types, tolerances of D, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2492, type table"
+status = "published"
+note = "data/types.csv"

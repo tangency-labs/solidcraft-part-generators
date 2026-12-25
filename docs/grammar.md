@@ -1587,3 +1587,17 @@ Refused: every other D, with the printed ones named.
 | T | 1, 2, 3, 5 or 10 as printed for D; second form 1.0 to 10.0 in 0.5 mm steps, from 3.0 for VULFH and VULFM, from 5.0 for URCES, URCEH and URCEM | size tables and notes |
 
 Refused: the adhesive types URWHS and URWMS.
+
+## misumi.rgoc.precision-rod
+
+`{type}{D}-{L}`, optionally with `-MC{M}`, `-WMC{M}` or `-LKC`: `RGOC15-700`, `RGOC20-535-MC8`, `RGOM18-200-LKC`. Source: MISUMI FA catalog 2019 US, p.2492.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RGOC, RGOB, RGOM, RGOF, RGOS (h7), RGOCG, RGOFG (g6) | p.2492 type table |
+| D | 3 to 20 in 1 mm steps, 25, 30 | p.2492 size table |
+| L | 1 mm steps in the range printed for D, 10 to 1000 | p.2492 size table |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+| LKC | L within 0.05 mm, not together with a tapped end | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.
