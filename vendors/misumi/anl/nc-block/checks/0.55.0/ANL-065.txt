@@ -1,0 +1,44 @@
+== ANL-065
+PASS      closed bodies                                               spec      Main  got       Main           [S2 2019 US p.1926]
+PASS      A, bottom to the top of the upright leg                     spec        60  got    60.0000  +-0.002  [S2 2019 US p.1926]
+PASS      B, toe to the outer face of the upright leg                 spec        69  got    69.0000  +-0.002  [S2 2019 US p.1926]
+PASS      W, across the block                                         spec        25  got    25.0000  +-0.002  [S2 2019 US p.1926]
+PASS      25.0 or 20.0, height of the short leg                       spec        25  got    25.0000  +-0.002  [S2 2019 US p.1926]
+PASS      inner to outer face of the upright leg                      spec        25  got    25.0000  +-0.002  [S2 2019 US p.1926]
+PASS      flat faces that look to -X, X                               spec -9.000, 35.000  got -9.000, 35.000           [S2 2019 US p.1926]
+PASS      flat faces that look to +X, X                               spec    60.000  got     60.000           [S2 2019 US p.1926]
+PASS      flat faces that look to -Y, Y                               spec   -12.500  got    -12.500           [S2 2019 US p.1926]
+PASS      flat faces that look to +Y, Y                               spec    12.500  got     12.500           [S2 2019 US p.1926]
+PASS      flat faces that look to -Z, Z                               spec 0.000, 25.000  got 0.000, 25.000           [S2 2019 US p.1926]
+PASS      flat faces that look to +Z, Z                               spec 25.000, 60.000  got 25.000, 60.000           [S2 2019 US p.1926]
+PASS      slanted flat faces                                          spec         0  got          0           [S2 2019 US p.1926]
+PASS      bores                                                       spec         4  got          4           [S2 2019 US p.1926] one at every printed place, no other round wall
+PASS      first dowel hole: X of its axis                             spec         0  got     0.0000  +-0.002  [S2 2019 US p.1926]
+PASS      first dowel hole: Y of its axis                             spec         0  got     0.0000  +-0.002  [S2 2019 US p.1926]
+PASS      first dowel hole: diameter                                  spec     8.021  got     8.0205  +-0.0075 [S2 2019 US p.1926] printed limits 8.013 to 8.028 mm
+PASS      first dowel hole: ends of the bore, Z                       spec 0.000, 25.000  got 0.000, 25.000           [S2 2019 US p.1926] open at both ends
+PASS      selection hole at 15.00, upright side: X of its axis        spec        15  got    15.0000  +-0.002  [S2 2019 US p.1926]
+PASS      selection hole at 15.00, upright side: Y of its axis        spec         0  got    -0.0000  +-0.002  [S2 2019 US p.1926]
+GAP       selection hole at 15.00, upright side: tap drill            spec       8.5  got     8.5000           [S2 2019 US p.1926] DECLARED GAP: the page prints no tap drill diameter
+PASS      selection hole at 15.00, upright side: ends of the bore, Z  spec 0.000, 25.000  got 0.000, 25.000           [S2 2019 US p.1926] open at both ends
+PASS      dowel hole at 30.000: X of its axis                         spec        30  got    30.0000  +-0.002  [S2 2019 US p.1926]
+PASS      dowel hole at 30.000: Y of its axis                         spec         0  got     0.0000  +-0.002  [S2 2019 US p.1926]
+PASS      dowel hole at 30.000: diameter                              spec     8.021  got     8.0205  +-0.0075 [S2 2019 US p.1926] printed limits 8.013 to 8.028 mm
+PASS      dowel hole at 30.000: ends of the bore, Z                   spec 0.000, 25.000  got 0.000, 25.000           [S2 2019 US p.1926] open at both ends
+PASS      tapped hole under the upright leg: X of its axis            spec        45  got    45.0000  +-0.002  [S2 2019 US p.1926]
+PASS      tapped hole under the upright leg: Y of its axis            spec         0  got     0.0000  +-0.002  [S2 2019 US p.1926]
+GAP       tapped hole under the upright leg: tap drill                spec       8.5  got     8.5000           [S2 2019 US p.1926] DECLARED GAP: the page prints no tap drill diameter
+PASS      tapped hole under the upright leg: ends of the bore, Z      spec 0.000, 25.000  got 0.000, 25.000           [S2 2019 US p.1926] opens at one end, stops at the printed depth
+PASS      threads                                                     spec         2  got          2           [S2 2019 US p.1926]
+PASS      selection hole at 15.00, upright side: thread               spec       M10  got        M10           [S2 2019 US p.1926]
+PASS      selection hole at 15.00, upright side: thread starts, Z     spec         0  got    -0.0000  +-0.01   [S2 2019 US p.1926]
+PASS      selection hole at 15.00, upright side: thread ends, Z       spec        25  got    25.0000  +-0.01   [S2 2019 US p.1926]
+PASS      tapped hole under the upright leg: thread                   spec       M10  got        M10           [S2 2019 US p.1926]
+PASS      tapped hole under the upright leg: thread starts, Z         spec         0  got     0.0000  +-0.01   [S2 2019 US p.1926]
+PASS      tapped hole under the upright leg: thread ends, Z           spec        25  got    25.0000  +-0.01   [S2 2019 US p.1926]
+PASS      volume                                                      spec 5.964e+04  got 59636.5780  +-5.96366 [S2 2019 US p.1926] the printed outline less the bores as measured
+GAP       part number marking                                         spec not drawn  got          -           [S2 2019 US p.1926] the page shows its place, not its size; never checked
+GAP       surface roughness                                           spec not drawn  got          -           [S2 2019 US p.1926] not geometry; never checked
+GAP       drill point beyond the thread under the upright leg         spec not drawn  got          -           [S2 2019 US p.1926] drawn on the page without a size; never checked
+GAP       number of holes, counted on the page                        spec         4  got          -           [S2 p.1926] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+36/36 passed, 6 declared gaps (GAP rows: shown, not counted)

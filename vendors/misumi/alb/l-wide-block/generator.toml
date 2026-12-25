@@ -1,0 +1,40 @@
+id = "misumi.alb.l-wide-block"
+name = "MISUMI L wide blocks (ALB, metric holes)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ALB110M"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["L wide block", "L block", "Locator block", "ALB"]
+keywords = ["l block", "l wide block", "locator block", "tooling block", "fixture", "naams", "dowel block"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "alb-l-wide-block"
+generator  = "alb-l-wide-block"
+pattern    = '^(?P<type>ALB)[- ]?(?P<spec>100M|101M|102M|103M|110M|111M|112M|113M|115M|116M|410M|411M|412M|413M|415M|416M|521M|522M|523M|524M|531M|532M|570M|571M|572M|573M)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", spec = "{spec}" }
+examples          = ["ALB100M", "ALB531M"]
+negative_examples = ["ALB100", "ALB105M", "ALB33HS25"]
+
+[inputs]
+part_type = { choices = ["ALB"] }
+spec = { choices = ["100M", "101M", "102M", "103M", "110M", "111M", "112M", "113M", "115M", "116M", "410M", "411M", "412M", "413M", "415M", "416M", "521M", "522M", "523M", "524M", "531M", "532M", "570M", "571M", "572M", "573M"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the dowel holes are 8F7 +0.013 to +0.028, 8H6 0 to +0.009 and 6H6 0 to +0.008; every dowel hole is drawn at the middle of its limits.",
+  "The threads are cosmetic, on a tap drill of 8.5 mm (M10) or 6.8 mm (M8). The pages print the thread and its pitch, not the tap drill.",
+  "The page prints \"through\" only for the N and NA holes; that the other holes go through is read from the drawing.",
+  "The inner corner is printed as R 0.50 max. and drawn sharp. Hole chamfers and edge breaks are not dimensioned and not drawn.",
+  "The general tolerances, surface roughness, material and coating are stated as printed or left out and never checked. The pages print no weight.",
+  "Not made: the inch blocks of the same pages (ALB100 to 103, ALB110 to 113, ALB115, ALB116: 3/8-16 threads and 5/16 inch dowel holes). The refusal names the metric block."
+]

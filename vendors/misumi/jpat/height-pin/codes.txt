@@ -1,0 +1,49 @@
+# Every d of both tables at the ends of its L and D ranges, the types in turn.
+JPAT3-2.00
+BJPAM3-10.00
+HJPATF3-2.00-5
+SJPAMF3-10.00-14
+BJPAT4-2.00
+HJPAM4-10.00
+SJPATF4-2.00-5
+CJPAMF4-10.00-19
+HJPAT5-2.00
+SJPAM5-10.00
+CJPATF5-2.00-6
+JPAMF5-10.00-24
+SJPAT6-5.00
+CJPAM6-30.00
+JPATF6-5.00-7
+BJPAMF6-30.00-29
+CJPAT8-5.00
+JPAM8-30.00
+BJPATF8-5.00-9
+HJPAMF8-30.00-30
+JPAT10-10.00
+BJPAM10-50.00
+HJPATF10-10.00-11
+SJPAMF10-50.00-30
+BJPAT12-10.00
+HJPAM12-50.00
+SJPATF12-10.00-13
+CJPAMF12-50.00-30
+# The catalog's own part number examples (2019 US p.1639).
+JPAT8-15.00
+JPATF8-15.00-12
+# D two more than d: the full chamfer again.
+JPATF4-5.25-6
+# Refused, with the reason both readers give.
+!JPAT7-10.00  # JPAT7-10.00: d 7 is not listed; listed: 3, 4, 5, 6, 8, 10, 12 (2019 US catalog p.1639)
+!JPAT3-1.99  # JPAT3-1.99: L 1.99 is not offered for d 3: 2.00 to 10.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPAT6-30.01  # JPAT6-30.01: L 30.01 is not offered for d 6: 5.00 to 30.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPAM8-10.005  # JPAM8-10.005: L 10.005 is not offered for d 8: 5.00 to 30.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPATF3-5.00-15  # JPATF3-5.00-15: D 15 is not offered for d 3: 5 to 14 in 1 mm steps (2019 US catalog p.1639)
+!JPATF4-5.00-4  # JPATF4-5.00-4: D 4 is not offered for d 4: 5 to 19 in 1 mm steps (2019 US catalog p.1639)
+!JPAMF12-20.00-31  # JPAMF12-20.00-31: D 31 is not offered for d 12: 13 to 30 in 1 mm steps (2019 US catalog p.1639)
+!JPAT8-15.00-12  # JPAT8-15.00-12: not written as the catalog prints it, such as JPAT8-15.00 or, with D, JPATF8-15.00-12 (2019 US catalog p.1639)
+!JPATF8-15.00  # JPATF8-15.00: not written as the catalog prints it, such as JPAT8-15.00 or, with D, JPATF8-15.00-12 (2019 US catalog p.1639)
+!JPAT8  # JPAT8: not written as the catalog prints it, such as JPAT8-15.00 or, with D, JPATF8-15.00-12 (2019 US catalog p.1639)
+!JPAT815.00  # JPAT815.00: did you mean JPAT8-15.00?
+!JPATF8-15.0012  # JPATF8-15.0012: did you mean JPATF8-15.00-12?
+!JPATD8-15.00  # JPATD8-15.00: not written as the catalog prints it, such as JPAT8-15.00 or, with D, JPATF8-15.00-12 (2019 US catalog p.1639)
+!JPAT8-L15.00  # JPAT8-L15.00: not written as the catalog prints it, such as JPAT8-15.00 or, with D, JPATF8-15.00-12 (2019 US catalog p.1639)

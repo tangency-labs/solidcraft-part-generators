@@ -1,0 +1,732 @@
+format = "solidcraft-generator/2"
+id = "hpsc-sensor-cam"
+name = "MISUMI HPSC photo sensor cams"
+license = "CC0-1.0"
+model = "hpsc-sensor-cam.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HPSCN", "HPSCWN", "HPSC", "HPSCW", "HPSCZ", "HPSCWZ"] }
+rest = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."solid-28-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-28-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-28-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-32-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-40-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-45-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-50-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."solid-60-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-28-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-28-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-28-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-32-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-40-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-45-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-50-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."slit-60-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-28-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-28-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-28-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-32-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-3"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-40-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-45-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-4"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-50-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-6"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-6.35"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-8"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-9.5"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-10"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-12"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"
+
+[rows."sector-60-15"]
+source = "S1"
+page = "2019 US p.2168"
+status = "needs_review"
+note = "Printed D, P, A, B, C, S, t and thread; Z follows the code; the shaft bore is drawn at the middle of its limits; the tap drill is not printed"

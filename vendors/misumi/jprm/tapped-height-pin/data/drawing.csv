@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+chamfer,0.5,largest chamfer on both outer edges of the round body (printed 2-C0.5 or less),S1,1640,labelled
+chamfer_small,0.4,"chamfer drawn when W is D - 1: chosen inside the printed limit, 0.5 would make the end circle touch the flats",S1,1640,approximate

@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "jprm-round"
+name = "MISUMI tapped height adjusting pins, round and with wrench flats"
+license = "CC0-1.0"
+model = "jprm-round.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JPHUF", "BJPHUF", "HJPHUF", "JPHUW", "BJPHUW", "HJPHUW"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."F6"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."F8"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."F10"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."F12"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."F16"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."F20"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."W10"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."W12"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."W16"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"
+
+[rows."W20"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed D and thread; L and W come from the code"

@@ -1,0 +1,37 @@
+id = "misumi.cmpa.centering-pin"
+name = "MISUMI plate centering pins (CMPA, BCMPA, SCMPA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CMPA-D12.0-P20.0-L15.0-B6.0-NTP"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Centering pin", "Plate centering pin", "Flanged pin", "CMPA", "BCMPA", "SCMPA"]
+keywords = ["centering pin", "flanged pin", "locating pin", "center alignment", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cmpa"
+generator  = "cmpa-centering-pin"
+pattern    = '^(?P<type>[BS]?CMPA)-(?P<rest>D[0-9]{1,2}(?:\.[0-9])?-P[0-9]{1,2}(?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?-B[0-9]{1,2}(?:\.[0-9])?(?:-NTP)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["CMPA-D5.0-P7.0-L9.0-B1.5", "SCMPA-D6.0-P7.0-L9.0-B1.5-NTP"]
+negative_examples = ["CMPA-D5.0-P7.0-L9.0", "CMPA-5.0-7.0-9.0-1.5"]
+
+[inputs]
+part_type = { choices = ["CMPA", "BCMPA", "SCMPA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore under the NTP thread is a chosen usual tap drill with a flat end at the printed depth Mx3; the page prints only the thread. For L + B at most Mx5 the page says the pilot hole may go through: it is drawn through only when the pin is not longer than Mx3.",
+  "Drawn on the page without a size and left out: the relief groove between shank and head, and the center holes in both end faces.",
+  "All sizes are drawn at their nominal values; D and P are printed g6, L and B 0/-0.1.",
+  "Material, surface treatment, surface roughness, concentricity and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

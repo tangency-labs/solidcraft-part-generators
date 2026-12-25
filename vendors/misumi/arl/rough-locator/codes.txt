@@ -1,0 +1,115 @@
+# Every printed specification: bent toward the foot (p.1932), away from it (p.1935), straight (p.1936); H is case hardened.
+ARL-075R
+ARL-075RH
+ARL-076R
+ARL-076RH
+ARL-100R
+ARL-100RH
+ARL-101R
+ARL-101RH
+ARL-125R
+ARL-125RH
+ARL-126R
+ARL-126RH
+ARL-150R
+ARL-150RH
+ARL-151R
+ARL-151RH
+ARL-175R
+ARL-175RH
+ARL-176R
+ARL-176RH
+ARL-200R
+ARL-200RH
+ARL-201R
+ARL-201RH
+ARL-225R
+ARL-225RH
+ARL-226R
+ARL-226RH
+ARL-250R
+ARL-250RH
+ARL-251R
+ARL-251RH
+ARL-075L
+ARL-075LH
+ARL-076L
+ARL-076LH
+ARL-100L
+ARL-100LH
+ARL-101L
+ARL-101LH
+ARL-125L
+ARL-125LH
+ARL-126L
+ARL-126LH
+ARL-150L
+ARL-150LH
+ARL-151L
+ARL-151LH
+ARL-175L
+ARL-175LH
+ARL-176L
+ARL-176LH
+ARL-200L
+ARL-200LH
+ARL-201L
+ARL-201LH
+ARL-225L
+ARL-225LH
+ARL-226L
+ARL-226LH
+ARL-250L
+ARL-250LH
+ARL-251L
+ARL-251LH
+ARL-145
+ARL-145H
+ARL-146
+ARL-146H
+ARL-170
+ARL-170H
+ARL-171
+ARL-171H
+ARL-195
+ARL-195H
+ARL-196
+ARL-196H
+ARL-220
+ARL-220H
+ARL-221
+ARL-221H
+ARL-245
+ARL-245H
+ARL-246
+ARL-246H
+ARL-270
+ARL-270H
+ARL-271
+ARL-271H
+ARL-298
+ARL-298H
+ARL-299
+ARL-299H
+ARL-320
+ARL-320H
+ARL-321
+ARL-321H
+
+# Refused, with the words both readers give.
+!ARL-075RP  # ARL-075RP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1931)
+!ARL-250RP  # ARL-250RP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1931)
+!ARL-175LP  # ARL-175LP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1934)
+!ARL-145P  # ARL-145P: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1933)
+!ARL-295P  # ARL-295P: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1933)
+!ARL-295  # ARL-295: the page prints the straight locator with A 295.0 as ARL-298 (2019 US catalog p.1936)
+!ARL-295H  # ARL-295H: the page prints the straight locator with A 295.0, case hardened, as ARL-298H (2019 US catalog p.1936)
+!ARL-75R  # ARL-75R: specification 75R is not printed (2019 US catalog pp.1931-1936); did you mean ARL-075R?
+!ARL-075  # ARL-075: specification 075 is not printed (2019 US catalog pp.1931-1936); did you mean ARL-075R or ARL-075L?
+!ARL-76  # ARL-76: specification 76 is not printed (2019 US catalog pp.1931-1936); did you mean ARL-076R or ARL-076L?
+!ARL-077R  # ARL-077R: specification 077R is not printed (2019 US catalog pp.1931-1936)
+!ARL-145R  # ARL-145R: specification 145R is not printed (2019 US catalog pp.1931-1936)
+!ARL-322  # ARL-322: specification 322 is not printed (2019 US catalog pp.1931-1936)
+!ARL-145LHX  # `ARL-145LHX` is not a MISUMI ARL rough locator ordering code
+!ARL-R075  # `ARL-R075` is not a MISUMI ARL rough locator ordering code
+!ARL-O75R  # `ARL-O75R` is not a MISUMI ARL rough locator ordering code

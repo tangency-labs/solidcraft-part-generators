@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+bore_low,0.01,lower limit of the shaft bore above P,S1,2168,labelled
+bore_high,0.06,upper limit of the shaft bore above P,S1,2168,labelled
+angle_min,10,"least Z in degrees, whole degrees only",S1,2168,published
+angle_max,350,greatest Z in degrees,S1,2168,published

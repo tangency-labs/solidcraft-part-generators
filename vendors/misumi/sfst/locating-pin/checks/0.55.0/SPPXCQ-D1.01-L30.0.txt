@@ -1,0 +1,23 @@
+== SPPXCQ-D1.01-L30.0
+PASS      one closed body                                                   spec         1  got          1           [S1 2019 US p.1617]
+PASS      from X                                                            spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1617]
+PASS      to X                                                              spec        30  got    30.0000  +-0.005  [S1 2019 US p.1617]
+PASS      from Y                                                            spec    -0.505  got    -0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      to Y                                                              spec     0.505  got     0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      from Z                                                            spec    -0.505  got    -0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      to Z                                                              spec     0.505  got     0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      circular edges of the outline                                     spec         3  got          3           [S1 2019 US p.1617]
+PASS      back end, inner circle of the chamfer: x                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1617]
+PASS      back end, inner circle of the chamfer: radius                     spec     0.405  got     0.4050  +-0.005  [S1 2019 US p.1617]
+PASS      back end, outer circle of the chamfer: x                          spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.1617]
+PASS      back end, outer circle of the chamfer: radius                     spec     0.505  got     0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      start of the tip: x                                               spec      29.5  got    29.4950  +-0.005  [S1 2019 US p.1617]
+PASS      start of the tip: radius                                          spec     0.505  got     0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      L back end to the end of the tip                                  spec        30  got    30.0000  +-0.005  [S1 2019 US p.1617]
+PASS      D diameter                                                        spec      1.01  got     1.0100  +-0.005  [S1 2019 US p.1617] nominal; the printed limits lie beside it
+PASS      C chamfer on the back end                                         spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.1617]
+PASS      SR D/2, start of the tip to its end                               spec     0.505  got     0.5050  +-0.005  [S1 2019 US p.1617]
+PASS      volume from the printed letters                                   spec     23.89  got    23.8859  +-0.000477717 [S1 2019 US p.1617] mm3; no other material or cut
+GAP       material, hardness and roughness, and the ground or polished tip  spec not checked  got          -           [S1 2019 US p.1617] stated on the page, not geometry
+GAP       number of holes, counted on the page                              spec         0  got          -           [S1 p.1617] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

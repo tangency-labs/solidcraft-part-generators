@@ -1,0 +1,23 @@
+# Row names are the number behind the type: D of the stepped pins, No. of the counterbored and M of the tapped ones.
+[[rows]]
+designs = ["ipma-stepped"]
+data = "stepped.csv"
+key = "{key}"
+[rows.values]
+shank_d = "D"
+
+[[rows]]
+designs = ["ipma-counterbored"]
+data = "counterbored.csv"
+key = "{key}"
+[rows.values]
+hole_d = "d1"
+cb_d = "d2"
+cb_l = "H"
+
+[[rows]]
+designs = ["ipma-tapped"]
+data = "tap-drills.csv"
+key = "{key}"
+[rows.values]
+tap_d = "drill"

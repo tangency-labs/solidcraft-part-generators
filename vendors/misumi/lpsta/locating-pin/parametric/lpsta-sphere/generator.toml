@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "lpsta-sphere"
+name = "MISUMI straight locating pins, spherical tip"
+license = "CC0-1.0"
+model = "lpsta-sphere.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LPSQA", "GLPSQA", "BLPSQA", "SLPSQA", "HLPSQA", "CLPSQA", "LPSQTA", "GLPSQTA", "BLPSQTA", "SLPSQTA", "HLPSQTA", "CLPSQTA"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."D1"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D2"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D3"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D4"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D5"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D6"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D8"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."D10"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."T5"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."T6"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."T8"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"
+
+[rows."T10"]
+source = "S1"
+page = "2019 US p.1613"
+status = "needs_review"
+note = "Printed D, C and threads; L and the tip come from the code"

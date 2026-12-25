@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+E_min,0.5,smallest E,S1,1612,published
+E_max,10.0,largest E,S1,1612,published
+tip_min,0.73,smallest tip diameter (printed D-2EtanA>=0.73),S1,1612,published
+tap_wall,2,with MH the tip diameter is at least the thread plus this (printed D-2EtanA>=M+2),S1,1612,published
+tap_rest,8,"with MH, L + E is at least l2 plus this (printed L+E>=L2+8)",S1,1612,published

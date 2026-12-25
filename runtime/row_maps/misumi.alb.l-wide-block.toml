@@ -1,0 +1,57 @@
+# One configuration row per metric specification, against data/specs.csv and the series, form, selection and dowel tables.
+
+[[rows]]
+designs = ["alb-l-wide-block"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ALB{spec}"]
+[rows.join.band]
+data = "series.csv"
+key = "{key}"
+find = "{series}"
+[rows.join.shape]
+data = "forms.csv"
+key = "{key}"
+find = "{form}"
+[rows.join.low]
+data = "selection.csv"
+key = "{key}"
+find = "{base_hole}"
+[rows.join.up]
+data = "selection.csv"
+key = "{key}"
+find = "{upright_hole}"
+[rows.join.low_pin]
+data = "dowels.csv"
+key = "{key}"
+find = "{base_dowel}"
+[rows.join.up_pin]
+data = "dowels.csv"
+key = "{key}"
+find = "{upright_dowel}"
+[rows.values]
+outer = "band.outer"
+inner = "band.inner"
+free = "band.free"
+low_y = "shape.low_y"
+high_y = "shape.high_y"
+base_sel_d = "low.diameter"
+up_sel_d = "up.diameter"
+base_dowel_d = "low_pin.nominal + mid(low_pin.lower, low_pin.upper)"
+up_dowel_d = "up_pin.nominal + mid(up_pin.lower, up_pin.upper)"
+"suppress:BaseSelLeft" = "form != 'standard'"
+"suppress:BaseSelFar" = "form != 'opposite'"
+"suppress:UpSelLeft" = "form != 'standard'"
+"suppress:UpSelFar" = "form != 'opposite'"
+"suppress:BaseTapM10Near" = "base_hole != 'M10'"
+"suppress:BaseTapM10Left" = "base_hole != 'M10' or form != 'standard'"
+"suppress:BaseTapM10Far" = "base_hole != 'M10' or form != 'opposite'"
+"suppress:BaseTapM8Near" = "base_hole != 'M8'"
+"suppress:BaseTapM8Left" = "base_hole != 'M8' or form != 'standard'"
+"suppress:BaseTapM8Far" = "base_hole != 'M8' or form != 'opposite'"
+"suppress:UpTapM10Near" = "upright_hole != 'M10'"
+"suppress:UpTapM10Left" = "upright_hole != 'M10' or form != 'standard'"
+"suppress:UpTapM10Far" = "upright_hole != 'M10' or form != 'opposite'"
+"suppress:UpTapM8Near" = "upright_hole != 'M8'"
+"suppress:UpTapM8Left" = "upright_hole != 'M8' or form != 'standard'"
+"suppress:UpTapM8Far" = "upright_hole != 'M8' or form != 'opposite'"
