@@ -1,4 +1,4 @@
-== FTCLS-V30-D60-H70-T20-L100-CC14.5
+== FTCLS-V30-D60-H70-T20-L100-CC14
 PASS      one closed body                           spec         1  got          1           [S1 2019 US p.2330-2331]
 PASS      flange face at z = 0                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.2330-2331]
 PASS      L, the other end                          spec       100  got   100.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; the flange is part of L
@@ -7,7 +7,7 @@ PASS      H/2 toward +X                             spec        35  got    35.00
 PASS      H/2 toward -Y                             spec       -35  got   -35.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
 PASS      H/2 toward +Y                             spec        35  got    35.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
 PASS      edges of the flange H at z                spec 0.000, 20.000  got 0.000, 20.000           [S1 2019 US p.2330-2331] T thick
-PASS      edges of D at z                           spec 20.000, 85.500  got 20.000, 85.500           [S1 2019 US p.2330-2331]
+PASS      edges of D at z                           spec 20.000, 86.000  got 20.000, 86.000           [S1 2019 US p.2330-2331]
 PASS      edges of the bore V at z                  spec 0.000, 100.000  got 0.000, 100.000           [S1 2019 US p.2330-2331] through
 PASS      edge of the chamfer CC at z               spec   100.000  got    100.000           [S1 2019 US p.2330-2331] 45 degrees, as a C dimension means
 PASS      other round edges                         spec         0  got          0           [S1 2019 US p.2330-2331]

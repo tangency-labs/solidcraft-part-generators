@@ -13,6 +13,6 @@ PASS      other round edges                         spec         0  got         
 PASS      radii of the cylinder faces               spec 2.750, 5.000, 7.000  got 2.750, 5.000, 7.000           [S1 2019 US p.2316-2317]
 PASS      threads                                   spec         0  got          0           [S1 2019 US p.2316-2317]
 GAP       chamfers of the outside edges             spec C0.2 to 0.5, a range  got          -           [S1 2019 US p.2316-2317] never checked
-GAP       material, surface treatment and hardness  spec 420 stainless steel  got          -           [S1 2019 US p.2316-2317] never checked
+GAP       material, surface treatment and hardness  spec 440C or 420 stainless steel  got          -           [S1 2019 US p.2316-2317] never checked
 GAP       number of holes, counted on the page      spec         1  got          -           [S1 p.2316] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
 13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

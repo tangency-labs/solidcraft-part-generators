@@ -14,10 +14,19 @@ SWSC-NH-D8.5-V3-T5	SWSC-NH-D8.5-V3-T5: the tolerances G and H need D 9 or more (
 SWSC-GN-D20-V14.5-T5	SWSC-GN-D20-V14.5-T5: with the tolerance G or H and D 20, V is at most 14 (2019 US catalog p.2312-2313)
 SWSS-NH-D31-V20-T5	SWSS-NH-D31-V20-T5: with the tolerance G or H and D 31, V is at most 19 (2019 US catalog p.2312-2313)
 SWSC-GN-D31-V10-T1.9	SWSC-GN-D31-V10-T1.9: with the tolerance G or H and D 31, T starts at 2 (2019 US catalog p.2312-2313)
-SWSC-NN-D25-V10-T5-TSB	SWSC-NN-D25-V10-T5-TSB: TSB is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
-SWMC-NN-D25-V10-T5-TCB	SWMC-NN-D25-V10-T5-TCB: TCB is not an alteration of SWMC (2019 US catalog p.2312-2313); printed: TSB, TSC, TSD, TSE
-SWSC-NN-D25-V10-T5-TCA	SWSC-NN-D25-V10-T5-TCA: TCA is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
-SWSC-NN-D25-V10-T5-TCB-TCC	SWSC-NN-D25-V10-T5-TCB-TCC: TCB-TCC is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
+SWSC-NN-D25-V10-T5-TSB	SWSC-NN-D25-V10-T5-TSB: TSB is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE, CC, WCC, CV, WCV
+SWMC-NN-D25-V10-T5-TCB	SWMC-NN-D25-V10-T5-TCB: TCB is not an alteration of SWMC (2019 US catalog p.2312-2313); printed: TSB, TSC, TSD, TSE, CC, WCC, CV, WCV
+SWSC-NN-D25-V10-T5-TCA	SWSC-NN-D25-V10-T5-TCA: TCA is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE, CC, WCC, CV, WCV
+SWSC-NN-D25-V10-T5-TCB-TCC	SWSC-NN-D25-V10-T5-TCB-TCC: one alteration per code, not TCB-TCC
+SWSC-NN-D20-V8-T10-CC1-CV1	SWSC-NN-D20-V8-T10-CC1-CV1: one alteration per code, not CC1-CV1
+SWSC-NN-D20-V8-T10-CC1.2	SWSC-NN-D20-V8-T10-CC1.2: CC goes in 0.5 mm steps (2019 US catalog p.2312-2313)
+SWSC-NN-D20-V8-T10-WCV0	SWSC-NN-D20-V8-T10-WCV0: WCV goes in 0.5 mm steps (2019 US catalog p.2312-2313)
+SWSC-NN-D21-V8-T10-CC1	SWSC-NN-D21-V8-T10-CC1: CC is offered up to D 20 only (2019 US catalog p.2312-2313)
+SWSC-NN-D20-V8-T5.4-CC0.5	SWSC-NN-D20-V8-T5.4-CC0.5: CC 0.5 leaves less than 5 mm of T (2019 US catalog p.2312-2313)
+SWSC-NN-D20-V8-T9.9-WCV2.5	SWSC-NN-D20-V8-T9.9-WCV2.5: WCV 2.5 leaves less than 5 mm of T (2019 US catalog p.2312-2313)
+SWSC-NN-D16-V9.5-T10-CV3	SWSC-NN-D16-V9.5-T10-CV3: CV stays under (D - V)/2 - 0.7, 2.55 mm (2019 US catalog p.2312-2313)
+SWSC-NN-D16.5-V9.5-T10-CC2.5	SWSC-NN-D16.5-V9.5-T10-CC2.5: CC stays under (D - V)/2 - 1, 2.5 mm (2019 US catalog p.2312-2313)
+SWSC-NN-D20-V14-T5-WVE15.2	SWSC-NN-D20-V14-T5-WVE15.2: the alteration WVE15.2 is printed (2019 US catalog p.2312-2313) but not made here: the page says neither which V goes with it nor how large it may be
 SWSC-D10-V4-T1	`SWSC-D10-V4-T1` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1
 SWSC-GHD10-V4-T1	SWSC-GHD10-V4-T1: did you mean SWSC-GH-D10-V4-T1?
 SWSC-G9-D10-V4-T1	`SWSC-G9-D10-V4-T1` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1
