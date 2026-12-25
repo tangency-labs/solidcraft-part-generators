@@ -33,7 +33,7 @@ L = { min = 15, max = 1000 }
 [guarantee]
 not_guaranteed = [
   "The beveled corners at both ends are drawn without a size and left out.",
-  "The tap drill is not printed: a usual one for the coarse thread is drawn, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
+  "The page prints neither the pitch nor the tap drill: the thread is coarse with a usual tap drill, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
   "B and L are drawn at their nominal value; the printed limits of L are not drawn, and none are printed for B.",
   "Material and roughness are stated as printed and never checked."
 ]

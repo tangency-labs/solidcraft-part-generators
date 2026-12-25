@@ -35,6 +35,7 @@ AC = { min = 0.5, max = 10 }
 not_guaranteed = [
   "The ends are drawn sharp: the page asks for deburring and prints no size.",
   "D and L are drawn at their nominal values; the printed limits are 0/-0.005 and +/-0.05.",
+  "No figure shows it, but L is taken over the whole rod, with the point.",
   "An AC as long as the rod is refused, although the page has no rule for it.",
   "Material, hardness, surface treatment and roughness are stated as printed and never checked."
 ]

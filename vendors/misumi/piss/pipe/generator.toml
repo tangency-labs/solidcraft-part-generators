@@ -37,6 +37,7 @@ not_guaranteed = [
   "The edges of PISS, PISK and PISN are drawn sharp: the page prints only \"C0.5 or less\".",
   "D and V of PISS, PISK and PISN are drawn at the middle of their printed limits; a real pipe lies anywhere within them.",
   "PIPS is drawn at its nominal D; the printed limits are +/-0.5 mm. The edges of its bore are drawn sharp, as on the page.",
-  "Tapped ends (MC, WMC) and PIPS with a wall of 0.5 mm are refused.",
+  "Tapped ends (MC, WMC; their tap drill is not printed) and PIPS with a wall of 0.5 mm are refused.",
+  "The chamfer table starts at \"More Than D3\"; D 3 itself is read as part of that row and gets C0.5.",
   "Length tolerances (also LKC), material, surface treatment and roughness are stated as printed and never checked."
 ]

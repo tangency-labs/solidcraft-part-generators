@@ -97,7 +97,7 @@ fn check_wall(typ, size, inner, length, number) {
 }
 fn check_ending(typ, plain, length, ending, number) {
     if ending == "MC" || ending == "WMC" {
-        let text = number + ": tapped ends of pipes are not modeled, the page prints no tap drill and no thread length for a short pipe ";
+        let text = number + ": tapped ends of pipes are not modeled, the page prints no tap drill for them ";
         refuse("invalid", text + page(typ) + "; without them: " + plain);
     }
     if ending == "LKC" && (length < 100 || length > 500) {

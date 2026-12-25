@@ -19,5 +19,5 @@ One body along the X axis, the left end at x = 0.
 - **Printed and checked:** L, D, V or t, and the chamfer C on the outside edge of both ends of PIPS. D and V of PISS, PISK and PISN are drawn at the
   middle of their printed limits (D -0.1/-0.2, V +0.1/+0.3); PIPS is drawn at its nominal size.
 - **Left out:** the edges of PISS, PISK and PISN, for which the page prints only "C0.5 or less".
-- **Refused:** tapped ends (MC, WMC), because the page prints neither the tap drill nor the thread length in a short pipe; and PIPS with a wall of
+- **Refused:** tapped ends (MC, WMC), because the page prints no tap drill for them; and PIPS with a wall of
   0.5 mm, where the printed C0.5 would leave no end face.

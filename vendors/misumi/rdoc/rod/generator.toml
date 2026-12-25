@@ -42,7 +42,8 @@ L = { min = 10, max = 1000 }
 
 [guarantee]
 not_guaranteed = [
-  "The tap drill is not printed: a usual one for the coarse thread is drawn, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
+  "The page prints neither the pitch nor the tap drill: the thread is coarse with a usual tap drill, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
   "D and L are drawn at their nominal value; the printed limits of D (such as 0/-0.1) and of L are not drawn.",
+  "The chamfer table starts at \"More Than D3\"; D 3 itself is read as part of that row and gets C0.5.",
   "Material, surface treatment and roughness are stated as printed and never checked."
 ]

@@ -86,7 +86,7 @@ def problem(typ, size, inner, length, ending, number):
     if typ == "PIPS" and inner == "0.5":
         return f"{number}: the printed chamfer C0.5 on a wall of t 0.5 mm leaves no end face {page}, so this wall is not modeled; the next one is {typ}{size}-1-{length}"
     if ending in ("MC", "WMC"):
-        return f"{number}: tapped ends of pipes are not modeled, the page prints no tap drill and no thread length for a short pipe {page}; without them: {typ}{size}-{inner}-{length}"
+        return f"{number}: tapped ends of pipes are not modeled, the page prints no tap drill for them {page}; without them: {typ}{size}-{inner}-{length}"
     if ending == "LKC" and not 100 <= length <= 500:
         return f"{number}: LKC is printed for L 100 to 500 mm {page}; without it: {typ}{size}-{inner}-{length}"
     return ""

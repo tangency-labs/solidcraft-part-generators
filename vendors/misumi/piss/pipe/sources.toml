@@ -76,7 +76,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2497, Part Number Alterations"
 status = "published"
-note = "refused: no tap drill and no thread length for a short pipe are printed"
+note = "refused: the thread sizes and the thread length M x 2 are printed, the tap drill is not"
 
 [[dimension]]
 id = 8
