@@ -51,6 +51,7 @@ FACS-V64-D80-L40-DKC
 FABSC-V72-D90-L40-VKC
 FAMSC-V80-D100-L40-VKC-HKC
 FNCLAB-V10-D20-L49.9-VKC
+FSASC-V10.5-D45-L70.5-VKC
 FAASC-V2-D6-L16-DKC
 # Refused, with the reason both readers give.
 !FNCLB-V2.5-D10-L15  # FNCLB-V2.5-D10-L15: V 2.5 is not listed (2019 US catalog p.2326-2327); listed: 2, 2.6, 3 to 90 in 0.5 mm steps
@@ -71,7 +72,6 @@ FAASC-V2-D6-L16-DKC
 !FNCLB-V2-D6-L12-VKC  # FNCLB-V2-D6-L12-VKC: VKC needs D 6 and V 3 or more, DKC and HKC need D 6 or more (2019 US catalog p.2326-2327)
 !FNCLAB-V10-D20-L20-DKC  # FNCLAB-V10-D20-L20-DKC: DKC and HKC are not offered for FNCLAB (2019 US catalog p.2326-2327)
 !FNCLB-V17.5-D20-L20-VKC  # FNCLB-V17.5-D20-L20-VKC: VKC needs D - V of 3 mm or more for D 20 (2019 US catalog p.2326-2327)
-!FSASC-V10.5-D45-L70.5-VKC  # FSASC-V10.5-D45-L70.5-VKC: with V 8 or more and L of V x 5 or more VKC adds a relief in the middle of the bore (2019 US catalog p.2326-2327); it has no exact size and is not drawn here
 !FNCLB-V10-D20-L20-CC5  # FNCLB-V10-D20-L20-CC5: CC is at most 10 and stays under (D - V)/2, 5 mm (2019 US catalog p.2326-2327)
 !FNCLB-V10-D50-L30-CC10.5  # FNCLB-V10-D50-L30-CC10.5: CC is at most 10 and stays under (D - V)/2, 20 mm (2019 US catalog p.2326-2327)
 !FNCLB-V10-D20-L20-CC1.2  # FNCLB-V10-D20-L20-CC1.2: CC goes in 0.5 mm steps (2019 US catalog p.2326-2327)

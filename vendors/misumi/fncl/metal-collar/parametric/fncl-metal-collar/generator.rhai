@@ -165,7 +165,6 @@ fn size_problem(typ, name, v) {
 fn fit_problem(typ, name, v, alt) {
     let bore = parse_float(v[0]);
     let d = parse_float(v[1]);
-    let length = parse_float(v[2]);
     let inside = alt.starts_with("VKC");
     let d_min = limit("fit_d");
     let v_min = limit("fit_v");
@@ -181,9 +180,7 @@ fn fit_problem(typ, name, v, alt) {
         text += " needs D - V of " + shown(gap);
         return text + " mm or more for D " + shown(d) + " " + page_note();
     }
-    if !inside || bore < limit("relief_v") || length < bore * limit("relief_l") - 0.000001 { return ""; }
-    let text = name + ": with V 8 or more and L of V x 5 or more VKC adds a relief in the middle of the bore ";
-    text + page_note() + "; it has no exact size and is not drawn here"
+    ""
 }
 // The word, the size and the angle of CC1.5, WCC2.5, AC3.5-Q60 or WAC5-Q30; () when it is none of them
 fn shape_of(alt) {
@@ -238,15 +235,17 @@ fn shape_problem(name, v, shape) {
     text += "; (D - V)/2, " + shown(wall);
     text + " mm, must be tan Q x " + word + " + 0.5 or more"
 }
+fn all_digits(size) {
+    for c in size.split("") { if c != "" && !("0123456789.".contains(c)) { return false; } }
+    true
+}
 fn not_drawn(alt) {
     if alt == "SLC" { return true; }
     for word in ["MC", "WMC", "VM", "VMA"] {
         if !alt.starts_with(word) { continue; }
         let size = alt.sub_string(word.len());
         if size == "" { return false; }
-        let plain = true;
-        for c in size.split("") { if c != "" && !("0123456789.".contains(c)) { plain = false; } }
-        if plain { return true; }
+        if all_digits(size) { return true; }
     }
     false
 }
@@ -351,6 +350,9 @@ fn resolve(fields) {
     let params = #{ part_type: typ, rest: tail, v: parse_float(v[0]), d: parse_float(v[1]), length: length, lower: lower, straight: straight, cut: cut, drop: drop };
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         l_tolerance: tolerance, description: summary(number) };
+    if code.alt.starts_with("VKC") && parse_float(v[0]) >= limit("relief_v") && length >= parse_float(v[0]) * limit("relief_l") - 0.000001 {
+        props.relief_note = "The page adds a relief in the middle of this bore, V +0.1 to +0.5 mm. It has no exact size, so it is not drawn.";
+    }
     #{ configuration: row, parameters: params, properties: props }
 }
 

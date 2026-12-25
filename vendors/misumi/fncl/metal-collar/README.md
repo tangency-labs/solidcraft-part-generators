@@ -34,7 +34,8 @@ A sleeve that stands on z = 0 along the Z axis. A chamfer or taper at one end is
 
 - **Printed and checked:** V, D, L, the chamfers and the tapers, at their nominal values.
 - **Read against the print:** the page writes L - CC <= 5. It is read as 5 mm or more, like the rule AC <= L - 5 beside it.
-- **Refused although printed:** `VM`, `VMA`, `MC`, `WMC`, `SLC`, and `VKC` on a long bore (V from 8, L from V x 5), where a relief without an exact size is added.
+- **Refused although printed:** `VM`, `VMA`, `MC`, `WMC`, `SLC`.
+- **Left out:** the relief that `VKC` adds to the middle of a long bore (V from 8, L from V x 5), printed as V +0.1 to +0.5. A note on the part says so.
 - **Left out:** the small edge chamfers, C0.5 or less.
 - **Not checked:** tolerances, surface roughness, concentricity, material and surface treatment.
 

@@ -53,6 +53,7 @@ class Collar:
     alteration: str
     material: str
     surface: str
+    relief: bool            # the page adds a relief to the middle of the bore; it has no exact size and is not drawn
     page: str = "2326-2327"
     source: str = "S1"
 
@@ -142,7 +143,7 @@ def _size_problem(typ, name, numbers):
     return ""
 
 
-def _fit_problem(typ, name, v, d, length, alt):
+def _fit_problem(typ, name, v, d, alt):
     bore = alt.startswith("VKC")
     if d < LIMITS["fit_d"] or (bore and v < LIMITS["fit_v"]):
         return f"{name}: VKC needs D {shown(LIMITS['fit_d'])} and V {shown(LIMITS['fit_v'])} or more, DKC and HKC need D {shown(LIMITS['fit_d'])} or more {PAGE}"
@@ -151,8 +152,6 @@ def _fit_problem(typ, name, v, d, length, alt):
     gap = float(_row(d)["fit_gap"])
     if d - v < gap:
         return f"{name}: {alt} needs D - V of {shown(gap)} mm or more for D {shown(d)} {PAGE}"
-    if bore and v >= LIMITS["relief_v"] and length >= v * LIMITS["relief_l"] - 1e-6:
-        return f"{name}: with V 8 or more and L of V x 5 or more VKC adds a relief in the middle of the bore {PAGE}; it has no exact size and is not drawn here"
     return ""
 
 
@@ -192,7 +191,7 @@ def _alteration_problem(typ, name, numbers, alt):
         return ""
     v, d, length = map(float, numbers)
     if alt in FITS:
-        return _fit_problem(typ, name, v, d, length, alt)
+        return _fit_problem(typ, name, v, d, alt)
     if shape := shape_of(alt):
         return _shape_problem(name, v, d, length, shape)
     if NOT_DRAWN.match(alt):
@@ -239,7 +238,8 @@ def _part(typ, numbers, alt):
     if shape:
         alt = word + shown(size) + (f"-Q{shown(angle)}" if word.endswith("AC") else "")
     return Collar(code=canonical(typ, numbers, alt), part_type=typ, v=v, d=d, length=length, cut=float(size), drop=float(size) * math.tan(math.radians(float(angle))),
-                  both=word.startswith("W"), alteration=alt, material=info["material"], surface=info["surface"])
+                  both=word.startswith("W"), alteration=alt, material=info["material"], surface=info["surface"],
+                  relief=alt.startswith("VKC") and v >= LIMITS["relief_v"] and length >= v * LIMITS["relief_l"] - 1e-6)
 
 
 if __name__ == "__main__":

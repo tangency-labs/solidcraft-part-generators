@@ -110,6 +110,8 @@ class Readers(unittest.TestCase):
                 theirs, ours = solidcraft(code), python(code)
                 if theirs == (None, 'no template'):          # SolidCraft's own words: no design reads the code
                     self.assertRegex(ours[1] or 'accepted', r'^`.*` is not a .* ordering code', code)
+                elif re.match(r'[A-Z]+[ \-_/.]{2}', code):     # two marks after the type: SolidCraft may read a shorter type, so only the refusal is the same
+                    self.assertEqual((theirs[0], ours[0]), (None, None), code)
                 else:
                     self.assertEqual(theirs, ours, code)
 
@@ -173,9 +175,14 @@ class Readers(unittest.TestCase):
                     self.offered(f'FNCLAB-V{min(v, d - 10) if d > 20 else 3:g}-D{d:g}-L10-{alt}', (alt == 'VKC') and (d > 20 or d - 3 >= gap))
                     if d - gap + .5 <= 90 and d - gap + .5 <= d - 2:
                         self.offered(f'FNCLC-V{d - gap + .5:g}-D{d:g}-L10-{alt}', False)
-        for code, fits in (('FNCLC-V3-D5.5-L10-DKC', False), ('FNCLC-V2.6-D6-L10-VKC', False), ('FNCLC-V2.6-D6-L10-HKC', True), ('FNCLC-V8-D20-L39.9-VKC', True), ('FNCLC-V8-D20-L40-VKC', False),
+        for code, fits in (('FNCLC-V3-D5.5-L10-DKC', False), ('FNCLC-V2.6-D6-L10-VKC', False), ('FNCLC-V2.6-D6-L10-HKC', True), ('FNCLC-V8-D20-L39.9-VKC', True), ('FNCLC-V8-D20-L40-VKC', True),
                            ('FNCLC-V8-D20-L40-DKC', True), ('FNCLC-V7.5-D20-L60-VKC', True)):
             self.offered(code, fits)
+
+    def test_the_relief_that_is_left_out_is_named(self):
+        for code, relief in (('FNCLC-V8-D20-L40-VKC', True), ('FNCLC-V8-D20-L39.9-VKC', False), ('FNCLC-V8-D20-L40-VKC-DKC', True), ('FNCLC-V8-D20-L40-DKC', False), ('FNCLC-V7.5-D20-L60-VKC', False)):
+            self.assertEqual(GEN.parse(code).relief, relief, code)
+            self.assertEqual('relief_note' in READER.parse(code)[0]['properties'], relief, code)
 
     def test_chamfers(self):
         for v, d, length, alt, fits in ((10, 20, 20, 'CC4.5', True), (10, 20, 20, 'CC5', False), (10, 40, 20, 'CC10', True), (10, 40, 20, 'CC10.5', False), (10, 40, 15, 'CC10', True), (10, 40, 14.9, 'CC10', False),

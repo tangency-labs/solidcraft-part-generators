@@ -62,7 +62,10 @@ def evaluate(part, bodies, faces, edges, threads):
     rows.eq("other round edges", 0, sum(all(abs(r - v) > TOL for v in known) for r, _ in found), src)
     rows.eq("radii of the cylinder faces", spelled(sorted(known[:2])), spelled(walls(faces)), src)
     rows.eq("threads", 0, len(threads), src)
-    for name, value in (("small edge chamfers", "C0.1 to 0.2 up to D 16, C0.5 or less above"), ("material and surface treatment", part.material)):
+    left_out = [("small edge chamfers", "C0.1 to 0.2 up to D 16, C0.5 or less above"), ("material and surface treatment", part.material)]
+    if part.relief:
+        left_out.append(("relief in the middle of the bore", "V +0.1 to +0.5"))
+    for name, value in left_out:
         rows.rows.append((GAP, name, value, "-", "", src, "never checked"))
     return rows
 
