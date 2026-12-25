@@ -178,6 +178,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hsca.slot-cover':
         # The seal and protection covers and the panel clamps of the same pages are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.dnr.din-rail':
+        # The page prints no thickness for the ETB3 block: it is read only so that it reaches its "not made" refusal.
+        return prefixes - {'ETB3'}
     return prefixes
 
 
