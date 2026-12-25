@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
 sources_hash = "sha256:8f6e9078d5c6bc6c884271d0a0883b79e53c13a62e6bfe90cff72ca0fcd96ec4"
-method = "Both catalog PDFs were downloaded again (same sha256 as sources.toml), rendered large, and every table value, the limits of every merged cell and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the recipe and the reader's size table for all 69 numbers of teeth; the recipe, reader and checker were read by eye. Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, the generator's tests were not run, and the thread's face points in the recipe were only worked out on paper. Second pass: both pages of the spread rendered and read again, and teeth, d, D and G taken from the PDF text by position: all 69 rows agree with data/ and the recipe."
+method = "Both catalog PDFs were downloaded again (same sha256 as sources.toml), rendered large, and every table value, the limits of every merged cell and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the recipe and the reader's size table for all 69 numbers of teeth; the recipe, reader and checker were read by eye. Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, the generator's tests were not run, and the thread's face points in the recipe were only worked out on paper. Second pass: both pages of the spread rendered and read again, and teeth, d, D and G taken from the PDF text by position: all 69 rows agree with data/ and the recipe. Later pass: rows 2 and 4 compared with 1474 again after the two assumptions were named. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -14,7 +14,7 @@ note = "1474 and 1475: d, D, G, H, L, l1, l2 and M agree for all 69 numbers of t
 [[row]]
 id = 2
 verdict = "agree"
-note = "1474 and 1475: the ranges and their limits agree. 6.35 stands in the cell of 13 to 23 teeth; for 24 to 50 teeth it rests on the footnote of 1474, which names no number of teeth. That reading is told in sources.toml but not under not_guaranteed."
+note = "1474 and 1475: the ranges and their limits agree. 6.35 stands in the cell of 13 to 23 teeth; for 24 to 50 teeth it rests on the footnote of 1474, which names no number of teeth. That reading is an assumption and is named under not_guaranteed now."
 
 [[row]]
 id = 3
@@ -24,7 +24,7 @@ note = "1474 and 1475: the ruled lines of the B cells lie between 15 and 16, 32 
 [[row]]
 id = 4
 verdict = "agree"
-note = "1474: 10 types agree. A brass value is printed for 12, 14 to 16, 18, 20, 24, 25, 28, 30, 32, 36, 40, 45, 48 and 50 teeth, a dash for all others. The page does not say in words that a dash means not offered; this reading is told in sources.toml and README.md but not under not_guaranteed."
+note = "1474: 10 types agree. A brass value is printed for 12, 14 to 16, 18, 20, 24, 25, 28, 30, 32, 36, 40, 45, 48 and 50 teeth, a dash for all others. The page does not say in words that a dash means not offered; this reading is named under not_guaranteed now."
 
 [[row]]
 id = 5

@@ -31,4 +31,5 @@ GAP       hole 3 at x = 350: tap drill of M6                                    
 PASS      hole 3 at x = 350: thread                                                       spec    ['M6']  got     ['M6']           [S1 2019 US p.1534]
 PASS      hole 3 at x = 350: thread starts at the mouth                                   spec        -6  got    -6.0000  +-0.001  [S1 2019 US p.1534]
 PASS      hole 3 at x = 350: thread depth M x 1.5                                         spec         9  got     9.0000  +-0.001  [S1 2019 US p.1534]
-29/29 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                            spec         3  got          3           [S1 p.1534] Mounting Holes table: 3 holes for L 500; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)
+30/30 passed, 3 declared gaps (GAP rows: shown, not counted)

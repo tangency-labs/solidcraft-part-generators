@@ -26,4 +26,5 @@ PASS      set screw hole at x = 48, B/2 from its end, +Z, up                 spe
 PASS      set screw hole at x = 48, B/2 from its end, -Y, toward the viewer  spec        48  got    48.0000  +-0.002  [S1 2019 US p.1154]
 GAP       tap drill of M6 (mm)                                               spec         5  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
 GAP       surface roughness 6.3 and 1.6                                      spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
-25/25 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                               spec         6  got          -           [S1 p.1154] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -37,4 +37,5 @@ PASS      end thread M20x1                                                      
 PASS      end thread M20x1: length                                                       spec        30  got    30.0000  +-0.01   [S1 2019 US p.935]
 GAP       D g6 limits                                                                    spec -0.007 / -0.02  got          -           [S1 2019 US p.935] the model has the nominal diameter
 GAP       thread helix, chamfers, R0.2, R1max, relief groove, center holes               spec not printed or not drawn  got          -           [S1 2019 US p.935] not modeled
-36/36 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                           spec         4  got          -           [S1 p.935] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+36/36 passed, 3 declared gaps (GAP rows: shown, not counted)

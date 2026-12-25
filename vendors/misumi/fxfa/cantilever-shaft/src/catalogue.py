@@ -22,7 +22,7 @@ RULES = {r["key"]: float(r["value"]) for r in read_csv(DATA / "rules.csv")}
 PILOTS = {int(r["key"]): float(r["apc"]) for r in read_csv(DATA / "apc.csv")}
 OPTIONS = ("YKC", "APC")
 DASHED = ("35", "40", "50")                    # the page shows a dash for SFXFA
-PAGE = " (2019 US catalog p.934)"
+PAGE = " (2019 US catalog pp.934-935)"
 DIGITS = "0123456789"
 
 

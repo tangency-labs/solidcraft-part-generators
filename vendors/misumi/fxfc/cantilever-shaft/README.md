@@ -16,7 +16,7 @@ There are four on the P.C.D., on the Y and Z axes.
 In the end views the counterbores are full circles, so they open towards the shaft. APC adds the plain pilot to -X, 5 long with C0.5.
 
 - Printed and checked: D, V, H, T, m1, d1, d2, h, P.C.D., Y, F, the thread and its length, g and f within their ranges, the APC pilot.
-- Refused: SFXFC in No. 35, 40 and 50, where the page shows a dash; fine thread M4, M5, M16 and M24, because the page prints no fine pitch and undercut for them; M15 and M25 without `MSC`;
+- Refused: SFXFC in No. 35, 40 and 50, where the page shows a dash; fine thread M4, M5, M16 and M24, because the page prints no fine pitch or no undercut for them; M15 and M25 without `MSC`;
   every size and length the page does not list.
 
 See `not_guaranteed` in `generator.toml` for everything left out.

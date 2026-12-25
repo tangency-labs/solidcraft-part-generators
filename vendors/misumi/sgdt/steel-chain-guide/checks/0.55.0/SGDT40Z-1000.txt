@@ -26,4 +26,5 @@ PASS      hole 4 at x = 650: d2 counterbore, Z1 deep from the -Y side        spe
 PASS      hole 4 at x = 650: d1 from the counterbore through to the +Y side  spec [1.5, 3.0]  got [1.5, 3.0]           [S1 2019 US p.1534]
 PASS      hole 5 at x = 800: d2 counterbore, Z1 deep from the -Y side        spec [-3.0, 1.5]  got [-3.0, 1.5]           [S1 2019 US p.1534]
 PASS      hole 5 at x = 800: d1 from the counterbore through to the +Y side  spec [1.5, 3.0]  got [1.5, 3.0]           [S1 2019 US p.1534]
-27/27 passed
+GAP       number of holes, counted on the page                               spec         5  got          -           [S1 p.1534] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 1 declared gap (GAP rows: shown, not counted)

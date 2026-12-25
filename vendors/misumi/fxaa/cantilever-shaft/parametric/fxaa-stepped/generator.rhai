@@ -1,6 +1,6 @@
 // MISUMI cantilever shafts, threaded, with retaining ring groove, stepped collar, 2019 US catalog p.914.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.914)" }
+fn page() { " (2019 US catalog pp.914-915)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

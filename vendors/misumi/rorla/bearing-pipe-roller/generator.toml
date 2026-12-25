@@ -103,6 +103,8 @@ lining = { min = 3, max = 10 }
 
 [guarantee]
 not_guaranteed = [
+  "D 30 with the bearing 8A is offered for aluminum too: this edition of p.1158 prints it without a limit, the first edition limits it to steel and stainless steel.",
+  "Urethane types on p.1159: each type name stands above three of the nine L columns. All nine are read as shared by the types.",
   "D, d, d1, D1, B, T and L are drawn at their nominal values. The printed tolerances (D1 H8, L 0/-0.2 or 0/-0.3 above 300 mm) are stated in the part properties or in the README and are not geometry; none is printed for D.",
   "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii. The catalog refers to its bearing pages for those.",
   "The catalog says that relief is added to the end faces so that they do not touch the inner ring of the bearing. It prints no size for it, so it is not drawn.",

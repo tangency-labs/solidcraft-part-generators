@@ -18,4 +18,5 @@ PASS      B channel floor above the back                             spec       
 PASS      E depth of the channel below the lips                      spec       1.4  got     1.4000  +-0.001  [S1 2019 US p.1446]
 PASS      cylinders (two for each counterbored hole)                 spec         0  got          0           [S1 2019 US p.1446]
 GAP       lead-in slope at both ends of the channel floor            spec not printed  got          -           [S1 2019 US p.1446] drawn without a size; left out; never checked
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                       spec         0  got          -           [S1 p.1446] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -32,4 +32,5 @@ PASS      d through holes: circles at x = 8                         spec        
 PASS      NC no counterbores                                        spec         0  got          0           [S1 2019 US p.1059]
 PASS      round walls that the page does not draw                   spec         0  got          0           [S1 2019 US p.1059]
 GAP       material, surface, roughness                              spec not modeled  got          -           [S1 2019 US p.1059] stated as printed; never checked
-31/31 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec         7  got          7           [S1 p.1059] MXC: six through holes d instead of four, and the center bore V, through or blind with FC
+32/32 passed, 2 declared gaps (GAP rows: shown, not counted)

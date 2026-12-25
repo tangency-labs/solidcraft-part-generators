@@ -42,4 +42,5 @@ PASS      volume                                                                
 GAP       material                                                                        spec         -  got          -           [S1 2019 US p.735] stated or left out, not geometry; never checked
 GAP       surface treatment                                                               spec         -  got          -           [S1 2019 US p.735] stated or left out, not geometry; never checked
 GAP       surface roughness                                                               spec         -  got          -           [S1 2019 US p.735] stated or left out, not geometry; never checked
-36/36 passed, 7 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                            spec         2  got          2           [S1 p.735] 2-Hole view, countersunk; the filled lubricant places have no number and are not counted
+37/37 passed, 7 declared gaps (GAP rows: shown, not counted)

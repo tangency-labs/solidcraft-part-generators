@@ -28,4 +28,5 @@ PASS      clearance M + 1 through the lining, along Y             spec         5
 PASS      clearance hole opens on the -Y side only                spec      {-1}  got       {-1}           [S1 2019 US p.1155]
 GAP       tap drill of M4 (mm)                                    spec       3.3  got          -           [S1 2019 US p.1155] not printed; appearance, approximate; never checked
 GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1155] not geometry; never checked
-27/27 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         6  got          6           [S1 p.1155] the core bore, the cover bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the cover
+28/28 passed, 2 declared gaps (GAP rows: shown, not counted)

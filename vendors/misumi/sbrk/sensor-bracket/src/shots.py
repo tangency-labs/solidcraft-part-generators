@@ -1,7 +1,7 @@
-"""Camera views for the preview: the brackets from the front, the rods along their length, the discs on the face with the slit or flange side."""
+"""Camera views for the preview: the brackets from the front, the rods along their length, the discs on the flange side."""
 from .catalogue import extent
 
-VIEW = {"bracket": (-0.5, 0.4), "flag-bracket": (-2.4, 0.35), "flag-rod": (-0.6, 0.4), "set-disc": (0.6, 0.7), "slit-disc": (-0.5, 0.8)}
+VIEW = {"bracket": (-0.5, 0.4), "flag-bracket": (-2.4, 0.35), "flag-rod": (-0.6, 0.4), "set-disc": (0.6, 0.7)}
 
 
 def views(part):

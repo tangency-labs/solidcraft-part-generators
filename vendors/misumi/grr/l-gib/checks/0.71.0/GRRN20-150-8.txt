@@ -49,4 +49,5 @@ PASS      volume                                                                
 GAP       material                                                                spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
 GAP       surface treatment                                                       spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
 GAP       surface roughness                                                       spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
-45/45 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         5  got          5           [S1 p.729] 3-d2 counterbored and 2-d3 through
+46/46 passed, 5 declared gaps (GAP rows: shown, not counted)

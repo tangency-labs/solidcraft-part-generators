@@ -1,6 +1,6 @@
 // MISUMI cantilever shafts, bolt mount, with retaining ring groove, standard collar, 2019 US catalog p.926.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.926)" }
+fn page() { " (2019 US catalog pp.926-927)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

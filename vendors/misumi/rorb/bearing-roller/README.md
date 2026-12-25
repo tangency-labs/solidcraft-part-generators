@@ -14,7 +14,7 @@ smaller, stronger bearing. `-UDC` at the end changes the lining to antistatic ur
 | `RORKS`, `RORKA`, `RORUS`, `RORUZ`, `RORUA`, `RORUP`, `RORGS`, `RORGA`, `RORHS`, `RORHA` | 304 stainless steel, aluminum alloy, `RORUP` MC nylon | urethane, Shore A95, A90, A70, A50 | printed list |
 | `RORSS`, `RORSA`, `RORJS`, `RORJA`, `RORWS`, `RORTS`, `RORTA`, `RORNS`, `RORNA` | 304 stainless steel or aluminum alloy | silicone rubber, heat resistant urethane or NBR | printed list, above 50 only with No. 50 |
 | `ROCRB`, `ROCRM`, `ROCRS`, `ROCRA`, `ROCRUS`, `ROCRUA`, `ROCRGS`, `ROCRGA`, `ROCRHS`, `ROCRSS` | as above | crowned, without or with a lining | printed list, above 50 only with No. 50 |
-| `ROFRUS`, `ROFRUA`, `ROFRGA`, `ROFRHA`, `ROFRSS`, `ROFRTS` | as above | as the types `ROR` | 1 mm steps |
+| `ROFRUS`, `ROFRUA`, `ROFRGA`, `ROFRHA`, `ROFRSS`, `ROFRTS` | as above | as the types `ROR` | 1 mm steps; No. 50 up to 50, No. 50A from 51 |
 
 The No. is 25, 30, 35A, 35, 40A, 40, 50A or 50, without a lining also 20; `RORUP` has no A sizes. A code that is not in the catalog is refused with the reason and the printed list, in the
 same words from SolidCraft and from the checker. When the other type of the same roller has the length, the refusal names its code: `RORUS25-27` is offered as `ROFRUS25-27`.

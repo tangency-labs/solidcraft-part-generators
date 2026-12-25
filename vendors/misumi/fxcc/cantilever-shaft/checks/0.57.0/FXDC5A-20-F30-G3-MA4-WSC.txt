@@ -30,4 +30,5 @@ PASS      end thread M4                                                   spec  
 PASS      end thread M4: length                                           spec      4.65  got     4.6500  +-0.01   [S1 2019 US p.924]
 GAP       D g6 limits                                                     spec -0.004 / -0.012  got          -           [S1 2019 US p.924] the model has the nominal diameter
 GAP       thread helix, chamfers, undercut radius, reliefs, center holes  spec not printed  got          -           [S1 2019 US p.924] not modeled
-29/29 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                            spec         0  got          0           [S1 p.924-925] solid shaft with an outside thread at both ends and wrench flats or a hex, in all three shapes; the possible centering holes are mentioned in a note and not drawn
+30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

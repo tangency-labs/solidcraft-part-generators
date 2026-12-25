@@ -41,10 +41,10 @@ fn length_fault(typ, size, length, page) {
         let high = table("sizes", key, "l_max").to_string();
         let value = parse_int(length);
         if value >= parse_int(low) && value <= parse_int(high) { return ""; }
-        let text = "L " + length + " mm is outside the printed range ";
+        let text = "L " + length + " mm is outside the range ";
         text += low + " to " + high;
-        text += " mm of " + typ + size;
-        return text + " " + page;
+        text += " mm that both pages print for " + typ + size;
+        return text + " (2019 US catalog pp.1148-1149)";
     }
     if listed(lengths, length) { return ""; }
     let text = "L " + length + " mm is not listed for ";

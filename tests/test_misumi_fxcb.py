@@ -214,8 +214,8 @@ class Codes(unittest.TestCase):
         for code, words in (
                 ('FXCB12-20F30-G6-MA6', 'did you mean FXCB12-20-F30-G6-MA6?'),
                 ('LXCB12A-20-F30-G6-MA6', 'did you mean LXCB12?'),
-                ('FXCB12-61-F30-G6-MA6', 'Y must be 2 to 60 for FXCB12 (2019 US catalog p.922)'),
-                ('FXCB7-20-F30-G6-MA6', 'No. 7 is not listed for FXCB (2019 US catalog p.922)'),
+                ('FXCB12-61-F30-G6-MA6', 'Y must be 2 to 60 for FXCB12 (2019 US catalog pp.922-923)'),
+                ('FXCB7-20-F30-G6-MA6', 'No. 7 is not listed for FXCB (2019 US catalog pp.922-923)'),
                 ('LXCB12-20-F30-G6-MA6-WSC', 'WSC applies to the standard and stepped types only'),
                 ('FXCB12-20-F30-G6-N20-MA6', 'did you mean FXNCB12-20-F30-G6-N20-MA6?'),
                 ('FXNCB12-20-F30-G6-MA6', 'needs the thread length, -N<N> after'),

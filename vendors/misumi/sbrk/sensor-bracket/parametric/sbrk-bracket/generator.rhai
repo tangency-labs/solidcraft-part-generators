@@ -24,12 +24,11 @@ fn description(code, typ) {
 fn resolve(fields) {
     let typ = fields.part_type.to_string();
     let code = typ + written(fields.rest);
-    if table("parts", code, "made") == () {
+    if table("parts", code, "part_type") == () {
         let text = code + ": not in the table of " + typ;
         text += " (2019 US catalog p." + cell("types", typ, "page");
         refuse("invalid", text + "); offered: " + cell("types", typ, "offered"));
     }
-    if cell("parts", code, "made") != "yes" { refuse("not_modelled", code + ": " + cell("parts", code, "reason")); }
     let props = #{ part_number: code, material: cell("types", typ, "material"), surface: cell("types", typ, "surface"),
                    description: description(code, typ) };
     let extra = cell("types", typ, "accessory");

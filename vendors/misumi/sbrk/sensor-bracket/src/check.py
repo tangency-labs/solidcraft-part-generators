@@ -4,8 +4,7 @@ tables). The sides are named from the page:
 SBRK  X across the front view, Y the depth, Z up from the underside; the thread runs along Y above the foot.
 DSB   X from the free end of the foot (0) to the back of the upright, Y the width, Z up; the foot lies on the -X side of the upright.
 rods  X along the rod; the thread of DGSF is at the +X end, S of DGMS is measured from x = 0.
-discs Z is the axis, z = 0 to 14; set screws up and down (+Y, -Y), the flange of DMGFS at z = 0. The slit opens to -Y, the clamp screw lies
-      on that side of the axis with its head on +X and its thread on -X.
+discs Z is the axis, z = 0 to 14; set screws up and down (+Y, -Y), the flange of DMGFS at z = 0.
 """
 import math
 
@@ -246,33 +245,7 @@ def set_disc(s):
     s.drill("bore under the set screw threads", THREADS[str(d["set_screw"])]["pilot"], [r for _, r in holes])
 
 
-def slit_disc(s):
-    d, row, kind = DRAWING, s.part.size, s.part.part_type
-    radii, bore, circles = disc(s, kind == "DSG")
-    s.eq("bore and outside cylinders", 2, len(radii))
-    chamfers(s, circles, row["D"] / 2, -1, "outside")
-    if kind == "DSG":
-        chamfers(s, circles, bore, 1, "on the bore")
-    across, half = rounded(planes(s.faces, 0)), d["slit"] / 2
-    s.true("slit 1.5 wide on the axis", (1, -half) in across and (-1, half) in across)
-    ends = planes(s.faces, 1)
-    s.true("slit opens to -Y and ends beyond the bore", [k for k, _ in ends] == [-1] and ends[0][1] > 0)
-    s.num("X from the bore wall to the closed end of the slit", row["X"], ends[0][1] - bore if len(ends) == 1 and bore else None)
-    holes = cylinders(s.faces, 0)
-    s.num("A from the axis to the clamp screw, toward the opening", row["A"], -holes[0][0][0] if holes else None)
-    s.true("clamp screw holes on one axis", holes and all(math.dist(p, holes[0][0]) < TOL for p, _ in holes))
-    s.num("Y from the axis to the floor of the counterbore, head on +X", row["Y"], nearest([p for k, p in across if k == 1 and p > half], row["Y"]))
-    s.gap("clamp screw in the middle of the width", d["disc_width"] / 2, holes[0][0][1] if holes else None, "drawn in the middle, not printed")
-    s.eq("threads", 1 if kind == "DSG" else 2, len(s.threads))
-    s.thread("clamp screw thread on -X, up to the slit,", f"M{row['M1']}", 0, [-row["A"], d["disc_width"] / 2], None, -half, CURVED)
-    sizes = [2 * r for _, r in holes]
-    why = "scaled from the drawing, no diameter printed"
-    s.gap("counterbore of the clamp screw", s.part.scaled["seat_d"], nearest(sizes, s.part.scaled["seat_d"]), why)
-    s.gap("passage of the clamp screw", s.part.scaled["pass_d"], nearest(sizes, s.part.scaled["pass_d"]), why)
-    s.drill("bore under the thread M1", THREADS[str(row["M1"])]["pilot"], [r for _, r in holes])
-
-
-FIGURES = {"bracket": bracket, "flag-bracket": flag_bracket, "flag-rod": flag_rod, "set-disc": set_disc, "slit-disc": slit_disc}
+FIGURES = {"bracket": bracket, "flag-bracket": flag_bracket, "flag-rod": flag_rod, "set-disc": set_disc}
 
 
 def evaluate(part, measurement, faces, edges, threads=()):

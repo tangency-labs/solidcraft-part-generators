@@ -16,7 +16,7 @@ PASS      M thread diameter in the nut                                spec      
 PASS      the thread bore runs through the whole nut                  spec       yes  got        yes           [S1 2019 US p.1714]
 PASS      six wrench holes in the head, one in each flat              spec [30, 90, 150, 210, 270, 330]  got [30, 90, 150, 210, 270, 330]           [S1 2019 US p.1714] degrees from +Y toward +Z
 PASS      diameter of the wrench holes in the head                    spec       5.8  got     5.8000  +-0.005  [S1 2019 US p.1714]
-GAP       top face of the head to the centers of its wrench holes     spec         5  got     5.0000           [S1 2019 US p.1714] DECLARED GAP: measured from the drawing
+GAP       top face of the head to the centers of its wrench holes     spec       4.8  got     4.8000           [S1 2019 US p.1714] DECLARED GAP: measured from the drawing
 PASS      no wrench holes in the nut without NR                       spec         0  got          0           [S1 2019 US p.1714]
 GAP       threaded part below the head                                spec        30  got    30.0000           [S1 2019 US p.1714] DECLARED GAP: scaled from the drawing of S = 10
 PASS      threads M10x1, fine pitch                                   spec ['M10x1', 'M10x1']  got ['M10x1', 'M10x1']           [S1 2019 US p.1714]
@@ -25,4 +25,5 @@ GAP       depth of the wrench holes                                   spec no nu
 GAP       chamfers of the head and the nut, neck under the head       spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: left out; never checked
 GAP       applicable screw and allowable load                         spec M5, 332 N and 198 N  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                              spec 1045 carbon steel  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
-20/20 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         9  got          9           [S1 p.1714] the bore d of the head's screw, the tapped bore of the nut, and six wrench holes in the head, one through each flat into the bore; the depth of the wrench holes is not printed, the photo shows them open to the bore. SolidCraft's list shows the bore d as two pieces: six wrench holes of 5.8 side by side are wider than its circumference and cut it into a front and a back part
+21/21 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -160,4 +160,4 @@ source = ["S1"]
 source_text = "printed examples"
 page = "2178 and 2179, Part Number Example"
 status = "published"
-note = "src/catalogue.py"
+note = "Read by the checker in src/ and by generator.rhai."

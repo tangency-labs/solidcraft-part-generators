@@ -32,7 +32,7 @@ teeth = { min = 10, max = 32 }
 
 [guarantee]
 not_guaranteed = [
-  "The tooth form is appearance only. Each gap is a roller seat on Dp with the roller diameter the catalog prints for the chain, and two straight flanks at a chosen 30 degrees; the rounded sides of the teeth are drawn without a size and left out.",
+  "The tooth form is appearance only. Each gap is a roller seat on Dp with the roller diameter the catalog prints for the chain (no 2060 chain is printed: 2060 gets the roller of 60), and two straight flanks at a chosen 30 degrees; the rounded sides of the teeth are drawn without a size and left out.",
   "The hubs of 35-10, 35-12, 35-13, 40-10, 40-11, 40-12 and 50-12 have a groove. These pages do not print its size, so it is left out.",
   "The two bearings are plain rings with the printed bore, outside diameter and width: balls, shields and edge radii are left out. The fillet between plate and hub is drawn without a size and left out.",
   "No tolerances are printed; every size is drawn at its nominal value. Material and surface treatment are stated and never checked."

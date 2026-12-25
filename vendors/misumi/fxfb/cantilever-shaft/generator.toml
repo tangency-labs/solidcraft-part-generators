@@ -40,6 +40,8 @@ part_type = { choices = ["FXFB", "PFXFB", "SFXFB", "FXEB", "PFXEB", "SFXEB"] }
 
 [guarantee]
 not_guaranteed = [
+  "The R0.5 (max.) at the foot of the pilot has no exact size and is left out.",
+  "The end hole ends with the thread, at M x 2; the drawing shows the drill hole a little deeper and prints no depth. A hole that would go through the part is refused.",
   "The threads are cosmetic: no helix is cut. The end hole has a tap drill size that the page does not print, and a flat bottom: the drawn drill point has no size.",
   "Chamfers, R0.2 and R1max at the two steps and the relief groove have no complete printed size and are left out.",
   "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",

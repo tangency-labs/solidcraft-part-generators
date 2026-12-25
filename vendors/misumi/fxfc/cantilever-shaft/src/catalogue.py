@@ -172,7 +172,7 @@ def _check_end(text, typ, row, got):
         near = "-".join(f"MSC{size}" if part == f"M{size}" else part for part in text.split("-"))
         raise ValueError(f"{text}: M{size} is fine thread only and is ordered as MSC{size}{PAGE}; did you mean {near}?")
     if letters == "MSC" and "MSC" + size not in THREADS:
-        raise ValueError(f"{text}: the fine thread tables print no pitch and undercut for M{size}{PAGE}")
+        raise ValueError(f"{text}: the fine thread tables do not print both a pitch and an undercut for M{size}{PAGE}")
 
 
 def _check_options(text, typ, got):

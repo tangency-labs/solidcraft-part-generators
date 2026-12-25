@@ -9,6 +9,10 @@ fn near_size(wanted) {
     if wanted > 5 { return "5"; }
     wanted.to_string()
 }
+fn digits(text) {                       // the field also takes letters, which parse_int() cannot read
+    for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
+    true
+}
 fn resolve(fields) {
     let size = fields.size.to_string();
     let d = fields.tip.to_string();
@@ -21,11 +25,13 @@ fn resolve(fields) {
     name += nut;
     let tip = tip_of(size);
     if tip == () {
-        let near = near_size(size.parse_int());
         let msg = name;
         msg += ": M";
         msg += size;
-        msg += " is not offered for JJPPN (2019 US catalog p.1760); offered: 2, 3, 4, 5; did you mean JJPPN";
+        msg += " is not offered for JJPPN (2019 US catalog p.1760); offered: 2, 3, 4, 5";
+        if !digits(size) { bad(msg); }
+        let near = near_size(size.parse_int());
+        msg += "; did you mean JJPPN";
         msg += near;
         msg += "-";
         msg += tip_of(near);

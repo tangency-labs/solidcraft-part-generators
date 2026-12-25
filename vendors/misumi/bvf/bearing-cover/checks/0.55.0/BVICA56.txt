@@ -36,4 +36,5 @@ PASS      d1 counterbores: circles at x = 0                    spec         4  g
 PASS      d1 counterbores: circles at x = 6.5                  spec         4  got          4           [S1 2019 US p.1059]
 PASS      round walls that the page does not draw              spec         0  got          0           [S1 2019 US p.1059]
 GAP       material, surface, roughness                         spec not modeled  got          -           [S1 2019 US p.1059] stated as printed; never checked
-35/35 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                 spec         5  got          -           [S1 p.1059] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+35/35 passed, 3 declared gaps (GAP rows: shown, not counted)

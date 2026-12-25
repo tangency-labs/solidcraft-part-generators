@@ -20,4 +20,5 @@ GAP       tap drill of M5 (mm)                                              spec
 GAP       shape of the crown                                                spec a circular arc  got          -           [S1 2019 US p.1142] drawn as an arc without a radius; never checked
 GAP       whether this roller has the relief                                spec     drawn  got          -           [S1 2019 US p.1142] the page: there is no relief in some cases; never checked
 GAP       surface roughness 6.3 and 1.6                                     spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
-17/17 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                              spec         3  got          -           [S1 p.1142-1143] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 5 declared gaps (GAP rows: shown, not counted)

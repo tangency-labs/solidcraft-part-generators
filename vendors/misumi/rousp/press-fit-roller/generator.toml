@@ -42,6 +42,7 @@ alt = { choices = ["MC", "UDC"] }
 
 [guarantee]
 not_guaranteed = [
+  "MC is refused for ROSAP, because p.1155 draws the holes through a urethane cover only.",
   "D, d and L are drawn at their nominal values. The printed tolerances (D +-0.2, d H7, L +-0.3) are stated in the part properties or in the README and are not geometry.",
   "A roller longer than 4 x d is drawn with the relief of diameter d + 1 between the two H7 lengths of 2 x d. The catalog says that there may be no relief in some cases and does not say which, so a real roller may have a plain bore.",
   "Tap drill diameters are not printed. The usual drill for the coarse thread is drawn (M3 2.5, M4 3.3, M5 4.2); it is never checked.",

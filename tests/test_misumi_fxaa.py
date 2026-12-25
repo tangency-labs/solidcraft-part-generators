@@ -212,8 +212,8 @@ class Codes(unittest.TestCase):
         for code, words in (
                 ('FXAA12-20F30', 'did you mean FXAA12-20-F30?'),
                 ('LXAA12A-20-F30', 'did you mean LXAA12?'),
-                ('FXAA12-61-F30', 'Y must be 2 to 60 for FXAA12 (2019 US catalog p.914)'),
-                ('FXAA7-20-F30', 'No. 7 is not listed for FXAA (2019 US catalog p.914)'),
+                ('FXAA12-61-F30', 'Y must be 2 to 60 for FXAA12 (2019 US catalog pp.914-915)'),
+                ('FXAA7-20-F30', 'No. 7 is not listed for FXAA (2019 US catalog pp.914-915)'),
                 ('LXAA12-20-F30-WSC', 'WSC applies to the standard and stepped types only'),
                 ('FXAA12-20-F30-N20', 'did you mean FXNAA12-20-F30-N20?'),
                 ('FXNAA12-20-F30', 'needs the thread length, -N<N> after'),

@@ -161,7 +161,7 @@ fn bad_end(text, typ, got) {
         return bad_near(said, as_fine(text, size));
     }
     if got.letters == "MSC" && table("threads", "MSC" + size, "dia") == () {
-        let said = text + ": the fine thread tables print no pitch and undercut for M";
+        let said = text + ": the fine thread tables do not print both a pitch and an undercut for M";
         said += size;
         return bad(said);
     }

@@ -18,4 +18,5 @@ PASS      B channel floor above the back                             spec       
 PASS      E depth of the channel below the lips                      spec       1.4  got     1.4000  +-0.001  [S1 2019 US p.1446]
 PASS      cylinders (two for each counterbored hole)                 spec         0  got          0           [S1 2019 US p.1446]
 GAP       lead-in slope at both ends of the channel floor            spec not printed  got          -           [S1 2019 US p.1446] drawn without a size; left out; never checked
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         0  got          0           [S1 p.1446] No Hole Type
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

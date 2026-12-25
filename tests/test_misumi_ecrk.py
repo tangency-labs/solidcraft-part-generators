@@ -42,7 +42,7 @@ def value(expression, names):
     return float(eval(expression.replace(' mm', '').replace(' deg', '*pi/180'), {'__builtins__': {}, 'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos, 'tan': math.tan, 'pi': math.pi}, names))
 
 
-def parameters(code):
+def parameters(code, **change):
     """The numbers SolidCraft has after the reader: the defaults, then the row, then the reader's own values, then the expressions."""
     reply = READER.parse(code)[0]
     raw = {c['params']['name']: c['params']['expression'] for c in RECIPE if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
@@ -50,7 +50,7 @@ def parameters(code):
         raw.update({k: v for k, v in source.items() if k in raw})
     names = {}
     for name, expression in raw.items():
-        names[name] = value(expression, names)
+        names[name] = change.get(name, value(expression, names))
     return names
 
 
@@ -90,6 +90,10 @@ def flat(center, normal, area=1.0):
 PRINTED = {'ECRKC15': '9 4 15 14 3 6', 'ECRKC20': '12 7 20 16 3 6', 'ECRKC30': '19 10 29 23 4 9', 'ECRKC3225': '25 13 32 27 5 14', 'ECRKC3520': '20 8 35 29 5 14',
            'ECRK10': '5 3 10 10 3 5', 'ECRK15': '8 5 15 14 3 6', 'ECRK16': '10 5 16 14 3 6', 'ECRK18': '11 7 18 15 4 7', 'ECRK20': '12 7 20 16 4 7',
            'ECRK24': '10 5 24 19 4 9', 'ECRK26': '15 10 26 20 4 10', 'ECRK30': '19 10 30 24 4 14', 'ECRK3225': '25 9 32 28 5 14', 'ECRK3617': '17 9 36 20 6 17'}
+# Place of D1 from the narrow face and washer thickness, worked out from the drawn points: smaller of the scales of H and h, rounded down to 0.1.
+SCALED = {'ECRKC15': '1.3 0', 'ECRKC20': '2.1 0', 'ECRKC30': '3.3 0', 'ECRKC3225': '4.3 0', 'ECRKC3520': '2.7 0',
+          'ECRK10': '0 0', 'ECRK15': '1 0.6', 'ECRK16': '1 0.6', 'ECRK18': '1.4 0.8', 'ECRK20': '1.4 0.8', 'ECRK24': '1 0.6', 'ECRK26': '2 1.2', 'ECRK30': '2 1.2',
+          'ECRK3225': '1.8 1.1'}
 LETTERS = ('H', 'h', 'D', 'D1', 'd', 'd1')
 
 
@@ -117,8 +121,7 @@ def profile(name, n):
 
 def built(code, **change):
     '''What SolidCraft would measure on the profile of the recipe with the reader's values, as far as the check reads it.'''
-    n = parameters(code)
-    n.update(change)
+    n = parameters(code, **change)
     box, faces, edges = turned(profile('FootProfile', n))              # the cone is listed as a flat face; the check reads no flats here
     return {'bodies': [{'name': 'Main', 'closed': True, 'bbox': box}]}, faces, edges
 
@@ -133,12 +136,26 @@ class Printed(unittest.TestCase):
 
     def test_recipe_rows(self):
         names = ('high_h', 'deep_h', 'wide_d', 'narrow_d', 'hole_d', 'large_d')
-        self.assertEqual(ROWS, {k: dict(zip(names, PRINTED[k].split())) for k in offered()})
+        names += ('edge_x', 'washer_t')
+        self.assertEqual(ROWS, {k: dict(zip(names, (PRINTED[k] + ' ' + SCALED[k]).split())) for k in offered()})
+
+    def test_scaled_values(self):
+        """D1 lies where the rounded edge starts, and h of ECRK 15 to 3225 ends at the far side of the washer."""
+        drawn = {'ECRKC': (44.91, 23.64, 7.98, 0), 'ECRK': (18.20, 12.13, 2.54, 1.51)}
+        for code in offered():
+            p, (high, deep, edge, washer) = GEN.parse(code), drawn[GEN.parse(code).type]
+            self.assertEqual(f'{p.edge_x:g} {p.washer_t:g}', SCALED[code], code)
+            if code == 'ECRK10':
+                continue
+            for got, points in ((p.edge_x, edge), (p.washer_t, washer)):
+                exact = points * min(p.H / high, p.h / deep)
+                self.assertTrue(exact - .1 < got <= exact + 1e-9, (code, got, exact))
 
     def test_every_size_leaves_a_wall(self):
         for code in offered():
             p = GEN.parse(code)
             self.assertTrue(p.d < p.d1 < p.D1 <= p.D and p.h < p.H, code)
+            self.assertGreater(parameters(code)['face_d'], p.d1 + 1, code)
 
 
 class Check(unittest.TestCase):
@@ -147,9 +164,9 @@ class Check(unittest.TestCase):
             self.assertEqual(failed(code), [], code)
 
     def test_every_wrong_value_fails(self):
-        for code in ('ECRKC3225', 'ECRK10'):
+        for code in ('ECRKC3225', 'ECRK3225', 'ECRK10'):
             n = parameters(code)
-            for name in 'high_h deep_h wide_d narrow_d hole_d large_d'.split():
+            for name in 'high_h deep_h wide_d narrow_d hole_d large_d'.split() + ['edge_x', 'washer_t'] * (code != 'ECRK10'):
                 for by in (-.1, .1):
                     self.assertNotEqual(failed(code, built(code, **{name: n[name] + by})), [], (code, name, by))
 
@@ -169,12 +186,13 @@ class Check(unittest.TestCase):
             for edge in edges:
                 for key in ('start', 'mid', 'end'):
                     edge[key][0] = high - edge[key][0]
-            self.assertIn('d1 large hole, h deep from the narrow end', failed(code, (measurement, faces, edges)))
+            self.assertTrue([r for r in failed(code, (measurement, faces, edges)) if r.startswith('d1 large hole')], code)
 
     def test_unprinted_shapes_are_gaps(self):
-        for code, insert in (('ECRKC15', 'collar'), ('ECRK15', 'washer')):
+        for code, insert in (('ECRKC15', ['place of D1 from the narrow face', 'rounded edge at the narrow end', 'collar']),
+                             ('ECRK15', ['place of D1 from the narrow face', 'thickness of the washer inside h', 'rounded edge at the narrow end', 'washer'])):
             rows = checker.evaluate(GEN.parse(code), *built(code)).rows
-            self.assertEqual([r[1] for r in rows if r[0] == 'GAP'], ['rounded edge at the narrow end', insert])
+            self.assertEqual([r[1] for r in rows if r[0] == 'GAP'], insert)
 
 
 class Readers(unittest.TestCase):

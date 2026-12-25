@@ -33,4 +33,5 @@ PASS      d3 counterbores: circles at x = 4.1                  spec         4  g
 PASS      round walls that the page does not draw              spec         0  got          0           [S1 2019 US p.1058]
 GAP       mounting screws                                      spec not modeled  got          -           [S1 2019 US p.1058] 4 included, M4 x 10
 GAP       material, surface, roughness                         spec not modeled  got          -           [S1 2019 US p.1058] stated as printed; never checked
-32/32 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         5  got          5           [S1 p.1058] four through holes d4, each with a counterbore d3 in the outer face, and the stepped center bore (d2 and the dh recess, one axis)
+33/33 passed, 2 declared gaps (GAP rows: shown, not counted)

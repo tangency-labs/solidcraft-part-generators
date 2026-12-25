@@ -16,4 +16,5 @@ PASS      15 slope length, x = L end (middle of the slope)  spec     492.5  got 
 PASS      slope at the x = L end starts at the top H        spec     17.67  got    17.6699  +-0.001  [S1 2019 US p.1534]
 PASS      cylinders                                         spec         0  got          0           [S1 2019 US p.1534]
 PASS      threads                                           spec         0  got          0           [S1 2019 US p.1534]
-17/17 passed
+GAP       number of holes, counted on the page              spec         0  got          -           [S1 p.1534] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

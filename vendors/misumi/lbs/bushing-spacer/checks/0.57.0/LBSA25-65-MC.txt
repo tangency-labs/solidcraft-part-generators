@@ -19,4 +19,5 @@ PASS      oil hole, -Z side: at the middle of the groove, toward the axis  spec 
 GAP       surface roughness                                                spec 6.3 and 25  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
 GAP       material                                                         spec 5052 aluminum alloy  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
 GAP       surface                                                          spec none printed  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         3  got          3           [S1 p.384] the bore and 2-d1, one through each wall
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

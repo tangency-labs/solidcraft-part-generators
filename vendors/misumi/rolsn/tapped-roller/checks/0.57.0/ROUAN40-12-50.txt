@@ -31,4 +31,5 @@ PASS      clearance hole opens on the -Y side only                spec      {-1}
 GAP       tap drill of M4 (mm)                                    spec       3.3  got          -           [S1 2019 US p.1144] not printed; appearance, approximate; never checked
 GAP       whether this roller has the relief                      spec     drawn  got          -           [S1 2019 US p.1144] the page: there is no relief in some cases; never checked
 GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1144] not geometry; never checked
-29/29 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         6  got          6           [S1 p.1144] the core bore, the lining bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the lining
+30/30 passed, 3 declared gaps (GAP rows: shown, not counted)

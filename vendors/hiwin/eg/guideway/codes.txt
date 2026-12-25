@@ -37,3 +37,5 @@ EGW20SA1R500  # p.56 Eq.2.2: nine holes, symmetric E=10 mm
 !EGH15SA1U280ZAC  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
 !EGW30CA1U1000ZAH  # U rail: pp.56-59 print no mounting hole dimensions; p.53 gives bolt and cap sizes only
 !EGH25CA2R500V  # Roman numerals denote matched rails, p.45 note 1; multi-rail axes are not modeled
+# one hole fewer: at the pitch alone the end holes would be open at the end face
+EGR25R1025

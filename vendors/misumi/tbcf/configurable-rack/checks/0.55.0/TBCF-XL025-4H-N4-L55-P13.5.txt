@@ -18,4 +18,5 @@ PASS      hole at x = -27.5, y = 6.75: d through the shoulder   spec {4.5: [0.0,
 PASS      hole at x = 27.5, y = -6.75: d through the shoulder   spec {4.5: [0.0, 4.7]}  got {4.5: [0.0, 4.7]}           [S1 2019 US p.1449]
 PASS      hole at x = 27.5, y = 6.75: d through the shoulder    spec {4.5: [0.0, 4.7]}  got {4.5: [0.0, 4.7]}           [S1 2019 US p.1449]
 GAP       teeth                                                 spec not printed  got          -           [S1 2019 US p.1449] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         4  got          -           [S1 p.1449] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -23,7 +23,7 @@ TABLE1 = {int(r["key"]): r["yf_min"] for r in read_csv(DATA / "table1.csv")}
 # Tap drills, appearance only: the nominal diameter minus the coarse pitch, as a drill size.
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0, 20: 17.5}
 NOT_MODELED = ("SC", "MTC")                    # printed alterations that change the shape and are not drawn
-PAGE = " (2019 US catalog p.936)"
+PAGE = " (2019 US catalog pp.936-937)"
 DIGITS = "0123456789"
 
 

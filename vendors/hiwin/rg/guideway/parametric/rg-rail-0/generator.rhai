@@ -18,6 +18,34 @@ fn num(value) {
  parse_float(text)
 }
 // S17 pp.153,165: dimensions by size; length and hole pattern from the code.
+// S17 p.165 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the end
+// face, the rail gets one hole fewer and says so: E is then above P/2, as on the printed standard lengths of sizes 15 to 25.
+// src/catalogue.py does the same with the same words.
+fn shown(value) {
+ let scaled = value * 1000.0 + 0.5;
+ let whole = scaled.floor();
+ let rounded = whole / 1000.0;
+ let text = rounded.to_string();
+ if text.ends_with(".0") {
+ let kept = text.len() - 2;
+ text = text.sub_string(0, kept);
+ }
+ text
+}
+fn whole_holes(size, mounting, length, count, ending) {
+ let diameter = tnum("rails", size, "D");
+ if mounting == "T" { diameter = tnum("rails", size, "tap"); }
+ if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+ let text = "p.165: a " + shown(length);
+ text += " mm rail of size " + size;
+ require_modeled(count > 2, text + " has no room for two whole mounting holes; order a longer rail");
+ let half = tnum("rails", size, "P") / 2.0;
+ let farther = ending + half;
+ let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+ note += " mm, above the " + shown(half);
+ note += " mm (P/2) that p.165 gives as the maximum for a non-standard rail; HIWIN warns of unstable rail ends above it, so ask HIWIN for another E";
+ #{ count: count - 1, ending: farther, note: note }
+}
 fn resolve(fields) {
  let full_code = fields.series + fields.ordering_code;
  let code = full_code.to_upper();
@@ -78,6 +106,9 @@ fn resolve(fields) {
  let unused = length - occupied;
  ending = unused / 2.0;
  }
+ let placed = whole_holes(size, mounting, length, count, ending);
+ count = placed.count;
+ ending = placed.ending;
  let values = #{};
  values["rail_length"] = length.to_string();
  let cell = table("rails", size, "WR");
@@ -101,8 +132,10 @@ fn resolve(fields) {
  values["rail_tap_depth"] = cell.to_string();
  let design_row = "RGR15R160";
  if mounting == "T" { design_row = "RGR25T640"; }
- #{ configuration: design_row, parameters: values, properties: #{ part_number: code,
- description: "HIWIN RG catalog rail envelope; RC and special rail details not modeled (pp.153,165)" } }
+ let metadata = #{ part_number: code,
+ description: "HIWIN RG catalog rail envelope; RC and special rail details not modeled (pp.153,165)" };
+ if placed.note != "" { metadata["rail_end_note"] = placed.note; }
+ #{ configuration: design_row, parameters: values, properties: metadata }
 }
 fn fields(configuration, parameters) {
  let size = "15";

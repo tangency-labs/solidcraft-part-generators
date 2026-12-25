@@ -11,7 +11,7 @@ from runtime.check import GAP, Rows, label
 ENTRY = '[[holes]]\ncodes = "AB[12](-SET)?"\nholes = 4\nsource = "S1"\npage = "10"\nnote = "two in each leg"\n'
 
 # today's number of entries that avoid the plain comparison; lower it when one goes
-LIMITS = {"since": 12, "uncounted": 7, "list_splits": 14}
+LIMITS = {"since": 14, "uncounted": 7, "list_splits": 17}
 # holes left out on purpose, summed over each generator's entries: raising one is a change to this table
 NOT_MODELED_AT_MOST = {
     "hiwin.ag.guideway": 42,
@@ -21,7 +21,7 @@ NOT_MODELED_AT_MOST = {
     "hiwin.hg.guideway": 186,
     "hiwin.qh.guideway": 70,
     "hiwin.qr.guideway": 94,
-    "hiwin.qw.guideway": 50,
+    "hiwin.qw.guideway": 52,
     "hiwin.rg.guideway": 176,
     "hiwin.we.guideway": 50,
     "misumi.abg.angular-housing": 33,
@@ -31,16 +31,19 @@ NOT_MODELED_AT_MOST = {
     "misumi.bsq.support-unit": 70,
     "misumi.cbsw.support-unit": 34,
     "misumi.cfu.cam-follower": 1,
-    "misumi.hblfs.bracket": 4,
+    "misumi.cmpa.centering-pin": 2,
     "misumi.hdh.bearing-unit": 4,
     "misumi.hfc.end-cap": 13,
     "misumi.hnfjn.compact-mounts": 1,
     "misumi.hnt.nut": 5,
     "misumi.hok.knurled-knob": 7,
+    "misumi.ipma.gripper-pin": 2,
+    "misumi.jpat.height-pin": 1,
     "misumi.jpflat.locating-pin": 3,
     "misumi.jpn.locating-pin": 3,
     "misumi.jpqs.locating-pin": 2,
     "misumi.lhbb.bushing-block": 3,
+    "misumi.lpsta.locating-pin": 4,
     "misumi.mpra.pillow-block": 4,
     "misumi.mtwz.support-unit": 36,
     "misumi.pbt.pillow-block": 6,

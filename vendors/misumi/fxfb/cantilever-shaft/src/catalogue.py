@@ -24,7 +24,7 @@ PILOTS = {int(r["key"]): float(r["apc"]) for r in read_csv(DATA / "apc.csv")}
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0, 20: 17.5}
 OPTIONS = ("YKC", "APC")
 DASHED = ("35", "40", "50")                    # the page shows a dash for SFXFB
-PAGE = " (2019 US catalog p.934)"
+PAGE = " (2019 US catalog pp.934-935)"
 DIGITS = "0123456789"
 
 

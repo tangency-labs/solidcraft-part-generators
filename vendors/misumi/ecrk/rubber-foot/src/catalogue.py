@@ -3,7 +3,9 @@
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.1537. Public catalog pages only;
 no MISUMI CAD. Codes: <type><No.>.
 
-Letters. H is the height. D is the wide end, D1 the narrow end. The large hole d1 opens at the narrow end and is h deep; d goes on through.
+Letters. H is the height. D is the wide end. D1 is the slanted side where the rounded edge of the narrow end starts, edge_x from
+the narrow face. The large hole d1 opens at the narrow end; h ends at its floor, except for ECRK 15 to 3225, where it ends at the far side of the
+washer that lies on the floor. edge_x and the washer thickness washer_t are not printed: data/scaled.csv.
 """
 from __future__ import annotations
 import re
@@ -23,6 +25,7 @@ def _load(name):
 
 TYPES = _load("types.csv")
 SIZES = _load("sizes.csv")
+SCALED = _load("scaled.csv")
 
 CODE = re.compile(rf"({'|'.join(sorted(TYPES, key=len, reverse=True))})(?:[ \-_/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9 ._/\-]{{0,39}})", re.I | re.A)
 REST = re.compile(r"[1-9][0-9]{0,3}")
@@ -39,6 +42,8 @@ class Foot:
     D1: float
     d: float
     d1: float
+    edge_x: float
+    washer_t: float
     insert: str
     source: str
     page: str
@@ -65,7 +70,8 @@ def parse(code: str, **opts) -> Foot:
     row = SIZES[number]
     if row["shape"] != "cone":
         raise ValueError(f"{number}: not modeled, its domed outside is drawn without a size {PAGE}")
-    return Foot(code=number, type=typ, no=no, **{k: float(row[k]) for k in ("H", "h", "D", "D1", "d", "d1")}, insert=TYPES[typ]["insert"],
+    return Foot(code=number, type=typ, no=no, **{k: float(row[k]) for k in ("H", "h", "D", "D1", "d", "d1")},
+                **{k: float(SCALED[number][k]) for k in ("edge_x", "washer_t")}, insert=TYPES[typ]["insert"],
                 source=row["source"], page=row["page"])
 
 

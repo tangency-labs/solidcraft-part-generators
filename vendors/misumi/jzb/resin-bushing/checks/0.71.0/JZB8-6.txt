@@ -15,4 +15,5 @@ PASS      sharp edge, first end outside, radial    spec         0  got     0.000
 PASS      sharp edge, first end outside, axial     spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
 GAP       diameter of the bore before press-fit    spec not printed  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
 GAP       material                                 spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
-14/14 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page     spec         1  got          1           [S1 p.463] the bore, from end to end
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

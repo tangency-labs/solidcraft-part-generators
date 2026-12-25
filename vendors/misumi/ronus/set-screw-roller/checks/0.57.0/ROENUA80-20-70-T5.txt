@@ -29,4 +29,5 @@ PASS      set screw hole at x = 88, B/2 from its end, -Y, toward the viewer  spe
 GAP       tap drill of M6 (mm)                                               spec         5  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
 GAP       whether this roller has the relief                                 spec     drawn  got          -           [S1 2019 US p.1154] the page: there may be no relief in some cases; never checked
 GAP       surface roughness 6.3 and 1.6                                      spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
-27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                               spec         6  got          6           [S1 p.1154] the core bore, with its relief, the lining bore that the core fills, and four tapped holes: two at each bare end, each through one wall of the core
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

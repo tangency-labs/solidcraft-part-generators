@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
-sources_hash = "sha256:460de15f00d0473eb08aae15ed243750e59a66598e8b79a6b7895e62d3fe897b"
-method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. The scaled diameters measured again from the lines of the PDF drawing. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:5e6a19e6f0f49be32de719e8ef1431448c43205102717992255c8a30d9b2d5fc"
+method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. Later pass, after the slit discs were taken out of the generator with rows 7 and 8: the remaining data compared with what it was before and with the page (no size changed), rows 9 to 12 read again, and the hole counts matched against codes.txt by script (each of the 44 valid codes fits exactly one). Not checked: nothing was built or run by this reader, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
 
 [[row]]
 id = 1
@@ -24,7 +24,7 @@ note = "2166: none of the three is printed. Measured in the figure: top arc abou
 [[row]]
 id = 4
 verdict = "agree"
-note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The printed tolerance of D, 0 to -0.2, is not in the notes or under not_guaranteed; the rod is drawn at nominal D."
+note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The rod is drawn at nominal D; the printed tolerance 0 to -0.2 is named under not_guaranteed."
 
 [[row]]
 id = 5
@@ -37,24 +37,14 @@ verdict = "agree"
 note = "2167: all 16 offered pairs of D with d or M agree. 14 is the overall width, on DMGFS with the flange in it; 1.5 is the flange, 3 its height above the body, 7 runs from the end away from the flange to the set screw axis. C1 on the bore is printed for DSS only and no C for DMGFS. The page marks DMG and DMGFS yellow with the words not applicable and does not say for what; the size tables offer both, so they are accepted."
 
 [[row]]
-id = 7
-verdict = "agree"
-note = "2167: all 12 rows agree. A runs from the disc axis toward the open side of the slit, X from the bore wall to the closed end, Y from the middle of the slit to the floor of the counterbore. The head is on the right and the M1 thread on the left with the slit opening down; the recipe has the same sides."
-
-[[row]]
-id = 8
-verdict = "disagree"
-note = "2167: not printed, and marked as scaled, but not the smallest result. Only D and A were used; the bore d or M is printed in the same direction of the same figure and gives less for 7 of the 10 made codes. Drawn: counterbore 7.79 pt, passage 5.21 pt, bore d 10.40 pt, outside of M 11.83 pt. Counterbore and passage would be DSG40-12 and DSG50-12 8.9 and 6.0; DMS40-12, DMS50-12 and DMSL50-12 7.9 and 5.2; DMS50-16 and DMSL50-16 10.5 and 7.0. With 5.2 the passage is smaller than the M6 screw of DMS50-12 and DMSL50-12, the reason D 30 is refused. DSG40-16, DMS40-16 (9.5 and 6.4) and DSG50-16 (11.8 and 7.9) agree."
-
-[[row]]
 id = 9
 verdict = "agree"
-note = "2167: +0.1 to +0.2 on d of DSS and DSG; drawn at d + 0.15, which not_guaranteed says."
+note = "2167: +0.1 to +0.2 on d of DSS; drawn at d + 0.15, which not_guaranteed says."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "2409: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree. The cited file is not the newest: 2019_US_2408_001.pdf exists and prints the same pitches."
+note = "2409, now cited from the newer file 2019_US_2408_001.pdf: M8 x 1.25, M10 x 1.5 and M12 x 1.75 agree."
 
 [[row]]
 id = 11
@@ -113,24 +103,3 @@ holes = 3
 source = "S1"
 page = "2167"
 note = "the tapped through bore and two tapped set screw holes in the body, one on each side of it"
-
-[[holes]]
-codes = 'DSG[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the plain through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"
-
-[[holes]]
-codes = 'DMS[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the tapped through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"
-
-[[holes]]
-codes = 'DMSL[0-9]+-[0-9]+'
-holes = 3
-source = "S1"
-page = "2167"
-note = "the tapped through bore with the slit on both sides of it, the tapped clamp screw hole in one wall of the slit and the counterbored passage in the other"

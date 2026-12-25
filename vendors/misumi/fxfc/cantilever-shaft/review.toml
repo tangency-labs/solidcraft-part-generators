@@ -1,0 +1,64 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:1339b6a0977b6e14ac5e48f90ff4afa5f223e18bda24fe8f392fd85a420b845a"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.934 and 935 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size, undercut and APC tables were then transcribed from the page and compared with data/ by script (535 cells, 0 differences), the type table by eye, every recipe row with data/ (171 values, 0 differences) and every undercut, stud and end thread of the recipe with the middle of the printed ranges (82 features, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used. Later pass: row 7 compared with 935 again after the note was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "935 table: all 19 rows agree. No. 25 has 10 12 (15) 16 20 24 (25), No. 30 to 50 share one cell with 12 (15) 16 20 24 (25) 30. The flange columns are those of 934."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "935 tolerance table: the five g6 pairs agree: D 6, 8 and 10, 12 to 18, 20 to 30, 35 to 50."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "935: three types with material and surface treatment, round flange only."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "935: dashes for SFXFC as No. 35, 40 and 50 only."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "935: T is the flange from its mount face, Y runs from the same mount face over flange and boss to the shoulder, F from the shoulder to the second shoulder, M x 1.5 from there to the free end with the undercut inside it. Recipe the same."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "935: The counterbore d1 opens on the shaft side, h deep; from its floor to the mount face runs the bore d2 with the thread m1. Recipe: bore through the flange, counterbore from T - h to T, thread from the mount face over T - h. Four holes on the P.C.D. at top, bottom, left and right."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "935: the 18 rows of g, r and f in data/ agree, and the pitches 0.75, 1.0 and 1.5. The middle of the ranges and the missing r are named under not_guaranteed. The page prints pitch 1.0 for M8-20, which takes in M16, but no undercut for a fine M16; for M4 and M5 it prints the undercut but no pitch; for M24 neither. The note in sources.toml now gives these reasons, and refusing all four is right."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "935: in the figure D=M the shaft goes on at D with no undercut and the thread starts where F ends. The reader picks that end only when the size equals D."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "935: pilot 8 for D 6, 10 for D 8 to 30, 12 for D 35 to 50; it stands on the mount face away from the shaft, 5 long, with C0.5 at its free end. The recipe puts it from -5 to 0 with that chamfer. R0.5max at its foot has no exact size and is left out without being named under not_guaranteed."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "935: YKC and APC for all types, MSC in place of M for this type; SET is for the retaining ring type and refused. All these tables are on the page the refusals name."
+
+[[holes]]
+codes = '.+'
+holes = 4
+source = "S1"
+page = "935"
+note = "four tapped and counterbored mounting holes in the round flange; the end thread is an outside thread; the possible centering holes are mentioned in a note and not drawn"

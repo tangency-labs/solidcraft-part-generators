@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:13931d389da2169a901f1c13c1db1e5aba077c3bfef9f52e839e19c98cfa7634"
+method = "p.1533 rendered large and read before the generator was opened; every table cell compared with data/ by eye; the section area and the density behind each printed mass recomputed from the printed letters; each letter followed through the recipe to the face it drives. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1533: A is the width of the rib, B its height from the shoulder to the top, C the width of the base, D from the flat base to the top of the rib (the rib is inside D). GDT40 7.4/2.4/20/10, GDT50 8.8/2.8/20/10, GDT60 11.8/3.5/25/10; E to H are dashes."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1533: E is the slot between the lips, F the wide pocket behind them, A the narrow groove in the pocket floor; B, G and H run from the open top to the underside of the lips, the pocket floor and the groove floor. All 24 cells agree. The recipe cuts the slot to G, the pocket from B to G and the groove to H."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1533: 450, 950, 2000 for both types; no steps between."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1533: both sections are drawn symmetrical, base down, rib or open slot up; the recipe has them so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1533: 0.16, 0.16, 0.36, 0.58, 0.8, 1.04 as printed. Areas from the printed letters: 169.8, 168.6, 203.8, 623.3, 850.9, 1105.0 mm2, that is 0.94, 0.95, 1.77, 0.93, 0.94, 0.94 g/cm3. The mass of GDT60 does not fit the drawn section; at 0.94 it would be 0.19 kg/m. D is drawn over the whole height, so no other reading of a letter closes the gap. The five others are right for polyethylene, so the printed mass is the odd value; stated, not checked, is the right handling."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1533: two types, one material; examples GDT50-450 and GDC60-2000. The types with a C-channel (GDTC, GDCC, LGTC and others) are not in this generator, as the README says."
+
+[[holes]]
+codes = 'GD[TC].*'
+holes = 0
+source = "S1"
+page = "1533"
+note = "plain rails; the page shows no hole in GDT or GDC"

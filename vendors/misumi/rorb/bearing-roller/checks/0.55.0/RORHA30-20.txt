@@ -37,4 +37,5 @@ PASS      D reaches the end face at x = 20 with a sharp edge                    
 PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1148]
 GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1148] drawn as one plain ring; never checked
 GAP       surface roughness                                                     spec         -  got          -           [S1 2019 US p.1148] not geometry; never checked
-36/36 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                  spec         4  got          -           [S1 p.1148] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+36/36 passed, 3 declared gaps (GAP rows: shown, not counted)

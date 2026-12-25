@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
+commit = "77869bae2073e4112994deb40a0223a7fa97c821"
 sources_hash = "sha256:a881e687bf8b9a435612eb6896bf1c683faafd27f368a6ae63624eabb377e591"
-method = "The catalog PDF was downloaded again (same sha256 as sources.toml), rendered large, and every table value and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the four recipes and the length lists of the readers; the recipes, readers and checker were read by eye. Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, and the generator's tests were not run. Second pass: both pages rendered and read again; the lengths in data/figure.csv compared with the PDF's own line coordinates (all within 0.02 point); the recipe rows compared with data/ by script again."
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), rendered large, and every table value and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the four recipes and the length lists of the readers; the recipes, readers and checker were read by eye. Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, and the generator's tests were not run. Second pass: both pages rendered and read again; the lengths in data/figure.csv compared with the PDF's own line coordinates (all within 0.02 point); the recipe rows compared with data/ by script again. Later pass: the wording about the cap's recess compared with 1717. Nothing was built, run or measured in SolidCraft in this pass. Last pass: the changed sentence of generator.toml about the end of the cone compared with the SR Shape and Flat Shape drawings of 1717 and their line coordinates; the PDF has the sha256 of sources.toml. Nothing was built or run."
 
 [[row]]
 id = 1
@@ -34,7 +34,7 @@ note = "1717: 6 rows and the dots per type agree; BALTAR6 has no L 20, SALTAR6 h
 [[row]]
 id = 6
 verdict = "agree"
-note = "1717: 6 rows agree. h runs from the rear face of the head to its flat, where L ends. No letter fixes where the body ends on BALTAN: the Flat Shape drawing has no (F), so the end of the cone follows from the scaled neck. The text in generator.toml that speaks of the cone from l to (F) fits BALTAR and SALTAR only. The cap's recess depth is printed (3); only its diameter is not. generator.toml said so; the wording of sources.toml, README.md and src/check.py was corrected after this reading, no size changed."
+note = "1717: 6 rows agree. h runs from the rear face of the head to its flat, where L ends. No letter fixes where the body ends on BALTAN: the Flat Shape drawing has no (F), so the end of the cone follows from the scaled neck. The sizes are right, but one sentence under not_guaranteed is not: generator.toml line 65 says the cone runs on BALTAN to its cap. The page draws the cap as a loose part beside the screw; the cone ends at the neck, and the neck (5.67 pt) and the head (h, 11.34 pt) lie between the cone and the end the cap goes on. With its recess printed 3 deep and h 3, 4 or 5 the cap does not pass the rear face of the head, so it cannot reach the cone. It should say to the neck. (Author, afterwards: it says to its neck now.) For BALTAR and SALTAR the words from l to (F) are right. The cap's recess is printed 3 deep and without a diameter; generator.toml, sources.toml, README.md and src/check.py all say that. No size changed."
 
 [[row]]
 id = 7

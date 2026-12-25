@@ -223,3 +223,38 @@ reason = "measured on the drawing, not a table cell"
 csv = "data/drawing.csv"
 column = "direction"
 reason = "measured on the drawing, not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "collar_d"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "insert_d"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "insert_w"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "screw_pos"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "boss_d"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "relief_d"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"
+
+[[unchecked]]
+csv = "data/scaled_1.csv"
+column = "key"
+reason = "released values of shape revision 1, scaled from the drawing; not a table cell"

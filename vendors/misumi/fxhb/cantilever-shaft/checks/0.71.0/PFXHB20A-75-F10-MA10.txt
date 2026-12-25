@@ -27,4 +27,5 @@ PASS      tapped hole M10 in the end face: length                      spec     
 GAP       D g6 limits                                                  spec -0.007 / -0.02  got          -           [S1 2019 US p.928] the model has the nominal diameter
 GAP       tap drill bores and their flat bottoms                       spec not printed  got          -           [S1 2019 US p.928] appearance, approximate; never checked
 GAP       thread helix, chamfers, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.928] not modeled
-25/25 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec         2  got          2           [S1 p.928-929] two blind tapped holes on the axis, M in the mount face and MA in the free end face, in all three shapes; they do not meet at the printed t
+26/26 passed, 3 declared gaps (GAP rows: shown, not counted)

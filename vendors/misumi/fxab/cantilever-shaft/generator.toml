@@ -50,6 +50,7 @@ part_type = { choices = ["FXAB", "PFXAB", "SFXAB", "PHFXAB", "FXNAB", "PFXNAB", 
 
 [guarantee]
 not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
   "The threads are cosmetic: no helix is cut. The bores have a tap drill size that the page does not print, and flat bottoms: the drawn drill points have no size.",
   "The thread undercuts have the middle of the printed g and f ranges; their radius r is left out.",
   "The drawing shows the drilled hole a little deeper than the thread of a tapped hole and prints no depth for it: the bore ends with the thread, at MA x 2.",

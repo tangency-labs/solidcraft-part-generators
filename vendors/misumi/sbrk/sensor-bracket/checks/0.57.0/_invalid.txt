@@ -19,9 +19,3 @@ DSS30-8	DSS30-8: not in the table of DSS (2019 US catalog p.2167); offered: DSS2
 DMG25-10	DMG25-10: not in the table of DMG (2019 US catalog p.2167); offered: DMG25-8, DMG30-8, DMG30-10, DMG40-12, DMG40-16, DMG50-12, DMG50-16
 DMGFS40-16	DMGFS40-16: not in the table of DMGFS (2019 US catalog p.2167); offered: DMGFS40-12, DMGFS50-12, DMGFS50-16
 DMGFS30-10	DMGFS30-10: not in the table of DMGFS (2019 US catalog p.2167); offered: DMGFS40-12, DMGFS50-12, DMGFS50-16
-DSG30-10	DSG30-10: no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is smaller than its clamp screw (2019 US catalog p.2167); made: DSG40-12, DSG40-16, DSG50-12, DSG50-16
-DMS30-10	DMS30-10: no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is smaller than its clamp screw (2019 US catalog p.2167); made: DMS40-12, DMS40-16, DMS50-16
-DMS50-12	DMS50-12: no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is smaller than its clamp screw (2019 US catalog p.2167); made: DMS40-12, DMS40-16, DMS50-16
-DMSL50-12	DMSL50-12: no diameter is printed for the counterbore and the passage of the clamp screw, and scaled from the drawing the passage of this size is smaller than its clamp screw (2019 US catalog p.2167); made: DMSL50-16
-DSG40-10	DSG40-10: not in the table of DSG (2019 US catalog p.2167); offered: DSG40-12, DSG40-16, DSG50-12, DSG50-16
-DMSL40-12	DMSL40-12: not in the table of DMSL (2019 US catalog p.2167); offered: DMSL50-16

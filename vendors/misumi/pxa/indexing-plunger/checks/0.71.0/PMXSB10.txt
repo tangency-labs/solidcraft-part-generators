@@ -21,4 +21,5 @@ PASS      D knob                                                spec        24  
 PASS      round walls wider than D                              spec         0  got          0           [S2 2019 US p.1767]
 GAP       knob: height of the rim, stem, flare, dome and knurl  spec not printed  got          -           [S2 2019 US p.1767] not printed; appearance, approximate, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S2 2019 US p.1767] not modeled; never checked
-18/18 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         0  got          0           [S2 p.1767] no lock nut and no hole; the pin fills the bore of the body
+19/19 passed, 4 declared gaps (GAP rows: shown, not counted)

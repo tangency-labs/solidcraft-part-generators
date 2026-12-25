@@ -44,4 +44,5 @@ PASS      volume                                          spec 5.479e+04  got 54
 GAP       material                                        spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface treatment                               spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface roughness                               spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
-42/42 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         4  got          4           [S1 p.737] ZC changes the same four holes to counterbored ones; d1 and d2 on one axis are one hole
+43/43 passed, 3 declared gaps (GAP rows: shown, not counted)

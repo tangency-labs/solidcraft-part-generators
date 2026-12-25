@@ -27,4 +27,5 @@ PASS      hole 2 at x = 200: thread                                   spec    ['
 PASS      hole 2 at x = 200: thread starts at the mouth               spec         0  got     0.0000  +-0.001  [S1 2019 US p.1534]
 PASS      hole 2 at x = 200: thread depth M x 1.5                     spec       7.5  got     7.5000  +-0.001  [S1 2019 US p.1534]
 GAP       back tapped holes in the middle of A                        spec not printed  got          -           [S1 2019 US p.1534] drawn on the center line; never checked against a number
-25/25 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         2  got          2           [S1 p.1534] Mounting Holes table: 2 holes for L 300; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)
+26/26 passed, 3 declared gaps (GAP rows: shown, not counted)

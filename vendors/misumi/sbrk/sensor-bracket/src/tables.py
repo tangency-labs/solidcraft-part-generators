@@ -1,6 +1,5 @@
-"""Reader tables of the five designs, written from data/ (tools/tables): the types, the offered codes with the reason of the ones that are not
-made, and for the rods the printed ranges."""
-from .catalogue import DRAWING, FINITE, REASON, RODS, TYPES, made, offered
+"""Reader tables of the four designs, written from data/ (tools/tables): the types, the offered codes, and for the rods the printed ranges."""
+from .catalogue import DRAWING, FINITE, RODS, TYPES, offered
 
 KIND = ["key", "base", "form", "page"]
 TEXTS = ["material", "surface", "accessory"]
@@ -19,6 +18,6 @@ def tables(design):
         out["rods.csv"] = [ROD] + [[str(r[c]) for c in ROD] for r in RODS.values()]
         out["drawing.csv"] = [["key", "value"]] + [[k, str(DRAWING[k])] for k in ("rod_flat", "dgsf_flat_gap")]
     else:
-        out["parts.csv"] = [["key", "part_type", "made", "reason"]] + [
-            [key, r["part_type"], "yes" if made(r) else "no", "" if made(r) else REASON + offered(r["part_type"])] for key, r in FINITE.items() if r["part_type"] in kinds]
+        out["parts.csv"] = [["key", "part_type"]] + [
+            [key, r["part_type"]] for key, r in FINITE.items() if r["part_type"] in kinds]
     return out

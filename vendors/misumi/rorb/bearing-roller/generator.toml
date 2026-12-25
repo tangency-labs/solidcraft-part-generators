@@ -142,6 +142,7 @@ alt = { choices = ["UDC", "SB"] }
 
 [guarantee]
 not_guaranteed = [
+  "L in 1 mm steps with No. 50 and 50A: p.1148 prints 26 to 99 mm for both, p.1149 prints 26 to 50 mm for No. 50 and 51 to 99 mm for No. 50A. Only the lengths both pages allow are offered; ask MISUMI for the others.",
   "D, d, D1, dh, B and L are drawn at their nominal values. The printed tolerances (D +-0.2, D1 H7, L 0/-0.2) are stated in the part properties or in the README and are not geometry.",
   "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii. The catalog refers to its bearing pages for those.",
   "The crown is drawn as one circular arc through the full D at mid-length and 0.3 mm less on the radius at both ends. The catalog prints the 0.3 and draws a curve, but gives no radius and no name for it.",

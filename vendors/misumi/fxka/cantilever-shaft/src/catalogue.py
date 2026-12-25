@@ -20,7 +20,7 @@ SIZES = {r["key"]: {k: v if k in TEXT else num(v) for k, v in r.items()} for r i
 TYPES = {r["key"]: r for r in read_csv(DATA / "types.csv")}
 RULES = {r["key"]: float(r["value"]) for r in read_csv(DATA / "rules.csv")}
 NOT_MODELED = ("SC", "MTC")                    # printed alterations that change the shape and are not drawn
-PAGE = " (2019 US catalog p.936)"
+PAGE = " (2019 US catalog pp.936-937)"
 DIGITS = "0123456789"
 
 

@@ -41,4 +41,5 @@ GAP       hole 5 at x = 800: tap drill of M6                                    
 PASS      hole 5 at x = 800: thread                                                       spec    ['M6']  got     ['M6']           [S1 2019 US p.1534]
 PASS      hole 5 at x = 800: thread starts at the mouth                                   spec        -6  got    -6.0000  +-0.001  [S1 2019 US p.1534]
 PASS      hole 5 at x = 800: thread depth M x 1.5                                         spec         9  got     9.0000  +-0.001  [S1 2019 US p.1534]
-37/37 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                            spec         5  got          -           [S1 p.1534] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+37/37 passed, 6 declared gaps (GAP rows: shown, not counted)

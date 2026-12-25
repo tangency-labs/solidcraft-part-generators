@@ -24,4 +24,5 @@ PASS      round walls wider than D                              spec         0  
 GAP       knob: height of the rim, stem, flare, dome and knurl  spec not printed  got          -           [S1 2019 US p.1765] not printed; appearance, approximate, never checked
 GAP       diameter of the neck under the upper hexagon          spec not printed  got          -           [S1 2019 US p.1765] not printed; appearance, approximate, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S1 2019 US p.1765] not modeled; never checked
-21/21 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         1  got          1           [S1 p.1765] the tapped hole M1 in the tip of the pin
+22/22 passed, 4 declared gaps (GAP rows: shown, not counted)

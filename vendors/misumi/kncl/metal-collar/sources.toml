@@ -109,7 +109,7 @@ source = ["S1"]
 source_text = "printed examples"
 page = "2324 and 2325, Part Number Example and Part Number Alterations"
 status = "published"
-note = "src/catalogue.py"
+note = "Read by the checker in src/ and by generator.rhai."
 
 [[dimension]]
 id = 11

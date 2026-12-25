@@ -34,4 +34,5 @@ PASS      tapped hole M5 in the end face: length                       spec     
 GAP       D g6 limits                                                  spec -0.006 / -0.017  got          -           [S1 2019 US p.929] the model has the nominal diameter
 GAP       tap drill bores and their flat bottoms                       spec not printed  got          -           [S1 2019 US p.929] appearance, approximate; never checked
 GAP       thread helix, chamfers, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.929] not modeled
-31/31 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec         2  got          -           [S1 p.928-929] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 5 declared gaps (GAP rows: shown, not counted)

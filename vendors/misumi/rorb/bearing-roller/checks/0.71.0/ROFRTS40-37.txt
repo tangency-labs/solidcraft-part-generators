@@ -37,4 +37,5 @@ PASS      D reaches the end face at x = 37 with a sharp edge                    
 PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1148]
 GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1148] drawn as one plain ring; never checked
 GAP       surface roughness                                                     spec         -  got          -           [S1 2019 US p.1148] not geometry; never checked
-36/36 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                  spec         4  got          4           [S1 p.1148] the stepped bore of the core, the bore d of each of the two bearings and the bore of the lining that the core fills
+37/37 passed, 2 declared gaps (GAP rows: shown, not counted)

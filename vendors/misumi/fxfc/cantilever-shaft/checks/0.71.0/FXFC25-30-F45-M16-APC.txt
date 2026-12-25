@@ -40,4 +40,5 @@ PASS      end thread M16                                                        
 PASS      end thread M16: length                                                         spec     21.75  got    21.7500  +-0.01   [S1 2019 US p.935]
 GAP       D g6 limits                                                                    spec -0.007 / -0.02  got          -           [S1 2019 US p.935] the model has the nominal diameter
 GAP       thread helix, chamfers, R0.2, R1max, relief groove, center holes               spec not printed or not drawn  got          -           [S1 2019 US p.935] not modeled
-39/39 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                           spec         4  got          4           [S1 p.935] four tapped and counterbored mounting holes in the round flange; the end thread is an outside thread; the possible centering holes are mentioned in a note and not drawn
+40/40 passed, 2 declared gaps (GAP rows: shown, not counted)

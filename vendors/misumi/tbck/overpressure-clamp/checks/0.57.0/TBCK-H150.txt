@@ -73,4 +73,5 @@ PASS      hole at x = 73.5, y = 23: thread starts                       spec    
 PASS      hole at x = 73.5, y = 23: thread ends                         spec      7.45  got     7.4500  +-0.001  [S1 2019 US p.1448]
 GAP       teeth                                                         spec not printed  got          -           [S1 2019 US p.1448] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
 GAP       included screws                                               spec     M5-14  got          -           [S1 2019 US p.1448] M5-14; not modeled; never checked
-64/64 passed, 10 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec        16  got         16           [S1 p.1448] 8 holes in the table: 8 threads M in the rack and 8 holes d in the support plate, counted for each body. The channel and the included screws are not holes.
+65/65 passed, 10 declared gaps (GAP rows: shown, not counted)

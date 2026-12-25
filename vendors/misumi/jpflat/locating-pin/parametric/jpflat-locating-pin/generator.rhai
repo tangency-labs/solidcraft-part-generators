@@ -1,4 +1,4 @@
-// MISUMI flat head locating pins, press fit: 2019 US catalog pp.1586 and 1587.
+// MISUMI large flat head locating pins: 2019 US catalog pp.1586 and 1587.
 // Sizes are compared in hundredths of a millimeter. The checker gives the same words (src/catalogue.py).
 fn digits(text) {
     if text == "" { return false; }

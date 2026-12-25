@@ -31,6 +31,10 @@ class Refused(Exception):
         self.kind, self.message = kind, message
 
 
+class ScriptError(ValueError):
+    """SolidCraft shows the user a raw script error here, not a sentence of the reader."""
+
+
 class _Return(Exception):
     pass
 
@@ -270,10 +274,24 @@ def split(text, by):
     return ['', *text, ''] if by == '' else text.split(by)
 
 
+def parse_int(text):
+    """Rhai's parse_int(): a 64-bit whole number. Python's int() also reads 1_0 and any length."""
+    if not isinstance(text, str) or not re.fullmatch(r'[+-]?[0-9]+', text.strip()) or not -2**63 <= int(text) < 2**63:
+        raise ScriptError(f'parse_int({text!r})')
+    return int(text)
+
+
+def parse_float(text):
+    """Rhai's parse_float(). Python's float() also reads 1_0."""
+    if not isinstance(text, str) or not re.fullmatch(r'[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', text.strip()):
+        raise ScriptError(f'parse_float({text!r})')
+    return float(text)
+
+
 METHODS = {
     'to_string': text_of, 'to_upper': str.upper, 'to_lower': str.lower, 'len': len, 'abs': abs, 'floor': lambda v: float(math.floor(v)),
     'round': lambda v: float(math.floor(abs(v) + 0.5)) * (-1 if v < 0 else 1), 'to_float': float, 'to_int': int,
-    'parse_int': int, 'parse_float': float, 'chars': list,
+    'parse_int': parse_int, 'parse_float': parse_float, 'chars': list,
     'starts_with': str.startswith, 'ends_with': str.endswith, 'contains': lambda whole, item: contains(item, whole),
     'split': split, 'sub_string': sub_string, 'push': push, 'sort': list.sort, 'remove': lambda items, i: items.pop(i),
     'keys': lambda items: sorted(items),
@@ -436,7 +454,7 @@ class Reader:
         if name == 'type_of':
             return type_of(args[0])
         if name in ('parse_float', 'parse_int'):
-            return {'parse_float': float, 'parse_int': int}[name](args[0])
+            return METHODS[name](args[0])
         return self.call(name, *args)
 
     def parse(self, code):

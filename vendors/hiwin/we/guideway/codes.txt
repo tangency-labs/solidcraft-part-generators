@@ -54,8 +54,6 @@ WER50R4000H
 !WEW27CC2R01000ZAP # Assembly length field must not have leading zeros
 
 # Equal-end holes intersect the rail end; custom ends need agreement.
-!WER17R121C  # pp.72-75: at equal end distances a mounting hole would break through the rail end
-!WER17T121C  # pp.72-75: at equal end distances a mounting hole would break through the rail end
 
 # Blocks with each protection option, pp.62,69,73-74
 WEH17CAZ0C+ZZ
@@ -76,3 +74,6 @@ WEW21CC2T780ZBSPII
 !WEH19CAZ0C # Size not listed
 WEH17CA2R103ZAC # Short rail: two blocks at their maximum length, 51.5 mm (p.69)
 !WEW27CC2R121ZAP # Blocks do not fit on the rail
+# one hole fewer: at the pitch alone the end holes would be open at the end face
+WER17R121C
+WER17T121C

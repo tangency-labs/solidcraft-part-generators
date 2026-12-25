@@ -19,4 +19,5 @@ PASS      Bearing 2: bore d and outside D1                   spec [30.0, 55.0]  
 GAP       tooth form                                         spec not printed  got          -           [S2 2019 US p.1528] appearance: roller seats of the chain and flanks at 30 degrees; never checked
 GAP       fillet between plate and hub                       spec not printed  got          -           [S2 2019 US p.1528] drawn without a size; left out; never checked
 GAP       balls, shields and edge radii of the bearings      spec not printed  got          -           [S2 2019 US p.1528] left out; the bearings are plain rings; never checked
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         3  got          3           [S1 p.1527] the sprocket's stepped bore (seat D1, Dh, seat D1 on one axis) and the bores d of the two bearings; the same on p.1528; no tapped, cross or wrench holes are drawn
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

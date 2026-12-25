@@ -73,4 +73,5 @@ PASS      hole at x = 42, y = 11.5: thread starts                       spec    
 PASS      hole at x = 42, y = 11.5: thread ends                         spec       5.2  got     5.2000  +-0.001  [S1 2019 US p.1448]
 GAP       teeth                                                         spec not printed  got          -           [S1 2019 US p.1448] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
 GAP       included screws                                               spec     M5-12  got          -           [S1 2019 US p.1448] M5-12; not modeled; never checked
-64/64 passed, 10 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec        16  got          -           [S1 p.1448] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+64/64 passed, 11 declared gaps (GAP rows: shown, not counted)

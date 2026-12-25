@@ -22,4 +22,5 @@ PASS      M1 on l1: thread starts                                spec      30.5 
 PASS      M1 on l1: thread ends                                  spec      47.5  got    47.5000  +-0.001  [S1 2019 US p.1429]
 GAP       end chamfers and thread run-out                        spec not printed  got          -           [S1 2019 US p.1429] drawn without a size; left out; never checked
 GAP       nuts and spring washers                                spec not printed  got          -           [S1 2019 US p.1429] accessories; not modeled; never checked
-21/21 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         0  got          0           [S1 p.1429] a solid shaft with two outside threads; no center holes and no cross holes are drawn
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

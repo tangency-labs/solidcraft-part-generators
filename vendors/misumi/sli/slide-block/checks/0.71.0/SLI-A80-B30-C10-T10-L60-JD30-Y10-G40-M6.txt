@@ -40,4 +40,5 @@ PASS      volume                                                   spec 1.194e+0
 GAP       material                                                 spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
 GAP       surface treatment                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
 GAP       surface roughness                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
-35/35 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                     spec         2  got          2           [S1 p.732] 2-M, blind, in the top
+36/36 passed, 6 declared gaps (GAP rows: shown, not counted)

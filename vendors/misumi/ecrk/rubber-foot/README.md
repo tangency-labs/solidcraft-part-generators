@@ -19,7 +19,9 @@ not in the catalog is refused with the reason, in the same words from SolidCraft
 
 One body on the X axis: the narrow end is at x = 0, the wide end, which goes against the equipment, at x = H.
 
-- **Printed and checked:** height H, wide end D, narrow end D1, the large hole d1 with its depth h from the narrow end, and the hole d through the rest.
+- **Printed and checked:** height H, wide end D, the diameter D1 where the slanted side meets the rounded edge, the large hole d1 and the
+  hole d through the rest. h ends at the floor of the large hole; for ECRK 15 to 3225 it ends at the far side of the washer, one washer thickness deeper.
+- **Scaled from the drawing, not checked:** how far D1 is from the narrow face, and the thickness of that washer (`data/scaled.csv`).
 - **Left out:** the rounded edge at the narrow end, and the collar or washer in the rubber, both drawn without a size. The hole d is the opening in the
   metal; the model has it straight through the rubber.
 - **Not checked:** the material and the allowable load.

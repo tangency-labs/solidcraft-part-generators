@@ -26,4 +26,5 @@ GAP       (30 degrees) chamfers of the nut                                      
 PASS      coarse thread on the screw and in the nut                                       spec ['M6', 'M6']  got ['M6', 'M6']           [S1 2019 US p.1695]
 PASS      the thread runs from its printed start to the tip, and through the nut          spec       yes  got        yes           [S1 2019 US p.1695] screw: x = 17 to 34.1962
 GAP       material, hardness and surface treatment                                        spec 4137 alloy steel  got          -           [S1 2019 US p.1695] DECLARED GAP: stated, not modeled; never checked
-22/22 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                            spec         1  got          -           [S1 p.1694 and 1695] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 6 declared gaps (GAP rows: shown, not counted)

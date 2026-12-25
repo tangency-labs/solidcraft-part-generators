@@ -23,8 +23,8 @@ FXFC12-20-F30-M5	FXFC12-20-F30-M5: FXFC12 takes the end thread sizes 6, 8, 10 an
 FXFC12-20-F30-M06	FXFC12-20-F30-M06: M is a whole size written without a leading zero (2019 US catalog p.935)
 FXFC15-20-F30-M15	FXFC15-20-F30-M15: M15 is fine thread only and is ordered as MSC15 (2019 US catalog p.935); did you mean FXFC15-20-F30-MSC15?
 FXFC25-20-F30-M25	FXFC25-20-F30-M25: M25 is fine thread only and is ordered as MSC25 (2019 US catalog p.935); did you mean FXFC25-20-F30-MSC25?
-FXFC20-20-F30-MSC16	FXFC20-20-F30-MSC16: the fine thread tables print no pitch and undercut for M16 (2019 US catalog p.935)
-FXFC30-20-F30-MSC24	FXFC30-20-F30-MSC24: the fine thread tables print no pitch and undercut for M24 (2019 US catalog p.935)
-FXFC6-20-F30-MSC5	FXFC6-20-F30-MSC5: the fine thread tables print no pitch and undercut for M5 (2019 US catalog p.935)
-FXFC6-20-F30-MSC4	FXFC6-20-F30-MSC4: the fine thread tables print no pitch and undercut for M4 (2019 US catalog p.935)
+FXFC20-20-F30-MSC16	FXFC20-20-F30-MSC16: the fine thread tables do not print both a pitch and an undercut for M16 (2019 US catalog p.935)
+FXFC30-20-F30-MSC24	FXFC30-20-F30-MSC24: the fine thread tables do not print both a pitch and an undercut for M24 (2019 US catalog p.935)
+FXFC6-20-F30-MSC5	FXFC6-20-F30-MSC5: the fine thread tables do not print both a pitch and an undercut for M5 (2019 US catalog p.935)
+FXFC6-20-F30-MSC4	FXFC6-20-F30-MSC4: the fine thread tables do not print both a pitch and an undercut for M4 (2019 US catalog p.935)
 FXFC12-20-F30-M8-SET	FXFC12-20-F30-M8-SET: SET is not an alteration of FXFC; the page lists YKC, APC and MSC (2019 US catalog p.935)

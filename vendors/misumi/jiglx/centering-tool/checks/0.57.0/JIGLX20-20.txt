@@ -19,4 +19,5 @@ PASS      d1 hole: ends at x                    spec        43  got    43.0000  
 GAP       tolerance classes of D and d1         spec drawn at nominal size  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
 GAP       edge breaks                           spec sizes not printed  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
 GAP       material                              spec 5056 aluminum alloy, white anodized  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.528] d and d1 on one axis, meeting end to end: one stepped hole
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

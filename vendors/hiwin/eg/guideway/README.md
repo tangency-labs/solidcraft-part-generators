@@ -1,6 +1,6 @@
 # HIWIN EG low-profile guideway
 
-Version 0.2.5. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
+Version 0.3.0. CI builds and checks the codes in `codes.txt` (records under `checks/`); the guarantee level is in `PROVENANCE.md`.
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
 printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
@@ -10,7 +10,8 @@ SolidCraft constructs geometry from the parameterized recipe.
 The rail reader accepts R top-mounted rails with catalog lengths, C/H/P
 precision and the EG15 stainless option. Hole count and symmetric end distance
 follow p.56 Eq.2.2 with E <= P/2. Es applies to standard lengths only.
-End-breaking counterbores are not modeled and receive an explicit refusal.
+Where the pitch would put an end counterbore into the end face, the rail gets
+one hole fewer and a note with its E, which is then above the P/2 of p.56.
 Special rails and accessories require separate geometry and are refused.
 
 The block and assembly reader accepts the p.45 ordering fields for all five

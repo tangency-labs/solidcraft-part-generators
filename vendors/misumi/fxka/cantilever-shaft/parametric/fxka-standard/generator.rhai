@@ -1,6 +1,6 @@
 // MISUMI cantilever shafts for tension, with retaining ring groove, hexagonal collar, 2019 US catalog p.936.
 // The words and the order of every refusal are the checker's (src/catalogue.py).
-fn page() { " (2019 US catalog p.936)" }
+fn page() { " (2019 US catalog pp.936-937)" }
 fn digits(text) {
     if text == "" { return false; }
     for letter in text.chars() {

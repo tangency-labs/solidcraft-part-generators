@@ -30,4 +30,5 @@ GAP       tolerance of D                                                        
 GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1158-1159] drawn as one plain ring; never checked
 GAP       relief at the end faces                                               spec         -  got          -           [S1 2019 US p.1158-1159] no size printed, not drawn; never checked
 GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1158-1159] not geometry; never checked
-26/26 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                  spec         3  got          -           [S1 p.1158] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 6 declared gaps (GAP rows: shown, not counted)

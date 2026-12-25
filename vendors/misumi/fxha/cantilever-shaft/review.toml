@@ -1,0 +1,69 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
+sources_hash = "sha256:0f459e1c3c1dee224faca652d404e5d79fed09cb7d8bcbe3725e9e993061f726"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.926 and 927 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 900 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "926 upper table: all 20 rows agree: Y 2-60 and 4-75, F 5-100 and 10-150; H 23 and W 20 for No. 17 and 18, W 26 for No. 22; M12 for both No. 20 and 20A, M16 for No. 22, 22A and 25; a from the small table by M, 5 to M10 and 7 from M12."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "926 lower table: all 20 rows agree: Y 7-60 and 7-75, F to 100; M differs from the upper table (20A M8, 22 M12, 22A M8); a is its own column here, 5 to No. 18 and 7 from No. 20, so 20A and 22A have a 7 with M8. W equals V in No. 17 and 20 to 22A."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "927: all 15 rows agree; no 20A or 22A; M12 for No. 20 and 22; Y 4-75 from No. 20, F to 150."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "926 and 927: eight types; the hex type has no stainless version."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "926 and 927: M x 1.5 runs from the mount face to the end of the full thread, a from there to the end of the straight drill hole, before the cone. Recipe: bore M x 1.5 + a and thread M x 1.5 from the mount face; flat bottom named under not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "926 and 927: both notes compare with Y + F, not with the whole length, and use 'equal or more'; the reader does the same and runs the hole to the end face, n past Y + F."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "926 and 927: Y mount face to shoulder, F shoulder to the collar-side groove wall, n from that wall to the free end, m inside n. The tapped hole is on the collar side, the groove at the free end."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "926: 15 from the mount face when Y is 17 or more, H flange 5 long on the mount side. The length of the flats for W less than V and Y 7 to 16 is not printed; the design uses the whole Y. It would be good to name that under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "927: WSC second pair of flats at the same W, standard and stepped only; YKC Y tolerance +/-0.05. FW, MM, YC and SET are refused. (YKC / WSC / APC / SET): the example here has one code; p.929 of the same catalog prints YKC and APC together, so taking them together is reasonable."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "927: the 15 rows of the APC table agree; pilot of diameter D, 5 long from its end face to the collar face, C0.5 on its end. The page says 2 mm for 8A and 12A (no 12A is listed) and the generator refuses 8A. It also refuses sizes whose M differs from the APC table (standard 22 and 22A, stepped 20A and 22A). The hole is drawn from the pilot face and that reading is named under not_guaranteed."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Tap drill size is not printed, so approximate is right; the eight bores and their flat bottoms are named under not_guaranteed."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "926-927"
+note = "one tapped hole M in the mount face, in all three shapes, blind or through by the two notes; the groove end is solid; the possible centering holes are not drawn"

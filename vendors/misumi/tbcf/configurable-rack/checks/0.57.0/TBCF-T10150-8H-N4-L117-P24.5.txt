@@ -22,4 +22,5 @@ PASS      hole at x = 19.5, y = 12.25: d through the shoulder    spec {4.5: [0.0
 PASS      hole at x = 58.5, y = -12.25: d through the shoulder   spec {4.5: [0.0, 5.3]}  got {4.5: [0.0, 5.3]}           [S1 2019 US p.1449]
 PASS      hole at x = 58.5, y = 12.25: d through the shoulder    spec {4.5: [0.0, 5.3]}  got {4.5: [0.0, 5.3]}           [S1 2019 US p.1449]
 GAP       teeth                                                  spec not printed  got          -           [S1 2019 US p.1449] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
-22/22 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         8  got          8           [S1 p.1449] 8H is the number of holes: 4 columns in two rows. Through or tapped, each is one hole.
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

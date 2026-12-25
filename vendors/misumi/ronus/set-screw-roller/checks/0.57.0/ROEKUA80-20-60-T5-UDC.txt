@@ -24,4 +24,5 @@ PASS      set screw hole at x = 6, B/2 from its end, +Z, up                 spec
 PASS      set screw hole at x = 6, B/2 from its end, -Y, toward the viewer  spec         6  got     6.0000  +-0.002  [S1 2019 US p.1154]
 GAP       tap drill of M6 (mm)                                              spec         5  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
 GAP       surface roughness 6.3 and 1.6                                     spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                              spec         4  got          4           [S1 p.1154] the core bore, with its relief, the lining bore that the core fills, and two tapped holes at the one bare end, each through one wall of the core
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

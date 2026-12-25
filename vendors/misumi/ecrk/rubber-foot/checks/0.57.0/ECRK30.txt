@@ -1,14 +1,17 @@
 == ECRK30
-PASS      one closed body                            spec         1  got          1           [S1 2019 US p.1537]
-PASS      narrow end at x = 0                        spec         0  got     0.0000  +-0.001  [S1 2019 US p.1537]
-PASS      H height                                   spec        19  got    19.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D wide end (Y)                             spec        30  got    30.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D wide end (Z)                             spec        30  got    30.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D at the wide end x = H                    spec    [19.0]  got     [19.0]           [S1 2019 US p.1537]
-PASS      D1 at the narrow end x = 0                 spec     [0.0]  got      [0.0]           [S1 2019 US p.1537]
-PASS      d1 large hole, h deep from the narrow end  spec [0.0, 10.0]  got [0.0, 10.0]           [S1 2019 US p.1537]
-PASS      d hole from h to the wide end              spec [10.0, 19.0]  got [10.0, 19.0]           [S1 2019 US p.1537]
-PASS      cylinders: d, d1                           spec [4.0, 14.0]  got [4.0, 14.0]           [S1 2019 US p.1537]
-GAP       rounded edge at the narrow end             spec not printed  got          -           [S1 2019 US p.1537] drawn without a size; left out; never checked
-GAP       washer                                     spec not printed  got          -           [S1 2019 US p.1537] flange and wall drawn without a size; not a separate body; never checked
-10/10 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                                                   spec         1  got          1           [S1 2019 US p.1537]
+PASS      narrow end at x = 0                                               spec         0  got     0.0000  +-0.001  [S1 2019 US p.1537]
+PASS      H height                                                          spec        19  got    19.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Y)                                                    spec        30  got    30.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Z)                                                    spec        30  got    30.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D at the wide end x = H                                           spec    [19.0]  got     [19.0]           [S1 2019 US p.1537]
+PASS      D1 on the slanted side, where the rounded edge starts             spec        24  got    23.9999  +-0.001  [S1 2019 US p.1537]
+PASS      d1 large hole from the narrow end to the near side of the washer  spec [0.0, 8.8]  got [0.0, 8.8]           [S1 2019 US p.1537]
+PASS      d hole from there to the wide end                                 spec [8.8, 19.0]  got [8.8, 19.0]           [S1 2019 US p.1537]
+PASS      cylinders: d, d1                                                  spec [4.0, 14.0]  got [4.0, 14.0]           [S1 2019 US p.1537]
+GAP       place of D1 from the narrow face                                  spec         2  got          -           [S1 2019 US p.1537] not printed; scaled from the section drawing, rounded down to 0.1 mm; never checked
+GAP       thickness of the washer inside h                                  spec       1.2  got          -           [S1 2019 US p.1537] not printed; scaled from the section drawing, rounded down to 0.1 mm; never checked
+GAP       rounded edge at the narrow end                                    spec not printed  got          -           [S1 2019 US p.1537] drawn without a size; left out; never checked
+GAP       washer                                                            spec not printed  got          -           [S1 2019 US p.1537] flange and wall drawn without a size; not a separate body; never checked
+PASS      number of holes, counted on the page                              spec         1  got          1           [S1 p.1537] one stepped hole through the foot, d1 and d on one axis; the hole of the collar or washer is the same opening d
+11/11 passed, 4 declared gaps (GAP rows: shown, not counted)

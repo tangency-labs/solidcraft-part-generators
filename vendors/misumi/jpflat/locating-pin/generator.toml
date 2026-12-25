@@ -1,5 +1,5 @@
 id = "misumi.jpflat.locating-pin"
-name = "MISUMI flat head locating pins, press fit (JP, FP and their material forms)"
+name = "MISUMI large flat head locating pins (JP, FP and their material forms)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -12,7 +12,7 @@ shots  = "shots"
 
 [declares]
 labels   = ["Pin", "Locating pin", "Rest pin", "Flat head pin"]
-keywords = ["locating pin", "location pin", "rest pin", "flat head pin", "press fit pin", "fixture"]
+keywords = ["locating pin", "location pin", "rest pin", "flat head pin", "fixture"]
 vendor   = "MISUMI"
 
 [[declares.matches]]

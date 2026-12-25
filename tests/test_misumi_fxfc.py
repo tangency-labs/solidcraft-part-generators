@@ -206,7 +206,7 @@ class Codes(unittest.TestCase):
                 ('FXFC12-20-F30-M8-YKC-YKC', 'duplicate YKC'),
                 ('FXFC12-20-F30-M5', 'takes the end thread sizes 6, 8, 10 and 12'),
                 ('FXFC15-20-F30-M15', 'did you mean FXFC15-20-F30-MSC15?'),
-                ('FXFC20-20-F30-MSC16', 'print no pitch and undercut for M16')):
+                ('FXFC20-20-F30-MSC16', 'do not print both a pitch and an undercut for M16')):
             with self.assertRaises(ValueError, msg=code) as caught:
                 catalogue.parse(code)
             self.assertIn(words, str(caught.exception), code)

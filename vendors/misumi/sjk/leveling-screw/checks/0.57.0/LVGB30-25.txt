@@ -18,4 +18,5 @@ GAP       washer to the wrench end                                       spec   
 GAP       corners of the wrench end                                      spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn at M; the page draws them at the root of the thread; never checked
 GAP       applicable bolts                                               spec        M8  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
-15/15 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                           spec         2  got          2           [S1 p.1714] the bore d through the screw and the hole d1 of the loose washer
+16/16 passed, 4 declared gaps (GAP rows: shown, not counted)

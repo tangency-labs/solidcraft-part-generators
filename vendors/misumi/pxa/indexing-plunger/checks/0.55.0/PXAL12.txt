@@ -22,4 +22,5 @@ PASS      round walls wider than D                              spec         0  
 GAP       knob: height of the rim, stem, flare, dome and knurl  spec not printed  got          -           [S2 2019 US p.1767] not printed; appearance, approximate, never checked
 GAP       diameter of the neck under the upper hexagon          spec not printed  got          -           [S2 2019 US p.1767] not printed; appearance, approximate, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S2 2019 US p.1767] not modeled; never checked
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         0  got          -           [S2 p.1767] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 4 declared gaps (GAP rows: shown, not counted)

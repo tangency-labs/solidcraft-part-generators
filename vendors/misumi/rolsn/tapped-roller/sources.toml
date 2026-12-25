@@ -60,7 +60,7 @@ note = "data/drawing.csv; drawn when L is longer than 4 x d. The page says that 
 
 [[dimension]]
 id = 6
-item = "Tolerances D +-0.2, d H7, L 0/-0.2"
+item = "Tolerances D +-0.2 (straight types; the crowned drawings print none for D), d H7, L 0/-0.2"
 value = ""
 source = ["S1"]
 source_text = "drawing label"

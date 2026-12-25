@@ -22,7 +22,7 @@ TYPES = {r["key"]: r for r in read_csv(DATA / "types.csv")}
 RULES = {r["key"]: float(r["value"]) for r in read_csv(DATA / "rules.csv")}
 THREADS = {r["key"]: r for r in read_csv(DATA / "thread.csv")}
 OPTIONS = ("YKC", "WSC")
-PAGES = {"standard": " (2019 US catalog p.924)", "stepped": " (2019 US catalog p.924)", "hex": " (2019 US catalog p.925)"}
+PAGES = {"standard": " (2019 US catalog pp.924-925)", "stepped": " (2019 US catalog pp.924-925)", "hex": " (2019 US catalog p.925)"}
 DIGITS = "0123456789"
 
 

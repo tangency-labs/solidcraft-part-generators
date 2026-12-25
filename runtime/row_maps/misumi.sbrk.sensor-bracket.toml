@@ -1,5 +1,5 @@
 # Row names: the ordering code (brackets and discs) or the form and M (rods). L, S and the flats of the rods come from the code reader.
-# The bore of DSS and DSG is the middle of the printed limits +0.1 to +0.2; under a thread it is the tap drill.
+# The bore of DSS is the middle of the printed limits +0.1 to +0.2; under a thread it is the tap drill.
 
 [[rows]]
 designs = ["sbrk-bracket"]
@@ -42,29 +42,3 @@ outer_d = 'D'
 body_d = 'D - 2 * step'
 edge_c = 'C'
 bore_d = 'size + 0.15 if part_type == "DSS" else tap.pilot'
-
-[[rows]]
-designs = ["sbrk-slit-disc"]
-data = "slits.csv"
-key = '{key}'
-[rows.join.tap]
-data = "threads.csv"
-key = '{key}'
-find = '{size}'
-[rows.join.clamp]
-data = "threads.csv"
-key = '{key}'
-find = '{M1}'
-[rows.join.drawn]
-data = "scaled.csv"
-key = '{key}'
-find = '{figure}'
-[rows.values]
-outer_d = 'D'
-bore_d = 'size + 0.15 if part_type == "DSG" else tap.pilot'
-clamp_a = 'A'
-slit_x = 'X'
-floor_y = 'Y'
-screw_d = 'clamp.pilot'
-seat_d = 'drawn.seat_d'
-pass_d = 'drawn.pass_d'

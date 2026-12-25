@@ -15,8 +15,6 @@ its source in `sources.toml`. No MISUMI CAD or images are included.
 | `DSS<D>-<d>` | disc with a plain bore and two set screws | 25-8, 30-10, 40-12, 40-16, 50-12, 50-16 |
 | `DMG<D>-<M>` | disc with a tapped bore and two set screws | 25-8, 30-8, 30-10, 40-12, 40-16, 50-12, 50-16 |
 | `DMGFS<D>-<M>` | the same with a thin flange | 40-12, 50-12, 50-16 |
-| `DSG<D>-<d>`, `DMS<D>-<M>` | clamping disc with a slit, plain or tapped bore | 40-12, 40-16, 50-12, 50-16 |
-| `DMSL<D>-<M>` | clamping disc, its screw head seat closer to the slit | 50-12, 50-16 |
 
 A `K` before the rod types is black oxide.
 
@@ -25,13 +23,12 @@ A `K` before the rod types is black oxide.
 - **SBRK**: X across the front, Y the depth of 8, Z up from the underside.
 - **DSB**: X from the free end of the foot (0) to the back of the upright (35), Y the width, Z up.
 - **Rods**: X along the rod. The thread of DGSF is at the +X end; S of DGMS starts at x = 0. The wrench flats face +Y and -Y.
-- **Discs**: Z is the axis, z = 0 to 14. The two set screws are on +Y and -Y, the flange of DMGFS is at z = 0. The slit opens toward -Y; the
-  head of the clamp screw sits on +X, its thread on -X.
+- **Discs**: Z is the axis, z = 0 to 14. The two set screws are on +Y and -Y, the flange of DMGFS is at z = 0.
 
-The threads are cosmetic. The counterbore and the passage of the clamp screw are scaled from the drawing, because the page prints no diameter.
-Not modeled: end chamfers of the rods, thread run-outs, set screws, brass balls and clamp screws.
+The threads are cosmetic.
+Not modeled: end chamfers of the rods, thread run-outs, set screws and brass balls.
 
 ## Refused
 
-- `DSG30-10`, `DMS30-10`, `DMS50-12` and `DMSL50-12`: scaled from the drawing, the passage of the clamp screw would be smaller than the screw.
+- The slit discs `DSG`, `DMS` and `DMSL` of p.2167: the page prints no diameter for the counterbore and the passage of their clamp screw, and the drawing shows the passage as wide as the screw. A size that can not be read is not guessed.
 - Sizes that are not in the tables, L outside the printed range or not in 5 mm steps, S beyond L - 10. The refusal names what is printed.
