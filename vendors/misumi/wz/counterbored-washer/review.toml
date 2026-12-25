@@ -1,15 +1,15 @@
 reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
-date = "2026-12-24"
-commit = "0b0832b98552d203d9c3a43193a4729815739d8d"
-sources_hash = "sha256:daed2e40208820af68c69421e0eb37324b8e830777c15b6722f2d540a68b1c67"
-method = "Rendered pp.2316-2317 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Hardness, material, surface treatment and tolerances were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists."
+date = "2026-12-25"
+commit = "e4abadcb8b0fa2be62c4244ece1a8de754e9cac6"
+sources_hash = "sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea"
+method = "Rendered pp.2316-2317 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Hardness, material, surface treatment and tolerances were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists. On 2026-12-25 edition _001 was read whole by another reader, who had seen sources.toml and this file before, wrote down both rendered pages before opening data/, the code reader, the recipe and the checker, and compared the codes of codes.txt and the reader tables by a script outside the repository; the text of the PDF differs from the first edition only in the material of WZASH and FWZASH, the sha256 matches, _002 and _003 of the page do not exist, and nothing was built or run."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "2316: all 30 types agree with form, grade, material, surface treatment and hardness; dashes in the table are types that do not exist (no T configurable type is hardened). The page prints 45~50 HRC min. where the data says 45 to 50 HRC, and adds that hardened 1045 steel may fall below 45; text only. Not a dimension: the pattern in generator.toml line 21 also takes twelve type names the page does not print (WZSB, WZSM, WZSS, TWZABH, TWZAMH, TWZASH and the like); they are not in the list of types and are refused later."
+note = "2316: all 30 types agree with form, grade, material, surface treatment and hardness; dashes in the table are types that do not exist (no T configurable type is hardened). WZASH and FWZASH share one row, and edition _001 prints 440C or 420 Stainless Steel in it. The page prints 45~50 HRC min. where the data says 45 to 50 HRC, and adds that hardened 1045 steel may fall below 45; text only."
 
 [[row]]
 id = 2
