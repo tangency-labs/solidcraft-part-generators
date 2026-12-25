@@ -50,7 +50,7 @@ part_type = { choices = ["IPMA", "SIPMA", "IPZA", "SIPZA", "IPTA", "SIPTA"] }
 
 [guarantee]
 not_guaranteed = [
-  "The bore under the thread of the tapped pins is a chosen usual tap drill with a flat end at the printed depth Mx2; the page prints only the thread. For L below Mx4 the page says the tapped or pilot hole may go through: it is drawn through only when the pin is not longer than Mx2.",
+  "The bore under the thread of the tapped pins is a chosen usual tap drill with a flat end at the printed depth Mx2; the page prints only M and its size, so the coarse thread is assumed. For L below Mx4 the page says the tapped or pilot hole may go through: it is drawn through only when the pin is not longer than Mx2.",
   "Drawn on the page without a size and left out: the relief groove between shank and head, and the center holes of the stepped pins.",
   "All sizes are drawn at their nominal values; the shank D is printed m6, P and the outside D g6, L -0.1/-0.3 for the stepped pins and 0/-0.1 for the others.",
   "Material, surface treatment, surface roughness, concentricity and mass are stated as printed or left out and are never checked. The page prints no weight."
