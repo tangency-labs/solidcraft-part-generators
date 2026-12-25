@@ -3,8 +3,8 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
-sources_hash = "sha256:9592a7de6843f790d652330ee35afe467f75736d30c95b4bb2ce7da0cd6861a5"
-method = "Pages 2763, 2803 and 2838 rendered large and read, with a written list of every printed letter and the feature its extension lines end at, before the generator was opened. That list was then compared by script with the rows of data/sections.csv, data/types.csv and data/refused.csv, and by reading with data/limits.csv, the recipe, both code readers, the checker and the row map. The width of the back measured again from the line art of the page. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared."
+sources_hash = "sha256:776c6c39334e292fe0a4563b9ba084fb489f46168362712bb384f742df138599"
+method = "Pages 2763, 2803 and 2838 rendered large and read, with a written list of every printed letter and the feature its extension lines end at, before the generator was opened. That list was then compared by script with the rows of data/sections.csv, data/types.csv and data/refused.csv, and by reading with data/limits.csv, the recipe, both code readers, the checker and the row map. The width of the back measured again from the line art of the page. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared. Read again on 2026-12-25 by another reader after source S3 changed to the newer edition: page 2838 in 2019_US_2838_001.pdf (no _002 is published), its type table, section table and fixed-length bars, against data/refused.csv and the table of the design, with the section table of page 2803 beside it."
 
 [[row]]
 id = 1
@@ -34,7 +34,7 @@ note = "2763 type table: eleven part numbers, 1010 carbon steel with trivalent c
 [[row]]
 id = 6
 verdict = "agree"
-note = "HNTK6 and HNTLG6 print 15, 7.8 and 6.3 and no flange height; HNTK8 and HNTLG8 print 17, 9.8 and 9 and no flange height, on p.2803 and p.2838 alike. For the other 8 series bars p.2803 prints 5.8, 10, 3.5, 4.1 and 5.8, 8, 2.5, 3.2 and p.2838 prints 9.8, 17, 6, 9 and 9.8, 14.5, 4.5, 6.5. Neither page says why; both show a slot of 10, so the README line that the slot decides between them is not from the page. The part is refused either way."
+note = "HNTK6 and HNTLG6 print 15, 7.8 and 6.3 and no flange height; HNTK8 and HNTLG8 print 17, 9.8 and 9 and no flange height, on p.2803 and p.2838 alike. For the other 8 series bars p.2803 prints 5.8, 10, 3.5, 4.1 and 5.8, 8, 2.5, 3.2 and p.2838 prints 9.8, 17, 6, 9 and 9.8, 14.5, 4.5, 6.5. Neither page says why; both show a slot of 10, so the README line that the slot decides between them is not from the page. The part is refused either way. Page 2838 read again in the newer edition 2019_US_2838_001.pdf: the section table prints 9.8, 17, 6, 9 for pre-assembly insertion (HNTLF8, HNTLP8, HNTLS8 and their stainless forms) and 9.8, 14.5, 4.5, 6.5 for post-assembly insertion (HNTALF8, HNTALP8, HNTALS8, SHNTALP8, SHNTALS8), as the refusals quote; the older edition prints the same."
 
 [[holes]]
 codes = 'S?HNTLF6-\d+|HNTALF6-\d+'
