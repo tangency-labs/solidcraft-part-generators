@@ -235,10 +235,10 @@ class Recipe(unittest.TestCase):
             self.assertLess(abs(x) + n['hole_d'] / 2, reach - 1)
 
     def test_bend_radii_are_the_scaled_ones(self):
-        """Tangent lengths of the two pictures in PDF points (2019 US p.2899) over the printed A and B of the smallest part each picture stands for:
+        """Tangent lengths of the two pictures in PDF points (2019 US p.2899) over the printed A, B, slot length and T of the smallest part each picture stands for:
         the smallest result, rounded down to 0.1 mm."""
-        wide = {'bend_ro': (2.09 / 26.71 * 40, 1.79 / 11.72 * 25), 'bend_ri': (1.05 / 26.71 * 40, .89 / 11.72 * 25)}
-        five = {'bend_ri': (.48 / 15.75 * 30, .49 / 9.92 * 18)}
+        wide = {'bend_ro': (2.09 / 26.71 * 40, 1.79 / 11.72 * 25, 1.78 / 4.38 * 5), 'bend_ri': (1.05 / 26.71 * 40, .89 / 11.72 * 25, .90 / 4.38 * 5)}
+        five = {'bend_ri': (.48 / 15.75 * 30, .49 / 9.92 * 18, .54 / 1.42 * 2)}
         for key, row in cat.BENDS.items():
             for name, results in (five if key.endswith('V5') else wide).items():
                 self.assertEqual(row[name], math.floor(min(results) * 10) / 10, (key, name))

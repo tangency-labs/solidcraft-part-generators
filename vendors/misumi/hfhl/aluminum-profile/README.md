@@ -18,7 +18,7 @@ pp.2884 and 2885. Every data row in `data/` cites its page. Not made, endorsed o
 - N is the screw size: N3, N4, N5, N6, N8 give holes of 3.5, 4.5, 5.5, 6.5 and 9 mm, one size for the whole part.
 - A hole is a plane, a letter and a distance from the first end: `XA42` is the first hole in plane X, 42 mm from the end. Up to five per plane, A to E,
   the planes in the order X, Y, Z, Q. Every hole sits in the middle of its side, at least 5 + N/2 from both ends.
-- Narrow sides take N3, N4 and N5 only: `HFHL1530`, `HFHC1515`, `HFHC1530`, `HFHF10`, `HFHQ1515` and `HFHQ1530`.
+- Narrow sides take N3, N4 and N5 only: `HFHL1530`, `HFHC1515`, `HFHC1530`, `HFHF10`, `HFHQ1515` and `HFHQ1530`. For `HFHC1530` and `HFHQ1530` this is the strict reading: the page speaks of A and B of 15.
 
 ## How the part lies
 

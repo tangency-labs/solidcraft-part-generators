@@ -37,9 +37,10 @@ about x = 0, `HCBAL` runs from x = 0 to x = L. With `-CTW45` the underside keeps
 
 ## What is modeled
 
-- **Printed and checked:** outline, T of both legs, every hole and slot with its place and size, L and the 45 degree ends.
+- **Printed and checked:** outline, T of the upright, every hole and slot with its place and size, L and the 45 degree ends.
+- **Taken from the drawing, not printed:** the 4 mm of the foot of the aluminum brackets; the page prints them at the upright only.
 - **Scaled from the pictures, approximate:** the bend radii of the steel brackets.
 - **Drawn in the middle without a number, not checked:** the pair of slots across the width; A - 20 between them is printed and checked.
 - **Read from the drawing:** that L of `-CTW45` runs over the longest edges.
-- **Simplified:** M5 threads are plain holes of 5 mm; the small unlabeled rounds at the free edges of the aluminum brackets are left out.
+- **Simplified:** M5 threads are plain holes of 5 mm; the small unlabeled rounds at the free edges and in the inside corner of the aluminum brackets are left out.
 - **Not modeled:** the screws and nuts of `-SET`. **Not checked:** mass, material and surface treatment.

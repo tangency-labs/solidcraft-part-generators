@@ -62,6 +62,7 @@ part_type = { choices = ["HFHL", "HFHC", "HFHF", "HFHQ"] }
 not_guaranteed = [
   "The corner rounds are modeled as printed, R0.3 on every corner of the section. The end faces are square cuts.",
   "HFHC1530 and HFHQ1530 with N6 or N8 are refused: the page limits an A and a B of 15 to N3, N4 and N5, and does not say whether one side of 15 is enough.",
+  "That B must lie further along the bar than A, C than B and so on is read from the drawing, not printed.",
   "The smallest distance between two holes is not printed: holes that would run into each other are refused, thin webs between them are not.",
   "Mass is not checked: it is printed per meter of the bar without holes. Material and surface treatment are stated as printed; no anodize thickness is added."
 ]

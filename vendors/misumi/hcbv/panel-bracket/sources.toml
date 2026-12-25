@@ -38,12 +38,12 @@ note = "data/bent.csv. The values in brackets are for stainless steel. The slot 
 [[dimension]]
 id = 3
 item = "HCBV and SHCBV: bend radii"
-value = "3.1 outside, 1.5 inside; No. 5: 0.8 inside"
+value = "2.0 outside, 1.0 inside; No. 5: 0.7 inside"
 source = ["S1"]
 source_text = "measured from the drawing"
 page = "2899 upper drawings of the steel type"
 status = "measured"
-note = "data/bends.csv. Tangent lengths of the bends in the pictures, divided by the scale of the printed A and B along the same edges, for the smallest part each picture stands for: 3.13 and 3.82 outside, 1.57 and 1.90 inside, No. 5 0.91 and 0.89 inside. The smallest results, rounded down to 0.1 mm. Not a printed dimension."
+note = "data/bends.csv. Tangent lengths of the bends in the pictures, divided by the scale of every size printed along the same direction (A, A/2, B, S, the slot length 5 and the thickness), for the smallest part each picture stands for: 2.03 to 6.3 outside and 1.03 to 1.90 inside, No. 5 0.76 to 0.91 inside. The smallest results, rounded down to 0.1 mm. Not a printed dimension."
 
 [[dimension]]
 id = 4
@@ -53,7 +53,7 @@ source = ["S2"]
 source_text = "drawing label and printed table"
 page = "2900 upper middle drawing and table"
 status = "labelled"
-note = "data/angle.csv. The label 4 stands at the upright; the drawing of HCBAN on the same page prints 4 for the foot, and the printed 17 g fit 4 mm for both legs."
+note = "data/angle.csv. The label 4 stands at the upright; the thickness of the foot is not printed for these types. It is taken as 4 too: the drawing scales to 4.0, the drawing of HCBAN on the same page prints 4 for its foot, and the printed 17 g fit 4 mm for both legs."
 
 [[dimension]]
 id = 5
@@ -63,7 +63,7 @@ source = ["S2"]
 source_text = "drawing label and printed table"
 page = "2900 lower drawing and table"
 status = "labelled"
-note = "data/long.csv. The table prints No. 5 for the first row; the drawing, the part number example and the alteration example print HCBAL6, and the row has the S, screw and nut of No. 6. 20 and 12 are printed at one end and drawn alike at the other."
+note = "The label 4 stands at the upright; the foot carries no thickness and is taken as 4 too, because both legs are drawn alike. data/long.csv. The table prints No. 5 for the first row; the drawing, the part number example and the alteration example print HCBAL6, and the row has the S, screw and nut of No. 6. 20 and 12 are printed at one end and drawn alike at the other."
 
 [[dimension]]
 id = 6

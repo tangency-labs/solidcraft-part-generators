@@ -26,7 +26,7 @@ catalog 2019 US, p.2763. Every data row in `data/` cites its page. Not made, end
 | Part number | Why |
 | --- | --- |
 | `HNTK6`, `HNTLG6`, `SHNTLG6`, `HNTK8`, `HNTLG8`, `SHNTLG8` | the height of the flange (E) is not printed for the bars with a fixed length |
-| `HNTLF8`, `HNTLP8`, `HNTLS8` and their `S`, `HNTAL` and `SHNTAL` forms | p.2803 prints A 5.8 and T 4.1 for them, p.2838 A 9.8 and T 9: the slot decides which is right, and that is not guessed |
+| `HNTLF8`, `HNTLP8`, `HNTLS8` and their `S`, `HNTAL` and `SHNTAL` forms | p.2803 prints A 5.8 and T 4.1 for them, p.2838 A 9.8 and T 9: both pages show slot 10 and give no reason, so none of the two is guessed |
 | `SHNTALF6` | not in the catalog; the refusal names `HNTALF6` |
 
 ## How the part lies

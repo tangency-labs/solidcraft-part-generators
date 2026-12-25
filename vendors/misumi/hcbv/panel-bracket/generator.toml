@@ -50,10 +50,11 @@ part_type = { choices = ["HCBV5", "HCBV6", "HCBV8", "HCBV8-45", "SHCBV5", "SHCBV
 
 [guarantee]
 not_guaranteed = [
-  "Bend radii of the HCBV and SHCBV types are not printed: scaled from the pictures, outside 3.1 mm and inside 1.5 mm for No. 6, 8 and 8-45; No. 5 is drawn sharp outside and has 0.8 mm inside (appearance, approximate).",
+  "Bend radii of the HCBV and SHCBV types are not printed: scaled from the pictures, outside 2.0 mm and inside 1.0 mm for No. 6, 8 and 8-45; No. 5 is drawn sharp outside and has 0.7 mm inside (appearance, approximate).",
   "The two slots of HCBV6, HCBV8, HCBV8-45 and their stainless forms are printed A - 20 apart but not from the sides: modeled in the middle as drawn, never checked.",
   "M5 holes are through holes at the nominal size, without a thread helix; the pitch is not printed.",
-  "The small rounds at the free edges of the aluminum brackets are drawn without a size and are left out.",
+  "HCBA, HCBAB and HCBAL: the 4 mm are printed at the upright only. The foot is drawn as thick and modeled with 4 mm too.",
+  "The small rounds at the free edges and in the inside corner of the aluminum brackets are drawn without a size and are left out.",
   "HCBAL with CTW45: L is taken over the longest edges, on the underside of the foot. The page prints the angle and the M5 hole at 20 mm from the end, not where L is measured.",
   "Not made, because a size is not printed: HCBCV and SHCBCV (places of the mounting holes along A), HCBR and HCBRB (the foot that turns in the slot), HCBA5 and HCBAB5 (the counterbored holes), HCBAN6 and HCBAN8 (the countersink and its place).",
   "The screws and nuts of -SET are named in the properties and are not modeled.",

@@ -60,7 +60,7 @@ fn resolve(fields) {
     let desc = "MISUMI " + number + " sheet metal bracket, " + table("types", typ, "shape").to_string();
     desc += ", 2019 US catalog p." + table("types", typ, "page").to_string() + ".";
     if set_code == "SET" { desc += " The screws and nuts of the set are not modeled; with them the order is not RoHS compliant."; }
-    if table("types", typ, "design") == "angle" { desc += " The bend is drawn from the side view, approximate."; }
+    if table("types", typ, "design") == "angle" && typ != "HPTBD6-50" { desc += " The bend is drawn from the side view, approximate."; }
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, set_code: set_code };
     let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface"), applicable_screws: table("types", typ, "screws"), applicable_nuts: table("types", typ, "nuts"), description: desc };

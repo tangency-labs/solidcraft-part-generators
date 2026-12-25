@@ -69,8 +69,8 @@ def through(rows, faces, axis, spots, high, source):
     rows.eq(f"holes of the {'upright' if axis == 1 else 'foot'} go through: floors found", 0, len(floors), source)
 
 
-def legs(rows, measurement, faces, ends, foot, up, t, source):
-    """One closed body, the printed box and T of both legs."""
+def legs(rows, measurement, faces, ends, foot, up, t, source, sheet=True):
+    """One closed body, the printed box and T of both legs. The aluminum angles print T at the upright only (sheet=False)."""
     bodies = measurement.get("bodies", [])
     rows.eq("one closed bracket body", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, source)
     box = bodies[0].get("bbox", {}) if len(bodies) == 1 else {}
@@ -78,7 +78,11 @@ def legs(rows, measurement, faces, ends, foot, up, t, source):
     for name, want, found in (("one end at x", ends[0], low[0]), ("other end at x", ends[1], high[0]), ("upright outside face at y", 0, low[1]),
                               ("foot, free end at y", foot, high[1]), ("foot underside at z", 0, low[2]), ("upright, free end at z", up, high[2])):
         rows.num(name, want, found, TOL, source)
-    rows.true("T of the foot: top face at z", has_plane(faces, (0, 0, 1), (0, 0, t), lambda c: c[1] > t), source)
+    foot_top = has_plane(faces, (0, 0, 1), (0, 0, t), lambda c: c[1] > t)
+    if sheet:
+        rows.true("T of the foot: top face at z", foot_top, source)
+    else:
+        rows.rows.append((GAP, "T of the foot", f"{t:g}", f"{t:g}" if foot_top else "other", "", source, "printed at the upright only, drawn as thick here; never checked"))
     rows.true("T of the upright: inside face at y", has_plane(faces, (0, 1, 0), (0, t, 0), lambda c: c[2] > t), source)
 
 
@@ -133,7 +137,7 @@ def bent_rows(rows, part, measurement, faces, source):
 
 def angle_rows(rows, part, measurement, faces, source):
     s, half = part.size, part.size["width"] / 2
-    legs(rows, measurement, faces, (-half, half), s["leg_foot"], s["leg_up"], s["plate_t"], source)
+    legs(rows, measurement, faces, (-half, half), s["leg_foot"], s["leg_up"], s["plate_t"], source, sheet=False)
     panel_holes(rows, faces, s, {"M5 hole, 17.5 from the side and 12 from the underside": (s["tap_side"] - half, s["tap_up"])}, source)
     first = s["hole_side"] - half
     foot_holes(rows, faces, s, {"left hole": (first, s["hole_at"]), "right hole": (first + s["hole_pitch"], s["hole_at"])}, source)
@@ -157,7 +161,7 @@ def ends_of(rows, part, faces, source):
 
 def long_rows(rows, part, measurement, faces, source):
     s, length = part.size, part.length
-    legs(rows, measurement, faces, (0, length), s["leg_foot"], s["leg_up"], s["plate_t"], source)
+    legs(rows, measurement, faces, (0, length), s["leg_foot"], s["leg_up"], s["plate_t"], source, sheet=False)
     ends_of(rows, part, faces, source)
     end = s["tap_end_cut"] if part.cut45 else s["tap_end"]
     want = {"M5 hole near the first end": (end, s["tap_up"]), "M5 hole near the last end": (length - end, s["tap_up"])}
